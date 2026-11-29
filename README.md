@@ -34,3 +34,8 @@ npm run build    # 型別檢查 + 產生 dist/（可部署到任何靜態主機�
 ## 星語塔羅
 
 `public/tarot/` 是另一個獨立的純靜態網站（繁體中文塔羅占卜），不經過 Vite 處理：建置時會原封不動複製到 `dist/tarot/`，部署後的網址是 `https://kio0420.github.io/kioo/tarot/`。說明見 `public/tarot/README.md`。
+
+## 選舉網站
+
+- `public/election-map/`：115 年九合一選舉＋公投第 22 案的全台互動地圖（純靜態），建置時複製到 `dist/election-map/`，網址 `https://kio0420.github.io/kioo/election-map/`。
+- `council/`：議員選舉分析網站（Python 資料處理＋純靜態前端，說明見 `council/README.md`）。部署時由 `.github/workflows/deploy.yml` 把 `council/index.html`、`council/web/`、`council/data/`（不含 `data/long/`）複製到 `dist/council/`，網址 `https://kio0420.github.io/kioo/council/`。
