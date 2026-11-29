@@ -26,6 +26,11 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Copy council analysis site
+        run: |
+          mkdir -p dist/council
+          cp -r council/index.html council/web council/data dist/council/
+          rm -rf dist/council/data/long
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
