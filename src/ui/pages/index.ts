@@ -50,6 +50,19 @@ export function render(): void {
         h('p', null, t('limitBody')),
         h('p', null, h('a', { href: 'method.html#limits' }, t('limitMore')))));
 
+      const SITES = [
+        { href: 'election-map/', title: 'electionMapTitle', desc: 'electionMapDesc' },
+        { href: 'council/', title: 'councilTitle', desc: 'councilDesc' },
+      ];
+      wrap.append(h('section', { id: 'more', 'aria-labelledby': 'more-h' },
+        h('h2', { id: 'more-h' }, t('moreTitle')),
+        h('p', null, t('moreLead')),
+        h('div', { class: 'site-grid' }, SITES.map((s) =>
+          h('a', { class: 'card mode-card', href: s.href },
+            h('h3', null, t(s.title)),
+            h('p', null, t(s.desc)),
+            h('span', { class: 'btn btn-primary', 'aria-hidden': 'true' }, t('openSite')))))));
+
       const sec = h('section', { 'aria-labelledby': 'axes-h' },
         h('h2', { id: 'axes-h' }, t('axesTitle')), h('p', null, t('axesLead')));
       for (const c of CATEGORIES) {

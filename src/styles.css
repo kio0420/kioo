@@ -117,6 +117,9 @@ p.notice { margin: 20px 0; }
 .resume { margin: 16px 0; } .resume p { margin: 6px 0; }
 .mode-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .mode-grid { grid-template-columns: repeat(3, 1fr); } }
+.site-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .site-grid { grid-template-columns: repeat(2, 1fr); } }
+.site-grid .mode-card p { flex: 1; margin-bottom: 10px; }
 .mode-card { display: flex !important; flex-direction: column; gap: 4px; text-decoration: none; color: var(--text); }
 .mode-card:hover { background: var(--paper); }
 .mode-card h3 { margin: 0; font-size: 1.3rem; }
