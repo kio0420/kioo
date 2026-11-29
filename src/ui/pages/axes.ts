@@ -4,6 +4,7 @@ import { mascotSvg } from '../art';
 import { h } from '../dom';
 import { getLang, t } from '../i18n';
 import { mountPage } from '../layout';
+import { originSection } from '../origin';
 import { loadProgress } from '../storage';
 
 const MODES: { mode: Mode; n: number; mins: string }[] = [
@@ -24,6 +25,8 @@ export function render(): void {
           h('h1', null, t('heroTitle')),
           h('p', { class: 'lead' }, t('heroLead'))),
         mascotSvg(getLang() === 'zh' ? '羅盤小夥伴吉祥物' : 'Compass buddy mascot', 'mascot mascot-hero')));
+
+      wrap.append(originSection(false));
 
       const resumes = MODES.map((m) => ({ m, p: loadProgress(m.mode) }))
         .filter((x) => x.p && Object.keys(x.p.answers).length > 0);

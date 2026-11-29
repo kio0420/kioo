@@ -3,6 +3,7 @@ import { axes, figures, ideologies, poleName } from '../data';
 import { h, staticHtml } from '../dom';
 import { getLang, t } from '../i18n';
 import { mountPage } from '../layout';
+import { originSection } from '../origin';
 
 const lv = (m: 'full' | 'quick' | 'mini') => MODE_CONFIG[m].levels;
 const lvText = (m: 'quick' | 'mini') => lv(m)!.join('、');
@@ -116,6 +117,7 @@ export function render(): void {
     title: () => t('methodTitle'),
     render(main) {
       const wrap = h('div', { class: 'wrap prose' }, h('h1', null, t('methodTitle')));
+      wrap.append(originSection(true));
       wrap.append(staticHtml('div', 'prose-body', getLang() === 'zh' ? zhHtml() : enHtml()));
       main.append(wrap);
       if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

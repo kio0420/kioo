@@ -64,7 +64,7 @@ export function render(): void {
       if (!res) {
         wrap.append(h('div', { class: 'error-state' }, mascotSvg('', 'mascot mascot-sm'),
           h('div', { class: 'notice', role: 'alert' }, t('resultError'))),
-          h('p', null, h('a', { class: 'btn btn-primary', href: 'index.html' }, t('backHome'))));
+          h('p', null, h('a', { class: 'btn btn-primary', href: 'axes.html' }, t('backHome'))));
         return;
       }
       const lang = getLang();
@@ -143,7 +143,7 @@ export function render(): void {
           }, t('copy'))),
         status,
         h('p', { class: 'actions' },
-          h('a', { class: 'btn', href: 'index.html' }, t('retake')), ' ',
+          h('a', { class: 'btn', href: 'axes.html' }, t('retake')), ' ',
           h('a', { class: 'btn btn-quiet', href: 'method.html' }, t('methodLink')))));
     },
   });

@@ -104,7 +104,7 @@ export function render(): void {
       if (!mode) {
         wrap.append(h('div', { class: 'error-state' }, mascotSvg('', 'mascot mascot-sm'),
           h('p', { class: 'notice' }, t('badMode'))),
-          h('p', null, h('a', { class: 'btn', href: 'index.html' }, t('backHome'))));
+          h('p', null, h('a', { class: 'btn', href: 'axes.html' }, t('backHome'))));
         return;
       }
       if (!state) init();

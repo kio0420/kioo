@@ -3,7 +3,7 @@ import { logoSvg } from './art';
 import { getLang, initLang, setLang, t } from './i18n';
 
 export interface PageOpts {
-  nav?: 'home' | 'method' | 'credits' | 'quiz' | 'result';
+  nav?: 'hub' | 'home' | 'method' | 'credits' | 'quiz' | 'result';
   render: (main: HTMLElement) => void;
   title?: () => string;
 }
@@ -24,26 +24,30 @@ export function mountPage(opts: PageOpts): void {
   const draw = () => {
     clear(app);
     clear(main);
-    document.title = opts.title ? `${opts.title()}｜${t('siteName')}` : t('siteName');
+    const site = opts.nav === 'hub' ? t('hubName') : t('siteName');
+    document.title = opts.title ? `${opts.title()}｜${site}` : site;
     const lang = getLang();
     const link = (href: string, key: string, id: string) =>
       h('a', { href, class: 'nav-link', 'aria-current': opts.nav === id ? 'page' : null }, t(key));
+    const isHub = opts.nav === 'hub';
     const navLinks = h('nav', { class: 'nav', id: 'site-nav', 'aria-label': 'Main' },
-      link('index.html', 'navHome', 'home'),
-      link('method.html', 'navMethod', 'method'),
-      link('credits.html', 'navCredits', 'credits'));
+      isHub ? null : [
+        link('axes.html', 'navHome', 'home'),
+        link('method.html', 'navMethod', 'method'),
+        link('credits.html', 'navCredits', 'credits'),
+        link('index.html', 'navHub', 'hub')]);
     const menuBtn = h('button', {
       type: 'button', class: 'menu-btn', 'aria-expanded': 'false', 'aria-controls': 'site-nav',
       'aria-label': lang === 'zh' ? '選單' : 'Menu',
     }, h('span', { class: 'menu-bars', 'aria-hidden': 'true' }));
     const header = h('header', { class: 'site-header' },
       h('div', { class: 'wrap header-row' },
-        h('a', { href: 'index.html', class: 'brand brand-' + lang },
+        h('a', { href: isHub ? 'index.html' : 'axes.html', class: 'brand brand-' + lang },
           logoSvg('brand-mark'),
           h('span', { class: 'brand-text' },
-            h('span', { class: 'brand-name' }, t('siteName')),
-            h('span', { class: 'brand-short' }, t('siteShort')),
-            h('span', { class: 'brand-sub' }, t('siteSub')))),
+            h('span', { class: 'brand-name' }, isHub ? t('hubName') : t('siteName')),
+            h('span', { class: 'brand-short' }, isHub ? t('hubShort') : t('siteShort')),
+            h('span', { class: 'brand-sub' }, isHub ? t('hubSub') : t('siteSub')))),
         navLinks,
         h('div', { class: 'lang-capsule', role: 'group', 'aria-label': 'Language / 語言' },
           (['zh', 'en'] as const).map((l) => h('button', {
@@ -51,7 +55,7 @@ export function mountPage(opts: PageOpts): void {
             lang: l === 'zh' ? 'zh-TW' : 'en', 'aria-pressed': lang === l ? 'true' : 'false',
             onclick: () => { if (lang !== l) { setLang(l); draw(); } },
           }, l === 'zh' ? '中' : 'EN'))),
-        menuBtn));
+        isHub ? null : menuBtn));
     const setMenu = (open: boolean) => {
       header.classList.toggle('menu-open', open);
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -64,10 +68,10 @@ export function mountPage(opts: PageOpts): void {
     };
     const footer = h('footer', { class: 'site-footer' },
       h('div', { class: 'wrap' },
-        h('p', null, t('footLine')),
-        h('p', { class: 'foot-links' },
-          h('a', { href: 'method.html#limits' }, t('footDisclaimer')),
-          ' · ',
+        h('p', null, isHub ? t('hubFoot') : t('footLine')),
+        isHub ? null : h('p', { class: 'foot-links' },
+          h('a', { href: 'index.html' }, t('navHub')), ' · ',
+          h('a', { href: 'method.html#limits' }, t('footDisclaimer')), ' · ',
           h('a', { href: 'credits.html' }, t('footCredits')),
           ' · MIT')));
     app.append(

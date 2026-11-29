@@ -425,6 +425,37 @@
         "planned-laissezfaire": "End the Fed (2009); 2012 campaign plan to cut $1 trillion in first year",
         "internationalist-nationalist": "American Sovereignty Restoration Act (H.R. 1146) to withdraw from UN"
       }
+    },
+    {
+      "id": "abe",
+      "name_en": "Shinzo Abe",
+      "name_zh": "安倍晉三",
+      "country": "日本",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 40,
+        "militarist-pacifist": 80,
+        "security-freedom": 70,
+        "equality-markets": 35,
+        "secular-religious": null,
+        "progressive-traditional": 25,
+        "assimilationist-multiculturalist": 70,
+        "planned-laissezfaire": 45,
+        "protectionist-globalist": 25,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "internationalist-nationalist": "Asia's Democratic Security Diamond (2012); Free and Open Indo-Pacific (TICAD VI, 2016); 'take back Japan' slogan",
+        "militarist-pacifist": "2014 Cabinet reinterpretation of Article 9; Legislation for Peace and Security (2015) allowing collective self-defense",
+        "security-freedom": "Act on the Protection of Specially Designated Secrets (2013); 2017 anti-conspiracy amendment to Organized Crime Act",
+        "equality-markets": "Corporate tax rate cuts (2014-16); consumption tax raised to 8% (2014) and 10% (2019)",
+        "progressive-traditional": "Revision of the Fundamental Law of Education adding patriotism (2006); visited Yasukuni Shrine (Dec 2013)",
+        "assimilationist-multiculturalist": "Specified Skilled Worker visa (2018); Abe stated it was not an 'immigration policy'",
+        "planned-laissezfaire": "Abenomics 'three arrows' (2013): BoJ easing and fiscal stimulus alongside deregulation and national strategic special zones",
+        "protectionist-globalist": "Joined TPP talks (2013); CPTPP (2018) and Japan-EU EPA (2018) signed, with agriculture tariff carve-outs"
+      }
     }
   ]
 }
