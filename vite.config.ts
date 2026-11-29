@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const pages = ['index', 'quiz', 'result', 'method', 'credits'];
+const pages = ['index', 'axes', 'quiz', 'result', 'method', 'credits'];
 const input: Record<string, string> = {};
 for (const p of pages) {
   const f = resolve(__dirname, `${p}.html`);

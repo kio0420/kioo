@@ -130,6 +130,18 @@ p.notice { margin: 20px 0; }
 .axis-list .pole { font-weight: 700; } .axis-list .vs { color: var(--muted); flex: none; }
 .axis-list .p2 { text-align: left; }
 
+/* Hub */
+.site-grid { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .site-grid { grid-template-columns: repeat(2, 1fr); } }
+.site-grid li { display: flex; }
+.site-card { display: flex !important; flex-direction: column; gap: 8px; width: 100%; text-decoration: none; color: var(--text); }
+.site-card:hover { background: var(--paper); }
+.site-card h2 { margin: 0; font-size: 1.2rem; }
+.site-card p { margin: 0; flex: 1; color: var(--muted); }
+.site-card .btn { align-self: flex-start; box-shadow: none; margin-top: 4px; }
+.origin { margin: 28px 0; } .origin h2 { margin-top: 0; font-size: 1.15rem; } .origin p { margin: 8px 0; }
+.origin-cats { padding-left: 1.2em; }
+
 /* Quiz */
 .progress-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .95rem; font-weight: 700; margin-bottom: 8px; }
 .progress { height: 16px; background: var(--paper); border-radius: 999px; overflow: hidden; border: var(--bw) solid var(--ink); }
