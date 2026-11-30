@@ -1,0 +1,56 @@
+# 縣市議員選舉分析（council）
+
+純靜態前端（HTML／CSS／ES modules，無建置步驟、無後端、無外部函式庫），讀取 `data/` 內由 `scripts/build.py` 產生的 JSON，提供：
+A 候選人個人、B 同選區比較、C 政黨層級、D 選區整體 四個分頁。狀態存在網址 hash（`#縣市/選區/號次/分頁`），可直接分享連結。
+
+## 本機開啟
+
+```
+cd council
+python3 -m http.server 8000
+# 瀏覽 http://localhost:8000/
+```
+
+直接用 `file://` 開啟 `index.html` 無法運作（瀏覽器禁止 fetch 本機 JSON），請務必經由 http 伺服器。
+
+## 重建資料
+
+把原始 zip 放到 `raw/source.zip` 後，在 `council/` 目錄：
+
+```
+pip install xlrd openpyxl
+npm install
+python3 -I scripts/build.py raw/source.zip
+```
+
+輸出格式見 `DATA_SCHEMA.md`；驗證報告在 `reports/validation.md`、`reports/unmatched_summary.md`。
+
+## 設定 config/districts.csv
+
+欄位：`縣市,選區,類型,應選席次,推斷依據`。
+- `應選席次`：填整數後重跑 build，前端才會顯示當選／落選與當選線；留白顯示「席次未設定」。
+- `類型`：`一般`、`平地原住民`、`山地原住民`、`原住民(待確認平地/山地)`。build 只依「與一般選區共用投開票所」推斷是否為原住民選區，無法分辨平地／山地，請人工改成 `平地原住民` 或 `山地原住民`。
+- 重跑 build 不會覆蓋已編輯的列。
+
+## 檔案結構
+
+```
+index.html          入口
+web/app.js          路由（URL hash）、下拉選單、分頁切換
+web/data.js         資料載入／快取、圖資 bbox 解析、村里單元對應
+web/map.js          SVG 地圖（縮放、tooltip、點選、圖例）
+web/charts.js       散佈圖、當選線長條
+web/tables.js       可排序／篩選表格（預設最多 300 列）
+web/common.js       地圖區塊、側欄、徽章
+web/tabA.js … tabD.js  各分頁
+web/style.css       樣式（含深色模式）
+data/ config/ scripts/ reports/   資料、設定、建置腳本、報告
+```
+
+## 注意事項
+
+- **原住民選區**：其投開票所與一般選區重疊，前端不併入一般選區地圖或加總；政黨層級預設僅含一般選區，須勾選「納入原住民選區」。其類型是推斷的（見 config），需人工確認。
+- **圖資為 2021 年版**（taiwan-atlas），與現行村里有併／分／更名差異；無法對應的村里列於 `data/unmatched.csv`（地圖上以斜線表示「無資料」）。
+- 合併投開票所涵蓋多個村里時，這些村里併為一個地圖單元（表格以「、」連接名稱）。
+- C 分頁的跨層級比較：預設僅含一般選區議員票，原住民選民的議員票不在其中，而縣市長票含全部選民，故原住民人口較多的村里差距會有偏差。
+- 地圖僅顯示該黨有提名候選人的選區之村里；無候選人者不視為 0 票。
