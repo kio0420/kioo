@@ -1,7 +1,8 @@
-// 臺北公車脈動 – live map. Plain ES module, no build step.
+// 臺北公車脈動 – live map of Taipei City and New Taipei City buses. Plain ES module, no build step.
 import { API_BASE, DATA_MODE } from "./config.js";
 
-const FEED_BASE = "https://tcgbusfs.blob.core.windows.net/blobbus/";
+const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市" };
+const routeKey = (r) => `${r.city}:${r.route_id}`;
 const POLL_MS = 20000;
 const MAX_BUS_AGE_S = 300;
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
@@ -42,7 +43,8 @@ async function fetchJson(url, timeoutMs = 15000) {
 }
 
 // ------------------------------------------------------------------ data sources
-// Both sources return the same shapes as the tbp API.
+// Both sources return the same shapes as the tbp API. Routes are identified by
+// (city, route_id): ids are not guaranteed to be unique across the two cities.
 
 class ApiSource {
   constructor(base) {
@@ -50,133 +52,156 @@ class ApiSource {
     this.label = "API";
   }
   health() { return fetchJson(`${this.base}/health`, 5000); }
-  buses(routeId) {
-    return fetchJson(`${this.base}/live/buses.geojson${routeId ? `?route=${routeId}` : ""}`);
+  buses(route) {
+    const q = route ? `?city=${route.city}&route=${route.route_id}` : "";
+    return fetchJson(`${this.base}/live/buses.geojson${q}`);
   }
   routes() { return fetchJson(`${this.base}/routes`); }
-  stops(routeId) { return fetchJson(`${this.base}/routes/${routeId}/stops`); }
-  eta(routeId) { return fetchJson(`${this.base}/routes/${routeId}/eta`); }
+  stops(route) { return fetchJson(`${this.base}/routes/${route.city}/${route.route_id}/stops`); }
+  eta(route) { return fetchJson(`${this.base}/routes/${route.city}/${route.route_id}/eta`); }
 }
 
-async function fetchFeed(name) {
+// Both cities' files live on the same host, only the path differs. Which city a file
+// belongs to is decided by this URL – never by EssentialInfo (both say "台北市").
+const CITY_FEEDS = {
+  TPE: "https://tcgbusfs.blob.core.windows.net/blobbus/",
+  NTPC: "https://tcgbusfs.blob.core.windows.net/ntpcbus/",
+};
+
+async function fetchFeed(city, name) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 30000);
   try {
-    const res = await fetch(`${FEED_BASE}${name}.gz`, { signal: ctrl.signal, cache: "no-cache" });
-    if (!res.ok) throw new Error(`${name}: ${res.status}`);
+    const res = await fetch(`${CITY_FEEDS[city]}${name}.gz`, { signal: ctrl.signal, cache: "no-cache" });
+    if (!res.ok) throw new Error(`${CITY_NAMES[city]} ${name}: ${res.status}`);
     const buf = new Uint8Array(await res.arrayBuffer());
     let bytes = buf;
     if (buf[0] === 0x1f && buf[1] === 0x8b) {
       const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
       bytes = new Uint8Array(await new Response(stream).arrayBuffer());
     }
+    // Taipei files start with a BOM, New Taipei files do not.
     const text = new TextDecoder("utf-8").decode(bytes).replace(/^﻿/, "");
     const obj = JSON.parse(text);
-    if (!obj || !Array.isArray(obj.BusInfo)) throw new Error(`${name}: unexpected format`);
+    if (!obj || !Array.isArray(obj.BusInfo)) throw new Error(`${CITY_NAMES[city]} ${name}: unexpected format`);
     return obj;
   } finally {
     clearTimeout(t);
   }
 }
 
+// Load something once per key; forget failures so the next call retries.
+function memo(cache, key, load) {
+  if (!cache.has(key)) cache.set(key, load().catch((err) => { cache.delete(key); throw err; }));
+  return cache.get(key);
+}
+
 class DirectSource {
   constructor() {
     this.label = "直連開放資料";
-    this.routeList = null;
-    this.subMap = new Map(); // sub_route_id (pathAttributeId) -> route_id (Id)
-    this.routeById = new Map();
-    this.stopsByRoute = null;
-    this.etaCache = null;
+    this.cities = Object.keys(CITY_FEEDS);
+    this.subMap = new Map(); // "CITY:sub_route_id" -> route_id
+    this.routeByKey = new Map(); // "CITY:route_id" -> route
+    this.loads = new Map();
+    this.etaCache = new Map(); // city -> {at, byRoute, update}
     this.lastUpdate = null;
   }
   async health() {
     return { status: "ok", feed_update_time: this.lastUpdate };
   }
-  routes() {
-    if (!this._routesP) {
-      this._routesP = this._loadRoutes().catch((err) => {
-        this._routesP = null;
-        throw err;
-      });
-    }
-    return this._routesP;
-  }
-  async _loadRoutes() {
-    const obj = await fetchFeed("GetRoute");
-    for (const r of obj.BusInfo) {
-      const id = toInt(r.Id);
-      const sub = toInt(r.pathAttributeId);
-      if (id === null) continue;
-      if (sub !== null) this.subMap.set(sub, id);
-      if (!this.routeById.has(id)) {
-        this.routeById.set(id, {
-          route_id: id,
-          name_zh: String(r.nameZh ?? "").trim(),
-          departure_zh: String(r.departureZh ?? "").trim() || null,
-          destination_zh: String(r.destinationZh ?? "").trim() || null,
-          provider_name: String(r.providerName ?? "").trim() || null,
-        });
+  _loadCityRoutes(city) {
+    return memo(this.loads, `routes:${city}`, async () => {
+      const obj = await fetchFeed(city, "GetRoute");
+      // GetRoute has one row per sub route × operator: collapse to one row per route.
+      for (const r of obj.BusInfo) {
+        const id = toInt(r.Id);
+        const sub = toInt(r.pathAttributeId);
+        if (id === null) continue;
+        if (sub !== null) this.subMap.set(`${city}:${sub}`, id);
+        const key = routeKey({ city, route_id: id });
+        let route = this.routeByKey.get(key);
+        if (!route) {
+          route = {
+            city,
+            city_zh: CITY_NAMES[city],
+            route_id: id,
+            name_zh: String(r.nameZh ?? "").trim(),
+            departure_zh: String(r.departureZh ?? "").trim() || null,
+            destination_zh: String(r.destinationZh ?? "").trim() || null,
+            providers: [],
+          };
+          this.routeByKey.set(key, route);
+        }
+        const p = String(r.providerName ?? "").trim();
+        if (p && !route.providers.includes(p)) route.providers.push(p);
       }
-    }
-    this.routeList = [...this.routeById.values()].sort(
-      (a, b) => a.name_zh.localeCompare(b.name_zh, "zh-Hant") || a.route_id - b.route_id,
-    );
-    return this.routeList;
+    });
   }
-  async buses(routeId) {
+  async routes() {
+    // One city failing must not hide the other city's routes.
+    const results = await Promise.allSettled(this.cities.map((c) => this._loadCityRoutes(c)));
+    const failed = results.filter((r) => r.status === "rejected");
+    if (failed.length === results.length) throw failed[0].reason;
+    return [...this.routeByKey.values()];
+  }
+  async buses(route) {
     await this.routes();
-    const obj = await fetchFeed("GetBusData");
-    const update = parseTaipei(obj.EssentialInfo?.UpdateTime);
-    this.lastUpdate = update ? update.toISOString() : null;
+    const cities = route ? [route.city] : this.cities;
+    const results = await Promise.allSettled(cities.map((c) => fetchFeed(c, "GetBusData")));
     const now = Date.now();
     const features = [];
-    for (const b of obj.BusInfo) {
-      if (String(b.DutyStatus).trim() === "2") continue;
-      const t = parseTaipei(b.DataTime);
-      const lon = Number(b.Longitude);
-      const lat = Number(b.Latitude);
-      if (!t || !Number.isFinite(lon) || !Number.isFinite(lat)) continue;
-      const age = Math.round((now - t.getTime()) / 1000);
-      if (age > MAX_BUS_AGE_S) continue;
-      const sub = toInt(b.RouteID);
-      const rid = this.subMap.get(sub) ?? null;
-      if (routeId && rid !== routeId) continue;
-      const az = toInt(b.Azimuth);
-      features.push({
-        type: "Feature",
-        geometry: { type: "Point", coordinates: [lon, lat] },
-        properties: {
-          bus_id: b.BusID,
-          route_id: rid,
-          route_name: rid !== null ? this.routeById.get(rid)?.name_zh ?? null : null,
-          sub_route_id: sub,
-          go_back: toInt(b.GoBack),
-          speed_kmh: toInt(b.Speed),
-          azimuth: az !== null && az >= 0 && az <= 360 ? az : null,
-          bus_status: toInt(b.BusStatus),
-          data_time: t.toISOString(),
-          age_s: Math.max(0, age),
-        },
-      });
-    }
-    return { type: "FeatureCollection", features, update_time: this.lastUpdate };
+    const errors = [];
+    let newest = null;
+    results.forEach((res, i) => {
+      const city = cities[i];
+      if (res.status === "rejected") {
+        errors.push(res.reason);
+        return;
+      }
+      const obj = res.value;
+      const update = parseTaipei(obj.EssentialInfo?.UpdateTime);
+      if (update && (!newest || update > newest)) newest = update;
+      for (const b of obj.BusInfo) {
+        if (String(b.DutyStatus).trim() === "2") continue;
+        const t = parseTaipei(b.DataTime);
+        const lon = Number(b.Longitude);
+        const lat = Number(b.Latitude);
+        if (!t || !Number.isFinite(lon) || !Number.isFinite(lat)) continue;
+        const age = Math.round((now - t.getTime()) / 1000);
+        if (age > MAX_BUS_AGE_S) continue;
+        const sub = toInt(b.RouteID);
+        const rid = this.subMap.get(`${city}:${sub}`) ?? null;
+        if (route && rid !== route.route_id) continue;
+        const az = toInt(b.Azimuth);
+        features.push({
+          type: "Feature",
+          geometry: { type: "Point", coordinates: [lon, lat] },
+          properties: {
+            city,
+            city_zh: CITY_NAMES[city],
+            bus_id: b.BusID,
+            route_id: rid,
+            route_name: rid !== null ? this.routeByKey.get(`${city}:${rid}`)?.name_zh ?? null : null,
+            sub_route_id: sub,
+            go_back: toInt(b.GoBack),
+            speed_kmh: toInt(b.Speed),
+            azimuth: az !== null && az >= 0 && az <= 360 ? az : null,
+            bus_status: toInt(b.BusStatus),
+            data_time: t.toISOString(),
+            age_s: Math.max(0, age),
+          },
+        });
+      }
+    });
+    if (errors.length === results.length) throw errors[0];
+    this.lastUpdate = newest ? newest.toISOString() : null;
+    const geo = { type: "FeatureCollection", features, update_time: this.lastUpdate };
+    if (errors.length) geo.partial_error = errors.map((e) => e.message).join("；");
+    return geo;
   }
-  async stops(routeId) {
-    await this.routes();
-    if (!this._stopsP) {
-      this._stopsP = this._loadStops().catch((err) => {
-        this._stopsP = null;
-        throw err;
-      });
-    }
-    await this._stopsP;
-    const all = this.stopsByRoute.get(routeId) ?? [];
-    const pick = (gb) => all.filter((s) => (gb === 1 ? s.go_back === 1 : s.go_back !== 1));
-    return { route_id: routeId, name_zh: this.routeById.get(routeId)?.name_zh, go: pick(0), back: pick(1) };
-  }
-  async _loadStops() {
-    {
-      const obj = await fetchFeed("GetStop");
+  _loadCityStops(city) {
+    return memo(this.loads, `stops:${city}`, async () => {
+      const obj = await fetchFeed(city, "GetStop");
       const m = new Map();
       for (const s of obj.BusInfo) {
         const rid = toInt(s.routeId);
@@ -192,28 +217,38 @@ class DirectSource {
         });
       }
       for (const list of m.values()) list.sort((a, b) => a.seq_no - b.seq_no);
-      this.stopsByRoute = m;
-    }
+      return m;
+    });
   }
-  async eta(routeId) {
-    if (!this.etaCache || Date.now() - this.etaCache.at > 15000) {
-      const obj = await fetchFeed("GetEstimateTime");
+  async stops(route) {
+    await this.routes();
+    const byRoute = await this._loadCityStops(route.city);
+    const all = byRoute.get(route.route_id) ?? [];
+    const pick = (gb) => all.filter((s) => (gb === 1 ? s.go_back === 1 : s.go_back !== 1));
+    return { city: route.city, route_id: route.route_id, name_zh: route.name_zh, go: pick(0), back: pick(1) };
+  }
+  async eta(route) {
+    const cached = this.etaCache.get(route.city);
+    let entry = cached;
+    if (!cached || Date.now() - cached.at > 15000) {
+      const obj = await fetchFeed(route.city, "GetEstimateTime");
       const byRoute = new Map();
       for (const e of obj.BusInfo) {
-        const rid = toInt(e.RouteID);
+        const rid = toInt(e.RouteID); // EstimateTime RouteID = main route id
         if (!byRoute.has(rid)) byRoute.set(rid, []);
         byRoute.get(rid).push(e);
       }
       const update = parseTaipei(obj.EssentialInfo?.UpdateTime);
-      this.etaCache = { at: Date.now(), byRoute, update: update ? update.toISOString() : null };
+      entry = { at: Date.now(), byRoute, update: update ? update.toISOString() : null };
+      this.etaCache.set(route.city, entry);
     }
-    const rows = (this.etaCache.byRoute.get(routeId) ?? []).map((e) => {
+    const rows = (entry.byRoute.get(route.route_id) ?? []).map((e) => {
       const v = toInt(e.EstimateTime);
       const code = v === null ? null : v >= 0 ? 0 : v;
       const seconds = v !== null && v >= 0 ? v : null;
-      return { stop_id: toInt(e.StopID), go_back: toInt(e.GoBack), eta_seconds: seconds, eta_code: code, text: etaText(code, seconds) };
+      return { stop_id: toInt(e.StopID), eta_seconds: seconds, eta_code: code, text: etaText(code, seconds) };
     });
-    return { route_id: routeId, update_time: this.etaCache.update, stops: rows };
+    return { city: route.city, route_id: route.route_id, update_time: entry.update, stops: rows };
   }
 }
 
@@ -263,7 +298,8 @@ const empty = () => ({ type: "FeatureCollection", features: [] });
 
 // Layout properties that depend on the selected bus: the selected one is red, larger and on top.
 function busSelectionLayout(busId) {
-  const isSel = ["==", ["get", "bus_id"], busId ?? ""];
+  // bus_id (plate) is only unique within a city
+  const isSel = ["==", ["concat", ["get", "city"], ":", ["get", "bus_id"]], busId ?? ""];
   const statusKey = [
     "match",
     ["coalesce", ["get", "bus_status"], 0],
@@ -346,22 +382,22 @@ function setupLayers(map) {
 const state = {
   source: null,
   routes: [],
-  route: null, // {route_id, name_zh, ...}
+  route: null, // {city, route_id, name_zh, ...}
   stops: null, // {go: [], back: []}
   dir: "go",
   eta: new Map(),
   timer: null,
   mapReady: false,
   failures: 0,
-  selectedBus: null, // bus_id of the clicked bus, drawn in red
+  selectedBus: null, // "CITY:bus_id" of the clicked bus, drawn in red
   popup: null,
 };
 
 const map = new maplibregl.Map({
   container: "map",
   style: STYLE_URL,
-  center: [121.54, 25.05],
-  zoom: 12,
+  center: [121.5, 25.03], // covers Taipei City and New Taipei City
+  zoom: 11,
   attributionControl: { compact: true },
 });
 map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "bottom-right");
@@ -382,7 +418,7 @@ function popupHtml(p) {
   const ago = Math.max(0, Math.round((Date.now() - t.getTime()) / 1000));
   return (
     `<div class="popup-title">${esc(p.route_name && p.route_name !== "null" ? p.route_name : "（未知路線）")}</div>` +
-    `<div>車牌：${esc(p.bus_id)}</div>` +
+    `<div>${esc(p.city_zh ?? CITY_NAMES[p.city] ?? "")}｜車牌：${esc(p.bus_id)}</div>` +
     `<div>速度：${p.speed_kmh === null || p.speed_kmh === "null" ? "–" : esc(p.speed_kmh) + " km/h"}</div>` +
     `<div>資料時間：${esc(fmtTime(t))}（${ago} 秒前）</div>`
   );
@@ -398,7 +434,7 @@ function applySelection() {
 function selectBus(feature) {
   const p = feature.properties;
   state.popup?.remove();
-  state.selectedBus = p.bus_id;
+  state.selectedBus = `${p.city}:${p.bus_id}`;
   applySelection();
   const popup = new maplibregl.Popup({ offset: 14 })
     .setLngLat(feature.geometry.coordinates)
@@ -416,7 +452,7 @@ function selectBus(feature) {
 // After each refresh keep the popup on the selected bus and its details current.
 function followSelectedBus(geo) {
   if (!state.selectedBus || !state.popup) return;
-  const f = geo.features.find((x) => x.properties.bus_id === state.selectedBus);
+  const f = geo.features.find((x) => `${x.properties.city}:${x.properties.bus_id}` === state.selectedBus);
   if (f) state.popup.setLngLat(f.geometry.coordinates).setHTML(popupHtml(f.properties));
 }
 
@@ -447,8 +483,11 @@ function setStatus({ count, time, ok, label, health }) {
 
 // ---------------------------------------------------- search
 
-const norm = (s) => String(s ?? "").toLowerCase().replace(/\s+/g, "");
+// Same rules as tbp.query.normalize: full-width -> half-width, no spaces, 台 == 臺.
+const norm = (s) => String(s ?? "").normalize("NFKC").replace(/\s+/g, "").replaceAll("台", "臺").toLowerCase();
+const CITY_ORDER = { TPE: 0, NTPC: 1 };
 
+// Both cities at once: exact name, then prefix, then contains, then origin/destination.
 function searchRoutes(q) {
   const nq = norm(q);
   if (!nq) return [];
@@ -463,9 +502,17 @@ function searchRoutes(q) {
     else if (od.includes(nq)) score = 3;
     if (score >= 0) scored.push([score, name.length, r]);
   }
-  scored.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2].name_zh.localeCompare(b[2].name_zh, "zh-Hant"));
+  scored.sort(
+    (a, b) =>
+      a[0] - b[0] ||
+      a[1] - b[1] ||
+      a[2].name_zh.localeCompare(b[2].name_zh, "zh-Hant", { numeric: true }) ||
+      CITY_ORDER[a[2].city] - CITY_ORDER[b[2].city],
+  );
   return scored.slice(0, 60).map((x) => x[2]);
 }
+
+const cityTag = (city) => `<span class="city-tag city-${esc(city)}">${esc(CITY_NAMES[city] ?? city)}</span>`;
 
 function renderResults() {
   const q = $("search").value;
@@ -475,7 +522,7 @@ function renderResults() {
   list.innerHTML = found
     .map(
       (r) =>
-        `<li><button type="button" data-id="${r.route_id}"><span class="r-name">${esc(r.name_zh)}</span>` +
+        `<li><button type="button" data-key="${esc(routeKey(r))}">${cityTag(r.city)}<span class="r-name">${esc(r.name_zh)}</span>` +
         `<div class="r-od">${esc(r.departure_zh ?? "")}${r.departure_zh || r.destination_zh ? " – " : ""}${esc(r.destination_zh ?? "")}</div></button></li>`,
     )
     .join("");
@@ -545,23 +592,23 @@ function setDir(dir) {
   renderStops();
 }
 
-async function selectRoute(routeId, { fit = true } = {}) {
-  const r = state.routes.find((x) => x.route_id === routeId);
+async function selectRoute(key, { fit = true } = {}) {
+  const r = state.routes.find((x) => routeKey(x) === key);
   if (!r) return;
   state.route = r;
   state.stops = null;
   state.eta = new Map();
-  history.replaceState(null, "", `#route=${routeId}`);
+  history.replaceState(null, "", `#route=${key}`);
   $("results").innerHTML = "";
   $("hint").hidden = false;
   $("hint").textContent = "載入站牌中…";
   $("route-head").hidden = false;
-  $("route-name").textContent = r.name_zh;
+  $("route-name").innerHTML = `${cityTag(r.city)}${esc(r.name_zh)}`;
   $("route-od").textContent = [r.departure_zh, r.destination_zh].filter(Boolean).join(" – ");
   setDir("go");
   try {
-    state.stops = await state.source.stops(routeId);
-    if (state.route?.route_id !== routeId) return;
+    state.stops = await state.source.stops(r);
+    if (state.route !== r) return;
     $("hint").hidden = true;
     if (!state.stops.go.length && state.stops.back.length) setDir("back");
     else setDir(state.dir);
@@ -598,23 +645,24 @@ function clearRoute() {
 async function refresh() {
   clearTimeout(state.timer);
   const src = state.source;
-  const routeId = state.route?.route_id ?? null;
+  const route = state.route;
   const errors = [];
   try {
-    const geo = await src.buses(routeId);
-    if ((state.route?.route_id ?? null) === routeId) {
+    const geo = await src.buses(route);
+    if (state.route === route) {
       await mapLoaded;
       map.getSource("buses").setData(geo);
       followSelectedBus(geo);
       setStatus({ count: geo.features.length, time: fmtTime(geo.update_time ? new Date(geo.update_time) : null) });
+      if (geo.partial_error) errors.push(`部分城市：${geo.partial_error}`);
     }
   } catch (err) {
     errors.push(`公車位置：${err.message}`);
   }
-  if (routeId) {
+  if (route) {
     try {
-      const eta = await src.eta(routeId);
-      if (state.route?.route_id === routeId) {
+      const eta = await src.eta(route);
+      if (state.route === route) {
         state.eta = new Map(eta.stops.map((e) => [e.stop_id, e]));
         renderStops();
       }
@@ -645,12 +693,12 @@ $("search").addEventListener("input", renderResults);
 $("search").addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     const first = searchRoutes($("search").value)[0];
-    if (first) selectRoute(first.route_id);
+    if (first) selectRoute(routeKey(first));
   }
 });
 $("results").addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-id]");
-  if (btn) selectRoute(Number(btn.dataset.id));
+  const btn = e.target.closest("button[data-key]");
+  if (btn) selectRoute(btn.dataset.key);
 });
 $("clear").addEventListener("click", clearRoute);
 for (const b of document.querySelectorAll(".tabs .btn")) b.addEventListener("click", () => setDir(b.dataset.dir));
@@ -695,8 +743,9 @@ async function main() {
   setStatus({ label: state.source.label });
   refresh();
   await loadRoutes();
-  const m = /route=(\d+)/.exec(location.hash);
-  if (m) selectRoute(Number(m[1]));
+  // #route=TPE:16111 (old links #route=16111 were Taipei routes)
+  const m = /route=(?:(TPE|NTPC):)?(\d+)/.exec(location.hash);
+  if (m) selectRoute(`${m[1] ?? "TPE"}:${m[2]}`);
 }
 
 main();

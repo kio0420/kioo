@@ -1,4 +1,7 @@
-"""FastAPI application: live GeoJSON, routes/stops/ETA, headway statistics, the web map."""
+"""FastAPI application: live GeoJSON, route search/stops/ETA, headway statistics, the web map.
+
+Routes are identified by ``(city, route_id)``: ``/routes/{city}/{route_id}/...``.
+"""
 
 from __future__ import annotations
 
@@ -18,22 +21,15 @@ from tbp import __version__
 from tbp.api.live import LiveState
 from tbp.config import Settings, get_settings
 from tbp.feeds.client import FeedClient
-from tbp.feeds.models import ETA_CODE_TEXT, EtaCode
-from tbp.storage.lake import partition_dates
+from tbp.feeds.models import City, FeedName, parse_city
+from tbp.query import RouteNotFoundError, route_eta, search_routes
+from tbp.storage.lake import partition_dates, partitions
 
 log = logging.getLogger(__name__)
 
 LIVE_CACHE = "public, max-age=10"
 STATIC_CACHE = "public, max-age=3600"
 DEFAULT_WEB_DIR = Path(__file__).resolve().parents[3] / "web"
-
-
-def _eta_text(code: EtaCode | None, seconds: int | None) -> str:
-    if code is None:
-        return "未知"
-    if code is EtaCode.OK and seconds is not None:
-        return "進站中" if seconds < 60 else f"{seconds // 60} 分"
-    return ETA_CODE_TEXT.get(code, "未知")
 
 
 def create_app(
@@ -47,7 +43,7 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        if not state.static.routes:
+        if not state.catalog.routes:
             state.load_static_from_lake()
         if settings.api_live_poll:
             state.start()
@@ -57,8 +53,8 @@ def create_app(
     app = FastAPI(
         title="taipei-bus-pulse API",
         version=__version__,
-        description="臺北市公車即時位置、路線、預估到站與歷史班距。資料來源：臺北市政府公共運輸處"
-        "（政府資料開放授權條款第 1 版）。",
+        description="雙北（臺北市、新北市）公車即時位置、路線搜尋、預估到站與歷史班距。"
+        "資料來源：臺北市公共運輸處（臺北市、新北市公車動態資訊），政府資料開放授權條款第 1 版。",
         lifespan=lifespan,
     )
     app.state.live = state
@@ -69,102 +65,199 @@ def create_app(
         allow_headers=["*"],
     )
 
+    def _city(value: str) -> City:
+        try:
+            city = parse_city(value)
+        except ValueError as e:
+            raise HTTPException(404, str(e)) from e
+        if city not in state.cities:
+            raise HTTPException(404, f"city {city.value} is not served by this API")
+        return city
+
+    def _cities(value: str | None) -> list[City]:
+        if not value:
+            return list(state.cities)
+        try:
+            return [parse_city(v) for v in value.split(",") if v.strip()]
+        except ValueError as e:
+            raise HTTPException(422, str(e)) from e
+
     @app.get("/health")
     def health(response: Response) -> dict[str, Any]:
         response.headers["Cache-Control"] = "no-store"
         now = state.now()
-        age = (now - state.last_success).total_seconds() if state.last_success else None
-        lake_dates = partition_dates(settings.lake_dir, "bus_positions")
-        ok = age is not None and age < 3 * settings.poll_interval_s
+        per_city: dict[str, Any] = {}
+        all_ok = True
+        for city in state.cities:
+            last = state.last_success.get(city)
+            age = (now - last).total_seconds() if last else None
+            ok = age is not None and age < 3 * settings.poll_interval_s
+            all_ok &= ok
+            buses = state.snapshot(city, FeedName.BUS_DATA)
+            lake_days = partition_dates(settings.lake_dir, "bus_positions", city)
+            per_city[city.value] = {
+                "name_zh": city.name_zh,
+                "status": "ok" if ok else "degraded",
+                "last_success": last.isoformat() if last else None,
+                "age_s": None if age is None else round(age, 1),
+                "feed_update_time": buses.update_time.isoformat() if buses else None,
+                "buses": len(buses.records) if buses else 0,
+                "last_error": state.last_error.get(city),
+                "static_source": state.catalog.sources.get(city),
+                "routes": sum(1 for c, _ in state.catalog.routes if c == city),
+                "lake_latest_date": lake_days[-1].isoformat() if lake_days else None,
+            }
         return {
-            "status": "ok" if ok else ("disabled" if not settings.api_live_poll else "degraded"),
+            "status": "ok"
+            if all_ok
+            else ("disabled" if not settings.api_live_poll else "degraded"),
             "version": __version__,
             "live_poll": settings.api_live_poll,
-            "last_success": state.last_success.isoformat() if state.last_success else None,
-            "age_s": None if age is None else round(age, 1),
-            "feed_update_time": state.buses.update_time.isoformat() if state.buses else None,
-            "buses": len(state.buses.records) if state.buses else 0,
-            "last_error": state.last_error,
-            "static_source": state.static.source,
-            "routes": len(state.static.routes),
-            "lake_latest_date": lake_dates[-1].isoformat() if lake_dates else None,
+            "buses": sum(c["buses"] for c in per_city.values()),
+            "routes": len(state.catalog.routes),
+            "cities": per_city,
         }
 
     @app.get("/live/buses.geojson")
     def live_buses(
         response: Response,
+        city: Annotated[
+            str | None, Query(description="TPE, NTPC or both (comma separated)")
+        ] = None,
         route: Annotated[int | None, Query(description="Main route id (Route.Id)")] = None,
     ) -> dict[str, Any]:
-        if state.buses is None:
+        cities = _cities(city)
+        snaps = [state.snapshot(c, FeedName.BUS_DATA) for c in cities]
+        if all(s is None for s in snaps):
             raise HTTPException(503, "live data not available yet")
         response.headers["Cache-Control"] = LIVE_CACHE
+        updates = {
+            c.value: s.update_time.isoformat() for c, s in zip(cities, snaps, strict=True) if s
+        }
         return {
             "type": "FeatureCollection",
-            "features": state.bus_features(route),
-            "update_time": state.buses.update_time.isoformat(),
+            "features": state.bus_features(cities, route),
+            "update_time": max(updates.values()) if updates else None,
+            "update_times": updates,
         }
 
     @app.get("/routes")
-    def routes(response: Response) -> list[dict[str, Any]]:
-        if not state.static.routes:
+    def routes(
+        response: Response,
+        q: Annotated[str, Query(description="Route name (exact > prefix > contains)")] = "",
+        city: Annotated[str | None, Query(description="TPE, NTPC or both")] = None,
+        limit: Annotated[int | None, Query(ge=1, le=2000)] = None,
+    ) -> list[dict[str, Any]]:
+        if not state.catalog.routes:
             raise HTTPException(503, "route data not loaded yet")
         response.headers["Cache-Control"] = STATIC_CACHE
-        return [
-            {
-                "route_id": r.route_id,
-                "name_zh": r.name_zh,
-                "departure_zh": r.departure_zh,
-                "destination_zh": r.destination_zh,
-                "provider_name": r.provider_name,
-                "peak_headway": r.peak_headway,
-                "off_peak_headway": r.off_peak_headway,
-                "sub_route_ids": r.sub_route_ids,
-            }
-            for r in sorted(state.static.routes.values(), key=lambda r: (r.name_zh, r.route_id))
-        ]
+        out = []
+        for m in search_routes(q, _cities(city), catalog=state.catalog, limit=limit):
+            d = m.as_dict()
+            route = state.catalog.route(m.city, m.route_id)
+            if route is not None:
+                d.update(
+                    peak_headway=route.peak_headway,
+                    off_peak_headway=route.off_peak_headway,
+                    sub_route_ids=list(route.sub_route_ids),
+                )
+            out.append(d)
+        return out
 
-    def _route_or_404(route_id: int) -> Any:
-        route = state.static.routes.get(route_id)
+    def _moved(route_id: int, what: str) -> None:
+        raise HTTPException(
+            404,
+            f"this path moved: use /routes/{{city}}/{route_id}/{what} with city TPE or NTPC "
+            f"(e.g. /routes/TPE/{route_id}/{what}); find the city with /routes?q=<name>",
+        )
+
+    @app.get("/routes/{route_id}/stops", include_in_schema=False)
+    def old_stops(route_id: int) -> None:
+        _moved(route_id, "stops")
+
+    @app.get("/routes/{route_id}/eta", include_in_schema=False)
+    def old_eta(route_id: int) -> None:
+        _moved(route_id, "eta")
+
+    @app.get("/routes/{city}/{route_id}/stops")
+    def route_stops(city: str, route_id: int, response: Response) -> dict[str, Any]:
+        c = _city(city)
+        route = state.catalog.route(c, route_id)
         if route is None:
-            raise HTTPException(404, f"unknown route_id {route_id}")
-        return route
-
-    @app.get("/routes/{route_id}/stops")
-    def route_stops(route_id: int, response: Response) -> dict[str, Any]:
-        route = _route_or_404(route_id)
+            raise HTTPException(404, f"unknown route {c.value}/{route_id}")
         response.headers["Cache-Control"] = STATIC_CACHE
         groups: dict[str, list[dict[str, Any]]] = {"go": [], "back": []}
-        for s in state.static.stops_by_route.get(route_id, []):
-            key = "back" if s.go_back == 1 else "go"
-            groups[key].append(
+        for s in state.catalog.stops(c, route_id):
+            groups["back" if s.go_back == 1 else "go"].append(
                 {
                     "stop_id": s.stop_id,
                     "seq_no": s.seq_no,
                     "name_zh": s.name_zh,
                     "lon": s.lon,
                     "lat": s.lat,
+                    "pgp": s.pgp,
                 }
             )
-        return {"route_id": route_id, "name_zh": route.name_zh, **groups}
+        return {
+            "city": c.value,
+            "city_zh": c.name_zh,
+            "route_id": route_id,
+            "name_zh": route.name_zh,
+            **groups,
+        }
 
-    @app.get("/routes/{route_id}/eta")
-    def route_eta(route_id: int, response: Response) -> dict[str, Any]:
-        _route_or_404(route_id)
-        if state.etas is None:
+    @app.get("/routes/{city}/{route_id}/eta")
+    def route_eta_endpoint(city: str, route_id: int, response: Response) -> dict[str, Any]:
+        c = _city(city)
+        etas = state.snapshot(c, FeedName.ESTIMATE_TIME)
+        if state.catalog.route(c, route_id) is None:
+            raise HTTPException(404, f"unknown route {c.value}/{route_id}")
+        if etas is None:
             raise HTTPException(503, "ETA data not available yet")
+        try:
+            eta = route_eta(
+                c,
+                route_id,
+                catalog=state.catalog,
+                etas=etas,
+                buses=state.snapshot(c, FeedName.BUS_DATA),
+                events=state.snapshot(c, FeedName.BUS_EVENT),
+                now=state.now(),
+            )
+        except RouteNotFoundError as e:
+            raise HTTPException(404, str(e)) from e
         response.headers["Cache-Control"] = LIVE_CACHE
         return {
+            "city": c.value,
             "route_id": route_id,
-            "update_time": state.etas.update_time.isoformat(),
+            "name_zh": eta.name_zh,
+            "update_time": eta.update_time.isoformat() if eta.update_time else None,
             "stops": [
                 {
-                    "stop_id": e.stop_id,
-                    "go_back": None if e.go_back is None else int(e.go_back),
-                    "eta_seconds": e.eta_seconds,
-                    "eta_code": None if e.eta_code is None else int(e.eta_code),
-                    "text": _eta_text(e.eta_code, e.eta_seconds),
+                    "stop_id": s.stop_id,
+                    "go_back": s.go_back,
+                    "seq_no": s.seq_no,
+                    "name_zh": s.name_zh,
+                    "eta_seconds": s.eta_seconds,
+                    "eta_code": s.eta_code,
+                    "minutes": s.minutes,
+                    "text": s.text,
+                    "pgp": s.pgp,
                 }
-                for e in state.eta_by_route.get(route_id, [])
+                for s in eta.stops
+            ],
+            "buses": [
+                {
+                    "bus_id": b.bus_id,
+                    "go_back": b.go_back,
+                    "lon": b.lon,
+                    "lat": b.lat,
+                    "speed_kmh": b.speed_kmh,
+                    "data_time": b.data_time.isoformat(),
+                    "last_stop_name": b.last_stop_name,
+                    "last_event": b.last_event,
+                }
+                for b in eta.buses
             ],
         }
 
@@ -172,19 +265,29 @@ def create_app(
     def headway_stats(
         route_id: int,
         response: Response,
+        city: Annotated[str | None, Query(description="TPE or NTPC")] = None,
         date_: Annotated[str | None, Query(alias="date")] = None,
     ) -> dict[str, Any]:
-        root = settings.lake_dir / "derived" / "headways"
-        days = partition_dates(settings.lake_dir / "derived", "headways")
+        derived = settings.lake_dir / "derived"
+        if city:
+            c = _city(city)
+        else:
+            hits = [x for x in state.cities if state.catalog.route(x, route_id)]
+            if len(hits) != 1:
+                raise HTTPException(422, "add ?city=TPE or ?city=NTPC")
+            c = hits[0]
+        days = [d for x, d in partitions(derived, "headways") if x == c]
         if not days:
-            raise HTTPException(503, "headways have not been derived yet (run `tbp derive`)")
+            raise HTTPException(
+                503, f"headways have not been derived for {c.value} (run `tbp derive`)"
+            )
         try:
             day = date.fromisoformat(date_) if date_ else days[-1]
         except ValueError as e:
             raise HTTPException(422, "date must be YYYY-MM-DD") from e
-        path = root / f"date={day.isoformat()}" / "data.parquet"
+        path = derived / "headways" / f"city={c.value}" / f"date={day.isoformat()}" / "data.parquet"
         if not path.exists():
-            raise HTTPException(404, f"no headway data for {day}")
+            raise HTTPException(404, f"no headway data for {c.value} {day}")
         con = duckdb.connect()
         try:
             rel = con.execute(
@@ -194,17 +297,18 @@ def create_app(
                        any_value(scheduled_headway_s) AS scheduled_headway_s,
                        avg(CAST(is_bunching AS DOUBLE)) AS bunching_rate,
                        avg(CAST(is_gap AS DOUBLE)) AS gap_rate
-                FROM read_parquet(?) WHERE route_id = ?
+                FROM read_parquet(?, hive_partitioning = false)
+                WHERE city = ? AND route_id = ?
                 GROUP BY ALL ORDER BY go_back, hour
                 """,
-                [str(path), route_id],
+                [str(path), c.value, route_id],
             )
             cols = [d[0] for d in rel.description]
             rows = [dict(zip(cols, r, strict=True)) for r in rel.fetchall()]
         finally:
             con.close()
         response.headers["Cache-Control"] = STATIC_CACHE
-        return {"route_id": route_id, "date": day.isoformat(), "by_hour": rows}
+        return {"city": c.value, "route_id": route_id, "date": day.isoformat(), "by_hour": rows}
 
     web_dir = settings.web_dir or DEFAULT_WEB_DIR
     if web_dir.is_dir():
