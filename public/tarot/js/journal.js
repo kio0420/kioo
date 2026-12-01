@@ -45,7 +45,9 @@
   }
 
   function isValidRecord(r) {
-    return r && typeof r.id === "string" && typeof r.time === "string" && Array.isArray(r.cards) &&
+    return r && typeof r.id === "string" && typeof r.time === "string" &&
+      /^\d{4}-\d{2}-\d{2}T[\d:.]+(Z|[+-]\d{2}:\d{2})?$/.test(r.time) && !isNaN(new Date(r.time)) &&
+      Array.isArray(r.cards) &&
       r.cards.every((c) => c && UI.getCard(c.cardId) && typeof c.reversed === "boolean");
   }
 
@@ -113,7 +115,7 @@
   // ---------- 畫面 ----------
   function formatTime(iso) {
     const d = new Date(iso);
-    if (isNaN(d)) return iso;
+    if (isNaN(d)) return esc(iso);
     const pad = (n) => String(n).padStart(2, "0");
     return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }

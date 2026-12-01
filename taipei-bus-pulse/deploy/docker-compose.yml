@@ -44,7 +44,9 @@ services:
     <<: *tbp
     command: ["serve", "--host", "0.0.0.0", "--port", "8000"]
     ports:
-      - "8000:8000"
+      # Only reachable from this host: publish it through a TLS reverse proxy with rate
+      # limiting (deploy/nginx/tbp.conf). Inside the container it must listen on 0.0.0.0.
+      - "127.0.0.1:8000:8000"
     environment:
       TZ: Asia/Taipei
       # The API polls BusData/EstimateTime itself (2 small requests / 20 s) so the map is

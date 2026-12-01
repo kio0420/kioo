@@ -1,0 +1,40 @@
+# Dependabot 每週檢查一次依賴更新並開 PR。
+# 小版本與修正版合成一個 PR，大版本仍各自開 PR，以便逐一確認相容性。
+# 安全性更新不受下列排程與分組影響，發現漏洞時會立即開 PR。
+version: 2
+updates:
+  # GitHub Actions：工作流程中固定的 commit SHA 與行尾的版本註解會一起更新
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        update-types: [minor, patch]
+
+  # 十二向度（repo 根目錄的 Vite 專案）
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm-root:
+        update-types: [minor, patch]
+
+  # 議員選舉分析的建置用套件
+  - package-ecosystem: npm
+    directory: /council
+    schedule:
+      interval: weekly
+    groups:
+      npm-council:
+        update-types: [minor, patch]
+
+  # 臺北公車脈動（uv 管理的 Python 專案）
+  - package-ecosystem: uv
+    directory: /taipei-bus-pulse
+    schedule:
+      interval: weekly
+    groups:
+      python:
+        update-types: [minor, patch]

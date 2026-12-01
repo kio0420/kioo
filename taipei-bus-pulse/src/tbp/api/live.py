@@ -63,6 +63,14 @@ class LiveState:
             ok &= self.catalog.add_city_from_lake(self.settings.lake_dir, city)
         return ok
 
+    def _public_error(self, where: str, e: BaseException) -> str:
+        """Short status for the public /health endpoint.
+
+        Only the time, the failing step and the exception type: messages can carry internal
+        hosts, proxy addresses or file paths, so the full text goes to the log only.
+        """
+        return f"{self.now():%H:%M:%S} {where}: {type(e).__name__}"
+
     async def refresh_static(self, client: FeedClient, cities: Sequence[City]) -> None:
         """Reload routes/stops: the latest lake snapshot, else GetRoute/GetStop live."""
         for city in cities:
@@ -78,7 +86,7 @@ class LiveState:
             try:
                 snap = await client.fetch(city, feed)
             except FeedError as e:
-                self.last_error[city] = f"{self.now():%H:%M:%S} {e}"
+                self.last_error[city] = self._public_error(feed.value, e)
                 log.warning("live poll %s %s failed: %s", city.value, feed.value, e)
                 continue
             if snap is not None:
@@ -99,7 +107,7 @@ class LiveState:
                         await self.refresh_static(client, [city])
                         next_static[city] = loop.time() + STATIC_REFRESH.total_seconds()
                     except Exception as e:
-                        self.last_error[city] = f"{self.now():%H:%M:%S} {e!r}"
+                        self.last_error[city] = self._public_error("route/stop refresh", e)
                         log.warning("route/stop refresh %s failed: %s; retry in 5 min", city, e)
                         next_static[city] = loop.time() + STATIC_RETRY.total_seconds()
                 results = await asyncio.gather(
@@ -107,7 +115,7 @@ class LiveState:
                 )
                 for city, res in zip(self.cities, results, strict=True):
                     if isinstance(res, BaseException):
-                        self.last_error[city] = f"{self.now():%H:%M:%S} {res!r}"
+                        self.last_error[city] = self._public_error("poller", res)
                         log.error("live poller %s error: %r", city.value, res)
                 next_tick += interval
                 await asyncio.sleep(max(0.0, next_tick - loop.time()))

@@ -37,9 +37,13 @@ def extract(zip_path):
     if os.path.exists(marker) and open(marker).read() == sig:
         return out
     shutil.rmtree(out, ignore_errors=True)
+    root = os.path.realpath(out)
     with zipfile.ZipFile(zip_path) as z:
         for info in z.infolist():
-            p = os.path.join(out, dec_name(info.filename))
+            p = os.path.realpath(os.path.join(root, dec_name(info.filename)))
+            # 防 Zip Slip：拒絕 ../、絕對路徑等會寫到解壓目錄外的項目（解碼 #U002f 後也要檢查）
+            if os.path.commonpath([root, p]) != root:
+                raise ValueError(f'壓縮檔內含不安全的路徑：{info.filename!r}')
             if info.is_dir():
                 os.makedirs(p, exist_ok=True)
                 continue
