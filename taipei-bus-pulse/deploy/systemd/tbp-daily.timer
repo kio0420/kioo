@@ -1,0 +1,12 @@
+# Install: copy tbp-daily.service and tbp-daily.timer, then
+#   systemctl daemon-reload && systemctl enable --now tbp-daily.timer
+[Unit]
+Description=Run taipei-bus-pulse daily jobs at 03:00 Taipei time
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 Asia/Taipei
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

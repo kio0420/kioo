@@ -1,0 +1,29 @@
+# Install: copy to /etc/systemd/system/, then
+#   systemctl daemon-reload && systemctl enable --now tbp-collector
+# Assumes the project is checked out at /opt/taipei-bus-pulse with `uv sync --no-dev` done,
+# and a system user `tbp` owning /var/lib/tbp.
+[Unit]
+Description=taipei-bus-pulse collector
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=tbp
+Group=tbp
+WorkingDirectory=/opt/taipei-bus-pulse
+Environment=TBP_DATA_DIR=/var/lib/tbp
+Environment=TZ=Asia/Taipei
+ExecStart=/opt/taipei-bus-pulse/.venv/bin/tbp collect
+# SIGTERM makes the collector flush its buffer; give it time.
+KillSignal=SIGTERM
+TimeoutStopSec=60
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/tbp
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

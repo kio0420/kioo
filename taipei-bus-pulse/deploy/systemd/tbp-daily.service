@@ -1,0 +1,21 @@
+# Daily batch: static sync, compaction + pruning, derived tables (runs in sequence).
+# Triggered by tbp-daily.timer.
+[Unit]
+Description=taipei-bus-pulse daily jobs
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=tbp
+Group=tbp
+WorkingDirectory=/opt/taipei-bus-pulse
+Environment=TBP_DATA_DIR=/var/lib/tbp
+Environment=TZ=Asia/Taipei
+ExecStart=/opt/taipei-bus-pulse/.venv/bin/tbp sync-static
+ExecStart=/opt/taipei-bus-pulse/.venv/bin/tbp compact --prune
+ExecStart=/opt/taipei-bus-pulse/.venv/bin/tbp derive
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/tbp
+PrivateTmp=true

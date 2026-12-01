@@ -1,0 +1,35 @@
+name: taipei-bus-pulse CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["taipei-bus-pulse/**", ".github/workflows/tbp-ci.yml"]
+  pull_request:
+    paths: ["taipei-bus-pulse/**", ".github/workflows/tbp-ci.yml"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: taipei-bus-pulse
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: taipei-bus-pulse/uv.lock
+      - run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check .
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Types
+        run: uv run mypy src
+      - name: Tests
+        run: uv run pytest

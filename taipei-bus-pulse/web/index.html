@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="臺北市公車即時位置地圖：搜尋路線、查看各站預估到站時間。資料來源：臺北市政府公共運輸處。" />
+<title>臺北公車脈動</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div id="main">
+  <aside id="panel" aria-label="路線面板">
+    <header>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <h1>臺北公車脈動</h1>
+        <button id="toggle" class="btn" type="button" aria-expanded="true" aria-controls="panel-body">收合</button>
+      </div>
+      <p class="sub">即時公車位置；搜尋路線可看站序與預估到站。</p>
+      <input id="search" type="search" placeholder="搜尋路線，例如 307、紅25、內湖" autocomplete="off" aria-label="搜尋路線" />
+    </header>
+    <div id="route-head" hidden>
+      <div class="row">
+        <div>
+          <h2 id="route-name"></h2>
+          <div id="route-od" class="r-od"></div>
+        </div>
+        <button id="clear" class="btn" type="button">全部路線</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="btn" role="tab" data-dir="go" aria-selected="true">去程</button>
+        <button class="btn" role="tab" data-dir="back" aria-selected="false">返程</button>
+      </div>
+    </div>
+    <div id="panel-body">
+      <ul id="results" class="list"></ul>
+      <ul id="stops" class="list stops" hidden></ul>
+      <p id="hint" class="hint">輸入路線名稱或起訖站搜尋。</p>
+    </div>
+  </aside>
+  <div id="map" role="region" aria-label="公車地圖"></div>
+  <div id="status" aria-live="polite">
+    <div><span>車輛</span><b id="s-count">–</b></div>
+    <div><span>資料時間</span><b id="s-time">–</b></div>
+    <div><span><span id="s-dot" class="dot"></span><span id="s-src">連線中</span></span><b id="s-health"></b></div>
+  </div>
+  <div id="legend" aria-hidden="true">
+    <span><i style="background:#2b8a3e"></i>正常</span><span><i style="background:#e8590c"></i>異常狀態</span><span><i style="background:#868e96"></i>非營運</span>
+  </div>
+  <div id="error" role="alert" hidden></div>
+</div>
+<footer>資料來源：臺北市政府公共運輸處｜<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a>｜底圖 © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></footer>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
