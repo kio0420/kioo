@@ -30,9 +30,17 @@ const toInt = (v) => {
 };
 const fmtTime = (d) => (d ? d.toLocaleTimeString("zh-TW", { hour12: false, timeZone: "Asia/Taipei" }) : "–");
 
+// Aborting with this reason makes fetch() and body reads reject with a readable message
+// instead of the browser's "signal is aborted without reason".
+function timeoutError(what) {
+  const err = new Error(`${what}連線逾時，請檢查網路後再試一次`);
+  err.name = "TimeoutError";
+  return err;
+}
+
 async function fetchJson(url, timeoutMs = 15000) {
   const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), timeoutMs);
+  const t = setTimeout(() => ctrl.abort(timeoutError("")), timeoutMs);
   try {
     const res = await fetch(url, { signal: ctrl.signal, cache: "no-cache" });
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
@@ -68,13 +76,54 @@ const CITY_FEEDS = {
   NTPC: "https://tcgbusfs.blob.core.windows.net/ntpcbus/",
 };
 
-async function fetchFeed(city, name) {
+// No response headers within this time, or no new bytes for this long while downloading,
+// counts as a timeout. A slow but steady download is never cut off: GetStop is ~1.4 MB per
+// city, which takes over 30 s below ~50 KB/s (a weak mobile signal).
+const FEED_STALL_MS = 20000;
+
+// Read a response body, aborting only when no data has arrived for stallMs.
+async function readBody(res, ctrl, stallMs, label, onProgress) {
+  if (!res.body) return new Uint8Array(await res.arrayBuffer());
+  const total = Number(res.headers.get("Content-Length")) || 0;
+  const reader = res.body.getReader();
+  const chunks = [];
+  let got = 0;
+  let stall;
+  const arm = () => {
+    clearTimeout(stall);
+    stall = setTimeout(() => ctrl.abort(timeoutError(label)), stallMs);
+  };
+  try {
+    arm();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      got += value.length;
+      arm();
+      if (onProgress && total) onProgress(Math.min(99, Math.floor((got * 100) / total)));
+    }
+  } finally {
+    clearTimeout(stall);
+  }
+  const out = new Uint8Array(got);
+  let off = 0;
+  for (const c of chunks) {
+    out.set(c, off);
+    off += c.length;
+  }
+  return out;
+}
+
+async function fetchFeed(city, name, onProgress) {
+  const label = `${CITY_NAMES[city]} ${name}：`;
   const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 30000);
+  const t = setTimeout(() => ctrl.abort(timeoutError(label)), FEED_STALL_MS);
   try {
     const res = await fetch(`${CITY_FEEDS[city]}${name}.gz`, { signal: ctrl.signal, cache: "no-cache" });
+    clearTimeout(t);
     if (!res.ok) throw new Error(`${CITY_NAMES[city]} ${name}: ${res.status}`);
-    const buf = new Uint8Array(await res.arrayBuffer());
+    const buf = await readBody(res, ctrl, FEED_STALL_MS, label, onProgress);
     let bytes = buf;
     if (buf[0] === 0x1f && buf[1] === 0x8b) {
       const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
@@ -199,9 +248,9 @@ class DirectSource {
     if (errors.length) geo.partial_error = errors.map((e) => e.message).join("；");
     return geo;
   }
-  _loadCityStops(city) {
+  _loadCityStops(city, onProgress) {
     return memo(this.loads, `stops:${city}`, async () => {
-      const obj = await fetchFeed(city, "GetStop");
+      const obj = await fetchFeed(city, "GetStop", onProgress);
       const m = new Map();
       for (const s of obj.BusInfo) {
         const rid = toInt(s.routeId);
@@ -220,9 +269,9 @@ class DirectSource {
       return m;
     });
   }
-  async stops(route) {
+  async stops(route, { onProgress } = {}) {
     await this.routes();
-    const byRoute = await this._loadCityStops(route.city);
+    const byRoute = await this._loadCityStops(route.city, onProgress);
     const all = byRoute.get(route.route_id) ?? [];
     const pick = (gb) => all.filter((s) => (gb === 1 ? s.go_back === 1 : s.go_back !== 1));
     return { city: route.city, route_id: route.route_id, name_zh: route.name_zh, go: pick(0), back: pick(1) };
@@ -607,7 +656,11 @@ async function selectRoute(key, { fit = true } = {}) {
   $("route-od").textContent = [r.departure_zh, r.destination_zh].filter(Boolean).join(" – ");
   setDir("go");
   try {
-    state.stops = await state.source.stops(r);
+    state.stops = await state.source.stops(r, {
+      onProgress: (pct) => {
+        if (state.route === r && !state.stops) $("hint").textContent = `載入站牌中…（${pct}%）`;
+      },
+    });
     if (state.route !== r) return;
     $("hint").hidden = true;
     if (!state.stops.go.length && state.stops.back.length) setDir("back");
@@ -623,7 +676,11 @@ async function selectRoute(key, { fit = true } = {}) {
       }
     }
   } catch (err) {
-    $("hint").textContent = `站牌資料載入失敗：${err.message}`;
+    if (state.route === r) {
+      $("hint").innerHTML =
+        `站牌資料載入失敗：${esc(err.message)} <button type="button" class="btn retry">重試</button>`;
+      $("hint").querySelector(".retry").addEventListener("click", () => selectRoute(key, { fit }));
+    }
   }
   refresh();
 }
