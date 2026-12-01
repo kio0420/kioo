@@ -1,8 +1,16 @@
 """Parquet "lake": append small part files, compact them daily, prune old partitions.
 
-Layout: ``<lake_dir>/<table>/date=YYYY-MM-DD/part-HHMMSS-<uuid8>.parquet`` (collector) and
-``.../data.parquet`` (after compaction). ``date`` is the Asia/Taipei calendar date and lives
-only in the hive path, not inside the files. All timestamps inside files are UTC.
+Layout (two hive levels)::
+
+    <lake_dir>/<table>/city=<TPE|NTPC>/date=YYYY-MM-DD/part-HHMMSS-<uuid8>.parquet  (collector)
+    <lake_dir>/<table>/city=<TPE|NTPC>/date=YYYY-MM-DD/data.parquet                  (compacted)
+
+``city`` is stored both in the path and as a column inside every file (DuckDB merges the two
+when reading with ``hive_partitioning = true``). ``date`` is the Asia/Taipei calendar date and
+lives only in the path. All timestamps inside files are UTC.
+
+Every unique key, de-duplication key and PARTITION BY includes ``city``: car, route and stop
+ids are not guaranteed to be unique across cities.
 """
 
 from __future__ import annotations
@@ -13,7 +21,7 @@ import uuid
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from datetime import UTC, date, datetime, timedelta
-from enum import IntEnum
+from enum import Enum, IntEnum
 from pathlib import Path
 from typing import Any
 
@@ -22,17 +30,19 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from pydantic import BaseModel
 
-from tbp.feeds.models import TAIPEI, FeedName, FeedSnapshot
+from tbp.feeds.models import TAIPEI, City, FeedName, FeedSnapshot
 
 log = logging.getLogger(__name__)
 
 TS = pa.timestamp("us", tz="UTC")
+CITY_FIELD = ("city", pa.string())
 
 _META = [("fetched_at", TS), ("feed_update_time", TS)]
 
 SCHEMAS: dict[str, pa.Schema] = {
     "bus_positions": pa.schema(
         [
+            CITY_FIELD,
             ("car_id", pa.int64()),
             ("bus_id", pa.string()),
             ("provider_id", pa.int32()),
@@ -52,6 +62,7 @@ SCHEMAS: dict[str, pa.Schema] = {
     ),
     "bus_events": pa.schema(
         [
+            CITY_FIELD,
             ("car_id", pa.int64()),
             ("bus_id", pa.string()),
             ("provider_id", pa.int32()),
@@ -69,6 +80,7 @@ SCHEMAS: dict[str, pa.Schema] = {
     ),
     "eta_snapshots": pa.schema(
         [
+            CITY_FIELD,
             ("route_id", pa.int32()),
             ("stop_id", pa.int32()),
             ("go_back", pa.int8()),
@@ -79,6 +91,7 @@ SCHEMAS: dict[str, pa.Schema] = {
     ),
     "fetch_log": pa.schema(
         [
+            CITY_FIELD,
             ("fetched_at", TS),
             ("feed", pa.string()),
             ("status", pa.string()),
@@ -98,10 +111,10 @@ PARTITION_COLUMN: dict[str, str] = {
     "fetch_log": "fetched_at",
 }
 
-# Unique keys (DESIGN §5.2). ``None`` = distinct over all columns.
+# Unique keys (DESIGN §5.2), always starting with city. ``None`` = distinct over all columns.
 UNIQUE_KEYS: dict[str, tuple[str, ...] | None] = {
-    "bus_positions": ("car_id", "data_time"),
-    "bus_events": ("car_id", "stop_id", "car_on_stop", "data_time"),
+    "bus_positions": ("city", "car_id", "data_time"),
+    "bus_events": ("city", "car_id", "stop_id", "car_on_stop", "data_time"),
     "eta_snapshots": None,
     "fetch_log": None,
 }
@@ -125,6 +138,7 @@ DUCKDB_TYPES: dict[str, str] = {
     "timestamp[us, tz=UTC]": "TIMESTAMPTZ",
     "date32[day]": "DATE",
     "bool": "BOOLEAN",
+    "list<item: string>": "VARCHAR[]",
 }
 
 
@@ -135,6 +149,8 @@ def taipei_date(ts: datetime) -> date:
 def _plain(v: Any) -> Any:
     if isinstance(v, IntEnum):
         return int(v)
+    if isinstance(v, Enum):
+        return v.value
     if isinstance(v, datetime):
         return v.astimezone(UTC)
     return v
@@ -149,15 +165,24 @@ def record_to_row(record: BaseModel, **extra: Any) -> dict[str, Any]:
 def snapshot_rows(
     snapshot: FeedSnapshot[Any], records: Iterable[BaseModel]
 ) -> list[dict[str, Any]]:
-    """Convert (already filtered) records of a snapshot into lake rows."""
+    """Convert (already filtered) records of a snapshot into lake rows, tagged with the city."""
     return [
-        record_to_row(r, fetched_at=snapshot.fetched_at, feed_update_time=snapshot.update_time)
+        record_to_row(
+            r,
+            city=snapshot.city,
+            fetched_at=snapshot.fetched_at,
+            feed_update_time=snapshot.update_time,
+        )
         for r in records
     ]
 
 
-def partition_dir(lake_dir: Path, table: str, day: date) -> Path:
-    return lake_dir / table / f"date={day.isoformat()}"
+def city_dir(root: Path, table: str, city: City | str) -> Path:
+    return root / table / f"city={City(city).value}"
+
+
+def partition_dir(root: Path, table: str, city: City | str, day: date) -> Path:
+    return city_dir(root, table, city) / f"date={day.isoformat()}"
 
 
 def append_records(
@@ -166,22 +191,24 @@ def append_records(
     rows: Sequence[Mapping[str, Any]],
     written_at: datetime | None = None,
 ) -> list[Path]:
-    """Write rows as new part files, one per Taipei date. Returns written paths."""
+    """Write rows as new part files, one per (city, Taipei date). Rows must carry ``city``."""
     if not rows:
         return []
     schema = SCHEMAS[table]
     pcol = PARTITION_COLUMN[table]
     written_at = (written_at or datetime.now(UTC)).astimezone(TAIPEI)
-    by_day: dict[date, list[Mapping[str, Any]]] = defaultdict(list)
+    groups: dict[tuple[City, date], list[Mapping[str, Any]]] = defaultdict(list)
     for row in rows:
-        by_day[taipei_date(row[pcol])].append(row)
+        city = City(row["city"])
+        groups[(city, taipei_date(row[pcol]))].append(row)
 
     paths: list[Path] = []
-    for day, day_rows in sorted(by_day.items()):
-        pdir = partition_dir(lake_dir, table, day)
+    for (city, day), group in sorted(groups.items()):
+        pdir = partition_dir(lake_dir, table, city, day)
         pdir.mkdir(parents=True, exist_ok=True)
         path = pdir / f"part-{written_at:%H%M%S}-{uuid.uuid4().hex[:8]}.parquet"
-        tbl = pa.Table.from_pylist([{c: r.get(c) for c in schema.names} for r in day_rows], schema)
+        data = [{c: _plain(r.get(c)) for c in schema.names} for r in group]
+        tbl = pa.Table.from_pylist(data, schema)
         tmp = path.with_suffix(".parquet.tmp")
         pq.write_table(tbl, tmp, compression="zstd")
         tmp.rename(path)
@@ -189,9 +216,9 @@ def append_records(
     return paths
 
 
-def write_partition(lake_dir: Path, table: str, day: date, tbl: pa.Table) -> Path:
-    """Atomically (re)write ``<table>/date=<day>/data.parquet``."""
-    pdir = partition_dir(lake_dir, table, day)
+def write_partition(root: Path, table: str, city: City | str, day: date, tbl: pa.Table) -> Path:
+    """Atomically (re)write ``<root>/<table>/city=<city>/date=<day>/data.parquet``."""
+    pdir = partition_dir(root, table, city, day)
     pdir.mkdir(parents=True, exist_ok=True)
     path = pdir / "data.parquet"
     tmp = pdir / f".data-{uuid.uuid4().hex[:8]}.parquet.tmp"
@@ -200,29 +227,65 @@ def write_partition(lake_dir: Path, table: str, day: date, tbl: pa.Table) -> Pat
     return path
 
 
-# ---------------------------------------------------------------- compaction (T05)
+# ---------------------------------------------------------------- partitions
 
 
-def partition_dates(lake_dir: Path, table: str) -> list[date]:
-    root = lake_dir / table
-    if not root.is_dir():
+def _parse_dir(name: str, key: str) -> str | None:
+    prefix = f"{key}="
+    return name.removeprefix(prefix) if name.startswith(prefix) else None
+
+
+def partitions(root: Path, table: str, city: City | str | None = None) -> list[tuple[City, date]]:
+    """All (city, date) partitions of a table, sorted. Ignores legacy ``date=`` dirs."""
+    base = root / table
+    if not base.is_dir():
         return []
-    out: list[date] = []
-    for p in root.iterdir():
-        if p.is_dir() and p.name.startswith("date="):
+    out: list[tuple[City, date]] = []
+    for cdir in base.iterdir():
+        cval = _parse_dir(cdir.name, "city") if cdir.is_dir() else None
+        if cval is None:
+            continue
+        try:
+            c = City(cval)
+        except ValueError:
+            continue
+        if city is not None and c != City(city):
+            continue
+        for ddir in cdir.iterdir():
+            dval = _parse_dir(ddir.name, "date") if ddir.is_dir() else None
+            if dval is None:
+                continue
             try:
-                out.append(date.fromisoformat(p.name.removeprefix("date=")))
+                out.append((c, date.fromisoformat(dval)))
             except ValueError:
                 continue
     return sorted(out)
+
+
+def partition_dates(root: Path, table: str, city: City | str | None = None) -> list[date]:
+    """Distinct dates with data (for one city, or any city)."""
+    return sorted({d for _, d in partitions(root, table, city)})
+
+
+def legacy_partitions(root: Path, table: str) -> list[Path]:
+    """Old single-level ``<table>/date=YYYY-MM-DD`` dirs (before T12); see migrate_add_city."""
+    base = root / table
+    if not base.is_dir():
+        return []
+    return sorted(p for p in base.iterdir() if p.is_dir() and p.name.startswith("date="))
 
 
 def _sql_str(p: Path) -> str:
     return "'" + str(p).replace("'", "''") + "'"
 
 
-def compact(lake_dir: Path, table: str, day: date, *, today: date | None = None) -> int | None:
-    """Merge part files of one partition into ``data.parquet``.
+# ---------------------------------------------------------------- compaction (T05)
+
+
+def compact(
+    lake_dir: Path, table: str, city: City | str, day: date, *, today: date | None = None
+) -> int | None:
+    """Merge part files of one (city, date) partition into ``data.parquet``.
 
     Returns the row count, or ``None`` if there was nothing to do. Refuses today's
     partition (the collector is still writing to it). Part files are deleted only after the
@@ -230,8 +293,8 @@ def compact(lake_dir: Path, table: str, day: date, *, today: date | None = None)
     """
     today = today or datetime.now(TAIPEI).date()
     if day >= today:
-        raise ValueError(f"refusing to compact {table} {day}: not before today ({today})")
-    pdir = partition_dir(lake_dir, table, day)
+        raise ValueError(f"refusing to compact {table} {city} {day}: not before today ({today})")
+    pdir = partition_dir(lake_dir, table, city, day)
     parts = sorted(pdir.glob("part-*.parquet"))
     if not parts:
         return None
@@ -244,17 +307,17 @@ def compact(lake_dir: Path, table: str, day: date, *, today: date | None = None)
     key = UNIQUE_KEYS[table]
     order = PARTITION_COLUMN[table]
     cols = ", ".join(SCHEMAS[table].names)
+    # hive_partitioning off: the city column comes from inside the files
+    src = f"read_parquet({files}, union_by_name = true, hive_partitioning = false)"
     if key:
         select = (
-            f"SELECT {cols} FROM read_parquet({files}, union_by_name = true) "
+            f"SELECT {cols} FROM {src} "
             f"QUALIFY row_number() OVER (PARTITION BY {', '.join(key)} "
             f"ORDER BY fetched_at, feed_update_time) = 1 "
             f"ORDER BY {order}, {', '.join(key)}"
         )
     else:
-        select = (
-            f"SELECT DISTINCT {cols} FROM read_parquet({files}, union_by_name = true) ORDER BY ALL"
-        )
+        select = f"SELECT DISTINCT {cols} FROM {src} ORDER BY ALL"
     tmp = pdir / f".compact-{uuid.uuid4().hex[:8]}.parquet.tmp"
     con = duckdb.connect()
     try:
@@ -273,7 +336,7 @@ def compact(lake_dir: Path, table: str, day: date, *, today: date | None = None)
     tmp.replace(existing)
     for p in parts:
         p.unlink(missing_ok=True)
-    log.info("compacted %s %s: %d parts -> %d rows", table, day, len(parts), n)
+    log.info("compacted %s %s %s: %d parts -> %d rows", table, City(city).value, day, len(parts), n)
     return n
 
 
@@ -281,18 +344,19 @@ def compact_pending(
     lake_dir: Path,
     tables: Sequence[str] = RAW_TABLES,
     *,
+    cities: Sequence[City] | None = None,
     today: date | None = None,
-) -> dict[tuple[str, date], int]:
+) -> dict[tuple[str, City, date], int]:
     """Compact every partition before today that still has part files."""
     today = today or datetime.now(TAIPEI).date()
-    done: dict[tuple[str, date], int] = {}
+    done: dict[tuple[str, City, date], int] = {}
     for table in tables:
-        for day in partition_dates(lake_dir, table):
-            if day >= today:
+        for city, day in partitions(lake_dir, table):
+            if day >= today or (cities is not None and city not in cities):
                 continue
-            n = compact(lake_dir, table, day, today=today)
+            n = compact(lake_dir, table, city, day, today=today)
             if n is not None:
-                done[(table, day)] = n
+                done[(table, city, day)] = n
     return done
 
 
@@ -301,6 +365,7 @@ def prune(
     retention_days: int,
     *,
     tables: Sequence[str] = RAW_TABLES,
+    cities: Sequence[City] | None = None,
     today: date | None = None,
 ) -> list[Path]:
     """Delete raw partitions older than ``retention_days``. Static snapshots are kept."""
@@ -308,9 +373,9 @@ def prune(
     cutoff = today - timedelta(days=retention_days)
     removed: list[Path] = []
     for table in tables:
-        for day in partition_dates(lake_dir, table):
-            if day < cutoff:
-                pdir = partition_dir(lake_dir, table, day)
+        for city, day in partitions(lake_dir, table):
+            if day < cutoff and (cities is None or city in cities):
+                pdir = partition_dir(lake_dir, table, city, day)
                 shutil.rmtree(pdir)
                 removed.append(pdir)
     if removed:

@@ -1,4 +1,9 @@
-"""Command line interface: ``tbp collect | sync-static | compact | derive | report | serve``."""
+"""Command line interface.
+
+``tbp collect | sync-static | compact | derive | report | serve | query``
+Every command takes ``--city TPE`` / ``--city NTPC`` (repeatable); the default is all
+configured cities (TBP_CITIES).
+"""
 
 from __future__ import annotations
 
@@ -10,15 +15,25 @@ from typing import Annotated
 
 import typer
 
-from tbp.config import get_settings
+from tbp.config import Settings, get_settings
+from tbp.feeds.models import City, parse_city
 
 app = typer.Typer(
-    help="taipei-bus-pulse：臺北市公車動態收集與分析",
+    help="taipei-bus-pulse：雙北（臺北市、新北市）公車動態收集、分析與查詢",
     no_args_is_help=True,
     add_completion=False,
 )
 
 log = logging.getLogger("tbp")
+
+CityOption = Annotated[
+    list[str] | None,
+    typer.Option(
+        "--city",
+        "-c",
+        help="TPE（臺北市）或 NTPC（新北市）；可重複；預設為全部設定的城市",
+    ),
+]
 
 
 @app.callback()
@@ -30,6 +45,24 @@ def _main(
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("matplotlib").setLevel(logging.WARNING)
+
+
+def _cities(values: list[str] | None, settings: Settings | None = None) -> list[City]:
+    if not values:
+        return list((settings or get_settings()).cities)
+    out: list[City] = []
+    for v in values:
+        for part in v.split(","):
+            if not part.strip():
+                continue
+            try:
+                c = parse_city(part)
+            except ValueError as e:
+                raise typer.BadParameter(str(e), param_hint="--city") from e
+            if c not in out:
+                out.append(c)
+    return out
 
 
 def _yesterday() -> date:
@@ -49,50 +82,68 @@ def _parse_date(value: str | None) -> date | None:
 
 @app.command()
 def collect(
+    city: CityOption = None,
     duration: Annotated[
         float | None, typer.Option(help="Stop after this many seconds (default: run forever)")
     ] = None,
 ) -> None:
-    """Poll the dynamic feeds and write them to the Parquet lake."""
+    """Poll the dynamic feeds of each city and write them to the Parquet lake."""
     from tbp.collector.runner import collect as run_collect
 
-    asyncio.run(run_collect(get_settings(), duration))
+    settings = get_settings()
+    asyncio.run(run_collect(settings, duration, _cities(city, settings)))
 
 
 @app.command("sync-static")
-def sync_static() -> None:
-    """Download routes and stops into DuckDB (and a dated lake snapshot)."""
+def sync_static(city: CityOption = None) -> None:
+    """Download routes and stops into DuckDB (and dated lake snapshots)."""
     from tbp import static_sync
 
-    asyncio.run(static_sync.run(get_settings()))
+    settings = get_settings()
+    results = asyncio.run(static_sync.run(settings, _cities(city, settings)))
+    done = {r.city for r in results}
+    failed = [c.value for c in _cities(city, settings) if c not in done]
+    if failed:
+        log.error("static sync failed for %s", ", ".join(failed))
+        raise typer.Exit(1)
 
 
 @app.command()
 def compact(
+    city: CityOption = None,
     date_: Annotated[
         str | None,
         typer.Option("--date", help="Compact only this date (default: all days before today)"),
     ] = None,
     prune: Annotated[bool, typer.Option("--prune", help="Also delete old partitions")] = False,
 ) -> None:
-    """Merge the collector's part files into one file per day."""
+    """Merge the collector's part files into one file per city and day."""
     from tbp.storage import lake
 
     settings = get_settings()
+    cities = _cities(city, settings)
     day = _parse_date(date_)
     if day is not None:
-        for table in lake.RAW_TABLES:
-            n = lake.compact(settings.lake_dir, table, day)
-            log.info("%s %s: %s", table, day, "nothing to do" if n is None else f"{n} rows")
+        for c in cities:
+            for table in lake.RAW_TABLES:
+                n = lake.compact(settings.lake_dir, table, c, day)
+                log.info(
+                    "%s %s %s: %s",
+                    table,
+                    c.value,
+                    day,
+                    "nothing to do" if n is None else f"{n} rows",
+                )
     else:
-        done = lake.compact_pending(settings.lake_dir)
+        done = lake.compact_pending(settings.lake_dir, cities=cities)
         log.info("compacted %d partitions", len(done))
     if prune:
-        lake.prune(settings.lake_dir, settings.retention_days)
+        lake.prune(settings.lake_dir, settings.retention_days, cities=cities)
 
 
 @app.command()
 def derive(
+    city: CityOption = None,
     date_: Annotated[
         str | None, typer.Option("--date", help="Day to process (default: yesterday)")
     ] = None,
@@ -104,20 +155,22 @@ def derive(
     """Build stop arrivals, headways, ETA accuracy and segment speeds for one day."""
     from tbp.derive import run_all
 
+    settings = get_settings()
     day = _parse_date(date_) or _yesterday()
     steps = [s.strip() for s in only.split(",")] if only else None
     try:
-        counts = run_all(get_settings(), day, steps)
+        counts = run_all(settings, day, steps, _cities(city, settings))
     except ValueError as e:
         raise typer.BadParameter(str(e)) from e
-    for name, n in counts.items():
-        log.info("derived %s %s: %d rows", name, day, n)
+    for (c, name), n in counts.items():
+        log.info("derived %s %s %s: %d rows", name, c.value, day, n)
 
 
 @app.command()
 def report(
     from_: Annotated[str, typer.Option("--from", help="First day YYYY-MM-DD")],
     to: Annotated[str, typer.Option("--to", help="Last day YYYY-MM-DD")],
+    city: CityOption = None,
     route: Annotated[
         str | None, typer.Option(help="Limit to one route (route name such as 307, or Id)")
     ] = None,
@@ -130,15 +183,17 @@ def report(
     assert start is not None and end is not None
     if end < start:
         raise typer.BadParameter("--to is before --from")
-    result = build_report(get_settings(), start, end, out, route=route)
+    cities = _cities(city) if city else None
+    result = build_report(get_settings(), start, end, out, route=route, cities=cities)
     if not result.has_data:
-        typer.echo(f"{start}～{end} 沒有可用的衍生資料；請先執行 collect 與 derive。", err=True)
+        typer.echo(f"{result.message}；請先執行 collect 與 derive。", err=True)
         raise typer.Exit(2)
     typer.echo(f"report written to {out}")
 
 
 @app.command()
 def serve(
+    city: CityOption = None,
     host: Annotated[str, typer.Option(help="Bind address")] = "127.0.0.1",
     port: Annotated[int, typer.Option(help="Port")] = 8000,
 ) -> None:
@@ -147,7 +202,82 @@ def serve(
 
     from tbp.api.app import create_app
 
-    uvicorn.run(create_app(get_settings()), host=host, port=port, log_level="info")
+    settings = get_settings()
+    if city:
+        settings = settings.model_copy(update={"cities": _cities(city, settings)})
+    uvicorn.run(create_app(settings), host=host, port=port, log_level="info")
+
+
+@app.command()
+def query(
+    q: Annotated[
+        str | None, typer.Argument(help="路線名稱，例如 307、藍38、紅（部分名稱也可）")
+    ] = None,
+    city: CityOption = None,
+    route_id: Annotated[
+        int | None, typer.Option("--route-id", help="直接指定主路線 Id（搭配 --city）")
+    ] = None,
+    go_back: Annotated[
+        int | None, typer.Option("--go-back", help="只顯示 0 去程 或 1 返程", min=0, max=1)
+    ] = None,
+    list_only: Annotated[bool, typer.Option("--list", help="只列出符合的路線")] = False,
+) -> None:
+    """Search routes in both cities and show live arrival estimates for one route."""
+    from rich.console import Console
+
+    from tbp.catalog import load_catalog
+    from tbp.query import RouteNotFoundError, fetch_route_eta, search_routes
+    from tbp.render import print_matches, print_route_eta
+
+    settings = get_settings()
+    cities = _cities(city, settings)
+    console = Console()
+    # unknown-code warnings are for the collector's logs; keep the query output clean
+    logging.getLogger("tbp.feeds").setLevel(logging.ERROR)
+    if q is None and route_id is None:
+        raise typer.BadParameter("give a route name, or --city and --route-id")
+
+    async def run() -> int:
+        catalog = await load_catalog(settings, cities)
+        target: tuple[City, int] | None = None
+        if route_id is not None:
+            hits = [c for c in cities if catalog.route(c, route_id)]
+            if not hits:
+                names = ", ".join(c.value for c in cities)
+                console.print(f"[red]找不到路線 Id {route_id}[/]（城市：{names}）")
+                return 1
+            if len(hits) > 1:
+                console.print("[yellow]兩個城市都有這個 Id，請加上 --city[/]")
+                return 1
+            target = (hits[0], route_id)
+        else:
+            assert q is not None
+            matches = search_routes(q, cities, catalog=catalog)
+            if not matches:
+                console.print(f"[red]找不到符合「{q}」的路線[/]")
+                return 1
+            exact = [m for m in matches if m.rank == 0]
+            if list_only or not (len(exact) == 1 or len(matches) == 1):
+                print_matches(console, matches)
+                return 0
+            pick = exact[0] if exact else matches[0]
+            target = (pick.city, pick.route_id)
+            others = len(matches) - 1
+            if others:
+                console.print(
+                    f"[dim]另有 {others} 條名稱相近的路線，用 `tbp query {q} --list` 查看[/]"
+                )
+        try:
+            eta = await fetch_route_eta(settings, target[0], target[1], catalog=catalog)
+        except RouteNotFoundError as e:
+            console.print(f"[red]{e}[/]")
+            return 1
+        print_route_eta(console, eta, go_back)
+        return 0
+
+    code = asyncio.run(run())
+    if code:
+        raise typer.Exit(code)
 
 
 if __name__ == "__main__":  # pragma: no cover

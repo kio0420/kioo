@@ -9,15 +9,19 @@ import pyarrow.parquet as pq
 import pytest
 
 from tbp.derive import run_steps
-from tbp.storage import db
-from tests.derive.conftest import D1, D, at
+from tbp.feeds.models import City
+from tbp.storage import db, lake
+from tests.derive.conftest import D1, D, at, ev, write_static
 
 
 def derive(
-    lake_dir: Path, day: Any = D, steps: list[str] | None = None
+    lake_dir: Path,
+    day: Any = D,
+    steps: list[str] | None = None,
+    cities: tuple[City, ...] = (City.TPE,),
 ) -> duckdb.DuckDBPyConnection:
     con = db.memory_connect()
-    run_steps(con, lake_dir, day, steps)
+    run_steps(con, lake_dir, day, steps, cities)
     db.register_lake_views(con, lake_dir)
     return con
 
@@ -28,10 +32,12 @@ def rows(con: duckdb.DuckDBPyConnection, sql: str) -> list[dict[str, Any]]:
     return [dict(zip(cols, r, strict=True)) for r in rel.fetchall()]
 
 
-def arrivals(con: duckdb.DuckDBPyConnection, day: Any = D) -> list[dict[str, Any]]:
+def arrivals(
+    con: duckdb.DuckDBPyConnection, day: Any = D, city: str = "TPE"
+) -> list[dict[str, Any]]:
     return rows(
         con,
-        f"SELECT * FROM stop_arrivals WHERE date = DATE '{day}' "
+        f"SELECT * FROM stop_arrivals WHERE date = DATE '{day}' AND city = '{city}' "
         "ORDER BY car_id, coalesce(arrive_time, depart_time)",
     )
 
@@ -115,7 +121,9 @@ def test_rerun_is_identical(lake_dir: Path) -> None:
         "segment_speeds",
         "segment_speeds_hourly",
     ]
-    paths = {t: lake_dir / "derived" / t / f"date={D}" / "data.parquet" for t in tables}
+    paths = {
+        t: lake_dir / "derived" / t / "city=TPE" / f"date={D}" / "data.parquet" for t in tables
+    }
     before = {t: pq.read_table(p) for t, p in paths.items()}
     derive(lake_dir)
     for t, p in paths.items():
@@ -124,7 +132,7 @@ def test_rerun_is_identical(lake_dir: Path) -> None:
 
 def test_timestamps_are_utc(lake_dir: Path) -> None:
     derive(lake_dir, steps=["arrivals"])
-    t = pq.read_table(lake_dir / "derived/stop_arrivals" / f"date={D}" / "data.parquet")
+    t = pq.read_table(lake_dir / "derived/stop_arrivals/city=TPE" / f"date={D}" / "data.parquet")
     assert t.schema.field("arrive_time").type.tz == "UTC"
     assert t.column("arrive_time").to_pylist()[0].utcoffset() == timedelta(0)
 
@@ -132,3 +140,39 @@ def test_timestamps_are_utc(lake_dir: Path) -> None:
 def test_unknown_step(lake_dir: Path) -> None:
     with pytest.raises(ValueError, match="unknown derive step"):
         run_steps(db.memory_connect(), lake_dir, D, ["nope"])
+
+
+def test_same_car_in_two_cities_is_two_cars(lake_dir: Path) -> None:
+    """NTPC car 1 visits the same stop ids at the same times as TPE car 1."""
+    write_static(lake_dir, City.NTPC, "藍38")
+    lake.append_records(
+        lake_dir,
+        "bus_events",
+        [
+            ev(1, 1001, 1, at(10, 0, 5), City.NTPC),
+            ev(1, 1001, 0, at(10, 0, 50), City.NTPC),
+            ev(2, 1001, 1, at(10, 10, 0), City.NTPC),
+        ],
+    )
+    con = derive(lake_dir, steps=["arrivals", "headways"], cities=(City.TPE, City.NTPC))
+    tpe = [r for r in arrivals(con, city="TPE") if r["car_id"] == 1]
+    ntpc = [r for r in arrivals(con, city="NTPC") if r["car_id"] == 1]
+    assert len(tpe) == 3 and len(ntpc) == 1
+    # the TPE and NTPC arrivals of "car 1" were not paired with each other
+    assert tpe[0]["dwell_seconds"] == 30 and ntpc[0]["dwell_seconds"] == 45
+    assert {r["city"] for r in arrivals(con, city="NTPC")} == {"NTPC"}
+    h = rows(con, "SELECT city, car_id, prev_car_id, headway_s FROM headways WHERE city = 'NTPC'")
+    assert h == [{"city": "NTPC", "car_id": 2, "prev_car_id": 1, "headway_s": 595}]
+    assert (lake_dir / "derived/stop_arrivals/city=NTPC" / f"date={D}" / "data.parquet").exists()
+
+
+def test_derived_tables_have_city(lake_dir: Path) -> None:
+    con = derive(lake_dir)
+    for t in (
+        "stop_arrivals",
+        "headways",
+        "eta_accuracy",
+        "segment_speeds",
+        "segment_speeds_hourly",
+    ):
+        assert rows(con, f"SELECT DISTINCT city FROM {t}") == [{"city": "TPE"}], t

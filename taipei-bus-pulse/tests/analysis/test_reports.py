@@ -11,7 +11,7 @@ import pytest
 from tbp.analysis.reports import INSUFFICIENT, build_report
 from tbp.config import Settings
 from tbp.derive.schemas import DERIVED_SCHEMAS
-from tbp.feeds.models import TAIPEI
+from tbp.feeds.models import TAIPEI, City
 from tbp.storage import db, lake
 
 D = date(2026, 11, 30)
@@ -21,20 +21,43 @@ def t(h: int, m: int = 0) -> datetime:
     return datetime(2026, 11, 30, h, m, tzinfo=TAIPEI)
 
 
+NTPC_ROUTE = 8  # 小8 is a New Taipei route in this fixture
+
+
+def city_of(r: dict[str, Any]) -> str:
+    return "NTPC" if r.get("route_id") == NTPC_ROUTE or r.get("id") == NTPC_ROUTE else "TPE"
+
+
 def put(lake_dir: Path, table: str, rows: list[dict[str, Any]]) -> None:
     schema = DERIVED_SCHEMAS[table]
-    full = [{c: r.get(c) for c in schema.names} for r in rows]
-    lake.write_partition(lake_dir / "derived", table, D, pa.Table.from_pylist(full, schema))
+    for city in City:
+        full = [
+            {c: r.get(c) for c in schema.names} | {"city": city.value}
+            for r in rows
+            if city_of(r) == city.value
+        ]
+        if full:
+            lake.write_partition(
+                lake_dir / "derived", table, city, D, pa.Table.from_pylist(full, schema)
+            )
+
+
+def put_static(lake_dir: Path, name: str, schema: pa.Schema, rows: list[dict[str, Any]]) -> None:
+    for city in City:
+        full = [
+            {c: r.get(c) for c in schema.names} | {"city": city.value}
+            for r in rows
+            if city_of(r) == city.value
+        ]
+        lake.write_partition(lake_dir / "static", name, city, D, pa.Table.from_pylist(full, schema))
 
 
 @pytest.fixture
 def report_settings(settings: Settings) -> Settings:
     d = settings.lake_dir
     routes = [
-        {c: None for c in db.ROUTES_SCHEMA.names}
-        | {"id": 7, "path_attribute_id": 70, "name_zh": "307"},
-        {c: None for c in db.ROUTES_SCHEMA.names}
-        | {"id": 8, "path_attribute_id": 80, "name_zh": "小8"},
+        {c: None for c in db.ROUTES_SCHEMA.names} | {"id": 7, "name_zh": "307"},
+        {c: None for c in db.ROUTES_SCHEMA.names} | {"id": 8, "name_zh": "小8"},
     ]
     stops = [
         {c: None for c in db.STOPS_SCHEMA.names}
@@ -49,8 +72,9 @@ def report_settings(settings: Settings) -> Settings:
         }
         for i in (1, 2)
     ]
-    lake.write_partition(d / "static", "routes", D, pa.Table.from_pylist(routes, db.ROUTES_SCHEMA))
-    lake.write_partition(d / "static", "stops", D, pa.Table.from_pylist(stops, db.STOPS_SCHEMA))
+    put_static(d, "routes", db.ROUTES_SCHEMA, routes)
+    put_static(d, "sub_routes", db.SUB_ROUTES_SCHEMA, [])
+    put_static(d, "stops", db.STOPS_SCHEMA, stops)
     put(
         d,
         "stop_arrivals",
@@ -132,6 +156,7 @@ def report_settings(settings: Settings) -> Settings:
         [
             {
                 "fetched_at": ft + timedelta(seconds=20 * i),
+                "city": "TPE",
                 "feed": "GetBusData",
                 "status": "error" if i == 3 else "ok",
                 "records_in": 1,
@@ -144,6 +169,7 @@ def report_settings(settings: Settings) -> Settings:
         + [
             {
                 "fetched_at": ft + timedelta(minutes=10),
+                "city": "TPE",
                 "feed": "GetBusData",
                 "status": "ok",
                 "records_in": 1,
@@ -176,14 +202,16 @@ def test_report_files_and_numbers(report_settings: Settings, tmp_path: Path) -> 
         assert (out / name).stat().st_size > 0, name
 
     eta = read_csv(out / "eta_accuracy.csv")
-    h5 = next(r for r in eta if r["breakdown"] == "horizon" and r["horizon_min"] == "5")
-    assert h5["n"] == "45"
+    h5 = {r["city"]: r for r in eta if r["breakdown"] == "horizon" and r["horizon_min"] == "5"}
+    assert (h5["TPE"]["n"], h5["NTPC"]["n"]) == ("40", "5")
     r7 = next(r for r in eta if r["breakdown"] == "route" and r["key"] == "307")
     assert (r7["n"], float(r7["mae_s"]), float(r7["median_error_s"])) == ("40", 20.0, -10.0)
+    assert r7["city"] == "TPE"
     r8 = next(r for r in eta if r["breakdown"] == "route" and r["key"] == "小8")
-    assert r8["note"] == INSUFFICIENT
+    assert r8["note"] == INSUFFICIENT and r8["city"] == "NTPC"
 
     rel = {r["route_name"]: r for r in read_csv(out / "reliability.csv")}
+    assert rel["小8"]["city"] == "NTPC" and rel["307"]["city"] == "TPE"
     assert float(rel["307"]["bunching_rate"]) == 0.25
     assert float(rel["307"]["gap_rate"]) == 0.1
     assert rel["小8"]["note"] == INSUFFICIENT
@@ -218,3 +246,25 @@ def test_no_data_is_reported_cleanly(report_settings: Settings, tmp_path: Path) 
 
 def test_empty_lake(settings: Settings, tmp_path: Path) -> None:
     assert not build_report(settings, D, D, tmp_path / "y").has_data
+
+
+def test_city_filter(report_settings: Settings, tmp_path: Path) -> None:
+    out = tmp_path / "ntpc"
+    res = build_report(report_settings, D, D, out, cities=[City.NTPC])
+    assert res.has_data is False  # NTPC has no stop_arrivals in this fixture
+    out = tmp_path / "tpe"
+    assert build_report(report_settings, D, D, out, cities=[City.TPE]).has_data
+    eta = read_csv(out / "eta_accuracy.csv")
+    assert {r["city"] for r in eta} == {"TPE"}
+    md = (out / "summary.md").read_text(encoding="utf-8")
+    assert "城市：臺北市" in md and "| 城市 |" in md
+
+
+def test_route_name_searched_in_both_cities(report_settings: Settings, tmp_path: Path) -> None:
+    from tbp.analysis.reports import resolve_routes
+    from tbp.storage import db as dbm
+
+    con = dbm.memory_connect()
+    dbm.register_lake_views(con, report_settings.lake_dir)
+    assert resolve_routes(con, "小8") == [("NTPC", 8)]
+    assert resolve_routes(con, "307", [City.NTPC]) == []

@@ -32,12 +32,54 @@ DATA_TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
 # ---------------------------------------------------------------- enums
 
 
+class City(StrEnum):
+    """Which city's feed a record came from.
+
+    Decided only by the URL a file was downloaded from: both cities' files say
+    ``EssentialInfo.Location.name = "台北市"``, so never infer the city from content.
+    """
+
+    TPE = "TPE"
+    NTPC = "NTPC"
+
+    @property
+    def name_zh(self) -> str:
+        return CITY_NAMES_ZH[self]
+
+    @property
+    def feed_path(self) -> str:
+        """Path segment under https://tcgbusfs.blob.core.windows.net/."""
+        return CITY_FEED_PATHS[self]
+
+
+CITY_NAMES_ZH: dict[City, str] = {City.TPE: "臺北市", City.NTPC: "新北市"}
+CITY_FEED_PATHS: dict[City, str] = {City.TPE: "blobbus", City.NTPC: "ntpcbus"}
+ALL_CITIES: tuple[City, ...] = (City.TPE, City.NTPC)
+
+
+def parse_city(value: str | City) -> City:
+    """Accept ``TPE`` / ``ntpc`` / ``臺北市`` / ``新北`` and friends."""
+    if isinstance(value, City):
+        return value
+    v = value.strip()
+    try:
+        return City(v.upper())
+    except ValueError:
+        pass
+    v = v.replace("台", "臺").removesuffix("市")
+    for city, name in CITY_NAMES_ZH.items():
+        if v == name.removesuffix("市"):
+            return city
+    raise ValueError(f"unknown city {value!r}; use one of {', '.join(c.value for c in City)}")
+
+
 class FeedName(StrEnum):
     BUS_DATA = "GetBusData"
     BUS_EVENT = "GetBusEvent"
     ESTIMATE_TIME = "GetEstimateTime"
     ROUTE = "GetRoute"
     STOP = "GetStop"
+    PATH_DETAIL = "GetPathDetail"
 
 
 class GoBack(IntEnum):
@@ -273,6 +315,7 @@ class EtaRecord(_FeedModel):
 class RouteInfo(_FeedModel):
     id: int = Field(alias="Id")
     path_attribute_id: int = Field(alias="pathAttributeId")
+    path_attribute_name: OptStr = Field(default=None, alias="pathAttributeName")
     name_zh: str = Field(alias="nameZh")
     name_en: OptStr = Field(default=None, alias="nameEn")
     provider_id: OptInt = Field(default=None, alias="providerId")
@@ -303,12 +346,24 @@ class StopInfo(_FeedModel):
     address: OptStr = Field(default=None, alias="address")
 
 
+class PathDetail(_FeedModel):
+    """GetPathDetail: the stop sequence of each sub route (not collected yet)."""
+
+    id: int = Field(alias="id")
+    path_attribute_id: int = Field(alias="pathAttributeId")  # = sub_route_id
+    stop_id: int = Field(alias="stopId")
+    sequence_no: int = Field(alias="sequenceNo")
+    type: OptInt = Field(default=None, alias="type")
+    type_attribute: OptStr = Field(default=None, alias="typeAttribute")
+
+
 FEED_MODELS: dict[FeedName, type[_FeedModel]] = {
     FeedName.BUS_DATA: BusPosition,
     FeedName.BUS_EVENT: BusEvent,
     FeedName.ESTIMATE_TIME: EtaRecord,
     FeedName.ROUTE: RouteInfo,
     FeedName.STOP: StopInfo,
+    FeedName.PATH_DETAIL: PathDetail,
 }
 
 DYNAMIC_FEEDS: tuple[FeedName, ...] = (
@@ -320,6 +375,7 @@ DYNAMIC_FEEDS: tuple[FeedName, ...] = (
 
 @dataclass(frozen=True)
 class FeedSnapshot[T: BaseModel]:
+    city: City
     feed: FeedName
     update_time: datetime  # Asia/Taipei aware
     fetched_at: datetime  # UTC aware

@@ -1,6 +1,6 @@
 # taipei-bus-pulse 臺北公車脈動
 
-持續收集臺北市公車動態資料（GPS 位置、進出站事件、預估到站時間），建立可以分析的歷史資料庫，並提供即時地圖。
+持續收集**雙北（臺北市、新北市）**公車動態資料（GPS 位置、進出站事件、預估到站時間），建立可以分析的歷史資料庫，並提供即時地圖與跨城市路線查詢。
 
 **即時地圖：<https://kio0420.github.io/kioo/taipei-bus-pulse/>**（GitHub Pages，瀏覽器直接讀取開放資料，不需要伺服器）
 
@@ -8,11 +8,12 @@
 
 ## 能做什麼
 
-- 每 20 秒收集一次全臺北市約 2,200 台公車的即時狀態，去重後存成 Parquet
+- 每 20 秒收集一次臺北市約 2,200 台、新北市約 1,700 台公車的即時狀態，去重後存成 Parquet
+- `tbp query 307`：同時搜尋兩城市的路線，顯示各站即時預估到站與線上車輛（不需要收集器）
 - 推算每台車的實際到站時間、停靠秒數、班距、站間速度
 - 評估官方「預估到站時間」的準確度（到站前 1／3／5／10 分鐘）
 - 一個指令產生研究報告（Markdown、CSV、圖表）
-- 即時地圖：公車位置與方向、路線站序、各站預估到站
+- 即時地圖：雙北公車位置與方向、路線站序、各站預估到站
 
 設計細節見 [docs/DESIGN.md](docs/DESIGN.md)，衍生資料欄位見 [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)。
 
@@ -43,10 +44,29 @@ uv run tbp report --from 2026-12-01 --to 2026-12-07 --out reports/
 
 `tbp derive --only arrivals,headways` 可以只跑部分步驟；`tbp report --route 307` 只看一條路線。
 
+**雙北**：預設兩個城市都處理。每個子指令都可以加 `--city TPE` 或 `--city NTPC`（可重複）只處理其中一個，例如 `tbp collect --city NTPC`、`tbp report --city TPE --from ... --to ...`；也可以用環境變數 `TBP_CITIES=TPE,NTPC` 設定預設值。
+
+## 查詢路線即時到站（`tbp query`）
+
+同時搜尋臺北市和新北市的路線（跨市聯營路線只會出現在其中一個城市，例如 307 在臺北市、藍38 在新北市），直接抓即時資料，不需要先跑收集器：
+
+```bash
+uv run tbp query 藍38                       # 新北市藍38：去程、返程各站預估到站 + 目前線上的車
+uv run tbp query 307 --go-back 0            # 只看去程
+uv run tbp query 紅 --list                  # 列出所有名稱含「紅」的路線（附城市、起訖站、業者）
+uv run tbp query --city NTPC --route-id 16487
+```
+
+- 比對順序：完全相同 → 開頭相同 → 包含；全形／半形、空白、「臺」「台」都視為相同。
+- 有多個結果、而且沒有唯一的完全相同名稱時，會列出清單和每條路線的 `--city … --route-id …` 查詢指令。
+- 預估到站顯示「N 分」「進站中」或狀態（尚未發車、交管不停靠、末班車已過、今日未營運），另附上下車限制（只能下車／只能上車）。
+- 路線、站牌優先讀 `data/lake/static` 的最新快照（`sync-static` 產生），沒有快照時直接抓 GetRoute / GetStop。
+
 所有設定都用環境變數（前綴 `TBP_`）或 `.env` 檔調整，例如：
 
 | 變數 | 預設 | 說明 |
 |---|---|---|
+| `TBP_CITIES` | `TPE,NTPC` | 要處理的城市 |
 | `TBP_DATA_DIR` | `data` | 資料目錄 |
 | `TBP_POLL_INTERVAL_S` | `20` | 輪詢間隔（不得低於 15） |
 | `TBP_FLUSH_INTERVAL_S` | `300` | 收集器寫檔間隔 |
@@ -70,7 +90,7 @@ docker compose -f deploy/docker-compose.yml down
 | `api` | `tbp serve`，port 8000，同時提供地圖 |
 | `scheduler` | 第一次啟動時同步靜態資料；之後每天 03:00 `sync-static`、04:00 `compact --prune`、05:00 `derive` |
 
-**API 的即時資料為什麼自己抓**：collector 每 5 分鐘才寫一次檔，如果 API 讀 collector 的檔案，地圖最多會延遲 5 分鐘；API 自己每 20 秒抓兩個小檔（BusData、EstimateTime，合計約 220 KB）就能保持即時，代價是對資料來源多一倍請求。所以 compose 設定 `TBP_API_LIVE_POLL=true`。
+**API 的即時資料為什麼自己抓**：collector 每 5 分鐘才寫一次檔，如果 API 讀 collector 的檔案，地圖最多會延遲 5 分鐘；API 自己每 20 秒抓每個城市的 BusData、EstimateTime、BusEvent（雙北合計約 500 KB）就能保持即時，代價是對資料來源多一倍請求。所以 compose 設定 `TBP_API_LIVE_POLL=true`。
 
 遇到 Docker Hub 拉取次數限制時，可以改用鏡像站：
 
@@ -103,7 +123,9 @@ sudo systemctl enable --now tbp-collector tbp-api tbp-daily.timer
 
 ## 資料說明
 
-- 來源：`https://tcgbusfs.blob.core.windows.net/blobbus/`，免金鑰。各 feed 的欄位、代碼、RouteID 的兩種意思見 [DESIGN §2](docs/DESIGN.md#2-資料來源已實測2026-12-01)。
+- 來源：臺北市 `https://tcgbusfs.blob.core.windows.net/blobbus/`、新北市 `https://tcgbusfs.blob.core.windows.net/ntpcbus/`，免金鑰、格式相同。各 feed 的欄位、代碼、RouteID 的兩種意思、兩城市的差異（BOM、城市判斷、ID、GetRoute 重複列）見 [DESIGN §2](docs/DESIGN.md#2-資料來源已實測2026-12-01)。
+- 所有表都有 `city` 欄位（`TPE` / `NTPC`），lake 路徑是 `data/lake/<表>/city=<城市>/date=YYYY-MM-DD/`。跨城市查詢時，join 與 GROUP BY 都要帶 city：car_id、route_id、stop_id 不保證跨城市唯一。
+- 靜態表：`routes`（每條主路線一列，`providers` 是業者清單）、`sub_routes`（每個附屬路線一列）、`stops`，以及 view `sub_route_map`、`route_names`、`route_stops`。
 - 原始資料表：`bus_positions`、`bus_events`、`eta_snapshots`、`fetch_log`（DESIGN §5）。
 - 衍生資料表：`stop_arrivals`、`headways`、`eta_accuracy`、`segment_speeds`（[DATA_DICTIONARY](docs/DATA_DICTIONARY.md)）。
 
@@ -123,25 +145,26 @@ con.sql("SELECT count(*) FROM bus_positions_enriched").show()
 範例 SQL：
 
 ```sql
--- 1. 到站前 5 分鐘，ETA 誤差最大的路線（樣本數 ≥ 30）
-SELECT r.name_zh, count(*) AS n, avg(abs(error_s)) AS mae_s
-FROM eta_accuracy e JOIN route_names r USING (route_id)
+-- join 一律帶 city：route_id、stop_id 不保證跨城市唯一
+-- 1. 到站前 5 分鐘，ETA 誤差最大的路線（樣本數 ≥ 30），兩城市一起排
+SELECT e.city, r.name_zh, count(*) AS n, avg(abs(error_s)) AS mae_s
+FROM eta_accuracy e JOIN route_names r USING (city, route_id)
 WHERE horizon_min = 5
-GROUP BY 1 HAVING count(*) >= 30 ORDER BY mae_s DESC LIMIT 10;
+GROUP BY ALL HAVING count(*) >= 30 ORDER BY mae_s DESC LIMIT 10;
 
--- 2. 307 各時段的實際班距與串車比例
+-- 2. 307（臺北市）各時段的實際班距與串車比例
 SELECT hour, count(*) AS n, median(headway_s) / 60 AS median_min,
        avg(CAST(is_bunching AS DOUBLE)) AS bunching_rate
-FROM headways JOIN route_names USING (route_id)
-WHERE name_zh = '307' GROUP BY hour ORDER BY hour;
+FROM headways JOIN route_names USING (city, route_id)
+WHERE city = 'TPE' AND name_zh = '307' GROUP BY hour ORDER BY hour;
 
 -- 3. 尖峰時段最慢的站間路段
-SELECT r.name_zh, f.stop_name AS from_stop, t.stop_name AS to_stop,
+SELECT s.city, r.name_zh, f.stop_name AS from_stop, t.stop_name AS to_stop,
        count(*) AS n, median(speed_kmh) AS kmh
 FROM segment_speeds s
-JOIN route_names r USING (route_id)
-JOIN route_stops f ON f.stop_id = s.from_stop_id AND f.route_id = s.route_id
-JOIN route_stops t ON t.stop_id = s.to_stop_id AND t.route_id = s.route_id
+JOIN route_names r USING (city, route_id)
+JOIN route_stops f ON f.city = s.city AND f.stop_id = s.from_stop_id AND f.route_id = s.route_id
+JOIN route_stops t ON t.city = s.city AND t.stop_id = s.to_stop_id AND t.route_id = s.route_id
 WHERE s.hour IN (7, 8, 17, 18)
 GROUP BY ALL HAVING count(*) >= 30 ORDER BY kmh LIMIT 20;
 ```
@@ -158,7 +181,18 @@ GROUP BY ALL HAVING count(*) >= 30 ORDER BY kmh LIMIT 20;
 | bus_events | 約 330 萬 | 約 36 MB |
 | eta_snapshots | 約 4,200～4,750 萬 | 約 160 MB |
 
-合計每日約 250–360 MB，一個月約 8–11 GB；保留 90 天約需 25–35 GB。收集器本身 1 vCPU / 1 GB RAM 就夠。
+以上是**臺北市**的量。2026-12-01 10:46 兩城市同時收集 2 分鐘的實測，新北市的資料量和臺北市差不多（bus_positions 約 0.86 倍、bus_events 約 0.81 倍、eta_snapshots 約 1.10 倍），所以**雙北合計約為上表的 2 倍：每日約 500–700 MB，一個月約 16–22 GB，保留 90 天約需 50–65 GB**。收集器本身 1 vCPU / 1 GB RAM 就夠。
+
+## 從舊版（只有臺北）升級：搬移既有資料
+
+T12 之前的 lake 沒有 `city=` 這一層。升級後先執行搬移腳本（預設只列出要搬的檔案與筆數，不會改任何東西）：
+
+```bash
+uv run python scripts/migrate_add_city.py              # dry run
+uv run python scripts/migrate_add_city.py --apply      # 先停掉收集器再執行
+```
+
+`--apply` 會把 `data/lake/<表>/date=…/` 搬到 `data/lake/<表>/city=TPE/date=…/` 並在檔案裡補上 `city='TPE'`（原始表、fetch_log、derived、static 快照都包含；舊的 `static/routes` 會轉成新的 `routes` + `sub_routes`），比對搬移前後的筆數，最後重跑 `sync-static` 和原本已有衍生資料的日期的 `derive`。最新的 part 檔在 1 分鐘內有修改（收集器還在跑）時會中止。
 
 ## 開發
 
@@ -172,6 +206,6 @@ uv run mypy src
 
 ## 資料來源與授權
 
-- 資料：臺北市政府公共運輸處公車動態資訊，依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用。使用時須標示出處。
+- 資料：臺北市公共運輸處（臺北市、新北市公車動態資訊），依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用。使用時須標示出處。
 - 地圖底圖：© [OpenFreeMap](https://openfreemap.org)、© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors。
 - 程式碼：MIT License（見 [LICENSE](LICENSE)）。

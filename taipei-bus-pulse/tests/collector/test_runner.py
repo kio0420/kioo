@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import os
 import signal
 
@@ -12,73 +13,138 @@ import respx
 from tbp.collector.runner import Collector
 from tbp.config import Settings
 from tbp.feeds.client import FeedClient, parse_feed
-from tbp.feeds.models import FeedName
-from tests.conftest import BASE_URL, fixture_bytes
+from tbp.feeds.models import DYNAMIC_FEEDS, City, FeedName
+from tests.conftest import feed_url, fixture_bytes
+
+TPE, NTPC = City.TPE, City.NTPC
 
 
-def ok(feed: FeedName) -> httpx.Response:
-    return httpx.Response(200, content=fixture_bytes(feed), headers={"Last-Modified": "x"})
+def ok(city: City, feed: FeedName) -> httpx.Response:
+    return httpx.Response(200, content=fixture_bytes(city, feed), headers={"Last-Modified": "x"})
+
+
+def mock_all(cities: tuple[City, ...] = (TPE, NTPC)) -> None:
+    for city in cities:
+        for feed in DYNAMIC_FEEDS:
+            respx.get(feed_url(city, feed)).mock(return_value=ok(city, feed))
 
 
 def count(settings: Settings, table: str, where: str = "true") -> int:
-    files = list((settings.lake_dir / table).glob("date=*/*.parquet"))
+    files = list((settings.lake_dir / table).glob("city=*/date=*/*.parquet"))
     if not files:
         return 0
     lst = "[" + ",".join(f"'{f}'" for f in files) + "]"
     row = (
         duckdb.connect()
-        .execute(f"SELECT count(*) FROM read_parquet({lst}) WHERE {where}")
+        .execute(
+            f"SELECT count(*) FROM read_parquet({lst}, hive_partitioning = true) WHERE {where}"
+        )
         .fetchone()
     )
     return int(row[0]) if row else 0
 
 
-def make_collector(settings: Settings) -> Collector:
-    return Collector(settings, client=FeedClient(settings, retry_delays=(0, 0, 0)))
+def make_collector(settings: Settings, **kw: object) -> Collector:
+    return Collector(settings, client=FeedClient(settings, retry_delays=(0, 0, 0)), **kw)  # type: ignore[arg-type]
 
 
 @respx.mock
 async def test_three_rounds_dedupe_and_304(settings: Settings) -> None:
-    for feed in (FeedName.BUS_DATA, FeedName.BUS_EVENT, FeedName.ESTIMATE_TIME):
-        respx.get(f"{BASE_URL}{feed.value}.gz").mock(
-            side_effect=[ok(feed), ok(feed), httpx.Response(304)]
-        )
+    for city in (TPE, NTPC):
+        for feed in DYNAMIC_FEEDS:
+            respx.get(feed_url(city, feed)).mock(
+                side_effect=[ok(city, feed), ok(city, feed), httpx.Response(304)]
+            )
     c = make_collector(settings)
     async with c.client:
         for _ in range(3):
             await c.poll_once()
     c.flush()
-    recs = parse_feed(FeedName.BUS_DATA, fixture_bytes(FeedName.BUS_DATA)).records
-    assert count(settings, "bus_positions") == len({(r.car_id, r.data_time) for r in recs})
-    assert count(settings, "bus_events") == 30
-    assert count(settings, "eta_snapshots") == 50
-    assert count(settings, "fetch_log") == 9
-    assert count(settings, "fetch_log", "status = 'not_modified'") == 3
-    assert count(settings, "fetch_log", "status = 'ok' AND records_kept = 0") == 3
-    assert c.stats[FeedName.BUS_DATA].not_modified == 1
+    for city in (TPE, NTPC):
+        recs = parse_feed(city, FeedName.BUS_DATA, fixture_bytes(city, FeedName.BUS_DATA)).records
+        expected = len({(r.car_id, r.data_time) for r in recs})
+        assert count(settings, "bus_positions", f"city = '{city}'") == expected
+        assert count(settings, "eta_snapshots", f"city = '{city}'") == 50
+    assert count(settings, "fetch_log") == 18  # 2 cities × 3 feeds × 3 rounds
+    assert count(settings, "fetch_log", "status = 'not_modified'") == 6
+    assert c.stats[(NTPC, FeedName.BUS_DATA)].not_modified == 1
 
 
 @respx.mock
-async def test_one_feed_failing_does_not_stop_others(settings: Settings) -> None:
-    respx.get(f"{BASE_URL}GetBusData.gz").mock(return_value=httpx.Response(500))
-    respx.get(f"{BASE_URL}GetBusEvent.gz").mock(return_value=ok(FeedName.BUS_EVENT))
-    respx.get(f"{BASE_URL}GetEstimateTime.gz").mock(return_value=ok(FeedName.ESTIMATE_TIME))
+async def test_partition_paths_have_city(settings: Settings) -> None:
+    mock_all()
+    c = make_collector(settings)
+    async with c.client:
+        await c.poll_once()
+    c.flush()
+    for table in ("bus_positions", "bus_events", "eta_snapshots", "fetch_log"):
+        dirs = {p.name for p in (settings.lake_dir / table).iterdir()}
+        assert dirs == {"city=TPE", "city=NTPC"}, table
+        # every file's city column matches its city= directory
+        for city in (TPE, NTPC):
+            assert count(settings, table, f"city = '{city}'") > 0
+    assert not list(settings.lake_dir.glob("*/date=*"))  # no legacy single-level dirs
+
+
+@respx.mock
+async def test_ntpc_down_tpe_keeps_writing(settings: Settings) -> None:
+    mock_all((TPE,))
+    for feed in DYNAMIC_FEEDS:
+        respx.get(feed_url(NTPC, feed)).mock(return_value=httpx.Response(500))
     c = make_collector(settings)
     async with c.client:
         await c.poll_once()
         c._skip_until.clear()  # ignore backoff for the test
         await c.poll_once()
     c.flush()
-    assert count(settings, "bus_positions") == 0
-    assert count(settings, "bus_events") == 30
-    assert count(settings, "eta_snapshots") == 50
-    assert count(settings, "fetch_log", "feed = 'GetBusData' AND status = 'error'") == 2
+    assert count(settings, "bus_positions", "city = 'TPE'") > 0
+    assert count(settings, "bus_events", "city = 'TPE'") == 30
+    assert count(settings, "eta_snapshots", "city = 'TPE'") == 50
+    assert count(settings, "bus_positions", "city = 'NTPC'") == 0
+    assert count(settings, "fetch_log", "city = 'NTPC' AND status = 'error'") == 6
+    assert count(settings, "fetch_log", "city = 'TPE' AND status = 'error'") == 0
+
+
+@respx.mock
+async def test_same_car_id_in_both_cities_is_kept_twice(settings: Settings, payload) -> None:  # type: ignore[no-untyped-def]
+    bus = parse_feed(TPE, FeedName.BUS_DATA, fixture_bytes(TPE, FeedName.BUS_DATA)).records[0]
+    raw = {
+        "ProviderID": 1,
+        "StationID": 1,
+        "BusID": "SAME-1",
+        "CarType": "1",
+        "CarID": bus.car_id,
+        "DutyStatus": "1",
+        "BusStatus": "0",
+        "RouteID": "100",
+        "GoBack": "0",
+        "Longitude": "121.5",
+        "Latitude": "25.0",
+        "Speed": "10",
+        "Azimuth": "90",
+        "DataTime": "2026-12-01 09:03:41",
+    }
+    for city, bom in ((TPE, True), (NTPC, False)):
+        respx.get(feed_url(city, FeedName.BUS_DATA)).mock(
+            return_value=httpx.Response(200, content=payload("2026/12/01 09:04:00", [raw], bom=bom))
+        )
+    c = make_collector(settings, feeds=[FeedName.BUS_DATA])
+    async with c.client:
+        await c.poll_once()
+        await c.poll_once()
+    c.flush()
+    assert count(settings, "bus_positions", f"car_id = {bus.car_id}") == 2
 
 
 @respx.mock
 async def test_failing_feed_backs_off(settings: Settings) -> None:
-    route = respx.get(f"{BASE_URL}GetBusData.gz").mock(return_value=httpx.Response(500))
-    c = Collector(settings, client=FeedClient(settings, retry_delays=()), feeds=[FeedName.BUS_DATA])
+    route = respx.get(feed_url(NTPC, FeedName.BUS_DATA)).mock(return_value=httpx.Response(500))
+    c = Collector(
+        settings,
+        client=FeedClient(settings, retry_delays=()),
+        cities=[NTPC],
+        feeds=[FeedName.BUS_DATA],
+    )
     async with c.client:
         await c.poll_once()
         await c.poll_once()  # skipped: within backoff window
@@ -87,8 +153,7 @@ async def test_failing_feed_backs_off(settings: Settings) -> None:
 
 @respx.mock
 async def test_sigint_flushes_buffer(settings: Settings) -> None:
-    for feed in (FeedName.BUS_DATA, FeedName.BUS_EVENT, FeedName.ESTIMATE_TIME):
-        respx.get(f"{BASE_URL}{feed.value}.gz").mock(return_value=ok(feed))
+    mock_all()
     c = make_collector(settings)
     task = asyncio.create_task(c.run())
     for _ in range(100):
@@ -96,29 +161,42 @@ async def test_sigint_flushes_buffer(settings: Settings) -> None:
         if c.rounds >= 1:
             break
     assert c.rounds >= 1
-    assert count(settings, "bus_events") == 0  # flush interval is an hour: nothing written yet
+    assert count(settings, "bus_events") == 0
     os.kill(os.getpid(), signal.SIGINT)
     await asyncio.wait_for(task, timeout=5)
-    assert count(settings, "bus_events") == 30
-    assert count(settings, "eta_snapshots") == 50
+    assert count(settings, "bus_events") == 60
+    assert count(settings, "eta_snapshots") == 100
+
+
+@respx.mock
+async def test_health_log_per_city(settings: Settings, caplog: pytest.LogCaptureFixture) -> None:
+    mock_all()
+    c = make_collector(settings)
+    async with c.client:
+        await c.poll_once()
+    with caplog.at_level(logging.INFO, logger="tbp.collector.runner"):
+        c.flush()
+        c._log_health()
+    lines = [r.message for r in caplog.records if r.message.startswith("health")]
+    assert any(m.startswith("health TPE") for m in lines)
+    assert any(m.startswith("health NTPC") for m in lines)
+    assert c.stats[(NTPC, FeedName.BUS_EVENT)].written == 30
 
 
 @respx.mock
 async def test_duration_stops_loop(settings: Settings) -> None:
-    for feed in (FeedName.BUS_DATA, FeedName.BUS_EVENT, FeedName.ESTIMATE_TIME):
-        respx.get(f"{BASE_URL}{feed.value}.gz").mock(return_value=ok(feed))
+    mock_all()
     c = make_collector(settings)
     await asyncio.wait_for(c.run(0.2, handle_signals=False), timeout=5)
     assert c.rounds == 1
     assert count(settings, "bus_positions") > 0
 
 
-@pytest.mark.parametrize("n", [1])
-def test_buffer_limit_triggers_flush(settings: Settings, n: int) -> None:
-    s = settings.model_copy(update={"max_buffer_records": n})
+def test_buffer_limit_triggers_flush(settings: Settings) -> None:
+    s = settings.model_copy(update={"max_buffer_records": 1})
     c = make_collector(s)
-    snap = parse_feed(FeedName.BUS_EVENT, fixture_bytes(FeedName.BUS_EVENT))
+    snap = parse_feed(NTPC, FeedName.BUS_EVENT, fixture_bytes(NTPC, FeedName.BUS_EVENT))
     c.buffer["bus_events"].extend(c._dedupe(snap))
     c._maybe_flush()
     assert c.buffered == 0
-    assert count(s, "bus_events") == 30
+    assert count(s, "bus_events", "city = 'NTPC'") == 30

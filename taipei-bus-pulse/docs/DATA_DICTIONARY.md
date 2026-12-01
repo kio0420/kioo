@@ -1,10 +1,11 @@
 # 資料字典：衍生資料表
 
 由 `uv run tbp derive --date YYYY-MM-DD` 產生，每天一個檔案：
-`data/lake/derived/<表名>/date=YYYY-MM-DD/data.parquet`。
+`data/lake/derived/<表名>/city=<TPE|NTPC>/date=YYYY-MM-DD/data.parquet`（每個城市各一個檔案）。
 
 共通規則：
 
+- 每張表都有 **`city`**（VARCHAR，`TPE` 臺北市 / `NTPC` 新北市），也是第一層 hive partition。所有 join、`PARTITION BY`、去重都含 city；查詢跨城市資料時也要把 city 放進 GROUP BY 或 join 條件，因為 car_id、route_id、stop_id 不保證跨城市唯一。
 - 所有時間欄位都是 **UTC 的 timestamptz**；DuckDB 連線設 `SET TimeZone = 'Asia/Taipei'` 就會以臺北時間顯示。
 - `date` 是 hive partition 欄位（臺北日期），不在檔案裡，用 `read_parquet(..., hive_partitioning = true)` 或 `register_lake_views()` 建立的 view 讀取時才會出現。
 - `route_id` 一律是**主路線**（`Route.Id`）；`sub_route_id` 是**附屬路線**（`Route.pathAttributeId`，即 BusData / BusEvent 的 RouteID）。
@@ -19,7 +20,8 @@
 
 | 欄位 | 型別 | 意義 | 計算方式 |
 |---|---|---|---|
-| route_id | INTEGER | 主路線 ID | `sub_route_id` 經 `sub_route_map` 轉換；對不到時為 NULL |
+| city | VARCHAR | 城市 | 來源 feed 的城市 |
+| route_id | INTEGER | 主路線 ID | `(city, sub_route_id)` 經 `sub_route_map` 轉換；對不到時為 NULL |
 | sub_route_id | INTEGER | 附屬路線 ID | BusEvent.RouteID |
 | go_back | TINYINT | 去返程 | BusEvent.GoBack |
 | stop_id | INTEGER | 站牌 ID | BusEvent.StopID |
@@ -40,10 +42,11 @@
 
 ## headways：班距
 
-同一 `(route_id, go_back, stop_id)` 相鄰兩班車的到站間隔。來源：`stop_arrivals`（含前一天，讓當天第一班也有前車）。
+同一 `(city, route_id, go_back, stop_id)` 相鄰兩班車的到站間隔。來源：`stop_arrivals`（含前一天，讓當天第一班也有前車）。
 
 | 欄位 | 型別 | 意義 | 計算方式 |
 |---|---|---|---|
+| city | VARCHAR | 城市 | |
 | route_id、go_back、stop_id、seq_no | | 同 stop_arrivals | |
 | car_id | BIGINT | 這一班的車 | |
 | prev_car_id | BIGINT | 前一班的車 | |
@@ -69,6 +72,7 @@
 
 | 欄位 | 型別 | 意義 | 計算方式 |
 |---|---|---|---|
+| city | VARCHAR | 城市 | |
 | route_id、stop_id、go_back | | 同 stop_arrivals | |
 | arrive_time | TIMESTAMPTZ | 實際到站 | |
 | horizon_min | TINYINT | 到站前幾分鐘 | 1、3、5、10 |
@@ -81,7 +85,7 @@
 
 - ETA 只存變化（見 DESIGN §5.2、§12），所以「當時的 ETA」= 之前最近一筆；超過 330 秒的舊紀錄代表收集中斷，不採用。
 - 最近一筆的 `eta_code ≠ 0`（尚未發車等）時，這個 horizon 不輸出。
-- 以 `(route_id, stop_id)` 配對，不看 GoBack（EstimateTime 的 GoBack 代碼表不同，且站牌 ID 已分方向）。
+- 以 `(city, route_id, stop_id)` 配對，不看 GoBack（EstimateTime 的 GoBack 代碼表不同，且站牌 ID 已分方向）。
 - ETA 是「下一班車」的預估，不一定是後來到站的那一台；同一站短時間內來兩台車時，誤差會偏大。
 
 ## segment_speeds：站間速度
@@ -90,6 +94,7 @@
 
 | 欄位 | 型別 | 意義 | 計算方式 |
 |---|---|---|---|
+| city | VARCHAR | 城市 | |
 | route_id、go_back、car_id | | | |
 | from_stop_id、to_stop_id | INTEGER | 起、迄站 | |
 | from_seq_no | SMALLINT | 起站站序 | |
@@ -107,4 +112,17 @@
 
 ### segment_speeds_hourly
 
-`segment_speeds` 依 `(route_id, go_back, from_stop_id, to_stop_id, hour)` 彙總：`n`（樣本數）、`median_speed_kmh`、`median_travel_s`。
+`segment_speeds` 依 `(city, route_id, go_back, from_stop_id, to_stop_id, hour)` 彙總：`n`（樣本數）、`median_speed_kmh`、`median_travel_s`。
+
+---
+
+## 原始資料表與靜態表（摘要）
+
+原始表 `bus_positions`、`bus_events`、`eta_snapshots`、`fetch_log` 的欄位見 DESIGN §5.1，都以 `city` 為第一欄。靜態表：
+
+| 表 | 唯一鍵 | 主要欄位 |
+|---|---|---|
+| routes | (city, id) | name_zh、departure_zh、destination_zh、`providers`（業者清單）、首末班、peak_headway、off_peak_headway、sub_route_count |
+| sub_routes | (city, path_attribute_id) | route_id、name_zh、path_attribute_name、起訖、providers、班距 |
+| stops | (city, id) | route_id、go_back、seq_no、name_zh、lon、lat、pgp |
+| sub_route_map（view） | (city, sub_route_id) | route_id、name_zh |

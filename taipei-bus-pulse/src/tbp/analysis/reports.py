@@ -15,6 +15,7 @@ import duckdb
 from tbp.config import Settings
 from tbp.derive.common import date_literal
 from tbp.derive.headways import PEAK_HOURS
+from tbp.feeds.models import City
 from tbp.storage import db
 
 log = logging.getLogger(__name__)
@@ -67,6 +68,7 @@ def _pct(v: Any) -> str:
 
 
 def _md_table(rows: Sequence[dict[str, Any]], cols: Sequence[tuple[str, str]]) -> str:
+    rows = [{**r, "city_zh": City(r["city"]).name_zh} if r.get("city") else r for r in rows]
     if not rows:
         return "（沒有資料）\n"
     head = "| " + " | ".join(t for _, t in cols) + " |\n"
@@ -75,20 +77,49 @@ def _md_table(rows: Sequence[dict[str, Any]], cols: Sequence[tuple[str, str]]) -
     return head + sep + body
 
 
-def resolve_routes(con: duckdb.DuckDBPyConnection, route: str | None) -> list[int] | None:
-    """Turn ``--route`` (a name such as 307 or a numeric Route.Id) into route ids."""
+def resolve_routes(
+    con: duckdb.DuckDBPyConnection, route: str | None, cities: Sequence[City] | None = None
+) -> list[tuple[str, int]] | None:
+    """Turn ``--route`` (a name such as 307 or a numeric Route.Id) into (city, route_id)s.
+
+    The name is looked up in every requested city (route names do not repeat across cities,
+    and a jointly operated route appears in only one city's feed).
+    """
     if route is None:
         return None
-    ids = [
-        int(r[0])
+    cs = [c.value for c in (cities or list(City))]
+    found = [
+        (str(r[0]), int(r[1]))
         for r in con.execute(
-            "SELECT route_id FROM route_names WHERE name_zh = ? OR CAST(route_id AS VARCHAR) = ?",
-            [route, route],
+            "SELECT city, route_id FROM route_names "
+            "WHERE (name_zh = ? OR CAST(route_id AS VARCHAR) = ?) AND list_contains(?, city)",
+            [route, route, cs],
         ).fetchall()
     ]
-    if not ids and route.isdigit():
-        ids = [int(route)]
-    return ids
+    if not found and route.isdigit():
+        # Without static route data, accept a numeric Route.Id in every requested city.
+        row = con.execute("SELECT count(*) FROM route_names").fetchone()
+        if not row or row[0] == 0:
+            found = [(c, int(route)) for c in cs]
+    return found
+
+
+def _filter(
+    alias: str,
+    start: date,
+    end: date,
+    cities: Sequence[City] | None,
+    routes: list[tuple[str, int]] | None,
+) -> str:
+    """WHERE clause on date, city and (city, route_id) for a table alias ('' for none)."""
+    a = f"{alias}." if alias else ""
+    parts = [f"{a}date BETWEEN {date_literal(start)} AND {date_literal(end)}"]
+    if cities:
+        parts.append(f"{a}city IN ({', '.join(repr(c.value) for c in cities)})")
+    if routes is not None:
+        pairs = ", ".join(f"('{c}', {r})" for c, r in routes) or "('', -1)"
+        parts.append(f"({a}city, {a}route_id) IN ({pairs})")
+    return " AND ".join(parts)
 
 
 def build_report(
@@ -98,28 +129,40 @@ def build_report(
     out: Path,
     *,
     route: str | None = None,
+    cities: Sequence[City] | None = None,
 ) -> ReportResult:
+    """Build the report for the given cities (default: all cities in the lake)."""
     con = db.memory_connect()
     try:
         db.register_lake_views(con, settings.lake_dir)
-        return _build(con, start, end, out, route)
+        return _build(con, start, end, out, route, list(cities) if cities else None)
     finally:
         con.close()
 
 
 def _build(
-    con: duckdb.DuckDBPyConnection, start: date, end: date, out: Path, route: str | None
+    con: duckdb.DuckDBPyConnection,
+    start: date,
+    end: date,
+    out: Path,
+    route: str | None,
+    cities: list[City] | None,
 ) -> ReportResult:
-    route_ids = resolve_routes(con, route)
-    rng = f"date BETWEEN {date_literal(start)} AND {date_literal(end)}"
-    rfilter = (
-        "" if route_ids is None else f" AND route_id IN ({', '.join(map(str, route_ids or [-1]))})"
-    )
-    where = rng + rfilter
+    routes = resolve_routes(con, route, cities)
 
-    n_arrivals = con.execute(f"SELECT count(*) FROM stop_arrivals WHERE {where}").fetchone()
+    def where(alias: str = "") -> str:
+        return _filter(alias, start, end, cities, routes)
+
+    rng = _filter("", start, end, cities, None)
+    city_label = "、".join(c.name_zh for c in cities) if cities else "臺北市、新北市"
+
+    n_arrivals = con.execute(f"SELECT count(*) FROM stop_arrivals WHERE {where()}").fetchone()
     if not n_arrivals or not n_arrivals[0]:
-        msg = f"{start}～{end}" + (f"（路線 {route}）" if route else "") + " 沒有衍生資料"
+        msg = (
+            f"{start}～{end}（{city_label}"
+            + (f"，路線 {route}" if route else "")
+            + "）沒有衍生資料"
+        )
         log.warning("%s", msg)
         return ReportResult(False, message=msg)
 
@@ -131,23 +174,26 @@ def _build(
                    quantile_cont(abs(error_s), 0.9) AS p90_abs_error_s"""
     by_horizon = _rows(
         con,
-        f"SELECT 'horizon' AS breakdown, CAST(horizon_min AS VARCHAR) AS key, horizon_min, "
-        f"{eta_stats} FROM eta_accuracy WHERE {where} GROUP BY horizon_min ORDER BY horizon_min",
+        f"SELECT 'horizon' AS breakdown, city, CAST(horizon_min AS VARCHAR) AS key, horizon_min, "
+        f"{eta_stats} FROM eta_accuracy WHERE {where()} GROUP BY city, horizon_min "
+        f"ORDER BY horizon_min, city",
     )
     by_route = _rows(
         con,
-        f"""SELECT 'route' AS breakdown, coalesce(rn.name_zh, CAST(e.route_id AS VARCHAR)) AS key,
+        f"""SELECT 'route' AS breakdown, e.city,
+                   coalesce(rn.name_zh, CAST(e.route_id AS VARCHAR)) AS key,
                    e.route_id, horizon_min, {eta_stats}
-            FROM eta_accuracy e LEFT JOIN route_names rn USING (route_id)
-            WHERE {where.replace("route_id", "e.route_id")}
+            FROM eta_accuracy e
+            LEFT JOIN route_names rn ON rn.city = e.city AND rn.route_id = e.route_id
+            WHERE {where("e")}
             GROUP BY ALL ORDER BY horizon_min, mae_s DESC""",
     )
     by_hour = _rows(
         con,
-        f"""SELECT 'hour' AS breakdown,
+        f"""SELECT 'hour' AS breakdown, city,
                    CAST(hour(timezone('Asia/Taipei', arrive_time)) AS VARCHAR) AS key,
                    horizon_min, {eta_stats}
-            FROM eta_accuracy WHERE {where} GROUP BY ALL ORDER BY horizon_min, key""",
+            FROM eta_accuracy WHERE {where()} GROUP BY ALL ORDER BY horizon_min, city, key""",
     )
     eta_rows = by_horizon + by_route + by_hour
     for r in eta_rows:
@@ -158,6 +204,7 @@ def _build(
             eta_rows,
             [
                 "breakdown",
+                "city",
                 "key",
                 "route_id",
                 "horizon_min",
@@ -174,7 +221,8 @@ def _build(
     # ---------------------------------------------------------------- reliability
     reliability = _rows(
         con,
-        f"""SELECT coalesce(rn.name_zh, CAST(h.route_id AS VARCHAR)) AS route_name, h.route_id,
+        f"""SELECT h.city, coalesce(rn.name_zh, CAST(h.route_id AS VARCHAR)) AS route_name,
+                   h.route_id,
                    count(*) AS n,
                    median(headway_s) AS median_headway_s,
                    median(scheduled_headway_s) AS scheduled_headway_s,
@@ -182,9 +230,10 @@ def _build(
                    avg(CAST(is_bunching AS DOUBLE)) AS bunching_rate,
                    avg(CAST(is_gap AS DOUBLE)) AS gap_rate,
                    stddev_samp(headway_s) / nullif(avg(headway_s), 0) AS cv
-            FROM headways h LEFT JOIN route_names rn USING (route_id)
-            WHERE {where.replace("route_id", "h.route_id")}
-            GROUP BY ALL ORDER BY route_name""",
+            FROM headways h
+            LEFT JOIN route_names rn ON rn.city = h.city AND rn.route_id = h.route_id
+            WHERE {where("h")}
+            GROUP BY ALL ORDER BY h.city, route_name""",
     )
     for r in reliability:
         r["note"] = INSUFFICIENT if r["n"] < MIN_SAMPLES else ""
@@ -194,6 +243,7 @@ def _build(
             out / "reliability.csv",
             reliability,
             [
+                "city",
                 "route_name",
                 "route_id",
                 "n",
@@ -216,16 +266,19 @@ def _build(
     peak = ", ".join(str(h) for h in PEAK_HOURS)
     segments = _rows(
         con,
-        f"""SELECT coalesce(rn.name_zh, CAST(s.route_id AS VARCHAR)) AS route_name, s.route_id,
+        f"""SELECT s.city, coalesce(rn.name_zh, CAST(s.route_id AS VARCHAR)) AS route_name,
+                   s.route_id,
                    s.go_back, s.from_stop_id, fs.stop_name AS from_stop, s.to_stop_id,
                    ts.stop_name AS to_stop, count(*) AS n,
                    median(s.speed_kmh) AS median_speed_kmh, median(s.travel_s) AS median_travel_s,
                    any_value(s.dist_m) AS dist_m
             FROM segment_speeds s
-            LEFT JOIN route_names rn USING (route_id)
-            LEFT JOIN route_stops fs ON fs.stop_id = s.from_stop_id AND fs.route_id = s.route_id
-            LEFT JOIN route_stops ts ON ts.stop_id = s.to_stop_id AND ts.route_id = s.route_id
-            WHERE {where.replace("route_id", "s.route_id")} AND s.hour IN ({peak})
+            LEFT JOIN route_names rn ON rn.city = s.city AND rn.route_id = s.route_id
+            LEFT JOIN route_stops fs
+              ON fs.city = s.city AND fs.stop_id = s.from_stop_id AND fs.route_id = s.route_id
+            LEFT JOIN route_stops ts
+              ON ts.city = s.city AND ts.stop_id = s.to_stop_id AND ts.route_id = s.route_id
+            WHERE {where("s")} AND s.hour IN ({peak})
             GROUP BY ALL""",
     )
     ranked = sorted(
@@ -236,6 +289,7 @@ def _build(
             out / "slow_segments.csv",
             ranked,
             [
+                "city",
                 "route_name",
                 "route_id",
                 "go_back",
@@ -254,17 +308,18 @@ def _build(
     # ---------------------------------------------------------------- coverage
     coverage = _rows(
         con,
-        f"""SELECT feed, count(*) AS n, avg(CAST(status <> 'error' AS DOUBLE)) AS success_rate,
+        f"""SELECT city, feed, count(*) AS n,
+                   avg(CAST(status <> 'error' AS DOUBLE)) AS success_rate,
                    count(*) FILTER (WHERE status = 'error') AS errors
-            FROM fetch_log WHERE {rng} GROUP BY feed ORDER BY feed""",
+            FROM fetch_log WHERE {rng} GROUP BY city, feed ORDER BY city, feed""",
     )
     gaps = _rows(
         con,
         f"""WITH ok AS (
-                SELECT feed, fetched_at,
-                       lag(fetched_at) OVER (PARTITION BY feed ORDER BY fetched_at) AS prev
+                SELECT city, feed, fetched_at,
+                       lag(fetched_at) OVER (PARTITION BY city, feed ORDER BY fetched_at) AS prev
                 FROM fetch_log WHERE {rng} AND status <> 'error')
-            SELECT feed, timezone('Asia/Taipei', prev) AS gap_start,
+            SELECT city, feed, timezone('Asia/Taipei', prev) AS gap_start,
                    timezone('Asia/Taipei', fetched_at) AS gap_end,
                    CAST(epoch(fetched_at - prev) AS INTEGER) AS seconds
             FROM ok WHERE epoch(fetched_at - prev) > {GAP_THRESHOLD_S}
@@ -272,30 +327,44 @@ def _build(
     )
     trips = con.execute(
         f"""SELECT count(*) FILTER (WHERE arrive_time IS NOT NULL),
-                   count(DISTINCT (date, car_id, route_id)), count(DISTINCT route_id)
-            FROM stop_arrivals WHERE {where}"""
+                   count(DISTINCT (city, date, car_id, route_id)),
+                   count(DISTINCT (city, route_id))
+            FROM stop_arrivals WHERE {where()}"""
     ).fetchone()
     assert trips is not None
 
     # ---------------------------------------------------------------- charts
-    files += _charts(con, where, out)
+    files += _charts(con, where(), out)
 
     # ---------------------------------------------------------------- summary.md
     days = (end - start).days + 1
     lines: list[str] = [
         "# 臺北公車脈動：分析報告\n",
+        f"- 城市：{city_label}",
         f"- 期間：{start} ～ {end}（{days} 天）" + (f"，路線 {route}" if route else ""),
         f"- 到站紀錄：{trips[0]:,} 筆；車輛 × 路線 × 日：{trips[1]:,}；路線數：{trips[2]:,}",
         f"- 排名只納入樣本數 ≥ {MIN_SAMPLES} 的組別；不足者在 CSV 標示「{INSUFFICIENT}」。\n",
         "## 收集完整度\n",
         _md_table(
             [{**r, "success_rate": _pct(r["success_rate"])} for r in coverage],
-            [("feed", "Feed"), ("n", "抓取次數"), ("success_rate", "成功率"), ("errors", "失敗")],
+            [
+                ("city_zh", "城市"),
+                ("feed", "Feed"),
+                ("n", "抓取次數"),
+                ("success_rate", "成功率"),
+                ("errors", "失敗"),
+            ],
         ),
         f"\n資料缺口（超過 {GAP_THRESHOLD_S} 秒沒有成功抓取，最長 20 段）：\n",
         _md_table(
             gaps,
-            [("feed", "Feed"), ("gap_start", "開始"), ("gap_end", "結束"), ("seconds", "秒")],
+            [
+                ("city_zh", "城市"),
+                ("feed", "Feed"),
+                ("gap_start", "開始"),
+                ("gap_end", "結束"),
+                ("seconds", "秒"),
+            ],
         ),
         "\n## 預估到站準確度\n",
         "誤差 = 預估到站 − 實際到站；正值代表公車比預估早到。\n",
@@ -311,6 +380,7 @@ def _build(
                 for r in by_horizon
             ],
             [
+                ("city_zh", "城市"),
                 ("horizon_min", "到站前（分）"),
                 ("n", "樣本數"),
                 ("mae_s", "MAE（秒）"),
@@ -322,7 +392,7 @@ def _build(
         "\n到站前 5 分鐘誤差最大的 10 條路線：\n",
         _md_table(
             [{**r, "mae_s": _num(r["mae_s"])} for r in worst_eta],
-            [("key", "路線"), ("n", "樣本數"), ("mae_s", "MAE（秒）")],
+            [("city_zh", "城市"), ("key", "路線"), ("n", "樣本數"), ("mae_s", "MAE（秒）")],
         ),
         "\n![ETA 誤差](eta_error_by_horizon.png)\n",
         "\n## 班距穩定度\n",
@@ -340,6 +410,7 @@ def _build(
                 for r in unstable
             ],
             [
+                ("city_zh", "城市"),
                 ("route_name", "路線"),
                 ("n", "樣本數"),
                 ("median_headway_s", "實際班距中位數（秒）"),
@@ -354,6 +425,7 @@ def _build(
         _md_table(
             [{**r, "median_speed_kmh": _num(r["median_speed_kmh"])} for r in ranked[:10]],
             [
+                ("city_zh", "城市"),
                 ("route_name", "路線"),
                 ("from_stop", "起站"),
                 ("to_stop", "迄站"),

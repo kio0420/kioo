@@ -7,7 +7,7 @@ from typing import Any
 import pyarrow as pa
 import pytest
 
-from tbp.feeds.models import TAIPEI
+from tbp.feeds.models import TAIPEI, City
 from tbp.storage import db, lake
 
 D = date(2026, 11, 30)
@@ -19,8 +19,9 @@ def at(h: int, m: int = 0, s: int = 0, day: date = D) -> datetime:
     return datetime(day.year, day.month, day.day, h, m, s, tzinfo=TAIPEI)
 
 
-def ev(car: int, stop: int, flag: int, t: datetime) -> dict[str, Any]:
+def ev(car: int, stop: int, flag: int, t: datetime, city: City = City.TPE) -> dict[str, Any]:
     return {
+        "city": city.value,
         "car_id": car,
         "bus_id": f"BUS-{car}",
         "provider_id": 1,
@@ -40,6 +41,7 @@ def ev(car: int, stop: int, flag: int, t: datetime) -> dict[str, Any]:
 
 def eta_row(stop: int, t: datetime, seconds: int | None, code: int = 0) -> dict[str, Any]:
     return {
+        "city": "TPE",
         "route_id": ROUTE,
         "stop_id": stop,
         "go_back": 0,
@@ -50,23 +52,20 @@ def eta_row(stop: int, t: datetime, seconds: int | None, code: int = 0) -> dict[
     }
 
 
-def write_static(lake_dir: Path) -> None:
-    def row(schema: pa.Schema, **kw: Any) -> dict[str, Any]:
-        return {c: None for c in schema.names} | kw
+def _row(schema: pa.Schema, **kw: Any) -> dict[str, Any]:
+    return {c: None for c in schema.names} | kw
 
+
+def write_static(lake_dir: Path, city: City = City.TPE, name: str = "307") -> None:
+    c = city.value
     routes = [
-        row(
-            db.ROUTES_SCHEMA,
-            id=ROUTE,
-            path_attribute_id=SUB,
-            name_zh="307",
-            peak_headway=10,
-            off_peak_headway=20,
-        )
+        _row(db.ROUTES_SCHEMA, city=c, id=ROUTE, name_zh=name, peak_headway=10, off_peak_headway=20)
     ]
+    subs = [_row(db.SUB_ROUTES_SCHEMA, city=c, path_attribute_id=SUB, route_id=ROUTE, name_zh=name)]
     stops = [
-        row(
+        _row(
             db.STOPS_SCHEMA,
+            city=c,
             id=1000 + i,
             route_id=ROUTE,
             go_back=0,
@@ -77,12 +76,12 @@ def write_static(lake_dir: Path) -> None:
         )
         for i in (1, 2, 3)
     ]
+    root = lake_dir / "static"
+    lake.write_partition(root, "routes", city, D, pa.Table.from_pylist(routes, db.ROUTES_SCHEMA))
     lake.write_partition(
-        lake_dir / "static", "routes", D, pa.Table.from_pylist(routes, db.ROUTES_SCHEMA)
+        root, "sub_routes", city, D, pa.Table.from_pylist(subs, db.SUB_ROUTES_SCHEMA)
     )
-    lake.write_partition(
-        lake_dir / "static", "stops", D, pa.Table.from_pylist(stops, db.STOPS_SCHEMA)
-    )
+    lake.write_partition(root, "stops", city, D, pa.Table.from_pylist(stops, db.STOPS_SCHEMA))
 
 
 @pytest.fixture
