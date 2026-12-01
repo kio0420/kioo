@@ -133,6 +133,8 @@ for (const [county, gs] of [...byCounty.entries()].sort()) {
     result = { obj, s, tol };
     if (s.length < 900 * 1000) break;
   }
+  // 縣市名稱來自圖資，用來組檔名：只允許中文字，避免竄改的圖資把檔案寫到 outDir 外
+  if (!/^[\u4e00-\u9fff]+$/u.test(county)) throw new Error(`unexpected county name in atlas: ${JSON.stringify(county)}`);
   fs.writeFileSync(path.join(outDir, county + '.json'), result.s);
   report.push(`${county}\t${Object.keys(result.obj.villages).length}\t${(result.s.length / 1024).toFixed(0)}KB\ttol=${result.tol}\tdup=${result.obj.dupKeys.length}`);
 }

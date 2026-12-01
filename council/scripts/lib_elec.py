@@ -1,5 +1,8 @@
 """選舉資料解析共用函式（由 build.py 匯入；請以 python3 -I 執行 build.py）。"""
+import hashlib
+import os
 import re
+import zipfile
 import xlrd
 import openpyxl
 import warnings
@@ -12,6 +15,56 @@ COLS = ['有效票數', '無效票數', '投票數', '已領未投', '發出票�
 
 def dec_name(s):
     return re.sub(r'#U([0-9a-fA-F]{4})', lambda m: chr(int(m[1], 16)), s)
+
+
+# 解壓上限：中選會的投開票所明細 zip 解開後約數百 MB，留足餘裕，同時擋下壓縮炸彈。
+MAX_MEMBERS = 100_000
+MAX_MEMBER_BYTES = 512 * 1024 ** 2
+MAX_TOTAL_BYTES = 4 * 1024 ** 3
+
+
+def safe_extract(zip_path, out, *, max_members=MAX_MEMBERS,
+                 max_member_bytes=MAX_MEMBER_BYTES, max_total_bytes=MAX_TOTAL_BYTES):
+    """解壓 zip 到 out，並把 #Uxxxx 檔名轉回中文。回傳解碼後的成員名稱清單。
+
+    - 拒絕會寫到 out 以外的項目：../、絕對路徑，以及解碼 #U002f 後才出現的斜線（Zip Slip）。
+    - 限制成員數、單檔與總解壓量；邊解邊計數，不採信 zip 自己宣稱的大小（壓縮炸彈）。
+    """
+    root = os.path.realpath(out)
+    os.makedirs(root, exist_ok=True)
+    names = []
+    total = 0
+    with zipfile.ZipFile(zip_path) as z:
+        infos = z.infolist()
+        if len(infos) > max_members:
+            raise ValueError(f'壓縮檔內有 {len(infos)} 個項目，超過上限 {max_members}')
+        for info in infos:
+            name = dec_name(info.filename)
+            p = os.path.realpath(os.path.join(root, name))
+            if os.path.commonpath([root, p]) != root:
+                raise ValueError(f'壓縮檔內含不安全的路徑：{info.filename!r}')
+            names.append(name)
+            if info.is_dir():
+                os.makedirs(p, exist_ok=True)
+                continue
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            n = 0
+            with z.open(info) as src, open(p, 'wb') as dst:
+                while chunk := src.read(1 << 20):
+                    n += len(chunk)
+                    if n > max_member_bytes or total + n > max_total_bytes:
+                        raise ValueError(f'解壓量超過上限：{info.filename!r}')
+                    dst.write(chunk)
+            total += n
+    return names
+
+
+def file_sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        while chunk := f.read(1 << 20):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def norm_name(s):

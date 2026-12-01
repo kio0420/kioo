@@ -2,22 +2,17 @@
 
 用法：python3 -I verify_structure.py <zip 路徑> <解壓目錄>
 """
-import re, sys, zipfile, pathlib, collections
+import os, re, sys, pathlib, collections
 import xlrd, openpyxl
 
-ZIP, OUT = sys.argv[1], pathlib.Path(sys.argv[2])
-dec = lambda s: re.sub(r'#U([0-9a-fA-F]{4})', lambda m: chr(int(m[1], 16)), s)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I 不會加入腳本目錄
+from lib_elec import safe_extract  # noqa: E402
 
-# 1. 解壓並轉回中文檔名
-bad_names = 0
-with zipfile.ZipFile(ZIP) as z:
-    for info in z.infolist():
-        name = dec(info.filename)
-        if '#U' in name: bad_names += 1
-        p = OUT / name
-        if info.is_dir(): p.mkdir(parents=True, exist_ok=True); continue
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(z.read(info))
+ZIP, OUT = sys.argv[1], pathlib.Path(sys.argv[2])
+
+# 1. 解壓並轉回中文檔名（與 build.py 共用安全解壓：防 Zip Slip 與壓縮炸彈）
+names = safe_extract(ZIP, OUT)
+bad_names = sum('#U' in n for n in names)
 root = next(OUT.iterdir())
 issues = []
 def bad(msg): issues.append(msg)

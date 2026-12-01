@@ -33,23 +33,11 @@ def write_csv(path, header, rows):
 def extract(zip_path):
     out = os.path.join(ROOT, 'raw', 'extract')
     marker = os.path.join(out, '.done')
-    sig = str(os.path.getsize(zip_path))
+    sig = 'sha256:' + file_sha256(zip_path)  # 內容雜湊：同大小、不同內容的 zip 也會重新解壓
     if os.path.exists(marker) and open(marker).read() == sig:
         return out
     shutil.rmtree(out, ignore_errors=True)
-    root = os.path.realpath(out)
-    with zipfile.ZipFile(zip_path) as z:
-        for info in z.infolist():
-            p = os.path.realpath(os.path.join(root, dec_name(info.filename)))
-            # 防 Zip Slip：拒絕 ../、絕對路徑等會寫到解壓目錄外的項目（解碼 #U002f 後也要檢查）
-            if os.path.commonpath([root, p]) != root:
-                raise ValueError(f'壓縮檔內含不安全的路徑：{info.filename!r}')
-            if info.is_dir():
-                os.makedirs(p, exist_ok=True)
-                continue
-            os.makedirs(os.path.dirname(p), exist_ok=True)
-            with open(p, 'wb') as f:
-                f.write(z.read(info))
+    safe_extract(zip_path, out)  # 防 Zip Slip 與壓縮炸彈，見 lib_elec.safe_extract
     open(marker, 'w').write(sig)
     return out
 
@@ -299,7 +287,8 @@ def run_geo():
     """執行 geo.mjs，回傳 {縣市: set((行政區,村里))}（圖資）。"""
     topo = os.path.join(ROOT, 'node_modules', 'taiwan-atlas', 'villages-10t.json')
     if not os.path.exists(topo):
-        subprocess.check_call(['npm', 'install', '--no-audit', '--no-fund'], cwd=ROOT)
+        # 依 lockfile 安裝且不執行套件的安裝腳本，也不改寫 package-lock.json
+        subprocess.check_call(['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund'], cwd=ROOT)
     rawdir = os.path.join(ROOT, 'raw', 'geo_raw')
     subprocess.check_call(['node', os.path.join(HERE, 'geo.mjs'), topo, rawdir], cwd=ROOT, stdout=subprocess.DEVNULL)
     out = {}

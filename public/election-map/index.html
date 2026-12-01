@@ -595,7 +595,7 @@ function renderDetail(){
 function parseHash(){
   let x='';try{x=decodeURIComponent(location.hash.slice(1))}catch(e){}
   const[c,t]=x.split('/');
-  if(c&&D.counties[c]){return{county:c,town:t&&D.counties[c].towns[t]?t:null}}
+  if(c&&Object.hasOwn(D.counties,c)){return{county:c,town:t&&Object.hasOwn(D.counties[c].towns,t)?t:null}}
   return{county:null,town:null};
 }
 function apply(first){
