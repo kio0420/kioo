@@ -212,13 +212,18 @@ taipei-bus-pulse/
 
 ## 6. 資料量估計與保存策略
 
-| 表 | 每日筆數（估計） | Parquet 每日大小（估計） |
-|---|---|---|
-| bus_positions | 去重後約 300～500 萬 | ~50–100 MB |
-| bus_events | 約 100～200 萬 | ~20–40 MB |
-| eta_snapshots（只存變化） | 約 500～1,500 萬 | ~100–200 MB |
+> 實測：2026-12-01（週二）09:23–09:28（早上尖峰）收集 5 分鐘、15 輪，0 次失敗，合併（compact）後的大小如下。
+> 每日數字是「5 分鐘 × 288」的外推，因為取樣在尖峰，**應視為上限**；深夜（約 00–05 時）車輛很少，實際每日量估計為上限的 70–85%。還沒有完整 24 小時的實測，收集一天後請再更新。
 
-一個月約 5–10 GB。這是估計值，T04 完成並跑一天之後要用實際數字更新這張表。
+| 表 | 5 分鐘實測筆數 | Parquet 大小（zstd） | 每筆 | 每日筆數（外推上限） | 每日大小（外推上限） |
+|---|---|---|---|---|---|
+| bus_positions | 32,859 | 563 KB | 17.1 B | 約 950 萬 | 約 160 MB |
+| bus_events | 11,611 | 125 KB | 10.8 B | 約 330 萬 | 約 36 MB |
+| eta_snapshots（只存變化） | 165,082 | 553 KB | 3.3 B | 約 4,200～4,750 萬 | 約 160 MB |
+
+- eta_snapshots 比原先估計多：官方 ETA 每輪會跳動（通過門檻的那些，變動中位數約 40 秒），每輪約 1/3 的「正常 ETA」超過 30 秒門檻；第一輪則是 29,000 筆完整基準。
+- 合併時 row group 變大，壓縮率通常會再好一些。
+- 合計每日約 250–360 MB，**一個月約 8–11 GB**（原估計 5–10 GB）。
 
 - 資料不進 git；`data/` 加進 `.gitignore`。
 - 想分享資料集的話，用 GitHub Releases 上傳壓縮後的每月 Parquet，或放 Hugging Face Datasets。
@@ -287,3 +292,19 @@ taipei-bus-pulse/
 | BusEvent 漏報進站或離站 | arrivals 推算時允許只有單邊事件，dwell 設為 null |
 | 跨日班次（深夜車） | partition 依 data_time 的臺北日期；衍生計算時多讀前一天最後 2 小時 |
 | 收集器中斷造成資料缺口 | 記錄每輪 fetch 結果到 `fetch_log` 表，分析時可以排除缺口時段 |
+| 實測發現的未知代碼：`CarType=6`、`BusStatus=92/93`、`GoBack=""` | 存成 NULL，每種只記一次 warning，不讓整筆失敗 |
+| `Azimuth=65535` 代表方位未知（約 1% 的車） | 0–360 以外一律存成 NULL；地圖上改畫圓點 |
+| 同一輛實體公車用兩個 CarID 回報（例如 681-U5 與 EAL-0216 以數秒差距經過相同站） | 班距計算時，不同車在同一站 20 秒內的到站視為同一輛，只取第一筆（`headways.DUPLICATE_WINDOW_S`） |
+| 班距欄位 `peakHeadway="0715"` 是「7～15 分鐘」範圍，不是 hhmm | `parse_headway_minutes()` 取中位數（11 分）；只有 2 位數時直接當分鐘 |
+| DuckDB 檔案同時只能有一個寫入者 | 只有 `sync-static` 寫 `tbp.duckdb`；API、derive、report 都用記憶體中的 DuckDB 讀 Parquet，不會鎖檔。用 notebook 開 `tbp.duckdb` 請加 `read_only=True` |
+| Docker Hub 匿名拉取有速率限制 | Dockerfile 的基底映像可用 `PYTHON_IMAGE` 換成鏡像站，例如 `mirror.gcr.io/library/python:3.12-slim` |
+
+---
+
+## 12. 實作備註（與上文不同或補充的地方）
+
+- **ETA 變化判斷**（§5.2）：比較的是「預估到站時刻」（`feed_update_time + eta_seconds`），也就是先把上一次存的 ETA 扣掉經過的時間再比。否則一個正常倒數的 ETA 每 30 多秒就會被存一次。
+- **eta_accuracy**（§5.4）：因為 ETA 只存變化，「到站前 h 分鐘當時顯示的 ETA」= 該時刻之前最近一筆紀錄（ASOF JOIN），而且該紀錄不得超過 330 秒（5 分鐘強制重存 + 30 秒）。只用 `(route_id, stop_id)` 配對，不用 GoBack：站牌 ID 本身就分方向，而 EstimateTime 的 GoBack 代碼表不同。
+- **API 的路線 / 站牌**：讀 lake 裡最新的靜態快照；如果還沒有快照，API 自己抓 GetRoute / GetStop 放在記憶體（每 6 小時更新）。
+- **前端資料來源**：tcgbusfs 的 blob 回應 `Access-Control-Allow-Origin: *`，所以 `web/` 除了接 API，也能在瀏覽器裡直接讀開放資料（`DATA_MODE = "direct"`）。GitHub Pages 版本預設就是這樣，不需要任何伺服器。
+- **CI 與 Pages**：本專案放在 `kio0420/kioo` repo 的 `taipei-bus-pulse/` 子目錄，所以 workflow 在 repo 根目錄：`.github/workflows/tbp-ci.yml`（lint / test）；地圖由既有的 `.github/workflows/deploy.yml` 一起發布到 `https://kio0420.github.io/kioo/taipei-bus-pulse/`（同一個 repo 只能有一個 Pages 部署，所以沒有另開 `pages.yml`）。
