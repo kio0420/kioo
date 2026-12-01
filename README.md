@@ -63,3 +63,18 @@ npm run build    # 型別檢查 + 產生 dist/（可部署到任何靜態主機�
 
 - `public/election-map/`：115 年九合一選舉＋公投第 22 案的全台互動地圖（純靜態），建置時複製到 `dist/election-map/`，網址 `https://kio0420.github.io/kioo/election-map/`。
 - `council/`：議員選舉分析網站（Python 資料處理＋純靜態前端，說明見 `council/README.md`）。部署時由 `.github/workflows/deploy.yml` 把 `council/index.html`、`council/web/`、`council/data/`（不含 `data/long/`）複製到 `dist/council/`，網址 `https://kio0420.github.io/kioo/council/`。
+
+## 授權與第三方素材
+
+本 repo 的原始碼採 MIT 授權（`LICENSE`；`taipei-bus-pulse/` 另有自己的 `LICENSE`）。各網站使用的第三方資料、圖資與圖片，以及授權說明的位置如下：
+
+| 網站 | 第三方素材 | 授權說明位置 |
+|---|---|---|
+| 十二向度 | 12axes 的題目與意識形態資料（MIT） | `LICENSE` 末段、`NOTICE`、網站「授權與來源」頁 |
+| 星語塔羅 | 1909 年萊德偉特牌面（公有領域）；哈伯星雲照片 NGC 6751（NASA/ESA，CC BY 4.0） | `public/tarot/img/cards/CREDITS.md`、`public/tarot/img/deco/CREDITS.md`、網站頁尾 |
+| 九合一選舉地圖 | 中選會開票資料；taiwan-atlas 鄉鎮市區界線（MIT，源自內政部國土測繪中心開放資料，政府資料開放授權條款第 1 版） | 網站頁尾 |
+| 議員選舉分析 | 中選會選舉資料庫；taiwan-atlas 村里界（MIT，源自內政部國土測繪中心開放資料，政府資料開放授權條款第 1 版） | 網站頁尾、`council/README.md` |
+| 美國期中選舉地圖 | FiveThirtyEight、MIT Election Data + Science Lab 等歷屆結果；us-atlas 州界（ISC）；人口普查局 TIGER/Line 選區（公有領域）與 rgao/redistricting_tracker | 網站頁尾、`election-map/data/district-map-sources.json` |
+| 臺北公車脈動 | 臺北市公共運輸處公車動態資料（政府資料開放授權條款第 1 版）；OpenFreeMap 底圖與 OpenStreetMap 資料；MapLibre GL JS（BSD-3-Clause） | 網站頁尾、`taipei-bus-pulse/README.md` |
+
+字型使用 Google Fonts（SIL Open Font License），不需在頁面署名。新增第三方素材時，請把來源與授權補進上表與對應的說明位置。
