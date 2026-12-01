@@ -9,7 +9,7 @@ import duckdb
 import pyarrow as pa
 
 from tbp.derive.schemas import DERIVED_SCHEMAS
-from tbp.feeds.models import TAIPEI
+from tbp.feeds.models import TAIPEI, City
 from tbp.storage.lake import write_partition
 
 
@@ -30,12 +30,24 @@ def day_bounds(day: date) -> tuple[datetime, datetime]:
     return start, start + timedelta(days=1)
 
 
+def city_literal(city: City) -> str:
+    return f"'{City(city).value}'"
+
+
 def write_derived(
-    con: duckdb.DuckDBPyConnection, lake_dir: Path, table: str, day: date, sql: str
+    con: duckdb.DuckDBPyConnection,
+    lake_dir: Path,
+    table: str,
+    city: City,
+    day: date,
+    sql: str,
 ) -> int:
-    """Run ``sql`` and write the result as ``derived/<table>/date=<day>/data.parquet``."""
+    """Run ``sql`` and write it as ``derived/<table>/city=<city>/date=<day>/data.parquet``."""
     schema = DERIVED_SCHEMAS[table]
     result: pa.Table = con.sql(sql).to_arrow_table()
     result = result.select(schema.names).cast(schema)
-    write_partition(lake_dir / "derived", table, day, result)
+    bad = set(result.column("city").to_pylist()) - {city.value}
+    if bad:
+        raise RuntimeError(f"{table}: rows of other cities {bad} in the {city.value} output")
+    write_partition(lake_dir / "derived", table, city, day, result)
     return int(result.num_rows)
