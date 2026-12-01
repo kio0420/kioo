@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     flush_interval_s: int = 300
     max_buffer_records: int = 200_000
     http_timeout_s: float = 20
+    # Size limits for one feed download (the largest real files are ~1.5 MB compressed and
+    # ~10.5 MB decoded): protect the collector and the API from oversized or gzip-bomb payloads.
+    max_feed_bytes: int = 20_000_000
+    max_feed_decoded_bytes: int = 100_000_000
     user_agent: str = "taipei-bus-pulse/0.2 (+https://github.com/kio0420/kioo)"
     retention_days: int = 90
     health_log_interval_s: int = 300
@@ -71,6 +75,15 @@ class Settings(BaseSettings):
             raise ValueError(f"poll_interval_s must be >= {MIN_POLL_INTERVAL_S} seconds (got {v})")
         return v
 
+    @field_validator("retention_days")
+    @classmethod
+    def _retention_positive(cls, v: int) -> int:
+        # 0 or a negative value would make `compact --prune` delete everything (including
+        # today's partitions); there is no "keep forever" value, use a large number instead.
+        if v < 1:
+            raise ValueError(f"retention_days must be >= 1 (got {v})")
+        return v
+
     @field_validator("base_url")
     @classmethod
     def _trailing_slash(cls, v: str) -> str:
@@ -97,6 +110,11 @@ class Settings(BaseSettings):
     @property
     def db_path(self) -> Path:
         return self.data_dir / "tbp.duckdb"
+
+    @property
+    def duckdb_temp_dir(self) -> Path:
+        """Where DuckDB spills large sorts/joins (must be writable; see db.memory_connect)."""
+        return self.data_dir / ".duckdb_tmp"
 
     @property
     def quarantine_dir(self) -> Path:

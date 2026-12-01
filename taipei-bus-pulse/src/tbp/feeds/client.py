@@ -29,6 +29,9 @@ from tbp.feeds.models import (
 log = logging.getLogger(__name__)
 
 DEFAULT_RETRY_DELAYS: tuple[float, ...] = (1.0, 2.0, 4.0)
+# Defaults for callers without Settings (tests, notebooks); FeedClient uses the Settings values.
+MAX_FEED_BYTES = 20_000_000
+MAX_DECODED_BYTES = 100_000_000
 
 
 class FeedError(Exception):
@@ -43,10 +46,26 @@ class FeedFetchError(FeedError):
     """The feed could not be downloaded after retries."""
 
 
-def decode_payload(raw: bytes) -> dict[str, Any]:
-    """gunzip (when compressed) + utf-8-sig + json.loads; raises FeedFormatError."""
+def _gunzip_limited(raw: bytes, max_decoded: int) -> bytes:
+    """Decompress one gzip member, refusing to produce more than ``max_decoded`` bytes."""
+    d = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    data = d.decompress(raw, max_decoded + 1)
+    if len(data) > max_decoded or d.unconsumed_tail:
+        raise FeedFormatError(f"decompressed payload exceeds {max_decoded} bytes")
+    if not d.eof:
+        raise FeedFormatError("cannot decode payload: truncated gzip data")
+    return data
+
+
+def decode_payload(raw: bytes, max_decoded: int = MAX_DECODED_BYTES) -> dict[str, Any]:
+    """gunzip (when compressed) + utf-8-sig + json.loads; raises FeedFormatError.
+
+    Decompression output is capped at ``max_decoded`` bytes (gzip-bomb protection).
+    """
+    if len(raw) > max_decoded:
+        raise FeedFormatError(f"payload exceeds {max_decoded} bytes")
     try:
-        data = gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
+        data = _gunzip_limited(raw, max_decoded) if raw[:2] == b"\x1f\x8b" else raw
         obj = json.loads(data.decode("utf-8-sig"))
     except (OSError, EOFError, zlib.error, UnicodeDecodeError, json.JSONDecodeError) as e:
         raise FeedFormatError(f"cannot decode payload: {e}") from e
@@ -56,7 +75,12 @@ def decode_payload(raw: bytes) -> dict[str, Any]:
 
 
 def parse_feed(
-    city: City, feed: FeedName, raw: bytes, fetched_at: datetime | None = None
+    city: City,
+    feed: FeedName,
+    raw: bytes,
+    fetched_at: datetime | None = None,
+    *,
+    max_decoded: int = MAX_DECODED_BYTES,
 ) -> FeedSnapshot[Any]:
     """Parse raw feed bytes into a snapshot without any network access.
 
@@ -65,7 +89,7 @@ def parse_feed(
     a BOM (Taipei) and without one (New Taipei) both work.
     """
     fetched_at = fetched_at or datetime.now(UTC)
-    obj = decode_payload(raw)
+    obj = decode_payload(raw, max_decoded)
     essential = obj.get("EssentialInfo") or {}
     try:
         update_time = parse_taipei_time(str(essential["UpdateTime"]), UPDATE_TIME_FORMAT)
@@ -118,7 +142,8 @@ class FeedClient:
             headers={"User-Agent": self.settings.user_agent},
             timeout=self.settings.http_timeout_s,
             transport=self._transport,
-            follow_redirects=True,
+            # The feed URLs are fixed; a redirect to another host is never expected.
+            follow_redirects=False,
         )
         return self
 
@@ -138,7 +163,22 @@ class FeedClient:
     def url_for(self, city: City, feed: FeedName) -> str:
         return f"{self.settings.url_for(city)}{feed.value}.gz"
 
-    async def _get(self, city: City, feed: FeedName, conditional: bool) -> httpx.Response | None:
+    async def _read_limited(self, resp: httpx.Response, label: str) -> bytes:
+        """Read the raw (not content-decoded) body, refusing more than max_feed_bytes."""
+        limit = self.settings.max_feed_bytes
+        declared = resp.headers.get("Content-Length")
+        if declared and declared.isdigit() and int(declared) > limit:
+            raise FeedFormatError(f"{label}: response is {declared} bytes (limit {limit})")
+        buf = bytearray()
+        async for chunk in resp.aiter_raw():
+            buf += chunk
+            if len(buf) > limit:
+                raise FeedFormatError(f"{label}: response exceeds {limit} bytes")
+        return bytes(buf)
+
+    async def _get(
+        self, city: City, feed: FeedName, conditional: bool
+    ) -> tuple[bytes, httpx.Headers] | None:
         if self._client is None:
             raise RuntimeError("FeedClient must be used as an async context manager")
         key = (city, feed)
@@ -151,15 +191,19 @@ class FeedClient:
         last_error: Exception | None = None
         for attempt in range(attempts):
             try:
-                resp = await self._client.get(self.url_for(city, feed), headers=headers)
-                if resp.status_code == 304:
-                    return None
-                if resp.status_code >= 500:
-                    raise httpx.HTTPStatusError(
-                        f"server error {resp.status_code}", request=resp.request, response=resp
-                    )
-                resp.raise_for_status()
-                return resp
+                req = self._client.build_request("GET", self.url_for(city, feed), headers=headers)
+                resp = await self._client.send(req, stream=True)
+                try:
+                    if resp.status_code == 304:
+                        return None
+                    if resp.status_code >= 500:
+                        raise httpx.HTTPStatusError(
+                            f"server error {resp.status_code}", request=resp.request, response=resp
+                        )
+                    resp.raise_for_status()
+                    return await self._read_limited(resp, label), resp.headers
+                finally:
+                    await resp.aclose()
             except (httpx.TransportError, httpx.HTTPStatusError) as e:
                 is_client_error = (
                     isinstance(e, httpx.HTTPStatusError) and e.response.status_code < 500
@@ -176,18 +220,20 @@ class FeedClient:
         self, city: City, feed: FeedName, *, conditional: bool = True
     ) -> FeedSnapshot[Any] | None:
         """Fetch and parse one city's feed. Returns ``None`` on 304 Not Modified."""
-        resp = await self._get(city, feed, conditional)
-        if resp is None:
+        got = await self._get(city, feed, conditional)
+        if got is None:
             return None
+        raw, resp_headers = got
         fetched_at = datetime.now(UTC)
-        raw = resp.content
         try:
-            snap = parse_feed(city, feed, raw, fetched_at)
+            snap = parse_feed(
+                city, feed, raw, fetched_at, max_decoded=self.settings.max_feed_decoded_bytes
+            )
         except FeedFormatError:
             path = self._quarantine(city, feed, raw, fetched_at)
             log.error("%s %s: malformed payload saved to %s", city.value, feed.value, path)
             raise
-        if lm := resp.headers.get("Last-Modified"):
+        if lm := resp_headers.get("Last-Modified"):
             self._last_modified[(city, feed)] = lm
         return snap
 

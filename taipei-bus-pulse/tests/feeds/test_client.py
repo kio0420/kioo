@@ -136,3 +136,36 @@ def test_invalid_records_are_counted() -> None:
 def test_plain_json_without_gzip_is_accepted() -> None:
     raw = gzip.decompress(make_payload("2026/12/01 09:04:00", []))
     assert parse_feed(City.TPE, FeedName.BUS_DATA, raw).records == []
+
+
+def test_gzip_bomb_is_rejected() -> None:
+    from tbp.feeds.client import decode_payload
+
+    bomb = gzip.compress(b'{"BusInfo": [], "x": "' + b"a" * 5_000_000 + b'"}')
+    assert len(bomb) < 20_000
+    with pytest.raises(FeedFormatError, match="exceeds 1000000 bytes"):
+        decode_payload(bomb, max_decoded=1_000_000)
+    assert decode_payload(bomb, max_decoded=6_000_000)["BusInfo"] == []
+    with pytest.raises(FeedFormatError, match="truncated"):
+        decode_payload(bomb[:-20])
+
+
+@respx.mock
+async def test_oversized_response_is_rejected(settings: Settings) -> None:
+    s = settings.model_copy(update={"max_feed_bytes": 1000})
+    respx.get(TPE_URL).mock(return_value=ok(City.TPE))
+    async with FeedClient(s, retry_delays=()) as c:
+        with pytest.raises(FeedFormatError, match="limit 1000|exceeds 1000"):
+            await c.fetch(City.TPE, FeedName.BUS_DATA)
+
+
+@respx.mock
+async def test_redirects_are_not_followed(settings: Settings) -> None:
+    respx.get(TPE_URL).mock(
+        return_value=httpx.Response(302, headers={"Location": "https://evil.example/x.gz"})
+    )
+    evil = respx.get("https://evil.example/x.gz").mock(return_value=ok(City.TPE))
+    async with client(settings) as c:
+        with pytest.raises(FeedFetchError):
+            await c.fetch(City.TPE, FeedName.BUS_DATA)
+    assert not evil.called

@@ -186,6 +186,34 @@ def test_prune(tmp_path: Path) -> None:
     assert lake.partition_dates(tmp_path / "static", "routes")  # static snapshots are kept
 
 
+def test_prune_never_deletes_recent_partitions(tmp_path: Path) -> None:
+    for back in (0, 1, 2):
+        lake.append_records(
+            tmp_path, "bus_positions", [pos(1, at(TODAY - timedelta(days=back), 8))]
+        )
+    with pytest.raises(ValueError):
+        lake.prune(tmp_path, 0, today=TODAY)
+    with pytest.raises(ValueError):
+        lake.prune(tmp_path, -1, today=TODAY)
+    assert len(lake.partitions(tmp_path, "bus_positions")) == 3
+    lake.prune(tmp_path, 1, today=TODAY)
+    days = [d for _, d in lake.partitions(tmp_path, "bus_positions")]
+    assert days == [TODAY - timedelta(days=1), TODAY]
+
+
+@pytest.mark.parametrize("value", ["0", "-1"])
+def test_settings_reject_non_positive_retention(
+    value: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from pydantic import ValidationError
+
+    from tbp.config import Settings
+
+    monkeypatch.setenv("TBP_RETENTION_DAYS", value)
+    with pytest.raises(ValidationError, match="retention_days"):
+        Settings()
+
+
 def write_static(tmp_path: Path) -> None:
     def row(schema: pa.Schema, **kw: Any) -> dict[str, Any]:
         return {c: None for c in schema.names} | kw
@@ -250,3 +278,15 @@ def test_legacy_partitions_detected(tmp_path: Path) -> None:
         "date=2026-11-30"
     ]
     assert lake.partitions(tmp_path, "bus_positions") == []
+
+
+def test_memory_connect_spills_into_given_dir(tmp_path: Path) -> None:
+    from tbp.storage import db as tbp_db
+
+    spill = tmp_path / "data" / ".duckdb_tmp"
+    con = tbp_db.memory_connect(spill)
+    try:
+        row = con.execute("SELECT current_setting('temp_directory')").fetchone()
+    finally:
+        con.close()
+    assert row is not None and row[0] == str(spill) and spill.is_dir()

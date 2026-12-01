@@ -61,6 +61,8 @@ uv run tbp query --city NTPC --route-id 16487
 - 有多個結果、而且沒有唯一的完全相同名稱時，會列出清單和每條路線的 `--city … --route-id …` 查詢指令。
 - 預估到站顯示「N 分」「進站中」或狀態（尚未發車、交管不停靠、末班車已過、今日未營運），另附上下車限制（只能下車／只能上車）。
 - 路線、站牌優先讀 `data/lake/static` 的最新快照（`sync-static` 產生），沒有快照時直接抓 GetRoute / GetStop。
+- `sync-static` 會檢查新資料：筆數為 0、無效紀錄超過 20%，或比上一份快照少一半以上時，拒絕寫入並回報錯誤，避免官方資料出錯時清空路線。確認官方資料確實大幅變動時，可以加 `--force` 強制寫入。
+- `derive`、`compact` 處理大量資料時，DuckDB 會把超出記憶體的部分暫存到 `<資料目錄>/.duckdb_tmp`。一整天的預估到站約 4,500 萬筆，建議主機至少有 2 GB RAM，並在資料目錄保留數 GB 的空間。
 
 所有設定都用環境變數（前綴 `TBP_`）或 `.env` 檔調整，例如：
 
@@ -70,9 +72,11 @@ uv run tbp query --city NTPC --route-id 16487
 | `TBP_DATA_DIR` | `data` | 資料目錄 |
 | `TBP_POLL_INTERVAL_S` | `20` | 輪詢間隔（不得低於 15） |
 | `TBP_FLUSH_INTERVAL_S` | `300` | 收集器寫檔間隔 |
-| `TBP_RETENTION_DAYS` | `90` | `compact --prune` 保留天數 |
+| `TBP_RETENTION_DAYS` | `90` | `compact --prune` 保留天數，必須 ≥ 1；不論設定多少，今天和昨天的分區都不會被刪除 |
 | `TBP_API_LIVE_POLL` | `true` | API 是否自己抓即時資料 |
 | `TBP_API_CORS_ORIGINS` | `["*"]` | API 允許的來源 |
+| `TBP_MAX_FEED_BYTES` | `20000000` | 單一資料檔下載的大小上限（實際最大約 1.5 MB） |
+| `TBP_MAX_FEED_DECODED_BYTES` | `100000000` | 解壓後的大小上限（實際最大約 10.5 MB），防止壓縮炸彈 |
 
 ## Docker 部署
 

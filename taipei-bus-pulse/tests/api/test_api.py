@@ -371,3 +371,18 @@ def test_health_does_not_leak_error_details(
     assert ntpc.endswith("route/stop refresh: OSError")
     # operators still get the full details in the log
     assert secret_host in caplog.text and secret_path in caplog.text
+
+
+def test_duplicate_city_does_not_multiply_features(settings: Settings) -> None:
+    c = make_client(settings)
+    once = features(c, "?city=TPE")
+    assert len(features(c, "?city=" + ",".join(["TPE", "tpe", "臺北市"]))) == len(once)
+    assert c.get("/live/buses.geojson?city=" + ",".join(["TPE"] * 1000)).status_code == 422
+    both = features(c, "?city=TPE,NTPC,TPE")
+    assert len(both) == len(once) + len(features(c, "?city=NTPC"))
+
+
+def test_city_not_served_is_rejected(settings: Settings) -> None:
+    c = make_client(settings, cities=[City.TPE])
+    r = c.get("/live/buses.geojson?city=TPE,NTPC")
+    assert r.status_code == 422 and "NTPC" in r.json()["detail"]

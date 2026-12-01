@@ -299,3 +299,26 @@ def test_cli_query_list_and_route(settings: Settings, monkeypatch: pytest.Monkey
     missing = runner.invoke(app, ["query", "沒有這條"], env=env)
     assert missing.exit_code == 1
     get_settings.cache_clear()
+
+
+def test_render_does_not_parse_markup_from_feed_data(cat: RouteCatalog) -> None:
+    import io
+
+    from rich.console import Console
+
+    from tbp.query import RouteMatch
+    from tbp.render import print_matches
+
+    m = RouteMatch(
+        city=City.TPE,
+        route_id=1,
+        name_zh="[/x]",
+        departure_zh="[link=https://evil.example]甲",
+        destination_zh="乙",
+        providers=("[bold]X客運",),
+        rank=0,
+    )
+    out = io.StringIO()
+    print_matches(Console(file=out, width=200, color_system=None), [m])
+    text = out.getvalue()
+    assert "[/x]" in text and "[link=https://evil.example]甲" in text and "[bold]X客運" in text

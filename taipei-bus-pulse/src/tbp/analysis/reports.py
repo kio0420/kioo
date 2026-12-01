@@ -132,7 +132,7 @@ def build_report(
     cities: Sequence[City] | None = None,
 ) -> ReportResult:
     """Build the report for the given cities (default: all cities in the lake)."""
-    con = db.memory_connect()
+    con = db.memory_connect(settings.duckdb_temp_dir)
     try:
         db.register_lake_views(con, settings.lake_dir)
         return _build(con, start, end, out, route, list(cities) if cities else None)

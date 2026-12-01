@@ -12,7 +12,7 @@ import logging
 import signal
 import time
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
@@ -42,6 +42,7 @@ class FeedStats:
     not_modified: int = 0
     error: int = 0
     written: int = 0
+    dropped: int = 0  # rows that could not be stored (bad values, or a buffer overflow)
 
 
 class Collector:
@@ -212,26 +213,52 @@ class Collector:
         for table, rows in self.buffer.items():
             if not rows:
                 continue
+            rejected: list[Mapping[str, Any]] = []
             try:
-                append_records(self.settings.lake_dir, table, rows, now)
+                # all-or-nothing per table, so keeping the rows for a retry never duplicates
+                append_records(self.settings.lake_dir, table, rows, now, rejected=rejected)
             except Exception:
                 log.exception("flush of %s (%d rows) failed", table, len(rows))
                 if len(rows) <= 2 * self.settings.max_buffer_records:
-                    continue  # keep buffered and retry at the next flush
+                    continue  # nothing was written: keep buffered and retry at the next flush
                 log.error("dropping %d buffered %s rows to bound memory", len(rows), table)
+                self._count(table, rows, "dropped")
+                self.buffer[table] = []
+                continue
+            if rejected:
+                log.warning(
+                    "%s: dropped %d rows that cannot be stored (value out of range or wrong "
+                    "type); first: %r",
+                    table,
+                    len(rejected),
+                    dict(rejected[0]),
+                )
+                self._count(table, rejected, "dropped")
+                bad = {id(r) for r in rejected}
+                rows = [r for r in rows if id(r) not in bad]
             if table != "fetch_log":
                 total += len(rows)
-                per_city = Counter(City(r["city"]) for r in rows)
-                for feed, t in FEED_TABLE.items():
-                    if t != table:
-                        continue
-                    for city, n in per_city.items():
-                        if (city, feed) in self.stats:
-                            self.stats[(city, feed)].written += n
+            self._count(table, rows, "written")
             self.buffer[table] = []
         self._last_flush = time.monotonic()
         log.info("flushed %d rows", total)
         return total
+
+    def _count(self, table: str, rows: Sequence[Mapping[str, Any]], field: str) -> None:
+        """Add rows to the per-(city, feed) ``written`` or ``dropped`` counters."""
+        if table == "fetch_log":
+            return
+        per_city: Counter[City] = Counter()
+        for r in rows:
+            with contextlib.suppress(KeyError, ValueError):
+                per_city[City(r["city"])] += 1
+        for feed, t in FEED_TABLE.items():
+            if t != table:
+                continue
+            for city, n in per_city.items():
+                if (city, feed) in self.stats:
+                    st = self.stats[(city, feed)]
+                    setattr(st, field, getattr(st, field) + n)
 
     def _maybe_log_health(self) -> None:
         if time.monotonic() - self._last_health >= self.settings.health_log_interval_s:
@@ -243,6 +270,7 @@ class Collector:
         for city in self.cities:
             parts = [
                 f"{f.value}: ok={s.ok} 304={s.not_modified} err={s.error} written={s.written}"
+                + (f" dropped={s.dropped}" if s.dropped else "")
                 for (c, f), s in self.stats.items()
                 if c == city
             ]
