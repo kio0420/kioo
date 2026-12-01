@@ -1,6 +1,6 @@
 # taipei-bus-pulse 設計文件
 
-> 持續收集臺北市公車動態資料，存成可分析的歷史資料庫，並提供即時地圖。
+> 持續收集雙北（臺北市、新北市）公車動態資料，存成可分析的歷史資料庫，並提供即時地圖。
 > 同時支援「研究分析」（歷史資料、統計）與「專題作品」（即時展示）兩種用途。
 
 ---
@@ -32,8 +32,15 @@
 
 ## 2. 資料來源（已實測，2026-12-01）
 
-Base URL：`https://tcgbusfs.blob.core.windows.net/blobbus/`
-免註冊、免金鑰。授權：政府資料開放授權條款第 1 版（使用時須標示出處）。
+臺北市和新北市由同一個平台提供，格式完全相同，只差網址路徑：
+
+| 城市 | 代碼 | Base URL |
+|---|---|---|
+| 臺北市 | `TPE` | `https://tcgbusfs.blob.core.windows.net/blobbus/` |
+| 新北市 | `NTPC` | `https://tcgbusfs.blob.core.windows.net/ntpcbus/` |
+
+免註冊、免金鑰，兩邊都回 `Access-Control-Allow-Origin: *`（瀏覽器可以直接抓）。授權：政府資料開放授權條款第 1 版（使用時須標示出處）。
+下表是臺北市的實測筆數；新北市約 1,700 台車、Route 1,118 列（1,018 個附屬路線、638 條主路線）、Stop 約 3.3 萬筆、EstimateTime 約 3.4 萬筆。
 
 | Feed | 檔名 | 類型 | 實測筆數 | 更新頻率 | 用途 |
 |---|---|---|---|---|---|
@@ -43,6 +50,17 @@ Base URL：`https://tcgbusfs.blob.core.windows.net/blobbus/`
 | Route | GetRoute.gz | 靜態 | ~790 | 每日 | 路線、附屬路線、首末班、班距 |
 | Stop | GetStop.gz | 靜態 | ~28,800 | 每日 | 站牌、站序、座標 |
 | StopLocation / PathDetail / TimeTable 等 | 見官方 API 文件 | 靜態 | — | 每日 | 需要時再接 |
+
+### 新北市與臺北市的差異（實測，全部都要處理）
+
+1. **BOM**：臺北的檔案有 UTF-8 BOM，新北沒有。一律用 `utf-8-sig` 解碼（兩種都能讀），兩種都有測試。
+2. **城市只能看網址**：兩邊的 `EssentialInfo.Location.name` 都寫「台北市」。城市由「從哪個網址抓的」決定（`parse_feed(city, ...)`），禁止用 EssentialInfo 判斷。
+3. **ID 不保證跨城市唯一**：主路線 Id、站牌 Id、CarID 目前兩城市不重疊，但新北 CarID 是小整數（例如 2046）、臺北是 9 位數，官方沒保證不撞號 → 所有唯一鍵、去重鍵、join、`PARTITION BY` 都要加 `city`。
+4. **路線名稱不跨城市**：兩城市沒有同名路線；跨市聯營路線只出現在其中一個城市的 feed（例如 307 只在臺北）。查路線時要同時查兩城市（`tbp.query.search_routes`）。
+5. 新北的 Route **沒有 `genus` 欄位**（模型本來就忽略多餘欄位，不受影響）。
+6. 兩邊都有文件沒寫的 **CarType**（臺北 `"6"`、新北 `"5"`），轉成 NULL 並記一次 warning，不讓整筆失敗。
+7. **RouteID 的雙重意義在新北同樣成立**：BusData / BusEvent 的 `RouteID` = `Route.pathAttributeId`；EstimateTime 的 `RouteID` = `Route.Id`。
+8. **GetRoute 每一列是「附屬路線 × 業者」**：聯營路線會因多家業者而重複（臺北 792 列只有 723 個 pathAttributeId，新北 1,118 列只有 1,018 個），部分列完全相同；但每個 pathAttributeId 只對應一個主路線 Id。`static_sync` 會把它整理成 `routes`（每條主路線一列，`providers` 是業者清單）與 `sub_routes`（每個附屬路線一列），見 §5.3。
 
 ### 檔案格式
 - gzip 壓縮的 JSON，**編碼是 UTF-8 with BOM**，要用 `utf-8-sig` 解碼。
@@ -150,12 +168,17 @@ taipei-bus-pulse/
 │   │   ├── headways.py
 │   │   └── eta_accuracy.py
 │   ├── analysis/reports.py
-│   ├── api/app.py
-│   └── cli.py                 # typer：tbp collect / sync-static / compact / derive / report / serve
+│   ├── api/app.py, api/live.py
+│   ├── catalog.py             # 雙北路線／站牌目錄（lake 快照或即時 feed）
+│   ├── query.py               # 跨城市路線搜尋、路線即時到站
+│   ├── render.py              # tbp query 的表格輸出（rich）
+│   └── cli.py                 # typer：tbp collect / sync-static / compact / derive / report / serve / query
 ├── web/index.html             # MapLibre 即時地圖
 ├── tests/
-│   ├── fixtures/*.sample.gz   # 真實資料節錄（2026-12-01）
+│   ├── fixtures/tpe/*.sample.gz   # 臺北真實資料節錄（2026-12-01，有 BOM）
+│   ├── fixtures/ntpc/*.sample.gz  # 新北真實資料節錄（2026-12-01，無 BOM）
 │   └── ...
+├── scripts/                   # make_fixtures.py、migrate_add_city.py
 ├── deploy/
 │   ├── Dockerfile
 │   ├── docker-compose.yml
@@ -169,33 +192,39 @@ taipei-bus-pulse/
 
 ### 5.1 原始資料表（lake）
 
-每個動態 feed 都多加三個欄位：
+路徑：`data/lake/<table>/city=<TPE|NTPC>/date=YYYY-MM-DD/*.parquet`（兩層 hive partition；derived、static 快照、fetch_log 也一樣）。
+
+每個表都有 `city` 欄位（字串 `TPE` / `NTPC`，檔案裡存一份、路徑也有一份，DuckDB 用 `hive_partitioning = true` 讀時會合併）。動態 feed 另外多加：
 - `fetched_at`（timestamptz, UTC）：我們下載的時間
 - `feed_update_time`（timestamp, Asia/Taipei）：`EssentialInfo.UpdateTime`
-- `date`（partition key, 依臺北時間）
+- `date`（partition key, 依臺北時間，只在路徑裡）
 
 **bus_positions**（BusData）
-`car_id int64, bus_id str, provider_id int32, station_id int32, sub_route_id int32, go_back int8, duty_status int8, bus_status int8, car_type int8, lon float64, lat float64, speed_kmh float32, azimuth int16, data_time timestamp`
+`city str, car_id int64, bus_id str, provider_id int32, station_id int32, sub_route_id int32, go_back int8, duty_status int8, bus_status int8, car_type int8, lon float64, lat float64, speed_kmh float32, azimuth int16, data_time timestamp`
 
 **bus_events**（BusEvent）
-`car_id, bus_id, provider_id, sub_route_id, go_back, stop_id int32, car_on_stop int8, duty_status, bus_status, car_type, data_time`
+`city, car_id, bus_id, provider_id, sub_route_id, go_back, stop_id int32, car_on_stop int8, duty_status, bus_status, car_type, data_time`
 
 **eta_snapshots**（EstimateTime）
-`route_id int32, stop_id int32, go_back int8, eta_seconds int32 (null 代表特殊值), eta_code int8 (特殊值 -1~-4，正常為 0)`
+`city str, route_id int32, stop_id int32, go_back int8, eta_seconds int32 (null 代表特殊值), eta_code int8 (特殊值 -1~-4，正常為 0)`
 
 ### 5.2 去重規則
 | Feed | 唯一鍵 | 說明 |
 |---|---|---|
-| bus_positions | (car_id, data_time) | 車機沒有回報新資料時，同一筆會一直出現 |
-| bus_events | (car_id, stop_id, car_on_stop, data_time) | |
-| eta_snapshots | 不去重，改成**只存變化**：(route_id, stop_id, go_back) 的 eta 跟上一次相比，差距超過 30 秒或狀態改變才存 | 否則一天會有約 1.3 億筆 |
+| bus_positions | (city, car_id, data_time) | 車機沒有回報新資料時，同一筆會一直出現 |
+| bus_events | (city, car_id, stop_id, car_on_stop, data_time) | |
+| eta_snapshots | 不去重，改成**只存變化**：(city, route_id, stop_id, go_back) 的 eta 跟上一次相比，差距超過 30 秒或狀態改變才存 | 否則一天會有約 1.3 億筆 |
 
-去重狀態放在記憶體（上一輪的 key set / 上一次的值）；重啟後第一輪可能會有少量重複，衍生資料計算時再用 `DISTINCT` 處理。
+去重狀態放在記憶體（上一輪的 key set / 上一次的值），**每個城市各自保留輪次紀錄**；重啟後第一輪可能會有少量重複，衍生資料計算時再用 `DISTINCT` 處理。
 
 ### 5.3 靜態資料（DuckDB 表，每日覆寫，同時保留每日快照到 lake）
-- `routes`：Id、pathAttributeId、nameZh、departureZh、destinationZh、首末班、peakHeadway、offPeakHeadway、providerName…
-- `stops`：Id、routeId、goBack、seqNo、nameZh、lon、lat、stopLocationId、pgp
-- `sub_route_map`（view）：`pathAttributeId → Id`，就是 §2 的 RouteID 對照
+- `routes`：唯一鍵 **(city, id)**。nameZh、departureZh、destinationZh、首末班、peakHeadway、offPeakHeadway、`providers`（業者清單）、`sub_route_count`。
+- `sub_routes`：唯一鍵 **(city, path_attribute_id)**。`route_id`、name_zh、path_attribute_name、起訖、`providers`、班距。
+- `stops`：唯一鍵 (city, id)。routeId、goBack、seqNo、nameZh、lon、lat、stopLocationId、pgp
+- `sub_route_map`（view，從 `sub_routes` 產生）：`(city, sub_route_id) → route_id`，就是 §2 的 RouteID 對照
+- `route_names`（view）：`routes` 的別名欄位；`route_stops`（view）：站序 + 與前一站距離，`PARTITION BY city, route_id, go_back`
+
+快照存在 `data/lake/static/{routes,sub_routes,stops}/city=<CITY>/date=.../data.parquet`。DuckDB 檔 `data/tbp.duckdb` 只有 `sync-static` 會寫；derive、report、API 都用記憶體中的 DuckDB 讀 lake 快照，不會鎖檔。
 
 ### 5.4 衍生資料
 **stop_arrivals**：每台車每次停靠一筆
@@ -224,6 +253,7 @@ taipei-bus-pulse/
 - eta_snapshots 比原先估計多：官方 ETA 每輪會跳動（通過門檻的那些，變動中位數約 40 秒），每輪約 1/3 的「正常 ETA」超過 30 秒門檻；第一輪則是 29,000 筆完整基準。
 - 合併時 row group 變大，壓縮率通常會再好一些。
 - 合計每日約 250–360 MB，**一個月約 8–11 GB**（原估計 5–10 GB）。
+- **雙北**：2026-12-01 10:46 兩城市同時收集 2 分鐘（6 輪、全部成功），新北的 Parquet 大小約為臺北的 0.98 倍（bus_positions 0.86、bus_events 0.81、eta_snapshots 1.10）。兩城市合計約為上表的 2 倍：每日約 500–700 MB，一個月約 16–22 GB。
 
 - 資料不進 git；`data/` 加進 `.gitignore`。
 - 想分享資料集的話，用 GitHub Releases 上傳壓縮後的每月 Parquet，或放 Hugging Face Datasets。
@@ -248,19 +278,22 @@ taipei-bus-pulse/
 ### API（FastAPI）
 | Endpoint | 說明 |
 |---|---|
-| `GET /health` | 收集器最後成功時間、延遲 |
-| `GET /live/buses.geojson?route=` | 最新一輪公車位置（記憶體快取，直接讀 feed 或讀最新 part） |
-| `GET /routes` | 路線清單（名稱、起訖） |
-| `GET /routes/{route_id}/stops` | 站序、座標，去返程分開 |
-| `GET /routes/{route_id}/eta` | 各站最新預估到站 |
-| `GET /stats/headways?route_id=&date=` | 歷史班距統計 |
+| `GET /health` | 整體狀態，以及每個城市的最後成功時間、延遲、車輛數、路線資料來源 |
+| `GET /live/buses.geojson?city=&route=` | 最新一輪公車位置，properties 含 `city`；`city` 可給 `TPE`、`NTPC` 或兩者 |
+| `GET /routes?q=&city=` | 路線搜尋（`search_routes`：完全相同 → 開頭相同 → 包含；台／臺、全形半形互通），預設兩城市都搜 |
+| `GET /routes/{city}/{route_id}/stops` | 站序、座標，去返程分開 |
+| `GET /routes/{city}/{route_id}/eta` | 各站最新預估到站（依去返程、站序排序，特殊值轉中文）＋目前在線上的車 |
+| `GET /stats/headways?city=&route_id=&date=` | 歷史班距統計；route_id 只在一個城市存在時可以省略 city |
+
+舊路徑 `/routes/{route_id}/stops`、`/routes/{route_id}/eta` 回 404，訊息說明新路徑。
 
 ### 前端（web/index.html）
 - 底圖：OpenStreetMap 系的免費 tile（標示出處）。
 - 公車點依方位角旋轉，顏色代表 BusStatus。
-- 選路線 → 畫出站點連線、顯示各站預估到站。
+- 選路線 → 畫出站點連線、顯示各站預估到站。路線搜尋同時搜兩城市，結果標示「臺北市／新北市」。
+- 初始範圍涵蓋雙北：中心 [121.50, 25.03]，zoom 11。
 - 每 20 秒更新。
-- 頁尾標示資料來源：臺北市政府公共運輸處，政府資料開放授權條款第 1 版。
+- 頁尾標示資料來源：臺北市公共運輸處（臺北市、新北市公車動態資訊），政府資料開放授權條款第 1 版。
 
 ---
 
@@ -308,3 +341,6 @@ taipei-bus-pulse/
 - **API 的路線 / 站牌**：讀 lake 裡最新的靜態快照；如果還沒有快照，API 自己抓 GetRoute / GetStop 放在記憶體（每 6 小時更新）。
 - **前端資料來源**：tcgbusfs 的 blob 回應 `Access-Control-Allow-Origin: *`，所以 `web/` 除了接 API，也能在瀏覽器裡直接讀開放資料（`DATA_MODE = "direct"`）。GitHub Pages 版本預設就是這樣，不需要任何伺服器。
 - **CI 與 Pages**：本專案放在 `kio0420/kioo` repo 的 `taipei-bus-pulse/` 子目錄，所以 workflow 在 repo 根目錄：`.github/workflows/tbp-ci.yml`（lint / test）；地圖由既有的 `.github/workflows/deploy.yml` 一起發布到 `https://kio0420.github.io/kioo/taipei-bus-pulse/`（同一個 repo 只能有一個 Pages 部署，所以沒有另開 `pages.yml`）。
+- **雙北（T12）**：所有表、唯一鍵、join、`PARTITION BY` 都含 `city`；lake 多一層 `city=`。舊資料用 `scripts/migrate_add_city.py` 搬到 `city=TPE`（預設 dry-run，`--apply` 才執行；最新 part 檔 1 分鐘內有修改就中止）。舊的 `static/routes` 快照（每列 = 附屬路線 × 業者）會轉成新的 `routes` + `sub_routes` 快照。
+- **跨城市查詢**：`tbp query <路線名>` 同時查兩城市；路線、站牌來自 lake 的最新快照，沒有快照時直接抓 GetRoute / GetStop；即時資料直接抓 EstimateTime、BusData、BusEvent，不依賴收集器。API 用自己的記憶體快取。
+- **對不到路線的位置**：實測約 10% 的 BusData 對不到路線，幾乎全部是 `RouteID = 0`（多為 `DutyStatus = 2` 結束營運的車）；營運中的車只有極少數 sub_route_id 不在 GetRoute 裡。

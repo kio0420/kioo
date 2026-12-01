@@ -3,8 +3,8 @@
 開始任何工作前，先讀 `docs/DESIGN.md`。各子任務的規格在 `tasks/`。
 
 ## 專案摘要
-收集臺北市公車動態（GPS、進出站事件、預估到站），存成 Parquet + DuckDB，做歷史分析和即時地圖。
-資料來源：`https://tcgbusfs.blob.core.windows.net/blobbus/`（免金鑰）。
+收集雙北（臺北市 TPE、新北市 NTPC）公車動態（GPS、進出站事件、預估到站），存成 Parquet + DuckDB，做歷史分析和即時地圖。
+資料來源：臺北 `https://tcgbusfs.blob.core.windows.net/blobbus/`、新北 `.../ntpcbus/`（免金鑰，格式相同）。
 
 ## 指令
 - 安裝：`uv sync`
@@ -33,10 +33,15 @@
    - 程式裡分別命名為 `sub_route_id` 和 `route_id`，絕對不要混用。
 5. EstimateTime 的 -1 / -2 / -3 / -4 是狀態碼，不是秒數。存成 `eta_seconds = null` + `eta_code`。
 6. 兩個 GoBack 的代碼定義不同（見 DESIGN §2）。
+7. **城市只能由抓取網址決定**：兩城市的 `EssentialInfo.Location.name` 都寫「台北市」，禁止用 EssentialInfo 判斷城市。
+8. **`city` 必須出現在所有鍵裡**：唯一鍵、去重鍵、join 條件、`PARTITION BY`、快取 key 都要含 city（新北 CarID 是小整數，官方沒保證不和臺北撞號）。lake 路徑是 `<table>/city=<CITY>/date=.../`。
+9. **新北的檔案沒有 BOM**，臺北有：繼續用 `utf-8-sig`（兩種都能讀），測試兩種都要有。
+10. **GetRoute 有重複列**：每一列是「附屬路線 × 業者」，聯營路線會重複（有些列完全相同）。不要直接 join 原始 Route 列；用 `routes`（每個 (city, id) 一列，`providers` 清單）和 `sub_routes`（每個 (city, path_attribute_id) 一列）。
+11. 路線名稱不跨城市重複，聯營路線只在其中一城市的 feed：查路線要同時查兩城市。
 
 ## 禁止事項
 - 輪詢間隔不得低於 15 秒。
-- 測試**不得**連網：用 `tests/fixtures/*.sample.gz`（2026-12-01 的真實資料節錄），HTTP 用 `respx` mock。
+- 測試**不得**連網：用 `tests/fixtures/{tpe,ntpc}/*.sample.gz`（2026-12-01 的真實資料節錄），HTTP 用 `respx` mock。
 - 不要 commit `data/` 底下的任何檔案。
 - 不要修改 `tests/fixtures/` 的既有樣本；需要新樣本就另外加檔案。
 
