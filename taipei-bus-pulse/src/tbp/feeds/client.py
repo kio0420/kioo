@@ -230,8 +230,12 @@ class FeedClient:
                 city, feed, raw, fetched_at, max_decoded=self.settings.max_feed_decoded_bytes
             )
         except FeedFormatError:
-            path = self._quarantine(city, feed, raw, fetched_at)
-            log.error("%s %s: malformed payload saved to %s", city.value, feed.value, path)
+            try:
+                path = self._quarantine(city, feed, raw, fetched_at)
+            except OSError as e:  # e.g. the API runs with a read-only data directory
+                log.error("%s %s: malformed payload (not saved: %s)", city.value, feed.value, e)
+            else:
+                log.error("%s %s: malformed payload saved to %s", city.value, feed.value, path)
             raise
         if lm := resp_headers.get("Last-Modified"):
             self._last_modified[(city, feed)] = lm

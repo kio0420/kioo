@@ -4,16 +4,19 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light dark" />
+<!-- connect-src: scripts/build_pages.py adds the API origin when TBP_API_BASE is set. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js; style-src 'self' https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css; connect-src 'self' https://tcgbusfs.blob.core.windows.net https://tiles.openfreemap.org; img-src 'self' data: blob:; worker-src blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="description" content="雙北（臺北市、新北市）公車即時位置地圖：搜尋路線、查看各站預估到站時間。資料來源：臺北市公共運輸處。" />
 <title>臺北公車脈動</title>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous" />
 <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
 <div id="main">
   <aside id="panel" aria-label="路線面板">
     <header>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div class="title-row">
         <h1>臺北公車脈動</h1>
         <button id="toggle" class="btn" type="button" aria-expanded="true" aria-controls="panel-body">收合</button>
       </div>
@@ -46,12 +49,12 @@
     <div><span><span id="s-dot" class="dot"></span><span id="s-src">連線中</span></span><b id="s-health"></b></div>
   </div>
   <div id="legend" aria-hidden="true">
-    <span><i style="background:#2b8a3e"></i>正常</span><span><i style="background:#e8590c"></i>異常狀態</span><span><i style="background:#868e96"></i>非營運</span><span><i style="background:#e03131"></i>已選取</span>
+    <span><i class="lg-ok"></i>正常</span><span><i class="lg-warn"></i>異常狀態</span><span><i class="lg-off"></i>非營運</span><span><i class="lg-sel"></i>已選取</span>
   </div>
   <div id="error" role="alert" hidden></div>
 </div>
 <footer>資料來源：臺北市公共運輸處（臺北市、新北市公車動態資訊）｜<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a>｜底圖 © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></footer>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script type="module" src="./app.js"></script>
 </body>
 </html>

@@ -30,6 +30,12 @@ updates:
       npm-council:
         update-types: [minor, patch]
 
+  # 臺北公車脈動的 Docker 基底映像（Python、uv，固定到 digest）
+  - package-ecosystem: docker
+    directory: /taipei-bus-pulse/deploy
+    schedule:
+      interval: weekly
+
   # 臺北公車脈動（uv 管理的 Python 專案）
   - package-ecosystem: uv
     directory: /taipei-bus-pulse

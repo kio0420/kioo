@@ -96,11 +96,11 @@ docker compose -f deploy/docker-compose.yml down
 
 **API 的即時資料為什麼自己抓**：collector 每 5 分鐘才寫一次檔，如果 API 讀 collector 的檔案，地圖最多會延遲 5 分鐘；API 自己每 20 秒抓每個城市的 BusData、EstimateTime、BusEvent（雙北合計約 500 KB）就能保持即時，代價是對資料來源多一倍請求。所以 compose 設定 `TBP_API_LIVE_POLL=true`。
 
-遇到 Docker Hub 拉取次數限制時，可以改用鏡像站：
+基底映像（Python、uv）都固定到精確版本和 digest，每次建置結果相同；Dependabot 會開 PR 更新。遇到 Docker Hub 拉取次數限制時，在 Docker daemon 設定鏡像站（`/etc/docker/daemon.json` 加上 `"registry-mirrors": ["https://mirror.gcr.io"]`，再重啟 Docker），固定的 digest 照樣適用。
 
-```bash
-PYTHON_IMAGE=mirror.gcr.io/library/python:3.12-slim docker compose -f deploy/docker-compose.yml up -d --build
-```
+**需要 Docker Engine 28 以上**：API 只發布在 `127.0.0.1:8000`，但 28 之前的版本在某些網路設定下，同一個區網的主機可能繞過 nginx 直接連進容器。無法升級時，請在主機防火牆擋掉從非 `lo` 介面進來、目的地是 `127.0.0.0/8` 的封包。
+
+API 容器以唯讀方式掛載資料目錄（`../data:/app/data:ro`）：API 只讀不寫，就算被入侵也無法刪改收集到的資料。
 
 ## systemd 部署（不用 Docker）
 
@@ -118,7 +118,7 @@ sudo systemctl enable --now tbp-collector tbp-api tbp-daily.timer
 
 `tbp-daily.timer` 每天 03:00 依序執行 `sync-static`、`compact --prune`、`derive`。
 
-`tbp-api` 只監聽 `127.0.0.1:8000`，對外請見下一節。
+`tbp-api` 只監聽 `127.0.0.1:8000`，對外請見下一節。三個 unit 都有開 systemd 沙箱（`ProtectHome`、`PrivateDevices`、`SystemCallFilter=@system-service` 等），`tbp-api` 對 `/var/lib/tbp` 只有讀取權限；可以用 `systemd-analyze security tbp-api.service` 檢查，目前分數是 1.5。
 
 ## 對外公開 API
 
