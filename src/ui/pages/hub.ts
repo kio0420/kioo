@@ -9,6 +9,7 @@ const SITES = [
   { href: 'election-map/', key: 'Map' },
   { href: 'council/', key: 'Council' },
   { href: 'us-election-map/', key: 'UsMap' },
+  { href: 'taipei-bus-pulse/', key: 'Bus' },
 ];
 
 export function render(): void {
