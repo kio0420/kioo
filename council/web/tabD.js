@@ -1,5 +1,5 @@
 // 分頁 D：選區整體
-import { el, clear, n0, pct, partyColor, seqScale, mean, sd, median, div } from './util.js';
+import { el, clear, n0, pct, partyColor, seqScale, mean, sd, median, div, outcomes, OUTCOME_NOTE } from './util.js';
 import { loadAllDistricts, geoRows, typeLabel } from './data.js';
 import { makeTable } from './tables.js';
 import { legendSeq } from './map.js';
@@ -35,10 +35,15 @@ export async function renderD(ctx, root) {
   // ---- 當選線 ----
   root.append(sectionTitle(`${d.id}　候選人得票排名`));
   const order = d.cands.map((_, j) => j).sort((a, b) => d.total.votes[b] - d.total.votes[a]);
-  const items = order.map((j) => ({ name: `${d.cands[j].no} ${d.cands[j].name}`, party: d.cands[j].party, color: partyColor(d.cands[j].party), votes: d.total.votes[j], rate: d.total.votes[j] / d.total.valid, rank: 1 + d.total.votes.filter((v) => v > d.total.votes[j]).length }));
+  const oc = outcomes(d.total.votes, d.seats);
+  const items = order.map((j) => ({ outcome: oc ? oc[j] : null, name: `${d.cands[j].no} ${d.cands[j].name}`, party: d.cands[j].party, color: partyColor(d.cands[j].party), votes: d.total.votes[j], rate: d.total.votes[j] / d.total.valid, rank: 1 + d.total.votes.filter((v) => v > d.total.votes[j]).length }));
   if (d.seats == null) root.append(el('p', { class: 'badge warn' }, '應選席次未設定，請在 config/districts.csv 填寫後重新執行 build.py'));
   rankedBars(root, items, d.seats);
-  if (d.seats != null && d.seats > 0 && d.seats < items.length) {
+  if (d.seats != null) root.append(note(OUTCOME_NOTE));
+  const ties = items.filter((x) => x.outcome === 'tie');
+  if (ties.length) {
+    root.append(el('p', { class: 'kv' }, `${ties.map((x) => x.name).join('、')} 同為 ${n0(ties[0].votes)} 票，並列在當選線上，依法以抽籤決定。`));
+  } else if (d.seats != null && d.seats > 0 && d.seats < items.length) {
     const last = items[d.seats - 1], head = items[d.seats];
     root.append(el('p', { class: 'kv' }, `最後一名當選：${last.name}（${n0(last.votes)} 票，${pct(last.rate)}）；落選頭：${head.name}（${n0(head.votes)} 票，${pct(head.rate)}）。差距 ${n0(last.votes - head.votes)} 票、${((last.rate - head.rate) * 100).toFixed(2)} 百分點。`));
   } else if (d.seats != null) root.append(note('應選席次不少於候選人數，全數當選。'));

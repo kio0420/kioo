@@ -19,6 +19,7 @@
 | `build.py` | 把模板、地圖與資料組成 `index.html`，並在 `seed/` 產生資料庫寫入批次 |
 | `data/history/` | 2020–2024 選後結果：總統、參議院、州長（含奇數年州長選舉）、眾議院各選區 |
 | `build_history.py` | 把歷史結果與當年選區圖組成 `history/<年>.json`，頁面切換年份時才載入 |
+| `independents.py` | 無黨籍勝選者的處理（兩支 build_history 腳本共用）：勝者放在 `other`、評級為 `Other`（第三勢力色），`dem`／`rep` 只放兩黨候選人，參議員依所屬黨團判斷是否翻盤。直接執行可修正既有的 `history/*.json`（`python3 -I independents.py`，重複執行不會再改動） |
 | `build_history_538.py` | 從 FiveThirtyEight election-results 的四個 CSV 產生 2000–2018 的 `history/<年>.json`（執行：`python3 build_history_538.py <CSV 資料夾>`；CSV 下載自 raw.githubusercontent.com/fivethirtyeight/election-results/main/） |
 | `geo/districts-<年>.json` | 2020、2022、2024 當年實際使用的眾議院選區圖 |
 

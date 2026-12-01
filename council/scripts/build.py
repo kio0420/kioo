@@ -522,10 +522,45 @@ def write_unmatched_summary(geosum):
     open(os.path.join(ROOT, 'reports', 'unmatched_summary.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 
+def check_districts_cfg(cfg):
+    """回傳 config/districts.csv 尚未完成的項目說明（空清單代表完整）。
+
+    應選席次空白時，網站無法顯示當選、落選與當選線；原住民選區也必須分出平地或山地。
+    """
+    blank = sorted(f'{c}{d}' for (c, d), v in cfg.items() if v['seats'] is None)
+    pending = sorted(f'{c}{d}' for (c, d), v in cfg.items() if v['type'] == PENDING)
+    problems = []
+    if blank:
+        problems.append(f'應選席次空白 {len(blank)}/{len(cfg)} 個選區（例：{"、".join(blank[:3])}）')
+    if pending:
+        problems.append(f'原住民選區類型待確認（平地/山地）{len(pending)} 個（例：{"、".join(pending[:3])}）')
+    return problems
+
+
+def report_districts_cfg(cfg, strict):
+    problems = check_districts_cfg(cfg)
+    for msg in problems:
+        print(f'警告：config/districts.csv {msg}；請依中選會公告補齊。', file=sys.stderr)
+    if problems and strict:
+        sys.exit('--strict：config/districts.csv 未完成，停止建置（尚未寫入任何輸出）。')
+
+
+USAGE = ('用法：python3 -I scripts/build.py [--strict] raw/source.zip\n'
+         '      python3 -I scripts/build.py --check-config   （只檢查 config/districts.csv）')
+
+
 def main():
-    if len(sys.argv) != 2:
-        sys.exit('用法：python3 -I scripts/build.py raw/source.zip')
-    ext = extract(sys.argv[1])
+    args = sys.argv[1:]
+    strict = '--strict' in args
+    args = [a for a in args if a != '--strict']
+    cfg_path = os.path.join(ROOT, 'config', 'districts.csv')
+    if args == ['--check-config']:
+        report_districts_cfg(load_districts_cfg(cfg_path), strict=True)
+        print('config/districts.csv 完整。')
+        return
+    if len(args) != 1:
+        sys.exit(USAGE)
+    ext = extract(args[0])
     counties, notes = load_counties(ext)
     # 原住民推斷
     inferred = {}
@@ -535,7 +570,8 @@ def main():
         inferred[c['name']] = {n: (n in ind, info[n]) for n in sets}
         inferred[c['name']]['__spec__'] = spec
         print(f'{c["name"]}: 原住民選區 {[n[1:-3] for n in ind] or "無"}', '' if set(spec) == set(ind) else f'(重疊數法: {[n[1:-3] for n in spec]})')
-    cfg, added, extra = sync_districts_csv(os.path.join(ROOT, 'config', 'districts.csv'), counties, inferred)
+    cfg, added, extra = sync_districts_csv(cfg_path, counties, inferred)
+    report_districts_cfg(cfg, strict)
     atlas = run_geo()
     fixes = apply_name_fixes(counties, atlas)
     assign_units(counties)

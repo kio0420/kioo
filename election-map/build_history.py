@@ -5,9 +5,12 @@ Reads data/history/{president,senate,governor,house-<year>}.json and geo/distric
 writes history/2020.json, history/2022.json, history/2024.json.
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))  # python3 -I does not add the script directory
+from independents import fix_record  # noqa: E402
 DATA = ROOT / "data" / "history"
 YEARS = ["2020", "2022", "2024"]
 SOURCES = ["FiveThirtyEight election-results（彙整 FEC 與各州選務機關）", "美國眾議院書記官處 2024 選舉統計"]
@@ -20,7 +23,7 @@ def load(name):
 def rating(winner, d, r, uncontested=False):
     """Map a result onto the forecast rating scale: margin ≥15 → Safe, 5–15 → Likely, <5 → Lean.
 
-    Independents who won (King, Sanders) caucus with Democrats and take the Democratic side.
+    Independent winners are rewritten by independents.fix_record (rating "Other").
     """
     side = "R" if winner == "R" else "D"
     margin = 100 if uncontested else abs((d or 0) - (r or 0))
@@ -55,13 +58,15 @@ def build(year, pres, senate, gov):
         key = "senate-" + r["state"]
         if key in races:  # two races in one state (e.g. Georgia 2020): counted, only the first is mapped
             key += "-2"
-        races[key] = race_record(r)
+        races[key] = fix_record(race_record(r), "senate")
     # A governor "cycle" includes the following odd year (VA/NJ 2021 and 2025, KY/LA/MS 2023).
     odd = str(int(year) + 1)
     comp["gov"] = (gov.get(odd) or gov[year])["composition"]
     for y in (year, odd):
         for r in gov.get(y, {}).get("races", []):
-            races["gov-" + r["state"]] = race_record(r, **({"oddYear": y} if y == odd else {}))
+            races["gov-" + r["state"]] = fix_record(
+                race_record(r, **({"oddYear": y} if y == odd else {})), "gov"
+            )
     house = load(f"house-{year}.json")
     comp["house"] = house["composition"]
     by_state = {}

@@ -309,7 +309,8 @@ footer a { color: inherit; }
   // Past years reuse the rating scale for the winning margin: ≥15 points, 5–15, under 5.
   const RATING_ZH_RESULT = { "Other": "第三勢力勝", "Safe D": "民主 大勝", "Likely D": "民主 勝", "Lean D": "民主 險勝", "Toss-up": "兩黨平分", "Lean R": "共和 險勝", "Likely R": "共和 勝", "Safe R": "共和 大勝" };
   let RATING_ZH = RATING_ZH_FORECAST;
-  // "Other": a state won by neither major party (Wallace 1968, unpledged electors 1960).
+  // "Other": a state won by neither major party (Wallace 1968, unpledged electors 1960), and
+  // Senate/governor races won by an independent (Murkowski 2010, Ventura 1998, King, Sanders).
   const RATING_VAR = { "Other": "--other", "Safe D": "--safe-d", "Likely D": "--likely-d", "Lean D": "--lean-d", "Toss-up": "--toss", "Lean R": "--lean-r", "Likely R": "--likely-r", "Safe R": "--safe-r" };
   const SCORE = { "Safe D": 3, "Likely D": 2, "Lean D": 1, "Toss-up": 0, "Lean R": -1, "Likely R": -2, "Safe R": -3 };
   const CH = {
@@ -912,10 +913,10 @@ footer a { color: inherit; }
     const split = r.evSplit ? Object.entries(r.evSplit).map(([k, v]) => (k === "D" ? "民主 " : "共和 ") + v).join("、") : "";
     return `<h2>${esc(name)} · ${year} ${CH[chamber].name}${r.special ? "（補選）" : ""}${r.oddYear ? `（${r.oddYear} 年）` : ""}</h2>
       <div>${chipFor(r.rating)}${flipTag(r)}</div>
-      <div class="cands">${cand(r.dem, r.demPct, "--dem", r.winner === "D" || r.winner === "I")}${cand(r.rep, r.repPct, "--rep", r.winner === "R")}${r.other ? cand(r.other.name, r.other.pct, "--other", r.winner === "O") : ""}</div>
-      ${m !== null && r.winner !== "O" ? `<p class="sub">得票差距：${m > 0 ? "民主 +" : "共和 +"}${Math.round(Math.abs(m) * 10) / 10} 個百分點</p>` : ""}
+      <div class="cands">${r.winner === "I" && r.other ? cand(r.other.name + "（無黨籍）", r.other.pct, "--other", true) : ""}${cand(r.dem, r.demPct, "--dem", r.winner === "D")}${cand(r.rep, r.repPct, "--rep", r.winner === "R")}${r.other && r.winner !== "I" ? cand(r.other.name, r.other.pct, "--other", r.winner === "O") : ""}</div>
+      ${m !== null && r.winner !== "O" && r.winner !== "I" ? `<p class="sub">得票差距：${m > 0 ? "民主 +" : "共和 +"}${Math.round(Math.abs(m) * 10) / 10} 個百分點</p>` : ""}
       ${r.ev ? `<p class="sub">選舉人票 ${r.ev} 張${split ? `（分配：${split}）` : ""}</p>` : ""}
-      ${r.winner === "I" ? `<p class="note">當選人為無黨籍，與民主黨同一黨團，地圖以民主黨色標示。</p>` : ""}
+      ${r.winner === "I" ? `<p class="note">當選人為無黨籍${r.caucus === "D" ? "，在參議院與民主黨同一黨團" : r.caucus === "R" ? "，在參議院與共和黨同一黨團" : ""}；地圖以第三勢力色標示。${r.dem == null && r.rep != null ? "民主黨候選人的得票未收錄或無人參選。" : r.rep == null && r.dem != null ? "共和黨候選人的得票未收錄或無人參選。" : ""}</p>` : ""}
       ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}
       <button class="tab" id="back">返回總覽</button>`;
   }
