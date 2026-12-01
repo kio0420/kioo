@@ -232,7 +232,9 @@ async function chooseSource() {
 
 // ------------------------------------------------------------------ map
 
-const STATUS_COLORS = { normal: "#2b8a3e", warn: "#e8590c", off: "#868e96" };
+const STATUS_COLORS = { normal: "#2b8a3e", warn: "#e8590c", off: "#868e96", selected: "#e03131" };
+// icon size at zoom 10 and 15: [normal, selected]
+const BUS_SIZES = { 10: [0.55, 0.9], 15: [1, 1.4] };
 
 function makeIcon(kind, color) {
   const size = 48;
@@ -258,6 +260,32 @@ function makeIcon(kind, color) {
 }
 
 const empty = () => ({ type: "FeatureCollection", features: [] });
+
+// Layout properties that depend on the selected bus: the selected one is red, larger and on top.
+function busSelectionLayout(busId) {
+  const isSel = ["==", ["get", "bus_id"], busId ?? ""];
+  const statusKey = [
+    "match",
+    ["coalesce", ["get", "bus_status"], 0],
+    0, "normal",
+    99, "off",
+    "warn",
+  ];
+  return {
+    "icon-image": [
+      "concat",
+      ["case", ["==", ["get", "azimuth"], null], "dot-", "arrow-"],
+      ["case", isSel, "selected", statusKey],
+    ],
+    // zoom interpolation must be the outermost expression
+    "icon-size": [
+      "interpolate", ["linear"], ["zoom"],
+      10, ["case", isSel, BUS_SIZES[10][1], BUS_SIZES[10][0]],
+      15, ["case", isSel, BUS_SIZES[15][1], BUS_SIZES[15][0]],
+    ],
+    "symbol-sort-key": ["case", isSel, 1, 0],
+  };
+}
 
 function setupLayers(map) {
   for (const [name, color] of Object.entries(STATUS_COLORS)) {
@@ -289,24 +317,12 @@ function setupLayers(map) {
       "circle-stroke-color": ["match", ["get", "dir"], "back", "#d9480f", "#0b6bcb"],
     },
   });
-  const statusKey = [
-    "match",
-    ["coalesce", ["get", "bus_status"], 0],
-    0, "normal",
-    99, "off",
-    "warn",
-  ];
   map.addLayer({
     id: "buses",
     type: "symbol",
     source: "buses",
     layout: {
-      "icon-image": [
-        "concat",
-        ["case", ["==", ["get", "azimuth"], null], "dot-", "arrow-"],
-        statusKey,
-      ],
-      "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.55, 15, 1],
+      ...busSelectionLayout(null),
       "icon-rotate": ["coalesce", ["get", "azimuth"], 0],
       "icon-rotation-alignment": "map",
       "icon-allow-overlap": true,
@@ -337,6 +353,8 @@ const state = {
   timer: null,
   mapReady: false,
   failures: 0,
+  selectedBus: null, // bus_id of the clicked bus, drawn in red
+  popup: null,
 };
 
 const map = new maplibregl.Map({
@@ -357,21 +375,54 @@ const mapLoaded = new Promise((resolve) => {
   });
 });
 
-map.on("click", "buses", (e) => {
-  const f = e.features?.[0];
-  if (!f) return;
-  const p = f.properties;
+// ---------------------------------------------------- bus selection
+
+function popupHtml(p) {
   const t = new Date(p.data_time);
   const ago = Math.max(0, Math.round((Date.now() - t.getTime()) / 1000));
-  new maplibregl.Popup({ offset: 12 })
-    .setLngLat(f.geometry.coordinates)
-    .setHTML(
-      `<div class="popup-title">${esc(p.route_name && p.route_name !== "null" ? p.route_name : "（未知路線）")}</div>` +
-        `<div>車牌：${esc(p.bus_id)}</div>` +
-        `<div>速度：${p.speed_kmh === null || p.speed_kmh === "null" ? "–" : esc(p.speed_kmh) + " km/h"}</div>` +
-        `<div>資料時間：${esc(fmtTime(t))}（${ago} 秒前）</div>`,
-    )
+  return (
+    `<div class="popup-title">${esc(p.route_name && p.route_name !== "null" ? p.route_name : "（未知路線）")}</div>` +
+    `<div>車牌：${esc(p.bus_id)}</div>` +
+    `<div>速度：${p.speed_kmh === null || p.speed_kmh === "null" ? "–" : esc(p.speed_kmh) + " km/h"}</div>` +
+    `<div>資料時間：${esc(fmtTime(t))}（${ago} 秒前）</div>`
+  );
+}
+
+function applySelection() {
+  if (!state.mapReady) return;
+  for (const [key, value] of Object.entries(busSelectionLayout(state.selectedBus))) {
+    map.setLayoutProperty("buses", key, value);
+  }
+}
+
+function selectBus(feature) {
+  const p = feature.properties;
+  state.popup?.remove();
+  state.selectedBus = p.bus_id;
+  applySelection();
+  const popup = new maplibregl.Popup({ offset: 14 })
+    .setLngLat(feature.geometry.coordinates)
+    .setHTML(popupHtml(p))
     .addTo(map);
+  popup.on("close", () => {
+    if (state.popup !== popup) return; // replaced by another selection
+    state.popup = null;
+    state.selectedBus = null;
+    applySelection();
+  });
+  state.popup = popup;
+}
+
+// After each refresh keep the popup on the selected bus and its details current.
+function followSelectedBus(geo) {
+  if (!state.selectedBus || !state.popup) return;
+  const f = geo.features.find((x) => x.properties.bus_id === state.selectedBus);
+  if (f) state.popup.setLngLat(f.geometry.coordinates).setHTML(popupHtml(f.properties));
+}
+
+map.on("click", "buses", (e) => {
+  const f = e.features?.[0];
+  if (f) selectBus(f);
 });
 map.on("mouseenter", "buses", () => (map.getCanvas().style.cursor = "pointer"));
 map.on("mouseleave", "buses", () => (map.getCanvas().style.cursor = ""));
@@ -554,6 +605,7 @@ async function refresh() {
     if ((state.route?.route_id ?? null) === routeId) {
       await mapLoaded;
       map.getSource("buses").setData(geo);
+      followSelectedBus(geo);
       setStatus({ count: geo.features.length, time: fmtTime(geo.update_time ? new Date(geo.update_time) : null) });
     }
   } catch (err) {

@@ -176,7 +176,7 @@ footer a { color: inherit; }
   #panel .sub { display: none; }
   #toggle { display: inline-block; }
   #status { top: 8px; right: 8px; min-width: 0; font-size: 12px; padding: 6px 10px; }
-  #legend { bottom: auto; top: 8px; left: 8px; }
+  #legend { top: auto; left: 8px; bottom: calc(var(--panel-h, 0px) + 8px); }
   .maplibregl-ctrl-bottom-right { bottom: var(--panel-h, 0px); }
   .maplibregl-ctrl-bottom-left { bottom: var(--panel-h, 0px); }
   #error { bottom: auto; top: 110px; }
