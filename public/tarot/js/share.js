@@ -252,7 +252,8 @@
     // 牌陣
     var hasCross = positions.some(function (p) { return p.cross; });
     var avail = W - PAD * 2;
-    var cw = Math.min(170, Math.floor((avail - (cols - 1) * 24) / cols));
+    // 下限：牌數異常多（例如匯入的紀錄）時，寬度不能變成 0 或負數（arcTo 會丟 IndexSizeError）
+    var cw = Math.max(24, Math.min(170, Math.floor((avail - (cols - 1) * 24) / cols)));
     if (hasCross) cw = Math.min(cw, 130);
     var ch = Math.round(cw * 1.65);
     var pitchX = cw + 24;
