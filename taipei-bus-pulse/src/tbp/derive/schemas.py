@@ -1,4 +1,8 @@
-"""Arrow schemas of derived tables (files hold no ``date`` column; it is the hive key)."""
+"""Arrow schemas of derived tables.
+
+Files hold a ``city`` column (also the first hive level) and no ``date`` column (the second
+hive level).
+"""
 
 from __future__ import annotations
 
@@ -9,6 +13,7 @@ TS = pa.timestamp("us", tz="UTC")
 DERIVED_SCHEMAS: dict[str, pa.Schema] = {
     "stop_arrivals": pa.schema(
         [
+            ("city", pa.string()),
             ("route_id", pa.int32()),
             ("sub_route_id", pa.int32()),
             ("go_back", pa.int8()),
@@ -23,6 +28,7 @@ DERIVED_SCHEMAS: dict[str, pa.Schema] = {
     ),
     "headways": pa.schema(
         [
+            ("city", pa.string()),
             ("route_id", pa.int32()),
             ("go_back", pa.int8()),
             ("stop_id", pa.int32()),
@@ -41,6 +47,7 @@ DERIVED_SCHEMAS: dict[str, pa.Schema] = {
     ),
     "eta_accuracy": pa.schema(
         [
+            ("city", pa.string()),
             ("route_id", pa.int32()),
             ("stop_id", pa.int32()),
             ("go_back", pa.int8()),
@@ -54,6 +61,7 @@ DERIVED_SCHEMAS: dict[str, pa.Schema] = {
     ),
     "segment_speeds": pa.schema(
         [
+            ("city", pa.string()),
             ("route_id", pa.int32()),
             ("go_back", pa.int8()),
             ("car_id", pa.int64()),
@@ -70,6 +78,7 @@ DERIVED_SCHEMAS: dict[str, pa.Schema] = {
     ),
     "segment_speeds_hourly": pa.schema(
         [
+            ("city", pa.string()),
             ("route_id", pa.int32()),
             ("go_back", pa.int8()),
             ("from_stop_id", pa.int32()),

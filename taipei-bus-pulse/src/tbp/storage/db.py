@@ -1,4 +1,14 @@
-"""DuckDB connection, static tables and SQL views over the Parquet lake."""
+"""DuckDB connection, static tables and SQL views over the Parquet lake.
+
+Static tables (all keyed by city):
+
+- ``routes``      one row per (city, id)                 main routes; ``providers`` is a list
+- ``sub_routes``  one row per (city, path_attribute_id)  sub routes -> main route
+- ``stops``       one row per (city, id)
+
+GetRoute has one row per *sub route × operator*: jointly operated routes appear several
+times (some rows are exact duplicates). ``static_sync`` collapses them into the tables above.
+"""
 
 from __future__ import annotations
 
@@ -9,20 +19,20 @@ import duckdb
 import pyarrow as pa
 
 from tbp.config import Settings
-from tbp.storage.lake import SCHEMAS, empty_select_sql
+from tbp.feeds.models import City
+from tbp.storage.lake import CITY_FIELD, SCHEMAS, empty_select_sql
 
 log = logging.getLogger(__name__)
 
 ROUTES_SCHEMA = pa.schema(
     [
+        CITY_FIELD,
         ("id", pa.int32()),
-        ("path_attribute_id", pa.int32()),
         ("name_zh", pa.string()),
         ("name_en", pa.string()),
-        ("provider_id", pa.int32()),
-        ("provider_name", pa.string()),
         ("departure_zh", pa.string()),
         ("destination_zh", pa.string()),
+        ("providers", pa.list_(pa.string())),
         ("go_first_bus_time", pa.string()),
         ("go_last_bus_time", pa.string()),
         ("back_first_bus_time", pa.string()),
@@ -31,11 +41,28 @@ ROUTES_SCHEMA = pa.schema(
         ("off_peak_headway", pa.int16()),
         ("distance_km", pa.float32()),
         ("route_type", pa.int16()),
+        ("sub_route_count", pa.int16()),
+    ]
+)
+
+SUB_ROUTES_SCHEMA = pa.schema(
+    [
+        CITY_FIELD,
+        ("path_attribute_id", pa.int32()),
+        ("route_id", pa.int32()),
+        ("name_zh", pa.string()),
+        ("path_attribute_name", pa.string()),
+        ("departure_zh", pa.string()),
+        ("destination_zh", pa.string()),
+        ("providers", pa.list_(pa.string())),
+        ("peak_headway", pa.int16()),
+        ("off_peak_headway", pa.int16()),
     ]
 )
 
 STOPS_SCHEMA = pa.schema(
     [
+        CITY_FIELD,
         ("id", pa.int32()),
         ("route_id", pa.int32()),
         ("go_back", pa.int8()),
@@ -50,31 +77,31 @@ STOPS_SCHEMA = pa.schema(
     ]
 )
 
-STATIC_SCHEMAS: dict[str, pa.Schema] = {"routes": ROUTES_SCHEMA, "stops": STOPS_SCHEMA}
+STATIC_SCHEMAS: dict[str, pa.Schema] = {
+    "routes": ROUTES_SCHEMA,
+    "sub_routes": SUB_ROUTES_SCHEMA,
+    "stops": STOPS_SCHEMA,
+}
 
 STATIC_VIEWS_SQL = """
 CREATE OR REPLACE VIEW sub_route_map AS
-SELECT DISTINCT path_attribute_id AS sub_route_id, id AS route_id, name_zh FROM routes;
+SELECT city, path_attribute_id AS sub_route_id, route_id, name_zh FROM sub_routes;
 
 CREATE OR REPLACE VIEW route_names AS
-SELECT id AS route_id,
-       min(name_zh) AS name_zh,
-       min(departure_zh) AS departure_zh,
-       min(destination_zh) AS destination_zh,
-       min(provider_name) AS provider_name,
-       min(peak_headway) AS peak_headway,
-       min(off_peak_headway) AS off_peak_headway
-FROM routes GROUP BY id;
+SELECT city, id AS route_id, name_zh, departure_zh, destination_zh, providers,
+       peak_headway, off_peak_headway
+FROM routes;
 
 CREATE OR REPLACE VIEW route_stops AS
 WITH s AS (
-    SELECT st.id AS stop_id, st.route_id, rn.name_zh AS route_name, st.go_back, st.seq_no,
-           st.name_zh AS stop_name, st.lon, st.lat, st.pgp,
+    SELECT st.city, st.id AS stop_id, st.route_id, rn.name_zh AS route_name, st.go_back,
+           st.seq_no, st.name_zh AS stop_name, st.lon, st.lat, st.pgp,
            lag(st.lon) OVER w AS prev_lon, lag(st.lat) OVER w AS prev_lat
-    FROM stops st LEFT JOIN route_names rn ON rn.route_id = st.route_id
-    WINDOW w AS (PARTITION BY st.route_id, st.go_back ORDER BY st.seq_no, st.id)
+    FROM stops st
+    LEFT JOIN route_names rn ON rn.city = st.city AND rn.route_id = st.route_id
+    WINDOW w AS (PARTITION BY st.city, st.route_id, st.go_back ORDER BY st.seq_no, st.id)
 )
-SELECT stop_id, route_id, route_name, go_back, seq_no, stop_name, lon, lat, pgp,
+SELECT city, stop_id, route_id, route_name, go_back, seq_no, stop_name, lon, lat, pgp,
        CASE WHEN prev_lat IS NULL THEN NULL ELSE
          2 * 6371008.8 * asin(sqrt(
            pow(sin(radians(lat - prev_lat) / 2), 2) +
@@ -82,7 +109,7 @@ SELECT stop_id, route_id, route_name, go_back, seq_no, stop_name, lon, lat, pgp,
          ))
        END AS dist_from_prev_m
 FROM s
-ORDER BY route_id, go_back, seq_no;
+ORDER BY city, route_id, go_back, seq_no;
 """
 
 
@@ -101,67 +128,97 @@ def memory_connect() -> duckdb.DuckDBPyConnection:
     return _init(duckdb.connect())
 
 
-def replace_static_tables(
-    con: duckdb.DuckDBPyConnection, routes: pa.Table, stops: pa.Table
+def _q(p: Path | str) -> str:
+    return "'" + str(p).replace("'", "''") + "'"
+
+
+def _columns(con: duckdb.DuckDBPyConnection, table: str) -> list[str] | None:
+    rows = con.execute(
+        "SELECT column_name FROM duckdb_columns() WHERE table_name = ? AND NOT internal "
+        "ORDER BY column_index",
+        [table],
+    ).fetchall()
+    return [r[0] for r in rows] or None
+
+
+def ensure_static_tables(con: duckdb.DuckDBPyConnection) -> None:
+    """Create the static tables; drop pre-T12 tables whose columns differ (no city)."""
+    for name, schema in STATIC_SCHEMAS.items():
+        cols = _columns(con, name)
+        if cols is not None and cols != schema.names:
+            log.warning("static table %s has an old layout %s; recreating it", name, cols)
+            con.execute(f"DROP TABLE {name}")
+            cols = None
+        if cols is None:
+            con.execute(f"CREATE TABLE {name} AS {empty_select_sql(schema, with_date=False)}")
+
+
+def replace_static_city(
+    con: duckdb.DuckDBPyConnection,
+    city: City,
+    routes: pa.Table,
+    sub_routes: pa.Table,
+    stops: pa.Table,
 ) -> None:
-    """Overwrite ``routes`` and ``stops`` in one transaction and (re)create static views."""
+    """Replace one city's rows in routes / sub_routes / stops in a single transaction."""
     con.execute("BEGIN TRANSACTION")
     try:
-        con.register("_routes_src", routes)
-        con.register("_stops_src", stops)
-        con.execute("CREATE OR REPLACE TABLE routes AS SELECT * FROM _routes_src")
-        con.execute("CREATE OR REPLACE TABLE stops AS SELECT * FROM _stops_src")
+        ensure_static_tables(con)
+        for name, tbl in (("routes", routes), ("sub_routes", sub_routes), ("stops", stops)):
+            src = f"_{name}_src"
+            con.register(src, tbl)
+            try:
+                con.execute(f"DELETE FROM {name} WHERE city = ?", [city.value])
+                con.execute(f"INSERT INTO {name} SELECT * FROM {src}")
+            finally:
+                con.unregister(src)
         con.execute(STATIC_VIEWS_SQL)
         con.execute("COMMIT")
     except BaseException:
         con.execute("ROLLBACK")
         raise
-    finally:
-        con.unregister("_routes_src")
-        con.unregister("_stops_src")
 
 
-def _q(p: Path | str) -> str:
-    return "'" + str(p).replace("'", "''") + "'"
-
-
-def latest_static_snapshot(lake_dir: Path, name: str) -> Path | None:
-    root = lake_dir / "static" / name
+def latest_static_snapshot(lake_dir: Path, name: str, city: City | str) -> Path | None:
+    root = lake_dir / "static" / name / f"city={City(city).value}"
     files = sorted(root.glob("date=*/data.parquet"))
     return files[-1] if files else None
 
 
-def register_static_from_lake(con: duckdb.DuckDBPyConnection, lake_dir: Path) -> bool:
-    """Create ``routes``/``stops`` views from the latest lake snapshot (no DB file needed).
+def latest_static_snapshots(lake_dir: Path, name: str) -> list[Path]:
+    """The newest snapshot file of each city."""
+    return [p for c in City if (p := latest_static_snapshot(lake_dir, name, c)) is not None]
 
-    Returns False when no snapshot exists (views are then empty).
+
+def register_static_from_lake(con: duckdb.DuckDBPyConnection, lake_dir: Path) -> bool:
+    """Create routes / sub_routes / stops views from each city's latest lake snapshot.
+
+    Returns False when some table has no snapshot at all (its view is then empty).
     """
     ok = True
     for name, schema in STATIC_SCHEMAS.items():
-        path = latest_static_snapshot(lake_dir, name)
-        if path is None:
+        files = latest_static_snapshots(lake_dir, name)
+        if not files:
             ok = False
-            con.execute(
-                f"CREATE OR REPLACE VIEW {name} AS {empty_select_sql(schema, with_date=False)}"
-            )
+            sql = empty_select_sql(schema, with_date=False)
         else:
-            con.execute(f"CREATE OR REPLACE VIEW {name} AS SELECT * FROM read_parquet({_q(path)})")
+            lst = "[" + ", ".join(_q(f) for f in files) + "]"
+            cols = ", ".join(schema.names)
+            sql = f"SELECT {cols} FROM read_parquet({lst}, hive_partitioning = false)"
+        con.execute(f"CREATE OR REPLACE VIEW {name} AS {sql}")
     con.execute(STATIC_VIEWS_SQL)
     return ok
 
 
 def _has_static_tables(con: duckdb.DuckDBPyConnection) -> bool:
-    row = con.execute(
-        "SELECT count(*) FROM duckdb_tables() WHERE table_name IN ('routes', 'stops')"
-    ).fetchone()
-    return bool(row and row[0] == 2)
+    return all(_columns(con, n) == s.names for n, s in STATIC_SCHEMAS.items())
 
 
 def register_lake_views(con: duckdb.DuckDBPyConnection, lake_dir: Path) -> None:
     """Create views over the raw and derived lake tables, plus ``bus_positions_enriched``.
 
-    If the static tables are not in this database yet, they are taken from the latest lake
-    snapshot (or are empty).
+    If the (current-layout) static tables are not in this database, they are taken from
+    the latest lake snapshot of each city (or are empty).
     """
     lake_dir = lake_dir.resolve()
     if not _has_static_tables(con):
@@ -176,7 +233,8 @@ def register_lake_views(con: duckdb.DuckDBPyConnection, lake_dir: Path) -> None:
         """
         CREATE OR REPLACE VIEW bus_positions_enriched AS
         SELECT p.*, m.route_id, m.name_zh AS route_name
-        FROM bus_positions p LEFT JOIN sub_route_map m ON m.sub_route_id = p.sub_route_id
+        FROM bus_positions p
+        LEFT JOIN sub_route_map m ON m.city = p.city AND m.sub_route_id = p.sub_route_id
         """
     )
 
@@ -184,13 +242,16 @@ def register_lake_views(con: duckdb.DuckDBPyConnection, lake_dir: Path) -> None:
 def _create_parquet_view(
     con: duckdb.DuckDBPyConnection, name: str, root: Path, schema: pa.Schema
 ) -> None:
-    if any(root.glob("date=*/*.parquet")):
-        glob = root / "*" / "*.parquet"
+    if any(root.glob("city=*/date=*/*.parquet")):
+        glob = root / "city=*" / "date=*" / "*.parquet"
         sql = (
             f"SELECT * FROM read_parquet({_q(glob)}, hive_partitioning = true, "
-            "hive_types = {'date': DATE}, union_by_name = true)"
+            "hive_types = {'date': DATE, 'city': VARCHAR}, union_by_name = true)"
         )
     else:
-        with_date = "date" not in schema.names
-        sql = empty_select_sql(schema, with_date=with_date)
+        sql = empty_select_sql(schema, with_date="date" not in schema.names)
+    if any(root.glob("date=*")):
+        log.warning(
+            "%s has pre-T12 partitions without city=; run scripts/migrate_add_city.py", root
+        )
     con.execute(f"CREATE OR REPLACE VIEW {name} AS {sql}")

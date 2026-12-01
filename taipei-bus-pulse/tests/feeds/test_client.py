@@ -8,31 +8,31 @@ import respx
 
 from tbp.config import Settings
 from tbp.feeds.client import FeedClient, FeedFetchError, FeedFormatError, parse_feed
-from tbp.feeds.models import FeedName
-from tests.conftest import BASE_URL, fixture_bytes
+from tbp.feeds.models import City, FeedName
+from tests.conftest import feed_url, fixture_bytes, make_payload
 
-URL = f"{BASE_URL}GetBusData.gz"
 LM = "Tue, 01 Dec 2026 01:04:00 GMT"
+TPE_URL = feed_url(City.TPE, FeedName.BUS_DATA)
+NTPC_URL = feed_url(City.NTPC, FeedName.BUS_DATA)
 
 
 def client(settings: Settings) -> FeedClient:
     return FeedClient(settings, retry_delays=(0, 0, 0))
 
 
+def ok(city: City, lm: str = LM) -> httpx.Response:
+    return httpx.Response(
+        200, content=fixture_bytes(city, FeedName.BUS_DATA), headers={"Last-Modified": lm}
+    )
+
+
 @respx.mock
 async def test_304_returns_none_and_sends_if_modified_since(settings: Settings) -> None:
-    route = respx.get(URL).mock(
-        side_effect=[
-            httpx.Response(
-                200, content=fixture_bytes(FeedName.BUS_DATA), headers={"Last-Modified": LM}
-            ),
-            httpx.Response(304),
-        ]
-    )
+    route = respx.get(TPE_URL).mock(side_effect=[ok(City.TPE), httpx.Response(304)])
     async with client(settings) as c:
-        first = await c.fetch(FeedName.BUS_DATA)
-        second = await c.fetch(FeedName.BUS_DATA)
-    assert first is not None and len(first.records) == 30
+        first = await c.fetch(City.TPE, FeedName.BUS_DATA)
+        second = await c.fetch(City.TPE, FeedName.BUS_DATA)
+    assert first is not None and len(first.records) == 30 and first.city is City.TPE
     assert second is None
     assert "If-Modified-Since" not in route.calls[0].request.headers
     assert route.calls[1].request.headers["If-Modified-Since"] == LM
@@ -40,45 +40,64 @@ async def test_304_returns_none_and_sends_if_modified_since(settings: Settings) 
 
 
 @respx.mock
+async def test_last_modified_cache_is_per_city(settings: Settings) -> None:
+    tpe = respx.get(TPE_URL).mock(return_value=ok(City.TPE))
+    ntpc = respx.get(NTPC_URL).mock(return_value=ok(City.NTPC, "Tue, 01 Dec 2026 02:00:00 GMT"))
+    async with client(settings) as c:
+        await c.fetch(City.TPE, FeedName.BUS_DATA)
+        snap = await c.fetch(City.NTPC, FeedName.BUS_DATA)
+        await c.fetch(City.NTPC, FeedName.BUS_DATA)
+    assert snap is not None and snap.city is City.NTPC
+    assert "If-Modified-Since" not in ntpc.calls[0].request.headers  # TPE's value not reused
+    assert ntpc.calls[1].request.headers["If-Modified-Since"] == "Tue, 01 Dec 2026 02:00:00 GMT"
+    assert tpe.call_count == 1
+
+
+@respx.mock
+async def test_city_urls(settings: Settings) -> None:
+    respx.get(NTPC_URL).mock(return_value=ok(City.NTPC))
+    async with client(settings) as c:
+        assert c.url_for(City.NTPC, FeedName.BUS_DATA) == NTPC_URL
+        snap = await c.fetch(City.NTPC, FeedName.BUS_DATA)
+    assert snap is not None and snap.invalid_count == 0
+
+
+@respx.mock
 async def test_5xx_is_retried(settings: Settings) -> None:
-    route = respx.get(URL).mock(
-        side_effect=[
-            httpx.Response(503),
-            httpx.ConnectError("boom"),
-            httpx.Response(200, content=fixture_bytes(FeedName.BUS_DATA)),
-        ]
+    route = respx.get(TPE_URL).mock(
+        side_effect=[httpx.Response(503), httpx.ConnectError("boom"), ok(City.TPE)]
     )
     async with client(settings) as c:
-        snap = await c.fetch(FeedName.BUS_DATA)
+        snap = await c.fetch(City.TPE, FeedName.BUS_DATA)
     assert snap is not None
     assert route.call_count == 3
 
 
 @respx.mock
 async def test_persistent_5xx_raises(settings: Settings) -> None:
-    route = respx.get(URL).mock(return_value=httpx.Response(500))
+    route = respx.get(NTPC_URL).mock(return_value=httpx.Response(500))
     async with client(settings) as c:
-        with pytest.raises(FeedFetchError):
-            await c.fetch(FeedName.BUS_DATA)
+        with pytest.raises(FeedFetchError, match="NTPC GetBusData"):
+            await c.fetch(City.NTPC, FeedName.BUS_DATA)
     assert route.call_count == 4  # 1 + 3 retries
 
 
 @respx.mock
 async def test_404_is_not_retried(settings: Settings) -> None:
-    route = respx.get(URL).mock(return_value=httpx.Response(404))
+    route = respx.get(TPE_URL).mock(return_value=httpx.Response(404))
     async with client(settings) as c:
         with pytest.raises(FeedFetchError):
-            await c.fetch(FeedName.BUS_DATA)
+            await c.fetch(City.TPE, FeedName.BUS_DATA)
     assert route.call_count == 1
 
 
 @respx.mock
-async def test_broken_json_goes_to_quarantine(settings: Settings) -> None:
-    respx.get(URL).mock(return_value=httpx.Response(200, content=gzip.compress(b"{not json")))
+async def test_broken_json_goes_to_quarantine_with_city(settings: Settings) -> None:
+    respx.get(NTPC_URL).mock(return_value=httpx.Response(200, content=gzip.compress(b"{not json")))
     async with client(settings) as c:
         with pytest.raises(FeedFormatError):
-            await c.fetch(FeedName.BUS_DATA)
-    files = list(settings.quarantine_dir.glob("GetBusData-*.gz"))
+            await c.fetch(City.NTPC, FeedName.BUS_DATA)
+    files = list(settings.quarantine_dir.glob("NTPC-GetBusData-*.gz"))
     assert len(files) == 1
     assert gzip.decompress(files[0].read_bytes()) == b"{not json"
 
@@ -86,22 +105,34 @@ async def test_broken_json_goes_to_quarantine(settings: Settings) -> None:
 @respx.mock
 async def test_missing_businfo_goes_to_quarantine(settings: Settings) -> None:
     body = gzip.compress('{"EssentialInfo": {}}'.encode("utf-8-sig"))
-    respx.get(URL).mock(return_value=httpx.Response(200, content=body))
+    respx.get(TPE_URL).mock(return_value=httpx.Response(200, content=body))
     async with client(settings) as c:
         with pytest.raises(FeedFormatError):
-            await c.fetch(FeedName.BUS_DATA)
-    assert len(list(settings.quarantine_dir.iterdir())) == 1
+            await c.fetch(City.TPE, FeedName.BUS_DATA)
+    assert [p.name.split("-")[0] for p in settings.quarantine_dir.iterdir()] == ["TPE"]
 
 
-def test_invalid_records_are_counted(payload) -> None:  # type: ignore[no-untyped-def]
-    raw = payload(
+@pytest.mark.parametrize("bom", [True, False])
+def test_with_and_without_bom(bom: bool) -> None:
+    raw = make_payload(
+        "2026/12/01 09:04:00",
+        [{"RouteID": 1, "StopID": 2, "EstimateTime": "60", "GoBack": "0"}],
+        bom=bom,
+    )
+    assert gzip.decompress(raw).startswith(b"\xef\xbb\xbf") is bom
+    snap = parse_feed(City.NTPC, FeedName.ESTIMATE_TIME, raw)
+    assert len(snap.records) == 1 and snap.invalid_count == 0
+
+
+def test_invalid_records_are_counted() -> None:
+    raw = make_payload(
         "2026/12/01 09:04:00",
         [{"RouteID": 1, "StopID": 2, "EstimateTime": "60", "GoBack": "0"}, {"RouteID": "x"}],
     )
-    snap = parse_feed(FeedName.ESTIMATE_TIME, raw)
+    snap = parse_feed(City.TPE, FeedName.ESTIMATE_TIME, raw)
     assert len(snap.records) == 1 and snap.invalid_count == 1
 
 
-def test_plain_json_without_gzip_is_accepted(payload) -> None:  # type: ignore[no-untyped-def]
-    raw = gzip.decompress(payload("2026/12/01 09:04:00", []))
-    assert parse_feed(FeedName.BUS_DATA, raw).records == []
+def test_plain_json_without_gzip_is_accepted() -> None:
+    raw = gzip.decompress(make_payload("2026/12/01 09:04:00", []))
+    assert parse_feed(City.TPE, FeedName.BUS_DATA, raw).records == []

@@ -20,6 +20,7 @@ from tbp.config import Settings
 from tbp.feeds.models import (
     FEED_MODELS,
     UPDATE_TIME_FORMAT,
+    City,
     FeedName,
     FeedSnapshot,
     parse_taipei_time,
@@ -54,8 +55,15 @@ def decode_payload(raw: bytes) -> dict[str, Any]:
     return obj
 
 
-def parse_feed(feed: FeedName, raw: bytes, fetched_at: datetime | None = None) -> FeedSnapshot[Any]:
-    """Parse raw feed bytes into a snapshot without any network access."""
+def parse_feed(
+    city: City, feed: FeedName, raw: bytes, fetched_at: datetime | None = None
+) -> FeedSnapshot[Any]:
+    """Parse raw feed bytes into a snapshot without any network access.
+
+    ``city`` must come from where the bytes were downloaded: the payload itself cannot tell
+    (both cities say ``Location.name = "台北市"``). Decoding uses ``utf-8-sig`` so files with
+    a BOM (Taipei) and without one (New Taipei) both work.
+    """
     fetched_at = fetched_at or datetime.now(UTC)
     obj = decode_payload(raw)
     essential = obj.get("EssentialInfo") or {}
@@ -73,10 +81,11 @@ def parse_feed(feed: FeedName, raw: bytes, fetched_at: datetime | None = None) -
         except ValidationError as e:
             invalid += 1
             if invalid <= 3:
-                log.debug("invalid %s record %r: %s", feed.value, item, e)
+                log.debug("invalid %s %s record %r: %s", city.value, feed.value, item, e)
     if invalid:
-        log.warning("%s: %d invalid records skipped", feed.value, invalid)
+        log.warning("%s %s: %d invalid records skipped", city.value, feed.value, invalid)
     return FeedSnapshot(
+        city=city,
         feed=feed,
         update_time=update_time,
         fetched_at=fetched_at.astimezone(UTC),
@@ -86,9 +95,9 @@ def parse_feed(feed: FeedName, raw: bytes, fetched_at: datetime | None = None) -
 
 
 class FeedClient:
-    """Async feed downloader with conditional GET and retries.
+    """Async feed downloader with conditional GET and retries, for any configured city.
 
-    Use as ``async with FeedClient(settings) as client: snap = await client.fetch(...)``.
+    Use as ``async with FeedClient(settings) as client: snap = await client.fetch(city, feed)``.
     """
 
     def __init__(
@@ -102,11 +111,10 @@ class FeedClient:
         self.retry_delays = tuple(retry_delays)
         self._transport = transport
         self._client: httpx.AsyncClient | None = None
-        self._last_modified: dict[FeedName, str] = {}
+        self._last_modified: dict[tuple[City, FeedName], str] = {}
 
     async def __aenter__(self) -> FeedClient:
         self._client = httpx.AsyncClient(
-            base_url=self.settings.base_url,
             headers={"User-Agent": self.settings.user_agent},
             timeout=self.settings.http_timeout_s,
             transport=self._transport,
@@ -127,21 +135,23 @@ class FeedClient:
             await self._client.aclose()
             self._client = None
 
-    def url_for(self, feed: FeedName) -> str:
-        return f"{self.settings.base_url}{feed.value}.gz"
+    def url_for(self, city: City, feed: FeedName) -> str:
+        return f"{self.settings.url_for(city)}{feed.value}.gz"
 
-    async def _get(self, feed: FeedName, conditional: bool) -> httpx.Response | None:
+    async def _get(self, city: City, feed: FeedName, conditional: bool) -> httpx.Response | None:
         if self._client is None:
             raise RuntimeError("FeedClient must be used as an async context manager")
+        key = (city, feed)
         headers: dict[str, str] = {}
-        if conditional and feed in self._last_modified:
-            headers["If-Modified-Since"] = self._last_modified[feed]
+        if conditional and key in self._last_modified:
+            headers["If-Modified-Since"] = self._last_modified[key]
 
+        label = f"{city.value} {feed.value}"
         attempts = len(self.retry_delays) + 1
         last_error: Exception | None = None
         for attempt in range(attempts):
             try:
-                resp = await self._client.get(f"{feed.value}.gz", headers=headers)
+                resp = await self._client.get(self.url_for(city, feed), headers=headers)
                 if resp.status_code == 304:
                     return None
                 if resp.status_code >= 500:
@@ -158,30 +168,32 @@ class FeedClient:
                 if is_client_error or attempt == attempts - 1:
                     break
                 delay = self.retry_delays[attempt]
-                log.info("%s: %s; retry in %.0fs", feed.value, e, delay)
+                log.info("%s: %s; retry in %.0fs", label, e, delay)
                 await asyncio.sleep(delay)
-        raise FeedFetchError(f"{feed.value}: {last_error}") from last_error
+        raise FeedFetchError(f"{label}: {last_error}") from last_error
 
-    async def fetch(self, feed: FeedName, *, conditional: bool = True) -> FeedSnapshot[Any] | None:
-        """Fetch and parse a feed. Returns ``None`` on 304 Not Modified."""
-        resp = await self._get(feed, conditional)
+    async def fetch(
+        self, city: City, feed: FeedName, *, conditional: bool = True
+    ) -> FeedSnapshot[Any] | None:
+        """Fetch and parse one city's feed. Returns ``None`` on 304 Not Modified."""
+        resp = await self._get(city, feed, conditional)
         if resp is None:
             return None
         fetched_at = datetime.now(UTC)
         raw = resp.content
         try:
-            snap = parse_feed(feed, raw, fetched_at)
+            snap = parse_feed(city, feed, raw, fetched_at)
         except FeedFormatError:
-            path = self._quarantine(feed, raw, fetched_at)
-            log.error("%s: malformed payload saved to %s", feed.value, path)
+            path = self._quarantine(city, feed, raw, fetched_at)
+            log.error("%s %s: malformed payload saved to %s", city.value, feed.value, path)
             raise
         if lm := resp.headers.get("Last-Modified"):
-            self._last_modified[feed] = lm
+            self._last_modified[(city, feed)] = lm
         return snap
 
-    def _quarantine(self, feed: FeedName, raw: bytes, fetched_at: datetime) -> Path:
+    def _quarantine(self, city: City, feed: FeedName, raw: bytes, fetched_at: datetime) -> Path:
         qdir = self.settings.quarantine_dir
         qdir.mkdir(parents=True, exist_ok=True)
-        path = qdir / f"{feed.value}-{fetched_at:%Y%m%dT%H%M%S%fZ}.gz"
+        path = qdir / f"{city.value}-{feed.value}-{fetched_at:%Y%m%dT%H%M%S%fZ}.gz"
         path.write_bytes(raw if raw[:2] == b"\x1f\x8b" else gzip.compress(raw))
         return path
