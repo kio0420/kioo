@@ -12,7 +12,7 @@
 | 2026 美國期中選舉地圖 | https://kio0420.github.io/kioo/us-election-map/ | 美國參眾兩院、州長的賽前預測與開票結果，以及 1960–2024 歷屆結果 |
 | 臺北公車脈動 | https://kio0420.github.io/kioo/taipei-bus-pulse/ | 雙北（臺北市、新北市）公車即時位置地圖、路線站序與預估到站 |
 
-原始碼位置：十二向度在 repo 根目錄（`src/`、`data/`）；星語塔羅在 `public/tarot/`；選舉地圖在 `public/election-map/`；議員選舉分析在 `council/`；美國期中選舉地圖的原始碼與資料在 `election-map/`，發布用的成品在 `public/us-election-map/`（由 `election-map/publish_site.sh` 產生）；臺北公車脈動是獨立的 Python 專案，在 `taipei-bus-pulse/`（說明見該目錄的 README），GitHub Pages 只發布其中的 `web/` 地圖。`.github/workflows/deploy.yml` 會執行測試與建置，並把全部內容一起發布到 GitHub Pages。
+原始碼位置：十二向度在 repo 根目錄（`src/`、`data/`）；星語塔羅在 `public/tarot/`；選舉地圖在 `public/election-map/`；議員選舉分析在 `council/`；美國期中選舉地圖的原始碼與資料在 `election-map/`，發布用的成品在 `public/us-election-map/`（由 `election-map/publish_site.sh` 產生）；臺北公車脈動是獨立的 Python 專案，在 `taipei-bus-pulse/`（說明見該目錄的 README），GitHub Pages 只發布其中的 `web/` 地圖。`.github/workflows/deploy.yml` 會先跑完所有 CI（`ci.yml`：資料驗證、單元測試、建置、各靜態網站語法檢查、美國選舉地圖可重現性、瀏覽器冒煙測試；`tbp-ci.yml`：公車專案的 lint、型別、測試與 Docker 建置），全部通過才把網站組裝（`scripts/assemble-site.sh`）並發布到 GitHub Pages；只有 main 分支會發布。
 
 ---
 

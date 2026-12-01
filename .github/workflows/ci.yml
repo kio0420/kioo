@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # deploy.yml runs this workflow first and only deploys when it passes
+  workflow_call:
 
 permissions:
   contents: read
@@ -13,14 +15,76 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # --ignore-scripts: no dependency install scripts run with the job's token around
+      - run: npm ci --ignore-scripts
       - name: Validate data
         run: node scripts/validate-data.mjs
       - name: Unit tests
         run: npm test
       - name: Build
         run: npm run build
+
+  # The other sites are plain files with no build step: check their syntax and that the
+  # generated copies are in sync with their sources.
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: JavaScript syntax (tarot, council, bus map, scripts)
+        run: |
+          for f in public/tarot/js/*.js public/tarot/js/data/*.js council/web/*.js council/scripts/*.mjs \
+                   taipei-bus-pulse/web/*.js election-map/tools/*.mjs scripts/*.mjs scripts/*.cjs; do
+            node --check "$f"
+          done
+      - name: Python syntax (council, election-map)
+        run: python3 -m py_compile council/scripts/*.py election-map/*.py election-map/tools/*.py
+      - name: US election map is reproducible from its sources
+        run: |
+          python3 -I election-map/independents.py
+          python3 -I election-map/build.py
+          bash election-map/publish_site.sh
+          git diff --exit-code -- election-map public/us-election-map
+      - name: Bus map Pages build rejects a non-https API base
+        run: |
+          python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-ok
+          if python3 -I taipei-bus-pulse/scripts/build_pages.py "http://example.org" /tmp/bus-bad; then
+            echo "::error::build_pages.py accepted an http:// API base"; exit 1
+          fi
+          grep -q 'integrity="sha384-' taipei-bus-pulse/web/index.html
+          grep -q 'Content-Security-Policy' taipei-bus-pulse/web/index.html
+      - name: Council config completeness (warning only)
+        run: |
+          pip install --quiet xlrd==2.0.1 openpyxl==3.1.5
+          python3 -I council/scripts/build.py --check-config \
+            || echo "::warning file=council/config/districts.csv::config/districts.csv is incomplete (seat counts / indigenous types); see council/README.md"
+
+  # Browser smoke test of the assembled site (offline: external requests are blocked).
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: bash scripts/assemble-site.sh
+      - name: Install Playwright (pinned) and Chromium
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.63.0
+          npx --no-install playwright install --with-deps chromium
+      - run: node scripts/smoke-sites.cjs dist
