@@ -334,3 +334,40 @@ def test_live_poller_one_city_down(settings: Settings) -> None:
         assert h["cities"]["TPE"]["buses"] == 30
         assert h["cities"]["NTPC"]["buses"] == 0 and h["cities"]["NTPC"]["last_error"]
         assert h["status"] == "degraded"
+
+
+@respx.mock
+def test_health_does_not_leak_error_details(
+    settings: Settings, caplog: pytest.LogCaptureFixture
+) -> None:
+    """/health is public: report the failing step and error type, not hosts or paths."""
+    secret_host = "10.9.8.7:3128"
+    secret_path = "/var/lib/tbp/lake/static/routes"
+    for feed in (FeedName.BUS_DATA, FeedName.ESTIMATE_TIME, FeedName.BUS_EVENT):
+        respx.get(feed_url(City.TPE, feed)).mock(
+            side_effect=httpx.ConnectError(f"proxy {secret_host} refused the connection")
+        )
+        respx.get(feed_url(City.NTPC, feed)).mock(
+            return_value=httpx.Response(200, content=fixture_bytes(City.NTPC, feed))
+        )
+
+    class BrokenStatic(LiveState):
+        async def refresh_static(self, client: FeedClient, cities: Any) -> None:
+            if City.NTPC in cities:
+                raise OSError(f"permission denied: {secret_path}")
+
+    s = settings.model_copy(update={"api_live_poll": True})
+    live = BrokenStatic(s, client_factory=lambda: FeedClient(s, retry_delays=()), now=lambda: NOW)
+    with TestClient(create_app(s, live=live)) as c:
+        for _ in range(150):
+            h = c.get("/health").json()
+            tpe, ntpc = h["cities"]["TPE"]["last_error"], h["cities"]["NTPC"]["last_error"]
+            if tpe and ntpc and "route/stop" in ntpc:
+                break
+            time.sleep(0.02)
+        body = c.get("/health").text
+    assert secret_host not in body and secret_path not in body
+    assert tpe.endswith("FeedFetchError") and "GetBusEvent" in tpe
+    assert ntpc.endswith("route/stop refresh: OSError")
+    # operators still get the full details in the log
+    assert secret_host in caplog.text and secret_path in caplog.text

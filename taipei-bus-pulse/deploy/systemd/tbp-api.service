@@ -1,5 +1,5 @@
 [Unit]
-Description=taipei-bus-pulse API and live map (port 8000)
+Description=taipei-bus-pulse API and live map (127.0.0.1:8000, behind a reverse proxy)
 Wants=network-online.target
 After=network-online.target
 
@@ -11,7 +11,7 @@ WorkingDirectory=/opt/taipei-bus-pulse
 Environment=TBP_DATA_DIR=/var/lib/tbp
 Environment=TBP_WEB_DIR=/opt/taipei-bus-pulse/web
 Environment=TZ=Asia/Taipei
-ExecStart=/opt/taipei-bus-pulse/.venv/bin/tbp serve --host 0.0.0.0 --port 8000
+ExecStart=/opt/taipei-bus-pulse/.venv/bin/tbp serve --host 127.0.0.1 --port 8000
 Restart=always
 RestartSec=5
 NoNewPrivileges=true

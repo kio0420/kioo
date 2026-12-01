@@ -87,7 +87,7 @@ docker compose -f deploy/docker-compose.yml down
 | 服務 | 做什麼 |
 |---|---|
 | `collector` | `tbp collect`；停止時（SIGTERM）會先寫出緩衝再結束 |
-| `api` | `tbp serve`，port 8000，同時提供地圖 |
+| `api` | `tbp serve`，同時提供地圖；只開在本機的 `127.0.0.1:8000`，對外請見〈對外公開 API〉 |
 | `scheduler` | 第一次啟動時同步靜態資料；之後每天 03:00 `sync-static`、04:00 `compact --prune`、05:00 `derive` |
 
 **API 的即時資料為什麼自己抓**：collector 每 5 分鐘才寫一次檔，如果 API 讀 collector 的檔案，地圖最多會延遲 5 分鐘；API 自己每 20 秒抓每個城市的 BusData、EstimateTime、BusEvent（雙北合計約 500 KB）就能保持即時，代價是對資料來源多一倍請求。所以 compose 設定 `TBP_API_LIVE_POLL=true`。
@@ -113,6 +113,29 @@ sudo systemctl enable --now tbp-collector tbp-api tbp-daily.timer
 ```
 
 `tbp-daily.timer` 每天 03:00 依序執行 `sync-static`、`compact --prune`、`derive`。
+
+`tbp-api` 只監聽 `127.0.0.1:8000`，對外請見下一節。
+
+## 對外公開 API
+
+`tbp serve` 沒有 TLS，也沒有請求頻率限制，所以 Docker 和 systemd 的範例都只開在本機（`127.0.0.1:8000`）。要讓別人連線時，在前面放一個反向代理。GitHub Pages 是 HTTPS，瀏覽器會擋掉 HTTPS 頁面對 HTTP API 的請求，所以設定 `TBP_API_BASE` 時本來就需要 HTTPS。
+
+`deploy/nginx/tbp.conf` 是 nginx 的範例，內容包括：
+
+- HTTP 轉 HTTPS，憑證用 Let's Encrypt（`certbot --nginx -d 你的網域`）。
+- 每個 IP 每秒 5 個請求（可瞬間多到 30 個）、同時最多 20 條連線，超過回 429。地圖正常使用遠低於這個量。
+- 只接受 `GET`、`HEAD`、`OPTIONS`，其他方法回 405。
+
+```bash
+sudo cp deploy/nginx/tbp.conf /etc/nginx/conf.d/tbp.conf   # 先把 bus.example.org 換成你的網域
+sudo certbot --nginx -d bus.example.org
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+其他注意事項：
+
+- `/health` 是公開的，`last_error` 只顯示時間、出錯的步驟和錯誤類型（例如 `09:05:00 GetBusData: FeedFetchError`）。完整的錯誤訊息只寫在伺服器 log。
+- `TBP_API_CORS_ORIGINS` 預設 `["*"]`：API 只提供公開資料、只接受 GET，也不使用 cookie，允許任何網站讀取沒有安全疑慮。想限制只給自己的地圖用，可以設成 `["https://kio0420.github.io"]`（直接開 API 本身提供的地圖是同源，不受影響）。
 
 ## GitHub Pages 上的地圖
 
