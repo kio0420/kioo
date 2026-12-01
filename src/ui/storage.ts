@@ -1,4 +1,4 @@
-import type { Answers, Lang, Mode } from '../engine';
+import { answerValue, type Answers, type Lang, type Mode } from '../engine';
 
 export function safeGet(key: string): string | null {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -17,18 +17,41 @@ export function loadLang(): Lang {
 }
 export function saveLang(l: Lang): void { safeSet(LANG_KEY, l); }
 
-export interface Progress { mode: Mode; seed: number; answers: Answers; index: number; }
+export interface Progress { mode: Mode; seed: number; answers: Answers; index: number; savedAt?: number; }
 const pkey = (m: Mode) => `kioo.quiz.${m}`;
 
-export function loadProgress(mode: Mode): Progress | null {
+/**
+ * Unfinished answers are political opinions kept in localStorage, which every site on
+ * kio0420.github.io shares: they are dropped after this long without activity.
+ */
+export const PROGRESS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+const isPlainObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/** Saved progress for a mode, or null. Anything malformed or expired is deleted. */
+export function loadProgress(mode: Mode, now: number = Date.now()): Progress | null {
   const raw = safeGet(pkey(mode));
   if (!raw) return null;
-  try {
-    const p = JSON.parse(raw) as Progress;
-    if (p && p.mode === mode && typeof p.seed === 'number' && typeof p.index === 'number'
-      && p.answers && typeof p.answers === 'object') return p;
-  } catch { /* ignore */ }
-  return null;
+  let p: unknown;
+  try { p = JSON.parse(raw); } catch { p = null; }
+  if (!isPlainObject(p) || p.mode !== mode
+    || typeof p.seed !== 'number' || !Number.isFinite(p.seed)
+    || typeof p.index !== 'number' || !Number.isInteger(p.index) || p.index < 0
+    || !isPlainObject(p.answers)
+    || (p.savedAt !== undefined && (typeof p.savedAt !== 'number' || !Number.isFinite(p.savedAt)))) {
+    clearProgress(mode);
+    return null;
+  }
+  const savedAt = p.savedAt as number | undefined;
+  if (savedAt !== undefined && now - savedAt > PROGRESS_TTL_MS) { clearProgress(mode); return null; }
+  const answers: Answers = {};
+  for (const [k, v] of Object.entries(p.answers)) {
+    if (answerValue(v)) answers[k] = v;
+  }
+  return { mode, seed: p.seed, index: p.index, answers, savedAt };
 }
-export function saveProgress(p: Progress): void { safeSet(pkey(p.mode), JSON.stringify(p)); }
+export function saveProgress(p: Progress): void {
+  safeSet(pkey(p.mode), JSON.stringify({ ...p, savedAt: Date.now() }));
+}
 export function clearProgress(mode: Mode): void { safeRemove(pkey(mode)); }

@@ -1,5 +1,5 @@
 import {
-  MODE_CONFIG, decodeResult, definingViews, getLabel, matchFigures, matchIdeologies,
+  MODE_CONFIG, decodeResult, encodeResult, definingViews, getLabel, matchFigures, matchIdeologies,
   resultSentence, typeName, type Axis, type Mode, type Scores,
 } from '../../engine';
 import {
@@ -124,8 +124,11 @@ export function render(): void {
         h('p', { class: 'notice small', role: 'note' },
           h('strong', null, t('figNote')), ' ', pick(dis.zh, dis.en))));
 
+      // Share a canonical URL rebuilt from the decoded result, never location.href: extra
+      // query parameters or a fragment on the current URL must not be passed along.
+      const shareUrl = new URL(`result.html?${encodeResult(res)}`, location.href).href;
       const urlInput = h('input', {
-        type: 'text', readonly: true, class: 'url', value: location.href, 'aria-label': t('share'),
+        type: 'text', readonly: true, class: 'url', value: shareUrl, 'aria-label': t('share'),
       }) as HTMLInputElement;
       const status = h('span', { class: 'copy-status', role: 'status' });
       wrap.append(h('section', { class: 'share', 'aria-labelledby': 'sh-h' },
@@ -135,7 +138,7 @@ export function render(): void {
           h('button', {
             type: 'button', class: 'btn btn-primary',
             onclick: () => {
-              void copyText(location.href).then((ok) => {
+              void copyText(shareUrl).then((ok) => {
                 status.textContent = ok ? t('copied') : t('copyFail');
                 if (!ok) urlInput.select();
               });

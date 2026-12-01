@@ -22,7 +22,11 @@ export function h(
   return e;
 }
 
-/** Static, author-controlled HTML only (never user/data text). */
+/** Escape text for use inside HTML built as a string (staticHtml templates). */
+export const escapeHtml = (s: unknown): string =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+/** Static, author-controlled HTML only (never user/data text): escape data with escapeHtml. */
 export function staticHtml(tag: string, cls: string, html: string): HTMLElement {
   const e = document.createElement(tag);
   e.className = cls;

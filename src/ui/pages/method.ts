@@ -1,6 +1,6 @@
 import { ANSWER_OPTIONS, DEFINING_THRESHOLD, IDEOLOGY_AXES, MIN_FIGURE_COORDS, MISSING_DIFF, MODE_CONFIG } from '../../engine';
 import { axes, figures, ideologies, poleName } from '../data';
-import { h, staticHtml } from '../dom';
+import { escapeHtml, h, staticHtml } from '../dom';
 import { getLang, t } from '../i18n';
 import { mountPage } from '../layout';
 import { originSection } from '../origin';
@@ -9,9 +9,11 @@ const lv = (m: 'full' | 'quick' | 'mini') => MODE_CONFIG[m].levels;
 const lvText = (m: 'quick' | 'mini') => lv(m)!.join('、');
 const mirrorText = (m: 'quick' | 'mini') => lv(m)!.map((l) => 9 - l).sort((a, b) => a - b).join('、');
 const perAxis = (m: 'quick' | 'mini') => lv(m)!.length;
+// Pole names come from data/axes.json (merged from translation files), so they are escaped
+// before going into the staticHtml templates below.
 const axName = (id: string) => {
   const a = axes.find((x) => x.id === id)!;
-  return `${poleName(a.first)} / ${poleName(a.second)}`;
+  return escapeHtml(`${poleName(a.first)} / ${poleName(a.second)}`);
 };
 
 function zhHtml(): string {
@@ -63,7 +65,7 @@ function zhHtml(): string {
 <p>本站收錄 ${figures.length} 位人物，座標涵蓋 12 軸，皆為編輯群依公開文獻所做的<b>估計值</b>，並非當事人自評。配對時使用全部 12 軸：人物在某軸沒有明確立場（空白）時，該軸差距一律記為 ${MISSING_DIFF} 分；人物至少要有 ${MIN_FIGURE_COORDS} 軸有座標才會參與配對。相似度 ＝ 100 − RMS（12 軸差距的均方根），取最高的三位。</p>
 
 <h2 id="url">結果網址編碼</h2>
-<p>結果頁網址格式為 <code>result.html?m=版本&amp;r=…</code>，其中 <code>r</code> 是 12 個軸（固定順序）的第一端百分比 ×10，各以 2 位 36 進位字元編碼（共 24 字元）。網址本身即包含完整結果，網站沒有伺服器，不會上傳你的答案；進行中的作答只存在你瀏覽器的 localStorage，完成後即清除。</p>
+<p>結果頁網址格式為 <code>result.html?m=版本&amp;r=…</code>，其中 <code>r</code> 是 12 個軸（固定順序）的第一端百分比 ×10，各以 2 位 36 進位字元編碼（共 24 字元）。網址本身即包含完整結果。網站沒有自己的後端，不會上傳你的逐題答案；但開啟結果頁時，網址（含各軸分數）會像一般網頁請求一樣送到 GitHub Pages，也會留在瀏覽器的歷史紀錄。進行中的作答只存在你瀏覽器的 localStorage，完成後即清除，7 天沒有繼續也會自動刪除；首頁可以手動刪除。</p>
 
 <h2 id="limits">限制聲明</h2>
 <ul>
@@ -101,7 +103,7 @@ function enHtml(): string {
 <h2 id="figures">Figure matching</h2>
 <p>${figures.length} figures with editorial estimates on 12 axes. Missing axes count as a ${MISSING_DIFF}-point gap; at least ${MIN_FIGURE_COORDS} axes are required; similarity = 100 − RMS.</p>
 <h2 id="url">Result URL</h2>
-<p><code>result.html?m=mode&amp;r=…</code> where <code>r</code> holds 12 scores ×10 in base 36 (2 chars each). Nothing is sent to a server.</p>
+<p><code>result.html?m=mode&amp;r=…</code> where <code>r</code> holds 12 scores ×10 in base 36 (2 chars each). There is no backend and your individual answers are never uploaded, but opening a result page sends its URL (with your scores) to GitHub Pages like any page request, and it stays in your browser history. Unfinished answers live only in localStorage: cleared on completion, after 7 days without activity, or with the delete button on the home page.</p>
 <h2 id="limits">Limitations</h2>
 <ul>
 <li>A self-reflection tool, not a validated psychometric instrument.</li>

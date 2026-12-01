@@ -15,7 +15,13 @@ function startState(mode: Mode): Progress {
   const saved = loadProgress(mode);
   if (saved) {
     const qz = buildQuiz(questions, mode, { seed: saved.seed });
-    if (saved.index >= 0 && saved.index < qz.items.length) return saved;
+    if (saved.index >= 0 && saved.index < qz.items.length) {
+      // keep only answers to questions of this quiz
+      const ids = new Set(qz.items.map((q) => q.id));
+      for (const k of Object.keys(saved.answers)) if (!ids.has(k)) delete saved.answers[k];
+      return saved;
+    }
+    clearProgress(mode);
   }
   return { mode, seed: randomSeed(), answers: {}, index: 0 };
 }
@@ -57,6 +63,14 @@ export function render(): void {
     if (!body) return;
     clear(body);
     const s = state!, items = quiz!.items, total = items.length;
+    if (!items[s.index]) {
+      // defensive: never leave the page blank on a bad index, start over instead
+      clearProgress(s.mode);
+      state = { mode: s.mode, seed: randomSeed(), answers: {}, index: 0 };
+      quiz = buildQuiz(questions, s.mode, { seed: state.seed });
+      draw();
+      return;
+    }
     const q = items[s.index];
     const n = s.index + 1;
     const cur = s.answers[q.id];
