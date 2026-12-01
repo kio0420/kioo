@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 import pytest
 from pydantic import ValidationError
 from typer.testing import CliRunner
@@ -8,6 +10,13 @@ from tbp import __version__
 from tbp.cli import app
 from tbp.config import Settings
 from tbp.feeds.models import City
+
+ANSI = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def plain(text: str) -> str:
+    """Help output without ANSI styling (rich forces colour on GitHub Actions)."""
+    return ANSI.sub("", text)
 
 
 def test_version() -> None:
@@ -18,7 +27,7 @@ def test_cli_lists_commands() -> None:
     result = CliRunner().invoke(app, ["--help"])
     assert result.exit_code == 0
     for cmd in ("collect", "sync-static", "compact", "derive", "report", "serve", "query"):
-        assert cmd in result.output
+        assert cmd in plain(result.output)
 
 
 @pytest.mark.parametrize(
@@ -26,7 +35,7 @@ def test_cli_lists_commands() -> None:
 )
 def test_every_command_has_city_option(cmd: str) -> None:
     result = CliRunner().invoke(app, [cmd, "--help"], env={"COLUMNS": "200"})
-    assert result.exit_code == 0 and "--city" in result.output
+    assert result.exit_code == 0 and "--city" in plain(result.output)
 
 
 def test_poll_interval_below_15_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
