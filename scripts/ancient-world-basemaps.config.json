@@ -24,6 +24,7 @@
     "wei_state": { "names": [] },
     "rome": { "names": ["Rome", "Roman Republic"] },
     "carthage": { "names": ["Carthaginian Empire", "Carthage"] },
+    "western_han": { "names": ["Han Empire"] },
     "la_tene": { "names": [] }
   }
 }

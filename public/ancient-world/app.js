@@ -28,7 +28,7 @@
     return e;
   }
   function fmtYear(y) { return y < 0 ? '西元前 ' + (-y) + ' 年' : '西元 ' + y + ' 年'; }
-  function fmtShort(y) { return y < 0 ? '前' + (-y) : String(y); }
+  function fmtShort(y) { return y < 0 ? '前' + (-y) : '西元' + y; }
   function clamp(y) { return Math.min(MAX, Math.max(MIN, Math.round(y))); }
   function yearsOf(p) { return p.years_note || (fmtYear(p.start) + '～' + fmtYear(p.end)); }
   function safeId(s) { return String(s).replace(/[^A-Za-z0-9_-]/g, '_'); }
