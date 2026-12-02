@@ -174,7 +174,7 @@
     initMap();
     renderPanel();
     loadTowns();
-    loadTransport();
+    txReady = loadTransport();
   }
 
   async function loadTowns() {
@@ -191,9 +191,15 @@
     rail: { src: 'tx-rail', minZoom: 4.5, on: () => show.rail || show.hsr },
     stations: { src: 'tx-station', minZoom: 5.5, on: () => show.station },
   };
+  let INFO_N = {};
+  let txReady = null; // resolves once the transport manifest has been read (or failed)
   async function loadTransport() {
     let manifest;
     try { manifest = await getJson('data/transport/index.json'); } catch { return; } // not published
+    for (const t of ['roads', 'rail', 'stations']) {
+      const n = manifest.info && manifest.info[t];
+      if (Number.isInteger(n) && n > 0 && n < 1000) INFO_N[t] = n;
+    }
     const safe = (f) => typeof f === 'string' && /^[\w-]+\/[\w.-]+\.json$/.test(f) && !f.includes('..');
     for (const [name, L] of Object.entries(TX)) {
       const list = manifest.layers && Array.isArray(manifest.layers[name]) ? manifest.layers[name] : [];
@@ -207,9 +213,15 @@
   async function loadVisibleTiles() {
     if (!map || !TRANSPORT) return;
     const z = map.getZoom(), b = map.getBounds();
+    const view = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+    const hits = (t, bb) => t.bb[2] >= bb[0] && t.bb[0] <= bb[2] && t.bb[3] >= bb[1] && t.bb[1] <= bb[3];
+    // a selected road or railway is drawn in full: load its tiles whatever the zoom
+    const selBB = TXSEL && TXSEL.rec && Array.isArray(TXSEL.rec.bb) ? TXSEL.rec.bb : null;
+    const selLayer = selBB ? (TXSEL.kind === 'rail' ? TX.rail : TXSEL.kind === 'road' ? TX.overview : null) : null;
     await Promise.all(Object.values(TX).map(async (L) => {
-      if (!L.on() || z < L.minZoom) return;
-      const want = L.tiles.filter((t) => !L.loaded.has(t.f) && t.bb[2] >= b.getWest() && t.bb[0] <= b.getEast() && t.bb[3] >= b.getSouth() && t.bb[1] <= b.getNorth());
+      const inView = L.on() && z >= L.minZoom;
+      if (!inView && L !== selLayer) return;
+      const want = L.tiles.filter((t) => !L.loaded.has(t.f) && ((inView && hits(t, view)) || (L === selLayer && hits(t, selBB))));
       if (!want.length) return;
       await Promise.all(want.map(async (t) => {
         L.loaded.set(t.f, null);
@@ -258,10 +270,19 @@
     map.on('style.load', () => { tuneBasemap(); addAdminLayers(); if (TRANSPORT) addTransportLayers(); applyFocus(); });
     // our layers still need to show if the basemap style never arrives (offline, blocked)
     setTimeout(() => { if (!map.getSource('cn-counties')) { fellBack = true; map.setStyle({ version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': css('--sea') } }] }); } }, 8000);
-    map.on('mousemove', 'cn-cnty-hit', (e) => hoverAt(e));
-    map.on('mouseleave', 'cn-cnty-hit', () => { setHighlight(null); hoverTarget = null; tip.hidden = true; map.getCanvas().classList.remove('pt'); });
+    map.on('mousemove', (e) => {
+      const t = txAt(e.point);
+      txHover(t, e);
+      if (t) return;
+      const feats = map.getLayer('cn-cnty-hit') ? map.queryRenderedFeatures(e.point, { layers: ['cn-cnty-hit'] }) : [];
+      hoverAt({ point: e.point, features: feats });
+    });
+    map.getCanvas().addEventListener('mouseleave', () => { txHover(null); setHighlight(null); hoverTarget = null; tip.hidden = true; map.getCanvas().classList.remove('pt'); });
     map.on('click', (e) => {
-      const f = map.queryRenderedFeatures(e.point, { layers: ['cn-cnty-hit'] })[0];
+      const t = txAt(e.point);
+      if (t) { selectTx(t); return; }
+      if (TXSEL) { clearTx(); renderPanel(); return; }
+      const f = map.getLayer('cn-cnty-hit') && map.queryRenderedFeatures(e.point, { layers: ['cn-cnty-hit'] })[0];
       const c = f && CNTY.get(f.properties.c);
       if (c) select(target(c), { move: true });
       else if (focus) select(chain(focus).at(-2) || null, { move: true });
@@ -328,13 +349,27 @@
       map.addLayer({ id: 'tx-road-case' + sfx, type: 'line', source: src, minzoom: Math.max(minzoom, 6), maxzoom, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ground, 'line-width': roadWidth(1.6), 'line-opacity': 0.8 } }, before);
       map.addLayer({ id: 'tx-road' + sfx, type: 'line', source: src, minzoom, maxzoom, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': roadCol, 'line-width': roadW } }, before);
     }
+    map.addLayer({ id: 'tx-rail-case', type: 'line', source: 'tx-rail', minzoom: 5.5, filter: ['==', ['get', 'k'], 'rail'], paint: { 'line-color': ground, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 2, 10, 4.4, 14, 5.6], 'line-opacity': 0.85 } }, before);
     map.addLayer({ id: 'tx-rail', type: 'line', source: 'tx-rail', minzoom: 5.5, filter: ['==', ['get', 'k'], 'rail'], paint: { 'line-color': dark ? '#c8c2b8' : '#3d3a36', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 10, 2.2, 14, 3], 'line-dasharray': [3, 2] } }, before);
     map.addLayer({ id: 'tx-hsr-case', type: 'line', source: 'tx-rail', minzoom: 4.5, filter: ['==', ['get', 'k'], 'hsr'], paint: { 'line-color': ground, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 2.4, 10, 5, 14, 7] } }, before);
     map.addLayer({ id: 'tx-hsr', type: 'line', source: 'tx-rail', minzoom: 4.5, filter: ['==', ['get', 'k'], 'hsr'], layout: { 'line-join': 'round' }, paint: { 'line-color': dark ? '#ff6fb5' : '#c0267a', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.3, 10, 3, 14, 4.5] } }, before);
     map.addLayer({ id: 'tx-road-ref', type: 'symbol', source: 'tx-road-d', minzoom: DETAIL_Z, filter: ['all', ['has', 'r'], ['!=', ['get', 'k'], 'p']], layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, 'text-field': ['get', 'r'], 'text-font': ['Noto Sans Bold'], 'text-size': 10.5, 'text-rotation-alignment': 'viewport' }, paint: { 'text-color': '#fff', 'text-halo-color': dark ? '#a5480f' : '#c4561a', 'text-halo-width': 3 } });
+    // hover and selection: the whole route / line / station with the same id
+    const sel = dark ? '#5cc8ff' : '#0a6cff';
+    for (const src of ['tx-road', 'tx-road-d', 'tx-rail']) {
+      map.addLayer({ id: `tx-hov-${src}`, type: 'line', source: src, filter: NO_ID, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ink, 'line-opacity': 0.35, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 5, 12, 10] } });
+      map.addLayer({ id: `tx-sel-case-${src}`, type: 'line', source: src, filter: NO_ID, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ground, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 6, 12, 11] } });
+      map.addLayer({ id: `tx-sel-${src}`, type: 'line', source: src, filter: NO_ID, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': sel, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 3, 12, 6] } });
+    }
+    map.addSource('tx-sel-geom', { type: 'geojson', data: fc([]) });
+    map.addLayer({ id: 'tx-sel-geom-case', type: 'line', source: 'tx-sel-geom', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ground, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 6, 12, 11] } });
+    map.addLayer({ id: 'tx-sel-geom', type: 'line', source: 'tx-sel-geom', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': sel, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 3, 12, 6] } });
     map.addLayer({ id: 'tx-station', type: 'circle', source: 'tx-station', minzoom: 6, filter: ['any', ['==', ['get', 'k'], 'sh'], ['>=', ['zoom'], 9]], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['match', ['get', 'k'], 'sh', 3, 2], 12, ['match', ['get', 'k'], 'sh', 6, 4.5]], 'circle-color': ground, 'circle-stroke-color': ['match', ['get', 'k'], 'sh', dark ? '#ff6fb5' : '#c0267a', ink], 'circle-stroke-width': 2 } });
+    map.addLayer({ id: 'tx-hov-station', type: 'circle', source: 'tx-station', filter: NO_ID, paint: { 'circle-radius': 11, 'circle-color': ink, 'circle-opacity': 0.18 } });
+    map.addLayer({ id: 'tx-sel-station', type: 'circle', source: 'tx-station', filter: NO_ID, paint: { 'circle-radius': 9, 'circle-color': ground, 'circle-stroke-color': sel, 'circle-stroke-width': 4 } });
     map.addLayer({ id: 'tx-station-lab', type: 'symbol', source: 'tx-station', minzoom: 8, filter: ['any', ['==', ['get', 'k'], 'sh'], ['>=', ['zoom'], 10.5]], layout: { 'text-field': ['get', script === 't' ? 'nt' : 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-optional': true }, paint: { 'text-color': ink, 'text-halo-color': ground, 'text-halo-width': 1.5 } });
     applyVisibility();
+    applyTxSelection();
     loadVisibleTiles();
   }
 
@@ -343,7 +378,7 @@
     const vis = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
     for (const id of ['cn-pref-fill', 'cn-cnty-tint']) vis(id, show.fill);
     for (const id of ['tx-road', 'tx-road-case', 'tx-road-d', 'tx-road-case-d', 'tx-road-ref']) vis(id, show.road);
-    vis('tx-rail', show.rail);
+    vis('tx-rail', show.rail); vis('tx-rail-case', show.rail);
     for (const id of ['tx-hsr', 'tx-hsr-case']) vis(id, show.hsr);
     for (const id of ['tx-station', 'tx-station-lab']) vis(id, show.station);
   }
@@ -376,7 +411,7 @@
     const f = e.features && e.features[0];
     const c = f && CNTY.get(f.properties.c);
     map.getCanvas().classList.toggle('pt', !!c);
-    if (!c) { tip.hidden = true; return; }
+    if (!c) { tip.hidden = true; if (hoverTarget) { hoverTarget = null; setHighlight(null); } return; }
     const t = target(c);
     if (t !== hoverTarget) { hoverTarget = t; setHighlight(t); }
     tip.replaceChildren(...[
@@ -384,12 +419,15 @@
       c.flag === 1 ? h('span', { class: 's' }, '舊邊界（已撤併或改設）') : null,
       h('span', { class: 's' }, [provOf(c), c.parent].filter((u, i, a) => i === 0 || u.name !== a[0].name).map(name).join(' › ')),
     ].filter(Boolean));
+    placeTip(e.point);
+  }
+  function placeTip(pt) {
     tip.hidden = false;
     const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
     const tw = tip.offsetWidth, th = tip.offsetHeight;
-    let x = e.point.x + 14, y = e.point.y + 14;
-    if (x + tw > W - 6) x = e.point.x - tw - 14;
-    if (y + th > H - 6) y = e.point.y - th - 14;
+    let x = pt.x + 14, y = pt.y + 14;
+    if (x + tw > W - 6) x = pt.x - tw - 14;
+    if (y + th > H - 6) y = pt.y - th - 14;
     tip.style.left = Math.max(4, x) + 'px'; tip.style.top = Math.max(4, y) + 'px';
   }
 
@@ -404,12 +442,259 @@
 
   $('#zhome').addEventListener('click', () => select(null, { move: true }));
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.activeElement !== $('#q') && TXSEL) { clearTx(); renderPanel(); return; }
     if (e.key === 'Escape' && document.activeElement !== $('#q') && focus) { const c = chain(focus); select(c.length > 1 ? c.at(-2) : null, { move: true }); }
   });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (map) map.setStyle(isDark() ? STYLES.dark : STYLES.light); renderPanel(); });
 
+  // ---------- transport: hover, select, information panel ----------
+  const NO_ID = ['==', ['get', 'i'], '\u0000'];
+  const TX_HIT = ['tx-station', 'tx-hsr', 'tx-rail', 'tx-road-d', 'tx-road'];
+  let TXSEL = null; // { kind: 'road' | 'rail' | 'station', id, k, props, geom, rec, loading, error }
+  let txHoverId = null;
+  const kindOfId = (id) => (id[0] === 'S' ? 'station' : id[0] === 'L' ? 'rail' : 'road');
+  const infoType = { road: 'roads', rail: 'rail', station: 'stations' };
+
+  function txAt(point) {
+    if (!map) return null;
+    const layers = TX_HIT.filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+    if (!layers.length) return null;
+    const r = 6;
+    const feats = map.queryRenderedFeatures([[point.x - r, point.y - r], [point.x + r, point.y + r]], { layers });
+    if (!feats.length) return null;
+    feats.sort((a, b) => TX_HIT.indexOf(a.layer.id) - TX_HIT.indexOf(b.layer.id));
+    return feats[0];
+  }
+  const txKind = (f) => (f.layer.id === 'tx-station' ? 'station' : f.layer.id === 'tx-rail' || f.layer.id === 'tx-hsr' ? 'rail' : 'road');
+
+  // a readable label from the id and tile properties alone (no info file needed)
+  function txLabel(kind, p) {
+    const id = p.i || '';
+    if (kind === 'station') return nm(p.n || '');
+    if (kind === 'rail') return id.startsWith('L#') ? '鐵路 ' + id.slice(2) : id ? nm(id.slice(1)) : (p.k === 'hsr' ? '未命名高鐵' : '未命名鐵路');
+    if (id.startsWith('R')) return id.slice(1);
+    if (id.startsWith('N')) return nm(id.slice(1).replace(/@[^@]*$/, ''));
+    return '未命名' + ROAD_K[p.k];
+  }
+  const ROAD_K = { m: '高速公路', t: '幹線公路', p: '主要道路' };
+  const KIND_NAME = (kind, p) => (kind === 'station' ? (p.k === 'sh' ? '高鐵站' : '火車站') : kind === 'rail' ? (p.k === 'hsr' ? '高鐵' : '普速鐵路') : ROAD_K[p.k] || '道路');
+
+  function txHover(f, e) {
+    const id = f && f.properties.i ? f.properties.i : null;
+    if (id !== txHoverId) {
+      txHoverId = id;
+      if (map) for (const lid of ['tx-hov-tx-road', 'tx-hov-tx-road-d', 'tx-hov-tx-rail', 'tx-hov-station']) if (map.getLayer(lid)) map.setFilter(lid, id ? ['==', ['get', 'i'], id] : NO_ID);
+    }
+    if (!f) return;
+    if (hoverTarget) { hoverTarget = null; setHighlight(null); }
+    map.getCanvas().classList.add('pt');
+    const kind = txKind(f);
+    tip.replaceChildren(h('b', null, txLabel(kind, f.properties)), h('span', { class: 's' }, KIND_NAME(kind, f.properties) + '・點一下看詳細資訊'));
+    placeTip(e.point);
+  }
+
+  const shardOf = (id, n) => { let x = 0; for (const ch of id) x += ch.codePointAt(0); return x % n; };
+  const infoCache = new Map();
+  async function txInfo(kind, id) {
+    const type = infoType[kind], n = INFO_N[type];
+    if (!n) return null;
+    const key = `${type}-${shardOf(id, n)}`;
+    if (!infoCache.has(key)) infoCache.set(key, getJson(`data/transport/info/${key}.json`).catch((e) => { infoCache.delete(key); throw e; }));
+    const m = await infoCache.get(key);
+    return Object.prototype.hasOwnProperty.call(m, id) ? m[id] : null;
+  }
+
+  function selectTx(f) {
+    const kind = txKind(f), p = { ...f.properties };
+    if (p.i) { selectTxById(p.i, { k: p.k, props: p }); return; }
+    // unnamed segment: highlight just what was clicked
+    TXSEL = { kind, id: null, k: p.k, props: p, geom: f.geometry, rec: null };
+    applyTxSelection(); renderPanel(); setTxHash(null);
+  }
+  async function selectTxById(id, opts = {}) {
+    if (txReady) await txReady;
+    const kind = kindOfId(id);
+    TXSEL = { kind, id, k: opts.k || (kind === 'station' ? '' : ''), props: opts.props || { i: id }, geom: null, rec: null, loading: true };
+    applyTxSelection(); renderPanel(); setTxHash(id);
+    let rec = null, error = false;
+    try { rec = await txInfo(kind, id); } catch (e) { console.error(e); error = true; }
+    if (!TXSEL || TXSEL.id !== id) return; // another selection happened meanwhile
+    Object.assign(TXSEL, { rec, loading: false, error });
+    if (rec && !opts.k) TXSEL.k = kind === 'station' ? rec.k : (rec.k && rec.k[0]) || '';
+    if (rec && kind === 'station') TXSEL.props.n = rec.n;
+    renderPanel();
+    if (opts.move && rec) zoomToTx();
+    loadVisibleTiles();
+  }
+  function setTxHash(id) {
+    const hash = id ? '#t=' + encodeURIComponent(id) : (focus ? '#' + focus.code : '');
+    if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname + location.search);
+  }
+  function clearTx() {
+    if (!TXSEL) return;
+    TXSEL = null; applyTxSelection(); setTxHash(null);
+  }
+  function applyTxSelection() {
+    if (!map || !map.getLayer('tx-sel-tx-rail')) return;
+    const id = TXSEL && TXSEL.id;
+    const f = id ? ['==', ['get', 'i'], id] : NO_ID;
+    for (const src of ['tx-road', 'tx-road-d', 'tx-rail']) {
+      const on = TXSEL && (TXSEL.kind === 'rail') === (src === 'tx-rail') && TXSEL.kind !== 'station';
+      map.setFilter(`tx-sel-${src}`, on ? f : NO_ID); map.setFilter(`tx-sel-case-${src}`, on ? f : NO_ID);
+    }
+    map.setFilter('tx-sel-station', TXSEL && TXSEL.kind === 'station' ? f : NO_ID);
+    map.getSource('tx-sel-geom').setData(fc(TXSEL && !id && TXSEL.geom ? [{ type: 'Feature', properties: {}, geometry: TXSEL.geom }] : []));
+  }
+  function zoomToTx() {
+    if (!map || !TXSEL || !TXSEL.rec) return;
+    const r = TXSEL.rec, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (TXSEL.kind === 'station' && Array.isArray(r.xy)) map.flyTo({ center: r.xy, zoom: Math.max(map.getZoom(), 12), duration: reduce ? 0 : 900 });
+    else if (Array.isArray(r.bb) && r.bb.length === 4) map.fitBounds([[r.bb[0], r.bb[1]], [r.bb[2], r.bb[3]]], { padding: 50, duration: reduce ? 0 : 900, maxZoom: 13 });
+  }
+
+  // ---------- transport panel ----------
+  const km = (v) => (v >= 100 ? fmt(Math.round(v)) : v.toFixed(1)) + ' 公里';
+  const rangeTxt = (r, unit) => (!Array.isArray(r) ? null : r[0] === r[1] ? `${fmt(r[0])} ${unit}` : `${fmt(r[0])}–${fmt(r[1])} ${unit}`);
+  const USAGE = { main: '幹線', branch: '支線', freight: '貨運', industrial: '工業', tourism: '觀光' };
+  const ELEC = { contact_line: '架空接觸網', rail: '第三軌', yes: '有', no: '無電氣化' };
+  const SURFACE = { asphalt: '瀝青', concrete: '混凝土', paved: '鋪面', unpaved: '未鋪面', gravel: '碎石', compacted: '壓實土石' };
+  function refLevel(ref) {
+    const first = (ref || '').split(' / ')[0];
+    if (/^G\d{1,2}$|^G\d{4}$/.test(first)) return '國家高速公路';
+    if (/^G\d{3}$/.test(first)) return '國道';
+    if (/^S\d{1,2}$|^S\d{4}$/.test(first)) return '省級高速公路';
+    if (/^S\d{3}$/.test(first)) return '省道';
+    if (/^X/.test(first)) return '縣道';
+    if (/^Y/.test(first)) return '鄉道';
+    if (/^Z/.test(first)) return '專用公路';
+    return null;
+  }
+  const provNames = (codes) => (codes || []).map((c) => PROV.get(c)).filter(Boolean).map(name);
+  const prefNames = (codes) => (codes || []).map((c) => PREF.get(c)).filter(Boolean).map(name);
+  function listText(arr, max = 12) { return arr.length > max ? arr.slice(0, max).join('、') + `⋯等 ${arr.length} 個` : arr.join('、'); }
+  function link(href, text) { return h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text); }
+  function wikiLink(v) {
+    const m = /^([a-z][a-z-]{1,11}):(.+)$/.exec(v || '');
+    return m ? link(`https://${m[1]}.wikipedia.org/wiki/${encodeURIComponent(m[2].replace(/ /g, '_'))}`, `${m[2]}（${m[1]}）`) : null;
+  }
+  function kv(rows) {
+    const dl = h('dl', { class: 'facts' });
+    for (const [k, v] of rows) if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) dl.append(h('dt', null, k), h('dd', null, v));
+    return dl;
+  }
+  function pct(part, whole) { return whole > 0 ? `（約 ${Math.round((part / whole) * 100)}%）` : ''; }
+
+  function renderTxPanel() {
+    const t = TXSEL, r = t.rec, p = t.props || {};
+    crumbs.replaceChildren(h('button', { type: 'button', on: { click: () => { clearTx(); renderPanel(); } } }, '← 回到' + (focus ? name(focus) : '全國')));
+    const kindName = KIND_NAME(t.kind, { k: t.k || p.k });
+    const title = t.kind === 'road' && r && r.ref ? r.ref : txLabel(t.kind, { ...p, i: t.id || p.i, n: (r && r.n) || p.n });
+    const out = [h('h2', null, title, h('span', { class: 'badge tx-' + (t.kind === 'rail' ? (t.k === 'hsr' ? 'hsr' : 'rail') : t.kind === 'station' ? (t.k === 'sh' ? 'hsr' : 'rail') : 'road') }, kindName))];
+    if (t.loading) out.push(h('p', { class: 'sub' }, '載入資料中…'));
+    else if (t.error) out.push(h('p', { class: 'note' }, '資料載入失敗，請稍後再試。'));
+    else if (!t.id) out.push(h('p', { class: 'note' }, `這段${kindName}在 OpenStreetMap 上沒有名稱或編號，所以無法整理成一條路線。地圖上標出的是畫面中同等級的未命名路段。`));
+    else if (!r) out.push(h('p', { class: 'note' }, '找不到這條路線的資料。'));
+    else if (t.kind === 'road') out.push(...roadPanel(r));
+    else if (t.kind === 'rail') out.push(...railPanel(r));
+    else out.push(...stationPanel(r));
+    if (r && (r.bb || r.xy)) out.push(h('div', { class: 'tx-actions' }, h('button', { type: 'button', on: { click: zoomToTx } }, t.kind === 'station' ? '縮放到車站' : '縮放到全線')));
+    out.push(h('p', { class: 'note' }, '資料來自 OpenStreetMap 志工標記，長度、速限等數值由路段推算，僅供參考。'));
+    info.replaceChildren(...out);
+  }
+
+  function roadPanel(r) {
+    const names = (r.names || []).map(nm);
+    const level = r.ref ? refLevel(r.ref) : null;
+    const out = [];
+    if (names.length && r.ref) out.push(h('p', { class: 'sub' }, names.slice(0, 3).join('、')));
+    else if (!r.ref && r.pref && r.pref[0]) out.push(h('p', { class: 'sub' }, prefNames(r.pref.slice(0, 1)).join('')));
+    out.push(kv([
+      ['路線編號', r.ref ? r.ref : null],
+      ['路線層級', level],
+      ['道路等級', (r.k || []).map((k) => ROAD_K[k]).filter(Boolean).join('、')],
+      ['道路名稱', names.length ? listText(names, 8) : null],
+      ['英文名稱', (r.en || []).join('、')],
+      ['經過省份', listText(provNames(r.prov), 40)],
+      ['經過地級', r.pref && r.pref.length > 1 ? listText(prefNames(r.pref), 15) : null],
+      ['路線長度', r.len ? `約 ${km(r.len)}` : null],
+      ['車道總長', r.trk && r.trk > r.len * 1.2 ? `${km(r.trk)}（雙向分開繪製的路段各算一次）` : null],
+      ['速限', rangeTxt(r.speed, 'km/h')],
+      ['車道數', rangeTxt(r.lanes, '線')],
+      ['收費路段', r.toll ? km(r.toll) : null],
+      ['橋梁', r.bridge ? km(r.bridge) + pct(r.bridge, r.trk) : null],
+      ['隧道', r.tunnel ? km(r.tunnel) + pct(r.tunnel, r.trk) : null],
+      ['路面', (r.surface || []).map((x) => SURFACE[x] || x).join('、')],
+      ['OSM 路段數', r.ways ? fmt(r.ways) : null],
+    ]));
+    return out;
+  }
+
+  function railPanel(r) {
+    const out = [];
+    const types = (r.k || []).map((k) => (k === 'hsr' ? '高鐵' : '普速'));
+    out.push(kv([
+      ['類型', types.length > 1 ? '部分路段為高鐵' : types[0]],
+      ['英文名稱', (r.en || []).join('、')],
+      ['線路代碼', (r.refs || []).join('、')],
+      ['舊名', (r.old || []).map(nm).join('、')],
+      ['路線長度', r.len ? `約 ${km(r.len)}` : null],
+      ['軌道總長', r.trk && r.trk > r.len * 1.2 ? `${km(r.trk)}（上下行分開繪製的路段各算一次）` : null],
+      ['經過省份', listText(provNames(r.prov), 40)],
+      ['經過地級', r.pref && r.pref.length > 1 ? listText(prefNames(r.pref), 15) : null],
+      ['營運速限', rangeTxt(r.speed, 'km/h')],
+      ['設計速度', rangeTxt(r.design, 'km/h')],
+      ['正線數', r.pl ? `${fmt(r.pl)} 線` : null],
+      ['電氣化', (r.el || []).map((x) => ELEC[x] || x).join('、') + ((r.volt || []).length ? `（${r.volt.map((v) => fmt(Number(v) || 0) + ' V').join('、')}）` : '')],
+      ['軌距', (r.gauge || []).map((g) => g + ' mm').join('、')],
+      ['用途', (r.usage || []).map((u) => USAGE[u] || u).join('、')],
+      ['列控系統', (r.ctcs || []).map((c) => 'CTCS-' + c).join('、')],
+      ['營運單位', (r.op || []).map(nm).join('、')],
+      ['開通', r.start || null],
+      ['橋梁', r.bridge ? km(r.bridge) + pct(r.bridge, r.trk) : null],
+      ['隧道', r.tunnel ? km(r.tunnel) + pct(r.tunnel, r.trk) : null],
+      ['維基百科', (r.wiki || []).map(wikiLink).filter(Boolean)[0] || null],
+      ['OSM 路段數', r.ways ? fmt(r.ways) : null],
+    ]));
+    if (Array.isArray(r.st) && r.st.length) {
+      out.push(h('h3', null, '沿線車站', h('small', null, r.st.length)),
+        h('ul', { class: 'list' }, r.st.filter((x) => Array.isArray(x) && /^S\d+$/.test(x[0])).map(([sid, n, k]) => h('li', null, h('button', { type: 'button', on: { click: () => selectTxById(sid, { move: true }) } },
+          h('span', { class: 'sw dot ' + (k === 'sh' ? 'hsr' : 'rail') }), h('span', { class: 'nm' }, nm(n)))))));
+    }
+    return out;
+  }
+
+  function stationPanel(r) {
+    const c = r.c ? CNTY.get(r.c) : null;
+    const where = c ? [provOf(c), c.parent, c].filter((u, i, a) => i === 0 || u.name !== a[i - 1].name).map(name).join(' › ') : null;
+    const out = [];
+    if (r.en) out.push(h('p', { class: 'sub' }, r.en));
+    out.push(kv([
+      ['所在地', where ? h('button', { type: 'button', class: 'linkish', on: { click: () => select(c, { move: true }) } }, where) : null],
+      ['拼音', r.pinyin || null],
+      ['車站代碼', [r.telecode, r.ref].filter(Boolean).join('、') || null],
+      ['UIC 代碼', r.uic || null],
+      ['營運單位', r.op ? nm(r.op) : null],
+      ['啟用日期', r.start || null],
+      ['別名', r.alt ? nm(r.alt) : null],
+      ['舊名', r.old ? nm(r.old) : null],
+      ['海拔', r.ele ? r.ele + ' 公尺' : null],
+      ['座標', Array.isArray(r.xy) ? `${r.xy[1].toFixed(5)}°N, ${r.xy[0].toFixed(5)}°E` : null],
+      ['維基百科', r.wp ? wikiLink(r.wp) : null],
+      ['Wikidata', /^Q\d+$/.test(r.wd || '') ? link('https://www.wikidata.org/wiki/' + r.wd, r.wd) : null],
+      ['OpenStreetMap', Number.isInteger(r.osm) ? link('https://www.openstreetmap.org/node/' + r.osm, 'node/' + r.osm) : null],
+    ]));
+    const lines = (r.lines || []).filter((x) => typeof x === 'string' && x[0] === 'L');
+    if (lines.length) {
+      out.push(h('h3', null, '經過路線', h('small', null, lines.length)),
+        h('ul', { class: 'list wide' }, lines.map((lid) => h('li', null, h('button', { type: 'button', on: { click: () => selectTxById(lid, { move: true }) } },
+          h('span', { class: 'sw bar' }), h('span', { class: 'nm' }, lid.startsWith('L#') ? '鐵路 ' + lid.slice(2) : nm(lid.slice(1))))))));
+    } else out.push(h('p', { class: 'sub' }, '附近 150 公尺內沒有找到有名稱的鐵路線。'));
+    return out;
+  }
+
   // ---------- selection ----------
   function select(u, opts = {}) {
+    clearTx();
     focus = u || null;
     townHit = opts.town || '';
     tip.hidden = true;
@@ -423,6 +708,8 @@
   function fromHash() {
     let code = '';
     try { code = decodeURIComponent(location.hash.slice(1)); } catch { code = ''; }
+    if (code.startsWith('t=')) { const id = code.slice(2); if (/^[SLRN]/.test(id) && id.length < 200) selectTxById(id, { move: true }); return; }
+    if (TXSEL) { clearTx(); renderPanel(); }
     const u = /^x?[0-9A-Za-z㐀-鿿]{1,24}$/.test(code) ? lookup(code) : null;
     if (u) select(u); else if (focus) select(null);
   }
@@ -459,6 +746,7 @@
 
   function renderPanel() {
     if (!READY) return;
+    if (TXSEL) { renderTxPanel(); return; }
     renderCrumbs();
     const u = focus;
     const out = [];
