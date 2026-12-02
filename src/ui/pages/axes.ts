@@ -1,11 +1,11 @@
 import type { Mode } from '../../engine';
 import { axes, CATEGORIES, poleName } from '../data';
-import { mascotSvg } from '../art';
+import { mascotSvg, mascotTwSvg } from '../art';
 import { h } from '../dom';
 import { getLang, t } from '../i18n';
 import { mountPage } from '../layout';
 import { originSection } from '../origin';
-import { clearProgress, loadProgress } from '../storage';
+import { resumeSection } from '../resume';
 
 const MODES: { mode: Mode; n: number; mins: string }[] = [
   { mode: 'full', n: 288, mins: '40–60' },
@@ -26,30 +26,17 @@ export function render(): void {
           h('p', { class: 'lead' }, t('heroLead'))),
         mascotSvg(getLang() === 'zh' ? '羅盤小夥伴吉祥物' : 'Compass buddy mascot', 'mascot mascot-hero')));
 
+      wrap.append(h('section', { class: 'card tw-promo', 'aria-labelledby': 'tw-promo-h' },
+        mascotTwSvg('', 'mascot mascot-sm'),
+        h('div', { class: 'tw-promo-text' },
+          h('h2', { id: 'tw-promo-h' }, t('twBlurbTitle')),
+          h('p', null, t('twBlurb'))),
+        h('a', { class: 'btn btn-primary', href: 'taiwan.html' }, t('twGo'))));
+
       wrap.append(originSection(false));
 
-      const resumes = MODES.map((m) => ({ m, p: loadProgress(m.mode) }))
-        .filter((x) => x.p && Object.keys(x.p.answers).length > 0);
-      if (resumes.length) {
-        const section = h('section', { class: 'card resume', 'aria-label': t('resumeTitle') });
-        for (const { m, p } of resumes) {
-          const row: HTMLElement = h('p', { class: 'resume-row' },
-            h('a', { class: 'btn btn-primary', href: `quiz.html?mode=${m.mode}` },
-              `${t('resumeBtn')}（${t('mode' + cap(m.mode))}）`),
-            ` ${t('resumeInfo')} ${Object.keys(p!.answers).length}/${m.n} `,
-            h('button', {
-              type: 'button', class: 'btn',
-              onclick: () => {
-                clearProgress(m.mode);
-                row.remove();
-                if (!section.querySelector('.resume-row')) section.remove();
-              },
-            }, t('resumeDelete')));
-          section.append(row);
-        }
-        section.append(h('p', { class: 'muted small' }, t('resumePrivacy')));
-        wrap.append(section);
-      }
+      const resume = resumeSection(['std', 'tw']);
+      if (resume) wrap.append(resume);
 
       wrap.append(h('section', { id: 'modes', 'aria-labelledby': 'modes-h' },
         h('h2', { id: 'modes-h' }, t('modesTitle')),

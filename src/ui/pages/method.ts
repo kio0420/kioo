@@ -4,6 +4,8 @@ import { escapeHtml, h, staticHtml } from '../dom';
 import { getLang, t } from '../i18n';
 import { mountPage } from '../layout';
 import { originSection } from '../origin';
+import { twBank } from '../tw-data';
+import { principles } from './taiwan';
 
 const lv = (m: 'full' | 'quick' | 'mini') => MODE_CONFIG[m].levels;
 const lvText = (m: 'quick' | 'mini') => lv(m)!.join('、');
@@ -113,6 +115,32 @@ function enHtml(): string {
 </ul>`;
 }
 
+/** 「台灣校正版」 section: principles plus a collapsible before/after list of the calibrated items, by axis. */
+function taiwanSection(): HTMLElement {
+  const zh = getLang() === 'zh';
+  const { changed, unchanged } = twBank.calibration;
+  const items = twBank.questions.filter((q) => q.taiwan_calibrated);
+  const list = h('div', { class: 'tw-changes' });
+  for (const a of axes) {
+    const rows = items.filter((q) => q.axis === a.id);
+    if (!rows.length) continue;
+    list.append(h('h3', { class: 'tw-axis' }, `${poleName(a.first)} / ${poleName(a.second)}`, ` (${rows.length})`),
+      h('ul', { class: 'tw-change-list' }, rows.map((q) => h('li', { class: 'tw-change' },
+        h('p', { class: 'tw-line tw-old' }, h('span', { class: 'tw-tag' }, t('twOrig')), zh ? q.original_text_zh : q.original_text_en),
+        h('p', { class: 'tw-line tw-new' }, h('span', { class: 'tw-tag' }, t('twNew')), zh ? q.text_zh : q.text_en),
+        q.calibration_note ? h('p', { class: 'tw-note muted small' }, `${t('twNote')}：`, q.calibration_note) : null))));
+  }
+  return h('div', { class: 'prose-body tw-section' },
+    h('h2', { id: 'taiwan' }, t('twMethodH')),
+    h('p', null, t('twCounts', { c: changed, u: unchanged })),
+    h('h3', null, t('twPrinciplesH')),
+    h('ul', null, principles().map((p) => h('li', null, p))),
+    h('p', null, t('twUrlNote')),
+    h('details', { class: 'tw-details' },
+      h('summary', null, t('twTableSummary', { c: items.length })),
+      list));
+}
+
 export function render(): void {
   mountPage({
     nav: 'method',
@@ -121,6 +149,7 @@ export function render(): void {
       const wrap = h('div', { class: 'wrap prose' }, h('h1', null, t('methodTitle')));
       wrap.append(originSection(true));
       wrap.append(staticHtml('div', 'prose-body', getLang() === 'zh' ? zhHtml() : enHtml()));
+      wrap.append(taiwanSection());
       main.append(wrap);
       if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     },

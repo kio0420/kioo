@@ -4,8 +4,12 @@ import axesJson from '../../data/axes.json';
 import ideologiesJson from '../../data/ideologies.json';
 import figuresJson from '../../data/figures.json';
 import { pick } from './i18n';
+import type { Edition } from './edition';
+import { twQuestions } from './tw-data';
 
 export const questions = questionsJson as unknown as Question[];
+/** Questions for an edition; the engine is the same, only the texts differ. */
+export const questionsFor = (ed: Edition): Question[] => (ed === 'tw' ? twQuestions : questions);
 export const axes = axesJson as unknown as Axis[];
 export const ideologies = ideologiesJson as unknown as Ideology[];
 const fj = figuresJson as unknown as { disclaimer?: string | { zh?: string; en?: string }; figures: Figure[] };

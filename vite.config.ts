@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const pages = ['index', 'axes', 'quiz', 'result', 'method', 'credits'];
+const pages = ['index', 'axes', 'quiz', 'result', 'method', 'credits', 'taiwan'];
 const input: Record<string, string> = {};
 for (const p of pages) {
   const f = resolve(import.meta.dirname, `${p}.html`);

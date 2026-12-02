@@ -87,6 +87,8 @@ node scripts/smoke-sites.cjs dist
 
 這是自我反思工具，不是經過驗證的心理測量工具。程式結構、計分方式與設計決定見 [docs/axes.md](docs/axes.md)。
 
+**台灣版**：288 題中有 78 題改寫成台灣情境（替換美國中心題與近乎共識的題目、移除重複題、修正方向），其餘不變，計分與三種版本相同。入口：<https://kio0420.github.io/kioo/taiwan.html>，題庫為 [`data/questions-tw.json`](data/questions-tw.json)；網址參數 `ed=tw`（例如 `quiz.html?mode=quick&ed=tw`），未帶參數一律是原版。引擎（`src/engine/`）沒有改動。
+
 ### 星語塔羅
 
 繁體中文塔羅網站：占卜、牌義圖鑑、學習測驗與占卜紀錄（存在瀏覽器，可匯出／匯入 JSON）。不經過 Vite 處理，建置時原封不動複製。說明見 [public/tarot/README.md](public/tarot/README.md)。

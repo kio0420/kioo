@@ -1,7 +1,8 @@
 import {
   ANSWER_OPTIONS, buildQuiz, encodeResult, randomSeed, scoreAxesFor, type Mode, type Quiz,
 } from '../../engine';
-import { axes, qText, questions } from '../data';
+import { axes, qText, questionsFor } from '../data';
+import { edFromSearch, edQuery, type Edition } from '../edition';
 import { mascotSvg } from '../art';
 import { h, clear } from '../dom';
 import { getLang, t } from '../i18n';
@@ -11,8 +12,9 @@ import { clearProgress, loadProgress, saveProgress, type Progress } from '../sto
 const MODES: Mode[] = ['full', 'quick', 'mini'];
 const cap = (m: Mode) => m.charAt(0).toUpperCase() + m.slice(1);
 
-function startState(mode: Mode): Progress {
-  const saved = loadProgress(mode);
+function startState(mode: Mode, ed: Edition): Progress {
+  const questions = questionsFor(ed);
+  const saved = loadProgress(mode, Date.now(), ed);
   if (saved) {
     const qz = buildQuiz(questions, mode, { seed: saved.seed });
     if (saved.index >= 0 && saved.index < qz.items.length) {
@@ -21,29 +23,31 @@ function startState(mode: Mode): Progress {
       for (const k of Object.keys(saved.answers)) if (!ids.has(k)) delete saved.answers[k];
       return saved;
     }
-    clearProgress(mode);
+    clearProgress(mode, ed);
   }
-  return { mode, seed: randomSeed(), answers: {}, index: 0 };
+  return { mode, seed: randomSeed(), answers: {}, index: 0, ed };
 }
 
 export function render(): void {
   const param = new URLSearchParams(location.search).get('mode');
   const mode = MODES.find((m) => m === param);
+  const ed = edFromSearch(location.search);
+  const questions = questionsFor(ed);
   let state: Progress | null = null;
   let quiz: Quiz | null = null;
   let body: HTMLElement | null = null;
   let keyHandler: ((e: KeyboardEvent) => void) | null = null;
 
   const init = () => {
-    state = startState(mode!);
+    state = startState(mode!, ed);
     quiz = buildQuiz(questions, mode!, { seed: state.seed });
   };
 
   const finish = () => {
     const s = state!;
     const scores = scoreAxesFor(quiz!.items, s.answers, axes);
-    clearProgress(s.mode);
-    location.href = `result.html?${encodeResult({ scores, mode: s.mode })}`;
+    clearProgress(s.mode, ed);
+    location.href = `result.html?${encodeResult({ scores, mode: s.mode })}${edQuery(ed)}`;
   };
 
   const answer = (v: number) => {
@@ -65,8 +69,8 @@ export function render(): void {
     const s = state!, items = quiz!.items, total = items.length;
     if (!items[s.index]) {
       // defensive: never leave the page blank on a bad index, start over instead
-      clearProgress(s.mode);
-      state = { mode: s.mode, seed: randomSeed(), answers: {}, index: 0 };
+      clearProgress(s.mode, ed);
+      state = { mode: s.mode, seed: randomSeed(), answers: {}, index: 0, ed };
       quiz = buildQuiz(questions, s.mode, { seed: state.seed });
       draw();
       return;
@@ -78,7 +82,7 @@ export function render(): void {
       h('div', { class: 'progress-meta' },
         h('span', { class: 'qcount', 'aria-live': 'polite' },
           getLang() === 'zh' ? `${n} / ${total}` : `${t('qOf')} ${n} ${t('qProgress')} ${total}`),
-        h('span', { class: 'qmode' }, t('mode' + cap(s.mode)))),
+        h('span', { class: 'qmode' }, (ed === 'tw' ? t('edTw') + ' · ' : '') + t('mode' + cap(s.mode)))),
       h('div', {
         class: 'progress', role: 'progressbar', 'aria-label': t('progressLabel'),
         'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(n - 1),
@@ -98,7 +102,7 @@ export function render(): void {
           type: 'button', class: 'btn btn-quiet',
           onclick: () => {
             if (!confirm(t('restartConfirm'))) return;
-            clearProgress(s.mode);
+            clearProgress(s.mode, ed);
             init();
             draw();
           },
@@ -109,6 +113,7 @@ export function render(): void {
 
   mountPage({
     nav: 'quiz',
+    tw: ed === 'tw',
     title: () => (mode ? t('mode' + cap(mode)) : t('siteName')),
     render(main) {
       if (keyHandler) document.removeEventListener('keydown', keyHandler);
@@ -118,7 +123,7 @@ export function render(): void {
       if (!mode) {
         wrap.append(h('div', { class: 'error-state' }, mascotSvg('', 'mascot mascot-sm'),
           h('p', { class: 'notice' }, t('badMode'))),
-          h('p', null, h('a', { class: 'btn', href: 'axes.html' }, t('backHome'))));
+          h('p', null, h('a', { class: 'btn', href: ed === 'tw' ? 'taiwan.html' : 'axes.html' }, t('backHome'))));
         return;
       }
       if (!state) init();
