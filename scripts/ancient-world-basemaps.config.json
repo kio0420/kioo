@@ -1,0 +1,30 @@
+{
+  "source": "https://github.com/aourednik/historical-basemaps (GPL-3.0), checked at commit 2bc211e",
+  "snapshots": {
+    "-500": "world_bc500.geojson",
+    "-400": "world_bc400.geojson",
+    "-323": "world_bc323.geojson",
+    "-300": "world_bc300.geojson",
+    "-200": "world_bc200.geojson"
+  },
+  "polities": {
+    "achaemenid": { "names": [{ "name": "Achaemenid Empire", "to": -335 }], "comment": "-334..-330 shrinks year by year in the hand-drawn periods" },
+    "athens": { "names": [], "comment": "snapshots only have one 'Greek city-states' area" },
+    "sparta": { "names": [], "comment": "snapshots only have one 'Greek city-states' area" },
+    "macedon": { "names": [{ "name": "Empire of Alexander", "from": -323, "to": -323 }, { "name": "Macedon and Hellenic League", "from": -322 }] },
+    "seleucid": { "names": ["Seleucid Kingdom"] },
+    "ptolemaic": { "names": ["Ptolemaic Kingdom"] },
+    "maurya": { "names": ["Mauryan Empire"] },
+    "qin": { "names": [{ "name": "Qin", "to": -222 }] },
+    "chu": { "names": [], "comment": "snapshots group the other Warring States as 'Zhou states'" },
+    "qi": { "names": [] },
+    "yan": { "names": [] },
+    "han_state": { "names": [] },
+    "zhao": { "names": [] },
+    "wei_state": { "names": [] },
+    "rome": { "names": ["Rome", "Roman Republic"] },
+    "carthage": { "names": ["Carthaginian Empire", "Carthage"] },
+    "western_han": { "names": ["Han Empire"] },
+    "la_tene": { "names": [] }
+  }
+}

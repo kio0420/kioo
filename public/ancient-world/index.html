@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/leaflet@1.9.4/dist/leaflet.js; style-src 'self' https://fonts.googleapis.com https://unpkg.com/leaflet@1.9.4/dist/leaflet.css; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="西元前 500～前 200 年的世界歷史地圖：拖動時間軸，看波斯、希臘城邦、亞歷山大帝國、塞琉古、托勒密、孔雀王朝、戰國七雄與秦、羅馬與迦太基的疆域變化。">
+<title>古典世界歷史地圖</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>古典世界歷史地圖</h1>
+    <p class="dek">西元前 500～前 200 年。拖動右側（手機在下方）的時間軸，看各政權疆域的變化；點地圖上的區塊看簡介。</p>
+  </div>
+</header>
+
+<main class="main">
+  <section class="mapcard" aria-label="地圖">
+    <div id="map"></div>
+    <button type="button" id="home" class="home" aria-label="回到全圖" title="回到全圖">⌂</button>
+    <div id="loading" class="loading">載入地圖資料…</div>
+  </section>
+
+  <aside class="panel">
+    <section class="time" aria-label="時間控制">
+      <div class="yearline">
+        <output id="yearText" class="yeartext" for="slider yearInput" aria-live="polite">西元前 500 年</output>
+        <label class="yinput">
+          <span class="sr">直接輸入年份（負數＝西元前）</span>
+          <input id="yearInput" type="number" min="-500" max="-200" step="1" value="-500" inputmode="numeric">
+        </label>
+      </div>
+      <div class="track">
+        <input id="slider" type="range" min="-500" max="-200" step="1" value="-500" aria-label="年份">
+        <div id="ticks" class="ticks"></div>
+      </div>
+      <div class="scale" aria-hidden="true"><span>前500</span><span>前400</span><span>前300</span><span>前200</span></div>
+      <div class="controls">
+        <button type="button" id="prevEv" class="btn" title="上一個事件">◀ 上一事件</button>
+        <button type="button" id="play" class="btn play" aria-pressed="false">▶ 播放</button>
+        <button type="button" id="nextEv" class="btn" title="下一個事件">下一事件 ▶</button>
+      </div>
+      <div class="speed">
+        <span class="lbl">速度</span>
+        <div class="seg" role="group" aria-label="播放速度">
+          <button type="button" data-speed="1" aria-pressed="true">1 年/秒</button>
+          <button type="button" data-speed="5" aria-pressed="false">5 年/秒</button>
+          <button type="button" data-speed="10" aria-pressed="false">10 年/秒</button>
+        </div>
+      </div>
+      <div id="eventBox" class="eventbox" aria-live="polite"></div>
+    </section>
+
+    <section class="legendwrap" aria-label="圖例">
+      <h2>此年份的政權 <small id="count"></small></h2>
+      <ul id="legend" class="legend"></ul>
+      <div class="keys">
+        <span><i class="kx solid"></i>國家</span>
+        <span><i class="kx low"></i>疆域不確定</span>
+        <span><i class="kx culture"></i>文化範圍（非國家）</span>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p><b>目前版本的疆域是粗略的測試多邊形</b>，只用來確認時間軸與顯示邏輯，不代表實際邊界；政權年份見各自的簡介。年份一律以負數表示西元前。</p>
+  <p>海陸輪廓：<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>（公有領域），經 world-atlas 1:50m 陸地資料裁切簡化；海岸線為現代輪廓，與古代不同。地圖程式：<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>（BSD-2-Clause）。</p>
+  <p>預計改用的疆域資料：<a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">aourednik/historical-basemaps</a>（GPL-3.0）的 world_bc500、world_bc400、world_bc323、world_bc300、world_bc200 快照，尚未採用。</p>
+  <p><a href="../">← 回 kioo 站台總覽</a></p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>
