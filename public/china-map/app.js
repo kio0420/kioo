@@ -202,6 +202,7 @@
       const n = manifest.info && manifest.info[t];
       if (Number.isInteger(n) && n > 0 && n < 1000) INFO_N[t] = n;
     }
+    if (manifest.info && Number.isInteger(manifest.info.search) && manifest.info.search > 0) INFO_N.search = manifest.info.search;
     const safe = (f) => typeof f === 'string' && /^[\w-]+\/[\w.-]+\.json$/.test(f) && !f.includes('..');
     for (const [name, L] of Object.entries(TX)) {
       const list = manifest.layers && Array.isArray(manifest.layers[name]) ? manifest.layers[name] : [];
@@ -684,8 +685,8 @@
       ['UIC 代碼', r.uic || null],
       ['營運單位', r.op ? nm(r.op) : null],
       ['啟用日期', r.start || null],
-      ['別名', r.alt ? nm(r.alt) : null],
-      ['舊名', r.old ? nm(r.old) : null],
+      ['別名', r.alt ? r.alt.split(';').map((x) => nm(x.trim())).filter(Boolean).join('、') : null],
+      ['舊名', r.old ? r.old.split(';').map((x) => nm(x.trim())).filter(Boolean).join('、') : null],
       ['海拔', r.ele ? r.ele + ' 公尺' : null],
       ['座標', Array.isArray(r.xy) ? `${r.xy[1].toFixed(5)}°N, ${r.xy[0].toFixed(5)}°E` : null],
       ['維基百科', r.wp ? wikiLink(r.wp) : null],
@@ -817,8 +818,9 @@
 
   // ---------- search ----------
   const q = $('#q'), results = $('#results');
-  let INDEX = [];
-  const norm = (s) => toT(s.trim()).toLowerCase();
+  let INDEX = [], TXINDEX = null, txIndexLoading = null;
+  // character-by-character, so a query and a name always convert the same way (海淀 vs 海澱)
+  const norm = (s) => [...String(s).trim()].map((c) => charMap.get(c) || c).join('').toLowerCase();
   function buildIndex() {
     INDEX = [];
     for (const v of PROV.values()) if (v.geo) INDEX.push({ k: norm(v.name), u: v, lv: 0 });
@@ -826,29 +828,86 @@
     for (const c of CNTY.values()) INDEX.push({ k: norm(c.name), u: c, lv: 2 });
     if (TOWNS) for (const [code, list] of TOWNS) { const c = CNTY.get(code); if (c) for (const t of list) INDEX.push({ k: norm(t), u: c, lv: 3, town: t }); }
   }
+  // roads, railways and stations: data/transport/search.json, loaded the first time someone searches
+  function loadTxSearch() {
+    if (TXINDEX || txIndexLoading) return txIndexLoading;
+    txIndexLoading = (async () => {
+      if (txReady) await txReady;
+      if (!INFO_N.search) return;
+      const rows = await getJson('data/transport/search.json');
+      const idx = [];
+      for (const row of Array.isArray(rows) ? rows : []) {
+        if (!Array.isArray(row) || typeof row[0] !== 'string' || typeof row[1] !== 'string') continue;
+        const [id, n, k, where, extra] = row;
+        const kind = kindOfId(id);
+        const alias = [];
+        if (kind === 'rail') alias.push(n.replace(/高速线$/, '高铁'), n.replace(/高速线$/, '高速铁路'), n.replace(/线$/, '铁路'), n.replace(/城际线$/, '城际'));
+        if (kind === 'station') alias.push(n + '站');
+        const lv = kind === 'rail' ? 2.2 : kind === 'station' ? 2.4 : id[0] === 'R' ? 2.6 : 2.8;
+        idx.push({ k: norm(n), x: '|' + norm([...alias, String(extra || '').replace(/\s*;\s*/g, '|')].join('|')) + '|', tx: { id, n, k: String(k || ''), where: String(where || ''), kind }, lv });
+      }
+      TXINDEX = idx;
+      if (q.value.trim()) search();
+    })().catch((e) => { console.error('search index', e); txIndexLoading = null; });
+    return txIndexLoading;
+  }
   const LV = ['省級', '地級', '縣級', '鄉級'];
+  function txLevel(t) {
+    if (t.kind === 'station') return t.k === 'sh' ? '高鐵站' : '火車站';
+    if (t.kind === 'rail') return t.k === 'hsr' ? '高鐵' : '鐵路';
+    return (t.id[0] === 'R' && refLevel(t.n.split(' ')[0])) || ROAD_K[t.k] || '道路';
+  }
+  function txWhere(t) {
+    if (t.kind === 'station') { const c = CNTY.get(t.where); return c ? [provOf(c), c.parent, c].filter((u, i, a) => i === 0 || u.name !== a[i - 1].name).map(name).join(' › ') : ''; }
+    if (t.id[0] === 'N') { const p = PREF.get(t.where); return p ? [p.parent, p].filter((u, i, a) => i === 0 || u.name !== a[0].name).map(name).join(' › ') : ''; }
+    return provNames(t.where.split(',').filter(Boolean)).join('、');
+  }
   let sel = -1, shown = [];
   function search() {
     const s = norm(q.value);
     sel = -1;
     if (!s) { results.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
     if (!INDEX.length) buildIndex();
+    loadTxSearch();
     const hits = [];
-    for (const e of INDEX) { const i = e.k.indexOf(s); if (i >= 0) hits.push([e, i === 0 ? 0 : 1]); }
+    // rank: exact name, name starts with the query, name contains it, then other names / aliases
+    const rank = (e) => {
+      const i = e.k.indexOf(s);
+      if (i === 0) return e.k === s ? 0 : 1;
+      if (e.x && e.x.includes('|' + s + '|')) return 1; // exact other name (广州南站, Guangzhou)
+      if (i > 0) return 2;
+      if (e.x && e.x.includes('|' + s)) return 2.5;
+      return e.x && e.x.includes(s) ? 3 : -1;
+    };
+    for (const e of INDEX) { const r = rank(e); if (r >= 0) hits.push([e, r]); }
+    if (TXINDEX) for (const e of TXINDEX) { const r = rank(e); if (r >= 0) hits.push([e, r]); }
     hits.sort((a, b) => a[1] - b[1] || a[0].lv - b[0].lv || a[0].k.length - b[0].k.length);
-    shown = hits.slice(0, 40).map((x) => x[0]);
+    shown = hits.slice(0, 50).map((x) => x[0]);
+    const loadingTx = !TXINDEX && txIndexLoading;
     results.replaceChildren(...(shown.length ? shown.map((e, i) => {
-      const path = (e.lv === 3 ? [provOf(e.u), e.u.parent, e.u] : chain(e.u).slice(0, -1)).filter((x, j, a) => j === 0 || x.name !== a[j - 1].name).map(name).join(' › ');
-      return h('li', { role: 'option', id: 'r' + i, 'aria-selected': 'false', on: { mousedown: (ev) => { ev.preventDefault(); pick(i); } } },
-        h('span', { class: 'nm' }, e.lv === 3 ? nm(e.town) : name(e.u)), h('span', { class: 'pt' }, path), h('span', { class: 'lv' }, LV[e.lv]));
-    }) : [h('li', { class: 'empty' }, TOWNS ? '找不到符合的地名' : '找不到（鄉鎮資料仍在載入）')]));
+      let label, path, lv;
+      if (e.tx) { label = e.tx.id[0] === 'R' ? e.tx.n.replace(/ (.+)$/, (m, rest) => ' ' + nm(rest)) : nm(e.tx.n); path = txWhere(e.tx); lv = txLevel(e.tx); }
+      else {
+        label = e.lv === 3 ? nm(e.town) : name(e.u);
+        path = (e.lv === 3 ? [provOf(e.u), e.u.parent, e.u] : chain(e.u).slice(0, -1)).filter((x, j, a) => j === 0 || x.name !== a[j - 1].name).map(name).join(' › ');
+        lv = LV[e.lv];
+      }
+      return h('li', { role: 'option', id: 'r' + i, 'aria-selected': 'false', class: e.tx ? 'tx' : null, on: { mousedown: (ev) => { ev.preventDefault(); pick(i); } } },
+        h('span', { class: 'nm' }, label), h('span', { class: 'pt' }, path), h('span', { class: 'lv' + (e.tx ? ' tx-' + (e.tx.kind === 'road' ? 'road' : (e.tx.k === 'hsr' || e.tx.k === 'sh') ? 'hsr' : 'rail') : '') }, lv));
+    }) : [h('li', { class: 'empty' }, !TOWNS ? '找不到（鄉鎮資料仍在載入）' : loadingTx ? '找不到地名，正在載入道路、鐵路與車站…' : '找不到符合的地名、道路、鐵路或車站')]));
+    if (shown.length && loadingTx) results.append(h('li', { class: 'empty' }, '道路、鐵路與車站資料載入中…'));
     results.hidden = false; q.setAttribute('aria-expanded', 'true');
   }
   function pick(i) {
     const e = shown[i]; if (!e) return;
     results.hidden = true; q.setAttribute('aria-expanded', 'false');
-    q.value = e.lv === 3 ? nm(e.town) : name(e.u);
-    select(e.u, { town: e.town });
+    if (e.tx) {
+      q.value = e.tx.id[0] === 'R' ? e.tx.n.split(' ')[0] : nm(e.tx.n);
+      selectTxById(e.tx.id, { move: true });
+    } else {
+      q.value = e.lv === 3 ? nm(e.town) : name(e.u);
+      select(e.u, { town: e.town });
+    }
     q.blur();
   }
   function move(d) {
@@ -867,7 +926,7 @@
     else if (e.key === 'Escape') { results.hidden = true; q.setAttribute('aria-expanded', 'false'); }
   });
   q.addEventListener('blur', () => setTimeout(() => { results.hidden = true; q.setAttribute('aria-expanded', 'false'); }, 120));
-  q.addEventListener('focus', () => { if (q.value) search(); });
+  q.addEventListener('focus', () => { loadTxSearch(); if (q.value) search(); });
 
   // ---------- 繁 / 简 ----------
   function setScript(sc) {
