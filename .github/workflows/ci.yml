@@ -44,7 +44,7 @@ jobs:
       - name: JavaScript syntax (tarot, council, bus map, China map, scripts)
         run: |
           for f in public/tarot/js/*.js public/tarot/js/data/*.js council/web/*.js council/scripts/*.mjs \
-                   taipei-bus-pulse/web/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js china-map/tools/*.mjs \
+                   taipei-bus-pulse/web/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/china-map-beta/wargame/*.js china-map/tools/*.mjs \
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done

@@ -23,6 +23,18 @@
 - 推到正式版：`bash china-map/tools/promote-beta.sh`。它把 Beta 的三個檔案複製到 `public/china-map/`，並拿掉橫幅、Beta 標籤、`noindex`、共用資料的 meta 與 CSS 末尾的「beta only」區塊。執行後用 `git diff -- public/china-map` 確認再提交。
 - CI 的語法檢查與瀏覽器冒煙測試都包含 Beta 版。
 
+### 兵推模式（Beta）
+
+網址：https://kio0420.github.io/kioo/china-map-beta/wargame/
+
+以地級區（367 個）為格子的回合制兵推，雙人輪流或對電腦。檔案在 `public/china-map-beta/wargame/`：`rules.js`（規則與電腦玩家，不碰 DOM，Node 也能跑）、`game.js`（地圖、操作、存檔到 localStorage）、`board.json`（棋盤）。邊界與名稱讀正式版的 `geo.json`、`admin.json`。
+
+- 每回合 8 個行動點；移動或進攻相鄰地區 1 點，無公路鐵路相連的山地、荒漠 2 點。鐵路調動不限距離、公路行軍最多 3 區，都只要 1 點。
+- 與自己省會連通才有補給；斷補每回合減 1 個師、戰力減半。進攻用戰力比加擲骰查戰鬥結果表。
+- 勝利：攻下對方所有省會，或 30 回合後省會較多。
+
+`board.json` 由 `python3 -I china-map/tools/wargame.py` 產生（需要 shapely 2.0.6）：相鄰關係取 TopoJSON 共用的邊界弧；交通連線沿 `transport/overview`（高速、國道）與 `transport/railov`（鐵路、高鐵）每約 1.5 公里取樣，記下跨越的相鄰地級區。地形（山地、荒漠）與重要城市是腳本裡手寫的簡化名單。`promote-beta.sh` 不會把兵推模式推到正式版。
+
 ## 檔案
 
 | 路徑 | 內容 |
