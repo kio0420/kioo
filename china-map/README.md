@@ -2,7 +2,7 @@
 
 網址：https://kio0420.github.io/kioo/china-map/
 
-中國省級、地級、縣級三層邊界的互動地圖。點任一區縣，側欄會列出它所轄的鄉、鎮、街道（約 41,000 個）。放大後可看到街道（OpenFreeMap 底圖）；華北、東北、華中、華南（北京、天津、河北、山西、內蒙古、遼寧、吉林、黑龍江、河南、湖北、湖南、廣東、廣西、海南、港澳）另外標出聯外道路、普速鐵路、高鐵與車站。
+中國省級、地級、縣級三層邊界的互動地圖。點任一區縣，側欄會列出它所轄的鄉、鎮、街道（約 41,000 個）。放大後可看到街道（OpenFreeMap 底圖）；除了西北五省區，其餘地區（華北、東北、華東、華中、華南、西南，共 28 個省級單位）另外標出聯外道路、普速鐵路、高鐵與車站。
 
 - 點地圖往下鑽：全國 → 省 → 地級 → 區縣。按 Esc、點麵包屑或點空白處往上一層。
 - 拖曳平移，滾輪或雙指縮放，雙擊放大。
@@ -57,15 +57,15 @@ WORK=/some/dir bash china-map/tools/build.sh  # 指定暫存目錄，重跑時�
 
 ## 交通資料
 
-`bash china-map/tools/osm.sh`（可加 `WORK=/some/dir` 沿用下載）從 [download.openstreetmap.fr](https://download.openstreetmap.fr/extracts/asia/china/) 下載華北（北京、天津、河北、山西、內蒙古）、東北（遼寧、吉林、黑龍江）、華中（河南、湖北、湖南）、華南（廣東、廣西、海南、香港、澳門）的 OpenStreetMap 檔（共約 830 MB，以 md5 驗證），用 `osm_extract.py`（pyosmium 4.0.2）取出：
+`bash china-map/tools/osm.sh`（可加 `WORK=/some/dir` 沿用下載）從 [download.openstreetmap.fr](https://download.openstreetmap.fr/extracts/asia/china/) 下載華北（北京、天津、河北、山西、內蒙古）、東北（遼寧、吉林、黑龍江）、華東（上海、江蘇、浙江、安徽、福建、江西、山東）、華中（河南、湖北、湖南）、華南（廣東、廣西、海南、香港、澳門）、西南（重慶、四川、貴州、雲南、西藏）的 OpenStreetMap 檔（共約 1.6 GB，以 md5 驗證），用 `osm_extract.py`（pyosmium 4.0.2）取出：
 
 | 類別 | OSM 條件 | 檔案 |
 |---|---|---|
-| 聯外道路 | `highway=motorway`（高速，`k=m`）、`trunk`（`k=t`）、`primary`（`k=p`），`r` 為路線編號（G4、S1…） | 縮放 9 以下：`roads_overview.json`，只有高速與國道（G 字頭）幹線，簡化到 800 m；縮放 9 以上：`roads/<經度>_<緯度>.json`，1° 一塊、三類全收、簡化到 10 m，進入畫面才載入 |
-| 鐵路 | `railway=rail`，排除有 `service=*`（側線、站場）與 `usage=industrial/military/tourism/test` 的軌道；`highspeed=yes` 或 `maxspeed` ≥ 250 視為高鐵（`k=hsr`），其餘為普速（`k=rail`） | `rail.json`，簡化到 30 m |
-| 車站 | `railway=station`，排除地鐵、輕軌、單軌、電車；離高鐵線 120 m 內的標為高鐵站（`k=sh`），其餘 `k=sr` | `stations.json` |
+| 聯外道路 | `highway=motorway`（高速，`k=m`）、`trunk`（`k=t`）、`primary`（`k=p`），`r` 為路線編號（G4、S1…） | 縮放 5–9：`overview/`，只有高速與國道（G 字頭）幹線，簡化到 800 m，4° 一塊；縮放 9 以上：`roads/`，三類全收、簡化到 10 m，1° 一塊 |
+| 鐵路 | `railway=rail`，排除有 `service=*`（側線、站場）與 `usage=industrial/military/tourism/test` 的軌道；`highspeed=yes` 或 `maxspeed` ≥ 250 視為高鐵（`k=hsr`），其餘為普速（`k=rail`） | `rail/`，簡化到 30 m，4° 一塊，縮放 4.5 以上載入 |
+| 車站 | `railway=station`，排除地鐵、輕軌、單軌、電車；離高鐵線 120 m 內的標為高鐵站（`k=sh`），其餘 `k=sr` | `stations/`，4° 一塊，縮放 5.5 以上載入 |
 
-`index.json` 列出要先載入的檔案與每塊道路圖塊的實際範圍。交通資料約 90 MB（壓縮後約 26 MB），但頁面只載入看得到的部分。
+圖塊檔名是 `<經度>_<緯度>.json`（西南角）。`index.json` 列出各圖層每一塊的實際範圍，頁面只載入畫面內、且已達該圖層縮放門檻的圖塊，全國視圖不載入任何交通資料。交通資料共約 180 MB（壓縮後約 50 MB）。
 
 ## 已知限制
 

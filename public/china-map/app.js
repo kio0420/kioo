@@ -30,7 +30,7 @@
   const PROV = new Map(), PREF = new Map(), CNTY = new Map();
   let TOWNS = null, HOME_BB = null, READY = false;
   let GJ = null; // GeoJSON FeatureCollections built from the TopoJSON
-  let TRANSPORT = null; // { road, rail, station } FeatureCollections, when published
+  let TRANSPORT = null; // true once data/transport/index.json has been read
   const charMap = new Map(), txMap = new Map();
   let script = 't';
   let focus = null; // null = 全國, else a unit object
@@ -184,39 +184,45 @@
       renderPanel();
     } catch (e) { console.error('towns', e); }
   }
-  let TX_TILES = [];
-  const loadedTiles = new Map(); // file → features (or a pending promise)
+  // transport layers: tiles listed in data/transport/index.json, loaded when in view
+  const TX = {
+    overview: { src: 'tx-road', minZoom: 5, on: () => show.road },
+    roads: { src: 'tx-road-d', minZoom: 8.5, on: () => show.road },
+    rail: { src: 'tx-rail', minZoom: 4.5, on: () => show.rail || show.hsr },
+    stations: { src: 'tx-station', minZoom: 5.5, on: () => show.station },
+  };
   async function loadTransport() {
     let manifest;
     try { manifest = await getJson('data/transport/index.json'); } catch { return; } // not published
-    try {
-      const safe = (f) => typeof f === 'string' && /^[\w-]+(\/[\w-]+)?\.json$/.test(f);
-      const parts = await Promise.all((manifest.files || []).filter(safe).map((f) => getJson('data/transport/' + f)));
-      TRANSPORT = { road: [], rail: [], station: [], detail: [] };
-      for (const fc of parts) for (const f of fc.features || []) {
-        const k = f.properties && f.properties.k;
-        if (k === 'm' || k === 't' || k === 'p') TRANSPORT.road.push(f);
-        else if (k === 'hsr' || k === 'rail') TRANSPORT.rail.push(f);
-        else if (k === 'sh' || k === 'sr') { f.properties.nt = toT(f.properties.n || ''); TRANSPORT.station.push(f); }
-      }
-      TX_TILES = (manifest.tiles || []).filter((t) => safe(t.f) && Array.isArray(t.bb) && t.bb.length === 4);
-      document.querySelectorAll('#layers .tx').forEach((l) => { l.hidden = false; });
-      if (map && map.getSource('cn-counties')) addTransportLayers();
-    } catch (e) { console.error('transport', e); }
+    const safe = (f) => typeof f === 'string' && /^[\w-]+\/[\w.-]+\.json$/.test(f) && !f.includes('..');
+    for (const [name, L] of Object.entries(TX)) {
+      const list = manifest.layers && Array.isArray(manifest.layers[name]) ? manifest.layers[name] : [];
+      L.tiles = list.filter((t) => t && safe(t.f) && Array.isArray(t.bb) && t.bb.length === 4 && t.bb.every(Number.isFinite));
+      L.loaded = new Map(); L.features = [];
+    }
+    TRANSPORT = true;
+    document.querySelectorAll('#layers .tx').forEach((l) => { l.hidden = false; });
+    if (map && map.getSource('cn-counties')) addTransportLayers();
   }
-  // detailed road tiles for the part of the map in view, from zoom 9
   async function loadVisibleTiles() {
-    if (!map || !TRANSPORT || !show.road || map.getZoom() < 8.5) return;
-    const b = map.getBounds();
-    const want = TX_TILES.filter((t) => t.bb[2] >= b.getWest() && t.bb[0] <= b.getEast() && t.bb[3] >= b.getSouth() && t.bb[1] <= b.getNorth() && !loadedTiles.has(t.f));
-    if (!want.length) return;
-    await Promise.all(want.map(async (t) => {
-      loadedTiles.set(t.f, null);
-      try { loadedTiles.set(t.f, (await getJson('data/transport/' + t.f)).features || []); } catch (e) { loadedTiles.delete(t.f); console.error(e); }
+    if (!map || !TRANSPORT) return;
+    const z = map.getZoom(), b = map.getBounds();
+    await Promise.all(Object.values(TX).map(async (L) => {
+      if (!L.on() || z < L.minZoom) return;
+      const want = L.tiles.filter((t) => !L.loaded.has(t.f) && t.bb[2] >= b.getWest() && t.bb[0] <= b.getEast() && t.bb[3] >= b.getSouth() && t.bb[1] <= b.getNorth());
+      if (!want.length) return;
+      await Promise.all(want.map(async (t) => {
+        L.loaded.set(t.f, null);
+        try {
+          const feats = (await getJson('data/transport/' + t.f)).features || [];
+          for (const f of feats) if (f.properties && f.properties.n && L === TX.stations) f.properties.nt = toT(f.properties.n);
+          L.loaded.set(t.f, feats);
+        } catch (e) { L.loaded.delete(t.f); console.error(e); }
+      }));
+      L.features = [...L.loaded.values()].filter(Boolean).flat();
+      const src = map.getSource(L.src);
+      if (src) src.setData(fc(L.features));
     }));
-    TRANSPORT.detail = [...loadedTiles.values()].filter(Boolean).flat();
-    const src = map.getSource('tx-road-d');
-    if (src) src.setData(fc(TRANSPORT.detail));
   }
 
   // ---------- map ----------
@@ -312,10 +318,7 @@
   function addTransportLayers() {
     if (!TRANSPORT || !map.getSource('cn-counties') || map.getSource('tx-road')) return;
     const dark = isDark();
-    map.addSource('tx-road', { type: 'geojson', data: fc(TRANSPORT.road) });
-    map.addSource('tx-road-d', { type: 'geojson', data: fc(TRANSPORT.detail) });
-    map.addSource('tx-rail', { type: 'geojson', data: fc(TRANSPORT.rail) });
-    map.addSource('tx-station', { type: 'geojson', data: fc(TRANSPORT.station) });
+    for (const L of Object.values(TX)) map.addSource(L.src, { type: 'geojson', data: fc(L.features) });
     const ground = css('--ground'), ink = css('--ink');
     const roadCol = ['match', ['get', 'k'], 'm', dark ? '#ff9a3c' : '#d9641a', 't', dark ? '#f2c14e' : '#d99a1a', dark ? '#c9b26a' : '#b38a2e'];
     const roadWidth = (add) => ['interpolate', ['linear'], ['zoom'], 5, ['match', ['get', 'k'], 'm', 1.3 + add, 't', 0.8 + add, 0.5 + add], 10, ['match', ['get', 'k'], 'm', 3 + add, 't', 2.4 + add, 1.6 + add], 15, ['match', ['get', 'k'], 'm', 6 + add, 't', 5 + add, 3.5 + add]];
@@ -326,8 +329,8 @@
       map.addLayer({ id: 'tx-road' + sfx, type: 'line', source: src, minzoom, maxzoom, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': roadCol, 'line-width': roadW } }, before);
     }
     map.addLayer({ id: 'tx-rail', type: 'line', source: 'tx-rail', minzoom: 5.5, filter: ['==', ['get', 'k'], 'rail'], paint: { 'line-color': dark ? '#c8c2b8' : '#3d3a36', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 10, 2.2, 14, 3], 'line-dasharray': [3, 2] } }, before);
-    map.addLayer({ id: 'tx-hsr-case', type: 'line', source: 'tx-rail', filter: ['==', ['get', 'k'], 'hsr'], paint: { 'line-color': ground, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 2.4, 10, 5, 14, 7] } }, before);
-    map.addLayer({ id: 'tx-hsr', type: 'line', source: 'tx-rail', filter: ['==', ['get', 'k'], 'hsr'], layout: { 'line-join': 'round' }, paint: { 'line-color': dark ? '#ff6fb5' : '#c0267a', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.3, 10, 3, 14, 4.5] } }, before);
+    map.addLayer({ id: 'tx-hsr-case', type: 'line', source: 'tx-rail', minzoom: 4.5, filter: ['==', ['get', 'k'], 'hsr'], paint: { 'line-color': ground, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 2.4, 10, 5, 14, 7] } }, before);
+    map.addLayer({ id: 'tx-hsr', type: 'line', source: 'tx-rail', minzoom: 4.5, filter: ['==', ['get', 'k'], 'hsr'], layout: { 'line-join': 'round' }, paint: { 'line-color': dark ? '#ff6fb5' : '#c0267a', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.3, 10, 3, 14, 4.5] } }, before);
     map.addLayer({ id: 'tx-road-ref', type: 'symbol', source: 'tx-road-d', minzoom: DETAIL_Z, filter: ['all', ['has', 'r'], ['!=', ['get', 'k'], 'p']], layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, 'text-field': ['get', 'r'], 'text-font': ['Noto Sans Bold'], 'text-size': 10.5, 'text-rotation-alignment': 'viewport' }, paint: { 'text-color': '#fff', 'text-halo-color': dark ? '#a5480f' : '#c4561a', 'text-halo-width': 3 } });
     map.addLayer({ id: 'tx-station', type: 'circle', source: 'tx-station', minzoom: 6, filter: ['any', ['==', ['get', 'k'], 'sh'], ['>=', ['zoom'], 9]], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['match', ['get', 'k'], 'sh', 3, 2], 12, ['match', ['get', 'k'], 'sh', 6, 4.5]], 'circle-color': ground, 'circle-stroke-color': ['match', ['get', 'k'], 'sh', dark ? '#ff6fb5' : '#c0267a', ink], 'circle-stroke-width': 2 } });
     map.addLayer({ id: 'tx-station-lab', type: 'symbol', source: 'tx-station', minzoom: 8, filter: ['any', ['==', ['get', 'k'], 'sh'], ['>=', ['zoom'], 10.5]], layout: { 'text-field': ['get', script === 't' ? 'nt' : 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-optional': true }, paint: { 'text-color': ink, 'text-halo-color': ground, 'text-halo-width': 1.5 } });
