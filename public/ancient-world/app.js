@@ -3,8 +3,9 @@
 (function () {
   'use strict';
 
-  var MIN = -500, MAX = -200, DEFAULT_YEAR = -500;
-  var HOME_BOUNDS = [[4, -12], [56, 128]];
+  // years are historical: -1 is 1 BC, 1 is AD 1, and there is no year 0
+  var MIN = -500, MAX = 100, DEFAULT_YEAR = -500;
+  var HOME_BOUNDS = [[4, -12], [57, 132]];
   var CERTAINTY = { high: '高', medium: '中', low: '低' };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -237,6 +238,7 @@
   // ---------- time controls ----------
   function setYear(y, opts) {
     y = clamp(y);
+    if (y === 0) y = year < 0 ? 1 : -1;   // no year 0: step across it in the direction of travel
     var changed = y !== year;
     year = y;
     slider.value = String(y);
@@ -326,7 +328,7 @@
   slider.addEventListener('pointerdown', stop);
   yearInput.addEventListener('input', function () {
     var v = Number(yearInput.value);
-    if (yearInput.value.trim() !== '' && Number.isFinite(v) && v >= MIN && v <= MAX) setYear(v, { fromInput: true });
+    if (yearInput.value.trim() !== '' && Number.isFinite(v) && v !== 0 && v >= MIN && v <= MAX) setYear(v, { fromInput: true });
   });
   yearInput.addEventListener('change', function () {
     var v = Number(yearInput.value);

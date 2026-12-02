@@ -112,7 +112,7 @@ node scripts/smoke-sites.cjs dist
 
 ### 古典世界歷史地圖
 
-西元前 500～前 200 年的世界歷史地圖，用時間軸看各政權疆域變化，網址可帶年份（`?year=-221`）。純靜態（`public/ancient-world/`），資料與程式分離：政權在 `data/polities.json`、事件在 `data/events.json`。目前的疆域是粗略的測試多邊形。新增政權、事件與換成 historical-basemaps 資料的方法見 [docs/ancient-world.md](docs/ancient-world.md)。
+西元前 500 年～西元 100 年的世界歷史地圖，用時間軸看各政權疆域變化，網址可帶年份（`?year=-221`）。純靜態（`public/ancient-world/`），資料與程式分離：政權在 `data/polities.json`、事件在 `data/events.json`。目前的疆域是粗略的測試多邊形。新增政權、事件與換成 historical-basemaps 資料的方法見 [docs/ancient-world.md](docs/ancient-world.md)。
 
 ### 臺北公車脈動
 

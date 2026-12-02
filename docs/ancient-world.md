@@ -1,6 +1,6 @@
 # 古典世界歷史地圖（/ancient-world/）
 
-西元前 500～前 200 年的世界歷史地圖。純靜態：`public/ancient-world/` 底下的 HTML + JS + JSON，
+西元前 500 年～西元 100 年的世界歷史地圖。純靜態：`public/ancient-world/` 底下的 HTML + JS + JSON，
 Leaflet 由 CDN（unpkg，固定版本與 SRI）載入，沒有建置步驟。
 
 ```
@@ -21,7 +21,9 @@ scripts/
 
 ## 網址
 
-`?year=-221` 直接開在西元前 221 年。超出 -500～-200 會夾到邊界；不是數字就用 -500。
+`?year=-221` 直接開在西元前 221 年，`?year=79` 是西元 79 年。超出 -500～100 會夾到邊界；不是數字就用 -500。
+
+**沒有西元 0 年**：-1（前 1 年）的下一年是 1（西元 1 年）。滑桿、播放、輸入框遇到 0 都會跳過。
 拖動時間軸時網址會跟著更新（`history.replaceState`，不會塞滿上一頁紀錄）。
 
 ## 新增一個政權
@@ -48,7 +50,8 @@ scripts/
 
 規則：
 
-- **年份一律用負數**表示西元前（前 256 年寫 `-256`）。`start`、`end` 都含當年。
+- **西元前用負數**（前 256 年寫 `-256`），西元用正數（西元 25 年寫 `25`），不要用 0。`start`、`end` 都含當年。
+- `end` 可以超出本圖範圍（例如東漢寫 `220`），圖例與彈出視窗會照實顯示。
 - 圖上只顯示 `start <= 年份 <= end` 的政權，並取該年份所在的那一段 `periods` 的 `geometry`。
 - 同一政權疆域改變時，**在 `periods` 裡多切一段**，不要拆成另一個政權。各段依年份排序、不可重疊。
   某段沒有 `geometry` 或年份沒有被任何一段涵蓋時，那幾年不顯示。
@@ -63,7 +66,7 @@ scripts/
 | 欄位 | 位置 | 用途 |
 |---|---|---|
 | `subtype` | 政權 | 名稱旁的小標籤，例如 `"城邦"` |
-| `years_note` | 政權 | 彈出視窗的「存續」改顯示這段文字。用在存續期間超出本圖範圍的政權：這時 `start` 寫 `-500`、`end` 寫 `-200`，圖例會顯示「…」 |
+| `years_note` | 政權 | 彈出視窗的「存續」改顯示這段文字。開始年份不明或早於本圖時，`start` 寫 `-500`（或結束寫 `100`），圖例會顯示「…」 |
 | `capital` | 某一段 period | 這段時期的首都（覆蓋政權的 `capital`） |
 | `certainty` | 某一段 period | 這段時期的確定程度（覆蓋政權的 `certainty`） |
 | `note` | 某一段 period | 這段時期的說明，顯示在彈出視窗下方 |
@@ -93,8 +96,12 @@ scripts/
 | -323 | `geojson/world_bc323.geojson` | Empire of Alexander、Greek city-states、Rome、Carthaginian Empire、Magadha、Qin、Zhou states |
 | -300 | `geojson/world_bc300.geojson` | Seleucid Kingdom、Ptolemaic Kingdom、Kingdom of Lysimachus、Mauryan Empire、Roman Republic、Carthaginian Empire、Qin、Zhou states |
 | -200 | `geojson/world_bc200.geojson` | Seleucid Kingdom、Ptolemaic Kingdom、Macedon and Hellenic League、Mauryan Empire、Rome、Carthage、Han Empire |
+| -100 | `geojson/world_bc100.geojson` | Roman Republic、Seleucid Kingdom、Ptolemaic Kingdom、Parthia、Han Empire、Xiongnu、Numidia；另有 Mauryan Empire、Kushan Empire（見下） |
+| -1 | `geojson/world_bc1.geojson` | Roman Empire、Parthian Empire、Han、Xiongnu |
+| 100 | `geojson/world_100.geojson` | Roman Empire、Parthian Empire、Han、Kushan Empire、Southern Xiongnu |
 
-快照中所有邊界的 `BORDERPRECISION` 都是 1（approximate）。雅典與斯巴達只有合併的「Greek city-states」，
+快照中所有邊界的 `BORDERPRECISION` 都是 1（approximate）。
+`world_bc100` 有兩個時代錯置：「Mauryan Empire」（孔雀王朝約前 185 年已亡）與「Kushan Empire」（貴霜約西元 30 年才建立），設定檔用 `from`/`to` 排除，不會採用。雅典與斯巴達只有合併的「Greek city-states」，
 戰國六國只有合併的「Zhou states」，無法拆開，轉換時保留手繪的區塊。
 
 ```bash
@@ -107,6 +114,7 @@ node scripts/ancient-world-basemaps.mjs --src /tmp/hb/geojson --out /tmp/politie
 
 - 疆域**只取自快照**：每個快照從它的年份用到下一個快照的前一年，再以政權的 `start`/`end` 截斷。
 - 其他切點只能來自設定檔裡你給的年份：名稱的 `from`/`to`（例如亞歷山大帝國只用在 -323），或 `breaks`。
+  快照本身的年份也必須在名稱的 `from`/`to` 內，才會被採用。
 - 沒有快照涵蓋的年份，沿用原本手繪的那幾段，並在報告中列出。
 - 產生的每一段都標 `certainty: "low"`，除非設定檔的 `certainty` 另外指定（例如 `{"-300": "medium"}`）。
 
@@ -119,3 +127,4 @@ node scripts/ancient-world-basemaps.mjs --src /tmp/hb/geojson --out /tmp/politie
 - 疆域是手繪的粗略多邊形，只為確認邏輯；再裁切到現代海岸線。
 - 海岸線是現代的（古代的海岸、河口、湖泊不同）。
 - `la_tene`（拉坦諾文化）是為了測試「文化範圍」樣式而加的，可以刪除。
+- 前 206～前 203 年（楚漢相爭）、西元 24 年（更始帝）中國本部沒有政權；印度在巽伽王朝（前 73 年止）之後、德干的娑多婆訶等王朝都未繪製。
