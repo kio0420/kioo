@@ -8,7 +8,7 @@ const TARGET = 250 * 1024; // bytes per shard, roughly
 const shardOf = (id, n) => { let h = 0; for (const ch of id) h += ch.codePointAt(0); return h % n; };
 fs.mkdirSync(`${outDir}/info`, { recursive: true });
 const counts = {};
-for (const type of ['roads', 'rail', 'stations']) {
+for (const type of ['roads', 'rail', 'stations', 'metro', 'airports']) {
   const recs = JSON.parse(fs.readFileSync(`${work}/info_${type}.json`, 'utf8'));
   const n = Math.max(1, Math.ceil(Buffer.byteLength(JSON.stringify(recs)) / TARGET));
   const shards = Array.from({ length: n }, () => ({}));
@@ -39,6 +39,15 @@ for (const [id, r] of Object.entries(load('rail'))) {
 for (const [id, r] of Object.entries(load('stations'))) {
   const extra = [r.en, r.pinyin, r.alt, r.old, r.telecode].filter(Boolean).join('|');
   search.push([id, r.n, r.k, r.c || '', extra]);
+}
+//   metro lines:    kind = metro; where = prefecture code;  metro stations: kind = ms; where = county code
+//   airports:       kind = ap;    where = county code
+for (const [id, r] of Object.entries(load('metro'))) {
+  if (id[0] === 'M') search.push([id, r.name, 'metro', (r.pref || [])[0] || '', [r.en, r.ref, r.net].filter(Boolean).join('|')]);
+  else search.push([id, r.n, 'ms', r.c || '', [r.en].filter(Boolean).join('|')]);
+}
+for (const [id, r] of Object.entries(load('airports'))) {
+  search.push([id, r.n, 'ap', r.c || '', [r.iata, r.icao, r.en, r.alt, r.old].filter(Boolean).join('|')]);
 }
 fs.writeFileSync(`${outDir}/search.json`, JSON.stringify(search));
 counts.search = search.length;

@@ -41,6 +41,8 @@ DATA="$HERE/../../public/china-map/data"
 # detail (zoom >= 9): all three classes, lightly simplified, in 1° tiles
 "$M" -i roads_raw.geojson -simplify interval=10 -o roads_detail.json precision=0.00001
 "$M" -i rail_raw.geojson -dissolve k,i -simplify interval=30 -o rail.json precision=0.00001
+# metro: light simplification (urban detail matters)
+"$M" -i metro_raw.geojson -dissolve k,i,c,n -simplify interval=5 -o metro.json precision=0.00001
 # rail overview (zoom < 8): named lines only, simplified to 600 m
 "$M" -i rail_raw.geojson -filter '!!this.properties.i' -dissolve k,i -simplify interval=600 -o rail_overview.json precision=0.001
 
@@ -52,12 +54,18 @@ RAILOV=$(node "$HERE/osm_tiles.mjs" rail_overview.json "$OUT" railov 8 k,i)
 RAIL=$(node "$HERE/osm_tiles.mjs" rail.json "$OUT" rail 4 k,i)
 STATIONS=$(node "$HERE/osm_tiles.mjs" stations.json "$OUT" stations 4 '')
 ROADS=$(node "$HERE/osm_tiles.mjs" roads_detail.json "$OUT" roads 1 k,r,i)
+METRO=$(node "$HERE/osm_tiles.mjs" metro.json "$OUT" metro 4 k,i,c,n)
+"$M" -i mstations_raw.geojson -o mstations.json precision=0.00001
+MST=$(node "$HERE/osm_tiles.mjs" mstations.json "$OUT" mstations 4 '')
+"$M" -i airports_raw.geojson -o airports.json precision=0.00001
+AIR=$(node "$HERE/osm_tiles.mjs" airports.json "$OUT" airports 16 '')
 INFO=$(node "$HERE/osm_info.mjs" . "$OUT")
 node -e '
-const [date, overview, railov, rail, stations, roads, info] = process.argv.slice(1);
+const [date, overview, railov, rail, stations, roads, metro, mst, air, info] = process.argv.slice(1);
 process.stdout.write(JSON.stringify({ source: "OpenStreetMap (ODbL), download.openstreetmap.fr extracts", date,
   regions: ["北京", "天津", "河北", "山西", "内蒙古", "辽宁", "吉林", "黑龙江", "上海", "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南", "广东", "广西", "海南", "香港", "澳门", "重庆", "四川", "贵州", "云南", "西藏", "陕西", "甘肃", "宁夏", "青海", "新疆"],
-  layers: { overview: JSON.parse(overview), railov: JSON.parse(railov), rail: JSON.parse(rail), stations: JSON.parse(stations), roads: JSON.parse(roads) },
+  layers: { overview: JSON.parse(overview), railov: JSON.parse(railov), rail: JSON.parse(rail), stations: JSON.parse(stations), roads: JSON.parse(roads),
+    metro: JSON.parse(metro), mstations: JSON.parse(mst), airports: JSON.parse(air) },
   info: JSON.parse(info) }));
-' "$DATE" "$OVERVIEW" "$RAILOV" "$RAIL" "$STATIONS" "$ROADS" "$INFO" > "$OUT/index.json"
+' "$DATE" "$OVERVIEW" "$RAILOV" "$RAIL" "$STATIONS" "$ROADS" "$METRO" "$MST" "$AIR" "$INFO" > "$OUT/index.json"
 du -sh "$OUT"; ls "$OUT/roads" | wc -l
