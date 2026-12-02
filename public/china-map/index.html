@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="中國行政區劃互動地圖：省、地、縣三級邊界，點進任一區縣可看到其下的鄉、鎮、街道。">
+<title>中國行政區劃地圖</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>中國行政區劃地圖</h1>
+    <p class="dek">省級 → 地級 → 縣級三層邊界，點進任一區縣看它底下的鄉、鎮、街道。拖曳平移、滾輪或雙指縮放。</p>
+  </div>
+  <div class="tools">
+    <div class="search" role="search">
+      <label class="sr" for="q">搜尋地名</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="搜尋省、市、區縣、鄉鎮街道…" aria-controls="results" aria-expanded="false" aria-autocomplete="list" role="combobox">
+      <ul id="results" role="listbox" hidden></ul>
+    </div>
+    <div class="seg" role="group" aria-label="字體">
+      <button type="button" data-script="t" aria-pressed="true">繁</button>
+      <button type="button" data-script="s" aria-pressed="false">简</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <section class="mapcard" aria-label="地圖">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="zoom" role="group" aria-label="縮放">
+      <button type="button" id="zin" aria-label="放大">+</button>
+      <button type="button" id="zout" aria-label="縮小">−</button>
+      <button type="button" id="zhome" aria-label="回到全國">⌂</button>
+    </div>
+    <div id="loading" class="loading">載入地圖資料…</div>
+    <div id="tip" role="tooltip" hidden></div>
+  </section>
+
+  <aside class="panel" aria-live="polite">
+    <nav id="crumbs" class="crumbs" aria-label="層級"></nav>
+    <div id="info"></div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p>邊界：區縣多邊形取自 echarts-china-counties（源自高德地圖，約 2016–2018 年的劃分，非商業免費使用），已依 2023 年統計用區劃代碼重新對應名稱與上級；地級、省級邊界由區縣合併而成。鄉鎮街道名單：國家統計局 2023 年統計用區劃代碼（經 china-division 整理）。地名依官方簡體字，繁體為逐字轉換。之後撤併、改設的區縣以舊邊界標示；開發區等功能區沒有邊界資料。臺灣在來源資料中沒有區縣邊界，只畫出輪廓。本圖用於瀏覽與學習，不是官方地圖。</p>
+  <p><a href="../">← 回 kioo 站台總覽</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

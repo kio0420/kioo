@@ -3,7 +3,7 @@
 //   - every page loads without page errors or Content-Security-Policy violations
 //   - the 12axes quiz can be completed
 //   - regression tests: tarot journal import XSS (a02c042), tarot quiz-stats injection,
-//     prototype-key URL hashes (#constructor) on the three maps
+//     prototype-key URL hashes (#constructor) on the maps
 // External requests (fonts, map tiles, open data) are blocked so the test is offline.
 //
 // Usage: node scripts/smoke-sites.cjs dist
@@ -98,6 +98,7 @@ async function main() {
     ['council', 'council/'], ['council #constructor', 'council/#/新北市/第5選舉區/6/constructor'],
     ['election-map', 'election-map/'], ['election-map #constructor', 'election-map/#constructor'],
     ['us-election-map', 'us-election-map/'], ['us-election-map #constructor', 'us-election-map/#constructor'],
+    ['china-map', 'china-map/'], ['china-map #constructor', 'china-map/#constructor'], ['china-map #110108', 'china-map/#110108'],
   ]) {
     p = await page();
     await p.goto(base + encodeURI(url));
