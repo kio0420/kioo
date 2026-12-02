@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js; style-src 'self' https://fonts.googleapis.com https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://tiles.openfreemap.org; worker-src blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<meta name="cnmap-data" content="../../china-map/data/">
+<meta name="color-scheme" content="light dark">
+<title>兵推模式（Beta）· 中國行政區劃地圖</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="beta-bar" role="note"><b>Beta 測試版</b>：兵推模式還在試做，規則可能會改。<a href="../">回地圖</a></div>
+<header class="top">
+  <h1>兵推模式 <span class="beta-tag">Beta</span></h1>
+  <p class="dek">以地級區為格子的回合制兵推。點自己的地區選取部隊，再點亮起的地區移動或進攻；鐵路與公路連通的地區可以一次調動。</p>
+</header>
+
+<div class="status" id="status" aria-live="polite"></div>
+
+<main class="main">
+  <section class="mapcard" aria-label="戰場地圖">
+    <div id="map"></div>
+    <div id="loading" class="loading">載入地圖資料…</div>
+    <div id="sheet" class="sheet" hidden></div>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </section>
+
+  <aside class="panel">
+    <section id="info" class="box" aria-live="polite"></section>
+    <section class="box">
+      <h2>戰報</h2>
+      <ol id="log" class="log"></ol>
+    </section>
+    <section class="box">
+      <h2>新遊戲</h2>
+      <label class="row">劇本
+        <select id="scenario"></select>
+      </label>
+      <p id="scnote" class="muted small"></p>
+      <label class="row"><input type="checkbox" id="ai0"> 紅軍由電腦操作</label>
+      <label class="row"><input type="checkbox" id="ai1" checked> 藍軍由電腦操作</label>
+      <button type="button" id="newgame" class="btn">開始新遊戲</button>
+    </section>
+    <details class="box rules">
+      <summary>規則說明</summary>
+      <ul>
+        <li>每回合有 8 個<b>行動點</b>。移動或進攻相鄰地區花 1 點；沒有公路、鐵路相連的山地或荒漠要 2 點。</li>
+        <li><b>鐵路調動</b>：在自己有補給的地區之間，只要有鐵路（含高鐵）相連，不論多遠都只花 1 點。<b>公路行軍</b>：沿公路最多走 3 個地區，花 1 點。</li>
+        <li><b>補給</b>：和自己的省會相連的地區才有補給。斷補的部隊每回合少 1 個師，進攻與防守戰力減半。</li>
+        <li><b>進攻</b>：攻方兵力除以守方兵力（山地 ×1.5、荒漠 ×1.2、省會再 ×1.25）得出戰力比，擲骰查戰鬥結果表：潰敗、受挫、兩敗俱傷、守軍撤退、守軍殲滅。守軍清空就佔領。渡海進攻戰力減半。</li>
+        <li><b>補充</b>：每回合開始，有補給的省會補 2 個師，重要城市補 1 個師。</li>
+        <li><b>勝利</b>：攻下對方所有省會；或 30 回合後省會較多的一方獲勝。</li>
+        <li>地形與重要城市是簡化的設定，交通連線取自 OpenStreetMap 的高速公路、國道與鐵路。</li>
+      </ul>
+    </details>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p>底圖 © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者。地區邊界與交通資料同<a href="../">中國行政區劃地圖</a>。本頁是虛構的遊戲，不代表任何真實情勢或立場。</p>
+</footer>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+<script src="rules.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
