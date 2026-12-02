@@ -1,15 +1,18 @@
 import {
-  MODE_CONFIG, decodeResult, encodeResult, definingViews, getLabel, matchFigures, matchIdeologies,
+  MODE_CONFIG, buildQuiz, decodeResult, encodeResult, definingViews, getLabel, matchFigures, matchIdeologies,
   resultSentence, typeName, type Axis, type Mode, type Scores,
 } from '../../engine';
 import {
-  axes, CATEGORIES, figName, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
+  axes, CATEGORIES, figName, questionsFor, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
 } from '../data';
 import { mascotSvg, mascotTwSvg } from '../art';
-import { edFromSearch, edQuery } from '../edition';
+import { edFromSearch, edQuery, type Edition } from '../edition';
 import { h } from '../dom';
 import { getLang, pick, t } from '../i18n';
 import { mountPage } from '../layout';
+import { downloadText } from '../download';
+import { exportFilename, toCsv, toJson, type ExportInput } from '../export';
+import { clearAnswerRecords, loadAnswerRecord } from '../storage';
 
 const cap = (m: Mode) => m.charAt(0).toUpperCase() + m.slice(1);
 const pct = (n: number) => `${Math.round(n)}%`;
@@ -53,6 +56,45 @@ function fallbackCopy(text: string): boolean {
 }
 
 const safeUrl = (u?: string) => (u && /^https?:\/\//i.test(u) ? u : null);
+
+function downloadSection(res: { scores: Scores; mode: Mode }, ed: Edition, type: string): HTMLElement {
+  const r = new URLSearchParams(location.search).get('r') ?? '';
+  const sec = h('section', { class: 'dl', 'aria-labelledby': 'dl-h' }, h('h2', { id: 'dl-h' }, t('dlTitle')));
+  const rec = loadAnswerRecord(r, res.mode, ed);
+  if (!rec) {
+    sec.append(h('p', { class: 'notice small', role: 'note', id: 'dl-note' }, t('dlNone')));
+    return sec;
+  }
+  const items = buildQuiz(questionsFor(ed), rec.mode, { seed: rec.seed }).items;
+  const input: ExportInput = {
+    items, answers: rec.answers, axes, ed, mode: rec.mode, finishedAt: rec.finishedAt,
+    scores: res.scores, typeName: type,
+  };
+  const status = h('p', { class: 'copy-status', role: 'status' });
+  const get = (ext: 'csv' | 'json') => () => {
+    const name = exportFilename(ed, rec.mode, rec.finishedAt, ext);
+    if (ext === 'csv') downloadText(name, toCsv(input), 'text/csv;charset=utf-8');
+    else downloadText(name, toJson(input), 'application/json;charset=utf-8');
+    status.textContent = t('dlDone', { f: name });
+  };
+  sec.append(
+    h('p', { class: 'muted' }, t('dlHint')),
+    h('div', { class: 'share-row' },
+      h('button', { type: 'button', class: 'btn btn-primary', id: 'dl-csv', onclick: get('csv') }, t('dlCsv')),
+      h('button', { type: 'button', class: 'btn', id: 'dl-json', onclick: get('json') }, t('dlJson'))),
+    status,
+    h('p', { class: 'small muted' }, t('dlLocal')),
+    h('p', null, h('button', {
+      type: 'button', class: 'btn btn-quiet', id: 'dl-del',
+      onclick: () => {
+        if (!confirm(t('dlDelConfirm'))) return;
+        clearAnswerRecords();
+        sec.replaceChildren(h('h2', { id: 'dl-h' }, t('dlTitle')),
+          h('p', { class: 'notice small', role: 'status', id: 'dl-note' }, t('dlDeleted')));
+      },
+    }, t('dlDelete'))));
+  return sec;
+}
 
 export function render(): void {
   const res = decodeResult(location.search);
@@ -133,6 +175,8 @@ export function render(): void {
               h('span', { class: 'sim' }, `${t('similarity')} ${pct(similarity)}`))))),
         h('p', { class: 'notice small', role: 'note' },
           h('strong', null, t('figNote')), ' ', pick(dis.zh, dis.en))));
+
+      wrap.append(downloadSection(res, ed, typeName(scores, axes, lang)));
 
       // Share a canonical URL rebuilt from the decoded result, never location.href: extra
       // query parameters or a fragment on the current URL must not be passed along.
