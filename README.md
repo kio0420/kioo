@@ -112,7 +112,7 @@ node scripts/smoke-sites.cjs dist
 
 ### 古典世界歷史地圖
 
-西元前 500 年～西元 100 年的世界歷史地圖，用時間軸看各政權疆域變化，網址可帶年份（`?year=-221`）。純靜態（`public/ancient-world/`），資料與程式分離：政權在 `data/polities.json`、事件在 `data/events.json`。目前的疆域是粗略的測試多邊形。新增政權、事件與換成 historical-basemaps 資料的方法見 [docs/ancient-world.md](docs/ancient-world.md)。
+西元前 500 年～西元 100 年的世界歷史地圖，用時間軸看各政權疆域變化，網址可帶年份（`?year=-221`）。純靜態（`public/ancient-world/`），資料與程式分離：政權在 `data/polities.json`、事件在 `data/events.json`。疆域取自 historical-basemaps 快照（GPL-3.0），快照沒有的部分是手繪區塊。新增政權、事件與換成 historical-basemaps 資料的方法見 [docs/ancient-world.md](docs/ancient-world.md)。
 
 ### 臺北公車脈動
 
@@ -162,6 +162,6 @@ flowchart LR
 | 美國期中選舉地圖 | FiveThirtyEight、MIT Election Data + Science Lab 等歷屆結果；us-atlas 州界（ISC）；人口普查局 TIGER/Line 選區（公有領域）與 rgao/redistricting_tracker | 網站頁尾、`election-map/data/district-map-sources.json` |
 | 臺北公車脈動 | 臺北市公共運輸處公車動態資料（政府資料開放授權條款第 1 版）；OpenFreeMap 底圖與 OpenStreetMap 資料；MapLibre GL JS（BSD-3-Clause） | 網站頁尾、`taipei-bus-pulse/README.md` |
 | 中國行政區劃地圖 | OpenStreetMap 道路、鐵路、車站（ODbL）；OpenFreeMap 底圖；MapLibre GL JS（BSD-3-Clause）；echarts-china-counties 區縣邊界（MIT，邊界源自高德地圖，限非商業、公開免費使用）；cn-atlas 地級與省級輪廓（ISC，源自 shengshixian.com）；china-division 區劃代碼與鄉級名單（MIT，源自國家統計局）；opencc-js 繁簡轉換（建置時使用，Apache-2.0） | 網站頁尾、`china-map/README.md` |
-| 古典世界歷史地圖 | Natural Earth 海陸輪廓（公有領域，經 world-atlas 1:50m 取得）；Leaflet（BSD-2-Clause）。規劃中：aourednik/historical-basemaps 疆域（GPL-3.0，尚未採用） | 網站頁尾、`docs/ancient-world.md` |
+| 古典世界歷史地圖 | aourednik/historical-basemaps 疆域（GPL-3.0，`public/ancient-world/data/polities.json` 衍生自此，依 GPL-3.0 散布）；Natural Earth 海陸輪廓（公有領域，經 world-atlas 1:50m 取得）；Leaflet（BSD-2-Clause） | 網站頁尾、`docs/ancient-world.md` |
 
 字型使用 Google Fonts（SIL Open Font License），不需在頁面署名。新增第三方素材時，請把來源與授權補進上表與對應的說明位置。

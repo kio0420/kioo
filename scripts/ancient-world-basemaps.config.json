@@ -129,7 +129,13 @@
       ]
     },
     "nanyue": {
-      "names": []
+      "names": [
+        {
+          "name": "Nan-Yue",
+          "to": -111
+        }
+      ],
+      "comment": "world_bc100 still shows Nan-Yue, conquered in 111 BC"
     },
     "parthia": {
       "names": [
@@ -138,7 +144,9 @@
       ]
     },
     "greco_bactria": {
-      "names": []
+      "names": [
+        "Bactria"
+      ]
     },
     "kushan": {
       "names": [
@@ -157,8 +165,34 @@
         "Numidia"
       ]
     },
-    "la_tene": {
-      "names": []
+    "minyue": {
+      "names": [
+        {
+          "name": "Min-Yue",
+          "to": -110
+        }
+      ],
+      "comment": "world_bc100 still shows Min-Yue, conquered in 110 BC"
+    },
+    "satavahana": {
+      "names": [
+        "Satavahanihara"
+      ]
+    },
+    "kalinga": {
+      "names": [
+        "Kalinga"
+      ]
+    },
+    "saka": {
+      "names": [
+        "Saka Kingdom"
+      ]
+    },
+    "celts": {
+      "names": [
+        "Celts"
+      ]
     }
   }
 }
