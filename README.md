@@ -105,7 +105,7 @@ node scripts/smoke-sites.cjs dist
 
 ### 中國行政區劃地圖
 
-省、地、縣三級邊界加上鄉級名單的互動地圖，放大可看街道，華中、華南另有聯外道路、鐵路與高鐵。純靜態（`public/china-map/`），資料是預先產生好的 `data/`。行政區資料用 `bash china-map/tools/build.sh` 重新產生（需要 Node.js、pip 與 npm、PyPI 的網路連線），交通資料用 `bash china-map/tools/osm.sh`（另需連到 download.openstreetmap.fr）。資料來源與已知限制見 [china-map/README.md](china-map/README.md)。
+省、地、縣三級邊界加上鄉級名單的互動地圖，放大可看街道，華北、東北、華中、華南另有聯外道路、鐵路與高鐵。純靜態（`public/china-map/`），資料是預先產生好的 `data/`。行政區資料用 `bash china-map/tools/build.sh` 重新產生（需要 Node.js、pip 與 npm、PyPI 的網路連線），交通資料用 `bash china-map/tools/osm.sh`（另需連到 download.openstreetmap.fr）。資料來源與已知限制見 [china-map/README.md](china-map/README.md)。
 
 ### 臺北公車脈動
 
