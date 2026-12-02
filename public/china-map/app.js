@@ -9,6 +9,9 @@
   const tip = $('#tip');
   const info = $('#info');
   const crumbs = $('#crumbs');
+  // where the data lives: data/ next to the page, or another relative folder named in
+  // <meta name="cnmap-data"> (the beta page reads the live site's ../china-map/data/)
+  const DATA = ((m) => (m && /^(\.\.\/)?[\w-]+(\/[\w-]+)*\/$/.test(m) ? m : 'data/'))(document.querySelector('meta[name="cnmap-data"]')?.content);
   const STYLES = { light: 'https://tiles.openfreemap.org/styles/positron', dark: 'https://tiles.openfreemap.org/styles/dark' };
 
   // ---------- small DOM helper (text only; never innerHTML with data) ----------
@@ -133,7 +136,7 @@
   // ---------- load ----------
   async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
   async function load() {
-    const [topo, admin] = await Promise.all([getJson('data/geo.json'), getJson('data/admin.json')]);
+    const [topo, admin] = await Promise.all([getJson(DATA + 'geo.json'), getJson(DATA + 'admin.json')]);
     const chars = [...String(admin.t || '')];
     for (let i = 0; i + 1 < chars.length; i += 2) charMap.set(chars[i], chars[i + 1]);
     for (const [k, v] of Object.entries(admin.tx || {})) txMap.set(k, v);
@@ -179,7 +182,7 @@
 
   async function loadTowns() {
     try {
-      TOWNS = new Map(Object.entries(await getJson('data/towns.json')));
+      TOWNS = new Map(Object.entries(await getJson(DATA + 'towns.json')));
       buildIndex();
       renderPanel();
     } catch (e) { console.error('towns', e); }
@@ -200,7 +203,7 @@
   let txReady = null; // resolves once the transport manifest has been read (or failed)
   async function loadTransport() {
     let manifest;
-    try { manifest = await getJson('data/transport/index.json'); } catch { return; } // not published
+    try { manifest = await getJson(DATA + 'transport/index.json'); } catch { return; } // not published
     for (const t of ['roads', 'rail', 'stations', 'metro', 'airports']) {
       const n = manifest.info && manifest.info[t];
       if (Number.isInteger(n) && n > 0 && n < 1000) INFO_N[t] = n;
@@ -237,7 +240,7 @@
       await Promise.all(want.map(async (t) => {
         L.loaded.set(t.f, null);
         try {
-          const feats = (await getJson('data/transport/' + t.f)).features || [];
+          const feats = (await getJson(DATA + 'transport/' + t.f)).features || [];
           for (const f of feats) if (f.properties && f.properties.n && (L === TX.stations || L === TX.mstations || L === TX.airports)) f.properties.nt = toT(f.properties.n);
           L.loaded.set(t.f, feats);
         } catch (e) { L.loaded.delete(t.f); console.error(e); retrySoon(); } finally { busy(-1); }
@@ -544,7 +547,7 @@
     const type = infoType[kind], n = INFO_N[type];
     if (!n) return null;
     const key = `${type}-${shardOf(id, n)}`;
-    if (!infoCache.has(key)) infoCache.set(key, getJson(`data/transport/info/${key}.json`).catch((e) => { infoCache.delete(key); throw e; }));
+    if (!infoCache.has(key)) infoCache.set(key, getJson(`${DATA}transport/info/${key}.json`).catch((e) => { infoCache.delete(key); throw e; }));
     const m = await infoCache.get(key);
     return Object.prototype.hasOwnProperty.call(m, id) ? m[id] : null;
   }
@@ -960,7 +963,7 @@
     txIndexLoading = (async () => {
       if (txReady) await txReady;
       if (!INFO_N.search) return;
-      const rows = await getJson('data/transport/search.json');
+      const rows = await getJson(DATA + 'transport/search.json');
       const idx = [];
       for (const row of Array.isArray(rows) ? rows : []) {
         if (!Array.isArray(row) || typeof row[0] !== 'string' || typeof row[1] !== 'string') continue;

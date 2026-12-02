@@ -12,6 +12,17 @@
 - 滑鼠移到道路、鐵路、車站上會提示名稱；點一下會把整條路線（或車站）標成藍色，側欄列出它的所有資訊，可「縮放到全線」。鐵路的資訊裡有沿線車站，車站的資訊裡有經過的路線，彼此可以互相點選。網址 `#t=<id>` 可直接連到某條路線或車站，例如 `#t=RG4`、`#t=L京广高速线`。
 - 網址 `#代碼` 可直接連到某個單位，例如 `#110108` 是北京市海淀區。
 
+## Beta 測試版
+
+網址：https://kio0420.github.io/kioo/china-map-beta/
+
+新功能先改 `public/china-map-beta/` 的 `index.html`、`app.js`、`app.css`，在 Beta 版確認沒問題後再推到正式版。
+
+- Beta 版頂端有紫色橫幅與「Beta」標籤，並設 `noindex`，不會被搜尋引擎收錄，也不列在站台總覽。
+- 資料與正式版共用：Beta 的 `index.html` 以 `<meta name="cnmap-data" content="../china-map/data/">` 讀 `public/china-map/data/`，不另外複製約 230 MB 的資料。若 Beta 需要不同的資料，把 meta 改成另一個相對路徑（例如 `data/`）並把資料放進 `public/china-map-beta/` 即可。
+- 推到正式版：`bash china-map/tools/promote-beta.sh`。它把 Beta 的三個檔案複製到 `public/china-map/`，並拿掉橫幅、Beta 標籤、`noindex`、共用資料的 meta 與 CSS 末尾的「beta only」區塊。執行後用 `git diff -- public/china-map` 確認再提交。
+- CI 的語法檢查與瀏覽器冒煙測試都包含 Beta 版。
+
 ## 檔案
 
 | 路徑 | 內容 |
