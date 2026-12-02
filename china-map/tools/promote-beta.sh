@@ -19,6 +19,7 @@ for pat in (r'<meta name="robots" content="noindex, nofollow">\n', r'<meta name=
     html, n = re.subn(pat, '', html)
     if n != 1:
         sys.exit(f'promote-beta: expected one match for {pat!r}, found {n}')
+html = re.sub(r'  <p>Beta 第三方圖層[^\n]*</p>\n', '', html)  # beta-only overlay credits, if any
 html = html.replace('<title>中國行政區劃地圖（Beta）</title>', '<title>中國行政區劃地圖</title>')
 open(f'{live}/index.html', 'w', encoding='utf-8').write(html)
 PY
