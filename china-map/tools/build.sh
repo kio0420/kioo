@@ -41,13 +41,12 @@ node "$HERE/decode.mjs" "$ECH" counties_raw.json
 node "$HERE/assign.mjs" "$WORK/tools/node_modules" counties_s.json gaps.json prefs_s.json "$ATLAS/provinces.json" "$DIV/pcas-code.json" . 2> assign.log
 grep -E "^(rename|stale)" assign.log | sort | uniq -c | sort -rn | head -3 || true
 "$M" -i counties_assigned.json name=counties -i tw.json name=tw \
-  -proj '+proj=aea +lat_1=25 +lat_2=47 +lon_0=105 +lat_0=36 +datum=WGS84' target=* \
   -dissolve2 p copy-fields=v gap-fill-area=40km2 + name=prefs target=counties \
   -dissolve2 v gap-fill-area=40km2 + name=provs target=counties \
   -dissolve2 gap-fill-area=40km2 + name=nation target=counties \
   -points inner + name=cpt target=counties \
   -points inner + name=ppt target=prefs \
   -points inner + name=vpt target=provs \
-  -o format=topojson quantization=200000 geo.topo.json target=counties,prefs,provs,nation,tw,cpt,ppt,vpt
+  -o format=topojson quantization=1000000 geo.topo.json target=counties,prefs,provs,nation,tw,cpt,ppt,vpt
 node "$HERE/finalize.mjs" "$WORK/tools/node_modules" geo.topo.json counties_assigned.json names.json "$DIV/pcas-code.json" "$DIV/HK-MO-TW.json" "$OUT"
 echo "wrote $OUT"

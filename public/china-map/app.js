@@ -1,15 +1,15 @@
-// 中國行政區劃地圖 — canvas map of provinces, prefectures and counties with township lists.
-// Data (built by china-map/tools/build.sh): data/geo.json (TopoJSON, Albers equal-area metres),
-// data/admin.json (names, hierarchy, s→t character map), data/towns.json (乡镇街道 per county).
+// 中國行政區劃地圖 — MapLibre GL map on an OpenFreeMap basemap (streets at high zoom), with
+// province / prefecture / county boundaries, township lists, and OSM roads and railways for
+// central and south China.
+// Data (built by china-map/tools/): data/geo.json (TopoJSON, lon/lat), data/admin.json (names,
+// hierarchy, s→t character map), data/towns.json (乡镇街道 per county), data/transport/*.json.
 'use strict';
 (() => {
   const $ = (s) => document.querySelector(s);
-  const canvas = $('#map');
-  const ctx = canvas.getContext('2d');
-  const hit = document.createElement('canvas').getContext('2d');
   const tip = $('#tip');
   const info = $('#info');
   const crumbs = $('#crumbs');
+  const STYLES = { light: 'https://tiles.openfreemap.org/styles/positron', dark: 'https://tiles.openfreemap.org/styles/dark' };
 
   // ---------- small DOM helper (text only; never innerHTML with data) ----------
   function h(tag, attrs, ...kids) {
@@ -28,17 +28,16 @@
 
   // ---------- state ----------
   const PROV = new Map(), PREF = new Map(), CNTY = new Map();
-  let NATION = null, TW = null, ARCS = [], TOWNS = null, HOME_BB = null;
-  let meshCnty = [], meshPref = [], meshProv = [], meshNation = [];
-  let charMap = new Map(), txMap = new Map();
+  let TOWNS = null, HOME_BB = null, READY = false;
+  let GJ = null; // GeoJSON FeatureCollections built from the TopoJSON
+  let TRANSPORT = null; // { road, rail, station } FeatureCollections, when published
+  const charMap = new Map(), txMap = new Map();
   let script = 't';
   let focus = null; // null = 全國, else a unit object
-  let hover = null; // county under the pointer
-  let townHit = ''; // town name to highlight in the panel
-  const view = { s: 1, x: 0, y: 0 }; // screen = world * s + (x, y)
-  let home = { s: 1, x: 0, y: 0 };
-  let W = 0, H = 0, DPR = 1;
-  let colors = {};
+  let hoverTarget = null;
+  let townHit = '';
+  let map = null;
+  const show = { fill: true, road: true, rail: true, hsr: true, station: true };
 
   try { if (localStorage.getItem('cnmap.script') === 's') script = 's'; } catch { /* storage blocked */ }
 
@@ -47,184 +46,68 @@
   const nm = (s) => (script === 't' ? toT(s) : s);
   const name = (u) => (u ? nm(u.name) : nm('全国'));
 
-  // ---------- TopoJSON ----------
-  function decodeArcs(topo) {
+  // ---------- TopoJSON → GeoJSON ----------
+  function topoToGeo(topo) {
     const [sx, sy] = topo.transform.scale, [tx, ty] = topo.transform.translate;
-    return topo.arcs.map((arc) => {
-      const out = new Float64Array(arc.length * 2);
+    const arcs = topo.arcs.map((arc) => {
       let x = 0, y = 0;
-      for (let i = 0; i < arc.length; i++) {
-        x += arc[i][0]; y += arc[i][1];
-        out[2 * i] = x * sx + tx; out[2 * i + 1] = -(y * sy + ty); // north up
+      return arc.map(([dx, dy]) => { x += dx; y += dy; return [x * sx + tx, y * sy + ty]; });
+    });
+    const ring = (ids) => {
+      const out = [];
+      for (const ai of ids) {
+        const a = ai < 0 ? arcs[~ai].slice().reverse() : arcs[ai];
+        for (let k = out.length ? 1 : 0; k < a.length; k++) out.push(a[k]);
       }
       return out;
-    });
+    };
+    const geom = (g) => (g.type === 'Polygon' ? { type: 'Polygon', coordinates: g.arcs.map(ring) }
+      : g.type === 'MultiPolygon' ? { type: 'MultiPolygon', coordinates: g.arcs.map((p) => p.map(ring)) }
+      : g.type === 'Point' ? { type: 'Point', coordinates: [g.coordinates[0] * sx + tx, g.coordinates[1] * sy + ty] } : null);
+    const out = {};
+    for (const [k, o] of Object.entries(topo.objects)) {
+      out[k] = o.geometries.filter((g) => g.type).map((g) => ({ type: 'Feature', properties: { ...g.properties }, geometry: geom(g) }));
+    }
+    return out;
   }
-  const point = (topo, c) => [c[0] * topo.transform.scale[0] + topo.transform.translate[0], -(c[1] * topo.transform.scale[1] + topo.transform.translate[1])];
-  const polys = (g) => (g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : []);
-
-  function geomPath(g) {
-    const path = new Path2D();
+  function bboxOf(geometry) {
     const bb = [Infinity, Infinity, -Infinity, -Infinity];
-    let area = 0;
-    for (const poly of polys(g)) for (const ring of poly) {
-      let first = true, px = 0, py = 0, a = 0, sx0 = 0, sy0 = 0;
-      for (const ai of ring) {
-        const arc = ARCS[ai < 0 ? ~ai : ai];
-        const n = arc.length / 2;
-        for (let k = 0; k < n; k++) {
-          if (k === 0 && !first) continue;
-          const i = ai < 0 ? n - 1 - k : k;
-          const x = arc[2 * i], y = arc[2 * i + 1];
-          if (first) { path.moveTo(x, y); sx0 = x; sy0 = y; first = false; } else { path.lineTo(x, y); a += px * y - x * py; }
-          px = x; py = y;
-          if (x < bb[0]) bb[0] = x; if (y < bb[1]) bb[1] = y; if (x > bb[2]) bb[2] = x; if (y > bb[3]) bb[3] = y;
-        }
-      }
-      a += px * sy0 - sx0 * py;
-      area += a / 2;
-      path.closePath();
-    }
-    return { path, bb, area: Math.abs(area) };
+    const walk = (c) => { if (typeof c[0] === 'number') { if (c[0] < bb[0]) bb[0] = c[0]; if (c[1] < bb[1]) bb[1] = c[1]; if (c[0] > bb[2]) bb[2] = c[0]; if (c[1] > bb[3]) bb[3] = c[1]; } else c.forEach(walk); };
+    walk(geometry.coordinates);
+    return bb;
   }
 
-  // arcs → stroke-only Path2D, split into grid cells so off-screen parts can be skipped
-  function mesh(arcIds, bb) {
-    const N = 6, cw = (bb[2] - bb[0]) / N, ch = (bb[3] - bb[1]) / N;
-    const cells = new Map();
-    for (const id of arcIds) {
-      const arc = ARCS[id];
-      const cx = Math.min(N - 1, Math.max(0, Math.floor((arc[0] - bb[0]) / cw)));
-      const cy = Math.min(N - 1, Math.max(0, Math.floor((arc[1] - bb[1]) / ch)));
-      const key = cy * N + cx;
-      let c = cells.get(key);
-      if (!c) cells.set(key, c = { path: new Path2D(), bb: [Infinity, Infinity, -Infinity, -Infinity] });
-      for (let i = 0; i < arc.length; i += 2) {
-        const x = arc[i], y = arc[i + 1];
-        i === 0 ? c.path.moveTo(x, y) : c.path.lineTo(x, y);
-        if (x < c.bb[0]) c.bb[0] = x; if (y < c.bb[1]) c.bb[1] = y; if (x > c.bb[2]) c.bb[2] = x; if (y > c.bb[3]) c.bb[3] = y;
-      }
-    }
-    return [...cells.values()];
-  }
-  const arcsOf = (geoms) => {
-    const s = new Set();
-    for (const g of geoms) for (const p of polys(g)) for (const r of p) for (const a of r) s.add(a < 0 ? ~a : a);
-    return s;
-  };
-
-  // greedy colouring of units that share an arc
+  // greedy colouring of units that share a boundary vertex
   function colour(units, key, max) {
-    const byArc = new Map();
-    for (const u of units) for (const a of u.arcs) { let l = byArc.get(a); if (!l) byArc.set(a, l = []); l.push(u); }
+    const byPt = new Map();
+    for (const u of units) for (const k of u.pts) { let l = byPt.get(k); if (!l) byPt.set(k, l = []); l.push(u); }
     const nb = new Map(units.map((u) => [u, new Set()]));
-    for (const l of byArc.values()) for (const a of l) for (const b of l) if (a !== b) nb.get(a).add(b);
+    for (const l of byPt.values()) if (l.length < 6) for (const a of l) for (const b of l) if (a !== b) nb.get(a).add(b);
     const order = [...units].sort((a, b) => nb.get(b).size - nb.get(a).size);
     for (const u of order) {
       const used = new Set([...nb.get(u)].map((v) => v[key]));
-      let c = 0; while (used.has(c) && c < max - 1) c++;
-      // spread colours when several are free
       const free = []; for (let i = 0; i < max; i++) if (!used.has(i)) free.push(i);
-      u[key] = free.length ? free[(u.code.charCodeAt(u.code.length - 1) + u.code.length) % free.length] : c;
+      u[key] = free.length ? free[(u.code.charCodeAt(u.code.length - 1) + u.code.length) % free.length] : 0;
     }
   }
-
-  // ---------- load ----------
-  async function load() {
-    const [topo, admin] = await Promise.all([
-      fetch('data/geo.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-      fetch('data/admin.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-    ]);
-    const t = String(admin.t || '');
-    const chars = [...t];
-    for (let i = 0; i + 1 < chars.length; i += 2) charMap.set(chars[i], chars[i + 1]);
-    for (const [k, v] of Object.entries(admin.tx || {})) txMap.set(k, v);
-
-    for (const [code, n] of Object.entries(admin.prov)) PROV.set(code, { level: 0, code, name: n, children: [], parent: null });
-    for (const [code, [n, v]] of Object.entries(admin.pref)) {
-      const parent = PROV.get(v); if (!parent) continue;
-      const u = { level: 1, code, name: n, children: [], parent };
-      PREF.set(code, u); parent.children.push(u);
-    }
-    for (const [code, row] of Object.entries(admin.cnty)) {
-      const [n, p, flag, old] = row;
-      const parent = PREF.get(p); if (!parent) continue;
-      const u = { level: 2, code, name: n, parent, children: [], flag: flag | 0, old: old || '' };
-      CNTY.set(code, u); parent.children.push(u);
-    }
-
-    ARCS = decodeArcs(topo);
-    const O = topo.objects;
-    const attach = (geoms, map, key) => {
-      for (const g of geoms) {
-        const u = map.get(g.properties[key]); if (!u) continue;
-        Object.assign(u, geomPath(g)); u.arcs = arcsOf([g]); u.geo = true;
-      }
-    };
-    attach(O.counties.geometries, CNTY, 'c');
-    attach(O.prefs.geometries, PREF, 'p');
-    attach(O.provs.geometries, PROV, 'v');
-    NATION = geomPath(O.nation.geometries[0]);
-    TW = O.tw.geometries.length ? geomPath(O.tw.geometries[0]) : null;
-    for (const [obj, map, key] of [[O.cpt, CNTY, 'c'], [O.ppt, PREF, 'p'], [O.vpt, PROV, 'v']]) {
-      for (const g of obj.geometries) { const u = map.get(g.properties[key]); if (u && g.coordinates) u.label = point(topo, g.coordinates); }
-    }
-    const bb = NATION.bb;
-    HOME_BB = [Infinity, Infinity, -Infinity, -Infinity];
-    for (const c of CNTY.values()) {
-      if (!c.geo || c.parent.code === '460300' || c.code === 'x460300' || c.code === 'x442100') continue;
-      HOME_BB = [Math.min(HOME_BB[0], c.bb[0]), Math.min(HOME_BB[1], c.bb[1]), Math.max(HOME_BB[2], c.bb[2]), Math.max(HOME_BB[3], c.bb[3])];
-    }
-    meshCnty = mesh(arcsOf(O.counties.geometries), bb);
-    meshPref = mesh(arcsOf(O.prefs.geometries), bb);
-    meshProv = mesh(arcsOf(O.provs.geometries), bb);
-    meshNation = mesh(arcsOf(O.nation.geometries), bb);
-
-    // drop units with no geometry and no geo descendants from the browsing tree (e.g. 台湾省 in the list data)
-    for (const p of PREF.values()) p.children.sort((a, b) => (b.geo ? 1 : 0) - (a.geo ? 1 : 0) || a.code.localeCompare(b.code));
-    for (const v of PROV.values()) v.children = v.children.filter((p) => p.geo).sort((a, b) => a.code.localeCompare(b.code));
-
-    // colours: province hue, prefecture tint inside its province, county tint inside its prefecture
-    const provs = [...PROV.values()].filter((u) => u.geo);
-    colour(provs, 'hue', HUES.length);
-    for (const v of provs) colour(v.children, 'tint', 3);
-    for (const p of PREF.values()) colour(p.children.filter((c) => c.geo), 'tint', 3);
-
-    $('#loading').hidden = true;
-    resize();
-    fitTo(null, false);
-    fromHash();
-    renderPanel();
-    loadTowns();
-  }
-
-  async function loadTowns() {
-    try {
-      const r = await fetch('data/towns.json');
-      if (!r.ok) throw new Error(r.status);
-      const t = await r.json();
-      TOWNS = new Map(Object.entries(t));
-      buildIndex();
-      renderPanel();
-    } catch (e) { console.error('towns', e); }
+  // a sample of boundary vertices, enough to find neighbours
+  function samplePts(geometry) {
+    const s = new Set();
+    const rings = geometry.type === 'Polygon' ? geometry.coordinates : geometry.coordinates.flat();
+    for (const r of rings) for (let i = 0; i < r.length; i += 3) s.add(r[i][0].toFixed(4) + ',' + r[i][1].toFixed(4));
+    return s;
   }
 
   // ---------- colours ----------
   const HUES = [24, 46, 88, 150, 192, 232, 290, 340];
-  function readColors() {
-    const cs = getComputedStyle(document.documentElement);
-    const v = (n) => cs.getPropertyValue(n).trim();
-    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark';
-    colors = {
-      dark, ground: v('--ground'), sea: v('--sea'), ghost: v('--ghost'), ink: v('--ink'), muted: v('--muted'), hi: v('--hi'),
-      cnty: v('--b-cnty'), pref: v('--b-pref'), prov: v('--b-prov'),
-    };
-  }
-  function fillOf(hue, tint, strong) {
+  const isDark = () => document.documentElement.dataset.theme === 'dark'
+    || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  function fillOf(hue, tint, strong, dark = isDark()) {
     const H_ = HUES[hue | 0];
-    if (colors.dark) return `hsl(${H_} ${strong ? 30 : 20}% ${[22, 27, 32][tint | 0] + (strong ? 6 : 0)}%)`;
-    return `hsl(${H_} ${strong ? 52 : 40}% ${[87, 81, 75][tint | 0] - (strong ? 8 : 0)}%)`;
+    if (dark) return `hsl(${H_}, ${strong ? 34 : 26}%, ${[30, 36, 42][tint | 0] + (strong ? 6 : 0)}%)`;
+    return `hsl(${H_}, ${strong ? 52 : 44}%, ${[82, 76, 70][tint | 0] - (strong ? 8 : 0)}%)`;
   }
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const provOf = (u) => (u.level === 0 ? u : u.level === 1 ? u.parent : u.parent.parent);
   const swatch = (u) => (u.level === 0 ? fillOf(u.hue, 1) : u.level === 1 ? fillOf(provOf(u).hue, u.tint) : fillOf(provOf(u).hue, u.tint, true));
 
@@ -246,278 +129,292 @@
     while (d < fc.length && d < cc.length && cc[d] === fc[d]) d++;
     return cc[Math.min(d, cc.length - 1)];
   }
-  const within = (u, anc) => { for (let x = u; x; x = x.parent) if (x === anc) return true; return false; };
 
-  // ---------- view ----------
-  function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2.5);
-    const r = canvas.getBoundingClientRect();
-    const ow = W, oh = H;
-    W = Math.max(1, r.width); H = Math.max(1, r.height);
-    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
-    home = fitView(HOME_BB || [0, 0, 1, 1], 0.04);
-    if (ow && oh) { view.x += (W - ow) / 2; view.y += (H - oh) / 2; }
-    draw();
-  }
-  function fitView(bb, pad = 0.06) {
-    const bw = bb[2] - bb[0], bh = bb[3] - bb[1];
-    const s = Math.min(W * (1 - 2 * pad) / bw, H * (1 - 2 * pad) / bh);
-    return { s, x: W / 2 - (bb[0] + bw / 2) * s, y: H / 2 - (bb[1] + bh / 2) * s };
-  }
-  let anim = 0;
-  function animateTo(to, ms = 520) {
-    cancelAnimationFrame(anim);
-    const from = { ...view };
-    // centre in world coords, interpolate log-scale
-    const cF = [(W / 2 - from.x) / from.s, (H / 2 - from.y) / from.s], cT = [(W / 2 - to.x) / to.s, (H / 2 - to.y) / to.s];
-    const t0 = performance.now();
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const step = (now) => {
-      let t = reduce ? 1 : Math.min(1, (now - t0) / ms);
-      t = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      const s = Math.exp(Math.log(from.s) + (Math.log(to.s) - Math.log(from.s)) * t);
-      const cx = cF[0] + (cT[0] - cF[0]) * t, cy = cF[1] + (cT[1] - cF[1]) * t;
-      view.s = s; view.x = W / 2 - cx * s; view.y = H / 2 - cy * s;
-      draw();
-      if (t < 1) anim = requestAnimationFrame(step);
-    };
-    anim = requestAnimationFrame(step);
-  }
-  function fitTo(u, animate = true) {
-    let bb = null;
-    for (let x = u; x && !bb; x = x.parent) if (x.geo) bb = x.bb;
-    const to = bb ? fitView(bb, u && u.level === 2 ? 0.18 : 0.06) : home;
-    if (to.s > home.s * 400) { const c = [(W / 2 - to.x) / to.s, (H / 2 - to.y) / to.s]; to.s = home.s * 400; to.x = W / 2 - c[0] * to.s; to.y = H / 2 - c[1] * to.s; }
-    animate ? animateTo(to) : Object.assign(view, to);
-    if (!animate) draw();
-  }
-  function zoomAt(f, sx, sy) {
-    cancelAnimationFrame(anim);
-    const s = Math.min(home.s * 600, Math.max(home.s * 0.6, view.s * f));
-    const k = s / view.s;
-    view.x = sx - (sx - view.x) * k; view.y = sy - (sy - view.y) * k; view.s = s;
-    draw();
-  }
+  // ---------- load ----------
+  async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+  async function load() {
+    const [topo, admin] = await Promise.all([getJson('data/geo.json'), getJson('data/admin.json')]);
+    const chars = [...String(admin.t || '')];
+    for (let i = 0; i + 1 < chars.length; i += 2) charMap.set(chars[i], chars[i + 1]);
+    for (const [k, v] of Object.entries(admin.tx || {})) txMap.set(k, v);
 
-  // ---------- drawing ----------
-  let queued = false;
-  function draw() { if (!queued) { queued = true; requestAnimationFrame(render); } }
-  const vis = (bb, vr) => bb[2] >= vr[0] && bb[0] <= vr[2] && bb[3] >= vr[1] && bb[1] <= vr[3];
-
-  function render() {
-    queued = false;
-    if (!NATION) return;
-    const { s } = view;
-    const vr = [-view.x / s, -view.y / s, (W - view.x) / s, (H - view.y) / s];
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = colors.sea; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.setTransform(DPR * s, 0, 0, DPR * s, DPR * view.x, DPR * view.y);
-    const px = 1 / s; // one CSS pixel in world units
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-
-    if (TW && vis(TW.bb, vr)) {
-      ctx.fillStyle = colors.ghost; ctx.fill(TW.path);
-      ctx.strokeStyle = colors.cnty; ctx.lineWidth = px; ctx.stroke(TW.path);
+    for (const [code, n] of Object.entries(admin.prov)) PROV.set(code, { level: 0, code, name: n, children: [], parent: null });
+    for (const [code, [n, v]] of Object.entries(admin.pref)) {
+      const parent = PROV.get(v); if (!parent) continue;
+      const u = { level: 1, code, name: n, children: [], parent };
+      PREF.set(code, u); parent.children.push(u);
+    }
+    for (const [code, row] of Object.entries(admin.cnty)) {
+      const [n, p, flag, old] = row;
+      const parent = PREF.get(p); if (!parent) continue;
+      const u = { level: 2, code, name: n, parent, children: [], flag: flag | 0, old: old || '' };
+      CNTY.set(code, u); parent.children.push(u);
     }
 
-    const fp = focus ? chain(focus)[0] : null; // focused province
-    const fpref = focus && focus.level >= 1 ? (focus.level === 1 ? focus : focus.parent) : null;
-    for (const p of PREF.values()) {
-      if (!p.geo || !vis(p.bb, vr)) continue;
-      const inF = !fp || within(p, fp);
-      ctx.fillStyle = inF ? fillOf(provOf(p).hue, p.tint) : colors.ghost;
-      ctx.fill(p.path);
-    }
-    // inside a focused prefecture, give each county its own tint
-    if (fpref) for (const c of fpref.children) {
-      if (!c.geo || !vis(c.bb, vr)) continue;
-      ctx.fillStyle = fillOf(provOf(c).hue, c.tint, true); ctx.fill(c.path);
-    }
-    if (focus && focus.level === 2 && focus.geo) {
-      ctx.fillStyle = colors.hi; ctx.globalAlpha = 0.28; ctx.fill(focus.path); ctx.globalAlpha = 1;
-    }
-    const hv = hover && target(hover);
-    if (hv && hv.geo && hv !== focus) { ctx.fillStyle = colors.ink; ctx.globalAlpha = 0.08; ctx.fill(hv.path); ctx.globalAlpha = 1; }
+    GJ = topoToGeo(topo);
+    const attach = (feats, m, key) => { for (const f of feats) { const u = m.get(f.properties[key]); if (u) { u.geo = true; u.bb = bboxOf(f.geometry); u.pts = samplePts(f.geometry); u.f = f; } } };
+    attach(GJ.counties, CNTY, 'c'); attach(GJ.prefs, PREF, 'p'); attach(GJ.provs, PROV, 'v');
+    for (const [arr, m, key] of [[GJ.cpt, CNTY, 'c'], [GJ.ppt, PREF, 'p'], [GJ.vpt, PROV, 'v']]) for (const f of arr) { const u = m.get(f.properties[key]); if (u) u.labelF = f; }
 
-    const z = s / home.s;
-    const strokeMesh = (cells, style, w) => {
-      ctx.strokeStyle = style; ctx.lineWidth = w * px;
-      for (const c of cells) if (vis(c.bb, vr)) ctx.stroke(c.path);
-    };
-    strokeMesh(meshCnty, colors.cnty, z < 1.6 ? 0.35 : z < 4 ? 0.6 : 0.9);
-    strokeMesh(meshPref, colors.pref, z < 1.6 ? 0.6 : 1.1);
-    strokeMesh(meshProv, colors.prov, z < 1.6 ? 1 : 1.6);
-    strokeMesh(meshNation, colors.prov, 1.4);
-
-    if (hv && hv.geo && hv !== focus) { ctx.strokeStyle = colors.ink; ctx.lineWidth = 2 * px; ctx.stroke(hv.path); }
-    if (focus && focus.geo) {
-      ctx.strokeStyle = colors.ground; ctx.lineWidth = 5 * px; ctx.stroke(focus.path);
-      ctx.strokeStyle = focus.level === 2 ? colors.hi : colors.ink; ctx.lineWidth = 2.4 * px; ctx.stroke(focus.path);
-    }
-    labels(vr, z);
-  }
-
-  const widthCache = new Map();
-  function textW(t, font) {
-    const k = font + '|' + t; let w = widthCache.get(k);
-    if (w == null) { ctx.font = font; w = ctx.measureText(t).width; widthCache.set(k, w); }
-    return w;
-  }
-  function labels(vr, z) {
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const placed = [];
-    const fam = '"Noto Sans TC", system-ui, sans-serif';
-    const tiers = [];
-    const fp = focus ? chain(focus)[0] : null;
-    if (z < 2.2) tiers.push([PROV, `700 13px ${fam}`, 0]);
-    if (z >= 1.7) tiers.push([PREF, `500 12px ${fam}`, z < 2.2 ? 40 : 0]);
-    if (z >= 5.5) tiers.push([CNTY, `400 11.5px ${fam}`, 0]);
-    if (z >= 2.2 && z < 5.5) tiers.unshift([PROV, `700 13px ${fam}`, 0, true]);
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    for (const [map, font, minW, faint] of tiers) {
-      const items = [];
-      for (const u of map.values()) {
-        if (!u.geo || !u.label) continue;
-        if (u.level === 1 && u.parent.children.length === 1) continue; // 北京市 etc. labelled as province
-        if (u.level === 2 && u.parent.children.filter((c) => c.geo).length === 1 && z < 9) continue;
-        const [lx, ly] = u.label;
-        if (lx < vr[0] || lx > vr[2] || ly < vr[1] || ly > vr[3]) continue;
-        const sw = (u.bb[2] - u.bb[0]) * view.s;
-        if (sw < minW) continue;
-        items.push([u, sw]);
-      }
-      // focused area first, then larger units
-      items.sort((a, b) => ((fp && within(b[0], fp)) - (fp && within(a[0], fp))) || b[1] - a[1]);
-      for (const [u, sw] of items) {
-        const t = name(u);
-        const w = textW(t, font);
-        if (u.level === 2 && sw < w * 0.7) continue;
-        const x = u.label[0] * view.s + view.x, y = u.label[1] * view.s + view.y;
-        const box = [x - w / 2 - 3, y - 9, x + w / 2 + 3, y + 9];
-        if (placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
-        placed.push(box);
-        ctx.font = font;
-        const dim = (fp && !within(u, fp)) || faint;
-        ctx.globalAlpha = dim ? 0.45 : 1;
-        ctx.lineWidth = 3; ctx.strokeStyle = colors.ground; ctx.strokeText(t, x, y);
-        ctx.fillStyle = colors.ink; ctx.fillText(t, x, y);
-        ctx.globalAlpha = 1;
-      }
-    }
-  }
-
-  // ---------- hit testing ----------
-  function countyAt(sx, sy) {
-    const wx = (sx - view.x) / view.s, wy = (sy - view.y) / view.s;
+    HOME_BB = [Infinity, Infinity, -Infinity, -Infinity];
     for (const c of CNTY.values()) {
-      if (!c.geo) continue;
-      const b = c.bb;
-      if (wx < b[0] || wx > b[2] || wy < b[1] || wy > b[3]) continue;
-      if (hit.isPointInPath(c.path, wx, wy)) return c;
+      if (!c.geo || c.parent.code === '460300' || c.code === 'x460300' || c.code === 'x442100') continue;
+      HOME_BB = [Math.min(HOME_BB[0], c.bb[0]), Math.min(HOME_BB[1], c.bb[1]), Math.max(HOME_BB[2], c.bb[2]), Math.max(HOME_BB[3], c.bb[3])];
     }
-    return null;
+    for (const p of PREF.values()) p.children.sort((a, b) => (b.geo ? 1 : 0) - (a.geo ? 1 : 0) || a.code.localeCompare(b.code));
+    for (const v of PROV.values()) v.children = v.children.filter((p) => p.geo).sort((a, b) => a.code.localeCompare(b.code));
+
+    const provs = [...PROV.values()].filter((u) => u.geo);
+    colour(provs, 'hue', HUES.length);
+    for (const v of provs) colour(v.children, 'tint', 3);
+    for (const p of PREF.values()) colour(p.children.filter((c) => c.geo), 'tint', 3);
+    for (const u of [...PROV.values(), ...PREF.values(), ...CNTY.values()]) delete u.pts;
+
+    READY = true;
+    initMap();
+    renderPanel();
+    loadTowns();
+    loadTransport();
   }
 
-  // ---------- pointer ----------
-  const pts = new Map();
-  let drag = null, moved = 0, lastTap = 0;
-  const local = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  canvas.addEventListener('pointerdown', (e) => {
-    canvas.setPointerCapture(e.pointerId);
-    pts.set(e.pointerId, local(e));
-    moved = pts.size > 1 ? 99 : 0;
-    drag = { x: view.x, y: view.y, p: local(e), pinch: pinchState() };
-    cancelAnimationFrame(anim);
-  });
-  function pinchState() {
-    if (pts.size < 2) return null;
-    const [a, b] = [...pts.values()];
-    return { d: Math.hypot(a[0] - b[0], a[1] - b[1]), c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], s: view.s, x: view.x, y: view.y };
+  async function loadTowns() {
+    try {
+      TOWNS = new Map(Object.entries(await getJson('data/towns.json')));
+      buildIndex();
+      renderPanel();
+    } catch (e) { console.error('towns', e); }
   }
-  canvas.addEventListener('pointermove', (e) => {
-    const p = local(e);
-    if (pts.has(e.pointerId)) {
-      pts.set(e.pointerId, p);
-      if (pts.size >= 2) {
-        if (!drag.pinch) drag.pinch = pinchState();
-        const st = drag.pinch, now = pinchState();
-        const k = Math.min(home.s * 600, Math.max(home.s * 0.6, st.s * now.d / st.d)) / st.s;
-        view.s = st.s * k;
-        view.x = now.c[0] - (st.c[0] - st.x) * k; view.y = now.c[1] - (st.c[1] - st.y) * k;
-        moved = 99; draw(); return;
+  let TX_TILES = [];
+  const loadedTiles = new Map(); // file → features (or a pending promise)
+  async function loadTransport() {
+    let manifest;
+    try { manifest = await getJson('data/transport/index.json'); } catch { return; } // not published
+    try {
+      const safe = (f) => typeof f === 'string' && /^[\w-]+(\/[\w-]+)?\.json$/.test(f);
+      const parts = await Promise.all((manifest.files || []).filter(safe).map((f) => getJson('data/transport/' + f)));
+      TRANSPORT = { road: [], rail: [], station: [], detail: [] };
+      for (const fc of parts) for (const f of fc.features || []) {
+        const k = f.properties && f.properties.k;
+        if (k === 'm' || k === 't' || k === 'p') TRANSPORT.road.push(f);
+        else if (k === 'hsr' || k === 'rail') TRANSPORT.rail.push(f);
+        else if (k === 'sh' || k === 'sr') { f.properties.nt = toT(f.properties.n || ''); TRANSPORT.station.push(f); }
       }
-      const dx = p[0] - drag.p[0], dy = p[1] - drag.p[1];
-      moved = Math.max(moved, Math.hypot(dx, dy));
-      if (moved > 4) { canvas.classList.add('drag'); view.x = drag.x + dx; view.y = drag.y + dy; hideTip(); draw(); }
-      return;
-    }
-    if (e.pointerType === 'mouse') hoverAt(p);
-  });
-  const end = (e) => {
-    if (!pts.has(e.pointerId)) return;
-    pts.delete(e.pointerId);
-    canvas.classList.remove('drag');
-    if (pts.size === 1) { const [q] = pts.values(); drag = { x: view.x, y: view.y, p: q, pinch: null }; return; }
-    if (pts.size === 0 && moved <= 4 && e.type === 'pointerup') {
-      const p = local(e);
-      const now = performance.now();
-      if (now - lastTap < 300 && e.pointerType !== 'mouse') { zoomAt(2, p[0], p[1]); lastTap = 0; return; }
-      lastTap = now;
-      const c = countyAt(p[0], p[1]);
-      if (c) select(target(c)); else if (focus) select(focus.level === 0 ? null : chain(focus).at(-2) || null);
-    }
-  };
-  canvas.addEventListener('pointerup', end);
-  canvas.addEventListener('pointercancel', end);
-  canvas.addEventListener('pointerleave', () => { if (!pts.size) { hover = null; hideTip(); draw(); } });
-  canvas.addEventListener('dblclick', (e) => { const p = local(e); zoomAt(2, p[0], p[1]); });
-  canvas.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    const p = local(e);
-    const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-    zoomAt(Math.exp(-d * 0.0016), p[0], p[1]);
-  }, { passive: false });
+      TX_TILES = (manifest.tiles || []).filter((t) => safe(t.f) && Array.isArray(t.bb) && t.bb.length === 4);
+      document.querySelectorAll('#layers .tx').forEach((l) => { l.hidden = false; });
+      if (map && map.getSource('cn-counties')) addTransportLayers();
+    } catch (e) { console.error('transport', e); }
+  }
+  // detailed road tiles for the part of the map in view, from zoom 9
+  async function loadVisibleTiles() {
+    if (!map || !TRANSPORT || !show.road || map.getZoom() < 8.5) return;
+    const b = map.getBounds();
+    const want = TX_TILES.filter((t) => t.bb[2] >= b.getWest() && t.bb[0] <= b.getEast() && t.bb[3] >= b.getSouth() && t.bb[1] <= b.getNorth() && !loadedTiles.has(t.f));
+    if (!want.length) return;
+    await Promise.all(want.map(async (t) => {
+      loadedTiles.set(t.f, null);
+      try { loadedTiles.set(t.f, (await getJson('data/transport/' + t.f)).features || []); } catch (e) { loadedTiles.delete(t.f); console.error(e); }
+    }));
+    TRANSPORT.detail = [...loadedTiles.values()].filter(Boolean).flat();
+    const src = map.getSource('tx-road-d');
+    if (src) src.setData(fc(TRANSPORT.detail));
+  }
 
-  function hoverAt(p) {
-    const c = countyAt(p[0], p[1]);
-    canvas.classList.toggle('pt', !!c);
-    if (c !== hover) { hover = c; draw(); }
-    if (!c) { hideTip(); return; }
+  // ---------- map ----------
+  const fc = (features) => ({ type: 'FeatureCollection', features });
+  function sourceData() {
+    const dark = isDark();
+    const prefs = GJ.prefs.map((f) => { const u = PREF.get(f.properties.p); return { ...f, properties: { ...f.properties, v: u ? u.parent.code : '', col: u ? fillOf(provOf(u).hue, u.tint, false, dark) : '#ccc' } }; });
+    const counties = GJ.counties.map((f) => { const u = CNTY.get(f.properties.c); return { ...f, properties: { ...f.properties, p: u ? u.parent.code : '', v: u ? provOf(u).code : '', col: u ? fillOf(provOf(u).hue, u.tint, true, dark) : '#ccc' } }; });
+    const label = (arr, m, key, lv) => arr.map((f) => { const u = m.get(f.properties[key]); return u ? { ...f, properties: { code: u.code, lv, nt: toT(u.name), ns: u.name, r: u.bb ? (u.bb[2] - u.bb[0]) * (u.bb[3] - u.bb[1]) : 0 } } : null; }).filter(Boolean);
+    return {
+      provs: fc(GJ.provs), prefs: fc(prefs), counties: fc(counties),
+      labels: fc([...label(GJ.vpt, PROV, 'v', 0), ...label(GJ.ppt, PREF, 'p', 1).filter((f) => PREF.get(f.properties.code).parent.children.length > 1), ...label(GJ.cpt, CNTY, 'c', 2)]),
+    };
+  }
+
+  function initMap() {
+    $('#loading').hidden = true;
+    if (!window.maplibregl) { $('#loading').hidden = false; $('#loading').textContent = '地圖元件載入失敗，請重新整理。'; return; }
+    map = new maplibregl.Map({
+      container: 'map', style: isDark() ? STYLES.dark : STYLES.light,
+      bounds: HOME_BB, fitBoundsOptions: { padding: 20 }, minZoom: 2, maxZoom: 18,
+      attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, localIdeographFontFamily: '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif',
+    });
+    map.touchZoomRotate.disableRotation();
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
+    let fellBack = false;
+    map.on('error', (e) => {
+      // the dark basemap is optional: fall back to the light one if it cannot be loaded
+      if (!fellBack && !map.isStyleLoaded() && map.getStyle() == null) { fellBack = true; map.setStyle(STYLES.light); }
+      console.warn('map', e && e.error ? e.error.message : e);
+    });
+    map.on('style.load', () => { tuneBasemap(); addAdminLayers(); if (TRANSPORT) addTransportLayers(); applyFocus(); });
+    // our layers still need to show if the basemap style never arrives (offline, blocked)
+    setTimeout(() => { if (!map.getSource('cn-counties')) { fellBack = true; map.setStyle({ version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': css('--sea') } }] }); } }, 8000);
+    map.on('mousemove', 'cn-cnty-hit', (e) => hoverAt(e));
+    map.on('mouseleave', 'cn-cnty-hit', () => { setHighlight(null); hoverTarget = null; tip.hidden = true; map.getCanvas().classList.remove('pt'); });
+    map.on('click', (e) => {
+      const f = map.queryRenderedFeatures(e.point, { layers: ['cn-cnty-hit'] })[0];
+      const c = f && CNTY.get(f.properties.c);
+      if (c) select(target(c), { move: true });
+      else if (focus) select(chain(focus).at(-2) || null, { move: true });
+    });
+    map.on('movestart', () => { tip.hidden = true; });
+    map.on('moveend', () => { loadVisibleTiles(); });
+  }
+
+  // fills sit under the basemap's roads and labels; lines and our own labels above
+  let firstRoad, firstSymbol;
+  function tuneBasemap() {
+    const layers = map.getStyle().layers || [];
+    firstRoad = layers.find((l) => l['source-layer'] === 'transportation')?.id;
+    firstSymbol = layers.find((l) => l.type === 'symbol')?.id;
+    for (const l of layers) {
+      if (l['source-layer'] === 'boundary') map.setLayoutProperty(l.id, 'visibility', 'none'); // our boundaries replace these
+      if (l.type === 'symbol' && l['source-layer'] === 'place') map.setLayerZoomRange(l.id, Math.max(l.minzoom || 0, 9), l.maxzoom || 24);
+    }
+  }
+
+  const NONE = ['==', ['get', 'c'], '\u0000'];
+  function addAdminLayers() {
+    const d = sourceData();
+    map.addSource('cn-provs', { type: 'geojson', data: d.provs, tolerance: 0.4 });
+    map.addSource('cn-prefs', { type: 'geojson', data: d.prefs, tolerance: 0.4 });
+    map.addSource('cn-counties', { type: 'geojson', data: d.counties, tolerance: 0.4 });
+    map.addSource('cn-labels', { type: 'geojson', data: d.labels });
+    const ghost = css('--ghost'), ink = css('--ink'), ground = css('--ground'), hi = css('--hi');
+    const fillOpacity = ['interpolate', ['linear'], ['zoom'], 3, 0.72, 7, 0.5, 10, 0.25, 13, 0.08];
+    const before = firstRoad || firstSymbol;
+    map.addLayer({ id: 'cn-pref-fill', type: 'fill', source: 'cn-prefs', paint: { 'fill-color': ['get', 'col'], 'fill-opacity': fillOpacity } }, before);
+    map.addLayer({ id: 'cn-cnty-tint', type: 'fill', source: 'cn-counties', filter: NONE, paint: { 'fill-color': ['get', 'col'], 'fill-opacity': fillOpacity } }, before);
+    map.addLayer({ id: 'cn-mask', type: 'fill', source: 'cn-provs', filter: ['==', ['get', 'v'], '\u0000'], paint: { 'fill-color': ghost, 'fill-opacity': 0.7 } }, before);
+    map.addLayer({ id: 'cn-sel-fill', type: 'fill', source: 'cn-counties', filter: NONE, paint: { 'fill-color': hi, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0.3, 12, 0.12] } }, before);
+    map.addLayer({ id: 'cn-cnty-hit', type: 'fill', source: 'cn-counties', paint: { 'fill-opacity': 0 } });
+    const lineW = (a, b) => ['interpolate', ['linear'], ['zoom'], 3, a, 9, b];
+    map.addLayer({ id: 'cn-cnty-line', type: 'line', source: 'cn-counties', paint: { 'line-color': css('--b-cnty'), 'line-width': lineW(0.3, 1.1) } });
+    map.addLayer({ id: 'cn-pref-line', type: 'line', source: 'cn-prefs', paint: { 'line-color': css('--b-pref'), 'line-width': lineW(0.6, 1.8) } });
+    map.addLayer({ id: 'cn-prov-line', type: 'line', source: 'cn-provs', layout: { 'line-join': 'round' }, paint: { 'line-color': css('--b-prov'), 'line-width': lineW(1, 2.6) } });
+    for (const [id, src] of [['prov', 'cn-provs'], ['pref', 'cn-prefs'], ['cnty', 'cn-counties']]) {
+      map.addLayer({ id: `cn-hl-${id}`, type: 'line', source: src, filter: NONE, layout: { 'line-join': 'round' }, paint: { 'line-color': ink, 'line-width': 2, 'line-opacity': 0.75 } });
+      map.addLayer({ id: `cn-sel-${id}-case`, type: 'line', source: src, filter: NONE, layout: { 'line-join': 'round' }, paint: { 'line-color': ground, 'line-width': 5.5 } });
+      map.addLayer({ id: `cn-sel-${id}`, type: 'line', source: src, filter: NONE, layout: { 'line-join': 'round' }, paint: { 'line-color': id === 'cnty' ? hi : ink, 'line-width': 2.6 } });
+    }
+    const text = (size, font) => ({ 'text-field': ['get', script === 't' ? 'nt' : 'ns'], 'text-font': [font], 'text-size': size, 'text-max-width': 8, 'text-padding': 3, 'symbol-sort-key': ['-', 0, ['get', 'r']] });
+    const textPaint = { 'text-color': ink, 'text-halo-color': ground, 'text-halo-width': 1.6 };
+    map.addLayer({ id: 'cn-lab-prov', type: 'symbol', source: 'cn-labels', maxzoom: 5.6, filter: ['==', ['get', 'lv'], 0], layout: text(13, 'Noto Sans Bold'), paint: textPaint });
+    map.addLayer({ id: 'cn-lab-pref', type: 'symbol', source: 'cn-labels', minzoom: 4.6, maxzoom: 8.2, filter: ['==', ['get', 'lv'], 1], layout: text(12, 'Noto Sans Regular'), paint: textPaint });
+    map.addLayer({ id: 'cn-lab-cnty', type: 'symbol', source: 'cn-labels', minzoom: 7.2, maxzoom: 11, filter: ['==', ['get', 'lv'], 2], layout: text(11.5, 'Noto Sans Regular'), paint: textPaint });
+    applyVisibility();
+  }
+
+  const DETAIL_Z = 9;
+  function addTransportLayers() {
+    if (!TRANSPORT || !map.getSource('cn-counties') || map.getSource('tx-road')) return;
+    const dark = isDark();
+    map.addSource('tx-road', { type: 'geojson', data: fc(TRANSPORT.road) });
+    map.addSource('tx-road-d', { type: 'geojson', data: fc(TRANSPORT.detail) });
+    map.addSource('tx-rail', { type: 'geojson', data: fc(TRANSPORT.rail) });
+    map.addSource('tx-station', { type: 'geojson', data: fc(TRANSPORT.station) });
+    const ground = css('--ground'), ink = css('--ink');
+    const roadCol = ['match', ['get', 'k'], 'm', dark ? '#ff9a3c' : '#d9641a', 't', dark ? '#f2c14e' : '#d99a1a', dark ? '#c9b26a' : '#b38a2e'];
+    const roadWidth = (add) => ['interpolate', ['linear'], ['zoom'], 5, ['match', ['get', 'k'], 'm', 1.3 + add, 't', 0.8 + add, 0.5 + add], 10, ['match', ['get', 'k'], 'm', 3 + add, 't', 2.4 + add, 1.6 + add], 15, ['match', ['get', 'k'], 'm', 6 + add, 't', 5 + add, 3.5 + add]];
+    const roadW = roadWidth(0);
+    const before = 'cn-hl-prov';
+    for (const [sfx, src, minzoom, maxzoom] of [['', 'tx-road', 5.5, DETAIL_Z], ['-d', 'tx-road-d', DETAIL_Z, 24]]) {
+      map.addLayer({ id: 'tx-road-case' + sfx, type: 'line', source: src, minzoom: Math.max(minzoom, 6), maxzoom, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ground, 'line-width': roadWidth(1.6), 'line-opacity': 0.8 } }, before);
+      map.addLayer({ id: 'tx-road' + sfx, type: 'line', source: src, minzoom, maxzoom, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': roadCol, 'line-width': roadW } }, before);
+    }
+    map.addLayer({ id: 'tx-rail', type: 'line', source: 'tx-rail', minzoom: 5.5, filter: ['==', ['get', 'k'], 'rail'], paint: { 'line-color': dark ? '#c8c2b8' : '#3d3a36', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 10, 2.2, 14, 3], 'line-dasharray': [3, 2] } }, before);
+    map.addLayer({ id: 'tx-hsr-case', type: 'line', source: 'tx-rail', filter: ['==', ['get', 'k'], 'hsr'], paint: { 'line-color': ground, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 2.4, 10, 5, 14, 7] } }, before);
+    map.addLayer({ id: 'tx-hsr', type: 'line', source: 'tx-rail', filter: ['==', ['get', 'k'], 'hsr'], layout: { 'line-join': 'round' }, paint: { 'line-color': dark ? '#ff6fb5' : '#c0267a', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.3, 10, 3, 14, 4.5] } }, before);
+    map.addLayer({ id: 'tx-road-ref', type: 'symbol', source: 'tx-road-d', minzoom: DETAIL_Z, filter: ['all', ['has', 'r'], ['!=', ['get', 'k'], 'p']], layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, 'text-field': ['get', 'r'], 'text-font': ['Noto Sans Bold'], 'text-size': 10.5, 'text-rotation-alignment': 'viewport' }, paint: { 'text-color': '#fff', 'text-halo-color': dark ? '#a5480f' : '#c4561a', 'text-halo-width': 3 } });
+    map.addLayer({ id: 'tx-station', type: 'circle', source: 'tx-station', minzoom: 6, filter: ['any', ['==', ['get', 'k'], 'sh'], ['>=', ['zoom'], 9]], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['match', ['get', 'k'], 'sh', 3, 2], 12, ['match', ['get', 'k'], 'sh', 6, 4.5]], 'circle-color': ground, 'circle-stroke-color': ['match', ['get', 'k'], 'sh', dark ? '#ff6fb5' : '#c0267a', ink], 'circle-stroke-width': 2 } });
+    map.addLayer({ id: 'tx-station-lab', type: 'symbol', source: 'tx-station', minzoom: 8, filter: ['any', ['==', ['get', 'k'], 'sh'], ['>=', ['zoom'], 10.5]], layout: { 'text-field': ['get', script === 't' ? 'nt' : 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-optional': true }, paint: { 'text-color': ink, 'text-halo-color': ground, 'text-halo-width': 1.5 } });
+    applyVisibility();
+    loadVisibleTiles();
+  }
+
+  function applyVisibility() {
+    if (!map) return;
+    const vis = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
+    for (const id of ['cn-pref-fill', 'cn-cnty-tint']) vis(id, show.fill);
+    for (const id of ['tx-road', 'tx-road-case', 'tx-road-d', 'tx-road-case-d', 'tx-road-ref']) vis(id, show.road);
+    vis('tx-rail', show.rail);
+    for (const id of ['tx-hsr', 'tx-hsr-case']) vis(id, show.hsr);
+    for (const id of ['tx-station', 'tx-station-lab']) vis(id, show.station);
+  }
+  $('#layers').hidden = false;
+  if (matchMedia('(max-width: 640px)').matches) $('#layers').open = false;
+  document.querySelectorAll('#layers input').forEach((i) => i.addEventListener('change', () => { show[i.dataset.layer] = i.checked; applyVisibility(); loadVisibleTiles(); }));
+
+  const codeFilter = (key, code) => ['==', ['get', key], code];
+  const keyOf = (u) => (u.level === 0 ? 'v' : u.level === 1 ? 'p' : 'c');
+  const layerOf = (u) => (u.level === 0 ? 'prov' : u.level === 1 ? 'pref' : 'cnty');
+  function setHighlight(u) {
+    if (!map || !map.getLayer('cn-hl-prov')) return;
+    for (const id of ['prov', 'pref', 'cnty']) map.setFilter(`cn-hl-${id}`, u && u.geo && u !== focus && layerOf(u) === id ? codeFilter(keyOf(u), u.code) : NONE);
+  }
+  function applyFocus() {
+    if (!map || !map.getLayer('cn-mask')) return;
+    const fp = focus ? chain(focus)[0] : null;
+    const fpref = focus && focus.level >= 1 ? (focus.level === 1 ? focus : focus.parent) : null;
+    map.setFilter('cn-mask', fp ? ['!=', ['get', 'v'], fp.code] : ['==', ['get', 'v'], '\u0000']);
+    map.setFilter('cn-cnty-tint', fpref ? codeFilter('p', fpref.code) : NONE);
+    map.setFilter('cn-sel-fill', focus && focus.level === 2 && focus.geo ? codeFilter('c', focus.code) : NONE);
+    for (const id of ['prov', 'pref', 'cnty']) {
+      const f = focus && focus.geo && layerOf(focus) === id ? codeFilter(keyOf(focus), focus.code) : NONE;
+      map.setFilter(`cn-sel-${id}`, f); map.setFilter(`cn-sel-${id}-case`, f);
+    }
+    setHighlight(hoverTarget);
+  }
+
+  function hoverAt(e) {
+    const f = e.features && e.features[0];
+    const c = f && CNTY.get(f.properties.c);
+    map.getCanvas().classList.toggle('pt', !!c);
+    if (!c) { tip.hidden = true; return; }
+    const t = target(c);
+    if (t !== hoverTarget) { hoverTarget = t; setHighlight(t); }
     tip.replaceChildren(...[
       h('b', null, name(c)),
       c.flag === 1 ? h('span', { class: 's' }, '舊邊界（已撤併或改設）') : null,
       h('span', { class: 's' }, [provOf(c), c.parent].filter((u, i, a) => i === 0 || u.name !== a[0].name).map(name).join(' › ')),
     ].filter(Boolean));
     tip.hidden = false;
+    const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
     const tw = tip.offsetWidth, th = tip.offsetHeight;
-    let x = p[0] + 14, y = p[1] + 14;
-    if (x + tw > W - 6) x = p[0] - tw - 14;
-    if (y + th > H - 6) y = p[1] - th - 14;
+    let x = e.point.x + 14, y = e.point.y + 14;
+    if (x + tw > W - 6) x = e.point.x - tw - 14;
+    if (y + th > H - 6) y = e.point.y - th - 14;
     tip.style.left = Math.max(4, x) + 'px'; tip.style.top = Math.max(4, y) + 'px';
   }
-  const hideTip = () => { tip.hidden = true; };
 
-  $('#zin').addEventListener('click', () => zoomAt(1.8, W / 2, H / 2));
-  $('#zout').addEventListener('click', () => zoomAt(1 / 1.8, W / 2, H / 2));
-  $('#zhome').addEventListener('click', () => select(null));
-  window.addEventListener('resize', () => resize());
+  function fitTo(u) {
+    if (!map) return;
+    let bb = null;
+    for (let x = u; x && !bb; x = x.parent) if (x.geo) bb = x.bb;
+    const pad = Math.min(60, map.getContainer().clientWidth / 8);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    map.fitBounds(bb || HOME_BB, { padding: pad, duration: reduce ? 0 : 700, maxZoom: 13 });
+  }
+
+  $('#zhome').addEventListener('click', () => select(null, { move: true }));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.activeElement !== $('#q') && focus) {
-      const c = chain(focus); select(c.length > 1 ? c.at(-2) : null);
-    }
+    if (e.key === 'Escape' && document.activeElement !== $('#q') && focus) { const c = chain(focus); select(c.length > 1 ? c.at(-2) : null, { move: true }); }
   });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); draw(); renderPanel(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (map) map.setStyle(isDark() ? STYLES.dark : STYLES.light); renderPanel(); });
 
   // ---------- selection ----------
   function select(u, opts = {}) {
     focus = u || null;
-    hover = null; hideTip();
     townHit = opts.town || '';
-    fitTo(focus);
+    tip.hidden = true;
+    if (opts.move !== false) fitTo(focus);
+    applyFocus();
     renderPanel();
     const hash = focus ? '#' + focus.code : '';
     if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname + location.search);
-    draw();
   }
   function lookup(code) { return PROV.get(code) || PREF.get(code) || CNTY.get(code) || null; }
   function fromHash() {
@@ -543,7 +440,7 @@
   function unitButton(u, count) {
     return h('li', null, h('button', {
       type: 'button', class: u.geo ? '' : 'dim',
-      on: { click: () => select(u), mouseenter: () => { if (u.level === 2 && u.geo) { hover = u; draw(); } }, mouseleave: () => { hover = null; draw(); } },
+      on: { click: () => select(u), mouseenter: () => setHighlight(u.geo ? u : null), mouseleave: () => setHighlight(hoverTarget) },
     }, h('span', { class: 'sw', style: { background: u.geo ? swatch(u) : 'transparent' } }), h('span', { class: 'nm' }, name(u)),
     count != null ? h('span', { class: 'ct' }, count) : null));
   }
@@ -558,7 +455,7 @@
   }
 
   function renderPanel() {
-    if (!NATION) return;
+    if (!READY) return;
     renderCrumbs();
     const u = focus;
     const out = [];
@@ -677,14 +574,15 @@
     script = sc;
     try { localStorage.setItem('cnmap.script', sc); } catch { /* storage blocked */ }
     document.querySelectorAll('[data-script]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.script === sc)));
-    widthCache.clear();
-    renderPanel(); draw();
+    if (map) {
+      for (const id of ['cn-lab-prov', 'cn-lab-pref', 'cn-lab-cnty']) if (map.getLayer(id)) map.setLayoutProperty(id, 'text-field', ['get', sc === 't' ? 'nt' : 'ns']);
+      if (map.getLayer('tx-station-lab')) map.setLayoutProperty('tx-station-lab', 'text-field', ['get', sc === 't' ? 'nt' : 'n']);
+    }
+    renderPanel();
     if (!results.hidden) search();
   }
   document.querySelectorAll('[data-script]').forEach((b) => b.addEventListener('click', () => setScript(b.dataset.script)));
   document.querySelectorAll('[data-script]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.script === script)));
 
-  readColors();
-  load().catch((e) => { console.error(e); $('#loading').textContent = '地圖資料載入失敗，請重新整理。'; });
-  if (document.fonts) document.fonts.ready.then(() => { widthCache.clear(); draw(); });
+  load().then(fromHash).catch((e) => { console.error(e); $('#loading').hidden = false; $('#loading').textContent = '地圖資料載入失敗，請重新整理。'; });
 })();
