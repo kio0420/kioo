@@ -78,7 +78,10 @@ const out = base.map((p) => {
   }
   // a name may be limited to your years: { "name": "Empire of Alexander", "from": -336, "to": -323 }
   const names = c.names.map((n) => (typeof n === 'string' ? { name: n } : n));
-  const allowed = (y) => names.filter((n) => (n.from ?? -Infinity) <= y && y <= (n.to ?? Infinity)).map((n) => n.name);
+  const inRange = (n, y) => (n.from ?? -Infinity) <= y && y <= (n.to ?? Infinity);
+  // a name counts only if both the period's first year and the snapshot's year are inside its from/to
+  // (so a snapshot that shows a polity too early is never used for it)
+  const allowed = (from, snapYear) => names.filter((n) => inRange(n, from) && inRange(n, snapYear)).map((n) => n.name);
   // cut points: polity start, snapshot years, the names' from/to+1, and your own breaks
   const cutYears = [p.start, ...snapYears, ...(c.breaks || []),
     ...names.flatMap((n) => [n.from, n.to == null ? null : n.to + 1])];
@@ -91,11 +94,11 @@ const out = base.map((p) => {
   };
   cuts.forEach((from, i) => {
     const to = i + 1 < cuts.length ? cuts[i + 1] - 1 : p.end;
-    const ok = allowed(from);
     // latest snapshot at or before `from` that has one of the allowed names
     let src = null;
     for (const y of snapYears) {
       if (y > from) break;
+      const ok = allowed(from, y);
       const g = ok.length ? geometryFor(y, ok) : null;
       if (g) src = { y, g };
     }

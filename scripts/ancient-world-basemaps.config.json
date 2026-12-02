@@ -5,26 +5,160 @@
     "-400": "world_bc400.geojson",
     "-323": "world_bc323.geojson",
     "-300": "world_bc300.geojson",
-    "-200": "world_bc200.geojson"
+    "-200": "world_bc200.geojson",
+    "-100": "world_bc100.geojson",
+    "-1": "world_bc1.geojson",
+    "100": "world_100.geojson"
   },
   "polities": {
-    "achaemenid": { "names": [{ "name": "Achaemenid Empire", "to": -335 }], "comment": "-334..-330 shrinks year by year in the hand-drawn periods" },
-    "athens": { "names": [], "comment": "snapshots only have one 'Greek city-states' area" },
-    "sparta": { "names": [], "comment": "snapshots only have one 'Greek city-states' area" },
-    "macedon": { "names": [{ "name": "Empire of Alexander", "from": -323, "to": -323 }, { "name": "Macedon and Hellenic League", "from": -322 }] },
-    "seleucid": { "names": ["Seleucid Kingdom"] },
-    "ptolemaic": { "names": ["Ptolemaic Kingdom"] },
-    "maurya": { "names": ["Mauryan Empire"] },
-    "qin": { "names": [{ "name": "Qin", "to": -222 }] },
-    "chu": { "names": [], "comment": "snapshots group the other Warring States as 'Zhou states'" },
-    "qi": { "names": [] },
-    "yan": { "names": [] },
-    "han_state": { "names": [] },
-    "zhao": { "names": [] },
-    "wei_state": { "names": [] },
-    "rome": { "names": ["Rome", "Roman Republic"] },
-    "carthage": { "names": ["Carthaginian Empire", "Carthage"] },
-    "western_han": { "names": ["Han Empire"] },
-    "la_tene": { "names": [] }
+    "achaemenid": {
+      "names": [
+        {
+          "name": "Achaemenid Empire",
+          "to": -335
+        }
+      ],
+      "comment": "-334..-330 shrinks year by year in the hand-drawn periods"
+    },
+    "athens": {
+      "names": [],
+      "comment": "snapshots only have one 'Greek city-states' area"
+    },
+    "sparta": {
+      "names": [],
+      "comment": "snapshots only have one 'Greek city-states' area"
+    },
+    "macedon": {
+      "names": [
+        {
+          "name": "Empire of Alexander",
+          "from": -323,
+          "to": -323
+        },
+        {
+          "name": "Macedon and Hellenic League",
+          "from": -322
+        }
+      ]
+    },
+    "seleucid": {
+      "names": [
+        "Seleucid Kingdom"
+      ]
+    },
+    "ptolemaic": {
+      "names": [
+        "Ptolemaic Kingdom"
+      ]
+    },
+    "maurya": {
+      "names": [
+        {
+          "name": "Mauryan Empire",
+          "to": -185
+        }
+      ],
+      "comment": "world_bc100 still has a 'Mauryan Empire', which ended c. 185 BC"
+    },
+    "qin": {
+      "names": [
+        {
+          "name": "Qin",
+          "to": -222
+        }
+      ]
+    },
+    "chu": {
+      "names": [],
+      "comment": "snapshots group the other Warring States as 'Zhou states'"
+    },
+    "qi": {
+      "names": []
+    },
+    "yan": {
+      "names": []
+    },
+    "han_state": {
+      "names": []
+    },
+    "zhao": {
+      "names": []
+    },
+    "wei_state": {
+      "names": []
+    },
+    "rome": {
+      "names": [
+        "Rome",
+        "Roman Republic",
+        "Roman Empire"
+      ]
+    },
+    "carthage": {
+      "names": [
+        "Carthaginian Empire",
+        "Carthage"
+      ]
+    },
+    "western_han": {
+      "names": [
+        {
+          "name": "Han Empire",
+          "to": 8
+        },
+        {
+          "name": "Han",
+          "to": 8
+        }
+      ]
+    },
+    "xin": {
+      "names": []
+    },
+    "eastern_han": {
+      "names": [
+        {
+          "name": "Han",
+          "from": 25
+        }
+      ]
+    },
+    "xiongnu": {
+      "names": [
+        "Xiongnu"
+      ]
+    },
+    "nanyue": {
+      "names": []
+    },
+    "parthia": {
+      "names": [
+        "Parthia",
+        "Parthian Empire"
+      ]
+    },
+    "greco_bactria": {
+      "names": []
+    },
+    "kushan": {
+      "names": [
+        {
+          "name": "Kushan Empire",
+          "from": 30
+        }
+      ],
+      "comment": "world_bc100 already has a 'Kushan Empire', founded c. AD 30"
+    },
+    "shunga": {
+      "names": []
+    },
+    "numidia": {
+      "names": [
+        "Numidia"
+      ]
+    },
+    "la_tene": {
+      "names": []
+    }
   }
 }
