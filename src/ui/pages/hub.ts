@@ -11,6 +11,7 @@ const SITES = [
   { href: 'us-election-map/', key: 'UsMap' },
   { href: 'taipei-bus-pulse/', key: 'Bus' },
   { href: 'china-map/', key: 'China' },
+  { href: 'ancient-world/', key: 'Ancient' },
 ];
 
 export function render(): void {

@@ -1,0 +1,378 @@
+// 古典世界歷史地圖：Leaflet + data/polities.json + data/events.json
+// No build step. All data is inserted with textContent / DOM nodes, never as HTML.
+(function () {
+  'use strict';
+
+  var MIN = -500, MAX = -200, DEFAULT_YEAR = -500;
+  var HOME_BOUNDS = [[4, -12], [56, 128]];
+  var CERTAINTY = { high: '高', medium: '中', low: '低' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var slider = $('slider'), yearInput = $('yearInput'), yearText = $('yearText');
+  var playBtn = $('play'), prevBtn = $('prevEv'), nextBtn = $('nextEv');
+
+  if (typeof L === 'undefined') {   // CDN blocked or offline
+    $('loading').textContent = '地圖程式（Leaflet）載入失敗，請檢查網路後重新整理。';
+    return;
+  }
+
+  var polities = [], events = [];
+  var year = DEFAULT_YEAR, speed = 1, timer = null, urlTimer = null;
+  var shown = new Map();   // polity id -> { key, layer, period }
+
+  // ---------- helpers ----------
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fmtYear(y) { return y < 0 ? '西元前 ' + (-y) + ' 年' : '西元 ' + y + ' 年'; }
+  function fmtShort(y) { return y < 0 ? '前' + (-y) : String(y); }
+  function clamp(y) { return Math.min(MAX, Math.max(MIN, Math.round(y))); }
+  function yearsOf(p) { return p.years_note || (fmtYear(p.start) + '～' + fmtYear(p.end)); }
+  function safeId(s) { return String(s).replace(/[^A-Za-z0-9_-]/g, '_'); }
+  function periodAt(p, y) {
+    if (!(p.start <= y && y <= p.end) || !Array.isArray(p.periods)) return null;
+    for (var i = 0; i < p.periods.length; i++) {
+      var q = p.periods[i];
+      if (q.start <= y && y <= q.end && q.geometry) return { index: i, period: q };
+    }
+    return null;
+  }
+
+  // ---------- data checks (help whoever edits the JSON) ----------
+  function validate(list) {
+    var ok = [], seen = Object.create(null);
+    list.forEach(function (p, i) {
+      var where = 'polities.json 第 ' + (i + 1) + ' 筆（' + (p && p.id) + '）';
+      var bad = function (msg) { console.warn(where + '：' + msg); };
+      if (!p || typeof p.id !== 'string' || !p.id) return bad('缺少 id，略過');
+      if (seen[p.id]) return bad('id 重複，略過');
+      if (typeof p.start !== 'number' || typeof p.end !== 'number' || p.start > p.end) return bad('start／end 不是數字或 start > end，略過');
+      if (!Array.isArray(p.periods) || !p.periods.length) return bad('沒有 periods，略過');
+      if (p.type !== 'state' && p.type !== 'culture') bad('type 應為 state 或 culture');
+      if (!CERTAINTY[p.certainty]) bad('certainty 應為 high、medium 或 low');
+      if (!/^#[0-9a-fA-F]{6}$/.test(p.color || '')) { bad('color 應為 #rrggbb，改用灰色'); p.color = '#888888'; }
+      p.periods.forEach(function (q, j) {
+        if (q.start > q.end) bad('periods[' + j + '] start > end');
+        if (q.start < p.start || q.end > p.end) bad('periods[' + j + '] 超出政權的 start～end');
+        if (j && q.start <= p.periods[j - 1].end) bad('periods[' + j + '] 與前一段重疊或順序錯誤');
+        if (q.certainty && !CERTAINTY[q.certainty]) bad('periods[' + j + '] certainty 不正確');
+      });
+      seen[p.id] = true;
+      ok.push(p);
+    });
+    return ok;
+  }
+
+  // ---------- map ----------
+  var renderer = L.svg({ padding: 0.5 });
+  var map = L.map('map', {
+    renderer: renderer, zoomSnap: 0.25, minZoom: 2, maxZoom: 8, worldCopyJump: false,
+    maxBounds: [[-30, -60], [75, 180]], maxBoundsViscosity: 0.8,
+  });
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+  map.attributionControl.addAttribution('Natural Earth');
+  map.fitBounds(HOME_BOUNDS);
+  $('home').addEventListener('click', function () { map.flyToBounds(HOME_BOUNDS, { duration: 0.6 }); });
+  map.addLayer(renderer);   // create the overlay SVG now so hatch patterns can go in its <defs>
+  map.createPane('land').style.zIndex = 350;
+
+  // hatch patterns for culture areas live in the overlay SVG's <defs>
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function hatch(p) {
+    var svg = renderer._container;
+    if (!svg) return p.color;
+    var id = 'hatch-' + safeId(p.id);
+    if (!svg.querySelector('#' + id)) {
+      var defs = svg.querySelector('defs') || svg.insertBefore(document.createElementNS(SVGNS, 'defs'), svg.firstChild);
+      var pat = document.createElementNS(SVGNS, 'pattern');
+      pat.setAttribute('id', id);
+      pat.setAttribute('patternUnits', 'userSpaceOnUse');
+      pat.setAttribute('width', '8'); pat.setAttribute('height', '8');
+      pat.setAttribute('patternTransform', 'rotate(45)');
+      var bg = document.createElementNS(SVGNS, 'rect');
+      bg.setAttribute('width', '8'); bg.setAttribute('height', '8');
+      bg.setAttribute('fill', p.color); bg.setAttribute('fill-opacity', '0.12');
+      var ln = document.createElementNS(SVGNS, 'line');
+      ln.setAttribute('x1', '0'); ln.setAttribute('y1', '0'); ln.setAttribute('x2', '0'); ln.setAttribute('y2', '8');
+      ln.setAttribute('stroke', p.color); ln.setAttribute('stroke-width', '2.5'); ln.setAttribute('stroke-opacity', '0.7');
+      pat.appendChild(bg); pat.appendChild(ln);
+      defs.appendChild(pat);
+    }
+    return 'url(#' + id + ')';
+  }
+
+  function styleFor(p, q) {
+    var low = (q.certainty || p.certainty) === 'low';
+    var culture = p.type === 'culture';
+    return {
+      color: p.color,
+      weight: culture ? 1.2 : 1.4,
+      opacity: low ? 0.75 : 0.95,
+      dashArray: low || culture ? '5 4' : null,
+      fillColor: culture ? hatch(p) : p.color,
+      fillOpacity: culture ? 1 : (low ? 0.28 : 0.5),
+    };
+  }
+
+  function tooltipNode(p) {
+    var d = el('div');
+    d.appendChild(el('b', null, p.name_zh));
+    if (p.subtype) d.appendChild(el('span', 'badge', p.subtype));
+    if (p.type === 'culture') d.appendChild(el('span', 'badge', '文化範圍'));
+    d.appendChild(el('span', 's', p.name_en));
+    return d;
+  }
+
+  function popupNode(p, q) {
+    var d = el('div', 'pop');
+    var h = el('h3', null, p.name_zh);
+    if (p.subtype) h.appendChild(el('span', 'badge', p.subtype));
+    if (p.type === 'culture') h.appendChild(el('span', 'badge', '文化範圍'));
+    d.appendChild(h);
+    d.appendChild(el('p', 'en', p.name_en));
+    var dl = el('dl');
+    var row = function (k, v) { if (v) { dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', null, v)); } };
+    row('存續', yearsOf(p));
+    row(p.type === 'culture' ? '中心' : '首都', q.capital || p.capital);
+    row('此段疆域', q.start === q.end ? fmtYear(q.start) : fmtYear(q.start) + '～' + fmtYear(q.end));
+    row('確定程度', CERTAINTY[q.certainty || p.certainty] || '');
+    d.appendChild(dl);
+    if (p.note) d.appendChild(el('p', null, p.note));
+    if (q.note) d.appendChild(el('p', 'pn', q.note));
+    return d;
+  }
+
+  function makeLayer(p, hit) {
+    var q = hit.period;
+    var layer = L.geoJSON({ type: 'Feature', properties: {}, geometry: q.geometry }, {
+      style: function () { return styleFor(p, q); },
+      pointToLayer: function (f, ll) { return L.circleMarker(ll, { radius: 7 }); },
+    });
+    layer.bindTooltip(tooltipNode(p), { sticky: true, className: 'ptip', direction: 'top', offset: [0, -8] });
+    layer.bindPopup(function () { return popupNode(p, q); }, { maxWidth: 320, autoPanPadding: [20, 20] });
+    layer.on('mouseover', function () { layer.setStyle({ weight: 3, opacity: 1 }); });
+    layer.on('mouseout', function () { layer.setStyle(styleFor(p, q)); });
+    return layer;
+  }
+
+  // ---------- render a year ----------
+  function render() {
+    var active = [];
+    polities.forEach(function (p) {
+      var hit = periodAt(p, year);
+      var cur = shown.get(p.id);
+      if (!hit) {
+        if (cur) { map.removeLayer(cur.layer); shown.delete(p.id); }
+        return;
+      }
+      var key = p.id + '#' + hit.index;
+      if (!cur || cur.key !== key) {
+        var wasOpen = cur && cur.layer.isPopupOpen && cur.layer.isPopupOpen();
+        if (cur) map.removeLayer(cur.layer);
+        cur = { key: key, layer: makeLayer(p, hit), period: hit.period };
+        cur.layer.addTo(map);
+        cur.area = boundsArea(cur.layer.getBounds());
+        shown.set(p.id, cur);
+        if (wasOpen) map.closePopup();
+      }
+      active.push({ p: p, entry: cur });
+    });
+    // big areas at the back, small ones (city-states) on top
+    active.slice().sort(function (a, b) { return b.entry.area - a.entry.area; })
+      .forEach(function (a) { a.entry.layer.bringToFront(); });
+    renderLegend(active);
+  }
+
+  function boundsArea(b) {
+    if (!b.isValid()) return 0;
+    return Math.abs((b.getEast() - b.getWest()) * (b.getNorth() - b.getSouth()));
+  }
+
+  function renderLegend(active) {
+    var ul = $('legend');
+    ul.textContent = '';
+    $('count').textContent = active.length ? active.length + ' 個' : '';
+    if (!active.length) { ul.appendChild(el('li', 'empty', '這一年沒有資料。')); return; }
+    active.slice().sort(function (a, b) { return a.p.start - b.p.start || a.p.name_zh.localeCompare(b.p.name_zh, 'zh-Hant'); })
+      .forEach(function (a) {
+        var p = a.p, q = a.entry.period;
+        var b = el('button');
+        b.type = 'button';
+        var sw = el('span', 'sw' + ((q.certainty || p.certainty) === 'low' ? ' low' : '') + (p.type === 'culture' ? ' culture' : ''));
+        sw.style.borderColor = p.color;
+        sw.style.color = p.color;
+        sw.style.backgroundColor = p.type === 'culture' ? 'transparent' : p.color;
+        b.appendChild(sw);
+        var nm = el('span', 'nm', p.name_zh);
+        if (p.subtype) nm.appendChild(el('span', 'badge', p.subtype));
+        if (p.type === 'culture') nm.appendChild(el('span', 'badge', '文化'));
+        b.appendChild(nm);
+        // with years_note, a start/end on the map's edge means "before / after the map's range"
+        var open = !!p.years_note;
+        b.appendChild(el('span', 'yr', (open && p.start === MIN ? '…' : fmtShort(p.start)) + '～' + (open && p.end === MAX ? '…' : fmtShort(p.end))));
+        b.title = '飛到' + p.name_zh;
+        b.addEventListener('click', function () { flyTo(p.id); });
+        var li = el('li');
+        li.appendChild(b);
+        ul.appendChild(li);
+      });
+  }
+
+  function flyTo(id) {
+    var cur = shown.get(id);
+    if (!cur) return;
+    var b = cur.layer.getBounds();
+    if (!b.isValid()) return;
+    map.once('moveend', function () {
+      var c = shown.get(id);
+      if (!c) return;
+      c.layer.openPopup(b.getCenter());
+    });
+    map.flyToBounds(b, { padding: [30, 30], maxZoom: 6, duration: 0.8 });
+  }
+
+  // ---------- time controls ----------
+  function setYear(y, opts) {
+    y = clamp(y);
+    var changed = y !== year;
+    year = y;
+    slider.value = String(y);
+    if (!(opts && opts.fromInput)) yearInput.value = String(y);
+    yearText.textContent = fmtYear(y);
+    if (changed || (opts && opts.force)) render();
+    renderEvents();
+    prevBtn.disabled = !events.some(function (e) { return e.year < year; });
+    nextBtn.disabled = !events.some(function (e) { return e.year > year; });
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(syncUrl, 250);
+  }
+
+  function syncUrl() {
+    var u = new URL(location.href);
+    u.searchParams.set('year', String(year));
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  }
+
+  function renderEvents() {
+    var box = $('eventBox');
+    box.textContent = '';
+    var hits = events.filter(function (e) { return e.year === year; });
+    hits.forEach(function (e) {
+      var d = el('div', 'ev');
+      d.appendChild(el('b', null, fmtYear(e.year) + '　' + e.title_zh));
+      if (e.note) d.appendChild(el('span', null, e.note));
+      box.appendChild(d);
+    });
+    if (!hits.length) {
+      var next = events.filter(function (e) { return e.year > year; })[0];
+      if (next) box.appendChild(el('div', 'near', '下一個事件：' + fmtYear(next.year) + '　' + next.title_zh));
+    }
+    Array.prototype.forEach.call($('ticks').children, function (t) {
+      t.classList.toggle('on', Number(t.dataset.year) === year);
+    });
+  }
+
+  function renderTicks() {
+    var wrap = $('ticks');
+    wrap.textContent = '';
+    var byYear = new Map();
+    events.forEach(function (e) {
+      if (e.year < MIN || e.year > MAX) return;
+      if (!byYear.has(e.year)) byYear.set(e.year, []);
+      byYear.get(e.year).push(e.title_zh);
+    });
+    byYear.forEach(function (titles, y) {
+      var t = el('button', 'tick');
+      t.type = 'button';
+      t.dataset.year = String(y);
+      t.style.left = ((y - MIN) / (MAX - MIN) * 100) + '%';
+      t.title = fmtYear(y) + '：' + titles.join('、');
+      t.setAttribute('aria-label', t.title);
+      t.addEventListener('click', function () { stop(); setYear(y); });
+      wrap.appendChild(t);
+    });
+  }
+
+  function jumpEvent(dir) {
+    stop();
+    var list = events.map(function (e) { return e.year; });
+    var target = dir > 0
+      ? list.filter(function (y) { return y > year; })[0]
+      : list.filter(function (y) { return y < year; }).pop();
+    if (target != null) setYear(target);
+  }
+
+  function play() {
+    if (year >= MAX) setYear(MIN);
+    playBtn.setAttribute('aria-pressed', 'true');
+    playBtn.textContent = '❚❚ 暫停';
+    clearInterval(timer);
+    timer = setInterval(function () {
+      if (year >= MAX) { stop(); return; }
+      setYear(year + 1);
+    }, 1000 / speed);
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    playBtn.setAttribute('aria-pressed', 'false');
+    playBtn.textContent = '▶ 播放';
+  }
+
+  slider.addEventListener('input', function () { setYear(Number(slider.value)); });
+  slider.addEventListener('pointerdown', stop);
+  yearInput.addEventListener('input', function () {
+    var v = Number(yearInput.value);
+    if (yearInput.value.trim() !== '' && Number.isFinite(v) && v >= MIN && v <= MAX) setYear(v, { fromInput: true });
+  });
+  yearInput.addEventListener('change', function () {
+    var v = Number(yearInput.value);
+    stop();
+    setYear(Number.isFinite(v) && yearInput.value.trim() !== '' ? v : year);
+    yearInput.value = String(year);
+  });
+  playBtn.addEventListener('click', function () { if (timer) stop(); else play(); });
+  prevBtn.addEventListener('click', function () { jumpEvent(-1); });
+  nextBtn.addEventListener('click', function () { jumpEvent(1); });
+  document.querySelectorAll('[data-speed]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      speed = Number(b.dataset.speed) || 1;
+      document.querySelectorAll('[data-speed]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      if (timer) play();
+    });
+  });
+
+  function yearFromUrl() {
+    var raw = new URLSearchParams(location.search).get('year');
+    var v = raw == null ? NaN : Number(raw);
+    return Number.isFinite(v) ? clamp(v) : DEFAULT_YEAR;
+  }
+  window.addEventListener('popstate', function () { setYear(yearFromUrl()); });
+
+  // ---------- load ----------
+  function getJSON(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(url + '：HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  Promise.all([getJSON('data/land.geojson'), getJSON('data/polities.json'), getJSON('data/events.json')])
+    .then(function (res) {
+      L.geoJSON(res[0], { pane: 'land', interactive: false, style: { className: 'land' } }).addTo(map);
+      polities = validate(Array.isArray(res[1]) ? res[1] : []);
+      events = (Array.isArray(res[2]) ? res[2] : [])
+        .filter(function (e) { return e && typeof e.year === 'number' && typeof e.title_zh === 'string'; })
+        .sort(function (a, b) { return a.year - b.year; });
+      renderTicks();
+      $('loading').hidden = true;
+      year = NaN;
+      setYear(yearFromUrl(), { force: true });
+    })
+    .catch(function (err) {
+      console.error(err);
+      $('loading').textContent = '資料載入失敗，請重新整理頁面。';
+    });
+})();

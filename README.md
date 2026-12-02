@@ -1,6 +1,6 @@
 # kioo
 
-一個 repo 裡放了七個各自獨立的小網站，一起發布在 GitHub Pages：**https://kio0420.github.io/kioo/**
+一個 repo 裡放了八個各自獨立的小網站，一起發布在 GitHub Pages：**https://kio0420.github.io/kioo/**
 
 - [網站一覽](#網站一覽)
 - [目錄結構](#目錄結構)
@@ -22,6 +22,7 @@
 | 2026 美國期中選舉地圖 | [/kioo/us-election-map/](https://kio0420.github.io/kioo/us-election-map/) | `election-map/`（發布檔在 `public/us-election-map/`） | Python 產生單一 HTML | [election-map/README.md](election-map/README.md) |
 | 臺北公車脈動 | [/kioo/taipei-bus-pulse/](https://kio0420.github.io/kioo/taipei-bus-pulse/) | `taipei-bus-pulse/` | Python（收集、分析、API）+ 地圖 | [taipei-bus-pulse/README.md](taipei-bus-pulse/README.md) |
 | 中國行政區劃地圖（Beta 測試版：[/kioo/china-map-beta/](https://kio0420.github.io/kioo/china-map-beta/)） | [/kioo/china-map/](https://kio0420.github.io/kioo/china-map/) | `public/china-map/`（資料產生腳本在 `china-map/tools/`） | 純靜態 JS + MapLibre（OpenFreeMap 底圖） | [china-map/README.md](china-map/README.md) |
+| 古典世界歷史地圖 | [/kioo/ancient-world/](https://kio0420.github.io/kioo/ancient-world/) | `public/ancient-world/`（轉換腳本 `scripts/ancient-world-basemaps.mjs`） | 純靜態 JS + Leaflet | [docs/ancient-world.md](docs/ancient-world.md) |
 
 ## 目錄結構
 
@@ -30,12 +31,13 @@ kioo/
 ├── index.html, axes.html, quiz.html, …   站台總覽與十二向度的頁面（Vite 入口）
 ├── src/                  十二向度：engine（計分、抽題）與 ui（頁面）
 ├── data/                 十二向度：題目、軸、意識形態、人物資料
-├── docs/                 十二向度的開發說明與資料格式
+├── docs/                 十二向度的開發說明與資料格式；古典世界歷史地圖說明
 ├── public/               建置時原封不動複製到 dist/
 │   ├── tarot/                星語塔羅
 │   ├── election-map/         九合一選舉地圖（臺灣）
 │   ├── china-map/            中國行政區劃地圖（頁面與產生好的資料）
 │   ├── china-map-beta/       中國行政區劃地圖的 Beta 測試版（共用 china-map/data/）
+│   ├── ancient-world/        古典世界歷史地圖（頁面與 data/ 資料）
 │   └── us-election-map/      美國期中選舉地圖的發布檔（由 election-map/ 產生，不要直接改）
 ├── election-map/         美國期中選舉地圖的原始碼、資料與產生腳本
 ├── council/              議員選舉分析（資料處理腳本、前端、產生的資料）
@@ -108,6 +110,10 @@ node scripts/smoke-sites.cjs dist
 
 省、地、縣三級邊界加上鄉級名單的互動地圖，放大可看街道，並有全國聯外道路、鐵路與高鐵。純靜態（`public/china-map/`），資料是預先產生好的 `data/`。行政區資料用 `bash china-map/tools/build.sh` 重新產生（需要 Node.js、pip 與 npm、PyPI 的網路連線），交通資料用 `bash china-map/tools/osm.sh`（另需連到 download.openstreetmap.fr）。資料來源與已知限制見 [china-map/README.md](china-map/README.md)。
 
+### 古典世界歷史地圖
+
+西元前 500～前 200 年的世界歷史地圖，用時間軸看各政權疆域變化，網址可帶年份（`?year=-221`）。純靜態（`public/ancient-world/`），資料與程式分離：政權在 `data/polities.json`、事件在 `data/events.json`。目前的疆域是粗略的測試多邊形。新增政權、事件與換成 historical-basemaps 資料的方法見 [docs/ancient-world.md](docs/ancient-world.md)。
+
 ### 臺北公車脈動
 
 收集雙北公車的即時動態，存成 Parquet + DuckDB 做歷史分析，並提供 API 與即時地圖。GitHub Pages 上的地圖預設直接讀取開放資料，不需要伺服器。安裝、部署與研究用法見 [taipei-bus-pulse/README.md](taipei-bus-pulse/README.md)。
@@ -156,5 +162,6 @@ flowchart LR
 | 美國期中選舉地圖 | FiveThirtyEight、MIT Election Data + Science Lab 等歷屆結果；us-atlas 州界（ISC）；人口普查局 TIGER/Line 選區（公有領域）與 rgao/redistricting_tracker | 網站頁尾、`election-map/data/district-map-sources.json` |
 | 臺北公車脈動 | 臺北市公共運輸處公車動態資料（政府資料開放授權條款第 1 版）；OpenFreeMap 底圖與 OpenStreetMap 資料；MapLibre GL JS（BSD-3-Clause） | 網站頁尾、`taipei-bus-pulse/README.md` |
 | 中國行政區劃地圖 | OpenStreetMap 道路、鐵路、車站（ODbL）；OpenFreeMap 底圖；MapLibre GL JS（BSD-3-Clause）；echarts-china-counties 區縣邊界（MIT，邊界源自高德地圖，限非商業、公開免費使用）；cn-atlas 地級與省級輪廓（ISC，源自 shengshixian.com）；china-division 區劃代碼與鄉級名單（MIT，源自國家統計局）；opencc-js 繁簡轉換（建置時使用，Apache-2.0） | 網站頁尾、`china-map/README.md` |
+| 古典世界歷史地圖 | Natural Earth 海陸輪廓（公有領域，經 world-atlas 1:50m 取得）；Leaflet（BSD-2-Clause）。規劃中：aourednik/historical-basemaps 疆域（GPL-3.0，尚未採用） | 網站頁尾、`docs/ancient-world.md` |
 
 字型使用 Google Fonts（SIL Open Font License），不需在頁面署名。新增第三方素材時，請把來源與授權補進上表與對應的說明位置。

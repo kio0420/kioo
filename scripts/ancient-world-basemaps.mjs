@@ -1,0 +1,133 @@
+// Converts aourednik/historical-basemaps snapshots into the ancient-world polities.json format.
+//
+//   git clone --depth 1 https://github.com/aourednik/historical-basemaps /tmp/hb
+//   node scripts/ancient-world-basemaps.mjs --src /tmp/hb/geojson \
+//        --out /tmp/polities.basemaps.json
+//   node scripts/ancient-world-basemaps.mjs --src /tmp/hb/geojson --list -323   # NAMEs in one snapshot
+//
+// Rules (so no borders are invented):
+//   - Geometry comes only from snapshot features whose NAME is listed for the polity in the config.
+//   - A snapshot's shape is used from the snapshot's year until the year before the next snapshot,
+//     clipped to the polity's start/end (taken from the base polities.json, i.e. your years).
+//     Extra cut years come only from `breaks` in the config, which you write yourself.
+//   - A name can be limited to years you give ({ "name", "from", "to" }), e.g. Alexander's empire only
+//     from -336 to -323. Years that no snapshot covers keep the hand-drawn periods of the base file.
+//   - Every generated period gets certainty "low" unless the config sets one for that snapshot.
+//   - Polities with no names in the config (e.g. Athens, Sparta: the snapshots only have one
+//     "Greek city-states" area) keep their geometry from the base file, and the report says so.
+//
+// Output is derived from historical-basemaps, which is GPL-3.0: if you publish it, keep that licence
+// and the attribution in the page footer.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const args = process.argv.slice(2);
+const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
+const here = path.dirname(new URL(import.meta.url).pathname);
+const SRC = opt('src');
+const CONFIG = opt('config', path.join(here, 'ancient-world-basemaps.config.json'));
+const BASE = opt('base', path.join(here, '..', 'public', 'ancient-world', 'data', 'polities.json'));
+const OUT = opt('out');
+const LIST = opt('list');
+const DIGITS = Number(opt('digits', '3'));
+
+if (!SRC) { console.error('usage: --src <historical-basemaps/geojson> (--out <file> | --list <year>)'); process.exit(2); }
+const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
+const snapYears = Object.keys(config.snapshots).map(Number).sort((a, b) => a - b);
+const cache = new Map();
+function snapshot(y) {
+  if (!cache.has(y)) {
+    const file = path.join(SRC, config.snapshots[String(y)]);
+    cache.set(y, JSON.parse(fs.readFileSync(file, 'utf8')).features);
+  }
+  return cache.get(y);
+}
+
+if (LIST) {
+  const names = [...new Set(snapshot(Number(LIST)).map((f) => f.properties.NAME).filter(Boolean))].sort();
+  console.log(names.join('\n'));
+  process.exit(0);
+}
+if (!OUT) { console.error('missing --out'); process.exit(2); }
+
+const round = (c) => (typeof c[0] === 'number'
+  ? [Number(c[0].toFixed(DIGITS)), Number(c[1].toFixed(DIGITS))]
+  : c.map(round));
+
+// all polygons of the matching features as one MultiPolygon (no union: overlaps are harmless for display)
+function geometryFor(year, names) {
+  const polys = [];
+  const precision = new Set();
+  for (const f of snapshot(year)) {
+    if (!f.geometry || !names.includes(f.properties.NAME)) continue;
+    precision.add(f.properties.BORDERPRECISION);
+    if (f.geometry.type === 'Polygon') polys.push(f.geometry.coordinates);
+    else if (f.geometry.type === 'MultiPolygon') polys.push(...f.geometry.coordinates);
+  }
+  if (!polys.length) return null;
+  return { geometry: { type: 'MultiPolygon', coordinates: round(polys) }, precision: [...precision] };
+}
+
+const base = JSON.parse(fs.readFileSync(BASE, 'utf8'));
+const report = [];
+const out = base.map((p) => {
+  const c = config.polities[p.id];
+  if (!c || !c.names || !c.names.length) {
+    report.push(`${p.id}: 沒有對應的快照名稱，沿用原本的 geometry`);
+    return p;
+  }
+  // a name may be limited to your years: { "name": "Empire of Alexander", "from": -336, "to": -323 }
+  const names = c.names.map((n) => (typeof n === 'string' ? { name: n } : n));
+  const allowed = (y) => names.filter((n) => (n.from ?? -Infinity) <= y && y <= (n.to ?? Infinity)).map((n) => n.name);
+  // cut points: polity start, snapshot years, the names' from/to+1, and your own breaks
+  const cutYears = [p.start, ...snapYears, ...(c.breaks || []),
+    ...names.flatMap((n) => [n.from, n.to == null ? null : n.to + 1])];
+  const cuts = [...new Set(cutYears.filter((y) => y != null && y >= p.start && y <= p.end))].sort((a, b) => a - b);
+  const periods = [];
+  const push = (q) => {
+    const prev = periods[periods.length - 1];
+    if (prev && prev._src === q._src && prev.end + 1 === q.start && !(c.breaks || []).includes(q.start)) { prev.end = q.end; return; }
+    periods.push(q);
+  };
+  cuts.forEach((from, i) => {
+    const to = i + 1 < cuts.length ? cuts[i + 1] - 1 : p.end;
+    const ok = allowed(from);
+    // latest snapshot at or before `from` that has one of the allowed names
+    let src = null;
+    for (const y of snapYears) {
+      if (y > from) break;
+      const g = ok.length ? geometryFor(y, ok) : null;
+      if (g) src = { y, g };
+    }
+    if (src) {
+      const certainty = (c.certainty && c.certainty[String(src.y)]) || 'low';
+      push({ start: from, end: to, certainty,
+        note: `historical-basemaps ${config.snapshots[String(src.y)]}（BORDERPRECISION ${src.g.precision.join('/')}）`,
+        _src: 'snap' + src.y, geometry: src.g.geometry });
+      return;
+    }
+    // no snapshot covers these years: keep the hand-drawn periods from the base file, clipped
+    let any = false;
+    for (const q of p.periods) {
+      const s = Math.max(q.start, from), e = Math.min(q.end, to);
+      if (s > e) continue;
+      any = true;
+      push({ ...q, start: s, end: e, _src: 'base' + p.periods.indexOf(q) });
+    }
+    report.push(`${p.id}: ${from}～${to} 沒有快照，${any ? '沿用原本的手繪疆域' : '原檔也沒有疆域（不顯示）'}`);
+  });
+  periods.forEach((q) => delete q._src);
+  report.push(`${p.id}: ${periods.map((q) => `${q.start}～${q.end}`).join('、')}`);
+  return { ...p, periods };
+});
+
+// NAMEs in the snapshots that no polity uses (candidates to add)
+const used = new Set(Object.values(config.polities).flatMap((c) => (c.names || []).map((n) => (typeof n === 'string' ? n : n.name))));
+for (const y of snapYears) {
+  const unused = [...new Set(snapshot(y).map((f) => f.properties.NAME).filter((n) => n && !used.has(n)))];
+  report.push(`快照 ${y}：${unused.length} 個名稱未對應（用 --list ${y} 查看）`);
+}
+
+fs.writeFileSync(OUT, JSON.stringify(out) + '\n');
+console.log(report.join('\n'));
+console.log(`\n寫入 ${OUT}（${out.length} 個政權）。注意：輸出衍生自 GPL-3.0 資料。`);

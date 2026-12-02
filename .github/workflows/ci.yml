@@ -41,10 +41,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - name: JavaScript syntax (tarot, council, bus map, China map, scripts)
+      - name: JavaScript syntax (tarot, council, bus map, China map, ancient world, scripts)
         run: |
           for f in public/tarot/js/*.js public/tarot/js/data/*.js council/web/*.js council/scripts/*.mjs \
-                   taipei-bus-pulse/web/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js china-map/tools/*.mjs \
+                   taipei-bus-pulse/web/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js china-map/tools/*.mjs \
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done
