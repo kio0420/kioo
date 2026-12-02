@@ -3,9 +3,11 @@ import { logoSvg } from './art';
 import { getLang, initLang, setLang, t } from './i18n';
 
 export interface PageOpts {
-  nav?: 'hub' | 'home' | 'method' | 'credits' | 'quiz' | 'result';
+  nav?: 'hub' | 'home' | 'tw' | 'method' | 'credits' | 'quiz' | 'result';
   render: (main: HTMLElement) => void;
   title?: () => string;
+  /** Taiwan edition page: applies the `.theme-tw` flavour (grille background etc.). */
+  tw?: boolean;
 }
 
 let closeMenu: () => boolean = () => false;
@@ -13,6 +15,7 @@ let escBound = false;
 
 export function mountPage(opts: PageOpts): void {
   initLang();
+  document.body.classList.toggle('theme-tw', !!opts.tw);
   const app = document.getElementById('app');
   if (!app) return;
   if (!escBound) {
@@ -33,6 +36,7 @@ export function mountPage(opts: PageOpts): void {
     const navLinks = h('nav', { class: 'nav', id: 'site-nav', 'aria-label': 'Main' },
       isHub ? null : [
         link('axes.html', 'navHome', 'home'),
+        link('taiwan.html', 'navTw', 'tw'),
         link('method.html', 'navMethod', 'method'),
         link('credits.html', 'navCredits', 'credits'),
         link('index.html', 'navHub', 'hub')]);

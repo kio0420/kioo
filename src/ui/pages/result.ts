@@ -5,7 +5,8 @@ import {
 import {
   axes, CATEGORIES, figName, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
 } from '../data';
-import { mascotSvg } from '../art';
+import { mascotSvg, mascotTwSvg } from '../art';
+import { edFromSearch, edQuery } from '../edition';
 import { h } from '../dom';
 import { getLang, pick, t } from '../i18n';
 import { mountPage } from '../layout';
@@ -55,8 +56,11 @@ const safeUrl = (u?: string) => (u && /^https?:\/\//i.test(u) ? u : null);
 
 export function render(): void {
   const res = decodeResult(location.search);
+  // `ed` is read separately: decodeResult ignores unknown parameters, and the engine stays unchanged.
+  const ed = edFromSearch(location.search);
   mountPage({
     nav: 'result',
+    tw: ed === 'tw',
     title: () => t('resultTitle'),
     render(main) {
       const wrap = h('div', { class: 'wrap' });
@@ -74,11 +78,17 @@ export function render(): void {
 
       wrap.append(h('section', { class: 'result-hero' },
         h('div', { class: 'hero-row' },
-          mascotSvg('', 'mascot mascot-sm'),
+          ed === 'tw' ? mascotTwSvg('', 'mascot mascot-sm') : mascotSvg('', 'mascot mascot-sm'),
           h('div', { class: 'bubble' },
-            h('p', { class: 'eyebrow' }, t('typeLabel')),
+            h('p', { class: 'eyebrow' }, t('typeLabel'),
+              ed === 'tw' ? h('span', { class: 'tw-badge' }, t('edTw')) : null),
             h('h1', { class: 'type-name', id: 'type-name' }, typeName(scores, axes, lang)))),
         h('p', { class: 'sentence', id: 'sentence' }, resultSentence(scores, axes, lang).text)));
+
+      if (ed === 'tw') {
+        wrap.append(h('p', { class: 'notice', role: 'note' }, t('twResultNote'), ' ',
+          h('a', { href: 'method.html#taiwan' }, t('twMethodLink'))));
+      }
 
       if (res.mode !== 'full') {
         const n = MODE_CONFIG[res.mode].levels?.length ?? 24;
@@ -126,7 +136,7 @@ export function render(): void {
 
       // Share a canonical URL rebuilt from the decoded result, never location.href: extra
       // query parameters or a fragment on the current URL must not be passed along.
-      const shareUrl = new URL(`result.html?${encodeResult(res)}`, location.href).href;
+      const shareUrl = new URL(`result.html?${encodeResult(res)}${edQuery(ed)}`, location.href).href;
       const urlInput = h('input', {
         type: 'text', readonly: true, class: 'url', value: shareUrl, 'aria-label': t('share'),
       }) as HTMLInputElement;
@@ -146,7 +156,7 @@ export function render(): void {
           }, t('copy'))),
         status,
         h('p', { class: 'actions' },
-          h('a', { class: 'btn', href: 'axes.html' }, t('retake')), ' ',
+          h('a', { class: 'btn', href: ed === 'tw' ? 'taiwan.html' : 'axes.html' }, t('retake')), ' ',
           h('a', { class: 'btn btn-quiet', href: 'method.html' }, t('methodLink')))));
     },
   });

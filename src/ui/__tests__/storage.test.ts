@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { loadProgress, PROGRESS_TTL_MS, saveProgress } from '../storage';
+import { clearProgress, loadProgress, PROGRESS_TTL_MS, saveProgress } from '../storage';
 
 class MemoryStorage {
   private m = new Map<string, string>();
@@ -46,5 +46,15 @@ describe('loadProgress', () => {
     expect(stored()).toBeNull();
     put({ mode: 'quick', seed: 1, index: 0, answers: {}, savedAt: now - 1000 });
     expect(loadProgress('quick', now)).not.toBeNull();
+  });
+
+  it('keeps original and Taiwan progress under separate keys', () => {
+    saveProgress({ mode: 'quick', seed: 1, index: 1, answers: { a: 1 } });
+    saveProgress({ mode: 'quick', seed: 2, index: 2, answers: { b: -1 }, ed: 'tw' });
+    expect(loadProgress('quick')!.seed).toBe(1);
+    expect(loadProgress('quick', Date.now(), 'tw')).toMatchObject({ seed: 2, ed: 'tw' });
+    clearProgress('quick', 'tw');
+    expect(loadProgress('quick', Date.now(), 'tw')).toBeNull();
+    expect(loadProgress('quick')!.seed).toBe(1);
   });
 });
