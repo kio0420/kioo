@@ -1,68 +1,137 @@
 # kioo
 
-這個 repo 發布在 GitHub Pages（https://kio0420.github.io/kioo/），包含六個各自獨立的靜態網站：
+一個 repo 裡放了六個各自獨立的小網站，一起發布在 GitHub Pages：**https://kio0420.github.io/kioo/**
 
-| 網站 | 網址 | 說明 |
-|---|---|---|
-| 站台總覽 | https://kio0420.github.io/kioo/ | 根目錄首頁，列出下面六個網站 |
-| 十二向度：政治光譜自省 | https://kio0420.github.io/kioo/axes.html | 12 軸政治觀點自我反思測驗 |
-| 星語塔羅 | https://kio0420.github.io/kioo/tarot/ | 繁體中文塔羅網站 |
-| 2026 九合一選舉地圖 | https://kio0420.github.io/kioo/election-map/ | 九合一選舉與公投第 22 案的全台互動地圖 |
-| 議員選舉分析 | https://kio0420.github.io/kioo/council/ | 縣市議員選舉分析 |
-| 2026 美國期中選舉地圖 | https://kio0420.github.io/kioo/us-election-map/ | 美國參眾兩院、州長的賽前預測與開票結果，以及 1960–2024 歷屆結果 |
-| 臺北公車脈動 | https://kio0420.github.io/kioo/taipei-bus-pulse/ | 雙北（臺北市、新北市）公車即時位置地圖、路線站序與預估到站 |
+- [網站一覽](#網站一覽)
+- [目錄結構](#目錄結構)
+- [快速開始](#快速開始)
+- [各網站說明](#各網站說明)
+- [部署與 CI](#部署與-ci)
+- [安全性與隱私](#安全性與隱私)
+- [授權與第三方素材](#授權與第三方素材)
 
-原始碼位置：十二向度在 repo 根目錄（`src/`、`data/`）；星語塔羅在 `public/tarot/`；選舉地圖在 `public/election-map/`；議員選舉分析在 `council/`；美國期中選舉地圖的原始碼與資料在 `election-map/`，發布用的成品在 `public/us-election-map/`（由 `election-map/publish_site.sh` 產生）；臺北公車脈動是獨立的 Python 專案，在 `taipei-bus-pulse/`（說明見該目錄的 README），GitHub Pages 只發布其中的 `web/` 地圖。`.github/workflows/deploy.yml` 會先跑完所有 CI（`ci.yml`：資料驗證、單元測試、建置、各靜態網站語法檢查、美國選舉地圖可重現性、瀏覽器冒煙測試；`tbp-ci.yml`：公車專案的 lint、型別、測試與 Docker 建置），全部通過才把網站組裝（`scripts/assemble-site.sh`）並發布到 GitHub Pages；只有 main 分支會發布。
+## 網站一覽
 
----
+| 網站 | 網址 | 原始碼 | 技術 | 詳細說明 |
+|---|---|---|---|---|
+| 站台總覽 | [/kioo/](https://kio0420.github.io/kioo/) | `index.html`、`src/pages/hub.ts` | Vite + TypeScript | — |
+| 十二向度：政治光譜自省 | [/kioo/axes.html](https://kio0420.github.io/kioo/axes.html) | `src/`、`data/` | Vite + TypeScript | [docs/axes.md](docs/axes.md) |
+| 星語塔羅 | [/kioo/tarot/](https://kio0420.github.io/kioo/tarot/) | `public/tarot/` | 純靜態 JS | [public/tarot/README.md](public/tarot/README.md) |
+| 2026 九合一選舉地圖 | [/kioo/election-map/](https://kio0420.github.io/kioo/election-map/) | `public/election-map/` | 純靜態（單一 HTML） | 本頁〈[選舉網站](#選舉網站)〉 |
+| 議員選舉分析 | [/kioo/council/](https://kio0420.github.io/kioo/council/) | `council/` | Python 資料處理 + 純靜態 JS | [council/README.md](council/README.md) |
+| 2026 美國期中選舉地圖 | [/kioo/us-election-map/](https://kio0420.github.io/kioo/us-election-map/) | `election-map/`（發布檔在 `public/us-election-map/`） | Python 產生單一 HTML | [election-map/README.md](election-map/README.md) |
+| 臺北公車脈動 | [/kioo/taipei-bus-pulse/](https://kio0420.github.io/kioo/taipei-bus-pulse/) | `taipei-bus-pulse/` | Python（收集、分析、API）+ 地圖 | [taipei-bus-pulse/README.md](taipei-bus-pulse/README.md) |
 
-## 十二向度：政治光譜自省
+## 目錄結構
 
-一個純靜態的 12 軸政治傾向自我反思測驗（繁體中文，可切換英文原文）。
-題目與意識形態座標來自開源的 12axes 專案（politicaltests.github.io，MIT），其上游為 9axes 與 8values；詳見 `LICENSE`、`NOTICE` 與網站的「授權與來源」頁。
-
-測驗首頁是 `axes.html`（網址 `https://kio0420.github.io/kioo/axes.html`）；根目錄 `index.html` 現在是站台總覽。`quiz.html`、`result.html`、`method.html`、`credits.html` 路徑不變，既有的分享結果連結仍可使用。
-
-**名稱由來**：「十二向度」是把政治觀點拆成 12 個向度（軸），分屬四大類：政府體制（3 軸）、外交與軍事（2 軸）、經濟（3 軸）、社會與文化（4 軸），每個向度有兩端。「政治光譜自省」是指反思自己在各光譜上大致落在哪裡，而不是替人貼標籤或做診斷。網站的 `axes.html` 與 `method.html` 也有同樣的說明。
-
-> 這是自我反思工具，不是經過驗證的心理測量工具。題目由英文翻譯，原始脈絡為美國政治；快速版與迷你版的結果波動較大。
-
-### 開發
-
-```bash
-npm install
-npm run dev      # 開發伺服器
-npm test         # Vitest 單元測試
-npm run build    # 型別檢查 + 產生 dist/（可部署到任何靜態主機）
+```
+kioo/
+├── index.html, axes.html, quiz.html, …   站台總覽與十二向度的頁面（Vite 入口）
+├── src/                  十二向度：engine（計分、抽題）與 ui（頁面）
+├── data/                 十二向度：題目、軸、意識形態、人物資料
+├── docs/                 十二向度的開發說明與資料格式
+├── public/               建置時原封不動複製到 dist/
+│   ├── tarot/                星語塔羅
+│   ├── election-map/         九合一選舉地圖（臺灣）
+│   └── us-election-map/      美國期中選舉地圖的發布檔（由 election-map/ 產生，不要直接改）
+├── election-map/         美國期中選舉地圖的原始碼、資料與產生腳本
+├── council/              議員選舉分析（資料處理腳本、前端、產生的資料）
+├── taipei-bus-pulse/     臺北公車脈動（獨立的 Python 專案，Pages 只發布 web/）
+├── scripts/              十二向度資料腳本、網站組裝與瀏覽器冒煙測試
+└── .github/              CI、部署與 Dependabot 設定
 ```
 
-### 結構
+> **名稱容易混淆**：`election-map/` 是**美國**選舉地圖的原始碼；`public/election-map/` 是**臺灣**九合一選舉地圖。美國地圖發布後的網址是 `/us-election-map/`。
 
-- `src/engine/`：純函式（抽題、鏡像、計分、標籤、類型、RMS 配對、網址編碼），不碰 DOM。
-- `src/ui/`、`src/pages/`：頁面與元件，只呼叫 engine。
-- `data/`：`questions.json`（288 題）、`axes.json`、`ideologies.json`（38 種）、`figures.json`（人物估計值）。
-- `data/i18n/zh-TW/`：翻譯原始檔；修改後執行 `node scripts/merge-translations.mjs` 合併。
-- `scripts/extract-12axes.mjs`：從上游原始檔重新產生資料；`scripts/validate-data.mjs`：資料完整性檢查。
-- `docs/data-contract.md`：資料格式。
+## 快速開始
 
-### 設計決定
+### 需要的工具
 
-- **等級組合**（`src/engine/config.ts` 的 `MODE_CONFIG`，可調）：快速版用等級 2、3、4、6、8（沿用原版 12axes 快速版的抽題索引 1、2、3、5、7）；迷你版用 2、4、6（快速版的子集，同一端強烈＋溫和題、另一端中等題）。鏡像把等級 l 換成 9−l，每次剛好 6 軸（一半）鏡像。
-- **外交座標**：原版把意識形態的 `dipl` 跟貿易軸比較；本站依規格改為跟「國際主義 vs 民族主義」比較。
-- **完整版計分**：原版完整版未正規化（50 + 總和），本站一律使用 50 + 50 × 總和 ÷ (2 × 題數)。
-- **分數精度**：各軸分數四捨五入到 0.1，與結果網址的精度一致，確保分享網址能還原出完全相同的標籤、類型、結果句與配對。
-- **軸方向**：依題目內容判定（上游 CHEATSHEET 對部分軸的端點順序與題目相反，未採用）。
+| 工具 | 版本 | 用在 |
+|---|---|---|
+| Node.js | 22.12 以上 | 十二向度的開發、測試與建置；組裝整個網站 |
+| Python | 3.12 以上 | 議員資料重建、美國地圖產生、公車脈動 |
+| [uv](https://docs.astral.sh/uv/) | 0.11 | 公車脈動（`taipei-bus-pulse/`） |
+| Docker Engine | 28 以上（選用） | 用 Docker 部署公車脈動 |
 
-## 其他網站
+塔羅與九合一選舉地圖是純靜態檔案，直接修改即可，不需要任何工具。
+
+### 常用指令
+
+在 repo 根目錄執行：
+
+```bash
+npm ci                          # 安裝相依套件
+npm run dev                     # 十二向度的開發伺服器
+npm test                        # 單元測試（Vitest）
+node scripts/validate-data.mjs  # 十二向度資料檢查
+npm run build                   # 型別檢查 + 建置到 dist/（含 public/ 的所有網站）
+bash scripts/assemble-site.sh   # 再把議員網站與公車地圖加進 dist/，得到和線上相同的完整網站
+python3 -m http.server -d dist 8000   # 在 http://localhost:8000/ 預覽完整網站
+```
+
+瀏覽器冒煙測試（CI 也會跑；需要 Playwright）：
+
+```bash
+npm install --no-save playwright@1.63.0 && npx playwright install chromium
+node scripts/smoke-sites.cjs dist
+```
+
+各子專案自己的指令（重建資料、執行測試、部署）請看各自的 README。
+
+## 各網站說明
+
+### 十二向度：政治光譜自省
+
+12 軸政治觀點的自我反思測驗，分完整版（288 題）、快速版、迷你版。結果網址本身就包含分數，可直接分享。題目與意識形態座標來自 12axes（MIT）。
+
+這是自我反思工具，不是經過驗證的心理測量工具。程式結構、計分方式與設計決定見 [docs/axes.md](docs/axes.md)。
 
 ### 星語塔羅
 
-`public/tarot/` 是另一個獨立的純靜態網站（繁體中文塔羅占卜），不經過 Vite 處理：建置時會原封不動複製到 `dist/tarot/`，部署後的網址是 `https://kio0420.github.io/kioo/tarot/`。說明見 `public/tarot/README.md`。
+繁體中文塔羅網站：占卜、牌義圖鑑、學習測驗與占卜紀錄（存在瀏覽器，可匯出／匯入 JSON）。不經過 Vite 處理，建置時原封不動複製。說明見 [public/tarot/README.md](public/tarot/README.md)。
 
 ### 選舉網站
 
-- `public/election-map/`：115 年九合一選舉＋公投第 22 案的全台互動地圖（純靜態），建置時複製到 `dist/election-map/`，網址 `https://kio0420.github.io/kioo/election-map/`。
-- `council/`：議員選舉分析網站（Python 資料處理＋純靜態前端，說明見 `council/README.md`）。部署時由 `.github/workflows/deploy.yml` 把 `council/index.html`、`council/web/`、`council/data/`（不含 `data/long/`）複製到 `dist/council/`，網址 `https://kio0420.github.io/kioo/council/`。
+- **2026 九合一選舉地圖**（`public/election-map/`）：115 年地方選舉與公投第 22 案的全台互動地圖，單一 HTML 檔加上 `data.json`、`geo.json`。
+- **議員選舉分析**（`council/`）：用中選會的投開票所明細，以 Python 產生各縣市、選區、村里的資料，前端是純靜態 JS。說明與重建方式見 [council/README.md](council/README.md)。
+  - 注意：`config/districts.csv` 的應選席次目前全部空白，補齊前網站不會顯示當選結果。
+- **2026 美國期中選舉地圖**（`election-map/`）：參眾兩院、州長的賽前預測與開票結果，以及 1960–2024 年歷屆結果。改完原始碼或資料後，執行 `python3 -I election-map/build.py` 與 `bash election-map/publish_site.sh` 更新發布檔。說明見 [election-map/README.md](election-map/README.md)。
+
+### 臺北公車脈動
+
+收集雙北公車的即時動態，存成 Parquet + DuckDB 做歷史分析，並提供 API 與即時地圖。GitHub Pages 上的地圖預設直接讀取開放資料，不需要伺服器。安裝、部署與研究用法見 [taipei-bus-pulse/README.md](taipei-bus-pulse/README.md)。
+
+## 部署與 CI
+
+推送到 `main` 時，`.github/workflows/deploy.yml` 會先跑完所有檢查，全部通過才發布：
+
+```mermaid
+flowchart LR
+  push[推送到 main] --> ci[ci.yml]
+  push --> tbp[tbp-ci.yml]
+  ci --> build[建置並組裝網站]
+  tbp --> build
+  build --> deploy[發布到 GitHub Pages]
+```
+
+| 工作流程 | 檢查內容 |
+|---|---|
+| `ci.yml` | 十二向度的資料檢查、單元測試與建置；各靜態網站的 JS／Python 語法；美國選舉地圖能從原始碼重現發布檔；公車地圖的發布設定；議員設定檔完整度（只警告）；組裝後整個網站的瀏覽器冒煙測試 |
+| `tbp-ci.yml` | 公車脈動的 ruff、mypy、pytest，以及 Docker 映像建置 |
+| `deploy.yml` | 先執行上面兩個，再以 `scripts/assemble-site.sh` 組裝網站並發布；只有 `main` 分支會發布 |
+
+另外：
+
+- Pull request 會跑 `ci.yml`；動到 `taipei-bus-pulse/` 時也會跑 `tbp-ci.yml`。
+- 所有 GitHub Actions 都固定到 commit SHA；Dependabot（`.github/dependabot.yml`）每週開 PR 更新 Actions、npm、uv 與 Docker 映像。
+- 公車地圖要改用自架的 API 時，在 repo 的 Actions variables 設定 `TBP_API_BASE`（必須是 https 網址）。
+
+## 安全性與隱私
+
+- 所有網站都在同一個網域 `kio0420.github.io` 底下，瀏覽器的 localStorage 是共用的：一個網站出現 XSS，就能讀到其他網站存的資料（例如塔羅占卜紀錄、未完成的測驗作答）。
+- 因此每個網站都有 Content-Security-Policy，資料插入 HTML 前都會跳脫；新增頁面或功能時請維持這個原則。
+- 存在瀏覽器的資料：十二向度只存未完成的作答（7 天後自動刪除），塔羅存占卜紀錄與學習進度。兩者都不會上傳。
 
 ## 授權與第三方素材
 
