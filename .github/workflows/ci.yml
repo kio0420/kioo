@@ -48,8 +48,8 @@ jobs:
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done
-      - name: Python syntax (council, election-map)
-        run: python3 -m py_compile council/scripts/*.py election-map/*.py election-map/tools/*.py
+      - name: Python syntax (council, election-map, china-map)
+        run: python3 -m py_compile council/scripts/*.py election-map/*.py election-map/tools/*.py china-map/tools/*.py
       - name: US election map is reproducible from its sources
         run: |
           python3 -I election-map/independents.py

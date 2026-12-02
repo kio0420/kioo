@@ -1,5 +1,5 @@
 // Write the published data files of the China map:
-//   geo.json    TopoJSON (projected, Albers equal-area): counties, prefs, provs, nation, tw + label points
+//   geo.json    TopoJSON (WGS84 lon/lat, quantized): counties, prefs, provs, nation, tw + label points
 //   admin.json  names and hierarchy, counties without a polygon, simplified→traditional character map
 //   towns.json  township-level divisions (乡、镇、街道…) per county code
 // Usage: node finalize.mjs <tools node_modules dir> <geo.topo.json> <counties_assigned.json> <names.json> <pcas-code.json> <HK-MO-TW.json> <out dir>
@@ -45,7 +45,7 @@ console.error('char map', cmap.size, 'exceptions', Object.keys(tx).length);
 const keep = { counties: ['c'], prefs: ['p'], provs: ['v'], cpt: ['c'], ppt: ['p'], vpt: ['v'], tw: [], nation: [] };
 for (const [k, o] of Object.entries(topo.objects)) {
   if (!keep[k]) { delete topo.objects[k]; continue; }
-  for (const g of o.geometries) { const pr = {}; for (const f of keep[k]) pr[f] = g.properties?.[f]; g.properties = pr; if (k === 'cpt' || k === 'ppt' || k === 'vpt') g.coordinates = g.coordinates?.map(Math.round); }
+  for (const g of o.geometries) { const pr = {}; for (const f of keep[k]) pr[f] = g.properties?.[f]; g.properties = pr;  }
 }
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(outDir + '/geo.json', JSON.stringify(topo));

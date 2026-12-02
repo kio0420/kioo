@@ -2,23 +2,25 @@
 
 網址：https://kio0420.github.io/kioo/china-map/
 
-中國省級、地級、縣級三層邊界的互動地圖。點任一區縣，側欄會列出它所轄的鄉、鎮、街道（約 41,000 個）。
+中國省級、地級、縣級三層邊界的互動地圖。點任一區縣，側欄會列出它所轄的鄉、鎮、街道（約 41,000 個）。放大後可看到街道（OpenFreeMap 底圖）；華中、華南（河南、湖北、湖南、廣東、廣西、海南、港澳）另外標出聯外道路、普速鐵路、高鐵與車站。
 
 - 點地圖往下鑽：全國 → 省 → 地級 → 區縣。按 Esc、點麵包屑或點空白處往上一層。
 - 拖曳平移，滾輪或雙指縮放，雙擊放大。
 - 搜尋框可找省、市、區縣、鄉鎮街道，打繁體或簡體都可以。
 - 「繁／简」切換地名字體（預設繁體，逐字轉換）。
+- 左下「圖層」可開關行政區上色、聯外道路、普速鐵路、高鐵、車站。
 - 網址 `#代碼` 可直接連到某個單位，例如 `#110108` 是北京市海淀區。
 
 ## 檔案
 
 | 路徑 | 內容 |
 |---|---|
-| `public/china-map/index.html`、`app.js`、`app.css` | 頁面，純靜態，不需要建置。地圖用 Canvas 自己畫，沒有外部函式庫。 |
-| `public/china-map/data/geo.json` | TopoJSON：區縣（`counties`）、由區縣合併的地級（`prefs`）、省級（`provs`）、全國外框（`nation`）、臺灣輪廓（`tw`），以及標籤點（`cpt`、`ppt`、`vpt`）。座標已投影成 Albers 等積圓錐（公尺，中央經線 105°E，標準緯線 25°N、47°N）。 |
+| `public/china-map/index.html`、`app.js`、`app.css` | 頁面，純靜態，不需要建置。地圖用 MapLibre GL JS 4.7.1（unpkg，有 SRI），底圖是 OpenFreeMap 的 positron／dark 樣式；行政區、道路、鐵路是自己的 GeoJSON 圖層疊在上面。 |
+| `public/china-map/data/geo.json` | TopoJSON（WGS84 經緯度）：區縣（`counties`）、由區縣合併的地級（`prefs`）、省級（`provs`）、全國外框（`nation`）、臺灣輪廓（`tw`，頁面不使用），以及標籤點（`cpt`、`ppt`、`vpt`）。 |
 | `public/china-map/data/admin.json` | 名稱與上下級關係（`prov`、`pref`、`cnty`），以及簡轉繁的逐字對照（`t`）和整詞例外（`tx`）。 |
 | `public/china-map/data/towns.json` | 各區縣代碼 → 鄉級單位名稱。頁面先畫地圖，這份檔案隨後在背景載入。 |
-| `china-map/tools/` | 產生上面三份資料的腳本。 |
+| `public/china-map/data/transport/` | 華中、華南的道路與鐵路（見下文〈交通資料〉）。 |
+| `china-map/tools/` | 產生上面資料的腳本：`build.sh`（行政區）、`osm.sh`（交通）。 |
 
 `admin.json` 的 `cnty` 每筆是 `[名稱, 地級代碼, 旗標, 舊名?]`，旗標：
 
@@ -53,14 +55,28 @@ WORK=/some/dir bash china-map/tools/build.sh  # 指定暫存目錄，重跑時�
 4. mapshaper 投影、由區縣合併出地級與省級（`-dissolve2`，填補 40 km² 以下的縫隙）、算標籤點，輸出 TopoJSON。
 5. `finalize.mjs`：寫出 `geo.json`、`admin.json`、`towns.json`，並用 OpenCC 產生簡轉繁對照（地名中的「里」保持不變）。
 
+## 交通資料
+
+`bash china-map/tools/osm.sh`（可加 `WORK=/some/dir` 沿用下載）從 [download.openstreetmap.fr](https://download.openstreetmap.fr/extracts/asia/china/) 下載河南、湖北、湖南、廣東、廣西、海南、香港、澳門的 OpenStreetMap 檔（共約 480 MB，以 md5 驗證），用 `osm_extract.py`（pyosmium 4.0.2）取出：
+
+| 類別 | OSM 條件 | 檔案 |
+|---|---|---|
+| 聯外道路 | `highway=motorway`（高速，`k=m`）、`trunk`（`k=t`）、`primary`（`k=p`），`r` 為路線編號（G4、S1…） | 縮放 9 以下：`roads_overview.json`，只有高速與有編號的幹線，簡化到 500 m；縮放 9 以上：`roads/<經度>_<緯度>.json`，1° 一塊、三類全收、簡化到 10 m，進入畫面才載入 |
+| 鐵路 | `railway=rail`，排除有 `service=*`（側線、站場）與 `usage=industrial/military/tourism/test` 的軌道；`highspeed=yes` 或 `maxspeed` ≥ 250 視為高鐵（`k=hsr`），其餘為普速（`k=rail`） | `rail.json`，簡化到 30 m |
+| 車站 | `railway=station`，排除地鐵、輕軌、單軌、電車；離高鐵線 120 m 內的標為高鐵站（`k=sh`），其餘 `k=sr` | `stations.json` |
+
+`index.json` 列出要先載入的檔案與每塊道路圖塊的實際範圍。交通資料約 52 MB（壓縮後約 15 MB），但頁面只載入看得到的部分。
+
 ## 已知限制
 
-- **最細只到縣級邊界。** 鄉鎮街道沒有公開、可自由使用的邊界資料，所以只列名單，不畫範圍。
+- **最細只到縣級邊界。** 鄉鎮街道沒有公開、可自由使用的邊界資料，所以只列名單，不畫範圍。街道本身來自底圖。
+- 道路、鐵路是 OpenStreetMap 志工資料，完整度依地區而異；高鐵與高鐵站是依標籤與距離推定的。
+- 底圖與 MapLibre 從外部載入；連不上時頁面仍可瀏覽清單與搜尋，但不會顯示地圖。
 - 區縣邊界是 2016–2018 年前後的劃分，之後的撤併在地圖上仍是舊界，並標為「舊邊界」。2023 年代碼表中有、地圖上沒有邊界的單位，在清單裡以灰字列出。
 - 邊界經過簡化，只適合瀏覽，不適合量測或法律用途。
-- 港澳列到分區，其下沒有鄉級劃分。臺灣在來源資料中沒有區縣邊界，只畫出輪廓、不能點選。
+- 港澳列到分區，其下沒有鄉級劃分。臺灣在來源資料中沒有區縣邊界，只顯示底圖、不能點選。
 - 地名依官方簡體字，繁體是轉換結果，少數字可能與當地慣用寫法不同。
 
 ## 授權
 
-區縣邊界源自高德地圖，依 echarts-china-counties 的說明，限於公開、免費存取的用途，不得商用。cn-atlas 為 ISC（資料源自 shengshixian.com），china-division 為 MIT（資料源自國家統計局）。本目錄的程式碼依 repo 的 MIT 授權。
+道路、鐵路、車站與底圖資料 © OpenStreetMap 貢獻者（ODbL）；底圖由 OpenFreeMap 提供；MapLibre GL JS 為 BSD-3-Clause。區縣邊界源自高德地圖，依 echarts-china-counties 的說明，限於公開、免費存取的用途，不得商用。cn-atlas 為 ISC（資料源自 shengshixian.com），china-division 為 MIT（資料源自國家統計局）。本目錄的程式碼依 repo 的 MIT 授權。

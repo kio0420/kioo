@@ -21,7 +21,7 @@
 | 議員選舉分析 | [/kioo/council/](https://kio0420.github.io/kioo/council/) | `council/` | Python 資料處理 + 純靜態 JS | [council/README.md](council/README.md) |
 | 2026 美國期中選舉地圖 | [/kioo/us-election-map/](https://kio0420.github.io/kioo/us-election-map/) | `election-map/`（發布檔在 `public/us-election-map/`） | Python 產生單一 HTML | [election-map/README.md](election-map/README.md) |
 | 臺北公車脈動 | [/kioo/taipei-bus-pulse/](https://kio0420.github.io/kioo/taipei-bus-pulse/) | `taipei-bus-pulse/` | Python（收集、分析、API）+ 地圖 | [taipei-bus-pulse/README.md](taipei-bus-pulse/README.md) |
-| 中國行政區劃地圖 | [/kioo/china-map/](https://kio0420.github.io/kioo/china-map/) | `public/china-map/`（資料產生腳本在 `china-map/tools/`） | 純靜態 JS + Canvas | [china-map/README.md](china-map/README.md) |
+| 中國行政區劃地圖 | [/kioo/china-map/](https://kio0420.github.io/kioo/china-map/) | `public/china-map/`（資料產生腳本在 `china-map/tools/`） | 純靜態 JS + MapLibre（OpenFreeMap 底圖） | [china-map/README.md](china-map/README.md) |
 
 ## 目錄結構
 
@@ -105,7 +105,7 @@ node scripts/smoke-sites.cjs dist
 
 ### 中國行政區劃地圖
 
-省、地、縣三級邊界加上鄉級名單的互動地圖，純靜態（`public/china-map/`），資料是預先產生好的 `data/*.json`。要重新產生資料，執行 `bash china-map/tools/build.sh`（需要 Node.js、pip 與 npm、PyPI 的網路連線）。資料來源與已知限制見 [china-map/README.md](china-map/README.md)。
+省、地、縣三級邊界加上鄉級名單的互動地圖，放大可看街道，華中、華南另有聯外道路、鐵路與高鐵。純靜態（`public/china-map/`），資料是預先產生好的 `data/`。行政區資料用 `bash china-map/tools/build.sh` 重新產生（需要 Node.js、pip 與 npm、PyPI 的網路連線），交通資料用 `bash china-map/tools/osm.sh`（另需連到 download.openstreetmap.fr）。資料來源與已知限制見 [china-map/README.md](china-map/README.md)。
 
 ### 臺北公車脈動
 
@@ -154,6 +154,6 @@ flowchart LR
 | 議員選舉分析 | 中選會選舉資料庫；taiwan-atlas 村里界（MIT，源自內政部國土測繪中心開放資料，政府資料開放授權條款第 1 版） | 網站頁尾、`council/README.md` |
 | 美國期中選舉地圖 | FiveThirtyEight、MIT Election Data + Science Lab 等歷屆結果；us-atlas 州界（ISC）；人口普查局 TIGER/Line 選區（公有領域）與 rgao/redistricting_tracker | 網站頁尾、`election-map/data/district-map-sources.json` |
 | 臺北公車脈動 | 臺北市公共運輸處公車動態資料（政府資料開放授權條款第 1 版）；OpenFreeMap 底圖與 OpenStreetMap 資料；MapLibre GL JS（BSD-3-Clause） | 網站頁尾、`taipei-bus-pulse/README.md` |
-| 中國行政區劃地圖 | echarts-china-counties 區縣邊界（MIT，邊界源自高德地圖，限非商業、公開免費使用）；cn-atlas 地級與省級輪廓（ISC，源自 shengshixian.com）；china-division 區劃代碼與鄉級名單（MIT，源自國家統計局）；opencc-js 繁簡轉換（建置時使用，Apache-2.0） | 網站頁尾、`china-map/README.md` |
+| 中國行政區劃地圖 | OpenStreetMap 道路、鐵路、車站（ODbL）；OpenFreeMap 底圖；MapLibre GL JS（BSD-3-Clause）；echarts-china-counties 區縣邊界（MIT，邊界源自高德地圖，限非商業、公開免費使用）；cn-atlas 地級與省級輪廓（ISC，源自 shengshixian.com）；china-division 區劃代碼與鄉級名單（MIT，源自國家統計局）；opencc-js 繁簡轉換（建置時使用，Apache-2.0） | 網站頁尾、`china-map/README.md` |
 
 字型使用 Google Fonts（SIL Open Font License），不需在頁面署名。新增第三方素材時，請把來源與授權補進上表與對應的說明位置。
