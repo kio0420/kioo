@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js; style-src 'self' https://fonts.googleapis.com https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://tiles.openfreemap.org; worker-src blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="中國行政區劃互動地圖：省、地、縣三級邊界與街道底圖，點進任一區縣可看到其下的鄉、鎮、街道；西北以外的地區另有聯外道路、鐵路與高鐵。">
+<meta name="description" content="中國行政區劃互動地圖：省、地、縣三級邊界與街道底圖，點進任一區縣可看到其下的鄉、鎮、街道；並有全國聯外道路、鐵路與高鐵。">
 <title>中國行政區劃地圖</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
 <header class="top">
   <div class="title">
     <h1>中國行政區劃地圖</h1>
-    <p class="dek">省級 → 地級 → 縣級三層邊界，點進任一區縣看它底下的鄉、鎮、街道；放大可看到街道。西北以外的地區另標出聯外道路、鐵路與高鐵。</p>
+    <p class="dek">省級 → 地級 → 縣級三層邊界，點進任一區縣看它底下的鄉、鎮、街道；放大可看到街道，並標出全國聯外道路、鐵路與高鐵。</p>
   </div>
   <div class="tools">
     <div class="search" role="search">
@@ -57,7 +57,7 @@
 </main>
 
 <footer class="foot">
-  <p>底圖 © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者。聯外道路、鐵路、高鐵與車站：OpenStreetMap（ODbL），經整理簡化，涵蓋華北（京、津、冀、晉、內蒙古）、東北（遼、吉、黑）、華東（滬、蘇、浙、皖、閩、贛、魯）、華中（豫、鄂、湘）、華南（粵、桂、瓊、港澳）與西南（渝、川、黔、滇、藏）；西北尚未納入。</p>
+  <p>底圖 © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者。聯外道路、鐵路、高鐵與車站：OpenStreetMap（ODbL），經整理簡化，涵蓋華北（京、津、冀、晉、內蒙古）、東北（遼、吉、黑）、華東（滬、蘇、浙、皖、閩、贛、魯）、華中（豫、鄂、湘）、華南（粵、桂、瓊、港澳）西南（渝、川、黔、滇、藏）與西北（陝、甘、寧、青、新）。</p>
   <p>邊界：區縣多邊形取自 echarts-china-counties（源自高德地圖，約 2016–2018 年的劃分，非商業免費使用），已依 2023 年統計用區劃代碼重新對應名稱與上級；地級、省級邊界由區縣合併而成。鄉鎮街道名單：國家統計局 2023 年統計用區劃代碼（經 china-division 整理）。地名依官方簡體字，繁體為逐字轉換。之後撤併、改設的區縣以舊邊界標示；開發區等功能區沒有邊界資料。臺灣在來源資料中沒有區縣邊界，只有底圖。本圖用於瀏覽與學習，不是官方地圖。</p>
   <p><a href="../">← 回 kioo 站台總覽</a></p>
 </footer>

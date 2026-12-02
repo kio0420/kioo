@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Rebuild public/china-map/data/transport/ (roads, railways, stations for every region of
-# mainland China except the northwest) from OpenStreetMap extracts. Needs Node 22, Python 3 with pip, and network access to
+# Rebuild public/china-map/data/transport/ (roads, railways, stations for all of mainland
+# China, Hong Kong and Macau) from OpenStreetMap extracts. Needs Node 22, Python 3 with pip, and network access to
 # download.openstreetmap.fr and the npm / PyPI registries. Downloads stay in the scratch dir.
 #   bash china-map/tools/osm.sh
 #   WORK=/some/dir bash china-map/tools/osm.sh     # reuse earlier downloads
@@ -10,11 +10,12 @@ OUT="$HERE/../../public/china-map/data/transport"
 WORK="${WORK:-$(mktemp -d)}"
 echo "work dir: $WORK"
 mkdir -p "$WORK/pbf" "$WORK/osm" "$WORK/tools"
-# 华北, 东北, 华东, 华中, 华南, 西南
+# 华北, 东北, 华东, 华中, 华南, 西南, 西北
 REGIONS="beijing tianjin hebei shanxi inner_mongolia liaoning jilin heilongjiang
   shanghai jiangsu zhejiang anhui fujian jiangxi shandong
   henan hubei hunan guangdong guangxi hainan hong_kong macau
-  chongqing sichuan guizhou yunnan tibet"
+  chongqing sichuan guizhou yunnan tibet
+  shaanxi gansu ningxia qinghai xinjiang"
 BASE=https://download.openstreetmap.fr/extracts/asia/china
 
 if [ ! -d "$WORK/tools/node_modules/mapshaper" ]; then
@@ -50,7 +51,7 @@ ROADS=$(node "$HERE/osm_tiles.mjs" roads_detail.json "$OUT" roads 1 k,r)
 node -e '
 const [date, overview, rail, stations, roads] = process.argv.slice(1);
 process.stdout.write(JSON.stringify({ source: "OpenStreetMap (ODbL), download.openstreetmap.fr extracts", date,
-  regions: ["北京", "天津", "河北", "山西", "内蒙古", "辽宁", "吉林", "黑龙江", "上海", "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南", "广东", "广西", "海南", "香港", "澳门", "重庆", "四川", "贵州", "云南", "西藏"],
+  regions: ["北京", "天津", "河北", "山西", "内蒙古", "辽宁", "吉林", "黑龙江", "上海", "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南", "广东", "广西", "海南", "香港", "澳门", "重庆", "四川", "贵州", "云南", "西藏", "陕西", "甘肃", "宁夏", "青海", "新疆"],
   layers: { overview: JSON.parse(overview), rail: JSON.parse(rail), stations: JSON.parse(stations), roads: JSON.parse(roads) } }));
 ' "$DATE" "$OVERVIEW" "$RAIL" "$STATIONS" "$ROADS" > "$OUT/index.json"
 du -sh "$OUT"; ls "$OUT/roads" | wc -l

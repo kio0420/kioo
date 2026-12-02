@@ -2,7 +2,7 @@
 
 網址：https://kio0420.github.io/kioo/china-map/
 
-中國省級、地級、縣級三層邊界的互動地圖。點任一區縣，側欄會列出它所轄的鄉、鎮、街道（約 41,000 個）。放大後可看到街道（OpenFreeMap 底圖）；除了西北五省區，其餘地區（華北、東北、華東、華中、華南、西南，共 28 個省級單位）另外標出聯外道路、普速鐵路、高鐵與車站。
+中國省級、地級、縣級三層邊界的互動地圖。點任一區縣，側欄會列出它所轄的鄉、鎮、街道（約 41,000 個）。放大後可看到街道（OpenFreeMap 底圖）；全國（大陸 31 個省級單位與港澳）另外標出聯外道路、普速鐵路、高鐵與車站。
 
 - 點地圖往下鑽：全國 → 省 → 地級 → 區縣。按 Esc、點麵包屑或點空白處往上一層。
 - 拖曳平移，滾輪或雙指縮放，雙擊放大。
@@ -19,7 +19,7 @@
 | `public/china-map/data/geo.json` | TopoJSON（WGS84 經緯度）：區縣（`counties`）、由區縣合併的地級（`prefs`）、省級（`provs`）、全國外框（`nation`）、臺灣輪廓（`tw`，頁面不使用），以及標籤點（`cpt`、`ppt`、`vpt`）。 |
 | `public/china-map/data/admin.json` | 名稱與上下級關係（`prov`、`pref`、`cnty`），以及簡轉繁的逐字對照（`t`）和整詞例外（`tx`）。 |
 | `public/china-map/data/towns.json` | 各區縣代碼 → 鄉級單位名稱。頁面先畫地圖，這份檔案隨後在背景載入。 |
-| `public/china-map/data/transport/` | 華中、華南的道路與鐵路（見下文〈交通資料〉）。 |
+| `public/china-map/data/transport/` | 全國的道路、鐵路與車站圖塊（見下文〈交通資料〉）。 |
 | `china-map/tools/` | 產生上面資料的腳本：`build.sh`（行政區）、`osm.sh`（交通）。 |
 
 `admin.json` 的 `cnty` 每筆是 `[名稱, 地級代碼, 旗標, 舊名?]`，旗標：
@@ -57,7 +57,7 @@ WORK=/some/dir bash china-map/tools/build.sh  # 指定暫存目錄，重跑時�
 
 ## 交通資料
 
-`bash china-map/tools/osm.sh`（可加 `WORK=/some/dir` 沿用下載）從 [download.openstreetmap.fr](https://download.openstreetmap.fr/extracts/asia/china/) 下載華北（北京、天津、河北、山西、內蒙古）、東北（遼寧、吉林、黑龍江）、華東（上海、江蘇、浙江、安徽、福建、江西、山東）、華中（河南、湖北、湖南）、華南（廣東、廣西、海南、香港、澳門）、西南（重慶、四川、貴州、雲南、西藏）的 OpenStreetMap 檔（共約 1.6 GB，以 md5 驗證），用 `osm_extract.py`（pyosmium 4.0.2）取出：
+`bash china-map/tools/osm.sh`（可加 `WORK=/some/dir` 沿用下載）從 [download.openstreetmap.fr](https://download.openstreetmap.fr/extracts/asia/china/) 下載華北（北京、天津、河北、山西、內蒙古）、東北（遼寧、吉林、黑龍江）、華東（上海、江蘇、浙江、安徽、福建、江西、山東）、華中（河南、湖北、湖南）、華南（廣東、廣西、海南、香港、澳門）、西南（重慶、四川、貴州、雲南、西藏）、西北（陝西、甘肅、寧夏、青海、新疆）的 OpenStreetMap 檔（共約 1.9 GB，以 md5 驗證），用 `osm_extract.py`（pyosmium 4.0.2）取出：
 
 | 類別 | OSM 條件 | 檔案 |
 |---|---|---|
