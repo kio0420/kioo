@@ -21,7 +21,7 @@
 | 議員選舉分析 | [/kioo/council/](https://kio0420.github.io/kioo/council/) | `council/` | Python 資料處理 + 純靜態 JS | [council/README.md](council/README.md) |
 | 2026 美國期中選舉地圖 | [/kioo/us-election-map/](https://kio0420.github.io/kioo/us-election-map/) | `election-map/`（發布檔在 `public/us-election-map/`） | Python 產生單一 HTML | [election-map/README.md](election-map/README.md) |
 | 臺北公車脈動 | [/kioo/taipei-bus-pulse/](https://kio0420.github.io/kioo/taipei-bus-pulse/) | `taipei-bus-pulse/` | Python（收集、分析、API）+ 地圖 | [taipei-bus-pulse/README.md](taipei-bus-pulse/README.md) |
-| 中國行政區劃地圖 | [/kioo/china-map/](https://kio0420.github.io/kioo/china-map/) | `public/china-map/`（資料產生腳本在 `china-map/tools/`） | 純靜態 JS + MapLibre（OpenFreeMap 底圖） | [china-map/README.md](china-map/README.md) |
+| 中國行政區劃地圖（Beta 測試版：[/kioo/china-map-beta/](https://kio0420.github.io/kioo/china-map-beta/)） | [/kioo/china-map/](https://kio0420.github.io/kioo/china-map/) | `public/china-map/`（資料產生腳本在 `china-map/tools/`） | 純靜態 JS + MapLibre（OpenFreeMap 底圖） | [china-map/README.md](china-map/README.md) |
 
 ## 目錄結構
 
@@ -35,6 +35,7 @@ kioo/
 │   ├── tarot/                星語塔羅
 │   ├── election-map/         九合一選舉地圖（臺灣）
 │   ├── china-map/            中國行政區劃地圖（頁面與產生好的資料）
+│   ├── china-map-beta/       中國行政區劃地圖的 Beta 測試版（共用 china-map/data/）
 │   └── us-election-map/      美國期中選舉地圖的發布檔（由 election-map/ 產生，不要直接改）
 ├── election-map/         美國期中選舉地圖的原始碼、資料與產生腳本
 ├── council/              議員選舉分析（資料處理腳本、前端、產生的資料）

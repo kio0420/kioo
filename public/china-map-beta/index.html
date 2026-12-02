@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js; style-src 'self' https://fonts.googleapis.com https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://tiles.openfreemap.org; worker-src blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<meta name="cnmap-data" content="../china-map/data/">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="中國行政區劃互動地圖：省、地、縣三級邊界與街道底圖，點進任一區縣可看到其下的鄉、鎮、街道；並有全國聯外道路、鐵路與高鐵。">
+<title>中國行政區劃地圖（Beta）</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="beta-bar" role="note"><b>Beta 測試版</b>：新功能先在這裡測試，可能不穩定。<a href="../china-map/">回正式版</a></div>
+<header class="top">
+  <div class="title">
+    <h1>中國行政區劃地圖 <span class="beta-tag">Beta</span></h1>
+    <p class="dek">省級 → 地級 → 縣級三層邊界，點進任一區縣看它底下的鄉、鎮、街道；放大可看到街道，並標出全國聯外道路、鐵路與高鐵。</p>
+  </div>
+  <div class="tools">
+    <div class="search" role="search">
+      <label class="sr" for="q">搜尋地名</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="搜尋地名、道路（G4）、鐵路、車站、地鐵、機場…" aria-controls="results" aria-expanded="false" aria-autocomplete="list" role="combobox">
+      <ul id="results" role="listbox" hidden></ul>
+    </div>
+    <div class="seg" role="group" aria-label="字體">
+      <button type="button" data-script="t" aria-pressed="true">繁</button>
+      <button type="button" data-script="s" aria-pressed="false">简</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <section class="mapcard" aria-label="地圖">
+    <div id="map"></div>
+    <button type="button" id="zhome" class="home" aria-label="回到全國" title="回到全國">⌂</button>
+    <details id="layers" class="layers" open hidden>
+      <summary>圖層</summary>
+      <label><input type="checkbox" data-layer="fill" checked> 行政區上色</label>
+      <label class="tx" hidden><input type="checkbox" data-layer="road" checked> <i class="k road"></i>聯外道路</label>
+      <label class="tx" hidden><input type="checkbox" data-layer="rail" checked> <i class="k rail"></i>普速鐵路</label>
+      <label class="tx" hidden><input type="checkbox" data-layer="hsr" checked> <i class="k hsr"></i>高鐵</label>
+      <label class="tx" hidden><input type="checkbox" data-layer="station" checked> <i class="k stn"></i>車站</label>
+      <label class="tx" hidden><input type="checkbox" data-layer="metro" checked> <i class="k metro"></i>地鐵／輕軌</label>
+      <label class="tx" hidden><input type="checkbox" data-layer="airport" checked> <i class="k air"></i>機場</label>
+    </details>
+    <div id="loading" class="loading">載入地圖資料…</div>
+    <div id="txbusy" class="txbusy" role="status" hidden>載入交通資料…</div>
+    <div id="tip" role="tooltip" hidden></div>
+  </section>
+
+  <aside class="panel" aria-live="polite">
+    <nav id="crumbs" class="crumbs" aria-label="層級"></nav>
+    <div id="info"></div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p>底圖 © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者。聯外道路、鐵路、高鐵、車站、地鐵與機場：OpenStreetMap（ODbL），經整理簡化，涵蓋華北（京、津、冀、晉、內蒙古）、東北（遼、吉、黑）、華東（滬、蘇、浙、皖、閩、贛、魯）、華中（豫、鄂、湘）、華南（粵、桂、瓊、港澳）、西南（渝、川、黔、滇、藏）與西北（陝、甘、寧、青、新）。</p>
+  <p>邊界：區縣多邊形取自 echarts-china-counties（源自高德地圖，約 2016–2018 年的劃分，非商業免費使用），已依 2023 年統計用區劃代碼重新對應名稱與上級；地級、省級邊界由區縣合併而成。鄉鎮街道名單：國家統計局 2023 年統計用區劃代碼（經 china-division 整理）。地名依官方簡體字，繁體為逐字轉換。之後撤併、改設的區縣以舊邊界標示；開發區等功能區沒有邊界資料。臺灣在來源資料中沒有區縣邊界，只有底圖。本圖用於瀏覽與學習，不是官方地圖。</p>
+  <p><a href="../">← 回 kioo 站台總覽</a></p>
+</footer>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>

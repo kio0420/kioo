@@ -99,6 +99,7 @@ async function main() {
     ['election-map', 'election-map/'], ['election-map #constructor', 'election-map/#constructor'],
     ['us-election-map', 'us-election-map/'], ['us-election-map #constructor', 'us-election-map/#constructor'],
     ['china-map', 'china-map/'], ['china-map #constructor', 'china-map/#constructor'], ['china-map #110108', 'china-map/#110108'],
+    ['china-map-beta', 'china-map-beta/'], ['china-map-beta #constructor', 'china-map-beta/#constructor'], ['china-map-beta #110108', 'china-map-beta/#110108'],
   ]) {
     p = await page();
     await p.goto(base + encodeURI(url));
