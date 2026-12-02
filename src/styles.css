@@ -278,3 +278,6 @@ pre.license { background: var(--paper); border: var(--bw) solid var(--ink); bord
   .tw-sign { padding: 20px 16px 10px; }
   .tw-hero .hero { flex-direction: column-reverse; align-items: flex-start; }
 }
+
+/* Answer download */
+.dl .share-row .btn { flex: 1 1 140px; }

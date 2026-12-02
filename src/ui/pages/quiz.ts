@@ -7,7 +7,7 @@ import { mascotSvg } from '../art';
 import { h, clear } from '../dom';
 import { getLang, t } from '../i18n';
 import { mountPage } from '../layout';
-import { clearProgress, loadProgress, saveProgress, type Progress } from '../storage';
+import { clearProgress, loadProgress, saveAnswerRecord, saveProgress, type Progress } from '../storage';
 
 const MODES: Mode[] = ['full', 'quick', 'mini'];
 const cap = (m: Mode) => m.charAt(0).toUpperCase() + m.slice(1);
@@ -47,7 +47,15 @@ export function render(): void {
     const s = state!;
     const scores = scoreAxesFor(quiz!.items, s.answers, axes);
     clearProgress(s.mode, ed);
-    location.href = `result.html?${encodeResult({ scores, mode: s.mode })}${edQuery(ed)}`;
+    const enc = encodeResult({ scores, mode: s.mode });
+    // Local-only record for the result page's download; a storage failure must not block navigation.
+    try {
+      const r = new URLSearchParams(enc).get('r') ?? '';
+      saveAnswerRecord({
+        v: 1, r, mode: s.mode, ed, seed: s.seed, answers: { ...s.answers }, finishedAt: new Date().toISOString(),
+      });
+    } catch { /* ignore */ }
+    location.href = `result.html?${enc}${edQuery(ed)}`;
   };
 
   const answer = (v: number) => {

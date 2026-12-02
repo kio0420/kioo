@@ -57,3 +57,49 @@ export function saveProgress(p: Progress): void {
   safeSet(pkey(p.mode, p.ed), JSON.stringify({ ...p, savedAt: Date.now() }));
 }
 export function clearProgress(mode: Mode, ed: Edition = 'std'): void { safeRemove(pkey(mode, ed)); }
+
+/**
+ * Finished-quiz answers, kept only on this device so the result page can offer a download.
+ * Never part of the result URL. buildQuiz(questions, mode, {seed}) reproduces the item list,
+ * so only seed + answers are stored. The last ANSWERS_KEEP records are kept, oldest pruned.
+ */
+export interface AnswerRecord {
+  v: 1; r: string; mode: Mode; ed: Edition; seed: number; answers: Answers; finishedAt: string;
+}
+export const ANSWERS_KEY = 'kioo.answers';
+export const ANSWERS_KEEP = 5;
+
+const isRecord = (x: unknown): x is AnswerRecord => {
+  if (!isPlainObject(x)) return false;
+  return x.v === 1 && typeof x.r === 'string' && typeof x.seed === 'number' && Number.isFinite(x.seed)
+    && (x.mode === 'full' || x.mode === 'quick' || x.mode === 'mini')
+    && (x.ed === 'std' || x.ed === 'tw') && isPlainObject(x.answers)
+    && typeof x.finishedAt === 'string';
+};
+
+function readRecords(): AnswerRecord[] {
+  const raw = safeGet(ANSWERS_KEY);
+  if (!raw) return [];
+  try {
+    const p: unknown = JSON.parse(raw);
+    if (!isPlainObject(p) || !Array.isArray(p.records)) return [];
+    return p.records.filter(isRecord).map((r) => {
+      const answers: Answers = {};
+      for (const [k, v] of Object.entries(r.answers)) if (answerValue(v)) answers[k] = v;
+      return { ...r, answers };
+    });
+  } catch { return []; }
+}
+
+/** Save (replacing one with the same r/mode/ed). Returns false if storage failed; never throws. */
+export function saveAnswerRecord(rec: AnswerRecord): boolean {
+  try {
+    const rest = readRecords().filter((x) => !(x.r === rec.r && x.mode === rec.mode && x.ed === rec.ed));
+    const records = [...rest, rec].slice(-ANSWERS_KEEP);
+    return safeSet(ANSWERS_KEY, JSON.stringify({ v: 1, records }));
+  } catch { return false; }
+}
+export function loadAnswerRecord(r: string, mode: Mode, ed: Edition): AnswerRecord | null {
+  return readRecords().find((x) => x.r === r && x.mode === mode && x.ed === ed) ?? null;
+}
+export function clearAnswerRecords(): void { safeRemove(ANSWERS_KEY); }
