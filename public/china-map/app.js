@@ -185,10 +185,12 @@
     } catch (e) { console.error('towns', e); }
   }
   // transport layers: tiles listed in data/transport/index.json, loaded when in view
+  const RAIL_Z = 8; // simplified rail below this zoom, detailed above
   const TX = {
     overview: { src: 'tx-road', minZoom: 5, on: () => show.road },
     roads: { src: 'tx-road-d', minZoom: 8.5, on: () => show.road },
-    rail: { src: 'tx-rail', minZoom: 4.5, on: () => show.rail || show.hsr },
+    railov: { src: 'tx-rail', minZoom: 4.5, maxZoom: RAIL_Z, on: () => show.rail || show.hsr },
+    rail: { src: 'tx-rail-d', minZoom: RAIL_Z - 0.5, on: () => show.rail || show.hsr },
     stations: { src: 'tx-station', minZoom: 5.5, on: () => show.station },
   };
   let INFO_N = {};
@@ -210,6 +212,10 @@
     document.querySelectorAll('#layers .tx').forEach((l) => { l.hidden = false; });
     if (map && map.getSource('cn-counties')) addTransportLayers();
   }
+  // "loading" badge while tiles are on their way, and a retry when a tile fails
+  let busyCount = 0, retryTimer = 0;
+  function busy(d) { busyCount = Math.max(0, busyCount + d); const el = $('#txbusy'); if (el) el.hidden = busyCount === 0; }
+  function retrySoon() { clearTimeout(retryTimer); retryTimer = setTimeout(() => loadVisibleTiles(), 4000); }
   async function loadVisibleTiles() {
     if (!map || !TRANSPORT) return;
     const z = map.getZoom(), b = map.getBounds();
@@ -217,19 +223,20 @@
     const hits = (t, bb) => t.bb[2] >= bb[0] && t.bb[0] <= bb[2] && t.bb[3] >= bb[1] && t.bb[1] <= bb[3];
     // a selected road or railway is drawn in full: load its tiles whatever the zoom
     const selBB = TXSEL && TXSEL.rec && Array.isArray(TXSEL.rec.bb) ? TXSEL.rec.bb : null;
-    const selLayer = selBB ? (TXSEL.kind === 'rail' ? TX.rail : TXSEL.kind === 'road' ? TX.overview : null) : null;
+    const selLayer = selBB ? (TXSEL.kind === 'rail' ? TX.railov : TXSEL.kind === 'road' ? TX.overview : null) : null;
     await Promise.all(Object.values(TX).map(async (L) => {
-      const inView = L.on() && z >= L.minZoom;
+      const inView = L.on() && z >= L.minZoom && (!L.maxZoom || z < L.maxZoom);
       if (!inView && L !== selLayer) return;
       const want = L.tiles.filter((t) => !L.loaded.has(t.f) && ((inView && hits(t, view)) || (L === selLayer && hits(t, selBB))));
       if (!want.length) return;
+      busy(+want.length);
       await Promise.all(want.map(async (t) => {
         L.loaded.set(t.f, null);
         try {
           const feats = (await getJson('data/transport/' + t.f)).features || [];
           for (const f of feats) if (f.properties && f.properties.n && L === TX.stations) f.properties.nt = toT(f.properties.n);
           L.loaded.set(t.f, feats);
-        } catch (e) { L.loaded.delete(t.f); console.error(e); }
+        } catch (e) { L.loaded.delete(t.f); console.error(e); retrySoon(); } finally { busy(-1); }
       }));
       L.features = [...L.loaded.values()].filter(Boolean).flat();
       const src = map.getSource(L.src);
@@ -349,14 +356,16 @@
       map.addLayer({ id: 'tx-road-case' + sfx, type: 'line', source: src, minzoom: Math.max(minzoom, 6), maxzoom, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ground, 'line-width': roadWidth(1.6), 'line-opacity': 0.8 } }, before);
       map.addLayer({ id: 'tx-road' + sfx, type: 'line', source: src, minzoom, maxzoom, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': roadCol, 'line-width': roadW } }, before);
     }
-    map.addLayer({ id: 'tx-rail-case', type: 'line', source: 'tx-rail', minzoom: 5.5, filter: ['==', ['get', 'k'], 'rail'], paint: { 'line-color': ground, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 2, 10, 4.4, 14, 5.6], 'line-opacity': 0.85 } }, before);
-    map.addLayer({ id: 'tx-rail', type: 'line', source: 'tx-rail', minzoom: 5.5, filter: ['==', ['get', 'k'], 'rail'], paint: { 'line-color': dark ? '#c8c2b8' : '#3d3a36', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 10, 2.2, 14, 3], 'line-dasharray': [3, 2] } }, before);
-    map.addLayer({ id: 'tx-hsr-case', type: 'line', source: 'tx-rail', minzoom: 4.5, filter: ['==', ['get', 'k'], 'hsr'], paint: { 'line-color': ground, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 2.4, 10, 5, 14, 7] } }, before);
-    map.addLayer({ id: 'tx-hsr', type: 'line', source: 'tx-rail', minzoom: 4.5, filter: ['==', ['get', 'k'], 'hsr'], layout: { 'line-join': 'round' }, paint: { 'line-color': dark ? '#ff6fb5' : '#c0267a', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.3, 10, 3, 14, 4.5] } }, before);
+    for (const [sfx, src, minzoom, maxzoom] of [['', 'tx-rail', 4.5, RAIL_Z], ['-d', 'tx-rail-d', RAIL_Z, 24]]) {
+      map.addLayer({ id: 'tx-rail-case' + sfx, type: 'line', source: src, minzoom: Math.max(minzoom, 5.5), maxzoom, filter: ['==', ['get', 'k'], 'rail'], paint: { 'line-color': ground, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 2, 10, 4.4, 14, 5.6], 'line-opacity': 0.85 } }, before);
+      map.addLayer({ id: 'tx-rail' + sfx, type: 'line', source: src, minzoom: Math.max(minzoom, 5.5), maxzoom, filter: ['==', ['get', 'k'], 'rail'], paint: { 'line-color': dark ? '#c8c2b8' : '#3d3a36', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 10, 2.2, 14, 3], 'line-dasharray': [3, 2] } }, before);
+      map.addLayer({ id: 'tx-hsr-case' + sfx, type: 'line', source: src, minzoom, maxzoom, filter: ['==', ['get', 'k'], 'hsr'], paint: { 'line-color': ground, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 2.4, 10, 5, 14, 7] } }, before);
+      map.addLayer({ id: 'tx-hsr' + sfx, type: 'line', source: src, minzoom, maxzoom, filter: ['==', ['get', 'k'], 'hsr'], layout: { 'line-join': 'round' }, paint: { 'line-color': dark ? '#ff6fb5' : '#c0267a', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.3, 10, 3, 14, 4.5] } }, before);
+    }
     map.addLayer({ id: 'tx-road-ref', type: 'symbol', source: 'tx-road-d', minzoom: DETAIL_Z, filter: ['all', ['has', 'r'], ['!=', ['get', 'k'], 'p']], layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, 'text-field': ['get', 'r'], 'text-font': ['Noto Sans Bold'], 'text-size': 10.5, 'text-rotation-alignment': 'viewport' }, paint: { 'text-color': '#fff', 'text-halo-color': dark ? '#a5480f' : '#c4561a', 'text-halo-width': 3 } });
     // hover and selection: the whole route / line / station with the same id
     const sel = dark ? '#5cc8ff' : '#0a6cff';
-    for (const src of ['tx-road', 'tx-road-d', 'tx-rail']) {
+    for (const src of ['tx-road', 'tx-road-d', 'tx-rail', 'tx-rail-d']) {
       map.addLayer({ id: `tx-hov-${src}`, type: 'line', source: src, filter: NO_ID, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ink, 'line-opacity': 0.35, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 5, 12, 10] } });
       map.addLayer({ id: `tx-sel-case-${src}`, type: 'line', source: src, filter: NO_ID, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ground, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 6, 12, 11] } });
       map.addLayer({ id: `tx-sel-${src}`, type: 'line', source: src, filter: NO_ID, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': sel, 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 3, 12, 6] } });
@@ -378,8 +387,8 @@
     const vis = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
     for (const id of ['cn-pref-fill', 'cn-cnty-tint']) vis(id, show.fill);
     for (const id of ['tx-road', 'tx-road-case', 'tx-road-d', 'tx-road-case-d', 'tx-road-ref']) vis(id, show.road);
-    vis('tx-rail', show.rail); vis('tx-rail-case', show.rail);
-    for (const id of ['tx-hsr', 'tx-hsr-case']) vis(id, show.hsr);
+    for (const id of ['tx-rail', 'tx-rail-case', 'tx-rail-d', 'tx-rail-case-d']) vis(id, show.rail);
+    for (const id of ['tx-hsr', 'tx-hsr-case', 'tx-hsr-d', 'tx-hsr-case-d']) vis(id, show.hsr);
     for (const id of ['tx-station', 'tx-station-lab']) vis(id, show.station);
   }
   $('#layers').hidden = false;
@@ -449,7 +458,7 @@
 
   // ---------- transport: hover, select, information panel ----------
   const NO_ID = ['==', ['get', 'i'], '\u0000'];
-  const TX_HIT = ['tx-station', 'tx-hsr', 'tx-rail', 'tx-road-d', 'tx-road'];
+  const TX_HIT = ['tx-station', 'tx-hsr-d', 'tx-hsr', 'tx-rail-d', 'tx-rail', 'tx-road-d', 'tx-road'];
   let TXSEL = null; // { kind: 'road' | 'rail' | 'station', id, k, props, geom, rec, loading, error }
   let txHoverId = null;
   const kindOfId = (id) => (id[0] === 'S' ? 'station' : id[0] === 'L' ? 'rail' : 'road');
@@ -465,7 +474,7 @@
     feats.sort((a, b) => TX_HIT.indexOf(a.layer.id) - TX_HIT.indexOf(b.layer.id));
     return feats[0];
   }
-  const txKind = (f) => (f.layer.id === 'tx-station' ? 'station' : f.layer.id === 'tx-rail' || f.layer.id === 'tx-hsr' ? 'rail' : 'road');
+  const txKind = (f) => (f.layer.id === 'tx-station' ? 'station' : /^tx-(rail|hsr)/.test(f.layer.id) ? 'rail' : 'road');
 
   // a readable label from the id and tile properties alone (no info file needed)
   function txLabel(kind, p) {
@@ -483,7 +492,7 @@
     const id = f && f.properties.i ? f.properties.i : null;
     if (id !== txHoverId) {
       txHoverId = id;
-      if (map) for (const lid of ['tx-hov-tx-road', 'tx-hov-tx-road-d', 'tx-hov-tx-rail', 'tx-hov-station']) if (map.getLayer(lid)) map.setFilter(lid, id ? ['==', ['get', 'i'], id] : NO_ID);
+      if (map) for (const lid of ['tx-hov-tx-road', 'tx-hov-tx-road-d', 'tx-hov-tx-rail', 'tx-hov-tx-rail-d', 'tx-hov-station']) if (map.getLayer(lid)) map.setFilter(lid, id ? ['==', ['get', 'i'], id] : NO_ID);
     }
     if (!f) return;
     if (hoverTarget) { hoverTarget = null; setHighlight(null); }
@@ -538,8 +547,8 @@
     if (!map || !map.getLayer('tx-sel-tx-rail')) return;
     const id = TXSEL && TXSEL.id;
     const f = id ? ['==', ['get', 'i'], id] : NO_ID;
-    for (const src of ['tx-road', 'tx-road-d', 'tx-rail']) {
-      const on = TXSEL && (TXSEL.kind === 'rail') === (src === 'tx-rail') && TXSEL.kind !== 'station';
+    for (const src of ['tx-road', 'tx-road-d', 'tx-rail', 'tx-rail-d']) {
+      const on = TXSEL && (TXSEL.kind === 'rail') === src.startsWith('tx-rail') && TXSEL.kind !== 'station';
       map.setFilter(`tx-sel-${src}`, on ? f : NO_ID); map.setFilter(`tx-sel-case-${src}`, on ? f : NO_ID);
     }
     map.setFilter('tx-sel-station', TXSEL && TXSEL.kind === 'station' ? f : NO_ID);
