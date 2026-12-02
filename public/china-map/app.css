@@ -131,3 +131,21 @@ a{color:inherit}
 #results .lv.tx-road{border-color:#d9641a;color:#b4520f}
 #results .lv.tx-hsr{border-color:#c0267a;color:#c0267a}
 #results .lv.tx-rail{border-color:var(--ink);color:var(--ink)}
+/* metro and airports */
+.k.metro{border-top:4px solid;border-image:linear-gradient(90deg,#e4002b 0 33%,#00a3e0 33% 66%,#7a5cff 66%) 1}
+.k.air{width:12px;height:12px;border:0;border-radius:50%;background:#0b5cad;vertical-align:-2px}
+.badge.tx-metro{border-color:#6a4fd8;color:#5a3fc8}
+.badge.tx-air{border-color:#0b5cad;color:#0b5cad}
+#results .lv.tx-metro{border-color:#6a4fd8;color:#5a3fc8}
+#results .lv.tx-air{border-color:#0b5cad;color:#0b5cad}
+.linecol{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#info h2 .linecol{width:12px;height:22px;vertical-align:-3px}
+.stops{list-style:none;margin:6px 0 10px;padding:0 0 0 14px;border-left:4px solid var(--line,#6a4fd8)}
+.stops li{break-inside:avoid;position:relative}
+.stops li::before{content:"";position:absolute;left:-21px;top:50%;width:8px;height:8px;margin-top:-5px;border-radius:50%;background:var(--ground);border:2px solid var(--line,#6a4fd8)}
+.stops button{background:none;border:0;padding:3px 0;font-size:13.5px;text-align:left;cursor:pointer;color:inherit}
+.stops button:hover{text-decoration:underline}
+table.rw{border-collapse:collapse;width:100%;font-size:13px;margin:4px 0 10px;font-variant-numeric:tabular-nums}
+table.rw th{font-weight:500;color:var(--muted);text-align:left;padding:3px 6px 3px 0;border-bottom:1px solid var(--rule)}
+table.rw td{padding:4px 6px 4px 0;border-bottom:1px solid color-mix(in oklab,var(--rule) 60%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.tx-metro,:root:not([data-theme="light"]) #results .lv.tx-metro{color:#b39dff;border-color:#b39dff}:root:not([data-theme="light"]) .badge.tx-air,:root:not([data-theme="light"]) #results .lv.tx-air{color:#8fd3ff;border-color:#8fd3ff}}
