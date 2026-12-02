@@ -63,7 +63,7 @@ WORK=/some/dir bash china-map/tools/build.sh  # 指定暫存目錄，重跑時�
 | 類別 | OSM 條件 | 檔案 |
 |---|---|---|
 | 聯外道路 | `highway=motorway`（高速，`k=m`）、`trunk`（`k=t`）、`primary`（`k=p`），`r` 為路線編號（G4、S1…） | 縮放 5–9：`overview/`，只有高速與國道（G 字頭）幹線，簡化到 800 m，4° 一塊；縮放 9 以上：`roads/`，三類全收、簡化到 10 m，1° 一塊 |
-| 鐵路 | `railway=rail`，排除有 `service=*`（側線、站場）與 `usage=industrial/military/tourism/test` 的軌道；`highspeed=yes` 或 `maxspeed` ≥ 250 視為高鐵（`k=hsr`），其餘為普速（`k=rail`） | `rail/`，簡化到 30 m，4° 一塊，縮放 4.5 以上載入 |
+| 鐵路 | `railway=rail`，排除有 `service=*`（側線、站場）與 `usage=industrial/military/tourism/test` 的軌道；`highspeed=yes` 或 `maxspeed` ≥ 250 視為高鐵（`k=hsr`），其餘為普速（`k=rail`） | 縮放 4.5–8：`railov/`，只有有名稱的線路，簡化到 600 m，8° 一塊（全國壓縮後約 1 MB）；縮放 8 以上：`rail/`，簡化到 30 m，4° 一塊 |
 | 車站 | `railway=station`，排除地鐵、輕軌、單軌、電車；離高鐵線 120 m 內的標為高鐵站（`k=sh`），其餘 `k=sr` | `stations/`，4° 一塊，縮放 5.5 以上載入 |
 
 ### 路線與車站資訊
@@ -87,7 +87,7 @@ WORK=/some/dir bash china-map/tools/build.sh  # 指定暫存目錄，重跑時�
 
 「路線長度」把平行的路段（複線、雙向分開繪製的車道）只算一次：一段路的 20%、50%、80% 處若有兩處以上離同一路線已計入的路段不到 60 m，就視為平行段不再計入。速限只採 5–150 km/h（道路）、5–450 km/h（鐵路）之間的值，過濾明顯的標記錯誤。
 
-圖塊檔名是 `<經度>_<緯度>.json`（西南角）。`index.json` 列出各圖層每一塊的實際範圍，頁面只載入畫面內、且已達該圖層縮放門檻的圖塊，全國視圖不載入任何交通資料。交通資料共約 220 MB（其中資訊分片約 8 MB）。
+圖塊檔名是 `<經度>_<緯度>.json`（西南角）。`index.json` 列出各圖層每一塊的實際範圍，頁面只載入畫面內、且在該圖層縮放範圍內的圖塊，全國視圖不載入任何交通資料。載入中地圖上方會顯示「載入交通資料…」；某塊載入失敗時，4 秒後自動重試。交通資料共約 220 MB（其中資訊分片約 8 MB）。
 
 ## 已知限制
 

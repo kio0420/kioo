@@ -126,3 +126,5 @@ a{color:inherit}
 .list .sw.bar{height:4px;border:0;background:var(--ink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.tx-road{color:#ff9a3c;border-color:#ff9a3c}:root:not([data-theme="light"]) .badge.tx-hsr,:root:not([data-theme="light"]) .list .sw.dot.hsr{color:#ff6fb5;border-color:#ff6fb5}}
 @media (max-width:640px){.layers{top:10px;bottom:auto}}
+.txbusy{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;padding:4px 10px;border-radius:999px;background:color-mix(in oklab,var(--ground) 90%,transparent);border:1px solid var(--rule);font-size:12px;color:var(--muted);pointer-events:none}
+.txbusy[hidden]{display:none}

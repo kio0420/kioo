@@ -41,20 +41,23 @@ DATA="$HERE/../../public/china-map/data"
 # detail (zoom >= 9): all three classes, lightly simplified, in 1° tiles
 "$M" -i roads_raw.geojson -simplify interval=10 -o roads_detail.json precision=0.00001
 "$M" -i rail_raw.geojson -dissolve k,i -simplify interval=30 -o rail.json precision=0.00001
+# rail overview (zoom < 8): named lines only, simplified to 600 m
+"$M" -i rail_raw.geojson -filter '!!this.properties.i' -dissolve k,i -simplify interval=600 -o rail_overview.json precision=0.001
 
 rm -rf "$OUT"; mkdir -p "$OUT"
 "$M" -i stations_raw.geojson -o stations.json precision=0.00001
 # every layer is tiled; the page loads the tiles in view (see app.js loadVisibleTiles)
 OVERVIEW=$(node "$HERE/osm_tiles.mjs" roads_overview.json "$OUT" overview 4 k,r,i)
+RAILOV=$(node "$HERE/osm_tiles.mjs" rail_overview.json "$OUT" railov 8 k,i)
 RAIL=$(node "$HERE/osm_tiles.mjs" rail.json "$OUT" rail 4 k,i)
 STATIONS=$(node "$HERE/osm_tiles.mjs" stations.json "$OUT" stations 4 '')
 ROADS=$(node "$HERE/osm_tiles.mjs" roads_detail.json "$OUT" roads 1 k,r,i)
 INFO=$(node "$HERE/osm_info.mjs" . "$OUT")
 node -e '
-const [date, overview, rail, stations, roads, info] = process.argv.slice(1);
+const [date, overview, railov, rail, stations, roads, info] = process.argv.slice(1);
 process.stdout.write(JSON.stringify({ source: "OpenStreetMap (ODbL), download.openstreetmap.fr extracts", date,
   regions: ["北京", "天津", "河北", "山西", "内蒙古", "辽宁", "吉林", "黑龙江", "上海", "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南", "广东", "广西", "海南", "香港", "澳门", "重庆", "四川", "贵州", "云南", "西藏", "陕西", "甘肃", "宁夏", "青海", "新疆"],
-  layers: { overview: JSON.parse(overview), rail: JSON.parse(rail), stations: JSON.parse(stations), roads: JSON.parse(roads) },
+  layers: { overview: JSON.parse(overview), railov: JSON.parse(railov), rail: JSON.parse(rail), stations: JSON.parse(stations), roads: JSON.parse(roads) },
   info: JSON.parse(info) }));
-' "$DATE" "$OVERVIEW" "$RAIL" "$STATIONS" "$ROADS" "$INFO" > "$OUT/index.json"
+' "$DATE" "$OVERVIEW" "$RAILOV" "$RAIL" "$STATIONS" "$ROADS" "$INFO" > "$OUT/index.json"
 du -sh "$OUT"; ls "$OUT/roads" | wc -l
