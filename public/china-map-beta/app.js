@@ -178,6 +178,7 @@
     renderPanel();
     loadTowns();
     txReady = loadTransport();
+    loadOverlays();
   }
 
   async function loadTowns() {
@@ -281,7 +282,7 @@
       if (!fellBack && !map.isStyleLoaded() && map.getStyle() == null) { fellBack = true; map.setStyle(STYLES.light); }
       console.warn('map', e && e.error ? e.error.message : e);
     });
-    map.on('style.load', () => { tuneBasemap(); addAdminLayers(); if (TRANSPORT) addTransportLayers(); applyFocus(); });
+    map.on('style.load', () => { tuneBasemap(); addAdminLayers(); if (TRANSPORT) addTransportLayers(); addOverlayLayers(); applyFocus(); });
     // our layers still need to show if the basemap style never arrives (offline, blocked)
     setTimeout(() => { if (!map.getSource('cn-counties')) { fellBack = true; map.setStyle({ version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': css('--sea') } }] }); } }, 8000);
     map.on('mousemove', (e) => {
@@ -497,26 +498,27 @@
   const TX_HIT = ['tx-airport', 'tx-mstation', 'tx-station', 'tx-metro', 'tx-hsr-d', 'tx-hsr', 'tx-rail-d', 'tx-rail', 'tx-road-d', 'tx-road'];
   let TXSEL = null; // { kind: 'road' | 'rail' | 'station', id, k, props, geom, rec, loading, error }
   let txHoverId = null;
-  const kindOfId = (id) => ({ S: 'station', L: 'rail', M: 'metro', U: 'mstation', A: 'airport' })[id[0]] || 'road';
+  const kindOfId = (id) => ({ S: 'station', L: 'rail', M: 'metro', U: 'mstation', A: 'airport', O: 'overlay' })[id[0]] || 'road';
   const infoType = { road: 'roads', rail: 'rail', station: 'stations', metro: 'metro', mstation: 'metro', airport: 'airports' };
   const POINT_KINDS = { station: 'tx-sel-station', mstation: 'tx-sel-mstation', airport: 'tx-sel-airport' };
 
   function txAt(point) {
     if (!map) return null;
-    const layers = TX_HIT.filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+    const hitOrder = [...OVERLAYS.keys()].map((oid) => 'ov-' + oid).concat(TX_HIT);
+    const layers = hitOrder.filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
     if (!layers.length) return null;
     const r = 6;
     const feats = map.queryRenderedFeatures([[point.x - r, point.y - r], [point.x + r, point.y + r]], { layers });
     if (!feats.length) return null;
-    feats.sort((a, b) => TX_HIT.indexOf(a.layer.id) - TX_HIT.indexOf(b.layer.id));
+    feats.sort((a, b) => hitOrder.indexOf(a.layer.id) - hitOrder.indexOf(b.layer.id));
     return feats[0];
   }
-  const txKind = (f) => ({ 'tx-station': 'station', 'tx-mstation': 'mstation', 'tx-airport': 'airport', 'tx-metro': 'metro' })[f.layer.id] || (/^tx-(rail|hsr)/.test(f.layer.id) ? 'rail' : 'road');
+  const txKind = (f) => (f.layer.id.startsWith('ov-') ? 'overlay' : null) || ({ 'tx-station': 'station', 'tx-mstation': 'mstation', 'tx-airport': 'airport', 'tx-metro': 'metro' })[f.layer.id] || (/^tx-(rail|hsr)/.test(f.layer.id) ? 'rail' : 'road');
 
   // a readable label from the id and tile properties alone (no info file needed)
   function txLabel(kind, p) {
     const id = p.i || '';
-    if (kind === 'station' || kind === 'mstation' || kind === 'airport') return nm(p.n || '');
+    if (kind === 'station' || kind === 'mstation' || kind === 'airport' || kind === 'overlay') return nm(p.n || '');
     if (kind === 'metro') return p.n ? nm(p.n) : '未命名軌道';
     if (kind === 'rail') return id.startsWith('L#') ? '鐵路 ' + id.slice(2) : id ? nm(id.slice(1)) : (p.k === 'hsr' ? '未命名高鐵' : '未命名鐵路');
     if (id.startsWith('R')) return id.slice(1);
@@ -524,26 +526,28 @@
     return '未命名' + ROAD_K[p.k];
   }
   const ROAD_K = { m: '高速公路', t: '幹線公路', p: '主要道路' };
-  const KIND_NAME = (kind, p) => ({ metro: '地鐵／輕軌', mstation: '地鐵站', airport: '機場' })[kind]
+  const KIND_NAME = (kind, p) => ({ metro: '地鐵／輕軌', mstation: '地鐵站', airport: '機場', overlay: '第三方圖層' })[kind]
     || (kind === 'station' ? (p.k === 'sh' ? '高鐵站' : '火車站') : kind === 'rail' ? (p.k === 'hsr' ? '高鐵' : '普速鐵路') : ROAD_K[p.k] || '道路');
 
   function txHover(f, e) {
     const id = f && f.properties.i ? f.properties.i : null;
     if (id !== txHoverId) {
       txHoverId = id;
-      if (map) for (const lid of ['tx-hov-tx-road', 'tx-hov-tx-road-d', 'tx-hov-tx-rail', 'tx-hov-tx-rail-d', 'tx-hov-tx-metro', 'tx-hov-station', 'tx-hov-mstation', 'tx-hov-airport']) if (map.getLayer(lid)) map.setFilter(lid, id ? ['==', ['get', 'i'], id] : NO_ID);
+      if (map) for (const lid of ['tx-hov-tx-road', 'tx-hov-tx-road-d', 'tx-hov-tx-rail', 'tx-hov-tx-rail-d', 'tx-hov-tx-metro', 'tx-hov-station', 'tx-hov-mstation', 'tx-hov-airport', ...[...OVERLAYS.keys()].map((oid) => 'ov-hov-' + oid)]) if (map.getLayer(lid)) map.setFilter(lid, id ? ['==', ['get', 'i'], id] : NO_ID);
     }
     if (!f) return;
     if (hoverTarget) { hoverTarget = null; setHighlight(null); }
     map.getCanvas().classList.add('pt');
     const kind = txKind(f);
-    tip.replaceChildren(h('b', null, txLabel(kind, f.properties)), h('span', { class: 's' }, KIND_NAME(kind, f.properties) + '・點一下看詳細資訊'));
+    const ovFolder = kind === 'overlay' ? (OVERLAYS.get(f.layer.id.slice(3)) || { data: { folders: [] } }).data.folders[f.properties.f] : null;
+    tip.replaceChildren(h('b', null, txLabel(kind, f.properties)), h('span', { class: 's' }, (ovFolder ? ovFolder.name : KIND_NAME(kind, f.properties)) + '・點一下看詳細資訊'));
     placeTip(e.point);
   }
 
   const shardOf = (id, n) => { let x = 0; for (const ch of id) x += ch.codePointAt(0); return x % n; };
   const infoCache = new Map();
   async function txInfo(kind, id) {
+    if (kind === 'overlay') { if (ovReady) await ovReady; return overlayRecord(id); }
     const type = infoType[kind], n = INFO_N[type];
     if (!n) return null;
     const key = `${type}-${shardOf(id, n)}`;
@@ -569,7 +573,7 @@
     if (!TXSEL || TXSEL.id !== id) return; // another selection happened meanwhile
     Object.assign(TXSEL, { rec, loading: false, error });
     if (rec && !opts.k) TXSEL.k = kind === 'station' ? rec.k : Array.isArray(rec.k) ? rec.k[0] || '' : '';
-    if (rec && (kind === 'station' || kind === 'mstation' || kind === 'airport')) TXSEL.props.n = rec.n;
+    if (rec && (kind === 'station' || kind === 'mstation' || kind === 'airport' || kind === 'overlay')) TXSEL.props.n = rec.n;
     if (rec && kind === 'metro') TXSEL.props.n = rec.name;
     renderPanel();
     if (opts.move && rec) zoomToTx();
@@ -593,12 +597,13 @@
       map.setFilter(`tx-sel-${src}`, on ? f : NO_ID); map.setFilter(`tx-sel-case-${src}`, on ? f : NO_ID);
     }
     for (const [kind, lid] of Object.entries(POINT_KINDS)) if (map.getLayer(lid)) map.setFilter(lid, TXSEL && TXSEL.kind === kind ? f : NO_ID);
+    for (const oid of OVERLAYS.keys()) if (map.getLayer('ov-sel-' + oid)) map.setFilter('ov-sel-' + oid, TXSEL && TXSEL.kind === 'overlay' ? f : NO_ID);
     map.getSource('tx-sel-geom').setData(fc(TXSEL && !id && TXSEL.geom ? [{ type: 'Feature', properties: {}, geometry: TXSEL.geom }] : []));
   }
   function zoomToTx() {
     if (!map || !TXSEL || !TXSEL.rec) return;
     const r = TXSEL.rec, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if ((TXSEL.kind === 'station' || TXSEL.kind === 'mstation') && Array.isArray(r.xy)) map.flyTo({ center: r.xy, zoom: Math.max(map.getZoom(), TXSEL.kind === 'mstation' ? 14 : 12), duration: reduce ? 0 : 900 });
+    if ((TXSEL.kind === 'station' || TXSEL.kind === 'mstation' || TXSEL.kind === 'overlay') && Array.isArray(r.xy)) map.flyTo({ center: r.xy, zoom: Math.max(map.getZoom(), TXSEL.kind === 'mstation' ? 14 : 12), duration: reduce ? 0 : 900 });
     else if (Array.isArray(r.bb) && r.bb.length === 4) map.fitBounds([[r.bb[0], r.bb[1]], [r.bb[2], r.bb[3]]], { padding: 50, duration: reduce ? 0 : 900, maxZoom: 13 });
   }
 
@@ -639,7 +644,7 @@
     crumbs.replaceChildren(h('button', { type: 'button', on: { click: () => { clearTx(); renderPanel(); } } }, '← 回到' + (focus ? name(focus) : '全國')));
     const kindName = KIND_NAME(t.kind, { k: t.k || p.k });
     const title = t.kind === 'road' && r && r.ref ? r.ref : txLabel(t.kind, { ...p, i: t.id || p.i, n: (r && r.n) || p.n });
-    const badge = t.kind === 'rail' ? (t.k === 'hsr' ? 'hsr' : 'rail') : t.kind === 'station' ? (t.k === 'sh' ? 'hsr' : 'rail') : t.kind === 'metro' || t.kind === 'mstation' ? 'metro' : t.kind === 'airport' ? 'air' : 'road';
+    const badge = t.kind === 'rail' ? (t.k === 'hsr' ? 'hsr' : 'rail') : t.kind === 'station' ? (t.k === 'sh' ? 'hsr' : 'rail') : t.kind === 'metro' || t.kind === 'mstation' ? 'metro' : t.kind === 'airport' ? 'air' : t.kind === 'overlay' ? 'ov' : 'road';
     const out = [h('h2', null, t.kind === 'metro' && r && r.colour ? h('span', { class: 'linecol', style: { background: r.colour } }) : null, title, h('span', { class: 'badge tx-' + badge }, t.kind === 'metro' && r && r.type ? r.type.map((x) => METRO_TYPE[x] || x).join('／') : kindName))];
     if (t.loading) out.push(h('p', { class: 'sub' }, '載入資料中…'));
     else if (t.error) out.push(h('p', { class: 'note' }, '資料載入失敗，請稍後再試。'));
@@ -650,10 +655,11 @@
     else if (t.kind === 'metro') out.push(...metroPanel(r));
     else if (t.kind === 'mstation') out.push(...mstationPanel(r));
     else if (t.kind === 'airport') out.push(...airportPanel(r));
+    else if (t.kind === 'overlay') out.push(...overlayPanel(r));
     else out.push(...stationPanel(r));
-    const zoomLabel = { station: '縮放到車站', mstation: '縮放到車站', airport: '縮放到機場' }[t.kind] || '縮放到全線';
+    const zoomLabel = { station: '縮放到車站', mstation: '縮放到車站', airport: '縮放到機場', overlay: '縮放到這裡' }[t.kind] || '縮放到全線';
     if (r && (r.bb || r.xy)) out.push(h('div', { class: 'tx-actions' }, h('button', { type: 'button', on: { click: zoomToTx } }, zoomLabel)));
-    out.push(h('p', { class: 'note' }, '資料來自 OpenStreetMap 志工標記，長度、速限等數值由路段推算，僅供參考。'));
+    if (t.kind !== 'overlay') out.push(h('p', { class: 'note' }, '資料來自 OpenStreetMap 志工標記，長度、速限等數值由路段推算，僅供參考。'));
     info.replaceChildren(...out);
   }
 
@@ -831,6 +837,125 @@
     return out;
   }
 
+  // ---------- third-party point overlays (beta): overlays/index.json next to the page ----------
+  // Each overlay comes from a KML/KMZ converted by china-map/tools/kml_overlay.py. Its text is
+  // only ever inserted as text; links are shown only when they are http(s).
+  const OVERLAYS = new Map(); // id → { meta, data, show: Set(folder index), on }
+  let OVINDEX = [];
+  let ovReady = null;
+  const ovSafeId = (s) => typeof s === 'string' && /^[a-z0-9-]{1,40}$/.test(s);
+  function loadOverlays() {
+    ovReady = (async () => {
+      let idx;
+      try { idx = await getJson('overlays/index.json'); } catch { return; } // this page has no overlays
+      for (const m of (idx && Array.isArray(idx.overlays) ? idx.overlays : [])) {
+        if (!m || !ovSafeId(m.id) || typeof m.file !== 'string' || !/^[\w-]+\.json$/.test(m.file)) continue;
+        try {
+          const d = await getJson('overlays/' + m.file);
+          if (!d || !Array.isArray(d.points) || !Array.isArray(d.folders)) continue;
+          const folders = d.folders.map((f) => ({ name: String(f && f.name || ''), colour: safeColour(f && f.colour) || '#888' }));
+          const points = d.points.filter((p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isInteger(p[2]) && p[2] >= 0 && p[2] < folders.length);
+          OVERLAYS.set(m.id, { meta: { id: m.id, label: String(m.label || d.title || m.id) }, data: { ...d, folders, points }, show: new Set(folders.map((_, i) => i)), on: m.on !== false });
+        } catch (e) { console.error('overlay', m.id, e); }
+      }
+      buildOverlayIndex();
+      buildOverlayControls();
+      addOverlayLayers();
+      if (q.value.trim()) search();
+    })();
+    return ovReady;
+  }
+  function overlayRecord(id) {
+    const m = /^O([a-z0-9-]+):(\d+)$/.exec(id || '');
+    const o = m && OVERLAYS.get(m[1]);
+    const p = o && o.data.points[Number(m[2])];
+    if (!p) return null;
+    return { oid: m[1], xy: [p[0], p[1]], folder: o.data.folders[p[2]], n: String(p[3] || ''), text: String(p[4] || ''),
+      links: (Array.isArray(p[5]) ? p[5] : []).filter((u) => typeof u === 'string' && /^https?:\/\//.test(u)), images: Number.isInteger(p[6]) ? p[6] : 0, src: o.data };
+  }
+  function buildOverlayIndex() {
+    OVINDEX = [];
+    for (const [oid, o] of OVERLAYS) o.data.points.forEach((p, i) => {
+      OVINDEX.push({ k: norm(String(p[3] || '')), x: '|' + norm(String(p[4] || '').slice(0, 200)) + '|', lv: 2.9,
+        tx: { id: `O${oid}:${i}`, n: String(p[3] || ''), k: '', where: o.data.folders[p[2]].name, kind: 'overlay' } });
+    });
+  }
+  function overlayFeatures(oid) {
+    const o = OVERLAYS.get(oid);
+    return fc(o.data.points.map((p, i) => ({ type: 'Feature', properties: { i: `O${oid}:${i}`, f: p[2], n: String(p[3] || '') }, geometry: { type: 'Point', coordinates: [p[0], p[1]] } })));
+  }
+  function overlayFilter(o) { return ['in', ['get', 'f'], ['literal', [...o.show]]]; }
+  function addOverlayLayers() {
+    if (!map || !map.getSource('cn-counties')) return;
+    const ink = css('--ink'), ground = css('--ground'), sel = isDark() ? '#5cc8ff' : '#0a6cff';
+    for (const [oid, o] of OVERLAYS) {
+      if (map.getSource('ov-' + oid)) continue;
+      map.addSource('ov-' + oid, { type: 'geojson', data: overlayFeatures(oid) });
+      const colour = ['match', ['get', 'f'], ...o.data.folders.flatMap((f, i) => [i, f.colour]), '#888'];
+      map.addLayer({ id: 'ov-hov-' + oid, type: 'circle', source: 'ov-' + oid, filter: NO_ID, paint: { 'circle-radius': 12, 'circle-color': ink, 'circle-opacity': 0.18 } });
+      map.addLayer({ id: 'ov-' + oid, type: 'circle', source: 'ov-' + oid, filter: overlayFilter(o), paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 2.6, 8, 4.5, 13, 7], 'circle-color': colour, 'circle-stroke-color': ground, 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 3, 0.8, 10, 1.6] } });
+      map.addLayer({ id: 'ov-sel-' + oid, type: 'circle', source: 'ov-' + oid, filter: NO_ID, paint: { 'circle-radius': 10, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': sel, 'circle-stroke-width': 4 } });
+      map.addLayer({ id: 'ov-lab-' + oid, type: 'symbol', source: 'ov-' + oid, minzoom: 9, filter: overlayFilter(o), layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 10.5, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-optional': true, 'text-max-width': 10 }, paint: { 'text-color': ink, 'text-halo-color': ground, 'text-halo-width': 1.5 } });
+      applyOverlay(oid);
+    }
+    applyTxSelection();
+  }
+  function applyOverlay(oid) {
+    const o = OVERLAYS.get(oid);
+    if (!map || !o || !map.getLayer('ov-' + oid)) return;
+    for (const id of ['ov-' + oid, 'ov-lab-' + oid]) { map.setFilter(id, overlayFilter(o)); map.setLayoutProperty(id, 'visibility', o.on ? 'visible' : 'none'); }
+  }
+  function buildOverlayControls() {
+    const box = $('#layers');
+    for (const [oid, o] of OVERLAYS) {
+      const group = h('div', { class: 'ov-group' });
+      const master = h('input', { type: 'checkbox' }); master.checked = o.on;
+      const subs = h('div', { class: 'ov-folders' });
+      master.addEventListener('change', () => { o.on = master.checked; subs.hidden = !o.on; applyOverlay(oid); });
+      group.append(h('label', { class: 'ov-head' }, master, ' ', h('i', { class: 'k ov' }), o.meta.label));
+      o.data.folders.forEach((f, i) => {
+        const cb = h('input', { type: 'checkbox' }); cb.checked = o.show.has(i);
+        cb.addEventListener('change', () => { cb.checked ? o.show.add(i) : o.show.delete(i); applyOverlay(oid); });
+        const count = o.data.points.filter((p) => p[2] === i).length;
+        subs.append(h('label', { title: f.name }, cb, ' ', h('i', { class: 'dot', style: { background: f.colour } }), h('span', { class: 'ovn' }, f.name), h('small', null, count)));
+      });
+      subs.hidden = !o.on;
+      group.append(subs);
+      box.append(group);
+    }
+  }
+  // county of a point (for the panel), by point-in-polygon over the county outlines
+  function countyAtPoint(x, y) {
+    const inRing = (ring) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
+    for (const u of CNTY.values()) {
+      if (!u.geo || x < u.bb[0] || x > u.bb[2] || y < u.bb[1] || y > u.bb[3]) continue;
+      const g = u.f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+      if (polys.some((p) => inRing(p[0]) && !p.slice(1).some(inRing))) return u;
+    }
+    return null;
+  }
+  function linkLabel(u) {
+    try {
+      const url = new URL(u);
+      if (/wikipedia\.org$/.test(url.hostname)) return '維基百科：' + decodeURIComponent(url.pathname.replace(/^\/wiki\//, '')).replace(/_/g, ' ');
+      return url.hostname.replace(/^www\./, '') + decodeURIComponent(url.pathname).replace(/\/$/, '');
+    } catch { return u; }
+  }
+  function overlayPanel(r) {
+    const c = countyAtPoint(r.xy[0], r.xy[1]);
+    const out = [kv([
+      ['分類', h('span', null, h('i', { class: 'dot', style: { background: r.folder.colour } }), r.folder.name)],
+      ['所在地', c ? whereOf(c.code) : '中國大陸範圍外'],
+      ['座標', `${r.xy[1].toFixed(5)}°N, ${r.xy[0].toFixed(5)}°E`],
+      ['原圖附圖', r.images ? `${r.images} 張（為 Google My Maps 暫存網址，未收錄）` : null],
+    ])];
+    if (r.text) out.push(h('h3', null, '說明'), h('p', { class: 'ov-text' }, r.text));
+    if (r.links.length) out.push(h('h3', null, '連結', h('small', null, r.links.length)), h('ul', { class: 'ov-links' }, r.links.map((u) => h('li', null, link(u, linkLabel(u))))));
+    const src = r.src;
+    out.push(h('p', { class: 'note' }, `第三方圖層：〈${src.title || ''}〉${src.author ? '，編者 ' + src.author : ''}（Google My Maps 匯出）。內容為個人整理，未經本站查證，可能有誤。`));
+    return out;
+  }
+
   // ---------- selection ----------
   function select(u, opts = {}) {
     clearTx();
@@ -847,7 +972,7 @@
   function fromHash() {
     let code = '';
     try { code = decodeURIComponent(location.hash.slice(1)); } catch { code = ''; }
-    if (code.startsWith('t=')) { const id = code.slice(2); if (/^[SLRN]/.test(id) && id.length < 200) selectTxById(id, { move: true }); return; }
+    if (code.startsWith('t=')) { const id = code.slice(2); if (/^[SLRNMUAO]/.test(id) && id.length < 200) selectTxById(id, { move: true }); return; }
     if (TXSEL) { clearTx(); renderPanel(); }
     const u = /^x?[0-9A-Za-z㐀-鿿]{1,24}$/.test(code) ? lookup(code) : null;
     if (u) select(u); else if (focus) select(null);
@@ -983,6 +1108,7 @@
   }
   const LV = ['省級', '地級', '縣級', '鄉級'];
   function txLevel(t) {
+    if (t.kind === 'overlay') return '第三方圖層';
     if (t.kind === 'airport') return '機場';
     if (t.kind === 'metro') return '地鐵路線';
     if (t.kind === 'mstation') return '地鐵站';
@@ -991,6 +1117,7 @@
     return (t.id[0] === 'R' && refLevel(t.n.split(' ')[0])) || ROAD_K[t.k] || '道路';
   }
   function txWhere(t) {
+    if (t.kind === 'overlay') return t.where;
     if (t.kind === 'metro') { const p = PREF.get(t.where); return p ? [p.parent, p].filter((u, i, a) => i === 0 || u.name !== a[0].name).map(name).join(' › ') : ''; }
     if (t.kind === 'station' || t.kind === 'mstation' || t.kind === 'airport') { const c = CNTY.get(t.where); return c ? [provOf(c), c.parent, c].filter((u, i, a) => i === 0 || u.name !== a[i - 1].name).map(name).join(' › ') : ''; }
     if (t.id[0] === 'N') { const p = PREF.get(t.where); return p ? [p.parent, p].filter((u, i, a) => i === 0 || u.name !== a[0].name).map(name).join(' › ') : ''; }
@@ -1015,6 +1142,7 @@
     };
     for (const e of INDEX) { const r = rank(e); if (r >= 0) hits.push([e, r]); }
     if (TXINDEX) for (const e of TXINDEX) { const r = rank(e); if (r >= 0) hits.push([e, r]); }
+    for (const e of OVINDEX) { const r = rank(e); if (r >= 0) hits.push([e, r]); }
     hits.sort((a, b) => a[1] - b[1] || a[0].lv - b[0].lv || a[0].k.length - b[0].k.length);
     shown = hits.slice(0, 50).map((x) => x[0]);
     const loadingTx = !TXINDEX && txIndexLoading;
@@ -1027,7 +1155,7 @@
         lv = LV[e.lv];
       }
       return h('li', { role: 'option', id: 'r' + i, 'aria-selected': 'false', class: e.tx ? 'tx' : null, on: { mousedown: (ev) => { ev.preventDefault(); pick(i); } } },
-        h('span', { class: 'nm' }, label), h('span', { class: 'pt' }, path), h('span', { class: 'lv' + (e.tx ? ' tx-' + ({ road: 'road', metro: 'metro', mstation: 'metro', airport: 'air' }[e.tx.kind] || ((e.tx.k === 'hsr' || e.tx.k === 'sh') ? 'hsr' : 'rail')) : '') }, lv));
+        h('span', { class: 'nm' }, label), h('span', { class: 'pt' }, path), h('span', { class: 'lv' + (e.tx ? ' tx-' + ({ road: 'road', metro: 'metro', mstation: 'metro', airport: 'air', overlay: 'ov' }[e.tx.kind] || ((e.tx.k === 'hsr' || e.tx.k === 'sh') ? 'hsr' : 'rail')) : '') }, lv));
     }) : [h('li', { class: 'empty' }, !TOWNS ? '找不到（鄉鎮資料仍在載入）' : loadingTx ? '找不到地名，正在載入道路、鐵路與車站…' : '找不到符合的地名、道路、鐵路或車站')]));
     if (shown.length && loadingTx) results.append(h('li', { class: 'empty' }, '道路、鐵路與車站資料載入中…'));
     results.hidden = false; q.setAttribute('aria-expanded', 'true');

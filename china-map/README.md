@@ -23,6 +23,15 @@
 - 推到正式版：`bash china-map/tools/promote-beta.sh`。它把 Beta 的三個檔案複製到 `public/china-map/`，並拿掉橫幅、Beta 標籤、`noindex`、共用資料的 meta 與 CSS 末尾的「beta only」區塊。執行後用 `git diff -- public/china-map` 確認再提交。
 - CI 的語法檢查與瀏覽器冒煙測試都包含 Beta 版。
 
+### Beta 的第三方點位圖層
+
+Beta 版可以疊加從 Google My Maps 等匯出的 KMZ／KML 點位（目前有「解放軍基地（第三方）」：Joseph.W 編〈中國人民解放軍基地及設施〉，1,801 個點、10 類）。
+
+- 轉檔：`python3 -I china-map/tools/kml_overlay.py <檔案.kmz> public/china-map-beta/overlays/<id>.json <id> [編者] [來源網址]`，再把它登記到 `public/china-map-beta/overlays/index.json`（`id`、`file`、`label`、預設是否開啟 `on`）。
+- 說明文字一律轉成純文字（`<br>` 變換行，其餘標籤去掉），連結另外列出；Google My Maps 的附圖網址會過期，只記張數不收錄。頁面只把這些內容當文字插入，不當 HTML。
+- 圖層面板裡每個圖層可整個開關，也可依分類（KML 的資料夾）開關；點位可點選、可搜尋，側欄會標出所在區縣，並註明來源與「未經查證」。
+- 這些點位只放在 Beta。`promote-beta.sh` 會把程式帶到正式版，但正式版沒有 `overlays/`，所以不會出現這些點位。
+
 ## 檔案
 
 | 路徑 | 內容 |
