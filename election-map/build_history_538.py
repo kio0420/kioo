@@ -13,6 +13,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))  # python3 -I does not add the script directory
+from independents import caucus_of  # noqa: E402
 YEARS = [str(y) for y in range(1976, 2019, 2)]
 GOV_FROM = 1996  # first year with governor results in the dataset
 STATES = set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split())
@@ -108,13 +110,18 @@ def margin_rating(winner_party, margin, uncontested=False):
     return ("Safe" if m >= 15 else "Likely" if m >= 5 else "Lean") + " " + side
 
 
-def record(state, seat, prev_party=None):
-    """Turn a collapsed seat into the page's race record (winner, both main candidates, margin rating)."""
+def record(state, seat, prev_party=None, office="senate"):
+    """Turn a collapsed seat into the page's race record (winner, both main candidates, margin rating).
+
+    ``prev_party`` is the side of the previous holder (an independent counts for its caucus).
+    """
     c = seat["cands"]
     w = c[0]
     runner = c[1] if len(c) > 1 else None
     uncontested = runner is None or w["unopposed"] or (w["pct"] or 0) >= 99.5
     margin = (w["pct"] or 0) - ((runner or {}).get("pct") or 0)
+    if w["party"] == "I":
+        return independent_record(state, seat, prev_party, office, uncontested)
     label = lambda x, want: x["name"] + ("" if x["party"] == want else f" ({x['party']})")
     if w["party"] == "R":
         rep, dem = w, runner
@@ -141,6 +148,33 @@ def record(state, seat, prev_party=None):
     return rec
 
 
+def independent_record(state, seat, prev_party, office, uncontested):
+    """An independent won: show it as a third-party win, never as a Democratic one.
+
+    The winner goes to ``other`` (rating "Other"), ``dem``/``rep`` keep the real party
+    candidates, and a senator's flip is judged by the caucus he or she joined.
+    """
+    c = seat["cands"]
+    w = c[0]
+    best = lambda party: next((x for x in c[1:] if x["party"] == party), None)
+    dem, rep = best("D"), best("R")
+    caucus = caucus_of(w["name"], office)
+    rec = {
+        "state": state, "winner": "I", "rating": "Other",
+        "other": {"name": w["name"], "pct": w["pct"]},
+        "dem": dem["name"] if dem else None, "rep": rep["name"] if rep else None,
+        "demPct": dem["pct"] if dem else None, "repPct": rep["pct"] if rep else None,
+        "dPct": dem["pct"] if dem else None, "rPct": rep["pct"] if rep else None,
+        "uncontested": uncontested, "flip": prev_party is not None and prev_party != (caucus or "I"),
+    }
+    if caucus:
+        rec["caucus"] = caucus
+    notes = [n for flag, n in (("runoff", "以決選結果為準"), ("recall", "罷免選舉")) if seat.get(flag)]
+    if notes:
+        rec["note"] = "；".join(notes)
+    return rec
+
+
 def main():
     src = Path(sys.argv[1])
     # Presidential results before 2000 are not in the FiveThirtyEight data; they come from a separate
@@ -153,17 +187,19 @@ def main():
     house = races_from(read(src / "election_results_house.csv"), keep_district=True)
 
     # Last winner per Senate seat (state + class) and per governorship, walking forward in time.
-    def walk(seats, seat_key):
+    def walk(seats, seat_key, office):
         prev, out = {}, {}
         for key in sorted(seats, key=lambda k: (int(k[0]), k[3])):
             s = seats[key]
             sk = seat_key(key)
             out[key] = prev.get(sk)
-            prev[sk] = s["cands"][0]["party"]
+            w = s["cands"][0]
+            # an independent holds the seat for the caucus he or she joined
+            prev[sk] = (caucus_of(w["name"], office) or "I") if w["party"] == "I" else w["party"]
         return out
 
-    sen_prev = walk(sen, lambda k: (k[1], k[2]))
-    gov_prev = walk(gov, lambda k: k[1])
+    sen_prev = walk(sen, lambda k: (k[1], k[2]), "senate")
+    gov_prev = walk(gov, lambda k: k[1], "gov")
 
     out_dir = ROOT / "history"
     out_dir.mkdir(exist_ok=True)
@@ -229,7 +265,7 @@ def main():
         odd = str(int(year) + 1)
         for y in ((year, odd) if int(year) >= GOV_FROM else ()):
             for key in sorted(k for k in gov if k[0] == y):
-                rec = record(key[1], gov[key], gov_prev[key])
+                rec = record(key[1], gov[key], gov_prev[key], office="gov")
                 if y == odd:
                     rec["oddYear"] = y
                 races["gov-" + key[1]] = rec

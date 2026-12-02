@@ -46,6 +46,22 @@ export function pearson(x, y) {
   return sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : null;
 }
 export function rankOf(arr, j) { let r = 1; const v = arr[j]; for (let k = 0; k < arr.length; k++) if (arr[k] > v) r++; return r; }
+
+/**
+ * 依得票推估每位候選人的結果：'elected'、'lost'，或同票卡在當選線上的 'tie'（依法抽籤）。
+ * 只看名次：資料沒有性別，無法計算婦女保障名額，實際當選以中選會公告為準。
+ * seats 為 null（未設定）時回傳 null。
+ */
+export function outcomes(votes, seats) {
+  if (seats == null) return null;
+  return votes.map((v) => {
+    let above = 0, atOrAbove = 0;
+    for (const x of votes) { if (x > v) above++; if (x >= v) atOrAbove++; }
+    return atOrAbove <= seats ? 'elected' : above >= seats ? 'lost' : 'tie';
+  });
+}
+export const OUTCOME_ZH = { elected: '當選', lost: '落選', tie: '同票待抽籤' };
+export const OUTCOME_NOTE = '依得票名次推估：未計婦女保障名額（應選 4 席以上的選區須有婦女當選）與同票抽籤，實際當選以中選會公告為準。';
 export function niceCeil(x) {
   if (!(x > 0)) return 1;
   const e = Math.pow(10, Math.floor(Math.log10(x))), f = x / e;

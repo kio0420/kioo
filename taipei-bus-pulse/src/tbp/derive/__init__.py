@@ -76,7 +76,7 @@ def run_all(
             log.warning("%s has no static route data; run `tbp sync-static` first", c.value)
     if not ready:
         raise ValueError("no static route data in the lake; run `tbp sync-static` first")
-    con = db.memory_connect()
+    con = db.memory_connect(settings.duckdb_temp_dir)
     try:
         return run_steps(con, settings.lake_dir, day, steps, ready)
     finally:

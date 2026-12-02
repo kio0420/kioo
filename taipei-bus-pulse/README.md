@@ -61,6 +61,8 @@ uv run tbp query --city NTPC --route-id 16487
 - 有多個結果、而且沒有唯一的完全相同名稱時，會列出清單和每條路線的 `--city … --route-id …` 查詢指令。
 - 預估到站顯示「N 分」「進站中」或狀態（尚未發車、交管不停靠、末班車已過、今日未營運），另附上下車限制（只能下車／只能上車）。
 - 路線、站牌優先讀 `data/lake/static` 的最新快照（`sync-static` 產生），沒有快照時直接抓 GetRoute / GetStop。
+- `sync-static` 會檢查新資料：筆數為 0、無效紀錄超過 20%，或比上一份快照少一半以上時，拒絕寫入並回報錯誤，避免官方資料出錯時清空路線。確認官方資料確實大幅變動時，可以加 `--force` 強制寫入。
+- `derive`、`compact` 處理大量資料時，DuckDB 會把超出記憶體的部分暫存到 `<資料目錄>/.duckdb_tmp`。一整天的預估到站約 4,500 萬筆，建議主機至少有 2 GB RAM，並在資料目錄保留數 GB 的空間。
 
 所有設定都用環境變數（前綴 `TBP_`）或 `.env` 檔調整，例如：
 
@@ -70,9 +72,11 @@ uv run tbp query --city NTPC --route-id 16487
 | `TBP_DATA_DIR` | `data` | 資料目錄 |
 | `TBP_POLL_INTERVAL_S` | `20` | 輪詢間隔（不得低於 15） |
 | `TBP_FLUSH_INTERVAL_S` | `300` | 收集器寫檔間隔 |
-| `TBP_RETENTION_DAYS` | `90` | `compact --prune` 保留天數 |
+| `TBP_RETENTION_DAYS` | `90` | `compact --prune` 保留天數，必須 ≥ 1；不論設定多少，今天和昨天的分區都不會被刪除 |
 | `TBP_API_LIVE_POLL` | `true` | API 是否自己抓即時資料 |
 | `TBP_API_CORS_ORIGINS` | `["*"]` | API 允許的來源 |
+| `TBP_MAX_FEED_BYTES` | `20000000` | 單一資料檔下載的大小上限（實際最大約 1.5 MB） |
+| `TBP_MAX_FEED_DECODED_BYTES` | `100000000` | 解壓後的大小上限（實際最大約 10.5 MB），防止壓縮炸彈 |
 
 ## Docker 部署
 
@@ -92,11 +96,11 @@ docker compose -f deploy/docker-compose.yml down
 
 **API 的即時資料為什麼自己抓**：collector 每 5 分鐘才寫一次檔，如果 API 讀 collector 的檔案，地圖最多會延遲 5 分鐘；API 自己每 20 秒抓每個城市的 BusData、EstimateTime、BusEvent（雙北合計約 500 KB）就能保持即時，代價是對資料來源多一倍請求。所以 compose 設定 `TBP_API_LIVE_POLL=true`。
 
-遇到 Docker Hub 拉取次數限制時，可以改用鏡像站：
+基底映像（Python、uv）都固定到精確版本和 digest，每次建置結果相同；Dependabot 會開 PR 更新。遇到 Docker Hub 拉取次數限制時，在 Docker daemon 設定鏡像站（`/etc/docker/daemon.json` 加上 `"registry-mirrors": ["https://mirror.gcr.io"]`，再重啟 Docker），固定的 digest 照樣適用。
 
-```bash
-PYTHON_IMAGE=mirror.gcr.io/library/python:3.12-slim docker compose -f deploy/docker-compose.yml up -d --build
-```
+**需要 Docker Engine 28 以上**：API 只發布在 `127.0.0.1:8000`，但 28 之前的版本在某些網路設定下，同一個區網的主機可能繞過 nginx 直接連進容器。無法升級時，請在主機防火牆擋掉從非 `lo` 介面進來、目的地是 `127.0.0.0/8` 的封包。
+
+API 容器以唯讀方式掛載資料目錄（`../data:/app/data:ro`）：API 只讀不寫，就算被入侵也無法刪改收集到的資料。
 
 ## systemd 部署（不用 Docker）
 
@@ -114,7 +118,7 @@ sudo systemctl enable --now tbp-collector tbp-api tbp-daily.timer
 
 `tbp-daily.timer` 每天 03:00 依序執行 `sync-static`、`compact --prune`、`derive`。
 
-`tbp-api` 只監聽 `127.0.0.1:8000`，對外請見下一節。
+`tbp-api` 只監聽 `127.0.0.1:8000`，對外請見下一節。三個 unit 都有開 systemd 沙箱（`ProtectHome`、`PrivateDevices`、`SystemCallFilter=@system-service` 等），`tbp-api` 對 `/var/lib/tbp` 只有讀取權限；可以用 `systemd-analyze security tbp-api.service` 檢查，目前分數是 1.5。
 
 ## 對外公開 API
 

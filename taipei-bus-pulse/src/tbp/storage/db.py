@@ -124,8 +124,22 @@ def connect(settings: Settings, *, read_only: bool = False) -> duckdb.DuckDBPyCo
     return _init(duckdb.connect(str(settings.db_path), read_only=read_only))
 
 
-def memory_connect() -> duckdb.DuckDBPyConnection:
-    return _init(duckdb.connect())
+def memory_connect(temp_dir: Path | None = None) -> duckdb.DuckDBPyConnection:
+    """In-memory connection. Pass ``settings.duckdb_temp_dir`` for heavy queries.
+
+    An in-memory DuckDB spills to the relative path ``.tmp`` by default, which is not writable
+    in the Docker image (WORKDIR /app) or under systemd (ProtectSystem=strict), so queries
+    that exceed memory would fail with "Failed to create directory".
+    """
+    con = _init(duckdb.connect())
+    if temp_dir is not None:
+        set_temp_dir(con, temp_dir)
+    return con
+
+
+def set_temp_dir(con: duckdb.DuckDBPyConnection, temp_dir: Path) -> None:
+    temp_dir.mkdir(parents=True, exist_ok=True)
+    con.execute(f"SET temp_directory = {_q(temp_dir)}")
 
 
 def _q(p: Path | str) -> str:

@@ -75,12 +75,26 @@ def create_app(
         return city
 
     def _cities(value: str | None) -> list[City]:
+        """Parse ``?city=TPE,NTPC``: de-duplicated and limited to the cities this API serves.
+
+        Without de-duplication ``?city=TPE,TPE,...`` would multiply the response size.
+        """
         if not value:
             return list(state.cities)
-        try:
-            return [parse_city(v) for v in value.split(",") if v.strip()]
-        except ValueError as e:
-            raise HTTPException(422, str(e)) from e
+        parts = [v for v in value.split(",") if v.strip()]
+        if len(parts) > 2 * len(City):
+            raise HTTPException(422, "too many cities")
+        out: list[City] = []
+        for v in parts:
+            try:
+                city = parse_city(v)
+            except ValueError as e:
+                raise HTTPException(422, str(e)) from e
+            if city not in state.cities:
+                raise HTTPException(422, f"city {city.value} is not served by this API")
+            if city not in out:
+                out.append(city)
+        return out
 
     @app.get("/health")
     def health(response: Response) -> dict[str, Any]:

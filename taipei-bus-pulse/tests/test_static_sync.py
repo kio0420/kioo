@@ -217,3 +217,35 @@ def test_old_layout_tables_are_recreated(settings: Settings) -> None:
     assert query(settings, "SELECT count(*), min(city) FROM routes") == [
         (distinct_ids(City.TPE), "TPE")
     ]
+
+
+def _snap(feed: FeedName, rows: list[dict[str, Any]]) -> Any:
+    return parse_feed(City.TPE, feed, make_payload("2026/12/02 09:00:00", rows))
+
+
+def test_empty_or_shrunken_snapshot_is_rejected(settings: Settings) -> None:
+    routes = parse_feed(City.TPE, FeedName.ROUTE, fixture_bytes(City.TPE, FeedName.ROUTE))
+    stops = parse_feed(City.TPE, FeedName.STOP, fixture_bytes(City.TPE, FeedName.STOP))
+    static_sync.store(settings, routes, stops)
+    n_routes = query(settings, "SELECT count(*) FROM routes")[0][0]
+    assert n_routes > 2
+
+    # GetRoute with an empty BusInfo: rejected, nothing replaced
+    with pytest.raises(static_sync.StaticDataError, match="no rows"):
+        static_sync.store(settings, _snap(FeedName.ROUTE, []), stops)
+    # a GetRoute with only one route left: rejected as a suspicious shrink
+    one = [route_row(Id=1, pathAttributeId=10)]
+    with pytest.raises(static_sync.StaticDataError, match="previous snapshot"):
+        static_sync.store(settings, _snap(FeedName.ROUTE, one), stops)
+    assert query(settings, "SELECT count(*) FROM routes")[0][0] == n_routes
+
+    # --force accepts it
+    static_sync.store(settings, _snap(FeedName.ROUTE, one), stops, force=True)
+    assert query(settings, "SELECT count(*) FROM routes")[0][0] == 1
+
+
+def test_mostly_invalid_snapshot_is_rejected(settings: Settings) -> None:
+    rows = [route_row(Id=1, pathAttributeId=10)] + [{"Id": "x"} for _ in range(5)]
+    stops = parse_feed(City.TPE, FeedName.STOP, fixture_bytes(City.TPE, FeedName.STOP))
+    with pytest.raises(static_sync.StaticDataError, match="invalid"):
+        static_sync.store(settings, _snap(FeedName.ROUTE, rows), stops)

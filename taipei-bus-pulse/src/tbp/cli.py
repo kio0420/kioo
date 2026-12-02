@@ -95,12 +95,17 @@ def collect(
 
 
 @app.command("sync-static")
-def sync_static(city: CityOption = None) -> None:
+def sync_static(
+    city: CityOption = None,
+    force: Annotated[
+        bool, typer.Option("--force", help="即使資料筆數驟減或為空也寫入（確認官方資料無誤時用）")
+    ] = False,
+) -> None:
     """Download routes and stops into DuckDB (and dated lake snapshots)."""
     from tbp import static_sync
 
     settings = get_settings()
-    results = asyncio.run(static_sync.run(settings, _cities(city, settings)))
+    results = asyncio.run(static_sync.run(settings, _cities(city, settings), force=force))
     done = {r.city for r in results}
     failed = [c.value for c in _cities(city, settings) if c not in done]
     if failed:
@@ -224,6 +229,7 @@ def query(
 ) -> None:
     """Search routes in both cities and show live arrival estimates for one route."""
     from rich.console import Console
+    from rich.markup import escape
 
     from tbp.catalog import load_catalog
     from tbp.query import RouteNotFoundError, fetch_route_eta, search_routes
@@ -254,7 +260,7 @@ def query(
             assert q is not None
             matches = search_routes(q, cities, catalog=catalog)
             if not matches:
-                console.print(f"[red]找不到符合「{q}」的路線[/]")
+                console.print(f"[red]找不到符合「{escape(q)}」的路線[/]")
                 return 1
             exact = [m for m in matches if m.rank == 0]
             if list_only or not (len(exact) == 1 or len(matches) == 1):
@@ -265,12 +271,13 @@ def query(
             others = len(matches) - 1
             if others:
                 console.print(
-                    f"[dim]另有 {others} 條名稱相近的路線，用 `tbp query {q} --list` 查看[/]"
+                    f"[dim]另有 {others} 條名稱相近的路線，"
+                    f"用 `tbp query {escape(q)} --list` 查看[/]"
                 )
         try:
             eta = await fetch_route_eta(settings, target[0], target[1], catalog=catalog)
         except RouteNotFoundError as e:
-            console.print(f"[red]{e}[/]")
+            console.print(f"[red]{escape(str(e))}[/]")
             return 1
         print_route_eta(console, eta, go_back)
         return 0

@@ -36,6 +36,8 @@ main{padding-top:6px;padding-bottom:30px;min-height:60vh}
 .badge{display:inline-block;padding:1px 8px;border-radius:2px;font-size:.8rem;font-weight:700;border:1px solid currentColor}
 .badge.ok{color:var(--ok)} .badge.no{color:var(--no)} .badge.sm{font-size:.68rem;padding:0 5px;margin-left:4px;vertical-align:1px}
 .badge.warn,div.badge.warn,p.badge.warn{display:block;background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-ink);padding:8px 12px;margin:10px 0;font-weight:500;border-radius:2px}
+span.badge.warn{display:inline-block;padding:1px 8px;margin:0;font-weight:700}
+span.badge.warn.sm{font-size:.68rem;padding:0 5px;margin-left:4px;vertical-align:1px}
 .errbox{max-width:1200px;margin:10px auto;padding:10px 16px;border:1px solid var(--no);color:var(--no);background:var(--surface)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:12px 0}
 .card{padding:10px 14px;border-right:1px solid var(--rule2)}

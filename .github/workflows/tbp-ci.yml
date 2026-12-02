@@ -6,6 +6,8 @@ on:
     paths: ["taipei-bus-pulse/**", ".github/workflows/tbp-ci.yml"]
   pull_request:
     paths: ["taipei-bus-pulse/**", ".github/workflows/tbp-ci.yml"]
+  # deploy.yml runs this workflow first and only deploys when it passes
+  workflow_call:
 
 permissions:
   contents: read
@@ -19,12 +21,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
         with:
+          version: "0.11.33"
           python-version: "3.12"
           enable-cache: true
           cache-dependency-glob: taipei-bus-pulse/uv.lock
-      - run: uv sync --frozen
+      # --locked fails when uv.lock is out of date with pyproject.toml (--frozen would not)
+      - run: uv sync --locked
       - name: Lint
         run: uv run ruff check .
       - name: Format
@@ -33,3 +39,18 @@ jobs:
         run: uv run mypy src
       - name: Tests
         run: uv run pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build the image (pinned base images)
+        run: docker build -f deploy/Dockerfile -t taipei-bus-pulse:ci .
+      - name: Smoke test the image
+        run: |
+          docker run --rm taipei-bus-pulse:ci --help > /dev/null
+          docker run --rm --entrypoint python taipei-bus-pulse:ci -c "import tbp, duckdb, pyarrow; print(tbp.__version__)"
+      - name: Compose file is valid
+        run: docker compose -f deploy/docker-compose.yml config --quiet

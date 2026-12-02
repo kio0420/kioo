@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>星語塔羅</title>
+  <!-- CSP: the sha256 is the theme script below; recompute it if that script changes. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-K/c+nhEM1Zox/Yp5Ljb7GrCc48S1Bik6Q4UQLykpLIA='; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>
     // 在樣式載入前套用主題，避免閃爍
     try {
@@ -122,7 +125,9 @@
   </dialog>
 
   <div class="deco-divider" aria-hidden="true"></div>
-  <footer class="site-footer">塔羅僅供參考與自我探索，重要決定請以自身判斷為主。</footer>
+  <footer class="site-footer">塔羅僅供參考與自我探索，重要決定請以自身判斷為主。
+    <small class="site-credits">牌面：1909 年 Pamela Colman Smith 繪製之萊德偉特原版（公有領域）。深色主題星雲：NGC 6751，<a href="https://esahubble.org/images/opo0012a/" target="_blank" rel="noopener">NASA/ESA and The Hubble Heritage Team (STScI/AURA)</a>，<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY 4.0</a>，經縮放、模糊與格式轉換。詳見 <a href="img/cards/CREDITS.md">牌面</a>、<a href="img/deco/CREDITS.md">裝飾圖</a> 來源說明。</small>
+  </footer>
 
   <script src="js/store.js"></script>
   <script src="js/data/major.js"></script>

@@ -5,7 +5,7 @@ import { h } from '../dom';
 import { getLang, t } from '../i18n';
 import { mountPage } from '../layout';
 import { originSection } from '../origin';
-import { loadProgress } from '../storage';
+import { clearProgress, loadProgress } from '../storage';
 
 const MODES: { mode: Mode; n: number; mins: string }[] = [
   { mode: 'full', n: 288, mins: '40–60' },
@@ -31,11 +31,24 @@ export function render(): void {
       const resumes = MODES.map((m) => ({ m, p: loadProgress(m.mode) }))
         .filter((x) => x.p && Object.keys(x.p.answers).length > 0);
       if (resumes.length) {
-        wrap.append(h('section', { class: 'card resume', 'aria-label': t('resumeTitle') },
-          resumes.map(({ m, p }) => h('p', null,
+        const section = h('section', { class: 'card resume', 'aria-label': t('resumeTitle') });
+        for (const { m, p } of resumes) {
+          const row: HTMLElement = h('p', { class: 'resume-row' },
             h('a', { class: 'btn btn-primary', href: `quiz.html?mode=${m.mode}` },
               `${t('resumeBtn')}（${t('mode' + cap(m.mode))}）`),
-            ` ${t('resumeInfo')} ${Object.keys(p!.answers).length}/${m.n}`))));
+            ` ${t('resumeInfo')} ${Object.keys(p!.answers).length}/${m.n} `,
+            h('button', {
+              type: 'button', class: 'btn',
+              onclick: () => {
+                clearProgress(m.mode);
+                row.remove();
+                if (!section.querySelector('.resume-row')) section.remove();
+              },
+            }, t('resumeDelete')));
+          section.append(row);
+        }
+        section.append(h('p', { class: 'muted small' }, t('resumePrivacy')));
+        wrap.append(section);
       }
 
       wrap.append(h('section', { id: 'modes', 'aria-labelledby': 'modes-h' },

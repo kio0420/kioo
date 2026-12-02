@@ -8,6 +8,8 @@
   const TOPIC_LABEL = { general: "綜合", love: "感情", career: "事業" };
 
   const $ = (sel, root = document) => root.querySelector(sel);
+  // 只查自有鍵：匯入的 topic 若是 "constructor" 之類，不能查到 Object.prototype 上的東西
+  const topicLabel = (t) => (Object.prototype.hasOwnProperty.call(TOPIC_LABEL, t) ? TOPIC_LABEL[t] : "綜合");
   const esc = UI.escapeHtml;
 
   // ---------- 資料 ----------
@@ -44,11 +46,25 @@
     return saveAll(all().filter((r) => r.id !== id));
   }
 
+  // 匯入上限：分頁不會被超大的檔案卡死，也不會超出 localStorage 容量（約 5 MB）。
+  const IMPORT_MAX_BYTES = 5 * 1024 * 1024;
+  const IMPORT_MAX_READINGS = 2000;
+  const MAX_LEN = { id: 64, spreadId: 40, spreadName: 40, question: 100, note: 5000, position: 40 };
+  const shortStr = (v, max) => v == null || (typeof v === "string" && v.length <= max);
+
   function isValidRecord(r) {
-    return r && typeof r.id === "string" && typeof r.time === "string" &&
+    if (!r || typeof r !== "object") return false;
+    const spread = SPREADS.find((s) => s.id === r.spreadId);
+    return typeof r.id === "string" && r.id.length > 0 && r.id.length <= MAX_LEN.id &&
+      typeof r.time === "string" &&
       /^\d{4}-\d{2}-\d{2}T[\d:.]+(Z|[+-]\d{2}:\d{2})?$/.test(r.time) && !isNaN(new Date(r.time)) &&
-      Array.isArray(r.cards) &&
-      r.cards.every((c) => c && UI.getCard(c.cardId) && typeof c.reversed === "boolean");
+      shortStr(r.spreadId, MAX_LEN.spreadId) && shortStr(r.spreadName, MAX_LEN.spreadName) &&
+      shortStr(r.question, MAX_LEN.question) && shortStr(r.note, MAX_LEN.note) &&
+      (r.topic == null || Object.prototype.hasOwnProperty.call(TOPIC_LABEL, r.topic)) &&
+      Array.isArray(r.cards) && r.cards.length >= 1 && r.cards.length <= 10 &&
+      (!spread || r.cards.length === spread.positions.length) &&
+      r.cards.every((c) => c && UI.getCard(c.cardId) && typeof c.reversed === "boolean" &&
+        shortStr(c.position, MAX_LEN.position));
   }
 
   // ---------- 匯出／匯入 ----------
@@ -80,15 +96,17 @@
     }
     const readings = Array.isArray(data) ? data : data && data.readings;
     if (!Array.isArray(readings)) throw new Error("找不到占卜紀錄資料。");
+    if (readings.length > IMPORT_MAX_READINGS) throw new Error(`紀錄超過 ${IMPORT_MAX_READINGS} 筆，請分批匯入。`);
 
-    const list = all();
+    const before = all();
+    const list = before.slice();
     const ids = new Set(list.map((r) => r.id));
     let added = 0, skipped = 0;
     readings.forEach((r) => {
       if (!isValidRecord(r) || ids.has(r.id)) { skipped++; return; }
       list.push({
         id: r.id, time: r.time, spreadId: String(r.spreadId || ""), spreadName: String(r.spreadName || ""),
-        question: String(r.question || ""), topic: String(r.topic || "general"),
+        question: String(r.question || ""), topic: r.topic || "general",
         cards: r.cards.map((c) => ({ position: String(c.position || ""), cardId: c.cardId, reversed: c.reversed })),
         note: String(r.note || "")
       });
@@ -96,18 +114,25 @@
       added++;
     });
     list.sort((a, b) => b.time.localeCompare(a.time));
-    saveAll(list);
 
     let dailyAdded = 0;
+    let daily = null;
     if (data && data.daily && typeof data.daily === "object") {
-      const daily = Store.get("daily", {});
+      daily = Store.get("daily", {});
       Object.entries(data.daily).forEach(([date, d]) => {
-        if (/^\d{4}-\d{2}-\d{2}$/.test(date) && !daily[date] && d && UI.getCard(d.cardId)) {
-          daily[date] = { cardId: d.cardId, reversed: !!d.reversed, revealedAt: String(d.revealedAt || "") };
+        if (/^\d{4}-\d{2}-\d{2}$/.test(date) && !Object.prototype.hasOwnProperty.call(daily, date) && d && UI.getCard(d.cardId)) {
+          daily[date] = { cardId: d.cardId, reversed: !!d.reversed, revealedAt: String(d.revealedAt || "").slice(0, 40) };
           dailyAdded++;
         }
       });
-      Store.set("daily", daily);
+    }
+
+    // 寫入失敗（多半是容量已滿）時不能回報成功：原有資料保持不變並告知使用者
+    const QUOTA = "瀏覽器的儲存空間不足，這次匯入沒有寫入任何資料，原有紀錄未變動。可以先匯出備份、刪除部分紀錄後再試。";
+    if (added && !saveAll(list)) throw new Error(QUOTA);
+    if (dailyAdded && !Store.set("daily", daily)) {
+      if (added) saveAll(before); // 還原占卜紀錄，讓兩者一致
+      throw new Error(QUOTA);
     }
     return { added, skipped, dailyAdded };
   }
@@ -136,7 +161,7 @@
 
     const readingsHtml = list.length ? list.map((r) => `
       <button class="journal-item ${r.id === selectedId ? "active" : ""}" data-record="${esc(r.id)}">
-        <span class="journal-meta">${formatTime(r.time)}・${esc(r.spreadName)}・${TOPIC_LABEL[r.topic] || "綜合"}</span>
+        <span class="journal-meta">${formatTime(r.time)}・${esc(r.spreadName)}・${topicLabel(r.topic)}</span>
         <strong>${r.question ? esc(r.question) : "（未填寫問題）"}</strong>
         <span class="journal-cards">${r.cards.map(cardBrief).join("、")}</span>
         ${r.note ? `<span class="journal-note-flag">✎ 有筆記</span>` : ""}
@@ -171,7 +196,7 @@
         <div class="journal-head">
           <div>
             <h2>${esc(r.spreadName)}</h2>
-            <p class="muted">${formatTime(r.time)}・${TOPIC_LABEL[r.topic] || "綜合"}</p>
+            <p class="muted">${formatTime(r.time)}・${topicLabel(r.topic)}</p>
           </div>
           <div class="actions">
             ${window.TarotShare ? `<button class="btn small primary" data-share-record="${esc(r.id)}">分享圖片</button>` : ""}
@@ -237,6 +262,11 @@
     $("#import-file").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      if (file.size > IMPORT_MAX_BYTES) {
+        alert(`匯入失敗：檔案超過 ${IMPORT_MAX_BYTES / 1024 / 1024} MB，不像是本站匯出的備份檔。`);
+        e.target.value = "";
+        return;
+      }
       file.text().then((text) => {
         try {
           const res = importJSON(text);

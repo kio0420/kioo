@@ -200,3 +200,57 @@ def test_buffer_limit_triggers_flush(settings: Settings) -> None:
     c._maybe_flush()
     assert c.buffered == 0
     assert count(s, "bus_events", "city = 'NTPC'") == 30
+
+
+def _bus_payload_with_bad_route(city: City) -> bytes:
+    import gzip
+    import json
+
+    obj = json.loads(gzip.decompress(fixture_bytes(city, FeedName.BUS_DATA)).decode("utf-8-sig"))
+    obj["BusInfo"][0]["RouteID"] = "99999999999"  # does not fit the int32 sub_route_id column
+    return gzip.compress(json.dumps(obj, ensure_ascii=False).encode())
+
+
+@respx.mock
+async def test_one_out_of_range_value_does_not_block_or_duplicate(settings: Settings) -> None:
+    """One bad row used to fail the whole table, rewrite the other city's partition on every
+    retry, and finally drop everything while counting it as written."""
+    for city in (TPE, NTPC):
+        for feed in DYNAMIC_FEEDS:
+            content = (
+                _bus_payload_with_bad_route(city)
+                if (city, feed) == (TPE, FeedName.BUS_DATA)
+                else fixture_bytes(city, feed)
+            )
+            respx.get(feed_url(city, feed)).mock(
+                return_value=httpx.Response(200, content=content, headers={"Last-Modified": "x"})
+            )
+    c = make_collector(settings)
+    async with c.client:
+        await c.poll_once()
+    for _ in range(3):
+        c.flush()
+
+    ntpc_parts = list((settings.lake_dir / "bus_positions").glob("city=NTPC/date=*/part-*"))
+    assert len(ntpc_parts) == 1  # written once, not once per retry
+    tpe_rows = count(settings, "bus_positions", "city = 'TPE'")
+    tpe_stats = c.stats[(TPE, FeedName.BUS_DATA)]
+    assert tpe_rows > 0 and tpe_stats.dropped == 1
+    assert tpe_stats.written == tpe_rows  # dropped rows are not counted as written
+    assert c.buffered == 0
+    assert not list(settings.lake_dir.rglob("*.tmp"))
+
+
+def test_append_records_is_all_or_nothing(settings: Settings) -> None:
+    from datetime import UTC, datetime
+
+    import pyarrow as pa
+
+    from tbp.storage import lake
+
+    good = parse_feed(NTPC, FeedName.BUS_DATA, fixture_bytes(NTPC, FeedName.BUS_DATA))
+    rows = lake.snapshot_rows(good, good.records)
+    bad = dict(rows[0], city="TPE", sub_route_id=99999999999)
+    with pytest.raises((pa.ArrowInvalid, OverflowError)):
+        lake.append_records(settings.lake_dir, "bus_positions", [*rows, bad], datetime.now(UTC))
+    assert not list(settings.lake_dir.rglob("*.parquet*"))  # nothing written, nothing staged

@@ -12,7 +12,7 @@ let IDX, route, token = 0;
 const dec = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 function parseHash() {
   const p = location.hash.replace(/^#\/?/, '').split('/').map(dec);
-  return { county: p[0] || '新北市', dist: p[1] || null, cand: p[2] || null, tab: TABS[p[3]] ? p[3] : 'A' };
+  return { county: p[0] || '新北市', dist: p[1] || null, cand: p[2] || null, tab: Object.hasOwn(TABS, p[3] ?? '') ? p[3] : 'A' }; // hasOwn: '#…/constructor' must not match
 }
 const hashOf = (r) => '#' + [r.county, r.dist, r.cand, r.tab].map((x) => encodeURIComponent(x ?? '')).join('/');
 function go(patch) { const r = { ...route, ...patch }; location.hash = hashOf(r); }

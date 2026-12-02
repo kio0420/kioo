@@ -190,8 +190,19 @@ def append_records(
     table: str,
     rows: Sequence[Mapping[str, Any]],
     written_at: datetime | None = None,
+    *,
+    rejected: list[Mapping[str, Any]] | None = None,
 ) -> list[Path]:
-    """Write rows as new part files, one per (city, Taipei date). Rows must carry ``city``."""
+    """Write rows as new part files, one per (city, Taipei date). Rows must carry ``city``.
+
+    All-or-nothing: every part file is written to a temporary name first and only renamed
+    into place when all of them succeeded, so a failure never leaves some partitions written
+    (which a retry would then duplicate).
+
+    Rows that cannot be stored (a value out of range for the column type, a missing city or
+    timestamp) raise, unless ``rejected`` is given: then they are appended to it and the
+    remaining rows are written.
+    """
     if not rows:
         return []
     schema = SCHEMAS[table]
@@ -199,21 +210,63 @@ def append_records(
     written_at = (written_at or datetime.now(UTC)).astimezone(TAIPEI)
     groups: dict[tuple[City, date], list[Mapping[str, Any]]] = defaultdict(list)
     for row in rows:
-        city = City(row["city"])
-        groups[(city, taipei_date(row[pcol]))].append(row)
+        try:
+            key = (City(row["city"]), taipei_date(row[pcol]))
+        except (KeyError, ValueError, TypeError, AttributeError):
+            if rejected is None:
+                raise
+            rejected.append(row)
+            continue
+        groups[key].append(row)
 
-    paths: list[Path] = []
+    tables: list[tuple[City, date, pa.Table]] = []
     for (city, day), group in sorted(groups.items()):
-        pdir = partition_dir(lake_dir, table, city, day)
-        pdir.mkdir(parents=True, exist_ok=True)
-        path = pdir / f"part-{written_at:%H%M%S}-{uuid.uuid4().hex[:8]}.parquet"
-        data = [{c: _plain(r.get(c)) for c in schema.names} for r in group]
-        tbl = pa.Table.from_pylist(data, schema)
-        tmp = path.with_suffix(".parquet.tmp")
-        pq.write_table(tbl, tmp, compression="zstd")
+        tbl = _to_table(group, schema, rejected)
+        if tbl is not None:
+            tables.append((city, day, tbl))
+
+    staged: list[tuple[Path, Path]] = []
+    try:
+        for city, day, tbl in tables:
+            pdir = partition_dir(lake_dir, table, city, day)
+            pdir.mkdir(parents=True, exist_ok=True)
+            path = pdir / f"part-{written_at:%H%M%S}-{uuid.uuid4().hex[:8]}.parquet"
+            tmp = path.with_suffix(".parquet.tmp")
+            staged.append((tmp, path))
+            pq.write_table(tbl, tmp, compression="zstd")
+    except BaseException:
+        for tmp, _ in staged:
+            tmp.unlink(missing_ok=True)
+        raise
+    for tmp, path in staged:
         tmp.rename(path)
-        paths.append(path)
-    return paths
+    return [path for _, path in staged]
+
+
+_CONVERSION_ERRORS = (pa.ArrowInvalid, pa.ArrowTypeError, OverflowError, TypeError, ValueError)
+
+
+def _to_table(
+    group: Sequence[Mapping[str, Any]],
+    schema: pa.Schema,
+    rejected: list[Mapping[str, Any]] | None,
+) -> pa.Table | None:
+    """Convert rows to an Arrow table; with ``rejected``, isolate rows that do not convert."""
+    data = [{c: _plain(r.get(c)) for c in schema.names} for r in group]
+    try:
+        return pa.Table.from_pylist(data, schema)
+    except _CONVERSION_ERRORS:
+        if rejected is None:
+            raise
+    good: list[dict[str, Any]] = []
+    for row, plain in zip(group, data, strict=True):
+        try:
+            pa.Table.from_pylist([plain], schema)
+        except _CONVERSION_ERRORS:
+            rejected.append(row)
+            continue
+        good.append(plain)
+    return pa.Table.from_pylist(good, schema) if good else None
 
 
 def write_partition(root: Path, table: str, city: City | str, day: date, tbl: pa.Table) -> Path:
@@ -322,6 +375,11 @@ def compact(
     con = duckdb.connect()
     try:
         con.execute("SET TimeZone = 'UTC'")
+        # Spill to <data_dir>/.duckdb_tmp (the lake lives in <data_dir>/lake): the default
+        # relative ".tmp" is not writable in the Docker image or under systemd.
+        spill = lake_dir.parent / ".duckdb_tmp"
+        spill.mkdir(parents=True, exist_ok=True)
+        con.execute(f"SET temp_directory = {_sql_str(spill)}")
         con.execute(
             f"COPY ({select}) TO {_sql_str(tmp)} "
             "(FORMAT parquet, COMPRESSION zstd, ROW_GROUP_SIZE_BYTES '128MB')"
@@ -368,9 +426,15 @@ def prune(
     cities: Sequence[City] | None = None,
     today: date | None = None,
 ) -> list[Path]:
-    """Delete raw partitions older than ``retention_days``. Static snapshots are kept."""
+    """Delete raw partitions older than ``retention_days``. Static snapshots are kept.
+
+    Whatever the setting, today's and yesterday's partitions are never deleted: the collector
+    may still be writing to them, and a mistyped retention must not wipe the live data.
+    """
+    if retention_days < 1:
+        raise ValueError(f"retention_days must be >= 1 (got {retention_days})")
     today = today or datetime.now(TAIPEI).date()
-    cutoff = today - timedelta(days=retention_days)
+    cutoff = min(today - timedelta(days=retention_days), today - timedelta(days=1))
     removed: list[Path] = []
     for table in tables:
         for city, day in partitions(lake_dir, table):

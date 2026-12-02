@@ -113,8 +113,10 @@ def main():
     dgeo_file = ROOT / "geo" / "districts-paths.json"
     dgeo = dgeo_file.read_text(encoding="utf-8") if dgeo_file.exists() else "{}"
     page = (ROOT / "template.html").read_text(encoding="utf-8")
-    # Escape "</" so JSON can never close the <script> element early.
-    as_script = lambda s: s.replace("</", "<\\/")
+    # The JSON goes inside <script type="application/json">. Escaping only "</" is not enough:
+    # "<!--<script" in a string would make the HTML parser swallow the rest of the page. "<",
+    # ">" and "&" can only occur inside JSON strings, so \\uXXXX escapes keep it valid JSON.
+    as_script = lambda s: s.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     page = page.replace("__GEO__", as_script(geo)).replace("__DGEO__", as_script(dgeo)).replace(
         "__SNAPSHOT__", as_script(json.dumps(snap, ensure_ascii=False, separators=(",", ":")))
     )

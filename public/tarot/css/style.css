@@ -507,3 +507,5 @@ textarea {
 }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .deco-nebula { display: none; } }
 @media (max-width: 640px) { :root:not([data-theme="light"]) .deco-nebula { opacity: .24; } }
+.site-credits { display: block; margin-top: .6em; font-size: .75rem; letter-spacing: normal; line-height: 1.6; opacity: .85; }
+.site-credits a { color: inherit; }

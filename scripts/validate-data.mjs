@@ -75,6 +75,16 @@ for (const it of ideologies) {
   }
 }
 
+// --- no markup in data text ---
+// Data strings are rendered as text, but some pages build HTML strings (method.ts); a "<" or
+// ">" in a name, label or question would be markup waiting to happen, so none are allowed.
+const noMarkup = (v, where) => {
+  if (typeof v === 'string') expect(!/[<>]/.test(v), `${where}: contains "<" or ">"`);
+  else if (Array.isArray(v)) v.forEach((x, i) => noMarkup(x, `${where}[${i}]`));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) noMarkup(x, `${where}.${k}`);
+};
+for (const f of fs.readdirSync(path.join(ROOT, 'data')).filter((n) => n.endsWith('.json'))) noMarkup(load(f), f);
+
 if (errors.length) {
   console.error(`FAIL (${errors.length} problems):`);
   for (const e of errors.slice(0, 50)) console.error('  - ' + e);
@@ -83,4 +93,5 @@ if (errors.length) {
 console.log('axes: 12 in canonical order, 7 labels each');
 console.log('questions: 288 total, 24 per axis, 3 per (axis, level), levels 1-8, pole/level consistent');
 console.log('ideologies: 38, 4 coords each in [0,100]');
+console.log('text: no "<" or ">" in any data string');
 console.log('PASS');

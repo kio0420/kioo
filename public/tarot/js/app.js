@@ -85,11 +85,11 @@
     const front = card ? `
       <div class="face front ${suitClass}">
         <div class="face-content">
-          <img class="card-art" src="img/cards/${card.id}.jpg" alt="" loading="lazy" decoding="async">
+          <img class="card-art" src="img/cards/${escapeHtml(card.id)}.jpg" alt="" loading="lazy" decoding="async">
           <span class="corner">${cardLabel(card)}</span>
           <span class="symbol">${cardSymbol(card)}</span>
-          <span class="cname">${card.name}</span>
-          <span class="ename">${card.nameEn}</span>
+          <span class="cname">${escapeHtml(card.name)}</span>
+          <span class="ename">${escapeHtml(card.nameEn)}</span>
         </div>
       </div>` : "";
     return `
@@ -276,7 +276,7 @@
     const key = reversed ? "reversed" : "upright";
     const topic = currentMeta.topic;
     let extra = "";
-    if (TOPIC_LABEL[topic]) {
+    if (Object.prototype.hasOwnProperty.call(TOPIC_LABEL, topic)) {
       extra = `<p class="topic"><b>${TOPIC_LABEL[topic]}：</b>${card[topic][key]}</p>`;
     }
     let verdict = "";
@@ -480,7 +480,7 @@
 
   function initTheme() {
     let t = window.TarotStore.get("theme", "system");
-    if (!THEMES[t]) t = "system";
+    if (!Object.prototype.hasOwnProperty.call(THEMES, t)) t = "system"; // 只認自有鍵（"constructor" 等原型屬性不算）
     applyTheme(t);
     $("#theme-toggle").addEventListener("click", () => {
       const order = Object.keys(THEMES);

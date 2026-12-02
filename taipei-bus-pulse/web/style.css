@@ -195,3 +195,10 @@ footer a { color: inherit; }
   .maplibregl-ctrl-bottom-left { bottom: var(--panel-h, 0px); }
   #error { bottom: auto; top: 110px; }
 }
+
+/* formerly inline style attributes (the CSP has no 'unsafe-inline') */
+.title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#legend .lg-ok { background: #2b8a3e; }
+#legend .lg-warn { background: #e8590c; }
+#legend .lg-off { background: #868e96; }
+#legend .lg-sel { background: #e03131; }

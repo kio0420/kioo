@@ -10,14 +10,44 @@
   var POOLS = [["all", "全部"], ["major", "大阿爾克那"], ["minor", "小阿爾克那"]];
 
   // ---------- 資料 ----------
+  // localStorage 是整個 kio0420.github.io 共用的，讀回的內容一律重建、正規化：
+  // 數值欄位轉成非負有限數，牌 id 與設定值只接受已知的值（統計會直接組成 HTML）。
+  function num(v) { v = Number(v); return isFinite(v) && v >= 0 ? v : 0; }
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function oneOf(v, list, fallback) {
+    return list.some(function (x) { return x[0] === v; }) ? v : fallback;
+  }
   function load() {
     var d = Store ? Store.get("quiz", null) : null;
-    if (!d || typeof d !== "object" || !d.cards) d = {};
-    d.version = 1;
-    d.cards = d.cards || {};
-    d.totals = d.totals || { answered: 0, correct: 0 };
-    d.settings = d.settings || { mode: "pick", pool: "all", reversed: true };
-    return d;
+    var out = {
+      version: 1, cards: {},
+      totals: { answered: 0, correct: 0 },
+      settings: { mode: "pick", pool: "all", reversed: true }
+    };
+    if (!d || typeof d !== "object") return out;
+    var known = {};
+    CARDS.forEach(function (c) { known[c.id] = true; });
+    if (d.cards && typeof d.cards === "object") {
+      Object.keys(d.cards).forEach(function (id) {
+        var c = d.cards[id];
+        if (!own(known, id) || !c || typeof c !== "object") return;
+        out.cards[id] = {
+          seen: num(c.seen), correct: num(c.correct), wrong: num(c.wrong),
+          weight: Math.min(Math.max(num(c.weight), 1), 16)
+        };
+      });
+    }
+    if (d.totals && typeof d.totals === "object") {
+      out.totals = { answered: num(d.totals.answered), correct: num(d.totals.correct) };
+    }
+    if (d.settings && typeof d.settings === "object") {
+      out.settings = {
+        mode: oneOf(d.settings.mode, MODES, "pick"),
+        pool: oneOf(d.settings.pool, POOLS, "all"),
+        reversed: d.settings.reversed !== false
+      };
+    }
+    return out;
   }
   var data = load();
   function save() { if (Store) Store.set("quiz", data); }
@@ -206,7 +236,7 @@
       .sort(function (a, b) { return data.cards[b.id].weight - data.cards[a.id].weight; })
       .slice(0, 5);
     var h = '<div class="panel quiz-stats"><h3>學習統計</h3><div class="quiz-stat-grid">' +
-      '<div><b>' + pct(t.correct, t.answered) + '</b><span class="muted">總正確率（' + t.correct + "/" + t.answered + "）</span></div>" +
+      '<div><b>' + pct(t.correct, t.answered) + '</b><span class="muted">總正確率（' + esc(t.correct) + "/" + esc(t.answered) + "）</span></div>" +
       '<div><b>' + pct(session.correct, session.answered) + '</b><span class="muted">本次正確率（' + session.correct + "/" + session.answered + "）</span></div>" +
       '<div><b>' + session.streak + '</b><span class="muted">連續答對（最高 ' + session.best + "）</span></div></div>" +
       '<div class="quiz-progress-label"><span>學習進度</span><span>' + mastered + " / " + total + "</span></div>" +
@@ -216,7 +246,7 @@
     else h += '<ol class="quiz-weak">' + weak.map(function (c) {
       var r = data.cards[c.id];
       return '<li><button type="button" class="link" data-card="' + c.id + '">' + esc(c.name) + "</button>" +
-        '<span class="muted">答對 ' + r.correct + "／答錯 " + r.wrong + "（權重 " + (Math.round(r.weight * 10) / 10) + "）</span></li>";
+        '<span class="muted">答對 ' + esc(r.correct) + "／答錯 " + esc(r.wrong) + "（權重 " + esc(Math.round(r.weight * 10) / 10) + "）</span></li>";
     }).join("") + "</ol>";
     h += '<button type="button" class="btn quiz-reset" data-act="reset">重設學習紀錄</button></div>';
     return h;

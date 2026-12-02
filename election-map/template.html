@@ -271,6 +271,7 @@ footer a { color: inherit; }
   <footer>
     <span id="foot-src"></span>
     <span id="foot-note">評級分「穩固 / 傾向 / 微傾 / 拉鋸」。拉鋸州以最新民調領先者標示為「些微領先」。民調與預測不是選舉結果。</span>
+    <span id="foot-credit">資料與圖資：歷屆結果整理自 <a href="https://github.com/fivethirtyeight/election-results" target="_blank" rel="noopener">FiveThirtyEight election-results</a>、<a href="https://electionlab.mit.edu/data" target="_blank" rel="noopener">MIT Election Data + Science Lab</a>、<a href="https://github.com/eigentaylor/margin-matters" target="_blank" rel="noopener">eigentaylor/margin-matters</a>（轉錄自 Wikipedia）與美國眾議院書記官處，經本站轉換格式與彙整，授權以各原始來源為準。州界取自 <a href="https://github.com/topojson/us-atlas" target="_blank" rel="noopener">us-atlas</a>（ISC 授權，源自美國人口普查局圖資）；選區邊界主要源自美國人口普查局 TIGER/Line（美國聯邦政府作品，屬公有領域），9 州的 2026 年新選區圖取自 <a href="https://github.com/rgao/redistricting_tracker" target="_blank" rel="noopener">rgao/redistricting_tracker</a>（Dave's Redistricting 匯出檔），各州來源見 repo 的 election-map/data/district-map-sources.json。</span>
   </footer>
 </div>
 
@@ -279,9 +280,27 @@ footer a { color: inherit; }
 <script type="application/json" id="dgeo">__DGEO__</script>
 <script>
 (function () {
-  const GEO = JSON.parse(document.getElementById("geo").textContent);
-  const SNAP = JSON.parse(document.getElementById("snapshot").textContent);
-  const DGEO_LIVE = JSON.parse(document.getElementById("dgeo").textContent);
+  // Data reaches the page through innerHTML templates, and many fields (seat counts, years,
+  // state codes) are interpolated without esc(). Neutralise markup characters once, where
+  // data enters the page, so no data string can open a tag or leave an attribute whichever
+  // template it ends up in. Applied to the embedded JSON, history files and live DB updates.
+  const SAFE_CH = { "<": "＜", ">": "＞", '"': "＂", "`": "｀" };
+  const safeStr = (v) => (/[<>"`]/.test(v) ? v.replace(/[<>"`]/g, (c) => SAFE_CH[c]) : v);
+  const clean = (v) => {
+    if (typeof v === "string") return safeStr(v);
+    if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) v[i] = clean(v[i]); return v; }
+    if (v && typeof v === "object") {
+      for (const k of Object.keys(v)) {
+        const val = clean(v[k]); const sk = safeStr(k);
+        if (sk !== k) delete v[k];
+        v[sk] = val;
+      }
+    }
+    return v;
+  };
+  const GEO = clean(JSON.parse(document.getElementById("geo").textContent));
+  const SNAP = clean(JSON.parse(document.getElementById("snapshot").textContent));
+  const DGEO_LIVE = clean(JSON.parse(document.getElementById("dgeo").textContent));
   let DGEO = DGEO_LIVE;
   const NS = "http://www.w3.org/2000/svg";
   const RATINGS = ["Safe D", "Likely D", "Lean D", "Toss-up", "Lean R", "Likely R", "Safe R"];
@@ -289,7 +308,8 @@ footer a { color: inherit; }
   // Past years reuse the rating scale for the winning margin: ≥15 points, 5–15, under 5.
   const RATING_ZH_RESULT = { "Other": "第三勢力勝", "Safe D": "民主 大勝", "Likely D": "民主 勝", "Lean D": "民主 險勝", "Toss-up": "兩黨平分", "Lean R": "共和 險勝", "Likely R": "共和 勝", "Safe R": "共和 大勝" };
   let RATING_ZH = RATING_ZH_FORECAST;
-  // "Other": a state won by neither major party (Wallace 1968, unpledged electors 1960).
+  // "Other": a state won by neither major party (Wallace 1968, unpledged electors 1960), and
+  // Senate/governor races won by an independent (Murkowski 2010, Ventura 1998, King, Sanders).
   const RATING_VAR = { "Other": "--other", "Safe D": "--safe-d", "Likely D": "--likely-d", "Lean D": "--lean-d", "Toss-up": "--toss", "Lean R": "--lean-r", "Likely R": "--likely-r", "Safe R": "--safe-r" };
   const SCORE = { "Safe D": 3, "Likely D": 2, "Lean D": 1, "Toss-up": 0, "Lean R": -1, "Likely R": -2, "Safe R": -3 };
   const CH = {
@@ -312,7 +332,7 @@ footer a { color: inherit; }
   let meta = Object.assign({}, SNAP.meta);
   let live = false;
   let chamber = "senate", party = null, selected = null, dsel = null;
-  try { const h = location.hash.slice(1); if (CH[h] && h !== "pres") chamber = h; } catch (e) {}
+  try { const h = location.hash.slice(1); if (Object.hasOwn(CH, h) && h !== "pres") chamber = h; } catch (e) {}
 
   const $ = (id) => document.getElementById(id);
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -892,10 +912,10 @@ footer a { color: inherit; }
     const split = r.evSplit ? Object.entries(r.evSplit).map(([k, v]) => (k === "D" ? "民主 " : "共和 ") + v).join("、") : "";
     return `<h2>${esc(name)} · ${year} ${CH[chamber].name}${r.special ? "（補選）" : ""}${r.oddYear ? `（${r.oddYear} 年）` : ""}</h2>
       <div>${chipFor(r.rating)}${flipTag(r)}</div>
-      <div class="cands">${cand(r.dem, r.demPct, "--dem", r.winner === "D" || r.winner === "I")}${cand(r.rep, r.repPct, "--rep", r.winner === "R")}${r.other ? cand(r.other.name, r.other.pct, "--other", r.winner === "O") : ""}</div>
-      ${m !== null && r.winner !== "O" ? `<p class="sub">得票差距：${m > 0 ? "民主 +" : "共和 +"}${Math.round(Math.abs(m) * 10) / 10} 個百分點</p>` : ""}
+      <div class="cands">${r.winner === "I" && r.other ? cand(r.other.name + "（無黨籍）", r.other.pct, "--other", true) : ""}${cand(r.dem, r.demPct, "--dem", r.winner === "D")}${cand(r.rep, r.repPct, "--rep", r.winner === "R")}${r.other && r.winner !== "I" ? cand(r.other.name, r.other.pct, "--other", r.winner === "O") : ""}</div>
+      ${m !== null && r.winner !== "O" && r.winner !== "I" ? `<p class="sub">得票差距：${m > 0 ? "民主 +" : "共和 +"}${Math.round(Math.abs(m) * 10) / 10} 個百分點</p>` : ""}
       ${r.ev ? `<p class="sub">選舉人票 ${r.ev} 張${split ? `（分配：${split}）` : ""}</p>` : ""}
-      ${r.winner === "I" ? `<p class="note">當選人為無黨籍，與民主黨同一黨團，地圖以民主黨色標示。</p>` : ""}
+      ${r.winner === "I" ? `<p class="note">當選人為無黨籍${r.caucus === "D" ? "，在參議院與民主黨同一黨團" : r.caucus === "R" ? "，在參議院與共和黨同一黨團" : ""}；地圖以第三勢力色標示。${r.dem == null && r.rep != null ? "民主黨候選人的得票未收錄或無人參選。" : r.rep == null && r.dem != null ? "共和黨候選人的得票未收錄或無人參選。" : ""}</p>` : ""}
       ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}
       <button class="tab" id="back">返回總覽</button>`;
   }
@@ -1002,8 +1022,8 @@ footer a { color: inherit; }
       const miss = [];
       for (const [k, r] of Object.entries(LIVE_RACES)) {
         if (!k.startsWith(chamber + "-")) continue;
-        if (chamber === "house") { for (const d of r.districts || []) if (verdictOf(d.rating, actualOfDistrict(r.state, d.district)).kind === "miss") miss.push(`<button class="row" data-st="${r.state}"><span class="ab">${esc(d.id)}</span><span>${chipFor(d.rating)}</span><span class="mg">${esc(actualShort(actualOfDistrict(r.state, d.district)))}</span></button>`); }
-        else if (verdictOf(ratingOf(r), actualOf(k)).kind === "miss") miss.push(`<button class="row" data-st="${r.state}"><span class="ab">${r.state}</span><span>${esc(GEO[r.state] ? GEO[r.state].name : r.state)}<br>${chipFor(ratingOf(r))}</span><span class="mg">${esc(actualShort(actualOf(k)))}</span></button>`);
+        if (chamber === "house") { for (const d of r.districts || []) if (verdictOf(d.rating, actualOfDistrict(r.state, d.district)).kind === "miss") miss.push(`<button class="row" data-st="${esc(r.state)}"><span class="ab">${esc(d.id)}</span><span>${chipFor(d.rating)}</span><span class="mg">${esc(actualShort(actualOfDistrict(r.state, d.district)))}</span></button>`); }
+        else if (verdictOf(ratingOf(r), actualOf(k)).kind === "miss") miss.push(`<button class="row" data-st="${esc(r.state)}"><span class="ab">${esc(r.state)}</span><span>${esc(GEO[r.state] ? GEO[r.state].name : r.state)}<br>${chipFor(ratingOf(r))}</span><span class="mg">${esc(actualShort(actualOf(k)))}</span></button>`);
       }
       missBlock = `<div><p class="sub"><b>預測落空</b>（${miss.length}）</p>${miss.length ? `<div class="list">${miss.join("")}</div>` : `<p class="note">目前沒有落空的已定案競賽。</p>`}</div>`;
     }
@@ -1078,7 +1098,7 @@ footer a { color: inherit; }
       try {
         const res = await fetch("history/" + y + ".json");
         if (!res.ok) throw new Error(res.status);
-        HIST[y] = await res.json();
+        HIST[y] = clean(await res.json());
       } catch (e) {
         $("status").textContent = y + " 年資料無法載入（本機開啟時請用 python3 -m http.server）";
         $("year-select").value = year;
@@ -1117,11 +1137,11 @@ footer a { color: inherit; }
     let pending = null;
     const later = () => { if (!pending) pending = requestAnimationFrame(() => { pending = null; render(); }); };
     db.collection("races").onSnapshot((snap) => {
-      for (const d of snap.docs) if (d.exists) LIVE_RACES[d.id] = d.data();
+      for (const d of snap.docs) if (d.exists) LIVE_RACES[safeStr(d.id)] = clean(d.data());
       live = true; later();
     }, () => { live = false; later(); });
     db.doc("meta/summary").onSnapshot((snap) => {
-      if (snap.exists) { meta = Object.assign({}, meta, snap.data()); }
+      if (snap.exists) { meta = Object.assign({}, meta, clean(snap.data())); }
       later();
     }, () => {});
   })();

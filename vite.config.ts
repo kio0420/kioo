@@ -9,8 +9,35 @@ for (const p of pages) {
   if (existsSync(f)) input[p] = f;
 }
 
+// Content-Security-Policy for the built pages (GitHub Pages cannot send headers, so it is a
+// meta tag). The pages share an origin with the other sites on kio0420.github.io, so a CSP
+// keeps a stray HTML injection from running scripts. Build only: the dev server needs
+// inline scripts and a websocket. style-src-attr: h() sets inline style attributes.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' https://fonts.googleapis.com",
+  "style-src-attr 'unsafe-inline'",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+
 export default defineConfig({
   base: './',
+  plugins: [
+    {
+      name: 'kioo-security-meta',
+      apply: 'build',
+      transformIndexHtml: () => [
+        { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' },
+        { tag: 'meta', attrs: { name: 'referrer', content: 'strict-origin-when-cross-origin' }, injectTo: 'head-prepend' },
+      ],
+    },
+  ],
   build: { rolldownOptions: { input } },
   test: { include: ['src/**/*.test.ts'] },
 });

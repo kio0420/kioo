@@ -19,18 +19,65 @@ from typing import Any
 
 import duckdb
 import pyarrow as pa
+import pyarrow.parquet as pq
 
 from tbp.config import Settings
 from tbp.feeds.client import FeedClient, FeedError
 from tbp.feeds.models import City, FeedName, FeedSnapshot, RouteInfo, StopInfo
 from tbp.storage import db
-from tbp.storage.lake import partitions, record_to_row, write_partition
+from tbp.storage.lake import (
+    partition_dates,
+    partition_dir,
+    partitions,
+    record_to_row,
+    write_partition,
+)
 
 log = logging.getLogger(__name__)
 
 
 class StaticDataError(ValueError):
-    """GetRoute contradicts itself (a sub route mapped to two different routes)."""
+    """The static data is unusable: contradictory, empty, or suspiciously small."""
+
+
+# Sanity limits for a new snapshot (overridable with ``tbp sync-static --force``): an empty or
+# shrunken GetRoute/GetStop would otherwise replace the routes used by the API, derive and
+# query. Real day-to-day changes are a few routes at most.
+MIN_KEEP_RATIO = 0.5
+MAX_INVALID_RATIO = 0.2
+
+
+def _previous_rows(settings: Settings, table: str, city: City) -> int | None:
+    root = settings.lake_dir / "static"
+    days = partition_dates(root, table, city)
+    if not days:
+        return None
+    path = partition_dir(root, table, city, days[-1]) / "data.parquet"
+    return int(pq.ParquetFile(path).metadata.num_rows) if path.exists() else None
+
+
+def check_snapshot(
+    settings: Settings,
+    city: City,
+    snaps: dict[str, FeedSnapshot[Any]],
+    tables: dict[str, pa.Table],
+) -> None:
+    """Raise StaticDataError when the new snapshot looks broken (see MIN_KEEP_RATIO)."""
+    for feed, snap in snaps.items():
+        total = len(snap.records) + snap.invalid_count
+        if total and snap.invalid_count / total > MAX_INVALID_RATIO:
+            raise StaticDataError(
+                f"{city.value} {feed}: {snap.invalid_count} of {total} records are invalid"
+            )
+    for table, tbl in tables.items():
+        if tbl.num_rows == 0:
+            raise StaticDataError(f"{city.value} {table}: the new snapshot has no rows")
+        prev = _previous_rows(settings, table, city)
+        if prev and tbl.num_rows < prev * MIN_KEEP_RATIO:
+            raise StaticDataError(
+                f"{city.value} {table}: {tbl.num_rows} rows vs {prev} in the previous snapshot "
+                "(use --force to accept)"
+            )
 
 
 @dataclass(frozen=True)
@@ -132,8 +179,14 @@ def store(
     settings: Settings,
     routes: FeedSnapshot[RouteInfo],
     stops: FeedSnapshot[StopInfo],
+    *,
+    force: bool = False,
 ) -> StaticSyncResult:
-    """Write one city's already-fetched static snapshots to the lake and DuckDB."""
+    """Write one city's already-fetched static snapshots to the lake and DuckDB.
+
+    Unless ``force``, a snapshot that is empty, mostly invalid or much smaller than the
+    previous one is rejected with StaticDataError and nothing is written.
+    """
     city = routes.city
     if stops.city != city:
         raise ValueError(f"routes are {city.value} but stops are {stops.city.value}")
@@ -141,6 +194,13 @@ def store(
     rt = _table(route_rows, db.ROUTES_SCHEMA)
     srt = _table(sub_rows, db.SUB_ROUTES_SCHEMA)
     st = stops_table(city, stops.records)
+    if not force:
+        check_snapshot(
+            settings,
+            city,
+            {"GetRoute": routes, "GetStop": stops},
+            {"routes": rt, "sub_routes": srt, "stops": st},
+        )
     day = routes.update_time.date()  # update_time is Asia/Taipei aware
     static_root = settings.lake_dir / "static"
     write_partition(static_root, "routes", city, day, rt)
@@ -207,7 +267,9 @@ def _unmapped_sub_routes(
     return int(row[0]) if row else 0
 
 
-async def run(settings: Settings, cities: Sequence[City] | None = None) -> list[StaticSyncResult]:
+async def run(
+    settings: Settings, cities: Sequence[City] | None = None, *, force: bool = False
+) -> list[StaticSyncResult]:
     """Sync each city; a failing city is logged and skipped. Raises if every city failed."""
     cities = list(cities or settings.cities)
     results: list[StaticSyncResult] = []
@@ -218,7 +280,7 @@ async def run(settings: Settings, cities: Sequence[City] | None = None) -> list[
                 routes = await client.fetch(city, FeedName.ROUTE, conditional=False)
                 stops = await client.fetch(city, FeedName.STOP, conditional=False)
                 assert routes is not None and stops is not None  # unconditional GET
-                results.append(store(settings, routes, stops))
+                results.append(store(settings, routes, stops, force=force))
             except (FeedError, StaticDataError) as e:
                 errors.append(f"{city.value}: {e}")
                 log.error("static sync %s failed: %s", city.value, e)
