@@ -2,13 +2,14 @@
 
 網址：https://kio0420.github.io/kioo/china-map/
 
-中國省級、地級、縣級三層邊界的互動地圖。點任一區縣，側欄會列出它所轄的鄉、鎮、街道（約 41,000 個）。放大後可看到街道（OpenFreeMap 底圖）；華北、東北、華中、華南（北京、天津、河北、山西、內蒙古、遼寧、吉林、黑龍江、河南、湖北、湖南、廣東、廣西、海南、港澳）另外標出聯外道路、普速鐵路、高鐵與車站。
+中國省級、地級、縣級三層邊界的互動地圖。點任一區縣，側欄會列出它所轄的鄉、鎮、街道（約 41,000 個）。放大後可看到街道（OpenFreeMap 底圖）；全國（大陸 31 個省級單位與港澳）另外標出聯外道路、普速鐵路、高鐵與車站。
 
 - 點地圖往下鑽：全國 → 省 → 地級 → 區縣。按 Esc、點麵包屑或點空白處往上一層。
 - 拖曳平移，滾輪或雙指縮放，雙擊放大。
 - 搜尋框可找省、市、區縣、鄉鎮街道，打繁體或簡體都可以。
 - 「繁／简」切換地名字體（預設繁體，逐字轉換）。
 - 左下「圖層」可開關行政區上色、聯外道路、普速鐵路、高鐵、車站。
+- 滑鼠移到道路、鐵路、車站上會提示名稱；點一下會把整條路線（或車站）標成藍色，側欄列出它的所有資訊，可「縮放到全線」。鐵路的資訊裡有沿線車站，車站的資訊裡有經過的路線，彼此可以互相點選。網址 `#t=<id>` 可直接連到某條路線或車站，例如 `#t=RG4`、`#t=L京广高速线`。
 - 網址 `#代碼` 可直接連到某個單位，例如 `#110108` 是北京市海淀區。
 
 ## 檔案
@@ -19,7 +20,7 @@
 | `public/china-map/data/geo.json` | TopoJSON（WGS84 經緯度）：區縣（`counties`）、由區縣合併的地級（`prefs`）、省級（`provs`）、全國外框（`nation`）、臺灣輪廓（`tw`，頁面不使用），以及標籤點（`cpt`、`ppt`、`vpt`）。 |
 | `public/china-map/data/admin.json` | 名稱與上下級關係（`prov`、`pref`、`cnty`），以及簡轉繁的逐字對照（`t`）和整詞例外（`tx`）。 |
 | `public/china-map/data/towns.json` | 各區縣代碼 → 鄉級單位名稱。頁面先畫地圖，這份檔案隨後在背景載入。 |
-| `public/china-map/data/transport/` | 華中、華南的道路與鐵路（見下文〈交通資料〉）。 |
+| `public/china-map/data/transport/` | 全國的道路、鐵路與車站圖塊（見下文〈交通資料〉）。 |
 | `china-map/tools/` | 產生上面資料的腳本：`build.sh`（行政區）、`osm.sh`（交通）。 |
 
 `admin.json` 的 `cnty` 每筆是 `[名稱, 地級代碼, 旗標, 舊名?]`，旗標：
@@ -57,15 +58,36 @@ WORK=/some/dir bash china-map/tools/build.sh  # 指定暫存目錄，重跑時�
 
 ## 交通資料
 
-`bash china-map/tools/osm.sh`（可加 `WORK=/some/dir` 沿用下載）從 [download.openstreetmap.fr](https://download.openstreetmap.fr/extracts/asia/china/) 下載華北（北京、天津、河北、山西、內蒙古）、東北（遼寧、吉林、黑龍江）、華中（河南、湖北、湖南）、華南（廣東、廣西、海南、香港、澳門）的 OpenStreetMap 檔（共約 830 MB，以 md5 驗證），用 `osm_extract.py`（pyosmium 4.0.2）取出：
+`bash china-map/tools/osm.sh`（可加 `WORK=/some/dir` 沿用下載；需要先有 `public/china-map/data/geo.json` 與 `admin.json`，用來判斷所在區縣）從 [download.openstreetmap.fr](https://download.openstreetmap.fr/extracts/asia/china/) 下載華北（北京、天津、河北、山西、內蒙古）、東北（遼寧、吉林、黑龍江）、華東（上海、江蘇、浙江、安徽、福建、江西、山東）、華中（河南、湖北、湖南）、華南（廣東、廣西、海南、香港、澳門）、西南（重慶、四川、貴州、雲南、西藏）、西北（陝西、甘肅、寧夏、青海、新疆）的 OpenStreetMap 檔（共約 1.9 GB，以 md5 驗證），用 `osm_extract.py`（pyosmium 4.0.2、shapely 2.0.6）取出：
 
 | 類別 | OSM 條件 | 檔案 |
 |---|---|---|
-| 聯外道路 | `highway=motorway`（高速，`k=m`）、`trunk`（`k=t`）、`primary`（`k=p`），`r` 為路線編號（G4、S1…） | 縮放 9 以下：`roads_overview.json`，只有高速與國道（G 字頭）幹線，簡化到 800 m；縮放 9 以上：`roads/<經度>_<緯度>.json`，1° 一塊、三類全收、簡化到 10 m，進入畫面才載入 |
-| 鐵路 | `railway=rail`，排除有 `service=*`（側線、站場）與 `usage=industrial/military/tourism/test` 的軌道；`highspeed=yes` 或 `maxspeed` ≥ 250 視為高鐵（`k=hsr`），其餘為普速（`k=rail`） | `rail.json`，簡化到 30 m |
-| 車站 | `railway=station`，排除地鐵、輕軌、單軌、電車；離高鐵線 120 m 內的標為高鐵站（`k=sh`），其餘 `k=sr` | `stations.json` |
+| 聯外道路 | `highway=motorway`（高速，`k=m`）、`trunk`（`k=t`）、`primary`（`k=p`），`r` 為路線編號（G4、S1…） | 縮放 5–9：`overview/`，只有高速與國道（G 字頭）幹線，簡化到 800 m，4° 一塊；縮放 9 以上：`roads/`，三類全收、簡化到 10 m，1° 一塊 |
+| 鐵路 | `railway=rail`，排除有 `service=*`（側線、站場）與 `usage=industrial/military/tourism/test` 的軌道；`highspeed=yes` 或 `maxspeed` ≥ 250 視為高鐵（`k=hsr`），其餘為普速（`k=rail`） | `rail/`，簡化到 30 m，4° 一塊，縮放 4.5 以上載入 |
+| 車站 | `railway=station`，排除地鐵、輕軌、單軌、電車；離高鐵線 120 m 內的標為高鐵站（`k=sh`），其餘 `k=sr` | `stations/`，4° 一塊，縮放 5.5 以上載入 |
 
-`index.json` 列出要先載入的檔案與每塊道路圖塊的實際範圍。交通資料約 90 MB（壓縮後約 26 MB），但頁面只載入看得到的部分。
+### 路線與車站資訊
+
+每段道路、鐵路帶有路線 id（`i`），同一 id 的路段在地圖上一起標示：
+
+| id | 意思 |
+|---|---|
+| `R<編號>` | 有編號的道路，例如 `RG4`、`RS1`；同一編號跨省也算同一條 |
+| `N<名稱>@<地級代碼>` | 沒有編號但有名稱的道路，以所在地級區分開同名道路 |
+| `L<名稱>`、`L#<代碼>` | 鐵路線，以線名（沒有線名時用 OSM 的 `ref`）區分 |
+| `S<OSM node id>` | 車站 |
+
+沒有名稱也沒有編號的路段沒有 id，點選時只標示被點到的那段。
+
+`info/<roads|rail|stations>-<n>.json` 是 id → 資訊的對照，依 id 的 Unicode 碼位總和取餘數分片（分片數記在 `index.json` 的 `info`），點選時只載入需要的那一片。內容由 `osm_extract.py` 從 OSM 路段彙總：
+
+- 道路：等級、編號、名稱、英文名、經過的省與地級、路線長度、雙向合計長度、速限與車道數範圍、收費／橋梁／隧道長度、路面、路段數、範圍（`bb`）
+- 鐵路：類型、英文名、線路代碼、舊名、路線長度與軌道總長、經過的省與地級、營運速限、設計速度、正線數、電氣化與電壓、軌距、用途、CTCS、營運單位、最早開通日期、橋梁與隧道長度、維基百科、沿線車站（依沿線方向大致排序）
+- 車站：名稱、英文名、拼音、所在區縣、經過路線（150 m 內）、營運單位、車站代碼、UIC、啟用日期、別名、舊名、海拔、座標、Wikidata、維基百科、OSM node
+
+「路線長度」把平行的路段（複線、雙向分開繪製的車道）只算一次：一段路的 20%、50%、80% 處若有兩處以上離同一路線已計入的路段不到 60 m，就視為平行段不再計入。速限只採 5–150 km/h（道路）、5–450 km/h（鐵路）之間的值，過濾明顯的標記錯誤。
+
+圖塊檔名是 `<經度>_<緯度>.json`（西南角）。`index.json` 列出各圖層每一塊的實際範圍，頁面只載入畫面內、且已達該圖層縮放門檻的圖塊，全國視圖不載入任何交通資料。交通資料共約 220 MB（其中資訊分片約 8 MB）。
 
 ## 已知限制
 

@@ -107,3 +107,22 @@ a{color:inherit}
 
 .foot{max-width:1440px;margin:8px auto 24px;padding:10px 16px 0;border-top:1px solid var(--rule);color:var(--muted);font-size:12px}
 .foot p{margin:0 0 6px;max-width:80em}
+
+/* transport information panel */
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;margin:4px 0 10px;font-size:13.5px}
+.facts dt{color:var(--muted);padding:5px 0;border-bottom:1px solid color-mix(in oklab,var(--rule) 60%,transparent);white-space:nowrap}
+.facts dd{margin:0;padding:5px 0;border-bottom:1px solid color-mix(in oklab,var(--rule) 60%,transparent);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.facts a,.linkish{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.linkish{background:none;border:0;padding:0;text-align:left;font:inherit;cursor:pointer}
+.badge.tx-road{border-color:#d9641a;color:#b4520f}
+.badge.tx-rail{border-color:var(--ink);color:var(--ink)}
+.badge.tx-hsr{border-color:#c0267a;color:#c0267a}
+.tx-actions{display:flex;gap:8px;margin:4px 0 6px}
+.tx-actions button{border:1px solid var(--ink);background:transparent;border-radius:3px;padding:5px 12px;font-size:13px}
+.tx-actions button:hover{background:var(--panel)}
+.list.wide{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.list .sw.dot{border-radius:50%;background:var(--ground);border:2px solid var(--ink)}
+.list .sw.dot.hsr{border-color:#c0267a}
+.list .sw.bar{height:4px;border:0;background:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.tx-road{color:#ff9a3c;border-color:#ff9a3c}:root:not([data-theme="light"]) .badge.tx-hsr,:root:not([data-theme="light"]) .list .sw.dot.hsr{color:#ff6fb5;border-color:#ff6fb5}}
+@media (max-width:640px){.layers{top:10px;bottom:auto}}
