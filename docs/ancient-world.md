@@ -101,8 +101,8 @@ scripts/
 | 100 | `geojson/world_100.geojson` | Roman Empire、Parthian Empire、Han、Kushan Empire、Southern Xiongnu |
 
 快照中所有邊界的 `BORDERPRECISION` 都是 1（approximate）。
-`world_bc100` 有兩個時代錯置：「Mauryan Empire」（孔雀王朝約前 185 年已亡）與「Kushan Empire」（貴霜約西元 30 年才建立），設定檔用 `from`/`to` 排除，不會採用。雅典與斯巴達只有合併的「Greek city-states」，
-戰國六國只有合併的「Zhou states」，無法拆開，轉換時保留手繪的區塊。
+`world_bc100` 有兩個時代錯置：「Mauryan Empire」（孔雀王朝約前 185 年已亡）與「Kushan Empire」（貴霜約西元 30 年才建立），設定檔用 `from`/`to` 排除，不會採用。雅典與斯巴達只有合併的「Greek city-states」，戰國六國（前 500、前 400 年連秦）只有合併的「Zhou states」，無法拆開，
+本圖照快照顯示為「希臘城邦」與「周諸國」兩個區塊，各國史事寫在說明裡。
 
 ```bash
 git clone --depth 1 https://github.com/aourednik/historical-basemaps /tmp/hb
@@ -125,7 +125,7 @@ node scripts/ancient-world-basemaps.mjs --src /tmp/hb/geojson --out /tmp/politie
 ## 目前的資料狀態
 
 `polities.json` 已用轉換腳本改成 historical-basemaps 的疆域（**GPL-3.0**，此檔依 GPL-3.0 散布）。
-快照沒有涵蓋的年份或政權仍是手繪區塊：雅典、斯巴達、戰國七雄（快照只有合併的 Zhou states）、
+快照沒有涵蓋的年份或政權仍是手繪區塊：
 秦統一後（前 221～前 207）、西漢最初兩年、新、東漢 25～99 年、巽伽王朝、貴霜 30～99 年、
 阿契美尼德與馬其頓在快照之間的逐年變化等。點擊區塊可看每段疆域的來源（備註寫著快照檔名的就是快照資料）。
 
