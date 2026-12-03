@@ -13,7 +13,8 @@
 //   - A name can be limited to an area ({ "name", "bbox": [w, s, e, n] }) when one NAME covers
 //     several separate places in a snapshot (e.g. the northern and southern "Hindu kingdoms").
 //   - A name can be limited to years you give ({ "name", "from", "to" }), e.g. Alexander's empire only
-//     from -336 to -323. Years that no snapshot covers keep the hand-drawn periods of the base file.
+//     from -336 to -323, and pinned to given snapshot years ({ "snapshots": [-300] }) to reuse areas
+//     of one snapshot for later years. Years that no snapshot covers keep the hand-drawn periods of the base file.
 //   - Every generated period gets certainty "low" unless the config sets one for that snapshot.
 //   - Polities with no names in the config (e.g. Athens, Sparta: the snapshots only have one
 //     "Greek city-states" area) keep their geometry from the base file, and the report says so.
@@ -97,7 +98,10 @@ const out = base.map((p) => {
   const inRange = (n, y) => (n.from ?? -Infinity) <= y && y <= (n.to ?? Infinity);
   // a name counts only if both the period's first year and the snapshot's year are inside its from/to
   // (so a snapshot that shows a polity too early is never used for it)
-  const allowed = (from, snapYear) => names.filter((n) => inRange(n, from) && inRange(n, snapYear));
+  // `snapshots: [-300]` names the snapshot years a name may come from, instead of its from/to
+  // (e.g. unified Qin = the -300 snapshot's Qin + Zhou states, for -221 onwards)
+  const snapOk = (n, y) => (n.snapshots ? n.snapshots.includes(y) : inRange(n, y));
+  const allowed = (from, snapYear) => names.filter((n) => inRange(n, from) && snapOk(n, snapYear));
   // cut points: polity start, snapshot years, the names' from/to+1, and your own breaks
   const cutYears = [p.start, ...snapYears, ...(c.breaks || []),
     ...names.flatMap((n) => [n.from, n.to == null ? null : n.to + 1])];
@@ -116,13 +120,13 @@ const out = base.map((p) => {
       if (y > from) break;
       const ok = allowed(from, y);
       const g = ok.length ? geometryFor(y, ok) : null;
-      if (g) src = { y, g };
+      if (g) src = { y, g, names: ok.map((n) => n.name).join('+') };
     }
     if (src) {
       const certainty = (c.certainty && c.certainty[String(src.y)]) || 'low';
       push({ start: from, end: to, certainty,
-        note: `historical-basemaps ${config.snapshots[String(src.y)]}（BORDERPRECISION ${src.g.precision.join('/')}）`,
-        _src: 'snap' + src.y, geometry: src.g.geometry });
+        note: `historical-basemaps ${config.snapshots[String(src.y)]} 的 ${src.names}（BORDERPRECISION ${src.g.precision.join('/')}）`,
+        _src: 'snap' + src.y + ':' + src.names, geometry: src.g.geometry });
       return;
     }
     // no snapshot covers these years: keep the hand-drawn periods from the base file, clipped
