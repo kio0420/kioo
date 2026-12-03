@@ -57,8 +57,23 @@
         {
           "name": "Qin",
           "to": -222
+        },
+        {
+          "name": "Qin",
+          "from": -221,
+          "snapshots": [
+            -300
+          ]
+        },
+        {
+          "name": "Zhou states",
+          "from": -221,
+          "snapshots": [
+            -300
+          ]
         }
-      ]
+      ],
+      "comment": "no snapshot shows unified Qin (-221..-207): use the -300 snapshot's Qin + Zhou states, i.e. the lands Qin conquered"
     },
     "rome": {
       "names": [
