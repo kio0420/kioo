@@ -188,7 +188,15 @@
       "comment": "world_bc100 already has a 'Kushan Empire', founded c. AD 30"
     },
     "shunga": {
-      "names": []
+      "names": [
+        {
+          "name": "Mauryan Empire",
+          "snapshots": [
+            -100
+          ]
+        }
+      ],
+      "comment": "no snapshot names the Shunga; world_bc100 still labels the Ganges-central India state 'Mauryan Empire' (ended c. 185 BC), i.e. the post-Mauryan state the Shunga ruled at -100. world_bc200's feature is the Mauryan realm before the coup, so it is not used"
     },
     "numidia": {
       "names": [

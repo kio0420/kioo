@@ -101,7 +101,7 @@ scripts/
 | 100 | `geojson/world_100.geojson` | Roman Empire、Parthian Empire、Han、Kushan Empire、Southern Xiongnu |
 
 快照中所有邊界的 `BORDERPRECISION` 都是 1（approximate）。
-`world_bc100` 有兩個時代錯置：「Mauryan Empire」（孔雀王朝約前 185 年已亡）與「Kushan Empire」（貴霜約西元 30 年才建立），設定檔用 `from`/`to` 排除，不會採用。雅典與斯巴達只有合併的「Greek city-states」，戰國六國（前 500、前 400 年連秦）只有合併的「Zhou states」，無法拆開，
+`world_bc100` 有兩個時代錯置：「Mauryan Empire」（孔雀王朝約前 185 年已亡）與「Kushan Empire」（貴霜約西元 30 年才建立），設定檔用 `from`/`to` 排除，不會用在孔雀王朝與貴霜（但這塊「Mauryan Empire」用作巽伽王朝的疆域，見〈目前的資料狀態〉）。雅典與斯巴達只有合併的「Greek city-states」，戰國六國（前 500、前 400 年連秦）只有合併的「Zhou states」，無法拆開，
 本圖照快照顯示為「希臘城邦」與「周諸國」兩個區塊，各國史事寫在說明裡。
 
 ```bash
@@ -128,9 +128,10 @@ node scripts/ancient-world-basemaps.mjs --src /tmp/hb/geojson --out /tmp/politie
 `polities.json` 已用轉換腳本改成 historical-basemaps 的疆域（**GPL-3.0**，此檔依 GPL-3.0 散布）。
 秦統一後（前 221～前 207）、楚漢相爭（前 206～前 203）與西漢最初兩年（前 202～前 201）沒有快照，用前 300 年快照的「Qin」加「Zhou states」表示（設定檔的 `snapshots: [-300]`）。
 新朝（9～23）、更始（24）與東漢 25～99 年也沒有快照，沿用前 1 年快照的「Han」（`snapshots: [-1]`）；更始這塊只表示新朝舊地，不是實際控制範圍。
-南越前 204～前 201 年早於第一個有「Nan-Yue」的快照，借用前 200 年快照的範圍（`snapshots: [-200]`，唯一一處用較晚的快照）。
+南越前 204～前 201 年早於第一個有「Nan-Yue」的快照，借用前 200 年快照的範圍（`snapshots: [-200]`）。
+巽伽王朝（前 185～前 73）快照沒有這個名稱；`world_bc100` 仍把恆河流域到中印度標為「Mauryan Empire」，那年實際是巽伽在位，所以整段借用這塊（`snapshots: [-100]`），範圍可能大於巽伽實際控制的地區。
 快照沒有涵蓋的年份或政權仍是手繪區塊：
-巽伽王朝、貴霜 30～99 年、
+貴霜 30～99 年、
 阿契美尼德與馬其頓在快照之間的逐年變化等。點擊區塊可看每段疆域的來源（備註寫著快照檔名的就是快照資料）。
 
 政權起訖年份以英文維基百科資訊框為準（2026-12 查核），差異如下，**未改動**：
