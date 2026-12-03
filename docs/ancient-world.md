@@ -127,6 +127,31 @@ node scripts/ancient-world-basemaps.mjs --src /tmp/hb/geojson --out /tmp/politie
 **輸出衍生自 GPL-3.0 資料**：發布時要維持該授權並在頁尾註明來源（頁尾已預留文字，換上後把「尚未採用」改掉），
 也要把來源補進根目錄 README 的〈授權與第三方素材〉表。
 
+## 加入 Seshat Cliopatria 的疆域
+
+來源：[Seshat-Global-History-Databank/cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria)，**CC BY 4.0**（與 GPL-3.0 相容，頁尾與 README 已註明出處）。
+它是逐年變化的政權疆域資料（每列有 Name、FromYear、ToYear），比 historical-basemaps 的快照密，也涵蓋快照沒有分開的國家。
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/Seshat-Global-History-Databank/cliopatria /tmp/cliopatria
+# 依 repo 說明取得並解壓 cliopatria.geojson（約 177 MB）
+node --max-old-space-size=6144 scripts/ancient-world-basemaps.mjs \
+  --src /tmp/hb/geojson --clio /path/to/cliopatria.geojson --out /tmp/polities.json
+```
+
+設定檔裡每個政權可以加：
+
+- `"clio": ["Cliopatria 的 Name", {"name": "...", "from": 年, "to": 年}]`：該政權在 -500～500 年之間、Cliopatria 有資料的年份，改用這些列的範圍（同一年有多列就合併成一個 MultiPolygon），每次有列開始或結束就切一段。
+  這些段標 `certainty: "medium"`（可用 `clioCertainty` 改），簡介註明 Cliopatria 名稱與資料年份。其他年份仍用快照或手繪。
+- `"yieldTo": [政權 id]`：合併顯示的區塊（周諸國、楚漢相爭、三國、五胡十六國、印度北部／南部諸王國、塞種）在這些成員政權有疆域的年份不畫，避免重疊。若全部年份都被成員取代，這個區塊會從輸出移除（報告中列出）。
+- 幾何以 Douglas-Peucker 簡化（`--simplify`，預設 0.02°）。
+
+2026-12 第一次大補充：用 Cliopatria 對照現有政權，新增約 170 個政權（春秋戰國各國、楚漢十八諸侯、三國與十六國各國、朝鮮半島、東南亞、南阿拉伯、高加索、安納托利亞與希臘化諸國、印度十六雄國與南印度諸王國、日耳曼各部等），並替多數既有政權補上逐年範圍。
+新政權的年份與簡介多依英文維基百科，查不到的標「依 Cliopatria 資料年份，未查證」。
+事件同時增加到 90 個（年份依英文維基百科；新羅、高句麗建國用傳統年份）。
+
+其他可考慮的開放資料（尚未採用）：[AWMC geodata](https://github.com/AWMC/geodata)（ODbL，羅馬、波斯、亞歷山大帝國等少數年份的學術手繪範圍，可用來對照）；OpenHistoricalMap（CC0，古代資料稀少）；CHGIS（中國，非開放授權）。
+
 ## 目前的資料狀態
 
 `polities.json` 已用轉換腳本改成 historical-basemaps 的疆域（**GPL-3.0**，此檔依 GPL-3.0 散布）。
