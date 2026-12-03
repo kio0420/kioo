@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/leaflet@1.9.4/dist/leaflet.js; style-src 'self' https://fonts.googleapis.com https://unpkg.com/leaflet@1.9.4/dist/leaflet.css; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="西元前 500 年～西元 100 年的世界歷史地圖：拖動時間軸，看波斯、希臘城邦、亞歷山大帝國、塞琉古、托勒密、孔雀王朝、戰國七雄與秦漢、匈奴、帕提亞、貴霜、羅馬與迦太基的疆域變化。">
+<meta name="description" content="西元前 500 年～西元 500 年的世界歷史地圖：拖動時間軸，看波斯、希臘城邦、亞歷山大帝國、塞琉古、托勒密、孔雀王朝、戰國七雄與秦漢、三國兩晉南北朝、匈奴、帕提亞、薩珊、貴霜、笈多、羅馬、迦太基、匈人與日耳曼諸王國的疆域變化。">
 <title>古典世界歷史地圖</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
 <header class="top">
   <div class="title">
     <h1>古典世界歷史地圖</h1>
-    <p class="dek">西元前 500 年～西元 100 年。拖動右側（手機在下方）的時間軸，看各政權疆域的變化；點地圖上的區塊看簡介。</p>
+    <p class="dek">西元前 500 年～西元 500 年。拖動右側（手機在下方）的時間軸，看各政權疆域的變化；點地圖上的區塊看簡介。</p>
   </div>
 </header>
 
@@ -36,14 +36,14 @@
         <output id="yearText" class="yeartext" for="slider yearInput" aria-live="polite">西元前 500 年</output>
         <label class="yinput">
           <span class="sr">直接輸入年份（負數＝西元前，正數＝西元）</span>
-          <input id="yearInput" type="number" min="-500" max="100" step="1" value="-500" inputmode="numeric">
+          <input id="yearInput" type="number" min="-500" max="500" step="1" value="-500" inputmode="numeric">
         </label>
       </div>
       <div class="track">
-        <input id="slider" type="range" min="-500" max="100" step="1" value="-500" aria-label="年份">
+        <input id="slider" type="range" min="-500" max="500" step="1" value="-500" aria-label="年份">
         <div id="ticks" class="ticks"></div>
       </div>
-      <div class="scale" aria-hidden="true"><span>前500</span><span>前300</span><span>前100</span><span>西元100</span></div>
+      <div class="scale" aria-hidden="true"><span>前500</span><span>前250</span><span>西元元年</span><span>250</span><span>西元500</span></div>
       <div class="controls">
         <button type="button" id="prevEv" class="btn" title="上一個事件">◀ 上一事件</button>
         <button type="button" id="play" class="btn play" aria-pressed="false">▶ 播放</button>
