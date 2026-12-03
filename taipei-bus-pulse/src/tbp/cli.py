@@ -245,6 +245,13 @@ def query(
 
     async def run() -> int:
         catalog = await load_catalog(settings, cities)
+        for c, why in catalog.failed.items():
+            console.print(
+                f"[yellow]{c.name_zh}的路線／站牌資料暫時無法取得，這次只查其他城市"
+                f"（{escape(why)}）。執行過 `tbp sync-static` 的話會改用本機快照。[/]"
+            )
+        if catalog.failed and not catalog.cities:
+            return 1
         target: tuple[City, int] | None = None
         if route_id is not None:
             hits = [c for c in cities if catalog.route(c, route_id)]

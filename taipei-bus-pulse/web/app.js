@@ -131,12 +131,31 @@ async function fetchFeed(city, name, onProgress) {
     }
     // Taipei files start with a BOM, New Taipei files do not.
     const text = new TextDecoder("utf-8").decode(bytes).replace(/^﻿/, "");
-    const obj = JSON.parse(text);
-    if (!obj || !Array.isArray(obj.BusInfo)) throw new Error(`${CITY_NAMES[city]} ${name}: unexpected format`);
+    // The source sometimes publishes a server error page in place of the data file
+    // (e.g. a gzipped Java "HTTP Status 500 … OutOfMemoryError" page).
+    const broken = () => new Error(`${CITY_NAMES[city]}官方的 ${name} 資料檔目前是錯誤頁面（來源伺服器暫時異常）`);
+    if (/^\s*</.test(text)) throw broken();
+    let obj;
+    try {
+      obj = JSON.parse(text);
+    } catch {
+      throw broken();
+    }
+    if (!obj || !Array.isArray(obj.BusInfo)) throw broken();
     return obj;
   } finally {
     clearTimeout(t);
   }
+}
+
+// Snapshot of a city's stops published with the site: {update_time, stops: [[id, route_id,
+// go_back, seq_no, name_zh, lon, lat], ...]}. Same origin, so the CSP allows it.
+async function fetchStopSnapshot(city) {
+  const res = await fetch(`./stops-${city}.json`, { cache: "no-cache" });
+  if (!res.ok) throw new Error(`stops-${city}.json: ${res.status}`);
+  const snap = await res.json();
+  if (!snap || !Array.isArray(snap.stops) || !snap.stops.length) throw new Error(`stops-${city}.json: empty`);
+  return snap;
 }
 
 // Load something once per key; forget failures so the next call retries.
@@ -248,33 +267,52 @@ class DirectSource {
     if (errors.length) geo.partial_error = errors.map((e) => e.message).join("；");
     return geo;
   }
+  // Stops come from the live GetStop file; if that fails (download error or the source
+  // publishing an error page), from the snapshot published with this site
+  // (stops-<CITY>.json, written by scripts/build_pages.py at deploy time).
   _loadCityStops(city, onProgress) {
     return memo(this.loads, `stops:${city}`, async () => {
-      const obj = await fetchFeed(city, "GetStop", onProgress);
       const m = new Map();
-      for (const s of obj.BusInfo) {
-        const rid = toInt(s.routeId);
-        if (rid === null) continue;
+      const add = (rid, stop) => {
+        if (rid === null) return;
         if (!m.has(rid)) m.set(rid, []);
-        m.get(rid).push({
-          stop_id: toInt(s.Id),
-          seq_no: toInt(s.seqNo),
-          go_back: toInt(s.goBack),
-          name_zh: s.nameZh,
-          lon: Number(s.longitude),
-          lat: Number(s.latitude),
-        });
+        m.get(rid).push(stop);
+      };
+      let snapshot = null;
+      try {
+        const obj = await fetchFeed(city, "GetStop", onProgress);
+        for (const s of obj.BusInfo) {
+          add(toInt(s.routeId), {
+            stop_id: toInt(s.Id),
+            seq_no: toInt(s.seqNo),
+            go_back: toInt(s.goBack),
+            name_zh: s.nameZh,
+            lon: Number(s.longitude),
+            lat: Number(s.latitude),
+          });
+        }
+      } catch (liveErr) {
+        let snap;
+        try {
+          snap = await fetchStopSnapshot(city);
+        } catch {
+          throw liveErr; // no snapshot either: report the live problem
+        }
+        for (const [id, rid, gb, seq, name, lon, lat] of snap.stops) {
+          add(rid, { stop_id: id, seq_no: seq, go_back: gb, name_zh: name, lon, lat });
+        }
+        snapshot = { update_time: snap.update_time, reason: liveErr.message };
       }
       for (const list of m.values()) list.sort((a, b) => a.seq_no - b.seq_no);
-      return m;
+      return { byRoute: m, snapshot };
     });
   }
   async stops(route, { onProgress } = {}) {
     await this.routes();
-    const byRoute = await this._loadCityStops(route.city, onProgress);
+    const { byRoute, snapshot } = await this._loadCityStops(route.city, onProgress);
     const all = byRoute.get(route.route_id) ?? [];
     const pick = (gb) => all.filter((s) => (gb === 1 ? s.go_back === 1 : s.go_back !== 1));
-    return { city: route.city, route_id: route.route_id, name_zh: route.name_zh, go: pick(0), back: pick(1) };
+    return { city: route.city, route_id: route.route_id, name_zh: route.name_zh, go: pick(0), back: pick(1), snapshot };
   }
   async eta(route) {
     const cached = this.etaCache.get(route.city);
@@ -646,6 +684,7 @@ async function selectRoute(key, { fit = true } = {}) {
   if (!r) return;
   state.route = r;
   state.stops = null;
+  $("stops-note").hidden = true;
   state.eta = new Map();
   history.replaceState(null, "", `#route=${key}`);
   $("results").innerHTML = "";
@@ -663,6 +702,14 @@ async function selectRoute(key, { fit = true } = {}) {
     });
     if (state.route !== r) return;
     $("hint").hidden = true;
+    if (state.stops.snapshot) {
+      // Live stop data is broken right now: say which copy is shown (next to the tabs, so
+      // it stays visible above a long stop list).
+      const when = state.stops.snapshot.update_time ? `（${state.stops.snapshot.update_time}）` : "";
+      $("stops-note").textContent =
+        `${state.stops.snapshot.reason}；目前顯示站牌快照${when}，預估到站仍是即時資料。`;
+      $("stops-note").hidden = false;
+    }
     if (!state.stops.go.length && state.stops.back.length) setDir("back");
     else setDir(state.dir);
     if (fit) {
@@ -687,6 +734,7 @@ async function selectRoute(key, { fit = true } = {}) {
 
 function clearRoute() {
   state.route = null;
+  $("stops-note").hidden = true;
   state.stops = null;
   state.eta = new Map();
   history.replaceState(null, "", location.pathname + location.search);

@@ -20,7 +20,7 @@ from typing import Any
 import pyarrow.parquet as pq
 
 from tbp.config import Settings
-from tbp.feeds.client import FeedClient
+from tbp.feeds.client import FeedClient, FeedError
 from tbp.feeds.models import City, FeedName, FeedSnapshot, RouteInfo, StopInfo
 from tbp.static_sync import collapse_routes
 from tbp.storage.db import latest_static_snapshot
@@ -65,6 +65,9 @@ class RouteCatalog:
     stop_index: dict[Key, StopRow] = field(default_factory=dict)  # (city, stop_id) -> stop
     sources: dict[City, str] = field(default_factory=dict)
     loaded_at: datetime | None = None
+    # Cities that could not be loaded, with the reason (e.g. the source published an error
+    # page in place of GetStop). The other cities still work.
+    failed: dict[City, str] = field(default_factory=dict)
 
     # -------------------------------------------------------------- building
 
@@ -164,7 +167,11 @@ async def load_catalog(
     client: FeedClient | None = None,
     prefer_lake: bool = True,
 ) -> RouteCatalog:
-    """Load cities from the lake where possible, otherwise from the live static feeds."""
+    """Load cities from the lake where possible, otherwise from the live static feeds.
+
+    A city whose live files cannot be downloaded or parsed is skipped and listed in
+    ``catalog.failed``; the other cities are still loaded.
+    """
     catalog = RouteCatalog()
     missing: list[City] = []
     for city in cities or settings.cities:
@@ -178,8 +185,13 @@ async def load_catalog(
             await c.__aenter__()
         try:
             for city in missing:
-                routes = await c.fetch(city, FeedName.ROUTE, conditional=False)
-                stops = await c.fetch(city, FeedName.STOP, conditional=False)
+                try:
+                    routes = await c.fetch(city, FeedName.ROUTE, conditional=False)
+                    stops = await c.fetch(city, FeedName.STOP, conditional=False)
+                except FeedError as e:
+                    catalog.failed[city] = str(e)
+                    log.warning("%s route/stop data unavailable: %s", city.value, e)
+                    continue
                 assert routes is not None and stops is not None
                 catalog.add_city_from_snapshots(routes, stops)
         finally:

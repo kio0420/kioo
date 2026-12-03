@@ -1,6 +1,14 @@
 """Build the GitHub Pages copy of the live map (used by .github/workflows/deploy.yml).
 
     python3 -I taipei-bus-pulse/scripts/build_pages.py "$TBP_API_BASE" dist/taipei-bus-pulse
+    python3 -I taipei-bus-pulse/scripts/build_pages.py "" dist/taipei-bus-pulse --stop-snapshots
+
+With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
+stop list that the map falls back to when the live GetStop file is broken (the source has
+published a gzipped server error page in its place). Each snapshot comes from the first of
+these that is valid: the live GetStop file, the snapshot currently published on the site
+(so a broken source never replaces a good copy), the seed committed in scripts/stop-seeds/.
+A city with no valid source is skipped with a warning; the build never fails because of it.
 
 Copies web/{index.html,app.js,style.css} and writes config.js. When an API base URL is
 given it must be an https:// URL; its origin is added to the page's CSP connect-src so the
@@ -9,15 +17,155 @@ map may call it (otherwise the CSP would block every API request). Standard libr
 
 from __future__ import annotations
 
+import gzip
+import io
 import json
 import shutil
 import sys
+import urllib.request
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlsplit
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 FILES = ("index.html", "app.js", "style.css")
 CONNECT_SRC = "connect-src 'self' "
+
+FEEDS = {
+    "TPE": "https://tcgbusfs.blob.core.windows.net/blobbus/GetStop.gz",
+    "NTPC": "https://tcgbusfs.blob.core.windows.net/ntpcbus/GetStop.gz",
+}
+PUBLISHED = "https://kio0420.github.io/kioo/taipei-bus-pulse/"
+SEEDS = Path(__file__).resolve().parent / "stop-seeds"
+MIN_STOPS = 1000  # the real lists have ~29k (TPE) and ~33k (NTPC) stops
+MAX_DOWNLOAD = 30_000_000
+MAX_DECODED = 100_000_000
+# A stop outside this box is a data error, not a real stop (both cities fit well inside).
+LON_RANGE, LAT_RANGE = (120.5, 122.5), (24.0, 26.0)
+
+Snapshot = dict[
+    str, Any
+]  # {"update_time": str, "stops": [[id, route_id, go_back, seq, name, lon, lat]]}
+
+
+def _get(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "taipei-bus-pulse build_pages"})
+    with urllib.request.urlopen(req, timeout=60) as resp:  # noqa: S310 - fixed https URLs
+        data: bytes = resp.read(MAX_DOWNLOAD + 1)
+    if len(data) > MAX_DOWNLOAD:
+        raise ValueError(f"{url}: larger than {MAX_DOWNLOAD} bytes")
+    return data
+
+
+def _gunzip(data: bytes) -> bytes:
+    if data[:2] != b"\x1f\x8b":
+        return data
+    with gzip.GzipFile(fileobj=io.BytesIO(data)) as f:
+        out = f.read(MAX_DECODED + 1)
+    if len(out) > MAX_DECODED:
+        raise ValueError("decoded payload too large")
+    return out
+
+
+def _int(v: Any) -> int | None:
+    s = str(v).strip() if v is not None else ""
+    return int(float(s)) if s else None
+
+
+def snapshot_from_feed(raw: bytes) -> Snapshot:
+    """Compact snapshot from a GetStop payload; raises ValueError if it is not real data."""
+    text = _gunzip(raw).decode("utf-8-sig")
+    if text.lstrip().startswith("<"):
+        raise ValueError("the source returned an HTML error page instead of data")
+    obj = json.loads(text)
+    info = obj.get("BusInfo") if isinstance(obj, dict) else None
+    if not isinstance(info, list):
+        raise ValueError("no BusInfo list")
+    stops = []
+    for s in info:
+        try:
+            row = [
+                _int(s["Id"]),
+                _int(s["routeId"]),
+                _int(s.get("goBack")),
+                _int(s["seqNo"]),
+                str(s["nameZh"]).strip(),
+                round(float(s["longitude"]), 6),
+                round(float(s["latitude"]), 6),
+            ]
+        except (KeyError, TypeError, ValueError):
+            continue
+        stops.append(row)
+    update = str((obj.get("EssentialInfo") or {}).get("UpdateTime", ""))
+    return validate_snapshot({"update_time": update, "stops": stops})
+
+
+def validate_snapshot(snap: Any) -> Snapshot:
+    if not isinstance(snap, dict) or not isinstance(snap.get("stops"), list):
+        raise ValueError("not a stop snapshot")
+    good = [
+        r
+        for r in snap["stops"]
+        if isinstance(r, list)
+        and len(r) == 7
+        and all(isinstance(r[i], int) for i in (0, 1, 3))
+        and isinstance(r[4], str)
+        and r[4]
+        and isinstance(r[5], int | float)
+        and LON_RANGE[0] < r[5] < LON_RANGE[1]
+        and isinstance(r[6], int | float)
+        and LAT_RANGE[0] < r[6] < LAT_RANGE[1]
+    ]
+    if len(good) < MIN_STOPS:
+        raise ValueError(f"only {len(good)} valid stops (expected at least {MIN_STOPS})")
+    return {"update_time": str(snap.get("update_time") or ""), "stops": good}
+
+
+def stop_snapshot(
+    city: str,
+    *,
+    fetch: Callable[[str], bytes] = _get,
+    published: str = PUBLISHED,
+    seeds: Path = SEEDS,
+) -> tuple[Snapshot, str] | None:
+    """The first valid snapshot for a city: live feed, published copy, committed seed."""
+    attempts: list[tuple[str, Callable[[], Snapshot]]] = [
+        ("live GetStop", lambda: snapshot_from_feed(fetch(FEEDS[city]))),
+        (
+            "published copy",
+            lambda: validate_snapshot(json.loads(fetch(f"{published}stops-{city}.json"))),
+        ),
+        (
+            "committed seed",
+            lambda: validate_snapshot(
+                json.loads(_gunzip((seeds / f"{city}.json.gz").read_bytes()))
+            ),
+        ),
+    ]
+    for source, load in attempts:
+        try:
+            return load(), source
+        except Exception as e:  # any failure just moves on to the next source
+            print(f"stops-{city}: {source} unusable: {e}", file=sys.stderr)
+    return None
+
+
+def write_stop_snapshots(out: Path, **kw: Any) -> dict[str, str]:
+    used: dict[str, str] = {}
+    for city in FEEDS:
+        got = stop_snapshot(city, **kw)
+        if got is None:
+            print(f"::warning::stops-{city}.json not written: no valid source", file=sys.stderr)
+            continue
+        snap, source = got
+        body = json.dumps(snap, ensure_ascii=False, separators=(",", ":"))
+        (out / f"stops-{city}.json").write_text(body, encoding="utf-8")
+        used[city] = source
+        print(
+            f"stops-{city}.json: {len(snap['stops'])} stops from {source} ({snap['update_time']})"
+        )
+    return used
 
 
 def api_origin(base: str) -> str:
@@ -54,9 +202,12 @@ def build(api_base: str, out: Path) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    args = [a for a in sys.argv[1:] if a != "--stop-snapshots"]
+    if len(args) != 2:
         sys.exit(__doc__)
     try:
-        build(sys.argv[1], Path(sys.argv[2]))
+        build(args[0], Path(args[1]))
     except ValueError as e:
         sys.exit(f"error: {e}")
+    if "--stop-snapshots" in sys.argv[1:]:
+        write_stop_snapshots(Path(args[1]))
