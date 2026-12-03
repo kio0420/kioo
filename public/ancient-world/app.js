@@ -4,7 +4,7 @@
   'use strict';
 
   // years are historical: -1 is 1 BC, 1 is AD 1, and there is no year 0
-  var MIN = -500, MAX = 100, DEFAULT_YEAR = -500;
+  var MIN = -500, MAX = 500, DEFAULT_YEAR = -500;
   var HOME_BOUNDS = [[4, -12], [57, 132]];
   var CERTAINTY = { high: '高', medium: '中', low: '低' };
 

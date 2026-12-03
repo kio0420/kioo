@@ -8,7 +8,11 @@
     "-200": "world_bc200.geojson",
     "-100": "world_bc100.geojson",
     "-1": "world_bc1.geojson",
-    "100": "world_100.geojson"
+    "100": "world_100.geojson",
+    "200": "world_200.geojson",
+    "300": "world_300.geojson",
+    "400": "world_400.geojson",
+    "500": "world_500.geojson"
   },
   "polities": {
     "achaemenid": {
@@ -77,10 +81,36 @@
     },
     "rome": {
       "names": [
-        "Rome",
-        "Roman Republic",
-        "Roman Empire"
-      ]
+        {
+          "name": "Rome",
+          "to": 394
+        },
+        {
+          "name": "Roman Republic",
+          "to": 394
+        },
+        {
+          "name": "Roman Empire",
+          "to": 394
+        },
+        {
+          "name": "Rome (Diocletianus)",
+          "to": 394
+        },
+        {
+          "name": "Rome (Galerius)",
+          "to": 394
+        },
+        {
+          "name": "Rome (Maximian)",
+          "to": 394
+        },
+        {
+          "name": "Rome (Constantinus)",
+          "to": 394
+        }
+      ],
+      "comment": "world_300 splits the empire into the four tetrarchs' parts; ends 394 (395 split into West and East)"
     },
     "carthage": {
       "names": [
@@ -140,7 +170,8 @@
         },
         {
           "name": "Han",
-          "from": 25
+          "from": 25,
+          "to": 220
         }
       ],
       "comment": "25..99 has no snapshot of its own: the world_bc1 Han area (the last snapshot before), as for every polity between snapshots"
@@ -169,9 +200,16 @@
     },
     "parthia": {
       "names": [
-        "Parthia",
-        "Parthian Empire"
-      ]
+        {
+          "name": "Parthia",
+          "to": 223
+        },
+        {
+          "name": "Parthian Empire",
+          "to": 223
+        }
+      ],
+      "comment": "world_300 still labels Persia 'Parthian Empire' (Sasanian from 224): used for sasanian"
     },
     "greco_bactria": {
       "names": [
@@ -182,10 +220,11 @@
       "names": [
         {
           "name": "Kushan Empire",
-          "from": 30
+          "from": 30,
+          "to": 199
         }
       ],
-      "comment": "world_bc100 already has a 'Kushan Empire', founded c. AD 30"
+      "comment": "world_bc100 has a 'Kushan Empire' too early; world_200/300 have none"
     },
     "shunga": {
       "names": [
@@ -214,8 +253,12 @@
     },
     "satavahana": {
       "names": [
-        "Satavahanihara"
-      ]
+        {
+          "name": "Satavahanihara",
+          "to": 224
+        }
+      ],
+      "comment": "world_300/400 still show Satavahanihara (ended c. 224)"
     },
     "kalinga": {
       "names": [
@@ -275,10 +318,11 @@
       "names": [
         {
           "name": "Suren Kingdom",
-          "from": 19
+          "from": 19,
+          "to": 226
         }
       ],
-      "comment": "world_bc1 already shows it; founded AD 19"
+      "comment": "world_bc1 shows it before AD 19; world_300/400 still show it after 226"
     },
     "india_north": {
       "names": [
@@ -291,6 +335,10 @@
             36
           ],
           "from": -1
+        },
+        {
+          "name": "Magadha",
+          "from": 200
         }
       ]
     },
@@ -313,6 +361,38 @@
             82,
             15.5
           ]
+        },
+        {
+          "name": "Chola",
+          "from": 200
+        },
+        {
+          "name": "Cholas",
+          "from": 200
+        },
+        {
+          "name": "Cheras",
+          "from": 200
+        },
+        {
+          "name": "Pandyas",
+          "from": 200
+        },
+        {
+          "name": "Pallavas",
+          "from": 200
+        },
+        {
+          "name": "Kadambas",
+          "from": 200
+        },
+        {
+          "name": "Western Gangas",
+          "from": 200
+        },
+        {
+          "name": "Vishnu-Kundins",
+          "from": 200
         }
       ]
     },
@@ -326,6 +406,260 @@
       "names": [
         "Zhou states"
       ]
+    },
+    "western_rome": {
+      "names": [
+        {
+          "name": "Western Roman Empire",
+          "from": 395,
+          "to": 476,
+          "snapshots": [
+            400
+          ]
+        }
+      ],
+      "comment": "world_500's 'Western Roman Empire' is sub-Roman Britain, after 476: not used"
+    },
+    "eastern_rome": {
+      "names": [
+        {
+          "name": "Eastern Roman Empire",
+          "snapshots": [
+            400,
+            500
+          ]
+        }
+      ]
+    },
+    "three_kingdoms": {
+      "names": [
+        {
+          "name": "Han",
+          "from": 221,
+          "to": 279,
+          "snapshots": [
+            200
+          ]
+        }
+      ],
+      "comment": "no snapshot shows Wei/Shu/Wu: the world_200 Han area"
+    },
+    "western_jin": {
+      "names": [
+        {
+          "name": "Jin",
+          "from": 280,
+          "to": 316,
+          "snapshots": [
+            300
+          ]
+        }
+      ]
+    },
+    "eastern_jin": {
+      "names": [
+        {
+          "name": "Jin",
+          "from": 317,
+          "to": 419,
+          "snapshots": [
+            400
+          ]
+        }
+      ]
+    },
+    "sixteen_kingdoms": {
+      "names": [
+        {
+          "name": "Han Zhao",
+          "from": 304,
+          "to": 316,
+          "snapshots": [
+            300
+          ]
+        },
+        {
+          "name": "Sixteen Kingdoms",
+          "from": 317,
+          "to": 438,
+          "snapshots": [
+            400
+          ]
+        },
+        {
+          "name": "Northern Liang",
+          "from": 317,
+          "to": 438,
+          "snapshots": [
+            400
+          ]
+        }
+      ]
+    },
+    "liu_song": {
+      "names": [
+        {
+          "name": "Jin",
+          "from": 420,
+          "to": 478,
+          "snapshots": [
+            400
+          ]
+        }
+      ]
+    },
+    "southern_qi": {
+      "names": [
+        {
+          "name": "Jin",
+          "from": 479,
+          "to": 499,
+          "snapshots": [
+            400
+          ]
+        },
+        {
+          "name": "Jin Empire",
+          "from": 500
+        }
+      ],
+      "comment": "world_500 still labels the southern dynasty 'Jin Empire' (Jin ended 420)"
+    },
+    "northern_wei": {
+      "names": [
+        {
+          "name": "Sixteen Kingdoms",
+          "from": 439,
+          "to": 499,
+          "snapshots": [
+            400
+          ]
+        },
+        {
+          "name": "Northern Liang",
+          "from": 439,
+          "to": 499,
+          "snapshots": [
+            400
+          ]
+        },
+        {
+          "name": "Toba Wei",
+          "from": 500
+        }
+      ]
+    },
+    "rouran": {
+      "names": [
+        "Ruanruan"
+      ]
+    },
+    "huns": {
+      "names": [
+        {
+          "name": "Hunnic Empire",
+          "snapshots": [
+            400
+          ]
+        },
+        {
+          "name": "Ostrogoths",
+          "snapshots": [
+            400
+          ]
+        },
+        {
+          "name": "Gepids",
+          "snapshots": [
+            400
+          ]
+        },
+        {
+          "name": "Caucasian Alans",
+          "snapshots": [
+            400
+          ]
+        }
+      ],
+      "comment": "world_400 marks the Ostrogoths, Gepids and Caucasian Alans as subjects of the Hunnic Empire"
+    },
+    "sasanian": {
+      "names": [
+        {
+          "name": "Parthian Empire",
+          "from": 224,
+          "snapshots": [
+            200,
+            300
+          ]
+        },
+        "Persia",
+        "Sasanian Empire"
+      ]
+    },
+    "gupta": {
+      "names": [
+        "Gupta Empire"
+      ]
+    },
+    "vakataka": {
+      "names": [
+        "Vakataka"
+      ]
+    },
+    "visigoths": {
+      "names": [
+        {
+          "name": "Visigoths",
+          "from": 418
+        }
+      ],
+      "comment": "world_400 shows the people before the kingdom: not used"
+    },
+    "ostrogoths": {
+      "names": [
+        {
+          "name": "Ostrogoths",
+          "from": 493
+        }
+      ],
+      "comment": "world_400 shows the people before the kingdom: not used"
+    },
+    "vandals": {
+      "names": [
+        {
+          "name": "Vandals",
+          "from": 435
+        }
+      ],
+      "comment": "world_400 shows the people before the kingdom: not used"
+    },
+    "burgundians": {
+      "names": [
+        {
+          "name": "Burgundians",
+          "from": 411
+        }
+      ],
+      "comment": "world_400 shows the people before the kingdom: not used"
+    },
+    "suebi": {
+      "names": [
+        {
+          "name": "Suebi",
+          "from": 409
+        }
+      ],
+      "comment": "world_400 shows the people before the kingdom: not used"
+    },
+    "franks": {
+      "names": [
+        {
+          "name": "Franks",
+          "from": 481
+        }
+      ],
+      "comment": "world_400 shows the people before the kingdom: not used"
     }
   }
 }
