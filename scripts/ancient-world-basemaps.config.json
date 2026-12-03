@@ -195,7 +195,17 @@
       "comment": "no snapshot between -300 and -200 shows the Eighteen Kingdoms"
     },
     "gengshi": {
-      "names": []
+      "names": [
+        {
+          "name": "Han",
+          "from": 24,
+          "to": 24,
+          "snapshots": [
+            -1
+          ]
+        }
+      ],
+      "comment": "no snapshot for AD 24: the world_bc1 Han area (the former Xin realm), not the area Gengshi actually held"
     },
     "anuradhapura": {
       "names": [
