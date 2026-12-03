@@ -99,6 +99,10 @@ scripts/
 | -100 | `geojson/world_bc100.geojson` | Roman Republic、Seleucid Kingdom、Ptolemaic Kingdom、Parthia、Han Empire、Xiongnu、Numidia；另有 Mauryan Empire、Kushan Empire（見下） |
 | -1 | `geojson/world_bc1.geojson` | Roman Empire、Parthian Empire、Han、Xiongnu |
 | 100 | `geojson/world_100.geojson` | Roman Empire、Parthian Empire、Han、Kushan Empire、Southern Xiongnu |
+| 200 | `geojson/world_200.geojson` | Roman Empire、Parthian Empire、Han、Magadha、Saka Kingdom、Chola |
+| 300 | `geojson/world_300.geojson` | Rome (Diocletianus／Galerius／Maximian／Constantinus)、Parthian Empire（實為薩珊）、Jin、Han Zhao、Gupta Empire |
+| 400 | `geojson/world_400.geojson` | Western／Eastern Roman Empire、Persia、Hunnic Empire、Jin、Sixteen Kingdoms、Northern Liang、Ruanruan、Gupta Empire |
+| 500 | `geojson/world_500.geojson` | Eastern Roman Empire、Sasanian Empire、Jin Empire（實為南齊）、Toba Wei、Ruanruan、Gupta Empire、Visigoths、Ostrogoths、Vandals、Burgundians、Suebi、Franks、南印度諸國 |
 
 快照中所有邊界的 `BORDERPRECISION` 都是 1（approximate）。
 `world_bc100` 有兩個時代錯置：「Mauryan Empire」（孔雀王朝約前 185 年已亡）與「Kushan Empire」（貴霜約西元 30 年才建立），設定檔用 `from`/`to` 排除，不會用在孔雀王朝與貴霜（但這塊「Mauryan Empire」用作巽伽王朝的疆域，見〈目前的資料狀態〉）。雅典與斯巴達只有合併的「Greek city-states」，戰國六國（前 500、前 400 年連秦）只有合併的「Zhou states」，無法拆開，
@@ -130,12 +134,20 @@ node scripts/ancient-world-basemaps.mjs --src /tmp/hb/geojson --out /tmp/politie
 新朝（9～23）、更始（24）與東漢 25～99 年也沒有快照，沿用前 1 年快照的「Han」（`snapshots: [-1]`）；更始這塊只表示新朝舊地，不是實際控制範圍。
 南越前 204～前 201 年早於第一個有「Nan-Yue」的快照，借用前 200 年快照的範圍（`snapshots: [-200]`）。
 巽伽王朝（前 185～前 73）快照沒有這個名稱；`world_bc100` 仍把恆河流域到中印度標為「Mauryan Empire」，那年實際是巽伽在位，所以整段借用這塊（`snapshots: [-100]`），範圍可能大於巽伽實際控制的地區。
+西元 100～500 年（2026-12 擴充，年份依英文維基百科查核）：
+- 羅馬帝國到 394 年；395 年起分為西羅馬（400 年快照用到 476 年）與東羅馬。`world_500` 的「Western Roman Empire」在不列顛，是 476 年以後的殘餘，不採用。
+- 三國（221～279）用 200 年快照的「Han」、不分國；西晉 280～316 用 300 年快照的「Jin」；五胡十六國 304～316 只有「Han Zhao」，317～438 用 400 年快照的「Sixteen Kingdoms」＋「Northern Liang」；東晉、劉宋、南齊（～499）用 400 年快照的「Jin」，南齊 500 年用快照的「Jin Empire」；北魏 439～499 用 400 年的華北各國，500 年用「Toba Wei」。
+- 薩珊 224～299 沿用 200 年快照的帕提亞範圍，300 年快照的「Parthian Empire」當作薩珊。
+- 匈人帝國只有 400 年快照（含標為其附屬的東哥德人、格皮德人、高加索阿蘭人）；日耳曼諸王國（西哥德、東哥德、汪達爾、勃艮第、蘇維匯、法蘭克）只用 500 年快照，建國到 499 年不顯示（400 年快照的同名民族在建國前、位置不同）。
+- 貴霜 200～375、笈多 240～299、柔然 330～399、伐卡陀迦 500 年以前沒有快照，不顯示。
+- 未加入：亞美尼亞、高句麗／百濟／新羅、倭（大和）、阿克蘇姆、希木葉爾、麥羅埃等（快照有，但本圖之前也沒有畫這些地區的政權）。
+
 快照沒有涵蓋的年份或政權仍是手繪區塊：
 貴霜 30～99 年、
 阿契美尼德與馬其頓在快照之間的逐年變化等。點擊區塊可看每段疆域的來源（備註寫著快照檔名的就是快照資料）。
 
 政權起訖年份以英文維基百科資訊框為準（2026-12 查核），差異如下，**未改動**：
-孔雀王朝起始維基為約前 321 年（本圖前 322 年，依原始需求「約前 322」）；秦亡維基為前 206 年（本圖依中文史學慣例前 207 年）。
+孔雀王朝起始維基為約前 321 年（本圖前 322 年，依原始需求「約前 322」）；秦亡維基為前 206 年（本圖依中文史學慣例前 207 年）。法蘭克王國維基資訊框為約 509 年起（本圖以 481 年克洛維即位起算，因 500 年快照已有法蘭克王國）。
 已依維基修正：希臘—巴克特里亞止於約前 120 年；努米底亞止於前 25 年。
 
 ## 目前版本的限制

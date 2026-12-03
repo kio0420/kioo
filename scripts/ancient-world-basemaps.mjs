@@ -115,15 +115,16 @@ const out = base.map((p) => {
   };
   cuts.forEach((from, i) => {
     const to = i + 1 < cuts.length ? cuts[i + 1] - 1 : p.end;
-    // latest snapshot at or before `from` that has one of the allowed names; a later snapshot
-    // counts only when a name is pinned to it with `snapshots` (e.g. Nan-Yue's first years)
-    let src = null;
-    for (const y of snapYears) {
-      if (y > from && !allowed(from, y).some((n) => n.snapshots)) continue;
-      const ok = allowed(from, y);
+    // latest snapshot at or before `from` that has one of the allowed names; only when there is
+    // none, the earliest later snapshot a name is pinned to with `snapshots` (e.g. Nan-Yue's first years)
+    const pick = (y, onlyPinned) => {
+      const ok = allowed(from, y).filter((n) => !onlyPinned || n.snapshots);
       const g = ok.length ? geometryFor(y, ok) : null;
-      if (g) src = { y, g, names: g.names.join('+') };
-    }
+      return g ? { y, g, names: g.names.join('+') } : null;
+    };
+    let src = null;
+    for (const y of snapYears) if (y <= from) src = pick(y, false) || src;
+    if (!src) for (const y of snapYears) if (y > from && (src = pick(y, true))) break;
     if (src) {
       const certainty = (c.certainty && c.certainty[String(src.y)]) || 'low';
       push({ start: from, end: to, certainty,
