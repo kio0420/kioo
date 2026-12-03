@@ -10,6 +10,8 @@
 //   - A snapshot's shape is used from the snapshot's year until the year before the next snapshot,
 //     clipped to the polity's start/end (taken from the base polities.json, i.e. your years).
 //     Extra cut years come only from `breaks` in the config, which you write yourself.
+//   - A name can be limited to an area ({ "name", "bbox": [w, s, e, n] }) when one NAME covers
+//     several separate places in a snapshot (e.g. the northern and southern "Hindu kingdoms").
 //   - A name can be limited to years you give ({ "name", "from", "to" }), e.g. Alexander's empire only
 //     from -336 to -323. Years that no snapshot covers keep the hand-drawn periods of the base file.
 //   - Every generated period gets certainty "low" unless the config sets one for that snapshot.
@@ -55,11 +57,25 @@ const round = (c) => (typeof c[0] === 'number'
   : c.map(round));
 
 // all polygons of the matching features as one MultiPolygon (no union: overlaps are harmless for display)
+// the centre of a feature's bounding box, to tell apart features that share a NAME
+function centre(g) {
+  let w = 180, so = 90, e = -180, n = -90;
+  const walk = (c) => { if (typeof c[0] === 'number') { w = Math.min(w, c[0]); e = Math.max(e, c[0]); so = Math.min(so, c[1]); n = Math.max(n, c[1]); } else c.forEach(walk); };
+  walk(g.coordinates);
+  return [(w + e) / 2, (so + n) / 2];
+}
+// `names` are { name, bbox? } objects; with bbox [w, s, e, n] only features centred inside it count
 function geometryFor(year, names) {
   const polys = [];
   const precision = new Set();
   for (const f of snapshot(year)) {
-    if (!f.geometry || !names.includes(f.properties.NAME)) continue;
+    if (!f.geometry) continue;
+    const m = names.find((n) => n.name === f.properties.NAME);
+    if (!m) continue;
+    if (m.bbox) {
+      const [x, y] = centre(f.geometry);
+      if (x < m.bbox[0] || y < m.bbox[1] || x > m.bbox[2] || y > m.bbox[3]) continue;
+    }
     precision.add(f.properties.BORDERPRECISION);
     if (f.geometry.type === 'Polygon') polys.push(f.geometry.coordinates);
     else if (f.geometry.type === 'MultiPolygon') polys.push(...f.geometry.coordinates);
@@ -81,7 +97,7 @@ const out = base.map((p) => {
   const inRange = (n, y) => (n.from ?? -Infinity) <= y && y <= (n.to ?? Infinity);
   // a name counts only if both the period's first year and the snapshot's year are inside its from/to
   // (so a snapshot that shows a polity too early is never used for it)
-  const allowed = (from, snapYear) => names.filter((n) => inRange(n, from) && inRange(n, snapYear)).map((n) => n.name);
+  const allowed = (from, snapYear) => names.filter((n) => inRange(n, from) && inRange(n, snapYear));
   // cut points: polity start, snapshot years, the names' from/to+1, and your own breaks
   const cutYears = [p.start, ...snapYears, ...(c.breaks || []),
     ...names.flatMap((n) => [n.from, n.to == null ? null : n.to + 1])];

@@ -193,6 +193,63 @@
       "names": [
         "Celts"
       ]
+    },
+    "chu_han": {
+      "names": [],
+      "comment": "no snapshot between -300 and -200 shows the Eighteen Kingdoms"
+    },
+    "gengshi": {
+      "names": []
+    },
+    "anuradhapura": {
+      "names": [
+        "Simhala"
+      ]
+    },
+    "indo_parthian": {
+      "names": [
+        {
+          "name": "Suren Kingdom",
+          "from": 19
+        }
+      ],
+      "comment": "world_bc1 already shows it; founded AD 19"
+    },
+    "india_north": {
+      "names": [
+        {
+          "name": "Hindu kingdoms",
+          "bbox": [
+            74,
+            20.5,
+            95,
+            36
+          ],
+          "from": -1
+        }
+      ]
+    },
+    "india_south": {
+      "names": [
+        {
+          "name": "Hindu kingdoms",
+          "bbox": [
+            70,
+            5,
+            82,
+            15.5
+          ]
+        },
+        {
+          "name": "Iron Age chieftainships",
+          "bbox": [
+            70,
+            5,
+            82,
+            15.5
+          ]
+        }
+      ]
     }
   }
 }
