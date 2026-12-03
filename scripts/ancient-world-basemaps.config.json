@@ -132,9 +132,18 @@
       "names": [
         {
           "name": "Han",
+          "from": 25,
+          "to": 99,
+          "snapshots": [
+            -1
+          ]
+        },
+        {
+          "name": "Han",
           "from": 25
         }
-      ]
+      ],
+      "comment": "25..99 has no snapshot of its own: the world_bc1 Han area (the last snapshot before), as for every polity between snapshots"
     },
     "xiongnu": {
       "names": [
