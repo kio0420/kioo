@@ -22,7 +22,10 @@
           "to": -335
         }
       ],
-      "comment": "-334..-330 shrinks year by year in the hand-drawn periods"
+      "comment": "-334..-330 shrinks year by year in the hand-drawn periods",
+      "clio": [
+        "Achaemenid Empire"
+      ]
     },
     "macedon": {
       "names": [
@@ -35,15 +38,30 @@
           "name": "Macedon and Hellenic League",
           "from": -322
         }
+      ],
+      "clio": [
+        "Antigonid Dynasty",
+        "Antigonid Macedonia",
+        "Polyperchon",
+        "Macedonian Empire",
+        "Laomedon",
+        "Perdiccas"
       ]
     },
     "seleucid": {
       "names": [
         "Seleucid Kingdom"
+      ],
+      "clio": [
+        "Seleucid Empire"
       ]
     },
     "ptolemaic": {
       "names": [
+        "Ptolemaic Kingdom"
+      ],
+      "clio": [
+        "Ankhwennefer",
         "Ptolemaic Kingdom"
       ]
     },
@@ -54,7 +72,10 @@
           "to": -185
         }
       ],
-      "comment": "world_bc100 still has a 'Mauryan Empire', which ended c. 185 BC"
+      "comment": "world_bc100 still has a 'Mauryan Empire', which ended c. 185 BC",
+      "clio": [
+        "Maurya Empire"
+      ]
     },
     "qin": {
       "names": [
@@ -77,7 +98,11 @@
           ]
         }
       ],
-      "comment": "no snapshot shows unified Qin (-221..-207): use the -300 snapshot's Qin + Zhou states, i.e. the lands Qin conquered"
+      "comment": "no snapshot shows unified Qin (-221..-207): use the -300 snapshot's Qin + Zhou states, i.e. the lands Qin conquered",
+      "clio": [
+        "Qin",
+        "Qin Dynasty"
+      ]
     },
     "rome": {
       "names": [
@@ -110,11 +135,18 @@
           "to": 394
         }
       ],
-      "comment": "world_300 splits the empire into the four tetrarchs' parts; ends 394 (395 split into West and East)"
+      "comment": "world_300 splits the empire into the four tetrarchs' parts; ends 394 (395 split into West and East)",
+      "clio": [
+        "Roman Republic",
+        "Roman Empire"
+      ]
     },
     "carthage": {
       "names": [
         "Carthaginian Empire",
+        "Carthage"
+      ],
+      "clio": [
         "Carthage"
       ]
     },
@@ -145,7 +177,10 @@
           "to": 8
         }
       ],
-      "comment": "-202..-201 (before the -200 snapshot): the same area as unified Qin, the -300 snapshot's Qin + Zhou states"
+      "comment": "-202..-201 (before the -200 snapshot): the same area as unified Qin, the -300 snapshot's Qin + Zhou states",
+      "clio": [
+        "Han Dynasty"
+      ]
     },
     "xin": {
       "names": [
@@ -156,7 +191,10 @@
           ]
         }
       ],
-      "comment": "no snapshot between -1 and 100: Xin (9..23) uses the world_bc1 Han area, the realm Wang Mang took over"
+      "comment": "no snapshot between -1 and 100: Xin (9..23) uses the world_bc1 Han area, the realm Wang Mang took over",
+      "clio": [
+        "Xin Dynasty"
+      ]
     },
     "eastern_han": {
       "names": [
@@ -174,10 +212,16 @@
           "to": 220
         }
       ],
-      "comment": "25..99 has no snapshot of its own: the world_bc1 Han area (the last snapshot before), as for every polity between snapshots"
+      "comment": "25..99 has no snapshot of its own: the world_bc1 Han area (the last snapshot before), as for every polity between snapshots",
+      "clio": [
+        "Han Dynasty"
+      ]
     },
     "xiongnu": {
       "names": [
+        "Xiongnu"
+      ],
+      "clio": [
         "Xiongnu"
       ]
     },
@@ -196,7 +240,10 @@
           "to": -111
         }
       ],
-      "comment": "no snapshot before -200 shows Nan-Yue: its first years use the -200 snapshot's area; world_bc100 still shows Nan-Yue, conquered in 111 BC"
+      "comment": "no snapshot before -200 shows Nan-Yue: its first years use the -200 snapshot's area; world_bc100 still shows Nan-Yue, conquered in 111 BC",
+      "clio": [
+        "Nanyue"
+      ]
     },
     "parthia": {
       "names": [
@@ -209,11 +256,17 @@
           "to": 223
         }
       ],
-      "comment": "world_300 still labels Persia 'Parthian Empire' (Sasanian from 224): used for sasanian"
+      "comment": "world_300 still labels Persia 'Parthian Empire' (Sasanian from 224): used for sasanian",
+      "clio": [
+        "Parthian Empire"
+      ]
     },
     "greco_bactria": {
       "names": [
         "Bactria"
+      ],
+      "clio": [
+        "Greco-Bactrian Kingdom"
       ]
     },
     "kushan": {
@@ -224,7 +277,12 @@
           "to": 199
         }
       ],
-      "comment": "world_bc100 has a 'Kushan Empire' too early; world_200/300 have none"
+      "comment": "world_bc100 has a 'Kushan Empire' too early; world_200/300 have none",
+      "clio": [
+        "Kushan Empire",
+        "Eastern Kushans",
+        "Western Kushans"
+      ]
     },
     "shunga": {
       "names": [
@@ -235,11 +293,17 @@
           ]
         }
       ],
-      "comment": "no snapshot names the Shunga; world_bc100 still labels the Ganges-central India state 'Mauryan Empire' (ended c. 185 BC), i.e. the post-Mauryan state the Shunga ruled at -100. world_bc200's feature is the Mauryan realm before the coup, so it is not used"
+      "comment": "no snapshot names the Shunga; world_bc100 still labels the Ganges-central India state 'Mauryan Empire' (ended c. 185 BC), i.e. the post-Mauryan state the Shunga ruled at -100. world_bc200's feature is the Mauryan realm before the coup, so it is not used",
+      "clio": [
+        "Shunga Empire"
+      ]
     },
     "numidia": {
       "names": [
         "Numidia"
+      ],
+      "clio": [
+        "Kingdom of Numidia"
       ]
     },
     "minyue": {
@@ -249,7 +313,10 @@
           "to": -110
         }
       ],
-      "comment": "world_bc100 still shows Min-Yue, conquered in 110 BC"
+      "comment": "world_bc100 still shows Min-Yue, conquered in 110 BC",
+      "clio": [
+        "Minyue"
+      ]
     },
     "satavahana": {
       "names": [
@@ -258,16 +325,29 @@
           "to": 224
         }
       ],
-      "comment": "world_300/400 still show Satavahanihara (ended c. 224)"
+      "comment": "world_300/400 still show Satavahanihara (ended c. 224)",
+      "clio": [
+        "Satavahana Dynasty"
+      ]
     },
     "kalinga": {
       "names": [
+        "Kalinga"
+      ],
+      "clio": [
+        "Mahameghavahana Dynasty",
         "Kalinga"
       ]
     },
     "saka": {
       "names": [
         "Saka Kingdom"
+      ],
+      "clio": [
+        "Indo-Scythians"
+      ],
+      "yieldTo": [
+        "western_satraps"
       ]
     },
     "celts": {
@@ -294,7 +374,22 @@
           ]
         }
       ],
-      "comment": "no snapshot shows the Eighteen Kingdoms: the same area as unified Qin (the -300 snapshot's Qin + Zhou states), not the kingdoms' borders"
+      "comment": "no snapshot shows the Eighteen Kingdoms: the same area as unified Qin (the -300 snapshot's Qin + Zhou states), not the kingdoms' borders",
+      "yieldTo": [
+        "western_chu",
+        "qi_kingdom_han",
+        "dai_kingdom",
+        "jiujiang",
+        "han_kingdom_18",
+        "linjiang",
+        "sai_kingdom",
+        "liaodong_kingdom",
+        "henan_kingdom",
+        "yong_kingdom",
+        "yin_kingdom",
+        "changshan",
+        "jiaodong"
+      ]
     },
     "gengshi": {
       "names": [
@@ -312,6 +407,9 @@
     "anuradhapura": {
       "names": [
         "Simhala"
+      ],
+      "clio": [
+        "Anurādhapura"
       ]
     },
     "indo_parthian": {
@@ -322,7 +420,10 @@
           "to": 226
         }
       ],
-      "comment": "world_bc1 shows it before AD 19; world_300/400 still show it after 226"
+      "comment": "world_bc1 shows it before AD 19; world_300/400 still show it after 226",
+      "clio": [
+        "Indo-Parthians"
+      ]
     },
     "india_north": {
       "names": [
@@ -340,6 +441,27 @@
           "name": "Magadha",
           "from": 200
         }
+      ],
+      "yieldTo": [
+        "kushan",
+        "western_satraps",
+        "yaudheya",
+        "kushano_sasanian",
+        "indo_greek",
+        "kanva",
+        "magadha",
+        "nanda",
+        "avanti",
+        "malla",
+        "vajji",
+        "cedi",
+        "kuru",
+        "kosala",
+        "matsya",
+        "surasena",
+        "panchala",
+        "vatsa",
+        "ashmaka"
       ]
     },
     "india_south": {
@@ -394,17 +516,52 @@
           "name": "Vishnu-Kundins",
           "from": 200
         }
+      ],
+      "yieldTo": [
+        "chera",
+        "pandya",
+        "chola",
+        "pallava",
+        "kadamba",
+        "kalabhra"
       ]
     },
     "greek_city_states": {
       "names": [
         "Greek city-states",
         "Greek colonies"
+      ],
+      "clio": [
+        "Greek City-States",
+        "Greek Colonies",
+        "Athenian Coalition"
       ]
     },
     "zhou_states": {
       "names": [
         "Zhou states"
+      ],
+      "yieldTo": [
+        "zhou_royal",
+        "song_state",
+        "teng_state",
+        "chen_state",
+        "cao_state",
+        "lu_state",
+        "zheng_state",
+        "cai_state",
+        "zhu_state",
+        "yan_state",
+        "chu_state",
+        "wey_state",
+        "qi_state",
+        "jin_state",
+        "wu_state",
+        "yue_state",
+        "zhao_state",
+        "wei_state",
+        "han_state",
+        "zhongshan"
       ]
     },
     "western_rome": {
@@ -418,7 +575,10 @@
           ]
         }
       ],
-      "comment": "world_500's 'Western Roman Empire' is sub-Roman Britain, after 476: not used"
+      "comment": "world_500's 'Western Roman Empire' is sub-Roman Britain, after 476: not used",
+      "clio": [
+        "Western Roman Empire"
+      ]
     },
     "eastern_rome": {
       "names": [
@@ -429,6 +589,9 @@
             500
           ]
         }
+      ],
+      "clio": [
+        "Eastern Roman Empire"
       ]
     },
     "three_kingdoms": {
@@ -442,7 +605,12 @@
           ]
         }
       ],
-      "comment": "no snapshot shows Wei/Shu/Wu: the world_200 Han area"
+      "comment": "no snapshot shows Wei/Shu/Wu: the world_200 Han area",
+      "yieldTo": [
+        "cao_wei",
+        "shu_han",
+        "eastern_wu"
+      ]
     },
     "western_jin": {
       "names": [
@@ -454,6 +622,9 @@
             300
           ]
         }
+      ],
+      "clio": [
+        "Western Jin"
       ]
     },
     "eastern_jin": {
@@ -466,6 +637,9 @@
             400
           ]
         }
+      ],
+      "clio": [
+        "Western Jin"
       ]
     },
     "sixteen_kingdoms": {
@@ -494,6 +668,25 @@
             400
           ]
         }
+      ],
+      "yieldTo": [
+        "cheng_han",
+        "former_zhao",
+        "former_liang",
+        "former_yan",
+        "later_zhao",
+        "former_qin",
+        "western_qin",
+        "western_yan",
+        "later_liang",
+        "later_yan",
+        "later_qin",
+        "northern_liang",
+        "southern_liang",
+        "southern_yan",
+        "western_liang",
+        "northern_yan",
+        "xia_hu"
       ]
     },
     "liu_song": {
@@ -506,6 +699,9 @@
             400
           ]
         }
+      ],
+      "clio": [
+        "Liu Song Dynasty"
       ]
     },
     "southern_qi": {
@@ -523,7 +719,10 @@
           "from": 500
         }
       ],
-      "comment": "world_500 still labels the southern dynasty 'Jin Empire' (Jin ended 420)"
+      "comment": "world_500 still labels the southern dynasty 'Jin Empire' (Jin ended 420)",
+      "clio": [
+        "Southern Qi"
+      ]
     },
     "northern_wei": {
       "names": [
@@ -547,11 +746,17 @@
           "name": "Toba Wei",
           "from": 500
         }
+      ],
+      "clio": [
+        "Northern Wei"
       ]
     },
     "rouran": {
       "names": [
         "Ruanruan"
+      ],
+      "clio": [
+        "Rouran Khaganate"
       ]
     },
     "huns": {
@@ -581,7 +786,11 @@
           ]
         }
       ],
-      "comment": "world_400 marks the Ostrogoths, Gepids and Caucasian Alans as subjects of the Hunnic Empire"
+      "comment": "world_400 marks the Ostrogoths, Gepids and Caucasian Alans as subjects of the Hunnic Empire",
+      "clio": [
+        "Hunnic Empire",
+        "Huns"
+      ]
     },
     "sasanian": {
       "names": [
@@ -595,16 +804,25 @@
         },
         "Persia",
         "Sasanian Empire"
+      ],
+      "clio": [
+        "Sasanian Empire"
       ]
     },
     "gupta": {
       "names": [
+        "Gupta Empire"
+      ],
+      "clio": [
         "Gupta Empire"
       ]
     },
     "vakataka": {
       "names": [
         "Vakataka"
+      ],
+      "clio": [
+        "Vakataka Kingdom"
       ]
     },
     "visigoths": {
@@ -614,7 +832,11 @@
           "from": 418
         }
       ],
-      "comment": "world_400 shows the people before the kingdom: not used"
+      "comment": "world_400 shows the people before the kingdom: not used",
+      "clio": [
+        "Visigoths",
+        "Visigothic Kingdom"
+      ]
     },
     "ostrogoths": {
       "names": [
@@ -623,7 +845,11 @@
           "from": 493
         }
       ],
-      "comment": "world_400 shows the people before the kingdom: not used"
+      "comment": "world_400 shows the people before the kingdom: not used",
+      "clio": [
+        "Ostrogoths",
+        "Ostrogothic Kingdom"
+      ]
     },
     "vandals": {
       "names": [
@@ -632,7 +858,11 @@
           "from": 435
         }
       ],
-      "comment": "world_400 shows the people before the kingdom: not used"
+      "comment": "world_400 shows the people before the kingdom: not used",
+      "clio": [
+        "Vandals",
+        "Vandal Kingdom"
+      ]
     },
     "burgundians": {
       "names": [
@@ -641,7 +871,10 @@
           "from": 411
         }
       ],
-      "comment": "world_400 shows the people before the kingdom: not used"
+      "comment": "world_400 shows the people before the kingdom: not used",
+      "clio": [
+        "Burgundian Kingdom"
+      ]
     },
     "suebi": {
       "names": [
@@ -650,7 +883,10 @@
           "from": 409
         }
       ],
-      "comment": "world_400 shows the people before the kingdom: not used"
+      "comment": "world_400 shows the people before the kingdom: not used",
+      "clio": [
+        "Kingdom of the Suebi"
+      ]
     },
     "franks": {
       "names": [
@@ -659,7 +895,871 @@
           "from": 481
         }
       ],
-      "comment": "world_400 shows the people before the kingdom: not used"
+      "comment": "world_400 shows the people before the kingdom: not used",
+      "clio": [
+        "Kingdom of the Franks",
+        "(Kingdom of the Franks)",
+        "(Merovingian Empire)"
+      ]
+    },
+    "kush": {
+      "clio": [
+        "Kingdom of Kush"
+      ]
+    },
+    "peloponnesian_league": {
+      "clio": [
+        "Peloponnesian League"
+      ]
+    },
+    "etruscans": {
+      "clio": [
+        "Etruscans"
+      ]
+    },
+    "odrysian": {
+      "clio": [
+        "Odrysian Kingdom"
+      ]
+    },
+    "egypt_30th": {
+      "clio": [
+        "Thirtieth Dynasty of Egypt"
+      ]
+    },
+    "theban_hegemony": {
+      "clio": [
+        "Theban Hegemony"
+      ]
+    },
+    "second_athenian_league": {
+      "clio": [
+        "Second Athenian League"
+      ]
+    },
+    "boeotian_league": {
+      "clio": [
+        "Boeotian League"
+      ]
+    },
+    "bithynia": {
+      "clio": [
+        "Kingdom of Bithynia"
+      ]
+    },
+    "cyrenaica": {
+      "clio": [
+        "Cyrenaica"
+      ]
+    },
+    "lysimachus": {
+      "clio": [
+        "Kingdom of Lysimachus"
+      ]
+    },
+    "aetolian_league": {
+      "clio": [
+        "Aetolian League"
+      ]
+    },
+    "pontus": {
+      "clio": [
+        "Kingdom of Pontus"
+      ]
+    },
+    "achaean_league": {
+      "clio": [
+        "Achaean League"
+      ]
+    },
+    "paphlagonia": {
+      "clio": [
+        "Paphlagonia"
+      ]
+    },
+    "galatia": {
+      "clio": [
+        "Galatia"
+      ]
+    },
+    "pergamon": {
+      "clio": [
+        "Kingdom of Pergamon"
+      ]
+    },
+    "mamertines": {
+      "clio": [
+        "Mamertines"
+      ]
+    },
+    "illyria": {
+      "clio": [
+        "Illyrian Kingdom"
+      ]
+    },
+    "mauretania": {
+      "clio": [
+        "Mauretania"
+      ]
+    },
+    "rhodes": {
+      "clio": [
+        "Rhodes"
+      ]
+    },
+    "molossians": {
+      "clio": [
+        "Molossians"
+      ]
+    },
+    "italic_league": {
+      "clio": [
+        "Italian City-States"
+      ]
+    },
+    "sapaean_thrace": {
+      "clio": [
+        "Thracian Kingdom"
+      ]
+    },
+    "goths": {
+      "clio": [
+        "Goths",
+        "Gothia"
+      ]
+    },
+    "norse": {
+      "clio": [
+        "Norse",
+        "Scandinavian minor kingdoms"
+      ]
+    },
+    "ripuarian_franks": {
+      "clio": [
+        "Ripuarian Franks"
+      ]
+    },
+    "salian_franks": {
+      "clio": [
+        "Salian Franks"
+      ]
+    },
+    "soissons": {
+      "clio": [
+        "Kingdom of Soissons"
+      ]
+    },
+    "gallic_empire": {
+      "clio": [
+        "Gallic Empire"
+      ]
+    },
+    "makuria": {
+      "clio": [
+        "Makuria"
+      ]
+    },
+    "nobatia": {
+      "clio": [
+        "Nobatia"
+      ]
+    },
+    "alans": {
+      "clio": [
+        "Alans"
+      ]
+    },
+    "brythons": {
+      "clio": [
+        "Brythons"
+      ]
+    },
+    "anglo_saxons": {
+      "clio": [
+        "Anglo-Saxon England"
+      ]
+    },
+    "kent": {
+      "clio": [
+        "Kingdom of Kent"
+      ]
+    },
+    "sussex": {
+      "clio": [
+        "Kingdom of Sussex"
+      ]
+    },
+    "rugiland": {
+      "clio": [
+        "Rugiland"
+      ]
+    },
+    "alamannia": {
+      "clio": [
+        "Kingdom of Alamannia"
+      ]
+    },
+    "thuringia": {
+      "clio": [
+        "Thuringian states",
+        "Kingdom of Thuringia"
+      ]
+    },
+    "lombards": {
+      "clio": [
+        "Lombards"
+      ]
+    },
+    "hadhramaut": {
+      "clio": [
+        "Hadhramaut"
+      ]
+    },
+    "saba": {
+      "clio": [
+        "Sabaeans"
+      ]
+    },
+    "qataban": {
+      "clio": [
+        "Qataban"
+      ]
+    },
+    "main": {
+      "clio": [
+        "Minaeans"
+      ]
+    },
+    "himyar": {
+      "clio": [
+        "Himyarite Kingdom"
+      ]
+    },
+    "axum": {
+      "clio": [
+        "Kingdom of Axum"
+      ]
+    },
+    "scythia": {
+      "clio": [
+        "Scythia"
+      ]
+    },
+    "yuezhi": {
+      "clio": [
+        "Yuezhi"
+      ]
+    },
+    "bosporan": {
+      "clio": [
+        "Cimmerian Bosporus"
+      ]
+    },
+    "armenia": {
+      "clio": [
+        "Kingdom of Armenia"
+      ]
+    },
+    "atropatene": {
+      "clio": [
+        "Atropatene"
+      ]
+    },
+    "colchis": {
+      "clio": [
+        "Colchis"
+      ]
+    },
+    "sophene": {
+      "clio": [
+        "Kingdom of Sophene"
+      ]
+    },
+    "cappadocia": {
+      "clio": [
+        "Kingdom of Cappadocia"
+      ]
+    },
+    "chera": {
+      "clio": [
+        "Early Cheras"
+      ]
+    },
+    "pandya": {
+      "clio": [
+        "Early Pandyas"
+      ]
+    },
+    "chola": {
+      "clio": [
+        "Early Cholas"
+      ]
+    },
+    "wusun": {
+      "clio": [
+        "Wusun"
+      ]
+    },
+    "nabataea": {
+      "clio": [
+        "Nabataeans"
+      ]
+    },
+    "judea": {
+      "clio": [
+        "Judea"
+      ]
+    },
+    "indo_greek": {
+      "clio": [
+        "Indo-Greeks"
+      ]
+    },
+    "dayuan": {
+      "clio": [
+        "Dayuan"
+      ]
+    },
+    "kanva": {
+      "clio": [
+        "Kanva Dynasty"
+      ]
+    },
+    "osroene": {
+      "clio": [
+        "Kingdom of Osroene"
+      ]
+    },
+    "iberia": {
+      "clio": [
+        "Caucasian Iberia"
+      ]
+    },
+    "caucasian_albania": {
+      "clio": [
+        "Caucasian Albania"
+      ]
+    },
+    "gordyene": {
+      "clio": [
+        "Kingdom of Gordyene"
+      ]
+    },
+    "commagene": {
+      "clio": [
+        "Kingdom of Commagene"
+      ]
+    },
+    "lazica": {
+      "clio": [
+        "Lazica"
+      ]
+    },
+    "adiabene": {
+      "clio": [
+        "Kingdom of Adiabene"
+      ]
+    },
+    "western_satraps": {
+      "clio": [
+        "Western Satraps"
+      ]
+    },
+    "western_regions_protectorate": {
+      "clio": [
+        "Protectorate of the Western Regions"
+      ]
+    },
+    "tuyuhun": {
+      "clio": [
+        "Tuyuhun"
+      ]
+    },
+    "yaudheya": {
+      "clio": [
+        "Yaudheya Republic"
+      ]
+    },
+    "kushano_sasanian": {
+      "clio": [
+        "Indo-Sasanian Empire"
+      ]
+    },
+    "palmyrene": {
+      "clio": [
+        "Palmyrene Empire"
+      ]
+    },
+    "lakhmid": {
+      "clio": [
+        "Lakhmid Kingdom"
+      ]
+    },
+    "pallava": {
+      "clio": [
+        "Late Pallava Empire"
+      ]
+    },
+    "kadamba": {
+      "clio": [
+        "Kadamba Empire"
+      ]
+    },
+    "kalabhra": {
+      "clio": [
+        "Kalabhra Dynasty"
+      ]
+    },
+    "kamarupa": {
+      "clio": [
+        "Kamarupa Kingdom"
+      ]
+    },
+    "kidarites": {
+      "clio": [
+        "Kidarites"
+      ]
+    },
+    "xionites": {
+      "clio": [
+        "Xionites"
+      ]
+    },
+    "hephthalites": {
+      "clio": [
+        "Hephthalites"
+      ]
+    },
+    "maitraka": {
+      "clio": [
+        "Maitraka Dynasty"
+      ]
+    },
+    "magadha": {
+      "clio": [
+        "Magadha - Haryanka Dynasty",
+        "Magadha - Shaishunaga Dynasty"
+      ]
+    },
+    "nanda": {
+      "clio": [
+        "Nanda Empire"
+      ]
+    },
+    "avanti": {
+      "clio": [
+        "Janapada of Avanti"
+      ]
+    },
+    "malla": {
+      "clio": [
+        "Janapada of Malla"
+      ]
+    },
+    "vajji": {
+      "clio": [
+        "Janapada of Vajji"
+      ]
+    },
+    "cedi": {
+      "clio": [
+        "Janapada of Cedī"
+      ]
+    },
+    "kuru": {
+      "clio": [
+        "Janapada of Kuru"
+      ]
+    },
+    "kosala": {
+      "clio": [
+        "Janapada of Kosala"
+      ]
+    },
+    "matsya": {
+      "clio": [
+        "Janapada of Matsya"
+      ]
+    },
+    "surasena": {
+      "clio": [
+        "Janapada of Surasena"
+      ]
+    },
+    "panchala": {
+      "clio": [
+        "Janapada of Pañcāla"
+      ]
+    },
+    "vatsa": {
+      "clio": [
+        "Janapada of Vatsa"
+      ]
+    },
+    "ashmaka": {
+      "clio": [
+        "Janapada of Aśmaka"
+      ]
+    },
+    "zhou_royal": {
+      "clio": [
+        "Eastern Zhou"
+      ]
+    },
+    "song_state": {
+      "clio": [
+        "Song"
+      ]
+    },
+    "teng_state": {
+      "clio": [
+        "Teng"
+      ]
+    },
+    "chen_state": {
+      "clio": [
+        "Chen"
+      ]
+    },
+    "cao_state": {
+      "clio": [
+        "Cao"
+      ]
+    },
+    "lu_state": {
+      "clio": [
+        "Lu"
+      ]
+    },
+    "zheng_state": {
+      "clio": [
+        "Zheng"
+      ]
+    },
+    "cai_state": {
+      "clio": [
+        "Cai"
+      ]
+    },
+    "zhu_state": {
+      "clio": [
+        "Zhu"
+      ]
+    },
+    "yan_state": {
+      "clio": [
+        "Yan"
+      ]
+    },
+    "chu_state": {
+      "clio": [
+        "Chu"
+      ]
+    },
+    "wey_state": {
+      "clio": [
+        "Wey"
+      ]
+    },
+    "qi_state": {
+      "clio": [
+        "Qi"
+      ]
+    },
+    "jin_state": {
+      "clio": [
+        "Jin"
+      ]
+    },
+    "wu_state": {
+      "clio": [
+        "Wu"
+      ]
+    },
+    "yue_state": {
+      "clio": [
+        "Yue"
+      ]
+    },
+    "zhao_state": {
+      "clio": [
+        "Zhao"
+      ]
+    },
+    "wei_state": {
+      "clio": [
+        "Wei"
+      ]
+    },
+    "han_state": {
+      "clio": [
+        "Han"
+      ]
+    },
+    "zhongshan": {
+      "clio": [
+        "Zhongshan"
+      ]
+    },
+    "au_lac": {
+      "clio": [
+        "Âu Lạc"
+      ]
+    },
+    "western_chu": {
+      "clio": [
+        "Western Chu"
+      ]
+    },
+    "qi_kingdom_han": {
+      "clio": [
+        "Qi Kingdom"
+      ]
+    },
+    "dai_kingdom": {
+      "clio": [
+        "Dai"
+      ]
+    },
+    "jiujiang": {
+      "clio": [
+        "Jiujiang"
+      ]
+    },
+    "han_kingdom_18": {
+      "clio": [
+        "Hán"
+      ]
+    },
+    "linjiang": {
+      "clio": [
+        "Linjiang"
+      ]
+    },
+    "sai_kingdom": {
+      "clio": [
+        "Sai"
+      ]
+    },
+    "liaodong_kingdom": {
+      "clio": [
+        "Liaodong"
+      ]
+    },
+    "henan_kingdom": {
+      "clio": [
+        "Kingdom of Henan"
+      ]
+    },
+    "yong_kingdom": {
+      "clio": [
+        "Yong"
+      ]
+    },
+    "yin_kingdom": {
+      "clio": [
+        "Yin"
+      ]
+    },
+    "changshan": {
+      "clio": [
+        "Changshan"
+      ]
+    },
+    "jiaodong": {
+      "clio": [
+        "Jiaodong Kingdom"
+      ]
+    },
+    "gojoseon": {
+      "clio": [
+        "Gojoseon"
+      ]
+    },
+    "jin_korea": {
+      "clio": [
+        "Korean Jin"
+      ]
+    },
+    "mahan": {
+      "clio": [
+        "Mahan confederacy"
+      ]
+    },
+    "byeonhan": {
+      "clio": [
+        "Byeonhan confederacy"
+      ]
+    },
+    "dongye": {
+      "clio": [
+        "Dongye"
+      ]
+    },
+    "jinhan": {
+      "clio": [
+        "Jinhan"
+      ]
+    },
+    "goguryeo": {
+      "clio": [
+        "Goguryeo"
+      ]
+    },
+    "okjeo": {
+      "clio": [
+        "Dong-okjeo"
+      ]
+    },
+    "gaya": {
+      "clio": [
+        "Kaya confederacy"
+      ]
+    },
+    "trung_sisters": {
+      "clio": [
+        "Trưng sisters"
+      ]
+    },
+    "funan": {
+      "clio": [
+        "Funan"
+      ]
+    },
+    "southern_xiongnu": {
+      "clio": [
+        "Southern Xiongnu"
+      ]
+    },
+    "xianbei": {
+      "clio": [
+        "Xianbei"
+      ]
+    },
+    "pyu": {
+      "clio": [
+        "Pyu City-States"
+      ]
+    },
+    "champa": {
+      "clio": [
+        "Chámpa"
+      ]
+    },
+    "eastern_wu": {
+      "clio": [
+        "Eastern Wu"
+      ]
+    },
+    "shu_han": {
+      "clio": [
+        "Shu Han"
+      ]
+    },
+    "cao_wei": {
+      "clio": [
+        "Cao Wei"
+      ]
+    },
+    "tamna": {
+      "clio": [
+        "Tamna"
+      ]
+    },
+    "cheng_han": {
+      "clio": [
+        "Cheng Han"
+      ]
+    },
+    "former_zhao": {
+      "clio": [
+        "Former Zhao"
+      ]
+    },
+    "former_liang": {
+      "clio": [
+        "Former Liang"
+      ]
+    },
+    "former_yan": {
+      "clio": [
+        "Former Yan"
+      ]
+    },
+    "later_zhao": {
+      "clio": [
+        "Later Zhao"
+      ]
+    },
+    "baekje": {
+      "clio": [
+        "Baekje"
+      ]
+    },
+    "former_qin": {
+      "clio": [
+        "Former Qin"
+      ]
+    },
+    "silla": {
+      "clio": [
+        "Silla"
+      ]
+    },
+    "western_qin": {
+      "clio": [
+        "Western Qin"
+      ]
+    },
+    "western_yan": {
+      "clio": [
+        "Western Yan"
+      ]
+    },
+    "later_liang": {
+      "clio": [
+        "Later Liang"
+      ]
+    },
+    "later_yan": {
+      "clio": [
+        "Later Yan"
+      ]
+    },
+    "later_qin": {
+      "clio": [
+        "Later Qin"
+      ]
+    },
+    "northern_liang": {
+      "clio": [
+        "Northern Liang"
+      ]
+    },
+    "southern_liang": {
+      "clio": [
+        "Southern Liang"
+      ]
+    },
+    "southern_yan": {
+      "clio": [
+        "Southern Yan"
+      ]
+    },
+    "western_liang": {
+      "clio": [
+        "Western Liang"
+      ]
+    },
+    "northern_yan": {
+      "clio": [
+        "Northern Yan"
+      ]
+    },
+    "xia_hu": {
+      "clio": [
+        "Xia"
+      ]
     }
   }
 }

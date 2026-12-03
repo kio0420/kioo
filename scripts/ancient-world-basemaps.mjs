@@ -258,6 +258,22 @@ const out = base.map((p) => {
   return { ...p, periods: all };
 });
 
+// "yieldTo": [ids] — a merged block (e.g. 周諸國) is not drawn in the years where any of those
+// member polities has its own period, so the two never overlap
+const byId = new Map(out.map((p) => [p.id, p]));
+for (const p of out) {
+  const ids = (config.polities[p.id] || {}).yieldTo;
+  if (!ids || !ids.length) continue;
+  const segs = ids.flatMap((id) => (byId.get(id) ? byId.get(id).periods.filter((q) => q.geometry) : []))
+    .map((q) => ({ start: q.start, end: q.end }));
+  const before = p.periods.length;
+  p.periods = overlay(p.periods, segs).filter((q) => !segs.includes(q));
+  if (before && !p.periods.length) report.push(`${p.id}: 所有年份都由成員政權顯示，此區塊不再出現`);
+}
+// polities with no period left (e.g. entirely outside the map's years) are dropped
+for (const p of out.filter((p) => !p.periods.length)) report.push(`${p.id}: 沒有任何疆域，移除`);
+out.splice(0, out.length, ...out.filter((p) => p.periods.length));
+
 // NAMEs in the snapshots that no polity uses (candidates to add)
 const used = new Set(Object.values(config.polities).flatMap((c) => (c.names || []).map((n) => (typeof n === 'string' ? n : n.name))));
 for (const y of snapYears) {
