@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 from datetime import datetime
 from typing import Any
 
@@ -322,3 +323,40 @@ def test_render_does_not_parse_markup_from_feed_data(cat: RouteCatalog) -> None:
     print_matches(Console(file=out, width=200, color_system=None), [m])
     text = out.getvalue()
     assert "[/x]" in text and "[link=https://evil.example]甲" in text and "[bold]X客運" in text
+
+
+ERROR_PAGE = gzip.compress(b"<!doctype html><html><title>HTTP Status 500</title></html>")
+
+
+@respx.mock
+def test_cli_query_with_one_city_broken(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Taipei's GetStop is an error page: New Taipei queries still work, with a warning."""
+    for k, v in {
+        "TBP_DATA_DIR": str(settings.data_dir),
+        "TBP_BASE_URL": settings.url_for(City.TPE),
+        "TBP_CITY_BASE_URLS": f'{{"NTPC": "{settings.url_for(City.NTPC)}"}}',
+    }.items():
+        monkeypatch.setenv(k, v)
+    from tbp.config import get_settings
+
+    get_settings.cache_clear()
+    mock_city(City.NTPC)
+    respx.get(feed_url(City.TPE, FeedName.ROUTE)).mock(
+        return_value=httpx.Response(200, content=fixture_bytes(City.TPE, FeedName.ROUTE))
+    )
+    respx.get(feed_url(City.TPE, FeedName.STOP)).mock(
+        return_value=httpx.Response(200, content=ERROR_PAGE)
+    )
+    try:
+        res = CliRunner().invoke(
+            app,
+            ["query", "--city", "NTPC", "--city", "TPE", "--route-id", "16487"],
+            env={"COLUMNS": "200"},
+        )
+        assert res.exit_code == 0, res.output
+        assert "臺北市的路線／站牌資料暫時無法取得" in res.output
+        assert "藍38" in res.output
+    finally:
+        get_settings.cache_clear()

@@ -1,0 +1,133 @@
+"""scripts/build_pages.py: stop snapshots for the map's fallback (no network)."""
+
+from __future__ import annotations
+
+import gzip
+import importlib.util
+import json
+import sys
+from pathlib import Path
+from types import ModuleType
+from typing import Any
+
+import pytest
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "build_pages.py"
+# What the source served in place of GetStop.gz on 2026-12-03 (abridged).
+ERROR_PAGE = gzip.compress(
+    b'<!doctype html><html lang="en"><head><title>HTTP Status 500 \xe2\x80\x93 Internal Server '
+    b"Error</title></head><body><h1>HTTP Status 500</h1><p>java.lang.OutOfMemoryError: Java "
+    b"heap space</p></body></html>"
+)
+
+
+@pytest.fixture
+def bp() -> ModuleType:
+    spec = importlib.util.spec_from_file_location("build_pages", SCRIPT)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def feed(n: int = 1200, *, bom: bool = True) -> bytes:
+    stops = [
+        {
+            "Id": i,
+            "routeId": 7 + i % 3,
+            "goBack": str(i % 2),
+            "seqNo": i,
+            "nameZh": f"站{i}",
+            "longitude": "121.5",
+            "latitude": "25.03",
+        }
+        for i in range(n)
+    ]
+    body = json.dumps(
+        {"EssentialInfo": {"UpdateTime": "2026/12/03 10:00:00"}, "BusInfo": stops},
+        ensure_ascii=False,
+    )
+    return gzip.compress(body.encode("utf-8-sig" if bom else "utf-8"))
+
+
+def test_error_page_is_rejected(bp: ModuleType) -> None:
+    with pytest.raises(ValueError, match="HTML error page"):
+        bp.snapshot_from_feed(ERROR_PAGE)
+
+
+@pytest.mark.parametrize("bom", [True, False])
+def test_feed_to_compact_snapshot(bp: ModuleType, bom: bool) -> None:
+    snap = bp.snapshot_from_feed(feed(bom=bom))
+    assert snap["update_time"] == "2026/12/03 10:00:00"
+    assert snap["stops"][1] == [1, 8, 1, 1, "站1", 121.5, 25.03]
+    assert len(snap["stops"]) == 1200
+
+
+def test_too_few_or_bad_stops_are_rejected(bp: ModuleType) -> None:
+    with pytest.raises(ValueError, match="valid stops"):
+        bp.snapshot_from_feed(feed(10))
+    bad = bp.snapshot_from_feed(feed())
+    bad["stops"] = [[*r[:5], 0.0, 0.0] for r in bad["stops"]]  # (0, 0) coordinates
+    with pytest.raises(ValueError):
+        bp.validate_snapshot(bad)
+
+
+def make_fetch(live: bytes | Exception, published: bytes | Exception) -> Any:
+    def fetch(url: str) -> bytes:
+        res = published if url.endswith(".json") else live
+        if isinstance(res, Exception):
+            raise res
+        return res
+
+    return fetch
+
+
+def published_copy(bp: ModuleType) -> bytes:
+    snap = bp.snapshot_from_feed(feed())
+    snap["update_time"] = "published"
+    return json.dumps(snap).encode()
+
+
+def test_live_first(bp: ModuleType, tmp_path: Path) -> None:
+    snap, source = bp.stop_snapshot(
+        "TPE", fetch=make_fetch(feed(), published_copy(bp)), seeds=tmp_path
+    )
+    assert source == "live GetStop" and snap["update_time"] == "2026/12/03 10:00:00"
+
+
+def test_broken_live_uses_published_copy(bp: ModuleType, tmp_path: Path) -> None:
+    snap, source = bp.stop_snapshot(
+        "TPE", fetch=make_fetch(ERROR_PAGE, published_copy(bp)), seeds=tmp_path
+    )
+    assert source == "published copy" and snap["update_time"] == "published"
+
+
+def test_then_seed_then_nothing(bp: ModuleType, tmp_path: Path) -> None:
+    fetch = make_fetch(ERROR_PAGE, OSError("404"))
+    assert bp.stop_snapshot("TPE", fetch=fetch, seeds=tmp_path) is None
+    seed = bp.snapshot_from_feed(feed())
+    seed["update_time"] = "seed"
+    (tmp_path / "TPE.json.gz").write_bytes(gzip.compress(json.dumps(seed).encode()))
+    snap, source = bp.stop_snapshot("TPE", fetch=fetch, seeds=tmp_path)
+    assert source == "committed seed" and snap["update_time"] == "seed"
+
+
+def test_write_stop_snapshots_never_fails(bp: ModuleType, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    out.mkdir()
+    used = bp.write_stop_snapshots(
+        out, fetch=make_fetch(ERROR_PAGE, OSError("down")), seeds=tmp_path
+    )
+    assert used == {} and not list(out.iterdir())
+    used = bp.write_stop_snapshots(out, fetch=make_fetch(feed(), OSError("down")), seeds=tmp_path)
+    assert used == {"TPE": "live GetStop", "NTPC": "live GetStop"}
+    assert json.loads((out / "stops-NTPC.json").read_text(encoding="utf-8"))["stops"]
+
+
+@pytest.mark.parametrize("city", ["TPE", "NTPC"])
+def test_committed_seeds_are_valid(bp: ModuleType, city: str) -> None:
+    snap = bp.validate_snapshot(
+        json.loads(gzip.decompress((bp.SEEDS / f"{city}.json.gz").read_bytes()))
+    )
+    assert len(snap["stops"]) > 25_000

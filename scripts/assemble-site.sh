@@ -10,5 +10,5 @@ cp -r council/index.html council/web council/data dist/council/
 rm -rf dist/council/data/long
 
 # Validates TBP_API_BASE (https only) and adds its origin to the bus map's CSP.
-python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse
+python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse --stop-snapshots
 cat dist/taipei-bus-pulse/config.js
