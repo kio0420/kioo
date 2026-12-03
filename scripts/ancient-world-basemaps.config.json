@@ -101,7 +101,15 @@
       ]
     },
     "xin": {
-      "names": []
+      "names": [
+        {
+          "name": "Han",
+          "snapshots": [
+            -1
+          ]
+        }
+      ],
+      "comment": "no snapshot between -1 and 100: Xin (9..23) uses the world_bc1 Han area, the realm Wang Mang took over"
     },
     "eastern_han": {
       "names": [

@@ -16,8 +16,7 @@
 //     from -336 to -323, and pinned to given snapshot years ({ "snapshots": [-300] }) to reuse areas
 //     of one snapshot for later years. Years that no snapshot covers keep the hand-drawn periods of the base file.
 //   - Every generated period gets certainty "low" unless the config sets one for that snapshot.
-//   - Polities with no names in the config (e.g. Athens, Sparta: the snapshots only have one
-//     "Greek city-states" area) keep their geometry from the base file, and the report says so.
+//   - Polities with no names in the config keep their geometry from the base file, and the report says so.
 //
 // Output is derived from historical-basemaps, which is GPL-3.0: if you publish it, keep that licence
 // and the attribution in the page footer.
@@ -69,6 +68,7 @@ function centre(g) {
 function geometryFor(year, names) {
   const polys = [];
   const precision = new Set();
+  const found = new Set();
   for (const f of snapshot(year)) {
     if (!f.geometry) continue;
     const m = names.find((n) => n.name === f.properties.NAME);
@@ -78,11 +78,12 @@ function geometryFor(year, names) {
       if (x < m.bbox[0] || y < m.bbox[1] || x > m.bbox[2] || y > m.bbox[3]) continue;
     }
     precision.add(f.properties.BORDERPRECISION);
+    found.add(m.name);
     if (f.geometry.type === 'Polygon') polys.push(f.geometry.coordinates);
     else if (f.geometry.type === 'MultiPolygon') polys.push(...f.geometry.coordinates);
   }
   if (!polys.length) return null;
-  return { geometry: { type: 'MultiPolygon', coordinates: round(polys) }, precision: [...precision] };
+  return { geometry: { type: 'MultiPolygon', coordinates: round(polys) }, precision: [...precision], names: [...found] };
 }
 
 const base = JSON.parse(fs.readFileSync(BASE, 'utf8'));
@@ -120,7 +121,7 @@ const out = base.map((p) => {
       if (y > from) break;
       const ok = allowed(from, y);
       const g = ok.length ? geometryFor(y, ok) : null;
-      if (g) src = { y, g, names: ok.map((n) => n.name).join('+') };
+      if (g) src = { y, g, names: g.names.join('+') };
     }
     if (src) {
       const certainty = (c.certainty && c.certainty[String(src.y)]) || 'low';
