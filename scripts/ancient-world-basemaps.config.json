@@ -191,8 +191,25 @@
       ]
     },
     "chu_han": {
-      "names": [],
-      "comment": "no snapshot between -300 and -200 shows the Eighteen Kingdoms"
+      "names": [
+        {
+          "name": "Qin",
+          "from": -206,
+          "to": -203,
+          "snapshots": [
+            -300
+          ]
+        },
+        {
+          "name": "Zhou states",
+          "from": -206,
+          "to": -203,
+          "snapshots": [
+            -300
+          ]
+        }
+      ],
+      "comment": "no snapshot shows the Eighteen Kingdoms: the same area as unified Qin (the -300 snapshot's Qin + Zhou states), not the kingdoms' borders"
     },
     "gengshi": {
       "names": [
