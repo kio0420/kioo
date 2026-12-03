@@ -14,7 +14,7 @@
 //     several separate places in a snapshot (e.g. the northern and southern "Hindu kingdoms").
 //   - A name can be limited to years you give ({ "name", "from", "to" }), e.g. Alexander's empire only
 //     from -336 to -323, and pinned to given snapshot years ({ "snapshots": [-300] }) to reuse areas
-//     of one snapshot for later years. Years that no snapshot covers keep the hand-drawn periods of the base file.
+//     of one snapshot for other years (a pinned snapshot may also be later than the years it fills). Years that no snapshot covers keep the hand-drawn periods of the base file.
 //   - Every generated period gets certainty "low" unless the config sets one for that snapshot.
 //   - Polities with no names in the config keep their geometry from the base file, and the report says so.
 //
@@ -115,10 +115,11 @@ const out = base.map((p) => {
   };
   cuts.forEach((from, i) => {
     const to = i + 1 < cuts.length ? cuts[i + 1] - 1 : p.end;
-    // latest snapshot at or before `from` that has one of the allowed names
+    // latest snapshot at or before `from` that has one of the allowed names; a later snapshot
+    // counts only when a name is pinned to it with `snapshots` (e.g. Nan-Yue's first years)
     let src = null;
     for (const y of snapYears) {
-      if (y > from) break;
+      if (y > from && !allowed(from, y).some((n) => n.snapshots)) continue;
       const ok = allowed(from, y);
       const g = ok.length ? geometryFor(y, ok) : null;
       if (g) src = { y, g, names: g.names.join('+') };

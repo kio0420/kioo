@@ -154,10 +154,18 @@
       "names": [
         {
           "name": "Nan-Yue",
+          "from": -204,
+          "to": -201,
+          "snapshots": [
+            -200
+          ]
+        },
+        {
+          "name": "Nan-Yue",
           "to": -111
         }
       ],
-      "comment": "world_bc100 still shows Nan-Yue, conquered in 111 BC"
+      "comment": "no snapshot before -200 shows Nan-Yue: its first years use the -200 snapshot's area; world_bc100 still shows Nan-Yue, conquered in 111 BC"
     },
     "parthia": {
       "names": [
