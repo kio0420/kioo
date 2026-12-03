@@ -20,14 +20,6 @@
       ],
       "comment": "-334..-330 shrinks year by year in the hand-drawn periods"
     },
-    "athens": {
-      "names": [],
-      "comment": "snapshots only have one 'Greek city-states' area"
-    },
-    "sparta": {
-      "names": [],
-      "comment": "snapshots only have one 'Greek city-states' area"
-    },
     "macedon": {
       "names": [
         {
@@ -67,25 +59,6 @@
           "to": -222
         }
       ]
-    },
-    "chu": {
-      "names": [],
-      "comment": "snapshots group the other Warring States as 'Zhou states'"
-    },
-    "qi": {
-      "names": []
-    },
-    "yan": {
-      "names": []
-    },
-    "han_state": {
-      "names": []
-    },
-    "zhao": {
-      "names": []
-    },
-    "wei_state": {
-      "names": []
     },
     "rome": {
       "names": [
@@ -249,6 +222,17 @@
             15.5
           ]
         }
+      ]
+    },
+    "greek_city_states": {
+      "names": [
+        "Greek city-states",
+        "Greek colonies"
+      ]
+    },
+    "zhou_states": {
+      "names": [
+        "Zhou states"
       ]
     }
   }
