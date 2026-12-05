@@ -1,4 +1,4 @@
-import { ANSWER_OPTIONS, DEFINING_THRESHOLD, IDEOLOGY_AXES, MIN_FIGURE_COORDS, MISSING_DIFF, MODE_CONFIG } from '../../engine';
+import { ANSWER_OPTIONS, ANSWER_OPTIONS_9, DEFINING_THRESHOLD, IDEOLOGY_AXES, MIN_FIGURE_COORDS, MISSING_DIFF, MODE_CONFIG } from '../../engine';
 import { axes, figures, ideologies, poleName } from '../data';
 import { escapeHtml, h, staticHtml } from '../dom';
 import { getLang, t } from '../i18n';
@@ -20,6 +20,7 @@ const axName = (id: string) => {
 
 function zhHtml(): string {
   const thr = DEFINING_THRESHOLD;
+  const rows9 = ANSWER_OPTIONS_9.map((o) => `<tr><td>${o.zh}</td><td>${o.value > 0 ? '+' : o.value < 0 ? '−' : ''}${Math.abs(o.value)}</td></tr>`).join('');
   const rows = ANSWER_OPTIONS.map((o) => `<tr><td>${o.zh}</td><td>${o.value > 0 ? '+' : ''}${o.value}</td></tr>`).join('');
   const labelRows = [
     ['第一端 &gt; 90%', '第 1 級（最強偏第一端）'], ['&gt; 75% 至 90%', '第 2 級'], ['&gt; 60% 至 75%', '第 3 級'],
@@ -69,6 +70,26 @@ function zhHtml(): string {
 <h2 id="url">結果網址編碼</h2>
 <p>結果頁網址格式為 <code>result.html?m=版本&amp;r=…</code>，其中 <code>r</code> 是 12 個軸（固定順序）的第一端百分比 ×10，各以 2 位 36 進位字元編碼（共 24 字元）。網址本身即包含完整結果。網站沒有自己的後端，不會上傳你的逐題答案；但開啟結果頁時，網址（含各軸分數）會像一般網頁請求一樣送到 GitHub Pages，也會留在瀏覽器的歷史紀錄。進行中的作答只存在你瀏覽器的 localStorage，完成後即清除，7 天沒有繼續也會自動刪除；首頁可以手動刪除。為了提供結果頁的「下載我的作答」，完成測驗時會把你的逐題答案另外存在這台裝置的 localStorage（最多保留最近 5 筆），只在本機使用、不會傳送到任何地方，也不在分享連結裡；可在結果頁按「刪除這台裝置上的作答紀錄」清除。</p>
 
+<h2 id="scale9">9 點量表（Beta）</h2>
+<p><b>這是實驗功能。</b>預設的七級量表完全不受影響；只有網址帶 <code>scale=9</code>（例如從首頁或台灣版的「試用 9 點量表（Beta）」進入）才會啟用。它可以和台灣版搭配（<code>quiz.html?mode=full&amp;ed=tw&amp;scale=9</code>）。</p>
+<h3>選項與作答值</h3>
+<table><thead><tr><th>選項</th><th>作答值</th></tr></thead><tbody>${rows9}</tbody></table>
+<p>與七級量表相比，多了兩端的「極度同意／極度不同意」（±3）。題目、反向計分與題組抽樣完全相同。</p>
+<h3>主要分數與 7 點等價</h3>
+<p class="formula">第一端（主要）＝ 50% ＋ 50% × 總和 ÷ (3 × 題數)</p>
+<p class="formula">第一端（7 點等價）＝ 50% ＋ 50% × 總和′ ÷ (2 × 題數)，其中總和′ 是把每題作答值先截斷到 −2…+2（±3 視為 ±2）再（反向後）加總</p>
+<p>兩個分數都顯示，是因為九級量表的結果與七級量表的結果不能直接逐點比較：同樣的態度，在不同刻度下會落在不同位置。「7 點等價」讓你看到若把極度回答當成「非常」回答，結果會是多少，用來判斷是否多半由極端回答所推動。標籤、類型名稱、定義性觀點、意識形態與人物配對一律使用<b>主要的 9 點分數</b>。範例：某軸 3 題第一端題，回答 +3、+3、−1：主要分數 ＝ 50 + 50 × 5 ÷ 9 ≈ 77.8%；7 點等價 ＝ 截斷為 +2、+2、−1，50 + 50 × 3 ÷ 6 ＝ 75%。</p>
+<h3>作答風格分析</h3>
+<p>九級量表的結果頁多一個「作答風格分析」，包含三個指標：</p>
+<ul>
+<li><b>極端作答比例</b>：回答 |值| ≥ 2（非常或極度同意／不同意）的題數 ÷ 全部題目數；未作答的題目算作不極端。</li>
+<li><b>同意傾向（默許）</b>：所有已作答題目的作答值平均，<b>不</b>做反向計分。正值表示不論題目內容都傾向回答同意；負值表示傾向不同意。</li>
+<li><b>同時支持兩端的題組</b>：同一軸上，一題是第一端的強烈題（等級 1–2）、一題是第二端的強烈題（等級 7–8），而你兩題都回答「同意」以上（值 ≥ 1）。結果頁會依軸列出這些題組。迷你版每軸只有 3 題，不含兩端的強烈題，因此不會出現；快速版與完整版才可能。</li>
+</ul>
+<p>這些只是<b>供自省的提示，不是對你作答有效性或一致性的判定</b>。同時支持兩端可能是因為你對理想與現實有不同看法、題目措辭讓你各取所需，或只是不同題目問到不同層面，並不代表答錯；同意傾向與極端比例也可能反映文化或個人的作答習慣。這些指標沒有經過驗證，整個 9 點量表仍在實驗中，之後可能調整或移除。</p>
+<h3>網址與隱私</h3>
+<p>9 點結果網址在 <code>m=…&amp;r=…</code> 之外多三個參數：<code>sc=9</code>、<code>r7</code>（7 點等價，編碼同 <code>r</code>）與 <code>st</code>（7 個字元：極端比例 ×1000、同意傾向 +3 後 ×100、一個 12 位元遮罩標示哪些軸有同時支持兩端的題組）。分數是算好後存入網址，所以解碼時只是把 <code>r</code> 當作 9 點主要分數、<code>r7</code> 當作 7 點等價。沒有 <code>sc</code> 的舊網址照舊解讀為七級量表。分享連結只含這些彙總數字；矛盾題組的詳細題目只在作答的那台裝置（有本機作答紀錄時）顯示。9 點量表的進行中作答另存於不同的 localStorage 鍵（結尾 <code>.s9</code>），不會與七級量表互相覆蓋。</p>
+
 <h2 id="limits">限制聲明</h2>
 <ul>
 <li>這是<b>自我反思工具</b>，不是經過驗證的心理測量工具，沒有信度、效度研究，不應用於診斷、篩選或評價任何人。</li>
@@ -80,6 +101,7 @@ function zhHtml(): string {
 }
 
 function enHtml(): string {
+  const rows9 = ANSWER_OPTIONS_9.map((o) => `<tr><td>${o.en}</td><td>${o.value > 0 ? '+' : o.value < 0 ? '−' : ''}${Math.abs(o.value)}</td></tr>`).join('');
   const rows = ANSWER_OPTIONS.map((o) => `<tr><td>${o.en}</td><td>${o.value > 0 ? '+' : ''}${o.value}</td></tr>`).join('');
   return `
 <p><i>The full explanation is written in Traditional Chinese; this is a condensed English version.</i></p>
@@ -106,6 +128,21 @@ function enHtml(): string {
 <p>${figures.length} figures with editorial estimates on 12 axes. Missing axes count as a ${MISSING_DIFF}-point gap; at least ${MIN_FIGURE_COORDS} axes are required; similarity = 100 − RMS.</p>
 <h2 id="url">Result URL</h2>
 <p><code>result.html?m=mode&amp;r=…</code> where <code>r</code> holds 12 scores ×10 in base 36 (2 chars each). There is no backend and your individual answers are never uploaded, but opening a result page sends its URL (with your scores) to GitHub Pages like any page request, and it stays in your browser history. Unfinished answers live only in localStorage: cleared on completion, after 7 days without activity, or with the delete button on the home page. To power the result page's answer download, your finished answers are also kept in localStorage on this device (last 5 only); they are used locally, never sent anywhere, are not in the share link, and can be deleted from the result page.</p>
+<h2 id="scale9">9-point scale (Beta)</h2>
+<p><b>This is experimental.</b> The default 7-point scale is untouched; the 9-point scale is only used when the URL has <code>scale=9</code> (for example via "Try the 9-point scale (Beta)" on the home or Taiwan page). It combines with the Taiwan edition (<code>quiz.html?mode=full&amp;ed=tw&amp;scale=9</code>).</p>
+<table><thead><tr><th>Option</th><th>Value</th></tr></thead><tbody>${rows9}</tbody></table>
+<p>Compared with the 7-point scale it adds "Extremely agree / disagree" (±3) at the ends. Questions, reverse scoring and sampling are identical.</p>
+<p class="formula">First pole (main) = 50% + 50% × sum ÷ (3 × number of questions)</p>
+<p class="formula">First pole (7-point equivalent) = 50% + 50% × sum′ ÷ (2 × number of questions), where sum′ clamps every answer to −2…+2 (±3 counts as ±2) before summing</p>
+<p>Both are shown because results on a 9-point scale are not directly comparable point-for-point with 7-point results. The equivalent shows what the result would be if extreme answers were counted as "strong" ones. Labels, type name, defining views, ideology and figure matching all use the <b>main 9-point score</b>. Example: three first-pole items answered +3, +3, −1: main = 50 + 50 × 5 ÷ 9 ≈ 77.8%; equivalent = clamped +2, +2, −1 → 50 + 50 × 3 ÷ 6 = 75%.</p>
+<h3>Answer-style analysis</h3>
+<ul>
+<li><b>Extreme-answer ratio</b>: items answered with |value| ≥ 2 ÷ all quiz items (unanswered counts as not extreme).</li>
+<li><b>Agreement tendency (acquiescence)</b>: mean of the raw answer values over answered items, <b>not</b> reverse-scored. Positive = a tendency to agree whatever the content.</li>
+<li><b>Pairs supporting both ends</b>: on one axis, a strong first-pole item (levels 1–2) and a strong second-pole item (levels 7–8), both answered Agree or higher (value ≥ 1). Mini cannot produce any (no strong items from both ends); Quick and Full can.</li>
+</ul>
+<p>These are <b>reflective prompts, not judgements about the validity or consistency of your answers</b>. Supporting both ends can reflect different views about ideals and reality, wording that lets you take what you like from each, or items touching different aspects; it is not an error. They are unvalidated and the whole 9-point scale is experimental and may change or be removed.</p>
+<p>A 9-point result URL adds <code>sc=9</code>, <code>r7</code> (7-point equivalent, encoded like <code>r</code>) and <code>st</code> (7 characters: extreme ratio ×1000, acquiescence + 3 then ×100, and a 12-bit mask of axes with such pairs) to <code>m=…&amp;r=…</code>. Scores are stored already computed: <code>r</code> is read as the 9-point main score and <code>r7</code> as the 7-point equivalent. Old URLs without <code>sc</code> still read as 7-point. Share links carry only these aggregates; the statements of such pairs are shown only on the device that took the quiz. In-progress 9-point answers use separate localStorage keys (ending <code>.s9</code>).</p>
 <h2 id="limits">Limitations</h2>
 <ul>
 <li>A self-reflection tool, not a validated psychometric instrument.</li>
