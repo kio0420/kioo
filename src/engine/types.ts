@@ -1,6 +1,8 @@
 export type Lang = 'zh' | 'en';
 export type Mode = 'full' | 'quick' | 'mini';
 export type Pole = 'first' | 'second';
+/** Answer scale: 7 = the standard 7-point scale, 9 = the experimental 9-point beta scale (URL `scale=9`). */
+export type Scale = 7 | 9;
 
 export interface PoleInfo {
   id: string;

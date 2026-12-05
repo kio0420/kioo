@@ -3,7 +3,9 @@ import { axes, CATEGORIES, poleName } from '../data';
 import { mascotSvg, mascotTwSvg } from '../art';
 import { h } from '../dom';
 import { getLang, t } from '../i18n';
+import { betaSection } from '../beta';
 import { mountPage } from '../layout';
+import { scaleFromSearch, scaleQuery } from '../scale';
 import { originSection } from '../origin';
 import { resumeSection } from '../resume';
 
@@ -18,6 +20,7 @@ export function render(): void {
   mountPage({
     nav: 'home',
     render(main) {
+      const scale = scaleFromSearch(location.search);
       const wrap = h('div', { class: 'wrap' });
       main.append(wrap);
       wrap.append(h('section', { class: 'hero' },
@@ -41,12 +44,14 @@ export function render(): void {
       wrap.append(h('section', { id: 'modes', 'aria-labelledby': 'modes-h' },
         h('h2', { id: 'modes-h' }, t('modesTitle')),
         h('div', { class: 'mode-grid' }, MODES.map((m) =>
-          h('a', { class: 'card mode-card', href: `quiz.html?mode=${m.mode}` },
+          h('a', { class: 'card mode-card', href: `quiz.html?mode=${m.mode}${scaleQuery(scale)}` },
             h('h3', null, t('mode' + cap(m.mode))),
             h('p', { class: 'mode-n' }, `${m.n} ${t('questions')}`),
             h('p', { class: 'mode-t' }, `${t('approx')} ${m.mins} ${t('minutes')}`),
             h('p', null, t('mode' + cap(m.mode) + 'Desc')),
             h('span', { class: 'btn btn-primary', 'aria-hidden': 'true' }, t('start')))))));
+
+      wrap.append(betaSection('std', scale));
 
       wrap.append(h('section', { class: 'notice', id: 'limit', role: 'note' },
         h('h2', null, t('limitTitle')),

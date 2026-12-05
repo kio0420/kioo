@@ -2,7 +2,9 @@ import type { Mode } from '../../engine';
 import { floralBandSvg, mascotTwSvg } from '../art';
 import { h } from '../dom';
 import { getLang, t } from '../i18n';
+import { betaSection } from '../beta';
 import { mountPage } from '../layout';
+import { scaleFromSearch, scaleQuery } from '../scale';
 import { resumeSection } from '../resume';
 import { twBank } from '../tw-data';
 
@@ -33,6 +35,7 @@ export function render(): void {
     tw: true,
     title: () => t('twHeroTitle'),
     render(main) {
+      const scale = scaleFromSearch(location.search);
       const wrap = h('div', { class: 'wrap' });
       main.append(wrap);
       const { changed, unchanged } = twBank.calibration;
@@ -65,7 +68,7 @@ export function render(): void {
         h('h2', { id: 'tw-modes-h' }, t('twPickTitle')),
         h('p', null, t('twPickLead')),
         h('div', { class: 'mode-grid' }, MODES.map((m) =>
-          h('a', { class: 'card mode-card', href: `quiz.html?mode=${m.mode}&ed=tw` },
+          h('a', { class: 'card mode-card', href: `quiz.html?mode=${m.mode}&ed=tw${scaleQuery(scale)}` },
             h('h3', null, t('mode' + cap(m.mode))),
             h('p', { class: 'mode-n' }, `${m.n} ${t('questions')}`),
             h('p', { class: 'mode-t' }, `${t('approx')} ${m.mins} ${t('minutes')}`),
@@ -75,6 +78,8 @@ export function render(): void {
       wrap.append(h('section', { class: 'card tw-friends', 'aria-labelledby': 'tw-fr-h' },
         h('h2', { id: 'tw-fr-h' }, t('twFriendsTitle')),
         h('p', null, t('twFriends'))));
+
+      wrap.append(betaSection('tw', scale));
 
       wrap.append(h('section', { class: 'notice', id: 'limit', role: 'note' },
         h('h2', null, t('twLimitTitle')),

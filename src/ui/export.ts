@@ -1,5 +1,7 @@
 // Pure formatting of a finished quiz's answers into CSV / JSON text. No DOM, no storage.
-import { ANSWER_OPTIONS, type Answers, type Axis, type Mode, type Question, type Scores } from '../engine';
+import {
+  answerOptionsFor, answerStyle, type Answers, type Axis, type Mode, type Question, type Scale, type Scores,
+} from '../engine';
 import type { Edition } from './edition';
 
 export const SITE_ID = 'twelve-axes';
@@ -15,6 +17,10 @@ export interface ExportInput {
   finishedAt: string;
   scores: Scores;
   typeName: string;
+  /** 9 = experimental 9-point beta; omitted/7 leaves every output exactly as before. */
+  scale?: Scale;
+  /** 7-point-equivalent scores (scale 9 only). */
+  scores7?: Scores;
 }
 
 export interface ExportRow {
@@ -34,16 +40,18 @@ export interface ExportRow {
   value: number | null;
   /** value if the item's pole is the axis' first pole, else -value; null when unanswered. */
   contribution: number | null;
+  /** Scale 9 only: contribution after clamping the value to [-2, 2] (the 7-point equivalent). */
+  contribution7?: number | null;
 }
 
-const label = (v: number | undefined) => ANSWER_OPTIONS.find((o) => o.value === v);
+const label = (v: number | undefined, scale: Scale = 7) => answerOptionsFor(scale).find((o) => o.value === v);
 
-export function buildRows(input: Pick<ExportInput, 'items' | 'answers' | 'axes'>): ExportRow[] {
+export function buildRows(input: Pick<ExportInput, 'items' | 'answers' | 'axes' | 'scale'>): ExportRow[] {
   const byAxis = new Map(input.axes.map((a) => [a.id, a]));
   return input.items.map((q, i) => {
     const a = byAxis.get(q.axis);
     const pole = a ? a[q.pole] : undefined;
-    const opt = label(input.answers[q.id]);
+    const opt = label(input.answers[q.id], input.scale);
     const value = opt ? opt.value : null;
     return {
       order: i + 1,
@@ -61,6 +69,9 @@ export function buildRows(input: Pick<ExportInput, 'items' | 'answers' | 'axes'>
       answerEn: opt ? opt.en : null,
       value,
       contribution: value === null ? null : (q.pole === 'first' ? value : -value) || 0,
+      ...(input.scale === 9 ? {
+        contribution7: value === null ? null : ((q.pole === 'first' ? 1 : -1) * Math.max(-2, Math.min(2, value))) || 0,
+      } : {}),
     };
   });
 }
@@ -76,13 +87,17 @@ export const CSV_HEADER = [
   '你的回答', 'Answer (English)', '作答值', '對該軸第一端的計分',
 ];
 
+export const CSV_HEADER_9 = [...CSV_HEADER, '7 點等價計分'];
+
 /** UTF-8 BOM + CRLF table; header row first, no comment lines. */
 export function toCsv(input: ExportInput): string {
-  const lines = [CSV_HEADER.map(csvField).join(',')];
+  const nine = input.scale === 9;
+  const lines = [(nine ? CSV_HEADER_9 : CSV_HEADER).map(csvField).join(',')];
   for (const r of buildRows(input)) {
     lines.push([
       r.order, r.id, r.axisTitleZh, r.level, r.poleZh, r.textZh, r.textEn,
       r.answerZh ?? UNANSWERED, r.answerEn ?? 'Unanswered', r.value, r.contribution,
+      ...(nine ? [r.contribution7 ?? null] : []),
     ].map(csvField).join(','));
   }
   return CSV_BOM + lines.join('\r\n') + '\r\n';
@@ -90,12 +105,26 @@ export function toCsv(input: ExportInput): string {
 
 export function toJson(input: ExportInput): string {
   const rows = buildRows(input);
+  const nine = input.scale === 9;
+  const st = nine ? answerStyle(input.items, input.answers) : null;
+  const r4 = (x: number) => Math.round(x * 10000) / 10000;
   const out = {
     site: SITE_ID,
     edition: input.ed === 'tw' ? 'taiwan' : 'original',
     mode: input.mode,
+    ...(nine ? { scale: 9 } : {}),
     finishedAt: input.finishedAt,
     scores: Object.fromEntries(input.axes.map((a) => [a.id, input.scores[a.id] ?? 50])),
+    ...(nine ? {
+      scores7Equivalent: Object.fromEntries(input.axes.map((a) => [a.id, (input.scores7 ?? input.scores)[a.id] ?? 50])),
+      answerStyle: {
+        extremeRatio: r4(st!.extremeRatio),
+        acquiescence: r4(st!.acquiescence),
+        contradictions: st!.contradictions.flatMap((c) => c.pairs.map((p) => ({
+          axis: c.axis, firstItem: p.firstItem, secondItem: p.secondItem,
+        }))),
+      },
+    } : {}),
     typeName: input.typeName,
     items: rows.map((r) => ({
       order: r.order,

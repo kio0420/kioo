@@ -71,6 +71,18 @@ async function main() {
   check(p.url().includes('result.html?m=mini&r='), '12axes: mini quiz reaches the result page');
   clean(p, '12axes');
 
+  // 9-point beta scale (taiwan edition): 9 options, finishes with sc=9&r7&st in the result URL
+  await p.goto(base + 'quiz.html?mode=mini&ed=tw&scale=9');
+  check((await p.locator('button.answer').count()) === 9, '12axes beta: 9 answer options');
+  for (let i = 0; i < 60 && !p.url().includes('result.html'); i++) {
+    await p.click('button.answer >> nth=3').catch(() => {});
+    await p.waitForTimeout(30);
+  }
+  await p.waitForTimeout(300);
+  check(/result\.html\?m=mini&r=\w+&sc=9&r7=\w+&st=\w+&ed=tw/.test(p.url()), '12axes beta: result URL carries sc=9, r7, st, ed');
+  check((await p.locator('#style-sec').count()) === 1, '12axes beta: style section rendered');
+  clean(p, '12axes beta');
+
   // ---- tarot: journal import XSS regression + quiz stats injection
   p = await page();
   await p.goto(base + 'tarot/');

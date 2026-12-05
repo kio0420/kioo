@@ -1,9 +1,10 @@
 import {
-  MODE_CONFIG, buildQuiz, decodeResult, encodeResult, definingViews, getLabel, matchFigures, matchIdeologies,
-  resultSentence, typeName, type Axis, type Mode, type Scores,
+  MODE_CONFIG, answerStyle, buildQuiz, decodeResult, encodeResult, definingViews, getLabel, matchFigures,
+  matchIdeologies, resultSentence, styleSummary, typeName,
+  type AnswerStyle, type Axis, type Mode, type Question, type Scale, type Scores, type StyleSummary,
 } from '../../engine';
 import {
-  axes, CATEGORIES, figName, questionsFor, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
+  axes, CATEGORIES, figName, qText, questionsFor, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
 } from '../data';
 import { mascotSvg, mascotTwSvg } from '../art';
 import { edFromSearch, edQuery, type Edition } from '../edition';
@@ -17,7 +18,7 @@ import { clearAnswerRecords, loadAnswerRecord } from '../storage';
 const cap = (m: Mode) => m.charAt(0).toUpperCase() + m.slice(1);
 const pct = (n: number) => `${Math.round(n)}%`;
 
-function axisRow(a: Axis, s: number, defining: boolean): HTMLElement {
+function axisRow(a: Axis, s: number, defining: boolean, s7?: number): HTMLElement {
   const lang = getLang();
   const p1 = Math.round(s), p2 = 100 - p1;
   const n1 = poleName(a.first), n2 = poleName(a.second);
@@ -33,6 +34,13 @@ function axisRow(a: Axis, s: number, defining: boolean): HTMLElement {
       class: 'bar', role: 'img',
       'aria-label': `${n1} ${p1}%，${n2} ${p2}%${lbl ? '，' + lbl : ''}`,
     }, seg('s1', p1), seg('s2', p2)),
+    s7 === undefined ? null : h('div', { class: 'axis-s7' },
+      h('span', { class: 'axis-s7-name' }, t('scale7Eq')),
+      h('div', {
+        class: 'bar-thin', role: 'img',
+        'aria-label': `${t('scale7Eq')}：${n1} ${Math.round(s7)}%，${n2} ${100 - Math.round(s7)}%`,
+      }, h('span', { class: 'bar-thin-fill', style: `width:${Math.round(s7)}%` })),
+      h('span', { class: 'axis-s7-val' }, `${Math.round(s7)}%`)),
     h('div', { class: 'axis-label' },
       defining ? h('span', { class: 'star', title: t('definingTag'), 'aria-label': t('definingTag') }, '★ ') : null,
       lbl));
@@ -57,10 +65,12 @@ function fallbackCopy(text: string): boolean {
 
 const safeUrl = (u?: string) => (u && /^https?:\/\//i.test(u) ? u : null);
 
-function downloadSection(res: { scores: Scores; mode: Mode }, ed: Edition, type: string): HTMLElement {
+function downloadSection(
+  res: { scores: Scores; mode: Mode; scale: Scale; scores7?: Scores }, ed: Edition, type: string,
+): HTMLElement {
   const r = new URLSearchParams(location.search).get('r') ?? '';
   const sec = h('section', { class: 'dl', 'aria-labelledby': 'dl-h' }, h('h2', { id: 'dl-h' }, t('dlTitle')));
-  const rec = loadAnswerRecord(r, res.mode, ed);
+  const rec = loadAnswerRecord(r, res.mode, ed, res.scale);
   if (!rec) {
     sec.append(h('p', { class: 'notice small', role: 'note', id: 'dl-note' }, t('dlNone')));
     return sec;
@@ -69,6 +79,7 @@ function downloadSection(res: { scores: Scores; mode: Mode }, ed: Edition, type:
   const input: ExportInput = {
     items, answers: rec.answers, axes, ed, mode: rec.mode, finishedAt: rec.finishedAt,
     scores: res.scores, typeName: type,
+    ...(res.scale === 9 ? { scale: 9 as const, scores7: res.scores7 } : {}),
   };
   const status = h('p', { class: 'copy-status', role: 'status' });
   const get = (ext: 'csv' | 'json') => () => {
@@ -96,10 +107,82 @@ function downloadSection(res: { scores: Scores; mode: Mode }, ed: Edition, type:
   return sec;
 }
 
+const pctText = (x: number) => `${Math.round(x * 1000) / 10}%`;
+const signed = (x: number) => `${x > 0 ? '+' : ''}${x.toFixed(2)}`;
+
+/** 「作答風格分析（Beta）」: aggregates come from the URL (`st`) or, failing that, this device's record;
+ *  the question texts of contradictory pairs are shown only when this device holds the answer record. */
+function styleSection(
+  res: { mode: Mode; style?: StyleSummary }, ed: Edition,
+): HTMLElement | null {
+  const r = new URLSearchParams(location.search).get('r') ?? '';
+  const rec = loadAnswerRecord(r, res.mode, ed, 9);
+  let full: AnswerStyle | null = null;
+  let byId = new Map<string, Question>();
+  if (rec) {
+    const items = buildQuiz(questionsFor(ed), rec.mode, { seed: rec.seed }).items;
+    byId = new Map(items.map((q) => [q.id, q]));
+    full = answerStyle(items, rec.answers);
+  }
+  const sum: StyleSummary | undefined = res.style ?? (full ? styleSummary(full) : undefined);
+  if (!sum) return null;
+  const sec = h('section', { class: 'style-sec', id: 'style-sec', 'aria-labelledby': 'style-h' },
+    h('h2', { id: 'style-h' }, t('styleTitle')),
+    h('p', { class: 'muted' }, t('styleLead')));
+  const pos = Math.min(100, Math.max(0, ((sum.acquiescence + 3) / 6) * 100));
+  sec.append(h('dl', { class: 'style-stats' },
+    h('div', { class: 'style-stat' },
+      h('dt', null, t('styleExtreme')),
+      h('dd', { id: 'style-extreme' }, pctText(sum.extremeRatio)),
+      h('dd', { class: 'muted small' }, t('styleExtremeHint'))),
+    h('div', { class: 'style-stat' },
+      h('dt', null, t('styleAcq')),
+      h('dd', { id: 'style-acq' }, signed(sum.acquiescence),
+        h('span', { class: 'meter', role: 'img', 'aria-label': `${signed(sum.acquiescence)} / [-3, +3]` },
+          h('span', { class: 'meter-mid' }), h('span', { class: 'meter-dot', style: `left:${pos}%` }))),
+      h('dd', { class: 'muted small' }, t('styleAcqHint')))));
+
+  sec.append(h('h3', null, t('styleContra')));
+  const present = new Set(sum.contradictionAxes);
+  if (present.size === 0) {
+    sec.append(h('p', { id: 'style-contra-none' }, t('styleContraNone')),
+      ...(res.mode === 'mini' ? [h('p', { class: 'muted small' }, t('styleContraMini'))] : []));
+  } else {
+    const names = axes.filter((a) => present.has(a.id)).map((a) => `${poleName(a.first)} / ${poleName(a.second)}`);
+    sec.append(h('p', { class: 'notice small', role: 'note' }, t('styleContraLead')),
+      h('p', { id: 'style-contra-axes' }, t('styleContraAxes'), names.join('、')));
+    if (full && full.contradictions.length) {
+      const list = h('div', { class: 'style-pairs', id: 'style-pairs' });
+      for (const c of full.contradictions) {
+        const a = axes.find((x) => x.id === c.axis);
+        if (!a) continue;
+        const shown = c.pairs.slice(0, 5);
+        list.append(h('h4', null, `${poleName(a.first)} / ${poleName(a.second)}`),
+          h('ul', { class: 'style-pair-list' }, shown.map((p) => {
+            const f = byId.get(p.firstItem), sd = byId.get(p.secondItem);
+            return h('li', { class: 'style-pair' },
+              h('p', null, h('span', { class: 'tw-tag' }, t('styleFirst')), f ? qText(f) : p.firstItem),
+              h('p', null, h('span', { class: 'tw-tag' }, t('styleSecond')), sd ? qText(sd) : p.secondItem));
+          })),
+          ...(c.pairs.length > shown.length
+            ? [h('p', { class: 'muted small' }, t('styleMorePairs', { n: c.pairs.length - shown.length }))] : []));
+      }
+      sec.append(list);
+    } else {
+      sec.append(h('p', { class: 'muted small', id: 'style-shared' }, t('styleContraShared')));
+    }
+  }
+  sec.append(h('p', { class: 'muted small' }, t('styleContraDef')),
+    h('p', { class: 'small' }, h('a', { href: 'method.html#scale9' }, t('styleMore'))));
+  if (!full) sec.append(h('p', { class: 'muted small' }, t('sharedStyleNote')));
+  return sec;
+}
+
 export function render(): void {
   const res = decodeResult(location.search);
   // `ed` is read separately: decodeResult ignores unknown parameters, and the engine stays unchanged.
   const ed = edFromSearch(location.search);
+  const sc: Scale = res?.scale ?? 7;
   mountPage({
     nav: 'result',
     tw: ed === 'tw',
@@ -127,6 +210,10 @@ export function render(): void {
             h('h1', { class: 'type-name', id: 'type-name' }, typeName(scores, axes, lang)))),
         h('p', { class: 'sentence', id: 'sentence' }, resultSentence(scores, axes, lang).text)));
 
+      if (sc === 9) {
+        wrap.append(h('p', { class: 'beta-badge', role: 'note', id: 'beta-badge' }, t('scaleBadge')));
+      }
+
       if (ed === 'tw') {
         wrap.append(h('p', { class: 'notice', role: 'note' }, t('twResultNote'), ' ',
           h('a', { href: 'method.html#taiwan' }, t('twMethodLink'))));
@@ -140,11 +227,14 @@ export function render(): void {
       }
 
       const axSec = h('section', { 'aria-labelledby': 'ax-h' },
-        h('h2', { id: 'ax-h' }, t('axesResult')), h('p', { class: 'muted' }, t('definingNote')));
+        h('h2', { id: 'ax-h' }, t('axesResult')), h('p', { class: 'muted' }, t('definingNote')),
+        sc === 9 ? h('p', { class: 'notice small', role: 'note', id: 'scale-note' }, t('scaleUsedNote'), ' ',
+          h('a', { href: 'method.html#scale9' }, t('scaleBetaMore'))) : null);
       for (const c of CATEGORIES) {
         axSec.append(h('h3', { class: 'cat' }, t('cat_' + c)),
           h('ul', { class: 'axis-bars' }, axes.filter((a) => a.category === c)
-            .map((a) => axisRow(a, scores[a.id] ?? 50, defSet.has(a.id)))));
+            .map((a) => axisRow(a, scores[a.id] ?? 50, defSet.has(a.id),
+              sc === 9 ? (res.scores7 ?? scores)[a.id] ?? 50 : undefined))));
       }
       wrap.append(axSec);
 
@@ -176,6 +266,11 @@ export function render(): void {
         h('p', { class: 'notice small', role: 'note' },
           h('strong', null, t('figNote')), ' ', pick(dis.zh, dis.en))));
 
+      if (sc === 9) {
+        const ss = styleSection(res, ed);
+        if (ss) wrap.append(ss);
+      }
+
       wrap.append(downloadSection(res, ed, typeName(scores, axes, lang)));
 
       // Share a canonical URL rebuilt from the decoded result, never location.href: extra
@@ -200,7 +295,9 @@ export function render(): void {
           }, t('copy'))),
         status,
         h('p', { class: 'actions' },
-          h('a', { class: 'btn', href: ed === 'tw' ? 'taiwan.html' : 'axes.html' }, t('retake')), ' ',
+          h('a', {
+            class: 'btn', href: (ed === 'tw' ? 'taiwan.html' : 'axes.html') + (sc === 9 ? '?scale=9' : ''),
+          }, t('retake')), ' ',
           h('a', { class: 'btn btn-quiet', href: 'method.html' }, t('methodLink')))));
     },
   });
