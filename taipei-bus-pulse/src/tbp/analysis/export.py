@@ -40,6 +40,11 @@ log = logging.getLogger(__name__)
 
 SCHEMA_VERSION = 1
 HORIZONS = (1, 3, 5, 10)
+DENSITY_CELL_DEG = 0.004  # about 400 m x 450 m in Taipei
+# A traced segment is dropped when its points stray this far from the two stops, or when it
+# is much longer than the straight line (a detour, a GPS jump or a misattributed trip).
+SHAPE_MAX_OFFSET_M = 400.0
+SHAPE_MAX_LENGTH_RATIO = 2.5
 SLOW_SEGMENTS_PER_ROUTE = 10
 MAX_GAPS_PER_DAY = 20
 
@@ -156,6 +161,8 @@ def _export(
         stats["routes"]["rows"].extend(_route_rows(con, city, rng))
         files.append(_write(out / f"routes-{city.value}.json", _route_detail(con, city, rng)))
         files.append(_write(out / f"segments-{city.value}.json", _segments(con, city, rng)))
+        files.append(_write(out / f"shapes-{city.value}.json", _shapes(con, city, rng)))
+        files.append(_write(out / f"density-{city.value}.json", _density(con, city, rng)))
     files.insert(0, _write(out / "stats.json", stats))
     log.info("exported %s..%s (%s) to %s", start, end, ", ".join(c.value for c in found), out)
     return ExportResult(True, files)
@@ -303,6 +310,7 @@ def _city_stats(con: duckdb.DuckDBPyConnection, city: City, rng: str) -> dict[st
                 for r in daily
             ],
         },
+        "buses_by_hour": _buses_by_hour(con, city, rng),
         "quality": _quality(con, city, rng),
     }
 
@@ -499,15 +507,153 @@ def _segments(con: duckdb.DuckDBPyConnection, city: City, rng: str) -> dict[str,
             index[key] = len(segs)
             segs.append(
                 [r[0], r[1], r[2], r[5] or "", r[6] or "", _r(r[7], 5), _r(r[8], 5),
-                 _r(r[9], 5), _r(r[10], 5)]
+                 _r(r[9], 5), _r(r[10], 5), f"{r[3]}-{r[4]}"]
             )  # fmt: skip
         hours.setdefault(str(r[11]), []).append([index[key], _r(r[13], 1), r[12]])
     return {
         "city": city.value,
         "columns": {
-            "segs": ["route_id", "route", "go_back", "from", "to", "lon1", "lat1", "lon2", "lat2"],
+            "segs": [
+                "route_id",
+                "route",
+                "go_back",
+                "from",
+                "to",
+                "lon1",
+                "lat1",
+                "lon2",
+                "lat2",
+                "stops",
+            ],
             "hours": ["seg", "speed_kmh", "n"],
         },
         "segs": segs,
         "hours": hours,
+    }
+
+
+def _metres(a: tuple[float, float], b: tuple[float, float]) -> float:
+    """Haversine distance in metres between two (lon, lat) points."""
+    lon1, lat1, lon2, lat2 = map(math.radians, (*a, *b))
+    h = (
+        math.sin((lat2 - lat1) / 2) ** 2
+        + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    )
+    return 2 * 6371008.8 * math.asin(math.sqrt(h))
+
+
+def trace_shape(
+    start: tuple[float, float], end: tuple[float, float], points: Sequence[tuple[float, float]]
+) -> list[tuple[float, float]] | None:
+    """Interior points of a road-following path from ``start`` to ``end`` (both stops).
+
+    ``points`` are one bus's GPS fixes between leaving ``start`` and reaching ``end``, in
+    time order. Repeated fixes (a bus standing still, also at the first stop) are dropped.
+    Returns None when the trace is not believable, so the map falls back to a straight line.
+    """
+    straight = _metres(start, end)
+    keep: list[tuple[float, float]] = []
+    for p in points:
+        if _metres(keep[-1] if keep else start, p) < 5:
+            continue
+        if min(_metres(start, p), _metres(end, p)) > straight + SHAPE_MAX_OFFSET_M:
+            return None
+        keep.append(p)
+    path = [start, *keep, end]
+    length = sum(_metres(a, b) for a, b in zip(path, path[1:], strict=False))
+    if length > SHAPE_MAX_LENGTH_RATIO * straight + 300:
+        return None
+    return keep
+
+
+def _shapes(con: duckdb.DuckDBPyConnection, city: City, rng: str) -> dict[str, Any]:
+    """Road-following paths between consecutive stops, traced from collected GPS fixes.
+
+    For each stop pair the trip with the most GPS fixes between the two stops is used.
+    Keyed by "<from_stop_id>-<to_stop_id>" (stop ids are unique within a city).
+    """
+    c = city.value
+    rows = _rows(
+        con,
+        f"""WITH seg AS (
+                SELECT car_id, from_stop_id, to_stop_id, depart_time, arrive_time
+                FROM segment_speeds WHERE {rng} AND city = '{c}'),
+            pts AS (
+                SELECT s.from_stop_id, s.to_stop_id, s.car_id, s.depart_time,
+                       p.data_time, p.lon, p.lat
+                FROM seg s JOIN bus_positions p
+                  ON p.city = '{c}' AND p.car_id = s.car_id
+                 AND p.data_time > s.depart_time AND p.data_time < s.arrive_time
+                WHERE p.{rng}),
+            n AS (
+                SELECT from_stop_id, to_stop_id, car_id, depart_time, count(*) AS n
+                FROM pts GROUP BY ALL),
+            trips AS (
+                SELECT *, row_number() OVER (PARTITION BY from_stop_id, to_stop_id
+                                             ORDER BY n DESC, depart_time, car_id) AS rk
+                FROM n)
+            SELECT p.from_stop_id, p.to_stop_id, fs.lon, fs.lat, ts.lon, ts.lat,
+                   list(struct_pack(lon := p.lon, lat := p.lat) ORDER BY p.data_time)
+            FROM pts p
+            JOIN trips t USING (from_stop_id, to_stop_id, car_id, depart_time)
+            JOIN stops fs ON fs.city = '{c}' AND fs.id = p.from_stop_id
+            JOIN stops ts ON ts.city = '{c}' AND ts.id = p.to_stop_id
+            WHERE t.rk = 1 AND fs.lon IS NOT NULL AND ts.lon IS NOT NULL
+            GROUP BY ALL""",
+    )
+    shapes: dict[str, list[list[float]]] = {}
+    dropped = 0
+    for f, t, flon, flat, tlon, tlat, pts in rows:
+        traced = trace_shape((flon, flat), (tlon, tlat), [(q["lon"], q["lat"]) for q in pts])
+        if traced is None:
+            dropped += 1
+        elif traced:
+            shapes[f"{f}-{t}"] = [[round(x, 5), round(y, 5)] for x, y in traced]
+    log.info("%s: %d traced stop-to-stop shapes, %d dropped", c, len(shapes), dropped)
+    return {"city": c, "shapes": shapes}
+
+
+def _density(con: duckdb.DuckDBPyConnection, city: City, rng: str) -> dict[str, Any]:
+    """Where buses are: distinct buses per grid cell and Taipei hour, averaged over days."""
+    k = DENSITY_CELL_DEG
+    rows = _rows(
+        con,
+        f"""WITH p AS (
+                SELECT date, car_id, hour(timezone('Asia/Taipei', data_time)) AS h,
+                       CAST(round(lon / {k}) AS INTEGER) AS x,
+                       CAST(round(lat / {k}) AS INTEGER) AS y
+                FROM bus_positions
+                WHERE {rng} AND city = '{city.value}' AND coalesce(duty_status, 0) <> 2
+                  AND lon BETWEEN 120.5 AND 122.5 AND lat BETWEEN 24.0 AND 26.0),
+            days AS (SELECT h, count(DISTINCT date) AS d FROM p GROUP BY h)
+            SELECT p.h, x, y, count(DISTINCT (p.date, car_id)) / any_value(days.d)
+            FROM p JOIN days USING (h) GROUP BY ALL ORDER BY 1, 2, 3""",
+    )
+    hours: dict[str, list[list[Any]]] = {}
+    for h, x, y, n in rows:
+        hours.setdefault(str(h), []).append([round(x * k, 4), round(y * k, 4), _r(n, 1)])
+    return {
+        "city": city.value,
+        "cell_deg": k,
+        "columns": ["lon", "lat", "buses"],
+        "hours": hours,
+    }
+
+
+def _buses_by_hour(con: duckdb.DuckDBPyConnection, city: City, rng: str) -> dict[str, Any]:
+    """Buses reporting a position in each Taipei hour, averaged over the days with data."""
+    rows = _rows(
+        con,
+        f"""WITH p AS (
+                SELECT date, hour(timezone('Asia/Taipei', data_time)) AS h, car_id,
+                       sub_route_id, speed_kmh
+                FROM bus_positions
+                WHERE {rng} AND city = '{city.value}' AND coalesce(duty_status, 0) <> 2)
+            SELECT h, count(DISTINCT date), count(DISTINCT (date, car_id)),
+                   count(DISTINCT (date, sub_route_id)), median(speed_kmh)
+            FROM p GROUP BY h ORDER BY h""",
+    )
+    return {
+        "columns": ["hour", "days", "buses", "sub_routes", "median_gps_speed_kmh"],
+        "rows": [[r[0], r[1], _r(r[2] / r[1], 0), _r(r[3] / r[1], 0), _r(r[4], 1)] for r in rows],
     }

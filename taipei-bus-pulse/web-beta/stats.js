@@ -228,6 +228,16 @@ function renderOverview() {
     </div>`;
   }
   $("kpis").innerHTML = html;
+  lineChart(
+    $("buses-hour"),
+    shown().map((c) => ({
+      label: CITY[c],
+      color: cityColor(c),
+      cls: `c-${c}`,
+      points: objs(S.cities[c].buses_by_hour).map((r) => ({ x: r.hour, y: r.buses, n: null })),
+    })),
+    { xs: [...Array(24).keys()], xFmt: (h, long) => (long ? hourText(h) : `${h}`), yFmt: tickFmt, tipFmt: (v) => `${num(v)} 輛` },
+  );
   const days = shown().flatMap((c) => objs(S.cities[c].daily).map((r) => ({ ...r, city: c })));
   const nDays = new Set(days.map((d) => d.date)).size;
   const cols = [
@@ -359,13 +369,32 @@ function renderHeadway() {
 }
 
 // ------------------------------------------------------------------ congestion map
-let map = null, mapReady = null, segData = {}, playing = null;
+let map = null, mapReady = null, segData = {}, shapeData = {}, densData = {}, playing = null;
+let mapMode = "speed";
+const MAP_DESC = {
+  speed: "每一段是一條路線相鄰兩站，顏色是該時段的行駛速度中位數（兩站直線距離 ÷ 行駛時間，彎路會偏低）。有收集到 GPS 軌跡的路段沿實際道路畫，其餘畫直線。",
+  density: "每個約 400 公尺見方的格子裡，該時段有多少輛不同的公車經過（多天時取每天平均）。顏色越深、越大，表示車越多。",
+};
+// Density legend: one hue (blue), light -> dark with the count.
+const DENSITY_STEPS = [
+  { v: 1, color: "#b6d5f8" },
+  { v: 10, color: "#6aabf1" },
+  { v: 30, color: "#2370cd" },
+  { v: 60, color: "#0e3d7e" },
+];
 function speedColorExpr() {
   const e = ["step", ["get", "speed"], SPEED_BINS[0].color];
   for (let i = 0; i < SPEED_BINS.length - 1; i++) e.push(SPEED_BINS[i].max, SPEED_BINS[i + 1].color);
   return e;
 }
-$("speed-legend").innerHTML = SPEED_BINS.map((b, i) => `<span><i class="sp${i}"></i>${esc(b.label)}</span>`).join("") + `<span class="muted">細線＝樣本少於 ${30}</span>`;
+function renderLegend() {
+  $("map-desc").textContent = MAP_DESC[mapMode];
+  $("speed-legend").innerHTML =
+    mapMode === "speed"
+      ? SPEED_BINS.map((b, i) => `<span><i class="sp${i}"></i>${esc(b.label)}</span>`).join("") + `<span class="muted">細線＝樣本少於 30</span>`
+      : DENSITY_STEPS.map((d, i) => `<span><i class="dn${i}"></i>${i === DENSITY_STEPS.length - 1 ? "≥ " : ""}${d.v} 輛</span>`).join("");
+}
+renderLegend();
 
 function initMap() {
   if (map || typeof maplibregl === "undefined") return;
@@ -385,6 +414,28 @@ function initMap() {
         "line-opacity": 0.9,
       },
     });
+    map.addSource("dens", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    map.addLayer({
+      id: "dens",
+      type: "circle",
+      source: "dens",
+      layout: { visibility: "none" },
+      paint: {
+        "circle-color": ["step", ["get", "n"], DENSITY_STEPS[0].color, DENSITY_STEPS[1].v, DENSITY_STEPS[1].color, DENSITY_STEPS[2].v, DENSITY_STEPS[2].color, DENSITY_STEPS[3].v, DENSITY_STEPS[3].color],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, ["interpolate", ["linear"], ["get", "n"], 1, 1, 60, 3.5], 14, ["interpolate", ["linear"], ["get", "n"], 1, 4, 60, 16]],
+        "circle-opacity": 0.75,
+        "circle-stroke-width": 0,
+      },
+    });
+    map.on("mousemove", "dens", (ev) => {
+      map.getCanvas().style.cursor = "pointer";
+      const p = ev.features[0].properties;
+      showTip(`<div>${esc(CITY[p.city])} · ${esc(hourText(+$("hour").value))}</div><div>約 <b>${num(p.n)}</b> 輛公車經過這一格</div>`, ev.originalEvent.clientX, ev.originalEvent.clientY);
+    });
+    map.on("mouseleave", "dens", () => {
+      map.getCanvas().style.cursor = "";
+      hideTip();
+    });
     map.on("mousemove", "segs", (ev) => {
       map.getCanvas().style.cursor = "pointer";
       const p = ev.features[0].properties;
@@ -401,6 +452,17 @@ function initMap() {
   });
 }
 
+async function load(cacheObj, name, c, fallback) {
+  if (!cacheObj[c]) {
+    try {
+      cacheObj[c] = await getJSON(`${name}-${c}.json`);
+    } catch {
+      cacheObj[c] = fallback;
+    }
+  }
+  return cacheObj[c];
+}
+
 async function renderMap() {
   initMap();
   if (!map) {
@@ -410,28 +472,45 @@ async function renderMap() {
   const h = +$("hour").value;
   $("hour-label").textContent = hourText(h);
   const feats = [];
-  for (const c of shown()) {
-    if (!segData[c]) {
-      try {
-        segData[c] = await getJSON(`segments-${c}.json`);
-      } catch {
-        segData[c] = { segs: [], hours: {} };
+  if (mapMode === "speed") {
+    let traced = 0;
+    for (const c of shown()) {
+      const d = await load(segData, "segments", c, { segs: [], hours: {} });
+      const shapes = (await load(shapeData, "shapes", c, { shapes: {} })).shapes ?? {};
+      for (const [i, speed, n] of d.hours[String(h)] ?? []) {
+        const s = d.segs[i];
+        // s: [route_id, route, go_back, from, to, lon1, lat1, lon2, lat2, "fromId-toId"]
+        const mid = shapes[s[9]] ?? null;
+        if (mid) traced++;
+        feats.push({
+          type: "Feature",
+          geometry: { type: "LineString", coordinates: [[s[5], s[6]], ...(mid ?? []), [s[7], s[8]]] },
+          properties: { city: c, route: s[1], go_back: s[2], from: s[3], to: s[4], speed, n },
+        });
       }
     }
-    const d = segData[c];
-    for (const [i, speed, n] of d.hours[String(h)] ?? []) {
-      const s = d.segs[i];
-      feats.push({
-        type: "Feature",
-        geometry: { type: "LineString", coordinates: [[s[5], s[6]], [s[7], s[8]]] },
-        properties: { city: c, route: s[1], go_back: s[2], from: s[3], to: s[4], speed, n },
-      });
+    $("seg-count").textContent = `${num(feats.length)} 段有資料${feats.length ? `，${Math.round((traced / feats.length) * 100)}% 沿道路畫` : ""}`;
+  } else {
+    let total = 0;
+    for (const c of shown()) {
+      const d = await load(densData, "density", c, { hours: {} });
+      for (const [lon, lat, n] of d.hours[String(h)] ?? []) {
+        total += n;
+        feats.push({ type: "Feature", geometry: { type: "Point", coordinates: [lon, lat] }, properties: { city: c, n } });
+      }
     }
+    $("seg-count").textContent = `${num(feats.length)} 格有車`;
   }
-  $("seg-count").textContent = `${num(feats.length)} 段有資料`;
   await mapReady;
-  map.getSource("segs").setData({ type: "FeatureCollection", features: feats });
+  map.setLayoutProperty("segs", "visibility", mapMode === "speed" ? "visible" : "none");
+  map.setLayoutProperty("dens", "visibility", mapMode === "density" ? "visible" : "none");
+  map.getSource(mapMode === "speed" ? "segs" : "dens").setData({ type: "FeatureCollection", features: feats });
 }
+bindSeg("map-mode", "mode", (m) => {
+  mapMode = m;
+  renderLegend();
+  renderMap();
+});
 $("hour").addEventListener("input", renderMap);
 $("play").addEventListener("click", () => {
   if (playing) {

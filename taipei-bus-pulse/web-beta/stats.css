@@ -125,3 +125,5 @@ footer { font-size: 12px; padding: 24px 16px 32px; }
 .sp0 { background: #b42318; } .sp1 { background: #e8685c; } .sp2 { background: #9a9a9a; } .sp3 { background: #5b9bd5; } .sp4 { background: #1d5fae; }
 .kpi-city { margin: 14px 0 0; font-size: 15px; }
 .kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 6px; }
+.dn0 { background: #b6d5f8; } .dn1 { background: #6aabf1; } .dn2 { background: #2370cd; } .dn3 { background: #0e3d7e; }
+.legend i[class^="dn"] { width: 12px; height: 12px; border-radius: 50%; }

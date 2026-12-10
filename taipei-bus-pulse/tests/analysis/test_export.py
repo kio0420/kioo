@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from tbp.analysis.export import export_stats
+from tbp.analysis.export import export_stats, trace_shape
 from tbp.config import Settings
 from tbp.feeds.models import City
 
@@ -24,10 +24,14 @@ def test_export_files_and_numbers(report_settings: Settings, tmp_path: Path) -> 
     assert res.has_data
     names = sorted(p.name for p in res.files)
     assert names == [
+        "density-NTPC.json",
+        "density-TPE.json",
         "routes-NTPC.json",
         "routes-TPE.json",
         "segments-NTPC.json",
         "segments-TPE.json",
+        "shapes-NTPC.json",
+        "shapes-TPE.json",
         "stats.json",
     ]
     s = json.loads((out / "stats.json").read_text(encoding="utf-8"))
@@ -58,6 +62,7 @@ def test_export_files_and_numbers(report_settings: Settings, tmp_path: Path) -> 
 
     segs = json.loads((out / "segments-TPE.json").read_text(encoding="utf-8"))
     assert len(segs["segs"]) == 1 and segs["segs"][0][3:5] == ["站1", "站2"]
+    assert segs["segs"][0][9] == "1-2"  # key into shapes-<CITY>.json
     assert segs["hours"]["8"] == [[0, 12.0, 30]]
     # NTPC's segment has no stop coordinates in the fixture, so it is left off the map.
     assert json.loads((out / "segments-NTPC.json").read_text(encoding="utf-8"))["segs"] == []
@@ -70,3 +75,51 @@ def test_export_one_city_and_no_data(report_settings: Settings, tmp_path: Path) 
     assert list(s["cities"]) == ["NTPC"]
     empty = export_stats(report_settings, date(2020, 1, 1), date(2020, 1, 2), tmp_path / "b")
     assert not empty.has_data and not (tmp_path / "b").exists()
+
+
+A = (121.5000, 25.0400)
+B = (121.5100, 25.0400)  # ~1 km east of A
+
+
+def test_trace_shape_keeps_a_road_like_path() -> None:
+    pts = [(121.5000, 25.0400), (121.5030, 25.0410), (121.5030, 25.0410), (121.5070, 25.0410)]
+    # the first fix sits on the stop and the repeated fix (standing still) is dropped
+    assert trace_shape(A, B, pts) == [(121.5030, 25.0410), (121.5070, 25.0410)]
+    assert trace_shape(A, B, []) == []
+
+
+def test_trace_shape_rejects_strays_and_detours() -> None:
+    far = [(121.5050, 25.0600)]  # ~2 km north of the line
+    assert trace_shape(A, B, far) is None
+    zigzag = [(121.5020 + 0.001 * (i % 2), 25.0400 + 0.0045 * (i % 2)) for i in range(12)]
+    assert trace_shape(A, B, zigzag) is None
+
+
+def test_density_and_buses_by_hour(report_settings: Settings, tmp_path: Path) -> None:  # noqa: F811
+    from datetime import UTC, datetime
+
+    import pyarrow as pa
+
+    from tbp.storage import lake
+
+    schema = lake.SCHEMAS["bus_positions"]
+    t = datetime(2026, 11, 30, 1, 0, tzinfo=UTC)  # 09:00 in Taipei
+    rows = [
+        {c: None for c in schema.names}
+        | {"city": "TPE", "car_id": car, "lon": 121.5, "lat": 25.04, "data_time": t,
+           "duty_status": 0, "speed_kmh": 20.0}
+        for car in (1, 2, 2)
+    ]  # fmt: skip
+    lake.write_partition(
+        report_settings.lake_dir, "bus_positions", City.TPE, D, pa.Table.from_pylist(rows, schema)
+    )
+    export_stats(report_settings, D, D, tmp_path)
+    dens = json.loads((tmp_path / "density-TPE.json").read_text(encoding="utf-8"))
+    assert dens["hours"]["9"] == [[121.5, 25.04, 2]]
+    s = json.loads((tmp_path / "stats.json").read_text(encoding="utf-8"))
+    assert rows_of(s["cities"]["TPE"]["buses_by_hour"]) == [
+        {"hour": 9, "days": 1, "buses": 2, "sub_routes": 1, "median_gps_speed_kmh": 20.0}
+    ]
+
+
+rows_of = rows
