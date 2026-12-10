@@ -24,7 +24,7 @@
     <a href="#overview">總覽</a>
     <a href="#eta">預估準確度</a>
     <a href="#headway">班距穩定度</a>
-    <a href="#speedmap">塞車地圖</a>
+    <a href="#speedmap">塞車與車輛分布</a>
     <a href="#route">單一路線</a>
     <a href="#compare">雙北比較</a>
     <a href="#quality">資料品質</a>
@@ -45,6 +45,7 @@
   <section id="overview">
     <h2>總覽</h2>
     <div id="kpis"></div>
+    <figure class="card gap-top"><figcaption>各時段在線車輛數（有回報位置的車，多天時取平均）</figcaption><div id="buses-hour"></div></figure>
     <h3>每日趨勢</h3>
     <div id="daily"></div>
   </section>
@@ -76,8 +77,14 @@
   </section>
 
   <section id="speedmap">
-    <h2>塞車地圖</h2>
-    <p class="muted">每一段是一條路線相鄰兩站，顏色是該時段的行駛速度中位數（兩站直線距離 ÷ 行駛時間，彎路會偏低）。</p>
+    <h2>塞車地圖與車輛分布</h2>
+    <div class="map-ctl">
+      <div class="seg" id="map-mode" role="group" aria-label="地圖內容">
+        <button type="button" data-mode="speed" aria-pressed="true">車速</button>
+        <button type="button" data-mode="density" aria-pressed="false">車輛分布</button>
+      </div>
+    </div>
+    <p id="map-desc" class="muted"></p>
     <div class="map-ctl">
       <button id="play" class="btn" type="button">▶ 播放</button>
       <label for="hour">時段 <b id="hour-label">–</b></label>
