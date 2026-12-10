@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js; style-src 'self' https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css; connect-src 'self' https://tiles.openfreemap.org; img-src 'self' data: blob:; worker-src blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="description" content="雙北公車歷史統計：預估到站準確度、班距穩定度、塞車地圖、單一路線報告、雙北比較與資料品質。" />
+<title>歷史統計 · 臺北公車脈動（測試版）</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous" />
+<link rel="stylesheet" href="./stats.css" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <h1>臺北公車脈動 · 歷史統計 <span class="beta">測試版</span></h1>
+      <p id="range" class="muted">載入中…</p>
+    </div>
+    <a class="btn" href="./">← 即時地圖</a>
+  </div>
+  <nav class="wrap tabs" aria-label="統計分頁">
+    <a href="#overview">總覽</a>
+    <a href="#eta">預估準確度</a>
+    <a href="#headway">班距穩定度</a>
+    <a href="#speedmap">塞車地圖</a>
+    <a href="#route">單一路線</a>
+    <a href="#compare">雙北比較</a>
+    <a href="#quality">資料品質</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div id="notice" class="notice" role="status" hidden></div>
+  <div class="filters" role="group" aria-label="城市">
+    <span class="muted">城市</span>
+    <div class="seg" id="city-filter">
+      <button type="button" data-city="ALL" aria-pressed="true">雙北</button>
+      <button type="button" data-city="TPE" aria-pressed="false">臺北市</button>
+      <button type="button" data-city="NTPC" aria-pressed="false">新北市</button>
+    </div>
+  </div>
+
+  <section id="overview">
+    <h2>總覽</h2>
+    <div id="kpis"></div>
+    <h3>每日趨勢</h3>
+    <div id="daily"></div>
+  </section>
+
+  <section id="eta">
+    <h2>預估到站準確度</h2>
+    <p class="muted">到站前 1／3／5／10 分鐘當時顯示的預估，和實際到站時間的差距。誤差正值＝公車比預估早到。</p>
+    <div class="grid2">
+      <figure class="card"><figcaption>平均絕對誤差，依到站前幾分鐘（秒）</figcaption><div id="eta-horizon"></div></figure>
+      <figure class="card"><figcaption>平均絕對誤差，依時段（秒）
+        <span class="seg small" id="eta-h-pick">
+          <button type="button" data-h="1" aria-pressed="false">1 分</button><button type="button" data-h="3" aria-pressed="false">3 分</button><button type="button" data-h="5" aria-pressed="true">5 分</button><button type="button" data-h="10" aria-pressed="false">10 分</button>
+        </span></figcaption><div id="eta-hour"></div></figure>
+    </div>
+    <div id="eta-table"></div>
+    <h3>誤差最大的路線（到站前 5 分鐘）</h3>
+    <div id="eta-worst"></div>
+  </section>
+
+  <section id="headway">
+    <h2>班距穩定度</h2>
+    <p class="muted">同一站相鄰兩班車的到站間隔。串車＝班距不到公告的 1/4；脫班＝超過公告的 2 倍（只有約 3 成路線有公告班距）。</p>
+    <div class="grid2">
+      <figure class="card"><figcaption>班距中位數，依時段（分鐘）</figcaption><div id="hw-hour"></div></figure>
+      <figure class="card"><figcaption>串車比例，依時段（有公告班距的路線）</figcaption><div id="hw-bunch"></div></figure>
+    </div>
+    <h3>最不穩定的路線（串車＋脫班比例）</h3>
+    <div id="hw-worst"></div>
+  </section>
+
+  <section id="speedmap">
+    <h2>塞車地圖</h2>
+    <p class="muted">每一段是一條路線相鄰兩站，顏色是該時段的行駛速度中位數（兩站直線距離 ÷ 行駛時間，彎路會偏低）。</p>
+    <div class="map-ctl">
+      <button id="play" class="btn" type="button">▶ 播放</button>
+      <label for="hour">時段 <b id="hour-label">–</b></label>
+      <input id="hour" type="range" min="0" max="23" step="1" value="8" />
+      <span id="seg-count" class="muted"></span>
+    </div>
+    <div id="speed-legend" class="legend"></div>
+    <div id="map" role="region" aria-label="塞車地圖"></div>
+  </section>
+
+  <section id="route">
+    <h2>單一路線報告</h2>
+    <div class="route-search">
+      <input id="route-q" type="search" list="route-list" placeholder="輸入路線，例如 307、藍38" autocomplete="off" aria-label="路線" />
+      <datalist id="route-list"></datalist>
+    </div>
+    <div id="route-out"><p class="muted">輸入路線名稱查看。</p></div>
+  </section>
+
+  <section id="compare">
+    <h2>雙北比較</h2>
+    <div id="compare-table"></div>
+  </section>
+
+  <section id="quality">
+    <h2>資料品質</h2>
+    <p class="muted">每天每種資料的抓取次數與失敗次數；缺口＝超過 2 分鐘沒有成功抓到資料。</p>
+    <div id="quality-table"></div>
+    <h3>收集缺口</h3>
+    <div id="gaps"></div>
+  </section>
+</main>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<footer class="wrap muted">資料來源：臺北市公共運輸處（臺北市、新北市公車動態資訊）｜<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a>｜底圖 © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></footer>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+<script type="module" src="./stats.js"></script>
+</body>
+</html>

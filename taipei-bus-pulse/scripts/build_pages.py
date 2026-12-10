@@ -2,6 +2,11 @@
 
     python3 -I taipei-bus-pulse/scripts/build_pages.py "$TBP_API_BASE" dist/taipei-bus-pulse
     python3 -I taipei-bus-pulse/scripts/build_pages.py "" dist/taipei-bus-pulse --stop-snapshots
+    python3 -I taipei-bus-pulse/scripts/build_pages.py "" dist/taipei-bus-pulse-beta --beta
+
+With --beta it builds the test copy from web-beta/ instead: the same map plus the historical
+statistics page (stats.html), whose JSON files (written by `tbp export-stats` on the machine
+that collects data) are copied from web-beta/stats-data/ after a sanity check.
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -29,7 +34,11 @@ from typing import Any
 from urllib.parse import urlsplit
 
 WEB = Path(__file__).resolve().parents[1] / "web"
+WEB_BETA = Path(__file__).resolve().parents[1] / "web-beta"
 FILES = ("index.html", "app.js", "style.css")
+BETA_FILES = (*FILES, "stats.html", "stats.js", "stats.css")
+STATS_DIR = "stats-data"
+MAX_STATS_FILE = 15_000_000
 CONNECT_SRC = "connect-src 'self' "
 
 FEEDS = {
@@ -180,11 +189,39 @@ def api_origin(base: str) -> str:
     return f"https://{u.netloc}"
 
 
-def build(api_base: str, out: Path) -> None:
+def copy_stats_data(src: Path, out: Path) -> list[str]:
+    """Copy the stats page's JSON files; a missing or invalid set is skipped with a warning."""
+    names = sorted(p.name for p in src.glob("*.json")) if src.is_dir() else []
+    try:
+        if "stats.json" not in names:
+            raise ValueError("no stats.json")
+        for name in names:
+            path = src / name
+            if path.stat().st_size > MAX_STATS_FILE:
+                raise ValueError(f"{name} is larger than {MAX_STATS_FILE} bytes")
+            obj = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(obj, dict):
+                raise ValueError(f"{name} is not a JSON object")
+        if json.loads((src / "stats.json").read_text(encoding="utf-8")).get("version") != 1:
+            raise ValueError("stats.json has an unknown version")
+    except (OSError, ValueError) as e:
+        print(f"::warning::{STATS_DIR} not published: {e}", file=sys.stderr)
+        return []
+    (out / STATS_DIR).mkdir(parents=True, exist_ok=True)
+    for name in names:
+        shutil.copyfile(src / name, out / STATS_DIR / name)
+    print(f"{STATS_DIR}: {', '.join(names)}")
+    return names
+
+
+def build(api_base: str, out: Path, *, beta: bool = False) -> None:
     api_base = api_base.strip().rstrip("/")
     out.mkdir(parents=True, exist_ok=True)
-    for name in FILES:
-        shutil.copyfile(WEB / name, out / name)
+    web = WEB_BETA if beta else WEB
+    for name in BETA_FILES if beta else FILES:
+        shutil.copyfile(web / name, out / name)
+    if beta:
+        copy_stats_data(web / STATS_DIR, out)
     html = (out / "index.html").read_text(encoding="utf-8")
     if html.count(CONNECT_SRC) != 1:
         raise RuntimeError("index.html: expected exactly one CSP connect-src directive")
@@ -202,11 +239,12 @@ def build(api_base: str, out: Path) -> None:
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--stop-snapshots"]
+    flags = {"--stop-snapshots", "--beta"}
+    args = [a for a in sys.argv[1:] if a not in flags]
     if len(args) != 2:
         sys.exit(__doc__)
     try:
-        build(args[0], Path(args[1]))
+        build(args[0], Path(args[1]), beta="--beta" in sys.argv[1:])
     except ValueError as e:
         sys.exit(f"error: {e}")
     if "--stop-snapshots" in sys.argv[1:]:

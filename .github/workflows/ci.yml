@@ -44,7 +44,7 @@ jobs:
       - name: JavaScript syntax (tarot, council, bus map, China map, ancient world, scripts)
         run: |
           for f in public/tarot/js/*.js public/tarot/js/data/*.js council/web/*.js council/scripts/*.mjs \
-                   taipei-bus-pulse/web/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js china-map/tools/*.mjs \
+                   taipei-bus-pulse/web/*.js taipei-bus-pulse/web-beta/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js china-map/tools/*.mjs \
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done
@@ -64,6 +64,9 @@ jobs:
           fi
           grep -q 'integrity="sha384-' taipei-bus-pulse/web/index.html
           grep -q 'Content-Security-Policy' taipei-bus-pulse/web/index.html
+          python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-beta --beta
+          test -f /tmp/bus-beta/stats.html
+          for f in index.html stats.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-beta/$f"; done
       - name: Council config completeness (warning only)
         run: |
           pip install --quiet xlrd==2.0.1 openpyxl==3.1.5
