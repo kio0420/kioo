@@ -183,6 +183,9 @@ def test_beta_build_prefers_a_valid_newer_export(bp: ModuleType, tmp_path: Path)
     got = json.loads((tmp_path / "beta" / "stats-data" / "stats.json").read_text())
     assert got["sample_note"] == "newer"
     assert not (tmp_path / "beta" / "stats-data" / "shapes-TPE.json").exists()
+    # the committed sample is still published next to it
+    committed = sorted(p.name for p in (bp.WEB_BETA / "stats-data").glob("*.json"))
+    assert sorted(p.name for p in (tmp_path / "beta" / "stats-data-sample").iterdir()) == committed
 
 
 @pytest.mark.parametrize("files", [None, {"stats": {"version": 99}}])
@@ -192,7 +195,8 @@ def test_beta_build_falls_back_to_the_committed_sample(
     src = tmp_path / "missing" if files is None else stats_dir(tmp_path, **files)
     bp.build("", tmp_path / "beta", beta=True, stats_src=src)
     committed = sorted(p.name for p in (bp.WEB_BETA / "stats-data").glob("*.json"))
-    assert sorted(p.name for p in (tmp_path / "beta" / "stats-data").iterdir()) == committed
+    for d in ("stats-data", "stats-data-sample"):
+        assert sorted(p.name for p in (tmp_path / "beta" / d).iterdir()) == committed
 
 
 def test_stats_file_names_are_checked(bp: ModuleType, tmp_path: Path) -> None:

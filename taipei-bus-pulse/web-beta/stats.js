@@ -1,6 +1,8 @@
 // Historical statistics page (beta). Reads the JSON files written by `tbp export-stats`
 // from ./stats-data/ — no server needed. Charts are plain SVG.
-const DATA = "./stats-data/";
+// ?data=sample shows the committed sample (stats-data-sample/) instead of the newest export.
+const SAMPLE = new URLSearchParams(location.search).get("data") === "sample";
+const DATA = SAMPLE ? "./stats-data-sample/" : "./stats-data/";
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 const CITY = { TPE: "臺北市", NTPC: "新北市" };
 const CITIES = ["TPE", "NTPC"];
@@ -723,6 +725,28 @@ bindSeg("eta-h-pick", "h", (h) => {
   renderEtaHour();
 });
 
+// Offer the other data set when the site has both (an automatic export and the committed
+// sample); identical sets (no automatic export yet) show no switch.
+async function showDatasets() {
+  const other = SAMPLE ? "./stats-data/" : "./stats-data-sample/";
+  let o;
+  try {
+    const r = await fetch(other + "stats.json", { cache: "no-cache" });
+    if (!r.ok) return;
+    o = await r.json();
+  } catch {
+    return;
+  }
+  if (!o || o.generated_at === S.generated_at) return;
+  const [auto, sample] = SAMPLE ? [o, S] : [S, o];
+  const span = (x) => `${x.from}${x.to !== x.from ? `～${x.to}` : ""}`;
+  const box = $("dataset");
+  box.innerHTML =
+    `<a href="./stats.html" aria-current="${!SAMPLE}">GitHub 自動取樣（${esc(span(auto))}）</a>` +
+    `<a href="./stats.html?data=sample" aria-current="${SAMPLE}">手動樣本（${esc(span(sample))}）</a>`;
+  box.hidden = false;
+}
+
 async function boot() {
   try {
     S = await getJSON("stats.json");
@@ -739,6 +763,7 @@ async function boot() {
     $("notice").hidden = false;
     $("notice").textContent = S.sample_note;
   }
+  showDatasets();
   const avail = CITIES.filter((c) => S.cities[c]);
   document.querySelectorAll("#city-filter button[data-city]").forEach((b) => {
     if (b.dataset.city !== "ALL" && !avail.includes(b.dataset.city)) b.disabled = true;
