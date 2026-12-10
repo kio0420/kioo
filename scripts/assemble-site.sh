@@ -12,3 +12,7 @@ rm -rf dist/council/data/long
 # Validates TBP_API_BASE (https only) and adds its origin to the bus map's CSP.
 python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse --stop-snapshots
 cat dist/taipei-bus-pulse/config.js
+
+# Test copy of the map with the historical statistics page (taipei-bus-pulse/web-beta/).
+python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse-beta --beta
+cp dist/taipei-bus-pulse/stops-*.json dist/taipei-bus-pulse-beta/ 2>/dev/null || true

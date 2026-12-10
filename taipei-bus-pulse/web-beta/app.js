@@ -1,0 +1,856 @@
+// 臺北公車脈動 – live map of Taipei City and New Taipei City buses. Plain ES module, no build step.
+import { API_BASE, DATA_MODE } from "./config.js";
+
+const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市" };
+const routeKey = (r) => `${r.city}:${r.route_id}`;
+const POLL_MS = 20000;
+const MAX_BUS_AGE_S = 300;
+const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
+const ETA_TEXT = { "-1": "尚未發車", "-2": "交管不停靠", "-3": "末班車已過", "-4": "今日未營運" };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+function etaText(code, seconds) {
+  if (code === null || code === undefined) return "未知";
+  if (code === 0 && seconds !== null && seconds !== undefined) return seconds < 60 ? "進站中" : `${Math.floor(seconds / 60)} 分`;
+  return ETA_TEXT[String(code)] ?? "未知";
+}
+
+// Feed times are Taipei wall-clock without a zone marker.
+function parseTaipei(s) {
+  const m = /^(\d{4})[-/](\d{2})[-/](\d{2}) (\d{2}):(\d{2}):(\d{2})$/.exec(String(s).trim());
+  return m ? new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}+08:00`) : null;
+}
+const toInt = (v) => {
+  if (v === null || v === undefined || String(v).trim() === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.trunc(n) : null;
+};
+const fmtTime = (d) => (d ? d.toLocaleTimeString("zh-TW", { hour12: false, timeZone: "Asia/Taipei" }) : "–");
+
+// Aborting with this reason makes fetch() and body reads reject with a readable message
+// instead of the browser's "signal is aborted without reason".
+function timeoutError(what) {
+  const err = new Error(`${what}連線逾時，請檢查網路後再試一次`);
+  err.name = "TimeoutError";
+  return err;
+}
+
+async function fetchJson(url, timeoutMs = 15000) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(timeoutError("")), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal, cache: "no-cache" });
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    return await res.json();
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+// ------------------------------------------------------------------ data sources
+// Both sources return the same shapes as the tbp API. Routes are identified by
+// (city, route_id): ids are not guaranteed to be unique across the two cities.
+
+class ApiSource {
+  constructor(base) {
+    this.base = base;
+    this.label = "API";
+  }
+  health() { return fetchJson(`${this.base}/health`, 5000); }
+  buses(route) {
+    const q = route ? `?city=${route.city}&route=${route.route_id}` : "";
+    return fetchJson(`${this.base}/live/buses.geojson${q}`);
+  }
+  routes() { return fetchJson(`${this.base}/routes`); }
+  stops(route) { return fetchJson(`${this.base}/routes/${route.city}/${route.route_id}/stops`); }
+  eta(route) { return fetchJson(`${this.base}/routes/${route.city}/${route.route_id}/eta`); }
+}
+
+// Both cities' files live on the same host, only the path differs. Which city a file
+// belongs to is decided by this URL – never by EssentialInfo (both say "台北市").
+const CITY_FEEDS = {
+  TPE: "https://tcgbusfs.blob.core.windows.net/blobbus/",
+  NTPC: "https://tcgbusfs.blob.core.windows.net/ntpcbus/",
+};
+
+// No response headers within this time, or no new bytes for this long while downloading,
+// counts as a timeout. A slow but steady download is never cut off: GetStop is ~1.4 MB per
+// city, which takes over 30 s below ~50 KB/s (a weak mobile signal).
+const FEED_STALL_MS = 20000;
+
+// Read a response body, aborting only when no data has arrived for stallMs.
+async function readBody(res, ctrl, stallMs, label, onProgress) {
+  if (!res.body) return new Uint8Array(await res.arrayBuffer());
+  const total = Number(res.headers.get("Content-Length")) || 0;
+  const reader = res.body.getReader();
+  const chunks = [];
+  let got = 0;
+  let stall;
+  const arm = () => {
+    clearTimeout(stall);
+    stall = setTimeout(() => ctrl.abort(timeoutError(label)), stallMs);
+  };
+  try {
+    arm();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      got += value.length;
+      arm();
+      if (onProgress && total) onProgress(Math.min(99, Math.floor((got * 100) / total)));
+    }
+  } finally {
+    clearTimeout(stall);
+  }
+  const out = new Uint8Array(got);
+  let off = 0;
+  for (const c of chunks) {
+    out.set(c, off);
+    off += c.length;
+  }
+  return out;
+}
+
+async function fetchFeed(city, name, onProgress) {
+  const label = `${CITY_NAMES[city]} ${name}：`;
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(timeoutError(label)), FEED_STALL_MS);
+  try {
+    const res = await fetch(`${CITY_FEEDS[city]}${name}.gz`, { signal: ctrl.signal, cache: "no-cache" });
+    clearTimeout(t);
+    if (!res.ok) throw new Error(`${CITY_NAMES[city]} ${name}: ${res.status}`);
+    const buf = await readBody(res, ctrl, FEED_STALL_MS, label, onProgress);
+    let bytes = buf;
+    if (buf[0] === 0x1f && buf[1] === 0x8b) {
+      const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+      bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    // Taipei files start with a BOM, New Taipei files do not.
+    const text = new TextDecoder("utf-8").decode(bytes).replace(/^﻿/, "");
+    // The source sometimes publishes a server error page in place of the data file
+    // (e.g. a gzipped Java "HTTP Status 500 … OutOfMemoryError" page).
+    const broken = () => new Error(`${CITY_NAMES[city]}官方的 ${name} 資料檔目前是錯誤頁面（來源伺服器暫時異常）`);
+    if (/^\s*</.test(text)) throw broken();
+    let obj;
+    try {
+      obj = JSON.parse(text);
+    } catch {
+      throw broken();
+    }
+    if (!obj || !Array.isArray(obj.BusInfo)) throw broken();
+    return obj;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+// Snapshot of a city's stops published with the site: {update_time, stops: [[id, route_id,
+// go_back, seq_no, name_zh, lon, lat], ...]}. Same origin, so the CSP allows it.
+async function fetchStopSnapshot(city) {
+  const res = await fetch(`./stops-${city}.json`, { cache: "no-cache" });
+  if (!res.ok) throw new Error(`stops-${city}.json: ${res.status}`);
+  const snap = await res.json();
+  if (!snap || !Array.isArray(snap.stops) || !snap.stops.length) throw new Error(`stops-${city}.json: empty`);
+  return snap;
+}
+
+// Load something once per key; forget failures so the next call retries.
+function memo(cache, key, load) {
+  if (!cache.has(key)) cache.set(key, load().catch((err) => { cache.delete(key); throw err; }));
+  return cache.get(key);
+}
+
+class DirectSource {
+  constructor() {
+    this.label = "直連開放資料";
+    this.cities = Object.keys(CITY_FEEDS);
+    this.subMap = new Map(); // "CITY:sub_route_id" -> route_id
+    this.routeByKey = new Map(); // "CITY:route_id" -> route
+    this.loads = new Map();
+    this.etaCache = new Map(); // city -> {at, byRoute, update}
+    this.lastUpdate = null;
+  }
+  async health() {
+    return { status: "ok", feed_update_time: this.lastUpdate };
+  }
+  _loadCityRoutes(city) {
+    return memo(this.loads, `routes:${city}`, async () => {
+      const obj = await fetchFeed(city, "GetRoute");
+      // GetRoute has one row per sub route × operator: collapse to one row per route.
+      for (const r of obj.BusInfo) {
+        const id = toInt(r.Id);
+        const sub = toInt(r.pathAttributeId);
+        if (id === null) continue;
+        if (sub !== null) this.subMap.set(`${city}:${sub}`, id);
+        const key = routeKey({ city, route_id: id });
+        let route = this.routeByKey.get(key);
+        if (!route) {
+          route = {
+            city,
+            city_zh: CITY_NAMES[city],
+            route_id: id,
+            name_zh: String(r.nameZh ?? "").trim(),
+            departure_zh: String(r.departureZh ?? "").trim() || null,
+            destination_zh: String(r.destinationZh ?? "").trim() || null,
+            providers: [],
+          };
+          this.routeByKey.set(key, route);
+        }
+        const p = String(r.providerName ?? "").trim();
+        if (p && !route.providers.includes(p)) route.providers.push(p);
+      }
+    });
+  }
+  async routes() {
+    // One city failing must not hide the other city's routes.
+    const results = await Promise.allSettled(this.cities.map((c) => this._loadCityRoutes(c)));
+    const failed = results.filter((r) => r.status === "rejected");
+    if (failed.length === results.length) throw failed[0].reason;
+    return [...this.routeByKey.values()];
+  }
+  async buses(route) {
+    await this.routes();
+    const cities = route ? [route.city] : this.cities;
+    const results = await Promise.allSettled(cities.map((c) => fetchFeed(c, "GetBusData")));
+    const now = Date.now();
+    const features = [];
+    const errors = [];
+    let newest = null;
+    results.forEach((res, i) => {
+      const city = cities[i];
+      if (res.status === "rejected") {
+        errors.push(res.reason);
+        return;
+      }
+      const obj = res.value;
+      const update = parseTaipei(obj.EssentialInfo?.UpdateTime);
+      if (update && (!newest || update > newest)) newest = update;
+      for (const b of obj.BusInfo) {
+        if (String(b.DutyStatus).trim() === "2") continue;
+        const t = parseTaipei(b.DataTime);
+        const lon = Number(b.Longitude);
+        const lat = Number(b.Latitude);
+        if (!t || !Number.isFinite(lon) || !Number.isFinite(lat)) continue;
+        const age = Math.round((now - t.getTime()) / 1000);
+        if (age > MAX_BUS_AGE_S) continue;
+        const sub = toInt(b.RouteID);
+        const rid = this.subMap.get(`${city}:${sub}`) ?? null;
+        if (route && rid !== route.route_id) continue;
+        const az = toInt(b.Azimuth);
+        features.push({
+          type: "Feature",
+          geometry: { type: "Point", coordinates: [lon, lat] },
+          properties: {
+            city,
+            city_zh: CITY_NAMES[city],
+            bus_id: b.BusID,
+            route_id: rid,
+            route_name: rid !== null ? this.routeByKey.get(`${city}:${rid}`)?.name_zh ?? null : null,
+            sub_route_id: sub,
+            go_back: toInt(b.GoBack),
+            speed_kmh: toInt(b.Speed),
+            azimuth: az !== null && az >= 0 && az <= 360 ? az : null,
+            bus_status: toInt(b.BusStatus),
+            data_time: t.toISOString(),
+            age_s: Math.max(0, age),
+          },
+        });
+      }
+    });
+    if (errors.length === results.length) throw errors[0];
+    this.lastUpdate = newest ? newest.toISOString() : null;
+    const geo = { type: "FeatureCollection", features, update_time: this.lastUpdate };
+    if (errors.length) geo.partial_error = errors.map((e) => e.message).join("；");
+    return geo;
+  }
+  // Stops come from the live GetStop file; if that fails (download error or the source
+  // publishing an error page), from the snapshot published with this site
+  // (stops-<CITY>.json, written by scripts/build_pages.py at deploy time).
+  _loadCityStops(city, onProgress) {
+    return memo(this.loads, `stops:${city}`, async () => {
+      const m = new Map();
+      const add = (rid, stop) => {
+        if (rid === null) return;
+        if (!m.has(rid)) m.set(rid, []);
+        m.get(rid).push(stop);
+      };
+      let snapshot = null;
+      try {
+        const obj = await fetchFeed(city, "GetStop", onProgress);
+        for (const s of obj.BusInfo) {
+          add(toInt(s.routeId), {
+            stop_id: toInt(s.Id),
+            seq_no: toInt(s.seqNo),
+            go_back: toInt(s.goBack),
+            name_zh: s.nameZh,
+            lon: Number(s.longitude),
+            lat: Number(s.latitude),
+          });
+        }
+      } catch (liveErr) {
+        let snap;
+        try {
+          snap = await fetchStopSnapshot(city);
+        } catch {
+          throw liveErr; // no snapshot either: report the live problem
+        }
+        for (const [id, rid, gb, seq, name, lon, lat] of snap.stops) {
+          add(rid, { stop_id: id, seq_no: seq, go_back: gb, name_zh: name, lon, lat });
+        }
+        snapshot = { update_time: snap.update_time, reason: liveErr.message };
+      }
+      for (const list of m.values()) list.sort((a, b) => a.seq_no - b.seq_no);
+      return { byRoute: m, snapshot };
+    });
+  }
+  async stops(route, { onProgress } = {}) {
+    await this.routes();
+    const { byRoute, snapshot } = await this._loadCityStops(route.city, onProgress);
+    const all = byRoute.get(route.route_id) ?? [];
+    const pick = (gb) => all.filter((s) => (gb === 1 ? s.go_back === 1 : s.go_back !== 1));
+    return { city: route.city, route_id: route.route_id, name_zh: route.name_zh, go: pick(0), back: pick(1), snapshot };
+  }
+  async eta(route) {
+    const cached = this.etaCache.get(route.city);
+    let entry = cached;
+    if (!cached || Date.now() - cached.at > 15000) {
+      const obj = await fetchFeed(route.city, "GetEstimateTime");
+      const byRoute = new Map();
+      for (const e of obj.BusInfo) {
+        const rid = toInt(e.RouteID); // EstimateTime RouteID = main route id
+        if (!byRoute.has(rid)) byRoute.set(rid, []);
+        byRoute.get(rid).push(e);
+      }
+      const update = parseTaipei(obj.EssentialInfo?.UpdateTime);
+      entry = { at: Date.now(), byRoute, update: update ? update.toISOString() : null };
+      this.etaCache.set(route.city, entry);
+    }
+    const rows = (entry.byRoute.get(route.route_id) ?? []).map((e) => {
+      const v = toInt(e.EstimateTime);
+      const code = v === null ? null : v >= 0 ? 0 : v;
+      const seconds = v !== null && v >= 0 ? v : null;
+      return { stop_id: toInt(e.StopID), eta_seconds: seconds, eta_code: code, text: etaText(code, seconds) };
+    });
+    return { city: route.city, route_id: route.route_id, update_time: entry.update, stops: rows };
+  }
+}
+
+async function chooseSource() {
+  const base = API_BASE ? API_BASE.replace(/\/+$/, "") : ".";
+  if (DATA_MODE === "api") return new ApiSource(base);
+  if (DATA_MODE === "direct") return new DirectSource();
+  try {
+    const h = await fetchJson(`${base}/health`, 4000);
+    if (h && "live_poll" in h) return new ApiSource(base);
+  } catch {
+    /* no API here */
+  }
+  return new DirectSource();
+}
+
+// ------------------------------------------------------------------ map
+
+const STATUS_COLORS = { normal: "#2b8a3e", warn: "#e8590c", off: "#868e96", selected: "#e03131" };
+// icon size at zoom 10 and 15: [normal, selected]
+const BUS_SIZES = { 10: [0.55, 0.9], 15: [1, 1.4] };
+
+function makeIcon(kind, color) {
+  const size = 48;
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const g = c.getContext("2d");
+  g.fillStyle = color;
+  g.strokeStyle = "#ffffff";
+  g.lineWidth = 4;
+  g.beginPath();
+  if (kind === "arrow") {
+    g.moveTo(24, 4);
+    g.lineTo(42, 42);
+    g.lineTo(24, 33);
+    g.lineTo(6, 42);
+    g.closePath();
+  } else {
+    g.arc(24, 24, 15, 0, Math.PI * 2);
+  }
+  g.fill();
+  g.stroke();
+  return g.getImageData(0, 0, size, size);
+}
+
+const empty = () => ({ type: "FeatureCollection", features: [] });
+
+// Layout properties that depend on the selected bus: the selected one is red, larger and on top.
+function busSelectionLayout(busId) {
+  // bus_id (plate) is only unique within a city
+  const isSel = ["==", ["concat", ["get", "city"], ":", ["get", "bus_id"]], busId ?? ""];
+  const statusKey = [
+    "match",
+    ["coalesce", ["get", "bus_status"], 0],
+    0, "normal",
+    99, "off",
+    "warn",
+  ];
+  return {
+    "icon-image": [
+      "concat",
+      ["case", ["==", ["get", "azimuth"], null], "dot-", "arrow-"],
+      ["case", isSel, "selected", statusKey],
+    ],
+    // zoom interpolation must be the outermost expression
+    "icon-size": [
+      "interpolate", ["linear"], ["zoom"],
+      10, ["case", isSel, BUS_SIZES[10][1], BUS_SIZES[10][0]],
+      15, ["case", isSel, BUS_SIZES[15][1], BUS_SIZES[15][0]],
+    ],
+    "symbol-sort-key": ["case", isSel, 1, 0],
+  };
+}
+
+function setupLayers(map) {
+  for (const [name, color] of Object.entries(STATUS_COLORS)) {
+    map.addImage(`arrow-${name}`, makeIcon("arrow", color), { pixelRatio: 2 });
+    map.addImage(`dot-${name}`, makeIcon("dot", color), { pixelRatio: 2 });
+  }
+  map.addSource("route-line", { type: "geojson", data: empty() });
+  map.addSource("route-stops", { type: "geojson", data: empty() });
+  map.addSource("buses", { type: "geojson", data: empty() });
+  map.addLayer({
+    id: "route-line",
+    type: "line",
+    source: "route-line",
+    layout: { "line-join": "round", "line-cap": "round" },
+    paint: {
+      "line-color": ["match", ["get", "dir"], "back", "#d9480f", "#0b6bcb"],
+      "line-width": ["case", ["get", "active"], 5, 3],
+      "line-opacity": ["case", ["get", "active"], 0.85, 0.35],
+    },
+  });
+  map.addLayer({
+    id: "route-stops",
+    type: "circle",
+    source: "route-stops",
+    paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 2.5, 16, 6],
+      "circle-color": "#ffffff",
+      "circle-stroke-width": 2,
+      "circle-stroke-color": ["match", ["get", "dir"], "back", "#d9480f", "#0b6bcb"],
+    },
+  });
+  map.addLayer({
+    id: "buses",
+    type: "symbol",
+    source: "buses",
+    layout: {
+      ...busSelectionLayout(null),
+      "icon-rotate": ["coalesce", ["get", "azimuth"], 0],
+      "icon-rotation-alignment": "map",
+      "icon-allow-overlap": true,
+      "icon-ignore-placement": true,
+      "text-field": ["step", ["zoom"], "", 14, ["coalesce", ["get", "route_name"], ""]],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": 12,
+      "text-offset": [0, 1.3],
+      "text-optional": true,
+    },
+    paint: {
+      "text-color": "#1c2430",
+      "text-halo-color": "#ffffff",
+      "text-halo-width": 1.5,
+    },
+  });
+}
+
+// ------------------------------------------------------------------ app
+
+const state = {
+  source: null,
+  routes: [],
+  route: null, // {city, route_id, name_zh, ...}
+  stops: null, // {go: [], back: []}
+  dir: "go",
+  eta: new Map(),
+  timer: null,
+  mapReady: false,
+  failures: 0,
+  selectedBus: null, // "CITY:bus_id" of the clicked bus, drawn in red
+  popup: null,
+};
+
+const map = new maplibregl.Map({
+  container: "map",
+  style: STYLE_URL,
+  center: [121.5, 25.03], // covers Taipei City and New Taipei City
+  zoom: 11,
+  attributionControl: { compact: true },
+});
+map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "bottom-right");
+map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), "bottom-right");
+
+const mapLoaded = new Promise((resolve) => {
+  map.on("load", () => {
+    setupLayers(map);
+    state.mapReady = true;
+    resolve();
+  });
+});
+
+// ---------------------------------------------------- bus selection
+
+function popupHtml(p) {
+  const t = new Date(p.data_time);
+  const ago = Math.max(0, Math.round((Date.now() - t.getTime()) / 1000));
+  return (
+    `<div class="popup-title">${esc(p.route_name && p.route_name !== "null" ? p.route_name : "（未知路線）")}</div>` +
+    `<div>${esc(p.city_zh ?? CITY_NAMES[p.city] ?? "")}｜車牌：${esc(p.bus_id)}</div>` +
+    `<div>速度：${p.speed_kmh === null || p.speed_kmh === "null" ? "–" : esc(p.speed_kmh) + " km/h"}</div>` +
+    `<div>資料時間：${esc(fmtTime(t))}（${ago} 秒前）</div>`
+  );
+}
+
+function applySelection() {
+  if (!state.mapReady) return;
+  for (const [key, value] of Object.entries(busSelectionLayout(state.selectedBus))) {
+    map.setLayoutProperty("buses", key, value);
+  }
+}
+
+function selectBus(feature) {
+  const p = feature.properties;
+  state.popup?.remove();
+  state.selectedBus = `${p.city}:${p.bus_id}`;
+  applySelection();
+  const popup = new maplibregl.Popup({ offset: 14 })
+    .setLngLat(feature.geometry.coordinates)
+    .setHTML(popupHtml(p))
+    .addTo(map);
+  popup.on("close", () => {
+    if (state.popup !== popup) return; // replaced by another selection
+    state.popup = null;
+    state.selectedBus = null;
+    applySelection();
+  });
+  state.popup = popup;
+}
+
+// After each refresh keep the popup on the selected bus and its details current.
+function followSelectedBus(geo) {
+  if (!state.selectedBus || !state.popup) return;
+  const f = geo.features.find((x) => `${x.properties.city}:${x.properties.bus_id}` === state.selectedBus);
+  if (f) state.popup.setLngLat(f.geometry.coordinates).setHTML(popupHtml(f.properties));
+}
+
+map.on("click", "buses", (e) => {
+  const f = e.features?.[0];
+  if (f) selectBus(f);
+});
+map.on("mouseenter", "buses", () => (map.getCanvas().style.cursor = "pointer"));
+map.on("mouseleave", "buses", () => (map.getCanvas().style.cursor = ""));
+
+function showError(msg) {
+  const el = $("error");
+  if (msg) {
+    el.textContent = msg;
+    el.hidden = false;
+  } else {
+    el.hidden = true;
+  }
+}
+
+function setStatus({ count, time, ok, label, health }) {
+  if (count !== undefined) $("s-count").textContent = count;
+  if (time !== undefined) $("s-time").textContent = time;
+  if (label !== undefined) $("s-src").textContent = label;
+  if (health !== undefined) $("s-health").textContent = health;
+  if (ok !== undefined) $("s-dot").className = `dot ${ok ? "ok" : "bad"}`;
+}
+
+// ---------------------------------------------------- search
+
+// Same rules as tbp.query.normalize: full-width -> half-width, no spaces, 台 == 臺.
+const norm = (s) => String(s ?? "").normalize("NFKC").replace(/\s+/g, "").replaceAll("台", "臺").toLowerCase();
+const CITY_ORDER = { TPE: 0, NTPC: 1 };
+
+// Both cities at once: exact name, then prefix, then contains, then origin/destination.
+function searchRoutes(q) {
+  const nq = norm(q);
+  if (!nq) return [];
+  const scored = [];
+  for (const r of state.routes) {
+    const name = norm(r.name_zh);
+    const od = norm(`${r.departure_zh ?? ""}${r.destination_zh ?? ""}`);
+    let score = -1;
+    if (name === nq) score = 0;
+    else if (name.startsWith(nq)) score = 1;
+    else if (name.includes(nq)) score = 2;
+    else if (od.includes(nq)) score = 3;
+    if (score >= 0) scored.push([score, name.length, r]);
+  }
+  scored.sort(
+    (a, b) =>
+      a[0] - b[0] ||
+      a[1] - b[1] ||
+      a[2].name_zh.localeCompare(b[2].name_zh, "zh-Hant", { numeric: true }) ||
+      CITY_ORDER[a[2].city] - CITY_ORDER[b[2].city],
+  );
+  return scored.slice(0, 60).map((x) => x[2]);
+}
+
+const cityTag = (city) => `<span class="city-tag city-${esc(city)}">${esc(CITY_NAMES[city] ?? city)}</span>`;
+
+function renderResults() {
+  const q = $("search").value;
+  const list = $("results");
+  if (state.route) return;
+  const found = searchRoutes(q);
+  list.innerHTML = found
+    .map(
+      (r) =>
+        `<li><button type="button" data-key="${esc(routeKey(r))}">${cityTag(r.city)}<span class="r-name">${esc(r.name_zh)}</span>` +
+        `<div class="r-od">${esc(r.departure_zh ?? "")}${r.departure_zh || r.destination_zh ? " – " : ""}${esc(r.destination_zh ?? "")}</div></button></li>`,
+    )
+    .join("");
+  const hint = $("hint");
+  if (!state.routes.length) hint.textContent = "路線資料載入中…";
+  else if (!q.trim()) hint.textContent = "輸入路線名稱或起訖站搜尋。";
+  else if (!found.length) hint.textContent = "找不到符合的路線。";
+  hint.hidden = q.trim() !== "" && found.length > 0;
+}
+
+// ---------------------------------------------------- route selection
+
+function routeGeo(stops) {
+  const lines = [];
+  const points = [];
+  for (const dir of ["go", "back"]) {
+    const list = stops?.[dir] ?? [];
+    if (list.length > 1) {
+      lines.push({
+        type: "Feature",
+        properties: { dir, active: dir === state.dir },
+        geometry: { type: "LineString", coordinates: list.map((s) => [s.lon, s.lat]) },
+      });
+    }
+    if (dir === state.dir) {
+      for (const s of list) {
+        points.push({ type: "Feature", properties: { dir, name: s.name_zh }, geometry: { type: "Point", coordinates: [s.lon, s.lat] } });
+      }
+    }
+  }
+  return { lines: { type: "FeatureCollection", features: lines }, points: { type: "FeatureCollection", features: points } };
+}
+
+function drawRoute() {
+  if (!state.mapReady) return;
+  const g = routeGeo(state.stops);
+  map.getSource("route-line").setData(g.lines);
+  map.getSource("route-stops").setData(g.points);
+}
+
+function renderStops() {
+  const ul = $("stops");
+  const list = state.stops?.[state.dir] ?? [];
+  if (!state.route) {
+    ul.hidden = true;
+    return;
+  }
+  ul.hidden = false;
+  if (!list.length) {
+    ul.innerHTML = `<li><span class="name">此方向沒有站牌資料</span></li>`;
+    return;
+  }
+  ul.innerHTML = list
+    .map((s) => {
+      const e = state.eta.get(s.stop_id);
+      let cls = "";
+      if (e && e.eta_code === 0) cls = e.eta_seconds < 180 ? "soon" : "ok";
+      return `<li><span class="seq">${esc(s.seq_no)}</span><span class="name">${esc(s.name_zh)}</span><span class="eta ${cls}">${esc(e ? e.text : "–")}</span></li>`;
+    })
+    .join("");
+}
+
+function setDir(dir) {
+  state.dir = dir;
+  for (const b of document.querySelectorAll(".tabs .btn")) b.setAttribute("aria-selected", String(b.dataset.dir === dir));
+  drawRoute();
+  renderStops();
+}
+
+async function selectRoute(key, { fit = true } = {}) {
+  const r = state.routes.find((x) => routeKey(x) === key);
+  if (!r) return;
+  state.route = r;
+  state.stops = null;
+  $("stops-note").hidden = true;
+  state.eta = new Map();
+  history.replaceState(null, "", `#route=${key}`);
+  $("results").innerHTML = "";
+  $("hint").hidden = false;
+  $("hint").textContent = "載入站牌中…";
+  $("route-head").hidden = false;
+  $("route-name").innerHTML = `${cityTag(r.city)}${esc(r.name_zh)}`;
+  $("route-od").textContent = [r.departure_zh, r.destination_zh].filter(Boolean).join(" – ");
+  setDir("go");
+  try {
+    state.stops = await state.source.stops(r, {
+      onProgress: (pct) => {
+        if (state.route === r && !state.stops) $("hint").textContent = `載入站牌中…（${pct}%）`;
+      },
+    });
+    if (state.route !== r) return;
+    $("hint").hidden = true;
+    if (state.stops.snapshot) {
+      // Live stop data is broken right now: say which copy is shown (next to the tabs, so
+      // it stays visible above a long stop list).
+      const when = state.stops.snapshot.update_time ? `（${state.stops.snapshot.update_time}）` : "";
+      $("stops-note").textContent =
+        `${state.stops.snapshot.reason}；目前顯示站牌快照${when}，預估到站仍是即時資料。`;
+      $("stops-note").hidden = false;
+    }
+    if (!state.stops.go.length && state.stops.back.length) setDir("back");
+    else setDir(state.dir);
+    if (fit) {
+      const all = [...state.stops.go, ...state.stops.back];
+      if (all.length) {
+        const b = new maplibregl.LngLatBounds();
+        for (const s of all) b.extend([s.lon, s.lat]);
+        await mapLoaded;
+        const inset = panelInset();
+        map.fitBounds(b, { padding: { top: 70, right: 50, left: 50, bottom: 50 + inset }, maxZoom: 15, duration: 600 });
+      }
+    }
+  } catch (err) {
+    if (state.route === r) {
+      $("hint").innerHTML =
+        `站牌資料載入失敗：${esc(err.message)} <button type="button" class="btn retry">重試</button>`;
+      $("hint").querySelector(".retry").addEventListener("click", () => selectRoute(key, { fit }));
+    }
+  }
+  refresh();
+}
+
+function clearRoute() {
+  state.route = null;
+  $("stops-note").hidden = true;
+  state.stops = null;
+  state.eta = new Map();
+  history.replaceState(null, "", location.pathname + location.search);
+  $("route-head").hidden = true;
+  $("stops").hidden = true;
+  drawRoute();
+  renderResults();
+  refresh();
+}
+
+// ---------------------------------------------------- polling
+
+async function refresh() {
+  clearTimeout(state.timer);
+  const src = state.source;
+  const route = state.route;
+  const errors = [];
+  try {
+    const geo = await src.buses(route);
+    if (state.route === route) {
+      await mapLoaded;
+      map.getSource("buses").setData(geo);
+      followSelectedBus(geo);
+      setStatus({ count: geo.features.length, time: fmtTime(geo.update_time ? new Date(geo.update_time) : null) });
+      if (geo.partial_error) errors.push(`部分城市：${geo.partial_error}`);
+    }
+  } catch (err) {
+    errors.push(`公車位置：${err.message}`);
+  }
+  if (route) {
+    try {
+      const eta = await src.eta(route);
+      if (state.route === route) {
+        state.eta = new Map(eta.stops.map((e) => [e.stop_id, e]));
+        renderStops();
+      }
+    } catch (err) {
+      errors.push(`預估到站：${err.message}`);
+    }
+  }
+  if (src instanceof ApiSource) {
+    try {
+      const h = await src.health();
+      const healthy = h.status === "ok";
+      setStatus({ ok: healthy && !errors.length, label: "API", health: healthy ? "正常" : "延遲" });
+    } catch {
+      setStatus({ ok: false, label: "API", health: "無回應" });
+      errors.push("API 無回應");
+    }
+  } else {
+    setStatus({ ok: !errors.length, label: src.label, health: "" });
+  }
+  state.failures = errors.length ? state.failures + 1 : 0;
+  showError(errors.length ? `資料更新失敗，${POLL_MS / 1000} 秒後自動重試（${errors.join("；")}）` : "");
+  state.timer = setTimeout(refresh, POLL_MS);
+}
+
+// ---------------------------------------------------- wiring
+
+$("search").addEventListener("input", renderResults);
+$("search").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    const first = searchRoutes($("search").value)[0];
+    if (first) selectRoute(routeKey(first));
+  }
+});
+$("results").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-key]");
+  if (btn) selectRoute(btn.dataset.key);
+});
+$("clear").addEventListener("click", clearRoute);
+for (const b of document.querySelectorAll(".tabs .btn")) b.addEventListener("click", () => setDir(b.dataset.dir));
+$("toggle").addEventListener("click", () => {
+  const panel = $("panel");
+  const collapsed = panel.classList.toggle("collapsed");
+  $("toggle").textContent = collapsed ? "展開" : "收合";
+  $("toggle").setAttribute("aria-expanded", String(!collapsed));
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") refresh();
+  else clearTimeout(state.timer);
+});
+
+// On phones the panel is a bottom sheet over the map: keep controls and fitted routes above it.
+const mobileQuery = window.matchMedia("(max-width: 720px)");
+function panelInset() {
+  return mobileQuery.matches ? $("panel").offsetHeight : 0;
+}
+function syncPanelInset() {
+  document.documentElement.style.setProperty("--panel-h", `${panelInset()}px`);
+}
+new ResizeObserver(syncPanelInset).observe($("panel"));
+mobileQuery.addEventListener("change", syncPanelInset);
+
+async function loadRoutes() {
+  for (;;) {
+    try {
+      state.routes = await state.source.routes();
+      renderResults();
+      return;
+    } catch (err) {
+      showError(`路線資料載入失敗，${POLL_MS / 1000} 秒後重試（${err.message}）`);
+      await new Promise((r) => setTimeout(r, POLL_MS));
+    }
+  }
+}
+
+async function main() {
+  renderResults();
+  state.source = await chooseSource();
+  setStatus({ label: state.source.label });
+  refresh();
+  await loadRoutes();
+  // #route=TPE:16111 (old links #route=16111 were Taipei routes)
+  const m = /route=(?:(TPE|NTPC):)?(\d+)/.exec(location.hash);
+  if (m) selectRoute(`${m[1] ?? "TPE"}:${m[2]}`);
+}
+
+main();

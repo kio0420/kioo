@@ -196,6 +196,32 @@ def report(
     typer.echo(f"report written to {out}")
 
 
+@app.command("export-stats")
+def export_stats(
+    from_: Annotated[str, typer.Option("--from", help="First day YYYY-MM-DD")],
+    to: Annotated[str, typer.Option("--to", help="Last day YYYY-MM-DD")],
+    city: CityOption = None,
+    out: Annotated[Path, typer.Option(help="Output directory")] = Path("stats-data"),
+    note: Annotated[
+        str, typer.Option(help="Shown on the stats page, e.g. how the data was collected")
+    ] = "",
+) -> None:
+    """Write the stats page's JSON files (web-beta/stats.html) for a date range."""
+    from tbp.analysis.export import export_stats as run
+
+    start, end = _parse_date(from_), _parse_date(to)
+    assert start is not None and end is not None
+    if end < start:
+        raise typer.BadParameter("--to is before --from")
+    cities = _cities(city) if city else None
+    result = run(get_settings(), start, end, out, cities=cities, sample_note=note)
+    if not result.has_data:
+        typer.echo(f"{result.message}；請先執行 collect 與 derive。", err=True)
+        raise typer.Exit(2)
+    for f in result.files:
+        typer.echo(f"{f} ({f.stat().st_size:,} bytes)")
+
+
 @app.command()
 def serve(
     city: CityOption = None,

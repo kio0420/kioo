@@ -131,3 +131,47 @@ def test_committed_seeds_are_valid(bp: ModuleType, city: str) -> None:
         json.loads(gzip.decompress((bp.SEEDS / f"{city}.json.gz").read_bytes()))
     )
     assert len(snap["stops"]) > 25_000
+
+
+def test_beta_build_has_stats_page_and_leaves_main_alone(bp: ModuleType, tmp_path: Path) -> None:
+    bp.build("", tmp_path / "main")
+    bp.build("", tmp_path / "beta", beta=True)
+    main = {p.name for p in (tmp_path / "main").iterdir()}
+    beta = {p.name for p in (tmp_path / "beta").iterdir()}
+    assert "stats.html" not in main
+    assert {"index.html", "stats.html", "stats.js", "stats.css", "config.js"} <= beta
+    assert "./stats.html" in (tmp_path / "beta" / "index.html").read_text(encoding="utf-8")
+    assert "stats.html" not in (tmp_path / "main" / "index.html").read_text(encoding="utf-8")
+
+
+def stats_dir(tmp_path: Path, **files: Any) -> Path:
+    src = tmp_path / "src"
+    src.mkdir()
+    for name, obj in files.items():
+        body = obj if isinstance(obj, str) else json.dumps(obj)
+        (src / f"{name}.json").write_text(body, encoding="utf-8")
+    return src
+
+
+def test_stats_data_copied_when_valid(bp: ModuleType, tmp_path: Path) -> None:
+    src = stats_dir(tmp_path, stats={"version": 1}, **{"routes-TPE": {"routes": {}}})
+    out = tmp_path / "out"
+    out.mkdir()
+    assert bp.copy_stats_data(src, out) == ["routes-TPE.json", "stats.json"]
+    assert json.loads((out / "stats-data" / "stats.json").read_text())["version"] == 1
+
+
+@pytest.mark.parametrize(
+    "files",
+    [
+        {},
+        {"stats": {"version": 99}},
+        {"stats": {"version": 1}, "segments-TPE": "{not json"},
+        {"stats": [1, 2]},
+    ],
+)
+def test_bad_stats_data_is_skipped(bp: ModuleType, tmp_path: Path, files: dict[str, Any]) -> None:
+    out = tmp_path / "out"
+    out.mkdir()
+    assert bp.copy_stats_data(stats_dir(tmp_path, **files), out) == []
+    assert not (out / "stats-data").exists()

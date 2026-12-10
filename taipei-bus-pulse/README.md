@@ -148,6 +148,30 @@ sudo nginx -t && sudo systemctl reload nginx
 - 沒有設定 repo variable `TBP_API_BASE`（預設）：`DATA_MODE = "direct"`，瀏覽器直接下載 tcgbusfs 的開放資料（伺服器有開 CORS）並在本機解壓、解析。
 - 設定了 `TBP_API_BASE`（例如 `https://bus.example.org`，在 repo 的 Settings → Secrets and variables → Actions → Variables 新增）：改用你的 `tbp serve`。
 
+### 測試版與歷史統計頁（`web-beta/`）
+
+`web-beta/` 是正式版地圖的備份複本，新功能先在這裡試，正式版 `web/` 不受影響。發布在 `https://kio0420.github.io/kioo/taipei-bus-pulse-beta/`，比正式版多了「歷史統計」頁（`stats.html`）：
+
+| 區塊 | 內容 | 來源 |
+|---|---|---|
+| 總覽 | 各城市到站紀錄、車輛、路線數、預估誤差、班距、車速；每日趨勢 | 四張衍生表 |
+| 預估準確度 | 到站前 1／3／5／10 分鐘的誤差、依時段、誤差最大的路線 | `eta_accuracy` |
+| 班距穩定度 | 依時段的班距與串車比例、最不穩定的路線（實際 vs 公告班距） | `headways` |
+| 塞車地圖 | 每段站間的車速，依時段上色，可拖動或播放 | `segment_speeds` + `route_stops` |
+| 單一路線 | 輸入路線看班距、預估誤差、每日變化、最慢路段 | 四張衍生表 |
+| 雙北比較 | 兩城市指標並排 | 四張衍生表 |
+| 資料品質 | 每天每種資料的抓取成功率、延遲、超過 2 分鐘的缺口 | `fetch_log` |
+
+統計頁不需要伺服器，讀的是 `web-beta/stats-data/` 裡的 JSON。這些檔案由**收集資料的主機**產生：
+
+```bash
+uv run tbp derive --date 2026-12-10          # 每天凌晨排程已經會做
+uv run tbp export-stats --from 2026-12-04 --to 2026-12-10 --out web-beta/stats-data \
+    --note "（選填）顯示在頁面上的說明"
+```
+
+再把 `web-beta/stats-data/` commit 到 repo，下次部署就會更新統計頁。每個數字都附樣本數，樣本少於 30 的會以淡色或空心點標示；排行榜只列樣本數 30 以上的路線。`build_pages.py --beta` 會檢查這些 JSON，壞掉或缺少時跳過（頁面顯示「尚無統計資料」），不會讓部署失敗。
+
 ## 資料說明
 
 - 來源：臺北市 `https://tcgbusfs.blob.core.windows.net/blobbus/`、新北市 `https://tcgbusfs.blob.core.windows.net/ntpcbus/`，免金鑰、格式相同。各 feed 的欄位、代碼、RouteID 的兩種意思、兩城市的差異（BOM、城市判斷、ID、GetRoute 重複列）見 [DESIGN §2](docs/DESIGN.md#2-資料來源已實測2026-12-01)。
