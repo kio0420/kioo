@@ -23,6 +23,9 @@ jobs:
   build:
     needs: [ci, tbp-ci]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read # the latest stats export of tbp-sample.yml
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -33,8 +36,16 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run build
+      - name: Latest sampled statistics for the bus map's beta stats page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Optional: without it the committed sample is published.
+        run: >-
+          python3 -I taipei-bus-pulse/scripts/actions_stats.py fetch-stats --out "$RUNNER_TEMP/tbp-stats" ||
+          echo "::warning::could not fetch the sampled statistics; publishing the committed sample"
       - name: Assemble the site (council, bus map)
         env:
+          TBP_STATS_DIR: ${{ runner.temp }}/tbp-stats
           # Optional repository variable: URL of a running `tbp serve`. When empty the map
           # reads the open-data feeds directly in the browser.
           TBP_API_BASE: ${{ vars.TBP_API_BASE }}

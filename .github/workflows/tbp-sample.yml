@@ -1,0 +1,117 @@
+name: taipei-bus-pulse weekday sampling
+
+# Collects the bus feeds in three weekday windows (Taipei time 07:00-09:30, 12:00-13:00,
+# 17:00-19:30) and refreshes the beta stats page once a day. Raw data stays in short-lived
+# workflow artifacts and never enters the repository; see taipei-bus-pulse/README.md.
+on:
+  schedule:
+    # Fired a little early (runs often start late); each run collects until its window ends.
+    - cron: "47 22 * * 0-4" # 06:47 Taipei Mon-Fri, morning peak
+    - cron: "47 3 * * 1-5" # 11:47 Taipei, midday
+    - cron: "47 8 * * 1-5" # 16:47 Taipei, evening peak
+    - cron: "13 21 * * 1-5" # 05:13 Taipei Tue-Sat: derive the previous day, export, redeploy
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "collect: sample now; publish: rebuild the stats page"
+        type: choice
+        options: [collect, publish]
+        default: collect
+      minutes:
+        description: "collect: minutes to collect (empty = until the current window ends)"
+        type: string
+        default: "10"
+      include_today:
+        description: "publish: also use today's samples (a preview; not kept in the history)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: taipei-bus-pulse
+
+jobs:
+  collect:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule != '13 21 * * 1-5') ||
+      (github.event_name == 'workflow_dispatch' && inputs.task == 'collect')
+    runs-on: ubuntu-latest
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          version: "0.11.33"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: taipei-bus-pulse/uv.lock
+      - run: uv sync --locked
+      - id: slot
+        env:
+          MINUTES: ${{ github.event_name == 'workflow_dispatch' && inputs.minutes || '' }}
+        run: python3 -I scripts/actions_stats.py slot --minutes "$MINUTES"
+      - name: Collect
+        if: steps.slot.outputs.seconds != '0'
+        env:
+          SECONDS_TO_RUN: ${{ steps.slot.outputs.seconds }}
+        run: uv run tbp collect --duration "$SECONDS_TO_RUN"
+      - if: steps.slot.outputs.seconds != '0'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tbp-raw-${{ steps.slot.outputs.day }}-${{ steps.slot.outputs.slot }}
+          path: taipei-bus-pulse/data/lake
+          retention-days: 6
+          if-no-files-found: error
+
+  publish:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '13 21 * * 1-5') ||
+      (github.event_name == 'workflow_dispatch' && inputs.task == 'publish')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: tbp-publish
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: write # read the sample artifacts, start deploy.yml
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          version: "0.11.33"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: taipei-bus-pulse/uv.lock
+      - run: uv sync --locked
+      - id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INCLUDE_TODAY: ${{ github.event_name == 'workflow_dispatch' && inputs.include_today && '--include-today' || '' }}
+        run: uv run python scripts/actions_stats.py publish --out "$RUNNER_TEMP/tbp-stats" $INCLUDE_TODAY
+      - if: steps.run.outputs.save_history == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tbp-history
+          path: taipei-bus-pulse/data/lake
+          retention-days: 8
+          if-no-files-found: error
+      - if: steps.run.outputs.changed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tbp-stats
+          path: ${{ runner.temp }}/tbp-stats
+          retention-days: 30
+          if-no-files-found: error
+      - name: Redeploy the site with the new statistics
+        if: steps.run.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" -f ref=main

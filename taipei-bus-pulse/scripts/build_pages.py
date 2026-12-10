@@ -6,7 +6,9 @@
 
 With --beta it builds the test copy from web-beta/ instead: the same map plus the historical
 statistics page (stats.html), whose JSON files (written by `tbp export-stats` on the machine
-that collects data) are copied from web-beta/stats-data/ after a sanity check.
+that collects data) are copied from web-beta/stats-data/ after a sanity check. With
+--stats-data=DIR a newer export in DIR (the weekday sampling of tbp-sample.yml, fetched by
+deploy.yml) is used instead when it passes the same check.
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -25,6 +27,7 @@ from __future__ import annotations
 import gzip
 import io
 import json
+import re
 import shutil
 import sys
 import urllib.request
@@ -39,6 +42,7 @@ FILES = ("index.html", "app.js", "style.css")
 BETA_FILES = (*FILES, "stats.html", "stats.js", "stats.css")
 STATS_DIR = "stats-data"
 MAX_STATS_FILE = 15_000_000
+STATS_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
 CONNECT_SRC = "connect-src 'self' "
 
 FEEDS = {
@@ -193,6 +197,8 @@ def copy_stats_data(src: Path, out: Path) -> list[str]:
     """Copy the stats page's JSON files; a missing or invalid set is skipped with a warning."""
     names = sorted(p.name for p in src.glob("*.json")) if src.is_dir() else []
     try:
+        if any(not STATS_NAME_RE.match(n) for n in names):
+            raise ValueError("unexpected file name")
         if "stats.json" not in names:
             raise ValueError("no stats.json")
         for name in names:
@@ -214,13 +220,14 @@ def copy_stats_data(src: Path, out: Path) -> list[str]:
     return names
 
 
-def build(api_base: str, out: Path, *, beta: bool = False) -> None:
+def build(api_base: str, out: Path, *, beta: bool = False, stats_src: Path | None = None) -> None:
     api_base = api_base.strip().rstrip("/")
     out.mkdir(parents=True, exist_ok=True)
     web = WEB_BETA if beta else WEB
     for name in BETA_FILES if beta else FILES:
         shutil.copyfile(web / name, out / name)
-    if beta:
+    if beta and not (stats_src and stats_src.is_dir() and copy_stats_data(stats_src, out)):
+        # The committed sample, when there is no (valid) newer export, e.g. from tbp-sample.yml
         copy_stats_data(web / STATS_DIR, out)
     html = (out / "index.html").read_text(encoding="utf-8")
     if html.count(CONNECT_SRC) != 1:
@@ -240,11 +247,17 @@ def build(api_base: str, out: Path, *, beta: bool = False) -> None:
 
 if __name__ == "__main__":
     flags = {"--stop-snapshots", "--beta"}
-    args = [a for a in sys.argv[1:] if a not in flags]
+    stats = [a.removeprefix("--stats-data=") for a in sys.argv[1:] if a.startswith("--stats-data=")]
+    args = [a for a in sys.argv[1:] if a not in flags and not a.startswith("--stats-data=")]
     if len(args) != 2:
         sys.exit(__doc__)
     try:
-        build(args[0], Path(args[1]), beta="--beta" in sys.argv[1:])
+        build(
+            args[0],
+            Path(args[1]),
+            beta="--beta" in sys.argv[1:],
+            stats_src=Path(stats[-1]) if stats and stats[-1] else None,
+        )
     except ValueError as e:
         sys.exit(f"error: {e}")
     if "--stop-snapshots" in sys.argv[1:]:
