@@ -190,7 +190,7 @@ uv run tbp export-stats --from 2026-12-04 --to 2026-12-10 --out web-beta/stats-d
 
 - 排程會提早約 13 分鐘觸發（GitHub 的排程常延遲），每次都收到該時段結束為止；延遲太久、剩不到 5 分鐘就跳過。
 - **原始資料不進 repo**：每段收集結果存成 workflow artifact（`tbp-raw-<日期>-<時段>`，保留 6 天）；整理後只留統計需要的表（`bus_positions`、`fetch_log`、衍生表、最新一份站牌路線）存成 `tbp-history`（保留 8 天，每天更新），約每個取樣日 100 MB。
-- 匯出的 JSON 存成 `tbp-stats` artifact；`deploy.yml` 部署時會抓最新一份（只認 main 上產生的），通過同樣的檢查才取代 repo 裡的樣本，否則沿用 `web-beta/stats-data/`。
+- 匯出的 JSON 存成 `tbp-stats` artifact；`deploy.yml` 部署時會抓最新一份（只認 main 上產生的），通過同樣的檢查後放在網站的 `stats-data/`。repo 裡的樣本（`web-beta/stats-data/`）一律另外發布在 `stats-data-sample/`：統計頁上方可以切換「GitHub 自動取樣」和「手動樣本」（`stats.html?data=sample`），測試版地圖的路線形狀則合併兩份（新的優先）。還沒有自動取樣時兩者相同，不顯示切換。
 - 只有平日的資料，沒有假日；GitHub 偶爾會整次跳過排程，資料品質區塊會顯示缺口。
 - 手動執行：GitHub 上 Actions →「taipei-bus-pulse weekday sampling」→ Run workflow。`collect` 立刻收集指定分鐘數；`publish` 立刻重新整理，勾選 `include_today` 可以把今天已收的資料也算進去預覽（這次結果不會存進 `tbp-history`）。
 - 程式在 `scripts/actions_stats.py`（只用標準函式庫，加上 `gh` 與 `tbp`）。

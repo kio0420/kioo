@@ -8,7 +8,8 @@ With --beta it builds the test copy from web-beta/ instead: the same map plus th
 statistics page (stats.html), whose JSON files (written by `tbp export-stats` on the machine
 that collects data) are copied from web-beta/stats-data/ after a sanity check. With
 --stats-data=DIR a newer export in DIR (the weekday sampling of tbp-sample.yml, fetched by
-deploy.yml) is used instead when it passes the same check.
+deploy.yml) is used instead when it passes the same check; the committed sample is then
+still published in stats-data-sample/ and the page offers both.
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -41,6 +42,7 @@ WEB_BETA = Path(__file__).resolve().parents[1] / "web-beta"
 FILES = ("index.html", "app.js", "style.css")
 BETA_FILES = (*FILES, "stats.html", "stats.js", "stats.css")
 STATS_DIR = "stats-data"
+SAMPLE_DIR = "stats-data-sample"
 MAX_STATS_FILE = 15_000_000
 STATS_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
 CONNECT_SRC = "connect-src 'self' "
@@ -193,7 +195,7 @@ def api_origin(base: str) -> str:
     return f"https://{u.netloc}"
 
 
-def copy_stats_data(src: Path, out: Path) -> list[str]:
+def copy_stats_data(src: Path, out: Path, dest: str = STATS_DIR) -> list[str]:
     """Copy the stats page's JSON files; a missing or invalid set is skipped with a warning."""
     names = sorted(p.name for p in src.glob("*.json")) if src.is_dir() else []
     try:
@@ -211,12 +213,12 @@ def copy_stats_data(src: Path, out: Path) -> list[str]:
         if json.loads((src / "stats.json").read_text(encoding="utf-8")).get("version") != 1:
             raise ValueError("stats.json has an unknown version")
     except (OSError, ValueError) as e:
-        print(f"::warning::{STATS_DIR} not published: {e}", file=sys.stderr)
+        print(f"::warning::{dest} not published: {e}", file=sys.stderr)
         return []
-    (out / STATS_DIR).mkdir(parents=True, exist_ok=True)
+    (out / dest).mkdir(parents=True, exist_ok=True)
     for name in names:
-        shutil.copyfile(src / name, out / STATS_DIR / name)
-    print(f"{STATS_DIR}: {', '.join(names)}")
+        shutil.copyfile(src / name, out / dest / name)
+    print(f"{dest}: {', '.join(names)}")
     return names
 
 
@@ -226,9 +228,13 @@ def build(api_base: str, out: Path, *, beta: bool = False, stats_src: Path | Non
     web = WEB_BETA if beta else WEB
     for name in BETA_FILES if beta else FILES:
         shutil.copyfile(web / name, out / name)
-    if beta and not (stats_src and stats_src.is_dir() and copy_stats_data(stats_src, out)):
-        # The committed sample, when there is no (valid) newer export, e.g. from tbp-sample.yml
-        copy_stats_data(web / STATS_DIR, out)
+    if beta:
+        # The committed sample stays available in stats-data-sample/ (the page can switch to
+        # it); stats-data/ gets the newer export (e.g. from tbp-sample.yml) when there is a
+        # valid one, otherwise the committed sample as well.
+        copy_stats_data(web / STATS_DIR, out, SAMPLE_DIR)
+        if not (stats_src and stats_src.is_dir() and copy_stats_data(stats_src, out)):
+            copy_stats_data(web / STATS_DIR, out)
     html = (out / "index.html").read_text(encoding="utf-8")
     if html.count(CONNECT_SRC) != 1:
         raise RuntimeError("index.html: expected exactly one CSP connect-src directive")
