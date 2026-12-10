@@ -177,6 +177,24 @@ uv run tbp export-stats --from 2026-12-04 --to 2026-12-10 --out web-beta/stats-d
 
 再把 `web-beta/stats-data/` commit 到 repo，下次部署就會更新統計頁。每個數字都附樣本數，樣本少於 30 的會以淡色或空心點標示；排行榜只列樣本數 30 以上的路線。`build_pages.py --beta` 會檢查這些 JSON，壞掉或缺少時跳過（頁面顯示「尚無統計資料」），不會讓部署失敗。
 
+#### GitHub Actions 平日定時取樣（`.github/workflows/tbp-sample.yml`）
+
+不用自己的主機也能讓統計頁每天更新：GitHub Actions 每個平日在三個時段收集資料，隔天清晨整理並重新部署。
+
+| 時間（臺北） | 做什麼 |
+|---|---|
+| 07:00–09:30 | 收集（早上通勤尖峰） |
+| 12:00–13:00 | 收集（離峰對照） |
+| 17:00–19:30 | 收集（下班尖峰） |
+| 隔天 05:13（週二至週六） | 合併前一天的三段 → `derive` → 保留最近 10 個取樣日 → `export-stats` → 重新部署 |
+
+- 排程會提早約 13 分鐘觸發（GitHub 的排程常延遲），每次都收到該時段結束為止；延遲太久、剩不到 5 分鐘就跳過。
+- **原始資料不進 repo**：每段收集結果存成 workflow artifact（`tbp-raw-<日期>-<時段>`，保留 6 天）；整理後只留統計需要的表（`bus_positions`、`fetch_log`、衍生表、最新一份站牌路線）存成 `tbp-history`（保留 8 天，每天更新），約每個取樣日 100 MB。
+- 匯出的 JSON 存成 `tbp-stats` artifact；`deploy.yml` 部署時會抓最新一份（只認 main 上產生的），通過同樣的檢查才取代 repo 裡的樣本，否則沿用 `web-beta/stats-data/`。
+- 只有平日的資料，沒有假日；GitHub 偶爾會整次跳過排程，資料品質區塊會顯示缺口。
+- 手動執行：GitHub 上 Actions →「taipei-bus-pulse weekday sampling」→ Run workflow。`collect` 立刻收集指定分鐘數；`publish` 立刻重新整理，勾選 `include_today` 可以把今天已收的資料也算進去預覽（這次結果不會存進 `tbp-history`）。
+- 程式在 `scripts/actions_stats.py`（只用標準函式庫，加上 `gh` 與 `tbp`）。
+
 ## 資料說明
 
 - 來源：臺北市 `https://tcgbusfs.blob.core.windows.net/blobbus/`、新北市 `https://tcgbusfs.blob.core.windows.net/ntpcbus/`，免金鑰、格式相同。各 feed 的欄位、代碼、RouteID 的兩種意思、兩城市的差異（BOM、城市判斷、ID、GetRoute 重複列）見 [DESIGN §2](docs/DESIGN.md#2-資料來源已實測2026-12-01)。

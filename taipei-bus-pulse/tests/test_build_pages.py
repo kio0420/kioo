@@ -175,3 +175,28 @@ def test_bad_stats_data_is_skipped(bp: ModuleType, tmp_path: Path, files: dict[s
     out.mkdir()
     assert bp.copy_stats_data(stats_dir(tmp_path, **files), out) == []
     assert not (out / "stats-data").exists()
+
+
+def test_beta_build_prefers_a_valid_newer_export(bp: ModuleType, tmp_path: Path) -> None:
+    src = stats_dir(tmp_path, stats={"version": 1, "sample_note": "newer"})
+    bp.build("", tmp_path / "beta", beta=True, stats_src=src)
+    got = json.loads((tmp_path / "beta" / "stats-data" / "stats.json").read_text())
+    assert got["sample_note"] == "newer"
+    assert not (tmp_path / "beta" / "stats-data" / "shapes-TPE.json").exists()
+
+
+@pytest.mark.parametrize("files", [None, {"stats": {"version": 99}}])
+def test_beta_build_falls_back_to_the_committed_sample(
+    bp: ModuleType, tmp_path: Path, files: dict[str, Any] | None
+) -> None:
+    src = tmp_path / "missing" if files is None else stats_dir(tmp_path, **files)
+    bp.build("", tmp_path / "beta", beta=True, stats_src=src)
+    committed = sorted(p.name for p in (bp.WEB_BETA / "stats-data").glob("*.json"))
+    assert sorted(p.name for p in (tmp_path / "beta" / "stats-data").iterdir()) == committed
+
+
+def test_stats_file_names_are_checked(bp: ModuleType, tmp_path: Path) -> None:
+    src = stats_dir(tmp_path, stats={"version": 1}, **{"x y": {}})
+    out = tmp_path / "out"
+    out.mkdir()
+    assert bp.copy_stats_data(src, out) == []
