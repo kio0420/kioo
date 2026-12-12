@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import logging
 import math
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
@@ -80,6 +81,19 @@ def _write(path: Path, obj: Any) -> Path:
     return path
 
 
+# DuckDB dayofweek(): 0 = Sunday ... 6 = Saturday
+DAY_FILTERS = {
+    "all": "",
+    "weekday": " AND dayofweek(date) BETWEEN 1 AND 5",
+    "weekend": " AND dayofweek(date) IN (0, 6)",
+}
+
+
+def _qualified(rng: str, alias: str) -> str:
+    """The date condition with its column qualified by a table alias."""
+    return re.sub(r"\bdate\b(?!\s*')", f"{alias}.date", rng)
+
+
 def export_stats(
     settings: Settings,
     start: date,
@@ -88,12 +102,19 @@ def export_stats(
     *,
     cities: Sequence[City] | None = None,
     sample_note: str = "",
+    days: str = "all",
 ) -> ExportResult:
-    """Write the JSON files for ``start``..``end`` (inclusive) into ``out``."""
+    """Write the JSON files for ``start``..``end`` (inclusive) into ``out``.
+
+    ``days`` limits the range to weekdays (Mon-Fri) or weekends (Sat-Sun); ``"all"`` keeps
+    every day. Public holidays are not treated specially.
+    """
+    if days not in DAY_FILTERS:
+        raise ValueError(f"days must be one of {', '.join(DAY_FILTERS)}: {days!r}")
     con = db.memory_connect(settings.duckdb_temp_dir)
     try:
         db.register_lake_views(con, settings.lake_dir)
-        return _export(con, start, end, out, list(cities or City), sample_note)
+        return _export(con, start, end, out, list(cities or City), sample_note, days)
     finally:
         con.close()
 
@@ -105,8 +126,9 @@ def _export(
     out: Path,
     cities: list[City],
     sample_note: str,
+    days: str = "all",
 ) -> ExportResult:
-    rng = f"date BETWEEN {date_literal(start)} AND {date_literal(end)}"
+    rng = f"(date BETWEEN {date_literal(start)} AND {date_literal(end)}{DAY_FILTERS[days]})"
 
     def has_data(c: City) -> bool:
         for table in ("stop_arrivals", "headways", "eta_accuracy", "segment_speeds"):
@@ -119,7 +141,8 @@ def _export(
 
     found = [c for c in cities if has_data(c)]
     if not found:
-        msg = f"{start}～{end} 沒有衍生資料"
+        label = {"all": "", "weekday": "（平日）", "weekend": "（週末）"}[days]
+        msg = f"{start}～{end}{label} 沒有衍生資料"
         log.warning("%s", msg)
         return ExportResult(False, message=msg)
 
@@ -131,6 +154,7 @@ def _export(
         "from": start.isoformat(),
         "to": end.isoformat(),
         "sample_note": sample_note,
+        "days": days,
         "min_samples": MIN_SAMPLES,
         "peak_hours": list(PEAK_HOURS),
         "cities": {},
@@ -584,7 +608,7 @@ def _shapes(con: duckdb.DuckDBPyConnection, city: City, rng: str) -> dict[str, A
                 FROM seg s JOIN bus_positions p
                   ON p.city = '{c}' AND p.car_id = s.car_id
                  AND p.data_time > s.depart_time AND p.data_time < s.arrive_time
-                WHERE p.{rng}),
+                WHERE {_qualified(rng, "p")}),
             n AS (
                 SELECT from_stop_id, to_stop_id, car_id, depart_time, count(*) AS n
                 FROM pts GROUP BY ALL),

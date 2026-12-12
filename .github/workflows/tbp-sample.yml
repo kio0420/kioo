@@ -1,17 +1,18 @@
-name: taipei-bus-pulse weekday sampling
+name: taipei-bus-pulse daily sampling
 
-# Collects the bus feeds in three weekday windows (Taipei time 07:00-09:30, 12:00-13:00,
+# Collects the bus feeds every day in three windows (Taipei time 07:00-09:30, 12:00-13:00,
 # 17:00-19:30) and refreshes the beta stats page once a day. Raw data stays in short-lived
 # workflow artifacts and never enters the repository; see taipei-bus-pulse/README.md.
 #
 # GitHub's own schedule proved far too late for fixed windows (runs started 13-17 hours late),
 # so the runs are started by workflow_dispatch from an outside scheduler (a Claude scheduled
-# task): `collect` with empty minutes at 06:55, 11:55 and 16:55 Taipei on weekdays, `publish`
-# at 19:45. A dispatched run starts within seconds. The cron below is only a backup for
-# publishing: a late run still derives and exports whatever was collected.
+# task): `collect` with empty minutes at 06:55, 11:55 and 16:55 Taipei every day, `publish`
+# at 19:45; weekdays and weekends are exported separately. A dispatched run starts within
+# seconds. The cron below is only a backup for publishing: a late run still derives and
+# exports whatever was collected.
 on:
   schedule:
-    - cron: "13 21 * * 1-5" # 05:13 Taipei Tue-Sat (backup): derive, export, redeploy
+    - cron: "13 21 * * *" # 05:13 Taipei (backup): derive, export, redeploy
   workflow_dispatch:
     inputs:
       task:

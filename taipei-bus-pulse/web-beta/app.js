@@ -172,15 +172,15 @@ function loadShapes(city) {
   if (!shapeLoads.has(city)) {
     shapeLoads.set(
       city,
-      // The committed sample and the newest export, merged (the newer one wins).
+      // The committed sample and the automatic exports, merged (later ones win).
       Promise.all(
-        ["stats-data-sample", "stats-data"].map((dir) =>
+        ["stats-data-sample", "stats-data-weekend", "stats-data"].map((dir) =>
           fetch(`./${dir}/shapes-${city}.json`, { cache: "no-cache" })
             .then((r) => (r.ok ? r.json() : null))
             .then((o) => (o && typeof o.shapes === "object" ? o.shapes : {}))
             .catch(() => ({})),
         ),
-      ).then(([sample, latest]) => ({ ...sample, ...latest })),
+      ).then((all) => Object.assign({}, ...all)),
     );
   }
   return shapeLoads.get(city);

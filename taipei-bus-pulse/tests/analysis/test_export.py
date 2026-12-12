@@ -5,6 +5,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from tbp.analysis.export import export_stats, trace_shape
 from tbp.config import Settings
 from tbp.feeds.models import City
@@ -123,3 +125,13 @@ def test_density_and_buses_by_hour(report_settings: Settings, tmp_path: Path) ->
 
 
 rows_of = rows
+
+
+def test_export_by_day_type(report_settings: Settings, tmp_path: Path) -> None:  # noqa: F811
+    same, other = ("weekday", "weekend") if D.weekday() < 5 else ("weekend", "weekday")
+    res = export_stats(report_settings, D, D, tmp_path / "a", days=same)
+    assert res.has_data
+    assert json.loads((tmp_path / "a" / "stats.json").read_text())["days"] == same
+    assert not export_stats(report_settings, D, D, tmp_path / "b", days=other).has_data
+    with pytest.raises(ValueError):
+        export_stats(report_settings, D, D, tmp_path / "c", days="holiday")

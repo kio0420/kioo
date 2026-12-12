@@ -177,18 +177,18 @@ uv run tbp export-stats --from 2026-12-04 --to 2026-12-10 --out web-beta/stats-d
 
 再把 `web-beta/stats-data/` commit 到 repo，下次部署就會更新統計頁。每個數字都附樣本數，樣本少於 30 的會以淡色或空心點標示；排行榜只列樣本數 30 以上的路線。`build_pages.py --beta` 會檢查這些 JSON，壞掉或缺少時跳過（頁面顯示「尚無統計資料」），不會讓部署失敗。
 
-#### GitHub Actions 平日定時取樣（`.github/workflows/tbp-sample.yml`）
+#### GitHub Actions 每日定時取樣（`.github/workflows/tbp-sample.yml`）
 
-不用自己的主機也能讓統計頁每天更新：GitHub Actions 每個平日在三個時段收集資料，傍晚整理並重新部署。
+不用自己的主機也能讓統計頁每天更新：GitHub Actions 每天（含週末）在三個時段收集資料，傍晚整理並重新部署。平日與假日分開統計。
 
-| 時間（臺北，平日） | 做什麼 |
+| 時間（臺北，每天） | 做什麼 |
 |---|---|
 | 06:55 啟動 | 收集到 09:30（早上通勤尖峰） |
 | 11:55 啟動 | 收集到 13:00（離峰對照） |
 | 16:55 啟動 | 收集到 19:30（下班尖峰） |
-| 19:45 | 合併當天三段 → `derive` → 保留最近 10 個取樣日 → `export-stats` → 重新部署 |
+| 19:45 | 合併當天三段 → `derive` → 保留最近 10 個平日與 4 個假日 → 平日、假日各跑一次 `export-stats --days` → 重新部署 |
 
-- **由外部排程啟動**：GitHub 內建排程實測會晚 13–17 小時，固定時段完全收不到，所以改由 Claude 排程任務在上面的時間用 `workflow_dispatch` 啟動（`collect` 的 minutes 留空，就會收到該時段結束；啟動後幾秒內開始）。GitHub 排程只保留一個備援：週二至週六 05:13 `publish`，晚到也沒關係。同一時間只會有一個 `collect`。
+- **由外部排程啟動**：GitHub 內建排程實測會晚 13–17 小時，固定時段完全收不到，所以改由 Claude 排程任務在上面的時間用 `workflow_dispatch` 啟動（`collect` 的 minutes 留空，就會收到該時段結束；啟動後幾秒內開始）。GitHub 排程只保留一個備援：每天 05:13 `publish`，晚到也沒關係。同一時間只會有一個 `collect`。
 - 換成別的排程工具也可以，只要在上述時間呼叫：
 
 ```bash
@@ -199,8 +199,8 @@ gh api -X POST repos/kio0420/kioo/actions/workflows/tbp-sample.yml/dispatches -f
 - 不在時段內啟動的 `collect` 會直接跳過（剩不到 5 分鐘也跳過）；19:30 以後的 `publish` 會把當天一起整理並存進歷史。
 - **原始資料不進 repo**：每段收集結果存成 workflow artifact（`tbp-raw-<日期>-<時段>`，保留 6 天）；整理後只留統計需要的表（`bus_positions`、`fetch_log`、衍生表、最新一份站牌路線）存成 `tbp-history`（保留 8 天，每天更新），約每個取樣日 100 MB。
 - 匯出的 JSON 存成 `tbp-stats` artifact；`deploy.yml` 部署時會抓最新一份（只認 main 上產生的），通過同樣的檢查後放在網站的 `stats-data/`。repo 裡的樣本（`web-beta/stats-data/`）一律另外發布在 `stats-data-sample/`：統計頁上方可以切換「GitHub 自動取樣」和「手動樣本」（`stats.html?data=sample`），測試版地圖的路線形狀則合併兩份（新的優先）。還沒有自動取樣時兩者相同，不顯示切換。
-- 只有平日的資料，沒有假日；GitHub 偶爾會整次跳過排程，資料品質區塊會顯示缺口。
-- 手動執行：GitHub 上 Actions →「taipei-bus-pulse weekday sampling」→ Run workflow。`collect` 立刻收集指定分鐘數；`publish` 立刻重新整理，勾選 `include_today` 可以把今天已收的資料也算進去預覽（這次結果不會存進 `tbp-history`）。
+- **平日、假日分開**：週一至週五匯出到網站的 `stats-data/`，週六、週日匯出到 `stats-data-weekend/`（`tbp export-stats --days weekday|weekend`；國定假日沒有另外區分）。統計頁上方可以在「平日取樣／假日取樣／手動樣本」之間切換（`?data=weekend`、`?data=sample`）；還沒有平日資料時，預設顯示手動樣本。
+- 手動執行：GitHub 上 Actions →「taipei-bus-pulse daily sampling」→ Run workflow。`collect` 立刻收集指定分鐘數；`publish` 立刻重新整理，勾選 `include_today` 可以把今天已收的資料也算進去預覽（這次結果不會存進 `tbp-history`）。
 - 程式在 `scripts/actions_stats.py`（只用標準函式庫，加上 `gh` 與 `tbp`）。
 
 ## 資料說明

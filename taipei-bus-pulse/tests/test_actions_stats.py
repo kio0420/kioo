@@ -144,3 +144,18 @@ def test_safe_extract(ac: ModuleType, tmp_path: Path) -> None:
 )
 def test_day_complete(ac: ModuleType, hh: int, mm: int, done: bool) -> None:
     assert ac.day_complete(taipei(ac, hh, mm)) is done
+
+
+def test_keep_days_per_kind(ac: ModuleType) -> None:
+    days = [date(2026, 12, d) for d in range(1, 22)]  # 2026-12-01 is a Tuesday
+    kept = ac.keep_days(days, {"weekday": 3, "weekend": 2})
+    assert kept["weekday"] == [date(2026, 12, 17), date(2026, 12, 18), date(2026, 12, 21)]
+    assert kept["weekend"] == [date(2026, 12, 19), date(2026, 12, 20)]
+    assert ac.keep_days([date(2026, 12, 14)], {"weekday": 10, "weekend": 4})["weekend"] == []
+
+
+def test_stats_artifact_names(ac: ModuleType) -> None:
+    ok = ["stats.json", "weekday/stats.json", "weekend/shapes-TPE.json"]
+    bad = ["holiday/stats.json", "weekday/a/b.json", "../stats.json", "weekend/x y.json"]
+    assert all(ac.STATS_NAME_RE.match(n) for n in ok)
+    assert not any(ac.STATS_NAME_RE.match(n) for n in bad)

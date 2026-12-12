@@ -1,8 +1,16 @@
 // Historical statistics page (beta). Reads the JSON files written by `tbp export-stats`
 // from ./stats-data/ — no server needed. Charts are plain SVG.
-// ?data=sample shows the committed sample (stats-data-sample/) instead of the newest export.
-const SAMPLE = new URLSearchParams(location.search).get("data") === "sample";
-const DATA = SAMPLE ? "./stats-data-sample/" : "./stats-data/";
+// Data sets on the site: the automatic weekday and weekend exports and the committed sample.
+// ?data=weekend or ?data=sample picks one; the default is stats-data/ (the weekday export, or
+// the sample itself while there is none).
+const DATASETS = [
+  { key: "", dir: "./stats-data/", label: "平日取樣" },
+  { key: "weekend", dir: "./stats-data-weekend/", label: "假日取樣" },
+  { key: "sample", dir: "./stats-data-sample/", label: "手動樣本" },
+];
+const wanted = new URLSearchParams(location.search).get("data") ?? "";
+const PICK = DATASETS.find((d) => d.key === wanted) ?? DATASETS[0];
+const DATA = PICK.dir;
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 const CITY = { TPE: "臺北市", NTPC: "新北市" };
 const CITIES = ["TPE", "NTPC"];
@@ -725,25 +733,35 @@ bindSeg("eta-h-pick", "h", (h) => {
   renderEtaHour();
 });
 
-// Offer the other data set when the site has both (an automatic export and the committed
-// sample); identical sets (no automatic export yet) show no switch.
+// A switch between the data sets the site has (two or more distinct ones).
 async function showDatasets() {
-  const other = SAMPLE ? "./stats-data/" : "./stats-data-sample/";
-  let o;
-  try {
-    const r = await fetch(other + "stats.json", { cache: "no-cache" });
-    if (!r.ok) return;
-    o = await r.json();
-  } catch {
-    return;
-  }
-  if (!o || o.generated_at === S.generated_at) return;
-  const [auto, sample] = SAMPLE ? [o, S] : [S, o];
+  const sets = await Promise.all(
+    DATASETS.map(async (d) => {
+      if (d === PICK) return { ...d, s: S };
+      try {
+        const r = await fetch(d.dir + "stats.json", { cache: "no-cache" });
+        return r.ok ? { ...d, s: await r.json() } : null;
+      } catch {
+        return null;
+      }
+    }),
+  );
+  const [def, , sample] = sets;
+  let list = sets.filter((d) => d && d.s && d.s.generated_at);
+  // Without a weekday export stats-data/ is a copy of the sample: list it once, as the sample.
+  const defIsSample = def && sample && def.s.generated_at === sample.s.generated_at;
+  if (defIsSample) list = list.filter((d) => d.key !== "");
+  if (list.length < 2) return;
+  const cur = PICK.key === "" && defIsSample ? "sample" : PICK.key;
   const span = (x) => `${x.from}${x.to !== x.from ? `～${x.to}` : ""}`;
   const box = $("dataset");
-  box.innerHTML =
-    `<a href="./stats.html" aria-current="${!SAMPLE}">GitHub 自動取樣（${esc(span(auto))}）</a>` +
-    `<a href="./stats.html?data=sample" aria-current="${SAMPLE}">手動樣本（${esc(span(sample))}）</a>`;
+  box.innerHTML = list
+    .map(
+      (d) =>
+        `<a href="./stats.html${d.key ? `?data=${d.key}` : ""}" aria-current="${d.key === cur}">` +
+        `${d.label}（${esc(span(d.s))}）</a>`,
+    )
+    .join("");
   box.hidden = false;
 }
 

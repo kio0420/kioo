@@ -204,3 +204,23 @@ def test_stats_file_names_are_checked(bp: ModuleType, tmp_path: Path) -> None:
     out = tmp_path / "out"
     out.mkdir()
     assert bp.copy_stats_data(src, out) == []
+
+
+def test_beta_build_publishes_weekday_and_weekend_exports(bp: ModuleType, tmp_path: Path) -> None:
+    src = tmp_path / "src"
+    for kind in ("weekday", "weekend"):
+        (src / kind).mkdir(parents=True)
+        (src / kind / "stats.json").write_text(json.dumps({"version": 1, "days": kind}))
+    bp.build("", tmp_path / "beta", beta=True, stats_src=src)
+    for d, kind in (("stats-data", "weekday"), ("stats-data-weekend", "weekend")):
+        assert json.loads((tmp_path / "beta" / d / "stats.json").read_text())["days"] == kind
+    assert (tmp_path / "beta" / "stats-data-sample" / "stats.json").exists()
+
+
+def test_weekend_only_export_keeps_the_sample_as_default(bp: ModuleType, tmp_path: Path) -> None:
+    (tmp_path / "src" / "weekend").mkdir(parents=True)
+    (tmp_path / "src" / "weekend" / "stats.json").write_text(json.dumps({"version": 1}))
+    bp.build("", tmp_path / "beta", beta=True, stats_src=tmp_path / "src")
+    sample = (bp.WEB_BETA / "stats-data" / "stats.json").read_text()
+    assert (tmp_path / "beta" / "stats-data" / "stats.json").read_text() == sample
+    assert (tmp_path / "beta" / "stats-data-weekend" / "stats.json").exists()
