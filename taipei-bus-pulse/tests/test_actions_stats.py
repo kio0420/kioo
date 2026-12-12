@@ -137,3 +137,10 @@ def test_safe_extract(ac: ModuleType, tmp_path: Path) -> None:
     with pytest.raises(ValueError):
         ac.safe_extract(make_zip({"sub/stats.json": b"{}"}), tmp_path, flat_re=ac.STATS_NAME_RE)
     assert ac.safe_extract(make_zip({"stats.json": b"{}"}), tmp_path, flat_re=ac.STATS_NAME_RE) == 1
+
+
+@pytest.mark.parametrize(
+    ("hh", "mm", "done"), [(19, 29, False), (19, 30, True), (23, 0, True), (6, 0, False)]
+)
+def test_day_complete(ac: ModuleType, hh: int, mm: int, done: bool) -> None:
+    assert ac.day_complete(taipei(ac, hh, mm)) is done

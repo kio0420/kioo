@@ -179,16 +179,24 @@ uv run tbp export-stats --from 2026-12-04 --to 2026-12-10 --out web-beta/stats-d
 
 #### GitHub Actions 平日定時取樣（`.github/workflows/tbp-sample.yml`）
 
-不用自己的主機也能讓統計頁每天更新：GitHub Actions 每個平日在三個時段收集資料，隔天清晨整理並重新部署。
+不用自己的主機也能讓統計頁每天更新：GitHub Actions 每個平日在三個時段收集資料，傍晚整理並重新部署。
 
-| 時間（臺北） | 做什麼 |
+| 時間（臺北，平日） | 做什麼 |
 |---|---|
-| 07:00–09:30 | 收集（早上通勤尖峰） |
-| 12:00–13:00 | 收集（離峰對照） |
-| 17:00–19:30 | 收集（下班尖峰） |
-| 隔天 05:13（週二至週六） | 合併前一天的三段 → `derive` → 保留最近 10 個取樣日 → `export-stats` → 重新部署 |
+| 06:55 啟動 | 收集到 09:30（早上通勤尖峰） |
+| 11:55 啟動 | 收集到 13:00（離峰對照） |
+| 16:55 啟動 | 收集到 19:30（下班尖峰） |
+| 19:45 | 合併當天三段 → `derive` → 保留最近 10 個取樣日 → `export-stats` → 重新部署 |
 
-- 排程會提早約 13 分鐘觸發（GitHub 的排程常延遲），每次都收到該時段結束為止；延遲太久、剩不到 5 分鐘就跳過。
+- **由外部排程啟動**：GitHub 內建排程實測會晚 13–17 小時，固定時段完全收不到，所以改由 Claude 排程任務在上面的時間用 `workflow_dispatch` 啟動（`collect` 的 minutes 留空，就會收到該時段結束；啟動後幾秒內開始）。GitHub 排程只保留一個備援：週二至週六 05:13 `publish`，晚到也沒關係。同一時間只會有一個 `collect`。
+- 換成別的排程工具也可以，只要在上述時間呼叫：
+
+```bash
+gh api -X POST repos/kio0420/kioo/actions/workflows/tbp-sample.yml/dispatches -f ref=main -f 'inputs[task]=collect' -f 'inputs[minutes]='
+gh api -X POST repos/kio0420/kioo/actions/workflows/tbp-sample.yml/dispatches -f ref=main -f 'inputs[task]=publish'
+```
+
+- 不在時段內啟動的 `collect` 會直接跳過（剩不到 5 分鐘也跳過）；19:30 以後的 `publish` 會把當天一起整理並存進歷史。
 - **原始資料不進 repo**：每段收集結果存成 workflow artifact（`tbp-raw-<日期>-<時段>`，保留 6 天）；整理後只留統計需要的表（`bus_positions`、`fetch_log`、衍生表、最新一份站牌路線）存成 `tbp-history`（保留 8 天，每天更新），約每個取樣日 100 MB。
 - 匯出的 JSON 存成 `tbp-stats` artifact；`deploy.yml` 部署時會抓最新一份（只認 main 上產生的），通過同樣的檢查後放在網站的 `stats-data/`。repo 裡的樣本（`web-beta/stats-data/`）一律另外發布在 `stats-data-sample/`：統計頁上方可以切換「GitHub 自動取樣」和「手動樣本」（`stats.html?data=sample`），測試版地圖的路線形狀則合併兩份（新的優先）。還沒有自動取樣時兩者相同，不顯示切換。
 - 只有平日的資料，沒有假日；GitHub 偶爾會整次跳過排程，資料品質區塊會顯示缺口。

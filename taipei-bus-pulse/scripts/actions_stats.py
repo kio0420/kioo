@@ -222,17 +222,27 @@ def cmd_slot(args: argparse.Namespace) -> None:
     set_outputs(slot=s.name, day=s.day.isoformat(), seconds=s.seconds)
 
 
+def day_complete(now: datetime) -> bool:
+    """Whether today's last sampling window has ended (Taipei time)."""
+    local = now.astimezone(TAIPEI)
+    return local.time() >= SLOTS[-1][2]
+
+
 def cmd_publish(args: argparse.Namespace) -> None:
     repo = os.environ["GITHUB_REPOSITORY"]
     lake = Path(args.lake)
-    today = datetime.now(TAIPEI).date()
+    now = datetime.now(TAIPEI)
+    today = now.date()
+    # After the last window today is complete and can be published (and kept) right away.
+    complete = day_complete(now)
+    include_today = args.include_today or complete
     arts = usable(list_artifacts(repo))
     hist = newest(arts, HISTORY)
     if hist:
         download(repo, hist, lake)
     done = lake_days(lake)
     raw = raw_by_day(arts)
-    todo = new_days(raw, done, today, args.include_today)
+    todo = new_days(raw, done, today, include_today)
     print(f"history: {sorted(map(str, done)) or 'none'}; new days: {[str(d) for d in todo]}")
     if not todo:
         set_outputs(changed=False, save_history=False)
@@ -258,7 +268,7 @@ def cmd_publish(args: argparse.Namespace) -> None:
     )  # fmt: skip
     # A run that included today's partial data must not become the history: the rest of
     # today's samples would then be skipped as already done.
-    set_outputs(changed=True, save_history=not args.include_today)
+    set_outputs(changed=True, save_history=complete or not args.include_today)
 
 
 def cmd_fetch_stats(args: argparse.Namespace) -> None:
