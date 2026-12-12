@@ -3,13 +3,15 @@ name: taipei-bus-pulse weekday sampling
 # Collects the bus feeds in three weekday windows (Taipei time 07:00-09:30, 12:00-13:00,
 # 17:00-19:30) and refreshes the beta stats page once a day. Raw data stays in short-lived
 # workflow artifacts and never enters the repository; see taipei-bus-pulse/README.md.
+#
+# GitHub's own schedule proved far too late for fixed windows (runs started 13-17 hours late),
+# so the runs are started by workflow_dispatch from an outside scheduler (a Claude scheduled
+# task): `collect` with empty minutes at 06:55, 11:55 and 16:55 Taipei on weekdays, `publish`
+# at 19:45. A dispatched run starts within seconds. The cron below is only a backup for
+# publishing: a late run still derives and exports whatever was collected.
 on:
   schedule:
-    # Fired a little early (runs often start late); each run collects until its window ends.
-    - cron: "47 22 * * 0-4" # 06:47 Taipei Mon-Fri, morning peak
-    - cron: "47 3 * * 1-5" # 11:47 Taipei, midday
-    - cron: "47 8 * * 1-5" # 16:47 Taipei, evening peak
-    - cron: "13 21 * * 1-5" # 05:13 Taipei Tue-Sat: derive the previous day, export, redeploy
+    - cron: "13 21 * * 1-5" # 05:13 Taipei Tue-Sat (backup): derive, export, redeploy
   workflow_dispatch:
     inputs:
       task:
@@ -35,11 +37,12 @@ defaults:
 
 jobs:
   collect:
-    if: >-
-      (github.event_name == 'schedule' && github.event.schedule != '13 21 * * 1-5') ||
-      (github.event_name == 'workflow_dispatch' && inputs.task == 'collect')
+    if: github.event_name == 'workflow_dispatch' && inputs.task == 'collect'
     runs-on: ubuntu-latest
     timeout-minutes: 210
+    concurrency:
+      group: tbp-collect
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -70,7 +73,7 @@ jobs:
 
   publish:
     if: >-
-      (github.event_name == 'schedule' && github.event.schedule == '13 21 * * 1-5') ||
+      github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' && inputs.task == 'publish')
     runs-on: ubuntu-latest
     timeout-minutes: 60
