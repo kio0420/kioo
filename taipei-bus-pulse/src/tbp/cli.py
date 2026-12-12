@@ -205,6 +205,7 @@ def export_stats(
     note: Annotated[
         str, typer.Option(help="Shown on the stats page, e.g. how the data was collected")
     ] = "",
+    days: Annotated[str, typer.Option(help="all, weekday (Mon-Fri) or weekend (Sat-Sun)")] = "all",
 ) -> None:
     """Write the stats page's JSON files (web-beta/stats.html) for a date range."""
     from tbp.analysis.export import export_stats as run
@@ -214,7 +215,9 @@ def export_stats(
     if end < start:
         raise typer.BadParameter("--to is before --from")
     cities = _cities(city) if city else None
-    result = run(get_settings(), start, end, out, cities=cities, sample_note=note)
+    if days not in ("all", "weekday", "weekend"):
+        raise typer.BadParameter("--days must be all, weekday or weekend")
+    result = run(get_settings(), start, end, out, cities=cities, sample_note=note, days=days)
     if not result.has_data:
         typer.echo(f"{result.message}；請先執行 collect 與 derive。", err=True)
         raise typer.Exit(2)

@@ -8,8 +8,9 @@ With --beta it builds the test copy from web-beta/ instead: the same map plus th
 statistics page (stats.html), whose JSON files (written by `tbp export-stats` on the machine
 that collects data) are copied from web-beta/stats-data/ after a sanity check. With
 --stats-data=DIR a newer export in DIR (the weekday sampling of tbp-sample.yml, fetched by
-deploy.yml) is used instead when it passes the same check; the committed sample is then
-still published in stats-data-sample/ and the page offers both.
+deploy.yml) is used instead when it passes the same check; DIR may hold weekday/ and
+weekend/ exports, published in stats-data/ and stats-data-weekend/. The committed sample is
+always published in stats-data-sample/ as well and the page offers every set it finds.
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -43,6 +44,7 @@ FILES = ("index.html", "app.js", "style.css")
 BETA_FILES = (*FILES, "stats.html", "stats.js", "stats.css")
 STATS_DIR = "stats-data"
 SAMPLE_DIR = "stats-data-sample"
+WEEKEND_DIR = "stats-data-weekend"
 MAX_STATS_FILE = 15_000_000
 STATS_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
 CONNECT_SRC = "connect-src 'self' "
@@ -233,7 +235,14 @@ def build(api_base: str, out: Path, *, beta: bool = False, stats_src: Path | Non
         # it); stats-data/ gets the newer export (e.g. from tbp-sample.yml) when there is a
         # valid one, otherwise the committed sample as well.
         copy_stats_data(web / STATS_DIR, out, SAMPLE_DIR)
-        if not (stats_src and stats_src.is_dir() and copy_stats_data(stats_src, out)):
+        weekday = weekend = None
+        if stats_src and stats_src.is_dir():
+            split = (stats_src / "weekday").is_dir() or (stats_src / "weekend").is_dir()
+            weekday = stats_src / "weekday" if split else stats_src
+            weekend = stats_src / "weekend" if split else None
+        if weekend and weekend.is_dir():
+            copy_stats_data(weekend, out, WEEKEND_DIR)
+        if not (weekday and weekday.is_dir() and copy_stats_data(weekday, out)):
             copy_stats_data(web / STATS_DIR, out)
     html = (out / "index.html").read_text(encoding="utf-8")
     if html.count(CONNECT_SRC) != 1:

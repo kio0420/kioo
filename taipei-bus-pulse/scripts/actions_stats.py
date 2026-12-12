@@ -1,11 +1,11 @@
-"""Weekday sampling on GitHub Actions for the stats page (.github/workflows/tbp-sample.yml).
+"""Daily sampling on GitHub Actions for the stats page (.github/workflows/tbp-sample.yml).
 
 Raw data never goes into the repository: it lives in short-lived workflow artifacts.
 
   slot          Which sampling window is open now (07:00-09:30, 12:00-13:00, 17:00-19:30
                 Taipei) and how many seconds to collect; written as step outputs.
   publish       Merge the rolling history with new days of raw samples, derive them, keep the
-                last WINDOW days and export the stats page's JSON files.
+                last 10 weekdays and 4 weekend days and export each kind's JSON files.
   fetch-stats   Download the newest stats export made on main (used by deploy.yml).
 
 Standard library only (deploy.yml runs it with the runner's python3); the `gh` CLI does the
@@ -39,18 +39,34 @@ SLOTS = (
 EARLY = timedelta(minutes=90)
 MAX_COLLECT_S = 3 * 3600
 MIN_COLLECT_S = 300
-WINDOW_DAYS = 10
+# Sampled days kept per kind of day; each kind is exported on its own (out/<kind>/).
+WINDOW_DAYS = {"weekday": 10, "weekend": 4}
 HISTORY = "tbp-history"
 STATS = "tbp-stats"
 RAW_RE = re.compile(r"^tbp-raw-(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)$")
-STATS_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
+STATS_NAME_RE = re.compile(r"^(?:(?:weekday|weekend)/)?[A-Za-z0-9_-]+\.json$")
 # Tables kept in the history artifact (everything the stats export reads). The rest of the
 # raw data is only needed by `tbp derive` and is dropped once a day is derived.
 KEEP_RAW = ("bus_positions", "fetch_log")
 DROP_RAW = ("eta_snapshots", "bus_events")
-NOTE = (
-    "GitHub Actions 平日定時取樣（臺北時間 07:00–09:30、12:00–13:00、17:00–19:30），共 {n} 個取樣日"
-)
+NOTES = {
+    "weekday": "GitHub Actions 自動取樣・平日（週一至週五，臺北時間每天 07:00–09:30、12:00–13:00、"
+    "17:00–19:30），最近 {n} 個取樣日：{days}",
+    "weekend": "GitHub Actions 自動取樣・假日（週六、週日，時段同平日；國定假日未另外區分），"
+    "最近 {n} 個取樣日：{days}",
+}
+
+
+def kind_of(day: date) -> str:
+    return "weekend" if day.weekday() >= 5 else "weekday"
+
+
+def keep_days(days: Iterable[date], windows: dict[str, int]) -> dict[str, list[date]]:
+    """The newest `windows[kind]` days of each kind (oldest first)."""
+    out: dict[str, list[date]] = {k: [] for k in windows}
+    for d in sorted(days):
+        out[kind_of(d)].append(d)
+    return {k: v[-windows[k] :] if windows[k] > 0 else [] for k, v in out.items()}
 
 
 # --- slot ---------------------------------------------------------------------------------
@@ -255,17 +271,31 @@ def cmd_publish(args: argparse.Namespace) -> None:
     tbp("compact")  # merges part files of every day before today
     for day in todo:
         tbp("derive", "--date", day.isoformat())
-    keep = set(sorted(lake_days(lake))[-args.window :])
-    prune(lake, keep)
+    windows = {"weekday": args.weekdays, "weekend": args.weekends}
+    kept = keep_days(lake_days(lake), windows)
+    prune(lake, {d for v in kept.values() for d in v})
     out = Path(args.out)
     shutil.rmtree(out, ignore_errors=True)
-    tbp(
-        "export-stats",
-        "--from", min(keep).isoformat(),
-        "--to", max(keep).isoformat(),
-        "--out", str(out),
-        "--note", NOTE.format(n=len(keep)),
-    )  # fmt: skip
+    exported = 0
+    for kind, days in kept.items():
+        if not days:
+            continue
+        listed = "、".join(f"{d.month}/{d.day}" for d in days)
+        failed = tbp(
+            "export-stats",
+            "--from", days[0].isoformat(),
+            "--to", days[-1].isoformat(),
+            "--days", kind,
+            "--out", str(out / kind),
+            "--note", NOTES[kind].format(n=len(days), days=listed),
+            check=False,
+        )  # fmt: skip
+        if failed:
+            print(f"::warning::no {kind} statistics exported (exit {failed})")
+        else:
+            exported += 1
+    if not exported:
+        raise SystemExit("error: nothing was exported")
     # A run that included today's partial data must not become the history: the rest of
     # today's samples would then be skipped as already done.
     set_outputs(changed=True, save_history=complete or not args.include_today)
@@ -292,7 +322,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     s = sub.add_parser("publish")
     s.add_argument("--lake", default="data/lake")
     s.add_argument("--out", required=True)
-    s.add_argument("--window", type=int, default=WINDOW_DAYS)
+    s.add_argument("--weekdays", type=int, default=WINDOW_DAYS["weekday"])
+    s.add_argument("--weekends", type=int, default=WINDOW_DAYS["weekend"])
     s.add_argument("--include-today", action="store_true")
     s.set_defaults(func=cmd_publish)
     s = sub.add_parser("fetch-stats")
