@@ -6,8 +6,9 @@ name: taipei-bus-pulse daily sampling
 #
 # GitHub's own schedule proved far too late for fixed windows (runs started 13-17 hours late),
 # so the runs are started by workflow_dispatch from an outside scheduler (a Claude scheduled
-# task): `collect` with empty minutes at 06:55, 11:55 and 16:55 Taipei every day, `publish`
-# at 19:45; weekdays and weekends are exported separately. A dispatched run starts within
+# task): `collect` with empty minutes at 06:55, 11:55 and 16:55 Taipei every day; the
+# evening collect starts `publish` itself when it ends (19:30). Weekdays and weekends are
+# exported separately. A dispatched run starts within
 # seconds. The cron below is only a backup for publishing: a late run still derives and
 # exports whatever was collected.
 on:
@@ -44,6 +45,9 @@ jobs:
     concurrency:
       group: tbp-collect
       cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: write # the evening run starts the publish run
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -71,6 +75,15 @@ jobs:
           path: taipei-bus-pulse/data/lake
           retention-days: 6
           if-no-files-found: error
+      # The day's last window is done: publish right away instead of waiting for a separate
+      # trigger (a dispatch with GITHUB_TOKEN may start other workflow runs).
+      - name: Start the publish run
+        if: steps.slot.outputs.slot == 'pm' && steps.slot.outputs.seconds != '0' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/tbp-sample.yml/dispatches"
+          -f ref=main -f 'inputs[task]=publish'
 
   publish:
     if: >-
