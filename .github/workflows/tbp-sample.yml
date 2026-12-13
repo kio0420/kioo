@@ -22,9 +22,10 @@ on:
         options: [collect, publish]
         default: collect
       minutes:
+        # Empty by default: a dispatch that leaves it out collects the whole window.
         description: "collect: minutes to collect (empty = until the current window ends)"
         type: string
-        default: "10"
+        default: ""
       include_today:
         description: "publish: also use today's samples (a preview; not kept in the history)"
         type: boolean
