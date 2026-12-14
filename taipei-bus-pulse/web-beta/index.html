@@ -18,6 +18,7 @@
     <header>
       <div class="title-row">
         <h1>臺北公車脈動 <span class="beta">測試版</span></h1>
+        <button id="plan-open" class="btn" type="button" aria-expanded="false" aria-controls="planner">路線規劃</button>
         <a class="btn" href="./stats.html">歷史統計</a>
         <button id="toggle" class="btn" type="button" aria-expanded="true" aria-controls="panel-body">收合</button>
       </div>
@@ -38,6 +39,31 @@
       </div>
       <p id="stops-note" class="snapshot-note" role="status" hidden></p>
     </div>
+    <section id="planner" aria-label="路線規劃" hidden>
+      <div class="pl-form">
+        <div class="pl-field">
+          <span class="pl-badge a">A</span>
+          <div class="pl-box">
+            <input id="pl-in-o" type="text" placeholder="起點：輸入站名" autocomplete="off" aria-label="起點" />
+            <ul id="pl-sug-o" class="pl-sug" hidden></ul>
+            <div class="pl-acts"><button id="pl-pick-o" class="btn" type="button">在地圖上點選</button><button id="pl-gps-o" class="btn" type="button">目前位置</button></div>
+          </div>
+        </div>
+        <button id="pl-swap" class="btn pl-swap" type="button" aria-label="對調起點和終點" title="對調起點和終點">⇅</button>
+        <div class="pl-field">
+          <span class="pl-badge b">B</span>
+          <div class="pl-box">
+            <input id="pl-in-d" type="text" placeholder="終點：輸入站名" autocomplete="off" aria-label="終點" />
+            <ul id="pl-sug-d" class="pl-sug" hidden></ul>
+            <div class="pl-acts"><button id="pl-pick-d" class="btn" type="button">在地圖上點選</button><button id="pl-gps-d" class="btn" type="button">目前位置</button></div>
+          </div>
+        </div>
+        <div class="pl-main-acts"><button id="pl-go" class="btn primary" type="button">規劃</button><button id="pl-close" class="btn" type="button">關閉</button></div>
+      </div>
+      <p id="pl-msg" class="pl-msg" role="status" hidden></p>
+      <ul id="pl-results" class="list pl-list"></ul>
+      <p id="pl-note" class="hint" hidden></p>
+    </section>
     <div id="panel-body">
       <ul id="results" class="list"></ul>
       <ul id="stops" class="list stops" hidden></ul>
