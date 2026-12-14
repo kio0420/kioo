@@ -1,5 +1,6 @@
 // 臺北公車脈動 – live map of Taipei City and New Taipei City buses. Plain ES module, no build step.
 import { API_BASE, DATA_MODE } from "./config.js";
+import { initPlanner } from "./planner-ui.js";
 
 const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市" };
 const routeKey = (r) => `${r.city}:${r.route_id}`;
@@ -352,6 +353,19 @@ class DirectSource {
     const pick = (gb) => all.filter((s) => (gb === 1 ? s.go_back === 1 : s.go_back !== 1));
     return { city: route.city, route_id: route.route_id, name_zh: route.name_zh, go: pick(0), back: pick(1), snapshot };
   }
+  // Every route's stop lists for both cities (the trip planner indexes them once).
+  async allStops(onProgress) {
+    await this.routes();
+    const byCity = {};
+    const errors = [];
+    const res = await Promise.allSettled(this.cities.map((c) => this._loadCityStops(c, onProgress)));
+    res.forEach((r, i) => {
+      if (r.status === "fulfilled") byCity[this.cities[i]] = r.value.byRoute;
+      else errors.push(r.reason);
+    });
+    if (!Object.keys(byCity).length) throw errors[0];
+    return { byCity, failed: errors.map((e) => e.message) };
+  }
   async eta(route) {
     const cached = this.etaCache.get(route.city);
     let entry = cached;
@@ -520,6 +534,7 @@ const state = {
   paths: { go: null, back: null }, // drawn polylines of the selected route
 };
 
+let planner = null;
 const map = new maplibregl.Map({
   container: "map",
   style: STYLE_URL,
@@ -584,6 +599,7 @@ function followSelectedBus(geo) {
 }
 
 map.on("click", "buses", (e) => {
+  if (planner?.picking()) return; // the click picks a trip point instead
   const f = e.features?.[0];
   if (f) selectBus(f);
 });
@@ -1038,6 +1054,26 @@ function syncPanelInset() {
 }
 new ResizeObserver(syncPanelInset).observe($("panel"));
 mobileQuery.addEventListener("change", syncPanelInset);
+
+// Trip planner: stop lists come from a DirectSource (also when the page itself uses the API).
+let plannerSource = null;
+planner = initPlanner({
+  map,
+  mapLoaded,
+  $,
+  esc,
+  cityTag,
+  loadShapes,
+  routePath,
+  panelInset,
+  clearRoute,
+  getSource: () => state.source,
+  getPlannerSource: async () => {
+    if (state.source instanceof DirectSource) return state.source;
+    plannerSource ??= new DirectSource();
+    return plannerSource;
+  },
+});
 
 async function loadRoutes() {
   for (;;) {

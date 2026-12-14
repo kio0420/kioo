@@ -48,6 +48,8 @@ jobs:
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done
+      - name: Bus map trip planner unit tests
+        run: node --test taipei-bus-pulse/web-beta/planner.test.mjs
       - name: Python syntax (council, election-map, china-map)
         run: python3 -m py_compile council/scripts/*.py election-map/*.py election-map/tools/*.py china-map/tools/*.py
       - name: US election map is reproducible from its sources

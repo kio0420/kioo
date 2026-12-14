@@ -41,7 +41,7 @@ from urllib.parse import urlsplit
 WEB = Path(__file__).resolve().parents[1] / "web"
 WEB_BETA = Path(__file__).resolve().parents[1] / "web-beta"
 FILES = ("index.html", "app.js", "style.css")
-BETA_FILES = (*FILES, "stats.html", "stats.js", "stats.css")
+BETA_FILES = (*FILES, "planner.js", "planner-ui.js", "stats.html", "stats.js", "stats.css")
 STATS_DIR = "stats-data"
 SAMPLE_DIR = "stats-data-sample"
 WEEKEND_DIR = "stats-data-weekend"
