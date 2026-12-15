@@ -19,6 +19,8 @@ scripts/
 
 本機預覽：`python3 -m http.server -d public 8000`，開 <http://localhost:8000/ancient-world/?year=-334>。
 
+用同一份資料的 what-if 推演頁（`whatif.html`，接本機 LM Studio 等 AI 模型）見 [ancient-world-whatif.md](ancient-world-whatif.md)。
+
 ## 網址
 
 `?year=-221` 直接開在西元前 221 年，`?year=79` 是西元 79 年。超出 -500～500 會夾到邊界；不是數字就用 -500。

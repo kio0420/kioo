@@ -143,6 +143,10 @@
     d.appendChild(dl);
     if (p.note) d.appendChild(el('p', null, p.note));
     if (q.note) d.appendChild(el('p', 'pn', q.note));
+    // 推演頁（whatif.html）用同一份資料，帶著年份和政權過去
+    var wf = el('a', 'wflink', '以這一年的' + p.name_zh + '開始 what-if 推演 →');
+    wf.href = 'whatif.html?year=' + year + '&polity=' + encodeURIComponent(p.id);
+    d.appendChild(wf);
     return d;
   }
 

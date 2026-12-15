@@ -4,6 +4,7 @@
 //   - the 12axes quiz can be completed
 //   - regression tests: tarot journal import XSS (a02c042), tarot quiz-stats injection,
 //     prototype-key URL hashes (#constructor) on the maps
+//   - the ancient-world what-if page plays rounds against a mock OpenAI-compatible API (/mock-llm/v1)
 // External requests (fonts, map tiles, open data) are blocked so the test is offline.
 //
 // Usage: node scripts/smoke-sites.cjs dist
@@ -19,8 +20,51 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
   '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.webp': 'image/webp', '.csv': 'text/csv' };
 
+// Mock OpenAI-compatible API for the what-if page: GET /mock-llm/v1/models and a streamed
+// POST /mock-llm/v1/chat/completions. Requests are kept so the test can check what was sent.
+const llmRequests = [];
+function mockRound(year, decision) {
+  return `<think>先想想局勢</think>【年份】${year}\n【經過】${decision ? '你決定：' + decision + '。' : '漢軍前鋒抵達平城。'}<img src=x onerror="window.__xss=true">\n\n第二段。\n` +
+    '【各方反應】\n- 冒頓單于：圍困白登山\n- 陳平：建議送禮給閼氏\n- 韓王信：觀望\n' +
+    '【局勢】糧草將盡。\n【狀態】\n- 兵力：三十萬\n- 糧草：七日\n- 士氣：低落\n' +
+    '【選項】\n1. 派陳平去見閼氏\n2. 集中精兵突圍\n3. 死守待援\n【摘要】劉邦被圍。';
+}
+function mockLlm(req, res, rel) {
+  if (rel === '/mock-llm/v1/models') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ data: [{ id: 'text-embedding-x' }, { id: 'mock-qwen' }] }));
+    return;
+  }
+  let body = '';
+  req.setEncoding('utf8');
+  req.on('data', (c) => { body += c; });
+  req.on('end', () => {
+    let j = {};
+    try { j = JSON.parse(body); } catch (e) { /* checked by the test */ }
+    llmRequests.push(j);
+    const last = (j.messages || []).slice(-1)[0] || {};
+    const m = /我的決定：([^\n]*)/.exec(last.content || '');
+    const text = mockRound(m ? -199 : -200, m && m[1]);
+    res.writeHead(200, { 'Content-Type': 'text/event-stream' });
+    const chunks = text.match(/[\s\S]{1,7}/g);
+    let i = 0;
+    const next = () => {
+      if (i < chunks.length) {
+        res.write(`data: ${JSON.stringify({ choices: [{ delta: { content: chunks[i++] } }] })}\n\n`);
+        setTimeout(next, 2);
+      } else {
+        res.write(`data: ${JSON.stringify({ choices: [{ delta: {}, finish_reason: 'stop' }] })}\n\ndata: [DONE]\n\n`);
+        res.end();
+      }
+    };
+    next();
+  });
+}
+
 function serve() {
   const server = http.createServer((req, res) => {
+    const pathname = new URL(req.url, 'http://x').pathname;
+    if (pathname.startsWith('/mock-llm/')) { mockLlm(req, res, pathname); return; }
     let rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (rel.endsWith('/')) rel += 'index.html';
     const file = path.resolve(ROOT, '.' + rel);
@@ -119,6 +163,45 @@ async function main() {
     await p.waitForTimeout(1500);
     const text = await p.evaluate(() => document.body.innerText);
     check(!/function Object|is not a function|\[object Object\]/.test(text), `${name}: page renders`);
+    check(p.errors.length === 0, `${name}: no page errors ${p.errors.length ? JSON.stringify(p.errors.slice(0, 2)) : ''}`);
+  }
+
+  // ---- ancient-world what-if: two rounds against the mock API, undo, resume after reload
+  p = await page();
+  await p.goto(base + 'ancient-world/whatif.html?year=-200&polity=western_han');
+  await p.evaluate((b) => localStorage.setItem('aw-whatif-settings', JSON.stringify({ base: b })), base + 'mock-llm/v1');
+  await p.reload();
+  await p.waitForFunction(() => !document.getElementById('start').disabled, null, { timeout: 15000 });
+  check(await p.inputValue('#polity') === 'western_han', 'whatif: ?year=&polity= preselects the polity');
+  check((await p.locator('#refBox li').count()) > 3, 'whatif: reference list shows neighbours and events');
+  await p.click('#presets .chip >> nth=0');
+  await p.click('#start');
+  await p.waitForSelector('#log .round', { timeout: 15000 });
+  await p.waitForFunction(() => document.getElementById('live').hidden, null, { timeout: 15000 });
+  check((await p.locator('#options .opt').count()) === 3, 'whatif: opening shows 3 options');
+  check(await p.isVisible('#statusBox'), 'whatif: status panel shown');
+  check(llmRequests[0] && llmRequests[0].model === 'mock-qwen' && llmRequests[0].stream === true, 'whatif: picks the first non-embedding model and streams');
+  check(llmRequests[0] && llmRequests[0].messages[0].role === 'system' && /西漢/.test(llmRequests[0].messages[0].content), 'whatif: system prompt carries the setup');
+  await p.click('#options .opt >> nth=1');
+  check(await p.inputValue('#decision') === '集中精兵突圍', 'whatif: clicking an option fills the decision');
+  await p.click('#send');
+  await p.waitForFunction(() => document.querySelectorAll('#log .round').length === 2 && document.getElementById('live').hidden, null, { timeout: 15000 });
+  const r2 = await p.locator('#log .round >> nth=1').innerText();
+  check(/集中精兵突圍/.test(r2) && /西元前 199 年/.test(r2) && !/先想想局勢/.test(r2), 'whatif: round 2 shows the decision and year, hides thinking');
+  const sent = llmRequests[1] && llmRequests[1].messages.map((m) => m.role).join(',');
+  check(sent === 'system,user,assistant,user', `whatif: round 2 sends the history (${sent})`);
+  await p.click('#undo');
+  check((await p.locator('#log .round').count()) === 1, 'whatif: undo removes the last round');
+  await p.reload();
+  await p.waitForSelector('#resumeBox:not([hidden])', { timeout: 15000 });
+  await p.click('#resume');
+  check((await p.locator('#log .round').count()) === 1, 'whatif: resumes the saved game after reload');
+  check(await p.evaluate(() => !window.__xss && !document.querySelector('img[src="x"]')), 'whatif: model output never runs as HTML');
+  clean(p, 'whatif');
+  for (const [name, url] of [['whatif ?polity=constructor', 'ancient-world/whatif.html?year=constructor&polity=constructor']]) {
+    p = await page();
+    await p.goto(base + url);
+    await p.waitForTimeout(1500);
     check(p.errors.length === 0, `${name}: no page errors ${p.errors.length ? JSON.stringify(p.errors.slice(0, 2)) : ''}`);
   }
 

@@ -48,6 +48,8 @@ jobs:
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done
+      - name: Ancient world what-if unit tests
+        run: node --test scripts/ancient-world-whatif.test.mjs
       - name: Bus map trip planner unit tests
         run: node --test taipei-bus-pulse/web-beta/planner.test.mjs
       - name: Python syntax (council, election-map, china-map)
