@@ -6,6 +6,7 @@
 'use strict';
 (() => {
   const $ = (s) => document.querySelector(s);
+  const TOUCH = matchMedia('(hover: none) and (pointer: coarse)').matches;
   const tip = $('#tip');
   const info = $('#info');
   const crumbs = $('#crumbs');
@@ -300,6 +301,9 @@
       container: 'map', style: isDark() ? STYLES.dark : STYLES.light,
       bounds: HOME_BB, fitBoundsOptions: { padding: 20 }, minZoom: 2, maxZoom: 18,
       attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, localIdeographFontFamily: '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif',
+      // on phones and tablets one finger scrolls the page and two fingers move the map
+      cooperativeGestures: TOUCH,
+      locale: { 'CooperativeGesturesHandler.MobileHelpText': '用兩指移動地圖', 'CooperativeGesturesHandler.WindowsHelpText': '按住 Ctrl 再捲動來縮放地圖', 'CooperativeGesturesHandler.MacHelpText': '按住 ⌘ 再捲動來縮放地圖' },
     });
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
@@ -872,6 +876,9 @@
   let OVINDEX = [];
   let ovReady = null;
   const ovSafeId = (s) => typeof s === 'string' && /^[a-z0-9-]{1,40}$/.test(s);
+  // categories the source still files under units that no longer exist; the source data is kept as is
+  const FOLDER_NOTES = [[/戰略支援部隊|战略支援部队/, '戰略支援部隊已在 2024 年 4 月撤銷，改組為軍事航天部隊、網絡空間部隊和信息支援部隊。這個分類沿用來源資料的舊名。']];
+  const folderNote = (name) => (FOLDER_NOTES.find(([re]) => re.test(name)) || [])[1] || '';
   function loadOverlays() {
     ovReady = (async () => {
       let idx;
@@ -881,7 +888,7 @@
         try {
           const d = await getJson('overlays/' + m.file);
           if (!d || !Array.isArray(d.points) || !Array.isArray(d.folders)) continue;
-          const folders = d.folders.map((f) => ({ name: String(f && f.name || ''), colour: safeColour(f && f.colour) || '#888' }));
+          const folders = d.folders.map((f) => { const name = String(f && f.name || ''); return { name, colour: safeColour(f && f.colour) || '#888', note: folderNote(name) }; });
           const points = d.points.filter((p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isInteger(p[2]) && p[2] >= 0 && p[2] < folders.length);
           OVERLAYS.set(m.id, { meta: { id: m.id, label: String(m.label || d.title || m.id) }, data: { ...d, folders, points }, show: new Set(folders.map((_, i) => i)), on: m.on !== false });
         } catch (e) { console.error('overlay', m.id, e); }
@@ -945,7 +952,7 @@
         const cb = h('input', { type: 'checkbox' }); cb.checked = o.show.has(i);
         cb.addEventListener('change', () => { cb.checked ? o.show.add(i) : o.show.delete(i); applyOverlay(oid); });
         const count = o.data.points.filter((p) => p[2] === i).length;
-        subs.append(h('label', { title: f.name }, cb, ' ', h('i', { class: 'dot', style: { background: f.colour } }), h('span', { class: 'ovn' }, f.name), h('small', null, count)));
+        subs.append(h('label', { title: f.name }, cb, ' ', h('i', { class: 'dot', style: { background: f.colour } }), h('span', { class: 'ovn' }, f.note ? f.name + '（已撤銷）' : f.name), h('small', null, count)));
       });
       subs.hidden = !o.on;
       group.append(subs);
@@ -977,6 +984,7 @@
       ['座標', `${r.xy[1].toFixed(5)}°N, ${r.xy[0].toFixed(5)}°E`],
       ['原圖附圖', r.images ? `${r.images} 張（為 Google My Maps 暫存網址，未收錄）` : null],
     ])];
+    if (r.folder.note) out.push(h('p', { class: 'note' }, r.folder.note));
     if (r.text) out.push(h('h3', null, '說明'), h('p', { class: 'ov-text' }, r.text));
     if (r.links.length) out.push(h('h3', null, '連結', h('small', null, r.links.length)), h('ul', { class: 'ov-links' }, r.links.map((u) => h('li', null, link(u, linkLabel(u))))));
     const src = r.src;
@@ -1038,7 +1046,7 @@
 
   function renderPanel() {
     if (!READY) return;
-    if (TXSEL) { renderTxPanel(); return; }
+    if (TXSEL) { renderTxPanel(); syncJump(); return; }
     renderCrumbs();
     const u = focus;
     const out = [];
@@ -1096,7 +1104,21 @@
     info.replaceChildren(...out.filter(Boolean));
     const hitEl = info.querySelector('.towns .hit');
     if (hitEl) hitEl.scrollIntoView({ block: 'nearest' });
+    syncJump();
   }
+
+  // narrow screens: the panel sits below the map, so offer a button down to it after a pick
+  function syncJump() {
+    const jump = $('#tojump');
+    if (!jump) return;
+    const title = info.querySelector('h2');
+    const label = title ? [...title.childNodes].filter((n) => !(n.classList && n.classList.contains('badge'))).map((n) => n.textContent).join('').trim() : '';
+    jump.hidden = !map || !(focus || TXSEL) || !label;
+    jump.textContent = `看「${label}」的資料 ↓`;
+  }
+  $('#tojump')?.addEventListener('click', () => {
+    $('.panel').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
 
   // ---------- search ----------
   const q = $('#q'), results = $('#results');
