@@ -13,7 +13,7 @@ public/ancient-world/
 scripts/ancient-world-whatif.test.mjs   whatif-core.js 的單元測試（node --test）
 ```
 
-政權與事件直接讀地圖的 `data/polities.json`、`data/events.json`，規則和地圖一樣（`start <= 年份 <= end`
+政權與事件直接讀地圖的 `data/polities.json`、`data/events.json`（1500 年以後的 `data/polities-*.json` 在背景載入，用 `mergePolities` 併進來；網址帶 1500 年以後的年份時，等它載完才選國家），規則和地圖一樣（`start <= 年份 <= end`
 且該年落在某一段有 `geometry` 的 `periods`）。地圖資料延伸到更多年份時，推演頁不用改：年份範圍、國家清單、
 參考資料都從資料算出來。
 

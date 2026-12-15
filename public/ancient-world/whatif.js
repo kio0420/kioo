@@ -1,5 +1,5 @@
 // 歷史 what-if 推演頁：設定一局 → 呼叫使用者設定的 OpenAI 相容 API（預設本機 LM Studio）→ 一回合一回合推演。
-// 政權與事件沿用地圖的 data/polities.json、data/events.json。所有文字都用 textContent 放進頁面，不當 HTML。
+// 政權與事件沿用地圖的 data/polities.json（及 1500 年以後的 data/polities-*.json）、data/events.json。所有文字都用 textContent 放進頁面，不當 HTML。
 // 純邏輯在 whatif-core.js。
 (function () {
   'use strict';
@@ -639,23 +639,62 @@
   $('start').disabled = true;
   setMsg('setupMsg', '載入地圖資料…', 'ok');
 
+  function okPolity(p) {
+    return p && typeof p.id === 'string' && typeof p.name_zh === 'string' && typeof p.start === 'number' && typeof p.end === 'number' && Array.isArray(p.periods);
+  }
+  function showCoverage() {
+    coverage = C.coverageRange(polities);
+    if (coverage) {
+      $('rangeNote').textContent = '地圖的疆域資料主要涵蓋' + C.fmtYear(coverage.min) + '～' + C.fmtYear(coverage.max) +
+        '；範圍外的年份也可以推演，國家請自己輸入。';
+    }
+  }
+  // 1500 年以後的疆域在另外的檔案（比較大），先用到 1500 年的資料讓頁面可以用，再載入後面的
+  function loadLater() {
+    return Promise.all(C.POLITY_CHUNKS.map(function (f) { return getJSON(f); })).then(function (lists) {
+      lists.forEach(function (list) { C.mergePolities(polities, (Array.isArray(list) ? list : []).filter(okPolity)); });
+      polities.forEach(function (p) { byId[p.id] = p; });
+      showCoverage();
+    });
+  }
+  function urlYearNeedsLater() {
+    var y = C.parseYear(new URLSearchParams(location.search).get('year'));
+    return yearOk(y) && y > 1500;
+  }
+
   Promise.all([getJSON('data/polities.json'), getJSON('data/events.json'), getJSON('data/land.geojson').catch(function () { return null; })])
     .then(function (res) {
-      polities = (Array.isArray(res[0]) ? res[0] : []).filter(function (p) {
-        return p && typeof p.id === 'string' && typeof p.name_zh === 'string' && typeof p.start === 'number' && typeof p.end === 'number' && Array.isArray(p.periods);
-      });
+      polities = (Array.isArray(res[0]) ? res[0] : []).filter(okPolity);
       polities.forEach(function (p) { byId[p.id] = p; });
       events = Array.isArray(res[1]) ? res[1] : [];
       if (res[2]) addLand(res[2]);
-      coverage = C.coverageRange(polities);
-      if (coverage) {
-        $('rangeNote').textContent = '地圖的疆域資料主要涵蓋' + C.fmtYear(coverage.min) + '～' + C.fmtYear(coverage.max) +
-          '；範圍外的年份也可以推演，國家請自己輸入。';
+      showCoverage();
+      var later = loadLater();
+      var ready = function () {
+        fromUrl();
+        refresh(true);
+        $('start').disabled = false;
+        setMsg('setupMsg', '');
+      };
+      if (urlYearNeedsLater()) {
+        // 從地圖帶 1500 年以後的年份過來，等後面的資料到了再選國家
+        setMsg('setupMsg', '載入 1500 年以後的地圖資料…', 'ok');
+        return later.then(ready, function (err) {
+          console.error(err);
+          ready();
+          setMsg('setupMsg', '1500 年以後的地圖資料載入失敗，這段年份請自己輸入國家。', 'err');
+        });
       }
-      fromUrl();
-      refresh(true);
-      $('start').disabled = false;
-      setMsg('setupMsg', '');
+      ready();
+      later.then(function () {
+        // 之前那一年沒有資料而自動切成「自己輸入」、也還沒輸入的，現在可能有國家可選了
+        if ($('polity').value === CUSTOM && !$('customCountry').value.trim()) $('polity').selectedIndex = -1;
+        fillPolities();
+        refresh(false);
+      }, function (err) {
+        console.error(err);
+        setMsg('setupMsg', '1500 年以後的地圖資料載入失敗，這段年份請自己輸入國家。', 'err');
+      });
     })
     .catch(function (err) {
       console.error(err);

@@ -47,6 +47,24 @@
     return out;
   }
 
+  // 地圖資料分成幾個檔：data/polities.json 到 1500 年，之後的年份放在 data/polities-*.json。
+  // 把後面檔案的政權併進 polities（會直接改它）：同一個 id 的把 periods 接在後面，新的 id 就加進去。回傳新加的政權數。
+  var POLITY_CHUNKS = ['data/polities-1501-1800.json', 'data/polities-1801-2000.json'];
+  function mergePolities(polities, extra) {
+    var byId = Object.create(null), added = 0;
+    polities.forEach(function (p) { byId[p.id] = p; });
+    (extra || []).forEach(function (p) {
+      if (!p || typeof p.id !== 'string' || !Array.isArray(p.periods)) return;
+      var cur = byId[p.id];
+      if (!cur) { polities.push(p); byId[p.id] = p; added++; return; }
+      var last = cur.periods.length ? cur.periods[cur.periods.length - 1].end : -Infinity;
+      p.periods.forEach(function (q) { if (q && q.start > last) { cur.periods.push(q); last = q.end; } });
+      if (p.start < cur.start) cur.start = p.start;
+      if (p.end > cur.end) cur.end = p.end;
+    });
+    return added;
+  }
+
   // 有疆域資料的年份範圍（另一份工作會把地圖延伸到其他年份，所以從資料算，不寫死）
   function dataRange(polities) {
     var min = Infinity, max = -Infinity;
@@ -414,7 +432,7 @@
   return {
     SECTIONS: SECTIONS, REALISM: REALISM,
     fmtYear: fmtYear, parseYear: parseYear,
-    periodAt: periodAt, activeAt: activeAt, dataRange: dataRange, coverageRange: coverageRange, bbox: bbox, neighbors: neighbors, eventsAround: eventsAround,
+    periodAt: periodAt, activeAt: activeAt, mergePolities: mergePolities, POLITY_CHUNKS: POLITY_CHUNKS, dataRange: dataRange, coverageRange: coverageRange, bbox: bbox, neighbors: neighbors, eventsAround: eventsAround,
     buildReference: buildReference, buildSystemPrompt: buildSystemPrompt, buildMessages: buildMessages,
     splitThinking: splitThinking, parseResponse: parseResponse,
     createSSEParser: createSSEParser, deltaOf: deltaOf, normalizeBase: normalizeBase,

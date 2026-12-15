@@ -20,7 +20,16 @@
     "1300": "world_1300.geojson",
     "1400": "world_1400.geojson",
     "1492": "world_1492.geojson",
-    "1500": "world_1500.geojson"
+    "1500": "world_1500.geojson",
+    "1530": "world_1530.geojson",
+    "1600": "world_1600.geojson",
+    "1650": "world_1650.geojson",
+    "1700": "world_1700.geojson",
+    "1715": "world_1715.geojson",
+    "1783": "world_1783.geojson",
+    "1800": "world_1800.geojson",
+    "1815": "world_1815.geojson",
+    "1880": "world_1880.geojson"
   },
   "polities": {
     "achaemenid": {
@@ -4497,7 +4506,8 @@
     },
     "moghulistan": {
       "clio": [
-        "Moghulistan"
+        "Moghulistan",
+        "Western Moghulistan"
       ],
       "carve": [
         {
@@ -4535,7 +4545,8 @@
           "from": 1399,
           "to": 1401,
           "certainty": "low"
-        }
+        },
+        "Oirat Confederation"
       ]
     },
     "kazakh_khanate": {
@@ -4982,7 +4993,8 @@
     },
     "bengal_sultanate": {
       "clio": [
-        "Sultanate of Bengal"
+        "Sultanate of Bengal",
+        "Hussain Shahi Dynasty"
       ],
       "carve": [
         {
@@ -5302,7 +5314,8 @@
           "from": 1292,
           "to": 1293,
           "certainty": "low"
-        }
+        },
+        "Lan Na"
       ],
       "carve": [
         {
@@ -6253,7 +6266,9 @@
     },
     "habsburg": {
       "clio": [
-        "House of Habsburg"
+        "House of Habsburg",
+        "Habsburg Monarchy",
+        "Duchy of Styria"
       ]
     },
     "swiss": {
@@ -6379,6 +6394,11 @@
           "from": 1270,
           "to": 1271,
           "certainty": "low"
+        },
+        {
+          "name": "Ethiopia",
+          "from": 1936,
+          "to": 1974
         }
       ]
     },
@@ -6437,9 +6457,29 @@
             1492,
             1500
           ],
-          "from": 1279
+          "from": 1279,
+          "to": 1500
+        },
+        {
+          "name": "Benin",
+          "snapshots": [
+            1530,
+            1600,
+            1650,
+            1700,
+            1880
+          ],
+          "from": 1501,
+          "to": 1884
         }
-      ]
+      ],
+      "certainty": {
+        "1530": "low",
+        "1600": "low",
+        "1650": "low",
+        "1700": "low",
+        "1880": "low"
+      }
     },
     "oyo": {
       "names": [
@@ -6449,9 +6489,34 @@
             1492,
             1500
           ],
-          "from": 1492
+          "from": 1492,
+          "to": 1500
+        },
+        {
+          "name": "Oyo",
+          "snapshots": [
+            1530,
+            1600
+          ],
+          "from": 1501,
+          "to": 1608
+        },
+        {
+          "name": "Oyo",
+          "snapshots": [
+            1880
+          ],
+          "from": 1836
         }
-      ]
+      ],
+      "clio": [
+        "Oyo Empire"
+      ],
+      "certainty": {
+        "1530": "low",
+        "1600": "low",
+        "1880": "low"
+      }
     },
     "mutapa": {
       "names": [
@@ -6461,9 +6526,23 @@
             1492,
             1500
           ],
-          "from": 1492
+          "from": 1492,
+          "to": 1500
+        },
+        {
+          "name": "Mwenemutapa",
+          "snapshots": [
+            1530,
+            1600
+          ],
+          "from": 1501,
+          "to": 1649
         }
-      ]
+      ],
+      "certainty": {
+        "1530": "low",
+        "1600": "low"
+      }
     },
     "hausa": {
       "names": [
@@ -6473,9 +6552,33 @@
             1492,
             1500
           ],
-          "from": 1492
+          "from": 1492,
+          "to": 1500
+        },
+        {
+          "name": "Hausa States",
+          "snapshots": [
+            1530,
+            1600,
+            1650,
+            1700,
+            1715,
+            1783,
+            1800
+          ],
+          "from": 1501,
+          "to": 1803
         }
-      ]
+      ],
+      "certainty": {
+        "1530": "low",
+        "1600": "low",
+        "1650": "low",
+        "1700": "low",
+        "1715": "low",
+        "1783": "low",
+        "1800": "low"
+      }
     },
     "mossi": {
       "names": [
@@ -6485,9 +6588,37 @@
             1492,
             1500
           ],
-          "from": 1492
+          "from": 1492,
+          "to": 1500
+        },
+        {
+          "name": "Mossi States",
+          "snapshots": [
+            1530,
+            1600,
+            1650,
+            1700,
+            1715,
+            1783,
+            1800,
+            1815,
+            1880
+          ],
+          "from": 1501,
+          "to": 1894
         }
-      ]
+      ],
+      "certainty": {
+        "1530": "low",
+        "1600": "low",
+        "1650": "low",
+        "1700": "low",
+        "1715": "low",
+        "1783": "low",
+        "1800": "low",
+        "1815": "low",
+        "1880": "low"
+      }
     },
     "swahili": {
       "names": [
@@ -6523,7 +6654,8 @@
     "maya": {
       "clio": [
         "Mayan City-States",
-        "Later Mayan City-States"
+        "Later Mayan City-States",
+        "Itza Mayans"
       ]
     },
     "teotihuacan": {
@@ -6667,6 +6799,2926 @@
         "Haudenosaunee"
       ]
     },
+    "andorra": {
+      "clio": [
+        "Principality of Andorra"
+      ]
+    },
+    "ragusa": {
+      "clio": [
+        "Republic of Ragusa"
+      ]
+    },
+    "qasim": {
+      "clio": [
+        "Qasim Khanate"
+      ]
+    },
+    "ryazan": {
+      "clio": [
+        "Principality of Ryazan",
+        "Ryazan"
+      ]
+    },
+    "bavaria_late": {
+      "clio": [
+        "Duchy of Bavaria",
+        "House of Wittelsbach",
+        "Kingdom of Bavaria"
+      ]
+    },
+    "trier": {
+      "clio": [
+        "Electorate of Trier"
+      ]
+    },
+    "orange": {
+      "clio": [
+        "Principality of Orange"
+      ]
+    },
+    "kedah": {
+      "clio": [
+        "Sultanate of Kedah",
+        "Kedah-Perlis District"
+      ]
+    },
+    "palembang": {
+      "clio": [
+        "Sultanate of Palembang"
+      ]
+    },
+    "abkhazia": {
+      "clio": [
+        "Principality of Abkhazia"
+      ]
+    },
+    "guria": {
+      "clio": [
+        "Principality of Guria"
+      ]
+    },
+    "mingrelia": {
+      "clio": [
+        "Principality of Mingrelia"
+      ]
+    },
+    "ramadanid": {
+      "clio": [
+        "Ramadanid Emirate"
+      ]
+    },
+    "samtskhe": {
+      "clio": [
+        "Samtskhe-Saatabago"
+      ]
+    },
+    "jabrids": {
+      "clio": [
+        "Jabrids"
+      ]
+    },
+    "kapisa": {
+      "clio": [
+        "Kapisa"
+      ]
+    },
+    "comtat_venaissin": {
+      "clio": [
+        "Comtat Venaissin"
+      ]
+    },
+    "cirebon": {
+      "clio": [
+        "Sultanate of Cirebon"
+      ]
+    },
+    "prome": {
+      "clio": [
+        "Prome Kingdom"
+      ]
+    },
+    "lorraine": {
+      "clio": [
+        {
+          "name": "Duchy of Lorraine",
+          "from": 1501,
+          "to": 1669
+        }
+      ]
+    },
+    "savoy": {
+      "clio": [
+        "County of Savoy",
+        "Duchy of Savoy",
+        "House of Savoy"
+      ]
+    },
+    "namayan": {
+      "clio": [
+        "Namayan"
+      ]
+    },
+    "cebu": {
+      "clio": [
+        "Rajahnate of Cebu"
+      ]
+    },
+    "tondo": {
+      "clio": [
+        "Tondo"
+      ]
+    },
+    "maynila": {
+      "clio": [
+        "Maynila"
+      ]
+    },
+    "bukhara_khanate": {
+      "clio": [
+        "Shaybanids",
+        "Khanate of Bukhara"
+      ]
+    },
+    "portuguese_colonies": {
+      "clio": [
+        "Portuguese Empire",
+        "Portuguese Africa",
+        "Portuguese Ceylon",
+        "Portuguese Colonies"
+      ]
+    },
+    "safavid": {
+      "clio": [
+        "Safavid Dynasty"
+      ]
+    },
+    "toungoo": {
+      "clio": [
+        "Toungoo Dynasty"
+      ]
+    },
+    "funj": {
+      "clio": [
+        "Funj Sultanate"
+      ]
+    },
+    "khiva": {
+      "clio": [
+        "Khanate of Khiva"
+      ]
+    },
+    "bone": {
+      "clio": [
+        "Sultanate of Bone"
+      ]
+    },
+    "gowa": {
+      "clio": [
+        "Sultanate of Gowa"
+      ]
+    },
+    "spain": {
+      "clio": [
+        "Kingdom of Spain",
+        "First Spanish Republic",
+        "Second Spanish Republic",
+        "Francoist Spain"
+      ]
+    },
+    "spanish_colonies": {
+      "clio": [
+        "Spanish Empire"
+      ]
+    },
+    "aceh": {
+      "clio": [
+        "Sultanate of Aceh"
+      ]
+    },
+    "bali": {
+      "clio": [
+        "Balinese Kingdom"
+      ]
+    },
+    "blambangan": {
+      "clio": [
+        "Blambangan Kingdom"
+      ]
+    },
+    "eastern_moghulistan": {
+      "clio": [
+        "Eastern Moghulistan"
+      ]
+    },
+    "golconda": {
+      "clio": [
+        "Golconda Sultanate"
+      ]
+    },
+    "maguindanao": {
+      "clio": [
+        "Sultanate of Maguindanao"
+      ]
+    },
+    "denmark_norway": {
+      "clio": [
+        "Denmark-Norway"
+      ]
+    },
+    "banjar": {
+      "clio": [
+        "Sultanate of Banjar"
+      ]
+    },
+    "eastern_hungary": {
+      "clio": [
+        "Eastern Hungarian Kingdom"
+      ]
+    },
+    "mughal": {
+      "clio": [
+        "Mughal Empire"
+      ]
+    },
+    "mac_dynasty": {
+      "clio": [
+        "Mạc Dynasty"
+      ]
+    },
+    "madurai_nayaks": {
+      "clio": [
+        "Nayaks of Madurai"
+      ]
+    },
+    "banten": {
+      "clio": [
+        "Sultanate of Banten"
+      ]
+    },
+    "johor": {
+      "clio": [
+        "Sultanate of Johor"
+      ]
+    },
+    "perak": {
+      "clio": [
+        "Sultanate of Perak"
+      ]
+    },
+    "thanjavur_nayaks": {
+      "clio": [
+        "Nayaks of Thanjavur"
+      ]
+    },
+    "sur_empire": {
+      "clio": [
+        "Sur Empire"
+      ]
+    },
+    "tsardom_russia": {
+      "clio": [
+        "Tsardom of Russia"
+      ]
+    },
+    "tumed": {
+      "clio": [
+        "Tümed"
+      ]
+    },
+    "don_cossacks": {
+      "clio": [
+        "Don Cossacks"
+      ]
+    },
+    "france_antarctique": {
+      "clio": [
+        "France Antarctique"
+      ]
+    },
+    "saadi": {
+      "clio": [
+        "Saadi Sultanate"
+      ]
+    },
+    "tuscany": {
+      "clio": [
+        "Grand Duchy of Tuscany"
+      ]
+    },
+    "mysore": {
+      "clio": [
+        "Kingdom of Mysore"
+      ]
+    },
+    "pajang": {
+      "clio": [
+        "Kingdom of Pajang"
+      ]
+    },
+    "nguyen_lords": {
+      "clio": [
+        "Nguyễn lords"
+      ]
+    },
+    "patani": {
+      "clio": [
+        "Patani Kingdom"
+      ]
+    },
+    "plc": {
+      "clio": [
+        "Polish-Lithuanian Commonwealth"
+      ]
+    },
+    "transylvania": {
+      "clio": [
+        "Principality of Transylvania"
+      ]
+    },
+    "trinh_lords": {
+      "clio": [
+        "Trịnh lords",
+        {
+          "name": "Đại Việt",
+          "from": 1501,
+          "to": 1786
+        }
+      ]
+    },
+    "dutch_republic": {
+      "clio": [
+        "Union of Utrecht",
+        "Dutch Republic"
+      ]
+    },
+    "gorkha": {
+      "clio": [
+        "Gorkha Kingdom"
+      ]
+    },
+    "mataram_sultanate": {
+      "clio": [
+        "Mataram Sultanate"
+      ]
+    },
+    "jesuit_reductions": {
+      "clio": [
+        "Jesuit Reducciones"
+      ]
+    },
+    "nalyvaiko": {
+      "clio": [
+        "Nalyvaiko Uprising"
+      ]
+    },
+    "voc": {
+      "clio": [
+        "Dutch East India Company"
+      ]
+    },
+    "tokugawa": {
+      "clio": [
+        "Tokugawa Shogunate"
+      ]
+    },
+    "dzungar": {
+      "clio": [
+        "Dzungar Khanate"
+      ]
+    },
+    "new_france": {
+      "clio": [
+        "New France"
+      ]
+    },
+    "darfur": {
+      "clio": [
+        "Sultanate of Darfur"
+      ]
+    },
+    "sweden_modern": {
+      "clio": [
+        {
+          "name": "Kingdom of Sweden",
+          "from": 1523,
+          "to": 2000
+        },
+        "Swedish Empire"
+      ]
+    },
+    "later_jin_manchu": {
+      "clio": [
+        "Later Jin Dynasty"
+      ]
+    },
+    "mempawah": {
+      "clio": [
+        "Sultanate of Mempawah"
+      ]
+    },
+    "sambas": {
+      "clio": [
+        "Sultanate of Sambas"
+      ]
+    },
+    "sukadana": {
+      "clio": [
+        "Sultanate of Sukadana"
+      ]
+    },
+    "huguenots": {
+      "clio": [
+        "Huguenots"
+      ]
+    },
+    "new_netherland": {
+      "clio": [
+        "New Netherland"
+      ]
+    },
+    "bima": {
+      "clio": [
+        "Sultanate of Bima"
+      ]
+    },
+    "yarubid": {
+      "clio": [
+        "Yarubid Dynasty"
+      ]
+    },
+    "kalmyk": {
+      "clio": [
+        "Kalmyk Khanate"
+      ]
+    },
+    "shun": {
+      "clio": [
+        "Shun Dynasty"
+      ]
+    },
+    "khalkha": {
+      "clio": [
+        "Khalkha Mongols"
+      ]
+    },
+    "khoshut": {
+      "clio": [
+        "Khoshut Khanate"
+      ]
+    },
+    "bhutan": {
+      "clio": [
+        "Kingdom of Bhutan"
+      ]
+    },
+    "qasimids": {
+      "clio": [
+        "Qasimids",
+        "Imamate of Yemen"
+      ]
+    },
+    "wadai": {
+      "clio": [
+        "Wadai Empire"
+      ]
+    },
+    "bani_khalid": {
+      "clio": [
+        "Bani Khalid Emirate"
+      ]
+    },
+    "catalonia_1641": {
+      "clio": [
+        "Catalonia"
+      ]
+    },
+    "new_sweden": {
+      "clio": [
+        "New Sweden"
+      ]
+    },
+    "irish_confederation": {
+      "clio": [
+        "Irish Catholic Confederation"
+      ]
+    },
+    "monaco": {
+      "clio": [
+        "Principality of Monaco",
+        "Kingdom of Monaco"
+      ]
+    },
+    "commonwealth_england": {
+      "clio": [
+        "Commonwealth of England"
+      ]
+    },
+    "qing": {
+      "clio": [
+        "Qing Dynasty"
+      ]
+    },
+    "southern_ming": {
+      "clio": [
+        "Southern Ming"
+      ]
+    },
+    "kutai": {
+      "clio": [
+        "Kutai Kingdom",
+        "Sultanate of Kutai Kartanegara"
+      ]
+    },
+    "dutch_colonies": {
+      "clio": [
+        "Dutch Gold Coast",
+        "Dutch Ceylon",
+        "Dutch Cape Colony",
+        "Netherlands Antilles"
+      ]
+    },
+    "danish_colonies": {
+      "clio": [
+        "Danish Gold Coast",
+        "Danish India"
+      ]
+    },
+    "zaporozhian": {
+      "clio": [
+        "Zaporozhian Cossacks"
+      ]
+    },
+    "alaouite_morocco": {
+      "clio": [
+        "Sharifian Empire"
+      ]
+    },
+    "sloboda_ukraine": {
+      "clio": [
+        "Sloboda Ukraine"
+      ]
+    },
+    "jambi": {
+      "clio": [
+        "Sultanate of Jambi"
+      ]
+    },
+    "maratha": {
+      "clio": [
+        "Maratha Empire"
+      ]
+    },
+    "thanjavur_maratha": {
+      "clio": [
+        "Thanjavur Maratha Kingdom"
+      ]
+    },
+    "upper_hungary": {
+      "clio": [
+        "Principality of Upper Hungary"
+      ]
+    },
+    "ashanti": {
+      "clio": [
+        "Ashanti Empire"
+      ]
+    },
+    "prussia": {
+      "clio": [
+        "Electorate of Brandenburg",
+        "Duchy of Prussia",
+        "Brandenburg-Prussia",
+        "Kingdom of Prussia"
+      ]
+    },
+    "pro_habsburg_spain": {
+      "clio": [
+        "Pro-Habsburg Spain"
+      ]
+    },
+    "tunis_beylik": {
+      "clio": [
+        "Beylik of Tunis"
+      ]
+    },
+    "pro_swedish_poland": {
+      "clio": [
+        "Pro-Swedish Poland"
+      ]
+    },
+    "algiers": {
+      "clio": [
+        "Regency of Algiers"
+      ]
+    },
+    "hotaki": {
+      "clio": [
+        "Hotaki Dynasty"
+      ]
+    },
+    "kokand": {
+      "clio": [
+        "Khanate of Kokand"
+      ]
+    },
+    "champasak": {
+      "clio": [
+        "Kingdom of Champasak"
+      ]
+    },
+    "great_britain": {
+      "clio": [
+        "Kingdom of Great Britain"
+      ]
+    },
+    "luang_prabang": {
+      "clio": [
+        "Kingdom of Luang Phrabang"
+      ]
+    },
+    "lunda": {
+      "clio": [
+        "Kingdom of Lunda"
+      ]
+    },
+    "vientiane": {
+      "clio": [
+        "Kingdom of Vientiane"
+      ]
+    },
+    "sikh_uprising": {
+      "clio": [
+        "Sikhs"
+      ]
+    },
+    "bamana": {
+      "clio": [
+        "Bamana Empire"
+      ]
+    },
+    "carnatic": {
+      "clio": [
+        "Carnatic Sultanate"
+      ]
+    },
+    "karamanli": {
+      "clio": [
+        "Karamanli Dynasty"
+      ]
+    },
+    "bengal_nawabs": {
+      "clio": [
+        "Nawabs of Bengal"
+      ]
+    },
+    "sardinia_kingdom": {
+      "clio": [
+        "Kingdom of Sardinia"
+      ]
+    },
+    "liechtenstein": {
+      "clio": [
+        "Principality of Liechtenstein"
+      ]
+    },
+    "svaneti": {
+      "clio": [
+        "Principality of Svaneti"
+      ]
+    },
+    "russian_empire": {
+      "clio": [
+        "Russian Empire"
+      ]
+    },
+    "hyderabad": {
+      "clio": [
+        "Hyderabad State"
+      ]
+    },
+    "awadh": {
+      "clio": [
+        "Nawab of Awadh"
+      ]
+    },
+    "terengganu": {
+      "clio": [
+        "Sultanate of Terengganu"
+      ]
+    },
+    "afsharid": {
+      "clio": [
+        "Afsharid Iran"
+      ]
+    },
+    "courland": {
+      "clio": [
+        "Duchy of Courland"
+      ]
+    },
+    "greenland": {
+      "clio": [
+        "Greenland"
+      ]
+    },
+    "bulungan": {
+      "clio": [
+        "Kingdom of Bulungan"
+      ]
+    },
+    "konbaung": {
+      "clio": [
+        "Konbaung Dynasty"
+      ]
+    },
+    "diriyah": {
+      "clio": [
+        "Emirate of Diriyah"
+      ]
+    },
+    "yogyakarta": {
+      "clio": [
+        "Sultan of Yogyakarta"
+      ]
+    },
+    "oman": {
+      "clio": [
+        "Sultanate of Oman",
+        "Sultanate of Muscat and Oman"
+      ]
+    },
+    "selangor": {
+      "clio": [
+        "Sultanate of Selangor"
+      ]
+    },
+    "surakarta": {
+      "clio": [
+        "Surakarta Sunanate"
+      ]
+    },
+    "durrani": {
+      "clio": [
+        "Durrani Empire"
+      ]
+    },
+    "caucasus_khanates": {
+      "clio": [
+        "Khanates of the Caucasus"
+      ]
+    },
+    "zand": {
+      "clio": [
+        "Zand Dynasty"
+      ]
+    },
+    "british_eic": {
+      "clio": [
+        "British East India Company"
+      ]
+    },
+    "corsica": {
+      "clio": [
+        "Corsican Republic"
+      ]
+    },
+    "kuwait": {
+      "clio": [
+        "Emirate of Kuwait",
+        "State of Kuwait"
+      ]
+    },
+    "kelantan": {
+      "clio": [
+        "Kelantan"
+      ]
+    },
+    "kartli_kakheti": {
+      "clio": [
+        "Kingdom of Kartli-Kakheti"
+      ]
+    },
+    "sikh_confederacy": {
+      "clio": [
+        "Sikh Confederacy"
+      ]
+    },
+    "thonburi": {
+      "clio": [
+        "Thonburi Kingdom"
+      ]
+    },
+    "pontianak": {
+      "clio": [
+        "Pontianak Kadriyah Sultanate"
+      ]
+    },
+    "chiang_mai": {
+      "clio": [
+        "Nakhon Chiang Mai"
+      ]
+    },
+    "negeri_sembilan": {
+      "clio": [
+        "Negeri Sembilan"
+      ]
+    },
+    "tay_son": {
+      "clio": [
+        "Tây Sơn Dynasty"
+      ]
+    },
+    "usa": {
+      "clio": [
+        "United States of America"
+      ]
+    },
+    "bahrain": {
+      "clio": [
+        "House of Khalifa",
+        "Bahrain",
+        "Kingdom of Bahrain"
+      ]
+    },
+    "siam": {
+      "clio": [
+        "Rattanakosin Kingdom",
+        "Kingdom of Thailand"
+      ]
+    },
+    "vermont": {
+      "clio": [
+        "Vermont Republic"
+      ]
+    },
+    "bukhara_emirate": {
+      "clio": [
+        "Emirate of Bukhara"
+      ]
+    },
+    "north_west_company": {
+      "clio": [
+        "North West Company"
+      ]
+    },
+    "qajar": {
+      "clio": [
+        "Qajar Dynasty"
+      ]
+    },
+    "hawaii": {
+      "clio": [
+        "Kingdom of Hawaï'i",
+        "Republic of Hawai'i"
+      ]
+    },
+    "nguyen_dynasty": {
+      "clio": [
+        "Nguyễn Dynasty",
+        {
+          "name": "Đại Việt",
+          "from": 1802,
+          "to": 1833
+        }
+      ]
+    },
+    "france_first_republic": {
+      "clio": [
+        "French First Republic",
+        "French Directory",
+        "French Consulate"
+      ]
+    },
+    "merina": {
+      "clio": [
+        "Merina Kingdom"
+      ]
+    },
+    "batavian_republic": {
+      "clio": [
+        "Batavian Republic",
+        "Napoleonic Batavia Republic"
+      ]
+    },
+    "cisalpine": {
+      "clio": [
+        "Cisalpine Republic",
+        "Cispadane Republic",
+        "Italian Republic (Napoleonic)",
+        "Kingdom of Italy (Napoleonic)"
+      ]
+    },
+    "ligurian": {
+      "clio": [
+        "Ligurian Republic"
+      ]
+    },
+    "san_marino": {
+      "clio": [
+        "Republic of San Marino"
+      ]
+    },
+    "helvetic": {
+      "clio": [
+        "Helvetic Republic"
+      ]
+    },
+    "roman_republic_1798": {
+      "clio": [
+        "Revolutionary Roman Republic"
+      ]
+    },
+    "sikh_empire": {
+      "clio": [
+        "Sikh Empire"
+      ]
+    },
+    "dutch_east_indies": {
+      "clio": [
+        "Dutch East Indies"
+      ]
+    },
+    "septinsular": {
+      "clio": [
+        "Septinsular Republic"
+      ]
+    },
+    "baden": {
+      "clio": [
+        "Electorate of Baden",
+        "Grand Duchy of Baden"
+      ]
+    },
+    "hesse_kassel": {
+      "clio": [
+        "Electorate of Hesse"
+      ]
+    },
+    "salzburg_electorate": {
+      "clio": [
+        "Electorate of Salzburg"
+      ]
+    },
+    "wurttemberg": {
+      "clio": [
+        "Electorate of Württemberg",
+        "Kingdom of Württemberg"
+      ]
+    },
+    "etruria": {
+      "clio": [
+        "Kingdom of Etruria"
+      ]
+    },
+    "hanover": {
+      "clio": [
+        "Electorate of Hanover",
+        "Kingdom of Hanover"
+      ]
+    },
+    "united_kingdom": {
+      "clio": [
+        "United Kingdom"
+      ]
+    },
+    "british_colonies": {
+      "clio": [
+        "English Colonial Empire",
+        "British Colonial Empire",
+        "British Empire",
+        "British Africa",
+        "British Gold Coast",
+        "British Cape Colony",
+        "British Ceylon",
+        "Colony of Natal",
+        "Freetown Colony",
+        "East Africa Protectorate",
+        "British Overseas Territories"
+      ]
+    },
+    "haiti": {
+      "clio": [
+        "Empire of Haiti",
+        "Republic of Haiti",
+        "Second Empire of Haiti"
+      ]
+    },
+    "first_french_empire": {
+      "clio": [
+        "First French Empire"
+      ]
+    },
+    "egypt_khedivate": {
+      "clio": [
+        "Muhammad Ali Dynasty",
+        "Khedivate of Egypt"
+      ]
+    },
+    "sokoto": {
+      "clio": [
+        "Sokoto Caliphate"
+      ]
+    },
+    "austrian_empire": {
+      "clio": [
+        "Austrian Empire"
+      ]
+    },
+    "anhalt": {
+      "clio": [
+        "Duchy of Anhalt"
+      ]
+    },
+    "mecklenburg": {
+      "clio": [
+        "Duchy of Mecklenburg"
+      ]
+    },
+    "nassau": {
+      "clio": [
+        "Duchy of Nassau"
+      ]
+    },
+    "oldenburg": {
+      "clio": [
+        "Duchy of Oldenburg"
+      ]
+    },
+    "bremen": {
+      "clio": [
+        "Free City of Bremen"
+      ]
+    },
+    "lubeck": {
+      "clio": [
+        "Free City of Lübeck"
+      ]
+    },
+    "hamburg": {
+      "clio": [
+        "Free City of Hamburg"
+      ]
+    },
+    "frankfurt": {
+      "clio": [
+        "Free City of Frankfurt"
+      ]
+    },
+    "berg": {
+      "clio": [
+        "Grand Duchy of Berg"
+      ]
+    },
+    "hesse_darmstadt": {
+      "clio": [
+        "Grand Duchy of Hesse"
+      ]
+    },
+    "saxe_weimar": {
+      "clio": [
+        "Grand Duchy of Saxe-Weimar-Eisenach"
+      ]
+    },
+    "wurzburg": {
+      "clio": [
+        "Grand Duchy of Würzburg"
+      ]
+    },
+    "saxony": {
+      "clio": [
+        "Electorate of Saxony",
+        "Kingdom of Saxony"
+      ]
+    },
+    "hohenzollern_sigmaringen": {
+      "clio": [
+        "Principality of Hohenzollern-Sigmaringen"
+      ]
+    },
+    "lippe": {
+      "clio": [
+        "Principality of Lippe"
+      ]
+    },
+    "regensburg": {
+      "clio": [
+        "Principality of Regensberg"
+      ]
+    },
+    "reuss": {
+      "clio": [
+        "Principality of Reuss-Gera"
+      ]
+    },
+    "waldeck": {
+      "clio": [
+        "Principality of Waldeck and Pyrmont"
+      ]
+    },
+    "saxe_altenburg": {
+      "clio": [
+        "Saxe-Altenburg"
+      ]
+    },
+    "brunswick": {
+      "clio": [
+        "Duchy of Brunswick"
+      ]
+    },
+    "saxe_coburg_gotha": {
+      "clio": [
+        "Saxe-Coburg and Gotha"
+      ]
+    },
+    "schwarzburg": {
+      "clio": [
+        "Schwarzburg-Rudolstadt"
+      ]
+    },
+    "lichtenberg": {
+      "clio": [
+        "Principality of Lichtenberg"
+      ]
+    },
+    "holstein": {
+      "clio": [
+        "Duchy of Holstein"
+      ]
+    },
+    "confederation_rhine": {
+      "clio": [
+        "Confederation of the Rhine"
+      ]
+    },
+    "warsaw_duchy": {
+      "clio": [
+        "Duchy of Warsaw"
+      ]
+    },
+    "danzig": {
+      "clio": [
+        "Free City of Danzig"
+      ]
+    },
+    "westphalia": {
+      "clio": [
+        "Kingdom of Westphalia"
+      ]
+    },
+    "mexico_insurgents": {
+      "clio": [
+        "Mexicans"
+      ]
+    },
+    "new_granada_provinces": {
+      "clio": [
+        "New Granada",
+        "Cundinamarca"
+      ]
+    },
+    "paraguay": {
+      "clio": [
+        "Paraguay"
+      ]
+    },
+    "venezuela": {
+      "clio": [
+        "Republic of Venezuela",
+        "Venezuela"
+      ]
+    },
+    "rio_de_la_plata": {
+      "clio": [
+        "Río de la Plata"
+      ]
+    },
+    "bessarabia": {
+      "clio": [
+        "Bessarabia"
+      ]
+    },
+    "guayaquil": {
+      "clio": [
+        "Guayaquil Junta"
+      ]
+    },
+    "chile": {
+      "clio": [
+        "Republic of Chile"
+      ]
+    },
+    "denmark_modern": {
+      "clio": [
+        "Denmark"
+      ]
+    },
+    "federal_league": {
+      "clio": [
+        "Federal League"
+      ]
+    },
+    "norway_modern": {
+      "clio": [
+        "Kingdom of Norway"
+      ]
+    },
+    "united_netherlands": {
+      "clio": [
+        "Sovereign Principality of the United Netherlands"
+      ]
+    },
+    "france_restoration": {
+      "clio": [
+        "Bourbon Kingdom of France"
+      ]
+    },
+    "modena": {
+      "clio": [
+        "Duchy of Modena and Reggio"
+      ]
+    },
+    "parma": {
+      "clio": [
+        "Duchy of Parma and Piacenza"
+      ]
+    },
+    "krakow": {
+      "clio": [
+        "Free City of Krakow"
+      ]
+    },
+    "german_confederation": {
+      "clio": [
+        "German Confederation"
+      ]
+    },
+    "two_sicilies": {
+      "clio": [
+        "Kingdom of the Two Sicilies"
+      ]
+    },
+    "netherlands": {
+      "clio": [
+        "Netherlands"
+      ]
+    },
+    "sweden_norway": {
+      "clio": [
+        "United Kingdoms of Sweden and Norway"
+      ]
+    },
+    "burma": {
+      "clio": [
+        "Burma",
+        "Union of Myanmar"
+      ]
+    },
+    "massina": {
+      "clio": [
+        "Massina Empire"
+      ]
+    },
+    "qatar": {
+      "clio": [
+        "Qatar Dynasty",
+        "Qatar",
+        "State of Qatar"
+      ]
+    },
+    "riau_lingga": {
+      "clio": [
+        "Riau-Lingga Sultanate"
+      ]
+    },
+    "talpur": {
+      "clio": [
+        "Talpur Dynasty"
+      ]
+    },
+    "trucial_states": {
+      "clio": [
+        "Trucial States"
+      ]
+    },
+    "zulu": {
+      "clio": [
+        "Zululand"
+      ]
+    },
+    "brazil_empire": {
+      "clio": [
+        "Empire of Brazil"
+      ]
+    },
+    "greece": {
+      "clio": [
+        "First Hellenic Republic",
+        "Kingdom of Greece",
+        "Second Hellenic Republic",
+        "Greek junta",
+        "Third Hellenic Republic"
+      ]
+    },
+    "mexico_empire_1": {
+      "clio": [
+        "First Mexican Empire"
+      ]
+    },
+    "gran_colombia": {
+      "clio": [
+        "Gran Colombia"
+      ]
+    },
+    "peru": {
+      "clio": [
+        "Republic of Peru"
+      ]
+    },
+    "nejd": {
+      "clio": [
+        "Emirate of Nejd"
+      ]
+    },
+    "mexico": {
+      "clio": [
+        "Federated Republic of Mexico",
+        "Centralist Republic of Mexico",
+        "Second Federal Republic of Mexico",
+        "Mexico"
+      ]
+    },
+    "central_america": {
+      "clio": [
+        "United Provinces of Central America"
+      ]
+    },
+    "bolivia": {
+      "clio": [
+        "Bolivia"
+      ]
+    },
+    "jabal_shammar": {
+      "clio": [
+        "Emirate of Jabal Shammar"
+      ]
+    },
+    "caucasian_imamate": {
+      "clio": [
+        "Caucasian Imamate"
+      ]
+    },
+    "afghanistan": {
+      "clio": [
+        "Emirate of Afghanistan",
+        "Durrani Dynasty",
+        "Kingdom of Afghanistan",
+        "Republic of Afghanistan",
+        "Afghanistan"
+      ]
+    },
+    "uruguay": {
+      "clio": [
+        "Oriental Republic of Uruguay"
+      ]
+    },
+    "french_colonies": {
+      "clio": [
+        "First French colonial empire",
+        "French Colony of Guiana",
+        "Saint-Domingue",
+        "French Louisiana",
+        "French Algeria",
+        "French Africa",
+        "French India",
+        "New Caledonia"
+      ]
+    },
+    "belgium": {
+      "clio": [
+        "Kingdom of Belgium"
+      ]
+    },
+    "poles_1830": {
+      "clio": [
+        "Poles"
+      ]
+    },
+    "sambaliung": {
+      "clio": [
+        "Sultanate of Sambaliung"
+      ]
+    },
+    "argentina": {
+      "clio": [
+        "Argentine Confederation",
+        "Argentine Republic"
+      ]
+    },
+    "ecuador": {
+      "clio": [
+        "Republic of Ecuador"
+      ]
+    },
+    "colombia": {
+      "clio": [
+        "Republic of New Granada",
+        "Granadine Confederation",
+        "United States of Colombia",
+        "Republic of Colombia"
+      ]
+    },
+    "peru_bolivia": {
+      "clio": [
+        "Peru-Bolivian Confederation"
+      ]
+    },
+    "texas": {
+      "clio": [
+        "Republic of Texas"
+      ]
+    },
+    "riograndense": {
+      "clio": [
+        "Riograndense Republic"
+      ]
+    },
+    "guatemala": {
+      "clio": [
+        "Guatemala"
+      ]
+    },
+    "los_altos": {
+      "clio": [
+        "Los Altos"
+      ]
+    },
+    "natalia": {
+      "clio": [
+        "Natalia Republic"
+      ]
+    },
+    "tripolitania": {
+      "clio": [
+        "Ottoman Tripolitania"
+      ]
+    },
+    "honduras": {
+      "clio": [
+        "Honduras"
+      ]
+    },
+    "costa_rica": {
+      "clio": [
+        "Republic of Costa Rica"
+      ]
+    },
+    "el_salvador": {
+      "clio": [
+        "Republic of El Salvador"
+      ]
+    },
+    "nicaragua": {
+      "clio": [
+        "Republic of Nicaragua"
+      ]
+    },
+    "rio_grande_republic": {
+      "clio": [
+        "Republic of the Rio Grande"
+      ]
+    },
+    "sarawak": {
+      "clio": [
+        "Kingdom of Sarawak"
+      ]
+    },
+    "california_republic": {
+      "clio": [
+        "California Republic"
+      ]
+    },
+    "dominican_republic": {
+      "clio": [
+        "Dominican Republic"
+      ]
+    },
+    "kashmir": {
+      "clio": [
+        "Kashmir and Jammu"
+      ]
+    },
+    "france_second_republic": {
+      "clio": [
+        "French Second Republic"
+      ]
+    },
+    "italian_1848": {
+      "clio": [
+        "Italian Nationalists"
+      ]
+    },
+    "liberia": {
+      "clio": [
+        "Republic of Liberia"
+      ]
+    },
+    "hungarian_revolution": {
+      "clio": [
+        "Hungarian Nationalists"
+      ]
+    },
+    "mosquito": {
+      "clio": [
+        "Mosquito Kingdom"
+      ]
+    },
+    "pahang": {
+      "clio": [
+        "Pahang Kingdom"
+      ]
+    },
+    "montenegro": {
+      "clio": [
+        "Principality of Montenegro",
+        "Kingdom of Montenegro"
+      ]
+    },
+    "baja_california": {
+      "clio": [
+        "Republic of Baja California"
+      ]
+    },
+    "second_french_empire": {
+      "clio": [
+        "Second French Empire"
+      ]
+    },
+    "buenos_aires_state": {
+      "clio": [
+        "State of Buenos Aires"
+      ]
+    },
+    "taiping": {
+      "clio": [
+        "Taiping Heavenly Kingdom"
+      ]
+    },
+    "orange_free_state": {
+      "clio": [
+        "Free Orange State"
+      ]
+    },
+    "majeerteen": {
+      "clio": [
+        "Majeerteen Sultanate"
+      ]
+    },
+    "panthay": {
+      "clio": [
+        "Panthay Rebellion"
+      ]
+    },
+    "transvaal": {
+      "clio": [
+        "South African Republic"
+      ]
+    },
+    "zanzibar": {
+      "clio": [
+        "Omani Slave Coast",
+        "Sultanate of Zanzibar",
+        "People's Republic of Zanzibar"
+      ]
+    },
+    "british_raj": {
+      "clio": [
+        "British Raj"
+      ]
+    },
+    "romania": {
+      "clio": [
+        "United Principalities of Moldavia and Wallachia",
+        "Kingdom of Romania",
+        "Socialist Republic of Romania",
+        "Romania"
+      ]
+    },
+    "french_indochina": {
+      "clio": [
+        "French Indochina"
+      ]
+    },
+    "confederate_states": {
+      "clio": [
+        "Confederate States of America"
+      ]
+    },
+    "italy": {
+      "clio": [
+        "Kingdom of Italy",
+        "Republic of Italy"
+      ]
+    },
+    "mexico_empire_2": {
+      "clio": [
+        "Second Mexican Empire"
+      ]
+    },
+    "austria_hungary": {
+      "clio": [
+        "Austria-Hungary"
+      ]
+    },
+    "empire_of_japan": {
+      "clio": [
+        "Empire of Japan"
+      ]
+    },
+    "north_german_confederation": {
+      "clio": [
+        "North German Confederation"
+      ]
+    },
+    "france_third_republic": {
+      "clio": [
+        "French Third Republic"
+      ]
+    },
+    "german_colonies": {
+      "clio": [
+        "German Africa",
+        "Kamerun"
+      ]
+    },
+    "german_empire": {
+      "clio": [
+        "German Empire"
+      ]
+    },
+    "fiji_kingdom": {
+      "clio": [
+        "Kingdom of Fiji"
+      ]
+    },
+    "bulgaria": {
+      "clio": [
+        "Principality of Bulgaria",
+        "Kingdom of Bulgaria",
+        "People's Republic of Bulgaria",
+        "Republic of Bulgaria"
+      ]
+    },
+    "hobyo": {
+      "clio": [
+        "Sultanate of Hobyo"
+      ]
+    },
+    "nieuwe_republiek": {
+      "clio": [
+        "Nieuwe Republiek"
+      ]
+    },
+    "eswatini": {
+      "clio": [
+        "Swaziland",
+        "Eswatini"
+      ]
+    },
+    "belgian_congo": {
+      "clio": [
+        "Belgian Congo"
+      ]
+    },
+    "brazil": {
+      "clio": [
+        "Brazilian Republic",
+        "Unitary State of Brazil",
+        "Federated Republic of Brazil",
+        "Republic of Brazil"
+      ]
+    },
+    "italian_colonies": {
+      "clio": [
+        "Italian Africa"
+      ]
+    },
+    "luxembourg": {
+      "clio": [
+        "Luxembourg"
+      ]
+    },
+    "mahdist": {
+      "clio": [
+        "Mahdist State"
+      ]
+    },
+    "new_hebrides": {
+      "clio": [
+        "New Hebrides"
+      ]
+    },
+    "cuban_insurgents": {
+      "clio": [
+        "Cuban Nationalists"
+      ]
+    },
+    "cretan_state": {
+      "clio": [
+        "Cretan State"
+      ]
+    },
+    "korean_empire": {
+      "clio": [
+        "Korean Empire"
+      ]
+    },
+    "australia": {
+      "clio": [
+        "Commonwealth of Australia"
+      ]
+    },
+    "cuba": {
+      "clio": [
+        "Republic of Cuba",
+        "Communist Cuba"
+      ]
+    },
+    "panama": {
+      "clio": [
+        "Republic of Panama"
+      ]
+    },
+    "saudi_arabia": {
+      "clio": [
+        "Third Saudi State",
+        "Kingdom of Hejaz and Nejd",
+        "Kingdom of Saudi Arabia"
+      ]
+    },
+    "portugal_republic": {
+      "clio": [
+        "Portuguese Republic",
+        "Estado Novo",
+        "Portugal"
+      ]
+    },
+    "albania": {
+      "clio": [
+        "Albania",
+        "People's Socialist Republic of Albania",
+        "Republic of Albania"
+      ]
+    },
+    "mongolia": {
+      "clio": [
+        "Great Mongol State",
+        "Mongolian People's Republic",
+        "Mongolia"
+      ]
+    },
+    "roc": {
+      "clio": [
+        "Republic of China"
+      ]
+    },
+    "uryankhay": {
+      "clio": [
+        "Republic of Uryankhay"
+      ]
+    },
+    "tangier": {
+      "clio": [
+        "Tangier International Zone"
+      ]
+    },
+    "imamate_oman": {
+      "clio": [
+        "Imamate of Oman"
+      ]
+    },
+    "empire_of_china": {
+      "clio": [
+        "Empire of China"
+      ]
+    },
+    "hejaz": {
+      "clio": [
+        "Kingdom of Hejaz"
+      ]
+    },
+    "asir": {
+      "clio": [
+        "Emirate of Asir"
+      ]
+    },
+    "kuomintang": {
+      "clio": [
+        "Kuomintang"
+      ]
+    },
+    "russia_provisional": {
+      "clio": [
+        "Russian Republic"
+      ]
+    },
+    "armenia_modern": {
+      "clio": [
+        "Armenia",
+        "Republic of Armenia"
+      ]
+    },
+    "azerbaijan": {
+      "clio": [
+        "Azerbaijan Democratic Republic",
+        "Republic of Azerbaijan"
+      ]
+    },
+    "iceland_modern": {
+      "clio": [
+        "Kingdom of Iceland",
+        "Republic of Iceland"
+      ]
+    },
+    "poland_modern": {
+      "clio": [
+        "Polish Armed Forces",
+        "Second Polish Republic",
+        "Republic of Poland"
+      ]
+    },
+    "finland": {
+      "clio": [
+        "Republic of Finland"
+      ]
+    },
+    "white_russia": {
+      "clio": [
+        "Russian State",
+        "Provisional Priamurye Government"
+      ]
+    },
+    "czechoslovakia": {
+      "clio": [
+        "Czechoslovakia"
+      ]
+    },
+    "estonia": {
+      "clio": [
+        "Estonia",
+        "Republic of Estonia"
+      ]
+    },
+    "mutawakkilite_yemen": {
+      "clio": [
+        "Kingdom of Yemen"
+      ]
+    },
+    "yugoslavia": {
+      "clio": [
+        "Kingdom of Yugoslavia",
+        "Yugoslav Partisans",
+        "Socialist Federal Republic of Yugoslavia"
+      ]
+    },
+    "austria": {
+      "clio": [
+        "Republic of Austria",
+        "Second Republic of Austria"
+      ]
+    },
+    "lithuania_republic": {
+      "clio": [
+        "Republic of Lithuania"
+      ]
+    },
+    "ukraine": {
+      "clio": [
+        "Ukrainian People's Republic",
+        "Ukraine"
+      ]
+    },
+    "syria_lebanon_mandate": {
+      "clio": [
+        "French Mandate for Syria and Lebanon"
+      ]
+    },
+    "latvia": {
+      "clio": [
+        "Republic of Latvia"
+      ]
+    },
+    "ussr": {
+      "clio": [
+        "Republics of the Soviet Union",
+        "Union of Soviet Socialist Republics"
+      ]
+    },
+    "weimar": {
+      "clio": [
+        "Weimar Republic"
+      ]
+    },
+    "ireland": {
+      "clio": [
+        "Irish Free State",
+        "Éire"
+      ]
+    },
+    "egypt_kingdom": {
+      "clio": [
+        "Kingdom of Egypt"
+      ]
+    },
+    "rif": {
+      "clio": [
+        "Republic of the Rif"
+      ]
+    },
+    "turkey": {
+      "clio": [
+        "Republic of Turkey"
+      ]
+    },
+    "iran_pahlavi": {
+      "clio": [
+        "Pahlavi Dynasty"
+      ]
+    },
+    "ccp_bases": {
+      "clio": [
+        "Chinese Communists",
+        "Communist Party of China"
+      ]
+    },
+    "anti_kmt_coalition": {
+      "clio": [
+        "Anti-Kuomintang Coalition"
+      ]
+    },
+    "canada": {
+      "clio": [
+        "Canada"
+      ]
+    },
+    "iraq": {
+      "clio": [
+        "Kingdom of Iraq",
+        "Iraqi Republic"
+      ]
+    },
+    "south_africa": {
+      "clio": [
+        "South Africa"
+      ]
+    },
+    "spanish_nationalists": {
+      "clio": [
+        "Spanish Nationalists"
+      ]
+    },
+    "nazi_germany": {
+      "clio": [
+        "Nazi Germany"
+      ]
+    },
+    "vichy_france": {
+      "clio": [
+        "Vichy France"
+      ]
+    },
+    "free_france": {
+      "clio": [
+        "Free French"
+      ]
+    },
+    "croatia_nds": {
+      "clio": [
+        "Independent State of Croatia"
+      ]
+    },
+    "ethiopia": {
+      "clio": [
+        {
+          "name": "Ethiopia",
+          "from": 1975,
+          "to": 2000
+        }
+      ]
+    },
+    "lebanon": {
+      "clio": [
+        "Lebanon"
+      ]
+    },
+    "east_turkestan_republic": {
+      "clio": [
+        "East Turkestan Republic"
+      ]
+    },
+    "france_fourth_republic": {
+      "clio": [
+        "French Fourth Republic"
+      ]
+    },
+    "indonesia": {
+      "clio": [
+        "Republic of Indonesia"
+      ]
+    },
+    "syria": {
+      "clio": [
+        "Second Syrian Republic",
+        "Republic of Syria",
+        "Syrian Arab Republic"
+      ]
+    },
+    "papua_new_guinea_territory": {
+      "clio": [
+        "Territory of Papua and New Guinea"
+      ]
+    },
+    "hungary_modern": {
+      "clio": [
+        {
+          "name": "Kingdom of Hungary",
+          "from": 1919,
+          "to": 1946
+        },
+        "Hungary",
+        "Hungarian People's Republic"
+      ]
+    },
+    "pakistan": {
+      "clio": [
+        "Islamic Republic of Pakistan"
+      ]
+    },
+    "jordan": {
+      "clio": [
+        "Kingdom of Jordan"
+      ]
+    },
+    "india": {
+      "clio": [
+        "Republic of India"
+      ]
+    },
+    "philippines": {
+      "clio": [
+        "Republic of the Philippines"
+      ]
+    },
+    "north_korea": {
+      "clio": [
+        "Democratic People's Republic of Korea"
+      ]
+    },
+    "new_zealand": {
+      "clio": [
+        "New Zealand"
+      ]
+    },
+    "all_palestine": {
+      "clio": [
+        "Palestinians"
+      ]
+    },
+    "south_korea": {
+      "clio": [
+        "Republic of Korea"
+      ]
+    },
+    "sri_lanka": {
+      "clio": [
+        "Sri Lanka"
+      ]
+    },
+    "israel": {
+      "clio": [
+        "State of Israel"
+      ]
+    },
+    "gdr": {
+      "clio": [
+        "German Democratic Republic"
+      ]
+    },
+    "west_germany": {
+      "clio": [
+        "Federal Republic of Germany",
+        "Federated Republic of Germany"
+      ]
+    },
+    "prc": {
+      "clio": [
+        "People's Republic of China"
+      ]
+    },
+    "japan": {
+      "clio": [
+        "Japan"
+      ]
+    },
+    "libya": {
+      "clio": [
+        "Kingdom of Libya",
+        "Libyan Arab Republic",
+        "Great Socialist People's Libyan Arab Jamahiriya"
+      ]
+    },
+    "egypt_republic": {
+      "clio": [
+        "Republic of Egypt",
+        "Arab Republic of Egypt"
+      ]
+    },
+    "north_vietnam": {
+      "clio": [
+        "Democratic Republic of Vietnam"
+      ]
+    },
+    "cambodia_modern": {
+      "clio": [
+        "Kingdom of Cambodia"
+      ]
+    },
+    "laos_kingdom": {
+      "clio": [
+        "Kingdom of Laos"
+      ]
+    },
+    "morocco": {
+      "clio": [
+        "Morocco"
+      ]
+    },
+    "sudan": {
+      "clio": [
+        "Republic of Sudan"
+      ]
+    },
+    "tunisia": {
+      "clio": [
+        "Republic of Tunisia"
+      ]
+    },
+    "south_vietnam": {
+      "clio": [
+        "Republic of Vietnam"
+      ]
+    },
+    "arab_federation": {
+      "clio": [
+        "Arab Federation"
+      ]
+    },
+    "malaysia": {
+      "clio": [
+        "Federation of Malaya",
+        "Malaysia"
+      ]
+    },
+    "france_fifth_republic": {
+      "clio": [
+        "French Fifth Republic"
+      ]
+    },
+    "ghana_republic": {
+      "clio": [
+        "Ghana"
+      ]
+    },
+    "uar": {
+      "clio": [
+        "United Arab Republic"
+      ]
+    },
+    "drc": {
+      "clio": [
+        "Democratic Republic of the Congo",
+        "Zaire"
+      ]
+    },
+    "somalia": {
+      "clio": [
+        "Federal Republic of Somalia"
+      ]
+    },
+    "guinea": {
+      "clio": [
+        "Guinea"
+      ]
+    },
+    "madagascar": {
+      "clio": [
+        "Madagascar"
+      ]
+    },
+    "mali_federation": {
+      "clio": [
+        "Mali Federation"
+      ]
+    },
+    "cameroon": {
+      "clio": [
+        "Republic of Cameroon"
+      ]
+    },
+    "togo": {
+      "clio": [
+        "Togo"
+      ]
+    },
+    "burkina_faso": {
+      "clio": [
+        "Burkina Faso"
+      ]
+    },
+    "central_african_republic": {
+      "clio": [
+        "Central African Republic"
+      ]
+    },
+    "nigeria": {
+      "clio": [
+        "Federal Republic of Nigeria"
+      ]
+    },
+    "gabon": {
+      "clio": [
+        "Gabon"
+      ]
+    },
+    "mauritania": {
+      "clio": [
+        "Mauritania"
+      ]
+    },
+    "benin_republic": {
+      "clio": [
+        "Republic of Benin"
+      ]
+    },
+    "chad": {
+      "clio": [
+        "Republic of Chad"
+      ]
+    },
+    "cyprus": {
+      "clio": [
+        "Republic of Cyprus"
+      ]
+    },
+    "cote_divoire": {
+      "clio": [
+        "Republic of Côte d'Ivoire"
+      ]
+    },
+    "mali": {
+      "clio": [
+        "Republic of Mali"
+      ]
+    },
+    "senegal": {
+      "clio": [
+        "Republic of Senegal"
+      ]
+    },
+    "congo_republic": {
+      "clio": [
+        "Republic of the Congo"
+      ]
+    },
+    "niger": {
+      "clio": [
+        "Republic of the Niger"
+      ]
+    },
+    "sierra_leone": {
+      "clio": [
+        "Sierra Leone"
+      ]
+    },
+    "tanzania": {
+      "clio": [
+        "Tanzania"
+      ]
+    },
+    "jamaica": {
+      "clio": [
+        "Jamaica"
+      ]
+    },
+    "algeria": {
+      "clio": [
+        "People's Democratic Republic of Algeria"
+      ]
+    },
+    "burundi": {
+      "clio": [
+        "Republic of Burundi"
+      ]
+    },
+    "kenya": {
+      "clio": [
+        "Republic of Kenya"
+      ]
+    },
+    "rwanda": {
+      "clio": [
+        "Republic of Rwanda"
+      ]
+    },
+    "trinidad_tobago": {
+      "clio": [
+        "Republic of Trinidad and Tobago"
+      ]
+    },
+    "uganda": {
+      "clio": [
+        "Republic of Uganda"
+      ]
+    },
+    "antigua": {
+      "clio": [
+        "Antigua and Barbuda"
+      ]
+    },
+    "barbados": {
+      "clio": [
+        "Barbados"
+      ]
+    },
+    "guyana": {
+      "clio": [
+        "Guyana"
+      ]
+    },
+    "lesotho": {
+      "clio": [
+        "Lesotho"
+      ]
+    },
+    "malawi": {
+      "clio": [
+        "Malawi"
+      ]
+    },
+    "malta": {
+      "clio": [
+        "Malta"
+      ]
+    },
+    "botswana": {
+      "clio": [
+        "Republic of Botswana"
+      ]
+    },
+    "singapore": {
+      "clio": [
+        "Republic of Singapore"
+      ]
+    },
+    "gambia": {
+      "clio": [
+        "Republic of The Gambia"
+      ]
+    },
+    "rhodesia": {
+      "clio": [
+        "Rhodesia",
+        "Zimbabwe Rhodesia"
+      ]
+    },
+    "saint_kitts": {
+      "clio": [
+        "Saint Kitts"
+      ]
+    },
+    "zambia": {
+      "clio": [
+        "Zambia"
+      ]
+    },
+    "equatorial_guinea": {
+      "clio": [
+        "Equatorial Guinea"
+      ]
+    },
+    "mauritius": {
+      "clio": [
+        "Mauritius"
+      ]
+    },
+    "south_yemen": {
+      "clio": [
+        "People's Democratic Republic of Yemen"
+      ]
+    },
+    "saint_vincent": {
+      "clio": [
+        "Saint Vincent"
+      ]
+    },
+    "bahamas": {
+      "clio": [
+        "Commonwealth of The Bahamas"
+      ]
+    },
+    "bangladesh": {
+      "clio": [
+        "People's Republic of Bangladesh"
+      ]
+    },
+    "fiji": {
+      "clio": [
+        "Republic of Fiji"
+      ]
+    },
+    "guinea_bissau": {
+      "clio": [
+        "Republic of Guinea-Bissau"
+      ]
+    },
+    "uae": {
+      "clio": [
+        "United Arab Emirates"
+      ]
+    },
+    "north_yemen": {
+      "clio": [
+        "Yemen Arab Republic"
+      ]
+    },
+    "communist_laos": {
+      "clio": [
+        "Communist Laos"
+      ]
+    },
+    "grenada": {
+      "clio": [
+        "Grenada"
+      ]
+    },
+    "khmer_rouge": {
+      "clio": [
+        "Khmer Rouge"
+      ]
+    },
+    "mozambique": {
+      "clio": [
+        "Mozambique"
+      ]
+    },
+    "papua_new_guinea": {
+      "clio": [
+        "Papua New Guinea"
+      ]
+    },
+    "angola": {
+      "clio": [
+        "People's Republic of Angola"
+      ]
+    },
+    "cape_verde": {
+      "clio": [
+        "Republic of Cabo Verde"
+      ]
+    },
+    "suriname": {
+      "clio": [
+        "Republic of Suriname"
+      ]
+    },
+    "seychelles": {
+      "clio": [
+        "Seychelles"
+      ]
+    },
+    "vietnam": {
+      "clio": [
+        "Socialist Republic of Vietnam"
+      ]
+    },
+    "sao_tome": {
+      "clio": [
+        "São Tomé and Príncipe"
+      ]
+    },
+    "trnc": {
+      "clio": [
+        "Turkish Republic of Northern Cyprus"
+      ]
+    },
+    "dominica": {
+      "clio": [
+        "Commonwealth of Dominica"
+      ]
+    },
+    "iran": {
+      "clio": [
+        "Islamic Republic of Iran"
+      ]
+    },
+    "kampuchea_prk": {
+      "clio": [
+        "People's Republic of Kampuchea"
+      ]
+    },
+    "djibouti": {
+      "clio": [
+        "Republic of Djibouti"
+      ]
+    },
+    "saint_lucia": {
+      "clio": [
+        "Saint Lucia"
+      ]
+    },
+    "solomon_islands": {
+      "clio": [
+        "Solomon Islands"
+      ]
+    },
+    "belize": {
+      "clio": [
+        "Belize"
+      ]
+    },
+    "zimbabwe": {
+      "clio": [
+        "Republic of Zimbabwe"
+      ]
+    },
+    "vanuatu": {
+      "clio": [
+        "Vanuatu"
+      ]
+    },
+    "mujahideen": {
+      "clio": [
+        "Afghanistan Mujahideen"
+      ]
+    },
+    "micronesia": {
+      "clio": [
+        "Micronesia"
+      ]
+    },
+    "namibia": {
+      "clio": [
+        "Namibia"
+      ]
+    },
+    "yemen": {
+      "clio": [
+        "Republic of Yemen"
+      ]
+    },
+    "bosnia_herzegovina": {
+      "clio": [
+        "Bosnia and Herzegovina"
+      ]
+    },
+    "chechnya": {
+      "clio": [
+        "Chechen Republic"
+      ]
+    },
+    "czech": {
+      "clio": [
+        "Czech Republic"
+      ]
+    },
+    "macedonia": {
+      "clio": [
+        "Former Yugoslav Republic of Macedonia"
+      ]
+    },
+    "kazakhstan": {
+      "clio": [
+        "Kazakhstan"
+      ]
+    },
+    "kyrgyzstan": {
+      "clio": [
+        "Kyrgyzstan"
+      ]
+    },
+    "belarus": {
+      "clio": [
+        "Republic of Belarus"
+      ]
+    },
+    "croatia_modern": {
+      "clio": [
+        "Republic of Croatia"
+      ]
+    },
+    "moldova": {
+      "clio": [
+        "Republic of Moldova"
+      ]
+    },
+    "slovenia": {
+      "clio": [
+        "Republic of Slovenia"
+      ]
+    },
+    "tajikistan": {
+      "clio": [
+        "Republic of Tajikistan"
+      ]
+    },
+    "uzbekistan": {
+      "clio": [
+        "Republic of Uzbekistan"
+      ]
+    },
+    "russian_federation": {
+      "clio": [
+        "Russian Federation"
+      ]
+    },
+    "russian_backed_separatists": {
+      "clio": [
+        "Russian-occupied territories"
+      ]
+    },
+    "serbia_montenegro": {
+      "clio": [
+        "Serbia-Montenegro"
+      ]
+    },
+    "slovakia": {
+      "clio": [
+        "Slovakia"
+      ]
+    },
+    "eritrea": {
+      "clio": [
+        "State of Eritrea"
+      ]
+    },
+    "turkmenistan": {
+      "clio": [
+        "Turkmenistan"
+      ]
+    },
+    "palau": {
+      "clio": [
+        "Palau"
+      ]
+    },
+    "taliban": {
+      "clio": [
+        "Taliban"
+      ]
+    },
+    "kosovo": {
+      "clio": [
+        "Kosovo"
+      ]
+    },
+    "georgia_modern": {
+      "clio": [
+        {
+          "name": "Georgia",
+          "from": 1918,
+          "to": 2000
+        }
+      ]
+    },
+    "serbia_modern": {
+      "clio": [
+        {
+          "name": "Principality of Serbia",
+          "from": 1804,
+          "to": 1881
+        },
+        {
+          "name": "Kingdom of Serbia",
+          "from": 1880,
+          "to": 1918
+        }
+      ]
+    },
+    "tibet_ganden": {
+      "clio": [
+        {
+          "name": "Tibet",
+          "from": 1619,
+          "to": 1951
+        }
+      ]
+    },
+    "switzerland": {
+      "clio": [
+        {
+          "name": "Swiss Confederation",
+          "from": 1799,
+          "to": 2000
+        }
+      ]
+    },
+    "iberian_union": {
+      "clio": [
+        "Iberian Union"
+      ]
+    },
+    "nepal": {
+      "clio": [
+        "Kingdom of Nepal"
+      ]
+    },
+    "naples_napoleonic": {
+      "clio": [
+        "Kingdom of Naples (Napoleonic)"
+      ]
+    },
+    "luba": {
+      "names": [
+        {
+          "name": "Luba",
+          "snapshots": [
+            1530,
+            1600,
+            1650,
+            1700,
+            1715,
+            1783,
+            1800
+          ],
+          "from": 1585,
+          "to": 1814
+        },
+        {
+          "name": "Luba",
+          "snapshots": [
+            1880
+          ],
+          "from": 1815,
+          "to": 1889
+        }
+      ],
+      "certainty": {
+        "1530": "low",
+        "1600": "low",
+        "1650": "low",
+        "1700": "low",
+        "1715": "low",
+        "1783": "low",
+        "1800": "low",
+        "1880": "low"
+      }
+    },
+    "dahomey": {
+      "names": [
+        {
+          "name": "Dahomey",
+          "snapshots": [
+            1880
+          ],
+          "from": 1836,
+          "to": 1894
+        }
+      ],
+      "certainty": {
+        "1880": "low"
+      }
+    },
+    "buganda": {
+      "names": [
+        {
+          "name": "Buganda",
+          "snapshots": [
+            1815,
+            1880
+          ],
+          "from": 1815,
+          "to": 1894
+        }
+      ],
+      "certainty": {
+        "1815": "low",
+        "1880": "low"
+      }
+    },
+    "bunyoro": {
+      "names": [
+        {
+          "name": "Bunyoro",
+          "snapshots": [
+            1815,
+            1880
+          ],
+          "from": 1815,
+          "to": 1894
+        }
+      ],
+      "certainty": {
+        "1815": "low",
+        "1880": "low"
+      }
+    },
+    "rwanda_kingdom": {
+      "names": [
+        {
+          "name": "Rwanda",
+          "snapshots": [
+            1815,
+            1880
+          ],
+          "from": 1815,
+          "to": 1897
+        }
+      ],
+      "certainty": {
+        "1815": "low",
+        "1880": "low"
+      }
+    },
+    "mapuche": {
+      "names": [
+        {
+          "name": "Mapuche",
+          "snapshots": [
+            1783,
+            1800,
+            1815
+          ],
+          "from": 1783,
+          "to": 1860
+        }
+      ],
+      "certainty": {
+        "1783": "low",
+        "1800": "low",
+        "1815": "low"
+      }
+    },
+    "comanche": {
+      "names": [
+        {
+          "name": "Comanche",
+          "snapshots": [
+            1715,
+            1783,
+            1800
+          ],
+          "from": 1706,
+          "to": 1814
+        }
+      ],
+      "certainty": {
+        "1715": "low",
+        "1783": "low",
+        "1800": "low"
+      }
+    },
+    "cherokee": {
+      "names": [
+        {
+          "name": "Cherokee",
+          "snapshots": [
+            1530,
+            1600,
+            1650,
+            1700,
+            1715
+          ],
+          "from": 1501,
+          "to": 1759
+        }
+      ],
+      "certainty": {
+        "1530": "low",
+        "1600": "low",
+        "1650": "low",
+        "1700": "low",
+        "1715": "low"
+      }
+    },
+    "apache": {
+      "names": [
+        {
+          "name": "Apache",
+          "snapshots": [
+            1530,
+            1600,
+            1650
+          ],
+          "from": 1501,
+          "to": 1659
+        }
+      ],
+      "certainty": {
+        "1530": "low",
+        "1600": "low",
+        "1650": "low"
+      }
+    },
     "takrur": {
       "clio": [
         "Takrur"
@@ -6737,11 +9789,6 @@
         "Beylik of Karasi"
       ]
     },
-    "ramadanid": {
-      "clio": [
-        "Ramadanid Emirate"
-      ]
-    },
     "achaea": {
       "clio": [
         "Principality of Achaea"
@@ -6783,27 +9830,10 @@
         "Giudicato of Arborea"
       ]
     },
-    "savoy": {
-      "clio": [
-        "County of Savoy",
-        "Duchy of Savoy"
-      ]
-    },
     "brandenburg": {
       "clio": [
         "Margraviate of Brandenburg",
         "Electorate of Brandenburg"
-      ]
-    },
-    "saxony": {
-      "clio": [
-        "Electorate of Saxony"
-      ]
-    },
-    "bavaria_late": {
-      "clio": [
-        "Duchy of Bavaria",
-        "House of Wittelsbach"
       ]
     },
     "obotrites": {
@@ -6814,12 +9844,6 @@
     "smolensk": {
       "clio": [
         "Principality of Smolensk"
-      ]
-    },
-    "ryazan": {
-      "clio": [
-        "Principality of Ryazan",
-        "Ryazan"
       ]
     },
     "chernigov": {
@@ -6835,11 +9859,6 @@
     "masovia": {
       "clio": [
         "Duchy of Masovia"
-      ]
-    },
-    "qasim": {
-      "clio": [
-        "Qasim Khanate"
       ]
     },
     "khadga": {
@@ -6889,21 +9908,6 @@
           "from": 1313,
           "to": 1313
         }
-      ]
-    },
-    "prome": {
-      "clio": [
-        "Prome Kingdom"
-      ]
-    },
-    "kedah": {
-      "clio": [
-        "Sultanate of Kedah"
-      ]
-    },
-    "cirebon": {
-      "clio": [
-        "Sultanate of Cirebon"
       ]
     }
   },

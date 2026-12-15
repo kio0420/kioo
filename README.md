@@ -113,7 +113,7 @@ node scripts/smoke-sites.cjs dist
 
 ### 古典世界歷史地圖
 
-西元前 500 年～西元 1500 年的世界歷史地圖，用時間軸看各政權疆域變化，網址可帶年份（`?year=-221`）。純靜態（`public/ancient-world/`），資料與程式分離：政權在 `data/polities.json`、事件在 `data/events.json`。疆域取自 historical-basemaps 快照（GPL-3.0）與 Seshat Cliopatria（CC BY 4.0），兩者都沒有的部分是手繪區塊。各政權的政體與歷任統治者在 `data/rulers.json`；逐月 beta 版在 `public/ancient-world-beta/`（[/kioo/ancient-world-beta/](https://kio0420.github.io/kioo/ancient-world-beta/)）。新增政權、事件與換成 historical-basemaps 資料的方法見 [docs/ancient-world.md](docs/ancient-world.md)。
+西元前 500 年～西元 2000 年的世界歷史地圖，用時間軸看各政權疆域變化，網址可帶年份（`?year=-221`）。純靜態（`public/ancient-world/`），資料與程式分離：政權在 `data/polities.json`（1500 年以後的在 `data/polities-*.json`，用到才載入）、事件在 `data/events.json`。疆域取自 historical-basemaps 快照（GPL-3.0）與 Seshat Cliopatria（CC BY 4.0），兩者都沒有的部分是手繪區塊。各政權的政體與歷任統治者在 `data/rulers.json`；逐月 beta 版在 `public/ancient-world-beta/`（[/kioo/ancient-world-beta/](https://kio0420.github.io/kioo/ancient-world-beta/)）。新增政權、事件與換成 historical-basemaps 資料的方法見 [docs/ancient-world.md](docs/ancient-world.md)。
 
 ### 臺北公車脈動
 
