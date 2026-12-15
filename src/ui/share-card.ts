@@ -31,6 +31,7 @@ export interface ShareCardData {
 
 type Measure = (s: string) => number;
 
+const NO_LINE_START = '。，、；：！？．）」』》〉】,.;:!?)';
 const isCjk = (ch: string) => /[⺀-鿿豈-﫿＀-￯　-〿]/.test(ch);
 
 /** Cuts `s` (adding an ellipsis) until it fits `maxWidth`. */
@@ -49,7 +50,8 @@ export function wrapText(measure: Measure, text: string, maxWidth: number, maxLi
   const lines: string[] = [];
   let line = '';
   for (const ch of Array.from(text.replace(/\s+/g, ' ').trim())) {
-    if (measure(line + ch) <= maxWidth || line === '') { line += ch; continue; }
+    // Closing punctuation never starts a line: it hangs at the end of the previous one.
+    if (measure(line + ch) <= maxWidth || line === '' || NO_LINE_START.includes(ch)) { line += ch; continue; }
     const sp = line.lastIndexOf(' ');
     if (!isCjk(ch) && !isCjk(line[line.length - 1]) && sp > 0 && ch !== ' ') {
       lines.push(line.slice(0, sp));
@@ -186,11 +188,11 @@ export function drawShareCard(ctx: Ctx, d: ShareCardData): void {
   // Footer: site URL and the standing disclaimer.
   ctx.fillStyle = C.ink;
   setFont(ctx, 30, 700);
-  ctx.fillText(fitText(meas(30, 700), d.url, W), PAD, CARD_H - 120);
+  ctx.fillText(fitText(meas(30, 700), d.url, W), PAD, CARD_H - 104);
   ctx.fillStyle = C.muted;
   const dis = wrapText(meas(22), d.disclaimer, W, 1);
   setFont(ctx, 22);
-  if (dis[0]) ctx.fillText(dis[0], PAD, CARD_H - 76);
+  if (dis[0]) ctx.fillText(dis[0], PAD, CARD_H - 64);
 }
 
 /** Draws the card and hands the PNG to the user. Resolves false if the browser cannot make a canvas/PNG. */
