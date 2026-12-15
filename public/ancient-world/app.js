@@ -6,7 +6,7 @@
   // years are historical: -1 is 1 BC, 1 is AD 1, and there is no year 0
   var MIN = -500, MAX = 1500, DEFAULT_YEAR = -500;
   // 改資料或程式時一起改這個字串（也改 index.html 裡 app.js、app.css 的 ?v=），瀏覽器才不會用快取裡的舊檔
-  var VERSION = '20261215b';
+  var VERSION = '20261215c';
   var HOME_BOUNDS = [[4, -12], [57, 132]];
   var CERTAINTY = { high: '高', medium: '中', low: '低' };
 
@@ -142,6 +142,22 @@
     row(p.type === 'culture' ? '中心' : '首都', q.capital || p.capital);
     row('此段疆域', q.start === q.end ? fmtYear(q.start) : fmtYear(q.start) + '～' + fmtYear(q.end));
     row('確定程度', CERTAINTY[q.certainty || p.certainty] || '');
+    if (window.AWRulers) {
+      row('政體', AWRulers.govAt(p.id, year));
+      var rs = AWRulers.rulersAt(p.id, year);
+      if (rs.length) {
+        var t = (AWRulers.info(p.id) || {}).title || '統治者';
+        var dd = el('dd', 'rulers');
+        rs.slice(0, 4).forEach(function (r) {
+          var li = el('span', 'ru', r.name);
+          li.appendChild(el('small', null, AWRulers.reign(r)));
+          dd.appendChild(li);
+        });
+        if (rs.length > 4) dd.appendChild(el('span', 'ru', '等 ' + rs.length + ' 位'));
+        dl.appendChild(el('dt', null, t));
+        dl.appendChild(dd);
+      }
+    }
     d.appendChild(dl);
     if (p.note) d.appendChild(el('p', null, p.note));
     if (q.note) d.appendChild(el('p', 'pn', q.note));
@@ -216,6 +232,10 @@
         var nm = el('span', 'nm', p.name_zh);
         if (p.subtype) nm.appendChild(el('span', 'badge', p.subtype));
         if (p.type === 'culture') nm.appendChild(el('span', 'badge', '文化'));
+        if (window.AWRulers) {
+          var cur = AWRulers.rulersAt(p.id, year);
+          if (cur.length) nm.appendChild(el('span', 'ru', cur.map(function (r) { return r.name; }).slice(0, 2).join('、') + (cur.length > 2 ? '等' : '')));
+        }
         b.appendChild(nm);
         // with years_note, a start/end on the map's edge means "before / after the map's range"
         var open = !!p.years_note;
@@ -367,7 +387,9 @@
       return r.json();
     });
   }
-  Promise.all([getJSON('data/land.geojson?v=' + VERSION), getJSON('data/polities.json?v=' + VERSION), getJSON('data/events.json?v=' + VERSION)])
+  // 統治者資料載入失敗時地圖照常顯示，只是彈出視窗少了政體與統治者
+  var rulersReady = window.AWRulers ? AWRulers.load('data/rulers.json?v=' + VERSION).catch(function (err) { console.warn(err); }) : null;
+  Promise.all([getJSON('data/land.geojson?v=' + VERSION), getJSON('data/polities.json?v=' + VERSION), getJSON('data/events.json?v=' + VERSION), rulersReady])
     .then(function (res) {
       L.geoJSON(res[0], { pane: 'land', interactive: false, style: { className: 'land' } }).addTo(map);
       polities = validate(Array.isArray(res[1]) ? res[1] : []);
