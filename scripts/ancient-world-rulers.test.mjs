@@ -67,6 +67,13 @@ test('rulers by year and month', () => {
   assert.deepEqual(names('qing', 1700), ['康熙帝']);
   assert.deepEqual(names('united_kingdom', 1900), ['維多利亞女王']);
   assert.deepEqual(names('usa', 1863, 6), ['亞伯拉罕·林肯']);
+  assert.deepEqual(names('ming', 1600), ['明神宗']);
+  assert.deepEqual(names('ottoman', 1550), ['蘇萊曼一世']);
+  assert.deepEqual(names('joseon', 1600), ['朝鮮宣祖']);
+  assert.deepEqual(names('qin', -300), ['秦昭襄王']);
+  assert.deepEqual(names('zhao_state', -300), ['趙武靈王']);
+  assert.deepEqual(names('west_francia', 1700), ['路易十四']);
+  assert.ok(names('papal_states', 1800).length === 1);
 });
 
 test('event dates match existing events', () => {
