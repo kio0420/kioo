@@ -84,3 +84,10 @@ test('event dates match existing events', () => {
     if (d.day) assert.ok(d.day >= 1 && d.day <= 31, d.title_zh);
   }
 });
+
+test('what-if 推演頁用得到的現代元首', () => {
+  assert.deepEqual(names('japan', 1995), ['明仁']);
+  assert.deepEqual(names('japan', 1989, 1), ['昭和天皇', '明仁']);
+  assert.deepEqual(names('usa', 1995), ['比爾·柯林頓']);
+  assert.deepEqual(names('roc', 1995), ['李登輝']);
+});

@@ -14,7 +14,7 @@
   var LATE_RULERS = 'rulers-1501-2000.json';
   var PREFETCH = 30;
   // 改資料或程式時一起改這個字串（也改 index.html 裡 app.js、app.css 的 ?v=），瀏覽器才不會用快取裡的舊檔
-  var VERSION = '20261215g';
+  var VERSION = '20261215h';
   var DATA = '../ancient-world/data/';
   var HOME_BOUNDS = [[4, -12], [57, 132]];
   var CERTAINTY = { high: '高', medium: '中', low: '低' };
@@ -172,8 +172,8 @@
     if (p.note) d.appendChild(el('p', null, p.note));
     if (q.note) d.appendChild(el('p', 'pn', q.note));
     // 推演頁（whatif.html）用同一份資料，帶著年份和政權過去
-    var wf = el('a', 'wflink', '以這一年的' + p.name_zh + '開始 what-if 推演 →');
-    wf.href = '../ancient-world/whatif.html?year=' + year + '&polity=' + encodeURIComponent(p.id);
+    var wf = el('a', 'wflink', '以' + fmtYM(year, month) + '的' + p.name_zh + '開始 what-if 推演 →');
+    wf.href = '../ancient-world/whatif.html?year=' + year + '&month=' + month + '&polity=' + encodeURIComponent(p.id);
     d.appendChild(wf);
     return d;
   }

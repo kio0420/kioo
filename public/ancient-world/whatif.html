@@ -42,9 +42,11 @@
     </div>
 
     <div class="field">
-      <label for="year">起始年份 <small>負數＝西元前，沒有 0 年</small></label>
+      <label for="year">起始時間 <small>負數＝西元前，沒有 0 年；月份選填</small></label>
       <div class="row">
         <input id="year" type="number" step="1" value="-200" inputmode="numeric">
+        <label for="month" class="sr">月份</label>
+        <select id="month" aria-label="月份（選填）"><option value="">不指定月份</option><option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option><option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option><option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select>
         <output id="yearFmt" for="year" class="muted"></output>
       </div>
       <p id="rangeNote" class="hint"></p>
@@ -195,6 +197,7 @@
   <p><a href="../">← 回 kioo 站台總覽</a></p>
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script src="rulers.js?v=20261215h"></script>
 <script src="whatif-core.js"></script>
 <script src="whatif.js"></script>
 </body>

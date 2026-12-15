@@ -144,21 +144,48 @@
     $('customCountry').hidden = !custom;
   }
 
+  // 這一年的政體與元首（data/rulers*.json，經 rulers.js 載入；沒有資料就回傳空的）
+  function currentMonth() {
+    var m = Number($('month').value);
+    return m >= 1 && m <= 12 ? m : 0;
+  }
+  function leaderOf(id, year, month) {
+    var R = window.AWRulers, out = { gov: '', title: '', leaders: [] };
+    if (!R || !id || year == null) return out;
+    var info = R.info(id);
+    if (!info) return out;
+    out.gov = R.govAt(id, year) || '';
+    out.title = info.title || '';
+    out.leaders = R.rulersAt(id, year, month || undefined).map(function (r) { return { name: r.name, reign: R.reign(r) }; });
+    return out;
+  }
+  function defaultRole(ld) {
+    if (!ld.leaders.length) return '君主';
+    var who = ld.leaders[ld.leaders.length - 1].name;
+    var t = (ld.title || '').split('／')[0];
+    return t ? who + '（' + t + '）' : who;
+  }
+
   function readSetup() {
     var y = currentYear();
     var id = $('polity').value, p = id !== CUSTOM ? byId[id] : null;
     var country = p ? p.name_zh : $('customCountry').value.trim();
+    var mo = currentMonth();
+    var ld = leaderOf(p && p.id, y, mo);
     return {
-      year: y, polityId: p ? p.id : null, countryName: country, countryNameEn: p ? p.name_en : '',
-      role: $('role').value.trim() || '君主', scenario: $('scenario').value.trim(), realism: realism,
+      year: y, month: mo || null, polityId: p ? p.id : null, countryName: country, countryNameEn: p ? p.name_en : '',
+      role: $('role').value.trim() || defaultRole(ld), scenario: $('scenario').value.trim(), realism: realism,
+      gov: ld.gov, leaderTitle: ld.title, leaders: ld.leaders,
     };
   }
 
   function refresh(fly) {
     var y = currentYear();
-    $('yearFmt').textContent = y == null ? '請輸入 ' + YEAR_MIN + '～' + YEAR_MAX + ' 之間、不是 0 的年份' : C.fmtYear(y);
+    $('yearFmt').textContent = y == null ? '請輸入 ' + YEAR_MIN + '～' + YEAR_MAX + ' 之間、不是 0 的年份' : C.fmtYear(y) + (currentMonth() ? ' ' + currentMonth() + ' 月' : '');
     if (y == null) return;
     var s = readSetup();
+    $('role').placeholder = s.leaders.length ? '空白就扮演' + defaultRole({ leaders: s.leaders, title: s.leaderTitle }) + '；也可以寫首相、將軍、使節等'
+      : '例如：劉邦、羅馬的執政官、匈奴的使者';
     renderRefs(s);
     renderMap(y, s.polityId, fly);
   }
@@ -169,6 +196,7 @@
     var ref = C.buildReference(polities, events, s);
     var groups = [
       ['你的國家', ref.me ? [ref.me.p.name_zh] : []],
+      ['這一年的政體與' + (s.leaderTitle || '元首'), (s.gov ? ['政體：' + s.gov] : []).concat(s.leaders.map(function (r) { return r.name + '（' + r.reign + '）'; }))],
       ['鄰近的勢力', ref.near.map(function (a) { return a.p.name_zh; })],
       ['同時期其他的大國', ref.powers.map(function (a) { return a.p.name_zh; })],
       ['之前不久的大事', ref.past.map(function (e) { return C.fmtYear(e.year) + ' ' + e.title_zh; })],
@@ -189,6 +217,7 @@
 
   function applyPreset(ps) {
     $('year').value = String(ps.year);
+    $('month').value = '';
     fillPolities(ps.polity);
     if ($('polity').value !== ps.polity) {   // 地圖資料改過，那一年沒有這個政權
       $('polity').value = CUSTOM;
@@ -219,6 +248,7 @@
     $('year').max = String(YEAR_MAX);
     $('year').addEventListener('input', function () { if (currentYear() != null) fillPolities(); refresh(false); });
     $('year').addEventListener('change', function () { refresh(true); });
+    $('month').addEventListener('change', function () { refresh(false); });
     $('polity').addEventListener('change', function () { syncCustom(); refresh(true); if ($('polity').value === CUSTOM) $('customCountry').focus(); });
     $('customCountry').addEventListener('input', function () { refresh(false); });
     document.querySelectorAll('[data-realism]').forEach(function (b) {
@@ -411,7 +441,7 @@
     $('game').hidden = false;
     var s = game.setup;
     $('gameH').textContent = s.countryName + '：' + s.role;
-    $('gameSub').textContent = '從' + C.fmtYear(s.year) + '開始' + (s.scenario ? '。' + s.scenario : '');
+    $('gameSub').textContent = '從' + C.fmtYear(s.year) + (s.month ? ' ' + s.month + ' 月' : '') + '開始' + (s.scenario ? '。' + s.scenario : '');
     renderGame();
   }
 
@@ -628,6 +658,8 @@
     var y = C.parseYear(q.get('year'));
     var id = q.get('polity');
     if (yearOk(y)) $('year').value = String(y);
+    var m = Number(q.get('month'));
+    $('month').value = m >= 1 && m <= 12 ? String(m) : '';
     fillPolities(id && Object.prototype.hasOwnProperty.call(byId, id) ? id : null);
   }
 
@@ -638,6 +670,7 @@
   showResume();
   $('start').disabled = true;
   setMsg('setupMsg', '載入地圖資料…', 'ok');
+  loadRulers();
 
   function okPolity(p) {
     return p && typeof p.id === 'string' && typeof p.name_zh === 'string' && typeof p.start === 'number' && typeof p.end === 'number' && Array.isArray(p.periods);
@@ -650,6 +683,14 @@
     }
   }
   // 1500 年以後的疆域在另外的檔案（比較大），先用到 1500 年的資料讓頁面可以用，再載入後面的
+  // 政體與統治者另外載入，失敗也不影響推演
+  var RULER_FILES = ['data/rulers.json', 'data/rulers-1501-2000.json'];
+  function loadRulers() {
+    if (!window.AWRulers) return;
+    RULER_FILES.forEach(function (f) {
+      window.AWRulers.load(f).then(function () { if (currentYear() != null) refresh(false); }, function (err) { console.error(err); });
+    });
+  }
   function loadLater() {
     return Promise.all(C.POLITY_CHUNKS.map(function (f) { return getJSON(f); })).then(function (lists) {
       lists.forEach(function (list) { C.mergePolities(polities, (Array.isArray(list) ? list : []).filter(okPolity)); });
