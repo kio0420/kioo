@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Share card preview</title><meta name="claude:search" content="A test preview of a redesigned result poster for a political quiz, drawn on a canvas in four colour themes."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap"></head><body style="margin:0;background:#222"><div id="out"></div><script>Promise.all(["400","700","900"].map(w=>document.fonts.load(w+" 40px \"Noto Sans TC\"","十二向度"))).finally(()=>{// ../../src/repo/src/ui/commons.ts
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Share card preview</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap"></head><body style="margin:0;background:#222"><div id="out"></div><script>Promise.all(["400","700","900"].map(w=>document.fonts.load(w+" 40px \"Noto Sans TC\"","十二向度"))).finally(()=>{// ../../src/repo/src/ui/commons.ts
 var K = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 2 ** 32) >>> 0);
 
 // ../../src/repo/src/ui/qr.ts
@@ -452,7 +452,7 @@ function drawShareCard(ctx, d, images) {
     text(pct, PAD + lw + nw + 16, y, 32, 700, th.accent, pw + 4);
   }
   const MY = Math.min(470, Math.max(360, Math.round(y + 40)));
-  const MB = 1150;
+  const MB = 1110;
   const MH = MB - MY;
   const LX = PAD, LW = 400, RX = PAD + LW + 24, RW = W - LW - 24;
   panel(LX, MY, LW, MH);
@@ -542,7 +542,7 @@ function drawShareCard(ctx, d, images) {
   const list = (title, items, by, flag) => {
     panel(LX, by, LW, PH2);
     text(title, LX + 28, by + 48, 28, 700, MUTED, LW - 56);
-    const rh = Math.min(66, (PH2 - 76) / 3);
+    const rh = Math.min(66, (PH2 - 96) / 3);
     items.slice(0, 3).forEach((it, i) => {
       const cy = by + 76 + rh * i + rh / 2;
       const img = it.pic ? small.get(it.pic) : undefined;
@@ -574,8 +574,8 @@ function drawShareCard(ctx, d, images) {
   list(d.ctyTitle, d.countries, BY + PH2 + G, true);
   panel(RX, BY, RW, BH);
   text(d.compassTitle, RX + 28, BY + 48, 28, 700, MUTED, RW - 56);
-  const S = Math.min(RW - 120, BH - 150);
-  const px = RX + (RW - S) / 2, py = BY + 76 + Math.max(0, (BH - 150 - S) / 2) + 34;
+  const S = Math.min(RW - 120, BH - 186);
+  const px = RX + (RW - S) / 2, py = BY + 76 + 40 + Math.max(0, (BH - 186 - S) / 2);
   const h2 = S / 2;
   ctx.save();
   roundRect(ctx, px, py, S, S, 14);
@@ -738,7 +738,7 @@ var load = (src) => new Promise((r) => {
     const d = base(q, tw);
     if (q.x > 60 && q.y < 50)
       d.figures[0].pic = undefined;
-    drawShareCard(c.getContext("2d"), d, { big: new Map([["p", p]]), small: new Map([["s", s], ["se", se], ["fr", fr]]) });
+    drawShareCard(c.getContext("2d"), d, { big: new Map([["p", p]]), small: new Map([["p", p], ["s", s], ["se", se], ["fr", fr]]) });
     const img = document.createElement("img");
     img.src = c.toDataURL("image/png");
     img.style.width = "540px";
