@@ -1,5 +1,5 @@
 import type { Mode } from '../../engine';
-import { axes, CATEGORIES, poleName } from '../data';
+import { axes, CATEGORIES, figures, ideologies, poleName } from '../data';
 import { mascotSvg, mascotTwSvg } from '../art';
 import { h } from '../dom';
 import { getLang, t } from '../i18n';
@@ -26,7 +26,7 @@ export function render(): void {
       wrap.append(h('section', { class: 'hero' },
         h('div', { class: 'hero-text' },
           h('h1', null, t('heroTitle')),
-          h('p', { class: 'lead' }, t('heroLead'))),
+          h('p', { class: 'lead' }, t('heroLead', { ideologies: ideologies.length, figures: figures.length }))),
         mascotSvg(getLang() === 'zh' ? '羅盤小夥伴吉祥物' : 'Compass buddy mascot', 'mascot mascot-hero')));
 
       wrap.append(h('section', { class: 'card tw-promo', 'aria-labelledby': 'tw-promo-h' },
