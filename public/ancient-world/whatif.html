@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- connect-src 放寬到 http: https:：AI 模型是使用者自己設定的 OpenAI 相容端點（預設本機的 LM Studio）。
+     頁面上所有文字都用 textContent 放進去，不會把模型回覆當 HTML。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/leaflet@1.9.4/dist/leaflet.js; style-src 'self' https://fonts.googleapis.com https://unpkg.com/leaflet@1.9.4/dist/leaflet.css; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' http: https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="歷史 what-if 推演：選一個年份、國家和角色，在真實歷史的時間點做決定，由你自己電腦上的 AI 模型推演後果和各方反應。">
+<title>歷史 what-if 推演｜古典世界歷史地圖</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="whatif.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>歷史 what-if 推演</h1>
+    <p class="dek">選一個年份、國家和角色，在真實歷史的時間點做決定，由你設定的 AI 模型（例如自己電腦上的 LM Studio）推演後果和各方的反應，一回合一回合進行。</p>
+  </div>
+  <a class="maplink" href="./">← 回歷史地圖</a>
+</header>
+
+<main class="wf">
+  <!-- 設定一局 -->
+  <section id="setup" class="card setup" aria-labelledby="setupH">
+    <h2 id="setupH">開一局推演</h2>
+    <div id="resumeBox" class="resume" hidden>
+      <span id="resumeText"></span>
+      <button type="button" id="resume" class="btn">繼續上次的推演</button>
+    </div>
+
+    <div class="presets" role="group" aria-label="範例">
+      <span class="lbl">範例</span>
+      <div id="presets" class="chips"></div>
+    </div>
+
+    <div class="field">
+      <label for="year">起始年份 <small>負數＝西元前，沒有 0 年</small></label>
+      <div class="row">
+        <input id="year" type="number" step="1" value="-200" inputmode="numeric">
+        <output id="yearFmt" for="year" class="muted"></output>
+      </div>
+      <p id="rangeNote" class="hint"></p>
+    </div>
+
+    <div class="field">
+      <label for="polity">國家／勢力 <small id="polityCount"></small></label>
+      <select id="polity"></select>
+      <input id="customCountry" type="text" maxlength="60" placeholder="自己輸入國家或勢力名稱，例如：宋朝" hidden>
+      <p class="hint">清單是地圖上這一年有疆域資料的政權。找不到就選最後一項自己輸入（年份超出地圖範圍時也是）。</p>
+    </div>
+
+    <div class="field">
+      <label for="role">你扮演的角色</label>
+      <input id="role" type="text" maxlength="80" placeholder="例如：劉邦、羅馬的執政官、匈奴的使者">
+      <div id="roleChips" class="chips"></div>
+    </div>
+
+    <div class="field">
+      <label for="scenario">起始情境 <small>選填</small></label>
+      <textarea id="scenario" rows="2" maxlength="400" placeholder="例如：白登之圍前夕，漢軍前鋒追擊匈奴到平城，步兵主力還在後方。空白就由 AI 依史實挑一個時刻。"></textarea>
+    </div>
+
+    <div class="field">
+      <span class="lbl" id="realismL">寫實程度</span>
+      <div class="seg" role="group" aria-labelledby="realismL" id="realism">
+        <button type="button" data-realism="strict" aria-pressed="false">嚴格寫實</button>
+        <button type="button" data-realism="balanced" aria-pressed="true">平衡</button>
+        <button type="button" data-realism="dramatic" aria-pressed="false">戲劇性</button>
+      </div>
+    </div>
+
+    <details class="refs">
+      <summary>會一起交給 AI 的參考資料 <small id="refCount"></small></summary>
+      <div id="refBox" class="refbox"></div>
+    </details>
+
+    <button type="button" id="start" class="btn primary">開始推演</button>
+    <p id="setupMsg" class="msg" role="status"></p>
+  </section>
+
+  <!-- 進行中的一局 -->
+  <section id="game" class="card game" aria-labelledby="gameH" hidden>
+    <div class="gamehead">
+      <h2 id="gameH"></h2>
+      <p id="gameSub" class="muted"></p>
+    </div>
+    <ol id="log" class="log" aria-live="polite"></ol>
+
+    <div id="live" class="live" hidden>
+      <div class="livehead">
+        <span id="liveState" class="muted">送出中…</span>
+        <button type="button" id="abort" class="btn small">停止</button>
+      </div>
+      <details id="thinkBox" class="think" hidden>
+        <summary id="thinkSum">模型思考中</summary>
+        <pre id="thinkText"></pre>
+      </details>
+      <pre id="liveText" class="livetext"></pre>
+    </div>
+
+    <p id="gameMsg" class="msg err" role="alert"></p>
+
+    <div id="decide" class="decide">
+      <div id="options" class="options"></div>
+      <label for="decision" class="sr">你的決定</label>
+      <textarea id="decision" rows="3" maxlength="2000" placeholder="寫下你的決定，也可以點上面的選項再修改。例如：派陳平帶厚禮私下去見閼氏。想跳過一段時間就寫「休養生息三年」。"></textarea>
+      <div class="decidebar">
+        <button type="button" id="send" class="btn primary">送出決定</button>
+        <span class="muted small">Ctrl＋Enter 也可以送出</span>
+      </div>
+    </div>
+
+    <div class="tools" role="group" aria-label="這局的操作">
+      <button type="button" id="retry" class="btn small">重新產生上一回合</button>
+      <button type="button" id="undo" class="btn small">復原上一回合</button>
+      <button type="button" id="export" class="btn small">匯出（Markdown）</button>
+      <button type="button" id="newGame" class="btn small">結束，開新的一局</button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card mapbox" aria-labelledby="mapH">
+      <h2 id="mapH">真實歷史的疆域 <small id="mapYear"></small></h2>
+      <div id="map"></div>
+      <p id="mapNote" class="hint">推演中顯示同一年份的真實疆域，只供對照；推演裡的變化不會畫在地圖上。</p>
+    </section>
+
+    <section id="statusBox" class="card statusbox" aria-labelledby="statusH" hidden>
+      <h2 id="statusH">你的處境</h2>
+      <dl id="status"></dl>
+    </section>
+
+    <details id="aiBox" class="card ai">
+      <summary><h2>AI 模型設定</h2> <small id="aiState"></small></summary>
+      <div class="field">
+        <label for="base">API 網址（OpenAI 相容）</label>
+        <input id="base" type="url" spellcheck="false" autocomplete="off" placeholder="http://localhost:1234/v1">
+      </div>
+      <div class="field">
+        <label for="model">模型名稱</label>
+        <input id="model" type="text" list="models" spellcheck="false" autocomplete="off" placeholder="空白＝用伺服器上第一個模型">
+        <datalist id="models"></datalist>
+      </div>
+      <div class="field">
+        <label for="apiKey">API 金鑰 <small>選填；LM Studio 不需要。只存在這個瀏覽器</small></label>
+        <input id="apiKey" type="password" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="temp">溫度</label>
+          <input id="temp" type="number" min="0" max="2" step="0.1" value="0.8">
+        </div>
+        <div class="field">
+          <label for="maxTokens">每回合上限（token）</label>
+          <input id="maxTokens" type="number" min="256" max="32768" step="256" value="4096">
+        </div>
+        <div class="field">
+          <label for="keepFull">保留全文的回合數</label>
+          <input id="keepFull" type="number" min="1" max="20" step="1" value="3">
+        </div>
+        <div class="field check">
+          <label><input id="noThink" type="checkbox"> 關閉思考（Qwen3 的 /no_think）</label>
+        </div>
+      </div>
+      <p class="hint">更早的回合只把一句摘要交給模型，避免超過模型的上下文長度。思考模式比較慢，但推演通常比較合理。</p>
+      <div class="row">
+        <button type="button" id="test" class="btn small">測試連線</button>
+        <span id="testMsg" class="msg" role="status"></span>
+      </div>
+      <details class="help">
+        <summary>怎麼接上 LM Studio</summary>
+        <ol>
+          <li>在 LM Studio 載入模型（例如 Qwen），到 Developer 分頁按 Start Server（預設網址 <code>http://localhost:1234</code>）。</li>
+          <li>在伺服器設定裡打開 <b>Enable CORS</b>，網頁才能從瀏覽器連過去。</li>
+          <li>用線上版時，Chrome 可能會問是否允許這個網站「存取本機網路上的裝置」，按允許。</li>
+          <li>線上版連不上（例如 Safari 擋掉從 https 網頁連 http），改在自己電腦上開這個頁面：在 repo 根目錄執行 <code>python3 -m http.server -d public 8000</code>，再開 <code>http://localhost:8000/ancient-world/whatif.html</code>。</li>
+          <li>模型在別台電腦時，把網址改成那台電腦的位址，並在 LM Studio 打開「Serve on Local Network」。</li>
+        </ol>
+      </details>
+    </details>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p>推演內容是 AI 依史實與常理產生的虛構情節，不是史實。參考資料取自本站的古典世界歷史地圖（疆域與簡介粗略，部分未查證），來源與授權見<a href="./">地圖頁</a>的頁尾。</p>
+  <p>你的設定和推演紀錄只存在這個瀏覽器（localStorage），除了你設定的 AI 網址之外不會送到任何地方。</p>
+  <p><a href="../">← 回 kioo 站台總覽</a></p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script src="whatif-core.js"></script>
+<script src="whatif.js"></script>
+</body>
+</html>
