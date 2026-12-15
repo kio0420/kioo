@@ -113,9 +113,12 @@ const cmp = { text: '', name: '' };
 
 function cmpBars(axis: Axis, c: Comparison, own: string, other: string, top: boolean): HTMLElement {
   const d = c.diffs.find((x) => x.axis === axis.id)!;
+  const zh = getLang() === 'zh';
+  const colon = zh ? '：' : ': ';
+  const sep = zh ? '，' : ', ';
   const bar = (who: string, v: number, cls: string) => h('div', { class: 'cmp-bar-row' },
     h('span', { class: 'cmp-who' }, who),
-    h('span', { class: 'cmp-track', role: 'img', 'aria-label': `${who}: ${poleName(axis.first)} ${Math.round(v)}%, ${poleName(axis.second)} ${100 - Math.round(v)}%` },
+    h('span', { class: 'cmp-track', role: 'img', 'aria-label': `${who}${colon}${poleName(axis.first)} ${Math.round(v)}%${sep}${poleName(axis.second)} ${100 - Math.round(v)}%` },
       h('span', { class: `cmp-fill ${cls}`, style: `width:${Math.min(100, Math.max(0, Math.round(v)))}%` })),
     h('span', { class: 'cmp-val' }, pct(v)));
   const gap = Math.round(Math.abs(d.diff));
