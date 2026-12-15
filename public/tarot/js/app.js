@@ -80,18 +80,23 @@
     return card.arcana === "major" ? "✦" : SUITS[card.suit].symbol;
   }
 
-  function cardHtml(card, { reversed = false, faceUp = false, small = false } = {}) {
-    const suitClass = card ? "suit-" + (card.suit || "major") : "";
-    const front = card ? `
-      <div class="face front ${suitClass}">
+  function frontInnerHtml(card) {
+    return `
         <div class="face-content">
           <img class="card-art" src="img/cards/${escapeHtml(card.id)}.jpg" alt="" loading="lazy" decoding="async">
           <span class="corner">${cardLabel(card)}</span>
           <span class="symbol">${cardSymbol(card)}</span>
           <span class="cname">${escapeHtml(card.name)}</span>
           <span class="ename">${escapeHtml(card.nameEn)}</span>
-        </div>
-      </div>` : "";
+        </div>`;
+  }
+
+  // 牌面朝下時不放任何正面內容（牌名、牌圖），翻牌時才由 revealCard 填入，避免螢幕閱讀器或原始碼提前洩漏
+  function cardHtml(card, { reversed = false, faceUp = false, small = false } = {}) {
+    const suitClass = card ? "suit-" + (card.suit || "major") : "";
+    let front = "";
+    if (card && faceUp) front = `<div class="face front ${suitClass}">${frontInnerHtml(card)}</div>`;
+    else if (card) front = `<div class="face front sealed"></div>`;
     return `
       <div class="tcard ${faceUp ? "flipped" : ""} ${reversed ? "reversed" : ""} ${small ? "small" : ""}">
         <div class="inner">
@@ -100,6 +105,26 @@
         </div>
       </div>`;
   }
+
+  function revealCard(tcard, card) {
+    const front = $(".face.front", tcard);
+    if (front && front.classList.contains("sealed")) {
+      front.className = "face front suit-" + (card.suit || "major");
+      front.innerHTML = frontInnerHtml(card);
+      tcard.classList.add("revealing"); // 只有真的當場翻開才放金光
+    }
+    tcard.classList.add("flipped");
+  }
+
+  // 抽到的牌先在背景預載圖片，翻牌時就不會看到空白
+  function preloadArt(card) {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = `img/cards/${card.id}.jpg`;
+  }
+
+  const reduceMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion() ? 0 : ms));
 
   function orientationText(reversed) {
     return reversed ? "逆位" : "正位";
@@ -123,7 +148,10 @@
 
   // ---------- 分頁 ----------
   function showView(name) {
-    $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
+    $$(".tab").forEach((t) => {
+      t.classList.toggle("active", t.dataset.view === name);
+      t.setAttribute("aria-selected", String(t.dataset.view === name));
+    });
     $$(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + name));
     document.dispatchEvent(new CustomEvent("tarot:view", { detail: name }));
   }
@@ -141,9 +169,15 @@
   }
 
   // ---------- 占卜 ----------
+  // 流程：洗牌 → 從扇形牌中親手選牌（牌飛到牌陣位置）→ 逐張翻牌 → 解讀
+  const FAN_SIZE = 22;
   let currentSpread = SPREADS[0];
   let currentDraw = [];
   let currentMeta = {};
+  let phase = "idle"; // idle | shuffling | picking | dealt | done
+  let ritualToken = 0; // 換牌陣或重新洗牌時作廢進行中的動畫
+  let deck = [];
+  let allowReversed = true;
 
   function initReading() {
     const list = $("#spread-list");
@@ -157,73 +191,293 @@
     });
     selectSpread(currentSpread.id);
 
-    $("#btn-draw").addEventListener("click", draw);
-    $("#btn-reveal").addEventListener("click", () => {
-      $$("#board .slot").forEach((slot, i) => flipSlot(slot, i));
+    $("#btn-draw").addEventListener("click", startRitual);
+    $("#btn-reveal").addEventListener("click", revealAll);
+    $("#btn-auto").addEventListener("click", autoPick);
+    $("#fan").addEventListener("click", (e) => {
+      const btn = e.target.closest(".fan-card");
+      if (btn) pickFromFan(btn);
     });
+
+    const board = $("#board");
+    const activate = (e) => {
+      const slot = e.target.closest(".slot[data-index]");
+      if (!slot || !slot.hasAttribute("tabindex")) return;
+      if (e.type === "keydown") {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+      }
+      onSlot(slot, Number(slot.dataset.index));
+    };
+    board.addEventListener("click", activate);
+    board.addEventListener("keydown", activate);
   }
 
   function selectSpread(id) {
     currentSpread = SPREADS.find((s) => s.id === id);
     $$(".spread-btn").forEach((b) => b.classList.toggle("active", b.dataset.id === id));
     $("#spread-desc").textContent = currentSpread.desc;
-    renderBoard(false);
+    resetRitual();
+  }
+
+  function resetRitual() {
+    ritualToken++;
+    phase = "idle";
+    currentDraw = [];
+    $(".ritual").hidden = true;
+    $("#fan").innerHTML = "";
+    renderBoard();
     $("#result").innerHTML = "";
     $("#btn-reveal").hidden = true;
     $("#board-hint").hidden = true;
+    $("#board-swipe").hidden = true;
+    $("#btn-draw").textContent = "洗牌，開始占卜";
   }
 
-  function renderBoard(withCards) {
+  function setGuide(html) {
+    $("#ritual-guide").innerHTML = html;
+  }
+
+  function posName(i) {
+    return `第 ${i + 1} 張・${currentSpread.positions[i].name}`;
+  }
+
+  function renderBoard() {
     const s = currentSpread;
     const board = $("#board");
     board.className = "board spread-" + s.id;
     board.style.setProperty("--cols", s.cols);
     board.style.setProperty("--rows", s.rows);
     board.innerHTML = s.positions.map((p, i) => {
-      const draw = withCards ? currentDraw[i] : null;
+      const next = s.positions[i + 1];
       return `
-        <div class="slot ${p.cross ? "cross" : ""} ${withCards ? "dealt" : "empty"}"
-             style="grid-column:${p.col};grid-row:${p.row};animation-delay:${i * 90}ms"
-             data-index="${i}">
-          ${withCards ? cardHtml(draw.card, { reversed: draw.reversed }) : `<div class="placeholder">${i + 1}</div>`}
-          <span class="pos-label">${i + 1}. ${p.name}${s.positions[i + 1] && s.positions[i + 1].cross ? ` ／ ${i + 2}. ${s.positions[i + 1].name}` : ""}</span>
+        <div class="slot empty ${p.cross ? "cross" : ""}" style="grid-column:${p.col};grid-row:${p.row}" data-index="${i}">
+          <div class="placeholder">${i + 1}</div>
+          <span class="pos-label">${i + 1}. ${p.name}${next && next.cross ? `<span class="pos-label-extra"> ／ ${i + 2}. ${next.name}</span>` : ""}</span>
         </div>`;
     }).join("");
+    $("#board-swipe").textContent = `左右滑動，查看全部 ${s.positions.length} 個位置`;
+  }
 
-    if (withCards) {
-      $$(".slot", board).forEach((slot, i) => {
-        slot.addEventListener("click", () => flipSlot(slot, i));
-      });
+  function slotEl(i) {
+    return $(`#board .slot[data-index="${i}"]`);
+  }
+
+  function nextEmpty() {
+    return currentDraw.findIndex((d) => !d);
+  }
+
+  function markNextSlot() {
+    $$("#board .slot").forEach((sl) => sl.classList.remove("next"));
+    const i = nextEmpty();
+    if (i >= 0) slotEl(i).classList.add("next");
+  }
+
+  // 捲到元素位置；頁首是固定的，要扣掉它的高度才不會被擋住
+  function scrollToEl(el, block = "start") {
+    if (!el) return;
+    const behavior = reduceMotion() ? "auto" : "smooth";
+    if (block !== "start") { el.scrollIntoView({ behavior, block }); return; }
+    const header = $(".site-header");
+    const top = el.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior });
+  }
+
+  async function startRitual() {
+    const token = ++ritualToken;
+    allowReversed = $("#allow-reversed").checked;
+    deck = shuffle(CARDS);
+    currentDraw = currentSpread.positions.map(() => null);
+    currentMeta = { question: $("#question").value.trim(), topic: $("#topic").value, recordId: null };
+    phase = "shuffling";
+    renderBoard();
+    $("#result").innerHTML = "";
+    $("#btn-reveal").hidden = true;
+    $("#board-hint").hidden = true;
+    $("#board-swipe").hidden = true;
+    $("#btn-draw").textContent = "重新洗牌";
+
+    const ritual = $(".ritual");
+    ritual.hidden = false;
+    ritual.dataset.phase = "shuffling";
+    $("#btn-auto").hidden = true;
+    const q = currentMeta.question;
+    setGuide(`<span class="guide-main">閉上眼睛，在心裡默念你的問題</span>
+      ${q ? `<span class="guide-q">「${escapeHtml(q)}」</span>` : `<span class="guide-sub">沒有具體問題也沒關係，專注在此刻最在意的事</span>`}`);
+    $("#fan").innerHTML = `<div class="shuffle-stack" aria-hidden="true">${Array.from({ length: 5 }, () => cardHtml(null)).join("")}</div>`;
+    scrollToEl(ritual);
+
+    await wait(1900);
+    if (token !== ritualToken) return;
+    renderFan();
+  }
+
+  function renderFan() {
+    phase = "picking";
+    const ritual = $(".ritual");
+    ritual.dataset.phase = "picking";
+    $("#fan").innerHTML = Array.from({ length: FAN_SIZE }, (_, j) => `
+      <button type="button" class="fan-card" data-deck="${j}" style="--i:${j}" aria-label="牌堆中的第 ${j + 1} 張牌">
+        ${cardHtml(null)}
+      </button>`).join("");
+    $("#fan").style.setProperty("--n", FAN_SIZE);
+    $("#btn-auto").hidden = false;
+    updatePickGuide();
+    markNextSlot();
+  }
+
+  function updatePickGuide() {
+    const n = currentDraw.length;
+    const k = currentDraw.filter(Boolean).length;
+    const i = nextEmpty();
+    setGuide(`<span class="guide-main">憑直覺，從牌中選出 ${n} 張</span>
+      <span class="guide-sub">已選 ${k} / ${n}${i >= 0 ? `　下一張放在「${escapeHtml(currentSpread.positions[i].name)}」` : ""}</span>`);
+  }
+
+  function pickFromFan(btn) {
+    if (phase !== "picking" || btn.disabled) return;
+    const i = nextEmpty();
+    if (i < 0) return;
+    const card = deck[Number(btn.dataset.deck)];
+    currentDraw[i] = { card, reversed: allowReversed && randomInt(2) === 1, revealed: false };
+    preloadArt(card);
+    btn.disabled = true;
+    btn.classList.add("picked");
+    const slot = slotEl(i);
+    slot.classList.remove("empty", "next");
+    slot.classList.add("dealt");
+    $(".placeholder", slot).outerHTML = cardHtml(card, { reversed: currentDraw[i].reversed });
+    flyCard(btn, slot, currentSpread.positions[i].cross);
+
+    if (nextEmpty() < 0) finishPicking();
+    else {
+      updatePickGuide();
+      markNextSlot();
+      // 焦點移到下一張可選的牌，鍵盤使用者不用從頭找
+      const nextBtn = btn.nextElementSibling && !btn.nextElementSibling.disabled ? btn.nextElementSibling : $(".fan-card:not(:disabled)");
+      if (document.activeElement === btn && nextBtn) nextBtn.focus();
     }
   }
 
-  function draw() {
-    const allowReversed = $("#allow-reversed").checked;
-    const deck = shuffle(CARDS);
-    currentDraw = currentSpread.positions.map((_, i) => ({
-      card: deck[i],
-      reversed: allowReversed && randomInt(2) === 1,
-      revealed: false
-    }));
-    currentMeta = { question: $("#question").value.trim(), topic: $("#topic").value, recordId: null };
-    renderBoard(true);
+  // 被選中的牌從扇形飛到牌陣上的位置（只是視覺效果，用複製的節點做）
+  function flyCard(fromBtn, slot, cross) {
+    const target = $(".tcard", slot);
+    const land = () => { target.style.visibility = ""; target.classList.add("landed"); };
+    if (reduceMotion() || !fromBtn.animate) { land(); return; }
+    const carousel = slot.parentElement;
+    if (carousel.scrollWidth > carousel.clientWidth + 4) {
+      carousel.scrollTo({ left: slot.offsetLeft - (carousel.clientWidth - slot.offsetWidth) / 2, behavior: "auto" });
+    }
+    const fromCard = $(".tcard", fromBtn);
+    const from = fromCard.getBoundingClientRect();
+    const fromW = fromCard.offsetWidth;
+    const to = target.getBoundingClientRect(); // 橫置的牌外框會轉 90 度，只拿中心點
+    const ghost = document.createElement("div");
+    ghost.className = "fly-ghost";
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.innerHTML = cardHtml(null);
+    ghost.style.left = from.left + from.width / 2 - fromW / 2 + "px";
+    ghost.style.top = from.top + from.height / 2 - fromCard.offsetHeight / 2 + "px";
+    ghost.firstElementChild.style.setProperty("--cw", fromW + "px");
+    document.body.appendChild(ghost);
+    const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+    const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+    const sc = target.offsetWidth / fromW;
+    target.style.visibility = "hidden";
+    const anim = ghost.animate([
+      { transform: "translate(0, 0) scale(1) rotate(0deg)" },
+      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 50}px) scale(${(1 + sc) / 2}) rotate(${cross ? 45 : -8}deg)`, offset: 0.5 },
+      { transform: `translate(${dx}px, ${dy}px) scale(${sc}) rotate(${cross ? 90 : 0}deg)` }
+    ], { duration: 650, easing: "cubic-bezier(.3,.1,.2,1)" });
+    const done = () => { ghost.remove(); land(); };
+    anim.onfinish = done;
+    anim.oncancel = done;
+  }
+
+  async function autoPick() {
+    const token = ritualToken;
+    $("#btn-auto").disabled = true;
+    while (phase === "picking" && token === ritualToken) {
+      const left = $$(".fan-card:not(:disabled)");
+      if (!left.length) break;
+      pickFromFan(left[randomInt(left.length)]);
+      await wait(320);
+    }
+    $("#btn-auto").disabled = false;
+  }
+
+  async function finishPicking() {
+    const token = ritualToken;
+    phase = "dealt";
+    $("#btn-auto").hidden = true;
     renderResultSkeleton();
+    currentDraw.forEach((_, i) => {
+      const slot = slotEl(i);
+      slot.setAttribute("role", "button");
+      slot.setAttribute("tabindex", "0");
+      slot.setAttribute("aria-label", `${posName(i)}，尚未翻開`);
+    });
+    setGuide(`<span class="guide-main">牌已就位</span>
+      <span class="guide-sub">依序翻開每一張，聆聽它在這個位置想說的話</span>`);
+    await wait(700);
+    if (token !== ritualToken) return;
+    $(".ritual").dataset.phase = "dealt";
+    $("#fan").innerHTML = "";
     $("#btn-reveal").hidden = false;
     $("#board-hint").hidden = false;
-    $("#btn-draw").textContent = "重新抽牌";
+    $("#board-swipe").hidden = false;
+    scrollToEl($("#board"), "start");
+    const first = slotEl(0);
+    // 焦點原本在扇形牌上（已被移除）時，移到第一張牌，鍵盤使用者可以直接按 Enter 翻牌
+    if (first && (!document.activeElement || document.activeElement === document.body)) first.focus({ preventScroll: true });
+  }
+
+  function onSlot(slot, i) {
+    if (phase !== "dealt" && phase !== "done") return;
+    const d = currentDraw[i];
+    if (!d) return;
+    if (!d.revealed) flipSlot(slot, i);
+    else {
+      const entry = $(`#result [data-index="${i}"]`);
+      scrollToEl(entry, "center");
+      if (entry) entry.focus({ preventScroll: true });
+    }
+  }
+
+  async function revealAll() {
+    const token = ritualToken;
+    $("#btn-reveal").disabled = true;
+    for (let i = 0; i < currentDraw.length; i++) {
+      if (token !== ritualToken) break;
+      if (currentDraw[i] && !currentDraw[i].revealed) {
+        flipSlot(slotEl(i), i);
+        await wait(520);
+      }
+    }
+    $("#btn-reveal").disabled = false;
   }
 
   function flipSlot(slot, i) {
     const d = currentDraw[i];
-    if (!d || d.revealed) return;
+    if (!d || d.revealed || phase !== "dealt") return;
     d.revealed = true;
-    $(".tcard", slot).classList.add("flipped");
+    revealCard($(".tcard", slot), d.card);
+    slot.setAttribute("aria-label", `${posName(i)}：${d.card.name}（${orientationText(d.reversed)}），按下查看解讀`);
+    const carousel = slot.parentElement;
+    if (carousel.scrollWidth > carousel.clientWidth + 4) {
+      carousel.scrollTo({ left: slot.offsetLeft - (carousel.clientWidth - slot.offsetWidth) / 2, behavior: reduceMotion() ? "auto" : "smooth" });
+    }
     const entry = $(`#result [data-index="${i}"]`);
     entry.innerHTML = interpretationHtml(i);
+    entry.hidden = false;
     entry.classList.add("shown");
+    $("#result .result-waiting").hidden = true;
     if (currentDraw.every((x) => x.revealed)) {
+      phase = "done";
       $("#btn-reveal").hidden = true;
       $("#board-hint").hidden = true;
+      setGuide(`<span class="guide-main">牌面已全部揭示</span>
+        <span class="guide-sub">往下閱讀每個位置的解讀，點牌面可以直接跳到那一段</span>`);
       const record = buildRecord();
       const saved = window.TarotJournal ? window.TarotJournal.add(record) : false;
       currentMeta.recordId = record.id;
@@ -259,12 +513,10 @@
       <div class="panel">
         <h2>解讀</h2>
         ${q ? `<p class="question">問題：「${escapeHtml(q)}」</p>` : ""}
+        <p class="muted result-waiting">翻開牌後，解讀會依序出現在這裡。</p>
         <div class="entries">
           ${currentSpread.positions.map((p, i) => `
-            <article class="entry" data-index="${i}">
-              <h3>${i + 1}. ${p.name}</h3>
-              <p class="muted">${p.meaning}——尚未翻牌</p>
-            </article>`).join("")}
+            <article class="entry" data-index="${i}" tabindex="-1" hidden></article>`).join("")}
         </div>
         <div id="result-summary"></div>
       </div>`;
@@ -339,7 +591,7 @@
     box.innerHTML = cardHtml(card, { reversed: today.reversed });
 
     function reveal(save) {
-      $(".tcard", box).classList.add("flipped");
+      revealCard($(".tcard", box), card);
       box.removeAttribute("role");
       box.tabIndex = -1;
       $("#daily-text").innerHTML = `
@@ -357,6 +609,7 @@
     }
 
     if (log[key] && log[key].revealedAt) {
+      box.innerHTML = cardHtml(card, { reversed: today.reversed, faceUp: true });
       reveal(false);
       return;
     }
@@ -379,7 +632,7 @@
       const chip = e.target.closest(".chip");
       if (!chip) return;
       suitFilter = chip.dataset.suit;
-      $$(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+      $$(".chip", $("#suit-filter")).forEach((c) => c.classList.toggle("active", c === chip));
       renderLibrary();
     });
     $("#search").addEventListener("input", renderLibrary);
@@ -401,8 +654,9 @@
     });
     $("#library-grid").innerHTML = list.length
       ? list.map((c) => `
-        <button class="lib-item" data-card="${c.id}">
+        <button class="lib-item" data-card="${c.id}" aria-label="${escapeHtml(c.name)} ${escapeHtml(c.nameEn)}">
           ${cardHtml(c, { faceUp: true, small: true })}
+          <span class="lib-name" aria-hidden="true">${escapeHtml(c.name)}</span>
         </button>`).join("")
       : `<p class="muted">找不到符合的牌。</p>`;
   }
@@ -468,10 +722,11 @@
   }
 
   // ---------- 主題 ----------
-  const THEMES = { system: "◐ 跟隨系統", light: "☀ 淺色", dark: "☾ 深色" };
+  // 預設深色（夜空才有神秘感）；選「跟隨系統」才看系統的淺色／深色設定
+  const THEMES = { dark: "☾ 深色", light: "☀ 淺色", system: "◐ 跟隨系統" };
 
   function applyTheme(t) {
-    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    if (t === "light" || t === "system") document.documentElement.setAttribute("data-theme", t);
     else document.documentElement.removeAttribute("data-theme");
     const btn = $("#theme-toggle");
     btn.textContent = THEMES[t];
@@ -479,13 +734,13 @@
   }
 
   function initTheme() {
-    let t = window.TarotStore.get("theme", "system");
-    if (!Object.prototype.hasOwnProperty.call(THEMES, t)) t = "system"; // 只認自有鍵（"constructor" 等原型屬性不算）
+    let t = window.TarotStore.get("theme", "dark");
+    if (!Object.prototype.hasOwnProperty.call(THEMES, t)) t = "dark"; // 只認自有鍵（"constructor" 等原型屬性不算）
     applyTheme(t);
     $("#theme-toggle").addEventListener("click", () => {
       const order = Object.keys(THEMES);
       t = order[(order.indexOf(t) + 1) % order.length];
-      if (t === "system") window.TarotStore.remove("theme");
+      if (t === "dark") window.TarotStore.remove("theme");
       else window.TarotStore.set("theme", t);
       applyTheme(t);
     });

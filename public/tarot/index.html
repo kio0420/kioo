@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>星語塔羅</title>
   <!-- CSP: the sha256 is the theme script below; recompute it if that script changes. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-K/c+nhEM1Zox/Yp5Ljb7GrCc48S1Bik6Q4UQLykpLIA='; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WqAcE7ISPyLlaZJUtNkY0gNgPTyDR/Xx8xOjOq+gzsM='; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>
     // 在樣式載入前套用主題，避免閃爍
     try {
       var t = JSON.parse(localStorage.getItem("tarot.theme"));
-      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      if (t === "light" || t === "system") document.documentElement.setAttribute("data-theme", t);
     } catch (e) {}
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
@@ -24,12 +24,12 @@
   <header class="site-header">
     <h1 class="logo">✦ 星語塔羅</h1>
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-view="reading" role="tab">塔羅占卜</button>
-      <button class="tab" data-view="library" role="tab">牌義圖鑑</button>
-      <button class="tab" data-view="quiz" role="tab">學習測驗</button>
-      <button class="tab" data-view="journal" role="tab">我的紀錄</button>
+      <button class="tab active" data-view="reading" role="tab" aria-selected="true">塔羅占卜</button>
+      <button class="tab" data-view="library" role="tab" aria-selected="false">牌義圖鑑</button>
+      <button class="tab" data-view="quiz" role="tab" aria-selected="false">學習測驗</button>
+      <button class="tab" data-view="journal" role="tab" aria-selected="false">我的紀錄</button>
     </nav>
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換深色／淺色主題"></button>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換主題（深色、淺色、跟隨系統）"></button>
   </header>
 
   <main>
@@ -68,13 +68,23 @@
         </div>
 
         <div class="actions">
-          <button id="btn-draw" class="btn primary">洗牌並抽牌</button>
-          <button id="btn-reveal" class="btn" hidden>全部翻開</button>
+          <button id="btn-draw" class="btn primary">洗牌，開始占卜</button>
         </div>
       </div>
 
-      <div id="board" class="board" aria-live="polite"></div>
-      <p id="board-hint" class="muted center" hidden>點擊牌面即可翻牌</p>
+      <!-- 抽牌儀式：洗牌 → 扇形選牌（js/app.js 控制） -->
+      <div class="ritual" hidden>
+        <p id="ritual-guide" class="ritual-guide" aria-live="polite"></p>
+        <div id="fan" class="fan"></div>
+        <div class="ritual-actions"><button id="btn-auto" class="btn small" type="button" hidden>交給直覺，替我抽完</button></div>
+      </div>
+
+      <p id="board-swipe" class="board-swipe muted center" hidden></p>
+      <div id="board" class="board"></div>
+      <div class="board-actions">
+        <p id="board-hint" class="muted" hidden>點牌面翻開，或用 Tab 選到牌再按 Enter</p>
+        <button id="btn-reveal" class="btn" type="button" hidden>依序全部翻開</button>
+      </div>
       <div id="result" class="result"></div>
     </section>
 
