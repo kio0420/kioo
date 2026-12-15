@@ -14,7 +14,7 @@ import { clearProgress, loadProgress, saveAnswerRecord, saveProgress, type Progr
 const MODES: Mode[] = ['full', 'quick', 'mini'];
 const cap = (m: Mode) => m.charAt(0).toUpperCase() + m.slice(1);
 
-function startState(mode: Mode, ed: Edition, scale: Scale): Progress {
+function startState(mode: Mode, ed: Edition, scale: Scale): { state: Progress; resumed: boolean } {
   const questions = questionsFor(ed);
   const saved = loadProgress(mode, Date.now(), ed, scale);
   if (saved) {
@@ -23,11 +23,11 @@ function startState(mode: Mode, ed: Edition, scale: Scale): Progress {
       // keep only answers to questions of this quiz
       const ids = new Set(qz.items.map((q) => q.id));
       for (const k of Object.keys(saved.answers)) if (!ids.has(k)) delete saved.answers[k];
-      return saved;
+      return { state: saved, resumed: saved.index > 0 || Object.keys(saved.answers).length > 0 };
     }
     clearProgress(mode, ed, scale);
   }
-  return { mode, seed: randomSeed(), answers: {}, index: 0, ed, ...(scale === 9 ? { scale } : {}) };
+  return { state: { mode, seed: randomSeed(), answers: {}, index: 0, ed, ...(scale === 9 ? { scale } : {}) }, resumed: false };
 }
 
 export function render(): void {
@@ -41,9 +41,13 @@ export function render(): void {
   let quiz: Quiz | null = null;
   let body: HTMLElement | null = null;
   let keyHandler: ((e: KeyboardEvent) => void) | null = null;
+  /** True right after silently picking up saved progress; shown once as a note, cleared on the next move. */
+  let resumed = false;
 
   const init = () => {
-    state = startState(mode!, ed, scale);
+    const st = startState(mode!, ed, scale);
+    state = st.state;
+    resumed = st.resumed;
     quiz = buildQuiz(questions, mode!, { seed: state.seed });
   };
 
@@ -69,16 +73,34 @@ export function render(): void {
     location.href = `result.html?${enc}${edQuery(ed)}`;
   };
 
-  const answer = (v: number) => {
+  /** Move past the current question; past the last one, finish. */
+  const advance = () => {
     const s = state!, items = quiz!.items;
-    s.answers[items[s.index].id] = v;
+    resumed = false;
     if (s.index >= items.length - 1) { finish(); return; }
     s.index += 1;
     saveProgress(s);
     draw();
   };
+  const answer = (v: number) => {
+    const s = state!, items = quiz!.items;
+    s.answers[items[s.index].id] = v;
+    advance();
+  };
+  /** Skipped questions stay unanswered and are left out of the score. */
+  const skip = () => {
+    const s = state!, items = quiz!.items;
+    delete s.answers[items[s.index].id];
+    advance();
+  };
+  /** Forward again after going back, keeping the answer already given. */
+  const next = () => {
+    const s = state!, items = quiz!.items;
+    if (s.answers[items[s.index].id] !== undefined) advance();
+  };
   const back = () => {
     const s = state!;
+    resumed = false;
     if (s.index > 0) { s.index -= 1; saveProgress(s); draw(); }
   };
 
@@ -97,8 +119,11 @@ export function render(): void {
     const q = items[s.index];
     const n = s.index + 1;
     const cur = s.answers[q.id];
+    const answered = Object.keys(s.answers).length;
+    const last = s.index >= total - 1;
     body.append(
       ...(scale === 9 ? [h('p', { class: 'beta-badge', role: 'note' }, t('scaleBadge'))] : []),
+      ...(resumed ? [h('p', { class: 'notice resume-note', role: 'status' }, t('resumedNote', { n: answered }))] : []),
       h('div', { class: 'progress-meta' },
         h('span', { class: 'qcount', 'aria-live': 'polite' },
           getLang() === 'zh' ? `${n} / ${total}` : `${t('qOf')} ${n} ${t('qProgress')} ${total}`),
@@ -111,13 +136,19 @@ export function render(): void {
       h('h2', { class: 'statement', id: 'stmt', tabindex: '-1' }, qText(q)),
       h('div', { class: 'answers' + (scale === 9 ? ' s9' : ''), role: 'group', 'aria-labelledby': 'stmt' },
         options.map((o, i) => h('button', {
-          type: 'button', class: 'answer lvl-' + Math.round(Math.abs(o.value) * 2) + (cur === o.value ? ' selected' : ''),
+          type: 'button',
+          class: 'answer lvl-' + Math.round(Math.abs(o.value) * 2) + (o.value > 0 ? ' pos' : o.value < 0 ? ' neg' : ' zero')
+            + (cur === o.value ? ' selected' : ''),
           'aria-pressed': cur === o.value ? 'true' : 'false',
           'data-value': String(o.value),
           onclick: () => answer(o.value),
         }, h('kbd', { 'aria-hidden': 'true' }, String(i + 1)), getLang() === 'zh' ? o.zh : o.en))),
       h('div', { class: 'quiz-actions' },
-        h('button', { type: 'button', class: 'btn', disabled: s.index === 0, onclick: back }, '← ' + t('prev')),
+        h('div', { class: 'quiz-nav' },
+          h('button', { type: 'button', class: 'btn', disabled: s.index === 0, onclick: back }, '← ' + t('prev')),
+          h('button', { type: 'button', class: 'btn btn-quiet', onclick: skip }, t(last ? 'qSkipFinish' : 'qSkip')),
+          h('button', { type: 'button', class: 'btn', disabled: cur === undefined, onclick: next },
+            (last ? t('qFinish') : t('qNext')) + ' →')),
         h('button', {
           type: 'button', class: 'btn btn-quiet',
           onclick: () => {
@@ -153,7 +184,9 @@ export function render(): void {
       keyHandler = (e: KeyboardEvent) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         if (/^[1-9]$/.test(e.key) && Number(e.key) <= options.length) answer(options[Number(e.key) - 1].value);
+        else if (e.key === '0') skip();
         else if (e.key === 'ArrowLeft') back();
+        else if (e.key === 'ArrowRight') next();
       };
       document.addEventListener('keydown', keyHandler);
     },
