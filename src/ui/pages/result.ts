@@ -1,10 +1,10 @@
 import {
   MODE_CONFIG, answerStyle, buildQuiz, decodeResult, encodeResult, definingViews, getLabel, matchFigures,
-  matchIdeologies, resultSentence, styleSummary, typeName,
+  matchEntities, matchIdeologies, resultSentence, styleSummary, typeName,
   type AnswerStyle, type Axis, type Mode, type Question, type Scale, type Scores, type StyleSummary,
 } from '../../engine';
 import {
-  axes, CATEGORIES, countries, countryDisclaimer, figName, parties, partyDisclaimer, qText, questionsFor, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
+  axes, CATEGORIES, countries, countryDisclaimer, figName, parties, partyDisclaimer, polityName, qText, questionsFor, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
 } from '../data';
 import { mascotSvg, mascotTwSvg } from '../art';
 import { edFromSearch, edQuery, type Edition } from '../edition';
@@ -14,8 +14,8 @@ import { mountPage } from '../layout';
 import { downloadText } from '../download';
 import { exportFilename, toCsv, toJson, type ExportInput } from '../export';
 import { clearAnswerRecords, loadAnswerRecord } from '../storage';
-import { bindPrint, cardSection, categorySection, compareSection, countrySection, partySection, uniquenessSection } from '../result-sections';
-import type { ShareCardData } from '../share-card';
+import { bindPrint, cardSection, categorySection, compareSection, countrySection, partySection, POLITY_MIN_SHARED, uniquenessSection } from '../result-sections';
+import { posterQuadrant, type ShareCardData } from '../share-card';
 
 const cap = (m: Mode) => m.charAt(0).toUpperCase() + m.slice(1);
 const pct = (n: number) => `${Math.round(n)}%`;
@@ -291,31 +291,62 @@ export function render(): void {
 
       wrap.append(downloadSection(res, ed, typeName(scores, axes, lang)));
 
+      // Share a canonical URL rebuilt from the decoded result, never location.href: extra
+      // query parameters or a fragment on the current URL must not be passed along.
+      const shareUrl = new URL(`result.html?${encodeResult(res)}${edQuery(ed)}`, location.href).href;
+
       bindPrint();
       wrap.append(cardSection((): ShareCardData => {
-        const site = location.origin + location.pathname.replace(/[^/]*$/, '');
+        const site = (location.host + location.pathname.replace(/[^/]*$/, '')).replace(/\/$/, '');
+        const axisOf = (id: string) => axes.find((a) => a.id === id);
+        const eqAxis = axisOf('equality-markets'), secAxis = axisOf('security-freedom');
+        const cx = 100 - (scores['equality-markets'] ?? 50), cy = scores['security-freedom'] ?? 50;
+        const firstSentence = (s: string) => (s.match(/^.*?(?:。|\. |$)/)?.[0] ?? s).trim();
+        const ctys = matchEntities(scores, countries.filter((c) => c.era === 'current'), {
+          axes: axes.map((a) => a.id), minShared: POLITY_MIN_SHARED, k: 3,
+        });
         return {
-          siteName: t('siteName'),
-          typeLabel: t('typeLabel'),
+          siteName: t('siteShort'),
+          resultLabel: t('cardResult'),
+          twLabel: ed === 'tw' ? t('cardTw') : '',
+          quadrantLabel: t('cardQuad_' + posterQuadrant(cx, cy)),
           typeName: typeName(scores, axes, lang),
           sentence: resultSentence(scores, axes, lang).text,
-          axes: axes.map((a) => ({ n1: poleName(a.first), n2: poleName(a.second), p1: scores[a.id] ?? 50 })),
-          closestLabel: t('cardClosest'),
-          ideologyLabel: t('cardIdeo'),
-          ideology: ideo[0] ? ideoName(ideo[0].ideology) : '-',
-          figureLabel: t('cardFig'),
-          figure: figs[0] ? figName(figs[0].figure) : '-',
+          ideoTitle: t('cardIdeo'),
+          simLabel: t('similarity'),
+          ideologies: ideo.map((m) => ({ name: ideoName(m.ideology), sim: m.similarity })),
+          ideoDesc: ideo[0] ? firstSentence(ideoDesc(ideo[0].ideology)) : '',
+          axesTitle: t('cardAxes'),
+          axes: axes.map((a) => {
+            const s = scores[a.id] ?? 50;
+            const first = s >= 50;
+            return {
+              name: poleName(first ? a.first : a.second),
+              pct: first ? s : 100 - s,
+              cat: (CATEGORIES as readonly string[]).indexOf(a.category),
+            };
+          }),
+          figTitle: t('cardFig'),
+          figures: figs.map((m) => ({ name: figName(m.figure), sim: m.similarity })),
+          ctyTitle: t('cardCty'),
+          countries: ctys.map((m) => ({ name: polityName(m.entity), sim: m.similarity })),
+          compassTitle: t('cardCompass'),
+          compass: {
+            x: cx, y: cy,
+            top: secAxis ? poleName(secAxis.first) : '',
+            bottom: secAxis ? poleName(secAxis.second) : '',
+            left: eqAxis ? poleName(eqAxis.first) : '',
+            right: eqAxis ? poleName(eqAxis.second) : '',
+          },
+          footerLead: t('cardLead'),
           url: site,
-          twLabel: ed === 'tw' ? t('cardTw') : '',
+          qrText: shareUrl,
           disclaimer: t('cardDisclaimer'),
         };
       }));
 
       wrap.append(compareSection(res, axes));
 
-      // Share a canonical URL rebuilt from the decoded result, never location.href: extra
-      // query parameters or a fragment on the current URL must not be passed along.
-      const shareUrl = new URL(`result.html?${encodeResult(res)}${edQuery(ed)}`, location.href).href;
       const urlInput = h('input', {
         type: 'text', readonly: true, class: 'url', value: shareUrl, 'aria-label': t('share'),
       }) as HTMLInputElement;
