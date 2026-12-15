@@ -1,6 +1,6 @@
 # kioo
 
-一個 repo 裡放了七個各自獨立的小網站，一起發布在 GitHub Pages：**https://kio0420.github.io/kioo/**
+一個 repo 裡放了幾個各自獨立的小網站，一起發布在 GitHub Pages：**https://kio0420.github.io/kioo/**
 
 - [網站一覽](#網站一覽)
 - [目錄結構](#目錄結構)

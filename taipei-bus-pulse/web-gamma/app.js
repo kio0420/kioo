@@ -565,6 +565,20 @@ function showMapNote(msg) {
   el.hidden = !msg;
 }
 
+// On phones the panel is a bottom sheet over the map: keep controls and fitted routes above it.
+// Gamma: set up before the map, so the legend sits above the sheet even if the map fails
+// (in the beta a map error stopped the script before this ran, and the legend covered the hint).
+const mobileQuery = window.matchMedia("(max-width: 720px)");
+function panelInset() {
+  return mobileQuery.matches ? $("panel").offsetHeight : 0;
+}
+function syncPanelInset() {
+  document.documentElement.style.setProperty("--panel-h", `${panelInset()}px`);
+}
+new ResizeObserver(syncPanelInset).observe($("panel"));
+mobileQuery.addEventListener("change", syncPanelInset);
+syncPanelInset();
+
 function createMap() {
   if (typeof maplibregl === "undefined") throw new Error("地圖程式庫沒有載入（可能被網路或外掛封鎖）");
   if (!webglSupported()) throw new Error("這個瀏覽器或裝置不支援 WebGL");
@@ -1107,16 +1121,6 @@ document.addEventListener("visibilitychange", () => {
   else clearTimeout(state.timer);
 });
 
-// On phones the panel is a bottom sheet over the map: keep controls and fitted routes above it.
-const mobileQuery = window.matchMedia("(max-width: 720px)");
-function panelInset() {
-  return mobileQuery.matches ? $("panel").offsetHeight : 0;
-}
-function syncPanelInset() {
-  document.documentElement.style.setProperty("--panel-h", `${panelInset()}px`);
-}
-new ResizeObserver(syncPanelInset).observe($("panel"));
-mobileQuery.addEventListener("change", syncPanelInset);
 
 // Trip planner: stop lists come from a DirectSource (also when the page itself uses the API).
 let plannerSource = null;
