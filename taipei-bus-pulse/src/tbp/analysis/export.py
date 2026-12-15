@@ -146,13 +146,16 @@ def _export(
         log.warning("%s", msg)
         return ExportResult(False, message=msg)
 
+    # Label the range by the days actually included, so a weekday export that ends on a
+    # Sunday is not shown as running through that Sunday.
+    first, last = _data_span(con, rng, found) or (start, end)
     out.mkdir(parents=True, exist_ok=True)
     files: list[Path] = []
     stats: dict[str, Any] = {
         "version": SCHEMA_VERSION,
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
-        "from": start.isoformat(),
-        "to": end.isoformat(),
+        "from": first.isoformat(),
+        "to": last.isoformat(),
         "sample_note": sample_note,
         "days": days,
         "min_samples": MIN_SAMPLES,
@@ -190,6 +193,21 @@ def _export(
     files.insert(0, _write(out / "stats.json", stats))
     log.info("exported %s..%s (%s) to %s", start, end, ", ".join(c.value for c in found), out)
     return ExportResult(True, files)
+
+
+def _data_span(
+    con: duckdb.DuckDBPyConnection, rng: str, cities: list[City]
+) -> tuple[date, date] | None:
+    """Return the first and last date with derived data inside ``rng`` for ``cities``."""
+    names = ", ".join(f"'{c.value}'" for c in cities)
+    parts = " UNION ALL ".join(
+        f"SELECT min(date) AS lo, max(date) AS hi FROM {t} WHERE {rng} AND city IN ({names})"
+        for t in ("stop_arrivals", "headways", "eta_accuracy", "segment_speeds")
+    )
+    row = con.execute(f"SELECT min(lo), max(hi) FROM ({parts})").fetchone()
+    if not row or row[0] is None:
+        return None
+    return row[0], row[1]
 
 
 def _city_stats(con: duckdb.DuckDBPyConnection, city: City, rng: str) -> dict[str, Any]:

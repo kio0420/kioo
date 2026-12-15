@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -132,6 +132,13 @@ def test_export_by_day_type(report_settings: Settings, tmp_path: Path) -> None: 
     res = export_stats(report_settings, D, D, tmp_path / "a", days=same)
     assert res.has_data
     assert json.loads((tmp_path / "a" / "stats.json").read_text())["days"] == same
+    # The label covers only days with data: widening the range does not stretch it.
+    wide = export_stats(
+        report_settings, D - timedelta(days=3), D + timedelta(days=3), tmp_path / "w", days=same
+    )
+    assert wide.has_data
+    meta = json.loads((tmp_path / "w" / "stats.json").read_text())
+    assert (meta["from"], meta["to"]) == (D.isoformat(), D.isoformat())
     assert not export_stats(report_settings, D, D, tmp_path / "b", days=other).has_data
     with pytest.raises(ValueError):
         export_stats(report_settings, D, D, tmp_path / "c", days="holiday")
