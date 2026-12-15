@@ -2,18 +2,7 @@ import { mascotSvg } from '../art';
 import { h } from '../dom';
 import { getLang, t } from '../i18n';
 import { mountPage } from '../layout';
-
-const SITES = [
-  { href: 'axes.html', key: 'Axes' },
-  { href: 'tarot/', key: 'Tarot' },
-  { href: 'election-map/', key: 'Map' },
-  { href: 'us-election-map/', key: 'UsMap' },
-  { href: 'taipei-bus-pulse/', key: 'Bus' },
-  { href: 'taipei-bus-pulse-beta/', key: 'BusBeta' },
-  { href: 'taipei-bus-pulse-gamma/', key: 'BusGamma' },
-  { href: 'china-map/', key: 'China' },
-  { href: 'ancient-world/', key: 'Ancient' },
-];
+import { SITES } from '../sites';
 
 export function render(): void {
   mountPage({
@@ -24,7 +13,7 @@ export function render(): void {
       wrap.append(h('section', { class: 'hero' },
         h('div', { class: 'hero-text' },
           h('h1', null, t('hubTitle')),
-          h('p', { class: 'lead' }, t('hubLead'))),
+          h('p', { class: 'lead' }, t('hubLead', { n: SITES.length }))),
         mascotSvg(getLang() === 'zh' ? '羅盤小夥伴吉祥物' : 'Compass buddy mascot', 'mascot mascot-hero')));
       wrap.append(h('ul', { class: 'site-grid', 'aria-label': t('hubTitle') }, SITES.map((s) =>
         h('li', null,
