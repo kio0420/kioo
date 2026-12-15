@@ -45,7 +45,22 @@
   try { if (localStorage.getItem('cnmap.script') === 's') script = 's'; } catch { /* storage blocked */ }
 
   // ---------- names ----------
-  const toT = (s) => (txMap.has(s) ? txMap.get(s) : [...s].map((c) => charMap.get(c) || c).join(''));
+  // OpenCC's general-text choices that are wrong in place names (江干区 → 江乾區, 临北回族乡 →
+  // 臨北迴族鄉, 松口镇 → 鬆口鎮…): key = simplified char + the converted char, value = the fix
+  const PLACE_FIX = { 于於: '于', 干幹: '干', 松鬆: '松', 布佈: '布', 台檯: '臺', 克剋: '克', 周週: '周', 拐柺: '拐', 凌淩: '凌' };
+  function fixPlace(s, t) {
+    const a = [...s], b = [...t];
+    if (a.length !== b.length) return t;
+    for (let i = 0; i < a.length; i++) {
+      const k = a[i] + b[i];
+      if (PLACE_FIX[k]) b[i] = PLACE_FIX[k];
+      else if (k === '斗鬥' && !/[奋战]/.test(a[i - 1] || '')) b[i] = '斗'; // 奋斗 → 奮鬥 stays
+      else if (k === '回迴' && a[i + 1] === '族') b[i] = '回';
+      else if (k === '干乾' && a[i - 1] === '江') b[i] = '干';
+    }
+    return b.join('');
+  }
+  const toT = (s) => fixPlace(s, txMap.has(s) ? txMap.get(s) : [...s].map((c) => charMap.get(c) || c).join(''));
   const nm = (s) => (script === 't' ? toT(s) : s);
   const name = (u) => (u ? nm(u.name) : nm('全国'));
 
@@ -174,7 +189,9 @@
     for (const u of [...PROV.values(), ...PREF.values(), ...CNTY.values()]) delete u.pts;
 
     READY = true;
-    initMap();
+    // without WebGL (old devices, hardware acceleration off) MapLibre throws here: keep the
+    // lists and search working and say why there is no map
+    try { initMap(); } catch (e) { console.error('map', e); noMap(); }
     renderPanel();
     loadTowns();
     txReady = loadTransport();
@@ -265,9 +282,20 @@
     };
   }
 
+  // the map cannot be drawn: keep a short notice where the map was, drop the map-only controls
+  function noMap(msg) {
+    map = null;
+    const el = $('#loading');
+    el.hidden = false;
+    el.textContent = msg || '這個瀏覽器無法顯示地圖（WebGL 沒有開啟或不支援）。仍可用搜尋和清單瀏覽各級行政區。';
+    $('.mapcard').classList.add('nomap');
+    $('#layers').hidden = true;
+    $('#zhome').hidden = true;
+  }
+
   function initMap() {
     $('#loading').hidden = true;
-    if (!window.maplibregl) { $('#loading').hidden = false; $('#loading').textContent = '地圖元件載入失敗，請重新整理。'; return; }
+    if (!window.maplibregl) { noMap('地圖元件載入失敗，請重新整理。仍可用搜尋和清單瀏覽各級行政區。'); return; }
     map = new maplibregl.Map({
       container: 'map', style: isDark() ? STYLES.dark : STYLES.light,
       bounds: HOME_BB, fitBoundsOptions: { padding: 20 }, minZoom: 2, maxZoom: 18,
