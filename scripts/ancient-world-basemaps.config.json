@@ -215,6 +215,15 @@
       "comment": "25..99 has no snapshot of its own: the world_bc1 Han area (the last snapshot before), as for every polity between snapshots",
       "clio": [
         "Han Dynasty"
+      ],
+      "carve": [
+        "chengjia",
+        "wei_xiao",
+        "hexi_dou",
+        "liu_yong",
+        "zhang_bu",
+        "peng_chong",
+        "lu_fang"
       ]
     },
     "xiongnu": {
@@ -281,7 +290,13 @@
       "clio": [
         "Kushan Empire",
         "Eastern Kushans",
-        "Western Kushans"
+        "Western Kushans",
+        {
+          "name": "Eastern Kushans",
+          "rowYear": 346,
+          "from": 347,
+          "to": 375
+        }
       ]
     },
     "shunga": {
@@ -332,11 +347,36 @@
     },
     "kalinga": {
       "names": [
-        "Kalinga"
+        "Kalinga",
+        {
+          "name": "Kalinga",
+          "from": -100,
+          "to": -2,
+          "snapshots": [
+            -1
+          ]
+        }
       ],
       "clio": [
         "Mahameghavahana Dynasty",
         "Kalinga"
+      ],
+      "carve": [
+        {
+          "id": "shunga",
+          "from": -100,
+          "to": -2
+        },
+        {
+          "id": "kanva",
+          "from": -100,
+          "to": -2
+        },
+        {
+          "id": "satavahana",
+          "from": -100,
+          "to": -2
+        }
       ]
     },
     "saka": {
@@ -388,21 +428,29 @@
         "yong_kingdom",
         "yin_kingdom",
         "changshan",
-        "jiaodong"
+        "jiaodong",
+        "han_kingdom_liu",
+        "yan_chuhan",
+        "wei_chuhan",
+        "zhao_chuhan"
       ]
     },
     "gengshi": {
       "names": [
         {
           "name": "Han",
-          "from": 24,
+          "from": 23,
           "to": 24,
           "snapshots": [
             -1
           ]
         }
       ],
-      "comment": "no snapshot for AD 24: the world_bc1 Han area (the former Xin realm), not the area Gengshi actually held"
+      "comment": "no snapshot for AD 24: the world_bc1 Han area (the former Xin realm), not the area Gengshi actually held",
+      "carve": [
+        "chengjia",
+        "xin"
+      ]
     },
     "anuradhapura": {
       "names": [
@@ -435,19 +483,29 @@
             95,
             36
           ],
+          "from": -27,
+          "to": -2,
+          "snapshots": [
+            -1
+          ]
+        },
+        {
+          "name": "Hindu kingdoms",
+          "bbox": [
+            74,
+            20.5,
+            95,
+            36
+          ],
           "from": -1
         },
         {
           "name": "Magadha",
-          "from": 200
+          "from": 200,
+          "to": 239
         }
       ],
       "yieldTo": [
-        "kushan",
-        "western_satraps",
-        "yaudheya",
-        "kushano_sasanian",
-        "indo_greek",
         "kanva",
         "magadha",
         "nanda",
@@ -461,7 +519,22 @@
         "surasena",
         "panchala",
         "vatsa",
-        "ashmaka"
+        "ashmaka",
+        {
+          "id": "gupta",
+          "from": 240
+        }
+      ],
+      "carve": [
+        "saka",
+        "indo_greek",
+        "kushan",
+        "western_satraps",
+        "yaudheya",
+        "kushano_sasanian",
+        "kalinga",
+        "satavahana",
+        "shunga"
       ]
     },
     "india_south": {
@@ -591,25 +664,25 @@
         }
       ],
       "clio": [
-        "Eastern Roman Empire"
-      ]
-    },
-    "three_kingdoms": {
-      "names": [
-        {
-          "name": "Han",
-          "from": 221,
-          "to": 279,
-          "snapshots": [
-            200
-          ]
-        }
+        "Eastern Roman Empire",
+        "Byzantine Empire"
       ],
-      "comment": "no snapshot shows Wei/Shu/Wu: the world_200 Han area",
-      "yieldTo": [
-        "cao_wei",
-        "shu_han",
-        "eastern_wu"
+      "carve": [
+        {
+          "id": "spoleto",
+          "from": 571,
+          "to": 576
+        },
+        {
+          "id": "first_bulgaria",
+          "from": 681,
+          "to": 690
+        },
+        {
+          "id": "crete_emirate",
+          "from": 827,
+          "to": 829
+        }
       ]
     },
     "western_jin": {
@@ -722,6 +795,13 @@
       "comment": "world_500 still labels the southern dynasty 'Jin Empire' (Jin ended 420)",
       "clio": [
         "Southern Qi"
+      ],
+      "carve": [
+        {
+          "id": "liang_dynasty",
+          "from": 502,
+          "to": 502
+        }
       ]
     },
     "northern_wei": {
@@ -753,10 +833,25 @@
     },
     "rouran": {
       "names": [
-        "Ruanruan"
+        "Ruanruan",
+        {
+          "name": "Ruanruan",
+          "from": 330,
+          "to": 399,
+          "snapshots": [
+            400
+          ]
+        }
       ],
       "clio": [
         "Rouran Khaganate"
+      ],
+      "carve": [
+        {
+          "id": "gokturk",
+          "from": 552,
+          "to": 555
+        }
       ]
     },
     "huns": {
@@ -807,14 +902,41 @@
       ],
       "clio": [
         "Sasanian Empire"
+      ],
+      "carve": [
+        {
+          "id": "dabuyid",
+          "from": 642,
+          "to": 651
+        },
+        {
+          "id": "rashidun",
+          "from": 632,
+          "to": 651
+        }
       ]
     },
     "gupta": {
       "names": [
-        "Gupta Empire"
+        "Gupta Empire",
+        {
+          "name": "Magadha",
+          "from": 240,
+          "to": 299,
+          "snapshots": [
+            200
+          ]
+        }
       ],
       "clio": [
         "Gupta Empire"
+      ],
+      "carve": [
+        {
+          "id": "kushan",
+          "from": 240,
+          "to": 299
+        }
       ]
     },
     "vakataka": {
@@ -836,6 +958,13 @@
       "clio": [
         "Visigoths",
         "Visigothic Kingdom"
+      ],
+      "carve": [
+        {
+          "id": "asturias",
+          "from": 718,
+          "to": 723
+        }
       ]
     },
     "ostrogoths": {
@@ -900,6 +1029,28 @@
         "Kingdom of the Franks",
         "(Kingdom of the Franks)",
         "(Merovingian Empire)"
+      ],
+      "carve": [
+        {
+          "id": "aquitaine",
+          "from": 660,
+          "to": 673
+        },
+        {
+          "id": "west_francia",
+          "from": 843,
+          "to": 843
+        },
+        {
+          "id": "east_francia",
+          "from": 843,
+          "to": 843
+        },
+        {
+          "id": "pamplona",
+          "from": 824,
+          "to": 843
+        }
       ]
     },
     "kush": {
@@ -1077,6 +1228,23 @@
     "anglo_saxons": {
       "clio": [
         "Anglo-Saxon England"
+      ],
+      "carve": [
+        {
+          "id": "mercia",
+          "from": 527,
+          "to": 533
+        },
+        {
+          "id": "essex",
+          "from": 527,
+          "to": 533
+        },
+        {
+          "id": "wessex",
+          "from": 519,
+          "to": 533
+        }
       ]
     },
     "kent": {
@@ -1107,7 +1275,8 @@
     },
     "lombards": {
       "clio": [
-        "Lombards"
+        "Lombards",
+        "Kingdom of the Lombards"
       ]
     },
     "hadhramaut": {
@@ -1187,7 +1356,8 @@
     },
     "pandya": {
       "clio": [
-        "Early Pandyas"
+        "Early Pandyas",
+        "Pandya Dynasty"
       ]
     },
     "chola": {
@@ -1222,7 +1392,13 @@
     },
     "kanva": {
       "clio": [
-        "Kanva Dynasty"
+        "Kanva Dynasty",
+        {
+          "name": "Shunga Empire",
+          "from": -73,
+          "to": -67,
+          "certainty": "low"
+        }
       ]
     },
     "osroene": {
@@ -1333,6 +1509,13 @@
     "maitraka": {
       "clio": [
         "Maitraka Dynasty"
+      ],
+      "carve": [
+        {
+          "id": "pratihara",
+          "from": 730,
+          "to": 776
+        }
       ]
     },
     "magadha": {
@@ -1513,7 +1696,14 @@
     },
     "qi_kingdom_han": {
       "clio": [
-        "Qi Kingdom"
+        "Qi Kingdom",
+        {
+          "name": "Jiaodong Kingdom",
+          "rowYear": -206,
+          "from": -205,
+          "to": -204,
+          "certainty": "low"
+        }
       ]
     },
     "dai_kingdom": {
@@ -1618,7 +1808,13 @@
     },
     "trung_sisters": {
       "clio": [
-        "Trưng sisters"
+        "Trưng sisters",
+        {
+          "name": "Trưng sisters",
+          "rowYear": 43,
+          "from": 40,
+          "to": 42
+        }
       ]
     },
     "funan": {
@@ -1653,12 +1849,24 @@
     },
     "shu_han": {
       "clio": [
-        "Shu Han"
+        "Shu Han",
+        {
+          "name": "Shu Han",
+          "rowYear": 224,
+          "from": 221,
+          "to": 223
+        }
       ]
     },
     "cao_wei": {
       "clio": [
-        "Cao Wei"
+        "Cao Wei",
+        {
+          "name": "Cao Wei",
+          "rowYear": 224,
+          "from": 220,
+          "to": 223
+        }
       ]
     },
     "tamna": {
@@ -1703,7 +1911,25 @@
     },
     "silla": {
       "clio": [
-        "Silla"
+        "Silla",
+        "Unified Silla"
+      ],
+      "carve": [
+        {
+          "id": "taebong",
+          "from": 901,
+          "to": 918
+        },
+        {
+          "id": "hubaekje",
+          "from": 892,
+          "to": 935
+        },
+        {
+          "id": "goryeo",
+          "from": 918,
+          "to": 935
+        }
       ]
     },
     "western_qin": {
@@ -1759,6 +1985,2031 @@
     "xia_hu": {
       "clio": [
         "Xia"
+      ]
+    },
+    "han_kingdom_liu": {
+      "clio": [
+        {
+          "name": "Han Dynasty",
+          "from": -206,
+          "to": -203
+        },
+        {
+          "name": "Han Dynasty",
+          "rowYear": -203,
+          "from": -204,
+          "to": -204,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "western_chu",
+          "from": -204,
+          "to": -204
+        },
+        {
+          "id": "qi_kingdom_han",
+          "from": -204,
+          "to": -204
+        },
+        {
+          "id": "linjiang",
+          "from": -204,
+          "to": -204
+        },
+        {
+          "id": "yan_chuhan",
+          "from": -204,
+          "to": -204
+        },
+        {
+          "id": "zhao_chuhan",
+          "from": -204,
+          "to": -204
+        },
+        {
+          "id": "wei_chuhan",
+          "from": -204,
+          "to": -204
+        }
+      ]
+    },
+    "yan_chuhan": {
+      "clio": [
+        "Yan",
+        {
+          "name": "Liaodong",
+          "rowYear": -206,
+          "from": -205,
+          "to": -204,
+          "certainty": "low"
+        }
+      ]
+    },
+    "wei_chuhan": {
+      "clio": [
+        {
+          "name": "Wei",
+          "from": -208,
+          "to": -205
+        }
+      ]
+    },
+    "zhao_chuhan": {
+      "clio": [
+        {
+          "name": "Dai",
+          "from": -208,
+          "to": -207
+        }
+      ]
+    },
+    "liang_dynasty": {
+      "clio": [
+        "Liang Dynasty",
+        {
+          "name": "Liang Dynasty",
+          "rowYear": 510,
+          "from": 502,
+          "to": 509,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "western_liang_late",
+          "from": 555,
+          "to": 557
+        },
+        {
+          "id": "chen_dynasty",
+          "from": 557,
+          "to": 557
+        },
+        {
+          "id": "northern_zhou",
+          "from": 557,
+          "to": 557
+        },
+        {
+          "id": "early_ly",
+          "from": 544,
+          "to": 557
+        }
+      ]
+    },
+    "chen_dynasty": {
+      "clio": [
+        "Chen Dynasty",
+        {
+          "name": "Chen Dynasty",
+          "rowYear": 561,
+          "from": 557,
+          "to": 560,
+          "certainty": "low"
+        }
+      ]
+    },
+    "eastern_wei": {
+      "clio": [
+        "Eastern Wei"
+      ],
+      "carve": [
+        {
+          "id": "northern_qi",
+          "from": 550,
+          "to": 550
+        }
+      ]
+    },
+    "western_wei": {
+      "clio": [
+        "Western Wei"
+      ],
+      "carve": [
+        {
+          "id": "northern_zhou",
+          "from": 557,
+          "to": 557
+        }
+      ]
+    },
+    "northern_qi": {
+      "clio": [
+        "Northern Qi",
+        {
+          "name": "Northern Qi",
+          "rowYear": 555,
+          "from": 550,
+          "to": 554,
+          "certainty": "low"
+        },
+        {
+          "name": "Northern Qi",
+          "rowYear": 576,
+          "from": 577,
+          "to": 577,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "northern_zhou",
+          "from": 577,
+          "to": 577
+        }
+      ]
+    },
+    "northern_zhou": {
+      "clio": [
+        "Northern Zhou",
+        {
+          "name": "Northern Zhou",
+          "rowYear": 561,
+          "from": 557,
+          "to": 560,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "sui",
+          "from": 581,
+          "to": 581
+        }
+      ]
+    },
+    "western_liang_late": {
+      "clio": [
+        "Later Western Liang",
+        {
+          "name": "Later Western Liang",
+          "rowYear": 561,
+          "from": 555,
+          "to": 560,
+          "certainty": "low"
+        },
+        {
+          "name": "Later Western Liang",
+          "rowYear": 586,
+          "from": 587,
+          "to": 587,
+          "certainty": "low"
+        }
+      ]
+    },
+    "sui": {
+      "clio": [
+        "Sui Dynasty",
+        {
+          "name": "Sui Dynasty",
+          "rowYear": 587,
+          "from": 581,
+          "to": 586,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "western_liang_late",
+          "from": 581,
+          "to": 587
+        },
+        {
+          "id": "tang",
+          "from": 618,
+          "to": 618
+        }
+      ]
+    },
+    "tang": {
+      "clio": [
+        "Tang Dynasty",
+        {
+          "name": "Tang Dynasty",
+          "rowYear": 623,
+          "from": 618,
+          "to": 622,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "balhae",
+          "from": 698,
+          "to": 704
+        },
+        {
+          "id": "ma_chu",
+          "from": 907,
+          "to": 907
+        },
+        {
+          "id": "former_shu",
+          "from": 907,
+          "to": 907
+        },
+        {
+          "id": "yang_wu",
+          "from": 907,
+          "to": 907
+        },
+        {
+          "id": "later_liang_wd",
+          "from": 907,
+          "to": 907
+        },
+        {
+          "id": "wuyue",
+          "from": 907,
+          "to": 907
+        }
+      ]
+    },
+    "later_liang_wd": {
+      "clio": [
+        "Later Liang Dynasty",
+        {
+          "name": "Later Liang Dynasty",
+          "rowYear": 911,
+          "from": 907,
+          "to": 910,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "later_tang",
+          "from": 923,
+          "to": 923
+        }
+      ]
+    },
+    "later_tang": {
+      "clio": [
+        "Later Tang",
+        {
+          "name": "Later Tang",
+          "rowYear": 926,
+          "from": 923,
+          "to": 925,
+          "certainty": "low"
+        },
+        {
+          "name": "Later Tang",
+          "rowYear": 935,
+          "from": 936,
+          "to": 937,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "former_shu",
+          "from": 923,
+          "to": 925
+        },
+        {
+          "id": "later_jin",
+          "from": 936,
+          "to": 937
+        },
+        {
+          "id": "later_shu",
+          "from": 934,
+          "to": 937
+        },
+        {
+          "id": "liao",
+          "from": 936,
+          "to": 937
+        }
+      ]
+    },
+    "later_jin": {
+      "clio": [
+        "Later Jin",
+        {
+          "name": "Later Jin",
+          "rowYear": 946,
+          "from": 947,
+          "to": 947,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "later_han",
+          "from": 947,
+          "to": 947
+        }
+      ]
+    },
+    "later_han": {
+      "clio": [
+        "Later Han"
+      ],
+      "carve": [
+        {
+          "id": "later_zhou",
+          "from": 951,
+          "to": 951
+        },
+        {
+          "id": "northern_han",
+          "from": 951,
+          "to": 951
+        }
+      ]
+    },
+    "later_zhou": {
+      "clio": [
+        "Later Zhou",
+        {
+          "name": "Later Zhou",
+          "rowYear": 960,
+          "from": 951,
+          "to": 959,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "northern_song",
+          "from": 960,
+          "to": 960
+        }
+      ]
+    },
+    "yan_liu": {
+      "clio": [
+        "Yan Kingdom"
+      ]
+    },
+    "former_shu": {
+      "clio": [
+        "Former Shu",
+        {
+          "name": "Former Shu",
+          "rowYear": 911,
+          "from": 907,
+          "to": 910,
+          "certainty": "low"
+        }
+      ]
+    },
+    "later_shu": {
+      "clio": [
+        "Later Shu",
+        {
+          "name": "Later Shu",
+          "rowYear": 936,
+          "from": 934,
+          "to": 935,
+          "certainty": "low"
+        }
+      ]
+    },
+    "yang_wu": {
+      "clio": [
+        "Southern Wu",
+        {
+          "name": "Southern Wu",
+          "rowYear": 911,
+          "from": 907,
+          "to": 910,
+          "certainty": "low"
+        }
+      ]
+    },
+    "southern_tang": {
+      "clio": [
+        "Southern Tang"
+      ]
+    },
+    "wuyue": {
+      "clio": [
+        "Wuyue",
+        {
+          "name": "Wuyue",
+          "rowYear": 911,
+          "from": 907,
+          "to": 910,
+          "certainty": "low"
+        }
+      ]
+    },
+    "min": {
+      "clio": [
+        "Min",
+        {
+          "name": "Min",
+          "rowYear": 911,
+          "from": 909,
+          "to": 910,
+          "certainty": "low"
+        }
+      ]
+    },
+    "ma_chu": {
+      "clio": [
+        "Southern Chu",
+        {
+          "name": "Southern Chu",
+          "rowYear": 911,
+          "from": 907,
+          "to": 910,
+          "certainty": "low"
+        }
+      ]
+    },
+    "southern_han": {
+      "clio": [
+        "Southern Han"
+      ],
+      "carve": [
+        {
+          "id": "ngo_dynasty",
+          "from": 939,
+          "to": 971
+        }
+      ]
+    },
+    "jingnan": {
+      "clio": [
+        "Jingnan",
+        {
+          "name": "Jingnan",
+          "rowYear": 926,
+          "from": 924,
+          "to": 925,
+          "certainty": "low"
+        }
+      ]
+    },
+    "northern_han": {
+      "clio": [
+        "Northern Han",
+        {
+          "name": "Northern Han",
+          "rowYear": 960,
+          "from": 951,
+          "to": 959,
+          "certainty": "low"
+        }
+      ]
+    },
+    "northern_song": {
+      "clio": [
+        "Northern Song",
+        {
+          "name": "Northern Song",
+          "rowYear": 961,
+          "from": 960,
+          "to": 960,
+          "certainty": "low"
+        }
+      ]
+    },
+    "liao": {
+      "clio": [
+        "Liao Dynasty"
+      ]
+    },
+    "dangxiang_li": {
+      "clio": [
+        "Western Xia",
+        {
+          "name": "Western Xia",
+          "rowYear": 990,
+          "from": 984,
+          "to": 989,
+          "certainty": "low"
+        }
+      ]
+    },
+    "nanzhao": {
+      "clio": [
+        "Nanzhao",
+        {
+          "name": "Nanzhao",
+          "rowYear": 741,
+          "from": 738,
+          "to": 740,
+          "certainty": "low"
+        }
+      ]
+    },
+    "dali": {
+      "clio": [
+        "Kingdom of Dali",
+        {
+          "name": "Kingdom of Dali",
+          "rowYear": 947,
+          "from": 937,
+          "to": 946,
+          "certainty": "low"
+        }
+      ]
+    },
+    "tibetan_empire": {
+      "clio": [
+        "Tibetan Empire",
+        {
+          "name": "Tibetan Empire",
+          "rowYear": 623,
+          "from": 618,
+          "to": 622,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "karakhanid",
+          "from": 840,
+          "to": 842
+        },
+        {
+          "id": "tibet_fragmented",
+          "from": 842,
+          "to": 842
+        }
+      ]
+    },
+    "tibet_fragmented": {
+      "clio": [
+        "Tibetans",
+        {
+          "name": "Tibetans",
+          "rowYear": 850,
+          "from": 842,
+          "to": 849,
+          "certainty": "low"
+        }
+      ]
+    },
+    "gokturk": {
+      "clio": [
+        "Göktürk Khaganate",
+        {
+          "name": "Göktürk Khaganate",
+          "rowYear": 555,
+          "from": 552,
+          "to": 554,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "sui",
+          "from": 581,
+          "to": 586
+        }
+      ]
+    },
+    "eastern_turks": {
+      "clio": [
+        "Eastern Göktürks"
+      ]
+    },
+    "western_turks": {
+      "clio": [
+        "Western Göktürks"
+      ]
+    },
+    "turgesh": {
+      "clio": [
+        "Türgesh"
+      ]
+    },
+    "uyghur_khaganate": {
+      "clio": [
+        "Uyghur Khaganate",
+        {
+          "name": "Uyghur Khaganate",
+          "rowYear": 750,
+          "from": 744,
+          "to": 749,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "turgesh",
+          "from": 744,
+          "to": 766
+        }
+      ]
+    },
+    "qocho": {
+      "clio": [
+        "Qocho Kingdom"
+      ]
+    },
+    "ganzhou_uyghur": {
+      "clio": [
+        "Ganzhou Kingdom"
+      ]
+    },
+    "karakhanid": {
+      "clio": [
+        "Kara-Khanids",
+        {
+          "name": "Kara-Khanids",
+          "rowYear": 850,
+          "from": 840,
+          "to": 849,
+          "certainty": "low"
+        }
+      ]
+    },
+    "kyrgyz": {
+      "clio": [
+        "Yenisei Kyrgyz"
+      ]
+    },
+    "khotan": {
+      "clio": [
+        "Kingdom of Khotan"
+      ]
+    },
+    "kimek": {
+      "clio": [
+        "Kimek-Kipchak confederation"
+      ]
+    },
+    "oghuz": {
+      "clio": [
+        "Oghuz Turks"
+      ]
+    },
+    "khazars": {
+      "clio": [
+        "Khazaria"
+      ]
+    },
+    "old_great_bulgaria": {
+      "clio": [
+        "Old Great Bulgaria",
+        {
+          "name": "Old Great Bulgaria",
+          "rowYear": 633,
+          "from": 632,
+          "to": 632,
+          "certainty": "low"
+        }
+      ]
+    },
+    "first_bulgaria": {
+      "clio": [
+        "First Bulgarian Empire",
+        {
+          "name": "First Bulgarian Empire",
+          "rowYear": 682,
+          "from": 681,
+          "to": 681,
+          "certainty": "low"
+        }
+      ]
+    },
+    "volga_bulgaria": {
+      "clio": [
+        "Volga Bulgaria"
+      ]
+    },
+    "avars": {
+      "clio": [
+        "Avar Khaganate"
+      ],
+      "carve": [
+        {
+          "id": "first_bulgaria",
+          "from": 681,
+          "to": 690
+        },
+        {
+          "id": "old_great_bulgaria",
+          "from": 632,
+          "to": 668
+        }
+      ]
+    },
+    "hungary": {
+      "clio": [
+        "Magyars",
+        "Principality of Hungary",
+        "Kingdom of Hungary"
+      ]
+    },
+    "balhae": {
+      "clio": [
+        "Balhae",
+        {
+          "name": "Balhae",
+          "rowYear": 705,
+          "from": 698,
+          "to": 704,
+          "certainty": "low"
+        },
+        {
+          "name": "Balhae",
+          "rowYear": 925,
+          "from": 926,
+          "to": 926,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "liao",
+          "from": 926,
+          "to": 926
+        }
+      ]
+    },
+    "taebong": {
+      "clio": [
+        "Taebong",
+        {
+          "name": "Taebong",
+          "rowYear": 911,
+          "from": 901,
+          "to": 910,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "goryeo",
+          "from": 918,
+          "to": 918
+        }
+      ]
+    },
+    "hubaekje": {
+      "clio": [
+        "Hubaekje",
+        {
+          "name": "Hubaekje",
+          "rowYear": 935,
+          "from": 936,
+          "to": 936,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "goryeo",
+          "from": 936,
+          "to": 936
+        }
+      ]
+    },
+    "goryeo": {
+      "clio": [
+        "Goryeo",
+        {
+          "name": "Goryeo",
+          "rowYear": 922,
+          "from": 918,
+          "to": 921,
+          "certainty": "low"
+        }
+      ]
+    },
+    "yamato_japan": {
+      "clio": [
+        "Asuka Japan",
+        "Nara Japan",
+        "Heian Japan",
+        {
+          "name": "Asuka Japan",
+          "rowYear": 540,
+          "from": 538,
+          "to": 539,
+          "certainty": "low"
+        }
+      ]
+    },
+    "early_ly": {
+      "clio": [
+        "Early Lý Dynasty",
+        {
+          "name": "Early Lý Dynasty",
+          "rowYear": 546,
+          "from": 544,
+          "to": 545,
+          "certainty": "low"
+        },
+        {
+          "name": "Early Lý Dynasty",
+          "rowYear": 601,
+          "from": 602,
+          "to": 602,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "sui",
+          "from": 602,
+          "to": 602
+        }
+      ]
+    },
+    "ngo_dynasty": {
+      "clio": [
+        "Ngô Dynasty",
+        {
+          "name": "Ngô Dynasty",
+          "rowYear": 947,
+          "from": 939,
+          "to": 946,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "dai_co_viet",
+          "from": 968,
+          "to": 968
+        }
+      ]
+    },
+    "dai_co_viet": {
+      "clio": [
+        "Đại Việt",
+        {
+          "name": "Đại Việt",
+          "rowYear": 970,
+          "from": 968,
+          "to": 969,
+          "certainty": "low"
+        }
+      ]
+    },
+    "chenla": {
+      "clio": [
+        "Chenla",
+        "Land Chenla",
+        "Water Chenla",
+        {
+          "name": "Chenla",
+          "rowYear": 555,
+          "from": 550,
+          "to": 554,
+          "certainty": "low"
+        }
+      ]
+    },
+    "khmer": {
+      "clio": [
+        "Khmer Empire"
+      ]
+    },
+    "srivijaya": {
+      "clio": [
+        "Srivijaya",
+        {
+          "name": "Srivijaya",
+          "rowYear": 674,
+          "from": 671,
+          "to": 673,
+          "certainty": "low"
+        }
+      ]
+    },
+    "lavo": {
+      "clio": [
+        "Lavo Kingdom"
+      ]
+    },
+    "haripunjaya": {
+      "clio": [
+        "Haripuñjaya"
+      ]
+    },
+    "pagan": {
+      "clio": [
+        "Pagan Kingdom",
+        {
+          "name": "Pagan Kingdom",
+          "rowYear": 850,
+          "from": 849,
+          "to": 849,
+          "certainty": "low"
+        }
+      ]
+    },
+    "maukhari": {
+      "clio": [
+        "Maukhari Dynasty"
+      ],
+      "carve": [
+        {
+          "id": "harsha",
+          "from": 606,
+          "to": 606
+        }
+      ]
+    },
+    "gauda": {
+      "clio": [
+        "Gauda Kingdom",
+        {
+          "name": "Gauda Kingdom",
+          "rowYear": 602,
+          "from": 590,
+          "to": 601,
+          "certainty": "low"
+        }
+      ]
+    },
+    "harsha": {
+      "clio": [
+        "Harsha's Empire",
+        {
+          "name": "Harsha's Empire",
+          "rowYear": 612,
+          "from": 606,
+          "to": 611,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "gauda",
+          "from": 606,
+          "to": 636
+        }
+      ]
+    },
+    "badami_chalukya": {
+      "clio": [
+        "Chalukya Dynasty",
+        {
+          "name": "Chalukya Dynasty",
+          "rowYear": 546,
+          "from": 543,
+          "to": 545,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "rashtrakuta",
+          "from": 753,
+          "to": 753
+        }
+      ]
+    },
+    "rashtrakuta": {
+      "clio": [
+        "Rashtrakuta Dynasty",
+        {
+          "name": "Rashtrakuta Dynasty",
+          "rowYear": 755,
+          "from": 753,
+          "to": 754,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "chaulukya",
+          "from": 940,
+          "to": 982
+        }
+      ]
+    },
+    "western_chalukya": {
+      "clio": [
+        "Western Chalukya Empire"
+      ]
+    },
+    "pala": {
+      "clio": [
+        "Pala Empire"
+      ]
+    },
+    "pratihara": {
+      "clio": [
+        "Gurjara-Pratihara Dynasty",
+        {
+          "name": "Gurjara-Pratihara Dynasty",
+          "rowYear": 732,
+          "from": 730,
+          "to": 731,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "chaulukya",
+          "from": 940,
+          "to": 1000
+        }
+      ]
+    },
+    "varman_kannauj": {
+      "clio": [
+        "Kannauj-Varman Dynasty",
+        {
+          "name": "Kannauj-Varman Dynasty",
+          "rowYear": 732,
+          "from": 725,
+          "to": 731,
+          "certainty": "low"
+        }
+      ]
+    },
+    "karkota": {
+      "clio": [
+        "Karkota Dynasty"
+      ]
+    },
+    "utpala": {
+      "clio": [
+        "Utpala Dynasty"
+      ]
+    },
+    "turk_shahi": {
+      "clio": [
+        "Turk Shahis"
+      ]
+    },
+    "chola_empire": {
+      "clio": [
+        "Chola Empire",
+        {
+          "name": "Chola Empire",
+          "rowYear": 850,
+          "from": 848,
+          "to": 849,
+          "certainty": "low"
+        }
+      ]
+    },
+    "chaulukya": {
+      "clio": [
+        "Chaulukya Dynasty",
+        {
+          "name": "Chaulukya Dynasty",
+          "rowYear": 947,
+          "from": 940,
+          "to": 946,
+          "certainty": "low"
+        }
+      ]
+    },
+    "paramara": {
+      "clio": [
+        "Paramara Dynasty"
+      ]
+    },
+    "chandela": {
+      "clio": [
+        "Chandela Kingdom"
+      ]
+    },
+    "chahamana": {
+      "clio": [
+        "Chauhan Dynasty"
+      ]
+    },
+    "habbari": {
+      "clio": [
+        "Sind-Habbari Dynasty",
+        {
+          "name": "Sind-Habbari Dynasty",
+          "rowYear": 860,
+          "from": 854,
+          "to": 859,
+          "certainty": "low"
+        }
+      ]
+    },
+    "rashidun": {
+      "clio": [
+        "Rashidun Caliphate",
+        {
+          "name": "Rashidun Caliphate",
+          "rowYear": 633,
+          "from": 632,
+          "to": 632,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "ghassanids",
+          "from": 633,
+          "to": 638
+        }
+      ]
+    },
+    "umayyad": {
+      "clio": [
+        "Umayyad Caliphate"
+      ]
+    },
+    "abbasid": {
+      "clio": [
+        "Abbasid Caliphate"
+      ],
+      "carve": [
+        {
+          "id": "dabuyid",
+          "from": 750,
+          "to": 760
+        },
+        {
+          "id": "habbari",
+          "from": 854,
+          "to": 1000
+        },
+        {
+          "id": "shirvan",
+          "from": 861,
+          "to": 1000
+        },
+        {
+          "id": "tulunid",
+          "from": 868,
+          "to": 905
+        },
+        {
+          "id": "bagratid_armenia",
+          "from": 885,
+          "to": 1000
+        },
+        {
+          "id": "sajid",
+          "from": 889,
+          "to": 929
+        },
+        {
+          "id": "buyid",
+          "from": 934,
+          "to": 1000
+        }
+      ]
+    },
+    "tulunid": {
+      "clio": [
+        "Tulunids",
+        {
+          "name": "Tulunids",
+          "rowYear": 875,
+          "from": 868,
+          "to": 874,
+          "certainty": "low"
+        }
+      ]
+    },
+    "saffarid": {
+      "clio": [
+        "Saffarid Dynasty"
+      ]
+    },
+    "samanid": {
+      "clio": [
+        "Samanid Empire"
+      ]
+    },
+    "ghaznavid": {
+      "clio": [
+        "Ghaznavid Empire"
+      ]
+    },
+    "buyid": {
+      "clio": [
+        "Buyid Dynasty",
+        {
+          "name": "Buyid Dynasty",
+          "rowYear": 936,
+          "from": 934,
+          "to": 935,
+          "certainty": "low"
+        }
+      ]
+    },
+    "hamdanid": {
+      "clio": [
+        "Hamdanid Emirates"
+      ]
+    },
+    "fatimid": {
+      "clio": [
+        "Fatimid Caliphate",
+        {
+          "name": "Fatimid Caliphate",
+          "rowYear": 911,
+          "from": 909,
+          "to": 910,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "sicily_emirate",
+          "from": 909,
+          "to": 1000
+        }
+      ]
+    },
+    "aghlabid": {
+      "clio": [
+        "Aghlabid Dynasty"
+      ],
+      "carve": [
+        {
+          "id": "fatimid",
+          "from": 909,
+          "to": 909
+        }
+      ]
+    },
+    "rustamid": {
+      "clio": [
+        "Rustamid Dynasty",
+        {
+          "name": "Rustamid Dynasty",
+          "rowYear": 778,
+          "from": 777,
+          "to": 777,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "fatimid",
+          "from": 909,
+          "to": 909
+        }
+      ]
+    },
+    "idrisid": {
+      "clio": [
+        "Idrisids",
+        {
+          "name": "Idrisids",
+          "rowYear": 793,
+          "from": 788,
+          "to": 792,
+          "certainty": "low"
+        }
+      ]
+    },
+    "cordoba_emirate": {
+      "clio": [
+        "Emirate of Córdoba",
+        {
+          "name": "Emirate of Córdoba",
+          "rowYear": 757,
+          "from": 756,
+          "to": 756,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "cordoba_caliphate",
+          "from": 929,
+          "to": 929
+        }
+      ]
+    },
+    "cordoba_caliphate": {
+      "clio": [
+        "Caliphate of Córdoba",
+        {
+          "name": "Caliphate of Córdoba",
+          "rowYear": 936,
+          "from": 929,
+          "to": 935,
+          "certainty": "low"
+        }
+      ]
+    },
+    "ghassanids": {
+      "clio": [
+        "Ghassanids",
+        {
+          "name": "Ghassanids",
+          "rowYear": 633,
+          "from": 634,
+          "to": 638,
+          "certainty": "low"
+        }
+      ]
+    },
+    "ziyadid": {
+      "clio": [
+        "Ziyadid Dynasty"
+      ]
+    },
+    "qarmatians": {
+      "clio": [
+        "Qarmatians"
+      ]
+    },
+    "dabuyid": {
+      "clio": [
+        "Dabuyid Dynasty",
+        {
+          "name": "Dabuyid Dynasty",
+          "rowYear": 644,
+          "from": 642,
+          "to": 643,
+          "certainty": "low"
+        },
+        {
+          "name": "Dabuyid Dynasty",
+          "rowYear": 756,
+          "from": 757,
+          "to": 760,
+          "certainty": "low"
+        }
+      ]
+    },
+    "ziyarid": {
+      "clio": [
+        "Ziyarid Dynasty",
+        {
+          "name": "Ziyarid Dynasty",
+          "rowYear": 936,
+          "from": 931,
+          "to": 935,
+          "certainty": "low"
+        }
+      ]
+    },
+    "sajid": {
+      "clio": [
+        "Sajid Dynasty",
+        {
+          "name": "Sajid Dynasty",
+          "rowYear": 898,
+          "from": 889,
+          "to": 897,
+          "certainty": "low"
+        }
+      ]
+    },
+    "shirvan": {
+      "clio": [
+        "Shirvan",
+        {
+          "name": "Shirvan",
+          "rowYear": 866,
+          "from": 861,
+          "to": 865,
+          "certainty": "low"
+        }
+      ]
+    },
+    "bagratid_armenia": {
+      "clio": [
+        "Bagratid Armenia",
+        {
+          "name": "Bagratid Armenia",
+          "rowYear": 886,
+          "from": 885,
+          "to": 885,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "vaspurakan",
+          "from": 908,
+          "to": 1000
+        }
+      ]
+    },
+    "vaspurakan": {
+      "clio": [
+        "Kingdom of Vaspurakan",
+        {
+          "name": "Kingdom of Vaspurakan",
+          "rowYear": 911,
+          "from": 908,
+          "to": 910,
+          "certainty": "low"
+        }
+      ]
+    },
+    "iberia_principality": {
+      "clio": [
+        "Georgia",
+        "Principality of Iberia",
+        {
+          "name": "Georgia",
+          "rowYear": 887,
+          "from": 888,
+          "to": 888,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "iberians_kingdom",
+          "from": 888,
+          "to": 888
+        }
+      ]
+    },
+    "iberians_kingdom": {
+      "clio": [
+        "Kingdom of the Iberians"
+      ]
+    },
+    "alodia": {
+      "clio": [
+        "Alodia"
+      ]
+    },
+    "ghana": {
+      "clio": [
+        "Ghana Empire"
+      ]
+    },
+    "barghawata": {
+      "clio": [
+        "Barghawata Conference"
+      ]
+    },
+    "sicily_emirate": {
+      "clio": [
+        "Emirate of Sicily"
+      ],
+      "carve": [
+        {
+          "id": "fatimid",
+          "from": 909,
+          "to": 909
+        }
+      ]
+    },
+    "crete_emirate": {
+      "clio": [
+        "Emirate of Crete",
+        {
+          "name": "Emirate of Crete",
+          "rowYear": 830,
+          "from": 827,
+          "to": 829,
+          "certainty": "low"
+        },
+        {
+          "name": "Emirate of Crete",
+          "rowYear": 960,
+          "from": 961,
+          "to": 961,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "eastern_rome",
+          "from": 961,
+          "to": 961
+        }
+      ]
+    },
+    "gepids": {
+      "clio": [
+        "Kingdom of the Gepids",
+        {
+          "name": "Kingdom of the Gepids",
+          "rowYear": 566,
+          "from": 567,
+          "to": 567,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "lombards",
+          "from": 567,
+          "to": 567
+        },
+        {
+          "id": "avars",
+          "from": 567,
+          "to": 567
+        }
+      ]
+    },
+    "italy_kingdom": {
+      "clio": [
+        "Kingdoms of the Lombards"
+      ]
+    },
+    "spoleto": {
+      "clio": [
+        "Duchy of Spoleto",
+        {
+          "name": "Duchy of Spoleto",
+          "rowYear": 577,
+          "from": 571,
+          "to": 576,
+          "certainty": "low"
+        }
+      ]
+    },
+    "benevento": {
+      "clio": [
+        "Duchy of Benevento"
+      ]
+    },
+    "papal_states": {
+      "clio": [
+        "Papal States"
+      ]
+    },
+    "venice": {
+      "clio": [
+        "Republic of Venice",
+        {
+          "name": "Republic of Venice",
+          "rowYear": 705,
+          "from": 697,
+          "to": 704,
+          "certainty": "low"
+        }
+      ]
+    },
+    "salerno": {
+      "clio": [
+        "Principality of Salerno"
+      ]
+    },
+    "aquitaine": {
+      "clio": [
+        "Aquitaine",
+        {
+          "name": "Aquitaine",
+          "rowYear": 661,
+          "from": 660,
+          "to": 660,
+          "certainty": "low"
+        }
+      ]
+    },
+    "west_francia": {
+      "clio": [
+        "West Franks",
+        "Kingdom of France",
+        {
+          "name": "West Franks",
+          "rowYear": 850,
+          "from": 843,
+          "to": 849,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "arles",
+          "from": 933,
+          "to": 935
+        }
+      ]
+    },
+    "french_principalities": {
+      "clio": [
+        "County of Flanders",
+        "County of Champagne",
+        "County of Blôis",
+        "County of Anjou",
+        "County of Maine",
+        "County of Vermandois",
+        "County of Vexin",
+        "County of Toulouse",
+        "County of Rouergue",
+        "Duchy of Aquitaine"
+      ]
+    },
+    "east_francia": {
+      "clio": [
+        "East Franks",
+        "Kingdom of Germany",
+        "Holy Roman Empire",
+        {
+          "name": "East Franks",
+          "rowYear": 850,
+          "from": 843,
+          "to": 849,
+          "certainty": "low"
+        }
+      ]
+    },
+    "lotharingia": {
+      "clio": [
+        "Lotharingia"
+      ]
+    },
+    "upper_burgundy": {
+      "clio": [
+        "Upper Burgundy"
+      ],
+      "carve": [
+        {
+          "id": "arles",
+          "from": 933,
+          "to": 933
+        }
+      ]
+    },
+    "arles": {
+      "clio": [
+        "Kingdom of Arles",
+        {
+          "name": "Kingdom of Arles",
+          "rowYear": 936,
+          "from": 933,
+          "to": 935,
+          "certainty": "low"
+        }
+      ]
+    },
+    "brittany": {
+      "clio": [
+        "Breton Kingdoms",
+        "Kingdom of Brittany",
+        "Duchy of Brittany"
+      ]
+    },
+    "gascony": {
+      "clio": [
+        "Duchy of Gascony"
+      ],
+      "carve": [
+        {
+          "id": "pamplona",
+          "from": 824,
+          "to": 1000
+        }
+      ]
+    },
+    "normandy": {
+      "clio": [
+        "Duchy of Normandy",
+        {
+          "name": "Duchy of Normandy",
+          "rowYear": 922,
+          "from": 911,
+          "to": 921,
+          "certainty": "low"
+        }
+      ]
+    },
+    "bavaria": {
+      "clio": [
+        "Bavarians",
+        {
+          "name": "Bavarians",
+          "rowYear": 787,
+          "from": 788,
+          "to": 788,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "franks",
+          "from": 788,
+          "to": 788
+        }
+      ]
+    },
+    "thuringia_duchy": {
+      "clio": [
+        "Duchy of Thuringia"
+      ]
+    },
+    "frisia": {
+      "clio": [
+        "Magna Frisia",
+        {
+          "name": "Magna Frisia",
+          "rowYear": 602,
+          "from": 600,
+          "to": 601,
+          "certainty": "low"
+        }
+      ]
+    },
+    "great_moravia": {
+      "clio": [
+        "Great Moravia"
+      ]
+    },
+    "samo": {
+      "clio": [
+        "Samo's Empire"
+      ],
+      "carve": [
+        {
+          "id": "carantania",
+          "from": 658,
+          "to": 658
+        }
+      ]
+    },
+    "carantania": {
+      "clio": [
+        "Carantania",
+        {
+          "name": "Carantania",
+          "rowYear": 661,
+          "from": 658,
+          "to": 660,
+          "certainty": "low"
+        }
+      ]
+    },
+    "bohemia": {
+      "clio": [
+        "Duchy of Bohemia"
+      ]
+    },
+    "poland": {
+      "clio": [
+        "Kingdom of Poland",
+        {
+          "name": "Kingdom of Poland",
+          "rowYear": 962,
+          "from": 960,
+          "to": 961,
+          "certainty": "low"
+        }
+      ]
+    },
+    "croatia": {
+      "clio": [
+        "Duchy of Croatia",
+        "Kingdom of Croatia"
+      ]
+    },
+    "serbia": {
+      "clio": [
+        "Principality of Serbia"
+      ]
+    },
+    "kievan_rus": {
+      "clio": [
+        "Kievan Rus'",
+        {
+          "name": "Kievan Rus'",
+          "rowYear": 882,
+          "from": 880,
+          "to": 881,
+          "certainty": "low"
+        }
+      ]
+    },
+    "norway": {
+      "clio": [
+        "Old Kingdom of Norway"
+      ]
+    },
+    "denmark": {
+      "clio": [
+        "Kingdom of Denmark"
+      ]
+    },
+    "iceland": {
+      "clio": [
+        "Icelandic Commonwealth",
+        {
+          "name": "Icelandic Commonwealth",
+          "rowYear": 936,
+          "from": 930,
+          "to": 935,
+          "certainty": "low"
+        }
+      ]
+    },
+    "wessex": {
+      "clio": [
+        "Kingdom of Wessex"
+      ],
+      "carve": [
+        {
+          "id": "england",
+          "from": 927,
+          "to": 927
+        }
+      ]
+    },
+    "mercia": {
+      "clio": [
+        "Kingdom of Mercia",
+        {
+          "name": "Kingdom of Mercia",
+          "rowYear": 534,
+          "from": 527,
+          "to": 533,
+          "certainty": "low"
+        }
+      ]
+    },
+    "northumbria": {
+      "clio": [
+        "Kingdom of Northumbria"
+      ]
+    },
+    "east_anglia": {
+      "clio": [
+        "Kingdom of East Anglia"
+      ]
+    },
+    "essex": {
+      "clio": [
+        "Kingdom of Essex",
+        {
+          "name": "Kingdom of Essex",
+          "rowYear": 534,
+          "from": 527,
+          "to": 533,
+          "certainty": "low"
+        }
+      ]
+    },
+    "deira": {
+      "clio": [
+        "Kingdom of Deira"
+      ]
+    },
+    "bernicia": {
+      "clio": [
+        "Kingdom of Bernicia",
+        {
+          "name": "Kingdom of Bernicia",
+          "rowYear": 555,
+          "from": 547,
+          "to": 554,
+          "certainty": "low"
+        }
+      ]
+    },
+    "danelaw": {
+      "clio": [
+        "Danelaw"
+      ]
+    },
+    "england": {
+      "clio": [
+        "Kingdom of England",
+        {
+          "name": "Kingdom of England",
+          "rowYear": 936,
+          "from": 927,
+          "to": 935,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "northumbria",
+          "from": 927,
+          "to": 935
+        }
+      ]
+    },
+    "strathclyde": {
+      "clio": [
+        "Strathclyde"
+      ]
+    },
+    "dal_riata": {
+      "clio": [
+        "Dál Riata"
+      ]
+    },
+    "alba": {
+      "clio": [
+        "Kingdom of Alba"
+      ]
+    },
+    "gwynedd": {
+      "clio": [
+        "Kingdom of Gwynedd"
+      ]
+    },
+    "deheubarth": {
+      "clio": [
+        "Kingdom of Seisyllwg",
+        "Kingdom of Deheubarth"
+      ]
+    },
+    "asturias": {
+      "clio": [
+        "Kingdom of Asturias",
+        {
+          "name": "Kingdom of Asturias",
+          "rowYear": 724,
+          "from": 718,
+          "to": 723,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "leon",
+          "from": 910,
+          "to": 910
+        },
+        {
+          "id": "leon",
+          "from": 911,
+          "to": 924
+        }
+      ]
+    },
+    "leon": {
+      "clio": [
+        "Kingdom of León",
+        {
+          "name": "Kingdom of León",
+          "rowYear": 911,
+          "from": 910,
+          "to": 910,
+          "certainty": "low"
+        }
+      ]
+    },
+    "pamplona": {
+      "clio": [
+        "Kingdom of Pamplona",
+        {
+          "name": "Kingdom of Pamplona",
+          "rowYear": 825,
+          "from": 824,
+          "to": 824,
+          "certainty": "low"
+        }
+      ]
+    },
+    "aragon_county": {
+      "clio": [
+        "County of Aragon",
+        {
+          "name": "County of Aragon",
+          "rowYear": 921,
+          "from": 922,
+          "to": 922,
+          "certainty": "low"
+        }
+      ]
+    },
+    "barcelona": {
+      "clio": [
+        "County of Barcelona"
       ]
     }
   }
