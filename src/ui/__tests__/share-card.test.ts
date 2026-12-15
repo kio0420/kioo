@@ -48,6 +48,7 @@ describe('poster drawing', () => {
   function recorder() {
     const texts: { s: string; x: number; y: number; w: number; align: string }[] = [];
     const rects: number[][] = [];
+    const draws: number[][] = [];
     const st: Record<string, unknown> = { font: '10px sans-serif', textAlign: 'left' };
     const size = () => Number(/(\d+)px/.exec(String(st.font))?.[1] ?? 10);
     const fns: Record<string, (...a: never[]) => unknown> = {
@@ -56,12 +57,13 @@ describe('poster drawing', () => {
         texts.push({ s, x, y, w: Array.from(s).length * size(), align: String(st.textAlign) });
       },
       fillRect: (x: number, y: number, w: number, h: number) => { rects.push([x, y, w, h]); },
+      drawImage: (...a: number[]) => { draws.push(a.slice(1)); },
     };
     const ctx = new Proxy(st, {
       get: (t, k: string) => fns[k] ?? (k in t ? t[k] : () => undefined),
       set: (t, k: string, v) => { t[k] = v; return true; },
     }) as unknown as CanvasRenderingContext2D;
-    return { ctx, texts, rects };
+    return { ctx, texts, rects, draws };
   }
   const data = (over: Partial<ShareCardData> = {}): ShareCardData => ({
     siteName: '十二向度', resultLabel: '我的結果', twLabel: '台灣版', quadrantLabel: '自由左翼',
@@ -115,5 +117,29 @@ describe('poster drawing', () => {
     }));
     inside(r);
     expect(r.rects.length).toBeLessThan(10);
+  });
+  it('draws portraits and flags inside the card, and initials when a picture is missing', () => {
+    const pic = { naturalWidth: 400, naturalHeight: 600 } as unknown as CanvasImageSource;
+    const flag = { naturalWidth: 300, naturalHeight: 200 } as unknown as CanvasImageSource;
+    const r = recorder();
+    drawShareCard(r.ctx, data({
+      figures: [{ name: '塔格', sim: 96, pic: 'a.jpg', desc: '瑞典' }, { name: '乙', sim: 70, pic: 'b.jpg' }, { name: '丙', sim: 60 }],
+      countries: [{ name: '瑞典', sim: 85, pic: 'Flag of Sweden.svg' }],
+    }), {
+      big: new Map([['a.jpg', pic]]),
+      small: new Map([['b.jpg', pic], ['Flag of Sweden.svg', flag]]),
+    });
+    inside(r);
+    expect(r.draws).toHaveLength(3);
+    for (const [, , , , dx, dy, dw, dh] of r.draws) {
+      expect(dx).toBeGreaterThanOrEqual(0);
+      expect(dy).toBeGreaterThanOrEqual(0);
+      expect(dx + dw).toBeLessThanOrEqual(CARD_W);
+      expect(dy + dh).toBeLessThanOrEqual(CARD_H);
+    }
+    const all = r.texts.map((t) => t.s);
+    expect(all).toContain('96%');
+    expect(all).toContain('塔格');
+    expect(all).toContain('丙'); // the missing picture's initial
   });
 });

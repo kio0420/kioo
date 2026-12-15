@@ -16,6 +16,7 @@ import { exportFilename, toCsv, toJson, type ExportInput } from '../export';
 import { clearAnswerRecords, loadAnswerRecord } from '../storage';
 import { figurePhoto } from '../photo';
 import { bindPrint, cardSection, categorySection, compareSection, countrySection, partySection, POLITY_MIN_SHARED, uniquenessSection } from '../result-sections';
+import { flagFile } from '../flags';
 import { posterQuadrant, type ShareCardData } from '../share-card';
 
 const cap = (m: Mode) => m.charAt(0).toUpperCase() + m.slice(1);
@@ -319,6 +320,7 @@ export function render(): void {
           sentence: resultSentence(scores, axes, lang).text,
           ideoTitle: t('cardIdeo'),
           simLabel: t('similarity'),
+          bestLabel: t('cardBest'),
           ideologies: ideo.map((m) => ({ name: ideoName(m.ideology), sim: m.similarity })),
           ideoDesc: ideo[0] ? firstSentence(ideoDesc(ideo[0].ideology)) : '',
           axesTitle: t('cardAxes'),
@@ -332,9 +334,12 @@ export function render(): void {
             };
           }),
           figTitle: t('cardFig'),
-          figures: figs.map((m) => ({ name: figName(m.figure), sim: m.similarity })),
+          figures: figs.map((m) => ({
+            name: figName(m.figure), sim: m.similarity, pic: m.figure.photo,
+            desc: m.figure.country ? countryName(m.figure) : undefined,
+          })),
           ctyTitle: t('cardCty'),
-          countries: ctys.map((m) => ({ name: polityName(m.entity), sim: m.similarity })),
+          countries: ctys.map((m) => ({ name: polityName(m.entity), sim: m.similarity, pic: flagFile(m.entity.id) })),
           compassTitle: t('cardCompass'),
           compass: {
             x: cx, y: cy,
