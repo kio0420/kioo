@@ -353,6 +353,20 @@ pre.license { background: var(--paper); border: var(--bw) solid var(--ink); bord
 .cmp-gap { margin-top: 6px; font-weight: 700; font-size: .9rem; text-align: right; }
 
 /* Print: the report is the page without the site chrome, controls and inputs. */
+/* 2-2: country / party matches */
+.polity-sec { margin-top: 24px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.tab { font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; padding: 8px 18px; background: var(--paper); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 999px; }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--on-accent); box-shadow: var(--off) var(--off) 0 var(--shadow); }
+.tab-panel[hidden] { display: none; }
+.polity .match-name { min-width: 0; overflow-wrap: anywhere; }
+.polity-where { margin: 8px 0 0; }
+.polity-src { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; font-size: .9rem; }
+.polity-src li { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.polity-src-text { color: inherit; }
+.print-only { display: none; }
+@media print { .tab-panel[hidden] { display: block !important; } .tabs { display: none !important; } .print-only { display: block; } }
+
 @media print {
   .site-header, .site-footer, .skip, .btn, button, input, textarea, .no-print, .no-print-input, .share, .dl, .actions, .cmp-form, .compare:has(.cmp-out:empty) { display: none !important; }
   body { background: #fff !important; background-image: none !important; color: #000; font-size: 11pt; }

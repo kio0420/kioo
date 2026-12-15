@@ -1,11 +1,27 @@
-import { ANSWER_OPTIONS, ANSWER_OPTIONS_9, DEFINING_THRESHOLD, IDEOLOGY_AXES, MIN_FIGURE_COORDS, MIN_SAMPLE, MISSING_DIFF, MODE_CONFIG } from '../../engine';
-import { axes, figures, ideologies, poleName } from '../data';
+import { ANSWER_OPTIONS, ANSWER_OPTIONS_9, DEFINING_THRESHOLD, IDEOLOGY_AXES, MIN_FIGURE_COORDS, MIN_IDEOLOGY_SHARED, MIN_SAMPLE, MISSING_DIFF, MODE_CONFIG } from '../../engine';
+import { axes, countries, extraIdeologies, figures, ideologies, parties, poleName, upstreamIdeologies } from '../data';
 import { escapeHtml, h, staticHtml } from '../dom';
 import { getLang, t } from '../i18n';
 import { mountPage } from '../layout';
 import { originSection } from '../origin';
 import { twBank } from '../tw-data';
 import { principles } from './taiwan';
+import { POLITY_MIN_SHARED } from '../result-sections';
+
+// Counts shown on this page are computed from the data files, so they never go stale.
+const axisCount = (id: string) => ideologies.filter((i) => typeof i.coords[id] === 'number').length;
+const axisCountList = () => axes.map((a) => `${axName(a.id)}：${axisCount(a.id)}`).join('；');
+const curCountries = () => countries.filter((c) => c.era === 'current').length;
+const histCountries = () => countries.length - curCountries();
+const partiesByCountry = (sep: string) => {
+  const m = new Map<string, number>();
+  for (const p of parties) m.set(p.country, (m.get(p.country) ?? 0) + 1);
+  return [...m].map(([c, n]) => `${escapeHtml(c)} ${n}`).join(sep);
+};
+const partyYears = () => {
+  const ys = parties.map((p) => p.asof ?? 0).filter(Boolean);
+  return `${Math.min(...ys)}–${Math.max(...ys)}`;
+};
 
 const lv = (m: 'full' | 'quick' | 'mini') => MODE_CONFIG[m].levels;
 const lvText = (m: 'quick' | 'mini') => lv(m)!.join('、');
@@ -61,7 +77,8 @@ function zhHtml(): string {
 <p>取兩條最強的定義性觀點：<b>第二強的形容詞 ＋ 最強的名詞</b>（形容詞與名詞取自各端的命名）。只有一條時只用其名詞；沒有定義性觀點時稱為「中間派」。</p>
 
 <h2 id="ideologies">意識形態配對</h2>
-<p>本站收錄 ${ideologies.length} 種意識形態，每種在 4 個軸上有座標：${IDEOLOGY_AXES.map(axName).join('；')}。相似度 ＝ 100 − RMS（你與該意識形態在這 4 軸差距的均方根），取最高的三項。</p>
+<p>本站收錄 ${ideologies.length} 種意識形態：${upstreamIdeologies.length} 種來自上游 12axes（見來源說明），另外 ${extraIdeologies.length} 種是本專案新增的（例如凱末爾主義、發展型國家、三民主義、法團主義等）。上游資料只有 4 個軸有座標（${IDEOLOGY_AXES.map(axName).join('；')}），這部分保持原樣；其餘 8 軸的座標由本專案編輯群補上，放在獨立檔案（data/ideology-coords-ext.json、data/ideologies-extra.json），載入時才合併，來源一目了然。現在每種意識形態最多有 12 軸的座標，各軸有座標的意識形態數量：${axisCountList()}。</p>
+<p>相似度 ＝ 100 − RMS（你與該意識形態在<b>雙方都有數值的軸</b>上差距的均方根），至少要有 ${MIN_IDEOLOGY_SHARED} 軸可比對才會參與，取最高的三項，畫面上會註明依幾軸比對。座標是本專案的編輯估計：每個非空值都附依據說明，沒有明確立場就留空（null），而且<b>不是複製自其他網站</b>；各派別內部立場不一，座標只代表其典型或經典主張的大方向。</p>
 <p>與原版的差異：原版 12axes 把意識形態的外交座標拿去跟<b>貿易軸</b>（保護主義／全球化）比較，但這個座標的語意其實是「國際主義程度」，因此本站改為與<b>國際主義 vs 民族主義</b>軸比較。</p>
 
 <h2 id="figures">人物配對</h2>
@@ -70,8 +87,17 @@ function zhHtml(): string {
 <h2 id="categories">分面向的人物配對</h2>
 <p>「最接近的人物」下方另外列出<b>政府體制、外交與軍事、經濟、社會與文化</b>四個面向各自最接近的一位人物。做法與總體配對相近，但每個面向只用該面向的軸（各面向包含哪些軸，以 data/axes.json 的分類為準），而且只比對人物<b>有座標的軸</b>：缺值不會被當成 ${MISSING_DIFF} 分差距，而是直接略過；人物在該面向至少要有 2 軸有座標才會參與。相似度 ＝ 100 − RMS（該面向有座標之軸的差距的均方根）。因為只用 2 至 3 軸，這個結果比總體配對更容易受單一軸影響，請當作「這一塊接近誰」的參考。</p>
 
+<h2 id="polities">國家與政黨配對</h2>
+<p>「最接近的國家」「最接近的政黨」用和意識形態相同的公式：相似度 ＝ 100 − RMS（你與對方在<b>對方有數值的軸</b>上差距的均方根），對方至少要有 ${POLITY_MIN_SHARED} 軸有數值才會參與，每組顯示最接近的 5 個，並註明依幾軸比對。展開每一項可以看到各軸的數值與依據說明。畫面只顯示名稱、國家與時期，不放照片。</p>
+<ul>
+<li><b>國家</b>：收錄 ${countries.length} 筆，其中「現今」${curCountries()} 筆、「歷史」${histCountries()} 筆，在結果頁分成兩個分頁。同一個國家在不同時期立場差很多（例如同一國的戴高樂時期與現今），所以每一筆都標明時期，並視為各自獨立的對象。座標依該國（該時期）的憲政體制、主要法律與政策的大方向估計。</li>
+<li><b>政黨</b>：收錄 ${parties.length} 個，只收有公開黨綱或政見文件可查的政黨；各國數量：${partiesByCountry('、')}。每個政黨標明所依據的版本年份（目前為 ${partyYears()} 年）。政黨立場會隨選舉與領導層改變，數值只代表標明的年份。</li>
+</ul>
+<p>估計方式：由本專案編輯群依公開文件（憲法、黨綱、政見）的大方向，對每一軸估計偏向第一端的百分比，50 表示中立或混合；各陣營、各國採用同一套標準，不因立場不同而放寬或加嚴；沒有明確立場的軸留空，不會被當成 50。每個非空值都附依據說明（只寫大方向與所依據的文件名稱與年份，不引用逐字條文或精確數字）。</p>
+<p>限制：這些是<b>編輯估計</b>，不是官方評分，也<b>不是複製自其他網站</b>，可能有誤，也會隨時間過時；一個政黨或國家內部立場並不一致，同一個數字無法涵蓋所有派別；收錄名單有限，沒有出現在名單裡的對象不代表較不重要。請當作「大致像誰」的參考，不要當成對任何政黨或國家的評價。</p>
+
 <h2 id="insights">你的獨特之處與內在張力</h2>
-<p>這兩個區塊拿你的分數和本站的意識形態資料庫（目前 ${ideologies.length} 種）做比較，只用到資料庫裡<b>有座標的軸</b>。目前每種意識形態只有 4 個軸有座標（${IDEOLOGY_AXES.map(axName).join('；')}），其他 8 軸尚無資料，因此不會出現在這兩個區塊；日後資料補齊後會自動納入。</p>
+<p>這兩個區塊拿你的分數和本站的意識形態資料庫（目前 ${ideologies.length} 種）做比較，只用到資料庫裡<b>有座標的軸</b>：上游 4 軸加上本專案補的 8 軸，每一軸有座標的意識形態數量見上方「意識形態配對」。</p>
 <ul>
 <li><b>最少見的立場</b>：每一軸先看你偏向哪一端，再數資料庫裡有幾種意識形態比你「更」偏向同一端，除以該軸有座標的意識形態總數。比例最低的那一軸就是「最少見」。恰好 50% 的軸沒有偏向，不列入。畫面一定同時寫出分母（例如「資料庫 ${ideologies.length} 種中只有 3 種」）。</li>
 <li><b>最常見的軸</b>：你的分數與資料庫該軸中位數距離最近的一軸。</li>
@@ -114,7 +140,7 @@ function zhHtml(): string {
 <li>題目由英文<b>翻譯</b>而來，原始脈絡為<b>美國政治</b>；部分議題與用語在臺灣或其他社會的意義不同，作答時請以你理解的原意為準。</li>
 <li>快速版（每軸 ${perAxis('quick')} 題）與迷你版（每軸 ${perAxis('mini')} 題）題數少，結果<b>波動較大</b>，同一個人重做可能得到不同結果；若想要較穩定的結果請使用完整版。</li>
 <li>軸的兩端並非價值判斷上的「好」與「壞」；百分比表示傾向，不代表你「是」某種人。</li>
-<li>意識形態與人物配對只是座標上的相近程度；人物座標為編輯估計值，可能有誤，且人物立場會隨時間改變。</li>
+<li>意識形態、人物、國家與政黨配對只是座標上的相近程度；這些座標都是編輯估計值，可能有誤，且立場會隨時間改變。</li>
 </ul>`;
 }
 
@@ -141,13 +167,23 @@ function enHtml(): string {
 <h2 id="labels">Labels, defining views, type name</h2>
 <p>Seven labels use thresholds on the first-pole %: &gt;90, &gt;75, &gt;60, 40–60, ≥25, ≥10, &lt;10. A defining view is an axis at least ${DEFINING_THRESHOLD} points from 50 (≥ ${50 + DEFINING_THRESHOLD}%). The result sentence uses the top three, with "strongly" (≥80%), "clearly" (≥63%) or "slightly". The type name is the second-strongest view's adjective plus the strongest view's noun; with none, "Centrist".</p>
 <h2 id="ideologies">Ideology matching</h2>
-<p>${ideologies.length} ideologies are compared on 4 axes (${IDEOLOGY_AXES.map(axName).join('; ')}); similarity = 100 − RMS difference. Unlike the original, which compared the ideologies' diplomatic coordinate with the trade axis, this site compares it with Internationalist vs Nationalist, which is what the coordinate actually measures.</p>
+<p>${ideologies.length} ideologies: ${upstreamIdeologies.length} from the upstream 12axes data (see credits) and ${extraIdeologies.length} added by this project (e.g. Kemalism, developmental state, the Three Principles of the People, corporatism). The upstream data has coordinates on only 4 axes (${IDEOLOGY_AXES.map(axName).join('; ')}) and is kept as is; this project's editorial estimates for the other 8 axes live in separate files (data/ideology-coords-ext.json, data/ideologies-extra.json) and are merged at load time. Ideologies now have up to 12 coordinates; ideologies with a coordinate per axis: ${axisCountList()}.</p>
+<p>Similarity = 100 − RMS difference over the axes where <b>both sides have a number</b>; at least ${MIN_IDEOLOGY_SHARED} shared axes are required, the top three are shown, and the page says how many axes were compared. Coordinates are editorial estimates (each non-null value has a stated basis, null = no clear position) and are <b>not copied from any other site</b>; schools within an ideology differ, so a value only reflects its typical or classic position.</p>
+<p>Unlike the original, which compared the ideologies' diplomatic coordinate with the trade axis, this site compares it with Internationalist vs Nationalist, which is what the coordinate actually measures.</p>
 <h2 id="figures">Figure matching</h2>
 <p>${figures.length} figures with editorial estimates on 12 axes. Missing axes count as a ${MISSING_DIFF}-point gap; at least ${MIN_FIGURE_COORDS} axes are required; similarity = 100 − RMS.</p>
 <h2 id="categories">Closest figure by area</h2>
 <p>Under "Closest figures" the page also lists the closest figure in each of four areas: government, foreign &amp; military, economy, and society &amp; culture. Each area uses only its own axes and only the axes the figure has a coordinate on (a missing coordinate is skipped, not counted as a ${MISSING_DIFF}-point gap); a figure needs at least 2 coordinates in the area. Similarity = 100 − RMS over those axes. With only 2–3 axes a single axis weighs a lot, so treat it as a rough pointer.</p>
+<h2 id="polities">Countries and parties</h2>
+<p>"Closest countries" and "Closest parties" use the same formula: similarity = 100 − RMS over the axes where the entry has a number; an entry needs at least ${POLITY_MIN_SHARED} such axes, the top 5 are listed, and the number of axes compared is shown. Expanding an entry shows its values and the basis per axis. Only names, country and period are shown, no photos.</p>
+<ul>
+<li><b>Countries</b>: ${countries.length} entries, ${curCountries()} Current and ${histCountries()} Historical (two tabs on the result page). A country differs a lot between periods, so each entry states its period and is a separate item. Estimated from the constitutional system, main laws and policy direction of that country in that period.</li>
+<li><b>Parties</b>: ${parties.length}, only parties with a public platform or policy document; by country: ${partiesByCountry(', ')}. Each states the year of the edition used (${partyYears()} now). Parties change with elections and leadership; values describe only the year shown.</li>
+</ul>
+<p>How estimated: the editors estimate, for each axis, the percentage leaning to the first pole (50 = neutral or mixed) from the general direction of public documents (constitutions, platforms, manifestos), using one standard for every camp and country; axes with no clear position are left blank, not set to 50. Each non-null value cites its basis, kept to the general direction plus the document name and year (no verbatim clauses or precise figures).</p>
+<p>Limits: these are <b>editorial estimates</b>, not official scores and <b>not copied from any other site</b>; they may be wrong, go out of date, and cannot cover every faction inside a party or country. The list is limited; absence from it says nothing about importance. Read results as "roughly resembles", not as a judgement of any party or country.</p>
 <h2 id="insights">What makes you distinctive, and inner tension</h2>
-<p>These blocks compare your scores with the ideology database (${ideologies.length} ideologies now), using only the axes an ideology has a coordinate on. Each ideology currently has coordinates on just 4 axes (${IDEOLOGY_AXES.map(axName).join('; ')}), so the other 8 axes are not part of these blocks yet; they will be included automatically once the data is filled in.</p>
+<p>These blocks compare your scores with the ideology database (${ideologies.length} ideologies now), using only the axes an ideology has a coordinate on: the 4 upstream axes plus the 8 this project added (counts per axis are listed under "Ideology matching").</p>
 <ul>
 <li><b>Rarest stance</b>: for each axis, the share of database ideologies lying further towards your side than you, among those with a coordinate on that axis. The lowest share is the rarest. An axis at exactly 50% has no side and is skipped. The number of ideologies counted is always shown.</li>
 <li><b>Most typical axis</b>: the axis where your score is closest to the database median.</li>
@@ -180,7 +216,7 @@ function enHtml(): string {
 <li>A self-reflection tool, not a validated psychometric instrument.</li>
 <li>Questions are translated from English and rooted in US politics.</li>
 <li>Quick (${perAxis('quick')}/axis) and Mini (${perAxis('mini')}/axis) results vary more.</li>
-<li>Figure coordinates are editorial estimates and may be wrong.</li>
+<li>Figure, ideology, country and party coordinates are editorial estimates and may be wrong or out of date.</li>
 </ul>`;
 }
 

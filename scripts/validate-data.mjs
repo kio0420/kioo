@@ -75,6 +75,47 @@ for (const it of ideologies) {
   }
 }
 
+// --- project-owned data: 8-axis extension, extra ideologies, countries, parties ---
+const NEW_AXES = CANON.filter((a) => !COORD_AXES.includes(a));
+const numOk = (v) => v === null || (typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100);
+const checkCoords = (list, name, keys, minNonNull) => {
+  expect(new Set(list.map((x) => x.id)).size === list.length, `${name}: duplicate ids`);
+  for (const x of list) {
+    const where = `${name} ${x.id}`;
+    expect(JSON.stringify(Object.keys(x.coords || {}).sort()) === JSON.stringify([...keys].sort()), `${where}: coords keys must be exactly ${keys.length} known axes`);
+    let nn = 0;
+    for (const k of keys) {
+      const v = x.coords?.[k];
+      expect(numOk(v), `${where}: coords.${k} = ${v} not null or in [0,100]`);
+      if (typeof v === 'number') {
+        nn++;
+        expect(typeof x.sources?.[k] === 'string' && x.sources[k].trim(), `${where}: coords.${k} has no source`);
+      }
+    }
+    for (const k of Object.keys(x.sources || {})) expect(x.coords?.[k] !== null && x.coords?.[k] !== undefined, `${where}: source for empty axis ${k}`);
+    expect(nn >= minNonNull, `${where}: only ${nn} axes with a number, need ${minNonNull}`);
+  }
+};
+const ext = load('ideology-coords-ext.json').ideologies;
+const upIds = new Set(ideologies.map((i) => i.id));
+checkCoords(ext, 'ideology-coords-ext', NEW_AXES, 0);
+for (const e of ext) expect(upIds.has(e.id), `ideology-coords-ext ${e.id}: not in ideologies.json`);
+expect(ext.length === ideologies.length, `ideology-coords-ext: expected ${ideologies.length} entries, got ${ext.length}`);
+const extra = load('ideologies-extra.json').ideologies;
+checkCoords(extra, 'ideologies-extra', CANON, 0);
+for (const e of extra) {
+  expect(!upIds.has(e.id), `ideologies-extra ${e.id}: clashes with an upstream id`);
+  for (const f of ['name_zh', 'name_en', 'desc_zh', 'desc_en', 'link']) expect(typeof e[f] === 'string' && e[f].trim(), `ideologies-extra ${e.id}: empty ${f}`);
+}
+const countries = load('countries.json').countries;
+const parties = load('parties.json').parties;
+checkCoords(countries, 'country', CANON, 8);
+checkCoords(parties, 'party', CANON, 8);
+for (const c of countries) expect(['current', 'historical'].includes(c.era) && c.period, `country ${c.id}: needs era (current|historical) and period`);
+for (const p of parties) expect(p.period && Number.isInteger(p.asof), `party ${p.id}: needs period and integer asof`);
+const allIds = [...countries, ...parties, ...load('figures.json').figures].map((x) => x.id);
+expect(new Set(allIds).size === allIds.length, 'countries/parties/figures: duplicate ids across files');
+
 // --- no markup in data text ---
 // Data strings are rendered as text, but some pages build HTML strings (method.ts); a "<" or
 // ">" in a name, label or question would be markup waiting to happen, so none are allowed.
@@ -93,5 +134,6 @@ if (errors.length) {
 console.log('axes: 12 in canonical order, 7 labels each');
 console.log('questions: 288 total, 24 per axis, 3 per (axis, level), levels 1-8, pole/level consistent');
 console.log('ideologies: 38, 4 coords each in [0,100]');
+console.log(`ideology ext: ${ext.length}, extra ideologies: ${extra.length}, countries: ${countries.length}, parties: ${parties.length} (sources and >= 8 axes checked)`);
 console.log('text: no "<" or ">" in any data string');
 console.log('PASS');
