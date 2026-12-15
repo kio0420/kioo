@@ -1,0 +1,65 @@
+// 政體與統治者資料（public/ancient-world/data/rulers.json）與查詢程式 rulers.js 的測試。
+// 執行：node --test scripts/ancient-world-rulers.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const dir = root + 'public/ancient-world/';
+const raw = JSON.parse(fs.readFileSync(dir + 'data/rulers.json', 'utf8'));
+const polities = JSON.parse(fs.readFileSync(dir + 'data/polities.json', 'utf8'));
+const events = JSON.parse(fs.readFileSync(dir + 'data/events.json', 'utf8'));
+const dates = JSON.parse(fs.readFileSync(dir + 'data/event-dates.json', 'utf8'));
+
+// rulers.js is a browser script that sets window.AWRulers and loads its data with fetch
+const win = {};
+const fakeFetch = async () => ({ ok: true, json: async () => raw });
+vm.runInNewContext(fs.readFileSync(dir + 'rulers.js', 'utf8'), { window: win, fetch: fakeFetch, Object, Array, String, Number, Math, JSON, RegExp, Error });
+const R = win.AWRulers;
+await R.load('data/rulers.json');
+const names = (id, y, m) => R.rulersAt(id, y, m).map((r) => r.name);
+
+test('every polity has a form of government, and only known polities are listed', () => {
+  const ids = new Set(polities.map((p) => p.id));
+  for (const p of polities) assert.ok(raw.polities[p.id] && raw.polities[p.id].gov, 'gov missing: ' + p.id);
+  for (const id of Object.keys(raw.polities)) assert.ok(ids.has(id), 'unknown polity: ' + id);
+});
+
+test('ruler dates are valid and in order', () => {
+  const re = /^-?\d+(-\d\d(-\d\d)?)?$/;
+  for (const [id, e] of Object.entries(raw.polities)) {
+    for (const r of e.rulers || []) {
+      assert.equal(r.length, 3, id);
+      assert.ok(typeof r[0] === 'string' && r[0] && !/[<>]/.test(r[0]), id + ' name');
+      assert.match(r[1], re, id + ' ' + r[0]); assert.match(r[2], re, id + ' ' + r[0]);
+      const k = (s) => { const [y, m = '01', d = '01'] = s.replace(/^-/, 'N').split('-'); return (s.startsWith('-') ? -1 : 1) * Number(y.replace('N', '')) * 10000 + Number(m) * 100 + Number(d); };
+      assert.ok(k(r[1]) <= k(r[2]) || r[1].startsWith('-'), id + ' ' + r[0] + ' starts after it ends');
+    }
+  }
+});
+
+test('government by period', () => {
+  assert.match(R.govAt('rome', -100), /共和/);
+  assert.match(R.govAt('rome', 100), /帝國/);
+  assert.match(R.govAt('ottoman', 1300), /貝伊/);
+});
+
+test('rulers by year and month', () => {
+  assert.deepEqual(names('ottoman', 1453), ['穆罕默德二世（征服者，復位）']);
+  assert.ok(names('england', 1066, 1).includes('哈羅德二世'));
+  assert.deepEqual(names('england', 1066, 12), ['征服者威廉一世']);
+  assert.ok(names('rome', 14, 8).some((n) => n.includes('奧古斯都')));
+  assert.ok(!names('rome', 14, 9).some((n) => n.includes('奧古斯都')));
+  assert.deepEqual(R.startsIn('england', 1066, 12).map((r) => r.name), ['征服者威廉一世']);
+});
+
+test('event dates match existing events', () => {
+  const have = new Set(events.map((e) => e.year + '|' + e.title_zh));
+  for (const d of dates) {
+    assert.ok(have.has(d.year + '|' + d.title_zh), 'no such event: ' + d.year + ' ' + d.title_zh);
+    assert.ok(d.month >= 1 && d.month <= 12, d.title_zh);
+    if (d.day) assert.ok(d.day >= 1 && d.day <= 31, d.title_zh);
+  }
+});

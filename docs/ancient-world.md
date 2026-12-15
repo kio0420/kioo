@@ -174,6 +174,14 @@ node --max-old-space-size=6144 scripts/ancient-world-basemaps.mjs \
 
 其他可考慮的開放資料（尚未採用）：[AWMC geodata](https://github.com/AWMC/geodata)（ODbL，羅馬、波斯、亞歷山大帝國等少數年份的學術手繪範圍，可用來對照）；OpenHistoricalMap（CC0，古代資料稀少）；CHGIS（中國，非開放授權）。
 
+## 統治者、政體與逐月 beta 版
+
+- `data/rulers.json`：每個政權的政體（`gov`，字串或 `[[起, 迄, 說明], …]` 依年份分段）、君主稱號（`title`）、出處（`src`）與在位者（`rulers`，每筆 `[名字, 即位, 結束]`，日期寫成 `年`、`年-月` 或 `年-月-日`，西元前用負數）。只有年份的紀錄算整年在位；中國等以農曆記的日期用英文維基百科換算後的西曆。583 個政權都有政體，133 個政權列出統治者（約 1,800 位）。
+- 統治者名單主要依英文維基百科各國君主列表（List of Roman emperors、List of Chinese monarchs、哈里發、波斯、朝鮮、日本、歐洲各國等），`src` 寫英文列表名；寫「依通行年表」的是維基頁面取不到時依一般年表整理（蒙古與元、阿茲特克、部分草原與東南亞政權等），可信度較低。
+- `rulers.js`（`window.AWRulers`）是主地圖與 beta 版共用的查詢程式：`govAt`、`rulersAt(id, 年, 月?)`、`startsIn`。主地圖的彈出視窗多了「政體」與當年君主，右側清單也列出當年君主（最多兩位）。
+- 逐月 beta 版在 `public/ancient-world-beta/`（網址 `/kioo/ancient-world-beta/?year=1066&month=12`），讀主地圖的 `data/`：時間軸以月為單位，「上一變化／下一變化」跳到下一個有日期的大事或即位。疆域仍是逐年資料，同一年內不會變。大事的月、日在 `data/event-dates.json`（以年份＋中文標題對應 `events.json`，78 個能確定月份的事件），其他事件列在「本年大事」。
+- 1501～2000 年的統治者與 beta 版會在地圖延伸到 2000 年後補上。
+
 ## 目前的資料狀態
 
 `polities.json` 已用轉換腳本改成 historical-basemaps 的疆域（**GPL-3.0**，此檔依 GPL-3.0 散布）。

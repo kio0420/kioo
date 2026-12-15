@@ -1,0 +1,6 @@
+.beta{display:inline-block;font-size:13px;font-weight:500;vertical-align:4px;padding:1px 7px;border:1.5px solid var(--hi);color:var(--hi);border-radius:3px}
+#monthSel{padding:5px 6px;border:1px solid var(--ink);border-radius:3px;background:var(--ground);font:inherit;font-size:15px;color:inherit}
+.yearline .yinput+.yinput{margin-left:-4px}
+.eventbox .ev.acc{border-left-color:var(--edge)}
+.eventbox .ev.acc span,.eventbox .ev.yonly span{display:block}
+.eventbox .ev.yonly{border-left-color:var(--rule)}
