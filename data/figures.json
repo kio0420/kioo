@@ -1389,6 +1389,403 @@
         "democratic-autocratic": "Promulgation of the postwar Constitution under his government (1946)",
         "protectionist-globalist": "Foreign Exchange and Foreign Trade Control Law (1949)"
       }
+    },
+    {
+      "id": "nixon",
+      "name_en": "Richard Nixon",
+      "name_zh": "理查·尼克森",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 40,
+        "internationalist-nationalist": 65,
+        "militarist-pacifist": 60,
+        "security-freedom": 75,
+        "equality-markets": 55,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 60,
+        "protectionist-globalist": 60,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "internationalist-nationalist": "Opening to China (1972); détente and SALT I (1972)",
+        "militarist-pacifist": "Bombing of Cambodia (1969-70) while withdrawing ground troops from Vietnam",
+        "planned-laissezfaire": "Wage and price controls (1971); created the EPA (1970)",
+        "equality-markets": "Proposed the Family Assistance Plan (1969); Supplemental Security Income (1972)",
+        "protectionist-globalist": "10% import surcharge in the Nixon shock (1971)",
+        "security-freedom": "'Law and order' campaign (1968); Controlled Substances Act (1970)",
+        "democratic-autocratic": "Watergate cover-up and resignation (1974)"
+      }
+    },
+    {
+      "id": "ford",
+      "name_en": "Gerald Ford",
+      "name_zh": "傑拉德·福特",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 70,
+        "militarist-pacifist": 55,
+        "security-freedom": 40,
+        "equality-markets": 35,
+        "secular-religious": null,
+        "progressive-traditional": 60,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 40,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "internationalist-nationalist": "Signed the Helsinki Final Act (1975)",
+        "equality-markets": "Vetoed 66 bills, many of them spending bills (1974-77)",
+        "planned-laissezfaire": "Railroad Revitalization and Regulatory Reform Act (1976) began rail deregulation",
+        "security-freedom": "Pardoned Nixon and offered clemency to Vietnam draft evaders (1974)",
+        "militarist-pacifist": "Mayaguez rescue operation (1975)",
+        "progressive-traditional": "Supported the Equal Rights Amendment"
+      }
+    },
+    {
+      "id": "ghwbush",
+      "name_en": "George H. W. Bush",
+      "name_zh": "喬治·H·W·布希",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 80,
+        "militarist-pacifist": 70,
+        "security-freedom": null,
+        "equality-markets": 40,
+        "secular-religious": null,
+        "progressive-traditional": 55,
+        "assimilationist-multiculturalist": 40,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 25,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "internationalist-nationalist": "Gulf War coalition under UN mandate (1990-91); 'new world order' speech (1990)",
+        "militarist-pacifist": "Invasion of Panama (1989); Gulf War (1991)",
+        "protectionist-globalist": "Negotiated and signed NAFTA (1992)",
+        "equality-markets": "1990 budget deal raised taxes despite 'read my lips'",
+        "progressive-traditional": "Americans with Disabilities Act (1990)",
+        "assimilationist-multiculturalist": "Immigration Act of 1990 raised legal immigration"
+      }
+    },
+    {
+      "id": "clinton",
+      "name_en": "Bill Clinton",
+      "name_zh": "比爾·柯林頓",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 75,
+        "militarist-pacifist": 55,
+        "security-freedom": 70,
+        "equality-markets": 45,
+        "secular-religious": null,
+        "progressive-traditional": 45,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 30,
+        "protectionist-globalist": 20,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "protectionist-globalist": "NAFTA (1993); joined the WTO (1995); normal trade relations with China (2000)",
+        "equality-markets": "Welfare reform (1996) alongside an expanded Earned Income Tax Credit (1993)",
+        "planned-laissezfaire": "Telecommunications Act (1996); Gramm-Leach-Bliley Act (1999)",
+        "security-freedom": "Violent Crime Control and Law Enforcement Act (1994)",
+        "internationalist-nationalist": "NATO enlargement; Kosovo intervention (1999)",
+        "militarist-pacifist": "NATO air campaign over Kosovo (1999)",
+        "progressive-traditional": "'Don't ask, don't tell' (1993) and the Defense of Marriage Act (1996)"
+      }
+    },
+    {
+      "id": "gwbush",
+      "name_en": "George W. Bush",
+      "name_zh": "喬治·W·布希",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 45,
+        "militarist-pacifist": 85,
+        "security-freedom": 85,
+        "equality-markets": 35,
+        "secular-religious": 30,
+        "progressive-traditional": 25,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 40,
+        "acceleration-bioconservative": 35
+      },
+      "sources": {
+        "militarist-pacifist": "Afghanistan (2001) and Iraq (2003) wars",
+        "security-freedom": "USA PATRIOT Act (2001); Department of Homeland Security (2002)",
+        "internationalist-nationalist": "Unilateral pre-emption in the 2002 National Security Strategy; PEPFAR (2003)",
+        "equality-markets": "Tax cuts (2001, 2003), but Medicare Part D (2003)",
+        "secular-religious": "White House Office of Faith-Based and Community Initiatives (2001)",
+        "progressive-traditional": "Backed the Federal Marriage Amendment (2004)",
+        "acceleration-bioconservative": "Limited federal funding for embryonic stem cell research (2001)",
+        "protectionist-globalist": "CAFTA (2005), but steel tariffs (2002)"
+      }
+    },
+    {
+      "id": "obama",
+      "name_en": "Barack Obama",
+      "name_zh": "巴拉克·歐巴馬",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 70,
+        "militarist-pacifist": 55,
+        "security-freedom": 60,
+        "equality-markets": 65,
+        "secular-religious": null,
+        "progressive-traditional": 70,
+        "assimilationist-multiculturalist": 35,
+        "planned-laissezfaire": 60,
+        "protectionist-globalist": 30,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "equality-markets": "Affordable Care Act (2010)",
+        "planned-laissezfaire": "Dodd-Frank Act (2010); auto industry rescue (2009)",
+        "progressive-traditional": "Repeal of 'don't ask, don't tell' (2010); endorsed same-sex marriage (2012)",
+        "internationalist-nationalist": "Paris Agreement (2015); Iran nuclear deal (2015)",
+        "protectionist-globalist": "Signed the Trans-Pacific Partnership (2016)",
+        "security-freedom": "Expanded drone strikes; extended PATRIOT Act provisions (2011)",
+        "militarist-pacifist": "Afghanistan troop surge (2009); Libya intervention (2011)",
+        "assimilationist-multiculturalist": "Deferred Action for Childhood Arrivals (2012)"
+      }
+    },
+    {
+      "id": "rfk",
+      "name_en": "Robert F. Kennedy",
+      "name_zh": "羅伯特·甘迺迪",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": 35,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 70,
+        "militarist-pacifist": 35,
+        "security-freedom": 60,
+        "equality-markets": 70,
+        "secular-religious": null,
+        "progressive-traditional": 70,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "equality-markets": "Bedford-Stuyvesant Restoration Corporation (1967); 1968 campaign on poverty",
+        "progressive-traditional": "As Attorney General, protected the Freedom Riders (1961)",
+        "militarist-pacifist": "Turned against the Vietnam War in his 1968 campaign",
+        "security-freedom": "As Attorney General, pursued organised crime and approved wiretaps on King (1963)",
+        "internationalist-nationalist": "'Day of Affirmation' speech in Cape Town (1966)",
+        "federal-unitary": "Federal enforcement of desegregation at the University of Mississippi (1962)"
+      }
+    },
+    {
+      "id": "mcgovern",
+      "name_en": "George McGovern",
+      "name_zh": "喬治·麥高文",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 85,
+        "internationalist-nationalist": 70,
+        "militarist-pacifist": 20,
+        "security-freedom": null,
+        "equality-markets": 80,
+        "secular-religious": null,
+        "progressive-traditional": 65,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 65,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "militarist-pacifist": "'Come Home, America' (1972): immediate withdrawal from Vietnam",
+        "equality-markets": "Proposed a $1,000 'demogrant' for every American (1972)",
+        "internationalist-nationalist": "Directed Food for Peace (1961); later UN food agencies ambassador (1998)",
+        "democratic-autocratic": "McGovern-Fraser Commission opened party nominations to primaries (1969-72)",
+        "progressive-traditional": "Backed the Equal Rights Amendment in the 1972 campaign",
+        "planned-laissezfaire": "1972 Democratic platform pledged a guaranteed job for all"
+      }
+    },
+    {
+      "id": "tedkennedy",
+      "name_en": "Ted Kennedy",
+      "name_zh": "泰德·甘迺迪",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 65,
+        "militarist-pacifist": 30,
+        "security-freedom": null,
+        "equality-markets": 80,
+        "secular-religious": null,
+        "progressive-traditional": 75,
+        "assimilationist-multiculturalist": 30,
+        "planned-laissezfaire": 45,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "equality-markets": "Decades-long push for universal health care; Children's Health Insurance Program (1997)",
+        "assimilationist-multiculturalist": "Floor manager of the Immigration Act (1965); comprehensive immigration bill (2007)",
+        "progressive-traditional": "Americans with Disabilities Act (1990); hate crimes law named for Shepard and Byrd (2009)",
+        "militarist-pacifist": "Voted against the Iraq War resolution (2002)",
+        "planned-laissezfaire": "Championed the Airline Deregulation Act (1978)",
+        "internationalist-nationalist": "Comprehensive Anti-Apartheid Act (1986)"
+      }
+    },
+    {
+      "id": "humphrey",
+      "name_en": "Hubert Humphrey",
+      "name_zh": "休伯特·韓福瑞",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 75,
+        "militarist-pacifist": 60,
+        "security-freedom": 65,
+        "equality-markets": 70,
+        "secular-religious": null,
+        "progressive-traditional": 75,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 65,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "progressive-traditional": "Civil rights speech at the 1948 convention; Senate floor manager of the Civil Rights Act (1964)",
+        "equality-markets": "Championed the Job Corps and anti-poverty measures (1964)",
+        "planned-laissezfaire": "Humphrey-Hawkins Full Employment Act (1978)",
+        "militarist-pacifist": "Defended the Vietnam War as Vice President (1968)",
+        "internationalist-nationalist": "Proposed the Peace Corps (1957); pushed ratification of the Partial Test Ban Treaty (1963)",
+        "security-freedom": "Sponsored the Communist Control Act (1954)"
+      }
+    },
+    {
+      "id": "mccain",
+      "name_en": "John McCain",
+      "name_zh": "約翰·馬侃",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 75,
+        "internationalist-nationalist": 75,
+        "militarist-pacifist": 85,
+        "security-freedom": 40,
+        "equality-markets": 30,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": 40,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 20,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "militarist-pacifist": "Backed the Iraq War and the 2007 troop surge",
+        "internationalist-nationalist": "Proposed a 'League of Democracies' (2008)",
+        "security-freedom": "Anti-torture amendment in the Detainee Treatment Act (2005)",
+        "assimilationist-multiculturalist": "McCain-Kennedy immigration reform bill (2005)",
+        "protectionist-globalist": "Free trade platform in the 2008 campaign",
+        "democratic-autocratic": "McCain-Feingold campaign finance reform (2002)",
+        "equality-markets": "2008 health plan of tax credits instead of mandates"
+      }
+    },
+    {
+      "id": "wallace",
+      "name_en": "George Wallace",
+      "name_zh": "喬治·華萊士",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": 90,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 25,
+        "militarist-pacifist": 75,
+        "security-freedom": 85,
+        "equality-markets": 55,
+        "secular-religious": null,
+        "progressive-traditional": 10,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "progressive-traditional": "'Segregation forever' inaugural address and Stand in the Schoolhouse Door (1963)",
+        "federal-unitary": "States' rights platform of the American Independent Party (1968)",
+        "security-freedom": "'Law and order' campaign (1968)",
+        "equality-markets": "Expanded junior colleges and trade schools in Alabama (1960s)",
+        "militarist-pacifist": "Hawkish on Vietnam, with Curtis LeMay as running mate (1968)",
+        "internationalist-nationalist": "1968 campaign against foreign aid"
+      }
+    },
+    {
+      "id": "buchanan",
+      "name_en": "Pat Buchanan",
+      "name_zh": "派特·布坎南",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 15,
+        "militarist-pacifist": 30,
+        "security-freedom": null,
+        "equality-markets": null,
+        "secular-religious": 25,
+        "progressive-traditional": 10,
+        "assimilationist-multiculturalist": 85,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 90,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "protectionist-globalist": "Opposed NAFTA and the WTO in his 1992 and 1996 campaigns",
+        "internationalist-nationalist": "'America First' (1992); A Republic, Not an Empire (1999)",
+        "militarist-pacifist": "Opposed the Gulf War (1990) and the Iraq War (2003)",
+        "progressive-traditional": "'Culture war' speech at the 1992 Republican convention",
+        "assimilationist-multiculturalist": "Called for an immigration moratorium; State of Emergency (2006)",
+        "secular-religious": "Traditionalist Catholic framing of the 1992 culture war speech"
+      }
     }
   ]
 }
