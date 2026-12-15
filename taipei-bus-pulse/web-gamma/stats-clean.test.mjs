@@ -51,6 +51,14 @@ test("gamma: the manual sample is left as it is", () => {
   assert.equal(cleanStats(S), null);
   assert.equal(S.cities.TPE.headway_by_hour.rows.length, 5);
   assert.equal(cleanNote(null), "");
+  assert.equal(cleanStats({ ...sample() }, { manual: true }), null);
+});
+
+test("gamma: the automatic exports are cleaned although they carry a sample_note", () => {
+  const S = { ...sample(), sample_note: "GitHub Actions 自動取樣・平日（週一至週五）" };
+  const clean = cleanStats(S);
+  assert.ok(clean);
+  assert.ok(cleanNote(clean).startsWith("伽瑪版已排除"));
 });
 
 test("gamma: drops warm-up and off-window hours, the test day and the pauses", () => {
