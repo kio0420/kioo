@@ -19,7 +19,8 @@ const CSP = [
   "style-src 'self' https://fonts.googleapis.com",
   "style-src-attr 'unsafe-inline'",
   "font-src https://fonts.gstatic.com",
-  "img-src 'self' data:",
+  // Figure photos load from Wikimedia Commons; Special:FilePath redirects to upload.wikimedia.org.
+  "img-src 'self' data: https://commons.wikimedia.org https://upload.wikimedia.org",
   "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'none'",

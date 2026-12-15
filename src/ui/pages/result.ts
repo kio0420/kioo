@@ -14,6 +14,7 @@ import { mountPage } from '../layout';
 import { downloadText } from '../download';
 import { exportFilename, toCsv, toJson, type ExportInput } from '../export';
 import { clearAnswerRecords, loadAnswerRecord } from '../storage';
+import { figurePhoto } from '../photo';
 import { bindPrint, cardSection, categorySection, compareSection, countrySection, partySection, POLITY_MIN_SHARED, uniquenessSection } from '../result-sections';
 import { posterQuadrant, type ShareCardData } from '../share-card';
 
@@ -273,11 +274,14 @@ export function render(): void {
         h('ol', { class: 'match-list', id: 'fig-list' }, figs.map(({ figure, similarity }) =>
           h('li', { class: 'card match' },
             h('div', { class: 'match-row' },
-              h('span', { class: 'match-name' }, figName(figure),
-                figure.country ? h('span', { class: 'muted small' }, ` · ${countryName(figure)}`) : null),
+              h('span', { class: 'match-who' },
+                figure.photo ? figurePhoto(figure.photo, figName(figure)) : null,
+                h('span', { class: 'match-name' }, figName(figure),
+                  figure.country ? h('span', { class: 'muted small' }, ` · ${countryName(figure)}`) : null)),
               h('span', { class: 'sim' }, `${t('similarity')} ${pct(similarity)}`))))),
         h('p', { class: 'notice small', role: 'note' },
           h('strong', null, t('figNote')), ' ', pick(dis.zh, dis.en)),
+        figs.some(({ figure }) => figure.photo) ? h('p', { class: 'muted small', id: 'fig-photo-note' }, t('figPhotoNote')) : null,
         categorySection(scores, figures, axes)));
 
       const cty = countrySection(scores, countries, axes, countryDisclaimer());

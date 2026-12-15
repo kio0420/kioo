@@ -40,7 +40,10 @@ export function render(): void {
         h('h2', null, zh ? '人物資料' : 'Figures'),
         h('p', null, zh
           ? '人物座標為編輯群依公開文獻所做的估計值，並非當事人自評，也不來自上游資料。'
-          : 'Figure coordinates are editorial estimates from public records, not self-reported and not from the upstream data.'));
+          : 'Figure coordinates are editorial estimates from public records, not self-reported and not from the upstream data.'),
+        h('p', null, zh
+          ? '人物照片來自維基共享資源（Wikimedia Commons），該站只收公有領域或自由授權的檔案。照片直接從維基載入，各自依原授權使用；結果頁上點照片可開啟該檔案的頁面，查看攝影者與授權。'
+          : 'Figure photos come from Wikimedia Commons, which only hosts public-domain or freely licensed files. They are loaded from Wikimedia and used under their own licences; on the result page, select a photo to open its file page with the author and licence.'));
       main.append(wrap);
     },
   });

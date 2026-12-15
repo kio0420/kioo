@@ -10,6 +10,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "left",
+      "photo": "FDR 1944 Color Portrait.jpg",
       "coords": {
         "federal-unitary": 35,
         "democratic-autocratic": null,
@@ -41,6 +42,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "left",
+      "photo": "Bernie Sanders 2023.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -73,6 +75,7 @@
       "country": "瑞典",
       "country_en": "Sweden",
       "lean": "left",
+      "photo": "Olof Palme 1974 (cropped).jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 80,
@@ -104,6 +107,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "left",
+      "photo": "John Rawls (1971 photo portrait).jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 85,
@@ -135,6 +139,7 @@
       "country": "紐西蘭",
       "country_en": "New Zealand",
       "lean": "left",
+      "photo": "Jacinda Ardern - Waitangi 2022 (cropped).jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -165,6 +170,7 @@
       "country": "德國",
       "country_en": "Germany",
       "lean": "center",
+      "photo": "Angela Merkel. Tallinn Digital Summit.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -196,6 +202,7 @@
       "country": "法國",
       "country_en": "France",
       "lean": "center",
+      "photo": "Emmanuel Macron 2025 (cropped).jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -228,6 +235,7 @@
       "country": "英國",
       "country_en": "United Kingdom",
       "lean": "center",
+      "photo": "Tony Blair 2010 (cropped).jpg",
       "coords": {
         "federal-unitary": 60,
         "democratic-autocratic": 70,
@@ -261,6 +269,7 @@
       "country": "法國",
       "country_en": "France",
       "lean": "center",
+      "photo": "General Charles de Gaulle in 1945.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 45,
@@ -292,6 +301,7 @@
       "country": "新加坡",
       "country_en": "Singapore",
       "lean": "center",
+      "photo": "Lee Kuan Yew.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 25,
@@ -323,6 +333,7 @@
       "country": "英國",
       "country_en": "United Kingdom",
       "lean": "right",
+      "photo": "Margaret Thatcher (1983).jpg",
       "coords": {
         "federal-unitary": 25,
         "democratic-autocratic": null,
@@ -355,6 +366,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "right",
+      "photo": "Ronald Reagan 1981 presidential portrait.jpg",
       "coords": {
         "federal-unitary": 70,
         "democratic-autocratic": null,
@@ -387,6 +399,7 @@
       "country": "奧地利／英國",
       "country_en": "Austria / United Kingdom",
       "lean": "right",
+      "photo": "Friedrich Hayek portrait.jpg",
       "coords": {
         "federal-unitary": 85,
         "democratic-autocratic": null,
@@ -417,6 +430,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "right",
+      "photo": "Ron Paul, official Congressional photo portrait, 2007.jpg",
       "coords": {
         "federal-unitary": 90,
         "democratic-autocratic": null,
@@ -447,6 +461,7 @@
       "country": "日本",
       "country_en": "Japan",
       "lean": "right",
+      "photo": "Shinzō Abe 20120501.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -479,6 +494,7 @@
       "country": "英國",
       "country_en": "United Kingdom",
       "lean": "left",
+      "photo": "Person attlee2.jpg",
       "coords": {
         "federal-unitary": 35,
         "democratic-autocratic": null,
@@ -509,6 +525,7 @@
       "country": "西德",
       "country_en": "West Germany",
       "lean": "left",
+      "photo": "Bundesarchiv B 145 Bild-F057884-0009, Willy Brandt.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 85,
@@ -539,6 +556,7 @@
       "country": "印度",
       "country_en": "India",
       "lean": "left",
+      "photo": "Jawaharlal Nehru, circa 1925.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -571,6 +589,7 @@
       "country": "南非",
       "country_en": "South Africa",
       "lean": "left",
+      "photo": "Nelson Mandela 1994.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 90,
@@ -602,6 +621,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "left",
+      "photo": "Lyndon B. Johnson, photo portrait, leaning on chair, color cropped.jpg",
       "coords": {
         "federal-unitary": 30,
         "democratic-autocratic": null,
@@ -632,6 +652,7 @@
       "country": "智利",
       "country_en": "Chile",
       "lean": "left",
+      "photo": "Salvador Allende, President of Chile, gtfy.00154.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 75,
@@ -662,6 +683,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "left",
+      "photo": "The Rev. Dr. Martin Luther King Jr. Color Portrait (high quality).jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 85,
@@ -693,6 +715,7 @@
       "country": "印度",
       "country_en": "India",
       "lean": "left",
+      "photo": "Mahatma-Gandhi, studio, 1931.jpg",
       "coords": {
         "federal-unitary": 85,
         "democratic-autocratic": null,
@@ -723,6 +746,7 @@
       "country": "德國／英國",
       "country_en": "Germany / United Kingdom",
       "lean": "left",
+      "photo": "Karl Marx 001 restored.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 40,
@@ -754,6 +778,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "center",
+      "photo": "Dwight D. Eisenhower, official photo portrait, May 29, 1959.jpg",
       "coords": {
         "federal-unitary": 40,
         "democratic-autocratic": null,
@@ -786,6 +811,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "center",
+      "photo": "John F. Kennedy, White House color photo portrait.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -817,6 +843,7 @@
       "country": "土耳其",
       "country_en": "Turkey",
       "lean": "center",
+      "photo": "Atatürk Kemal.jpg",
       "coords": {
         "federal-unitary": 10,
         "democratic-autocratic": 25,
@@ -848,6 +875,7 @@
       "country": "中華民國",
       "country_en": "Republic of China",
       "lean": "center",
+      "photo": "孙中山肖像.jpg",
       "coords": {
         "federal-unitary": 30,
         "democratic-autocratic": 65,
@@ -879,6 +907,7 @@
       "country": "台灣",
       "country_en": "Taiwan",
       "lean": "center",
+      "photo": "第7任總統蔣經國先生玉照.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 50,
@@ -909,6 +938,7 @@
       "country": "台灣",
       "country_en": "Taiwan",
       "lean": "center",
+      "photo": "Lee Teng-hui official portrait.png",
       "coords": {
         "federal-unitary": 35,
         "democratic-autocratic": 85,
@@ -939,6 +969,7 @@
       "country": "蘇聯",
       "country_en": "Soviet Union",
       "lean": "center",
+      "photo": "GorbachevMS.jpg",
       "coords": {
         "federal-unitary": 65,
         "democratic-autocratic": 65,
@@ -970,6 +1001,7 @@
       "country": "捷克",
       "country_en": "Czech Republic",
       "lean": "center",
+      "photo": "Václav Havel cut out.jpg",
       "coords": {
         "federal-unitary": 60,
         "democratic-autocratic": 95,
@@ -1000,6 +1032,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "center",
+      "photo": "Abraham Lincoln O-77 matte collodion print.jpg",
       "coords": {
         "federal-unitary": 25,
         "democratic-autocratic": 85,
@@ -1031,6 +1064,7 @@
       "country": "英國",
       "country_en": "United Kingdom",
       "lean": "center",
+      "photo": "John Stuart Mill by London Stereoscopic Company, c1870.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 70,
@@ -1062,6 +1096,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "center",
+      "photo": "JimmyCarterPortrait2.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -1092,6 +1127,7 @@
       "country": "西德",
       "country_en": "West Germany",
       "lean": "right",
+      "photo": "Konrad Adenauer - 14. CDU-Bundesparteitag-kasf0095.JPG",
       "coords": {
         "federal-unitary": 70,
         "democratic-autocratic": null,
@@ -1124,6 +1160,7 @@
       "country": "德國",
       "country_en": "Germany",
       "lean": "right",
+      "photo": "Helmut Kohl (1996).jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -1154,6 +1191,7 @@
       "country": "英國",
       "country_en": "United Kingdom",
       "lean": "right",
+      "photo": "Sir Winston Churchill - 19086236948 (restored).jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 80,
@@ -1185,6 +1223,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "right",
+      "photo": "Portrait Of Milton Friedman (cropped).jpg",
       "coords": {
         "federal-unitary": 75,
         "democratic-autocratic": null,
@@ -1215,6 +1254,7 @@
       "country": "英國／愛爾蘭",
       "country_en": "United Kingdom / Ireland",
       "lean": "right",
+      "photo": "Sir Joshua Reynolds - Edmund Burke, 1729 - 1797. Statesman, orator and author - PG 2362 - National Galleries of Scotland.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 55,
@@ -1245,6 +1285,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "right",
+      "photo": "Barry Goldwater photo1962.jpg",
       "coords": {
         "federal-unitary": 85,
         "democratic-autocratic": null,
@@ -1275,6 +1316,7 @@
       "country": "德國",
       "country_en": "Germany",
       "lean": "right",
+      "photo": "Bundesarchiv Bild 146-2005-0057, Otto von Bismarck.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 30,
@@ -1307,6 +1349,7 @@
       "country": "日本",
       "country_en": "Japan",
       "lean": "right",
+      "photo": "Yasuhiro Nakasone 19821127.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -1337,6 +1380,7 @@
       "country": "英國",
       "country_en": "United Kingdom",
       "lean": "right",
+      "photo": "AdamSmith.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -1367,6 +1411,7 @@
       "country": "日本",
       "country_en": "Japan",
       "lean": "right",
+      "photo": "Shigeru Yoshida suit.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 75,
@@ -1397,6 +1442,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "right",
+      "photo": "Richard Nixon presidential portrait.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 40,
@@ -1428,6 +1474,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "center",
+      "photo": "Gerald Ford presidential portrait (cropped).jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -1458,6 +1505,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "right",
+      "photo": "George H. W. Bush presidential portrait (cropped).jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -1488,6 +1536,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "center",
+      "photo": "Bill Clinton.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -1519,6 +1568,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "right",
+      "photo": "George-W-Bush.jpeg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -1551,6 +1601,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "left",
+      "photo": "President Barack Obama.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -1583,6 +1634,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "left",
+      "photo": "Robert F. Kennedy.jpg",
       "coords": {
         "federal-unitary": 35,
         "democratic-autocratic": null,
@@ -1613,6 +1665,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "left",
+      "photo": "McGovern campaign portrait (cropped) (3x4).jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 85,
@@ -1643,6 +1696,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "left",
+      "photo": "Ted Kennedy, official photo portrait crop.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -1673,6 +1727,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "left",
+      "photo": "Hubert Humphrey vice presidential portrait.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
@@ -1703,6 +1758,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "right",
+      "photo": "John McCain official portrait 2009.jpg",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": 75,
@@ -1734,6 +1790,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "right",
+      "photo": "George Wallace (D-AL).jpg",
       "coords": {
         "federal-unitary": 90,
         "democratic-autocratic": null,
@@ -1764,6 +1821,7 @@
       "country": "美國",
       "country_en": "United States",
       "lean": "right",
+      "photo": "Patrickjbuchanan.JPG",
       "coords": {
         "federal-unitary": null,
         "democratic-autocratic": null,
