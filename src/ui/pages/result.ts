@@ -4,7 +4,7 @@ import {
   type AnswerStyle, type Axis, type Mode, type Question, type Scale, type Scores, type StyleSummary,
 } from '../../engine';
 import {
-  axes, CATEGORIES, figName, qText, questionsFor, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
+  axes, CATEGORIES, countries, countryDisclaimer, figName, parties, partyDisclaimer, qText, questionsFor, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
 } from '../data';
 import { mascotSvg, mascotTwSvg } from '../art';
 import { edFromSearch, edQuery, type Edition } from '../edition';
@@ -14,7 +14,7 @@ import { mountPage } from '../layout';
 import { downloadText } from '../download';
 import { exportFilename, toCsv, toJson, type ExportInput } from '../export';
 import { clearAnswerRecords, loadAnswerRecord } from '../storage';
-import { bindPrint, cardSection, categorySection, compareSection, uniquenessSection } from '../result-sections';
+import { bindPrint, cardSection, categorySection, compareSection, countrySection, partySection, uniquenessSection } from '../result-sections';
 import type { ShareCardData } from '../share-card';
 
 const cap = (m: Mode) => m.charAt(0).toUpperCase() + m.slice(1);
@@ -257,7 +257,13 @@ export function render(): void {
               h('p', null, desc),
               link ? h('p', null, h('a', { href: link, target: '_blank', rel: 'noopener noreferrer' }, t('wiki'))) : null));
         })),
-        ideo.length ? h('p', { class: 'muted small', id: 'ideo-axes' }, t('matchedOn', { n: ideo[0].sharedAxes })) : null));
+        ideo.length ? h('p', { class: 'muted small', id: 'ideo-axes' }, t('matchedOn', {
+          n: (() => {
+            const ns = ideo.map((m) => m.sharedAxes);
+            const lo = Math.min(...ns), hi = Math.max(...ns);
+            return lo === hi ? String(lo) : `${lo}–${hi}`;
+          })(),
+        })) : null));
 
       const figs = matchFigures(scores, figures, 3, axes);
       const dis = figureDisclaimer();
@@ -272,6 +278,11 @@ export function render(): void {
         h('p', { class: 'notice small', role: 'note' },
           h('strong', null, t('figNote')), ' ', pick(dis.zh, dis.en)),
         categorySection(scores, figures, axes)));
+
+      const cty = countrySection(scores, countries, axes, countryDisclaimer());
+      if (cty) wrap.append(cty);
+      const pty = partySection(scores, parties, axes, partyDisclaimer());
+      if (pty) wrap.append(pty);
 
       if (sc === 9) {
         const ss = styleSection(res, ed);

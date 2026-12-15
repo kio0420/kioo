@@ -1,0 +1,855 @@
+{
+  "version": 1,
+  "method": "本專案編輯估計：針對上游資料（12axes）沒有的 8 個軸，依各意識形態的經典文獻與代表性主張，估計其偏向第一極的百分比（50 為中立或各派不一）。座標為本專案自行判斷，並非複製自任何其他網站；沒有明確立場者填 null。",
+  "ideologies": [
+    {
+      "id": "anarcho-communism",
+      "coords": {
+        "federal-unitary": 95,
+        "democratic-autocratic": 95,
+        "militarist-pacifist": 5,
+        "secular-religious": 85,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 70,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "federal-unitary": "主張廢除國家，由公社自願聯合，權力極度分散",
+        "democratic-autocratic": "依該意識形態經典文獻與代表性主張的大方向：民主 vs 專制軸明顯偏向「民主」",
+        "militarist-pacifist": "反對軍隊與國家暴力，主張民兵式自衛",
+        "secular-religious": "傳統上反教權、主張無神論或政教徹底分離",
+        "planned-laissezfaire": "以公社與聯合會協調生產分配，取代市場"
+      }
+    },
+    {
+      "id": "libertarian-socialism",
+      "coords": {
+        "federal-unitary": 90,
+        "democratic-autocratic": 92,
+        "militarist-pacifist": 10,
+        "secular-religious": 80,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 60,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "federal-unitary": "主張權力下放至工人委員會與自治社群",
+        "democratic-autocratic": "工人自治、參與式民主為核心（如巴黎公社模型）",
+        "militarist-pacifist": "反對常備軍與國家戰爭",
+        "secular-religious": "傳統上反教權，主張宗教屬私人事務",
+        "planned-laissezfaire": "主張民主協調的生產計畫，但反對中央官僚計畫"
+      }
+    },
+    {
+      "id": "trotskyism",
+      "coords": {
+        "federal-unitary": 45,
+        "democratic-autocratic": 70,
+        "militarist-pacifist": 35,
+        "secular-religious": 90,
+        "assimilationist-multiculturalist": 30,
+        "planned-laissezfaire": 95,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": 65
+      },
+      "sources": {
+        "federal-unitary": "主張工人蘇維埃自治，但保留民主集中制",
+        "democratic-autocratic": "主張蘇維埃民主與多黨工人政治，批判史達林官僚",
+        "militarist-pacifist": "接受革命戰爭與紅軍，但反對民族沙文主義",
+        "secular-religious": "馬克思主義傳統，反對宗教國教",
+        "assimilationist-multiculturalist": "依該意識形態經典文獻與代表性主張的大方向：同化主義 vs 多元文化主義軸明顯偏向「多元文化主義」",
+        "planned-laissezfaire": "依該意識形態經典文獻與代表性主張的大方向：計畫經濟 vs 自由放任軸明顯偏向「計畫經濟」",
+        "acceleration-bioconservative": "相信生產力發展與科技是社會主義前提"
+      }
+    },
+    {
+      "id": "marxism",
+      "coords": {
+        "federal-unitary": 35,
+        "democratic-autocratic": 70,
+        "militarist-pacifist": 35,
+        "secular-religious": 90,
+        "assimilationist-multiculturalist": 35,
+        "planned-laissezfaire": 90,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": 70
+      },
+      "sources": {
+        "federal-unitary": "依該意識形態經典文獻與代表性主張的大方向：聯邦 vs 單一軸明顯偏向「單一制」",
+        "democratic-autocratic": "依該意識形態經典文獻與代表性主張的大方向：民主 vs 專制軸明顯偏向「民主」",
+        "militarist-pacifist": "戰爭視為階級衝突的一部分，但不以軍國為目標",
+        "secular-religious": "依該意識形態經典文獻與代表性主張的大方向：世俗 vs 宗教軸明顯偏向「世俗」",
+        "assimilationist-multiculturalist": "強調無產階級無祖國，反對民族壓迫",
+        "planned-laissezfaire": "生產資料公有、有計畫地組織生產",
+        "acceleration-bioconservative": "強調生產力進步是歷史動力"
+      }
+    },
+    {
+      "id": "de-leonism",
+      "coords": {
+        "federal-unitary": 60,
+        "democratic-autocratic": 85,
+        "militarist-pacifist": 20,
+        "secular-religious": 90,
+        "assimilationist-multiculturalist": 40,
+        "planned-laissezfaire": 85,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": 65
+      },
+      "sources": {
+        "federal-unitary": "依該意識形態經典文獻與代表性主張的大方向：聯邦 vs 單一軸略偏向「聯邦」",
+        "democratic-autocratic": "主張經由選舉與產業工會民主取得政權",
+        "militarist-pacifist": "主張和平的選舉與工會路線",
+        "secular-religious": "馬克思主義世俗立場",
+        "assimilationist-multiculturalist": "強調工人階級跨族群團結",
+        "planned-laissezfaire": "產業工會管理的計畫生產",
+        "acceleration-bioconservative": "重視工業化與生產力"
+      }
+    },
+    {
+      "id": "leninism",
+      "coords": {
+        "federal-unitary": 25,
+        "democratic-autocratic": 35,
+        "militarist-pacifist": 55,
+        "secular-religious": 95,
+        "assimilationist-multiculturalist": 40,
+        "planned-laissezfaire": 95,
+        "protectionist-globalist": 65,
+        "acceleration-bioconservative": 70
+      },
+      "sources": {
+        "federal-unitary": "民主集中制，先鋒黨主導的集中國家",
+        "democratic-autocratic": "依該意識形態經典文獻與代表性主張的大方向：民主 vs 專制軸明顯偏向「專制」",
+        "militarist-pacifist": "革命戰爭與紅軍建設，視軍事為奪權與保衛工具",
+        "secular-religious": "黨國體制下推行無神論與反教會",
+        "assimilationist-multiculturalist": "民族自決與聯邦形式並行，但由黨集中領導",
+        "planned-laissezfaire": "國家主導的集中經濟（戰時共產主義、後期電氣化計畫）",
+        "protectionist-globalist": "依該意識形態經典文獻與代表性主張的大方向：保護主義 vs 全球主義軸明顯偏向「保護主義」",
+        "acceleration-bioconservative": "依該意識形態經典文獻與代表性主張的大方向：科技加速 vs 生物保守軸明顯偏向「科技加速」"
+      }
+    },
+    {
+      "id": "stalinism",
+      "coords": {
+        "federal-unitary": 10,
+        "democratic-autocratic": 8,
+        "militarist-pacifist": 85,
+        "secular-religious": 95,
+        "assimilationist-multiculturalist": 70,
+        "planned-laissezfaire": 100,
+        "protectionist-globalist": 85,
+        "acceleration-bioconservative": 65
+      },
+      "sources": {
+        "federal-unitary": "名義聯邦、實質高度集權的黨國體制",
+        "democratic-autocratic": "依該意識形態經典文獻與代表性主張的大方向：民主 vs 專制軸明顯偏向「專制」",
+        "militarist-pacifist": "高度軍事化的工業化與大規模動員",
+        "secular-religious": "依該意識形態經典文獻與代表性主張的大方向：世俗 vs 宗教軸明顯偏向「世俗」",
+        "assimilationist-multiculturalist": "強制遷徙民族與俄羅斯化政策",
+        "planned-laissezfaire": "五年計畫與農業集體化",
+        "protectionist-globalist": "外貿國家壟斷與自給自足（一國社會主義）",
+        "acceleration-bioconservative": "工業化與重工業優先，但科學受意識形態干預"
+      }
+    },
+    {
+      "id": "state-socialism",
+      "coords": {
+        "federal-unitary": 30,
+        "democratic-autocratic": 45,
+        "militarist-pacifist": 50,
+        "secular-religious": 80,
+        "assimilationist-multiculturalist": 50,
+        "planned-laissezfaire": 90,
+        "protectionist-globalist": 65,
+        "acceleration-bioconservative": 55
+      },
+      "sources": {
+        "federal-unitary": "由中央國家掌控主要產業",
+        "democratic-autocratic": "形式多樣，從議會制到一黨制皆有",
+        "militarist-pacifist": "重視國家防衛，不特別軍國或和平",
+        "secular-religious": "多數採世俗國家立場",
+        "assimilationist-multiculturalist": "無統一立場",
+        "planned-laissezfaire": "國家所有並計畫生產",
+        "protectionist-globalist": "以國家控制外貿保護國有經濟",
+        "acceleration-bioconservative": "重視工業與科學發展"
+      }
+    },
+    {
+      "id": "democratic-socialism",
+      "coords": {
+        "federal-unitary": 55,
+        "democratic-autocratic": 90,
+        "militarist-pacifist": 25,
+        "secular-religious": 80,
+        "assimilationist-multiculturalist": 35,
+        "planned-laissezfaire": 70,
+        "protectionist-globalist": 55,
+        "acceleration-bioconservative": 55
+      },
+      "sources": {
+        "federal-unitary": "經由民主程序與地方自治並重",
+        "democratic-autocratic": "以多黨選舉與公民自由為前提實現社會主義",
+        "militarist-pacifist": "多主張削減軍費與外交協商",
+        "secular-religious": "主張政教分離",
+        "assimilationist-multiculturalist": "傾向接納移民與多元文化",
+        "planned-laissezfaire": "關鍵產業公有並有計畫的經濟民主",
+        "protectionist-globalist": "關注勞工保護，常批評不受限制的自由貿易",
+        "acceleration-bioconservative": "支持科技進步但強調分配公平"
+      }
+    },
+    {
+      "id": "revolutionary-socialism",
+      "coords": {
+        "federal-unitary": 40,
+        "democratic-autocratic": 55,
+        "militarist-pacifist": 55,
+        "secular-religious": 90,
+        "assimilationist-multiculturalist": 35,
+        "planned-laissezfaire": 90,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": 60
+      },
+      "sources": {
+        "federal-unitary": "革命後建立工人國家，偏集中",
+        "democratic-autocratic": "主張革命奪權，後續制度不一",
+        "militarist-pacifist": "承認武裝革命與階級戰爭的必要",
+        "secular-religious": "傳統馬克思主義世俗立場",
+        "assimilationist-multiculturalist": "階級團結優先於民族",
+        "planned-laissezfaire": "以計畫經濟取代資本主義",
+        "acceleration-bioconservative": "相信生產力發展"
+      }
+    },
+    {
+      "id": "anarcho-syndicalism",
+      "coords": {
+        "federal-unitary": 90,
+        "democratic-autocratic": 92,
+        "militarist-pacifist": 15,
+        "secular-religious": 90,
+        "assimilationist-multiculturalist": 35,
+        "planned-laissezfaire": 55,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": 55
+      },
+      "sources": {
+        "federal-unitary": "以工會聯合會（如CNT）自下而上聯合，高度分權",
+        "democratic-autocratic": "工會直接民主、反對代議政治",
+        "militarist-pacifist": "反軍國，主張總罷工而非戰爭",
+        "secular-religious": "強烈反教權（西班牙CNT傳統）",
+        "assimilationist-multiculturalist": "重視跨族群工人團結",
+        "planned-laissezfaire": "工人組織協調生產，介於計畫與自主之間",
+        "acceleration-bioconservative": "支持提升生產力的技術但強調工人控制"
+      }
+    },
+    {
+      "id": "left-wing-populism",
+      "coords": {
+        "federal-unitary": 45,
+        "democratic-autocratic": 75,
+        "militarist-pacifist": 30,
+        "secular-religious": 65,
+        "assimilationist-multiculturalist": 25,
+        "planned-laissezfaire": 70,
+        "protectionist-globalist": 70,
+        "acceleration-bioconservative": 50
+      },
+      "sources": {
+        "federal-unitary": "通常主張強力的民選行政權，與地方分權取捨不一",
+        "democratic-autocratic": "依該意識形態經典文獻與代表性主張的大方向：民主 vs 專制軸明顯偏向「民主」",
+        "militarist-pacifist": "傾向反對外國軍事干預",
+        "secular-religious": "多採世俗，但不特別反宗教",
+        "assimilationist-multiculturalist": "多強調弱勢與少數群體權利",
+        "planned-laissezfaire": "主張國家介入、公共服務與重要產業國有",
+        "protectionist-globalist": "反對自由貿易協定，保護本國勞工",
+        "acceleration-bioconservative": "無統一立場"
+      }
+    },
+    {
+      "id": "distributism",
+      "coords": {
+        "federal-unitary": 80,
+        "democratic-autocratic": 70,
+        "militarist-pacifist": 30,
+        "secular-religious": 20,
+        "assimilationist-multiculturalist": 55,
+        "planned-laissezfaire": 40,
+        "protectionist-globalist": 65,
+        "acceleration-bioconservative": 15
+      },
+      "sources": {
+        "federal-unitary": "輔助性原則：權力下放至最小單位",
+        "democratic-autocratic": "支持分權的自治社區與行會",
+        "militarist-pacifist": "教宗通諭傳統偏和平",
+        "secular-religious": "依該意識形態經典文獻與代表性主張的大方向：世俗 vs 宗教軸明顯偏向「宗教」",
+        "assimilationist-multiculturalist": "無明確立場",
+        "planned-laissezfaire": "主張小所有權，反對國家集中與大資本，偏分散市場",
+        "protectionist-globalist": "保護本地小生產者，偏地方經濟",
+        "acceleration-bioconservative": "對現代技術持保留，重視傳統生活"
+      }
+    },
+    {
+      "id": "social-liberalism",
+      "coords": {
+        "federal-unitary": 55,
+        "democratic-autocratic": 90,
+        "militarist-pacifist": 30,
+        "secular-religious": 85,
+        "assimilationist-multiculturalist": 30,
+        "planned-laissezfaire": 50,
+        "protectionist-globalist": 35,
+        "acceleration-bioconservative": 65
+      },
+      "sources": {
+        "federal-unitary": "重視國家保障個人權利，與地方分權取捨不一",
+        "democratic-autocratic": "自由民主與憲政為核心",
+        "militarist-pacifist": "重視國際法與外交",
+        "secular-religious": "政教分離",
+        "assimilationist-multiculturalist": "重視少數與多元文化權利",
+        "planned-laissezfaire": "混合經濟，市場為主但有國家調節",
+        "protectionist-globalist": "多支持自由貿易並配合社會保障",
+        "acceleration-bioconservative": "樂觀看待科技與進步"
+      }
+    },
+    {
+      "id": "christian-democracy",
+      "coords": {
+        "federal-unitary": 65,
+        "democratic-autocratic": 85,
+        "militarist-pacifist": 40,
+        "secular-religious": 35,
+        "assimilationist-multiculturalist": 55,
+        "planned-laissezfaire": 45,
+        "protectionist-globalist": 40,
+        "acceleration-bioconservative": 35
+      },
+      "sources": {
+        "federal-unitary": "輔助性原則，常見聯邦或分權體制（德國基民盟）",
+        "democratic-autocratic": "戰後歐洲議會民主的建構者",
+        "militarist-pacifist": "多為北約與歐洲整合支持者，偏防衛",
+        "secular-religious": "以基督教價值為政治倫理，但承認多元社會",
+        "assimilationist-multiculturalist": "重視文化整合與主流價值",
+        "planned-laissezfaire": "社會市場經濟，國家僅作調節",
+        "protectionist-globalist": "支持歐洲單一市場與自由貿易",
+        "acceleration-bioconservative": "在生命倫理議題上偏保守（墮胎、胚胎研究）"
+      }
+    },
+    {
+      "id": "social-democracy",
+      "coords": {
+        "federal-unitary": 55,
+        "democratic-autocratic": 90,
+        "militarist-pacifist": 30,
+        "secular-religious": 80,
+        "assimilationist-multiculturalist": 35,
+        "planned-laissezfaire": 60,
+        "protectionist-globalist": 45,
+        "acceleration-bioconservative": 55
+      },
+      "sources": {
+        "federal-unitary": "無統一立場，北歐偏單一、德奧偏聯邦",
+        "democratic-autocratic": "議會民主與福利國家並行",
+        "militarist-pacifist": "偏國際合作與有限軍費",
+        "secular-religious": "多為世俗政黨",
+        "assimilationist-multiculturalist": "多主張移民包容與多元文化（如瑞典多元文化政策）",
+        "planned-laissezfaire": "混合經濟下的公共服務、累進稅與勞資協商",
+        "protectionist-globalist": "支持貿易但要求勞工保護與社會條款",
+        "acceleration-bioconservative": "支持科技與福利並進"
+      }
+    },
+    {
+      "id": "progressivism",
+      "coords": {
+        "federal-unitary": 45,
+        "democratic-autocratic": 85,
+        "militarist-pacifist": 25,
+        "secular-religious": 90,
+        "assimilationist-multiculturalist": 20,
+        "planned-laissezfaire": 60,
+        "protectionist-globalist": 35,
+        "acceleration-bioconservative": 75
+      },
+      "sources": {
+        "federal-unitary": "傾向以全國性立法保障權利",
+        "democratic-autocratic": "擴大投票權與公民參與",
+        "militarist-pacifist": "多反對對外軍事冒險",
+        "secular-religious": "強調政教分離與科學",
+        "assimilationist-multiculturalist": "強調多元文化與包容",
+        "planned-laissezfaire": "主張監管與公共投資",
+        "protectionist-globalist": "多支持貿易但重視勞工與環境",
+        "acceleration-bioconservative": "支持科學與科技創新"
+      }
+    },
+    {
+      "id": "anarcho-mutualism",
+      "coords": {
+        "federal-unitary": 90,
+        "democratic-autocratic": 90,
+        "militarist-pacifist": 10,
+        "secular-religious": 75,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 25,
+        "protectionist-globalist": 45,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "federal-unitary": "自由聯合的地方自治（蒲魯東聯邦原則）",
+        "democratic-autocratic": "以契約與互助合作取代統治",
+        "militarist-pacifist": "反對國家與戰爭",
+        "secular-religious": "蒲魯東強烈反教權",
+        "planned-laissezfaire": "互助銀行與市場交換，反對中央計畫",
+        "protectionist-globalist": "支持公平交換，反對壟斷"
+      }
+    },
+    {
+      "id": "technocracy",
+      "coords": {
+        "federal-unitary": 35,
+        "democratic-autocratic": 40,
+        "militarist-pacifist": 40,
+        "secular-religious": 85,
+        "assimilationist-multiculturalist": 50,
+        "planned-laissezfaire": 75,
+        "protectionist-globalist": 45,
+        "acceleration-bioconservative": 95
+      },
+      "sources": {
+        "federal-unitary": "以專家管理效率為優先，傾向集中決策",
+        "democratic-autocratic": "主張由專家而非選舉代表決策",
+        "militarist-pacifist": "無特定立場",
+        "secular-religious": "以科學與證據為準則",
+        "assimilationist-multiculturalist": "無特定立場",
+        "planned-laissezfaire": "以專家進行資源管理與計畫",
+        "protectionist-globalist": "依效率而定",
+        "acceleration-bioconservative": "以科技與科學為治理核心"
+      }
+    },
+    {
+      "id": "centrism",
+      "coords": {
+        "federal-unitary": 50,
+        "democratic-autocratic": 80,
+        "militarist-pacifist": 45,
+        "secular-religious": 65,
+        "assimilationist-multiculturalist": 50,
+        "planned-laissezfaire": 50,
+        "protectionist-globalist": 50,
+        "acceleration-bioconservative": 50
+      },
+      "sources": {
+        "federal-unitary": "折衷",
+        "democratic-autocratic": "中間派通常在民主憲政框架下運作",
+        "militarist-pacifist": "折衷",
+        "secular-religious": "通常偏世俗但包容宗教",
+        "assimilationist-multiculturalist": "折衷",
+        "planned-laissezfaire": "混合經濟",
+        "protectionist-globalist": "折衷",
+        "acceleration-bioconservative": "折衷"
+      }
+    },
+    {
+      "id": "liberalism",
+      "coords": {
+        "federal-unitary": 55,
+        "democratic-autocratic": 92,
+        "militarist-pacifist": 35,
+        "secular-religious": 85,
+        "assimilationist-multiculturalist": 40,
+        "planned-laissezfaire": 30,
+        "protectionist-globalist": 25,
+        "acceleration-bioconservative": 65
+      },
+      "sources": {
+        "federal-unitary": "重視權力分立，聯邦或單一制皆可",
+        "democratic-autocratic": "憲政民主與代議政治為核心",
+        "militarist-pacifist": "偏國際法與多邊合作",
+        "secular-religious": "政教分離與宗教自由",
+        "assimilationist-multiculturalist": "重視個人權利，多支持移民與多元",
+        "planned-laissezfaire": "以市場為主、有限政府",
+        "protectionist-globalist": "支持自由貿易",
+        "acceleration-bioconservative": "相信技術與理性進步"
+      }
+    },
+    {
+      "id": "religious-anarchism",
+      "coords": {
+        "federal-unitary": 90,
+        "democratic-autocratic": 88,
+        "militarist-pacifist": 8,
+        "secular-religious": 10,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 35,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": 20
+      },
+      "sources": {
+        "federal-unitary": "無國家、自由小團體聯合（托爾斯泰、基督教無政府）",
+        "democratic-autocratic": "反對統治，主張自願共識決",
+        "militarist-pacifist": "以非暴力與和平主義為核心",
+        "secular-religious": "以宗教信仰為倫理基礎",
+        "planned-laissezfaire": "自願互助、小規模經濟",
+        "acceleration-bioconservative": "重視傳統與簡樸生活"
+      }
+    },
+    {
+      "id": "right-wing-populism",
+      "coords": {
+        "federal-unitary": 35,
+        "democratic-autocratic": 60,
+        "militarist-pacifist": 55,
+        "secular-religious": 40,
+        "assimilationist-multiculturalist": 80,
+        "planned-laissezfaire": 45,
+        "protectionist-globalist": 75,
+        "acceleration-bioconservative": 40
+      },
+      "sources": {
+        "federal-unitary": "強調由民選領袖/全國意志主導",
+        "democratic-autocratic": "主張直接民意，但常批評制衡機構",
+        "militarist-pacifist": "強調嚴格邊境與強硬國防",
+        "secular-religious": "常訴諸傳統基督教文化認同",
+        "assimilationist-multiculturalist": "強調本國文化優先、限制移民",
+        "planned-laissezfaire": "支持本國產業優先，但常反對大政府",
+        "protectionist-globalist": "反自由貿易協定，主張保護本國產業",
+        "acceleration-bioconservative": "偏重傳統產業與文化"
+      }
+    },
+    {
+      "id": "moderate-conservatism",
+      "coords": {
+        "federal-unitary": 55,
+        "democratic-autocratic": 85,
+        "militarist-pacifist": 50,
+        "secular-religious": 45,
+        "assimilationist-multiculturalist": 60,
+        "planned-laissezfaire": 35,
+        "protectionist-globalist": 40,
+        "acceleration-bioconservative": 35
+      },
+      "sources": {
+        "federal-unitary": "尊重既有制度與地方傳統",
+        "democratic-autocratic": "維護憲政與議會制度",
+        "militarist-pacifist": "重視國防但避免冒進",
+        "secular-religious": "尊重宗教傳統但政教分離",
+        "assimilationist-multiculturalist": "偏重共同文化與融合",
+        "planned-laissezfaire": "偏市場、有限政府",
+        "protectionist-globalist": "支持貿易但重視國家利益",
+        "acceleration-bioconservative": "對快速技術與社會變遷持審慎態度"
+      }
+    },
+    {
+      "id": "reactionary",
+      "coords": {
+        "federal-unitary": 40,
+        "democratic-autocratic": 20,
+        "militarist-pacifist": 60,
+        "secular-religious": 5,
+        "assimilationist-multiculturalist": 85,
+        "planned-laissezfaire": 40,
+        "protectionist-globalist": 65,
+        "acceleration-bioconservative": 5
+      },
+      "sources": {
+        "federal-unitary": "主張恢復舊秩序，偏君主或集中權威",
+        "democratic-autocratic": "主張恢復君主制、貴族或教會權威",
+        "militarist-pacifist": "推崇傳統秩序與軍事美德",
+        "secular-religious": "主張宗教為政治與社會秩序基礎",
+        "assimilationist-multiculturalist": "強調同質的傳統社群",
+        "planned-laissezfaire": "傾向前現代的封建或行會經濟",
+        "protectionist-globalist": "傾向保護傳統生產者",
+        "acceleration-bioconservative": "拒斥現代科技與社會變遷"
+      }
+    },
+    {
+      "id": "social-libertarianism",
+      "coords": {
+        "federal-unitary": 75,
+        "democratic-autocratic": 85,
+        "militarist-pacifist": 15,
+        "secular-religious": 85,
+        "assimilationist-multiculturalist": 30,
+        "planned-laissezfaire": 40,
+        "protectionist-globalist": 25,
+        "acceleration-bioconservative": 80
+      },
+      "sources": {
+        "federal-unitary": "偏地方自治與分權",
+        "democratic-autocratic": "重視公民自由與民主參與",
+        "militarist-pacifist": "反對戰爭與徵兵",
+        "secular-religious": "強調政教分離與個人選擇",
+        "assimilationist-multiculturalist": "重視個人自由與多元",
+        "planned-laissezfaire": "支持基本福利與市場並存",
+        "protectionist-globalist": "支持自由流動",
+        "acceleration-bioconservative": "支持生物與科技自主選擇"
+      }
+    },
+    {
+      "id": "right-libertarianism",
+      "coords": {
+        "federal-unitary": 75,
+        "democratic-autocratic": 70,
+        "militarist-pacifist": 25,
+        "secular-religious": 70,
+        "assimilationist-multiculturalist": 45,
+        "planned-laissezfaire": 8,
+        "protectionist-globalist": 10,
+        "acceleration-bioconservative": 70
+      },
+      "sources": {
+        "federal-unitary": "主張極小政府、權力下放",
+        "democratic-autocratic": "重視憲法限制多於民主多數決",
+        "militarist-pacifist": "多反對海外干預與徵兵",
+        "secular-religious": "重視宗教自由與政教分離",
+        "assimilationist-multiculturalist": "依個人自由，主張自由移民者與限制者並存",
+        "planned-laissezfaire": "主張廢除或大幅縮減政府經濟干預",
+        "protectionist-globalist": "主張自由貿易",
+        "acceleration-bioconservative": "支持技術創新與個人生物自主"
+      }
+    },
+    {
+      "id": "anarcho-egoism",
+      "coords": {
+        "federal-unitary": 95,
+        "democratic-autocratic": null,
+        "militarist-pacifist": 15,
+        "secular-religious": 85,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 20,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "federal-unitary": "依該意識形態經典文獻與代表性主張的大方向：聯邦 vs 單一軸明顯偏向「聯邦」",
+        "militarist-pacifist": "反對國家徵召與戰爭，不認同集體使命",
+        "secular-religious": "依該意識形態經典文獻與代表性主張的大方向：世俗 vs 宗教軸明顯偏向「世俗」",
+        "planned-laissezfaire": "自願結盟的利己交易，反對集中計畫"
+      }
+    },
+    {
+      "id": "fascism",
+      "coords": {
+        "federal-unitary": 5,
+        "democratic-autocratic": 5,
+        "militarist-pacifist": 98,
+        "secular-religious": 35,
+        "assimilationist-multiculturalist": 90,
+        "planned-laissezfaire": 70,
+        "protectionist-globalist": 90,
+        "acceleration-bioconservative": 50
+      },
+      "sources": {
+        "federal-unitary": "極端集權的一黨國家",
+        "democratic-autocratic": "一黨專政與領袖原則",
+        "militarist-pacifist": "推崇戰爭、軍事動員與擴張",
+        "secular-religious": "與宗教妥協但以國家為最高",
+        "assimilationist-multiculturalist": "強迫同化與民族純化",
+        "planned-laissezfaire": "依該意識形態經典文獻與代表性主張的大方向：計畫經濟 vs 自由放任軸明顯偏向「計畫經濟」",
+        "protectionist-globalist": "經濟自給自足、保護主義",
+        "acceleration-bioconservative": "推崇技術但服膺國族神話（未來主義例外）"
+      }
+    },
+    {
+      "id": "conservatism",
+      "coords": {
+        "federal-unitary": 55,
+        "democratic-autocratic": 70,
+        "militarist-pacifist": 55,
+        "secular-religious": 35,
+        "assimilationist-multiculturalist": 70,
+        "planned-laissezfaire": 35,
+        "protectionist-globalist": 50,
+        "acceleration-bioconservative": 30
+      },
+      "sources": {
+        "federal-unitary": "尊重既有制度與地方傳統",
+        "democratic-autocratic": "重視傳統制度，並不一定積極擴大民主",
+        "militarist-pacifist": "重視強國防與傳統安全",
+        "secular-religious": "重視宗教與道德傳統",
+        "assimilationist-multiculturalist": "重視共同文化與社會秩序",
+        "planned-laissezfaire": "偏市場、尊重財產權",
+        "protectionist-globalist": "取決於國家利益",
+        "acceleration-bioconservative": "重視傳統與審慎"
+      }
+    },
+    {
+      "id": "neoliberalism",
+      "coords": {
+        "federal-unitary": 55,
+        "democratic-autocratic": 80,
+        "militarist-pacifist": 45,
+        "secular-religious": 70,
+        "assimilationist-multiculturalist": 50,
+        "planned-laissezfaire": 15,
+        "protectionist-globalist": 8,
+        "acceleration-bioconservative": 70
+      },
+      "sources": {
+        "federal-unitary": "無統一立場",
+        "democratic-autocratic": "多與民主資本主義並行",
+        "militarist-pacifist": "以經濟為主，無特定立場",
+        "secular-religious": "強調理性與市場",
+        "assimilationist-multiculturalist": "無統一立場",
+        "planned-laissezfaire": "依該意識形態經典文獻與代表性主張的大方向：計畫經濟 vs 自由放任軸明顯偏向「自由放任」",
+        "protectionist-globalist": "推動貿易自由化與資本流動",
+        "acceleration-bioconservative": "重視創新與市場競爭"
+      }
+    },
+    {
+      "id": "classical-liberalism",
+      "coords": {
+        "federal-unitary": 65,
+        "democratic-autocratic": 80,
+        "militarist-pacifist": 30,
+        "secular-religious": 75,
+        "assimilationist-multiculturalist": 45,
+        "planned-laissezfaire": 12,
+        "protectionist-globalist": 12,
+        "acceleration-bioconservative": 65
+      },
+      "sources": {
+        "federal-unitary": "限制政府權力，傾向分權與權力制衡",
+        "democratic-autocratic": "憲政、代議制與法治",
+        "militarist-pacifist": "反對戰爭與重商帝國（斯密、科布登）",
+        "secular-religious": "宗教寬容與政教分離（洛克）",
+        "assimilationist-multiculturalist": "重視個人權利，不強制同化",
+        "planned-laissezfaire": "依該意識形態經典文獻與代表性主張的大方向：計畫經濟 vs 自由放任軸明顯偏向「自由放任」",
+        "protectionist-globalist": "自由貿易（科布登、李嘉圖比較利益）",
+        "acceleration-bioconservative": "相信啟蒙與進步"
+      }
+    },
+    {
+      "id": "authoritarian-capitalism",
+      "coords": {
+        "federal-unitary": 25,
+        "democratic-autocratic": 12,
+        "militarist-pacifist": 60,
+        "secular-religious": 65,
+        "assimilationist-multiculturalist": 70,
+        "planned-laissezfaire": 45,
+        "protectionist-globalist": 45,
+        "acceleration-bioconservative": 65
+      },
+      "sources": {
+        "federal-unitary": "集中的威權政府主導",
+        "democratic-autocratic": "限制政治競爭，維持經濟自由",
+        "militarist-pacifist": "強調秩序與強國",
+        "secular-religious": "務實，不特別宗教化",
+        "assimilationist-multiculturalist": "強調國家整合與社會穩定",
+        "planned-laissezfaire": "國家選擇性介入，市場為主",
+        "protectionist-globalist": "選擇性開放以促進出口與投資",
+        "acceleration-bioconservative": "以技術與發展提升國家競爭力"
+      }
+    },
+    {
+      "id": "state-capitalism",
+      "coords": {
+        "federal-unitary": 35,
+        "democratic-autocratic": 40,
+        "militarist-pacifist": 50,
+        "secular-religious": 65,
+        "assimilationist-multiculturalist": 60,
+        "planned-laissezfaire": 65,
+        "protectionist-globalist": 55,
+        "acceleration-bioconservative": 60
+      },
+      "sources": {
+        "federal-unitary": "中央政府主導重要國企",
+        "democratic-autocratic": "形式不一，偏威權",
+        "militarist-pacifist": "無統一立場",
+        "secular-religious": "多為世俗",
+        "assimilationist-multiculturalist": "重視國家整合",
+        "planned-laissezfaire": "國企與產業政策主導經濟",
+        "protectionist-globalist": "選擇性開放並保護戰略產業",
+        "acceleration-bioconservative": "國家主導技術投資"
+      }
+    },
+    {
+      "id": "neoconservatism",
+      "coords": {
+        "federal-unitary": 45,
+        "democratic-autocratic": 75,
+        "militarist-pacifist": 85,
+        "secular-religious": 45,
+        "assimilationist-multiculturalist": 60,
+        "planned-laissezfaire": 25,
+        "protectionist-globalist": 30,
+        "acceleration-bioconservative": 45
+      },
+      "sources": {
+        "federal-unitary": "無統一立場",
+        "democratic-autocratic": "主張推廣民主，為其外交核心",
+        "militarist-pacifist": "依該意識形態經典文獻與代表性主張的大方向：軍國主義 vs 和平主義軸明顯偏向「軍國主義」",
+        "secular-religious": "重視道德與宗教，但政教分離",
+        "assimilationist-multiculturalist": "強調國家認同",
+        "planned-laissezfaire": "偏市場但接受福利國家",
+        "protectionist-globalist": "支持自由貿易與全球秩序",
+        "acceleration-bioconservative": "無統一立場"
+      }
+    },
+    {
+      "id": "objectivism",
+      "coords": {
+        "federal-unitary": 70,
+        "democratic-autocratic": 60,
+        "militarist-pacifist": 35,
+        "secular-religious": 95,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 3,
+        "protectionist-globalist": 8,
+        "acceleration-bioconservative": 80
+      },
+      "sources": {
+        "federal-unitary": "極小政府，但主張強而有限的聯邦層級（保護權利）",
+        "democratic-autocratic": "以憲政與權利保障優先於多數決",
+        "militarist-pacifist": "主張軍事僅限報復性自衛，反對徵兵",
+        "secular-religious": "蘭德強烈反宗教、推崇理性",
+        "planned-laissezfaire": "依該意識形態經典文獻與代表性主張的大方向：計畫經濟 vs 自由放任軸明顯偏向「自由放任」",
+        "protectionist-globalist": "主張自由貿易",
+        "acceleration-bioconservative": "推崇理性與技術創造者"
+      }
+    },
+    {
+      "id": "voluntaryism",
+      "coords": {
+        "federal-unitary": 95,
+        "democratic-autocratic": null,
+        "militarist-pacifist": 5,
+        "secular-religious": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 5,
+        "protectionist-globalist": 10,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "federal-unitary": "主張以自願為原則，不要強制性國家",
+        "militarist-pacifist": "反對強制徵兵與國家戰爭",
+        "planned-laissezfaire": "所有社會合作皆自願、自由市場",
+        "protectionist-globalist": "自願交易、無貿易障礙"
+      }
+    },
+    {
+      "id": "anarcho-capitalism",
+      "coords": {
+        "federal-unitary": 98,
+        "democratic-autocratic": null,
+        "militarist-pacifist": 8,
+        "secular-religious": 75,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 1,
+        "protectionist-globalist": 5,
+        "acceleration-bioconservative": 70
+      },
+      "sources": {
+        "federal-unitary": "依該意識形態經典文獻與代表性主張的大方向：聯邦 vs 單一軸明顯偏向「聯邦」",
+        "militarist-pacifist": "反對國家戰爭與徵兵",
+        "secular-religious": "私有秩序下宗教自由，無國教",
+        "planned-laissezfaire": "完全自由市場",
+        "protectionist-globalist": "完全自由貿易",
+        "acceleration-bioconservative": "支持技術創新與個人自主"
+      }
+    }
+  ],
+  "method_en": "Editorial estimates by this project for the 8 axes the upstream data (12axes) does not cover: the percentage leaning to the first pole (50 = neutral or schools differ), judged from each ideology's classic texts and typical positions. Not copied from any other site; null means no clear position."
+}

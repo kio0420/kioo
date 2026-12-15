@@ -1,10 +1,10 @@
 import {
-  axisRarity, compareResults, matchByCategory, parseResultLink, rarePairs,
-  type Axis, type Comparison, type DecodedResult, type Figure, type Ideology, type Scores,
+  axisRarity, compareResults, matchByCategory, matchEntities, parseResultLink, rarePairs,
+  type Axis, type Comparison, type DecodedResult, type Figure, type Ideology, type Polity, type Scores,
 } from '../engine';
-import { CATEGORIES, figName, ideoName, poleName } from './data';
+import { CATEGORIES, figName, ideoName, polityName, poleName } from './data';
 import { h } from './dom';
-import { getLang, t } from './i18n';
+import { getLang, pick, t } from './i18n';
 import { downloadShareCard, type ShareCardData } from './share-card';
 
 const pct = (n: number) => `${Math.round(n)}%`;
@@ -184,4 +184,97 @@ export function compareSection(mine: DecodedResult, axes: readonly Axis[]): HTML
   sec.append(form, out);
   if (cmp.text) run();
   return sec;
+}
+
+/** Countries and parties need at least this many axes with a number to be compared (matches the data tests). */
+export const POLITY_MIN_SHARED = 8;
+const POLITY_TOP = 5;
+
+function polityCard(m: { entity: Polity; similarity: number; sharedAxes: number }, axes: readonly Axis[], scores: Scores): HTMLElement {
+  const p = m.entity;
+  const rows = axes.filter((a) => typeof p.coords[a.id] === 'number');
+  const where = [p.country !== polityName(p) ? p.country : '', p.period].filter(Boolean).join(' · ');
+  return h('li', { class: 'card match polity' },
+    h('details', null,
+      h('summary', null,
+        h('span', { class: 'match-name' }, polityName(p)),
+        h('span', { class: 'sim' }, `${t('similarity')} ${pct(m.similarity)}`)),
+      h('p', { class: 'muted small polity-where' }, where),
+      h('p', { class: 'muted small' }, t('polMatchedOn', { n: m.sharedAxes })),
+      h('ul', { class: 'polity-src' }, rows.map((a) => {
+        const v = Math.round(p.coords[a.id] as number);
+        const you = Math.round(scores[a.id] ?? 50);
+        return h('li', null,
+          h('b', null, axisName(a)), ' ',
+          h('span', { class: 'muted small' }, t('polVals', { you, v })),
+          p.sources?.[a.id] ? h('span', { class: 'polity-src-text small' }, p.sources[a.id]) : null);
+      }))));
+}
+
+function polityList(id: string, list: readonly Polity[], scores: Scores, axes: readonly Axis[]): HTMLElement {
+  const top = matchEntities(scores, list, {
+    axes: axes.map((a) => a.id), minShared: POLITY_MIN_SHARED, k: POLITY_TOP,
+  });
+  if (top.length === 0) return h('p', { class: 'muted', id }, t('polEmpty'));
+  return h('ol', { class: 'match-list', id }, top.map((m) => polityCard(m, axes, scores)));
+}
+
+const noteBlock = (dis: { zh: string; en: string }) =>
+  h('p', { class: 'notice small', role: 'note' },
+    h('strong', null, t('polNote')), ' ', pick(dis.zh, dis.en), ' ',
+    h('a', { href: 'method.html#polities' }, t('insMethod')));
+
+/** 2-2: closest countries, in two keyboard-operable tabs (現今 / 歷史). Null when there is no data. */
+export function countrySection(
+  scores: Scores, countries: readonly Polity[], axes: readonly Axis[], dis: { zh: string; en: string },
+): HTMLElement | null {
+  if (countries.length === 0) return null;
+  const eras = [['current', 'tabCurrent'], ['historical', 'tabHistorical']] as const;
+  const tabs: HTMLElement[] = [];
+  const panels: HTMLElement[] = [];
+  const select = (i: number, focus = false) => {
+    tabs.forEach((tb, j) => {
+      tb.setAttribute('aria-selected', String(i === j));
+      tb.tabIndex = i === j ? 0 : -1;
+      panels[j].hidden = i !== j;
+    });
+    if (focus) tabs[i].focus();
+  };
+  eras.forEach(([era, key], i) => {
+    const list = countries.filter((c) => c.era === era);
+    tabs.push(h('button', {
+      type: 'button', role: 'tab', class: 'tab', id: `cty-tab-${era}`, 'aria-controls': `cty-panel-${era}`,
+      'aria-selected': String(i === 0), tabindex: i === 0 ? '0' : '-1',
+      onclick: () => select(i),
+      onkeydown: (e: KeyboardEvent) => {
+        const n = eras.length;
+        const to = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % n
+          : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i + n - 1) % n
+          : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+        if (to >= 0) { e.preventDefault(); select(to, true); }
+      },
+    }, t(key)));
+    const panel = h('div', {
+      role: 'tabpanel', class: 'tab-panel', id: `cty-panel-${era}`, 'aria-labelledby': `cty-tab-${era}`,
+    }, h('h3', { class: 'print-only' }, t(key)), polityList(`cty-list-${era}`, list, scores, axes));
+    panel.hidden = i !== 0;
+    panels.push(panel);
+  });
+  return h('section', { class: 'polity-sec', id: 'country-sec', 'aria-labelledby': 'cty-h' },
+    h('h2', { id: 'cty-h' }, t('topCountries')),
+    h('p', { class: 'muted' }, t('ctyLead')),
+    h('div', { class: 'tabs', role: 'tablist', 'aria-label': t('topCountries') }, tabs),
+    panels, noteBlock(dis));
+}
+
+/** 2-2: closest parties. Null when there is no data. */
+export function partySection(
+  scores: Scores, parties: readonly Polity[], axes: readonly Axis[], dis: { zh: string; en: string },
+): HTMLElement | null {
+  if (parties.length === 0) return null;
+  return h('section', { class: 'polity-sec', id: 'party-sec', 'aria-labelledby': 'pty-h' },
+    h('h2', { id: 'pty-h' }, t('topParties')),
+    h('p', { class: 'muted' }, t('ptyLead')),
+    polityList('pty-list', parties, scores, axes),
+    noteBlock(dis));
 }
