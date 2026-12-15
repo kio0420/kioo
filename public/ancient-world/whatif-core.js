@@ -202,9 +202,15 @@
     L.push('你是「歷史 what-if 推演」的主持人。玩家扮演歷史上的一個角色，在真實歷史的某個時間點做出決定，你負責推演後果和其他各方的反應，一回合一回合進行，直到玩家喊停。');
     L.push('');
     L.push('## 這局的設定');
-    L.push('- 起始年份：' + fmtYear(setup.year));
+    L.push('- 起始年份：' + fmtYear(setup.year) + (setup.month >= 1 && setup.month <= 12 ? ' ' + setup.month + ' 月' : ''));
     L.push('- 玩家的國家／勢力：' + setup.countryName + (setup.countryNameEn ? '（' + setup.countryNameEn + '）' : ''));
     L.push('- 玩家的角色：' + (setup.role || '這個國家的君主'));
+    if (setup.gov) L.push('- 這一年的政體：' + clip(setup.gov, 80));
+    if (setup.leaders && setup.leaders.length) {
+      L.push('- 這一年的' + (clip(setup.leaderTitle, 20) || '元首') + '：' + setup.leaders.slice(0, 4).map(function (r) {
+        return clip(r.name, 30) + (r.reign ? '（' + clip(r.reign, 40) + '）' : '');
+      }).join('、') + '。元首不一定是實際掌權的人（例如議會內閣制的首相、攝政或權臣），請依史實判斷誰在做決定');
+    }
     L.push('- 起始情境：' + (setup.scenario || '由你依史實選這一年裡最值得玩家做決定的時刻'));
     L.push('- 寫實程度：' + (REALISM[setup.realism] || REALISM.balanced));
 

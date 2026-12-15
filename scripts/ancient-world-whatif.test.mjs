@@ -156,6 +156,19 @@ test('地圖資料：範圍、鄰國、提示詞', () => {
   assert.ok(C.buildSystemPrompt({ year: 1200, countryName: '宋朝', role: '宰相' }, free).includes('宋朝'));
 });
 
+test('提示詞：起始月份、政體與元首', () => {
+  const setup = { year: 1995, month: 3, polityId: 'japan', countryName: '日本', role: '村山富市（首相）', realism: 'balanced',
+    gov: '國家（君主立憲制，議會內閣制）', leaderTitle: '天皇', leaders: [{ name: '明仁', reign: '1989年1月7日～2019年4月30日' }] };
+  const sys = C.buildSystemPrompt(setup, {});
+  assert.ok(sys.includes('西元 1995 年 3 月'), '起始月份');
+  assert.ok(sys.includes('這一年的政體：國家（君主立憲制，議會內閣制）'));
+  assert.ok(sys.includes('這一年的天皇：明仁（1989年1月7日～2019年4月30日）'));
+  assert.ok(sys.includes('首相'), '提醒元首不一定掌權');
+  // 沒有元首資料、沒有月份時不出現這些行
+  const bare = C.buildSystemPrompt({ year: 1200, countryName: '宋朝', role: '宰相' }, {});
+  assert.ok(!bare.includes('這一年的政體') && !bare.includes(' 月\n'));
+});
+
 test('toMarkdown', () => {
   const md = C.toMarkdown({ setup: { year: -200, countryName: '西漢', role: '劉邦' }, rounds: [{ decision: null, text: '開場' }, { decision: '突圍\n快', text: '結果' }] });
   assert.match(md, /^# what-if 推演：西漢，劉邦/);
