@@ -1,8 +1,10 @@
 // 資料載入與索引
 const cache = new Map();
+// data/ 與 web/ 並排（網站上在 election-map/council/ 底下），以模組位置為準，不受頁面網址影響
+const DATA = new URL('../data/', import.meta.url).href;
 async function getJSON(path) {
   if (!cache.has(path)) {
-    const p = fetch('data/' + path.split('/').map(encodeURIComponent).join('/')).then((r) => {
+    const p = fetch(DATA + path.split('/').map(encodeURIComponent).join('/')).then((r) => {
       if (!r.ok) throw new Error(`讀取 data/${path} 失敗（HTTP ${r.status}）`);
       return r.json();
     });
@@ -18,7 +20,7 @@ export const loadAllDistricts = (cinfo) => Promise.all(cinfo.districts.map((d) =
 export async function loadGeo(c) { const g = await getJSON(`geo/${c}.json`); return prepGeo(g); }
 let unmatchedP;
 export async function unmatchedCount(county) {
-  if (!unmatchedP) unmatchedP = fetch('data/unmatched.csv').then((r) => (r.ok ? r.text() : '')).catch(() => '');
+  if (!unmatchedP) unmatchedP = fetch(DATA + 'unmatched.csv').then((r) => (r.ok ? r.text() : '')).catch(() => '');
   const t = await unmatchedP; let n = 0;
   for (const line of t.split('\n')) if (line.replace(/^﻿/, '').startsWith(county + ',')) n++;
   return n;

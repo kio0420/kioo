@@ -3,32 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>議員選舉分析</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="web/style.css">
+<meta name="robots" content="noindex">
+<title>議員選舉分析已併入九合一選舉地圖</title>
+<link rel="canonical" href="../election-map/#%E8%AD%B0%E5%93%A1/">
+<!-- 舊網址 /council/#縣市/選區/號次/分頁 轉到 /election-map/#議員/縣市/選區/號次/分頁 -->
+<script>location.replace('../election-map/#%E8%AD%B0%E5%93%A1/' + location.hash.replace(/^#\/?/, ''));</script>
+<noscript><meta http-equiv="refresh" content="0; url=../election-map/#%E8%AD%B0%E5%93%A1/"></noscript>
 </head>
 <body>
-<header class="top">
-  <h1>縣市議員選舉分析<small>2026 年地方公職人員選舉・議員／縣市長／公投</small></h1>
-  <div class="controls nav">
-    <label>縣市<select id="sel-county"></select></label>
-    <label>選區<select id="sel-dist"></select></label>
-    <label>候選人<select id="sel-cand"></select></label>
-  </div>
-  <div id="ctxline" class="dim ctxline"></div>
-  <nav id="tabs" role="tablist" aria-label="分析面向"></nav>
-</header>
-<main id="main"><p class="dim loading">載入中…</p></main>
-<div id="error" class="errbox" role="alert" hidden></div>
-<footer>
-  <p><b>資料來源</b>：<a href="https://db.cec.gov.tw/" target="_blank" rel="noopener">中央選舉委員會選舉資料庫</a>（議員、縣市長、公民投票第22案，投開票所層級）。圖資：taiwan-atlas（內政部村里界）2021 年版，與現行村里有出入，無法對應者列於 data/unmatched.csv。</p>
-  <p><b>授權</b>：村里界圖資取自 <a href="https://github.com/dkaoster/taiwan-atlas" target="_blank" rel="noopener">taiwan-atlas</a>（© 2020 Daniel Kao，MIT 授權），其原始資料為內政部國土測繪中心「<a href="https://data.gov.tw/dataset/7438" target="_blank" rel="noopener">村里界圖（TWD97經緯度）</a>」，依<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a>使用。選舉資料經本站整理、彙總與對應村里後呈現。</p>
-  <p><b>原住民選區</b>：原住民選區（平地／山地）的投開票所與一般選區重疊，其選票只在原住民選區計算；本站不把它們併入一般選區的地圖或加總，政黨層級預設僅含一般選區，須勾選「納入原住民選區」才會加入。</p>
-  <p><b>推斷的原住民選區</b>：檔案未標明選區類型，本站由「與一般選區共用投開票所」推斷是否為原住民選區，類型含「待確認」者尚未分辨平地或山地，請至 config/districts.csv 修正。</p>
-  <p><b>應選席次</b>：檔案不含席次，請在 config/districts.csv 的「應選席次」欄填寫後重新執行 <code>python3 -I scripts/build.py raw/source.zip</code>；未填者顯示「席次未設定」，不判定當選／落選。</p>
-</footer>
-<script type="module" src="web/app.js"></script>
+<p>議員選舉分析已併入 <a href="../election-map/#%E8%AD%B0%E5%93%A1/">2026 九合一選舉地圖</a> 的「議員選區分析」分頁。</p>
 </body>
 </html>
