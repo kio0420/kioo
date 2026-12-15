@@ -81,6 +81,7 @@ export function cardSection(buildCard: () => ShareCardData): HTMLElement {
       h('button', {
         type: 'button', class: 'btn btn-primary', id: 'card-btn',
         onclick: () => {
+          status.textContent = t('cardWorking');
           void downloadShareCard(buildCard()).then((ok) => {
             status.textContent = ok ? t('cardDone', { f: 'kioo-result.png' }) : t('cardFail');
           });
