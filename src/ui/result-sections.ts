@@ -35,7 +35,7 @@ export function uniquenessSection(scores: Scores, ideologies: readonly Ideology[
     const s = scores[c.axis.id] ?? 50;
     cards.append(h('div', { class: 'card ins-card', id: 'ins-common' },
       h('p', null, t('insCommon', {
-        axis: axisName(c.axis), first: poleName(c.axis.first), s: pct(s), m: pct(c.median), n: c.total,
+        axis: axisName(c.axis), first: poleName(c.axis.first), s: Math.round(s), m: Math.round(c.median), n: c.total,
       }))));
   }
   if (pair) {

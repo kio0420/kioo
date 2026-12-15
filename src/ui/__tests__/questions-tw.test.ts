@@ -21,15 +21,15 @@ describe('Taiwan-calibrated question bank', () => {
     expect(new Set(T.map((q) => q.id)).size).toBe(288);
   });
 
-  it('has non-empty zh and en text, and 78 calibrated items with originals', () => {
+  it('has non-empty zh and en text, and 79 calibrated items with originals', () => {
     for (const q of T) {
       expect(q.text_zh.trim(), q.id).not.toBe('');
       expect(q.text_en.trim(), q.id).not.toBe('');
     }
     const changed = T.filter((q) => q.taiwan_calibrated);
-    expect(changed).toHaveLength(78);
-    expect(tw.calibration.changed).toBe(78);
-    expect(tw.calibration.unchanged).toBe(210);
+    expect(changed).toHaveLength(79);
+    expect(tw.calibration.changed).toBe(79);
+    expect(tw.calibration.unchanged).toBe(209);
     for (const q of changed) {
       expect(q.original_text_zh, q.id).toBeTruthy();
       expect(q.calibration_note, q.id).toBeTruthy();

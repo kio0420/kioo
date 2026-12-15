@@ -11,15 +11,37 @@ const q = (id: string, axis: string, pole: 'first' | 'second'): Question =>
   ({ id, axis, level: 1, pole, text_en: '', text_zh: '' });
 
 describe('score', () => {
-  it('spec example: 70/30', () => {
+  it('spec example: 68.75/31.25 (each pole weighs half)', () => {
     const items = [
       q('a', 'equality-markets', 'first'), q('b', 'equality-markets', 'first'), q('c', 'equality-markets', 'first'),
       q('d', 'equality-markets', 'second'), q('e', 'equality-markets', 'second'),
     ];
     const ans = { a: 1, b: 1, c: 1, d: -0.5, e: -0.5 };
     const s = scoreAxes(items, ans);
-    expect(s['equality-markets']).toBeCloseTo(70);
-    expect(100 - s['equality-markets']).toBeCloseTo(30);
+    // first-pole mean 1, second-pole mean (reversed) 0.5 -> 0.75 -> 50 + 50 * 0.75 / 2
+    expect(s['equality-markets']).toBeCloseTo(68.75, 1);
+    expect(100 - s['equality-markets']).toBeCloseTo(31.25, 1);
+  });
+  it('agreeing with everything gives 50 even with unequal poles (quick 3:2, mini 2:1)', () => {
+    const three = [q('a', 'x', 'first'), q('b', 'x', 'first'), q('c', 'x', 'second')];
+    expect(scoreAxes(three, { a: 2, b: 2, c: 2 }).x).toBe(50);
+    expect(scoreAxes(three, { a: -1, b: -1, c: -1 }).x).toBe(50);
+    const five = [...three, q('d', 'x', 'first'), q('e', 'x', 'second')];
+    expect(scoreAxes(five, { a: 1, b: 1, c: 1, d: 1, e: 1 }).x).toBe(50);
+    expect(scoreAxes(five, { a: 2, b: 2, c: -2, d: 2, e: -2 }).x).toBe(100);
+  });
+  it('equal counts per pole: same as the plain mean', () => {
+    const items = [q('a', 'x', 'first'), q('b', 'x', 'first'), q('c', 'x', 'second'), q('d', 'x', 'second')];
+    const ans = { a: 2, b: 0.5, c: -1, d: 1 };
+    // plain: (2 + 0.5 + 1 - 1) / 4 = 0.625 -> 50 + 50 * 0.625 / 2 = 65.625
+    expect(scoreAxes(items, ans).x).toBeCloseTo(65.6, 1);
+  });
+  it('mini quiz, everything "agree": every axis 50 and no type', () => {
+    const z = buildQuiz(Q, 'mini', { seed: 7 });
+    const ans = Object.fromEntries(z.items.map((i) => [i.id, 1]));
+    const s = scoreAxes(z.items, ans, AXIS_IDS);
+    for (const id of AXIS_IDS) expect(s[id]).toBe(50);
+    expect(definingViews(s, axes)).toHaveLength(0);
   });
   it('extremes, balanced, unanswered', () => {
     const f = [q('a', 'x', 'first'), q('b', 'x', 'first')];
@@ -77,8 +99,18 @@ describe('buildQuiz', () => {
 
 describe('labels', () => {
   it('boundaries', () => {
-    const cases: [number, number][] = [[90.1, 0], [90, 1], [75.1, 1], [75, 2], [60.1, 2], [60, 3], [40, 3], [39.9, 4], [25, 4], [24.9, 5], [10, 5], [9.9, 6]];
+    const cases: [number, number][] = [
+      [90.1, 0], [90, 1], [75.1, 1], [75, 2], [60, 2], [58, 2], [57.9, 3], [50, 3], [42.1, 3], [42, 4], [40, 4],
+      [25, 4], [24.9, 5], [10, 5], [9.9, 6],
+    ];
     for (const [s, i] of cases) expect(labelIndex(s)).toBe(i);
+  });
+  it('an axis marked as a defining view (★) never gets the centre label', () => {
+    for (let k = 0; k <= 1000; k++) {
+      const s = k / 10;
+      const defining = definingViews({ ...neutral(), 'federal-unitary': s }, axes).length > 0;
+      expect(labelIndex(s) === 3, String(s)).toBe(!defining);
+    }
   });
   it('getLabel fallback', () => {
     expect(getLabel(axes[0], 95, 'zh')).toBe('零');

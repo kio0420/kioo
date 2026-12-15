@@ -39,8 +39,8 @@ function zhHtml(): string {
   const rows9 = ANSWER_OPTIONS_9.map((o) => `<tr><td>${o.zh}</td><td>${o.value > 0 ? '+' : o.value < 0 ? '−' : ''}${Math.abs(o.value)}</td></tr>`).join('');
   const rows = ANSWER_OPTIONS.map((o) => `<tr><td>${o.zh}</td><td>${o.value > 0 ? '+' : ''}${o.value}</td></tr>`).join('');
   const labelRows = [
-    ['第一端 &gt; 90%', '第 1 級（最強偏第一端）'], ['&gt; 75% 至 90%', '第 2 級'], ['&gt; 60% 至 75%', '第 3 級'],
-    ['40% 至 60%', '第 4 級（中間）'], ['25% 至 &lt; 40%', '第 5 級'], ['10% 至 &lt; 25%', '第 6 級'], ['&lt; 10%', '第 7 級（最強偏第二端）'],
+    ['第一端 &gt; 90%', '第 1 級（最強偏第一端）'], ['&gt; 75% 至 90%', '第 2 級'], [`${50 + thr}% 至 75%`, '第 3 級'],
+    [`&gt; ${50 - thr}% 至 &lt; ${50 + thr}%`, '第 4 級（中間）'], [`25% 至 ${50 - thr}%`, '第 5 級'], ['10% 至 &lt; 25%', '第 6 級'], ['&lt; 10%', '第 7 級（最強偏第二端）'],
   ].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
   return `
 <h2 id="structure">題庫結構</h2>
@@ -53,24 +53,25 @@ function zhHtml(): string {
 <li><b>迷你版</b>：每軸從等級 ${lvText('mini')} 各抽 1 題（每軸 ${perAxis('mini')} 題，共 ${perAxis('mini') * 12} 題）。它是快速版的子集：同一端的強烈＋溫和題、另一端中等題，兼顧兩端與強弱。</li>
 </ul>
 <h3 id="mirror">鏡像</h3>
-<p>快速版與迷你版會隨機挑 6 軸（一半），把等級 <i>l</i> 換成 9−<i>l</i>。例如在被鏡像的軸上，快速版改抽等級 ${mirrorText('quick')}，迷你版改抽等級 ${mirrorText('mini')}。原因是題組本身並不對稱（例如快速版的等級 2、3、4 都偏第一端，只有 6、8 偏第二端），若每軸都用同一組，抽中的題目會系統性偏向同一端；鏡像讓不對稱隨機分散到不同軸上。抽題與鏡像都由隨機種子決定，因此重新整理頁面可還原同一份題目。</p>
+<p>快速版與迷你版會隨機挑 6 軸（一半），把等級 <i>l</i> 換成 9−<i>l</i>。例如在被鏡像的軸上，快速版改抽等級 ${mirrorText('quick')}，迷你版改抽等級 ${mirrorText('mini')}。原因是題組本身並不對稱（例如快速版的等級 2、3、4 都偏第一端，只有 6、8 偏第二端），若每軸都用同一組，抽中的題目會系統性偏向同一端；鏡像讓不對稱隨機分散到不同軸上；計分時再讓兩端各佔一半（見下方公式），抵銷不看內容都回答同意的偏差。抽題與鏡像都由隨機種子決定，因此重新整理頁面可還原同一份題目。</p>
 
 <h2 id="answers">作答值與反向計分</h2>
 <table><thead><tr><th>選項</th><th>作答值</th></tr></thead><tbody>${rows}</tbody></table>
 <p>偏向第一端的題目，作答值直接計入；偏向第二端的題目，作答值反向（乘以 −1）後計入，使「同意」永遠代表傾向該題所屬的那一端。</p>
 
 <h2 id="formula">公式</h2>
-<p class="formula">第一端 ＝ 50% ＋ 50% × 總和 ÷ (2 × 題數)</p>
-<p>其中總和為該軸所有已作答題目（反向後）作答值之和，題數為該軸已作答題數；第二端 ＝ 100% − 第一端。全部「非常同意」第一端題則為 100%，全部中立為 50%。</p>
-<h3>範例：70% / 30%</h3>
-<p>某軸共 5 題：3 題平等題你都回答「同意」（各 +1，共 +3）；2 題市場題你回答「有點不同意」（各 −0.5）。市場題屬第二端，反向後各為 +0.5，共 +1。總和 ＝ 3 + 1 ＝ 4，題數 ＝ 5，因此第一端（平等）＝ 50% + 50% × 4 ÷ 10 ＝ <b>70%</b>，第二端（市場）＝ 30%。</p>
+<p class="formula">第一端 ＝ 50% ＋ 50% × 平均 ÷ 2</p>
+<p>平均是「第一端題的平均」與「第二端題（反向後）的平均」再取平均，只算已作答的題目；某軸只答到其中一端的題目時，就用那一端的平均。第二端 ＝ 100% − 第一端。全部「非常同意」第一端題、「非常不同意」第二端題則為 100%，全部中立為 50%。兩端題數相同時（例如完整版每端 12 題），結果與直接平均所有題目完全相同。</p>
+<p>兩端各佔一半，是為了抵銷「同意傾向」：快速版每軸 5 題（一端 3 題、另一端 2 題），迷你版每軸 3 題（2 比 1）。若直接平均所有題目，一個人不看內容全部回答「同意」，每一軸都會被推向題數較多的那一端（迷你版會得到 67% / 33%）；兩端各佔一半後，全部同意或全部不同意都會得到 50%。跳過的題目不計分。</p>
+<h3>範例：68.75% / 31.25%</h3>
+<p>某軸共 5 題：3 題平等題你都回答「同意」（各 +1，平均 +1）；2 題市場題你回答「有點不同意」（各 −0.5）。市場題屬第二端，反向後各為 +0.5，平均 +0.5。平均 ＝ (1 + 0.5) ÷ 2 ＝ 0.75，因此第一端（平等）＝ 50% + 50% × 0.75 ÷ 2 ＝ <b>68.75%</b>，第二端（市場）＝ 31.25%。</p>
 
 <h2 id="labels">七級標籤</h2>
 <p>每軸依第一端百分比對應七個描述性標籤（由第一端至第二端）：</p>
 <table><thead><tr><th>第一端百分比</th><th>標籤</th></tr></thead><tbody>${labelRows}</tbody></table>
 
 <h2 id="defining">定義性觀點</h2>
-<p>某軸偏離 50% 達 ${thr} 個百分點以上（即偏向某一端 ≥ ${50 + thr}%），就算作一項「定義性觀點」，並依偏離程度排序。結果頁以 ★ 標示。</p>
+<p>某軸偏離 50% 達 ${thr} 個百分點以上（即偏向某一端 ≥ ${50 + thr}%），就算作一項「定義性觀點」，並依偏離程度排序。結果頁以 ★ 標示。七級標籤的中間級正好在這個門檻前結束，所以標了 ★ 的軸不會同時顯示「中間」的標籤。</p>
 <h3>結果句</h3>
 <p>取最強的三項定義性觀點，依其傾向程度加上副詞：≥ 80% 為「強烈」、≥ 63% 為「明確」，其餘為「略為」。若沒有任何定義性觀點，則說明你整體居中。</p>
 <h3>類型命名</h3>
@@ -109,7 +110,7 @@ function zhHtml(): string {
 <p>貼上另一個結果連結，頁面只讀取網址 <code>?</code> 後面的查詢字串（<code>m</code>、<code>r</code>，以及 9 點結果的 <code>sc</code>、<code>r7</code>），用和開啟結果頁相同的方式解碼，<b>不會對該網址發出任何請求</b>。整體相似度與其他配對相同：100 − RMS（12 軸差距的均方根）。12 軸逐軸並排顯示兩人的第一端百分比與差距點數，並標出差距最大的 3 軸。若一方是 9 點量表、另一方是 7 點量表，兩種量表不能逐點比較，因此 9 點那一方改用「7 點等價」分數，並在畫面上註明。名字欄位是選填的，只顯示在畫面上，不會儲存，也不會放進任何網址。連結讀不出結果時會顯示錯誤訊息。</p>
 
 <h2 id="card">分享卡圖片與列印</h2>
-<p>「下載結果卡」會在你的瀏覽器裡用 canvas 畫出一張 1080×1920 的 PNG，內容是類型、12 軸百分比、最接近的意識形態與人物各一個，以及本站網址（台灣版會加上標示）。只使用系統字型，不載入任何外部圖片或字型，圖片也不會上傳；太長的文字會自動換行或截斷。「列印／存成 PDF」呼叫瀏覽器的列印功能：選單、按鈕與輸入框不會印出，展開的說明會全部展開，長條與卡片盡量不被分頁切斷。</p>
+<p>「下載結果卡」會在你的瀏覽器裡用 canvas 畫出一張 1080×1920 的 PNG，版面是直式海報：背景顏色依你在「平等／市場」與「安全／自由」兩軸的位置決定，內容有類型、12 軸各自偏向的一端與百分比、最接近的 3 個意識形態（第一名附一句說明）、最接近的 3 位人物與 3 個現今國家、以這兩軸畫的政治座標，以及本站網址和一個可以掃描打開這份結果的 QR code（台灣版會加上標示）。QR code 由本站自己的程式產生，不經過任何外部服務。只使用系統字型，不載入任何外部圖片或字型，圖片也不會上傳；太長的文字會自動換行或截斷。「列印／存成 PDF」呼叫瀏覽器的列印功能：選單、按鈕與輸入框不會印出，展開的說明會全部展開，長條與卡片盡量不被分頁切斷。</p>
 
 <h2 id="url">結果網址編碼</h2>
 <p>結果頁網址格式為 <code>result.html?m=版本&amp;r=…</code>，其中 <code>r</code> 是 12 個軸（固定順序）的第一端百分比 ×10，各以 2 位 36 進位字元編碼（共 24 字元）。網址本身即包含完整結果。網站沒有自己的後端，不會上傳你的逐題答案；但開啟結果頁時，網址（含各軸分數）會像一般網頁請求一樣送到 GitHub Pages，也會留在瀏覽器的歷史紀錄。進行中的作答只存在你瀏覽器的 localStorage，完成後即清除，7 天沒有繼續也會自動刪除；首頁可以手動刪除。為了提供結果頁的「下載我的作答」，完成測驗時會把你的逐題答案另外存在這台裝置的 localStorage（最多保留最近 5 筆），只在本機使用、不會傳送到任何地方，也不在分享連結裡；可在結果頁按「刪除這台裝置上的作答紀錄」清除。</p>
@@ -120,9 +121,10 @@ function zhHtml(): string {
 <table><thead><tr><th>選項</th><th>作答值</th></tr></thead><tbody>${rows9}</tbody></table>
 <p>與七級量表相比，多了兩端的「極度同意／極度不同意」（±3）。題目、反向計分與題組抽樣完全相同。</p>
 <h3>主要分數與 7 點等價</h3>
-<p class="formula">第一端（主要）＝ 50% ＋ 50% × 總和 ÷ (3 × 題數)</p>
-<p class="formula">第一端（7 點等價）＝ 50% ＋ 50% × 總和′ ÷ (2 × 題數)，其中總和′ 是把每題作答值先截斷到 −2…+2（±3 視為 ±2）再（反向後）加總</p>
-<p>兩個分數都顯示，是因為九級量表的結果與七級量表的結果不能直接逐點比較：同樣的態度，在不同刻度下會落在不同位置。「7 點等價」讓你看到若把極度回答當成「非常」回答，結果會是多少，用來判斷是否多半由極端回答所推動。標籤、類型名稱、定義性觀點、意識形態與人物配對一律使用<b>主要的 9 點分數</b>。範例：某軸 3 題第一端題，回答 +3、+3、−1：主要分數 ＝ 50 + 50 × 5 ÷ 9 ≈ 77.8%；7 點等價 ＝ 截斷為 +2、+2、−1，50 + 50 × 3 ÷ 6 ＝ 75%。</p>
+<p class="formula">第一端（主要）＝ 50% ＋ 50% × 平均 ÷ 3</p>
+<p class="formula">第一端（7 點等價）＝ 50% ＋ 50% × 平均′ ÷ 2，其中平均′ 是把每題作答值先截斷到 −2…+2（±3 視為 ±2）再計算的平均</p>
+<p>平均的算法與七級量表相同（兩端各佔一半）。</p>
+<p>兩個分數都顯示，是因為九級量表的結果與七級量表的結果不能直接逐點比較：同樣的態度，在不同刻度下會落在不同位置。「7 點等價」讓你看到若把極度回答當成「非常」回答，結果會是多少，用來判斷是否多半由極端回答所推動。標籤、類型名稱、定義性觀點、意識形態與人物配對一律使用<b>主要的 9 點分數</b>。範例：某軸 3 題第一端題，回答 +3、+3、−1（平均 5 ÷ 3）：主要分數 ＝ 50 + 50 × (5 ÷ 3) ÷ 3 ≈ 77.8%；7 點等價 ＝ 截斷為 +2、+2、−1（平均 1），50 + 50 × 1 ÷ 2 ＝ 75%。</p>
 <h3>作答風格分析</h3>
 <p>九級量表的結果頁多一個「作答風格分析」，包含三個指標：</p>
 <ul>
@@ -157,15 +159,16 @@ function enHtml(): string {
 <li><b>Quick</b>: one random question from each of levels ${lvText('quick')} per axis (${perAxis('quick')} per axis, 60 total), derived from the original 12axes short quiz.</li>
 <li><b>Mini</b>: one question from each of levels ${lvText('mini')} per axis (${perAxis('mini')} per axis, 36 total), a subset of Quick.</li>
 </ul>
-<p><b>Mirroring</b>: in Quick and Mini, a random half of the axes (6) swap level <i>l</i> for 9−<i>l</i>, so that the asymmetric question sets do not systematically favour one pole. Selection is seeded, so reloading restores the same quiz.</p>
+<p><b>Mirroring</b>: in Quick and Mini, a random half of the axes (6) swap level <i>l</i> for 9−<i>l</i>, so that the asymmetric question sets do not systematically favour one pole; scoring then weighs each pole half (see the formula). Selection is seeded, so reloading restores the same quiz.</p>
 <h2 id="answers">Answer values</h2>
 <table><thead><tr><th>Option</th><th>Value</th></tr></thead><tbody>${rows}</tbody></table>
 <p>Second-pole statements are reverse-scored (value × −1).</p>
 <h2 id="formula">Formula</h2>
-<p class="formula">First pole = 50% + 50% × sum ÷ (2 × number of questions)</p>
-<p>Example: 3 equality questions answered "Agree" (+1 each) and 2 market questions answered "Somewhat disagree" (−0.5, reversed to +0.5): sum 4, 5 questions → 50 + 50 × 4 ÷ 10 = 70% / 30%.</p>
+<p class="formula">First pole = 50% + 50% × mean ÷ 2</p>
+<p>The mean is the average of two averages: the first-pole items' and the second-pole items' (reversed), over answered items only; with only one pole answered on an axis, that pole's average. With equal counts per pole (12 each in Full) this is exactly the plain mean. Each pole weighs half so that agreeing (or disagreeing) with everything regardless of content gives 50%: Quick asks 3 items on one pole and 2 on the other, Mini 2 and 1, and a plain mean would push every axis towards the larger side (67% / 33% in Mini). Skipped questions are not scored.</p>
+<p>Example: 3 equality questions answered "Agree" (+1 each, average +1) and 2 market questions answered "Somewhat disagree" (−0.5, reversed to +0.5, average +0.5): mean (1 + 0.5) ÷ 2 = 0.75 → 50 + 50 × 0.75 ÷ 2 = 68.75% / 31.25%.</p>
 <h2 id="labels">Labels, defining views, type name</h2>
-<p>Seven labels use thresholds on the first-pole %: &gt;90, &gt;75, &gt;60, 40–60, ≥25, ≥10, &lt;10. A defining view is an axis at least ${DEFINING_THRESHOLD} points from 50 (≥ ${50 + DEFINING_THRESHOLD}%). The result sentence uses the top three, with "strongly" (≥80%), "clearly" (≥63%) or "slightly". The type name is the second-strongest view's adjective plus the strongest view's noun; with none, "Centrist".</p>
+<p>Seven labels use thresholds on the first-pole %: &gt;90, &gt;75, ≥${50 + DEFINING_THRESHOLD}, between ${50 - DEFINING_THRESHOLD} and ${50 + DEFINING_THRESHOLD} (centre), ≥25, ≥10, &lt;10. The centre band ends where a defining view starts, so an axis marked ★ never reads as centrist. A defining view is an axis at least ${DEFINING_THRESHOLD} points from 50 (≥ ${50 + DEFINING_THRESHOLD}%). The result sentence uses the top three, with "strongly" (≥80%), "clearly" (≥63%) or "slightly". The type name is the second-strongest view's adjective plus the strongest view's noun; with none, "Centrist".</p>
 <h2 id="ideologies">Ideology matching</h2>
 <p>${ideologies.length} ideologies: ${upstreamIdeologies.length} from the upstream 12axes data (see credits) and ${extraIdeologies.length} added by this project (e.g. Kemalism, developmental state, the Three Principles of the People, corporatism). The upstream data has coordinates on only 4 axes (${IDEOLOGY_AXES.map(axName).join('; ')}) and is kept as is; this project's editorial estimates for the other 8 axes live in separate files (data/ideology-coords-ext.json, data/ideologies-extra.json) and are merged at load time. Ideologies now have up to 12 coordinates; ideologies with a coordinate per axis: ${axisCountList()}.</p>
 <p>Similarity = 100 − RMS difference over the axes where <b>both sides have a number</b>; at least ${MIN_IDEOLOGY_SHARED} shared axes are required, the top three are shown, and the page says how many axes were compared. Coordinates are editorial estimates (each non-null value has a stated basis, null = no clear position) and are <b>not copied from any other site</b>; schools within an ideology differ, so a value only reflects its typical or classic position.</p>
@@ -193,16 +196,16 @@ function enHtml(): string {
 <h2 id="compare">Compare with someone</h2>
 <p>Paste another result link. The page reads only the query string after <code>?</code> (<code>m</code>, <code>r</code>, and <code>sc</code>/<code>r7</code> for 9-point results), decodes it as the result page does, and <b>makes no request to that URL</b>. Overall similarity = 100 − RMS of the 12 per-axis differences; the 12 axes are shown side by side with the gap, and the 3 largest gaps are highlighted. If one result is 9-point and the other 7-point, the 9-point side is replaced by its 7-point equivalent (the scales are not comparable point for point) and a note says so. The name is optional, shown on screen only, never stored or put in a URL. Unreadable links show an error.</p>
 <h2 id="card">Share card and printing</h2>
-<p>"Download result card" draws a 1080×1920 PNG in your browser with a canvas: your type, the 12 axis percentages, one closest ideology and one closest figure, and the site address (marked for the Taiwan edition). It uses system fonts only, loads no external images or fonts, uploads nothing, and wraps or truncates long text. "Print / save as PDF" uses the browser's print dialog: menus, buttons and inputs are left out, collapsed details are expanded, and bars and cards avoid page breaks.</p>
+<p>"Download result card" draws a 1080×1920 PNG in your browser with a canvas: a portrait poster whose background colour follows your position on the equality/markets and security/freedom axes, with your type, the pole each of the 12 axes leans towards and its percentage, your 3 closest ideologies (the first with a one-line description), your 3 closest figures and 3 closest present-day countries, a compass drawn from those two axes, and the site address with a QR code that opens this result (marked for the Taiwan edition). The QR code is made by the site's own code, with no outside service. It uses system fonts only, loads no external images or fonts, uploads nothing, and wraps or truncates long text. "Print / save as PDF" uses the browser's print dialog: menus, buttons and inputs are left out, collapsed details are expanded, and bars and cards avoid page breaks.</p>
 <h2 id="url">Result URL</h2>
 <p><code>result.html?m=mode&amp;r=…</code> where <code>r</code> holds 12 scores ×10 in base 36 (2 chars each). There is no backend and your individual answers are never uploaded, but opening a result page sends its URL (with your scores) to GitHub Pages like any page request, and it stays in your browser history. Unfinished answers live only in localStorage: cleared on completion, after 7 days without activity, or with the delete button on the home page. To power the result page's answer download, your finished answers are also kept in localStorage on this device (last 5 only); they are used locally, never sent anywhere, are not in the share link, and can be deleted from the result page.</p>
 <h2 id="scale9">9-point scale (Beta)</h2>
 <p><b>This is experimental.</b> The default 7-point scale is untouched; the 9-point scale is only used when the URL has <code>scale=9</code> (for example via "Try the 9-point scale (Beta)" on the home or Taiwan page). It combines with the Taiwan edition (<code>quiz.html?mode=full&amp;ed=tw&amp;scale=9</code>).</p>
 <table><thead><tr><th>Option</th><th>Value</th></tr></thead><tbody>${rows9}</tbody></table>
 <p>Compared with the 7-point scale it adds "Extremely agree / disagree" (±3) at the ends. Questions, reverse scoring and sampling are identical.</p>
-<p class="formula">First pole (main) = 50% + 50% × sum ÷ (3 × number of questions)</p>
-<p class="formula">First pole (7-point equivalent) = 50% + 50% × sum′ ÷ (2 × number of questions), where sum′ clamps every answer to −2…+2 (±3 counts as ±2) before summing</p>
-<p>Both are shown because results on a 9-point scale are not directly comparable point-for-point with 7-point results. The equivalent shows what the result would be if extreme answers were counted as "strong" ones. Labels, type name, defining views, ideology and figure matching all use the <b>main 9-point score</b>. Example: three first-pole items answered +3, +3, −1: main = 50 + 50 × 5 ÷ 9 ≈ 77.8%; equivalent = clamped +2, +2, −1 → 50 + 50 × 3 ÷ 6 = 75%.</p>
+<p class="formula">First pole (main) = 50% + 50% × mean ÷ 3</p>
+<p class="formula">First pole (7-point equivalent) = 50% + 50% × mean′ ÷ 2, where mean′ clamps every answer to −2…+2 (±3 counts as ±2) first; both means are pole-balanced as on the 7-point scale</p>
+<p>Both are shown because results on a 9-point scale are not directly comparable point-for-point with 7-point results. The equivalent shows what the result would be if extreme answers were counted as "strong" ones. Labels, type name, defining views, ideology and figure matching all use the <b>main 9-point score</b>. Example: three first-pole items answered +3, +3, −1 (mean 5 ÷ 3): main = 50 + 50 × (5 ÷ 3) ÷ 3 ≈ 77.8%; equivalent = clamped +2, +2, −1 (mean 1) → 50 + 50 × 1 ÷ 2 = 75%.</p>
 <h3>Answer-style analysis</h3>
 <ul>
 <li><b>Extreme-answer ratio</b>: items answered with |value| ≥ 2 ÷ all quiz items (unanswered counts as not extreme).</li>
