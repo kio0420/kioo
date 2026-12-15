@@ -44,7 +44,7 @@ jobs:
       - name: JavaScript syntax (tarot, council, bus map, China map, ancient world, scripts)
         run: |
           for f in public/tarot/js/*.js public/tarot/js/data/*.js council/web/*.js council/scripts/*.mjs \
-                   taipei-bus-pulse/web/*.js taipei-bus-pulse/web-beta/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js china-map/tools/*.mjs \
+                   taipei-bus-pulse/web/*.js taipei-bus-pulse/web-beta/*.js taipei-bus-pulse/web-gamma/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js china-map/tools/*.mjs \
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done
@@ -52,6 +52,8 @@ jobs:
         run: node --test scripts/ancient-world-whatif.test.mjs
       - name: Bus map trip planner unit tests
         run: node --test taipei-bus-pulse/web-beta/planner.test.mjs
+      - name: Bus map gamma unit tests (trip planner, stats clean-up)
+        run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs
       - name: Python syntax (council, election-map, china-map)
         run: python3 -m py_compile council/scripts/*.py election-map/*.py election-map/tools/*.py china-map/tools/*.py
       - name: US election map is reproducible from its sources
@@ -71,6 +73,9 @@ jobs:
           python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-beta --beta
           test -f /tmp/bus-beta/stats.html
           for f in index.html stats.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-beta/$f"; done
+          python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-gamma --gamma
+          test -f /tmp/bus-gamma/stats-clean.js
+          for f in index.html stats.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-gamma/$f"; done
       - name: Council config completeness (warning only)
         run: |
           pip install --quiet xlrd==2.0.1 openpyxl==3.1.5

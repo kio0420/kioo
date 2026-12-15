@@ -3,6 +3,7 @@
     python3 -I taipei-bus-pulse/scripts/build_pages.py "$TBP_API_BASE" dist/taipei-bus-pulse
     python3 -I taipei-bus-pulse/scripts/build_pages.py "" dist/taipei-bus-pulse --stop-snapshots
     python3 -I taipei-bus-pulse/scripts/build_pages.py "" dist/taipei-bus-pulse-beta --beta
+    python3 -I taipei-bus-pulse/scripts/build_pages.py "" dist/taipei-bus-pulse-gamma --gamma
 
 With --beta it builds the test copy from web-beta/ instead: the same map plus the historical
 statistics page (stats.html), whose JSON files (written by `tbp export-stats` on the machine
@@ -11,6 +12,9 @@ that collects data) are copied from web-beta/stats-data/ after a sanity check. W
 deploy.yml) is used instead when it passes the same check; DIR may hold weekday/ and
 weekend/ exports, published in stats-data/ and stats-data-weekend/. The committed sample is
 always published in stats-data-sample/ as well and the page offers every set it finds.
+
+With --gamma it builds the gamma copy from web-gamma/ the same way (the beta plus the fixes
+from testing it); it has no committed sample of its own and publishes the beta's.
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -40,8 +44,10 @@ from urllib.parse import urlsplit
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 WEB_BETA = Path(__file__).resolve().parents[1] / "web-beta"
+WEB_GAMMA = Path(__file__).resolve().parents[1] / "web-gamma"
 FILES = ("index.html", "app.js", "style.css")
 BETA_FILES = (*FILES, "planner.js", "planner-ui.js", "stats.html", "stats.js", "stats.css")
+GAMMA_FILES = (*BETA_FILES, "stats-clean.js")
 STATS_DIR = "stats-data"
 SAMPLE_DIR = "stats-data-sample"
 WEEKEND_DIR = "stats-data-weekend"
@@ -224,17 +230,25 @@ def copy_stats_data(src: Path, out: Path, dest: str = STATS_DIR) -> list[str]:
     return names
 
 
-def build(api_base: str, out: Path, *, beta: bool = False, stats_src: Path | None = None) -> None:
+def build(
+    api_base: str,
+    out: Path,
+    *,
+    beta: bool = False,
+    gamma: bool = False,
+    stats_src: Path | None = None,
+) -> None:
     api_base = api_base.strip().rstrip("/")
     out.mkdir(parents=True, exist_ok=True)
-    web = WEB_BETA if beta else WEB
-    for name in BETA_FILES if beta else FILES:
+    web = WEB_GAMMA if gamma else WEB_BETA if beta else WEB
+    for name in GAMMA_FILES if gamma else BETA_FILES if beta else FILES:
         shutil.copyfile(web / name, out / name)
-    if beta:
+    if beta or gamma:
+        sample = WEB_BETA / STATS_DIR  # the gamma copy publishes the beta's sample
         # The committed sample stays available in stats-data-sample/ (the page can switch to
         # it); stats-data/ gets the newer export (e.g. from tbp-sample.yml) when there is a
         # valid one, otherwise the committed sample as well.
-        copy_stats_data(web / STATS_DIR, out, SAMPLE_DIR)
+        copy_stats_data(sample, out, SAMPLE_DIR)
         weekday = weekend = None
         if stats_src and stats_src.is_dir():
             split = (stats_src / "weekday").is_dir() or (stats_src / "weekend").is_dir()
@@ -243,7 +257,7 @@ def build(api_base: str, out: Path, *, beta: bool = False, stats_src: Path | Non
         if weekend and weekend.is_dir():
             copy_stats_data(weekend, out, WEEKEND_DIR)
         if not (weekday and weekday.is_dir() and copy_stats_data(weekday, out)):
-            copy_stats_data(web / STATS_DIR, out)
+            copy_stats_data(sample, out)
     html = (out / "index.html").read_text(encoding="utf-8")
     if html.count(CONNECT_SRC) != 1:
         raise RuntimeError("index.html: expected exactly one CSP connect-src directive")
@@ -261,7 +275,7 @@ def build(api_base: str, out: Path, *, beta: bool = False, stats_src: Path | Non
 
 
 if __name__ == "__main__":
-    flags = {"--stop-snapshots", "--beta"}
+    flags = {"--stop-snapshots", "--beta", "--gamma"}
     stats = [a.removeprefix("--stats-data=") for a in sys.argv[1:] if a.startswith("--stats-data=")]
     args = [a for a in sys.argv[1:] if a not in flags and not a.startswith("--stats-data=")]
     if len(args) != 2:
@@ -271,6 +285,7 @@ if __name__ == "__main__":
             args[0],
             Path(args[1]),
             beta="--beta" in sys.argv[1:],
+            gamma="--gamma" in sys.argv[1:],
             stats_src=Path(stats[-1]) if stats and stats[-1] else None,
         )
     except ValueError as e:
