@@ -471,6 +471,1321 @@
         "planned-laissezfaire": "Abenomics 'three arrows' (2013): BoJ easing and fiscal stimulus alongside deregulation and national strategic special zones",
         "protectionist-globalist": "Joined TPP talks (2013); CPTPP (2018) and Japan-EU EPA (2018) signed, with agriculture tariff carve-outs"
       }
+    },
+    {
+      "id": "attlee",
+      "name_en": "Clement Attlee",
+      "name_zh": "克萊門特·艾德禮",
+      "country": "英國",
+      "country_en": "United Kingdom",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": 35,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 70,
+        "militarist-pacifist": 55,
+        "security-freedom": null,
+        "equality-markets": 80,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 75,
+        "protectionist-globalist": 50,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "equality-markets": "National Insurance Act 1946; National Health Service Act 1946",
+        "planned-laissezfaire": "Nationalised the Bank of England (1946), coal (1947), railways (Transport Act 1947) and steel (1949)",
+        "internationalist-nationalist": "Founding member of NATO (1949); Indian Independence Act 1947",
+        "militarist-pacifist": "Approved the British atomic bomb programme (1947); Korean War rearmament (1950)",
+        "protectionist-globalist": "Signed GATT (1947) while keeping import controls and imperial preference",
+        "federal-unitary": "NHS Act 1946 moved local-authority hospitals into national ownership"
+      }
+    },
+    {
+      "id": "brandt",
+      "name_en": "Willy Brandt",
+      "name_zh": "威利·布蘭特",
+      "country": "西德",
+      "country_en": "West Germany",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 85,
+        "internationalist-nationalist": 80,
+        "militarist-pacifist": 30,
+        "security-freedom": 55,
+        "equality-markets": 65,
+        "secular-religious": null,
+        "progressive-traditional": 70,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "internationalist-nationalist": "Ostpolitik: Treaties of Moscow and Warsaw (1970); Brandt Report on North-South relations (1980)",
+        "militarist-pacifist": "Détente with the Eastern bloc; Nobel Peace Prize (1971)",
+        "equality-markets": "Expanded the welfare state in the 1969-74 social-liberal coalition; Godesberg Program (1959) accepted the market economy",
+        "progressive-traditional": "Reform of the sexual offences law (1973); BAföG student grants (1971)",
+        "security-freedom": "Radikalenerlass barring extremists from public service (1972)",
+        "democratic-autocratic": "'Mehr Demokratie wagen' government declaration (1969); voting age lowered to 18 (1970)"
+      }
+    },
+    {
+      "id": "nehru",
+      "name_en": "Jawaharlal Nehru",
+      "name_zh": "賈瓦哈拉爾·尼赫魯",
+      "country": "印度",
+      "country_en": "India",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 65,
+        "militarist-pacifist": 35,
+        "security-freedom": null,
+        "equality-markets": 70,
+        "secular-religious": 85,
+        "progressive-traditional": 70,
+        "assimilationist-multiculturalist": 30,
+        "planned-laissezfaire": 85,
+        "protectionist-globalist": 75,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "planned-laissezfaire": "Planning Commission (1950); Five-Year Plans; Industrial Policy Resolution (1956)",
+        "equality-markets": "Avadi Congress resolution for a 'socialistic pattern of society' (1955)",
+        "secular-religious": "Secular state in the Constitution of India (1950)",
+        "progressive-traditional": "Hindu Code Bills giving women rights of divorce and inheritance (1955-56)",
+        "militarist-pacifist": "Panchsheel principles (1954); Non-Aligned Movement (Belgrade 1961); also the Goa operation (1961)",
+        "protectionist-globalist": "Import-substituting industrialisation under the Second Five-Year Plan (1956)",
+        "internationalist-nationalist": "Bandung Conference (1955); active role at the United Nations",
+        "assimilationist-multiculturalist": "States Reorganisation Act (1956) drew states along linguistic lines"
+      }
+    },
+    {
+      "id": "mandela",
+      "name_en": "Nelson Mandela",
+      "name_zh": "納爾遜·曼德拉",
+      "country": "南非",
+      "country_en": "South Africa",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 90,
+        "internationalist-nationalist": 70,
+        "militarist-pacifist": null,
+        "security-freedom": 30,
+        "equality-markets": 70,
+        "secular-religious": null,
+        "progressive-traditional": 75,
+        "assimilationist-multiculturalist": 20,
+        "planned-laissezfaire": 45,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "democratic-autocratic": "First all-race election (1994); stepped down after one term (1999)",
+        "assimilationist-multiculturalist": "'Rainbow nation'; 1996 Constitution with 11 official languages",
+        "equality-markets": "Freedom Charter (1955); Reconstruction and Development Programme (1994)",
+        "planned-laissezfaire": "State-led RDP (1994), then the market-oriented GEAR strategy (1996)",
+        "progressive-traditional": "1996 Constitution banned discrimination on sexual orientation",
+        "security-freedom": "Bill of Rights (1996); Truth and Reconciliation Commission instead of trials (1995)",
+        "internationalist-nationalist": "South Africa rejoined the Commonwealth and the UN General Assembly (1994)"
+      }
+    },
+    {
+      "id": "lbj",
+      "name_en": "Lyndon B. Johnson",
+      "name_zh": "林登·詹森",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": 30,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 65,
+        "militarist-pacifist": 75,
+        "security-freedom": null,
+        "equality-markets": 75,
+        "secular-religious": null,
+        "progressive-traditional": 70,
+        "assimilationist-multiculturalist": 40,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "equality-markets": "Great Society: Economic Opportunity Act (1964); Medicare and Medicaid (1965)",
+        "progressive-traditional": "Civil Rights Act (1964); Voting Rights Act (1965)",
+        "militarist-pacifist": "Gulf of Tonkin Resolution (1964) and escalation in Vietnam",
+        "federal-unitary": "Federal enforcement over the states through the Civil Rights Act and Voting Rights Act preclearance",
+        "assimilationist-multiculturalist": "Immigration and Nationality Act (1965) ended national-origin quotas",
+        "internationalist-nationalist": "Outer Space Treaty (1967); signed the Nuclear Non-Proliferation Treaty (1968)"
+      }
+    },
+    {
+      "id": "allende",
+      "name_en": "Salvador Allende",
+      "name_zh": "薩爾瓦多·阿言德",
+      "country": "智利",
+      "country_en": "Chile",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 75,
+        "internationalist-nationalist": null,
+        "militarist-pacifist": null,
+        "security-freedom": 35,
+        "equality-markets": 90,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 90,
+        "protectionist-globalist": 70,
+        "acceleration-bioconservative": 75
+      },
+      "sources": {
+        "equality-markets": "Popular Unity programme (1970)",
+        "planned-laissezfaire": "Nationalised copper (1971) and banks; expanded land reform and the state-owned sector",
+        "democratic-autocratic": "Elected in 1970; the 'Chilean way to socialism' within the constitution",
+        "protectionist-globalist": "Nationalised foreign-owned copper mines (1971) and curbed foreign capital",
+        "security-freedom": "Opposition press such as El Mercurio kept publishing during his term",
+        "acceleration-bioconservative": "Project Cybersyn, a computer network to steer the economy (1971-73)"
+      }
+    },
+    {
+      "id": "mlk",
+      "name_en": "Martin Luther King Jr.",
+      "name_zh": "馬丁·路德·金恩",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 85,
+        "internationalist-nationalist": 70,
+        "militarist-pacifist": 10,
+        "security-freedom": 25,
+        "equality-markets": 75,
+        "secular-religious": 30,
+        "progressive-traditional": 75,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "militarist-pacifist": "Nonviolent resistance; 'Beyond Vietnam' speech (1967)",
+        "equality-markets": "Where Do We Go from Here (1967) called for a guaranteed income; Poor People's Campaign (1968)",
+        "progressive-traditional": "'I Have a Dream' speech (1963)",
+        "secular-religious": "Baptist minister; founded the Southern Christian Leadership Conference (1957)",
+        "security-freedom": "Letter from Birmingham Jail (1963) defending civil disobedience",
+        "democratic-autocratic": "Selma to Montgomery marches for voting rights (1965)",
+        "internationalist-nationalist": "'World house' vision in Where Do We Go from Here (1967)"
+      }
+    },
+    {
+      "id": "gandhi",
+      "name_en": "Mahatma Gandhi",
+      "name_zh": "聖雄甘地",
+      "country": "印度",
+      "country_en": "India",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": 85,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": null,
+        "militarist-pacifist": 5,
+        "security-freedom": null,
+        "equality-markets": 65,
+        "secular-religious": 30,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 85,
+        "acceleration-bioconservative": 15
+      },
+      "sources": {
+        "militarist-pacifist": "Satyagraha; Salt March (1930)",
+        "secular-religious": "Religious basis of his politics: Hind Swaraj (1909); daily prayer meetings",
+        "acceleration-bioconservative": "Hind Swaraj (1909) criticised modern machinery and railways",
+        "protectionist-globalist": "Swadeshi and the boycott of foreign cloth (1921); khadi spinning",
+        "federal-unitary": "Village self-rule, 'Gram Swaraj'",
+        "equality-markets": "Campaign against untouchability (Harijan Sevak Sangh, 1932); trusteeship idea"
+      }
+    },
+    {
+      "id": "marx",
+      "name_en": "Karl Marx",
+      "name_zh": "卡爾·馬克思",
+      "country": "德國／英國",
+      "country_en": "Germany / United Kingdom",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 40,
+        "internationalist-nationalist": 95,
+        "militarist-pacifist": null,
+        "security-freedom": null,
+        "equality-markets": 100,
+        "secular-religious": 95,
+        "progressive-traditional": 80,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 95,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": 75
+      },
+      "sources": {
+        "equality-markets": "The Communist Manifesto (1848): abolition of bourgeois private property",
+        "planned-laissezfaire": "Critique of the Gotha Programme (1875); Manifesto calls for centralising credit and production",
+        "secular-religious": "'Opium of the people', Critique of Hegel's Philosophy of Right (1844)",
+        "internationalist-nationalist": "'Workers of the world, unite!' (1848); First International (1864)",
+        "democratic-autocratic": "'Dictatorship of the proletariat', Critique of the Gotha Programme (1875); praised the elected Paris Commune (1871)",
+        "acceleration-bioconservative": "The Manifesto praises capitalism's growth of productive forces; development of the forces of production in Grundrisse (1857-58)",
+        "progressive-traditional": "The Manifesto calls for abolishing the bourgeois family (1848)"
+      }
+    },
+    {
+      "id": "eisenhower",
+      "name_en": "Dwight D. Eisenhower",
+      "name_zh": "德懷特·艾森豪",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": 40,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 75,
+        "militarist-pacifist": 60,
+        "security-freedom": null,
+        "equality-markets": 55,
+        "secular-religious": 35,
+        "progressive-traditional": 60,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 55,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": 70
+      },
+      "sources": {
+        "militarist-pacifist": "New Look nuclear strategy (1953), but warned of the 'military-industrial complex' (1961)",
+        "internationalist-nationalist": "Atoms for Peace (1953); SEATO (1954)",
+        "planned-laissezfaire": "Federal-Aid Highway Act (1956)",
+        "equality-markets": "Kept New Deal programmes and expanded Social Security (1954)",
+        "progressive-traditional": "Sent federal troops to Little Rock (1957); Civil Rights Act (1957)",
+        "secular-religious": "'Under God' added to the Pledge of Allegiance (1954); 'In God We Trust' made the national motto (1956)",
+        "acceleration-bioconservative": "Created NASA (1958); National Defense Education Act (1958)",
+        "federal-unitary": "Federal intervention at Little Rock (1957); interstate highway system"
+      }
+    },
+    {
+      "id": "jfk",
+      "name_en": "John F. Kennedy",
+      "name_zh": "約翰·甘迺迪",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 75,
+        "militarist-pacifist": 65,
+        "security-freedom": null,
+        "equality-markets": 55,
+        "secular-religious": 70,
+        "progressive-traditional": 65,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 30,
+        "acceleration-bioconservative": 85
+      },
+      "sources": {
+        "militarist-pacifist": "Bay of Pigs (1961); flexible response and defence build-up",
+        "internationalist-nationalist": "Peace Corps (1961); Alliance for Progress (1961); 'Ich bin ein Berliner' (1963)",
+        "acceleration-bioconservative": "'We choose to go to the Moon' speech (1962); Apollo programme",
+        "protectionist-globalist": "Trade Expansion Act (1962) leading to the Kennedy Round",
+        "equality-markets": "New Frontier; proposed Medicare and a tax cut (1963)",
+        "progressive-traditional": "Civil rights address (June 1963)",
+        "secular-religious": "Houston speech on the separation of church and state (1960)"
+      }
+    },
+    {
+      "id": "ataturk",
+      "name_en": "Mustafa Kemal Atatürk",
+      "name_zh": "穆斯塔法·凱末爾·阿塔圖克",
+      "country": "土耳其",
+      "country_en": "Turkey",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": 10,
+        "democratic-autocratic": 25,
+        "internationalist-nationalist": 35,
+        "militarist-pacifist": null,
+        "security-freedom": null,
+        "equality-markets": null,
+        "secular-religious": 95,
+        "progressive-traditional": 85,
+        "assimilationist-multiculturalist": 90,
+        "planned-laissezfaire": 70,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "secular-religious": "Abolished the caliphate (1924); secularism written into the constitution (1937)",
+        "progressive-traditional": "Hat Law (1925); Latin alphabet (1928); women's suffrage (1934)",
+        "democratic-autocratic": "One-party rule by the CHP; Law on the Maintenance of Order (1925)",
+        "assimilationist-multiculturalist": "'Citizen, speak Turkish!' campaign (1928)",
+        "planned-laissezfaire": "Étatism: first Five-Year Industrial Plan (1934); Sümerbank (1933)",
+        "internationalist-nationalist": "Treaty of Lausanne (1923) securing national sovereignty; 'Peace at home, peace in the world'",
+        "federal-unitary": "Centralised unitary state under the 1924 constitution"
+      }
+    },
+    {
+      "id": "sunyatsen",
+      "name_en": "Sun Yat-sen",
+      "name_zh": "孫中山",
+      "country": "中華民國",
+      "country_en": "Republic of China",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": 30,
+        "democratic-autocratic": 65,
+        "internationalist-nationalist": 35,
+        "militarist-pacifist": null,
+        "security-freedom": null,
+        "equality-markets": 70,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": 70,
+        "planned-laissezfaire": 70,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": 70
+      },
+      "sources": {
+        "democratic-autocratic": "Principle of Democracy (1924 lectures); but a period of political tutelage in Fundamentals of National Reconstruction (1924)",
+        "equality-markets": "Principle of Livelihood: equalisation of land rights (1924 lectures)",
+        "planned-laissezfaire": "'Regulation of capital' in the Principle of Livelihood (1924)",
+        "internationalist-nationalist": "Principle of Nationalism (1924 lectures); Pan-Asianism speech in Kobe (1924)",
+        "federal-unitary": "Opposed the provincial federalist movement in the early 1920s",
+        "assimilationist-multiculturalist": "Called for merging the nationalities into one Chinese nation (1921 speeches)",
+        "acceleration-bioconservative": "The International Development of China (1920s): railways, ports and industry"
+      }
+    },
+    {
+      "id": "ccchiang",
+      "name_en": "Chiang Ching-kuo",
+      "name_zh": "蔣經國",
+      "country": "台灣",
+      "country_en": "Taiwan",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 50,
+        "internationalist-nationalist": null,
+        "militarist-pacifist": 60,
+        "security-freedom": 70,
+        "equality-markets": 60,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 65,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": 70
+      },
+      "sources": {
+        "democratic-autocratic": "Lifted martial law (1987) and tolerated the founding of the DPP (1986), after long one-party rule",
+        "planned-laissezfaire": "Ten Major Construction Projects (1974-79)",
+        "security-freedom": "Martial law in force until July 1987; Taiwan Garrison Command",
+        "acceleration-bioconservative": "Hsinchu Science Park (1980)",
+        "militarist-pacifist": "Indigenous Defense Fighter programme launched (1982)",
+        "equality-markets": "Measures to accelerate rural development (1972)"
+      }
+    },
+    {
+      "id": "leetenghui",
+      "name_en": "Lee Teng-hui",
+      "name_zh": "李登輝",
+      "country": "台灣",
+      "country_en": "Taiwan",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": 35,
+        "democratic-autocratic": 85,
+        "internationalist-nationalist": 35,
+        "militarist-pacifist": null,
+        "security-freedom": 35,
+        "equality-markets": null,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": 35,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 35,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "democratic-autocratic": "Ended the Period of National Mobilization (1991); first direct presidential election (1996)",
+        "security-freedom": "Amendment of Criminal Code Article 100 on sedition (1992)",
+        "internationalist-nationalist": "'Special state-to-state relations' (1999)",
+        "assimilationist-multiculturalist": "'New Taiwanese' idea (1998)",
+        "federal-unitary": "Streamlined the Taiwan Provincial Government (1998)",
+        "protectionist-globalist": "Applied to join GATT (1990)"
+      }
+    },
+    {
+      "id": "gorbachev",
+      "name_en": "Mikhail Gorbachev",
+      "name_zh": "米哈伊爾·戈巴契夫",
+      "country": "蘇聯",
+      "country_en": "Soviet Union",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": 65,
+        "democratic-autocratic": 65,
+        "internationalist-nationalist": 80,
+        "militarist-pacifist": 25,
+        "security-freedom": 40,
+        "equality-markets": 70,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 65,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "democratic-autocratic": "Glasnost; contested elections to the Congress of People's Deputies (1989)",
+        "militarist-pacifist": "INF Treaty (1987); withdrawal from Afghanistan (1988-89)",
+        "internationalist-nationalist": "'New thinking' in foreign policy; did not intervene in Eastern Europe (1989)",
+        "planned-laissezfaire": "Perestroika: Law on Cooperatives (1988) within a planned economy",
+        "equality-markets": "Reform aimed at renewing socialism, not replacing it",
+        "security-freedom": "Glasnost, but troops used in Vilnius (January 1991)",
+        "federal-unitary": "Proposed New Union Treaty giving republics more power (1991)"
+      }
+    },
+    {
+      "id": "havel",
+      "name_en": "Václav Havel",
+      "name_zh": "瓦茨拉夫·哈維爾",
+      "country": "捷克",
+      "country_en": "Czech Republic",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": 60,
+        "democratic-autocratic": 95,
+        "internationalist-nationalist": 85,
+        "militarist-pacifist": null,
+        "security-freedom": 20,
+        "equality-markets": null,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": 30,
+        "planned-laissezfaire": 30,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "democratic-autocratic": "Charter 77; Velvet Revolution (1989)",
+        "security-freedom": "The Power of the Powerless (1978)",
+        "internationalist-nationalist": "Czech accession to NATO (1999); EU application (1996)",
+        "planned-laissezfaire": "Presided over the move to a market economy, including voucher privatisation (1992)",
+        "federal-unitary": "Opposed the split of Czechoslovakia and called for a referendum (1992)",
+        "assimilationist-multiculturalist": "Apologised for the postwar expulsion of Sudeten Germans (1990); Czech-German Declaration (1997)"
+      }
+    },
+    {
+      "id": "lincoln",
+      "name_en": "Abraham Lincoln",
+      "name_zh": "亞伯拉罕·林肯",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": 25,
+        "democratic-autocratic": 85,
+        "internationalist-nationalist": null,
+        "militarist-pacifist": 70,
+        "security-freedom": 70,
+        "equality-markets": null,
+        "secular-religious": null,
+        "progressive-traditional": 70,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 55,
+        "protectionist-globalist": 80,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "federal-unitary": "Preserved the Union against secession; First Inaugural Address (1861)",
+        "progressive-traditional": "Emancipation Proclamation (1863); Thirteenth Amendment",
+        "militarist-pacifist": "Civil War mobilisation; Enrollment Act draft (1863)",
+        "security-freedom": "Suspended habeas corpus (1861-63)",
+        "protectionist-globalist": "Morrill Tariff (1861)",
+        "planned-laissezfaire": "Pacific Railway Act, Homestead Act and Morrill Land-Grant Act (1862)",
+        "democratic-autocratic": "Gettysburg Address (1863)"
+      }
+    },
+    {
+      "id": "mill",
+      "name_en": "John Stuart Mill",
+      "name_zh": "約翰·斯圖爾特·彌爾",
+      "country": "英國",
+      "country_en": "United Kingdom",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 70,
+        "internationalist-nationalist": null,
+        "militarist-pacifist": null,
+        "security-freedom": 10,
+        "equality-markets": 55,
+        "secular-religious": 75,
+        "progressive-traditional": 85,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 30,
+        "protectionist-globalist": 25,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "security-freedom": "On Liberty (1859): the harm principle",
+        "progressive-traditional": "The Subjection of Women (1869); proposed women's suffrage amendment (1867)",
+        "democratic-autocratic": "Considerations on Representative Government (1861), with plural votes for the educated",
+        "protectionist-globalist": "Principles of Political Economy (1848): free trade, with an infant-industry exception",
+        "equality-markets": "Chapters on Socialism (1879); sympathy for worker cooperatives",
+        "secular-religious": "Three Essays on Religion (1874)",
+        "planned-laissezfaire": "Principles of Political Economy (1848), Book V: laissez-faire as the general rule"
+      }
+    },
+    {
+      "id": "carter",
+      "name_en": "Jimmy Carter",
+      "name_zh": "吉米·卡特",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 75,
+        "militarist-pacifist": 45,
+        "security-freedom": 40,
+        "equality-markets": null,
+        "secular-religious": 35,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 35,
+        "protectionist-globalist": 35,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "secular-religious": "Openly Baptist and a Sunday school teacher, while upholding church-state separation",
+        "militarist-pacifist": "Camp David Accords (1978); Carter Doctrine (1980)",
+        "planned-laissezfaire": "Airline Deregulation Act (1978); Staggers Rail Act (1980)",
+        "internationalist-nationalist": "Panama Canal Treaties (1977); human rights in foreign policy",
+        "security-freedom": "Pardoned Vietnam draft evaders (1977)",
+        "protectionist-globalist": "Trade Agreements Act of 1979 implementing the Tokyo Round"
+      }
+    },
+    {
+      "id": "adenauer",
+      "name_en": "Konrad Adenauer",
+      "name_zh": "康拉德·艾德諾",
+      "country": "西德",
+      "country_en": "West Germany",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": 70,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 75,
+        "militarist-pacifist": 60,
+        "security-freedom": 65,
+        "equality-markets": 50,
+        "secular-religious": 30,
+        "progressive-traditional": 35,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 35,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "internationalist-nationalist": "European Coal and Steel Community (1951); Treaties of Rome (1957); Élysée Treaty (1963)",
+        "militarist-pacifist": "Rearmament: Bundeswehr and NATO accession (1955)",
+        "secular-religious": "Christian democracy as CDU leader",
+        "planned-laissezfaire": "Social market economy with Ludwig Erhard; Düsseldorf Principles (1949)",
+        "equality-markets": "Dynamic pension reform (1957)",
+        "federal-unitary": "Presided over the Parliamentary Council that drafted the federal Basic Law (1949)",
+        "security-freedom": "Spiegel affair (1962); government petition that led to the KPD ban (1956)",
+        "progressive-traditional": "Federal family ministry (1953) promoting the traditional family"
+      }
+    },
+    {
+      "id": "kohl",
+      "name_en": "Helmut Kohl",
+      "name_zh": "赫爾穆特·柯爾",
+      "country": "德國",
+      "country_en": "Germany",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 85,
+        "militarist-pacifist": 55,
+        "security-freedom": null,
+        "equality-markets": 50,
+        "secular-religious": 35,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": 65,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 25,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "internationalist-nationalist": "Maastricht Treaty (1992); champion of the euro",
+        "militarist-pacifist": "Deployment of NATO Pershing II missiles (1983)",
+        "equality-markets": "Long-term care insurance (1995)",
+        "secular-religious": "Christian democracy as CDU leader",
+        "assimilationist-multiculturalist": "'Germany is not a country of immigration'; asylum compromise (1993)",
+        "protectionist-globalist": "Single European Act (1986) and the single market"
+      }
+    },
+    {
+      "id": "churchill",
+      "name_en": "Winston Churchill",
+      "name_zh": "溫斯頓·邱吉爾",
+      "country": "英國",
+      "country_en": "United Kingdom",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 80,
+        "internationalist-nationalist": 55,
+        "militarist-pacifist": 80,
+        "security-freedom": null,
+        "equality-markets": 40,
+        "secular-religious": null,
+        "progressive-traditional": 30,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 30,
+        "protectionist-globalist": 30,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "militarist-pacifist": "Called for rearmament in the 1930s; wartime leadership (1940-45)",
+        "internationalist-nationalist": "'United States of Europe' speech in Zurich (1946); 'Iron Curtain' speech (1946)",
+        "protectionist-globalist": "Left the Conservatives over tariff reform (1904)",
+        "equality-markets": "Trade Boards Act (1909) as a Liberal minister; later opposed the Labour programme",
+        "planned-laissezfaire": "'Gestapo' broadcast against socialism (1945)",
+        "progressive-traditional": "Opposed the Government of India Act (1935) and defended the Empire",
+        "democratic-autocratic": "'Democracy is the worst form of government except for all the others' (1947)"
+      }
+    },
+    {
+      "id": "friedman",
+      "name_en": "Milton Friedman",
+      "name_zh": "米爾頓·傅利曼",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": 75,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": null,
+        "militarist-pacifist": 30,
+        "security-freedom": 20,
+        "equality-markets": 20,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 10,
+        "protectionist-globalist": 10,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "equality-markets": "Capitalism and Freedom (1962), with a negative income tax",
+        "planned-laissezfaire": "Free to Choose (1980)",
+        "protectionist-globalist": "Free to Choose (1980): unilateral free trade",
+        "security-freedom": "Open letter to William Bennett calling for drug legalisation (1989)",
+        "militarist-pacifist": "Gates Commission for an all-volunteer army (1970)",
+        "federal-unitary": "Capitalism and Freedom (1962): prefers local over federal government; school vouchers"
+      }
+    },
+    {
+      "id": "burke",
+      "name_en": "Edmund Burke",
+      "name_zh": "艾德蒙·柏克",
+      "country": "英國／愛爾蘭",
+      "country_en": "United Kingdom / Ireland",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 55,
+        "internationalist-nationalist": null,
+        "militarist-pacifist": null,
+        "security-freedom": null,
+        "equality-markets": 25,
+        "secular-religious": 30,
+        "progressive-traditional": 15,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 15,
+        "protectionist-globalist": 35,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "progressive-traditional": "Reflections on the Revolution in France (1790)",
+        "secular-religious": "Reflections (1790) defends the established church",
+        "democratic-autocratic": "Speech to the Electors of Bristol (1774): representatives use their own judgment",
+        "planned-laissezfaire": "Thoughts and Details on Scarcity (1795)",
+        "protectionist-globalist": "Supported relaxing restrictions on Irish trade (1778)",
+        "equality-markets": "Reflections (1790) defends property and inherited rank"
+      }
+    },
+    {
+      "id": "goldwater",
+      "name_en": "Barry Goldwater",
+      "name_zh": "貝利·高華德",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": 85,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": null,
+        "militarist-pacifist": 85,
+        "security-freedom": 35,
+        "equality-markets": 15,
+        "secular-religious": 70,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 15,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "federal-unitary": "The Conscience of a Conservative (1960): states' rights",
+        "militarist-pacifist": "Hawkish stance toward the Soviet Union in the 1964 campaign",
+        "planned-laissezfaire": "The Conscience of a Conservative (1960)",
+        "equality-markets": "Proposed making Social Security voluntary (1964 campaign)",
+        "secular-religious": "Senate speech criticising the religious right (1981)",
+        "security-freedom": "'Extremism in the defense of liberty is no vice' (1964)"
+      }
+    },
+    {
+      "id": "bismarck",
+      "name_en": "Otto von Bismarck",
+      "name_zh": "奧托·馮·俾斯麥",
+      "country": "德國",
+      "country_en": "Germany",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 30,
+        "internationalist-nationalist": 30,
+        "militarist-pacifist": 85,
+        "security-freedom": 85,
+        "equality-markets": 55,
+        "secular-religious": 70,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": 85,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 80,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "democratic-autocratic": "Governed without an approved budget in the Prussian constitutional conflict (1862-66)",
+        "militarist-pacifist": "'Blood and iron' speech (1862); wars of unification (1864-71)",
+        "equality-markets": "Health (1883), accident (1884) and old-age (1889) insurance laws",
+        "protectionist-globalist": "Tariff of 1879 ('iron and rye')",
+        "secular-religious": "Kulturkampf against the Catholic Church (1871-78)",
+        "security-freedom": "Anti-Socialist Laws (1878)",
+        "internationalist-nationalist": "Unification under Prussia; balance of power at the Congress of Berlin (1878)",
+        "assimilationist-multiculturalist": "Germanisation in Prussian Poland; Prussian Settlement Commission (1886)"
+      }
+    },
+    {
+      "id": "nakasone",
+      "name_en": "Yasuhiro Nakasone",
+      "name_zh": "中曾根康弘",
+      "country": "日本",
+      "country_en": "Japan",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 60,
+        "militarist-pacifist": 65,
+        "security-freedom": null,
+        "equality-markets": 35,
+        "secular-religious": null,
+        "progressive-traditional": 30,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 30,
+        "protectionist-globalist": 35,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "planned-laissezfaire": "Privatised NTT (1985) and Japanese National Railways (1987)",
+        "militarist-pacifist": "'Unsinkable aircraft carrier' remark (1983); defence spending passed 1% of GNP (1987)",
+        "internationalist-nationalist": "Close ties with Reagan; Plaza Accord (1985)",
+        "progressive-traditional": "First official postwar prime ministerial visit to Yasukuni Shrine (1985)",
+        "equality-markets": "Spending restraint through administrative reform (Second Rinchō)",
+        "protectionist-globalist": "Market-opening Action Program (1985)"
+      }
+    },
+    {
+      "id": "adamsmith",
+      "name_en": "Adam Smith",
+      "name_zh": "亞當·斯密",
+      "country": "英國",
+      "country_en": "United Kingdom",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 60,
+        "militarist-pacifist": 50,
+        "security-freedom": 25,
+        "equality-markets": 40,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 15,
+        "protectionist-globalist": 10,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "planned-laissezfaire": "The Wealth of Nations (1776): 'system of natural liberty'",
+        "protectionist-globalist": "The Wealth of Nations (1776), Book IV: critique of mercantilism",
+        "equality-markets": "The Wealth of Nations (1776) supports public schooling and criticises merchant monopolies",
+        "internationalist-nationalist": "The Wealth of Nations (1776), Book IV: on colonies and trade between nations",
+        "security-freedom": "The Wealth of Nations (1776): the sovereign's duties kept to defence, justice and public works",
+        "militarist-pacifist": "'Defence is of much more importance than opulence' on the Navigation Acts (1776)"
+      }
+    },
+    {
+      "id": "yoshida",
+      "name_en": "Shigeru Yoshida",
+      "name_zh": "吉田茂",
+      "country": "日本",
+      "country_en": "Japan",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 75,
+        "internationalist-nationalist": 65,
+        "militarist-pacifist": 30,
+        "security-freedom": 65,
+        "equality-markets": null,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 55,
+        "protectionist-globalist": 60,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "militarist-pacifist": "Yoshida Doctrine: light armament and reliance on the US-Japan Security Treaty (1951)",
+        "internationalist-nationalist": "San Francisco Peace Treaty (1951) and alignment with the United States",
+        "planned-laissezfaire": "Priority production system for coal and steel (1946-47); MITI founded (1949)",
+        "security-freedom": "Subversive Activities Prevention Act (1952)",
+        "democratic-autocratic": "Promulgation of the postwar Constitution under his government (1946)",
+        "protectionist-globalist": "Foreign Exchange and Foreign Trade Control Law (1949)"
+      }
+    },
+    {
+      "id": "nixon",
+      "name_en": "Richard Nixon",
+      "name_zh": "理查·尼克森",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 40,
+        "internationalist-nationalist": 65,
+        "militarist-pacifist": 60,
+        "security-freedom": 75,
+        "equality-markets": 55,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 60,
+        "protectionist-globalist": 60,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "internationalist-nationalist": "Opening to China (1972); détente and SALT I (1972)",
+        "militarist-pacifist": "Bombing of Cambodia (1969-70) while withdrawing ground troops from Vietnam",
+        "planned-laissezfaire": "Wage and price controls (1971); created the EPA (1970)",
+        "equality-markets": "Proposed the Family Assistance Plan (1969); Supplemental Security Income (1972)",
+        "protectionist-globalist": "10% import surcharge in the Nixon shock (1971)",
+        "security-freedom": "'Law and order' campaign (1968); Controlled Substances Act (1970)",
+        "democratic-autocratic": "Watergate cover-up and resignation (1974)"
+      }
+    },
+    {
+      "id": "ford",
+      "name_en": "Gerald Ford",
+      "name_zh": "傑拉德·福特",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 70,
+        "militarist-pacifist": 55,
+        "security-freedom": 40,
+        "equality-markets": 35,
+        "secular-religious": null,
+        "progressive-traditional": 60,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 40,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "internationalist-nationalist": "Signed the Helsinki Final Act (1975)",
+        "equality-markets": "Vetoed 66 bills, many of them spending bills (1974-77)",
+        "planned-laissezfaire": "Railroad Revitalization and Regulatory Reform Act (1976) began rail deregulation",
+        "security-freedom": "Pardoned Nixon and offered clemency to Vietnam draft evaders (1974)",
+        "militarist-pacifist": "Mayaguez rescue operation (1975)",
+        "progressive-traditional": "Supported the Equal Rights Amendment"
+      }
+    },
+    {
+      "id": "ghwbush",
+      "name_en": "George H. W. Bush",
+      "name_zh": "喬治·H·W·布希",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 80,
+        "militarist-pacifist": 70,
+        "security-freedom": null,
+        "equality-markets": 40,
+        "secular-religious": null,
+        "progressive-traditional": 55,
+        "assimilationist-multiculturalist": 40,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 25,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "internationalist-nationalist": "Gulf War coalition under UN mandate (1990-91); 'new world order' speech (1990)",
+        "militarist-pacifist": "Invasion of Panama (1989); Gulf War (1991)",
+        "protectionist-globalist": "Negotiated and signed NAFTA (1992)",
+        "equality-markets": "1990 budget deal raised taxes despite 'read my lips'",
+        "progressive-traditional": "Americans with Disabilities Act (1990)",
+        "assimilationist-multiculturalist": "Immigration Act of 1990 raised legal immigration"
+      }
+    },
+    {
+      "id": "clinton",
+      "name_en": "Bill Clinton",
+      "name_zh": "比爾·柯林頓",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "center",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 75,
+        "militarist-pacifist": 55,
+        "security-freedom": 70,
+        "equality-markets": 45,
+        "secular-religious": null,
+        "progressive-traditional": 45,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 30,
+        "protectionist-globalist": 20,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "protectionist-globalist": "NAFTA (1993); joined the WTO (1995); normal trade relations with China (2000)",
+        "equality-markets": "Welfare reform (1996) alongside an expanded Earned Income Tax Credit (1993)",
+        "planned-laissezfaire": "Telecommunications Act (1996); Gramm-Leach-Bliley Act (1999)",
+        "security-freedom": "Violent Crime Control and Law Enforcement Act (1994)",
+        "internationalist-nationalist": "NATO enlargement; Kosovo intervention (1999)",
+        "militarist-pacifist": "NATO air campaign over Kosovo (1999)",
+        "progressive-traditional": "'Don't ask, don't tell' (1993) and the Defense of Marriage Act (1996)"
+      }
+    },
+    {
+      "id": "gwbush",
+      "name_en": "George W. Bush",
+      "name_zh": "喬治·W·布希",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 45,
+        "militarist-pacifist": 85,
+        "security-freedom": 85,
+        "equality-markets": 35,
+        "secular-religious": 30,
+        "progressive-traditional": 25,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 40,
+        "acceleration-bioconservative": 35
+      },
+      "sources": {
+        "militarist-pacifist": "Afghanistan (2001) and Iraq (2003) wars",
+        "security-freedom": "USA PATRIOT Act (2001); Department of Homeland Security (2002)",
+        "internationalist-nationalist": "Unilateral pre-emption in the 2002 National Security Strategy; PEPFAR (2003)",
+        "equality-markets": "Tax cuts (2001, 2003), but Medicare Part D (2003)",
+        "secular-religious": "White House Office of Faith-Based and Community Initiatives (2001)",
+        "progressive-traditional": "Backed the Federal Marriage Amendment (2004)",
+        "acceleration-bioconservative": "Limited federal funding for embryonic stem cell research (2001)",
+        "protectionist-globalist": "CAFTA (2005), but steel tariffs (2002)"
+      }
+    },
+    {
+      "id": "obama",
+      "name_en": "Barack Obama",
+      "name_zh": "巴拉克·歐巴馬",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 70,
+        "militarist-pacifist": 55,
+        "security-freedom": 60,
+        "equality-markets": 65,
+        "secular-religious": null,
+        "progressive-traditional": 70,
+        "assimilationist-multiculturalist": 35,
+        "planned-laissezfaire": 60,
+        "protectionist-globalist": 30,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "equality-markets": "Affordable Care Act (2010)",
+        "planned-laissezfaire": "Dodd-Frank Act (2010); auto industry rescue (2009)",
+        "progressive-traditional": "Repeal of 'don't ask, don't tell' (2010); endorsed same-sex marriage (2012)",
+        "internationalist-nationalist": "Paris Agreement (2015); Iran nuclear deal (2015)",
+        "protectionist-globalist": "Signed the Trans-Pacific Partnership (2016)",
+        "security-freedom": "Expanded drone strikes; extended PATRIOT Act provisions (2011)",
+        "militarist-pacifist": "Afghanistan troop surge (2009); Libya intervention (2011)",
+        "assimilationist-multiculturalist": "Deferred Action for Childhood Arrivals (2012)"
+      }
+    },
+    {
+      "id": "rfk",
+      "name_en": "Robert F. Kennedy",
+      "name_zh": "羅伯特·甘迺迪",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": 35,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 70,
+        "militarist-pacifist": 35,
+        "security-freedom": 60,
+        "equality-markets": 70,
+        "secular-religious": null,
+        "progressive-traditional": 70,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "equality-markets": "Bedford-Stuyvesant Restoration Corporation (1967); 1968 campaign on poverty",
+        "progressive-traditional": "As Attorney General, protected the Freedom Riders (1961)",
+        "militarist-pacifist": "Turned against the Vietnam War in his 1968 campaign",
+        "security-freedom": "As Attorney General, pursued organised crime and approved wiretaps on King (1963)",
+        "internationalist-nationalist": "'Day of Affirmation' speech in Cape Town (1966)",
+        "federal-unitary": "Federal enforcement of desegregation at the University of Mississippi (1962)"
+      }
+    },
+    {
+      "id": "mcgovern",
+      "name_en": "George McGovern",
+      "name_zh": "喬治·麥高文",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 85,
+        "internationalist-nationalist": 70,
+        "militarist-pacifist": 20,
+        "security-freedom": null,
+        "equality-markets": 80,
+        "secular-religious": null,
+        "progressive-traditional": 65,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 65,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "militarist-pacifist": "'Come Home, America' (1972): immediate withdrawal from Vietnam",
+        "equality-markets": "Proposed a $1,000 'demogrant' for every American (1972)",
+        "internationalist-nationalist": "Directed Food for Peace (1961); later UN food agencies ambassador (1998)",
+        "democratic-autocratic": "McGovern-Fraser Commission opened party nominations to primaries (1969-72)",
+        "progressive-traditional": "Backed the Equal Rights Amendment in the 1972 campaign",
+        "planned-laissezfaire": "1972 Democratic platform pledged a guaranteed job for all"
+      }
+    },
+    {
+      "id": "tedkennedy",
+      "name_en": "Ted Kennedy",
+      "name_zh": "泰德·甘迺迪",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 65,
+        "militarist-pacifist": 30,
+        "security-freedom": null,
+        "equality-markets": 80,
+        "secular-religious": null,
+        "progressive-traditional": 75,
+        "assimilationist-multiculturalist": 30,
+        "planned-laissezfaire": 45,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "equality-markets": "Decades-long push for universal health care; Children's Health Insurance Program (1997)",
+        "assimilationist-multiculturalist": "Floor manager of the Immigration Act (1965); comprehensive immigration bill (2007)",
+        "progressive-traditional": "Americans with Disabilities Act (1990); hate crimes law named for Shepard and Byrd (2009)",
+        "militarist-pacifist": "Voted against the Iraq War resolution (2002)",
+        "planned-laissezfaire": "Championed the Airline Deregulation Act (1978)",
+        "internationalist-nationalist": "Comprehensive Anti-Apartheid Act (1986)"
+      }
+    },
+    {
+      "id": "humphrey",
+      "name_en": "Hubert Humphrey",
+      "name_zh": "休伯特·韓福瑞",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "left",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 75,
+        "militarist-pacifist": 60,
+        "security-freedom": 65,
+        "equality-markets": 70,
+        "secular-religious": null,
+        "progressive-traditional": 75,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": 65,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "progressive-traditional": "Civil rights speech at the 1948 convention; Senate floor manager of the Civil Rights Act (1964)",
+        "equality-markets": "Championed the Job Corps and anti-poverty measures (1964)",
+        "planned-laissezfaire": "Humphrey-Hawkins Full Employment Act (1978)",
+        "militarist-pacifist": "Defended the Vietnam War as Vice President (1968)",
+        "internationalist-nationalist": "Proposed the Peace Corps (1957); pushed ratification of the Partial Test Ban Treaty (1963)",
+        "security-freedom": "Sponsored the Communist Control Act (1954)"
+      }
+    },
+    {
+      "id": "mccain",
+      "name_en": "John McCain",
+      "name_zh": "約翰·馬侃",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": 75,
+        "internationalist-nationalist": 75,
+        "militarist-pacifist": 85,
+        "security-freedom": 40,
+        "equality-markets": 30,
+        "secular-religious": null,
+        "progressive-traditional": null,
+        "assimilationist-multiculturalist": 40,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 20,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "militarist-pacifist": "Backed the Iraq War and the 2007 troop surge",
+        "internationalist-nationalist": "Proposed a 'League of Democracies' (2008)",
+        "security-freedom": "Anti-torture amendment in the Detainee Treatment Act (2005)",
+        "assimilationist-multiculturalist": "McCain-Kennedy immigration reform bill (2005)",
+        "protectionist-globalist": "Free trade platform in the 2008 campaign",
+        "democratic-autocratic": "McCain-Feingold campaign finance reform (2002)",
+        "equality-markets": "2008 health plan of tax credits instead of mandates"
+      }
+    },
+    {
+      "id": "wallace",
+      "name_en": "George Wallace",
+      "name_zh": "喬治·華萊士",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": 90,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 25,
+        "militarist-pacifist": 75,
+        "security-freedom": 85,
+        "equality-markets": 55,
+        "secular-religious": null,
+        "progressive-traditional": 10,
+        "assimilationist-multiculturalist": null,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": null,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "progressive-traditional": "'Segregation forever' inaugural address and Stand in the Schoolhouse Door (1963)",
+        "federal-unitary": "States' rights platform of the American Independent Party (1968)",
+        "security-freedom": "'Law and order' campaign (1968)",
+        "equality-markets": "Expanded junior colleges and trade schools in Alabama (1960s)",
+        "militarist-pacifist": "Hawkish on Vietnam, with Curtis LeMay as running mate (1968)",
+        "internationalist-nationalist": "1968 campaign against foreign aid"
+      }
+    },
+    {
+      "id": "buchanan",
+      "name_en": "Pat Buchanan",
+      "name_zh": "派特·布坎南",
+      "country": "美國",
+      "country_en": "United States",
+      "lean": "right",
+      "coords": {
+        "federal-unitary": null,
+        "democratic-autocratic": null,
+        "internationalist-nationalist": 15,
+        "militarist-pacifist": 30,
+        "security-freedom": null,
+        "equality-markets": null,
+        "secular-religious": 25,
+        "progressive-traditional": 10,
+        "assimilationist-multiculturalist": 85,
+        "planned-laissezfaire": null,
+        "protectionist-globalist": 90,
+        "acceleration-bioconservative": null
+      },
+      "sources": {
+        "protectionist-globalist": "Opposed NAFTA and the WTO in his 1992 and 1996 campaigns",
+        "internationalist-nationalist": "'America First' (1992); A Republic, Not an Empire (1999)",
+        "militarist-pacifist": "Opposed the Gulf War (1990) and the Iraq War (2003)",
+        "progressive-traditional": "'Culture war' speech at the 1992 Republican convention",
+        "assimilationist-multiculturalist": "Called for an immigration moratorium; State of Emergency (2006)",
+        "secular-religious": "Traditionalist Catholic framing of the 1992 culture war speech"
+      }
     }
   ]
 }
