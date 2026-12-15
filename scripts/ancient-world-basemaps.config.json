@@ -3869,6 +3869,16 @@
           "id": "milan",
           "from": 1395,
           "to": 1500
+        },
+        {
+          "id": "bavaria_late",
+          "from": 1260,
+          "to": 1500
+        },
+        {
+          "id": "brandenburg",
+          "from": 1260,
+          "to": 1500
         }
       ]
     },
@@ -4013,6 +4023,13 @@
         {
           "name": "House of Jagiellon",
           "from": 1450
+        }
+      ],
+      "carve": [
+        {
+          "id": "masovia",
+          "from": 1139,
+          "to": 1304
         }
       ]
     },
@@ -5705,6 +5722,11 @@
           "id": "mamluk_egypt",
           "from": 1250,
           "to": 1260
+        },
+        {
+          "id": "mahdids",
+          "from": 1174,
+          "to": 1174
         }
       ]
     },
@@ -6217,6 +6239,13 @@
           "to": 1459,
           "certainty": "low"
         }
+      ],
+      "carve": [
+        {
+          "id": "duklja",
+          "from": 1093,
+          "to": 1093
+        }
       ]
     },
     "bosnia": {
@@ -6318,6 +6347,18 @@
           "from": 1235,
           "to": 1235,
           "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "sosso",
+          "from": 1235,
+          "to": 1235
+        },
+        {
+          "id": "takrur",
+          "from": 1235,
+          "to": 1235
         }
       ]
     },
@@ -6775,12 +6816,14 @@
     },
     "ryazan": {
       "clio": [
+        "Principality of Ryazan",
         "Ryazan"
       ]
     },
     "bavaria_late": {
       "clio": [
         "Duchy of Bavaria",
+        "House of Wittelsbach",
         "Kingdom of Bavaria"
       ]
     },
@@ -6866,6 +6909,7 @@
     },
     "savoy": {
       "clio": [
+        "County of Savoy",
         "Duchy of Savoy",
         "House of Savoy"
       ]
@@ -9674,6 +9718,197 @@
         "1600": "low",
         "1650": "low"
       }
+    },
+    "takrur": {
+      "clio": [
+        "Takrur"
+      ]
+    },
+    "sosso": {
+      "clio": [
+        "Sosso Empire"
+      ]
+    },
+    "najahid": {
+      "clio": [
+        "Najahid Dynasty"
+      ]
+    },
+    "mahdids": {
+      "clio": [
+        "Mahdids"
+      ]
+    },
+    "sulayhid": {
+      "clio": [
+        "Sulayhid Dynasty"
+      ]
+    },
+    "uqaylid": {
+      "clio": [
+        "Uqaylid Dynasty"
+      ]
+    },
+    "uyunid": {
+      "clio": [
+        "Uyunid Emirate"
+      ]
+    },
+    "usfurid": {
+      "clio": [
+        "Usfurids"
+      ]
+    },
+    "jarwanid": {
+      "clio": [
+        "Jarwanid Dynasty"
+      ]
+    },
+    "jabrid": {
+      "clio": [
+        "Jabrids"
+      ]
+    },
+    "alavids": {
+      "clio": [
+        "Zaydi Alid dynasties"
+      ]
+    },
+    "hamidids": {
+      "clio": [
+        "Beylik of Hamid"
+      ]
+    },
+    "teke": {
+      "clio": [
+        "Beylik of Teke"
+      ]
+    },
+    "karasids": {
+      "clio": [
+        "Beylik of Karasi"
+      ]
+    },
+    "achaea": {
+      "clio": [
+        "Principality of Achaea"
+      ]
+    },
+    "thessalonica": {
+      "clio": [
+        "Kingdom of Thessalonica"
+      ]
+    },
+    "duklja": {
+      "clio": [
+        "Great Principality of Duklja",
+        "Kingdom of Duklja"
+      ]
+    },
+    "albanian_principalities": {
+      "clio": [
+        "Albanian Principalities"
+      ]
+    },
+    "dobruja": {
+      "clio": [
+        "Despotate of Dobruja"
+      ]
+    },
+    "vidin": {
+      "clio": [
+        "Despotate of Vidin"
+      ]
+    },
+    "pisa": {
+      "clio": [
+        "Republic of Pisa"
+      ]
+    },
+    "arborea": {
+      "clio": [
+        "Giudicato of Arborea"
+      ]
+    },
+    "brandenburg": {
+      "clio": [
+        "Margraviate of Brandenburg",
+        "Electorate of Brandenburg"
+      ]
+    },
+    "obotrites": {
+      "clio": [
+        "Obotrites"
+      ]
+    },
+    "smolensk": {
+      "clio": [
+        "Principality of Smolensk"
+      ]
+    },
+    "chernigov": {
+      "clio": [
+        "Principality of Chernigov"
+      ]
+    },
+    "polotsk": {
+      "clio": [
+        "Principality of Polotsky"
+      ]
+    },
+    "masovia": {
+      "clio": [
+        "Duchy of Masovia"
+      ]
+    },
+    "khadga": {
+      "clio": [
+        "Khadga Dynasty"
+      ]
+    },
+    "chandra": {
+      "clio": [
+        "Chandra Dynasty"
+      ]
+    },
+    "tarumanagara": {
+      "clio": [
+        "Tarumanagara"
+      ]
+    },
+    "mataram": {
+      "clio": [
+        "Mataram Kingdom"
+      ]
+    },
+    "kahuripan": {
+      "clio": [
+        "Kahuripan"
+      ],
+      "carve": [
+        {
+          "id": "kediri",
+          "from": 1042,
+          "to": 1045
+        }
+      ]
+    },
+    "janggala": {
+      "clio": [
+        "Kingdom of Janggala"
+      ]
+    },
+    "myinsaing": {
+      "clio": [
+        "Myinsaing Kingdom"
+      ],
+      "carve": [
+        {
+          "id": "pinya",
+          "from": 1313,
+          "to": 1313
+        }
+      ]
     }
   },
   "pinnedOnlyAfter": 500
