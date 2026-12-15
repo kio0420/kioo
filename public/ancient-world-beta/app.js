@@ -5,9 +5,16 @@
   'use strict';
 
   // years are historical: -1 is 1 BC, 1 is AD 1, and there is no year 0
-  var MIN = -500, MAX = 1500, DEFAULT_YEAR = -500;
+  var MIN = -500, MAX = 2000, DEFAULT_YEAR = -500;
+  // 1500 年以後的疆域和統治者分檔放，和主地圖一樣，年份走到（或接近）那段時才下載
+  var CHUNKS = [
+    { from: 1501, to: 1800, file: 'polities-1501-1800.json' },
+    { from: 1801, to: 2000, file: 'polities-1801-2000.json' },
+  ];
+  var LATE_RULERS = 'rulers-1501-2000.json';
+  var PREFETCH = 30;
   // 改資料或程式時一起改這個字串（也改 index.html 裡 app.js、app.css 的 ?v=），瀏覽器才不會用快取裡的舊檔
-  var VERSION = '20261215d';
+  var VERSION = '20261215f';
   var DATA = '../ancient-world/data/';
   var HOME_BOUNDS = [[4, -12], [57, 132]];
   var CERTAINTY = { high: '高', medium: '中', low: '低' };
@@ -184,6 +191,72 @@
     return layer;
   }
 
+  // ---------- later years, loaded on demand ----------
+  // 同一個 id 的政權把 periods 接在後面，新的 id 就加進去
+  function mergeChunk(list, file) {
+    var byId = new Map();
+    polities.forEach(function (p) { byId.set(p.id, p); });
+    validate(list).forEach(function (p) {
+      var cur = byId.get(p.id);
+      if (!cur) { polities.push(p); byId.set(p.id, p); return; }
+      var last = cur.periods[cur.periods.length - 1].end;
+      p.periods.forEach(function (q) {
+        if (q.start > last) { cur.periods.push(q); last = q.end; }
+        else console.warn(file + '（' + p.id + '）：疆域年份與前一個檔案重疊，略過');
+      });
+      if (p.start < cur.start) cur.start = p.start;
+      if (p.end > cur.end) cur.end = p.end;
+    });
+  }
+  var lateRulers = null;
+  function loadLateRulers() {
+    if (!lateRulers) {
+      lateRulers = AWRulers.load(DATA + LATE_RULERS + '?v=' + VERSION).catch(function (err) { console.warn(err); lateRulers = null; });
+    }
+    return lateRulers;
+  }
+  function chunkAt(y) {
+    for (var i = 0; i < CHUNKS.length; i++) if (CHUNKS[i].from <= y && y <= CHUNKS[i].to) return CHUNKS[i];
+    return null;
+  }
+  function loadChunk(c) {
+    if (c.loaded || c.promise) return c.promise;
+    c.promise = Promise.all([getJSON(DATA + c.file + '?v=' + VERSION), loadLateRulers()]).then(function (res) {
+      mergeChunk(Array.isArray(res[0]) ? res[0] : [], c.file);
+      c.loaded = true;
+      c.failed = false;
+      buildChanges();
+      setPos(pos, { force: year >= c.from });
+    }).catch(function (err) {
+      console.error(err);
+      c.failed = true;
+      updateChunkNote();
+    }).then(function () { c.promise = null; updateChunkNote(); });
+    updateChunkNote();
+    return c.promise;
+  }
+  function needChunks(y) {
+    [chunkAt(y), chunkAt(y + PREFETCH)].forEach(function (c) {
+      if (c && !c.loaded && !c.promise && !c.failed) loadChunk(c);
+    });
+  }
+  function updateChunkNote() {
+    var box = $('chunkNote'), c = chunkAt(year);
+    if (!box) return;
+    if (!c || c.loaded) { box.hidden = true; return; }
+    box.hidden = false;
+    box.textContent = '';
+    if (c.failed) {
+      box.appendChild(el('span', null, '西元 ' + c.from + '～' + c.to + ' 年的資料載入失敗。'));
+      var retry = el('button', null, '再試一次');
+      retry.type = 'button';
+      retry.addEventListener('click', function () { c.failed = false; loadChunk(c); });
+      box.appendChild(retry);
+    } else {
+      box.appendChild(el('span', null, '正在載入西元 ' + c.from + '～' + c.to + ' 年的資料…'));
+    }
+  }
+
   // ---------- render a year ----------
   function render() {
     var active = [];
@@ -286,6 +359,8 @@
     if (!(opts && opts.fromInput)) yearInput.value = String(year);
     $('monthSel').value = String(month);
     yearText.textContent = fmtYM(year, month);
+    if (polities.length) needChunks(year);
+    updateChunkNote();
     if (changed || (opts && opts.force)) render();
     renderEvents();
     prevBtn.disabled = !changes.some(function (c) { return c < pos; });

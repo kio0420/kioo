@@ -9,16 +9,20 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dir = root + 'public/ancient-world/';
 const raw = JSON.parse(fs.readFileSync(dir + 'data/rulers.json', 'utf8'));
+const rawLate = JSON.parse(fs.readFileSync(dir + 'data/rulers-1501-2000.json', 'utf8'));
 const polities = JSON.parse(fs.readFileSync(dir + 'data/polities.json', 'utf8'));
+const latePolities = ['polities-1501-1800.json', 'polities-1801-2000.json']
+  .flatMap((f) => JSON.parse(fs.readFileSync(dir + 'data/' + f, 'utf8')));
 const events = JSON.parse(fs.readFileSync(dir + 'data/events.json', 'utf8'));
 const dates = JSON.parse(fs.readFileSync(dir + 'data/event-dates.json', 'utf8'));
 
 // rulers.js is a browser script that sets window.AWRulers and loads its data with fetch
 const win = {};
-const fakeFetch = async () => ({ ok: true, json: async () => raw });
+const fakeFetch = async (url) => ({ ok: true, json: async () => (url.includes('1501-2000') ? rawLate : raw) });
 vm.runInNewContext(fs.readFileSync(dir + 'rulers.js', 'utf8'), { window: win, fetch: fakeFetch, Object, Array, String, Number, Math, JSON, RegExp, Error });
 const R = win.AWRulers;
 await R.load('data/rulers.json');
+await R.load('data/rulers-1501-2000.json');
 const names = (id, y, m) => R.rulersAt(id, y, m).map((r) => r.name);
 
 test('every polity has a form of government, and only known polities are listed', () => {
@@ -27,9 +31,16 @@ test('every polity has a form of government, and only known polities are listed'
   for (const id of Object.keys(raw.polities)) assert.ok(ids.has(id), 'unknown polity: ' + id);
 });
 
+test('polities that first appear after 1500 have their own file', () => {
+  const early = new Set(polities.map((p) => p.id));
+  const late = new Set(latePolities.map((p) => p.id).filter((id) => !early.has(id)));
+  for (const id of late) assert.ok(rawLate.polities[id] && rawLate.polities[id].gov, 'gov missing: ' + id);
+  for (const id of Object.keys(rawLate.polities)) assert.ok(late.has(id), 'not a post-1500 polity: ' + id);
+});
+
 test('ruler dates are valid and in order', () => {
   const re = /^-?\d+(-\d\d(-\d\d)?)?$/;
-  for (const [id, e] of Object.entries(raw.polities)) {
+  for (const [id, e] of [...Object.entries(raw.polities), ...Object.entries(rawLate.polities)]) {
     for (const r of e.rulers || []) {
       assert.equal(r.length, 3, id);
       assert.ok(typeof r[0] === 'string' && r[0] && !/[<>]/.test(r[0]), id + ' name');
@@ -53,6 +64,9 @@ test('rulers by year and month', () => {
   assert.ok(names('rome', 14, 8).some((n) => n.includes('奧古斯都')));
   assert.ok(!names('rome', 14, 9).some((n) => n.includes('奧古斯都')));
   assert.deepEqual(R.startsIn('england', 1066, 12).map((r) => r.name), ['征服者威廉一世']);
+  assert.deepEqual(names('qing', 1700), ['康熙帝']);
+  assert.deepEqual(names('united_kingdom', 1900), ['維多利亞女王']);
+  assert.deepEqual(names('usa', 1863, 6), ['亞伯拉罕·林肯']);
 });
 
 test('event dates match existing events', () => {
