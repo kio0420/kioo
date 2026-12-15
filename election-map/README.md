@@ -21,6 +21,8 @@
 | `build_history.py` | 把歷史結果與當年選區圖組成 `history/<年>.json`，頁面切換年份時才載入 |
 | `independents.py` | 無黨籍勝選者的處理（兩支 build_history 腳本共用）：勝者放在 `other`、評級為 `Other`（第三勢力色），`dem`／`rep` 只放兩黨候選人，參議員依所屬黨團判斷是否翻盤。直接執行可修正既有的 `history/*.json`（`python3 -I independents.py`，重複執行不會再改動） |
 | `build_history_538.py` | 從 FiveThirtyEight election-results 的四個 CSV 產生 2000–2018 的 `history/<年>.json`（執行：`python3 build_history_538.py <CSV 資料夾>`；CSV 下載自 raw.githubusercontent.com/fivethirtyeight/election-results/main/） |
+| `build_history_house_medsl.py` | 1982–1996 眾議院各選區結果（FiveThirtyEight 資料沒有這段）：讀 MIT Election Data + Science Lab 的「U.S. House 1976–2022」CSV（Harvard Dataverse，doi:10.7910/DVN/IG0UN2），只替換這 8 年 `history/<年>.json` 的 `house-*` 與 `comp.house`。執行：`python3 -I build_history_house_medsl.py <1976-2022-house.csv>`；跑過 `build_history_538.py` 之後要再跑一次。各年席次會與官方當選席次核對（不符就停止）。決選以決選結果為準；1996 年德州 13 個法院重劃選區以全黨派選舉與 12 月決選決定；路易斯安那州在初選直接勝出者沒有得票數（顯示為無對手）；紐約州的空白票與麻州的 OTHER（空白票）不算進得票率。無黨籍當選人（Sanders、1996 年的 Jo Ann Emerson）評級為 `Other`（第三勢力色），得票率在 `iPct`，州層級計入 `other`；只有無黨籍當選的州（佛蒙特）整州以第三勢力色顯示 |
+| `data/history/house-names-1982-1996.json` | 1982–1996 當選人姓名（原始 CSV 為全大寫且有錯字）：依 Wikipedia 各年選舉結果表，找不到時用相鄰年份資料的拼法，鍵為 `年-州-選區號` |
 | `geo/districts-<年>.json` | 2020、2022、2024 當年實際使用的眾議院選區圖 |
 
 ## 資料更新方式
