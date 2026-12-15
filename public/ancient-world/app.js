@@ -4,9 +4,9 @@
   'use strict';
 
   // years are historical: -1 is 1 BC, 1 is AD 1, and there is no year 0
-  var MIN = -500, MAX = 1000, DEFAULT_YEAR = -500;
+  var MIN = -500, MAX = 1500, DEFAULT_YEAR = -500;
   // 改資料或程式時一起改這個字串（也改 index.html 裡 app.js、app.css 的 ?v=），瀏覽器才不會用快取裡的舊檔
-  var VERSION = '20261215';
+  var VERSION = '20261215b';
   var HOME_BOUNDS = [[4, -12], [57, 132]];
   var CERTAINTY = { high: '高', medium: '中', low: '低' };
 
@@ -73,7 +73,7 @@
   var renderer = L.svg({ padding: 0.5 });
   var map = L.map('map', {
     renderer: renderer, zoomSnap: 0.25, minZoom: 2, maxZoom: 8, worldCopyJump: false,
-    maxBounds: [[-30, -60], [75, 180]], maxBoundsViscosity: 0.8,
+    maxBounds: [[-60, -175], [80, 185]], maxBoundsViscosity: 0.8,
   });
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
   map.attributionControl.addAttribution('Natural Earth');
@@ -367,7 +367,7 @@
       return r.json();
     });
   }
-  Promise.all([getJSON('data/land.geojson'), getJSON('data/polities.json?v=' + VERSION), getJSON('data/events.json?v=' + VERSION)])
+  Promise.all([getJSON('data/land.geojson?v=' + VERSION), getJSON('data/polities.json?v=' + VERSION), getJSON('data/events.json?v=' + VERSION)])
     .then(function (res) {
       L.geoJSON(res[0], { pane: 'land', interactive: false, style: { className: 'land' } }).addTo(map);
       polities = validate(Array.isArray(res[1]) ? res[1] : []);
