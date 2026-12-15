@@ -1,12 +1,18 @@
-// 古典世界歷史地圖：Leaflet + data/polities.json + data/events.json
+// 古典世界歷史地圖：Leaflet + data/polities.json（到 1500 年）+ data/polities-*.json（之後的年份，用到才載入）+ data/events.json
 // No build step. All data is inserted with textContent / DOM nodes, never as HTML.
 (function () {
   'use strict';
 
   // years are historical: -1 is 1 BC, 1 is AD 1, and there is no year 0
-  var MIN = -500, MAX = 1500, DEFAULT_YEAR = -500;
+  var MIN = -500, MAX = 2000, DEFAULT_YEAR = -500;
   // 改資料或程式時一起改這個字串（也改 index.html 裡 app.js、app.css 的 ?v=），瀏覽器才不會用快取裡的舊檔
-  var VERSION = '20261215b';
+  var VERSION = '20261215c';
+  // 1500 年以後的疆域很大，分檔放，年份第一次走到（或接近）那段時才下載；檔名與年份要和 scripts/ancient-world-split.py 的 --cuts 一致
+  var CHUNKS = [
+    { from: 1501, to: 1800, file: 'data/polities-1501-1800.json' },
+    { from: 1801, to: 2000, file: 'data/polities-1801-2000.json' },
+  ];
+  var PREFETCH = 30;   // 離下一段還有幾年就先開始下載，播放時才不會停在空白地圖
   var HOME_BOUNDS = [[4, -12], [57, 132]];
   var CERTAINTY = { high: '高', medium: '中', low: '低' };
 
@@ -45,10 +51,10 @@
   }
 
   // ---------- data checks (help whoever edits the JSON) ----------
-  function validate(list) {
+  function validate(list, file) {
     var ok = [], seen = Object.create(null);
     list.forEach(function (p, i) {
-      var where = 'polities.json 第 ' + (i + 1) + ' 筆（' + (p && p.id) + '）';
+      var where = (file || 'polities.json') + ' 第 ' + (i + 1) + ' 筆（' + (p && p.id) + '）';
       var bad = function (msg) { console.warn(where + '：' + msg); };
       if (!p || typeof p.id !== 'string' || !p.id) return bad('缺少 id，略過');
       if (seen[p.id]) return bad('id 重複，略過');
@@ -67,6 +73,71 @@
       ok.push(p);
     });
     return ok;
+  }
+
+  // 後面年份的檔案：同一個 id 的政權把 periods 接在後面，新的 id 就加進去
+  function mergeChunk(list, file) {
+    var byId = new Map();
+    polities.forEach(function (p) { byId.set(p.id, p); });
+    validate(list, file).forEach(function (p) {
+      var cur = byId.get(p.id);
+      if (!cur) { polities.push(p); byId.set(p.id, p); return; }
+      var last = cur.periods[cur.periods.length - 1].end;
+      p.periods.forEach(function (q) {
+        if (q.start > last) { cur.periods.push(q); last = q.end; }
+        else console.warn(file + '（' + p.id + '）：疆域年份與前一個檔案重疊，略過');
+      });
+      if (p.start < cur.start) cur.start = p.start;
+      if (p.end > cur.end) cur.end = p.end;
+    });
+  }
+
+  function chunkAt(y) {
+    for (var i = 0; i < CHUNKS.length; i++) if (CHUNKS[i].from <= y && y <= CHUNKS[i].to) return CHUNKS[i];
+    return null;
+  }
+  function loadChunk(c) {
+    if (c.loaded || c.promise) return c.promise;
+    c.promise = getJSON(c.file + '?v=' + VERSION).then(function (list) {
+      mergeChunk(Array.isArray(list) ? list : [], c.file.replace(/^data\//, ''));
+      c.loaded = true;
+      c.failed = false;
+      if (year >= c.from && year <= c.to) render();
+      updateChunkNote();
+    }).catch(function (err) {
+      console.error(err);
+      c.failed = true;
+      updateChunkNote();
+    }).then(function () { c.promise = null; });
+    updateChunkNote();
+    return c.promise;
+  }
+  // 現在這一年所在的那段要有，播放（或慢慢往後拖）接近下一段時也先下載
+  function needChunks(y) {
+    var c = chunkAt(y);
+    if (c && !c.loaded && !c.promise && !c.failed) loadChunk(c);
+    var next = chunkAt(y + PREFETCH);
+    if (next && next !== c && !next.loaded && !next.promise && !next.failed) loadChunk(next);
+  }
+  function chunkWaiting(y) {
+    var c = chunkAt(y);
+    return c && !c.loaded ? c : null;
+  }
+  function updateChunkNote() {
+    var box = $('chunkNote'), c = chunkWaiting(year);
+    if (!box) return;
+    if (!c) { box.hidden = true; return; }
+    box.hidden = false;
+    box.textContent = '';
+    if (c.failed) {
+      box.appendChild(el('span', null, '西元 ' + c.from + '～' + c.to + ' 年的資料載入失敗。'));
+      var retry = el('button', null, '再試一次');
+      retry.type = 'button';
+      retry.addEventListener('click', function () { c.failed = false; loadChunk(c); });
+      box.appendChild(retry);
+    } else {
+      box.appendChild(el('span', null, '正在載入西元 ' + c.from + '～' + c.to + ' 年的資料…'));
+    }
   }
 
   // ---------- map ----------
@@ -202,7 +273,7 @@
     var ul = $('legend');
     ul.textContent = '';
     $('count').textContent = active.length ? active.length + ' 個' : '';
-    if (!active.length) { ul.appendChild(el('li', 'empty', '這一年沒有資料。')); return; }
+    if (!active.length) { ul.appendChild(el('li', 'empty', chunkWaiting(year) ? '正在載入這一年的資料…' : '這一年沒有資料。')); return; }
     active.slice().sort(function (a, b) { return a.p.start - b.p.start || a.p.name_zh.localeCompare(b.p.name_zh, 'zh-Hant'); })
       .forEach(function (a) {
         var p = a.p, q = a.entry.period;
@@ -251,6 +322,8 @@
     if (!(opts && opts.fromInput)) yearInput.value = String(y);
     yearText.textContent = fmtYear(y);
     if (changed || (opts && opts.force)) render();
+    needChunks(y);
+    updateChunkNote();
     renderEvents();
     prevBtn.disabled = !events.some(function (e) { return e.year < year; });
     nextBtn.disabled = !events.some(function (e) { return e.year > year; });

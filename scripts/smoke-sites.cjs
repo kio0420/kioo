@@ -157,7 +157,7 @@ async function main() {
     ['election-map #議員', 'election-map/#議員/新北市/第5選舉區/6/B'], ['election-map #議員/constructor', 'election-map/#議員/constructor/constructor/constructor/constructor'],
     ['us-election-map', 'us-election-map/'], ['us-election-map #constructor', 'us-election-map/#constructor'],
     ['china-map', 'china-map/'], ['china-map #constructor', 'china-map/#constructor'], ['china-map #110108', 'china-map/#110108'],
-    ['ancient-world', 'ancient-world/'], ['ancient-world ?year=-221', 'ancient-world/?year=-221'], ['ancient-world ?year=100', 'ancient-world/?year=100'], ['ancient-world ?year=500', 'ancient-world/?year=500'], ['ancient-world ?year=constructor', 'ancient-world/?year=constructor'],
+    ['ancient-world', 'ancient-world/'], ['ancient-world ?year=-221', 'ancient-world/?year=-221'], ['ancient-world ?year=100', 'ancient-world/?year=100'], ['ancient-world ?year=500', 'ancient-world/?year=500'], ['ancient-world ?year=constructor', 'ancient-world/?year=constructor'], ['ancient-world ?year=1990', 'ancient-world/?year=1990'],
     ['china-map-beta', 'china-map-beta/'], ['china-map-beta #constructor', 'china-map-beta/#constructor'], ['china-map-beta #110108', 'china-map-beta/#110108'],
   ]) {
     p = await page();
@@ -186,6 +186,13 @@ async function main() {
   await p.waitForFunction(() => decodeURIComponent(location.hash).startsWith('#議員/臺中市/'), null, { timeout: 15000 });
   check(await p.isVisible('#vCouncil'), 'election-map: county link opens the council tab for that county');
   clean(p, 'election-map tabs');
+
+  // ---- ancient-world what-if: a year after 1500 waits for the later data file, then picks the polity from the URL
+  p = await page();
+  await p.goto(base + 'ancient-world/whatif.html?year=1700&polity=qing');
+  await p.waitForFunction(() => document.getElementById('polity').value === 'qing', null, { timeout: 30000 }).catch(() => {});
+  check(await p.evaluate(() => document.getElementById('polity').value) === 'qing', 'whatif ?year=1700: 1501～1800 data loads and the polity from the URL is selected');
+  clean(p, 'whatif ?year=1700');
 
   // ---- ancient-world what-if: two rounds against the mock API, undo, resume after reload
   p = await page();

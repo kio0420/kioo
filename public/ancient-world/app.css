@@ -38,6 +38,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
 .home:hover{background:#f4f4f4}
 .loading{position:absolute;inset:0;z-index:600;display:grid;place-items:center;color:var(--muted);font-size:14px;background:var(--sea)}
 .loading[hidden]{display:none}
+.chunknote{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:650;display:flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--rule);border-radius:3px;background:var(--panel);font-size:13px;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.chunknote[hidden]{display:none}
+.chunknote button{font:inherit;cursor:pointer}
 
 /* map layers (CSS overrides Leaflet's presentation attributes, so the theme applies) */
 .leaflet-container{font:inherit;background:var(--sea)}

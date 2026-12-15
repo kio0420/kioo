@@ -161,3 +161,29 @@ test('toMarkdown', () => {
   assert.match(md, /^# what-if 推演：西漢，劉邦/);
   assert.match(md, /> 我的決定：突圍\n> 快/);
 });
+
+test('1500 年以後的分檔：併進來後年份接得上、範圍到 2000 年', () => {
+  const all = JSON.parse(JSON.stringify(polities));
+  const before = all.length;
+  let added = 0;
+  for (const f of C.POLITY_CHUNKS) added += C.mergePolities(all, JSON.parse(fs.readFileSync(dir + f, 'utf8')));
+  assert.equal(all.length, before + added);
+  assert.equal(new Set(all.map((p) => p.id)).size, all.length, 'id 不該重複');
+  for (const p of all) {
+    p.periods.forEach((q, j) => {
+      assert.ok(q.start <= q.end && q.start >= p.start && q.end <= p.end, p.id + ' periods[' + j + ']');
+      if (j) assert.ok(q.start > p.periods[j - 1].end, p.id + ' periods[' + j + '] 順序');
+    });
+  }
+  // 同一份資料再併一次不會多出東西
+  assert.equal(C.mergePolities(all, JSON.parse(fs.readFileSync(dir + C.POLITY_CHUNKS[0], 'utf8'))), 0);
+  const cov = C.coverageRange(all);
+  assert.ok(cov.min <= -500 && cov.max >= 1990, JSON.stringify(cov));
+  const ids = (y) => C.activeAt(all, y).map((a) => a.p.id);
+  assert.ok(ids(1700).includes('qing') && ids(1700).includes('ottoman'));
+  assert.ok(ids(1650).includes('mughal'));
+  assert.ok(ids(1990).includes('prc') && ids(1990).includes('usa'));
+  // 跨過 1500 年的政權（明朝）在兩個檔裡的疆域接得上
+  const ming = all.find((p) => p.id === 'ming');
+  assert.ok(C.periodAt(ming, 1500) && C.periodAt(ming, 1501) && C.periodAt(ming, 1600));
+});

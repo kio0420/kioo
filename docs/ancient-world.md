@@ -1,6 +1,6 @@
 # 古典世界歷史地圖（/ancient-world/）
 
-西元前 500 年～西元 1500 年的世界歷史地圖。純靜態：`public/ancient-world/` 底下的 HTML + JS + JSON，
+西元前 500 年～西元 2000 年的世界歷史地圖。純靜態：`public/ancient-world/` 底下的 HTML + JS + JSON，
 Leaflet 由 CDN（unpkg，固定版本與 SRI）載入，沒有建置步驟。
 
 ```
@@ -9,16 +9,20 @@ public/ancient-world/
 ├── app.js                地圖、時間軸、圖例的程式
 ├── app.css               樣式（與 china-map 同一套配色，支援深色模式）
 └── data/
-    ├── polities.json     政權與各時期疆域   ← 平常只改這兩個檔
+    ├── polities.json     政權與各時期疆域（到 1500 年）   ← 平常只改這兩個檔
+    ├── polities-1501-1800.json, polities-1801-2000.json
+    │                     1500 年以後的疆域，由 ancient-world-split.py 產生；年份走到那段才下載
     ├── events.json       事件
     └── land.geojson      海陸輪廓（Natural Earth 1:50m，全球（南緯 60 度以北），簡化，公有領域）
 scripts/
 ├── ancient-world-basemaps.mjs          historical-basemaps 快照＋Cliopatria → polities.json 的轉換腳本
 ├── ancient-world-carve.py              第二步：把成員政權的範圍從較大的區塊扣掉，避免重疊
-└── ancient-world-basemaps.config.json  快照檔名與「快照名稱 ↔ 政權 id」對照
+├── ancient-world-basemaps.config.json  快照檔名與「快照名稱 ↔ 政權 id」對照
+├── ancient-world-merge-after.py        只把某年以後的輸出併進現有資料（1500 年以前已 carve 過，不能重跑）
+└── ancient-world-split.py              把完整資料分成上面三個檔，或合回一個檔
 ```
 
-**改了資料或程式後**，把 `app.js` 開頭的 `VERSION` 和 `index.html` 裡 `app.js?v=`、`app.css?v=` 改成新的字串（例如當天日期，同一天第二次改就加字母，如 `20261215b`），瀏覽器才會重新下載，不會混用快取裡的舊檔（GitHub Pages 會讓瀏覽器快取檔案約 10 分鐘）。
+**改了資料或程式後**，把 `app.js` 開頭的 `VERSION`（三個 polities 檔都用它當 `?v=`） 和 `index.html` 裡 `app.js?v=`、`app.css?v=` 改成新的字串（例如當天日期，同一天第二次改就加字母，如 `20261215b`），瀏覽器才會重新下載，不會混用快取裡的舊檔（GitHub Pages 會讓瀏覽器快取檔案約 10 分鐘）。
 
 本機預覽：`python3 -m http.server -d public 8000`，開 <http://localhost:8000/ancient-world/?year=-334>。
 
@@ -26,7 +30,7 @@ scripts/
 
 ## 網址
 
-`?year=-221` 直接開在西元前 221 年，`?year=79` 是西元 79 年。超出 -500～1500 會夾到邊界；不是數字就用 -500。
+`?year=-221` 直接開在西元前 221 年，`?year=79` 是西元 79 年。超出 -500～2000 會夾到邊界；不是數字就用 -500。網址的年份在 1500 年以後時，會先下載那一段的檔案再畫。
 
 **沒有西元 0 年**：-1（前 1 年）的下一年是 1（西元 1 年）。滑桿、播放、輸入框遇到 0 都會跳過。
 拖動時間軸時網址會跟著更新（`history.replaceState`，不會塞滿上一頁紀錄）。
@@ -172,6 +176,31 @@ node --max-old-space-size=6144 scripts/ancient-world-basemaps.mjs \
 - 1001～1500 年的重疊以 `carve` 逐一處理：改朝換代那一年由新政權取得土地，被征服的政權保留最後一年。
 - 事件增加 53 個（1001～1500 年）。資料檔：`polities.json` 由約 9.4 MB（gzip 約 664 KB）增為約 14.6 MB（gzip 約 1.05 MB），`land.geojson` 由 142 KB 增為 367 KB。
 
+2026-12 第四次補充：延伸到西元 2000 年。
+- 新增約 520 個政權，涵蓋 1501～2000 年：清、蒙兀兒、薩法維、俄羅斯帝國、西班牙與葡萄牙帝國、荷蘭、英國、普魯士與德意志各邦、拿破崙時期的各國、拉丁美洲各國、殖民地（英屬印度、法屬西非等）、兩次世界大戰前後的新國家，到 2000 年的各國。既有、延續到 1500 年以後的政權（明、鄂圖曼、朝鮮、葡萄牙等）接上 Cliopatria 1501 年以後的範圍。
+- **這些新政權的起訖年份是通行的年份，沒有逐一查證**（查證用的網站在工作環境連不上），簡介「存續」寫著「通行年份，未直接查證」。地圖上畫的範圍以 Cliopatria 的列為準。
+- 新政權只畫 1501 年以後：像拉古薩、巴伐利亞這類 1500 年以前就存在的，1500 年以前的疆域沒有加（那一段由另一份補 1500 年以前缺漏的工作處理）。
+- Cliopatria 沒有的撒哈拉以南非洲諸國（盧巴、達荷美、布干達、布尼奧羅、盧安達）與美洲原住民的文化範圍（馬普切、科曼奇、切羅基、阿帕契），用 historical-basemaps 的 world_1530、world_1600、world_1650、world_1700、world_1715、world_1783、world_1800、world_1815、world_1880 快照，標為低確定度；貝南、奧約、莫諾莫塔帕、豪薩、莫西也接上這些快照。
+- 1501～2000 年沒有跑 `carve`（工作環境裝不了 shapely）。重疊改用設定檔的 `to`／名稱年份處理，每 4 年抽查一次（0.5° 網格），剩下 5 處小範圍（各 10 格以內）：莫西與馬西納（1825～1861）、莫西與德屬殖民地（1893）、莫西與巴馬納（1815）、德屬殖民地與達荷美、埃及總督國與布尼奧羅（1877）。
+- 資料變大很多（完整約 39 MB，gzip 約 4 MB），所以分檔：`polities.json` 只放到 1500 年（約 14.6 MB，gzip 約 1.05 MB，和之前一樣），`polities-1501-1800.json` 約 9.2 MB（gzip 約 0.53 MB），`polities-1801-2000.json` 約 15.6 MB（gzip 約 2.6 MB）。地圖在年份走到（或播放時接近）那一段才下載，下載中地圖下方顯示「正在載入…」；what-if 頁先用 1500 年以前的資料，再在背景載入後面兩個檔。
+- 事件增加 47 個（1501～2000 年）。
+
+### 1500 年以後的資料怎麼產生
+
+1500 年以前的疆域已用 `carve` 修過重疊，重跑轉換腳本會把這些修正蓋掉，所以只把 1500 年以後的部分換成新的輸出：
+
+```bash
+python3 scripts/ancient-world-split.py join --dir public/ancient-world/data --out /tmp/base.json
+node --max-old-space-size=8000 scripts/ancient-world-basemaps.mjs --src /tmp/hb/geojson \
+  --clio /path/to/cliopatria.geojson --base /tmp/base.json --out /tmp/conv.json \
+  --clio-max 2000 --max-year 2000 --simplify 0.05 --digits 2
+python3 scripts/ancient-world-merge-after.py --base /tmp/base.json --conv /tmp/conv.json \
+  --after 1500 --out /tmp/merged.json --skip-late mixtec
+python3 scripts/ancient-world-split.py split --in /tmp/merged.json --dir public/ancient-world/data --cuts 1500,1800
+```
+
+`merge-after` 保留 base 裡 1500 年以前的各段，接上轉換輸出 1501 年以後的各段（`--skip-late` 的政權不接，米斯特克 1500 年以後的快照位置不對）。改分檔的年份時，`app.js` 的 `CHUNKS` 與 `whatif-core.js` 的 `POLITY_CHUNKS` 要一起改。
+
 其他可考慮的開放資料（尚未採用）：[AWMC geodata](https://github.com/AWMC/geodata)（ODbL，羅馬、波斯、亞歷山大帝國等少數年份的學術手繪範圍，可用來對照）；OpenHistoricalMap（CC0，古代資料稀少）；CHGIS（中國，非開放授權）。
 
 ## 目前的資料狀態
@@ -202,5 +231,6 @@ node --max-old-space-size=6144 scripts/ancient-world-basemaps.mjs \
 - 海岸線是現代的（古代的海岸、河口、湖泊不同）。
 - 楚漢十八諸侯與新朝末年群雄的範圍來自 Cliopatria 或粗略的手繪區塊，只是大概的位置。
 - 501～1500 年主要用 Cliopatria，撒哈拉以南非洲與墨西哥南部部分政權用 historical-basemaps 1000～1500 年的快照（每個快照沿用到下一個，邊界只在快照年份準確）；兩者都沒有的地區（例如北美密西西比文化、安地斯的蒂瓦納庫與瓦里、部分小國）不畫；政權改名、併吞的年份以 Cliopatria 的取樣年份為準，可能與史書差幾年。
+- 1501～2000 年：新政權的年份沒有逐一查證；疆域只畫 Cliopatria 有列的年份（例如波羅的海三國大致只有 1919～1939 與 1992 年以後），之間的年份不畫；19 世紀以後的殖民地範圍是大略的。
 - 北印度前 100～前 2 年的範圍是借用的：甘婆王朝用 Cliopatria，北印度諸王國與羯陵伽借用前 1 年快照的範圍，都只是大概；馬圖拉一帶在前 91～前 28 年仍沒有資料。
 - 快照把恆河流域與南印度的多個王國各合併成一塊「Hindu kingdoms」，本圖照用，名為北印度諸王國、南印度諸王國（轉換設定用 `bbox` 分開南北）。
