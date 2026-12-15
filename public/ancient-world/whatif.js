@@ -670,7 +670,6 @@
   showResume();
   $('start').disabled = true;
   setMsg('setupMsg', '載入地圖資料…', 'ok');
-  loadRulers();
 
   function okPolity(p) {
     return p && typeof p.id === 'string' && typeof p.name_zh === 'string' && typeof p.start === 'number' && typeof p.end === 'number' && Array.isArray(p.periods);
@@ -683,14 +682,15 @@
     }
   }
   // 1500 年以後的疆域在另外的檔案（比較大），先用到 1500 年的資料讓頁面可以用，再載入後面的
-  // 政體與統治者另外載入，失敗也不影響推演
-  var RULER_FILES = ['data/rulers.json', 'data/rulers-1501-2000.json'];
-  function loadRulers() {
+  // 政體與統治者另外載入，失敗也不影響推演；國家清單準備好之前不更新畫面
+  var pageReady = false;
+  (function loadRulers() {
     if (!window.AWRulers) return;
-    RULER_FILES.forEach(function (f) {
-      window.AWRulers.load(f).then(function () { if (currentYear() != null) refresh(false); }, function (err) { console.error(err); });
+    ['data/rulers.json', 'data/rulers-1501-2000.json'].forEach(function (f) {
+      window.AWRulers.load(f).then(function () { if (pageReady && currentYear() != null) refresh(false); })
+        .catch(function (err) { console.error(err); });
     });
-  }
+  })();
   function loadLater() {
     return Promise.all(C.POLITY_CHUNKS.map(function (f) { return getJSON(f); })).then(function (lists) {
       lists.forEach(function (list) { C.mergePolities(polities, (Array.isArray(list) ? list : []).filter(okPolity)); });
@@ -712,6 +712,7 @@
       showCoverage();
       var later = loadLater();
       var ready = function () {
+        pageReady = true;
         fromUrl();
         refresh(true);
         $('start').disabled = false;
@@ -739,6 +740,7 @@
     })
     .catch(function (err) {
       console.error(err);
+      pageReady = true;
       fillPolities();
       refresh(false);
       $('start').disabled = false;
