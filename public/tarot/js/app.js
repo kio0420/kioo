@@ -252,7 +252,7 @@
       const next = s.positions[i + 1];
       return `
         <div class="slot empty ${p.cross ? "cross" : ""}" style="grid-column:${p.col};grid-row:${p.row}" data-index="${i}">
-          <div class="placeholder">${i + 1}</div>
+          <div class="placeholder"><span class="ph-num">${i + 1}</span></div>
           <span class="pos-label">${i + 1}. ${p.name}${next && next.cross ? `<span class="pos-label-extra"> ／ ${i + 2}. ${next.name}</span>` : ""}</span>
         </div>`;
     }).join("");

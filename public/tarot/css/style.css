@@ -311,6 +311,9 @@ input[type="checkbox"] { accent-color: var(--gold); }
 .slot.cross .tcard { transform: rotate(90deg); }
 .slot.cross { align-self: start; }
 .slot.cross .pos-label { display: none; }
+/* 橫置位置的空格也橫著放，和第 1 張疊成十字；編號移到左端並轉正，不再和「1」疊在一起 */
+.slot.cross .placeholder { transform: rotate(90deg); background: transparent; place-items: end center; padding-bottom: 8px; box-sizing: border-box; }
+.slot.cross .placeholder .ph-num { display: inline-block; transform: rotate(-90deg); }
 .placeholder {
   width: var(--cw); aspect-ratio: 2 / 3.3;
   border: 1px dashed var(--gold); border-radius: 9px; background: color-mix(in srgb, var(--gold) 5%, transparent); opacity: .85;
@@ -339,7 +342,8 @@ input[type="checkbox"] { accent-color: var(--gold); }
 .ritual {
   text-align: center; margin: 0 0 18px; padding: 16px 12px 6px; scroll-margin-top: 90px;
   border-radius: var(--radius);
-  background: radial-gradient(ellipse 60% 70% at 50% 100%, color-mix(in srgb, var(--gold) 11%, transparent), transparent 72%);
+  /* 光暈收在區塊內部，往四周淡出，底邊不再出現一條硬邊 */
+  background: radial-gradient(ellipse 48% 40% at 50% 58%, color-mix(in srgb, var(--gold) 11%, transparent), transparent);
 }
 .ritual-guide { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 3.8em; margin: 0 0 6px; font-family: var(--serif); }
 .guide-main { color: var(--gold-2); font-size: 1.2rem; letter-spacing: .16em; text-shadow: 0 0 16px color-mix(in srgb, var(--gold) 45%, transparent); animation: fade .6s ease; }
@@ -541,6 +545,8 @@ textarea {
   .board.spread-celtic .slot { flex: 0 0 auto; scroll-snap-align: center; }
   .board.spread-celtic .slot.cross { align-self: auto; }
   .board.spread-celtic .slot.cross .tcard { transform: none; }
+  .board.spread-celtic .slot.cross .placeholder { transform: none; background: color-mix(in srgb, var(--gold) 5%, transparent); place-items: center; padding-bottom: 0; }
+  .board.spread-celtic .slot.cross .placeholder .ph-num { transform: none; }
   .board.spread-celtic .slot.cross .pos-label { display: block; }
   .board.spread-celtic .pos-label-extra { display: none; }
   .board.spread-celtic .pos-label { white-space: normal; text-align: center; max-width: var(--cw); line-height: 1.3; font-size: .85rem; }
