@@ -76,6 +76,11 @@ h1 small { font-family: var(--font-num); font-weight: 600; color: var(--muted); 
 .verdict.hit { color: #1f8a57; border-color: currentColor; }
 .verdict.miss { color: var(--rep); border-color: currentColor; }
 .verdict.none, .verdict.wait { color: var(--muted); font-weight: 500; }
+.vs .runoff { border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 2px; }
+details.pre { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+details.pre summary { cursor: pointer; font-size: .85rem; color: var(--muted); }
+details.pre[open] summary { margin-bottom: 6px; }
+details.pre > div { display: grid; gap: 8px; }
 @media (max-width: 420px) { .vs { grid-template-columns: 1fr; } .vs .col + .col { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 8px; } }
 
 /* Tally band */
@@ -185,6 +190,13 @@ footer a { color: inherit; }
   .party svg { width: 40px; height: 32px; }
   .party { padding: 6px; gap: 8px; }
   .party .hint { display: none; }
+  /* Phones: score and projection cards become one swipeable row so the map comes sooner. */
+  .score-grid, .proj-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .score-grid > .pcard, .proj-grid > .pcard { flex: 0 0 min(82%, 340px); scroll-snap-align: start; }
+  .scard .more, #proj-note { display: none; }
+  .scard .tri span { font-size: 1.6rem; }
+  .pcard .score .d, .pcard .score .r { font-size: 1.8rem; }
+  .proj { gap: 6px; }
 }
 </style>
 
@@ -200,6 +212,7 @@ footer a { color: inherit; }
     <pattern id="hatchD" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--lean-d)"/><rect width="3" height="7" style="fill:var(--dem)"/></pattern>
     <pattern id="hatchR" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--lean-r)"/><rect width="3" height="7" style="fill:var(--rep)"/></pattern>
     <pattern id="hatchI" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--empty)"/><rect width="3" height="7" style="fill:var(--ind)"/></pattern>
+    <pattern id="hatchV" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--empty)"/><rect width="3" height="7" style="fill:var(--toss)"/></pattern>
     <pattern id="hatchN" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--empty)"/><rect width="3" height="7" style="fill:var(--muted)"/></pattern>
   </defs></svg>
 
@@ -242,7 +255,7 @@ footer a { color: inherit; }
   </nav>
   <label class="years"><span>選舉年份</span>
     <select id="year-select" aria-label="選舉年份">
-      <option value="2026" selected>2026 預測</option>
+      <option value="2026" selected>2026 期中</option>
       <option value="2024">2024 大選</option><option value="2022">2022 期中</option><option value="2020">2020 大選</option>
       <option value="2018">2018 期中</option><option value="2016">2016 大選</option><option value="2014">2014 期中</option>
       <option value="2012">2012 大選</option><option value="2010">2010 期中</option><option value="2008">2008 大選</option>
@@ -377,11 +390,16 @@ footer a { color: inherit; }
 
   // ---------- actual results layer ----------
   // Each race doc carries `actual` (House docs: {"<district>": {...}}); meta.results has updated/asOf/source/totals.
-  let mode = "forecast";
-  try { if (localStorage.getItem("mapMode") === "actual") mode = "actual"; } catch (e) {}
   const isActual = () => mode === "actual" && !isResult();
   const PARTY_ZH = { D: "民主", R: "共和", I: "無黨籍" };
   const calledOf = (a) => (a && (a.called === "D" || a.called === "R" || a.called === "I") ? a.called : null);
+  // Once any race is called the election is over: open on actual results unless the viewer picked a mode
+  // after that (the key is new, so a "預測" picked before election night does not stick).
+  const MODE_KEY = "mapMode.postElection";
+  const ELECTION_DONE = Object.values(SNAP.races).some((r) => r && r.actual && (calledOf(r.actual) || Object.values(r.actual).some((v) => v && typeof v === "object" && calledOf(v))))
+    || Object.values((SNAP.meta && SNAP.meta.results && SNAP.meta.results.totals) || {}).some((t) => t && t.called > 0);
+  let mode = ELECTION_DONE ? "actual" : "forecast";
+  try { const m = localStorage.getItem(ELECTION_DONE ? MODE_KEY : "mapMode"); if (m === "actual" || m === "forecast") mode = m; } catch (e) {}
   const fmtV = (n) => (typeof n === "number" ? n.toLocaleString("en-US") : "–");
   function actualOf(key) {
     const l = LIVE_RACES[key], s = SNAP.races[key];
@@ -400,6 +418,7 @@ footer a { color: inherit; }
   function raceStatus(a) {
     const c = calledOf(a);
     if (c) return { st: "called", party: c };
+    if (a && a.status === "runoff") return { st: "runoff", party: null };
     const l = leaderOf(a);
     if (a && (a.status === "counting" || l)) return { st: "counting", party: l };
     return { st: "pending", party: null };
@@ -409,6 +428,7 @@ footer a { color: inherit; }
   function verdictOf(rt, a) {
     const c = calledOf(a), side = predSide(rt), rtxt = RATINGS.includes(rt) ? rt : "無評級";
     if (!c) {
+      if (a && a.status === "runoff") return { kind: "wait", text: `進入決選，尚未定案（預測 ${rtxt}）` };
       const l = leaderOf(a);
       return { kind: "wait", text: a && (a.status === "counting" || l) ? `計票中${l ? "，目前 " + l + " 領先" : ""}（預測 ${rtxt}）` : `尚無結果（預測 ${rtxt}）` };
     }
@@ -418,6 +438,7 @@ footer a { color: inherit; }
   function fillOf(s) {
     if (s.st === "called") return s.party === "D" ? "var(--dem)" : s.party === "R" ? "var(--rep)" : s.party === "I" ? "var(--ind)" : "var(--toss)";
     if (s.st === "counting") return "url(#hatch" + (s.party || "N") + ")";
+    if (s.st === "runoff") return "url(#hatchV)";
     return "var(--empty)";
   }
   // Map status of a state: Senate/Governor by the race; House by called seats (or leaders while counting).
@@ -438,12 +459,13 @@ footer a { color: inherit; }
   }
   // Per-chamber scoreboard from race docs: seats called, and prediction hit/miss among called non-Toss-up races.
   function chamberScore(ch) {
-    const o = { D: 0, R: 0, I: 0, called: 0, total: 0, hit: 0, miss: 0, toss: 0, counting: 0 };
+    const o = { D: 0, R: 0, I: 0, called: 0, total: 0, hit: 0, miss: 0, toss: 0, counting: 0, runoff: 0 };
     const add = (rt, a) => {
       o.total++;
       const c = calledOf(a);
       if (c) { o.called++; o[c]++; const k = verdictOf(rt, a).kind; if (k === "hit") o.hit++; else if (k === "miss") o.miss++; else o.toss++; }
       else if (raceStatus(a).st === "counting") o.counting++;
+      else if (raceStatus(a).st === "runoff") o.runoff++;
     };
     for (const [k, r] of Object.entries(LIVE_RACES)) {
       if (!k.startsWith(ch + "-")) continue;
@@ -466,7 +488,7 @@ footer a { color: inherit; }
     sec.hidden = isResult() || !(isActual() || any);
     if (sec.hidden) return;
     const mr = meta.results || {};
-    $("score-note").textContent = [mr.asOf, mr.updated ? "更新 " + fmtUpdated(mr.updated) : "", mr.source].filter(Boolean).join(" · ");
+    $("score-note").textContent = [mr.updated ? "更新 " + fmtUpdated(mr.updated) : "", mr.source].filter(Boolean).join(" · ");
     const nat = meta.national || {};
     const oddsFor = (ch) => latestBySource(nat.forecasts).filter((f) => typeof f.demChance === "number" && f.chamber && f.chamber.toLowerCase().startsWith(ch));
     const nu = (meta.senate && meta.senate.notUp) || {};
@@ -482,13 +504,13 @@ footer a { color: inherit; }
       const o = sc[c.ch], pct = hitPct(o);
       return `<div class="pcard scard"><div class="row1"><span class="ch">${c.name}</span><span class="hit-chip">${o.noHit ? "命中率：–" : pct === null ? "預測命中率：尚無已定案" : `預測命中率 ${pct}%（${o.hit}/${o.hit + o.miss}）`}</span></div>
         <div class="tri"><span style="color:var(--dem)">${o.D}<small>民主</small></span><span style="color:var(--rep)">${o.R}<small>共和</small></span><span style="color:var(--ind)">${o.I}<small>無黨籍</small></span></div>
-        <div class="line">已確定 <b>${o.called}</b>/${o.total} ${c.unit}${o.counting ? ` · 計票中 ${o.counting}` : ""}${o.toss ? ` · 拉鋸選區不計 ${o.toss}` : ""}</div>
-        <div class="line">${c.sub}</div>
+        <div class="line">已確定 <b>${o.called}</b>/${o.total} ${c.unit}${o.counting ? ` · 計票中 ${o.counting}` : ""}${o.runoff ? ` · 決選 ${o.runoff}` : ""}${o.toss ? ` · 拉鋸選區不計 ${o.toss}` : ""}</div>
+        <div class="line more">${c.sub}</div>
         ${c.ctl ? `<div class="line">${c.ctl}</div>` : ""}
-        <div class="line">賽前民主控制權機率：${c.odds.length ? c.odds.map((f) => `${esc(f.source)} <b>${esc(f.demChance)}%</b>`).join(" · ") : "無資料"}</div></div>`;
+        ${c.odds.length ? `<div class="line more">賽前民主控制權機率：${c.odds.map((f) => `${esc(f.source)} <b>${esc(f.demChance)}%</b>`).join(" · ")}</div>` : ""}</div>`;
     }).join("") + `<div class="pcard scard"><div class="row1"><span class="ch">整體預測命中率</span></div>
         <div class="tri"><span>${allPct === null ? "–" : allPct + "%"}</span></div>
-        <div class="line">命中 <b>${all.hit}</b> · 落空 <b>${all.miss}</b>（拉鋸選區 ${all.toss} 不計）。只計已確定勝負的競賽。</div></div>`;
+        <div class="line">命中 <b>${all.hit}</b> · 落空 <b>${all.miss}</b>（拉鋸選區 ${all.toss} 不計）<span class="more">。只計已確定勝負的競賽。</span></div></div>`;
   }
 
   // Side-by-side "prediction vs actual" block for one race. r: race/district record (names, polls).
@@ -497,14 +519,28 @@ footer a { color: inherit; }
     const sumV = (a && [a.dem, a.rep, a.other].filter((x) => typeof x === "number").reduce((x, y) => x + y, 0)) || 0;
     const pc = (k) => (a && typeof a[k + "Pct"] === "number" ? a[k + "Pct"] : a && typeof a[k] === "number" && sumV ? Math.round((a[k] / sumV) * 1000) / 10 : null);
     const line = (label, name, key, col) => `<div><span style="color:var(${col})">${label}</span>${name ? " " + esc(name) : ""}<br><span class="num">${fmtV(a && a[key])}</span>${pc(key) !== null ? ` <span class="num">(${pc(key)}%)</span>` : ""}</div>`;
+    const has = (k) => a && typeof a[k] === "number";
+    // Race-file names can describe an independent standing in for a party ("Dan Osborn (I, ...)"): show only plain party names.
+    const pname = (n) => (n && !/\(I\b|independent|withdrew/i.test(n) ? n : "");
+    // The leading independent is counted inside "other"; split it out when its votes are known.
+    const indV = has("ind") ? a.ind : null, otherRest = has("other") && indV !== null ? Math.max(0, a.other - indV) : has("other") ? a.other : null;
+    const indLine = a && a.indName && indV !== null ? line("無黨籍", a.indName, "ind", "--ind") : "";
+    const otherLine = otherRest !== null && (otherRest > 0 || !indLine) ? `<div><span style="color:var(--muted)">${indLine || !(a && a.indName) ? "其他" : "其他（含無黨籍 " + esc(a.indName) + "）"}</span><br><span class="num">${fmtV(otherRest)}</span>${sumV ? ` <span class="num">(${Math.round((otherRest / sumV) * 1000) / 10}%)</span>` : ""}</div>` : "";
+    const ro = a && a.runoff;
+    const runoffBlock = ro ? `<div class="runoff"><b>決選</b>${ro.date ? ` <span class="sub">${esc(ro.date)}</span>` : ""}
+        <div><span style="color:var(--dem)">民主</span> ${esc(ro.dem || "")}${typeof ro.demPct === "number" ? ` <span class="num">${ro.demPct}%</span>` : ""}</div>
+        <div><span style="color:var(--rep)">共和</span> ${esc(ro.rep || "")}${typeof ro.repPct === "number" ? ` <span class="num">${ro.repPct}%</span>` : ""}</div>
+        ${ro.source ? `<div class="sub">${esc(ro.source)}</div>` : ""}<div class="sub">以下為首輪票數</div></div>` : "";
     const m = pollMargin(r);
-    const chip = s.st === "called" ? `<span class="chip" style="background:${fillOf(s)}">${PARTY_ZH[s.party]} 勝</span>${a.calledBy ? ` <span class="sub">${esc(a.calledBy)} 確認</span>` : ""}`
+    const chip = s.st === "called" ? `<span class="chip" style="background:${fillOf(s)}">${PARTY_ZH[s.party]} 勝</span>${a.calledBy ? ` <span class="sub">${esc(a.calledBy)}${/結果$/.test(a.calledBy) ? "" : " 確認"}</span>` : ""}`
+      : s.st === "runoff" ? `<span class="chip" style="background:var(--toss)">進入決選</span>`
       : s.st === "counting" ? `<span class="chip" style="background:var(--muted)">計票中</span>${s.party ? ` <span class="sub">${PARTY_ZH[s.party]}領先</span>` : ""}` : `<span class="chip" style="background:var(--muted)">尚未開票</span>`;
     return `<div class="vs">
       <div class="col"><h4>預測</h4><div>${RATINGS.includes(rt) ? chipFor(rt) : "–"}</div>
         <div>${m !== null ? `民調 <span class="num">${r.demPct}–${r.repPct}</span>` : "尚無公開民調"}</div>${r.pollSource ? `<div class="sub">${esc(r.pollSource)}</div>` : ""}</div>
       <div class="col"><h4>實際</h4><div>${chip}</div>
-        ${s.st === "pending" ? "" : line("民主", r.dem, "dem", "--dem") + line("共和", r.rep, "rep", "--rep") + (a && typeof a.other === "number" ? line("其他", "", "other", "--muted") : "")}
+        ${runoffBlock}
+        ${s.st === "pending" ? "" : (has("dem") ? line("民主", pname(r.dem), "dem", "--dem") : "") + (has("rep") ? line("共和", pname(r.rep), "rep", "--rep") : "") + indLine + otherLine}
         ${a && typeof a.pctReporting === "number" ? `<div class="sub">已開票 <span class="num">${a.pctReporting}%</span></div>` : ""}
         ${a && a.note ? `<div class="sub">${esc(a.note)}</div>` : ""}</div></div>
       <p class="verdict ${v.kind}">${esc(v.text)}</p>`;
@@ -529,6 +565,7 @@ footer a { color: inherit; }
     const s = raceStatus(a);
     if (s.st === "called") return `${s.party} 勝`;
     if (s.st === "counting") return s.party ? `${s.party} 領先` : "計票中";
+    if (s.st === "runoff") return "決選";
     return "";
   }
 
@@ -651,10 +688,10 @@ footer a { color: inherit; }
     return { D, R };
   }
   function renderProjection() {
-    $("proj-title").textContent = isResult() ? year + " 選後結果" : "如果今天投票";
+    $("proj-title").textContent = isResult() ? year + " 選後結果" : ELECTION_DONE ? "賽前推估（選前最後評級）" : "如果今天投票";
     $("proj-note").textContent = isResult()
       ? "選舉後的實際席次（參議院與州長含未改選席次；參議院民主黨含與其同一黨團的無黨籍）。"
-      : "依目前評級推估：看好的席次歸該黨；拉鋸的參議院選戰歸最新民調領先者，眾議院拉鋸選區依選區傾向，沒有傾向資料時歸全國政黨支持度領先的一方。";
+      : (ELECTION_DONE ? "選舉已結束，實際結果請切到「實際」。以下依選前最後評級推估：" : "依目前評級推估：") + "看好的席次歸該黨；拉鋸的參議院選戰歸最新民調領先者，眾議院拉鋸選區依選區傾向，沒有傾向資料時歸全國政黨支持度領先的一方。";
     if (isResult()) return renderResultCards();
     const cards = [
       { ch: "senate", name: "參議院", total: 100, maj: 51, cur: (() => { const c = (meta.senate && meta.senate.currentSeats) || {}; return { D: (c.D || 0) + (c.I || 0), R: c.R || 0 }; })(), tieR: true },
@@ -817,6 +854,15 @@ footer a { color: inherit; }
     tip.style.left = x + "px"; tip.style.top = y + "px";
   }
 
+  // Whether any race of the current chamber is in this state ("counting" | "runoff" | "pending").
+  function anyStatus(st) {
+    for (const [k, r] of Object.entries(LIVE_RACES)) {
+      if (!k.startsWith(chamber + "-")) continue;
+      if (chamber === "house") { for (const d of r.districts || []) if (raceStatus(actualOfDistrict(r.state, d.district)).st === st) return true; }
+      else if (raceStatus(actualOf(k)).st === st) return true;
+    }
+    return false;
+  }
   function renderMap() {
     const zoom = !!(selected && DGEO[selected]);
     // SVG elements have no .hidden property; toggle the attribute instead.
@@ -837,7 +883,10 @@ footer a { color: inherit; }
     const key = $("key");
     if (isActual()) {
       key.innerHTML = `<span><b>實際結果</b></span><span><i style="background:var(--dem)"></i>民主勝</span><span><i style="background:var(--rep)"></i>共和勝</span><span><i style="background:var(--ind)"></i>無黨籍勝</span>` +
-        `<span><i style="background:repeating-linear-gradient(45deg,var(--lean-d) 0 3px,var(--dem) 3px 6px)"></i>計票中（斜線，依領先者）</span><span><i style="background:var(--empty)"></i>尚未開票${chamber !== "house" && !zoom ? " / 不改選" : ""}</span>` +
+        (chamber === "house" && !zoom ? `<span><i style="background:var(--toss)"></i>兩黨席次相同</span>` : "") +
+        (anyStatus("counting") ? `<span><i style="background:repeating-linear-gradient(45deg,var(--lean-d) 0 3px,var(--dem) 3px 6px)"></i>計票中（斜線，依領先者）</span>` : "") +
+        (anyStatus("runoff") ? `<span><i style="background:repeating-linear-gradient(45deg,var(--empty) 0 3px,var(--toss) 3px 6px)"></i>進入決選</span>` : "") +
+        (anyStatus("pending") || (chamber !== "house" && !zoom) ? `<span><i style="background:var(--empty)"></i>${anyStatus("pending") ? "尚未開票" : ""}${anyStatus("pending") && chamber !== "house" && !zoom ? " / " : ""}${chamber !== "house" && !zoom ? "不改選" : ""}</span>` : "") +
         (chamber === "house" && !zoom ? `<span>各州依已確定席次多寡上色</span>` : "");
       return;
     }
@@ -855,9 +904,14 @@ footer a { color: inherit; }
     if (!r) return "本次無此選舉";
     if (isActual()) {
       if (chamber === "house") { const s = stateStatus(r.state); return `已確定 ${s.nCalled || 0}/${r.seats} 席：民主 ${(s.called || {}).D || 0} · 共和 ${(s.called || {}).R || 0}`; }
-      const a = actualOf(chamber + "-" + r.state), s = raceStatus(a);
-      const pct = a && typeof a.demPct === "number" && typeof a.repPct === "number" ? ` · ${a.demPct}–${a.repPct}` : "";
-      return `${s.st === "called" ? PARTY_ZH[s.party] + " 勝" : s.st === "counting" ? "計票中" + (s.party ? " · " + s.party + " 領先" : "") : "尚未開票"}${pct} · 預測 ${RATING_ZH[ratingOf(r)]}`;
+      const a = actualOf(chamber + "-" + r.state), s = raceStatus(a), ro = a && a.runoff;
+      // Shares of the top two: Democrat, Republican and the leading independent, whichever are known.
+      const two = a ? [["D", a.demPct], ["R", a.repPct], ["I", a.indPct]].filter((x) => typeof x[1] === "number").sort((x, y) => y[1] - x[1]).slice(0, 2) : [];
+      const pct = ro && typeof ro.demPct === "number" ? ` · 決選 ${ro.demPct}–${ro.repPct}`
+        : two.length === 2 && two.some((x) => x[0] === "I") ? " · " + two.map((x) => PARTY_ZH[x[0]] + " " + x[1] + "%").join("、")
+        : a && typeof a.demPct === "number" && typeof a.repPct === "number" ? ` · ${a.demPct}–${a.repPct}`
+        : a && typeof a.repPct === "number" && a.indName ? ` · 共和 ${a.repPct}% 對無黨籍 ${a.indName}` : a && typeof a.demPct === "number" && a.indName ? ` · 民主 ${a.demPct}% 對無黨籍 ${a.indName}` : "";
+      return `${s.st === "called" ? PARTY_ZH[s.party] + " 勝" : s.st === "runoff" ? "進入決選" : s.st === "counting" ? "計票中" + (s.party ? " · " + s.party + " 領先" : "") : "尚未開票"}${pct} · 預測 ${RATING_ZH[ratingOf(r)]}`;
     }
     if (isResult()) {
       if (chamber === "house") {
@@ -1027,13 +1081,45 @@ footer a { color: inherit; }
       }
       missBlock = `<div><p class="sub"><b>預測落空</b>（${miss.length}）</p>${miss.length ? `<div class="list">${miss.join("")}</div>` : `<p class="note">目前沒有落空的已定案競賽。</p>`}</div>`;
     }
-    return `<h2>${c.name}總覽</h2>
-      <p class="sub">${c.note}。點擊驢子或大象查看優勢州，點擊地圖查看各州詳情。</p>
-      ${missBlock}
-      <div class="grid2"><span>民主看好 <b>${t.D}</b></span><span>共和看好 <b>${t.R}</b></span><span>拉鋸 <b>${t.toss}</b></span></div>
-      ${fc.length ? `<div><p class="sub"><b>預測</b></p>${fc.map((f) => `<p class="note">${esc(f.source)}：民主黨勝率 <b>${esc(f.demChance)}%</b>${f.note ? "（" + esc(f.note) + "）" : ""} <span class="src">${esc(f.date || "")}</span></p>`).join("")}</div>` : ""}
+    const pre = `${fc.length ? `<div><p class="sub"><b>預測</b></p>${fc.map((f) => `<p class="note">${esc(f.source)}：民主黨勝率 <b>${esc(f.demChance)}%</b>${f.note ? "（" + esc(f.note) + "）" : ""} <span class="src">${esc(f.date || "")}</span></p>`).join("")}</div>` : ""}
       ${chamber !== "gov" && gb.length ? `<div><p class="sub"><b>全國政黨支持度</b></p>${gb.map((g) => `<p class="note">${esc(g.source)}：${typeof g.dem === "number" ? `民主 ${esc(g.dem)}% · 共和 ${esc(g.rep)}%` : `<b>${esc(g.margin || "–")}</b>`} <span class="src">${esc(g.date || "")}</span></p>`).join("")}</div>` : ""}
       ${keyRaces.length ? `<div><p class="sub"><b>拉鋸${chamber === "house" ? "州" : "選戰"}</b></p><div class="list">${keyRaces.map((x) => `<button class="row" data-st="${x.ab}"><span class="ab">${x.ab}</span><span>${esc(GEO[x.ab].name)}</span><span class="mg">${esc(chamber === "house" || pollMargin(x.r) === null ? "" : fmtM(pollMargin(x.r)))}</span></button>`).join("")}</div></div>` : ""}`;
+    if (isActual()) {
+      const close = closestActual();
+      return `<h2>${c.name}開票結果</h2>
+      <p class="sub">${c.note}。點擊驢子或大象查看各黨勝選州，點擊地圖查看各州結果。</p>
+      <div class="grid2"><span>民主 <b>${t.D}</b></span><span>共和 <b>${t.R}</b></span>${t.toss ? `<span>未定 <b>${t.toss}</b></span>` : ""}</div>
+      ${close.length ? `<div><p class="sub"><b>差距最小</b>（已定案）</p><div class="list">${close.join("")}</div></div>` : ""}
+      ${missBlock}
+      ${pre.trim() ? `<details class="pre"><summary>賽前預測與民調</summary><div>${pre}</div></details>` : ""}`;
+    }
+    return `<h2>${c.name}總覽</h2>
+      <p class="sub">${c.note}。點擊驢子或大象查看優勢州，點擊地圖查看各州詳情。</p>
+      <div class="grid2"><span>民主看好 <b>${t.D}</b></span><span>共和看好 <b>${t.R}</b></span><span>拉鋸 <b>${t.toss}</b></span></div>
+      ${pre}`;
+  }
+  // Called races of the current chamber by winning margin (top two shares; a runoff by its runoff result).
+  function marginOf(a) {
+    if (!a) return null;
+    const ro = a.runoff;
+    if (ro && typeof ro.demPct === "number" && typeof ro.repPct === "number") return Math.abs(ro.demPct - ro.repPct);
+    const sum = [a.dem, a.rep, a.other].filter((x) => typeof x === "number").reduce((x, y) => x + y, 0);
+    const pct = (p, v) => (typeof p === "number" ? p : typeof v === "number" && sum ? (v / sum) * 100 : null);
+    const xs = [pct(a.demPct, a.dem), pct(a.repPct, a.rep), pct(a.indPct, a.ind)].filter((x) => x !== null).sort((x, y) => y - x);
+    return xs.length >= 2 ? xs[0] - xs[1] : null;
+  }
+  function closestActual() {
+    const out = [];
+    for (const [k, r] of Object.entries(LIVE_RACES)) {
+      if (!k.startsWith(chamber + "-")) continue;
+      if (chamber === "house") {
+        for (const d of r.districts || []) { const a = actualOfDistrict(r.state, d.district); if (calledOf(a) && marginOf(a) !== null) out.push({ m: marginOf(a), html: `<button class="row" data-st="${esc(r.state)}"><span class="ab">${esc(d.id)}</span><span>${esc(GEO[r.state] ? GEO[r.state].name : r.state)}</span><span class="mg">${esc(calledOf(a))} +${esc(Math.round(marginOf(a) * 10) / 10)}</span></button>` }); }
+      } else {
+        const a = actualOf(k);
+        if (calledOf(a) && marginOf(a) !== null && GEO[r.state]) out.push({ m: marginOf(a), html: `<button class="row" data-st="${esc(r.state)}"><span class="ab">${esc(r.state)}</span><span>${esc(GEO[r.state].name)}</span><span class="mg">${esc(calledOf(a))} +${esc(Math.round(marginOf(a) * 10) / 10)}</span></button>` });
+      }
+    }
+    return out.sort((x, y) => x.m - y.m).slice(0, 6).map((x) => x.html);
   }
 
   function renderPanel() {
@@ -1054,12 +1140,15 @@ footer a { color: inherit; }
   function renderStatus() {
     $("dot").classList.toggle("live", live && !isResult());
     $("foot-note").textContent = isActual()
-      ? "「實際」模式依資料庫中的開票結果上色；斜線表示計票中、依目前領先者標示。預測命中率不含拉鋸選區。"
+      ? "「實際」模式依開票結果上色；斜線表示計票中、依目前領先者標示，進入決選的選區以決選結果定案。預測命中率不含拉鋸選區。"
       : isResult()
       ? "顏色代表勝選黨與得票差距：大勝 ≥15、勝 5–15、險勝 <5 個百分點。"
       : "評級分「穩固 / 傾向 / 微傾 / 拉鋸」。拉鋸州以最新民調領先者標示為「些微領先」。民調與預測不是選舉結果。";
     if (isResult()) { $("status").textContent = year + " 選後結果"; $("foot-src").textContent = "資料來源：" + ((hist().sources || []).join("、") || "官方選舉結果"); return; }
-    $("status").textContent = (live ? "即時同步 · " : "資料快照 · ") + "更新於 " + (meta.updated || "—");
+    const mr = meta.results || {};
+    $("status").textContent = (live ? "即時同步 · " : "") + (isActual()
+      ? "開票結果 · 更新於 " + (mr.updated ? fmtUpdated(mr.updated) : "—")
+      : (ELECTION_DONE ? "賽前預測（選前最後版本）" : "賽前預測") + " · 更新於 " + (meta.updated || "—"));
     const h = meta.house || {};
     $("foot-src").textContent = `資料來源：各州民調、${h.ratingSource || "Cook Political Report"} 等評級機構、Decision Desk HQ 與預測市場；由 Claude 定期彙整。`;
   }
@@ -1068,7 +1157,7 @@ footer a { color: inherit; }
     document.querySelectorAll(".tab[role=tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.ch === chamber)));
     // Past years show only the offices the dataset covers (no President before 2000, Governor before 1996, House 1982–96).
     document.querySelectorAll(".tab[role=tab]").forEach((t) => { t.hidden = !hasChamber(t.dataset.ch); });
-    $("h1-text").textContent = yearLabel(year)[0]; $("h1-date").textContent = yearLabel(year)[1];
+    $("h1-text").textContent = isActual() ? "2026 期中選舉結果" : yearLabel(year)[0]; $("h1-date").textContent = yearLabel(year)[1];
     document.querySelectorAll(".party .hint").forEach((h) => { h.textContent = isResult() ? "點擊看勝選州" : "點擊看優勢選區"; });
     $("year-select").value = year;
     $("btn-D").setAttribute("aria-pressed", String(party === "D"));
@@ -1116,7 +1205,7 @@ footer a { color: inherit; }
   }
   $("modeseg").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
     mode = b.dataset.mode; builtFor = null;
-    try { localStorage.setItem("mapMode", mode); } catch (e) {}
+    try { localStorage.setItem(ELECTION_DONE ? MODE_KEY : "mapMode", mode); } catch (e) {}
     render();
   }));
   $("year-select").addEventListener("change", (e) => setYear(e.target.value));

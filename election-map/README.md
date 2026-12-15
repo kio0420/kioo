@@ -38,7 +38,7 @@
 
 ## 實際結果（預測 vs 實際）
 
-`data/results.json` 存放開票結果，不會改動任何預測、民調或評級欄位。結構：`updated`、`source`、`asOf`、`races`、`totals`。`races` 的鍵為 `senate-XX`、`gov-XX`、`house-XX-N`（N 為 `districts.json` 的選區號，全州一席者為 1），每筆含 `status`（pending / counting / called）、`called`（D / R / I / null）、`calledBy`、`dem` `rep` `other`（票數）、`demPct` `repPct`、`pctReporting`、`note`、`asOf`。檔案已預填所有競賽（皆 pending）。
+`data/results.json` 存放開票結果，不會改動任何預測、民調或評級欄位。結構：`updated`、`source`、`asOf`、`races`、`totals`。`races` 的鍵為 `senate-XX`、`gov-XX`、`house-XX-N`（N 為 `districts.json` 的選區號，全州一席者為 1），每筆含 `status`（pending / counting / runoff / called）、`called`（D / R / I / null）、`calledBy`、`dem` `rep` `other`（票數）、`demPct` `repPct`、`pctReporting`、`note`、`asOf`。選填：`ind` `indName` `indPct` 為兩大黨以外得票最高的候選人（票數仍含在 `other` 內，頁面會分開列出；只有 `indName` 時顯示為「其他（含無黨籍 某某）」）；`runoff` 為決選結果 `{date, dem, rep, demPct, repPct, source}`，需手動補上，決選定案後把 `status` 改為 called 並填 `called`。檔案已預填所有競賽（皆 pending）。
 
 - `build.py` 把結果併入：參議院、州長文件新增 `actual`；眾議院州文件新增 `actual`（以選區號為鍵）；`meta/summary` 新增 `results`（updated、asOf、source 與已確定席次 totals，totals 由 build 依已確定競賽重算）。缺檔或缺鍵一律視為 pending。
 - 頁面右上角「預測 / 實際」切換地圖模式：實際模式依確定勝者上色（斜線 = 計票中、依領先者），並顯示計分板（各院已確定席次、預測命中率不含拉鋸、賽前控制權機率）。州與選區面板有「預測 vs 實際」對照與命中／落空判定。參議院與州長席次僅計本次改選。
@@ -46,4 +46,4 @@
 
 ### 抓取 NBC 開票結果
 
-`python3 tools/fetch_nbc_results.py` 從 NBC News 公開結果頁（senate / governor / house-results 內嵌的 `__NEXT_DATA__`）解析各競賽，就地更新 `data/results.json`。只有 NBC 明確標示勝者才填 `called`（依政黨代碼對應 D / R / I，非兩大黨者為 I）；已確定的競賽不會被降級；可重複執行（只有內容有變才改動該筆與 `asOf`）。頁面取不到內嵌資料時略過該院，不會嘗試繞過任何驗證。可用 `--dir 資料夾` 改讀已下載的 `senate.html`、`governor.html`、`house.html`。執行後接 `python3 build.py` 與上方的資料庫批次寫入。
+`python3 tools/fetch_nbc_results.py` 從 NBC News 公開結果頁（senate / governor / house-results 內嵌的 `__NEXT_DATA__`）解析各競賽，就地更新 `data/results.json`。只有 NBC 明確標示勝者才填 `called`（依政黨代碼對應 D / R / I，非兩大黨者為 I）；已確定的競賽不會被降級；NBC 標示決選、或路易斯安那／喬治亞州開完票仍無人過半時，狀態設為 runoff，之後不會被改回計票中；兩大黨以外得票最高者存為 `ind` `indName` `indPct`；手動補上的 `runoff` 與 `indName` 會保留；可重複執行（只有內容有變才改動該筆與 `asOf`）。頁面取不到內嵌資料時略過該院，不會嘗試繞過任何驗證。可用 `--dir 資料夾` 改讀已下載的 `senate.html`、`governor.html`、`house.html`。執行後接 `python3 build.py` 與上方的資料庫批次寫入。
