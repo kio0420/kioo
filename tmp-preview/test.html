@@ -1,4 +1,5 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Card image test</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap"></head><body style="margin:0;background:#fff;font:14px sans-serif"><div id="out"></div><script>Promise.all(["400","700","900"].map(w=>document.fonts.load(w+" 40px \"Noto Sans TC\"","十二向度"))).finally(()=>{// ../../src/repo/src/ui/commons.ts
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Card image test</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap"></head><body style="margin:0;background:#fff;font:14px sans-serif"><div id="out"></div><script>Promise.all(["400","700","900"].map(w=>document.fonts.load(w+" 40px \"Noto Sans TC\"","十二向度"))).finally(()=>{
+// ../../src/repo/src/ui/commons.ts
 var UPLOAD = "https://upload.wikimedia.org/wikipedia/commons/";
 var THUMB_WIDTHS = [120, 250, 330, 500, 960];
 var S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
@@ -56,7 +57,7 @@ function canonical(file) {
 function hashPath(file) {
   const name = canonical(file);
   const h = md5(name);
-  return { dir: `${h[0]}/${h.slice(0, 2)}/`, enc: encodeURIComponent(name), name };
+  return { dir: `${h[0]}/${h.slice(0, 2)}/`, enc: encodeURIComponent(name).replace(/\(/g, "%28").replace(/\)/g, "%29"), name };
 }
 function commonsOriginal(file) {
   const { dir, enc } = hashPath(file);
@@ -788,17 +789,30 @@ function loadPic(urls, timeoutMs) {
         return;
       }
       const img = new Image;
+      let moved = false;
+      const step = () => {
+        if (!moved) {
+          moved = true;
+          next();
+        }
+      };
+      setTimeout(step, Math.max(1500, timeoutMs / 3));
       img.crossOrigin = "anonymous";
       img.referrerPolicy = "no-referrer";
       img.decoding = "async";
-      img.onload = () => img.naturalWidth ? finish(img) : next();
-      img.onerror = () => next();
+      img.onload = () => {
+        if (img.naturalWidth)
+          finish(img);
+        else
+          step();
+      };
+      img.onerror = step;
       img.src = url;
     };
     next();
   });
 }
-async function loadCardImages(d, timeoutMs = 9000) {
+async function loadCardImages(d, timeoutMs = 12000) {
   const out = { big: new Map, small: new Map };
   const jobs = [];
   const want = (file, width, into) => {
@@ -826,7 +840,7 @@ var FLAGS = {
   jp: "Flag of Japan.svg",
   de: "Flag of Germany.svg",
   fr: "Flag of France.svg",
-  uk: "Flag of the United Kingdom.svg",
+  uk: "Flag of the United Kingdom (3-5).svg",
   se: "Flag of Sweden.svg",
   in: "Flag of India.svg",
   br: "Flag of Brazil.svg",
@@ -927,4 +941,5 @@ var mk = (figs, ctys) => ({
   }
   log("DONE");
 })();
-})</script></body></html>
+
+});</script></body></html>
