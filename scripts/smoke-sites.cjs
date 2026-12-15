@@ -174,6 +174,8 @@ async function main() {
   check((await p.evaluate(() => decodeURIComponent(location.hash))) === '#議員/新北市/第5選舉區/6/A', 'council: old URL redirects to the election-map council tab');
   await p.locator('#vCouncil #main svg').first().waitFor({ timeout: 15000 });
   check(await p.isHidden('#vMap'), 'election-map: council tab hides the map view');
+  await p.locator('#map path.c').first().waitFor({ state: 'attached', timeout: 15000 });
+  check((await p.textContent('#headline')) === '縣市議員選區分析', 'election-map: council tab keeps its own headline after the map data loads');
   await p.click('#vtMap');
   await p.locator('#map path.c').first().waitFor({ timeout: 15000 });
   check(await p.isHidden('#vCouncil') && await p.isVisible('#map'), 'election-map: map tab shows the map again');
