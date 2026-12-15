@@ -18,6 +18,8 @@ scripts/
 └── ancient-world-basemaps.config.json  快照檔名與「快照名稱 ↔ 政權 id」對照
 ```
 
+**改了資料或程式後**，把 `app.js` 開頭的 `VERSION` 和 `index.html` 裡 `app.js?v=`、`app.css?v=` 改成新的字串（例如當天日期），瀏覽器才會重新下載，不會混用快取裡的舊檔（GitHub Pages 會讓瀏覽器快取檔案約 10 分鐘）。
+
 本機預覽：`python3 -m http.server -d public 8000`，開 <http://localhost:8000/ancient-world/?year=-334>。
 
 用同一份資料的 what-if 推演頁（`whatif.html`，接本機 LM Studio 等 AI 模型）見 [ancient-world-whatif.md](ancient-world-whatif.md)。
