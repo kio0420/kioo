@@ -210,7 +210,12 @@ p.resume-note { margin: 0 0 12px; }
 .match-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .match summary, .match-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; cursor: pointer; flex-wrap: wrap; }
 .match-row { cursor: default; }
+#fig-list .match-row { align-items: center; }
 .match-name { font-weight: 700; font-size: 1.05rem; }
+.match-who { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.match-photo { flex: none; display: block; width: 48px; height: 48px; border: var(--bw) solid var(--ink); border-radius: 50%; overflow: hidden; background: var(--paper); }
+.match-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+@media print { .match-photo { display: none; } }
 .sim { font-weight: 700; white-space: nowrap; background: var(--accent); color: var(--on-accent); border: var(--bw) solid var(--ink); border-radius: 999px; padding: 0 10px; font-size: .9rem; }
 .match details p { margin: 8px 0 0; }
 .share-row { display: flex; gap: 10px; flex-wrap: wrap; }

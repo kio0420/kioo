@@ -74,6 +74,8 @@ export interface Figure {
   /** English name of the country, for the English pages. */
   country_en?: string;
   lean?: string;
+  /** File name of a freely licensed portrait on Wikimedia Commons (no "File:" prefix). */
+  photo?: string;
   coords: Record<string, number | null | undefined>;
   sources?: Record<string, string>;
 }

@@ -121,6 +121,11 @@ for (const [list, name] of [[countries, 'country'], [parties, 'party'], [load('f
     if (name !== 'figure') expect(hasEn(x, 'period'), `${name} ${x.id}: needs an English period_en`);
   }
 }
+// A figure's photo is a Wikimedia Commons file name, loaded on the result page.
+for (const f of load('figures.json').figures) {
+  if (f.photo === undefined) continue;
+  expect(typeof f.photo === 'string' && /^[^/\\<>"#?|]+\.(jpe?g|png|webp|svg|tiff?)$/i.test(f.photo), `figure ${f.id}: photo "${f.photo}" is not a Commons file name`);
+}
 const allIds = [...countries, ...parties, ...load('figures.json').figures].map((x) => x.id);
 expect(new Set(allIds).size === allIds.length, 'countries/parties/figures: duplicate ids across files');
 
