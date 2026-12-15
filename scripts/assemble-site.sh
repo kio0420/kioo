@@ -22,3 +22,8 @@ cat dist/taipei-bus-pulse/config.js
 python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse-beta --beta \
   --stats-data="${TBP_STATS_DIR:-}"
 cp dist/taipei-bus-pulse/stops-*.json dist/taipei-bus-pulse-beta/ 2>/dev/null || true
+
+# Gamma copy: the beta plus the fixes from testing it (taipei-bus-pulse/web-gamma/); same stats.
+python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse-gamma --gamma \
+  --stats-data="${TBP_STATS_DIR:-}"
+cp dist/taipei-bus-pulse/stops-*.json dist/taipei-bus-pulse-gamma/ 2>/dev/null || true
