@@ -9,7 +9,10 @@ import type { Axis } from '..';
 // Every case lists the complete ranking (k = 100): [id, similarity]. Ties are in the original
 // (stable, array-order) sequence, which must not change.
 const ideologies = ideologiesJson as unknown as Ideology[];
-const figures = (figuresJson as unknown as { figures: Figure[] }).figures;
+// The snapshot covers the 15 figures that existed at the refactor; figures added later are left out
+// so that new data does not change these rankings.
+const SNAPSHOT_FIGURE_IDS = new Set(['fdr', 'sanders', 'palme', 'rawls', 'ardern', 'merkel', 'macron', 'blair', 'degaulle', 'lky', 'thatcher', 'reagan', 'hayek', 'ronpaul', 'abe']);
+const figures = (figuresJson as unknown as { figures: Figure[] }).figures.filter((f) => SNAPSHOT_FIGURE_IDS.has(f.id));
 const axes = axesJson as unknown as Axis[];
 const SUB = ['equality-markets', 'security-freedom', 'federal-unitary', 'democratic-autocratic', 'secular-religious', 'militarist-pacifist', 'planned-laissezfaire'];
 
