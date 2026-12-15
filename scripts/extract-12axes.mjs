@@ -292,6 +292,10 @@ for (let ax = 0; ax < 12; ax++) {
   axesOut[ax].labels_en = labels;
   axesOut[ax].labels_zh = [];
 }
+// Upstream's fifth label on Democratic vs Autocratic is "Bicemeral": a typo, and a count of parliament chambers
+// rather than a step towards autocracy. This project uses "Limited Democracy" (有限民主) there instead.
+const LABEL_FIXES = { 'democratic-autocratic': { 4: 'Limited Democracy' } };
+for (const a of axesOut) for (const [i, v] of Object.entries(LABEL_FIXES[a.id] ?? {})) a.labels_en[Number(i)] = v;
 
 const axes = axesOut.map((a) => ({
   id: a.id,

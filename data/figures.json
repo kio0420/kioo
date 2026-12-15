@@ -8,6 +8,7 @@
       "name_en": "Franklin D. Roosevelt",
       "name_zh": "富蘭克林·D·羅斯福",
       "country": "美國",
+      "country_en": "United States",
       "lean": "left",
       "coords": {
         "federal-unitary": 35,
@@ -38,6 +39,7 @@
       "name_en": "Bernie Sanders",
       "name_zh": "伯尼·桑德斯",
       "country": "美國",
+      "country_en": "United States",
       "lean": "left",
       "coords": {
         "federal-unitary": null,
@@ -69,6 +71,7 @@
       "name_en": "Olof Palme",
       "name_zh": "奧洛夫·帕爾梅",
       "country": "瑞典",
+      "country_en": "Sweden",
       "lean": "left",
       "coords": {
         "federal-unitary": null,
@@ -99,6 +102,7 @@
       "name_en": "John Rawls",
       "name_zh": "約翰·羅爾斯",
       "country": "美國",
+      "country_en": "United States",
       "lean": "left",
       "coords": {
         "federal-unitary": null,
@@ -129,6 +133,7 @@
       "name_en": "Jacinda Ardern",
       "name_zh": "傑辛達·阿爾登",
       "country": "紐西蘭",
+      "country_en": "New Zealand",
       "lean": "left",
       "coords": {
         "federal-unitary": null,
@@ -158,6 +163,7 @@
       "name_en": "Angela Merkel",
       "name_zh": "安格拉·梅克爾",
       "country": "德國",
+      "country_en": "Germany",
       "lean": "center",
       "coords": {
         "federal-unitary": null,
@@ -188,6 +194,7 @@
       "name_en": "Emmanuel Macron",
       "name_zh": "艾曼紐·馬克宏",
       "country": "法國",
+      "country_en": "France",
       "lean": "center",
       "coords": {
         "federal-unitary": null,
@@ -219,6 +226,7 @@
       "name_en": "Tony Blair",
       "name_zh": "東尼·布萊爾",
       "country": "英國",
+      "country_en": "United Kingdom",
       "lean": "center",
       "coords": {
         "federal-unitary": 60,
@@ -251,6 +259,7 @@
       "name_en": "Charles de Gaulle",
       "name_zh": "夏爾·戴高樂",
       "country": "法國",
+      "country_en": "France",
       "lean": "center",
       "coords": {
         "federal-unitary": null,
@@ -281,6 +290,7 @@
       "name_en": "Lee Kuan Yew",
       "name_zh": "李光耀",
       "country": "新加坡",
+      "country_en": "Singapore",
       "lean": "center",
       "coords": {
         "federal-unitary": null,
@@ -311,6 +321,7 @@
       "name_en": "Margaret Thatcher",
       "name_zh": "瑪格麗特·柴契爾",
       "country": "英國",
+      "country_en": "United Kingdom",
       "lean": "right",
       "coords": {
         "federal-unitary": 25,
@@ -342,6 +353,7 @@
       "name_en": "Ronald Reagan",
       "name_zh": "隆納·雷根",
       "country": "美國",
+      "country_en": "United States",
       "lean": "right",
       "coords": {
         "federal-unitary": 70,
@@ -373,6 +385,7 @@
       "name_en": "Friedrich Hayek",
       "name_zh": "弗里德里希·海耶克",
       "country": "奧地利／英國",
+      "country_en": "Austria / United Kingdom",
       "lean": "right",
       "coords": {
         "federal-unitary": 85,
@@ -402,6 +415,7 @@
       "name_en": "Ron Paul",
       "name_zh": "朗·保羅",
       "country": "美國",
+      "country_en": "United States",
       "lean": "right",
       "coords": {
         "federal-unitary": 90,
@@ -431,6 +445,7 @@
       "name_en": "Shinzo Abe",
       "name_zh": "安倍晉三",
       "country": "日本",
+      "country_en": "Japan",
       "lean": "right",
       "coords": {
         "federal-unitary": null,

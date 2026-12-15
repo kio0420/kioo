@@ -13,9 +13,12 @@ const axisCount = (id: string) => ideologies.filter((i) => typeof i.coords[id] =
 const axisCountList = () => axes.map((a) => `${axName(a.id)}：${axisCount(a.id)}`).join('；');
 const curCountries = () => countries.filter((c) => c.era === 'current').length;
 const histCountries = () => countries.length - curCountries();
-const partiesByCountry = (sep: string) => {
+const partiesByCountry = (sep: string, en = false) => {
   const m = new Map<string, number>();
-  for (const p of parties) m.set(p.country, (m.get(p.country) ?? 0) + 1);
+  for (const p of parties) {
+    const c = en ? p.country_en || p.country : p.country;
+    m.set(c, (m.get(c) ?? 0) + 1);
+  }
   return [...m].map(([c, n]) => `${escapeHtml(c)} ${n}`).join(sep);
 };
 const partyYears = () => {
@@ -181,7 +184,7 @@ function enHtml(): string {
 <p>"Closest countries" and "Closest parties" use the same formula: similarity = 100 − RMS over the axes where the entry has a number; an entry needs at least ${POLITY_MIN_SHARED} such axes, the top 5 are listed, and the number of axes compared is shown. Expanding an entry shows its values and the basis per axis. Only names, country and period are shown, no photos.</p>
 <ul>
 <li><b>Countries</b>: ${countries.length} entries, ${curCountries()} Current and ${histCountries()} Historical (two tabs on the result page). A country differs a lot between periods, so each entry states its period and is a separate item. Estimated from the constitutional system, main laws and policy direction of that country in that period.</li>
-<li><b>Parties</b>: ${parties.length}, only parties with a public platform or policy document; by country: ${partiesByCountry(', ')}. Each states the year of the edition used (${partyYears()} now). Parties change with elections and leadership; values describe only the year shown.</li>
+<li><b>Parties</b>: ${parties.length}, only parties with a public platform or policy document; by country: ${partiesByCountry(', ', true)}. Each states the year of the edition used (${partyYears()} now). Parties change with elections and leadership; values describe only the year shown.</li>
 </ul>
 <p>How estimated: the editors estimate, for each axis, the percentage leaning to the first pole (50 = neutral or mixed) from the general direction of public documents (constitutions, platforms, manifestos), using one standard for every camp and country; axes with no clear position are left blank, not set to 50. Each non-null value cites its basis, kept to the general direction plus the document name and year (no verbatim clauses or precise figures).</p>
 <p>Limits: these are <b>editorial estimates</b>, not official scores and <b>not copied from any other site</b>; they may be wrong, go out of date, and cannot cover every faction inside a party or country. The list is limited; absence from it says nothing about importance. Read results as "roughly resembles", not as a judgement of any party or country.</p>
