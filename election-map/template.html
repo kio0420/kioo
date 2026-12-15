@@ -359,6 +359,7 @@ footer a { color: inherit; }
   function houseRating(h) {
     const dF = (h.safeD || 0) + (h.likelyD || 0) + (h.leanD || 0);
     const rF = (h.safeR || 0) + (h.likelyR || 0) + (h.leanR || 0);
+    if (!dF && !rF && h.other) return "Other"; // only independents won (Vermont 1990–96)
     const m = (dF - rF) / (h.seats || 1);
     const a = Math.abs(m);
     if (m === 0) return "Toss-up";
@@ -716,7 +717,7 @@ footer a { color: inherit; }
     const cards = [];
     if (comp.pres) cards.push({ name: "總統（選舉人票）", D: comp.pres.D.ev, R: comp.pres.R.ev, total: year === "1960" ? 537 : 538, maj: year === "1960" ? 269 : 270, sub: `${comp.pres.D.name} ${comp.pres.D.pct}% · ${comp.pres.R.name} ${comp.pres.R.pct}%（普選票）${comp.pres.O ? ` · ${comp.pres.O.name} ${comp.pres.O.ev} 票` : ""}` });
     if (comp.senate) cards.push({ name: "參議院", D: (comp.senate.D || 0) + (comp.senate.I || 0), R: comp.senate.R || 0, total: 100, maj: 51, sub: comp.senate.I ? `民主含 ${comp.senate.I} 名無黨籍` : "", tieR: year !== "2020" });
-    if (comp.house) cards.push({ name: "眾議院", D: comp.house.D, R: comp.house.R, total: 435, maj: 218, sub: "" });
+    if (comp.house) cards.push({ name: "眾議院", D: comp.house.D, R: comp.house.R, total: 435, maj: 218, sub: comp.house.I ? `另有 ${comp.house.I} 名無黨籍` : "" });
     $("proj").innerHTML = cards.map((c) => {
       // Senate ties go to the Vice President's party (Harris in 2021–25, Vance from 2025).
       const dCtl = c.D >= c.maj || (c.D === 50 && !c.tieR), rCtl = c.R >= c.maj || (c.R === 50 && c.tieR);
@@ -891,7 +892,7 @@ footer a { color: inherit; }
       return;
     }
     key.innerHTML = (isResult() ? `<span><b>勝選差距</b>（大勝 ≥15、勝 5–15、險勝 &lt;5 個百分點）</span>` : zoom ? `<span><b>選區評級</b></span>` : "") + RATINGS.filter((k) => !isResult() || k !== "Toss-up" || (chamber === "house" && !zoom)).map((k) => `<span><i style="background:var(${RATING_VAR[k]})"></i>${RATING_ZH[k]}</span>`).join("") +
-      (Object.keys(GEO).some((ab) => (rec(ab) || {}).rating === "Other") ? `<span><i style="background:var(--other)"></i>第三勢力勝</span>` : "") +
+      (Object.keys(GEO).some((ab) => ratingOf(rec(ab)) === "Other") ? `<span><i style="background:var(--other)"></i>第三勢力勝</span>` : "") +
       (chamber !== "house" && !zoom ? `<span><i style="background:var(--empty)"></i>本次${chamber === "pres" ? "未投票" : "不改選"}</span>` : "");
   }
 
@@ -1009,7 +1010,7 @@ footer a { color: inherit; }
     if (!d) return `<div class="dcard"><h3>${esc(dName(ab, n))}</h3><p class="sub">尚無此選區資料</p></div>`;
     if (isResult()) return `<div class="dcard"><h3>${esc(dName(ab, n))} ${chipFor(d.rating)}${flipTag(d)}</h3>
       <div class="grid2"><span>當選：<b>${esc(d.incumbent || "–")}</b>（${esc(d.incumbentParty || "?")}）</span></div>
-      ${d.uncontested ? `<p class="sub">無對手</p>` : `<div class="grid2"><span style="color:var(--dem)">民主 <b>${esc(d.dPct ?? "–")}%</b></span><span style="color:var(--rep)">共和 <b>${esc(d.rPct ?? "–")}%</b></span></div>`}
+      ${d.uncontested ? `<p class="sub">無對手</p>` : `<div class="grid2">${typeof d.iPct === "number" ? `<span style="color:var(--ind)">無黨籍 <b>${esc(d.iPct)}%</b></span>` : ""}<span style="color:var(--dem)">民主 <b>${esc(d.dPct ?? "–")}%</b></span><span style="color:var(--rep)">共和 <b>${esc(d.rPct ?? "–")}%</b></span></div>`}
       ${d.note ? `<p class="note">${esc(d.note)}</p>` : ""}</div>`;
     const rt = RATINGS.includes(d.rating) ? d.rating : null;
     const inc = d.incumbent && d.incumbent !== "open" ? `${esc(d.incumbent)}（${esc(d.incumbentParty || "?")}）` : "開放席次";
@@ -1021,12 +1022,14 @@ footer a { color: inherit; }
       <p class="src">${d.basis === "lean" ? "依選區政黨傾向判定為穩固席次" : "評級：Cook Political Report"}</p></div>`;
   }
   function districtList(ab) {
-    const gap = (d) => (isResult() ? (d.uncontested ? 999 : Math.abs((d.dPct ?? 0) - (d.rPct ?? 0))) : Math.abs(SCORE[d.rating] ?? 9));
+    // An independent winner's margin is over the better of the two party candidates.
+    const iGap = (d) => d.iPct - Math.max(d.dPct ?? 0, d.rPct ?? 0);
+    const gap = (d) => (isResult() ? (d.uncontested ? 999 : typeof d.iPct === "number" ? iGap(d) : Math.abs((d.dPct ?? 0) - (d.rPct ?? 0))) : Math.abs(SCORE[d.rating] ?? 9));
     const ds = Object.values(districtsOf(ab)).sort((a, b) => gap(a) - gap(b) || a.district - b.district);
     if (!ds.length || ds.length === 1) return "";
-    const right = (d) => (isActual() ? actualShort(actualOfDistrict(ab, d.district)) || d.pvi || "" : isResult() ? (d.uncontested ? "無對手" : typeof d.dPct === "number" && typeof d.rPct === "number" ? fmtM(d.dPct - d.rPct) : "") : d.pvi || "");
+    const right = (d) => (isActual() ? actualShort(actualOfDistrict(ab, d.district)) || d.pvi || "" : isResult() ? (d.uncontested ? "無對手" : typeof d.iPct === "number" ? "I+" + Math.round(iGap(d) * 10) / 10 : typeof d.dPct === "number" && typeof d.rPct === "number" ? fmtM(d.dPct - d.rPct) : "") : d.pvi || "");
     return `<div><p class="sub"><b>眾議院選區</b>（由最競爭的排起，點擊查看）</p><div class="list">${ds.map((d) =>
-      `<button class="row drow" data-n="${esc(d.district)}"><span class="ab">${esc(d.district)}</span><span>${esc(d.incumbent && d.incumbent !== "open" ? d.incumbent : "開放席次")}${flipTag(d)}<br>${RATINGS.includes(d.rating) ? chipFor(d.rating) : ""}</span><span class="mg">${esc(right(d))}</span></button>`).join("")}</div></div>`;
+      `<button class="row drow" data-n="${esc(d.district)}"><span class="ab">${esc(d.district)}</span><span>${esc(d.incumbent && d.incumbent !== "open" ? d.incumbent : "開放席次")}${flipTag(d)}<br>${RATINGS.includes(d.rating) || d.rating === "Other" ? chipFor(d.rating) : ""}</span><span class="mg">${esc(right(d))}</span></button>`).join("")}</div></div>`;
   }
 
   function partyList(p) {
@@ -1060,7 +1063,7 @@ footer a { color: inherit; }
       <div class="grid2"><span>民主 <b>${t.D}</b></span><span>共和 <b>${t.R}</b></span></div>
       ${close.length ? `<div><p class="sub"><b>差距最小</b></p><div class="list">${close.map(row).join("")}</div></div>` : ""}
       ${flips.length && chamber !== "house" ? `<div><p class="sub"><b>翻盤</b>（席次易黨）</p><div class="list">${flips.map(row).join("")}</div></div>` : ""}
-      ${hFlips.length ? `<div><p class="sub"><b>翻盤選區</b>（${hFlips.length} 席）</p><p class="note">${hFlips.map((x) => esc(x.d.id) + "（" + (x.d.incumbentParty === "D" ? "民→" : "共→") + "）").join("、").replace(/（民→）/g, "（轉民主）").replace(/（共→）/g, "（轉共和）")}</p></div>` : ""}
+      ${hFlips.length ? `<div><p class="sub"><b>翻盤選區</b>（${hFlips.length} 席）</p><p class="note">${hFlips.map((x) => esc(x.d.id) + "（轉" + (x.d.incumbentParty === "D" ? "民主" : x.d.incumbentParty === "I" ? "無黨籍" : "共和") + "）").join("、")}</p></div>` : ""}
       <p class="src">資料來源：${esc((hist().sources || []).join("、") || "官方選舉結果")}</p>`;
   }
 
@@ -1155,7 +1158,7 @@ footer a { color: inherit; }
 
   function render() {
     document.querySelectorAll(".tab[role=tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.ch === chamber)));
-    // Past years show only the offices the dataset covers (no President before 2000, Governor before 1996, House 1982–96).
+    // Past years show only the offices the dataset covers (no President before 2000, Governor before 1996; House 1982–96 comes from a separate file).
     document.querySelectorAll(".tab[role=tab]").forEach((t) => { t.hidden = !hasChamber(t.dataset.ch); });
     $("h1-text").textContent = isActual() ? "2026 期中選舉結果" : yearLabel(year)[0]; $("h1-date").textContent = yearLabel(year)[1];
     document.querySelectorAll(".party .hint").forEach((h) => { h.textContent = isResult() ? "點擊看勝選州" : "點擊看優勢選區"; });
