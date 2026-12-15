@@ -7,7 +7,6 @@ const SITES = [
   { href: 'axes.html', key: 'Axes' },
   { href: 'tarot/', key: 'Tarot' },
   { href: 'election-map/', key: 'Map' },
-  { href: 'council/', key: 'Council' },
   { href: 'us-election-map/', key: 'UsMap' },
   { href: 'taipei-bus-pulse/', key: 'Bus' },
   { href: 'china-map/', key: 'China' },

@@ -151,8 +151,9 @@ async function main() {
 
   // ---- maps: normal load and prototype-key hashes
   for (const [name, url] of [
-    ['council', 'council/'], ['council #constructor', 'council/#/新北市/第5選舉區/6/constructor'],
+    ['council (old URL)', 'council/'], ['council #constructor (old URL)', 'council/#/新北市/第5選舉區/6/constructor'],
     ['election-map', 'election-map/'], ['election-map #constructor', 'election-map/#constructor'],
+    ['election-map #議員', 'election-map/#議員/新北市/第5選舉區/6/B'], ['election-map #議員/constructor', 'election-map/#議員/constructor/constructor/constructor/constructor'],
     ['us-election-map', 'us-election-map/'], ['us-election-map #constructor', 'us-election-map/#constructor'],
     ['china-map', 'china-map/'], ['china-map #constructor', 'china-map/#constructor'], ['china-map #110108', 'china-map/#110108'],
     ['ancient-world', 'ancient-world/'], ['ancient-world ?year=-221', 'ancient-world/?year=-221'], ['ancient-world ?year=100', 'ancient-world/?year=100'], ['ancient-world ?year=500', 'ancient-world/?year=500'], ['ancient-world ?year=constructor', 'ancient-world/?year=constructor'],
@@ -165,6 +166,23 @@ async function main() {
     check(!/function Object|is not a function|\[object Object\]/.test(text), `${name}: page renders`);
     check(p.errors.length === 0, `${name}: no page errors ${p.errors.length ? JSON.stringify(p.errors.slice(0, 2)) : ''}`);
   }
+
+  // ---- election-map: the council analysis is a tab of the page; old /council/ URLs land on it
+  p = await page();
+  await p.goto(base + encodeURI('council/#/新北市/第5選舉區/6/A'));
+  await p.waitForURL(/election-map\/#/, { timeout: 15000 });
+  check((await p.evaluate(() => decodeURIComponent(location.hash))) === '#議員/新北市/第5選舉區/6/A', 'council: old URL redirects to the election-map council tab');
+  await p.locator('#vCouncil #main svg').first().waitFor({ timeout: 15000 });
+  check(await p.isHidden('#vMap'), 'election-map: council tab hides the map view');
+  await p.click('#vtMap');
+  await p.locator('#map path.c').first().waitFor({ timeout: 15000 });
+  check(await p.isHidden('#vCouncil') && await p.isVisible('#map'), 'election-map: map tab shows the map again');
+  await p.click('#list .row[data-id="臺中市"]');
+  await p.locator('#detail h2', { hasText: '臺中市' }).waitFor({ timeout: 15000 });
+  await p.click('#detail a.xlink');
+  await p.waitForFunction(() => decodeURIComponent(location.hash).startsWith('#議員/臺中市/'), null, { timeout: 15000 });
+  check(await p.isVisible('#vCouncil'), 'election-map: county link opens the council tab for that county');
+  clean(p, 'election-map tabs');
 
   // ---- ancient-world what-if: two rounds against the mock API, undo, resume after reload
   p = await page();

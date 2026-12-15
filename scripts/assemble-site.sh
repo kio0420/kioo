@@ -5,9 +5,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-mkdir -p dist/council
-cp -r council/index.html council/web council/data dist/council/
-rm -rf dist/council/data/long
+# 議員選區分析是九合一選舉地圖的一個分頁：程式與資料放在 election-map/council/，
+# 舊網址 /council/ 只留轉址頁（council/index.html）。
+mkdir -p dist/election-map/council dist/council
+cp -r council/web council/data dist/election-map/council/
+rm -rf dist/election-map/council/data/long
+cp council/index.html dist/council/index.html
 
 # Validates TBP_API_BASE (https only) and adds its origin to the bus map's CSP.
 python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse --stop-snapshots

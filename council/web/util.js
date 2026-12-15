@@ -93,8 +93,10 @@ export function hueOf(hex) {
   return (h * 60 + 360) % 360;
 }
 export function complement(hex) { return hsl2hex((hueOf(hex) + 180) % 360, 55, 48); }
+let themeRoot = null; // 色彩變數所在的元素（議員分頁的 shadow host）
+export function setThemeRoot(e) { themeRoot = e; }
 export function theme() {
-  const cs = getComputedStyle(document.documentElement);
+  const cs = getComputedStyle(themeRoot || document.documentElement);
   const g = (n) => cs.getPropertyValue(n).trim();
   return { bg: g('--bg'), surface: g('--surface'), ink: g('--ink'), neutral: g('--neutral'), dark: g('--is-dark') === '1' };
 }
