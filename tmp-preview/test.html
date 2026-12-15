@@ -1,0 +1,930 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Card image test</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap"></head><body style="margin:0;background:#fff;font:14px sans-serif"><div id="out"></div><script>Promise.all(["400","700","900"].map(w=>document.fonts.load(w+" 40px \"Noto Sans TC\"","十二向度"))).finally(()=>{// ../../src/repo/src/ui/commons.ts
+var UPLOAD = "https://upload.wikimedia.org/wikipedia/commons/";
+var THUMB_WIDTHS = [120, 250, 330, 500, 960];
+var S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+var K = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 2 ** 32) >>> 0);
+function md5(text) {
+  const bytes = Array.from(new TextEncoder().encode(text));
+  const bitLen = bytes.length * 8;
+  bytes.push(128);
+  while (bytes.length % 64 !== 56)
+    bytes.push(0);
+  for (let i = 0;i < 8; i++)
+    bytes.push(i < 4 ? bitLen >>> 8 * i & 255 : Math.floor(bitLen / 2 ** (8 * i)) & 255);
+  let a0 = 1732584193, b0 = 4023233417, c0 = 2562383102, d0 = 271733878;
+  const m = new Array(16);
+  for (let off = 0;off < bytes.length; off += 64) {
+    for (let i = 0;i < 16; i++) {
+      const j = off + i * 4;
+      m[i] = (bytes[j] | bytes[j + 1] << 8 | bytes[j + 2] << 16 | bytes[j + 3] << 24) >>> 0;
+    }
+    let a = a0, b = b0, c = c0, d = d0;
+    for (let i = 0;i < 64; i++) {
+      let f, g;
+      if (i < 16) {
+        f = b & c | ~b & d;
+        g = i;
+      } else if (i < 32) {
+        f = d & b | ~d & c;
+        g = (5 * i + 1) % 16;
+      } else if (i < 48) {
+        f = b ^ c ^ d;
+        g = (3 * i + 5) % 16;
+      } else {
+        f = c ^ (b | ~d);
+        g = 7 * i % 16;
+      }
+      const tmp = d;
+      d = c;
+      c = b;
+      const sum = a + f + K[i] + m[g] >>> 0;
+      const sh = S[(i >> 4) * 4 + i % 4];
+      b = b + (sum << sh | sum >>> 32 - sh) >>> 0;
+      a = tmp;
+    }
+    a0 = a0 + a >>> 0;
+    b0 = b0 + b >>> 0;
+    c0 = c0 + c >>> 0;
+    d0 = d0 + d >>> 0;
+  }
+  return [a0, b0, c0, d0].map((w) => [0, 8, 16, 24].map((s) => (w >>> s & 255).toString(16).padStart(2, "0")).join("")).join("");
+}
+function canonical(file) {
+  const n = file.trim().replace(/ /g, "_");
+  return n.charAt(0).toUpperCase() + n.slice(1);
+}
+function hashPath(file) {
+  const name = canonical(file);
+  const h = md5(name);
+  return { dir: `${h[0]}/${h.slice(0, 2)}/`, enc: encodeURIComponent(name), name };
+}
+function commonsOriginal(file) {
+  const { dir, enc } = hashPath(file);
+  return `${UPLOAD}${dir}${enc}`;
+}
+function commonsThumb(file, width) {
+  const { dir, enc, name } = hashPath(file);
+  const ext = (name.split(".").pop() ?? "").toLowerCase();
+  let thumb = `${width}px-${enc}`;
+  if (ext === "svg")
+    thumb += ".png";
+  else if (ext === "tif" || ext === "tiff")
+    thumb = `lossy-page1-${width}px-${enc}.jpg`;
+  return `${UPLOAD}thumb/${dir}${enc}/${thumb}`;
+}
+function commonsCandidates(file, width) {
+  const widths = THUMB_WIDTHS.filter((w) => w <= width).reverse();
+  if (!widths.length)
+    widths.push(THUMB_WIDTHS[0]);
+  const out = widths.slice(0, 3).map((w) => commonsThumb(file, w));
+  if (/\.(jpe?g|png|gif|webp)$/i.test(file))
+    out.push(commonsOriginal(file));
+  return out;
+}
+
+// ../../src/repo/src/ui/qr.ts
+var MAX_VERSION = 10;
+var EC_PER_BLOCK = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
+var NUM_BLOCKS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+var ECC_M_BITS = 0;
+function rawDataModules(ver) {
+  let n = (16 * ver + 128) * ver + 64;
+  if (ver >= 2) {
+    const align = Math.floor(ver / 7) + 2;
+    n -= (25 * align - 10) * align - 55;
+    if (ver >= 7)
+      n -= 36;
+  }
+  return n;
+}
+function dataCapacity(ver) {
+  return Math.floor(rawDataModules(ver) / 8) - EC_PER_BLOCK[ver] * NUM_BLOCKS[ver];
+}
+function gfMul(x, y) {
+  let z = 0;
+  for (let i = 7;i >= 0; i--) {
+    z = z << 1 ^ (z >>> 7) * 285;
+    z ^= (y >>> i & 1) * x;
+  }
+  return z & 255;
+}
+function rsDivisor(degree) {
+  const r = new Array(degree).fill(0);
+  r[degree - 1] = 1;
+  let root = 1;
+  for (let i = 0;i < degree; i++) {
+    for (let j = 0;j < r.length; j++) {
+      r[j] = gfMul(r[j], root);
+      if (j + 1 < r.length)
+        r[j] ^= r[j + 1];
+    }
+    root = gfMul(root, 2);
+  }
+  return r;
+}
+function rsRemainder(data, degree) {
+  const div = rsDivisor(degree);
+  const r = new Array(degree).fill(0);
+  for (const b of data) {
+    const f = b ^ r.shift();
+    r.push(0);
+    div.forEach((c, i) => {
+      r[i] ^= gfMul(c, f);
+    });
+  }
+  return r;
+}
+function formatBits(mask, eccBits = ECC_M_BITS) {
+  const data = eccBits << 3 | mask;
+  let rem = data;
+  for (let i = 0;i < 10; i++)
+    rem = rem << 1 ^ (rem >>> 9) * 1335;
+  return (data << 10 | rem) ^ 21522;
+}
+function versionBits(ver) {
+  let rem = ver;
+  for (let i = 0;i < 12; i++)
+    rem = rem << 1 ^ (rem >>> 11) * 7973;
+  return ver << 12 | rem;
+}
+var bit = (x, i) => (x >>> i & 1) !== 0;
+function alignmentPositions(ver, size) {
+  if (ver === 1)
+    return [];
+  const n = Math.floor(ver / 7) + 2;
+  const step = Math.ceil((ver * 4 + 4) / (n * 2 - 2)) * 2;
+  const out = [6];
+  for (let pos = size - 7;out.length < n; pos -= step)
+    out.splice(1, 0, pos);
+  return out;
+}
+function utf8(s) {
+  return Array.from(new TextEncoder().encode(s));
+}
+function dataCodewords(bytes, ver) {
+  const cap = dataCapacity(ver);
+  const bits = [];
+  const put = (v, len) => {
+    for (let i = len - 1;i >= 0; i--)
+      bits.push(v >>> i & 1);
+  };
+  put(4, 4);
+  put(bytes.length, ver <= 9 ? 8 : 16);
+  for (const b of bytes)
+    put(b, 8);
+  put(0, Math.min(4, cap * 8 - bits.length));
+  put(0, (8 - bits.length % 8) % 8);
+  const out = [];
+  for (let i = 0;i < bits.length; i += 8)
+    out.push(bits.slice(i, i + 8).reduce((a, b) => a << 1 | b, 0));
+  for (let pad = 236;out.length < cap; pad ^= 236 ^ 17)
+    out.push(pad);
+  return out;
+}
+function interleave(data, ver) {
+  const nBlocks = NUM_BLOCKS[ver];
+  const ecLen = EC_PER_BLOCK[ver];
+  const total = Math.floor(rawDataModules(ver) / 8);
+  const nShort = nBlocks - total % nBlocks;
+  const shortLen = Math.floor(total / nBlocks);
+  const blocks = [];
+  for (let i = 0, k = 0;i < nBlocks; i++) {
+    const len = shortLen - ecLen + (i < nShort ? 0 : 1);
+    const d = data.slice(k, k + len);
+    k += len;
+    blocks.push({ d, e: rsRemainder(d, ecLen) });
+  }
+  const out = [];
+  for (let i = 0;i <= shortLen - ecLen; i++)
+    for (const b of blocks)
+      if (i < b.d.length)
+        out.push(b.d[i]);
+  for (let i = 0;i < ecLen; i++)
+    for (const b of blocks)
+      out.push(b.e[i]);
+  return out;
+}
+var MASKS = [
+  (x, y) => (x + y) % 2 === 0,
+  (_x, y) => y % 2 === 0,
+  (x) => x % 3 === 0,
+  (x, y) => (x + y) % 3 === 0,
+  (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0,
+  (x, y) => x * y % 2 + x * y % 3 === 0,
+  (x, y) => (x * y % 2 + x * y % 3) % 2 === 0,
+  (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0
+];
+function penalty(m) {
+  const size = m.length;
+  let score = 0;
+  const lines = [];
+  for (let y = 0;y < size; y++)
+    lines.push(m[y].slice());
+  for (let x = 0;x < size; x++)
+    lines.push(m.map((row) => row[x]));
+  const finderLike = [true, false, true, true, true, false, true];
+  for (const line of lines) {
+    let run = 1;
+    for (let i = 1;i <= line.length; i++) {
+      if (i < line.length && line[i] === line[i - 1]) {
+        run++;
+        continue;
+      }
+      if (run >= 5)
+        score += run - 2;
+      run = 1;
+    }
+    for (let i = 0;i + 7 <= line.length; i++) {
+      if (!finderLike.every((v, j) => line[i + j] === v))
+        continue;
+      const lightBefore = [1, 2, 3, 4].every((j) => i - j < 0 || !line[i - j]);
+      const lightAfter = [0, 1, 2, 3].every((j) => i + 7 + j >= line.length || !line[i + 7 + j]);
+      if (lightBefore || lightAfter)
+        score += 40;
+    }
+  }
+  for (let y = 0;y + 1 < size; y++) {
+    for (let x = 0;x + 1 < size; x++) {
+      const c = m[y][x];
+      if (c === m[y][x + 1] && c === m[y + 1][x] && c === m[y + 1][x + 1])
+        score += 3;
+    }
+  }
+  let dark = 0;
+  for (const row of m)
+    for (const c of row)
+      if (c)
+        dark++;
+  const total = size * size;
+  score += Math.ceil(Math.abs(dark * 20 - total * 10) / total - 1) * 10;
+  return score;
+}
+function encodeQr(text, mask) {
+  const bytes = utf8(text);
+  let ver = 1;
+  const need = (v) => 4 + (v <= 9 ? 8 : 16) + bytes.length * 8;
+  while (ver <= MAX_VERSION && need(ver) > dataCapacity(ver) * 8)
+    ver++;
+  if (ver > MAX_VERSION)
+    return null;
+  const size = ver * 4 + 17;
+  const mod = Array.from({ length: size }, () => new Array(size).fill(false));
+  const fn = Array.from({ length: size }, () => new Array(size).fill(false));
+  const set = (x, y, dark) => {
+    mod[y][x] = dark;
+    fn[y][x] = true;
+  };
+  for (let i = 0;i < size; i++) {
+    set(6, i, i % 2 === 0);
+    set(i, 6, i % 2 === 0);
+  }
+  for (const [cx, cy] of [[3, 3], [size - 4, 3], [3, size - 4]]) {
+    for (let dy = -4;dy <= 4; dy++) {
+      for (let dx = -4;dx <= 4; dx++) {
+        const x = cx + dx, y = cy + dy;
+        if (x < 0 || y < 0 || x >= size || y >= size)
+          continue;
+        const d = Math.max(Math.abs(dx), Math.abs(dy));
+        set(x, y, d !== 2 && d !== 4);
+      }
+    }
+  }
+  const al = alignmentPositions(ver, size);
+  al.forEach((ax, i) => al.forEach((ay, j) => {
+    if (i === 0 && j === 0 || i === 0 && j === al.length - 1 || i === al.length - 1 && j === 0)
+      return;
+    for (let dy = -2;dy <= 2; dy++)
+      for (let dx = -2;dx <= 2; dx++)
+        set(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+  }));
+  const drawFormat = (m) => {
+    const b = formatBits(m);
+    for (let i = 0;i <= 5; i++)
+      set(8, i, bit(b, i));
+    set(8, 7, bit(b, 6));
+    set(8, 8, bit(b, 7));
+    set(7, 8, bit(b, 8));
+    for (let i = 9;i < 15; i++)
+      set(14 - i, 8, bit(b, i));
+    for (let i = 0;i < 8; i++)
+      set(size - 1 - i, 8, bit(b, i));
+    for (let i = 8;i < 15; i++)
+      set(8, size - 15 + i, bit(b, i));
+    set(8, size - 8, true);
+  };
+  drawFormat(0);
+  if (ver >= 7) {
+    const b = versionBits(ver);
+    for (let i = 0;i < 18; i++) {
+      const a = size - 11 + i % 3, c = Math.floor(i / 3);
+      set(a, c, bit(b, i));
+      set(c, a, bit(b, i));
+    }
+  }
+  const cw = interleave(dataCodewords(bytes, ver), ver);
+  let k = 0;
+  for (let right = size - 1;right >= 1; right -= 2) {
+    if (right === 6)
+      right = 5;
+    for (let v = 0;v < size; v++) {
+      for (let j = 0;j < 2; j++) {
+        const x = right - j;
+        const up = (right + 1 & 2) === 0;
+        const y = up ? size - 1 - v : v;
+        if (fn[y][x] || k >= cw.length * 8)
+          continue;
+        mod[y][x] = bit(cw[k >>> 3], 7 - (k & 7));
+        k++;
+      }
+    }
+  }
+  const apply = (m) => {
+    const out = mod.map((row) => row.slice());
+    for (let y = 0;y < size; y++)
+      for (let x = 0;x < size; x++)
+        if (!fn[y][x] && MASKS[m](x, y))
+          out[y][x] = !out[y][x];
+    return out;
+  };
+  const finish = (m) => {
+    drawFormat(m);
+    return apply(m);
+  };
+  let best = mask ?? 0;
+  if (mask === undefined) {
+    let bestScore = Infinity;
+    for (let m = 0;m < 8; m++) {
+      const s = penalty(finish(m));
+      if (s < bestScore) {
+        bestScore = s;
+        best = m;
+      }
+    }
+  }
+  return { version: ver, mask: best, size, modules: finish(best) };
+}
+
+// ../../src/repo/src/ui/share-card.ts
+var CARD_W = 1080;
+var CARD_H = 1920;
+var FONT = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif';
+var WHITE = "#ffffff";
+var MUTED = "rgba(255,255,255,0.72)";
+var THEMES = {
+  al: { bg: "#6e211c", panel: "#561813", accent: "#f5ab9f", tint: "#e5787a" },
+  ar: { bg: "#183663", panel: "#11284b", accent: "#a7c7f5", tint: "#64aee8" },
+  ll: { bg: "#0e4a2c", panel: "#0a3a22", accent: "#8fe0ae", tint: "#8fd17e" },
+  lr: { bg: "#5e4710", panel: "#47350a", accent: "#f3d985", tint: "#e6d75c" },
+  c: { bg: "#43306a", panel: "#33244f", accent: "#cdb9f2", tint: "#b9a3e3" }
+};
+var AXIS_COLORS = [
+  "#e0703a",
+  "#2aa79b",
+  "#dfe9e3",
+  "#d9505f",
+  "#3f8fd8",
+  "#dfe9e3",
+  "#d9483b",
+  "#9b4fc2",
+  "#dfe9e3",
+  "#e0703a",
+  "#e0559a",
+  "#5f7fc9"
+];
+function posterQuadrant(x, y) {
+  if (Math.abs(x - 50) < 8 && Math.abs(y - 50) < 8)
+    return "c";
+  return (y >= 50 ? "a" : "l") + (x >= 50 ? "r" : "l");
+}
+var NO_LINE_START = "。，、；：！？．）」』》〉】,.;:!?)";
+var isCjk = (ch) => /[⺀-鿿豈-﫿＀-￯　-〿]/.test(ch);
+function fitText(measure, s, maxWidth) {
+  if (measure(s) <= maxWidth)
+    return s;
+  const out = Array.from(s);
+  while (out.length > 0 && measure(out.join("") + "…") > maxWidth)
+    out.pop();
+  return out.join("").trimEnd() + "…";
+}
+function wrapText(measure, text, maxWidth, maxLines) {
+  const lines = [];
+  let line = "";
+  for (const ch of Array.from(text.replace(/\s+/g, " ").trim())) {
+    if (measure(line + ch) <= maxWidth || line === "" || NO_LINE_START.includes(ch)) {
+      line += ch;
+      continue;
+    }
+    const sp = line.lastIndexOf(" ");
+    if (!isCjk(ch) && !isCjk(line[line.length - 1]) && sp > 0 && ch !== " ") {
+      lines.push(line.slice(0, sp));
+      line = line.slice(sp + 1) + ch;
+    } else {
+      lines.push(line.trimEnd());
+      line = ch === " " ? "" : ch;
+    }
+  }
+  if (line)
+    lines.push(line);
+  if (lines.length <= maxLines)
+    return lines;
+  const kept = lines.slice(0, maxLines);
+  kept[maxLines - 1] = fitText(measure, kept[maxLines - 1] + "…", maxWidth);
+  return kept;
+}
+function setFont(ctx, size, weight = 400) {
+  ctx.font = `${weight} ${size}px ${FONT}`;
+}
+function roundRect(ctx, x, y, w, h, r) {
+  const [tl, tr, br, bl] = typeof r === "number" ? [r, r, r, r] : r;
+  ctx.beginPath();
+  ctx.moveTo(x + tl, y);
+  ctx.arcTo(x + w, y, x + w, y + h, tr);
+  ctx.arcTo(x + w, y + h, x, y + h, br);
+  ctx.arcTo(x, y + h, x, y, bl);
+  ctx.arcTo(x, y, x + w, y, tl);
+  ctx.closePath();
+}
+var clampPct = (n) => Math.round(Math.min(100, Math.max(0, n)));
+function picSize(img) {
+  const el = img;
+  const w = Number(el.naturalWidth || img.width || 0);
+  const h = Number(el.naturalHeight || img.height || 0);
+  return [w, h];
+}
+function drawCover(ctx, img, x, y, w, h, focusY = 0.5) {
+  const [iw, ih] = picSize(img);
+  if (!iw || !ih)
+    return;
+  const scale = Math.max(w / iw, h / ih);
+  const sw = w / scale, sh = h / scale;
+  const sx = (iw - sw) / 2, sy = (ih - sh) * focusY;
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+}
+function drawShareCard(ctx, d, images) {
+  const PAD = 64;
+  const W = CARD_W - PAD * 2;
+  const th = THEMES[posterQuadrant(d.compass.x, d.compass.y)];
+  const big = images?.big ?? new Map;
+  const small = images?.small ?? new Map;
+  const meas = (size, weight = 400) => (s) => {
+    setFont(ctx, size, weight);
+    return ctx.measureText(s).width;
+  };
+  const text = (s, x, y, size, weight, color, maxW, align = "left") => {
+    setFont(ctx, size, weight);
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.fillText(fitText(meas(size, weight), s, maxW), x, y);
+    ctx.textAlign = "left";
+  };
+  const panel = (x, y, w, h) => {
+    ctx.fillStyle = th.panel;
+    roundRect(ctx, x, y, w, h, 30);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.10)";
+    ctx.lineWidth = 2;
+    roundRect(ctx, x, y, w, h, 30);
+    ctx.stroke();
+  };
+  const initial = (name) => Array.from(name.trim())[0] ?? "";
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
+  ctx.fillStyle = th.bg;
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+  ctx.fillStyle = "rgba(255,255,255,0.06)";
+  ctx.beginPath();
+  ctx.arc(CARD_W, 110, 420, 0, Math.PI * 2);
+  ctx.fill();
+  setFont(ctx, 56, 700);
+  const siteW = Math.min(ctx.measureText(d.siteName).width, W / 2);
+  text(d.siteName, PAD, 122, 56, 700, WHITE, W / 2);
+  setFont(ctx, 34, 700);
+  const resW = Math.min(ctx.measureText(d.resultLabel).width, W / 3);
+  text(d.resultLabel, PAD + W, 112, 34, 700, MUTED, W / 3, "right");
+  ctx.strokeStyle = "rgba(255,255,255,0.4)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(PAD + siteW + 32, 100);
+  ctx.lineTo(PAD + W - resW - 32, 100);
+  ctx.stroke();
+  const label = [d.quadrantLabel, d.twLabel].filter(Boolean).join(" · ");
+  let y = 212;
+  if (label)
+    text(label, PAD, y, 34, 700, th.accent, W);
+  const ts = [96, 84, 72, 60].find((sz) => wrapText(meas(sz, 900), d.typeName, W, 3).length <= 2) ?? 60;
+  y += Math.round(ts * 1.02);
+  for (const ln of wrapText(meas(ts, 900), d.typeName, W, 2)) {
+    text(ln, PAD, y, ts, 900, WHITE, W);
+    y += Math.round(ts * 1.1);
+  }
+  const ideo = d.ideologies[0];
+  if (ideo) {
+    y += 52 - Math.round(ts * 1.1);
+    const pct = `${clampPct(ideo.sim)}%`;
+    setFont(ctx, 32, 700);
+    const pw = ctx.measureText(pct).width;
+    const lead = `${d.ideoTitle}：`;
+    setFont(ctx, 32, 400);
+    const lw = Math.min(ctx.measureText(lead).width, W / 2);
+    text(lead, PAD, y, 32, 400, MUTED, W / 2);
+    text(ideo.name, PAD + lw, y, 32, 700, WHITE, W - lw - pw - 20);
+    setFont(ctx, 32, 700);
+    const nw = Math.min(ctx.measureText(fitText(meas(32, 700), ideo.name, W - lw - pw - 20)).width, W - lw - pw - 20);
+    text(pct, PAD + lw + nw + 16, y, 32, 700, th.accent, pw + 4);
+  }
+  const MY = Math.min(470, Math.max(360, Math.round(y + 40)));
+  const MB = 1110;
+  const MH = MB - MY;
+  const LX = PAD, LW = 400, RX = PAD + LW + 24, RW = W - LW - 24;
+  panel(LX, MY, LW, MH);
+  const hero = d.figures[0];
+  const TA = 236;
+  const PH = MH - TA;
+  if (hero) {
+    const img = hero.pic ? big.get(hero.pic) : undefined;
+    ctx.save();
+    roundRect(ctx, LX, MY, LW, PH, [30, 30, 0, 0]);
+    ctx.clip();
+    if (img) {
+      drawCover(ctx, img, LX, MY, LW, PH, 0.18);
+      ctx.globalCompositeOperation = "saturation";
+      ctx.fillStyle = "#808080";
+      roundRect(ctx, LX, MY, LW, PH, 0);
+      ctx.fill();
+      ctx.globalCompositeOperation = "color";
+      ctx.globalAlpha = 0.45;
+      ctx.fillStyle = th.bg;
+      roundRect(ctx, LX, MY, LW, PH, 0);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+    } else {
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      roundRect(ctx, LX, MY, LW, PH, 0);
+      ctx.fill();
+      text(initial(hero.name), LX + LW / 2, MY + PH / 2 + 60, 170, 900, "rgba(255,255,255,0.5)", LW - 40, "center");
+    }
+    const fade = typeof ctx.createLinearGradient === "function" ? ctx.createLinearGradient(0, MY + PH - 140, 0, MY + PH) : null;
+    if (fade) {
+      fade.addColorStop(0, "rgba(0,0,0,0)");
+      fade.addColorStop(1, th.panel);
+      ctx.fillStyle = fade;
+      roundRect(ctx, LX, MY + PH - 140, LW, 140, 0);
+      ctx.fill();
+    }
+    ctx.restore();
+    const IX = LX + 32, IW = LW - 64;
+    text(`${clampPct(hero.sim)}%`, IX, MY + PH + 92, 96, 900, WHITE, IW);
+    text(d.bestLabel || d.simLabel, IX, MY + PH + 134, 26, 700, MUTED, IW);
+    text(hero.name, IX, MY + PH + 182, 42, 900, WHITE, IW);
+    if (hero.desc)
+      text(hero.desc, IX, MY + PH + 220, 24, 400, MUTED, IW);
+  } else if (ideo) {
+    const IX = LX + 32, IW = LW - 64;
+    text(d.ideoTitle, IX, MY + 70, 28, 700, MUTED, IW);
+    let iy = MY + 140;
+    for (const ln of wrapText(meas(52, 900), ideo.name, IW, 3)) {
+      text(ln, IX, iy, 52, 900, WHITE, IW);
+      iy += 64;
+    }
+    text(`${clampPct(ideo.sim)}%`, IX, iy + 90, 110, 900, th.accent, IW);
+    text(d.simLabel, IX, iy + 136, 26, 700, MUTED, IW);
+    iy += 200;
+    const lines = Math.max(0, Math.floor((MB - 40 - iy) / 38));
+    for (const ln of wrapText(meas(26), d.ideoDesc, IW, lines)) {
+      text(ln, IX, iy, 26, 400, MUTED, IW);
+      iy += 38;
+    }
+  }
+  panel(RX, MY, RW, MH);
+  text(d.axesTitle, RX + 28, MY + 54, 28, 700, MUTED, RW - 56);
+  const rows = d.axes.slice(0, 12);
+  const rowH = Math.min(64, Math.floor((MH - 84) / 12));
+  rows.forEach((a, i) => {
+    const cy = MY + 84 + i * rowH + rowH / 2;
+    const pct = clampPct(a.pct);
+    const col = AXIS_COLORS[i] ?? th.accent;
+    ctx.fillStyle = col;
+    roundRect(ctx, RX + 24, cy - 22, 44, 44, 11);
+    ctx.fill();
+    text(initial(a.name), RX + 46, cy + 10, 26, 900, col === "#dfe9e3" ? th.panel : WHITE, 40, "center");
+    const BW = 96, bx = RX + RW - 24 - 76 - BW;
+    text(a.name, RX + 84, cy + 10, 29, 700, WHITE, bx - RX - 84 - 12);
+    ctx.fillStyle = "rgba(255,255,255,0.14)";
+    roundRect(ctx, bx, cy - 5, BW, 10, 5);
+    ctx.fill();
+    ctx.fillStyle = col;
+    roundRect(ctx, bx, cy - 5, Math.max(10, BW * pct / 100), 10, 5);
+    ctx.fill();
+    text(`${pct}%`, RX + RW - 24, cy + 10, 29, 700, WHITE, 76, "right");
+  });
+  const FY = CARD_H - 196;
+  const BY = MB + 24, BH = FY - 24 - BY, G = 20, PH2 = (BH - G) / 2;
+  const list = (title, items, by, flag) => {
+    panel(LX, by, LW, PH2);
+    text(title, LX + 28, by + 48, 28, 700, MUTED, LW - 56);
+    const rh = Math.min(66, (PH2 - 96) / 3);
+    items.slice(0, 3).forEach((it, i) => {
+      const cy = by + 76 + rh * i + rh / 2;
+      const img = it.pic ? small.get(it.pic) : undefined;
+      const [bw, bh] = flag ? [64, 42] : [54, 54];
+      const bx = LX + 24, byy = cy - bh / 2;
+      ctx.save();
+      if (flag)
+        roundRect(ctx, bx, byy, bw, bh, 6);
+      else {
+        ctx.beginPath();
+        ctx.arc(bx + bw / 2, cy, bw / 2, 0, Math.PI * 2);
+      }
+      ctx.clip();
+      if (img)
+        drawCover(ctx, img, bx, byy, bw, bh, flag ? 0.5 : 0.2);
+      else {
+        ctx.fillStyle = "rgba(255,255,255,0.16)";
+        roundRect(ctx, bx, byy, bw, bh, 0);
+        ctx.fill();
+        text(initial(it.name), bx + bw / 2, cy + 10, 26, 900, WHITE, bw - 6, "center");
+      }
+      ctx.restore();
+      const nx = bx + bw + 18;
+      text(`${clampPct(it.sim)}%`, LX + LW - 24, cy + 10, 28, 700, WHITE, 80, "right");
+      text(it.name, nx, cy + 10, 28, 700, WHITE, LX + LW - 24 - 84 - nx);
+    });
+  };
+  list(d.figTitle, d.figures, BY, false);
+  list(d.ctyTitle, d.countries, BY + PH2 + G, true);
+  panel(RX, BY, RW, BH);
+  text(d.compassTitle, RX + 28, BY + 48, 28, 700, MUTED, RW - 56);
+  const S = Math.min(RW - 120, BH - 186);
+  const px = RX + (RW - S) / 2, py = BY + 76 + 40 + Math.max(0, (BH - 186 - S) / 2);
+  const h2 = S / 2;
+  ctx.save();
+  roundRect(ctx, px, py, S, S, 14);
+  ctx.clip();
+  const qcol = [
+    [0, 0, THEMES.al.tint],
+    [h2, 0, THEMES.ar.tint],
+    [0, h2, THEMES.ll.tint],
+    [h2, h2, THEMES.lr.tint]
+  ];
+  for (const [qx, qy, col] of qcol) {
+    ctx.fillStyle = col;
+    roundRect(ctx, px + qx, py + qy, h2, h2, 0);
+    ctx.fill();
+  }
+  if (typeof ctx.createLinearGradient === "function") {
+    for (const [y0, a, b] of [[py, THEMES.al.tint, THEMES.ar.tint], [py + h2, THEMES.ll.tint, THEMES.lr.tint]]) {
+      const g = ctx.createLinearGradient(px, 0, px + S, 0);
+      if (!g)
+        break;
+      g.addColorStop(0, a);
+      g.addColorStop(0.38, a);
+      g.addColorStop(0.5, y0 === py ? "#b48ce0" : "#c9d96a");
+      g.addColorStop(0.62, b);
+      g.addColorStop(1, b);
+      ctx.fillStyle = g;
+      roundRect(ctx, px, y0, S, h2, 0);
+      ctx.fill();
+    }
+    const v = ctx.createLinearGradient(0, py, 0, py + S);
+    if (v) {
+      v.addColorStop(0.36, "rgba(232,176,110,0)");
+      v.addColorStop(0.5, "rgba(232,176,110,0.55)");
+      v.addColorStop(0.64, "rgba(232,176,110,0)");
+      ctx.fillStyle = v;
+      roundRect(ctx, px, py, S, S, 0);
+      ctx.fill();
+    }
+  }
+  ctx.strokeStyle = "rgba(0,0,0,0.12)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let i = 1;i < 20; i++) {
+    const o = S * i / 20;
+    ctx.moveTo(px + o, py);
+    ctx.lineTo(px + o, py + S);
+    ctx.moveTo(px, py + o);
+    ctx.lineTo(px + S, py + o);
+  }
+  ctx.stroke();
+  ctx.restore();
+  ctx.strokeStyle = "rgba(0,0,0,0.75)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(px + h2, py);
+  ctx.lineTo(px + h2, py + S);
+  ctx.moveTo(px, py + h2);
+  ctx.lineTo(px + S, py + h2);
+  ctx.stroke();
+  text(d.compass.top, px + h2, py - 14, 22, 700, WHITE, S, "center");
+  text(d.compass.bottom, px + h2, py + S + 34, 22, 700, WHITE, S, "center");
+  const side = (RW - S) / 2 - 12;
+  text(d.compass.left, px - 8, py + h2 + 8, 22, 700, WHITE, side, "right");
+  text(d.compass.right, px + S + 8, py + h2 + 8, 22, 700, WHITE, side);
+  const mx = px + clampPct(d.compass.x) / 100 * S;
+  const my = py + (1 - clampPct(d.compass.y) / 100) * S;
+  ctx.fillStyle = th.panel;
+  roundRect(ctx, mx - 22, my - 22, 44, 44, 10);
+  ctx.fill();
+  ctx.strokeStyle = WHITE;
+  ctx.lineWidth = 3;
+  roundRect(ctx, mx - 22, my - 22, 44, 44, 10);
+  ctx.stroke();
+  ctx.lineCap = "round";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(mx - 9, my - 9);
+  ctx.lineTo(mx + 9, my + 9);
+  ctx.moveTo(mx + 9, my - 9);
+  ctx.lineTo(mx - 9, my + 9);
+  ctx.stroke();
+  ctx.lineCap = "butt";
+  ctx.strokeStyle = "rgba(255,255,255,0.25)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(PAD, FY + 10);
+  ctx.lineTo(PAD + W, FY + 10);
+  ctx.stroke();
+  const qr = d.qrText ? encodeQr(d.qrText) : null;
+  let qrBox = 0;
+  if (qr) {
+    const n = qr.size + 4;
+    const scale = Math.max(2, Math.floor(156 / n));
+    qrBox = n * scale;
+    const qx = PAD + W - qrBox, qy = Math.min(FY + 30, CARD_H - 16 - qrBox);
+    ctx.fillStyle = WHITE;
+    roundRect(ctx, qx, qy, qrBox, qrBox, 12);
+    ctx.fill();
+    ctx.fillStyle = "#000000";
+    qr.modules.forEach((row, ry) => row.forEach((dark, rx) => {
+      if (dark)
+        ctx.fillRect(qx + (rx + 2) * scale, qy + (ry + 2) * scale, scale, scale);
+    }));
+  }
+  const FW = W - (qrBox ? qrBox + 36 : 0);
+  text(d.footerLead, PAD, FY + 80, 38, 900, WHITE, FW);
+  text(`${d.url} ↗`, PAD, FY + 128, 30, 700, WHITE, FW);
+  const dis = wrapText(meas(19), d.disclaimer, FW, 1)[0];
+  if (dis)
+    text(dis, PAD, FY + 168, 19, 400, MUTED, FW);
+}
+function loadPic(urls, timeoutMs) {
+  return new Promise((resolve) => {
+    let i = 0;
+    let done = false;
+    const finish = (img) => {
+      if (!done) {
+        done = true;
+        resolve(img);
+      }
+    };
+    setTimeout(() => finish(null), timeoutMs);
+    const next = () => {
+      if (done)
+        return;
+      const url = urls[i++];
+      if (!url) {
+        finish(null);
+        return;
+      }
+      const img = new Image;
+      img.crossOrigin = "anonymous";
+      img.referrerPolicy = "no-referrer";
+      img.decoding = "async";
+      img.onload = () => img.naturalWidth ? finish(img) : next();
+      img.onerror = () => next();
+      img.src = url;
+    };
+    next();
+  });
+}
+async function loadCardImages(d, timeoutMs = 9000) {
+  const out = { big: new Map, small: new Map };
+  const jobs = [];
+  const want = (file, width, into) => {
+    if (!file || into.has(file))
+      return;
+    into.set(file, null);
+    jobs.push(loadPic(commonsCandidates(file, width), timeoutMs).then((img) => {
+      if (img)
+        into.set(file, img);
+      else
+        into.delete(file);
+    }));
+  };
+  want(d.figures[0]?.pic, 500, out.big);
+  for (const it of [...d.figures.slice(0, 3), ...d.countries.slice(0, 3)])
+    want(it.pic, 120, out.small);
+  await Promise.all(jobs);
+  return out;
+}
+
+// ../../src/repo/src/ui/flags.ts
+var FLAGS = {
+  us: "Flag of the United States.svg",
+  cn: "Flag of the People's Republic of China.svg",
+  jp: "Flag of Japan.svg",
+  de: "Flag of Germany.svg",
+  fr: "Flag of France.svg",
+  uk: "Flag of the United Kingdom.svg",
+  se: "Flag of Sweden.svg",
+  in: "Flag of India.svg",
+  br: "Flag of Brazil.svg",
+  ru: "Flag of Russia.svg",
+  sg: "Flag of Singapore.svg",
+  tw: "Flag of the Republic of China.svg",
+  kr: "Flag of South Korea.svg",
+  ch: "Flag of Switzerland.svg",
+  sa: "Flag of Saudi Arabia.svg",
+  ca: "Flag of Canada (Pantone).svg",
+  za: "Flag of South Africa.svg"
+};
+function flagFile(countryId) {
+  const [code, era] = countryId.split("-");
+  return era === "current" ? FLAGS[code] : undefined;
+}
+
+// figs.json
+var figs_default = [["奧洛夫·帕爾梅", "Olof Palme 1974 (cropped).jpg", "瑞典"], ["弗朗索瓦·密特朗", "President François Mitterrand in 1983.jpg", "法國"], ["賈給·席哈克", "Jacques Chirac (1997) (cropped).jpg", "法國"], ["威廉·格萊斯頓", "William Ewart Gladstone, 1892 (cropped).jpg", "英國"], ["莎拉·裴琳", "Sarah Palin (51769866572) (cropped).jpg", "美國"], ["費德里希·尼采", "Nietzsche187a.jpg", "德國"], ["戈登·布朗", "Gordon Brown (2008).jpg", "英國"], ["斯拉沃熱·齊澤克", "Slavoj Žižek 2015 (cropped).jpg", "斯洛維尼亞"], ["喬治歐·納波里塔諾", "Presidente Napolitano.jpg", "義大利"], ["大衛·李嘉圖", "Portrait of David Ricardo by Thomas Phillips.jpg", "英國"], ["珍·亞當斯", "ADDAMS, JANE 21664v (cropped2).jpg", "美國"], ["約翰·斯圖爾特·彌爾", "John Stuart Mill by London Stereoscopic Company, c1870.jpg", "英國"], ["謝爾日·薩爾基相", "Serzh Sargsyan official portrait.jpg", "亞美尼亞"], ["艾曼紐·馬克宏", "Emmanuel Macron 2025 (cropped).jpg", "法國"], ["湯瑪斯·索維爾", "Thomas Sowell cropped.jpg", "美國"], ["穆罕默德·禮薩·巴勒維", "Shah Mohammad Reza Pahlavi, 1973.jpg", "伊朗"], ["德尼·狄德羅", "Denis Diderot - Alix - Vanloo.png", "法國"], ["西奧多·赫茨爾", "Theodor Herzl.jpg", "奧匈帝國"], ["吉列爾莫·拉索", "President Guillermo Lasso 2022.jpg", "厄瓜多"], ["西蒙·玻利瓦", "Simón Bolívar by Acevedo Bernal, 1922.jpg", "委內瑞拉"], ["喬治·雅克·丹敦", "Anonyme - Portrait de Georges Danton (1759-1794), orateur et homme politique - P712 - Musée Carnavalet - 2.jpg", "法國"], ["亞歷山大二世", "Zar Alexander II (cropped).jpg", "俄羅斯帝國"], ["斯羅波丹·米洛舍維奇", "Stevan Kragujević, Slobodan Milošević, portret.jpg", "塞爾維亞"], ["伊迪·阿敏", "Idi Amin at UN (United Nations, New York) gtfy.00132 (cropped).jpg", "烏干達"], ["胡錦濤", "Hu Jintao at White House 2011.jpg", "中國"], ["埃里希·何內克", "Bundesarchiv Bild 183-R1220-401, Erich Honecker.jpg", "東德"], ["董建華", "Tung Chee-hwa chopped.jpg", "香港"], ["阿爾貝·卡繆", "Albert Camus, gagnant de prix Nobel, portrait en buste, posé au bureau, faisant face à gauche, cigarette de tabagisme.jpg", "法國"], ["尤利西斯·格蘭特", "Ulysses S. Grant 1870-1880.jpg", "美國"], ["哈羅德·麥米倫", "Harold Macmillan.jpg", "英國"], ["呂秀蓮", "Taiwan Vice-President Annette Lu (呂秀蓮副總統) gives a speech at the 228 Memorial in Taipei.jpg", "台灣"], ["傑里米·邊沁", "Jeremy Bentham by Henry William Pickersgill detail.jpg", "英國"], ["路易十六", "Duplessis - Louis XVI of France, oval, Versailles.jpg", "法國"], ["艾米琳·潘克斯特", "Emmeline Pankhurst, seated (1913).jpg", "英國"], ["東尼·布萊爾", "Tony Blair 2010 (cropped).jpg", "英國"], ["里戈韋塔·門楚", "20240620 NP PRESIDENTE BERNARDO AREVALO Y KARIN HERRERA PARTICIPAN EN DIALOGO PREMIO NOBEL DE LA PAZ 054.jpg", "瓜地馬拉"], ["全斗煥", "Chun Doo-hwan (전두환) Presidential Portrait.jpg", "韓國"], ["亞伯拉罕·林肯", "Abraham Lincoln O-77 matte collodion print.jpg", "美國"], ["希拉蕊·柯林頓", "Hillary Clinton official Secretary of State portrait crop.jpg", "美國"], ["阿爾契德·加斯貝利", "Alcide De Gasperi 2.jpg", "義大利"], ["朱塞佩·馬志尼", "Giuseppe Mazzini.jpg", "義大利"], ["馬丁·路德·金恩", "The Rev. Dr. Martin Luther King Jr. Color Portrait (high quality).jpg", "美國"]];
+
+// entry2.ts
+var ids = ["us", "cn", "jp", "de", "fr", "uk", "se", "in", "br", "ru", "sg", "tw", "kr", "ch", "sa", "ca", "za"].map((c) => c + "-current");
+var out = document.getElementById("out");
+var log = (s) => {
+  const p = document.createElement("div");
+  p.textContent = s;
+  p.className = "log";
+  out.append(p);
+};
+var mk = (figs, ctys) => ({
+  siteName: "十二向度",
+  resultLabel: "我的結果",
+  twLabel: "",
+  quadrantLabel: "自由左翼",
+  typeName: "世俗平等派",
+  sentence: "",
+  ideoTitle: "最接近的意識形態",
+  simLabel: "相似度",
+  bestLabel: "最相近的人物",
+  ideologies: [{ name: "社會民主主義", sim: 91 }],
+  ideoDesc: "",
+  axesTitle: "你的 12 條軸",
+  axes: Array.from({ length: 12 }, (_, i) => ({ name: "軸" + i, pct: 60, cat: 0 })),
+  figTitle: "人物",
+  figures: figs.map((f, i) => ({ name: f[0], sim: 96 - i, pic: f[1], desc: f[2] })),
+  ctyTitle: "國家",
+  countries: ctys.map((id, i) => ({ name: id, sim: 95 - i, pic: flagFile(id) })),
+  compassTitle: "政治座標",
+  compass: { x: 30, y: 30, top: "安全", bottom: "自由", left: "平等", right: "市場" },
+  footerLead: "測出你的政治畫像",
+  url: "kio0420.github.io/kioo",
+  qrText: "https://kio0420.github.io/kioo/result.html",
+  disclaimer: "test"
+});
+(async () => {
+  let okF = 0, okP = 0, bad = [];
+  for (let i = 0;i < ids.length; i += 3) {
+    const d = mk([], ids.slice(i, i + 3));
+    const im = await loadCardImages(d);
+    for (const c of d.countries) {
+      if (im.small.get(c.pic))
+        okF++;
+      else
+        bad.push("flag " + c.pic);
+    }
+  }
+  log(`flags ok ${okF}/${ids.length}`);
+  const figs = figs_default;
+  for (let i = 0;i < figs.length; i += 3) {
+    const d = mk(figs.slice(i, i + 3), []);
+    const im = await loadCardImages(d);
+    for (const f of d.figures) {
+      if (im.small.get(f.pic))
+        okP++;
+      else
+        bad.push("photo " + f.pic);
+    }
+    if (!im.big.get(d.figures[0].pic))
+      bad.push("big " + d.figures[0].pic);
+  }
+  log(`photos ok ${okP}/${figs.length}`);
+  for (const b of bad)
+    log("MISSING " + b);
+  const d = mk(figs.slice(0, 3), ["se-current", "fr-current", "tw-current"]);
+  const im = await loadCardImages(d);
+  const c = document.createElement("canvas");
+  c.width = CARD_W;
+  c.height = CARD_H;
+  drawShareCard(c.getContext("2d"), d, im);
+  try {
+    const img = document.createElement("img");
+    img.src = c.toDataURL("image/png");
+    img.style.width = "540px";
+    out.append(img);
+    log("export ok");
+  } catch (e) {
+    log("EXPORT FAILED " + e);
+  }
+  log("DONE");
+})();
+})</script></body></html>
