@@ -14,6 +14,8 @@ import { mountPage } from '../layout';
 import { downloadText } from '../download';
 import { exportFilename, toCsv, toJson, type ExportInput } from '../export';
 import { clearAnswerRecords, loadAnswerRecord } from '../storage';
+import { bindPrint, cardSection, categorySection, compareSection, uniquenessSection } from '../result-sections';
+import type { ShareCardData } from '../share-card';
 
 const cap = (m: Mode) => m.charAt(0).toUpperCase() + m.slice(1);
 const pct = (n: number) => `${Math.round(n)}%`;
@@ -238,6 +240,9 @@ export function render(): void {
       }
       wrap.append(axSec);
 
+      const uniq = uniquenessSection(scores, ideologies, axes);
+      if (uniq) wrap.append(uniq);
+
       const ideo = matchIdeologies(scores, ideologies, 3);
       wrap.append(h('section', { 'aria-labelledby': 'id-h' },
         h('h2', { id: 'id-h' }, t('topIdeologies')),
@@ -251,7 +256,8 @@ export function render(): void {
                 h('span', { class: 'sim' }, `${t('similarity')} ${pct(similarity)}`)),
               h('p', null, desc),
               link ? h('p', null, h('a', { href: link, target: '_blank', rel: 'noopener noreferrer' }, t('wiki'))) : null));
-        }))));
+        })),
+        ideo.length ? h('p', { class: 'muted small', id: 'ideo-axes' }, t('matchedOn', { n: ideo[0].sharedAxes })) : null));
 
       const figs = matchFigures(scores, figures, 3, axes);
       const dis = figureDisclaimer();
@@ -264,7 +270,8 @@ export function render(): void {
                 figure.country ? h('span', { class: 'muted small' }, ` · ${figure.country}`) : null),
               h('span', { class: 'sim' }, `${t('similarity')} ${pct(similarity)}`))))),
         h('p', { class: 'notice small', role: 'note' },
-          h('strong', null, t('figNote')), ' ', pick(dis.zh, dis.en))));
+          h('strong', null, t('figNote')), ' ', pick(dis.zh, dis.en)),
+        categorySection(scores, figures, axes)));
 
       if (sc === 9) {
         const ss = styleSection(res, ed);
@@ -272,6 +279,28 @@ export function render(): void {
       }
 
       wrap.append(downloadSection(res, ed, typeName(scores, axes, lang)));
+
+      bindPrint();
+      wrap.append(cardSection((): ShareCardData => {
+        const site = location.origin + location.pathname.replace(/[^/]*$/, '');
+        return {
+          siteName: t('siteName'),
+          typeLabel: t('typeLabel'),
+          typeName: typeName(scores, axes, lang),
+          sentence: resultSentence(scores, axes, lang).text,
+          axes: axes.map((a) => ({ n1: poleName(a.first), n2: poleName(a.second), p1: scores[a.id] ?? 50 })),
+          closestLabel: t('cardClosest'),
+          ideologyLabel: t('cardIdeo'),
+          ideology: ideo[0] ? ideoName(ideo[0].ideology) : '-',
+          figureLabel: t('cardFig'),
+          figure: figs[0] ? figName(figs[0].figure) : '-',
+          url: site,
+          twLabel: ed === 'tw' ? t('cardTw') : '',
+          disclaimer: t('cardDisclaimer'),
+        };
+      }));
+
+      wrap.append(compareSection(res, axes));
 
       // Share a canonical URL rebuilt from the decoded result, never location.href: extra
       // query parameters or a fragment on the current URL must not be passed along.
