@@ -9,8 +9,9 @@
 //   - Geometry comes only from snapshot features whose NAME is listed for the polity in the config.
 //   - A snapshot's shape is used from the snapshot's year until the year before the next snapshot,
 //     clipped to the polity's start/end (taken from the base polities.json, i.e. your years).
-//     The last snapshot (world_500) is used for its own year only; later years come only from Cliopatria.
-//     Nothing after --max-year (default 1000) is kept.
+//     The last snapshot up to `pinnedOnlyAfter` in the config (world_500) is used for its own year only;
+//     later years come from Cliopatria, except for names pinned to a later snapshot with `snapshots: [y]`.
+//     Nothing after --max-year (default 1500) is kept.
 //     Extra cut years come only from `breaks` in the config, which you write yourself.
 //   - A name can be limited to an area ({ "name", "bbox": [w, s, e, n] }) when one NAME covers
 //     several separate places in a snapshot (e.g. the northern and southern "Hindu kingdoms").
@@ -35,13 +36,17 @@ const OUT = opt('out');
 const LIST = opt('list');
 const DIGITS = Number(opt('digits', '3'));
 const CLIO = opt('clio'); // Seshat Cliopatria (cliopatria.geojson, CC BY 4.0), optional
-const CLIO_MIN = Number(opt('clio-min', '-500')), CLIO_MAX = Number(opt('clio-max', '1000'));
-const MAX_YEAR = Number(opt('max-year', '1000')); // the map's last year: periods are cut here
+const CLIO_MIN = Number(opt('clio-min', '-500')), CLIO_MAX = Number(opt('clio-max', '1500'));
+const MAX_YEAR = Number(opt('max-year', '1500')); // the map's last year: periods are cut here
 const TOL = Number(opt('simplify', '0.02')); // degrees, Douglas-Peucker tolerance for Cliopatria polygons
 
 if (!SRC) { console.error('usage: --src <historical-basemaps/geojson> (--out <file> | --list <year>)'); process.exit(2); }
 const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
 const snapYears = Object.keys(config.snapshots).map(Number).sort((a, b) => a - b);
+// snapshots after config.pinnedOnlyAfter are used only by names pinned to them with `snapshots: [y]`
+// (e.g. Great Zimbabwe, which Cliopatria does not have); every other name stops at the last earlier snapshot
+const PIN_AFTER = Number(config.pinnedOnlyAfter ?? Infinity);
+const lastSnap = Math.max(...snapYears.filter((y) => y <= PIN_AFTER));
 const cache = new Map();
 const report0 = [];
 function snapshot(y) {
@@ -230,8 +235,8 @@ const out = base.map((p) => {
   const allowed = (from, snapYear) => names.filter((n) => inRange(n, from) && snapOk(n, snapYear));
   // cut points: polity start, snapshot years, the names' from/to+1, and your own breaks
   // the last snapshot is used for its own year only: later years come from Cliopatria, or are not drawn
-  const lastSnap = Math.max(...snapYears);
-  const cutYears = [p.start, ...snapYears, lastSnap + 1, ...(c.breaks || []),
+  const pinnedLate = names.some((n) => n.snapshots && n.snapshots.some((y) => y > lastSnap));
+  const cutYears = [p.start, ...snapYears.filter((y) => y <= lastSnap || pinnedLate), lastSnap + 1, ...(c.breaks || []),
     ...names.flatMap((n) => [n.from, n.to == null ? null : n.to + 1])];
   const cuts = [...new Set(cutYears.filter((y) => y != null && y >= p.start && y <= p.end))].sort((a, b) => a - b);
   const periods = [];
@@ -242,11 +247,11 @@ const out = base.map((p) => {
   };
   cuts.forEach((from, i) => {
     const to = i + 1 < cuts.length ? cuts[i + 1] - 1 : p.end;
-    if (from > lastSnap) { report.push(`${p.id}: ${from}～${to} 在最後一個快照之後，只用 Cliopatria`); return; }
+    if (from > lastSnap && !names.some((n) => n.snapshots && inRange(n, from) && n.snapshots.some((y) => y > lastSnap))) { report.push(`${p.id}: ${from}～${to} 在最後一個快照之後，只用 Cliopatria`); return; }
     // latest snapshot at or before `from` that has one of the allowed names; only when there is
     // none, the earliest later snapshot a name is pinned to with `snapshots` (e.g. Nan-Yue's first years)
     const pick = (y, onlyPinned) => {
-      const ok = allowed(from, y).filter((n) => !onlyPinned || n.snapshots);
+      const ok = allowed(from, y).filter((n) => n.snapshots || (!onlyPinned && y <= lastSnap));
       const g = ok.length ? geometryFor(y, ok) : null;
       return g ? { y, g, names: g.names.join('+') } : null;
     };
@@ -303,7 +308,7 @@ out.splice(0, out.length, ...out.filter((p) => p.periods.length));
 
 // NAMEs in the snapshots that no polity uses (candidates to add)
 const used = new Set(Object.values(config.polities).flatMap((c) => (c.names || []).map((n) => (typeof n === 'string' ? n : n.name))));
-for (const y of snapYears) {
+for (const y of snapYears.filter((y) => y <= lastSnap)) {
   const unused = [...new Set(snapshot(y).map((f) => f.properties.NAME).filter((n) => n && !used.has(n)))];
   report.push(`快照 ${y}：${unused.length} 個名稱未對應（用 --list ${y} 查看）`);
 }
