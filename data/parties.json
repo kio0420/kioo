@@ -11,7 +11,9 @@
       "name_en": "Democratic Progressive Party",
       "name_zh": "民主進步黨",
       "country": "台灣",
+      "country_en": "Taiwan",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "center-left",
       "coords": {
@@ -48,7 +50,9 @@
       "name_en": "Kuomintang",
       "name_zh": "中國國民黨",
       "country": "台灣",
+      "country_en": "Taiwan",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "center-right",
       "coords": {
@@ -85,7 +89,9 @@
       "name_en": "Taiwan People's Party",
       "name_zh": "台灣民眾黨",
       "country": "台灣",
+      "country_en": "Taiwan",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "center",
       "coords": {
@@ -122,7 +128,9 @@
       "name_en": "New Power Party",
       "name_zh": "時代力量",
       "country": "台灣",
+      "country_en": "Taiwan",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "left",
       "coords": {
@@ -159,7 +167,9 @@
       "name_en": "Taiwan Statebuilding Party",
       "name_zh": "台灣基進",
       "country": "台灣",
+      "country_en": "Taiwan",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "left",
       "coords": {
@@ -196,7 +206,9 @@
       "name_en": "Green Party Taiwan",
       "name_zh": "台灣綠黨",
       "country": "台灣",
+      "country_en": "Taiwan",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "left",
       "coords": {
@@ -233,7 +245,9 @@
       "name_en": "New Party",
       "name_zh": "新黨",
       "country": "台灣",
+      "country_en": "Taiwan",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "right",
       "coords": {
@@ -270,7 +284,9 @@
       "name_en": "Democratic Party (US)",
       "name_zh": "美國民主黨",
       "country": "美國",
+      "country_en": "United States",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "center-left",
       "coords": {
@@ -307,7 +323,9 @@
       "name_en": "Republican Party (US)",
       "name_zh": "美國共和黨",
       "country": "美國",
+      "country_en": "United States",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "right",
       "coords": {
@@ -344,7 +362,9 @@
       "name_en": "Libertarian Party (US)",
       "name_zh": "美國自由意志黨",
       "country": "美國",
+      "country_en": "United States",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "right",
       "coords": {
@@ -381,7 +401,9 @@
       "name_en": "Labour Party (UK)",
       "name_zh": "英國工黨",
       "country": "英國",
+      "country_en": "United Kingdom",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "center-left",
       "coords": {
@@ -418,7 +440,9 @@
       "name_en": "Conservative Party (UK)",
       "name_zh": "英國保守黨",
       "country": "英國",
+      "country_en": "United Kingdom",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "center-right",
       "coords": {
@@ -455,7 +479,9 @@
       "name_en": "Reform UK",
       "name_zh": "英國改革黨",
       "country": "英國",
+      "country_en": "United Kingdom",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "right",
       "coords": {
@@ -492,7 +518,9 @@
       "name_en": "Green Party of England and Wales",
       "name_zh": "英格蘭與威爾斯綠黨",
       "country": "英國",
+      "country_en": "United Kingdom",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "left",
       "coords": {
@@ -529,7 +557,9 @@
       "name_en": "Social Democratic Party (Germany)",
       "name_zh": "德國社會民主黨",
       "country": "德國",
+      "country_en": "Germany",
       "period": "2025年版黨綱／政見",
+      "period_en": "2025 platform or manifesto",
       "asof": 2025,
       "lean": "center-left",
       "coords": {
@@ -566,7 +596,9 @@
       "name_en": "Christian Democratic Union (Germany)",
       "name_zh": "德國基督教民主聯盟",
       "country": "德國",
+      "country_en": "Germany",
       "period": "2025年版黨綱／政見",
+      "period_en": "2025 platform or manifesto",
       "asof": 2025,
       "lean": "center-right",
       "coords": {
@@ -603,7 +635,9 @@
       "name_en": "Alternative for Germany",
       "name_zh": "德國另類選擇黨",
       "country": "德國",
+      "country_en": "Germany",
       "period": "2025年版黨綱／政見",
+      "period_en": "2025 platform or manifesto",
       "asof": 2025,
       "lean": "right",
       "coords": {
@@ -640,7 +674,9 @@
       "name_en": "Alliance 90/The Greens (Germany)",
       "name_zh": "德國綠黨",
       "country": "德國",
+      "country_en": "Germany",
       "period": "2025年版黨綱／政見",
+      "period_en": "2025 platform or manifesto",
       "asof": 2025,
       "lean": "center-left",
       "coords": {
@@ -677,7 +713,9 @@
       "name_en": "The Left (Germany)",
       "name_zh": "德國左翼黨",
       "country": "德國",
+      "country_en": "Germany",
       "period": "2025年版黨綱／政見",
+      "period_en": "2025 platform or manifesto",
       "asof": 2025,
       "lean": "left",
       "coords": {
@@ -714,7 +752,9 @@
       "name_en": "National Rally (France)",
       "name_zh": "國民聯盟",
       "country": "法國",
+      "country_en": "France",
       "period": "2022年版黨綱／政見",
+      "period_en": "2022 platform or manifesto",
       "asof": 2022,
       "lean": "right",
       "coords": {
@@ -751,7 +791,9 @@
       "name_en": "Renaissance (France)",
       "name_zh": "復興黨（文藝復興黨）",
       "country": "法國",
+      "country_en": "France",
       "period": "2022年版黨綱／政見",
+      "period_en": "2022 platform or manifesto",
       "asof": 2022,
       "lean": "center",
       "coords": {
@@ -788,7 +830,9 @@
       "name_en": "La France Insoumise",
       "name_zh": "不屈的法蘭西",
       "country": "法國",
+      "country_en": "France",
       "period": "2022年版黨綱／政見",
+      "period_en": "2022 platform or manifesto",
       "asof": 2022,
       "lean": "left",
       "coords": {
@@ -825,7 +869,9 @@
       "name_en": "Liberal Democratic Party (Japan)",
       "name_zh": "日本自由民主黨",
       "country": "日本",
+      "country_en": "Japan",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "right",
       "coords": {
@@ -862,7 +908,9 @@
       "name_en": "Japanese Communist Party",
       "name_zh": "日本共產黨",
       "country": "日本",
+      "country_en": "Japan",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "left",
       "coords": {
@@ -899,7 +947,9 @@
       "name_en": "Bharatiya Janata Party",
       "name_zh": "印度人民黨",
       "country": "印度",
+      "country_en": "India",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "right",
       "coords": {
@@ -936,7 +986,9 @@
       "name_en": "Indian National Congress",
       "name_zh": "印度國民大會黨",
       "country": "印度",
+      "country_en": "India",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "center-left",
       "coords": {
@@ -973,7 +1025,9 @@
       "name_en": "Democratic Party of Korea",
       "name_zh": "共同民主黨（南韓）",
       "country": "南韓",
+      "country_en": "South Korea",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "center-left",
       "coords": {
@@ -1010,7 +1064,9 @@
       "name_en": "People Power Party",
       "name_zh": "國民力量黨（南韓）",
       "country": "南韓",
+      "country_en": "South Korea",
       "period": "2024年版黨綱／政見",
+      "period_en": "2024 platform or manifesto",
       "asof": 2024,
       "lean": "center-right",
       "coords": {

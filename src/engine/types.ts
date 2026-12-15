@@ -51,10 +51,14 @@ export interface Polity {
   name_en: string;
   name_zh: string;
   country: string;
+  /** English name of the country, for the English pages. */
+  country_en?: string;
   /** Countries only: 'current' or 'historical' (drives the two tabs). */
   era?: 'current' | 'historical';
   /** Free-text period, e.g. 「法國第五共和・戴高樂時期（1958–1969）」 or 「2024年版黨綱／政見」. */
   period: string;
+  /** English version of period. */
+  period_en?: string;
   /** Parties only: the year the platform is dated. */
   asof?: number;
   lean?: string;
@@ -67,6 +71,8 @@ export interface Figure {
   name_en: string;
   name_zh: string;
   country?: string;
+  /** English name of the country, for the English pages. */
+  country_en?: string;
   lean?: string;
   coords: Record<string, number | null | undefined>;
   sources?: Record<string, string>;
