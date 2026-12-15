@@ -8,3 +8,5 @@ export * from './summary';
 export * from './match';
 export * from './encode';
 export * from './style';
+export * from './rarity';
+export * from './compare';
