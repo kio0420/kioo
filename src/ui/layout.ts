@@ -1,6 +1,7 @@
 import { h, clear } from './dom';
 import { logoSvg } from './art';
 import { getLang, initLang, setLang, t } from './i18n';
+import { SITES } from './sites';
 
 export interface PageOpts {
   nav?: 'hub' | 'home' | 'tw' | 'method' | 'credits' | 'quiz' | 'result';
@@ -51,7 +52,7 @@ export function mountPage(opts: PageOpts): void {
           h('span', { class: 'brand-text' },
             h('span', { class: 'brand-name' }, isHub ? t('hubName') : t('siteName')),
             h('span', { class: 'brand-short' }, isHub ? t('hubShort') : t('siteShort')),
-            h('span', { class: 'brand-sub' }, isHub ? t('hubSub') : t('siteSub')))),
+            h('span', { class: 'brand-sub' }, isHub ? t('hubSub', { n: SITES.length }) : t('siteSub')))),
         navLinks,
         h('div', { class: 'lang-capsule', role: 'group', 'aria-label': 'Language / 語言' },
           (['zh', 'en'] as const).map((l) => h('button', {
@@ -72,7 +73,7 @@ export function mountPage(opts: PageOpts): void {
     };
     const footer = h('footer', { class: 'site-footer' },
       h('div', { class: 'wrap' },
-        h('p', null, isHub ? t('hubFoot') : t('footLine')),
+        h('p', null, isHub ? t('hubFoot', { n: SITES.length }) : t('footLine')),
         isHub ? null : h('p', { class: 'foot-links' },
           h('a', { href: 'index.html' }, t('navHub')), ' · ',
           h('a', { href: 'method.html#limits' }, t('footDisclaimer')), ' · ',
