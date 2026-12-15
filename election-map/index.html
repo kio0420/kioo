@@ -265,7 +265,11 @@ footer a { color: inherit; }
       <option value="1992">1992 大選（總統、參眾兩院）</option><option value="1990">1990 期中（參眾兩院）</option><option value="1988">1988 大選（總統、參眾兩院）</option>
       <option value="1986">1986 期中（參眾兩院）</option><option value="1984">1984 大選（總統、參眾兩院）</option><option value="1982">1982 期中（參眾兩院）</option>
       <option value="1980">1980 大選（總統、參眾兩院）</option><option value="1978">1978 期中（參眾兩院）</option><option value="1976">1976 大選（總統、參眾兩院）</option>
-      <option value="1972">1972 大選（總統）</option><option value="1968">1968 大選（總統）</option><option value="1964">1964 大選（總統）</option><option value="1960">1960 大選（總統）</option>
+      <option value="1974">1974 期中（眾議院）</option><option value="1972">1972 大選（總統、眾議院）</option><option value="1970">1970 期中（眾議院）</option>
+      <option value="1968">1968 大選（總統、眾議院）</option><option value="1966">1966 期中（眾議院）</option><option value="1964">1964 大選（總統、眾議院）</option>
+      <option value="1962">1962 期中（眾議院）</option><option value="1960">1960 大選（總統、眾議院）</option><option value="1958">1958 期中（眾議院）</option>
+      <option value="1956">1956 大選（眾議院）</option><option value="1954">1954 期中（眾議院）</option><option value="1952">1952 大選（眾議院）</option>
+      <option value="1950">1950 期中（眾議院）</option><option value="1948">1948 大選（眾議院）</option><option value="1946">1946 期中（眾議院）</option>
     </select>
   </label>
   </div>
@@ -332,7 +336,7 @@ footer a { color: inherit; }
     pres: { name: "總統", majority: 270, unit: "票", note: "538 張選舉人票，過半 270" },
   };
   // Election day of each cycle; presidential years are the multiples of four.
-  const ELECTION_DAY = { 1960: "NOV 8", 1964: "NOV 3", 1968: "NOV 5", 1972: "NOV 7", 1976: "NOV 2", 1978: "NOV 7", 1980: "NOV 4", 1982: "NOV 2", 1984: "NOV 6", 1986: "NOV 4", 1988: "NOV 8", 1990: "NOV 6", 1992: "NOV 3", 1994: "NOV 8", 1996: "NOV 5", 1998: "NOV 3", 2000: "NOV 7", 2002: "NOV 5", 2004: "NOV 2", 2006: "NOV 7", 2008: "NOV 4", 2010: "NOV 2", 2012: "NOV 6", 2014: "NOV 4", 2016: "NOV 8", 2018: "NOV 6", 2020: "NOV 3", 2022: "NOV 8", 2024: "NOV 5", 2026: "NOV 3" };
+  const ELECTION_DAY = { 1946: "NOV 5", 1948: "NOV 2", 1950: "NOV 7", 1952: "NOV 4", 1954: "NOV 2", 1956: "NOV 6", 1958: "NOV 4", 1960: "NOV 8", 1962: "NOV 6", 1964: "NOV 3", 1966: "NOV 8", 1968: "NOV 5", 1970: "NOV 3", 1972: "NOV 7", 1974: "NOV 5", 1976: "NOV 2", 1978: "NOV 7", 1980: "NOV 4", 1982: "NOV 2", 1984: "NOV 6", 1986: "NOV 4", 1988: "NOV 8", 1990: "NOV 6", 1992: "NOV 3", 1994: "NOV 8", 1996: "NOV 5", 1998: "NOV 3", 2000: "NOV 7", 2002: "NOV 5", 2004: "NOV 2", 2006: "NOV 7", 2008: "NOV 4", 2010: "NOV 2", 2012: "NOV 6", 2014: "NOV 4", 2016: "NOV 8", 2018: "NOV 6", 2020: "NOV 3", 2022: "NOV 8", 2024: "NOV 5", 2026: "NOV 3" };
   const yearLabel = (y) => [y === "2026" ? "2026 期中選舉地圖" : y + (y % 4 === 0 ? " 大選結果" : " 期中選舉結果"), ELECTION_DAY[y] + ", " + y];
 
   // State: snapshot is the baseline; live db docs override records with the same id.
@@ -613,7 +617,7 @@ footer a { color: inherit; }
     const list = Object.entries(races).filter(([k]) => k.startsWith(chamber + "-")).map(([, v]) => v);
     if (chamber === "house") {
       for (const h of list) for (const d of h.districts || []) t.seg[d.rating] = (t.seg[d.rating] || 0) + 1;
-      t.total = 435;
+      t.total = (comp.D || 0) + (comp.R || 0) + (comp.I || 0) || 435;
     } else if (chamber === "pres") {
       for (const r of list) {
         const split = r.evSplit || { [r.winner]: r.ev };
@@ -717,7 +721,7 @@ footer a { color: inherit; }
     const cards = [];
     if (comp.pres) cards.push({ name: "總統（選舉人票）", D: comp.pres.D.ev, R: comp.pres.R.ev, total: year === "1960" ? 537 : 538, maj: year === "1960" ? 269 : 270, sub: `${comp.pres.D.name} ${comp.pres.D.pct}% · ${comp.pres.R.name} ${comp.pres.R.pct}%（普選票）${comp.pres.O ? ` · ${comp.pres.O.name} ${comp.pres.O.ev} 票` : ""}` });
     if (comp.senate) cards.push({ name: "參議院", D: (comp.senate.D || 0) + (comp.senate.I || 0), R: comp.senate.R || 0, total: 100, maj: 51, sub: comp.senate.I ? `民主含 ${comp.senate.I} 名無黨籍` : "", tieR: year !== "2020" });
-    if (comp.house) cards.push({ name: "眾議院", D: comp.house.D, R: comp.house.R, total: 435, maj: 218, sub: comp.house.I ? `另有 ${comp.house.I} 名無黨籍` : "" });
+    if (comp.house) cards.push({ name: "眾議院", D: comp.house.D, R: comp.house.R, total: comp.house.D + comp.house.R + (comp.house.I || 0), maj: CH.house.majority, sub: comp.house.I ? `另有 ${comp.house.I} 名無黨籍` : "" });
     $("proj").innerHTML = cards.map((c) => {
       // Senate ties go to the Vice President's party (Harris in 2021–25, Vance from 2025).
       const dCtl = c.D >= c.maj || (c.D === 50 && !c.tieR), rCtl = c.R >= c.maj || (c.R === 50 && c.tieR);
@@ -1200,6 +1204,10 @@ footer a { color: inherit; }
     }
     year = y;
     races = y === "2026" ? LIVE_RACES : HIST[y].races;
+    const hc = y === "2026" ? null : (HIST[y].comp || {}).house;
+    const hn = hc ? hc.D + hc.R + (hc.I || 0) : 435;
+    CH.house.majority = Math.floor(hn / 2) + 1;
+    CH.house.note = `${hn} 席，過半 ${CH.house.majority} 席`;
     DGEO = y === "2026" ? DGEO_LIVE : HIST[y].dgeo;
     RATING_ZH = y === "2026" ? RATING_ZH_FORECAST : RATING_ZH_RESULT;
     if (!hasChamber(chamber)) chamber = ["senate", "pres", "house", "gov"].find(hasChamber) || "senate";
