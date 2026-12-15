@@ -1,4 +1,4 @@
-import { ANSWER_OPTIONS, ANSWER_OPTIONS_9, DEFINING_THRESHOLD, IDEOLOGY_AXES, MIN_FIGURE_COORDS, MISSING_DIFF, MODE_CONFIG } from '../../engine';
+import { ANSWER_OPTIONS, ANSWER_OPTIONS_9, DEFINING_THRESHOLD, IDEOLOGY_AXES, MIN_FIGURE_COORDS, MIN_SAMPLE, MISSING_DIFF, MODE_CONFIG } from '../../engine';
 import { axes, figures, ideologies, poleName } from '../data';
 import { escapeHtml, h, staticHtml } from '../dom';
 import { getLang, t } from '../i18n';
@@ -67,6 +67,24 @@ function zhHtml(): string {
 <h2 id="figures">人物配對</h2>
 <p>本站收錄 ${figures.length} 位人物，座標涵蓋 12 軸，皆為編輯群依公開文獻所做的<b>估計值</b>，並非當事人自評。配對時使用全部 12 軸：人物在某軸沒有明確立場（空白）時，該軸差距一律記為 ${MISSING_DIFF} 分；人物至少要有 ${MIN_FIGURE_COORDS} 軸有座標才會參與配對。相似度 ＝ 100 − RMS（12 軸差距的均方根），取最高的三位。</p>
 
+<h2 id="categories">分面向的人物配對</h2>
+<p>「最接近的人物」下方另外列出<b>政府體制、外交與軍事、經濟、社會與文化</b>四個面向各自最接近的一位人物。做法與總體配對相近，但每個面向只用該面向的軸（各面向包含哪些軸，以 data/axes.json 的分類為準），而且只比對人物<b>有座標的軸</b>：缺值不會被當成 ${MISSING_DIFF} 分差距，而是直接略過；人物在該面向至少要有 2 軸有座標才會參與。相似度 ＝ 100 − RMS（該面向有座標之軸的差距的均方根）。因為只用 2 至 3 軸，這個結果比總體配對更容易受單一軸影響，請當作「這一塊接近誰」的參考。</p>
+
+<h2 id="insights">你的獨特之處與內在張力</h2>
+<p>這兩個區塊拿你的分數和本站的意識形態資料庫（目前 ${ideologies.length} 種）做比較，只用到資料庫裡<b>有座標的軸</b>。目前每種意識形態只有 4 個軸有座標（${IDEOLOGY_AXES.map(axName).join('；')}），其他 8 軸尚無資料，因此不會出現在這兩個區塊；日後資料補齊後會自動納入。</p>
+<ul>
+<li><b>最少見的立場</b>：每一軸先看你偏向哪一端，再數資料庫裡有幾種意識形態比你「更」偏向同一端，除以該軸有座標的意識形態總數。比例最低的那一軸就是「最少見」。恰好 50% 的軸沒有偏向，不列入。畫面一定同時寫出分母（例如「資料庫 ${ideologies.length} 種中只有 3 種」）。</li>
+<li><b>最常見的軸</b>：你的分數與資料庫該軸中位數距離最近的一軸。</li>
+<li><b>內在張力</b>：把你「明確偏向」（偏向某一端 ≥ ${50 + DEFINING_THRESHOLD}%，與定義性觀點同一個門檻）的軸兩兩配對，數資料庫裡有幾種意識形態在這兩軸都偏向和你相同的那一端（同樣以 ≥ ${50 + DEFINING_THRESHOLD}% 為準，兩軸都要有座標才算入分母），顯示比例最低的一組，並列出最多 3 種符合的意識形態。</li>
+</ul>
+<p>限制：某一軸（或某一組兩軸）有座標的意識形態少於 ${MIN_SAMPLE} 種時，樣本太小，該項不顯示；沒有任何一項符合時整個區塊不出現。資料庫是編輯整理的意識形態清單，<b>不是真實人口的分布</b>，「少見」只表示在這份清單裡少見，不代表在社會上少見或不被接受。</p>
+
+<h2 id="compare">與他人對比</h2>
+<p>貼上另一個結果連結，頁面只讀取網址 <code>?</code> 後面的查詢字串（<code>m</code>、<code>r</code>，以及 9 點結果的 <code>sc</code>、<code>r7</code>），用和開啟結果頁相同的方式解碼，<b>不會對該網址發出任何請求</b>。整體相似度與其他配對相同：100 − RMS（12 軸差距的均方根）。12 軸逐軸並排顯示兩人的第一端百分比與差距點數，並標出差距最大的 3 軸。若一方是 9 點量表、另一方是 7 點量表，兩種量表不能逐點比較，因此 9 點那一方改用「7 點等價」分數，並在畫面上註明。名字欄位是選填的，只顯示在畫面上，不會儲存，也不會放進任何網址。連結讀不出結果時會顯示錯誤訊息。</p>
+
+<h2 id="card">分享卡圖片與列印</h2>
+<p>「下載結果卡」會在你的瀏覽器裡用 canvas 畫出一張 1080×1920 的 PNG，內容是類型、12 軸百分比、最接近的意識形態與人物各一個，以及本站網址（台灣版會加上標示）。只使用系統字型，不載入任何外部圖片或字型，圖片也不會上傳；太長的文字會自動換行或截斷。「列印／存成 PDF」呼叫瀏覽器的列印功能：選單、按鈕與輸入框不會印出，展開的說明會全部展開，長條與卡片盡量不被分頁切斷。</p>
+
 <h2 id="url">結果網址編碼</h2>
 <p>結果頁網址格式為 <code>result.html?m=版本&amp;r=…</code>，其中 <code>r</code> 是 12 個軸（固定順序）的第一端百分比 ×10，各以 2 位 36 進位字元編碼（共 24 字元）。網址本身即包含完整結果。網站沒有自己的後端，不會上傳你的逐題答案；但開啟結果頁時，網址（含各軸分數）會像一般網頁請求一樣送到 GitHub Pages，也會留在瀏覽器的歷史紀錄。進行中的作答只存在你瀏覽器的 localStorage，完成後即清除，7 天沒有繼續也會自動刪除；首頁可以手動刪除。為了提供結果頁的「下載我的作答」，完成測驗時會把你的逐題答案另外存在這台裝置的 localStorage（最多保留最近 5 筆），只在本機使用、不會傳送到任何地方，也不在分享連結裡；可在結果頁按「刪除這台裝置上的作答紀錄」清除。</p>
 
@@ -126,6 +144,20 @@ function enHtml(): string {
 <p>${ideologies.length} ideologies are compared on 4 axes (${IDEOLOGY_AXES.map(axName).join('; ')}); similarity = 100 − RMS difference. Unlike the original, which compared the ideologies' diplomatic coordinate with the trade axis, this site compares it with Internationalist vs Nationalist, which is what the coordinate actually measures.</p>
 <h2 id="figures">Figure matching</h2>
 <p>${figures.length} figures with editorial estimates on 12 axes. Missing axes count as a ${MISSING_DIFF}-point gap; at least ${MIN_FIGURE_COORDS} axes are required; similarity = 100 − RMS.</p>
+<h2 id="categories">Closest figure by area</h2>
+<p>Under "Closest figures" the page also lists the closest figure in each of four areas: government, foreign &amp; military, economy, and society &amp; culture. Each area uses only its own axes and only the axes the figure has a coordinate on (a missing coordinate is skipped, not counted as a ${MISSING_DIFF}-point gap); a figure needs at least 2 coordinates in the area. Similarity = 100 − RMS over those axes. With only 2–3 axes a single axis weighs a lot, so treat it as a rough pointer.</p>
+<h2 id="insights">What makes you distinctive, and inner tension</h2>
+<p>These blocks compare your scores with the ideology database (${ideologies.length} ideologies now), using only the axes an ideology has a coordinate on. Each ideology currently has coordinates on just 4 axes (${IDEOLOGY_AXES.map(axName).join('; ')}), so the other 8 axes are not part of these blocks yet; they will be included automatically once the data is filled in.</p>
+<ul>
+<li><b>Rarest stance</b>: for each axis, the share of database ideologies lying further towards your side than you, among those with a coordinate on that axis. The lowest share is the rarest. An axis at exactly 50% has no side and is skipped. The number of ideologies counted is always shown.</li>
+<li><b>Most typical axis</b>: the axis where your score is closest to the database median.</li>
+<li><b>Inner tension</b>: all pairs of axes where you clearly lean (≥ ${50 + DEFINING_THRESHOLD}% to one pole, the same threshold as defining views); for each pair, how many ideologies lean the same way as you on both (also ≥ ${50 + DEFINING_THRESHOLD}%, counting only ideologies valued on both). The lowest share is shown with up to 3 matching ideologies.</li>
+</ul>
+<p>Limits: with fewer than ${MIN_SAMPLE} ideologies on an axis (or pair), that item is not shown; if nothing qualifies the whole block is hidden. The database is an editorial list, <b>not a distribution of real people</b>; "rare" only means rare in this list.</p>
+<h2 id="compare">Compare with someone</h2>
+<p>Paste another result link. The page reads only the query string after <code>?</code> (<code>m</code>, <code>r</code>, and <code>sc</code>/<code>r7</code> for 9-point results), decodes it as the result page does, and <b>makes no request to that URL</b>. Overall similarity = 100 − RMS of the 12 per-axis differences; the 12 axes are shown side by side with the gap, and the 3 largest gaps are highlighted. If one result is 9-point and the other 7-point, the 9-point side is replaced by its 7-point equivalent (the scales are not comparable point for point) and a note says so. The name is optional, shown on screen only, never stored or put in a URL. Unreadable links show an error.</p>
+<h2 id="card">Share card and printing</h2>
+<p>"Download result card" draws a 1080×1920 PNG in your browser with a canvas: your type, the 12 axis percentages, one closest ideology and one closest figure, and the site address (marked for the Taiwan edition). It uses system fonts only, loads no external images or fonts, uploads nothing, and wraps or truncates long text. "Print / save as PDF" uses the browser's print dialog: menus, buttons and inputs are left out, collapsed details are expanded, and bars and cards avoid page breaks.</p>
 <h2 id="url">Result URL</h2>
 <p><code>result.html?m=mode&amp;r=…</code> where <code>r</code> holds 12 scores ×10 in base 36 (2 chars each). There is no backend and your individual answers are never uploaded, but opening a result page sends its URL (with your scores) to GitHub Pages like any page request, and it stays in your browser history. Unfinished answers live only in localStorage: cleared on completion, after 7 days without activity, or with the delete button on the home page. To power the result page's answer download, your finished answers are also kept in localStorage on this device (last 5 only); they are used locally, never sent anywhere, are not in the share link, and can be deleted from the result page.</p>
 <h2 id="scale9">9-point scale (Beta)</h2>

@@ -322,3 +322,47 @@ pre.license { background: var(--paper); border: var(--bw) solid var(--ink); bord
 .style-pair { background: var(--paper); border: var(--bw) solid var(--ink); border-radius: var(--radius); padding: 6px 12px; }
 .style-pair p { margin: 4px 0; }
 @media (max-width: 479px) { .axis-s7-name { font-size: .8rem; } }
+
+/* Result page: insights, per-area closest figures, share card, compare */
+.ins-cards { display: grid; gap: 12px; }
+.ins-card p { margin: 0 0 6px; } .ins-card p:last-child { margin-bottom: 0; }
+.ins-h3 { margin: 0 0 6px; font-size: 1rem; }
+.cat-match { margin-top: 14px; }
+.cat-match-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+.cat-match-item { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.cat-match-cat { flex: 0 0 100%; }
+.cat-match-name { font-weight: 700; min-width: 0; }
+@media (min-width: 480px) { .cat-match-cat { flex: 0 0 9.5em; } }
+.cmp-form { display: grid; gap: 8px; }
+.cmp-form .url { flex: none; width: 100%; font-size: 1rem; }
+.cmp-label { font-weight: 700; font-size: .95rem; }
+.cmp-out { margin-top: 16px; display: grid; gap: 12px; }
+.cmp-overall p { margin: 0; }
+.cmp-big { font: 700 2.4rem/1.2 var(--font-head); }
+.cmp-topline { margin: 0; }
+.cmp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cmp-row { background: var(--paper); border: var(--bw) solid var(--ink); border-radius: var(--radius); padding: 10px 12px; min-width: 0; }
+.cmp-row.cmp-top { box-shadow: var(--off) var(--off) 0 var(--shadow); background: var(--accent-soft); }
+.cmp-bar-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: .9rem; }
+.cmp-who { flex: 0 0 4.2em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.cmp-track { flex: 1; min-width: 0; height: 14px; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; background: var(--paper-2); }
+.cmp-fill { display: block; height: 100%; }
+.cmp-fill.f-you { background: var(--ink); }
+.cmp-fill.f-other { background: var(--accent); }
+.cmp-val { flex: 0 0 3em; text-align: right; font-weight: 700; }
+.cmp-gap { margin-top: 6px; font-weight: 700; font-size: .9rem; text-align: right; }
+
+/* Print: the report is the page without the site chrome, controls and inputs. */
+@media print {
+  .site-header, .site-footer, .skip, .btn, button, input, textarea, .no-print, .no-print-input, .share, .dl, .actions, .cmp-form, .compare:has(.cmp-out:empty) { display: none !important; }
+  body { background: #fff !important; background-image: none !important; color: #000; font-size: 11pt; }
+  .main { padding: 0; }
+  .wrap { max-width: none; padding: 0; }
+  .card, .axis-row, .cmp-row, .match, .ins-card, .notice, .cat-match, .style-stat, .style-pair, .result-hero { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; }
+  .axis-row.defining, .cmp-row.cmp-top { box-shadow: none !important; }
+  h2, h3 { break-after: avoid; page-break-after: avoid; }
+  details > summary { list-style: none; }
+  a { text-decoration: none; }
+  * { transition: none !important; }
+  .bar, .seg, .bar-thin-fill, .cmp-fill, .cmp-track, .sim { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
