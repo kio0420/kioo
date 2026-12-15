@@ -5,6 +5,7 @@
 //   - regression tests: tarot journal import XSS (a02c042), tarot quiz-stats injection,
 //     prototype-key URL hashes (#constructor) on the maps
 //   - the ancient-world what-if page plays rounds against a mock OpenAI-compatible API (/mock-llm/v1)
+//   - the bus map gamma copy explains a missing map instead of hanging
 // External requests (fonts, map tiles, open data) are blocked so the test is offline.
 //
 // Usage: node scripts/smoke-sites.cjs dist
@@ -222,6 +223,13 @@ async function main() {
     await p.waitForTimeout(1500);
     check(p.errors.length === 0, `${name}: no page errors ${p.errors.length ? JSON.stringify(p.errors.slice(0, 2)) : ''}`);
   }
+
+  // ---- bus map gamma: with MapLibre and the open data blocked the page still runs and says why
+  p = await page();
+  await p.goto(base + 'taipei-bus-pulse-gamma/');
+  await p.waitForSelector('#map-note:not([hidden])', { timeout: 15000 });
+  check(/地圖無法顯示/.test(await p.innerText('#map-note')), 'bus gamma: says the map is unavailable instead of hanging');
+  check(p.errors.length === 0, `bus gamma: no page errors ${p.errors.length ? JSON.stringify(p.errors.slice(0, 2)) : ''}`);
 
   await browser.close();
   server.close();
