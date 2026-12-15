@@ -7,7 +7,8 @@
 //    which also holds most headways measured across the pause between two windows;
 //  - days that are not regular sampling days (manual test runs: few fetches);
 //  - "gaps" that are just the pause between two windows or between two days.
-// The committed manual sample (it has a sample_note) is left as it is.
+// The committed manual sample is left as it is. The automatic exports also carry a sample_note,
+// so the sample is told apart by its note not starting with AUTO_NOTE (or by the caller).
 export const WINDOW_HOURS = new Set([7, 8, 9, 12, 17, 18, 19]);
 const WINDOWS_MIN = [
   [6 * 60 + 50, 9 * 60 + 35],
@@ -53,9 +54,14 @@ export function weightedMean(items) {
   return w ? xs.reduce((a, x) => a + x.v * x.w, 0) / w : null;
 }
 
+export const AUTO_NOTE = "GitHub Actions";
+export function isManualSample(S) {
+  return !!S.sample_note && !S.sample_note.startsWith(AUTO_NOTE);
+}
+
 /** Cleans `S` (stats.json) in place; returns what was removed, or null when left as is. */
-export function cleanStats(S) {
-  if (S.sample_note) return null;
+export function cleanStats(S, { manual = false } = {}) {
+  if (manual || isManualSample(S)) return null;
   const clean = { days: new Set(), hours: new Set(), gaps: 0 };
   for (const c of CITIES) {
     const x = S.cities?.[c];

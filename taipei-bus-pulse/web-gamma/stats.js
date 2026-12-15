@@ -794,10 +794,10 @@ async function boot() {
     return;
   }
   MIN = S.min_samples ?? 30;
-  CLEAN = cleanStats(S);
+  CLEAN = cleanStats(S, { manual: PICK.key === "sample" });
   const gen = new Date(S.generated_at).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
   $("range").textContent = `資料期間 ${S.from}${S.to !== S.from ? ` ～ ${S.to}` : ""} · 產生於 ${gen}`;
-  const note = S.sample_note || cleanNote(CLEAN);
+  const note = [S.sample_note, cleanNote(CLEAN)].filter(Boolean).join("。");
   if (note) {
     $("notice").hidden = false;
     $("notice").textContent = note;
