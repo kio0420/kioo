@@ -113,6 +113,14 @@ checkCoords(countries, 'country', CANON, 8);
 checkCoords(parties, 'party', CANON, 8);
 for (const c of countries) expect(['current', 'historical'].includes(c.era) && c.period, `country ${c.id}: needs era (current|historical) and period`);
 for (const p of parties) expect(p.period && Number.isInteger(p.asof), `party ${p.id}: needs period and integer asof`);
+// The English pages show country_en / period_en, so every entry with a Chinese one needs an English one too.
+const hasEn = (x, f) => !x[f] || (typeof x[`${f}_en`] === 'string' && x[`${f}_en`].trim() && !/[\u3400-\u9fff]/.test(x[`${f}_en`]));
+for (const [list, name] of [[countries, 'country'], [parties, 'party'], [load('figures.json').figures, 'figure']]) {
+  for (const x of list) {
+    expect(hasEn(x, 'country'), `${name} ${x.id}: needs an English country_en`);
+    if (name !== 'figure') expect(hasEn(x, 'period'), `${name} ${x.id}: needs an English period_en`);
+  }
+}
 const allIds = [...countries, ...parties, ...load('figures.json').figures].map((x) => x.id);
 expect(new Set(allIds).size === allIds.length, 'countries/parties/figures: duplicate ids across files');
 

@@ -28,11 +28,13 @@ export function render(): void {
                '外交座標重新對應：意識形態的外交座標改與「國際主義 vs 民族主義」軸比較，而非貿易軸。',
                '計分正規化：以每軸實際作答題數正規化，使完整版、快速版與迷你版的百分比可相互比較。',
                '新增迷你版（每軸 3 題）與人物配對功能。',
+               '標籤修正：「民主 vs 專制」軸第 5 級的上游標籤「Bicemeral」（兩院制，且拼錯）不是偏向專制的一個階段，改為「有限民主（Limited Democracy）」。',
                '台灣版：改寫上游 288 題中的 79 題（以台灣情境取代美國中心題、替換近乎共識的題目、移除重複題、修正方向），為上游 MIT 題庫的衍生作品，沿用同樣的 MIT 條款；其繁體中文與英文改寫及校正說明為本專案所作。']
             : ['Translation: the Traditional Chinese text is this project\'s own and may differ from the English meaning.',
                'Diplomatic coordinate remapped: ideologies are compared on Internationalist vs Nationalist rather than the trade axis.',
                'Scoring normalised by the number of questions answered per axis, so all modes are comparable.',
                'Added the Mini mode (3 questions per axis) and figure matching.',
+               'Label fix: upstream\'s fifth label on Democratic vs Autocratic, "Bicemeral" (a misspelt chamber count, not a step towards autocracy), is now "Limited Democracy".',
                'Taiwan edition: rewrites 79 of the upstream 288 questions (Taiwanese contexts replace US-centric items, near-consensus items are replaced, duplicates removed, directions fixed). It is a derived work of the upstream MIT question set under the same MIT terms; the Chinese and English rewrites and the calibration notes are this project\'s own.']
           ).map((x) => h('li', null, x))),
         h('h2', null, zh ? '人物資料' : 'Figures'),

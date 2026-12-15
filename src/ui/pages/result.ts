@@ -4,7 +4,7 @@ import {
   type AnswerStyle, type Axis, type Mode, type Question, type Scale, type Scores, type StyleSummary,
 } from '../../engine';
 import {
-  axes, CATEGORIES, countries, countryDisclaimer, figName, parties, partyDisclaimer, polityName, qText, questionsFor, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
+  axes, CATEGORIES, countries, countryDisclaimer, figName, countryName, parties, partyDisclaimer, polityName, qText, questionsFor, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
 } from '../data';
 import { mascotSvg, mascotTwSvg } from '../art';
 import { edFromSearch, edQuery, type Edition } from '../edition';
@@ -25,6 +25,7 @@ function axisRow(a: Axis, s: number, defining: boolean, s7?: number): HTMLElemen
   const p1 = Math.round(s), p2 = 100 - p1;
   const n1 = poleName(a.first), n2 = poleName(a.second);
   const lbl = getLabel(a, s, lang);
+  const sep = lang === 'zh' ? '，' : ', ';
   const seg = (cls: string, w: number) =>
     h('span', { class: `seg ${cls}`, style: `width:${w}%` },
       w >= 14 ? h('span', { class: 'seg-label' }, `${w}%`) : null);
@@ -34,13 +35,13 @@ function axisRow(a: Axis, s: number, defining: boolean, s7?: number): HTMLElemen
       h('span', { class: 'end e2' }, `${p2}% `, h('b', null, n2))),
     h('div', {
       class: 'bar', role: 'img',
-      'aria-label': `${n1} ${p1}%，${n2} ${p2}%${lbl ? '，' + lbl : ''}`,
+      'aria-label': [`${n1} ${p1}%`, `${n2} ${p2}%`, lbl].filter(Boolean).join(sep),
     }, seg('s1', p1), seg('s2', p2)),
     s7 === undefined ? null : h('div', { class: 'axis-s7' },
       h('span', { class: 'axis-s7-name' }, t('scale7Eq')),
       h('div', {
         class: 'bar-thin', role: 'img',
-        'aria-label': `${t('scale7Eq')}：${n1} ${Math.round(s7)}%，${n2} ${100 - Math.round(s7)}%`,
+        'aria-label': `${t('scale7Eq')}${lang === 'zh' ? '：' : ': '}${n1} ${Math.round(s7)}%${sep}${n2} ${100 - Math.round(s7)}%`,
       }, h('span', { class: 'bar-thin-fill', style: `width:${Math.round(s7)}%` })),
       h('span', { class: 'axis-s7-val' }, `${Math.round(s7)}%`)),
     h('div', { class: 'axis-label' },
@@ -273,7 +274,7 @@ export function render(): void {
           h('li', { class: 'card match' },
             h('div', { class: 'match-row' },
               h('span', { class: 'match-name' }, figName(figure),
-                figure.country ? h('span', { class: 'muted small' }, ` · ${figure.country}`) : null),
+                figure.country ? h('span', { class: 'muted small' }, ` · ${countryName(figure)}`) : null),
               h('span', { class: 'sim' }, `${t('similarity')} ${pct(similarity)}`))))),
         h('p', { class: 'notice small', role: 'note' },
           h('strong', null, t('figNote')), ' ', pick(dis.zh, dis.en)),

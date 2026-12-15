@@ -53,6 +53,8 @@ export const poleName = (p: PoleInfo) => pick(p.name_zh, p.name_en);
 export const ideoName = (i: Ideology) => pick(i.name_zh, i.name_en);
 export const ideoDesc = (i: Ideology) => pick(i.desc_zh, i.desc_en);
 export const figName = (f: Figure) => pick(f.name_zh, f.name_en);
+/** Country of a figure or polity in the page language (falls back to the Chinese name if no English one exists). */
+export const countryName = (x: { country?: string; country_en?: string }) => pick(x.country, x.country_en || x.country);
 
 export function figureDisclaimer(): { zh: string; en: string } {
   const d = fj.disclaimer;
@@ -63,6 +65,7 @@ export function figureDisclaimer(): { zh: string; en: string } {
 }
 
 export const polityName = (p: Polity) => pick(p.name_zh, p.name_en);
+export const polityPeriod = (p: Polity) => pick(p.period, p.period_en || p.period);
 
 function splitBilingual(d: Bilingual | undefined): { zh: string; en: string } {
   if (!d) return { zh: '', en: '' };

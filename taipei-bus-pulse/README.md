@@ -203,6 +203,21 @@ gh api -X POST repos/kio0420/kioo/actions/workflows/tbp-sample.yml/dispatches -f
 - 手動執行：GitHub 上 Actions →「taipei-bus-pulse daily sampling」→ Run workflow。`collect` 立刻收集指定分鐘數；`publish` 立刻重新整理，勾選 `include_today` 可以把今天已收的資料也算進去預覽（這次結果不會存進 `tbp-history`）。
 - 程式在 `scripts/actions_stats.py`（只用標準函式庫，加上 `gh` 與 `tbp`）。
 
+### 伽瑪版（`web-gamma/`）
+
+`web-gamma/` 是測試版經過測試後的修正版，發布在 `https://kio0420.github.io/kioo/taipei-bus-pulse-gamma/`；測試版 `web-beta/` 和正式版 `web/` 都不受影響。統計資料和測試版用同一份（`build_pages.py --gamma`）。和測試版的差別：
+
+- **地圖載不出來時仍可使用**：MapLibre（unpkg）、WebGL 或底圖載入失敗時，地圖中央顯示原因，路線搜尋、站序和預估到站照常運作；選路線、更新資料不再等地圖載入。
+- **路線規劃**：統計頁的車速是站間直線距離算出來的，而乘車距離已經乘上繞路係數 1.2，伽瑪版把車速也換算成同一基準，不再重複多算約 20%；不在取樣時段的時間改用最接近的取樣時段車速（不再跳回 18 km/h）；週末優先用假日取樣。
+- **歷史統計**（`stats-clean.js`，只套用在 GitHub Actions 自動取樣，不套用在手動樣本）：
+  - 只顯示取樣時段內的小時（7、8、9、12、17、18、19 點），排除每個時段開頭 5 分鐘的暖機小時和時段外的小時，也就排除了大部分跨越兩個時段之間空檔量到的班距；
+  - 抓取次數太少的日子（例如 12/10 的手動測試）不列入每日趨勢；
+  - 「收集缺口」只列取樣時段內的缺口，並顯示日期；
+  - 總覽的班距、串車、脫班和「最不穩定的路線」改用保留的時段重新計算；「誤差最大的路線」只列樣本 200 筆以上的路線。
+- **介面**：手機版統計頁的資料集切換改成一列可橫向捲動；開啟 `stats.html#headway` 這類連結會在內容載入後才捲動；寬螢幕上圖表不會無限放大。
+
+根本的修正應該在資料處理端（`scripts/actions_stats.py` 不收 `manual-*` 的取樣、`tbp derive` 算班距時跳過收集缺口），那樣測試版的數字也會一起變；伽瑪版是在頁面上先排除。
+
 ## 資料說明
 
 - 來源：臺北市 `https://tcgbusfs.blob.core.windows.net/blobbus/`、新北市 `https://tcgbusfs.blob.core.windows.net/ntpcbus/`，免金鑰、格式相同。各 feed 的欄位、代碼、RouteID 的兩種意思、兩城市的差異（BOM、城市判斷、ID、GetRoute 重複列）見 [DESIGN §2](docs/DESIGN.md#2-資料來源已實測2026-12-01)。

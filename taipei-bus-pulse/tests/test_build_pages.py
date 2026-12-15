@@ -144,6 +144,20 @@ def test_beta_build_has_stats_page_and_leaves_main_alone(bp: ModuleType, tmp_pat
     assert "stats.html" not in (tmp_path / "main" / "index.html").read_text(encoding="utf-8")
 
 
+def test_gamma_build_has_its_own_files_and_the_beta_sample(bp: ModuleType, tmp_path: Path) -> None:
+    bp.build("", tmp_path / "gamma", gamma=True)
+    gamma = tmp_path / "gamma"
+    names = {p.name for p in gamma.iterdir()}
+    assert {"index.html", "stats.html", "stats.js", "stats-clean.js", "config.js"} <= names
+    assert "伽瑪版" in (gamma / "index.html").read_text(encoding="utf-8")
+    assert (gamma / "stats-data" / "stats.json").is_file()
+    assert (gamma / "stats-data-sample" / "stats.json").is_file()
+    # the beta copy is still built from web-beta/
+    bp.build("", tmp_path / "beta", beta=True)
+    assert "伽瑪版" not in (tmp_path / "beta" / "index.html").read_text(encoding="utf-8")
+    assert not (tmp_path / "beta" / "stats-clean.js").exists()
+
+
 def stats_dir(tmp_path: Path, **files: Any) -> Path:
     src = tmp_path / "src"
     src.mkdir()

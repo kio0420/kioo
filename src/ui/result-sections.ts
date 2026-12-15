@@ -2,7 +2,7 @@ import {
   axisRarity, compareResults, matchByCategory, matchEntities, parseResultLink, rarePairs,
   type Axis, type Comparison, type DecodedResult, type Figure, type Ideology, type Polity, type Scores,
 } from '../engine';
-import { CATEGORIES, figName, ideoName, polityName, poleName } from './data';
+import { CATEGORIES, countryName, figName, ideoName, polityName, polityPeriod, poleName } from './data';
 import { h } from './dom';
 import { getLang, pick, t } from './i18n';
 import { downloadShareCard, type ShareCardData } from './share-card';
@@ -163,7 +163,7 @@ export function compareSection(mine: DecodedResult, axes: readonly Axis[]): HTML
         h('p', { class: 'muted small' }, t('cmpMeta'))),
       c.usedScale7 ? h('p', { class: 'notice small', role: 'note', id: 'cmp-scale' }, t('cmpScaleNote')) : null,
       c.topDiff.length === 0 ? h('p', { id: 'cmp-same' }, t('cmpSame')) : h('p', { class: 'cmp-topline', id: 'cmp-topline' },
-        h('b', null, `${t('cmpTop')}：`),
+        h('b', null, `${t('cmpTop')}${getLang() === 'zh' ? '：' : ': '}`),
         c.topDiff.map((id) => axes.find((a) => a.id === id)).filter((a): a is Axis => !!a)
           .map((a) => axisName(a)).join(getLang() === 'zh' ? '、' : '; ')),
       h('ul', { class: 'cmp-list', id: 'cmp-list' }, axes.map((a) => cmpBars(a, c, own, them, top.has(a.id)))),
@@ -193,7 +193,7 @@ const POLITY_TOP = 5;
 function polityCard(m: { entity: Polity; similarity: number; sharedAxes: number }, axes: readonly Axis[], scores: Scores): HTMLElement {
   const p = m.entity;
   const rows = axes.filter((a) => typeof p.coords[a.id] === 'number');
-  const where = [p.country !== polityName(p) ? p.country : '', p.period].filter(Boolean).join(' · ');
+  const where = [countryName(p) !== polityName(p) ? countryName(p) : '', polityPeriod(p)].filter(Boolean).join(' · ');
   return h('li', { class: 'card match polity' },
     h('details', null,
       h('summary', null,
