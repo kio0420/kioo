@@ -33,7 +33,7 @@ const OUT = opt('out');
 const LIST = opt('list');
 const DIGITS = Number(opt('digits', '3'));
 const CLIO = opt('clio'); // Seshat Cliopatria (cliopatria.geojson, CC BY 4.0), optional
-const CLIO_MIN = Number(opt('clio-min', '-500')), CLIO_MAX = Number(opt('clio-max', '500'));
+const CLIO_MIN = Number(opt('clio-min', '-500')), CLIO_MAX = Number(opt('clio-max', '1000'));
 const TOL = Number(opt('simplify', '0.02')); // degrees, Douglas-Peucker tolerance for Cliopatria polygons
 
 if (!SRC) { console.error('usage: --src <historical-basemaps/geojson> (--out <file> | --list <year>)'); process.exit(2); }
@@ -95,6 +95,8 @@ function geometryFor(year, names) {
 // Where Cliopatria has rows for those names (each row: FromYear..ToYear, one polygon set), its
 // polygons are used for those years (clipped to --clio-min..--clio-max); other years keep the
 // snapshot / hand-drawn periods. Cliopatria is CC BY 4.0: credit it in the page footer.
+// { "name", "certainty": "low" } sets that name's certainty; { "name", "rowYear": 224, "from": 220, "to": 223 }
+// borrows the row that covers rowYear for years Cliopatria leaves empty (certainty low unless given).
 const clioRows = new Map();
 if (CLIO) {
   const wanted = new Set(Object.values(config.polities).flatMap((c) => (c.clio || []).map((n) => (typeof n === 'string' ? n : n.name))));
@@ -154,8 +156,16 @@ function clioSegments(p, c) {
   const rows = [];
   for (const n of names) {
     for (const r of clioRows.get(n.name) || []) {
+      // { name, rowYear, from, to }: borrow the row that covers rowYear for the years from..to
+      // (e.g. Cao Wei's 224 borders for 220..223, which Cliopatria does not cover)
+      if (n.rowYear != null) {
+        if (!(r.from <= n.rowYear && n.rowYear <= r.to)) continue;
+        const a = Math.max(lo, n.from), b = Math.min(hi, n.to);
+        if (a <= b) rows.push({ ...r, name: n.name, a, b, certainty: n.certainty || 'low', borrowed: true });
+        continue;
+      }
       const a = Math.max(r.from, lo, n.from ?? -Infinity), b = Math.min(r.to, hi, n.to ?? Infinity);
-      if (a <= b) rows.push({ ...r, name: n.name, a, b });
+      if (a <= b) rows.push({ ...r, name: n.name, a, b, certainty: n.certainty });
     }
   }
   if (!rows.length) return [];
@@ -171,17 +181,19 @@ function clioSegments(p, c) {
     const polys = act.flatMap((r) => simplifyPolys(r.geometry));
     if (!polys.length) continue;
     const nm = [...new Set(act.map((r) => r.name))].join('+');
-    segs.push({ start: a, end: b, certainty: (c.clioCertainty || 'medium'), _key: key,
-      note: `Seshat Cliopatria 的 ${nm}（資料年份 ${Math.min(...act.map((r) => r.from))}～${Math.max(...act.map((r) => r.to))}）`,
+    const lowest = act.map((r) => r.certainty).find((x) => x === 'low') || act.map((r) => r.certainty).find(Boolean);
+    const borrowed = act.some((r) => r.borrowed);
+    segs.push({ start: a, end: b, certainty: (lowest || c.clioCertainty || 'medium'), _key: key,
+      note: `Seshat Cliopatria 的 ${nm}（資料年份 ${Math.min(...act.map((r) => r.from))}～${Math.max(...act.map((r) => r.to))}${borrowed ? '，借用於資料沒有涵蓋的年份' : ''}）`,
       geometry: { type: 'MultiPolygon', coordinates: round(polys) } });
   }
   return segs.map(({ _key, ...q }) => q);
 }
-// periods outside the Cliopatria segments, plus the segments
-function overlay(periods, segs) {
+// periods outside the Cliopatria segments (clipped to the polity's start..end), plus the segments
+function overlay(periods, segs, p) {
   const out = [];
   for (const q of periods) {
-    let pieces = [[q.start, q.end]];
+    let pieces = [[Math.max(q.start, p.start), Math.min(q.end, p.end)]].filter(([x, y]) => x <= y);
     for (const g of segs) {
       pieces = pieces.flatMap(([a, b]) => (g.end < a || g.start > b ? [[a, b]] : [[a, g.start - 1], [g.end + 1, b]].filter(([x, y]) => x <= y)));
     }
@@ -200,7 +212,7 @@ const out = base.map((p) => {
       report.push(`${p.id}: 沒有對應的快照名稱，沿用原本的 geometry`);
       return p;
     }
-    const periods = overlay(p.periods, clioSegs);
+    const periods = overlay(p.periods, clioSegs, p);
     report.push(`${p.id}: ${periods.map((q) => `${q.start}～${q.end}`).join('、')}（Cliopatria）`);
     return { ...p, periods };
   }
@@ -253,7 +265,7 @@ const out = base.map((p) => {
     report.push(`${p.id}: ${from}～${to} 沒有快照，${any ? '沿用原本的手繪疆域' : '原檔也沒有疆域（不顯示）'}`);
   });
   periods.forEach((q) => delete q._src);
-  const all = clioSegs.length ? overlay(periods, clioSegs) : periods;
+  const all = clioSegs.length ? overlay(periods, clioSegs, p) : periods;
   report.push(`${p.id}: ${all.map((q) => `${q.start}～${q.end}`).join('、')}${clioSegs.length ? '（含 Cliopatria）' : ''}`);
   return { ...p, periods: all };
 });
@@ -264,10 +276,17 @@ const byId = new Map(out.map((p) => [p.id, p]));
 for (const p of out) {
   const ids = (config.polities[p.id] || {}).yieldTo;
   if (!ids || !ids.length) continue;
-  const segs = ids.flatMap((id) => (byId.get(id) ? byId.get(id).periods.filter((q) => q.geometry) : []))
-    .map((q) => ({ start: q.start, end: q.end }));
+  // an entry may be { "id", "from", "to" }: yield only in those years (e.g. to Kushan only once it reaches the Ganges)
+  const segs = ids.flatMap((e) => {
+    const y = typeof e === 'string' ? { id: e } : e;
+    const m = byId.get(y.id);
+    if (!m) return [];
+    return m.periods.filter((q) => q.geometry)
+      .map((q) => ({ start: Math.max(q.start, y.from ?? -Infinity), end: Math.min(q.end, y.to ?? Infinity) }))
+      .filter((q) => q.start <= q.end);
+  });
   const before = p.periods.length;
-  p.periods = overlay(p.periods, segs).filter((q) => !segs.includes(q));
+  p.periods = overlay(p.periods, segs, p).filter((q) => !segs.includes(q));
   if (before && !p.periods.length) report.push(`${p.id}: 所有年份都由成員政權顯示，此區塊不再出現`);
 }
 // polities with no period left (e.g. entirely outside the map's years) are dropped

@@ -215,6 +215,15 @@
       "comment": "25..99 has no snapshot of its own: the world_bc1 Han area (the last snapshot before), as for every polity between snapshots",
       "clio": [
         "Han Dynasty"
+      ],
+      "carve": [
+        "chengjia",
+        "wei_xiao",
+        "hexi_dou",
+        "liu_yong",
+        "zhang_bu",
+        "peng_chong",
+        "lu_fang"
       ]
     },
     "xiongnu": {
@@ -281,7 +290,13 @@
       "clio": [
         "Kushan Empire",
         "Eastern Kushans",
-        "Western Kushans"
+        "Western Kushans",
+        {
+          "name": "Eastern Kushans",
+          "rowYear": 346,
+          "from": 347,
+          "to": 375
+        }
       ]
     },
     "shunga": {
@@ -332,7 +347,15 @@
     },
     "kalinga": {
       "names": [
-        "Kalinga"
+        "Kalinga",
+        {
+          "name": "Kalinga",
+          "from": -100,
+          "to": -2,
+          "snapshots": [
+            -1
+          ]
+        }
       ],
       "clio": [
         "Mahameghavahana Dynasty",
@@ -388,21 +411,29 @@
         "yong_kingdom",
         "yin_kingdom",
         "changshan",
-        "jiaodong"
+        "jiaodong",
+        "han_kingdom_liu",
+        "yan_chuhan",
+        "wei_chuhan",
+        "zhao_chuhan"
       ]
     },
     "gengshi": {
       "names": [
         {
           "name": "Han",
-          "from": 24,
+          "from": 23,
           "to": 24,
           "snapshots": [
             -1
           ]
         }
       ],
-      "comment": "no snapshot for AD 24: the world_bc1 Han area (the former Xin realm), not the area Gengshi actually held"
+      "comment": "no snapshot for AD 24: the world_bc1 Han area (the former Xin realm), not the area Gengshi actually held",
+      "carve": [
+        "chengjia",
+        "xin"
+      ]
     },
     "anuradhapura": {
       "names": [
@@ -435,19 +466,29 @@
             95,
             36
           ],
+          "from": -27,
+          "to": -2,
+          "snapshots": [
+            -1
+          ]
+        },
+        {
+          "name": "Hindu kingdoms",
+          "bbox": [
+            74,
+            20.5,
+            95,
+            36
+          ],
           "from": -1
         },
         {
           "name": "Magadha",
-          "from": 200
+          "from": 200,
+          "to": 239
         }
       ],
       "yieldTo": [
-        "kushan",
-        "western_satraps",
-        "yaudheya",
-        "kushano_sasanian",
-        "indo_greek",
         "kanva",
         "magadha",
         "nanda",
@@ -461,7 +502,22 @@
         "surasena",
         "panchala",
         "vatsa",
-        "ashmaka"
+        "ashmaka",
+        {
+          "id": "gupta",
+          "from": 240
+        }
+      ],
+      "carve": [
+        "saka",
+        "indo_greek",
+        "kushan",
+        "western_satraps",
+        "yaudheya",
+        "kushano_sasanian",
+        "kalinga",
+        "satavahana",
+        "shunga"
       ]
     },
     "india_south": {
@@ -592,24 +648,6 @@
       ],
       "clio": [
         "Eastern Roman Empire"
-      ]
-    },
-    "three_kingdoms": {
-      "names": [
-        {
-          "name": "Han",
-          "from": 221,
-          "to": 279,
-          "snapshots": [
-            200
-          ]
-        }
-      ],
-      "comment": "no snapshot shows Wei/Shu/Wu: the world_200 Han area",
-      "yieldTo": [
-        "cao_wei",
-        "shu_han",
-        "eastern_wu"
       ]
     },
     "western_jin": {
@@ -753,7 +791,15 @@
     },
     "rouran": {
       "names": [
-        "Ruanruan"
+        "Ruanruan",
+        {
+          "name": "Ruanruan",
+          "from": 330,
+          "to": 399,
+          "snapshots": [
+            400
+          ]
+        }
       ],
       "clio": [
         "Rouran Khaganate"
@@ -811,10 +857,25 @@
     },
     "gupta": {
       "names": [
-        "Gupta Empire"
+        "Gupta Empire",
+        {
+          "name": "Magadha",
+          "from": 240,
+          "to": 299,
+          "snapshots": [
+            200
+          ]
+        }
       ],
       "clio": [
         "Gupta Empire"
+      ],
+      "carve": [
+        {
+          "id": "kushan",
+          "from": 240,
+          "to": 299
+        }
       ]
     },
     "vakataka": {
@@ -1222,7 +1283,13 @@
     },
     "kanva": {
       "clio": [
-        "Kanva Dynasty"
+        "Kanva Dynasty",
+        {
+          "name": "Shunga Empire",
+          "from": -73,
+          "to": -67,
+          "certainty": "low"
+        }
       ]
     },
     "osroene": {
@@ -1513,7 +1580,14 @@
     },
     "qi_kingdom_han": {
       "clio": [
-        "Qi Kingdom"
+        "Qi Kingdom",
+        {
+          "name": "Jiaodong Kingdom",
+          "rowYear": -206,
+          "from": -205,
+          "to": -204,
+          "certainty": "low"
+        }
       ]
     },
     "dai_kingdom": {
@@ -1618,7 +1692,13 @@
     },
     "trung_sisters": {
       "clio": [
-        "Trưng sisters"
+        "Trưng sisters",
+        {
+          "name": "Trưng sisters",
+          "rowYear": 43,
+          "from": 40,
+          "to": 42
+        }
       ]
     },
     "funan": {
@@ -1653,12 +1733,24 @@
     },
     "shu_han": {
       "clio": [
-        "Shu Han"
+        "Shu Han",
+        {
+          "name": "Shu Han",
+          "rowYear": 224,
+          "from": 221,
+          "to": 223
+        }
       ]
     },
     "cao_wei": {
       "clio": [
-        "Cao Wei"
+        "Cao Wei",
+        {
+          "name": "Cao Wei",
+          "rowYear": 224,
+          "from": 220,
+          "to": 223
+        }
       ]
     },
     "tamna": {
@@ -1759,6 +1851,84 @@
     "xia_hu": {
       "clio": [
         "Xia"
+      ]
+    },
+    "han_kingdom_liu": {
+      "clio": [
+        {
+          "name": "Han Dynasty",
+          "from": -206,
+          "to": -203
+        },
+        {
+          "name": "Han Dynasty",
+          "rowYear": -203,
+          "from": -204,
+          "to": -204,
+          "certainty": "low"
+        }
+      ],
+      "carve": [
+        {
+          "id": "western_chu",
+          "from": -204,
+          "to": -204
+        },
+        {
+          "id": "qi_kingdom_han",
+          "from": -204,
+          "to": -204
+        },
+        {
+          "id": "linjiang",
+          "from": -204,
+          "to": -204
+        },
+        {
+          "id": "yan_chuhan",
+          "from": -204,
+          "to": -204
+        },
+        {
+          "id": "zhao_chuhan",
+          "from": -204,
+          "to": -204
+        },
+        {
+          "id": "wei_chuhan",
+          "from": -204,
+          "to": -204
+        }
+      ]
+    },
+    "yan_chuhan": {
+      "clio": [
+        "Yan",
+        {
+          "name": "Liaodong",
+          "rowYear": -206,
+          "from": -205,
+          "to": -204,
+          "certainty": "low"
+        }
+      ]
+    },
+    "wei_chuhan": {
+      "clio": [
+        {
+          "name": "Wei",
+          "from": -208,
+          "to": -205
+        }
+      ]
+    },
+    "zhao_chuhan": {
+      "clio": [
+        {
+          "name": "Dai",
+          "from": -208,
+          "to": -207
+        }
       ]
     }
   }
