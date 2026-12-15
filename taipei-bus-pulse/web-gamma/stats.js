@@ -77,14 +77,30 @@ function showTip(html, x, y) {
 const hideTip = () => (tip.hidden = true);
 
 // ------------------------------------------------------------------ charts
+// Gamma: charts are drawn at the width they are shown at, so their text stays 11px instead of
+// growing with the window; they are redrawn when the window's width changes.
+const CHARTS = new Map(); // element -> redraw
+const chartWidth = (el) => Math.max(360, Math.round(el.clientWidth || 520));
+let chartResizeTimer = 0, chartResizeW = window.innerWidth;
+window.addEventListener("resize", () => {
+  if (window.innerWidth === chartResizeW) return;
+  chartResizeW = window.innerWidth;
+  clearTimeout(chartResizeTimer);
+  chartResizeTimer = setTimeout(() => {
+    for (const [el, redraw] of CHARTS) el.isConnected ? redraw() : CHARTS.delete(el);
+  }, 150);
+});
+
 // Line chart over hours 0-23 (or any numeric x). series: [{key, label, color, points:[{x,y,n}]}]
-function lineChart(el, series, { xs, xFmt, yFmt, tipFmt, yMin = 0 }) {
+function lineChart(el, series, opts) {
+  CHARTS.set(el, () => lineChart(el, series, opts));
+  const { xs, xFmt, yFmt, tipFmt, yMin = 0 } = opts;
   const has = series.some((s) => s.points.length);
   if (!has) {
     el.innerHTML = `<p class="empty">沒有資料</p>`;
     return;
   }
-  const W = 520, H = 220, L = 44, R = 12, T = 10, B = 26;
+  const W = chartWidth(el), H = 220, L = 44, R = 12, T = 10, B = 26;
   const ys = series.flatMap((s) => s.points.map((p) => p.y)).filter((v) => v != null);
   const yMax = niceMax(Math.max(...ys, 0));
   const x0 = Math.min(...xs), x1 = Math.max(...xs);
@@ -143,13 +159,15 @@ function lineChart(el, series, { xs, xFmt, yFmt, tipFmt, yMin = 0 }) {
 }
 
 // Grouped bars. groups: [{key, label}], series: [{label, color, values: {groupKey: {y, n}}}]
-function barChart(el, groups, series, { yFmt, tipFmt }) {
+function barChart(el, groups, series, opts) {
+  CHARTS.set(el, () => barChart(el, groups, series, opts));
+  const { yFmt, tipFmt } = opts;
   const vals = series.flatMap((s) => Object.values(s.values).map((v) => v.y)).filter((v) => v != null);
   if (!vals.length) {
     el.innerHTML = `<p class="empty">沒有資料</p>`;
     return;
   }
-  const W = 520, H = 220, L = 44, R = 12, T = 10, B = 26;
+  const W = chartWidth(el), H = 220, L = 44, R = 12, T = 10, B = 26;
   const yMax = niceMax(Math.max(...vals));
   const Y = (y) => T + (1 - y / yMax) * (H - T - B);
   const gw = (W - L - R) / groups.length;
