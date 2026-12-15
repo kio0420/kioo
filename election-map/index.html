@@ -265,11 +265,11 @@ footer a { color: inherit; }
       <option value="1992">1992 大選（總統、參眾兩院）</option><option value="1990">1990 期中（參眾兩院）</option><option value="1988">1988 大選（總統、參眾兩院）</option>
       <option value="1986">1986 期中（參眾兩院）</option><option value="1984">1984 大選（總統、參眾兩院）</option><option value="1982">1982 期中（參眾兩院）</option>
       <option value="1980">1980 大選（總統、參眾兩院）</option><option value="1978">1978 期中（參眾兩院）</option><option value="1976">1976 大選（總統、參眾兩院）</option>
-      <option value="1974">1974 期中（眾議院）</option><option value="1972">1972 大選（總統、眾議院）</option><option value="1970">1970 期中（眾議院）</option>
-      <option value="1968">1968 大選（總統、眾議院）</option><option value="1966">1966 期中（眾議院）</option><option value="1964">1964 大選（總統、眾議院）</option>
-      <option value="1962">1962 期中（眾議院）</option><option value="1960">1960 大選（總統、眾議院）</option><option value="1958">1958 期中（眾議院）</option>
-      <option value="1956">1956 大選（眾議院）</option><option value="1954">1954 期中（眾議院）</option><option value="1952">1952 大選（眾議院）</option>
-      <option value="1950">1950 期中（眾議院）</option><option value="1948">1948 大選（眾議院）</option><option value="1946">1946 期中（眾議院）</option>
+      <option value="1974">1974 期中（參眾兩院）</option><option value="1972">1972 大選（總統、參眾兩院）</option><option value="1970">1970 期中（參眾兩院）</option>
+      <option value="1968">1968 大選（總統、參眾兩院）</option><option value="1966">1966 期中（參眾兩院）</option><option value="1964">1964 大選（總統、參眾兩院）</option>
+      <option value="1962">1962 期中（參眾兩院）</option><option value="1960">1960 大選（總統、參眾兩院）</option><option value="1958">1958 期中（參眾兩院）</option>
+      <option value="1956">1956 大選（參眾兩院）</option><option value="1954">1954 期中（參眾兩院）</option><option value="1952">1952 大選（參眾兩院）</option>
+      <option value="1950">1950 期中（參眾兩院）</option><option value="1948">1948 大選（參眾兩院）</option><option value="1946">1946 期中（參眾兩院）</option>
     </select>
   </label>
   </div>
@@ -629,9 +629,9 @@ footer a { color: inherit; }
       t.total = 538;
     } else {
       for (const r of list) t.seg[r.rating]++;
-      t.total = chamber === "senate" ? 100 : 50;
+      t.total = chamber === "senate" ? comp.seats || 100 : 50;
       const wonD = t.seg["Safe D"] + t.seg["Likely D"] + t.seg["Lean D"], wonR = t.seg["Safe R"] + t.seg["Likely R"] + t.seg["Lean R"];
-      t.baseD = Math.max(0, (comp.D || 0) + (comp.I || 0) - wonD); t.baseR = Math.max(0, (comp.R || 0) - wonR);
+      t.baseD = Math.max(0, (comp.D || 0) + (comp.I || 0) - wonD); t.baseR = Math.max(0, (comp.R || 0) + (comp.IR || 0) - wonR);
     }
     t.D = t.baseD + t.seg["Safe D"] + t.seg["Likely D"] + t.seg["Lean D"];
     t.R = t.baseR + t.seg["Safe R"] + t.seg["Likely R"] + t.seg["Lean R"];
@@ -720,16 +720,22 @@ footer a { color: inherit; }
     const comp = hist().comp || {};
     const cards = [];
     if (comp.pres) cards.push({ name: "總統（選舉人票）", D: comp.pres.D.ev, R: comp.pres.R.ev, total: year === "1960" ? 537 : 538, maj: year === "1960" ? 269 : 270, sub: `${comp.pres.D.name} ${comp.pres.D.pct}% · ${comp.pres.R.name} ${comp.pres.R.pct}%（普選票）${comp.pres.O ? ` · ${comp.pres.O.name} ${comp.pres.O.ev} 票` : ""}` });
-    if (comp.senate) cards.push({ name: "參議院", D: (comp.senate.D || 0) + (comp.senate.I || 0), R: comp.senate.R || 0, total: 100, maj: 51, sub: comp.senate.I ? `民主含 ${comp.senate.I} 名無黨籍` : "", tieR: year !== "2020" });
+    if (comp.senate) {
+      // Before 1959 the Senate had 96 seats (98 after Alaska). I sat with the Democrats, IR with the Republicans
+      // (James Buckley, NY Conservative, 1971–77), I0 with neither (Wayne Morse in 1953–55).
+      const s = comp.senate, n = s.seats || 100;
+      const sub = [s.I ? `民主含 ${s.I} 名無黨籍` : "", s.IR ? `共和含 ${s.IR} 名保守黨` : "", s.I0 ? `另有 ${s.I0} 名無黨籍不屬任何黨團` : ""].filter(Boolean).join("、");
+      cards.push({ name: "參議院", D: (s.D || 0) + (s.I || 0), R: (s.R || 0) + (s.IR || 0), total: n, maj: Math.floor(n / 2) + 1, half: n / 2, sub, note: s.note || "", tieR: year !== "2020" });
+    }
     if (comp.house) cards.push({ name: "眾議院", D: comp.house.D, R: comp.house.R, total: comp.house.D + comp.house.R + (comp.house.I || 0), maj: CH.house.majority, sub: comp.house.I ? `另有 ${comp.house.I} 名無黨籍` : "" });
     $("proj").innerHTML = cards.map((c) => {
       // Senate ties go to the Vice President's party (Harris in 2021–25, Vance from 2025).
-      const dCtl = c.D >= c.maj || (c.D === 50 && !c.tieR), rCtl = c.R >= c.maj || (c.R === 50 && c.tieR);
+      const dCtl = c.D >= c.maj || (c.D === c.half && !c.tieR), rCtl = c.R >= c.maj || (c.R === c.half && c.tieR);
       const ctl = dCtl ? `<span class="ctl" style="background:var(--dem)">${c.total === 538 ? "民主黨勝選" : "民主黨過半"}</span>` : rCtl ? `<span class="ctl" style="background:var(--rep)">${c.total === 538 ? "共和黨勝選" : "共和黨過半"}</span>` : `<span class="ctl" style="background:var(--toss)">無人過半</span>`;
       return `<div class="pcard"><div class="row1"><span class="ch">${c.name}</span>${ctl}</div>
         <div class="score"><span class="d">${c.D}<small>民主</small></span><span class="r"><small>共和</small>${c.R}</span></div>
         <div class="pbar2" role="img" aria-label="${c.name}：民主 ${c.D}、共和 ${c.R}，過半 ${c.maj}"><span style="width:${(c.D / c.total) * 100}%;background:var(--dem)"></span><span style="width:${(c.R / c.total) * 100}%;background:var(--rep);margin-left:auto"></span><i style="left:calc(${(c.maj / c.total) * 100}% - 1px)"></i></div>
-        <div class="delta">${esc(c.sub)}${c.sub ? " · " : ""}過半 ${c.maj}</div></div>`;
+        <div class="delta">${esc(c.sub)}${c.sub ? " · " : ""}過半 ${c.maj}</div>${c.note ? `<div class="delta">${esc(c.note)}</div>` : ""}</div>`;
     }).join("");
   }
 
@@ -972,10 +978,10 @@ footer a { color: inherit; }
     const split = r.evSplit ? Object.entries(r.evSplit).map(([k, v]) => (k === "D" ? "民主 " : "共和 ") + v).join("、") : "";
     return `<h2>${esc(name)} · ${year} ${CH[chamber].name}${r.special ? "（補選）" : ""}${r.oddYear ? `（${r.oddYear} 年）` : ""}</h2>
       <div>${chipFor(r.rating)}${flipTag(r)}</div>
-      <div class="cands">${r.winner === "I" && r.other ? cand(r.other.name + "（無黨籍）", r.other.pct, "--other", true) : ""}${cand(r.dem, r.demPct, "--dem", r.winner === "D")}${cand(r.rep, r.repPct, "--rep", r.winner === "R")}${r.other && r.winner !== "I" ? cand(r.other.name, r.other.pct, "--other", r.winner === "O") : ""}</div>
+      <div class="cands">${r.winner === "I" && r.other ? cand(r.other.name + `（${r.other.party || "無黨籍"}）`, r.other.pct, "--other", true) : ""}${cand(r.dem, r.demPct, "--dem", r.winner === "D")}${cand(r.rep, r.repPct, "--rep", r.winner === "R")}${r.other && r.winner !== "I" ? cand(r.other.name, r.other.pct, "--other", r.winner === "O") : ""}</div>
       ${m !== null && r.winner !== "O" && r.winner !== "I" ? `<p class="sub">得票差距：${m > 0 ? "民主 +" : "共和 +"}${Math.round(Math.abs(m) * 10) / 10} 個百分點</p>` : ""}
       ${r.ev ? `<p class="sub">選舉人票 ${r.ev} 張${split ? `（分配：${split}）` : ""}</p>` : ""}
-      ${r.winner === "I" ? `<p class="note">當選人為無黨籍${r.caucus === "D" ? "，在參議院與民主黨同一黨團" : r.caucus === "R" ? "，在參議院與共和黨同一黨團" : ""}；地圖以第三勢力色標示。${r.dem == null && r.rep != null ? "民主黨候選人的得票未收錄或無人參選。" : r.rep == null && r.dem != null ? "共和黨候選人的得票未收錄或無人參選。" : ""}</p>` : ""}
+      ${r.winner === "I" ? `<p class="note">當選人為${r.other && r.other.party ? esc(r.other.party) + "籍" : "無黨籍"}${r.caucus === "D" ? "，在參議院與民主黨同一黨團" : r.caucus === "R" ? "，在參議院與共和黨同一黨團" : ""}；地圖以第三勢力色標示。${r.dem == null && r.rep != null ? "民主黨候選人的得票未收錄或無人參選。" : r.rep == null && r.dem != null ? "共和黨候選人的得票未收錄或無人參選。" : ""}</p>` : ""}
       ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}
       <button class="tab" id="back">返回總覽</button>`;
   }
@@ -1064,7 +1070,7 @@ footer a { color: inherit; }
     const hFlips = chamber === "house" ? all.flatMap((x) => (x.r.districts || []).filter((d) => d.flip).map((d) => ({ ab: x.ab, d }))) : [];
     const row = (x) => `<button class="row" data-st="${x.ab}"><span class="ab">${x.ab}</span><span>${esc(GEO[x.ab].name)}${flipTag(x.r)}</span><span class="mg">${esc(fmtM(pollMargin(x.r)))}</span></button>`;
     return `<h2>${year} ${c.name}選舉結果</h2>
-      <p class="sub">${chamber === "senate" ? "100 席，過半 51" : c.note}。點擊驢子或大象查看各黨勝選州，點擊地圖查看各州${chamber === "pres" ? "" : "與眾議院選區"}結果。</p>
+      <p class="sub">${chamber === "senate" ? `${((hist().comp || {}).senate || {}).seats || 100} 席，過半 ${c.majority}` : c.note}。點擊驢子或大象查看各黨勝選州，點擊地圖查看各州${chamber === "pres" ? "" : "與眾議院選區"}結果。</p>
       <div class="grid2"><span>民主 <b>${t.D}</b></span><span>共和 <b>${t.R}</b></span></div>
       ${close.length ? `<div><p class="sub"><b>差距最小</b></p><div class="list">${close.map(row).join("")}</div></div>` : ""}
       ${flips.length && chamber !== "house" ? `<div><p class="sub"><b>翻盤</b>（席次易黨）</p><div class="list">${flips.map(row).join("")}</div></div>` : ""}
@@ -1208,6 +1214,8 @@ footer a { color: inherit; }
     const hn = hc ? hc.D + hc.R + (hc.I || 0) : 435;
     CH.house.majority = Math.floor(hn / 2) + 1;
     CH.house.note = `${hn} 席，過半 ${CH.house.majority} 席`;
+    const sn = (y === "2026" ? null : ((HIST[y].comp || {}).senate || {}).seats) || 100;
+    CH.senate.majority = Math.floor(sn / 2) + 1;
     DGEO = y === "2026" ? DGEO_LIVE : HIST[y].dgeo;
     RATING_ZH = y === "2026" ? RATING_ZH_FORECAST : RATING_ZH_RESULT;
     if (!hasChamber(chamber)) chamber = ["senate", "pres", "house", "gov"].find(hasChamber) || "senate";
