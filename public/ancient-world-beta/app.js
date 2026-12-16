@@ -14,7 +14,7 @@
   var LATE_RULERS = 'rulers-1501-2000.json';
   var PREFETCH = 30;
   // 改資料或程式時一起改這個字串（也改 index.html 裡 app.js、app.css 的 ?v=），瀏覽器才不會用快取裡的舊檔
-  var VERSION = '20261215h';
+  var VERSION = '20261216c';
   var DATA = '../ancient-world/data/';
   var HOME_BOUNDS = [[4, -12], [57, 132]];
   var CERTAINTY = { high: '高', medium: '中', low: '低' };
