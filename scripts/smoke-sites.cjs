@@ -5,7 +5,8 @@
 //   - regression tests: tarot journal import XSS (a02c042), tarot quiz-stats injection,
 //     prototype-key URL hashes (#constructor) on the maps
 //   - the ancient-world what-if page plays rounds against a mock OpenAI-compatible API (/mock-llm/v1)
-//   - the bus map beta and gamma copies explain a missing map instead of hanging
+//   - the bus map beta and gamma copies explain a missing map instead of hanging; the gamma
+//     analysis page draws its result files
 // External requests (fonts, map tiles, open data) are blocked so the test is offline.
 //
 // Usage: node scripts/smoke-sites.cjs dist
@@ -348,6 +349,16 @@ async function main() {
     check(/地圖無法顯示/.test(await p.innerText('#map-note')), `${name}: says the map is unavailable instead of hanging`);
     check(p.errors.length === 0, `${name}: no page errors ${p.errors.length ? JSON.stringify(p.errors.slice(0, 2)) : ''}`);
   }
+  // gamma 資料分析 page: draws the three committed result files
+  p = await page();
+  await p.goto(base + 'taipei-bus-pulse-gamma/analysis.html');
+  await p.waitForSelector('#own-kpis .kpi', { timeout: 15000 });
+  await p.waitForSelector('#err-length svg', { timeout: 15000 });
+  await p.waitForSelector('#bun-route svg', { timeout: 15000 });
+  check(await p.locator('#notice').isHidden(), 'bus gamma analysis: all result files load');
+  await p.click('#err-h button[data-h="10"]');
+  check(/10 分鐘/.test(await p.innerText('#err-h [aria-pressed="true"]')), 'bus gamma analysis: horizon picker switches');
+  clean(p, 'bus gamma analysis');
 
   await browser.close();
   server.close();

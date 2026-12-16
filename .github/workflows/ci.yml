@@ -58,8 +58,8 @@ jobs:
         run: node --test scripts/ancient-world-wars.test.mjs
       - name: Bus map beta unit tests (trip planner, metro, stats clean-up)
         run: node --test taipei-bus-pulse/web-beta/planner.test.mjs taipei-bus-pulse/web-beta/planner-mrt.test.mjs taipei-bus-pulse/web-beta/stats-clean.test.mjs
-      - name: Bus map gamma unit tests (trip planner, metro, stats clean-up)
-        run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/planner-mrt.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs taipei-bus-pulse/web-gamma/planner-gamma.test.mjs
+      - name: Bus map gamma unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
+        run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/planner-mrt.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs taipei-bus-pulse/web-gamma/planner-gamma.test.mjs taipei-bus-pulse/web-gamma/extras-core.test.mjs
       - name: Python syntax (council, election-map, china-map, ancient-world wars)
         run: python3 -m py_compile council/scripts/*.py election-map/*.py election-map/tools/*.py china-map/tools/*.py scripts/ancient-world-wars/*.py
       - name: US election map is reproducible from its sources
@@ -84,8 +84,10 @@ jobs:
           python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-gamma --gamma
           test -f /tmp/bus-gamma/stats-clean.js
           test -f /tmp/bus-gamma/mrt-trtc.json
+          test -f /tmp/bus-gamma/analysis.html
+          test -f /tmp/bus-gamma/analysis/own-eta.json
           python3 -I taipei-bus-pulse/scripts/build_mrt.py --check
-          for f in index.html stats.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-gamma/$f"; done
+          for f in index.html stats.html analysis.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-gamma/$f"; done
       - name: Council config completeness (warning only)
         run: |
           pip install --quiet xlrd==2.0.1 openpyxl==3.1.5
