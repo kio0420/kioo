@@ -123,5 +123,5 @@ export function cleanNote(clean) {
   if (clean.days.size) parts.push(`不是正式取樣的日子（${[...clean.days].sort().join("、")}，多半是手動測試）`);
   if (clean.gaps) parts.push(`${clean.gaps} 筆只是取樣時段之間空檔的「缺口」`);
   if (!parts.length) return "";
-  return `伽瑪版已排除：${parts.join("；")}。總覽的班距、串車、脫班改用保留的時段計算；車輛數、路線數等總數仍包含排除的資料。`;
+  return `本頁已排除：${parts.join("；")}。總覽的班距、串車、脫班改用保留的時段計算；車輛數、路線數等總數仍包含排除的資料。`;
 }
