@@ -72,7 +72,7 @@ export function mountPage(opts: PageOpts): void {
       setMenu(false); menuBtn.focus(); return true;
     };
     const footer = h('footer', { class: 'site-footer' },
-      h('div', { class: 'wrap' },
+      h('div', { class: isHub ? 'wrap hub-wrap' : 'wrap' },
         h('p', null, isHub ? t('hubFoot', { n: SITES.length }) : t('footLine')),
         isHub ? null : h('p', { class: 'foot-links' },
           h('a', { href: 'index.html' }, t('navHub')), ' · ',
