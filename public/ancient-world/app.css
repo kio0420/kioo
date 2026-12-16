@@ -225,5 +225,7 @@ path.land{fill:var(--land);fill-opacity:1;stroke:var(--coast);stroke-width:.8}
 @media (max-width:959px){.tl-below>.panel{margin:0 4px}}
 /* 中等寬度：控制列排成兩行，按鈕不會擠在一起 */
 @media (min-width:960px) and (max-width:1279px){
-  .timebar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"year event" "ename event" "eras eras" "track track" "scale scale" "steps speed" "ctrl ctrl"}
+  .timebar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"year year" "ename ename" "eras eras" "track track" "scale scale" "steps speed" "ctrl ctrl" "event event"}
+  .timebar>.eventbox{justify-self:stretch;margin-top:10px}
+  .timebar>.eventbox:empty{display:none}
 }
