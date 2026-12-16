@@ -1,0 +1,28 @@
+/* kioo 範例元件：用 colors.css、tokens.css 的變數組成。可以整段複製到自己的 CSS。 */
+.icon{width:1.25em;height:1.25em;vertical-align:-.2em;flex:none}
+
+/* 公車到站列 */
+.bus-row{display:flex;align-items:center;gap:var(--size-3);padding:var(--size-2) var(--size-3);border:1px solid var(--sand-6);border-radius:var(--radius-2);background:var(--sand-1);color:var(--sand-12)}
+.bus-row .route{font-weight:700;font-size:1.15em;color:var(--blue-11);min-width:3.5em}
+.bus-row .stop{flex:1;color:var(--sand-11)}
+.bus-row .eta{padding:2px 10px;border-radius:var(--radius-round);font-weight:600;font-size:.9em}
+.bus-row .eta.soon{background:var(--grass-3);color:var(--grass-11)}
+.bus-row .eta.later{background:var(--amber-3);color:var(--amber-11)}
+.bus-row .eta.none{background:var(--sand-3);color:var(--sand-11)}
+
+/* 得票長條 */
+.vote{display:grid;gap:var(--size-2);padding:var(--size-3);border:1px solid var(--sand-6);border-radius:var(--radius-2);background:var(--sand-1);color:var(--sand-12)}
+.vote .row{display:grid;grid-template-columns:5.5em 1fr 3.5em;align-items:center;gap:var(--size-2)}
+.vote .bar{height:12px;border-radius:var(--radius-round);background:var(--sand-4);overflow:hidden}
+.vote .fill{display:block;height:100%;border-radius:inherit}
+.vote .a .fill{background:var(--blue-9);width:56%}
+.vote .b .fill{background:var(--grass-9);width:44%}
+.vote .pct{text-align:right;font-variant-numeric:tabular-nums;color:var(--sand-11)}
+
+/* 塔羅牌卡 */
+.tarot{display:grid;justify-items:center;gap:var(--size-2);width:150px;aspect-ratio:2/3;padding:var(--size-3);border-radius:var(--radius-3);background:linear-gradient(160deg,var(--plum-9),var(--plum-10));color:#fff;box-shadow:var(--shadow-3);text-align:center;align-content:center;transition:transform .3s var(--ease-out-3)}
+.tarot:hover{transform:translateY(-4px)}
+.tarot .icon{width:48px;height:48px;color:var(--amber-9)}
+.tarot .name{font-size:1.2em;font-weight:700;letter-spacing:.1em}
+.tarot .sub{font-size:.8em;opacity:.85}
+@media (prefers-reduced-motion:reduce){.tarot{transition:none}.tarot:hover{transform:none}}

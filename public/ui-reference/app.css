@@ -28,6 +28,8 @@ button,input{font:inherit;color:inherit}
 .top h1{margin:0 0 6px;font-size:clamp(26px,4.5vw,40px);line-height:1.15;letter-spacing:.02em}
 .dek{margin:0;max-width:46em;color:var(--muted)}
 .meta{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.kit-link{margin:8px 0 0;font-size:15px;font-weight:600}
+.kit-link a{color:var(--accent)}
 
 .filters{padding-top:16px;padding-bottom:8px;position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--rule)}
 .search{display:flex;align-items:center;gap:10px;margin-bottom:10px}
