@@ -203,6 +203,32 @@ function routePath(list, shapes) {
   return { coords, traced, pairs: Math.max(0, list.length - 1) };
 }
 
+// Gamma: first/last bus and headway fields of GetRoute, kept for the trip planner. A route
+// has one row per sub route x operator: take the earliest first bus, the latest last bus
+// (a last bus before 04:00 counts as after midnight) and the first headway given.
+const TIME_FIELDS = ["goFirstBusTime", "backFirstBusTime", "holidayGoFirstBusTime", "holidayBackFirstBusTime"];
+const LAST_FIELDS = ["goLastBusTime", "backLastBusTime", "holidayGoLastBusTime", "holidayBackLastBusTime"];
+const HEADWAY_FIELDS = ["peakHeadway", "offPeakHeadway", "holidayPeakHeadway", "holidayOffPeakHeadway"];
+function mergeTimes(t, row) {
+  const val = (f) => {
+    const v = String(row[f] ?? "").trim();
+    return /^\d{3,4}$/.test(v) ? v.padStart(4, "0") : null;
+  };
+  const late = (v) => (Number(v) < 400 ? Number(v) + 2400 : Number(v));
+  for (const f of TIME_FIELDS) {
+    const v = val(f);
+    if (v && (!t[f] || Number(v) < Number(t[f]))) t[f] = v;
+  }
+  for (const f of LAST_FIELDS) {
+    const v = val(f);
+    if (v && (!t[f] || late(v) > late(t[f]))) t[f] = v;
+  }
+  for (const f of HEADWAY_FIELDS) {
+    const v = String(row[f] ?? "").trim();
+    if (v && !t[f]) t[f] = v;
+  }
+}
+
 class DirectSource {
   constructor() {
     this.label = "直連開放資料";
@@ -241,12 +267,17 @@ class DirectSource {
         }
         const p = String(r.providerName ?? "").trim();
         if (p && !route.providers.includes(p)) route.providers.push(p);
+        mergeTimes((route.times ??= {}), r);
       }
     });
   }
   async routes() {
     // One city failing must not hide the other city's routes.
     const results = await Promise.allSettled(this.cities.map((c) => this._loadCityRoutes(c)));
+    // Gamma: remember which cities are missing, so the trip planner can say so.
+    this.routeErrors = Object.fromEntries(
+      results.flatMap((r, i) => (r.status === "rejected" ? [[this.cities[i], r.reason?.message ?? String(r.reason)]] : [])),
+    );
     const failed = results.filter((r) => r.status === "rejected");
     if (failed.length === results.length) throw failed[0].reason;
     return [...this.routeByKey.values()];
@@ -359,12 +390,21 @@ class DirectSource {
     const byCity = {};
     const errors = [];
     const res = await Promise.allSettled(this.cities.map((c) => this._loadCityStops(c, onProgress)));
+    const failedCities = {};
+    const snapshots = {};
     res.forEach((r, i) => {
-      if (r.status === "fulfilled") byCity[this.cities[i]] = r.value.byRoute;
-      else errors.push(r.reason);
+      if (r.status === "fulfilled") {
+        byCity[this.cities[i]] = r.value.byRoute;
+        if (r.value.snapshot) snapshots[this.cities[i]] = r.value.snapshot;
+      } else {
+        errors.push(r.reason);
+        failedCities[this.cities[i]] = r.reason?.message ?? String(r.reason);
+      }
     });
     if (!Object.keys(byCity).length) throw errors[0];
-    return { byCity, failed: errors.map((e) => e.message) };
+    // Gamma: which cities failed (stops or routes) and which came from the published snapshot.
+    for (const [c, msg] of Object.entries(this.routeErrors ?? {})) failedCities[c] ??= msg;
+    return { byCity, failed: errors.map((e) => e.message), failedCities, snapshots };
   }
   async eta(route) {
     const cached = this.etaCache.get(route.city);
