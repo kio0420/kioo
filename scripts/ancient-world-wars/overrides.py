@@ -161,6 +161,7 @@ EXCLUDE.update({'Q4301653', 'Q4242966', 'Q13416014'})
 DATES.update({
  'Q1133098': {'start': (225, None), 'end': (225, None)},   # enwiki: Zhuge Liang's Southern Campaign, spring–autumn 225
  'Q4446152': {'end': (1234, None)},                       # enwiki: Jin–Song Wars, 1125–1234
+ 'Q189266': {'end': (1945, 5)},                          # enwiki: Eastern Front (WWII), 22 June 1941 – 9 May 1945
 })
 KEEP_LONG.add('Q4446152')   # Jin–Song wars 1125–1234
 PLACES.update({
