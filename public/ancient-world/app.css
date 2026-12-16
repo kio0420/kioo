@@ -1,117 +1,180 @@
+/* 古典世界歷史地圖：地圖集風格（米色紙面、襯線標題、雙線框）。
+   這個檔案也給 whatif.html 與 ../ancient-world-beta/ 共用，改共用規則時三頁都要看。 */
 :root{
-  --ground:#fbf7f2; --panel:#f3ede3; --ink:#1a1712; --muted:#6a6358; --rule:#d8cfc1; --edge:#7d7466;
-  --sea:#dfe8ec; --land:#f4efe4; --coast:#b9b09f; --focus:#1a1712; --hi:#c0392b;
+  --ground:#f7f1e5; --panel:#efe6d4; --card:#fbf7ef; --ink:#2b2219; --muted:#6e604f; --rule:#d9c9ad; --edge:#7d6c55;
+  --sea:#cbdcdf; --land:#f3ead5; --coast:#a7987c; --focus:#2b2219; --hi:#a5342b; --gold:#8a6528;
+  --era-1:#e8cfae; --era-2:#dcbdb6; --era-3:#c5d8c7; --era-4:#c0cfe0;
+  --shadow:0 1px 2px rgba(60,40,10,.08),0 4px 14px rgba(60,40,10,.08);
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --ground:#17140f; --panel:#211d17; --ink:#f0ebe2; --muted:#a49c8f; --rule:#3a342a; --edge:#8a8170;
-    --sea:#141a1e; --land:#2a261f; --coast:#4d463a; --focus:#f0ebe2; --hi:#ff8a70;
+    --ground:#15130f; --panel:#221e17; --card:#1b1813; --ink:#efe7d8; --muted:#a69a87; --rule:#3a3329; --edge:#8f8270;
+    --sea:#13202a; --land:#29251c; --coast:#4c4536; --focus:#efe7d8; --hi:#f08a6c; --gold:#d6ae6a;
+    --era-1:#5a4630; --era-2:#553935; --era-3:#34483a; --era-4:#34435a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --ground:#17140f; --panel:#211d17; --ink:#f0ebe2; --muted:#a49c8f; --rule:#3a342a; --edge:#8a8170;
-  --sea:#141a1e; --land:#2a261f; --coast:#4d463a; --focus:#f0ebe2; --hi:#ff8a70;
+  --ground:#15130f; --panel:#221e17; --card:#1b1813; --ink:#efe7d8; --muted:#a69a87; --rule:#3a3329; --edge:#8f8270;
+  --sea:#13202a; --land:#29251c; --coast:#4c4536; --focus:#efe7d8; --hi:#f08a6c; --gold:#d6ae6a;
+  --era-1:#5a4630; --era-2:#553935; --era-3:#34483a; --era-4:#34435a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.6 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
-.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding:18px 16px 12px;max-width:1440px;margin:0 auto;border-bottom:2px solid var(--ink)}
-.title h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 4px}
-.dek{margin:0;color:var(--muted);font-size:13.5px;max-width:44em}
-.maplink{font-size:14px;white-space:nowrap}
+/* header：襯線標題，底下是地圖集常見的雙線 */
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:14px 16px 12px;max-width:1600px;margin:0 auto;border-bottom:3px double var(--edge)}
+.title{min-width:0;flex:1 1 420px}
+.title h1{font-family:var(--serif);font-weight:700;font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:0 0 2px;letter-spacing:.04em}
+.dek{margin:0;color:var(--muted);font-size:13px;max-width:52em}
+.toplinks{display:flex;gap:8px;flex-wrap:wrap}
+.maplink{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;white-space:nowrap;text-decoration:none;padding:5px 12px;border:1px solid var(--edge);border-radius:999px;background:var(--card)}
+.maplink:hover{border-color:var(--ink);background:var(--panel)}
 
-.main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1440px;margin:0 auto;padding:14px 16px}
-@media (min-width:960px){.main{grid-template-columns:minmax(0,1fr) 360px;align-items:start}}
-.mapcard{position:relative;min-width:0;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
-#map{display:block;width:100%;height:min(74vh,780px);min-height:340px;background:var(--sea)}
-@media (max-width:959px){#map{height:min(58vh,560px)}}
-.home{position:absolute;left:10px;top:84px;z-index:500;width:30px;height:30px;border:2px solid rgba(0,0,0,.2);border-radius:4px;background:#fff;color:#333;font-size:16px;line-height:1;background-clip:padding-box}
-.home:hover{background:#f4f4f4}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1600px;margin:0 auto;padding:14px 16px}
+@media (min-width:960px){.main{grid-template-columns:minmax(0,1fr) 370px;align-items:start}}
+/* 地圖外框：一粗一細的雙線，像地圖集的圖框 */
+.mapcard{position:relative;min-width:0;border:1px solid var(--edge);outline:1px solid var(--rule);outline-offset:3px;border-radius:2px;overflow:hidden;box-shadow:var(--shadow);margin:4px}
+#map{display:block;width:100%;background:var(--sea)}
+.mapcard #map{height:calc(100vh - 140px);height:calc(100dvh - 140px);min-height:460px;max-height:1000px}
+@media (max-width:959px){.mapcard #map{height:54vh;height:54svh;min-height:300px;max-height:560px}}
+.home{position:absolute;left:10px;top:84px;z-index:500;width:32px;height:32px;border:1px solid var(--edge);border-radius:4px;background:var(--card);color:var(--ink);font-size:16px;line-height:1;box-shadow:var(--shadow)}
+.home:hover{background:var(--panel)}
 .loading{position:absolute;inset:0;z-index:600;display:grid;place-items:center;color:var(--muted);font-size:14px;background:var(--sea)}
 .loading[hidden]{display:none}
-.chunknote{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:650;display:flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--rule);border-radius:3px;background:var(--panel);font-size:13px;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.chunknote{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:650;display:flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--card);font-size:13px;color:var(--ink);box-shadow:var(--shadow)}
 .chunknote[hidden]{display:none}
 .chunknote button{font:inherit;cursor:pointer}
 
-/* map layers (CSS overrides Leaflet's presentation attributes, so the theme applies) */
+/* 地圖角落的年份圖名框（參考地圖集與 Historic Borders） */
+.cartouche{position:absolute;right:12px;top:12px;z-index:550;min-width:150px;padding:7px 16px 8px;text-align:center;background:color-mix(in oklab,var(--card) 92%,transparent);border:1px solid var(--edge);outline:1px solid var(--rule);outline-offset:-5px;border-radius:2px;box-shadow:var(--shadow);pointer-events:none}
+.cartouche .k{display:block;font-size:11px;letter-spacing:.3em;color:var(--muted);padding-left:.3em}
+.cartouche .y{display:block;font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.25;font-variant-numeric:tabular-nums}
+.cartouche .e{display:block;font-size:12px;color:var(--gold);letter-spacing:.12em}
+@media (max-width:600px){.cartouche{right:8px;top:8px;min-width:0;padding:4px 10px 5px}.cartouche .y{font-size:16px}.cartouche .k{display:none}.cartouche .e{font-size:11px}}
+
+/* Leaflet 元件跟著主題（CSS 會蓋過 Leaflet 的屬性） */
 .leaflet-container{font:inherit;background:var(--sea)}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--edge);box-shadow:var(--shadow)}
+.leaflet-bar a,.leaflet-bar a:hover{background:var(--card);color:var(--ink);border-bottom-color:var(--rule)}
+.leaflet-bar a:hover{background:var(--panel)}
+.leaflet-bar a.leaflet-disabled{background:var(--card);color:var(--muted)}
+.leaflet-control-attribution.leaflet-control{font-size:11px;background:color-mix(in oklab,var(--card) 85%,transparent);color:var(--muted)}
+.leaflet-control-attribution a{color:var(--ink)}
 path.land{fill:var(--land);fill-opacity:1;stroke:var(--coast);stroke-width:.8}
-.leaflet-tooltip.ptip{background:var(--ground);color:var(--ink);border:1px solid var(--ink);border-radius:2px;box-shadow:none;padding:4px 8px;font-size:13px;line-height:1.4}
+.leaflet-tooltip.ptip{background:var(--card);color:var(--ink);border:1px solid var(--edge);border-left-width:4px;border-radius:3px;box-shadow:var(--shadow);padding:4px 9px;font-size:13px;line-height:1.4}
 .leaflet-tooltip.ptip::before{display:none}
 .ptip b{font-weight:700}
 .ptip .s{display:block;color:var(--muted);font-size:11.5px}
-.leaflet-popup-content-wrapper{border-radius:3px;background:var(--ground);color:var(--ink)}
-.leaflet-popup-tip{background:var(--ground)}
-.leaflet-popup-content{margin:12px 14px;font-size:13.5px;line-height:1.55;min-width:220px}
-.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
-.pop h3{margin:0;font-size:17px;line-height:1.3}
-.pop .en{margin:0 0 6px;color:var(--muted);font-size:12.5px}
-.pop dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;margin:0 0 6px}
+.leaflet-popup-content-wrapper{border-radius:4px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);border:1px solid var(--rule);padding:0;overflow:hidden}
+.leaflet-popup-tip{background:var(--card)}
+.leaflet-popup-content{margin:0;font-size:13.5px;line-height:1.55;min-width:230px}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted);top:8px;right:6px}
+.pop{padding:12px 16px 12px;border-top:5px solid var(--edge)}
+.pop h3{margin:0;font-family:var(--serif);font-size:18px;line-height:1.3;padding-right:16px}
+.pop .en{margin:0 0 8px;color:var(--muted);font-size:12.5px;font-style:italic}
+.pop dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;margin:0 0 6px;padding:6px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .pop dt{color:var(--muted);white-space:nowrap}
 .pop dd{margin:0;overflow-wrap:anywhere}
-.pop p{margin:4px 0 0}
+.pop p{margin:6px 0 0}
 .pop dd.rulers .ru{display:block}
 .pop dd.rulers small{display:block;color:var(--muted);font-size:11.5px;line-height:1.3;margin-bottom:2px;font-variant-numeric:tabular-nums}
 .legend .nm .ru{display:block;color:var(--muted);font-size:11.5px;line-height:1.3}
-.pop .wflink{display:block;margin-top:8px;font-weight:500}
-.pop .pn{color:var(--muted);font-size:12.5px;padding:4px 7px;background:var(--panel);border-left:3px solid var(--edge);margin-top:6px}
-.badge{display:inline-block;font-size:11px;line-height:1.3;padding:0 5px;border:1px solid var(--muted);color:var(--muted);border-radius:2px;margin-left:6px;vertical-align:2px;white-space:nowrap;font-weight:400}
-.leaflet-control-attribution{font-size:11px}
+.leaflet-container .pop a.wflink{display:block;margin-top:10px;padding:6px 10px;border:1px solid var(--edge);border-radius:4px;text-align:center;text-decoration:none;font-weight:500;background:var(--panel);color:var(--ink)}
+.leaflet-container .pop a.wflink:hover{border-color:var(--ink)}
+.pop .pn{color:var(--muted);font-size:12.5px;padding:4px 8px;background:var(--panel);border-left:3px solid var(--edge);margin-top:6px}
+.badge{display:inline-block;font-size:11px;line-height:1.3;padding:0 5px;border:1px solid var(--muted);color:var(--muted);border-radius:2px;margin-left:6px;vertical-align:2px;white-space:nowrap;font-weight:400;font-family:"Noto Sans TC",system-ui,sans-serif}
 
 /* time controls */
-.panel{min-width:0;border-top:2px solid var(--ink);padding-top:8px}
-@media (min-width:960px){.panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;padding-right:4px}}
+.panel{min-width:0;padding:12px 14px;background:var(--card);border:1px solid var(--rule);border-radius:4px;box-shadow:var(--shadow);margin:4px 4px 4px 0}
+@media (min-width:960px){.panel{position:sticky;top:12px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}}
+@media (max-width:959px){.panel{margin:0 4px}}
 .yearline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.yeartext{font-size:clamp(24px,3vw,30px);font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
-#yearInput{width:6.5em;padding:5px 8px;border:1px solid var(--ink);border-radius:3px;background:var(--ground);font-variant-numeric:tabular-nums;font-size:15px}
+.yeartext{font-family:var(--serif);font-size:clamp(24px,3vw,30px);font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.era{display:block;font-size:12.5px;color:var(--gold);letter-spacing:.12em;margin:0 0 2px}
+.era:empty{display:none}
+#yearInput{width:6.5em;padding:5px 8px;border:1px solid var(--edge);border-radius:4px;background:var(--ground);font-variant-numeric:tabular-nums;font-size:15px}
+
+/* 時代色帶：點一下跳到那個時代的開頭（參考 Chronas、Historic Borders）。左右各縮 12px，跟滑桿圓點的範圍對齊 */
+.eras{position:relative;height:22px;margin:10px 12px 0}
+.eras:empty{display:none}
+.eras button{position:absolute;top:0;height:22px;border:1px solid var(--edge);border-right:0;padding:0 2px;font-size:11.5px;letter-spacing:.04em;text-align:center;white-space:nowrap;overflow:hidden;color:var(--ink);background:var(--era-1);border-radius:0}
+.eras button:last-child{border-right:1px solid var(--edge);border-top-right-radius:3px;font-size:10px;letter-spacing:0;padding:0}
+.eras button:first-child{border-top-left-radius:3px}
+.eras button:nth-child(2){background:var(--era-2)}
+.eras button:nth-child(3){background:var(--era-3)}
+.eras button:nth-child(4){background:var(--era-4)}
+.eras button:hover{filter:brightness(1.06)}
+.eras button[aria-current="true"]{font-weight:700;box-shadow:inset 0 -3px 0 var(--hi)}
 
 /* the slider thumb is 24px wide, so its centre runs from 12px to (width - 12px); the event ticks share that inset */
 .track{position:relative;height:44px;margin:6px 0 0}
-#slider{-webkit-appearance:none;appearance:none;position:absolute;left:0;right:0;top:10px;width:100%;height:24px;margin:0;background:transparent;touch-action:pan-y;z-index:2}
+.eras+.track{margin-top:2px}
+#slider{-webkit-appearance:none;appearance:none;position:absolute;left:0;right:0;top:4px;width:100%;height:24px;margin:0;background:transparent;touch-action:pan-y;z-index:2}
 #slider::-webkit-slider-runnable-track{height:6px;background:var(--rule);border-radius:3px}
 #slider::-moz-range-track{height:6px;background:var(--rule);border-radius:3px}
-#slider::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--ink);border:3px solid var(--ground);box-shadow:0 0 0 1px var(--ink)}
-#slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--ground);box-shadow:0 0 0 1px var(--ink)}
-.ticks{position:absolute;left:12px;right:12px;top:34px;height:10px}
-.tick{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;padding:0;border:0;background:transparent;display:grid;place-items:center}
-.tick::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--hi)}
-.tick:hover::after,.tick.on::after{width:10px;height:10px;box-shadow:0 0 0 2px var(--ground),0 0 0 3px var(--hi)}
-.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin:2px 0 8px;padding:0 2px}
-.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-.btn{border:1px solid var(--ink);background:var(--ground);border-radius:3px;padding:8px 6px;font-size:14px;white-space:nowrap;min-height:40px}
-.btn:hover{background:var(--panel)}
+#slider::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--hi);border:3px solid var(--card);box-shadow:0 0 0 1px var(--hi),0 1px 4px rgba(0,0,0,.25)}
+#slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--hi);border:3px solid var(--card);box-shadow:0 0 0 1px var(--hi),0 1px 4px rgba(0,0,0,.25)}
+/* 事件刻度：細線，事件密的年代看起來比較深；這一年有事件時畫成較長的線 */
+.ticks{position:absolute;left:12px;right:12px;top:28px;height:16px}
+.tick{position:absolute;top:0;width:8px;height:16px;margin-left:-4px;padding:0;border:0;background:transparent;display:flex;justify-content:center;align-items:flex-start}
+.tick::after{content:"";width:1.5px;height:9px;border-radius:1px;background:var(--hi);opacity:.4}
+.tick:hover::after{opacity:1;height:14px;width:2px}
+.tick.on{z-index:1}
+.tick.on::after{opacity:1;height:16px;width:3px}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin:0 0 8px;padding:0 2px;font-variant-numeric:tabular-nums}
+/* 前後 100／10／1 年的按鈕（參考 GeaCron、Running Reality） */
+.steps{display:grid;grid-template-columns:repeat(3,1fr) 10px repeat(3,1fr);gap:4px;margin:0 0 8px}
+.steps::before{content:"";grid-column:4;grid-row:1}
+.steps button{border:1px solid var(--rule);background:var(--ground);border-radius:4px;padding:3px 0;font-size:12.5px;font-variant-numeric:tabular-nums;min-height:32px;white-space:nowrap}
+.steps button:nth-child(n+4){grid-row:1}
+.steps button:nth-child(1){grid-column:1}.steps button:nth-child(2){grid-column:2}.steps button:nth-child(3){grid-column:3}
+.steps button:nth-child(4){grid-column:5}.steps button:nth-child(5){grid-column:6}.steps button:nth-child(6){grid-column:7}
+.steps button:hover:not(:disabled){border-color:var(--edge);background:var(--panel)}
+.steps button:disabled{opacity:.4;cursor:default}
+.controls{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:6px}
+.btn{border:1px solid var(--edge);background:var(--ground);border-radius:4px;padding:8px 6px;font-size:14px;white-space:nowrap;min-height:40px}
+.btn:hover{background:var(--panel);border-color:var(--ink)}
 .btn:disabled{opacity:.4;cursor:default}
-.btn.play[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.btn.play{background:var(--ink);color:var(--ground);border-color:var(--ink);font-weight:500}
+.btn.play:hover{background:var(--ink);opacity:.9}
+.btn.play[aria-pressed="true"]{background:var(--hi);border-color:var(--hi);color:#fff}
 .speed{display:flex;align-items:center;gap:8px;margin:8px 0 0}
 .speed .lbl{font-size:13px;color:var(--muted)}
-.seg{display:flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden;flex:1 1 auto}
-.seg button{flex:1 1 0;background:transparent;border:0;padding:6px 6px;font-size:13px;white-space:nowrap;min-height:36px}
+.seg{display:flex;border:1px solid var(--edge);border-radius:4px;overflow:hidden;flex:1 1 auto}
+.seg button{flex:1 1 0;background:transparent;border:0;padding:6px 6px;font-size:13px;white-space:nowrap;min-height:34px}
 .seg button+button{border-left:1px solid var(--rule)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--ground);font-weight:500}
 .eventbox{margin:10px 0 0;font-size:13.5px}
 .eventbox:empty{display:none}
-.eventbox .ev{padding:6px 9px;background:var(--panel);border-left:3px solid var(--hi)}
+.eventbox .ev{padding:7px 10px;background:var(--panel);border-left:3px solid var(--hi);border-radius:0 3px 3px 0}
 .eventbox .ev+.ev{margin-top:6px}
-.eventbox .ev b{display:block}
+.eventbox .ev b{display:block;font-family:var(--serif)}
 .eventbox .ev span{color:var(--muted);font-size:12.5px}
-.eventbox .near{color:var(--muted);font-size:12.5px}
+.eventbox .near{color:var(--muted);font-size:12.5px;padding-top:2px}
 
 /* legend */
-.legendwrap h2{font-size:13.5px;margin:16px 0 4px;padding-bottom:3px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;gap:8px}
-.legendwrap h2 small{font-weight:400;color:var(--muted)}
+.legendwrap h2{font-family:var(--serif);font-size:15px;margin:16px 0 6px;padding-bottom:4px;border-bottom:3px double var(--edge);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.legendwrap h2 small{font-family:"Noto Sans TC",system-ui,sans-serif;font-weight:400;color:var(--muted);font-size:12.5px}
+.lfilter{display:block;margin:0 0 4px}
+.lfilter input{width:100%;padding:6px 10px 6px 30px;border:1px solid var(--rule);border-radius:999px;background:var(--ground) no-repeat 10px 50%/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23887a66' stroke-width='1.8'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E");font-size:13.5px}
+.lfilter input:focus{border-color:var(--edge)}
 .legend{margin:0;padding:0;list-style:none}
-.legend button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid color-mix(in oklab,var(--rule) 60%,transparent);padding:6px 2px;font-size:13.5px;min-width:0}
+.legend li[hidden]{display:none}
+.legend button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid color-mix(in oklab,var(--rule) 70%,transparent);padding:6px 4px;font-size:13.5px;min-width:0;border-radius:3px}
 .legend button:hover{background:var(--panel)}
-.legend .sw{width:14px;height:14px;border-radius:2px;flex:0 0 auto;border:1.5px solid}
+.legend .sw{width:14px;height:14px;border-radius:3px;flex:0 0 auto;border:1.5px solid}
 .legend .sw.low{border-style:dashed;opacity:.75}
 .legend .sw.culture{background-image:repeating-linear-gradient(45deg,currentColor 0 2px,transparent 2px 5px)!important}
 .legend .nm{overflow-wrap:anywhere;min-width:0}
@@ -122,5 +185,17 @@ path.land{fill:var(--land);fill-opacity:1;stroke:var(--coast);stroke-width:.8}
 .kx.low{border-style:dashed;background:color-mix(in oklab,var(--edge) 22%,transparent)}
 .kx.culture{background:repeating-linear-gradient(45deg,var(--edge) 0 1.5px,transparent 1.5px 4.5px)}
 
-.foot{max-width:1440px;margin:8px auto 24px;padding:10px 16px 0;border-top:1px solid var(--rule);color:var(--muted);font-size:12px}
+.foot{max-width:1600px;margin:8px auto 24px;padding:10px 16px 0;border-top:3px double var(--rule);color:var(--muted);font-size:12px}
 .foot p{margin:0 0 6px;max-width:80em}
+.sources{margin:0 0 8px}
+.sources summary{cursor:pointer;font-size:12.5px;color:var(--ink);padding:2px 0}
+.sources[open] summary{margin-bottom:6px}
+
+@media (max-width:600px){
+  .top{padding:10px 12px 8px}
+  .dek{font-size:12px}
+  .maplink{font-size:12.5px;padding:3px 10px}
+  .main{padding:10px 8px;gap:10px}
+  .panel{padding:10px 12px}
+  .controls .btn{font-size:13px;padding:6px 4px}
+}
