@@ -11,52 +11,77 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 :root{
-  --ground:#fbf7f2; --panel:#f5efe6; --ink:#1a1712; --muted:#6a6358; --rule:#d8cfc1; --edge:#7d7466;
-  --ghost:#ece5d9; --na:#e3dccf; --hatch:#1a1712; --focus:#1a1712; --track:#e9e2d6;
+  --ground:#fbf7f2; --panel:#f5efe6; --card:#fffdf9; --ink:#1a1712; --muted:#6a6358; --rule:#d8cfc1; --edge:#7d7466;
+  --ghost:#ece5d9; --na:#e3dccf; --hatch:#1a1712; --focus:#1a1712; --ring:#e9b949; --track:#e9e2d6;
   --kmt:#1f5fbf; --dpp:#1b9e4b; --ref:#c0601a; --turn:#5b4a9c; --err:#a3281c;
+  --shadow:0 1px 2px rgba(26,23,18,.06),0 4px 14px -6px rgba(26,23,18,.14);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --ground:#17140f; --panel:#201c16; --ink:#f0ebe2; --muted:#a49c8f; --rule:#3a342a; --edge:#8a8170;
-    --ghost:#26211a; --na:#2c271f; --hatch:#f0ebe2; --focus:#f0ebe2; --track:#2a251d;
-    --ref:#e08a45; --turn:#9a86d8; --err:#ff8f80; color-scheme:dark;
+    --ground:#17140f; --panel:#201c16; --card:#1d1914; --ink:#f0ebe2; --muted:#a49c8f; --rule:#3a342a; --edge:#8a8170;
+    --ghost:#26211a; --na:#2c271f; --hatch:#f0ebe2; --focus:#f0ebe2; --ring:#e2b341; --track:#2a251d;
+    --ref:#e08a45; --turn:#9a86d8; --err:#ff8f80; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px -6px rgba(0,0,0,.5); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --ground:#17140f; --panel:#201c16; --ink:#f0ebe2; --muted:#a49c8f; --rule:#3a342a; --edge:#8a8170;
-  --ghost:#26211a; --na:#2c271f; --hatch:#f0ebe2; --focus:#f0ebe2; --track:#2a251d;
-  --ref:#e08a45; --turn:#9a86d8; --err:#ff8f80; color-scheme:dark;
+  --ground:#17140f; --panel:#201c16; --card:#1d1914; --ink:#f0ebe2; --muted:#a49c8f; --rule:#3a342a; --edge:#8a8170;
+  --ghost:#26211a; --na:#2c271f; --hatch:#f0ebe2; --focus:#f0ebe2; --ring:#e2b341; --track:#2a251d;
+  --ref:#e08a45; --turn:#9a86d8; --err:#ff8f80; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px -6px rgba(0,0,0,.5); color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","WenQuanYi Zen Hei",system-ui,sans-serif;font-size:15px;line-height:1.55;overflow-x:hidden}
-.page{padding:28px max(5vw,16px,env(safe-area-inset-right,0px)) 48px max(5vw,16px,env(safe-area-inset-left,0px))}
+.page{padding:22px max(5vw,16px,env(safe-area-inset-right,0px)) 48px max(5vw,16px,env(safe-area-inset-left,0px))}
 .col{max-width:1320px;margin:0 auto}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer}
-.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:0 0 6px;border-top:2px solid var(--ink);padding-top:8px}
-h1{font-size:clamp(22px,3.4vw,34px);line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:.01em;max-width:34em;text-wrap:balance}
-.dek{margin:0 0 18px;color:var(--muted);max-width:46em;font-size:14px}
-.views{display:flex;gap:0;margin:0 0 14px;border-bottom:1px solid var(--rule);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+a{color:inherit}
+/* 與站台總覽一致的焦點樣式：墨色框＋芥末黃光暈 */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 5px var(--ring);border-radius:4px}
+
+/* 頂部列：回站台總覽 */
+.topbar{border-bottom:2px solid var(--ink);background:var(--panel);padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px))}
+.tb{display:flex;align-items:center;gap:12px;min-height:44px}
+.home{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;padding:6px 0}
+.home:hover{text-decoration:underline;text-decoration-color:var(--ring);text-decoration-thickness:2px;text-underline-offset:4px}
+.home .dot{width:14px;height:14px;border-radius:4px;background:var(--ring);border:2px solid var(--ink);flex:none}
+.tb-r{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+h1{font-size:clamp(22px,3.2vw,32px);line-height:1.3;margin:0 0 6px;font-weight:700;letter-spacing:.01em;max-width:34em;text-wrap:balance}
+.dek{margin:0 0 16px;color:var(--muted);max-width:46em;font-size:14px}
+.views{display:flex;gap:0;margin:0 0 16px;border-bottom:1px solid var(--rule);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.views::-webkit-scrollbar{display:none}
 .views a{flex:0 0 auto;padding:8px 16px 7px;font-size:15px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .views a:hover{color:var(--ink)}
 .views a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
-.views a:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.views a:focus-visible{box-shadow:none;outline-offset:-2px}
 .xlink{color:var(--ink);font-weight:500}
 #vCouncil{min-height:60vh}
-.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 14px;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.seg{display:flex;overflow-x:auto;max-width:100%;border:1px solid var(--ink);border-radius:3px;scrollbar-width:thin}
-.seg button{background:transparent;border:0;border-right:1px solid var(--rule);padding:6px 12px;font-size:13.5px;white-space:nowrap;flex:0 0 auto}
-.seg button:last-child{border-right:0}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--ground);font-weight:500}
-.seg button:focus-visible,.back:focus-visible,.row:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.back{border:1px solid var(--ink);background:transparent;border-radius:3px;padding:6px 12px;font-size:13.5px}
-.back:hover{background:var(--panel)}
-.crumb{font-size:13.5px;color:var(--muted)}
+
+/* 數字卡＝圖層切換：每張卡先給頭條數字，按下切換地圖 */
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.tile{display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:9px 11px 10px;box-shadow:none;transition:border-color .15s,box-shadow .15s,background .15s}
+.tile:hover{border-color:var(--edge)}
+.tile[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),var(--shadow);background:var(--card)}
+.tile .tl{font-size:12.5px;font-weight:700;line-height:1.2;color:var(--ink);display:flex;align-items:center;gap:6px;min-width:0}
+.tile .tl::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.tile[aria-pressed="true"] .tl::before{background:var(--ink);border-color:var(--ink)}
+.tile .big{font-size:20px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tile .cap{font-size:11.5px;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+.sbar{display:flex;height:20px;border-radius:4px;overflow:hidden;background:var(--track)}
+.sbar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;overflow:hidden;white-space:nowrap;min-width:0}
+.sbar i+i{border-left:1.5px solid var(--card)}
+
 .main{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-@media (min-width:900px){.main{grid-template-columns:minmax(0,6fr) minmax(0,4fr);align-items:start}}
+@media (min-width:900px){
+  .main{grid-template-columns:minmax(0,6fr) minmax(0,4fr);align-items:start}
+  .mapcard{position:sticky;top:12px}
+  #map{max-height:calc(100vh - 170px)}
+}
 .mapcard{position:relative;min-width:0}
+.maphead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:34px;margin:0 0 4px}
 #map{display:block;width:100%;aspect-ratio:5/6;max-height:88vh;margin:0 auto;background:transparent;touch-action:manipulation}
 #map path{vector-effect:non-scaling-stroke}
 .c{stroke:var(--edge);stroke-width:.9;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
@@ -75,73 +100,117 @@ h1{font-size:clamp(22px,3.4vw,34px);line-height:1.3;margin:0 0 8px;font-weight:7
 .lab.il{text-anchor:start}
 .hp-line{stroke:var(--hatch);opacity:.55}
 .hp-na{stroke:var(--muted);opacity:.8}
-.legend{margin:6px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.legend{margin:0 0 6px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .legend .grp{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
 .lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .sw{display:inline-block;width:11px;height:11px;border-radius:2px;flex:0 0 auto;vertical-align:-1px;border:1px solid color-mix(in oklab,var(--ink) 25%,transparent)}
 .swr{display:inline-block;width:34px;height:11px;border-radius:2px;flex:0 0 auto;vertical-align:-1px;border:1px solid color-mix(in oklab,var(--ink) 25%,transparent)}
 .row.pt .tr i{opacity:.45}
-.ramp{display:inline-block;width:150px;height:10px;border:1px solid var(--rule);vertical-align:middle}
+.ramp{display:inline-block;width:150px;max-width:36vw;height:10px;border:1px solid var(--rule);border-radius:2px;vertical-align:middle}
 .sw.unc{background:repeating-linear-gradient(45deg,var(--hatch) 0 1.2px,transparent 1.2px 4px)!important}
 .sw.na{background:repeating-linear-gradient(-45deg,var(--muted) 0 1.2px,var(--na) 1.2px 4px)!important}
-#tip{position:fixed;z-index:20;pointer-events:none;background:var(--ground);color:var(--ink);border:1px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.4;max-width:240px;box-shadow:none}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:7px 10px;font-size:13px;line-height:1.45;max-width:250px;box-shadow:var(--shadow)}
 #tip b{font-weight:700}
 #tip .s{color:var(--muted);font-size:12px}
+
+/* 地圖下方讀數：滑過或點選的地方，手機點一下也看得到 */
+.readout{display:flex;align-items:center;gap:10px;margin-top:8px;padding:9px 12px;background:var(--card);border:1px solid var(--rule);border-radius:8px;min-height:50px;font-size:13.5px;line-height:1.35}
+.readout .rk{flex:none;width:14px;height:14px;border-radius:3px;border:1px solid color-mix(in oklab,var(--ink) 25%,transparent)}
+.readout .rt{min-width:0;flex:1}
+.readout .rn{font-weight:700}
+.readout .rv{font-weight:700;font-variant-numeric:tabular-nums}
+.readout .rs{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.readout .hint{color:var(--muted)}
+.readout .go{flex:none;border:1px solid var(--ink);background:transparent;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.readout .go:hover{background:var(--panel)}
+
 .listcard{min-width:0}
-.sentence{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--rule);font-size:15px;font-weight:500;line-height:1.55}
-.list{max-height:min(86vh,880px);overflow-y:auto;overflow-x:hidden;padding-right:2px}
-.row{display:grid;grid-template-columns:minmax(4.4em,6.6em) minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid color-mix(in oklab,var(--rule) 60%,transparent);padding:5px 4px;min-width:0}
-.row.on{background:var(--panel)}
+.sentence{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--rule);font-size:15px;font-weight:500;line-height:1.6}
+.list{overflow-x:hidden}
+.row{display:grid;grid-template-columns:minmax(4.4em,6.6em) minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:42px;text-align:left;background:transparent;border:0;border-bottom:1px solid color-mix(in oklab,var(--rule) 60%,transparent);padding:5px 6px;min-width:0;border-radius:0}
+.row:hover,.row.on{background:var(--panel)}
 .row.sel{background:var(--panel);box-shadow:inset 3px 0 0 var(--ink)}
+.row:focus-visible{border-radius:4px}
 .row .n{font-size:13.5px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
 .row .n small{display:block;color:var(--muted);font-size:11.5px;overflow-wrap:anywhere}
-.row .tr{position:relative;height:10px;background:var(--track);min-width:0}
-.row .tr i{position:absolute;top:0;bottom:0;left:0}
-.row .tr.dv::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
+.row .tr{position:relative;height:10px;background:var(--track);border-radius:2px;min-width:0}
+.row .tr i{position:absolute;top:0;bottom:0;left:0;border-radius:2px}
+.row .tr.dv::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
 .row .tr.dv i{left:auto}
-.row .vl{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:3.6em}
+.row .vl{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:3.6em;font-weight:500}
 .row.na .tr{background:repeating-linear-gradient(-45deg,var(--muted) 0 1px,var(--na) 1px 5px);opacity:.7}
 .row.na .vl{color:var(--muted)}
-.badge{display:inline-block;font-size:11px;line-height:1.2;padding:1px 5px;border:1px solid var(--ink);border-radius:2px;margin-left:5px;vertical-align:1px;white-space:nowrap;font-weight:500}
+.more{display:block;width:100%;margin-top:8px;border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:9px 12px;font-size:13.5px;font-weight:500}
+.more:hover{border-color:var(--ink)}
+@media (min-width:900px){.more{display:none!important}}
+@media (max-width:899px){.list.clip>.row:nth-child(n+9){display:none}}
+.badge{display:inline-block;font-size:11px;line-height:1.2;padding:1px 5px;border:1px solid var(--ink);border-radius:3px;margin-left:5px;vertical-align:1px;white-space:nowrap;font-weight:500}
 .badge.soft{border-color:var(--muted);color:var(--muted)}
-.detail{margin-top:30px;border-top:2px solid var(--ink);padding-top:10px}
-.detail h2{font-size:clamp(19px,2.4vw,24px);margin:0 0 4px;line-height:1.3}
-.detail .sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
-.cards{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.card{min-width:0}
-.card h3{font-size:14px;margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--ink);font-weight:700}
+
+.detail{margin-top:32px;border-top:2px solid var(--ink);padding-top:12px;scroll-margin-top:12px}
+.detail:focus{outline:none}
+.detail h2{font-size:clamp(19px,2.4vw,24px);margin:0 0 2px;line-height:1.3}
+.detail .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.card{min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px 14px}
+.card h3{font-size:14.5px;margin:0 0 8px;padding:0;border:0;font-weight:700}
 .tw{overflow-x:auto;max-width:100%}
 table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
 th{font-weight:500;color:var(--muted);text-align:right;padding:3px 5px;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:12px}
-td{padding:4px 5px;border-bottom:1px solid color-mix(in oklab,var(--rule) 60%,transparent);text-align:right;vertical-align:middle}
+td{padding:5px 5px;border-bottom:1px solid color-mix(in oklab,var(--rule) 60%,transparent);text-align:right;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
 th:first-child,td:first-child{text-align:left}
 td.l,th.l{text-align:left}
 tr.win td{font-weight:700}
 td .sw{margin-right:5px}
-.mb{display:inline-block;width:64px;height:8px;background:var(--track);vertical-align:middle;position:relative}
+.mb{display:inline-block;width:64px;height:8px;background:var(--track);border-radius:2px;overflow:hidden;vertical-align:middle;position:relative}
 .mb i{position:absolute;left:0;top:0;bottom:0}
 tfoot td{color:var(--muted);font-size:12px;border-bottom:0}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13.5px;margin:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13.5px;margin:0;padding-top:8px;border-top:1px solid var(--rule)}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
-.stack{display:flex;height:12px;margin:8px 0 10px;background:var(--track)}
+.stack{display:flex;height:12px;margin:8px 0 10px;background:var(--track);border-radius:3px;overflow:hidden}
 .stack i{display:block;height:100%}
 .note{color:var(--muted);font-size:12.5px;margin:6px 0 0}
-.tag{white-space:nowrap;display:inline-block;font-size:11px;border:1px solid var(--ink);border-radius:2px;padding:0 4px;margin-left:5px;font-weight:500}
-footer{margin-top:34px;border-top:1px solid var(--rule);padding-top:12px;color:var(--muted);font-size:12.5px}
-footer ul{margin:0;padding-left:1.1em}
-footer li{margin:2px 0}
-#err{border:1px solid var(--err);color:var(--err);padding:12px 14px;margin:16px 0;font-weight:500}
+.tag{white-space:nowrap;display:inline-block;font-size:11px;border:1px solid var(--ink);border-radius:3px;padding:0 4px;margin-left:5px;font-weight:500}
+footer{margin-top:36px;border-top:1px solid var(--rule);padding-top:12px;color:var(--muted);font-size:12.5px}
+footer .src{margin:0 0 8px;max-width:72em}
+footer summary{cursor:pointer;font-weight:500;color:var(--ink);padding:4px 0;width:max-content;max-width:100%}
+footer ul{margin:6px 0 0;padding-left:1.1em;max-width:72em}
+footer li{margin:3px 0}
+#err{border:1px solid var(--err);color:var(--err);padding:12px 14px;margin:16px 0;font-weight:500;border-radius:6px}
 #load{color:var(--muted);padding:30px 0}
+.back{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:5px 13px;font-size:13.5px}
+.back:hover{background:var(--panel)}
+.crumb{font-size:13.5px;color:var(--muted)}
+@media (max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){
+  .page{padding-top:16px}
   .views a{padding:8px 12px 7px;font-size:14px;flex:1 1 auto;text-align:center}
-  .row{grid-template-columns:minmax(4em,5.6em) minmax(0,1fr) auto}
-  .seg button{padding:7px 10px;font-size:13px}
+  .tiles{gap:6px;margin-bottom:14px}
+  .tile{padding:7px 8px 8px;gap:4px;border-radius:7px}
+  .tile .tl{font-size:12px;gap:5px}
+  .tile .tl::before{width:7px;height:7px}
+  .tile .big{font-size:17px}
+  .tile .cap{font-size:11px}
+  .sbar{height:18px}
+  .sbar i{font-size:11px}
+  .row{grid-template-columns:minmax(4em,5.6em) minmax(0,1fr) auto;min-height:46px}
+  .row .n{font-size:14px}
+  .readout{font-size:14px}
+  .card{padding:11px 12px 12px}
 }
-@media (prefers-reduced-motion:reduce){.c,.t{transition:none}}
+@media (max-width:380px){.tile .cap{display:none}}
+@media (prefers-reduced-motion:reduce){.c,.t,.tile{transition:none}}
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="col tb">
+    <a class="home" href="../"><span class="dot" aria-hidden="true"></span>kioo 站台總覽</a>
+    <span class="tb-r">2026 九合一選舉</span>
+  </div>
+</header>
 <div class="page"><div class="col">
   <p class="eyebrow">中選會 115 年地方公職人員選舉暨公民投票第 22 案</p>
   <h1 id="headline">載入資料中…</h1>
@@ -155,13 +224,14 @@ footer li{margin:2px 0}
   <div id="err" role="alert" hidden></div>
   <div id="load">讀取 data.json 與 geo.json…</div>
   <div id="app" hidden>
-    <div class="controls">
-      <div class="seg" id="seg" role="group" aria-label="地圖圖層"></div>
-      <button class="back" id="back" type="button" hidden>← 返回全國</button>
-      <span class="crumb" id="crumb"></span>
-    </div>
+    <div class="tiles" id="seg" role="group" aria-label="地圖圖層：選一項，地圖與排行跟著換"></div>
     <div class="main">
       <div class="mapcard">
+        <div class="maphead">
+          <button class="back" id="back" type="button" hidden>← 返回全國</button>
+          <span class="crumb" id="crumb"></span>
+        </div>
+        <div class="legend" id="legend"></div>
         <svg id="map" viewBox="0 0 1000 1200" role="group" aria-label="臺灣選舉地圖">
           <defs>
             <pattern id="pUnc" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line class="hp-line" x1="0" y1="0" x2="0" y2="6" stroke-width="1.3"/></pattern>
@@ -172,27 +242,31 @@ footer li{margin:2px 0}
           <g id="gHL"><path class="sl2" id="sl2" d=""/><path class="sl" id="sl" d=""/><path class="hl" id="hl" d=""/></g>
           <g id="gLab"></g>
         </svg>
-        <div class="legend" id="legend"></div>
+        <div class="readout" id="readout" aria-live="polite"></div>
         <div id="tip" hidden></div>
       </div>
       <div class="listcard">
         <p class="sentence" id="sentence"></p>
-        <div class="list" id="list"></div>
+        <div class="list clip" id="list"></div>
+        <button class="more" id="more" type="button" hidden></button>
       </div>
     </div>
-    <section class="detail" id="detail" aria-live="polite"></section>
+    <section class="detail" id="detail" aria-live="polite" tabindex="-1"></section>
   </div>
   <footer>
-    <ul>
-      <li>資料來源：中央選舉委員會 115 年地方公職人員選舉暨公民投票第 22 案開票結果；政黨名稱依檔案原文。</li>
-      <li>地圖圖資：縣市與鄉鎮市區界線取自 <a href="https://github.com/dkaoster/taiwan-atlas" target="_blank" rel="noopener">taiwan-atlas</a>（© 2020 Daniel Kao，MIT 授權）的 towns-10t，其原始資料為內政部國土測繪中心「<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">鄉鎮市區界線（TWD97經緯度）</a>」，依<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a>使用；本站另行投影並轉為 SVG。</li>
-      <li>縣市議員得票包含原住民選區（平地／山地原住民）；單一候選人選區依開票檔推算，席次未知者標示為「可能同額」。</li>
-      <li>金門縣、連江縣為示意插圖位置（左側虛線框），不代表實際地理位置與比例。</li>
-      <li>鄉鎮市區長層：直轄市僅原住民區有區長選舉，省轄市區無此選舉，於地圖以灰色斜線表示「無此選舉」；細斜線表示同額競選。</li>
-      <li>藍綠得票差＝國民黨縣市長候選人得票率減民進黨縣市長候選人得票率（占有效票，百分點）。只有一黨提名的縣市無法比較，地圖以灰色斜線標示，數字為該黨候選人得票率，不列入色階與領先統計。鄉鎮層用縣市長候選人在該鄉鎮的得票。</li>
-      <li>勝選者圖層：色相為政黨，顏色越深得票率越高（縣市長與鄉鎮市區長 35%→70%；議員最大黨為政黨得票占有效票 25%→55%）。公投同意率＝同意票占有效票。投票率採縣市長選舉投票率。</li>
-      <li>各議員選舉區的候選人、同選區比較、政黨與村里分布，見上方「議員選區分析」分頁（資料與說明見該分頁頁尾）。</li>
-    </ul>
+    <p class="src">資料來源：中央選舉委員會 115 年地方公職人員選舉暨公民投票第 22 案開票結果；政黨名稱依檔案原文。地圖圖資：縣市與鄉鎮市區界線取自 <a href="https://github.com/dkaoster/taiwan-atlas" target="_blank" rel="noopener">taiwan-atlas</a>（© 2020 Daniel Kao，MIT 授權）的 towns-10t，其原始資料為內政部國土測繪中心「<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">鄉鎮市區界線（TWD97經緯度）</a>」，依<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a>使用；本站另行投影並轉為 SVG。</p>
+    <details>
+      <summary>計算方式與圖例說明</summary>
+      <ul>
+        <li>縣市議員得票包含原住民選區（平地／山地原住民）；單一候選人選區依開票檔推算，席次未知者標示為「可能同額」。</li>
+        <li>金門縣、連江縣為示意插圖位置（左側虛線框），不代表實際地理位置與比例。</li>
+        <li>鄉鎮市區長層：直轄市僅原住民區有區長選舉，省轄市區無此選舉，於地圖以灰色斜線表示「無此選舉」；細斜線表示同額競選。</li>
+        <li>藍綠得票差＝國民黨縣市長候選人得票率減民進黨縣市長候選人得票率（占有效票，百分點）。只有一黨提名的縣市無法比較，地圖以灰色斜線標示，數字為該黨候選人得票率，不列入色階與領先統計。鄉鎮層用縣市長候選人在該鄉鎮的得票。</li>
+        <li>勝選者圖層：色相為政黨，顏色越深得票率越高（縣市長與鄉鎮市區長 35%→70%；議員最大黨為政黨得票占有效票 25%→55%）。公投同意率＝同意票占有效票。投票率採縣市長選舉投票率。</li>
+        <li>上方數字卡：縣市長與鄉鎮市區長為各黨當選席次；藍綠得票差為兩黨都提名的縣市中各黨領先的縣市數；議員最大黨為各黨居首的縣市數；公投同意率與投票率為全國合計。</li>
+        <li>各議員選舉區的候選人、同選區比較、政黨與村里分布，見上方「議員選區分析」分頁（資料與說明見該分頁頁尾）。</li>
+      </ul>
+    </details>
   </footer>
   </div>
 </div></div>
@@ -215,14 +289,15 @@ const argmax=a=>{let b=0;for(let i=1;i<a.length;i++)if(a[i]>a[b])b=i;return b};
 const join=a=>a.length<=1?a.join(''):a.slice(0,-1).join('、')+'與'+a[a.length-1];
 
 const LAYERS=[
- {k:'mayor',name:'縣市長勝選者'},
- {k:'two',name:'藍綠得票差'},
- {k:'chief',name:'鄉鎮市長勝選者'},
- {k:'council',name:'議員最大黨'},
- {k:'ref',name:'公投同意率'},
- {k:'turn',name:'投票率'}];
+ {k:'mayor',name:'縣市長勝選者',s:'縣市長'},
+ {k:'two',name:'藍綠得票差',s:'藍綠得票差'},
+ {k:'chief',name:'鄉鎮市長勝選者',s:'鄉鎮市區長'},
+ {k:'council',name:'議員最大黨',s:'議員最大黨'},
+ {k:'ref',name:'公投同意率',s:'公投同意率'},
+ {k:'turn',name:'投票率',s:'投票率'}];
 const DOM={mayor:[.35,.7],chief:[.35,.7],council:[.25,.55]};
-const S={layer:'mayor',county:null,town:null,hover:null};
+const S={layer:'mayor',county:null,town:null,hover:null,listAll:false};
+let LAST={ext:null,dom:null};
 let D,G,CU=[],TU={},RES=[],RBY={},VB=[0,0,1000,1200],anim=0,LP={};
 const map=$('map');
 
@@ -400,7 +475,7 @@ function unitById(id){return RBY[id]&&RBY[id].u}
 function paint(){
   const L=S.layer,units=curUnits();
   RES=units.map(u=>evalU(u,L));RBY={};for(const r of RES)RBY[r.u.id]=r;
-  const ext=extents(RES.filter(r=>!r.na),L);const dom=DOM[L];
+  const ext=extents(RES.filter(r=>!r.na),L);const dom=DOM[L];LAST={ext,dom};
   // county layer
   for(const u of CU){const p=els[u.id];const open=S.county===u.id;
     p.setAttribute('class','c'+(S.county?(open?' open':' ghost'):''));
@@ -427,6 +502,23 @@ function updateHL(){
   const su=S.town?RBY[S.county+'|'+S.town]:null;
   $('sl').setAttribute('d',su?su.u.d:'');$('sl2').setAttribute('d',su?su.u.d:'');
   for(const r of document.querySelectorAll('.row'))r.classList.toggle('on',r.dataset.id===S.hover);
+  renderReadout();
+}
+const countyExt=L=>extents(CU.map(x=>evalU(x,L)).filter(r=>!r.na),L);
+function renderReadout(){
+  const box=$('readout');if(!box||!RES.length)return;
+  const L=S.layer,selId=S.town?S.county+'|'+S.town:null;
+  let id=S.hover||selId,r=id&&RBY[id],fill='';
+  if(r)fill=fillFor(r,LAST.dom,S.county?LAST.ext:countyExt(L));
+  else if(S.county){const u=CU.find(x=>x.id===S.county);r=evalU(u,L);fill=fillFor(r,DOM[L],countyExt(L));id=u.id}
+  if(!r){box.replaceChildren(h('span',{class:'hint'},'滑過或點一下地圖上的縣市看數字；點選縣市會放大到鄉鎮市區。'));return}
+  const u=r.u,isSel=id===selId||(!S.town&&id===S.county);
+  const name=u.level==='town'?u.county+' '+u.name:u.name;
+  const notes=[r.sub,r.unc?'同額競選':'',r.partial?'只有一黨提名，不列入藍綠比較':''].filter(Boolean).join('・');
+  box.replaceChildren(
+    h('span',{class:'rk',style:'background:'+fill}),
+    h('span',{class:'rt'},h('span',{class:'rn'},name),'　'+layerName()+' ',h('span',{class:'rv'},r.na?'無此選舉':r.text),notes?h('span',{class:'rs'},notes):null),
+    isSel&&S.county?h('button',{type:'button',class:'go',onclick:()=>{const d=$('detail');d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});d.focus({preventScroll:true})}},'看明細 ↓'):null);
 }
 function setHover(id){S.hover=id;updateHL()}
 
@@ -507,6 +599,11 @@ function renderList(ext,L){
     row.addEventListener('click',()=>pick(u));
     list.append(row);
   }
+  const n=rows.length,more=$('more'),si=rows.findIndex(r=>S.town&&r.u.id===S.county+'|'+S.town);
+  if(si>=8)S.listAll=true;
+  list.classList.toggle('clip',!S.listAll);
+  more.hidden=n<=8;
+  more.textContent=S.listAll?'收合，只看前 8 個':'顯示全部 '+n+' 個'+(S.county?'鄉鎮市區':'縣市');
 }
 
 /* ---------- legend ---------- */
@@ -630,7 +727,7 @@ function parseHash(){
   return{county:null,town:null};
 }
 function apply(first){
-  const p=parseHash();const prev=S.county;S.county=p.county;S.town=p.town;S.hover=null;
+  const p=parseHash();const prev=S.county;S.county=p.county;S.town=p.town;S.hover=null;if(S.county!==prev)S.listAll=false;
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===S.layer)));
   $('back').hidden=!S.county;
   const crumb=$('crumb');crumb.textContent=S.county?'全國 › '+S.county+(S.town?' › '+S.town:''):'全國・22 縣市';
@@ -644,6 +741,25 @@ function apply(first){
 let lt=0;function drawLabelsSoon(){clearTimeout(lt);if(!anim||VB.every((v,i)=>Math.abs(v-targetVB()[i])<.01))drawLabels()}
 function setLayer(k){S.layer=k;S.hover=null;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));paint();drawLabels()}
 
+/* ---------- 數字卡 ---------- */
+function inkOn(hex){const m=/^#([0-9a-f]{6})$/i.exec(hex);if(!m)return '#fff';const n=parseInt(m[1],16),l=(.2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255))/255;return l>.62?'#1a1712':'#fff'}
+function seatBar(groups,max=3){
+  const top=groups.slice(0,max),rest=groups.slice(max),segs=top.map(([p,a])=>[col(p),a.length,sn(p)]);
+  if(rest.length)segs.push([OTHER,sum(rest.map(x=>x[1].length)),'其他']);
+  return{node:h('span',{class:'sbar'},segs.map(([c,n])=>h('i',{style:`flex:${n} 1 0;background:${c};color:${inkOn(c)}`},String(n)))),say:segs.map(([,n,t])=>t+' '+n).join('、')};
+}
+function tileData(k){
+  if(k==='mayor'){const b=seatBar(groupCount(CU,u=>winner(u.cands,u.mv).c.party));return{...b,cap:CU.length+' 席縣市長'}}
+  if(k==='two'){const ok=CU.map(u=>evalU(u,'two')).filter(r=>!r.na&&!r.partial),kl=ok.filter(r=>r.val>0).length,dl=ok.filter(r=>r.val<0).length;
+    const segs=[[col(KMT),kl,'國民黨領先'],[col(DPP),dl,'民進黨領先']].filter(x=>x[1]);
+    return{node:h('span',{class:'sbar'},segs.map(([c,n])=>h('i',{style:`flex:${n} 1 0;background:${c};color:${inkOn(c)}`},String(n)))),say:segs.map(([,n,t])=>t+' '+n+' 縣市').join('、'),cap:'兩黨都提名的 '+ok.length+' 縣市'}}
+  if(k==='chief'){const all=CU.flatMap(u=>u.chiefs),b=seatBar(groupCount(all,x=>x.party));return{...b,cap:all.length+' 席'}}
+  if(k==='council'){const g=groupCount(CU,u=>topParty(u.council.partyVotes,u.council.valid).p),b=seatBar(g);return{...b,say:'各黨得票居首的縣市數：'+b.say,cap:'各黨居首的縣市數'}}
+  if(k==='ref'){const a=sum(CU.map(u=>u.ref.agree)),v=sum(CU.map(u=>u.ref.valid)),t=pc(a/v);return{node:h('span',{class:'big'},t),say:'全國 '+t,cap:'全國・同意占有效票'}}
+  const c=sum(CU.map(u=>u.raw.mayor.total.cast)),e=sum(CU.map(u=>u.raw.mayor.total.electors)),t=(c/e*100).toFixed(2)+'%';
+  return{node:h('span',{class:'big'},t),say:'全國 '+t,cap:'全國・縣市長選舉'};
+}
+
 async function init(){
   try{
     const[a,b]=await Promise.all([fetch('data.json'),fetch('geo.json')]);
@@ -651,7 +767,10 @@ async function init(){
     D=await a.json();G=await b.json();
     buildUnits();buildMap();
     const seg=$('seg');
-    for(const l of LAYERS)seg.append(h('button',{type:'button','data-k':l.k,'aria-pressed':String(l.k===S.layer),onclick:()=>setLayer(l.k)},l.name));
+    for(const l of LAYERS){const td=tileData(l.k);
+      seg.append(h('button',{type:'button',class:'tile','data-k':l.k,'aria-pressed':String(l.k===S.layer),title:l.name+'：'+td.say,'aria-label':l.name+'：'+td.say,onclick:()=>setLayer(l.k)},
+        h('span',{class:'tl'},l.s),td.node,h('span',{class:'cap'},td.cap)))}
+    $('more').addEventListener('click',()=>{S.listAll=!S.listAll;renderList(LAST.ext,S.layer)});
     $('back').addEventListener('click',()=>{location.hash=''});
     $('load').hidden=true;$('app').hidden=false;
     let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(V.view==='map'){setVB(targetVB());drawLabels()}},120)});
