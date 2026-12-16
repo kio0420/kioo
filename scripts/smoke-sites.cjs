@@ -186,6 +186,7 @@ async function main() {
     if (await war.count() === 1) {
       await war.click();
       check(await p.locator('#warChip').isVisible(), 'ancient-world: choosing a war shows the battlefield chip');
+      await p.waitForURL(/war=Q160077/, { timeout: 5000 }).catch(() => {});
       check(p.url().includes('war=Q160077'), 'ancient-world: chosen war is kept in the URL');
       await p.click('#warChip .x');
       check(!(await p.locator('#warChip').isVisible()), 'ancient-world: the chip closes');
