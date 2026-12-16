@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <link rel="stylesheet" href="app.css?v=20261216e">
-<link rel="stylesheet" href="whatif.css?v=20261216a">
+<link rel="stylesheet" href="whatif.css?v=20261216b">
 </head>
 <body>
 <header class="top">
@@ -76,6 +76,16 @@
         <button type="button" data-realism="strict" aria-pressed="false">嚴格寫實</button>
         <button type="button" data-realism="balanced" aria-pressed="true">平衡</button>
         <button type="button" data-realism="dramatic" aria-pressed="false">戲劇性</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="lbl" id="paceL">每回合推進多久 <small>送出決定時也可以寫「休養生息三年」來跳過一段時間</small></span>
+      <div class="seg" role="group" aria-labelledby="paceL" id="pace">
+        <button type="button" data-pace="auto" aria-pressed="true">看決定</button>
+        <button type="button" data-pace="month" aria-pressed="false">約 1 個月</button>
+        <button type="button" data-pace="season" aria-pressed="false">約 3 個月</button>
+        <button type="button" data-pace="year" aria-pressed="false">約 1 年</button>
       </div>
     </div>
 
@@ -172,6 +182,9 @@
           <label><input id="noThink" type="checkbox"> 關閉思考（Qwen3 的 /no_think）</label>
         </div>
       </div>
+      <div class="field check wide">
+        <label><input id="autoFix" type="checkbox" checked> 回覆原地打轉、時間倒退或有簡體字時，自動請模型重寫一次（會多花一次生成的時間）</label>
+      </div>
       <p class="hint">更早的回合只把一句摘要交給模型，避免超過模型的上下文長度。思考模式比較慢，但推演通常比較合理。</p>
       <div class="row">
         <button type="button" id="test" class="btn small">測試連線</button>
@@ -198,7 +211,7 @@
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script src="rulers.js?v=20261215h"></script>
-<script src="whatif-core.js"></script>
-<script src="whatif.js"></script>
+<script src="whatif-core.js?v=20261216b"></script>
+<script src="whatif.js?v=20261216b"></script>
 </body>
 </html>

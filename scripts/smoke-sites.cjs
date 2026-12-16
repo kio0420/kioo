@@ -257,6 +257,8 @@ async function main() {
   check(/集中精兵突圍/.test(r2) && /西元前 199 年/.test(r2) && !/先想想局勢/.test(r2), 'whatif: round 2 shows the decision and year, hides thinking');
   const sent = llmRequests[1] && llmRequests[1].messages.map((m) => m.role).join(',');
   check(sent === 'system,user,assistant,user', `whatif: round 2 sends the history (${sent})`);
+  const turn = llmRequests[1] ? String(llmRequests[1].messages.slice(-1)[0].content) : '';
+  check(/大事記/.test(turn) && /現在是西元前 200 年/.test(turn) && llmRequests.length === 2, 'whatif: round 2 carries the timeline and the current date, no rewrite needed');
   await p.click('#undo');
   check((await p.locator('#log .round').count()) === 1, 'whatif: undo removes the last round');
   await p.reload();
