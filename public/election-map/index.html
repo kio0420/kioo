@@ -78,10 +78,11 @@ h1{font-size:clamp(22px,3.2vw,32px);line-height:1.3;margin:0 0 6px;font-weight:7
 @media (min-width:900px){
   .main{grid-template-columns:minmax(0,6fr) minmax(0,4fr);align-items:start}
   .mapcard{position:sticky;top:12px}
-  #map{max-height:calc(100vh - 170px)}
+  #map{max-height:calc(100vh - 150px)}
 }
 .mapcard{position:relative;min-width:0}
-.maphead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:34px;margin:0 0 4px}
+.maphead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:34px;margin:0 0 6px}
+.maphead .crumb{font-weight:500;color:var(--ink)}
 #map{display:block;width:100%;aspect-ratio:5/6;max-height:88vh;margin:0 auto;background:transparent;touch-action:manipulation}
 #map path{vector-effect:non-scaling-stroke}
 .c{stroke:var(--edge);stroke-width:.9;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
@@ -100,7 +101,7 @@ h1{font-size:clamp(22px,3.2vw,32px);line-height:1.3;margin:0 0 6px;font-weight:7
 .lab.il{text-anchor:start}
 .hp-line{stroke:var(--hatch);opacity:.55}
 .hp-na{stroke:var(--muted);opacity:.8}
-.legend{margin:0 0 6px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.legend{margin:0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .legend .grp{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
 .lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .sw{display:inline-block;width:11px;height:11px;border-radius:2px;flex:0 0 auto;vertical-align:-1px;border:1px solid color-mix(in oklab,var(--ink) 25%,transparent)}
@@ -230,8 +231,8 @@ footer li{margin:3px 0}
         <div class="maphead">
           <button class="back" id="back" type="button" hidden>← 返回全國</button>
           <span class="crumb" id="crumb"></span>
+          <div class="legend" id="legend"></div>
         </div>
-        <div class="legend" id="legend"></div>
         <svg id="map" viewBox="0 0 1000 1200" role="group" aria-label="臺灣選舉地圖">
           <defs>
             <pattern id="pUnc" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line class="hp-line" x1="0" y1="0" x2="0" y2="6" stroke-width="1.3"/></pattern>
@@ -515,10 +516,10 @@ function renderReadout(){
   const u=r.u,isSel=id===selId||(!S.town&&id===S.county);
   const name=u.level==='town'?u.county+' '+u.name:u.name;
   const notes=[r.sub,r.unc?'同額競選':'',r.partial?'只有一黨提名，不列入藍綠比較':''].filter(Boolean).join('・');
-  box.replaceChildren(
+  box.replaceChildren(...[
     h('span',{class:'rk',style:'background:'+fill}),
     h('span',{class:'rt'},h('span',{class:'rn'},name),'　'+layerName()+' ',h('span',{class:'rv'},r.na?'無此選舉':r.text),notes?h('span',{class:'rs'},notes):null),
-    isSel&&S.county?h('button',{type:'button',class:'go',onclick:()=>{const d=$('detail');d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});d.focus({preventScroll:true})}},'看明細 ↓'):null);
+    isSel&&S.county?h('button',{type:'button',class:'go',onclick:()=>{const d=$('detail');d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});d.focus({preventScroll:true})}},'看明細 ↓'):null].filter(Boolean));
 }
 function setHover(id){S.hover=id;updateHL()}
 
