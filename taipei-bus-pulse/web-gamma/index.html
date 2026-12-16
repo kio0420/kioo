@@ -58,6 +58,10 @@
             <div class="pl-acts"><button id="pl-pick-d" class="btn" type="button">在地圖上點選</button><button id="pl-gps-d" class="btn" type="button">目前位置</button></div>
           </div>
         </div>
+        <div class="pl-when">
+          <select id="pl-when" aria-label="出發時間"><option value="now">現在出發</option><option value="at">自訂出發時間</option></select>
+          <input id="pl-at" type="datetime-local" aria-label="出發日期和時間" hidden />
+        </div>
         <div class="pl-main-acts"><button id="pl-go" class="btn primary" type="button">規劃</button><button id="pl-close" class="btn" type="button">關閉</button></div>
       </div>
       <p id="pl-msg" class="pl-msg" role="status" hidden></p>
