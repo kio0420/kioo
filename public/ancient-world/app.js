@@ -6,7 +6,7 @@
   // years are historical: -1 is 1 BC, 1 is AD 1, and there is no year 0
   var MIN = -500, MAX = 2000, DEFAULT_YEAR = -500;
   // 改資料或程式時一起改這個字串（也改 index.html 裡 app.js、app.css 的 ?v=），瀏覽器才不會用快取裡的舊檔
-  var VERSION = '20261216d';
+  var VERSION = '20261216e';
   // 1500 年以後的疆域很大，分檔放，年份第一次走到（或接近）那段時才下載；檔名與年份要和 scripts/ancient-world-split.py 的 --cuts 一致
   var CHUNKS = [
     { from: 1501, to: 1800, file: 'data/polities-1501-1800.json' },
@@ -582,8 +582,14 @@
     var d = el('div', 'wdetail');
     if (w.sides.length) {
       var p = el('p', 'wsides');
-      p.appendChild(el('b', null, '參戰方：'));
-      p.appendChild(document.createTextNode(w.sides.join('、') + (w.sides_more ? ' 等 ' + (w.sides.length + w.sides_more) + ' 方' : '')));
+      if (w.sides_main) {
+        p.appendChild(el('b', null, '交戰雙方：'));
+        p.appendChild(document.createTextNode(w.sides.join(' 對 ')));
+      } else {
+        // Wikidata 的參戰方清單沒有排序，也常先列小盟友，所以照實標明
+        p.appendChild(el('b', null, '參戰方（Wikidata 所列）：'));
+        p.appendChild(document.createTextNode(w.sides.join('、') + (w.sides_more ? ' 等 ' + (w.sides.length + w.sides_more) + ' 方' : '')));
+      }
       d.appendChild(p);
     }
     if (w.battles.length) {
@@ -631,7 +637,8 @@
       b.setAttribute('aria-pressed', String(w === warSel));
       b.appendChild(el('span', 'wn', w.name_zh));
       b.appendChild(el('span', 'wy', warSpan(w)));
-      if (w.sides.length) b.appendChild(el('span', 'ws', w.sides.slice(0, 3).join('、') + (w.sides.length > 3 || w.sides_more ? '等' : '')));
+      if (w.sides_main) b.appendChild(el('span', 'ws', w.sides.join(' 對 ')));
+      else if (w.sides.length >= 2 && w.sides.length <= 3 && !w.sides_more) b.appendChild(el('span', 'ws', w.sides.join('、')));
       b.title = w === warSel ? '取消顯示' + w.name_zh : '縮放到' + w.name_zh + '的戰場';
       b.addEventListener('click', function () { if (warSel === w) clearWar(); else selectWar(w, true); });
       li.appendChild(b);

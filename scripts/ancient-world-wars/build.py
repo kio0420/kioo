@@ -21,7 +21,7 @@ def hist(v):
 def fix(s):
     if not s: return s
     s = cc.convert(s)
-    s = s.replace('裡', '里').replace('徵', '征').replace('佈', '布').replace('-', '－').replace('—', '－')
+    s = s.replace('裡', '里').replace('徵', '征').replace('佈', '布').replace('安全域性', '安全局').replace('-', '－').replace('—', '－')
     return s
 W = collections.defaultdict(lambda: {'lab': {}, 'part': {}, 'coord': set(), 'loccoord': set()})
 for b in det:
@@ -81,7 +81,7 @@ for q, w in W.items():
     if q in PLACES and not bs: pts = [PLACES[q]]
     if not pts: drop.append((q, 'no place', w['lab'].get('en'))); continue
     lats = sorted(p[0] for p in pts); lons = sorted(p[1] for p in pts)
-    if len(pts) >= 8:   # drop stray far points
+    if len(pts) >= 20:   # drop stray far points
         k = max(1, len(pts) // 12); lats = lats[k:-k]; lons = lons[k:-k]
     S, N, Wl, E = lats[0], lats[-1], lons[0], lons[-1]
     pad = 0.6
@@ -97,7 +97,7 @@ for q, w in W.items():
     rec['sides'] = sides[:8]
     if len(sides) > 8: rec['sides_more'] = len(sides) - 8
     rec['bounds'] = BOUNDS.get(q) or [[round(S - pad, 2), round(Wl - pad, 2)], [round(N + pad, 2), round(E + pad, 2)]]
-    if q in SIDES: rec['sides'] = SIDES[q]; rec.pop('sides_more', None)
+    if q in SIDES: rec['sides'] = SIDES[q]; rec['sides_main'] = True; rec.pop('sides_more', None)
     battles = []
     for b in bs[:12]:
         x = {'name_zh': b['zh'] or b['en'], 'lat': round(b['lat'], 3), 'lon': round(b['lon'], 3)}

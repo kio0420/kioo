@@ -233,7 +233,8 @@ path.land{fill:var(--land);fill-opacity:1;stroke:var(--coast);stroke-width:.8}
 .leaflet-popup-scrolled{overflow:auto;border-top:0;border-bottom:0;overscroll-behavior:contain}
 
 /* 側欄區塊可收合（此時戰爭、此年份的政權） */
-.fold h2{display:block;margin:16px 0 6px;padding:0;border-bottom:3px double var(--edge)}
+.fold h2{display:block;font-family:var(--serif);font-size:15px;margin:16px 0 6px;padding:0;border-bottom:3px double var(--edge)}
+.fold h2 small{font-family:"Noto Sans TC",system-ui,sans-serif;font-weight:400;color:var(--muted);font-size:12.5px}
 .fold:first-child h2{margin-top:2px}
 .fold .foldbtn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%;padding:2px 2px 4px;background:none;border:0;border-radius:3px;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .fold .foldbtn:hover{background:var(--panel)}
