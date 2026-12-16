@@ -58,7 +58,7 @@ test("gamma: the automatic exports are cleaned although they carry a sample_note
   const S = { ...sample(), sample_note: "GitHub Actions 自動取樣・平日（週一至週五）" };
   const clean = cleanStats(S);
   assert.ok(clean);
-  assert.ok(cleanNote(clean).startsWith("伽瑪版已排除"));
+  assert.ok(cleanNote(clean).startsWith("本頁已排除"));
 });
 
 test("gamma: drops warm-up and off-window hours, the test day and the pauses", () => {
