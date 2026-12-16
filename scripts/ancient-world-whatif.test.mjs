@@ -200,3 +200,89 @@ test('1500 年以後的分檔：併進來後年份接得上、範圍到 2000 年
   const ming = all.find((p) => p.id === 'ming');
   assert.ok(C.periodAt(ming, 1500) && C.periodAt(ming, 1501) && C.periodAt(ming, 1600));
 });
+
+test('parseTime / fmtTime / addMonths / compareTime', () => {
+  assert.deepEqual(C.parseTime('1954 年 7 月'), { year: 1954, month: 7 });
+  assert.deepEqual(C.parseTime('西元前 200 年 10 月'), { year: -200, month: 10 });
+  assert.deepEqual(C.parseTime('-200 年 10 月'), { year: -200, month: 10 });
+  assert.deepEqual(C.parseTime('西元前200年冬十月'), { year: -200, month: 10 });
+  assert.deepEqual(C.parseTime('1954'), { year: 1954, month: null });
+  assert.equal(C.parseTime('不知道'), null);
+  assert.equal(C.fmtTime({ year: 1954, month: 7 }), '西元 1954 年 7 月');
+  assert.deepEqual(C.addMonths({ year: 1954, month: 11 }, 3), { year: 1955, month: 2 });
+  assert.deepEqual(C.addMonths({ year: -1, month: 11 }, 3), { year: 1, month: 2 }, '沒有 0 年');
+  assert.ok(C.compareTime({ year: 1954, month: 5 }, { year: 1954, month: 7 }) < 0);
+  assert.equal(C.compareTime({ year: 1954, month: null }, { year: 1954, month: 7 }), 0);
+});
+
+test('parseResponse：【時間】與舊紀錄的【年份】', () => {
+  const p = C.parseResponse('【時間】1954 年 8 月\n【經過】越盟同意談判。');
+  assert.equal(p.year, 1954);
+  assert.equal(p.month, 8);
+  assert.equal(C.parseResponse(SAMPLE).month, null);
+});
+
+// 使用者實際遇到的情況（簡化）：每回合都從「目前的真實局勢是」開始，局勢照抄，沒寫時間
+const LOOP = [
+  `【年份】1954
+【經過】目前的真實局勢是：美國正處於冷戰時期，在東南亞地帶有駐軍。蘇聯擴張勢力範圍，並試圖影響國際事務。
+【各方反應】
+- 艾森豪：保持和平
+【局勢】美國面臨的是冷戰時期，蘇聯正在擴張影響力；法屬印度支那的抗擊與美越關係的緊張是主要威脅；越南地區的軍事部署則為未來國際情勢提供了可能衝突的訊號。這段時期美國在東南亞地帶的行動將左右冷戰後期的走向。
+【摘要】冷戰中的印度支那。`,
+  `【經過】目前的真實局勢是：美國继续与苏联冷战，在越南地区部署军队。在艾森豪总统的推动下，美國政府开始尝试与越南民族解放军建立联系。
+【各方反應】
+- 苏联领导人：观望美越关系发展的动态。
+【局勢】美國面臨的是冷戰時期與越南民族解放軍的關係，蘇聯在核心地帶擴張影響力；國際社會對越南問題的態度將決定美越外交進展的方向。這段時期美國政府的外交行動可能会影响冷戰後期的走向。
+【摘要】美國接觸越南。`,
+  `【時間】1954 年 8 月
+【經過】國務院派出特使經香港轉往北越，和越盟的代表秘密會面。特使帶去的條件是美國不再增加對法援助，換取越盟承諾不讓中共駐軍。
+【各方反應】
+- 胡志明：願意談，但要求美國先公開表態支持越南獨立。
+- 法國政府：察覺風聲，向華府抗議。
+- 中共：派人到河內打聽美國提出了什麼。
+【局勢】美法關係出現裂痕，日內瓦會議上法國的立場變得更強硬。越盟內部對要不要信任美國意見分歧，莫斯科開始懷疑河內兩面討好。
+【摘要】美國特使秘密見越盟，法國抗議。`,
+];
+
+test('checkRound：抓到原地打轉、沒寫時間、簡體字', () => {
+  const opening = { decision: null, text: LOOP[0], parsed: C.parseResponse(LOOP[0]) };
+  const bad = C.parseResponse(LOOP[1]);
+  const codes = C.checkRound([opening], bad, { year: 1954, month: 5 }, false).map((x) => x.code);
+  assert.ok(codes.includes('time'), '沒寫時間');
+  assert.ok(codes.includes('repeat'), '重複');
+  assert.ok(codes.includes('lang'), '簡體字');
+  const good = C.parseResponse(LOOP[2]);
+  assert.deepEqual(C.checkRound([opening], good, { year: 1954, month: 5 }, false), [], '正常的回合不該被抓');
+  // 時間倒退
+  const back = C.parseResponse(LOOP[2].replace('1954 年 8 月', '1954 年 2 月'));
+  assert.ok(C.checkRound([opening], back, { year: 1954, month: 5 }, false).some((x) => x.code === 'time'));
+  // 開場不檢查時間和重複；照格式的範例沒有問題
+  assert.deepEqual(C.checkRound([], C.parseResponse(SAMPLE), null, true), []);
+  assert.match(C.fixMessage(C.checkRound([opening], bad, { year: 1954, month: 5 }, false), { year: 1954, month: 5 }), /1954 年 5 月往後/);
+});
+
+test('簡體字偵測不誤抓繁體', () => {
+  const trad = '漢軍被圍七日，糧草將盡。陳平建議以厚禮賄賂閼氏，冒頓單于的精騎埋伏在附近。後來雙方議和，于姓將領率軍回到干城。';
+  assert.equal(C.simplifiedCount(trad).n, 0);
+  assert.ok(C.simplifiedCount('美國继续与苏联冷战').n >= 4);
+});
+
+test('每回合的訊息：大事記、現在的時間、推進多久、繁體', () => {
+  const r0 = { decision: null, text: LOOP[0], parsed: C.parseResponse('【時間】1954 年 5 月\n【經過】背景\n【摘要】開場摘要') };
+  const r1 = { decision: '接觸胡志明', text: LOOP[2], parsed: C.parseResponse(LOOP[2]) };
+  const game = { system: 'SYS', setup: { year: 1954, month: 5, pace: 'season' }, rounds: [r0, r1] };
+  const m = C.buildMessages(game, '強化外交接觸', { keepFull: 3 });
+  const last = m[m.length - 1].content;
+  assert.match(last, /大事記[\s\S]*開場（西元 1954 年 5 月）[\s\S]*開場摘要[\s\S]*第 1 回合（西元 1954 年 8 月），玩家決定「接觸胡志明」/);
+  assert.match(last, /玩家目前的狀態|第 2 回合/);
+  assert.match(last, /現在是西元 1954 年 8 月[\s\S]*大約推進 3 個月，大約到西元 1954 年 11 月/);
+  assert.match(last, /不可以早於西元 1954 年 8 月/);
+  assert.match(last, /我的決定：強化外交接觸/);
+  assert.match(last, /繁體中文/);
+  // 開場用起始年月；系統提示詞不再要求每回合寫「目前的真實局勢」
+  const sys = C.buildSystemPrompt({ year: 1954, month: 5, countryName: '美國', role: '艾森豪', pace: 'auto' }, {});
+  assert.ok(!sys.includes('目前的真實局勢'));
+  assert.ok(sys.includes('【時間】'));
+  assert.ok(sys.includes('時間只會往前走'));
+});

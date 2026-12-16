@@ -24,6 +24,7 @@ select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visibl
 .field input[type=text],.field input[type=url],.field input[type=password],.field input[type=number],.field select,.field textarea{
   width:100%;padding:7px 9px;border:1px solid var(--edge);border-radius:3px;background:var(--ground);font-size:15px}
 .field.check label{font-weight:400;display:flex;gap:6px;align-items:center;margin-top:24px}
+.field.check.wide label{margin-top:0;align-items:flex-start}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row #year{width:8em}
 .row #month{width:auto}
