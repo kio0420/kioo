@@ -6,7 +6,7 @@
   // years are historical: -1 is 1 BC, 1 is AD 1, and there is no year 0
   var MIN = -500, MAX = 2000, DEFAULT_YEAR = -500;
   // 改資料或程式時一起改這個字串（也改 index.html 裡 app.js、app.css 的 ?v=），瀏覽器才不會用快取裡的舊檔
-  var VERSION = '20261216a';
+  var VERSION = '20261216b';
   // 1500 年以後的疆域很大，分檔放，年份第一次走到（或接近）那段時才下載；檔名與年份要和 scripts/ancient-world-split.py 的 --cuts 一致
   var CHUNKS = [
     { from: 1501, to: 1800, file: 'data/polities-1501-1800.json' },

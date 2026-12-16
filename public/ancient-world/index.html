@@ -13,13 +13,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-<link rel="stylesheet" href="app.css?v=20261216a">
+<link rel="stylesheet" href="app.css?v=20261216b">
 </head>
 <body>
 <header class="top">
   <div class="title">
     <h1>古典世界歷史地圖</h1>
-    <p class="dek">西元前 500 年～西元 2000 年。拖動右側（手機在下方）的時間軸，看各政權疆域的變化；點地圖上的區塊看簡介；美洲在地圖西邊，拖動地圖就看得到。</p>
+    <p class="dek">西元前 500 年～西元 2000 年。拖動地圖下方的時間軸，看各政權疆域的變化；點地圖上的區塊看簡介；美洲在地圖西邊，拖動地圖就看得到。</p>
   </div>
   <nav class="toplinks" aria-label="其他頁面">
     <a class="maplink" href="whatif.html">歷史 what-if 推演 →</a>
@@ -27,7 +27,7 @@
   </nav>
 </header>
 
-<main class="main">
+<main class="main tl-below">
   <section class="mapcard" aria-label="地圖">
     <div id="map"></div>
     <button type="button" id="home" class="home" aria-label="回到全圖" title="回到全圖">⌂</button>
@@ -36,46 +36,46 @@
     <div id="cartouche" class="cartouche" aria-hidden="true"><span class="k">世界地圖</span><span class="y" id="cartYear">西元前 500 年</span><span class="e" id="cartEra"></span></div>
   </section>
 
-  <aside class="panel">
-    <section class="time" aria-label="時間控制">
-      <div class="yearline">
-        <output id="yearText" class="yeartext" for="slider yearInput" aria-live="polite">西元前 500 年</output>
-        <label class="yinput">
-          <span class="sr">直接輸入年份（負數＝西元前，正數＝西元）</span>
-          <input id="yearInput" type="number" min="-500" max="2000" step="1" value="-500" inputmode="numeric">
-        </label>
+  <section class="time timebar" aria-label="時間控制">
+    <div class="yearline">
+      <output id="yearText" class="yeartext" for="slider yearInput" aria-live="polite">西元前 500 年</output>
+      <label class="yinput">
+        <span class="sr">直接輸入年份（負數＝西元前，正數＝西元）</span>
+        <input id="yearInput" type="number" min="-500" max="2000" step="1" value="-500" inputmode="numeric">
+      </label>
+    </div>
+    <div id="eraName" class="era"></div>
+    <div id="eras" class="eras" role="group" aria-label="跳到時代"></div>
+    <div class="track">
+      <input id="slider" type="range" min="-500" max="2000" step="1" value="-500" aria-label="年份">
+      <div id="ticks" class="ticks"></div>
+    </div>
+    <div class="scale" aria-hidden="true"><span>前500</span><span>西元元年</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+    <div class="steps" role="group" aria-label="前後移動年份">
+      <button type="button" data-step="-100" aria-label="往前 100 年">−100</button>
+      <button type="button" data-step="-10" aria-label="往前 10 年">−10</button>
+      <button type="button" data-step="-1" aria-label="往前 1 年">−1</button>
+      <button type="button" data-step="1" aria-label="往後 1 年">+1</button>
+      <button type="button" data-step="10" aria-label="往後 10 年">+10</button>
+      <button type="button" data-step="100" aria-label="往後 100 年">+100</button>
+    </div>
+    <div class="controls">
+      <button type="button" id="prevEv" class="btn" title="上一個事件">◀ 上一事件</button>
+      <button type="button" id="play" class="btn play" aria-pressed="false">▶ 播放</button>
+      <button type="button" id="nextEv" class="btn" title="下一個事件">下一事件 ▶</button>
+    </div>
+    <div class="speed">
+      <span class="lbl">速度</span>
+      <div class="seg" role="group" aria-label="播放速度">
+        <button type="button" data-speed="1" aria-pressed="true">1 年/秒</button>
+        <button type="button" data-speed="5" aria-pressed="false">5 年/秒</button>
+        <button type="button" data-speed="10" aria-pressed="false">10 年/秒</button>
       </div>
-      <div id="eraName" class="era"></div>
-      <div id="eras" class="eras" role="group" aria-label="跳到時代"></div>
-      <div class="track">
-        <input id="slider" type="range" min="-500" max="2000" step="1" value="-500" aria-label="年份">
-        <div id="ticks" class="ticks"></div>
-      </div>
-      <div class="scale" aria-hidden="true"><span>前500</span><span>西元元年</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
-      <div class="steps" role="group" aria-label="前後移動年份">
-        <button type="button" data-step="-100" aria-label="往前 100 年">−100</button>
-        <button type="button" data-step="-10" aria-label="往前 10 年">−10</button>
-        <button type="button" data-step="-1" aria-label="往前 1 年">−1</button>
-        <button type="button" data-step="1" aria-label="往後 1 年">+1</button>
-        <button type="button" data-step="10" aria-label="往後 10 年">+10</button>
-        <button type="button" data-step="100" aria-label="往後 100 年">+100</button>
-      </div>
-      <div class="controls">
-        <button type="button" id="prevEv" class="btn" title="上一個事件">◀ 上一事件</button>
-        <button type="button" id="play" class="btn play" aria-pressed="false">▶ 播放</button>
-        <button type="button" id="nextEv" class="btn" title="下一個事件">下一事件 ▶</button>
-      </div>
-      <div class="speed">
-        <span class="lbl">速度</span>
-        <div class="seg" role="group" aria-label="播放速度">
-          <button type="button" data-speed="1" aria-pressed="true">1 年/秒</button>
-          <button type="button" data-speed="5" aria-pressed="false">5 年/秒</button>
-          <button type="button" data-speed="10" aria-pressed="false">10 年/秒</button>
-        </div>
-      </div>
-      <div id="eventBox" class="eventbox" aria-live="polite"></div>
-    </section>
+    </div>
+    <div id="eventBox" class="eventbox" aria-live="polite"></div>
+  </section>
 
+  <aside class="panel">
     <section class="legendwrap" aria-label="圖例">
       <h2>此年份的政權 <small id="count"></small></h2>
       <label class="lfilter"><span class="sr">篩選政權或統治者</span><input id="legendFilter" type="search" placeholder="找政權或統治者…" autocomplete="off"></label>
@@ -101,7 +101,7 @@
   <p><a href="../">← 回 kioo 站台總覽</a></p>
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
-<script src="rulers.js?v=20261216a"></script>
-<script src="app.js?v=20261216a"></script>
+<script src="rulers.js?v=20261216b"></script>
+<script src="app.js?v=20261216b"></script>
 </body>
 </html>
