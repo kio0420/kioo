@@ -2,7 +2,7 @@
 import { API_BASE, DATA_MODE } from "./config.js";
 import { initPlanner } from "./planner-ui.js";
 
-const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市" };
+const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市", MRT: "捷運" };
 const routeKey = (r) => `${r.city}:${r.route_id}`;
 const POLL_MS = 20000;
 const MAX_BUS_AGE_S = 300;
@@ -203,6 +203,32 @@ function routePath(list, shapes) {
   return { coords, traced, pairs: Math.max(0, list.length - 1) };
 }
 
+// Gamma: first/last bus and headway fields of GetRoute, kept for the trip planner. A route
+// has one row per sub route x operator: take the earliest first bus, the latest last bus
+// (a last bus before 04:00 counts as after midnight) and the first headway given.
+const TIME_FIELDS = ["goFirstBusTime", "backFirstBusTime", "holidayGoFirstBusTime", "holidayBackFirstBusTime"];
+const LAST_FIELDS = ["goLastBusTime", "backLastBusTime", "holidayGoLastBusTime", "holidayBackLastBusTime"];
+const HEADWAY_FIELDS = ["peakHeadway", "offPeakHeadway", "holidayPeakHeadway", "holidayOffPeakHeadway"];
+function mergeTimes(t, row) {
+  const val = (f) => {
+    const v = String(row[f] ?? "").trim();
+    return /^\d{3,4}$/.test(v) ? v.padStart(4, "0") : null;
+  };
+  const late = (v) => (Number(v) < 400 ? Number(v) + 2400 : Number(v));
+  for (const f of TIME_FIELDS) {
+    const v = val(f);
+    if (v && (!t[f] || Number(v) < Number(t[f]))) t[f] = v;
+  }
+  for (const f of LAST_FIELDS) {
+    const v = val(f);
+    if (v && (!t[f] || late(v) > late(t[f]))) t[f] = v;
+  }
+  for (const f of HEADWAY_FIELDS) {
+    const v = String(row[f] ?? "").trim();
+    if (v && !t[f]) t[f] = v;
+  }
+}
+
 class DirectSource {
   constructor() {
     this.label = "直連開放資料";
@@ -241,12 +267,17 @@ class DirectSource {
         }
         const p = String(r.providerName ?? "").trim();
         if (p && !route.providers.includes(p)) route.providers.push(p);
+        mergeTimes((route.times ??= {}), r);
       }
     });
   }
   async routes() {
     // One city failing must not hide the other city's routes.
     const results = await Promise.allSettled(this.cities.map((c) => this._loadCityRoutes(c)));
+    // Gamma: remember which cities are missing, so the trip planner can say so.
+    this.routeErrors = Object.fromEntries(
+      results.flatMap((r, i) => (r.status === "rejected" ? [[this.cities[i], r.reason?.message ?? String(r.reason)]] : [])),
+    );
     const failed = results.filter((r) => r.status === "rejected");
     if (failed.length === results.length) throw failed[0].reason;
     return [...this.routeByKey.values()];
@@ -359,12 +390,21 @@ class DirectSource {
     const byCity = {};
     const errors = [];
     const res = await Promise.allSettled(this.cities.map((c) => this._loadCityStops(c, onProgress)));
+    const failedCities = {};
+    const snapshots = {};
     res.forEach((r, i) => {
-      if (r.status === "fulfilled") byCity[this.cities[i]] = r.value.byRoute;
-      else errors.push(r.reason);
+      if (r.status === "fulfilled") {
+        byCity[this.cities[i]] = r.value.byRoute;
+        if (r.value.snapshot) snapshots[this.cities[i]] = r.value.snapshot;
+      } else {
+        errors.push(r.reason);
+        failedCities[this.cities[i]] = r.reason?.message ?? String(r.reason);
+      }
     });
     if (!Object.keys(byCity).length) throw errors[0];
-    return { byCity, failed: errors.map((e) => e.message) };
+    // Gamma: which cities failed (stops or routes) and which came from the published snapshot.
+    for (const [c, msg] of Object.entries(this.routeErrors ?? {})) failedCities[c] ??= msg;
+    return { byCity, failed: errors.map((e) => e.message), failedCities, snapshots };
   }
   async eta(route) {
     const cached = this.etaCache.get(route.city);
@@ -527,6 +567,7 @@ const state = {
   eta: new Map(),
   timer: null,
   mapReady: false,
+  pendingGeo: null, // newest bus positions, drawn when the map is ready
   failures: 0,
   selectedBus: null, // "CITY:bus_id" of the clicked bus, drawn in red
   popup: null,
@@ -535,23 +576,95 @@ const state = {
 };
 
 let planner = null;
-const map = new maplibregl.Map({
-  container: "map",
-  style: STYLE_URL,
-  center: [121.5, 25.03], // covers Taipei City and New Taipei City
-  zoom: 11,
-  attributionControl: { compact: true },
-});
-map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "bottom-right");
-map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), "bottom-right");
+
+// Gamma: the map is optional. When MapLibre (unpkg), WebGL or the base map style is not
+// available, route search, stop lists and arrival estimates still work and a note says why.
+function webglSupported() {
+  try {
+    const c = document.createElement("canvas");
+    return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+// Stand-in for the map when it cannot be created: every method is a harmless no-op.
+function nullMap() {
+  const stub = new Proxy(function () {}, {
+    get: (_t, key) => (key === "then" ? undefined : () => stub),
+    set: () => true,
+    apply: () => stub,
+  });
+  return stub;
+}
+
+function showMapNote(msg) {
+  const el = $("map-note");
+  if (!el) return;
+  el.textContent = msg;
+  el.hidden = !msg;
+}
+
+// On phones the panel is a bottom sheet over the map: keep controls and fitted routes above it.
+// Gamma: set up before the map, so the legend sits above the sheet even if the map fails
+// (in the beta a map error stopped the script before this ran, and the legend covered the hint).
+const mobileQuery = window.matchMedia("(max-width: 720px)");
+function panelInset() {
+  return mobileQuery.matches ? $("panel").offsetHeight : 0;
+}
+function syncPanelInset() {
+  document.documentElement.style.setProperty("--panel-h", `${panelInset()}px`);
+}
+new ResizeObserver(syncPanelInset).observe($("panel"));
+mobileQuery.addEventListener("change", syncPanelInset);
+syncPanelInset();
+
+function createMap() {
+  if (typeof maplibregl === "undefined") throw new Error("地圖程式庫沒有載入（可能被網路或外掛封鎖）");
+  if (!webglSupported()) throw new Error("這個瀏覽器或裝置不支援 WebGL");
+  const m = new maplibregl.Map({
+    container: "map",
+    style: STYLE_URL,
+    center: [121.5, 25.03], // covers Taipei City and New Taipei City
+    zoom: 11,
+    attributionControl: { compact: true },
+  });
+  m.addControl(new maplibregl.NavigationControl({ showCompass: true }), "bottom-right");
+  m.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), "bottom-right");
+  return m;
+}
+
+let map;
+let mapFailed = false;
+try {
+  map = createMap();
+} catch (err) {
+  mapFailed = true;
+  map = nullMap();
+  $("legend").hidden = true;
+  showMapNote(`地圖無法顯示：${err.message}。仍可搜尋路線、查看站序與預估到站。`);
+}
 
 const mapLoaded = new Promise((resolve) => {
+  if (mapFailed) return; // never resolves: nothing waits on it for data (see refresh)
   map.on("load", () => {
     setupLayers(map);
     state.mapReady = true;
+    showMapNote("");
+    if (state.pendingGeo) motion.update(state.pendingGeo);
+    drawRoute();
     resolve();
   });
 });
+if (!mapFailed) {
+  map.on("error", (e) => {
+    if (state.mapReady) return; // a missing tile later on is not worth a note
+    showMapNote(`底圖載入失敗（${e?.error?.message ?? "未知原因"}）。仍可搜尋路線、查看站序與預估到站。`);
+  });
+  setTimeout(() => {
+    if (!state.mapReady) showMapNote("地圖載入較慢，仍可先搜尋路線、查看預估到站。");
+  }, 15000);
+}
 
 // ---------------------------------------------------- bus selection
 
@@ -780,11 +893,14 @@ async function selectRoute(key, { fit = true } = {}) {
     if (fit) {
       const all = [...state.stops.go, ...state.stops.back];
       if (all.length) {
-        const b = new maplibregl.LngLatBounds();
-        for (const s of all) b.extend([s.lon, s.lat]);
-        await mapLoaded;
-        const inset = panelInset();
-        map.fitBounds(b, { padding: { top: 70, right: 50, left: 50, bottom: 50 + inset }, maxZoom: 15, duration: 600 });
+        // Gamma: fit once the map is ready without holding up the stop list and ETAs.
+        mapLoaded.then(() => {
+          if (state.route !== r) return;
+          const b = new maplibregl.LngLatBounds();
+          for (const s of all) b.extend([s.lon, s.lat]);
+          const inset = panelInset();
+          map.fitBounds(b, { padding: { top: 70, right: 50, left: 50, bottom: 50 + inset }, maxZoom: 15, duration: 600 });
+        });
       }
     }
   } catch (err) {
@@ -981,8 +1097,9 @@ async function refresh() {
   try {
     const geo = await src.buses(route);
     if (state.route === route) {
-      await mapLoaded;
-      motion.update(geo);
+      // Gamma: keep the newest positions for the map instead of waiting for it to load.
+      state.pendingGeo = geo;
+      if (state.mapReady) motion.update(geo);
       followSelectedBus(geo);
       setStatus({ count: geo.features.length, time: fmtTime(geo.update_time ? new Date(geo.update_time) : null) });
       if (geo.partial_error) errors.push(`部分城市：${geo.partial_error}`);
@@ -1044,22 +1161,13 @@ document.addEventListener("visibilitychange", () => {
   else clearTimeout(state.timer);
 });
 
-// On phones the panel is a bottom sheet over the map: keep controls and fitted routes above it.
-const mobileQuery = window.matchMedia("(max-width: 720px)");
-function panelInset() {
-  return mobileQuery.matches ? $("panel").offsetHeight : 0;
-}
-function syncPanelInset() {
-  document.documentElement.style.setProperty("--panel-h", `${panelInset()}px`);
-}
-new ResizeObserver(syncPanelInset).observe($("panel"));
-mobileQuery.addEventListener("change", syncPanelInset);
 
 // Trip planner: stop lists come from a DirectSource (also when the page itself uses the API).
 let plannerSource = null;
 planner = initPlanner({
   map,
   mapLoaded,
+  mapUsable: () => !mapFailed,
   $,
   esc,
   cityTag,

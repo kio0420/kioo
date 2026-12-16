@@ -1,4 +1,4 @@
-"""scripts/build_mrt.py: the gamma planner's Taipei Metro file (no network)."""
+"""scripts/build_mrt.py: the trip planner's Taipei Metro file (beta and gamma) (no network)."""
 
 from __future__ import annotations
 
@@ -24,7 +24,8 @@ def bm() -> ModuleType:
 
 
 def test_committed_file_is_up_to_date(bm: ModuleType) -> None:
-    assert bm.OUT.read_text(encoding="utf-8") == bm.render()
+    for out in bm.OUTS:
+        assert out.read_text(encoding="utf-8") == bm.render(), out
 
 
 def test_station_key_joins_names_across_files(bm: ModuleType) -> None:

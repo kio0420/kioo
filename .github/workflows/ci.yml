@@ -54,8 +54,8 @@ jobs:
         run: node --test scripts/ancient-world-rulers.test.mjs
       - name: Ancient world wars data tests
         run: node --test scripts/ancient-world-wars.test.mjs
-      - name: Bus map trip planner unit tests
-        run: node --test taipei-bus-pulse/web-beta/planner.test.mjs
+      - name: Bus map beta unit tests (trip planner, metro, stats clean-up)
+        run: node --test taipei-bus-pulse/web-beta/planner.test.mjs taipei-bus-pulse/web-beta/planner-mrt.test.mjs taipei-bus-pulse/web-beta/stats-clean.test.mjs
       - name: Bus map gamma unit tests (trip planner, metro, stats clean-up)
         run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/planner-mrt.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs
       - name: Python syntax (council, election-map, china-map, ancient-world wars)
@@ -76,6 +76,8 @@ jobs:
           grep -q 'Content-Security-Policy' taipei-bus-pulse/web/index.html
           python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-beta --beta
           test -f /tmp/bus-beta/stats.html
+          test -f /tmp/bus-beta/stats-clean.js
+          test -f /tmp/bus-beta/mrt-trtc.json
           for f in index.html stats.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-beta/$f"; done
           python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-gamma --gamma
           test -f /tmp/bus-gamma/stats-clean.js

@@ -1,8 +1,10 @@
-// Historical statistics page (beta). Reads the JSON files written by `tbp export-stats`
+// Historical statistics page (gamma: the beta page plus the clean-up in cleanStats below). Reads the JSON files written by `tbp export-stats`
 // from ./stats-data/ — no server needed. Charts are plain SVG.
 // Data sets on the site: the automatic weekday and weekend exports and the committed sample.
 // ?data=weekend or ?data=sample picks one; the default is stats-data/ (the weekday export, or
 // the sample itself while there is none).
+import { WINDOW_HOURS, ETA_RANK_MIN, cleanStats, cleanRouteRows, cleanNote } from "./stats-clean.js";
+
 const DATASETS = [
   { key: "", dir: "./stats-data/", label: "平日取樣" },
   { key: "weekend", dir: "./stats-data-weekend/", label: "假日取樣" },
@@ -75,14 +77,30 @@ function showTip(html, x, y) {
 const hideTip = () => (tip.hidden = true);
 
 // ------------------------------------------------------------------ charts
+// Gamma: charts are drawn at the width they are shown at, so their text stays 11px instead of
+// growing with the window; they are redrawn when the window's width changes.
+const CHARTS = new Map(); // element -> redraw
+const chartWidth = (el) => Math.max(360, Math.round(el.clientWidth || 520));
+let chartResizeTimer = 0, chartResizeW = window.innerWidth;
+window.addEventListener("resize", () => {
+  if (window.innerWidth === chartResizeW) return;
+  chartResizeW = window.innerWidth;
+  clearTimeout(chartResizeTimer);
+  chartResizeTimer = setTimeout(() => {
+    for (const [el, redraw] of CHARTS) el.isConnected ? redraw() : CHARTS.delete(el);
+  }, 150);
+});
+
 // Line chart over hours 0-23 (or any numeric x). series: [{key, label, color, points:[{x,y,n}]}]
-function lineChart(el, series, { xs, xFmt, yFmt, tipFmt, yMin = 0 }) {
+function lineChart(el, series, opts) {
+  CHARTS.set(el, () => lineChart(el, series, opts));
+  const { xs, xFmt, yFmt, tipFmt, yMin = 0 } = opts;
   const has = series.some((s) => s.points.length);
   if (!has) {
     el.innerHTML = `<p class="empty">沒有資料</p>`;
     return;
   }
-  const W = 520, H = 220, L = 44, R = 12, T = 10, B = 26;
+  const W = chartWidth(el), H = 220, L = 44, R = 12, T = 10, B = 26;
   const ys = series.flatMap((s) => s.points.map((p) => p.y)).filter((v) => v != null);
   const yMax = niceMax(Math.max(...ys, 0));
   const x0 = Math.min(...xs), x1 = Math.max(...xs);
@@ -141,13 +159,15 @@ function lineChart(el, series, { xs, xFmt, yFmt, tipFmt, yMin = 0 }) {
 }
 
 // Grouped bars. groups: [{key, label}], series: [{label, color, values: {groupKey: {y, n}}}]
-function barChart(el, groups, series, { yFmt, tipFmt }) {
+function barChart(el, groups, series, opts) {
+  CHARTS.set(el, () => barChart(el, groups, series, opts));
+  const { yFmt, tipFmt } = opts;
   const vals = series.flatMap((s) => Object.values(s.values).map((v) => v.y)).filter((v) => v != null);
   if (!vals.length) {
     el.innerHTML = `<p class="empty">沒有資料</p>`;
     return;
   }
-  const W = 520, H = 220, L = 44, R = 12, T = 10, B = 26;
+  const W = chartWidth(el), H = 220, L = 44, R = 12, T = 10, B = 26;
   const yMax = niceMax(Math.max(...vals));
   const Y = (y) => T + (1 - y / yMax) * (H - T - B);
   const gw = (W - L - R) / groups.length;
@@ -212,11 +232,26 @@ function table(el, cols, rows, { lowKey } = {}) {
 }
 
 // Routes with at least MIN samples; if none qualify, the best available with a note.
-function ranked(rows, nKey, score, limit = 10) {
-  const ok = rows.filter((r) => r[nKey] >= MIN && score(r) != null);
-  if (ok.length) return { rows: ok.sort((a, b) => score(b) - score(a)).slice(0, limit), note: "" };
+function ranked(rows, nKey, score, limit = 10, minN = MIN) {
+  const ok = rows.filter((r) => r[nKey] >= minN && score(r) != null);
+  if (ok.length) return { rows: ok.sort((a, b) => score(b) - score(a)).slice(0, limit), note: minN > MIN ? `只列樣本 ${minN} 筆以上的路線。` : "" };
   const any = rows.filter((r) => r[nKey] >= 5 && score(r) != null).sort((a, b) => score(b) - score(a)).slice(0, limit);
-  return { rows: any, note: any.length ? `沒有路線達到 ${MIN} 筆樣本，暫列 5 筆以上的路線，僅供參考。` : "" };
+  return { rows: any, note: any.length ? `沒有路線達到 ${minN} 筆樣本，暫列 5 筆以上的路線，僅供參考。` : "" };
+}
+
+// ------------------------------------------------------------------ gamma clean-up
+// See stats-clean.js: drops hours, days and "gaps" that the sampling pattern distorts.
+let CLEAN = null; // what cleanStats removed; null for the committed manual sample
+
+// Route summaries recomputed from each route's hourly headways in the kept hours.
+async function cleanRouteHeadways() {
+  for (const c of CITIES.filter((x) => S.cities[x])) {
+    try {
+      cleanRouteRows(S, c, await getJSON(`routes-${c}.json`));
+    } catch {
+      /* keep the export's numbers for this city */
+    }
+  }
 }
 
 // ------------------------------------------------------------------ sections
@@ -233,7 +268,7 @@ function renderOverview() {
     html += `<h3 class="kpi-city">${cityTag(c)}</h3><div class="kpis">
       <div class="kpi"><div class="k">實際到站紀錄</div><div class="v">${num(o.arrivals)}</div><div class="s">${num(o.buses)} 輛車 · ${num(o.routes)} 條路線</div></div>
       <div class="kpi"><div class="k">預估誤差（到站前 ${eta?.horizon_min ?? 5} 分鐘）</div><div class="v">${sec(eta?.mae_s)}</div><div class="s">平均絕對誤差 · n=${num(eta?.n)}</div></div>
-      <div class="kpi"><div class="k">班距中位數</div><div class="v">${minutes(hw.median_s)}</div><div class="s">串車 ${pct(hw.bunching)} · 脫班 ${pct(hw.gap)}（n=${num(hw.n_scheduled)}）</div></div>
+      <div class="kpi"><div class="k">班距中位數</div><div class="v">${hw.approx && hw.median_s != null ? "約 " : ""}${minutes(hw.median_s)}</div><div class="s">串車 ${pct(hw.bunching)} · 脫班 ${pct(hw.gap)}（n=${num(hw.n_scheduled)}）</div></div>
       <div class="kpi"><div class="k">站間車速中位數</div><div class="v">${kmh(spAll)}</div><div class="s">${num(o.segments)} 筆站間行駛</div></div>
     </div>`;
   }
@@ -304,7 +339,7 @@ function renderEta() {
     { lowKey: "n" },
   );
   const routes = objs(S.routes).filter((r) => cs.includes(r.city));
-  const { rows: worst, note } = ranked(routes, "eta_n", (r) => r.eta_mae_s);
+  const { rows: worst, note } = ranked(routes, "eta_n", (r) => r.eta_mae_s, 10, CLEAN ? ETA_RANK_MIN : MIN);
   table(
     $("eta-worst"),
     [
@@ -601,7 +636,7 @@ async function renderRoute(r) {
   const color = cityColor(r.city);
   lineChart(
     $("r-hw"),
-    [{ label: r.name, color, cls: `c-${r.city}`, points: objsWith(cols.hw_hour, d.hw_hour).filter((x) => x.median_s != null).map((x) => ({ x: x.hour, y: x.median_s / 60, n: x.n })) }],
+    [{ label: r.name, color, cls: `c-${r.city}`, points: objsWith(cols.hw_hour, d.hw_hour).filter((x) => x.median_s != null && (!CLEAN || WINDOW_HOURS.has(x.hour))).map((x) => ({ x: x.hour, y: x.median_s / 60, n: x.n })) }],
     { xs: [...Array(24).keys()], xFmt: (h, long) => (long ? hourText(h) : `${h}`), yFmt: tickFmt, tipFmt: (v) => `${v.toFixed(1)} 分` },
   );
   barChart(
@@ -620,7 +655,7 @@ async function renderRoute(r) {
       { label: "脫班", key: "gap", n: true, fmt: pct },
       { label: "5 分鐘預估誤差", key: "eta5_mae_s", n: true, fmt: sec },
     ],
-    objsWith(cols.daily, d.daily),
+    objsWith(cols.daily, d.daily).filter((x) => !CLEAN || !CLEAN.days.has(x.date)),
   );
   table(
     $("r-slow"),
@@ -673,7 +708,8 @@ function renderCompare() {
 
 const FEED = { GetBusData: "公車位置", GetBusEvent: "進出站事件", GetEstimateTime: "預估到站" };
 function renderQuality() {
-  const fmtTime = (iso) => new Date(iso).toLocaleTimeString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
+  // Gamma: dates and times in Taipei time, so a gap that spans midnight reads correctly.
+  const fmtTime = (iso) => new Date(iso).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false, month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
   const rows = shown().flatMap((c) => objs(S.cities[c].quality.feeds).map((r) => ({ ...r, city: c })));
   table(
     $("quality-table"),
@@ -702,7 +738,8 @@ function renderQuality() {
     ],
     gaps,
   );
-  if (!gaps.length) $("gaps").innerHTML = `<p class="empty">這段期間沒有超過 2 分鐘的缺口。</p>`;
+  if (!gaps.length) $("gaps").innerHTML = `<p class="empty">${CLEAN ? "取樣時段內" : "這段期間"}沒有超過 2 分鐘的缺口。</p>`;
+  else if (CLEAN) $("gaps").insertAdjacentHTML("afterbegin", `<p class="muted small">只列取樣時段內的缺口；時段之間本來就不收集。</p>`);
 }
 
 function renderAll() {
@@ -775,11 +812,13 @@ async function boot() {
     return;
   }
   MIN = S.min_samples ?? 30;
+  CLEAN = cleanStats(S, { manual: PICK.key === "sample" });
   const gen = new Date(S.generated_at).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
   $("range").textContent = `資料期間 ${S.from}${S.to !== S.from ? ` ～ ${S.to}` : ""} · 產生於 ${gen}`;
-  if (S.sample_note) {
+  const note = [S.sample_note, cleanNote(CLEAN)].filter(Boolean).join("。");
+  if (note) {
     $("notice").hidden = false;
-    $("notice").textContent = S.sample_note;
+    $("notice").textContent = note;
   }
   showDatasets();
   const avail = CITIES.filter((c) => S.cities[c]);
@@ -793,6 +832,10 @@ async function boot() {
   const top = Object.entries(best).sort((a, b) => b[1] - a[1])[0];
   if (top) $("hour").value = top[0];
   renderAll();
+  // Gamma: jump to a #section only now that the sections above it have their content.
+  const anchorEl = /^#[a-z-]+$/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null;
+  if (anchorEl) requestAnimationFrame(() => anchorEl.scrollIntoView());
+  if (CLEAN) cleanRouteHeadways().then(renderHeadway);
   const m = location.hash.match(/^#route=(.+)$/);
   if (m) {
     $("route-q").value = decodeURIComponent(m[1]);

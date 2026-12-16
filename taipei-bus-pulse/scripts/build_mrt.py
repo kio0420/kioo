@@ -1,4 +1,4 @@
-"""Build web-gamma/mrt-trtc.json, the Taipei Metro data of the gamma trip planner.
+"""Build mrt-trtc.json (web-beta/ and web-gamma/), the Taipei Metro data of the trip planner.
 
     python3 -I taipei-bus-pulse/scripts/build_mrt.py            # write the JSON
     python3 -I taipei-bus-pulse/scripts/build_mrt.py --check    # fail if it is out of date
@@ -22,6 +22,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 SRC = Path(__file__).resolve().parent / "mrt-source"
 OUT = ROOT / "web-gamma" / "mrt-trtc.json"
+# Every copy of the map that ships the metro planner gets the same file.
+OUTS = (ROOT / "web-beta" / "mrt-trtc.json", OUT)
 
 # Line id -> (name, colour). Colours are the lines' usual map colours.
 LINES = {
@@ -180,8 +182,9 @@ if __name__ == "__main__":
         text = render()
     except (ValueError, KeyError, IndexError) as e:
         sys.exit(f"error: {e}")
-    if "--check" in sys.argv[1:]:
-        if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
-            sys.exit(f"{OUT.name} is out of date: run scripts/build_mrt.py")
-    else:
-        OUT.write_text(text, encoding="utf-8")
+    for out in OUTS:
+        if "--check" in sys.argv[1:]:
+            if not out.exists() or out.read_text(encoding="utf-8") != text:
+                sys.exit(f"{out.parent.name}/{out.name} is out of date: run scripts/build_mrt.py")
+        else:
+            out.write_text(text, encoding="utf-8")

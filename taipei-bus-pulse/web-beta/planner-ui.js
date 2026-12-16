@@ -1,15 +1,38 @@
 // 路線規劃 panel: picks origin/destination, runs planner.js, lists and draws the options.
 // Everything that touches the page lives here; planner.js stays pure.
-import { buildNetwork, plan, buildStopIndex, suggestStops, speedForHour, DEFAULTS } from "./planner.js";
+import {
+  buildNetwork,
+  mrtRouteDirs,
+  plan,
+  buildStopIndex,
+  suggestStops,
+  speedNearHour,
+  routeSchedule,
+  scheduledWait,
+  taipeiClock,
+  clockFromLocal,
+  DEFAULTS,
+} from "./planner.js";
 
-const LEG_COLORS = ["#0b6bcb", "#d9480f"];
+const LEG_COLORS = ["#0b6bcb", "#d9480f", "#7048e8"]; // bus legs; metro legs use the line colour
 const WALK_COLOR = "#5d6b7c";
 const FIELDS = { o: { badge: "A", name: "起點" }, d: { badge: "B", name: "終點" } };
 
 const minutes = (sec) => Math.max(1, Math.round(sec / 60));
+const CITY_LABEL = { TPE: "臺北市", NTPC: "新北市" };
+const DEFAULT_CENTER = [121.5173, 25.0478]; // Taipei Main Station, when there is no map
+const SHOW_OPTIONS = 5;
+const clockText = (min) => {
+  const m = ((Math.round(min) % 1440) + 1440) % 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+};
+// Let the page paint the "planning" message before a long synchronous computation.
+const nextFrame = () => new Promise((r) => setTimeout(r, 0));
 
 export function initPlanner(ctx) {
   const { map, $, esc, cityTag } = ctx;
+  // Line colours are CSS classes (style.css): the page's CSP blocks inline style attributes.
+  const mrtTag = (line) => `<span class="city-tag city-MRT mrt-${esc(line)}">捷運</span>`;
   const S = {
     open: false,
     pts: { o: null, d: null },
@@ -18,7 +41,8 @@ export function initPlanner(ctx) {
     net: null,
     index: null,
     netLoad: null,
-    speed: undefined, // undefined = not looked up yet, null = no data
+    statsLoad: null, // gamma: stats.json copies, read once; the speed is picked per trip time
+    dataNote: "", // gamma: missing city or stop snapshot, shown under the results
     options: [],
     sel: -1,
     token: 0,
@@ -101,7 +125,7 @@ export function initPlanner(ctx) {
     S.markers[f]?.remove();
     S.markers[f] = null;
     const pt = S.pts[f];
-    if (!pt) return;
+    if (!pt || !ctx.mapUsable()) return; // gamma: no markers without a map
     const el = document.createElement("div");
     el.className = `pl-marker ${f}`;
     el.textContent = FIELDS[f].badge;
@@ -126,7 +150,7 @@ export function initPlanner(ctx) {
     $(`pl-in-${f}`).value = pt?.label ?? "";
     hideSuggest(f);
     placeMarker(f);
-    if (pt && move && !(S.pts.o && S.pts.d)) map.easeTo({ center: [pt.lon, pt.lat], zoom: Math.max(map.getZoom(), 14), duration: 500 });
+    if (pt && move && ctx.mapUsable() && !(S.pts.o && S.pts.d)) map.easeTo({ center: [pt.lon, pt.lat], zoom: Math.max(map.getZoom(), 14), duration: 500 });
     if (S.pts.o && S.pts.d) runPlan();
     else {
       S.token++;
@@ -145,6 +169,7 @@ export function initPlanner(ctx) {
 
   // ------------------------------------------------------------ pick on map / geolocation
   function startPick(f) {
+    if (!ctx.mapUsable()) return;
     S.pick = f;
     map.getCanvas().classList.add("pl-picking");
     setMsg(`請在地圖上點選${FIELDS[f].name}`, "info");
@@ -193,21 +218,38 @@ export function initPlanner(ctx) {
       S.netLoad = (async () => {
         const ds = await ctx.getPlannerSource();
         const routes = await ds.routes();
-        const names = new Map(routes.map((r) => [`${r.city}:${r.route_id}`, r.name_zh]));
-        const { byCity } = await ds.allStops();
+        const byKey = new Map(routes.map((r) => [`${r.city}:${r.route_id}`, r]));
+        const { byCity, failedCities = {}, snapshots = {} } = await ds.allStops();
+        // Gamma: say when a city is missing or its stops come from the published snapshot.
+        const notes = [];
+        const missing = Object.keys(failedCities).map((c) => CITY_LABEL[c] ?? c);
+        if (missing.length) notes.push(`${missing.join("、")}的路線資料載入失敗，結果不含${missing.join("、")}的公車`);
+        for (const [c, snap] of Object.entries(snapshots)) {
+          if (!failedCities[c]) notes.push(`${CITY_LABEL[c] ?? c}站牌暫用 ${snap.update_time ?? "較早"} 的備份資料`);
+        }
         const dirs = [];
         for (const [city, byRoute] of Object.entries(byCity)) {
           for (const [rid, list] of byRoute) {
-            const name = names.get(`${city}:${rid}`);
+            const route = byKey.get(`${city}:${rid}`);
+            const name = route?.name_zh;
             if (!name) continue;
             for (const gb of [0, 1]) {
               const stops = list
                 .filter((s) => (gb === 1 ? s.go_back === 1 : s.go_back !== 1))
                 .map((s) => ({ stop_id: s.stop_id, name: s.name_zh, lon: s.lon, lat: s.lat }));
-              if (stops.length >= 2) dirs.push({ city, route_id: rid, go_back: gb, name, stops });
+              if (stops.length >= 2) dirs.push({ city, route_id: rid, go_back: gb, name, stops, sched: routeSchedule(route.times, gb) });
             }
           }
         }
+        // Gamma: Taipei Metro from the file published with the site (TRTC open data).
+        try {
+          const res = await fetch("./mrt-trtc.json");
+          if (!res.ok) throw new Error(String(res.status));
+          dirs.push(...mrtRouteDirs(await res.json()));
+        } catch {
+          notes.push("捷運資料載入失敗，結果不含捷運");
+        }
+        S.dataNote = notes.join("；");
         const net = buildNetwork(dirs);
         S.index = buildStopIndex(net);
         S.net = net;
@@ -220,24 +262,35 @@ export function initPlanner(ctx) {
     return S.netLoad;
   }
 
-  async function loadSpeed() {
-    if (S.speed !== undefined) return S.speed;
-    S.speed = null;
-    for (const dir of ["stats-data", "stats-data-sample"]) {
-      try {
-        const res = await fetch(`./${dir}/stats.json`);
-        if (!res.ok) continue;
-        const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hour12: false, timeZone: "Asia/Taipei" }).format(new Date())) % 24;
-        const v = speedForHour(await res.json(), hour);
-        if (v) {
-          S.speed = v;
-          break;
-        }
-      } catch {
-        /* try the next copy */
-      }
+  // Gamma: weekends read the weekend sampling first, and an hour outside the sampling
+  // windows uses the nearest sampled hour instead of jumping to the default speed. The
+  // stats files are read once; the hour and day come from the chosen departure time.
+  function loadStats() {
+    S.statsLoad ??= Promise.all(
+      ["stats-data-weekend", "stats-data", "stats-data-sample"].map((dir) =>
+        fetch(`./${dir}/stats.json`)
+          .then((res) => (res.ok ? res.json() : null))
+          .catch(() => null),
+      ),
+    ).then(([weekend, weekday, sample]) => ({ weekend, weekday, sample }));
+    return S.statsLoad;
+  }
+  async function loadSpeed(clock) {
+    const all = await loadStats();
+    const hour = Math.floor(clock.min / 60) % 24;
+    const order = clock.holiday ? ["weekend", "weekday", "sample"] : ["weekday", "sample"];
+    for (const k of order) {
+      const v = all[k] ? speedNearHour(all[k], hour) : null;
+      if (v) return { ...v, weekend: k === "weekend", exact: v.hour === hour };
     }
-    return S.speed;
+    return null;
+  }
+
+  // ------------------------------------------------------------ departure time (gamma)
+  function departure() {
+    if ($("pl-when").value !== "at") return { now: true, clock: taipeiClock() };
+    const clock = clockFromLocal($("pl-at").value);
+    return clock ? { now: false, clock } : { now: true, clock: taipeiClock() };
   }
 
   // ------------------------------------------------------------ suggestions
@@ -261,13 +314,25 @@ export function initPlanner(ctx) {
       }
       if ($(`pl-in-${f}`).value !== q) return;
     }
-    const c = map.getCenter();
-    const found = suggestStops(S.index, q, 8, [c.lng, c.lat]);
+    let near = DEFAULT_CENTER;
+    if (ctx.mapUsable()) {
+      const c = map.getCenter();
+      near = [c.lng, c.lat];
+    }
+    const found = suggestStops(S.index, q, 8, near);
     S.sug = S.sug ?? {};
     S.sug[f] = found;
     ul.hidden = false;
     ul.innerHTML = found.length
-      ? found.map((s, i) => `<li><button type="button" data-i="${i}">${cityTag(s.city)}${esc(s.name)}</button></li>`).join("")
+      ? found
+          .map((s, i) => {
+            // Gamma: where it is and how busy, so two stops with one name can be told apart.
+            const km = s.dist == null ? "" : s.dist < 1000 ? `${Math.round(s.dist / 100) * 100} 公尺` : `${(s.dist / 1000).toFixed(1)} 公里`;
+            const info = [km && `距${ctx.mapUsable() ? "地圖中心" : "臺北車站"} ${km}`, `${s.routes} 條路線`].filter(Boolean).join("・");
+            const tags = (s.cities ?? [s.city]).map((c) => cityTag(c)).join("");
+            return `<li><button type="button" data-i="${i}">${tags}${esc(s.name)}<span class="pl-sug-info">${esc(info)}</span></button></li>`;
+          })
+          .join("")
       : `<li class="pl-sug-note">找不到符合的站名</li>`;
   }
   function chooseSuggest(f, i) {
@@ -280,7 +345,11 @@ export function initPlanner(ctx) {
     const live = new Map();
     const routes = new Map();
     for (const o of options) {
-      for (const l of o.legs) if (l.type === "ride" && l.legIndex === 0) routes.set(`${l.city}:${l.route_id}`, { city: l.city, route_id: l.route_id });
+      // Gamma: every route of every leg, parallel routes included (one feed per city anyway).
+      for (const l of o.legs) {
+        if (l.type !== "ride") continue;
+        for (const r of l.alts ?? [l]) if (r.city !== "MRT") routes.set(`${r.city}:${r.route_id}`, { city: r.city, route_id: r.route_id });
+      }
     }
     const src = ctx.getSource();
     await Promise.allSettled(
@@ -291,13 +360,17 @@ export function initPlanner(ctx) {
     );
     return live;
   }
-  const liveWait = (live) => (rd, stop, { legIndex, arriveSec }) => {
-    if (legIndex !== 0) return DEFAULTS.defaultWaitSec;
+  // Gamma: a live arrival the rider can still catch wins; "last bus gone" (-3), "not running
+  // today" (-4) and "not stopping, traffic control" (-2) drop the route at that stop; anything
+  // else falls back to the timetable (first/last bus, headway).
+  const liveWait = (live, clock, opts) => (rd, stop, { legIndex, arriveSec, idx }) => {
     const e = live.get(`${rd.city}:${rd.route_id}:${stop.stop_id}`);
+    if (e && (e.eta_code === -2 || e.eta_code === -3 || e.eta_code === -4)) return null;
     if (e && e.eta_code === 0 && Number.isFinite(e.eta_seconds) && e.eta_seconds >= arriveSec - 15) {
-      return { sec: Math.max(0, e.eta_seconds - arriveSec), live: true };
+      const sched = scheduledWait(rd, idx, arriveSec, clock, opts);
+      return { sec: Math.max(0, e.eta_seconds - arriveSec), live: true, kind: "live", headwaySec: sched?.headwaySec ?? null };
     }
-    return DEFAULTS.defaultWaitSec;
+    return scheduledWait(rd, idx, arriveSec, clock, opts);
   };
 
   // ------------------------------------------------------------ planning
@@ -321,73 +394,135 @@ export function initPlanner(ctx) {
       return;
     }
     if (my !== S.token) return;
-    const speed = await loadSpeed();
+    const dep = departure();
+    const speed = await loadSpeed(dep.clock);
     if (my !== S.token) return;
-    const speedKmh = speed ?? DEFAULTS.speedKmh;
-    const common = { speedKmh };
+    // The stats speed is straight-line distance between stops over time, while ride
+    // distances already include the rideDetour factor: scale it so it is not counted twice.
+    const speedKmh = speed ? speed.kmh * DEFAULTS.rideDetour : DEFAULTS.speedKmh;
+    const common = { speedKmh, clock: dep.clock, maxOptions: 10 };
     const { o, d } = S.pts;
-    const first = plan(net, o, d, { ...common, maxOptions: 10 });
-    if (first.options.length) {
-      render(plan(net, o, d, { ...common }), false, speed);
+    await nextFrame();
+    if (my !== S.token) return;
+    // Gamma: one run for the timetable estimate (its first options are shown at once and its
+    // routes tell which live data to read), one more with live arrivals: not three runs.
+    const first = plan(net, o, d, common);
+    if (dep.now && first.options.some((x) => !x.walkOnly)) {
+      render(first, false, speed, dep);
       const live = await fetchLive(first.options);
       if (my !== S.token) return;
-      render(plan(net, o, d, { ...common, waitFn: liveWait(live) }), true, speed);
+      await nextFrame();
+      if (my !== S.token) return;
+      render(plan(net, o, d, { ...common, waitFn: liveWait(live, dep.clock, { ...DEFAULTS, speedKmh }) }), true, speed, dep);
     } else {
-      render(first, true, speed);
+      render(first, true, speed, dep);
     }
   }
 
-  function render(r, final, speed) {
-    S.options = r.options;
+  function render(r, final, speed, dep) {
+    const opts = r.options.slice(0, SHOW_OPTIONS);
+    S.options = opts;
+    S.dep = dep;
     const lines = [];
-    if (r.status === "no-stops") {
-      if (r.originMissing) lines.push("起點附近 600 公尺內沒有公車站");
-      if (r.destMissing) lines.push("終點附近 600 公尺內沒有公車站");
+    if (r.status === "same") {
+      lines.push("起點和終點幾乎在同一個地方，不需要搭車");
+    } else if (r.status === "no-stops") {
+      if (r.originMissing) lines.push("起點附近 600 公尺內沒有公車站或捷運站");
+      if (r.destMissing) lines.push("終點附近 600 公尺內沒有公車站或捷運站");
     } else if (r.status === "none") {
-      lines.push("找不到直達或轉乘一次的路線");
+      lines.push(dep.now ? "目前找不到有車的直達或轉乘兩次以內的路線（可能已過末班車）" : "這個時間找不到有車的直達或轉乘兩次以內的路線（可能不在營運時間）");
+    } else if (r.status === "walk") {
+      lines.push(`直接走路比搭車快（約 ${minutes(r.directWalkSec)} 分）`);
     }
-    if (r.near) lines.push(`起訖點只相距約 ${Math.round(r.directWalkM)} 公尺，建議直接步行（約 ${minutes(r.directWalkSec)} 分）。`);
-    setMsg(lines.join("；"), r.options.length && !lines.length ? "" : "warn");
-    $("pl-results").innerHTML = r.options.map((opt, i) => optionHtml(opt, i)).join("");
+    setMsg(lines.join("；"), opts.length && !lines.length ? "" : "warn");
+    $("pl-results").innerHTML = opts.map((opt, i) => optionHtml(opt, i)).join("");
     const note = $("pl-note");
-    note.hidden = !r.options.length;
-    note.textContent =
-      (speed ? `乘車時間以目前時段的公車平均時速約 ${Math.round(speed)} km/h 估算` : `乘車時間以時速 ${DEFAULTS.speedKmh} km/h 估算`) +
-      `；步行以直線距離換算；${final ? "已套用即時到站資訊" : "取得即時到站資訊中…"}`;
-    if (r.options.length) selectOption(0, { fit: S.lastFitToken !== S.token });
+    const parts = [];
+    const rides = opts.flatMap((x) => x.legs.filter((l) => l.type === "ride"));
+    if (rides.some((l) => !l.mrt)) {
+      parts.push(
+        speed
+          ? `乘車時間以${speed.weekend ? "假日" : "平日"}${speed.exact ? "該時段" : ` ${speed.hour} 點（最接近的取樣時段）`}的公車平均時速約 ${Math.round(speed.kmh)} km/h（站間直線距離）估算`
+          : `乘車時間以時速 ${DEFAULTS.speedKmh} km/h 估算`,
+      );
+      parts.push("候車時間依各路線公告的首末班和班距估算");
+    }
+    if (rides.some((l) => l.mrt)) {
+      parts.push("捷運乘車、候車和站內轉乘時間依臺北捷運公司公布的站間時間、班距和轉乘時間估算，營運時間以 06:00 到 24:00 計");
+      if (rides.some((l) => (l.alts ?? [l]).some((a) => a.estimated))) parts.push("環狀線的班距是估計值");
+    }
+    if (opts.some((x) => x.transfers)) parts.push("排序時每轉乘一次多算 5 分鐘，直達優先");
+    parts.push("步行以直線距離換算");
+    if (opts.some((x) => !x.walkOnly)) parts.push(dep.now ? (final ? "已套用即時到站資訊" : "取得即時到站資訊中…") : `出發時間 ${clockText(dep.clock.min)}（${dep.clock.holiday ? "假日" : "平日"}），不套用即時到站`);
+    if (S.dataNote) parts.push(S.dataNote);
+    note.hidden = !opts.length && !S.dataNote;
+    note.textContent = parts.join("；");
+    if (opts.length) selectOption(0, { fit: S.lastFitToken !== S.token });
     S.lastFitToken = S.token;
   }
 
+  function waitText(l, walkIn) {
+    if (l.live) return l.legIndex === 0 ? `約 ${minutes(walkIn + l.waitSec)} 分後到站` : `預估候車 ${minutes(l.waitSec)} 分`;
+    if (l.waitKind === "first") return `等首班車，約 ${minutes(l.waitSec)} 分`;
+    if (l.waitKind === "headway" && l.headwaySec && !l.alts) return `預估候車 ${minutes(l.waitSec)} 分（班距約 ${minutes(l.headwaySec)} 分）`;
+    return `預估候車 ${minutes(l.waitSec)} 分`;
+  }
+
   function optionHtml(opt, i) {
+    const dep = S.dep;
+    const arrive = dep ? `・${clockText(dep.clock.min + opt.total / 60)} 抵達` : "";
+    if (opt.walkOnly) {
+      return (
+        `<li><button type="button" class="pl-opt" data-i="${i}" aria-pressed="false">` +
+        `<div class="pl-sum"><b>${minutes(opt.total)} 分</b><span>步行${arrive}</span></div>` +
+        `<div class="st st-walk">直接走到目的地（直線約 ${Math.round(opt.legs[0].dist)} 公尺）</div></button></li>`
+      );
+    }
     const steps = opt.legs
       .map((l) => {
         if (l.type === "walk") {
           if (l.kind === "transfer") {
-            const rides = opt.legs.filter((x) => x.type === "ride");
-            const same = l.dist < 30 || rides[0].alight.name === rides[1].board.name;
+            if (l.inStation) {
+              const to = l.toName && l.toName !== l.fromName ? `到 ${esc(l.toName)}` : "";
+              return `<div class="st st-walk">站內轉乘${to}，約 ${minutes(l.sec)} 分</div>`;
+            }
+            // Gamma: leaving or entering a metro station is never "the same stop".
+            if (l.fromMetro || l.toMetro) {
+              const to = esc(l.toName);
+              const how = l.fromMetro && l.toMetro ? `出站後步行到 ${to} 進站` : l.fromMetro ? `出站後步行到公車站 ${to}` : `步行到 ${to} 進站`;
+              return `<div class="st st-walk">轉乘：${how}，約 ${minutes(l.sec)} 分</div>`;
+            }
+            const same = l.dist < 30 || l.fromName === l.toName;
             return same
               ? `<div class="st st-walk">同站轉乘</div>`
-              : `<div class="st st-walk">轉乘：步行 ${minutes(l.sec)} 分到 ${esc(rides[1].board.name)}</div>`;
+              : `<div class="st st-walk">轉乘：步行 ${minutes(l.sec)} 分到 ${esc(l.toName)}</div>`;
           }
           if (l.kind === "end") return `<div class="st st-walk">步行 ${minutes(l.sec)} 分 到目的地</div>`;
           return `<div class="st st-walk">步行 ${minutes(l.sec)} 分</div>`;
         }
         const walkIn = opt.legs[0].sec;
-        const wait = l.legIndex === 0
-          ? l.live
-            ? `約 ${minutes(walkIn + l.waitSec)} 分後到站`
-            : `預估候車 ${minutes(l.waitSec)} 分`
-          : `預估候車 ${minutes(l.waitSec)} 分`;
+        const wait = waitText(l, walkIn);
+        // Gamma: parallel routes are one option; the alighting stop tells the direction.
+        const names = l.alts ? [...new Set(l.alts.map((a) => a.name))] : [];
+        const who = l.mrt
+          ? `${mrtTag(l.line)}<b>${esc(l.name)}</b>${names.length > 1 ? `、${names.slice(1).map(esc).join("、")}` : ""}（往 ${[...new Set((l.alts ?? [l]).map((a) => a.headsign))].map(esc).join(" 或 ")}）`
+          : l.alts
+          ? `${l.alts
+              .slice(0, 4)
+              .map((a) => `${cityTag(a.city)}<b>${esc(a.name)}</b>`)
+              .join("、")}${l.alts.length > 4 ? ` 等 ${l.alts.length} 條路線` : ""} 任一班（往 ${esc(l.alight.name)} 方向）`
+          : `${cityTag(l.city)}<b>${esc(l.name)}</b>（往 ${esc(l.headsign)}）`;
         return (
-          `<div class="st st-ride">搭 ${cityTag(l.city)}<b>${esc(l.name)}</b>（往 ${esc(l.headsign)}）於 <b>${esc(l.board.name)}</b> 上車` +
+          `<div class="st st-ride">搭 ${who}於 <b>${esc(l.board.name)}</b> 上車` +
           `<span class="st-sub">${esc(wait)}${l.live ? ' <span class="live-tag">即時</span>' : ""}</span>` +
           `<span class="st-sub">${esc(l.stopsCount)} 站，於 <b>${esc(l.alight.name)}</b> 下車（乘車約 ${minutes(l.rideSec)} 分）</span></div>`
         );
       })
       .join("");
+    const badge = opt.fastest ? '<span class="pl-fast">最快</span>' : "";
     return (
       `<li><button type="button" class="pl-opt" data-i="${i}" aria-pressed="false">` +
-      `<div class="pl-sum"><b>${minutes(opt.total)} 分</b><span>${opt.transfers ? "轉乘 1 次" : "直達"}・步行 ${minutes(opt.walkSec)} 分</span></div>` +
+      `<div class="pl-sum"><b>${minutes(opt.total)} 分</b>${badge}<span>${opt.transfers ? `轉乘 ${opt.transfers} 次` : "直達"}・步行 ${minutes(opt.walkSec)} 分${arrive}</span></div>` +
       `${steps}</button></li>`
     );
   }
@@ -398,6 +533,7 @@ export function initPlanner(ctx) {
     S.sel = i;
     for (const b of $("pl-results").querySelectorAll(".pl-opt")) b.setAttribute("aria-pressed", String(Number(b.dataset.i) === i));
     const my = ++S.drawToken;
+    if (!ctx.mapUsable()) return; // gamma: the list still works, there is just nothing to draw on
     await layersReady;
     const ride = [];
     const walk = [];
@@ -413,14 +549,17 @@ export function initPlanner(ctx) {
       const rd = S.net.rds[l.rd];
       const list = rd.stops.slice(l.boardIdx, l.alightIdx + 1);
       let shapes = {};
-      try {
-        shapes = await ctx.loadShapes(rd.city);
-      } catch {
-        /* straight lines between stops */
+      // Gamma: metro legs are drawn station to station in the line colour (no bus shapes).
+      if (!rd.mrt) {
+        try {
+          shapes = await ctx.loadShapes(rd.city);
+        } catch {
+          /* straight lines between stops */
+        }
       }
       if (my !== S.drawToken) return;
-      const color = LEG_COLORS[l.legIndex % LEG_COLORS.length];
-      const path = ctx.routePath(list, shapes);
+      const color = rd.mrt ? rd.color : LEG_COLORS[l.legIndex % LEG_COLORS.length];
+      const path = rd.mrt ? { coords: list.map((x) => [x.lon, x.lat]) } : ctx.routePath(list, shapes);
       ride.push({ type: "Feature", properties: { color }, geometry: { type: "LineString", coordinates: path.coords } });
       for (const c of path.coords) bounds.extend(c);
       pts.push({ type: "Feature", properties: { color, label: `上車 ${l.board.name}` }, geometry: { type: "Point", coordinates: [l.board.lon, l.board.lat] } });
@@ -488,8 +627,23 @@ export function initPlanner(ctx) {
       if (b) chooseSuggest(f, Number(b.dataset.i));
     });
     $(`pl-pick-${f}`).addEventListener("click", () => startPick(f));
+    if (!ctx.mapUsable()) $(`pl-pick-${f}`).hidden = true; // gamma: nothing to click on
     $(`pl-gps-${f}`).addEventListener("click", () => useLocation(f));
   }
+  // Gamma: departure time. "Now" uses live arrivals; a chosen time uses the timetable only.
+  $("pl-when").addEventListener("change", () => {
+    const at = $("pl-when").value === "at";
+    $("pl-at").hidden = !at;
+    if (at && !$("pl-at").value) {
+      const c = taipeiClock();
+      const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei" }).format(new Date());
+      $("pl-at").value = `${day}T${clockText(c.min)}`;
+    }
+    if (S.pts.o && S.pts.d) runPlan();
+  });
+  $("pl-at").addEventListener("change", () => {
+    if (S.pts.o && S.pts.d) runPlan();
+  });
   $("pl-results").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-i]");
     if (b) selectOption(Number(b.dataset.i));

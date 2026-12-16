@@ -72,8 +72,9 @@ a { color: var(--accent); }
 #dataset { margin-top: 6px; flex-wrap: wrap; }
 #dataset[hidden] { display: none; }
 @media (max-width: 480px) {
-  #dataset { display: flex; flex-direction: column; }
-  #dataset a + a { border-left: 0; border-top: 1px solid var(--border); }
+  /* gamma: one scrollable row instead of three stacked rows in the sticky header */
+  #dataset { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
+  #dataset a { white-space: nowrap; font-size: 12px; }
 }
 section { padding: 24px 0 8px; border-bottom: 1px solid var(--border); }
 section:last-of-type { border-bottom: 0; }
@@ -93,7 +94,7 @@ section > p { margin: 0 0 12px; font-size: 14px; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
 .card { margin: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-width: 0; }
 .card figcaption { font-size: 14px; font-weight: 600; margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; } /* gamma: stats.js draws the chart at this width */
 .chart text { fill: var(--muted); font-size: 11px; }
 .chart .gridline { stroke: var(--grid); stroke-width: 1; }
 .chart .axis { stroke: var(--border); }

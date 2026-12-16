@@ -159,11 +159,13 @@ def test_gamma_build_has_its_own_files_and_the_beta_sample(bp: ModuleType, tmp_p
     assert "伽瑪版" in (gamma / "index.html").read_text(encoding="utf-8")
     assert (gamma / "stats-data" / "stats.json").is_file()
     assert (gamma / "stats-data-sample" / "stats.json").is_file()
-    # the beta copy is still built from web-beta/
+    # the beta copy is still built from web-beta/, and since 2026-12-16 it has the gamma's files
     bp.build("", tmp_path / "beta", beta=True)
-    assert "伽瑪版" not in (tmp_path / "beta" / "index.html").read_text(encoding="utf-8")
-    assert not (tmp_path / "beta" / "stats-clean.js").exists()
-    assert not (tmp_path / "beta" / "mrt-trtc.json").exists()
+    beta = tmp_path / "beta"
+    assert "伽瑪版" not in (beta / "index.html").read_text(encoding="utf-8")
+    assert "測試版" in (beta / "index.html").read_text(encoding="utf-8")
+    assert (beta / "stats-clean.js").is_file()
+    assert (beta / "mrt-trtc.json").is_file()
 
 
 def stats_dir(tmp_path: Path, **files: Any) -> Path:

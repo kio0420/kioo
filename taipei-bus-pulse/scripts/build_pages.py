@@ -13,8 +13,9 @@ deploy.yml) is used instead when it passes the same check; DIR may hold weekday/
 weekend/ exports, published in stats-data/ and stats-data-weekend/. The committed sample is
 always published in stats-data-sample/ as well and the page offers every set it finds.
 
-With --gamma it builds the gamma copy from web-gamma/ the same way (the beta plus the fixes
-from testing it); it has no committed sample of its own and publishes the beta's.
+With --gamma it builds the gamma copy from web-gamma/ the same way; it has no committed
+sample of its own and publishes the beta's. The gamma's fixes, metro and trip planner changes
+were moved into web-beta/ on 2026-12-16, so the two copies now differ only in their labels.
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -46,8 +47,18 @@ WEB = Path(__file__).resolve().parents[1] / "web"
 WEB_BETA = Path(__file__).resolve().parents[1] / "web-beta"
 WEB_GAMMA = Path(__file__).resolve().parents[1] / "web-gamma"
 FILES = ("index.html", "app.js", "style.css")
-BETA_FILES = (*FILES, "planner.js", "planner-ui.js", "stats.html", "stats.js", "stats.css")
-GAMMA_FILES = (*BETA_FILES, "stats-clean.js", "mrt-trtc.json")
+BETA_FILES = (
+    *FILES,
+    "planner.js",
+    "planner-ui.js",
+    "stats.html",
+    "stats.js",
+    "stats.css",
+    "stats-clean.js",
+    "mrt-trtc.json",
+)
+# Since 2026-12-16 the beta holds everything the gamma copy had; the two ship the same files.
+GAMMA_FILES = BETA_FILES
 STATS_DIR = "stats-data"
 SAMPLE_DIR = "stats-data-sample"
 WEEKEND_DIR = "stats-data-weekend"
