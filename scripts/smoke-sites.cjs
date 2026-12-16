@@ -192,6 +192,14 @@ async function main() {
     check(p.errors.length === 0, `${name}: no page errors ${p.errors.length ? JSON.stringify(p.errors.slice(0, 2)) : ''}`);
   }
 
+  // ---- ui-reference: on a phone-width screen the filter chips scroll inside their row, not the page
+  p = await page();
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.goto(base + 'ui-reference/');
+  await p.waitForSelector('#list .card');
+  const uiOverflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check(uiOverflow <= 0, `ui-reference: no sideways page scroll at phone width (${uiOverflow}px over)`);
+
   // ---- ancient-world: rulers in the legend; the monthly beta lists a dated event and an accession.
   // External requests are blocked here, so these run only when Leaflet (from unpkg) is available;
   // the lookup itself is covered by scripts/ancient-world-rulers.test.mjs.
