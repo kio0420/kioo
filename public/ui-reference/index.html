@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="UI 設計參考：整理網頁、App 與介面設計競賽的得獎作品、開源設計系統、元件庫、設計趨勢，以及地圖與資料視覺化的參考資源，可搜尋與篩選。">
+<title>UI 設計參考｜kioo</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#list">跳到參考清單</a>
+<header class="top">
+  <p class="crumb"><a href="../">← 站台總覽</a></p>
+  <h1>UI 設計參考</h1>
+  <p class="dek">收集網頁、App 與介面設計競賽的得獎作品，開源設計系統與元件庫，以及值得參考的設計方向。每一項都附原站連結和一句為什麼值得看，不轉載任何截圖或素材。</p>
+  <p class="meta" id="meta"></p>
+</header>
+
+<section class="filters" aria-label="搜尋與篩選">
+  <div class="search">
+    <label for="q">搜尋</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="名稱、說明或標籤，例如：地圖、深色模式、Apple">
+  </div>
+  <div class="group">
+    <p class="group-label" id="cat-label">類別</p>
+    <div class="chips" id="cats" role="group" aria-labelledby="cat-label"></div>
+  </div>
+  <div class="group">
+    <p class="group-label" id="tag-label">標籤</p>
+    <div class="chips" id="tags" role="group" aria-labelledby="tag-label"></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+</section>
+
+<main id="list" class="list" tabindex="-1"></main>
+
+<footer class="foot">
+  <p>所有作品、名稱與商標屬於各自的擁有者；本頁只提供文字介紹與連結。得獎資訊以各競賽官方公布為準。</p>
+  <p id="checked"></p>
+  <p><a href="../">回到 kioo 站台總覽</a></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

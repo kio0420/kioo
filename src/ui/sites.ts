@@ -9,4 +9,5 @@ export const SITES = [
   { href: 'taipei-bus-pulse-gamma/', key: 'BusGamma' },
   { href: 'china-map/', key: 'China' },
   { href: 'ancient-world/', key: 'Ancient' },
+  { href: 'ui-reference/', key: 'UiRef' },
 ];
