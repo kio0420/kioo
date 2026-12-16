@@ -231,3 +231,51 @@ path.land{fill:var(--land);fill-opacity:1;stroke:var(--coast);stroke-width:.8}
 }
 /* 簡介比地圖高時在框內捲動 */
 .leaflet-popup-scrolled{overflow:auto;border-top:0;border-bottom:0;overscroll-behavior:contain}
+
+/* 側欄區塊可收合（此時戰爭、此年份的政權） */
+.fold h2{display:block;margin:16px 0 6px;padding:0;border-bottom:3px double var(--edge)}
+.fold:first-child h2{margin-top:2px}
+.fold .foldbtn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%;padding:2px 2px 4px;background:none;border:0;border-radius:3px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.fold .foldbtn:hover{background:var(--panel)}
+.fold .foldbtn .ft{display:inline-flex;align-items:baseline;gap:6px}
+.fold .chev{display:inline-block;width:.55em;height:.55em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.15em) rotate(45deg);transition:transform .15s;opacity:.7}
+.fold.closed .chev{transform:translateY(.02em) rotate(-45deg)}
+.fold.closed h2{margin-bottom:2px}
+.foldbody[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.fold .chev{transition:none}}
+
+/* 此時戰爭 */
+.wars{margin:0;padding:0;list-style:none}
+.wars .empty{color:var(--muted);font-size:13px;padding:6px 2px}
+.wars li{border-bottom:1px solid color-mix(in oklab,var(--rule) 70%,transparent)}
+.wars .wbtn{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:6px 4px 6px 7px;font-size:13.5px;border-radius:3px;cursor:pointer;color:inherit}
+.wars .wbtn:hover{background:var(--panel)}
+.wars .sel .wbtn,.wars .wbtn[aria-pressed="true"]{border-left-color:#8c1c13;background:var(--panel)}
+.wars .wn{font-weight:500;overflow-wrap:anywhere}
+.wars .wy{color:var(--muted);font-size:11.5px;white-space:nowrap;font-variant-numeric:tabular-nums;align-self:baseline}
+.wars .ws{grid-column:1/-1;color:var(--muted);font-size:11.5px;line-height:1.35;overflow-wrap:anywhere}
+.wdetail{padding:4px 6px 8px 10px;font-size:12.5px;border-left:3px solid #8c1c13;margin-bottom:6px}
+.wdetail p{margin:4px 0}
+.wdetail .wsub{color:var(--muted)}
+.wbattles{list-style:none;margin:2px 0 4px;padding:0}
+.wbattles button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;padding:3px 4px;border-radius:3px;font-size:12.5px;color:inherit;cursor:pointer}
+.wbattles button:hover{background:var(--panel)}
+.wbattles button::before{content:"⚔";color:#8c1c13;flex:0 0 auto}
+.wbattles .bn{min-width:0;overflow-wrap:anywhere}
+.wbattles .bd{margin-left:auto;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wbattles .now{font-weight:600}
+.wsrc{color:var(--muted);font-size:11.5px}
+.wsrc a{color:inherit}
+.warnote{color:var(--muted);font-size:11.5px;margin:6px 0 0}
+.warchip{position:absolute;left:54px;top:10px;z-index:800;display:flex;align-items:center;gap:8px;max-width:calc(100% - 64px - 170px);padding:5px 6px 5px 10px;background:var(--card);border:1px solid #8c1c13;border-radius:4px;box-shadow:var(--shadow);font-size:13px}
+.warchip[hidden]{display:none}
+.warchip .k{color:#fff;background:#8c1c13;border-radius:3px;padding:0 5px;font-size:11px;flex:0 0 auto}
+.warchip b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.warchip .y{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.warchip .x{flex:0 0 auto;border:0;background:none;color:var(--muted);font-size:14px;line-height:1;padding:4px 6px;border-radius:3px;cursor:pointer}
+.warchip .x:hover{background:var(--panel);color:var(--ink)}
+.leaflet-tooltip.wtip{border-left:3px solid #8c1c13}
+@media (max-width:600px){
+  .warchip{left:8px;right:auto;top:auto;bottom:8px;max-width:calc(100% - 16px)}
+  .warchip .y{display:none}
+}

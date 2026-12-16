@@ -179,6 +179,21 @@ async function main() {
   } else {
     await p.locator('#legend li').first().waitFor({ state: 'attached', timeout: 15000 });
     check((await p.evaluate(() => document.getElementById('legend').innerText)).includes('穆罕默德二世'), 'ancient-world: legend lists the ruler of the year');
+    // wars of the year: the list loads after the map, a click zooms to the battlefield and shows the chip
+    const war = p.locator('#wars .wbtn', { hasText: '君士坦丁堡陷落' });
+    await war.waitFor({ timeout: 15000 }).catch(() => {});
+    check(await war.count() === 1, 'ancient-world: wars of the year list the fall of Constantinople');
+    if (await war.count() === 1) {
+      await war.click();
+      check(await p.locator('#warChip').isVisible(), 'ancient-world: choosing a war shows the battlefield chip');
+      check(p.url().includes('war=Q160077'), 'ancient-world: chosen war is kept in the URL');
+      await p.click('#warChip .x');
+      check(!(await p.locator('#warChip').isVisible()), 'ancient-world: the chip closes');
+    }
+    await p.click('#legendToggle');
+    const shut = await p.evaluate(() => document.getElementById('legendBody').hidden);
+    await p.click('#legendToggle');
+    check(shut !== (await p.evaluate(() => document.getElementById('legendBody').hidden)), 'ancient-world: the polity list folds and unfolds');
     await p.goto(base + 'ancient-world-beta/?year=1066&month=12');
     await p.locator('#eventBox', { hasText: '征服者威廉一世' }).waitFor({ timeout: 15000 }).catch(() => {});
     check((await p.locator('#eventBox').innerText()).includes('征服者威廉一世'), 'ancient-world-beta: accession of the month');

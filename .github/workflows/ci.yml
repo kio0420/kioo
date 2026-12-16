@@ -52,12 +52,14 @@ jobs:
         run: node --test scripts/ancient-world-whatif.test.mjs
       - name: Ancient world rulers data tests
         run: node --test scripts/ancient-world-rulers.test.mjs
+      - name: Ancient world wars data tests
+        run: node --test scripts/ancient-world-wars.test.mjs
       - name: Bus map trip planner unit tests
         run: node --test taipei-bus-pulse/web-beta/planner.test.mjs
       - name: Bus map gamma unit tests (trip planner, metro, stats clean-up)
         run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/planner-mrt.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs
-      - name: Python syntax (council, election-map, china-map)
-        run: python3 -m py_compile council/scripts/*.py election-map/*.py election-map/tools/*.py china-map/tools/*.py
+      - name: Python syntax (council, election-map, china-map, ancient-world wars)
+        run: python3 -m py_compile council/scripts/*.py election-map/*.py election-map/tools/*.py china-map/tools/*.py scripts/ancient-world-wars/*.py
       - name: US election map is reproducible from its sources
         run: |
           python3 -I election-map/independents.py
