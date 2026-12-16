@@ -155,8 +155,16 @@ def test_gamma_build_has_its_own_files_and_the_beta_sample(bp: ModuleType, tmp_p
         "stats-clean.js",
         "config.js",
         "mrt-trtc.json",
+        "analysis.html",
+        "analysis.js",
+        "analysis.css",
+        "extras.js",
+        "extras-core.js",
     } <= names
+    for name in ("own-eta.json", "eta-error.json", "bunching.json"):
+        assert (gamma / "analysis" / name).is_file()
     assert "伽瑪版" in (gamma / "index.html").read_text(encoding="utf-8")
+    assert "./analysis.html" in (gamma / "index.html").read_text(encoding="utf-8")
     assert (gamma / "stats-data" / "stats.json").is_file()
     assert (gamma / "stats-data-sample" / "stats.json").is_file()
     # the beta copy is still built from web-beta/, and since 2026-12-16 it has the gamma's files
@@ -166,6 +174,7 @@ def test_gamma_build_has_its_own_files_and_the_beta_sample(bp: ModuleType, tmp_p
     assert "測試版" in (beta / "index.html").read_text(encoding="utf-8")
     assert (beta / "stats-clean.js").is_file()
     assert (beta / "mrt-trtc.json").is_file()
+    assert not (beta / "analysis.html").exists()
 
 
 def stats_dir(tmp_path: Path, **files: Any) -> Path:

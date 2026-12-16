@@ -57,8 +57,17 @@ BETA_FILES = (
     "stats-clean.js",
     "mrt-trtc.json",
 )
-# Since 2026-12-16 the beta holds everything the gamma copy had; the two ship the same files.
-GAMMA_FILES = BETA_FILES
+# Since 2026-12-16 the beta holds everything the gamma copy had; the gamma copy adds the
+# 資料分析 page, 常用站牌 / 到站提醒 / 異常警示 and their result files (analysis/).
+GAMMA_FILES = (
+    *BETA_FILES,
+    "analysis.html",
+    "analysis.js",
+    "analysis.css",
+    "extras.js",
+    "extras-core.js",
+)
+GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
 STATS_DIR = "stats-data"
 SAMPLE_DIR = "stats-data-sample"
 WEEKEND_DIR = "stats-data-weekend"
@@ -254,6 +263,15 @@ def build(
     web = WEB_GAMMA if gamma else WEB_BETA if beta else WEB
     for name in GAMMA_FILES if gamma else BETA_FILES if beta else FILES:
         shutil.copyfile(web / name, out / name)
+    if gamma:
+        # Results of tbp-analysis.yml (src/tbp/analysis/gamma.py); the page says if one is gone.
+        (out / "analysis").mkdir(exist_ok=True)
+        for name in GAMMA_ANALYSIS:
+            src = web / "analysis" / name
+            if src.is_file():
+                shutil.copyfile(src, out / "analysis" / name)
+            else:
+                print(f"::warning::analysis/{name} missing", file=sys.stderr)
     if beta or gamma:
         sample = WEB_BETA / STATS_DIR  # the gamma copy publishes the beta's sample
         # The committed sample stays available in stats-data-sample/ (the page can switch to

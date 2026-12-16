@@ -1,6 +1,7 @@
 // 臺北公車脈動 – live map of Taipei City and New Taipei City buses. Plain ES module, no build step.
 import { API_BASE, DATA_MODE } from "./config.js";
 import { initPlanner } from "./planner-ui.js";
+import { initExtras } from "./extras.js";
 
 const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市", MRT: "捷運" };
 const routeKey = (r) => `${r.city}:${r.route_id}`;
@@ -576,6 +577,7 @@ const state = {
 };
 
 let planner = null;
+let extras = null; // gamma: 常用站牌, 到站提醒, 異常警示 (extras.js)
 
 // Gamma: the map is optional. When MapLibre (unpkg), WebGL or the base map style is not
 // available, route search, stop lists and arrival estimates still work and a note says why.
@@ -787,6 +789,7 @@ function renderResults() {
   else if (!q.trim()) hint.textContent = "輸入路線名稱或起訖站搜尋。";
   else if (!found.length) hint.textContent = "找不到符合的路線。";
   hint.hidden = q.trim() !== "" && found.length > 0;
+  extras?.renderFavs();
 }
 
 // ---------------------------------------------------- route selection
@@ -838,7 +841,8 @@ function renderStops() {
       const e = state.eta.get(s.stop_id);
       let cls = "";
       if (e && e.eta_code === 0) cls = e.eta_seconds < 180 ? "soon" : "ok";
-      return `<li><span class="seq">${esc(s.seq_no)}</span><span class="name">${esc(s.name_zh)}</span><span class="eta ${cls}">${esc(e ? e.text : "–")}</span></li>`;
+      const acts = extras ? `<span class="x-acts">${extras.stopButtons(state.route, state.dir === "back" ? 1 : 0, s)}</span>` : "";
+      return `<li><span class="seq">${esc(s.seq_no)}</span><span class="name">${esc(s.name_zh)}</span><span class="eta ${cls}">${esc(e ? e.text : "–")}</span>${acts}</li>`;
     })
     .join("");
 }
@@ -854,6 +858,8 @@ async function selectRoute(key, { fit = true } = {}) {
   const r = state.routes.find((x) => routeKey(x) === key);
   if (!r) return;
   state.route = r;
+  $("route-alert").hidden = true;
+  extras?.renderFavs();
   state.stops = null;
   state.shapes = null;
   state.paths = { go: null, back: null };
@@ -917,6 +923,7 @@ function clearRoute() {
   state.route = null;
   state.paths = { go: null, back: null };
   $("stops-note").hidden = true;
+  $("route-alert").hidden = true;
   state.stops = null;
   state.eta = new Map();
   history.replaceState(null, "", location.pathname + location.search);
@@ -1113,9 +1120,18 @@ async function refresh() {
       if (state.route === route) {
         state.eta = new Map(eta.stops.map((e) => [e.stop_id, e]));
         renderStops();
+        if (state.stops) extras?.onRouteEta(route, state.stops, state.eta);
       }
     } catch (err) {
       errors.push(`預估到站：${err.message}`);
+    }
+  }
+  // Gamma: ETAs of the saved stops and of the stops with a reminder.
+  if (extras?.hasWork()) {
+    try {
+      await extras.poll(route ? routeKey(route) : null);
+    } catch {
+      /* shown as "–"; tried again on the next refresh */
     }
   }
   if (src instanceof ApiSource) {
@@ -1158,7 +1174,7 @@ $("toggle").addEventListener("click", () => {
 });
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") refresh();
-  else clearTimeout(state.timer);
+  else if (!extras?.keepAwake()) clearTimeout(state.timer); // gamma: reminders keep polling
 });
 
 
@@ -1181,6 +1197,35 @@ planner = initPlanner({
     plannerSource ??= new DirectSource();
     return plannerSource;
   },
+});
+
+// Gamma: 常用站牌, 到站提醒 and 異常警示.
+extras = initExtras({
+  $,
+  esc,
+  cityTag,
+  findRoute: (key) => state.routes.find((x) => routeKey(x) === key) ?? plannerSource?.routeByKey?.get(key) ?? null,
+  getSource: () => state.source,
+  getPlannerSource: async () => {
+    if (state.source instanceof DirectSource) return state.source;
+    plannerSource ??= new DirectSource();
+    return plannerSource;
+  },
+  selectRoute: (key) => selectRoute(key),
+  routeSelected: () => !!state.route,
+  planning: () => !!planner?.isOpen(),
+  rerenderStops: () => renderStops(),
+  flash: (msg) => {
+    $("rem-text").textContent = msg;
+    $("rem-banner").hidden = false;
+  },
+});
+$("stops").addEventListener("click", (e) => {
+  if (!state.route || !state.stops) return;
+  const gb = state.dir === "back" ? 1 : 0;
+  const list = state.stops[state.dir] ?? [];
+  const toward = list.at(-1)?.name_zh ?? (gb ? state.route.departure_zh : state.route.destination_zh) ?? "";
+  extras.onStopClick(e, state.route, gb, list, toward);
 });
 
 async function loadRoutes() {
