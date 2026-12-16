@@ -2,13 +2,13 @@
 // `cat` groups the hub into sections; `variants` are other versions or sub-pages of the same site,
 // shown as small links on its card; `img` names the preview in public/hub/ (<img>-480.webp and <img>-960.webp).
 
-export type SiteCat = 'maps' | 'elections' | 'quiz' | 'transit';
+export type SiteCat = 'maps' | 'elections' | 'quiz' | 'transit' | 'design';
 
 export interface SiteVariant { href: string; key: string }
 export interface Site { href: string; key: string; cat: SiteCat; img: string; variants?: SiteVariant[] }
 
 /** Display order of the hub's sections. */
-export const CATS: SiteCat[] = ['maps', 'elections', 'quiz', 'transit'];
+export const CATS: SiteCat[] = ['maps', 'elections', 'quiz', 'transit', 'design'];
 
 export const SITES: Site[] = [
   {
@@ -30,4 +30,5 @@ export const SITES: Site[] = [
       { href: 'taipei-bus-pulse-gamma/', key: 'BusGamma' },
     ],
   },
+  { href: 'ui-reference/', key: 'UiRef', cat: 'design', img: 'uiref' },
 ];

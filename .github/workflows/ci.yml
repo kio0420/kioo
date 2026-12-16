@@ -44,12 +44,14 @@ jobs:
       - name: JavaScript syntax (tarot, council, bus map, China map, ancient world, scripts)
         run: |
           for f in public/tarot/js/*.js public/tarot/js/data/*.js council/web/*.js council/scripts/*.mjs \
-                   taipei-bus-pulse/web/*.js taipei-bus-pulse/web-beta/*.js taipei-bus-pulse/web-gamma/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js public/ancient-world-beta/*.js china-map/tools/*.mjs \
+                   taipei-bus-pulse/web/*.js taipei-bus-pulse/web-beta/*.js taipei-bus-pulse/web-gamma/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js public/ancient-world-beta/*.js public/ui-reference/*.js china-map/tools/*.mjs \
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done
       - name: Ancient world what-if unit tests
         run: node --test scripts/ancient-world-whatif.test.mjs
+      - name: UI reference page data tests
+        run: node --test scripts/ui-reference.test.mjs
       - name: Ancient world rulers data tests
         run: node --test scripts/ancient-world-rulers.test.mjs
       - name: Ancient world wars data tests

@@ -1,0 +1,76 @@
+:root{
+  --ground:#fbf8f3; --panel:#f2ece2; --card:#fffdf9; --ink:#1c1915; --muted:#6a6358; --rule:#ddd3c4;
+  --accent:#9a3b24; --accent-ink:#fff; --chip:#ece5d9; --focus:#1c1915;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#16140f; --panel:#1f1c16; --card:#211e18; --ink:#f0ebe2; --muted:#a69e90; --rule:#3a342b;
+    --accent:#f0957a; --accent-ink:#1c1410; --chip:#2b261f; --focus:#f0ebe2;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font:16px/1.65 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--ground);padding:6px 10px;border-radius:4px;z-index:10}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.top,.filters,.list,.foot{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.top{padding-top:20px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.crumb{margin:0 0 6px;font-size:14px}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+.top h1{margin:0 0 6px;font-size:clamp(26px,4.5vw,40px);line-height:1.15;letter-spacing:.02em}
+.dek{margin:0;max-width:46em;color:var(--muted)}
+.meta{margin:10px 0 0;font-size:14px;color:var(--muted)}
+
+.filters{padding-top:16px;padding-bottom:8px;position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--rule)}
+.search{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.search label{font-weight:600;white-space:nowrap}
+#q{flex:1;min-width:0;max-width:560px;padding:9px 12px;border:1px solid var(--ink);border-radius:6px;background:var(--card);font-size:16px}
+.group{display:flex;gap:8px 10px;align-items:baseline;margin-bottom:8px}
+.group-label{margin:0;font-size:13.5px;color:var(--muted);white-space:nowrap;min-width:6.5em}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--rule);background:var(--chip);border-radius:999px;padding:3px 11px;font-size:14px;cursor:pointer;line-height:1.5}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip .n{opacity:.7;margin-left:4px;font-size:12.5px}
+.count{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+
+.list{padding-top:8px;padding-bottom:24px;outline:none}
+.sec{margin-top:22px}
+.sec h2{margin:0;font-size:21px}
+.sec .sec-desc{margin:2px 0 12px;color:var(--muted);font-size:14.5px}
+.grid{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card h3{margin:0;font-size:17px;line-height:1.35}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card h3 a::after{content:" ↗";color:var(--muted);font-weight:400}
+.src{margin:0;font-size:13px;color:var(--accent);font-weight:600}
+.note{margin:0;font-size:15px}
+.host{margin:auto 0 0;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 0;padding:0;list-style:none}
+.tags li{font-size:12px;padding:0 7px;border-radius:4px;background:var(--panel);color:var(--muted)}
+.empty{padding:32px 0;color:var(--muted)}
+.empty button{margin-left:6px}
+
+.foot{padding-top:14px;padding-bottom:32px;border-top:1px solid var(--rule);color:var(--muted);font-size:13.5px}
+.foot p{margin:4px 0}
+
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .filters{position:static}
+  .group{flex-direction:column;gap:4px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-right:-16px;scrollbar-width:thin}
+  .chip{white-space:nowrap}
+}
+@media (prefers-reduced-motion:no-preference){
+  .card{transition:border-color .15s}
+  .card:hover{border-color:var(--muted)}
+}

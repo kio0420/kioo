@@ -181,6 +181,7 @@ async function main() {
     ['china-map', 'china-map/'], ['china-map #constructor', 'china-map/#constructor'], ['china-map #110108', 'china-map/#110108'],
     ['ancient-world', 'ancient-world/'], ['ancient-world ?year=-221', 'ancient-world/?year=-221'], ['ancient-world ?year=100', 'ancient-world/?year=100'], ['ancient-world ?year=500', 'ancient-world/?year=500'], ['ancient-world ?year=constructor', 'ancient-world/?year=constructor'], ['ancient-world ?year=1990', 'ancient-world/?year=1990'],
     ['ancient-world-beta', 'ancient-world-beta/'], ['ancient-world-beta ?year=1066&month=12', 'ancient-world-beta/?year=1066&month=12'], ['ancient-world-beta ?year=-44&month=3', 'ancient-world-beta/?year=-44&month=3'], ['ancient-world-beta ?year=constructor&month=constructor', 'ancient-world-beta/?year=constructor&month=constructor'],
+    ['ui-reference', 'ui-reference/'], ['ui-reference #q=地圖&cat=dataviz', 'ui-reference/#q=地圖&cat=dataviz'], ['ui-reference #cat=constructor&tag=__proto__', 'ui-reference/#cat=constructor&tag=__proto__'],
     ['china-map-beta', 'china-map-beta/'], ['china-map-beta #constructor', 'china-map-beta/#constructor'], ['china-map-beta #110108', 'china-map-beta/#110108'],
   ]) {
     p = await page();
