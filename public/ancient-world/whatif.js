@@ -8,7 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var SETTINGS_KEY = 'aw-whatif-settings', GAME_KEY = 'aw-whatif-game';
   var YEAR_MIN = -3000, YEAR_MAX = 2025;
-  var DEFAULTS = { base: 'http://localhost:1234/v1', model: '', apiKey: '', temp: 0.8, maxTokens: 4096, keepFull: 3, noThink: false };
+  var DEFAULTS = { base: 'http://localhost:1234/v1', model: '', apiKey: '', temp: 0.8, maxTokens: 4096, keepFull: 3, noThink: false, autoFix: true };
   var CUSTOM = '__custom';
   var ROLES = ['君主', '王位繼承人', '將軍', '宰相／謀臣', '使節', '地方官', '商人'];
   // polity 是 data/polities.json 的 id；那一年沒有資料時改成自己輸入 country
@@ -27,7 +27,7 @@
   var settings = loadJSON(SETTINGS_KEY);
   var firstVisit = !settings;
   settings = Object.assign({}, DEFAULTS, settings || {});
-  var realism = 'balanced';
+  var realism = 'balanced', pace = 'auto';
   var game = null;           // { v, setup, system, rounds: [{ decision, text, parsed, truncated }] }
   var busy = null;           // 送出中的 AbortController
   var map = null, mapLayer = null, lastFlyKey = '';
@@ -174,7 +174,7 @@
     var ld = leaderOf(p && p.id, y, mo);
     return {
       year: y, month: mo || null, polityId: p ? p.id : null, countryName: country, countryNameEn: p ? p.name_en : '',
-      role: $('role').value.trim() || defaultRole(ld), scenario: $('scenario').value.trim(), realism: realism,
+      role: $('role').value.trim() || defaultRole(ld), scenario: $('scenario').value.trim(), realism: realism, pace: pace,
       gov: ld.gov, leaderTitle: ld.title, leaders: ld.leaders,
     };
   }
@@ -257,6 +257,12 @@
         document.querySelectorAll('[data-realism]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
       });
     });
+    document.querySelectorAll('[data-pace]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        pace = b.dataset.pace;
+        document.querySelectorAll('[data-pace]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      });
+    });
     $('start').addEventListener('click', startGame);
   }
 
@@ -269,6 +275,8 @@
     });
     $('noThink').checked = !!settings.noThink;
     $('noThink').addEventListener('change', readSettings);
+    $('autoFix').checked = settings.autoFix !== false;
+    $('autoFix').addEventListener('change', readSettings);
     $('test').addEventListener('click', testConnection);
     if (firstVisit) $('aiBox').open = true;
     showAiState();
@@ -288,6 +296,7 @@
       maxTokens: Math.round(num($('maxTokens').value, DEFAULTS.maxTokens, 256, 32768)),
       keepFull: Math.round(num($('keepFull').value, DEFAULTS.keepFull, 1, 20)),
       noThink: $('noThink').checked,
+      autoFix: $('autoFix').checked,
     };
     saveJSON(SETTINGS_KEY, settings);
     showAiState();
@@ -465,7 +474,7 @@
     var li = el('li', 'round');
     var p = r.parsed || C.parseResponse(r.text);
     var h = el('h3', null, i === 0 ? '開場' : '第 ' + i + ' 回合');
-    if (p.year) h.appendChild(el('span', 'yr', C.fmtYear(p.year)));
+    if (p.year) h.appendChild(el('span', 'yr', C.fmtTime(p)));
     li.appendChild(h);
     if (r.decision) {
       var you = el('div', 'you');
@@ -474,6 +483,10 @@
       li.appendChild(you);
     }
     if (r.truncated) li.appendChild(el('p', 'warn', '這回合的回覆被截斷了（達到每回合上限）。可以調高上限後按「重新產生上一回合」。'));
+    if (r.issues && r.issues.length) {
+      li.appendChild(el('p', 'warn', (r.fixed ? '模型重寫過一次，仍然' : '這回合的回覆') + '可能有問題：' +
+        r.issues.map(function (x) { return x.text; }).join('；') + '。可以按「重新產生上一回合」再試一次。'));
+    }
     if (!p.ok) {
       li.appendChild(el('p', 'warn', '模型沒有照格式回覆，以下是原文。'));
       li.appendChild(el('pre', 'raw', clean(r.text)));
@@ -538,28 +551,56 @@
     var g = game;   // 送出中按了「開新的一局」時，舊的回覆就丟掉
     setMsg('gameMsg', '');
     var msgs = C.buildMessages(game, decision, { keepFull: settings.keepFull, noThink: settings.noThink });
+    var prev = game.rounds.slice();
+    var now = decision == null ? null : C.currentTime(game);
+    var opening = decision == null;
     $('live').hidden = false;
-    $('liveText').textContent = '';
-    $('thinkBox').hidden = true;
-    $('thinkText').textContent = '';
-    $('liveState').textContent = decision == null ? '正在準備開場…' : '正在推演你的決定…';
+    var label = opening ? '正在準備開場' : '正在推演你的決定';
     var started = Date.now();
     var tick = setInterval(function () {
-      $('liveState').textContent = ($('liveText').textContent ? '寫作中' : '等待模型回應') + '…（' + Math.round((Date.now() - started) / 1000) + ' 秒）';
+      $('liveState').textContent = label + '：' + ($('liveText').textContent ? '寫作中' : '等待模型回應') + '…（' + Math.round((Date.now() - started) / 1000) + ' 秒）';
     }, 1000);
-    var call = callModel(msgs, function (content, thinking, thinkingNow) {
-      $('liveText').textContent = clean(content);
-      if (thinking) {
-        $('thinkBox').hidden = false;
-        $('thinkSum').textContent = (thinkingNow ? '模型思考中' : '模型的思考') + '（' + thinking.length + ' 字）';
-        $('thinkText').textContent = thinking;
-      }
+    function ask(m) {
+      $('liveText').textContent = '';
+      $('thinkBox').hidden = true;
+      $('thinkText').textContent = '';
+      $('liveState').textContent = label + '…';
+      return callModel(m, function (content, thinking, thinkingNow) {
+        $('liveText').textContent = clean(content);
+        if (thinking) {
+          $('thinkBox').hidden = false;
+          $('thinkSum').textContent = (thinkingNow ? '模型思考中' : '模型的思考') + '（' + thinking.length + ' 字）';
+          $('thinkText').textContent = thinking;
+        }
+      }).then(function (res) {
+        var parsed = C.parseResponse(res.content);
+        return { content: res.content, truncated: res.truncated, parsed: parsed, issues: C.checkRound(prev, parsed, now, opening) };
+      });
+    }
+    // 回覆原地打轉、時間倒退、有簡體字或沒照格式時，自動請模型重寫一次（被截斷的就不重寫，重寫也一樣會被截斷）
+    var call = ask(msgs).then(function (first) {
+      if (game !== g || !first.issues.length || first.truncated || !settings.autoFix) return first;
+      label = '發現問題（' + first.issues.map(function (x) { return x.text; }).join('；') + '），請模型重寫';
+      var again = msgs.concat([
+        { role: 'assistant', content: first.content },
+        { role: 'user', content: C.fixMessage(first.issues, now) + (settings.noThink ? '\n/no_think' : '') },
+      ]);
+      return ask(again).then(function (second) {
+        second.fixed = true;
+        // 重寫後問題反而更多（或格式壞掉），就留第一次的
+        if (second.issues.length > first.issues.length || (!second.parsed.ok && first.parsed.ok)) { first.fixed = true; return first; }
+        return second;
+      }, function () {
+        // 重寫失敗或被按了停止：留第一次的回覆
+        first.fixed = false;
+        return first;
+      });
     });
     renderGame();   // 送出中：停用按鈕
     if (decision != null) $('decision').value = '';
     call.then(function (res) {
       if (game !== g) return;
-      game.rounds.push({ decision: decision, text: res.content, parsed: C.parseResponse(res.content), truncated: res.truncated });
+      game.rounds.push({ decision: decision, text: res.content, parsed: res.parsed, truncated: res.truncated, issues: res.issues, fixed: !!res.fixed });
       saveJSON(GAME_KEY, game);
     }).catch(function (err) {
       if (game !== g) return;
