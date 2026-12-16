@@ -308,3 +308,11 @@ body.planning #search, body.planning #route-head, body.planning #panel-body, bod
 @media (max-width: 720px) {
   .title-row .btn { padding: 4px 8px; font-size: 13px; }
 }
+
+/* gamma: isochrone legend */
+.pl-iso-row { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
+.pl-iso-row span:last-child { color: var(--muted); }
+.pl-iso-sw { width: 14px; height: 14px; border-radius: 3px; flex: none; opacity: 0.7; }
+.pl-iso-sw.iso-0 { background: #2b8a3e; }
+.pl-iso-sw.iso-1 { background: #f59f00; }
+.pl-iso-sw.iso-2 { background: #e8590c; }
