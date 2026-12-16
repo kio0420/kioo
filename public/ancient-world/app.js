@@ -6,7 +6,7 @@
   // years are historical: -1 is 1 BC, 1 is AD 1, and there is no year 0
   var MIN = -500, MAX = 2000, DEFAULT_YEAR = -500;
   // 改資料或程式時一起改這個字串（也改 index.html 裡 app.js、app.css 的 ?v=），瀏覽器才不會用快取裡的舊檔
-  var VERSION = '20261215h';
+  var VERSION = '20261216a';
   // 1500 年以後的疆域很大，分檔放，年份第一次走到（或接近）那段時才下載；檔名與年份要和 scripts/ancient-world-split.py 的 --cuts 一致
   var CHUNKS = [
     { from: 1501, to: 1800, file: 'data/polities-1501-1800.json' },
@@ -155,7 +155,7 @@
     maxBounds: [[-60, -175], [80, 185]], maxBoundsViscosity: 0.8,
   });
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-  map.attributionControl.addAttribution('Natural Earth');
+  map.attributionControl.addAttribution('historical-basemaps · Seshat Cliopatria · Natural Earth');
   map.fitBounds(HOME_BOUNDS);
   $('home').addEventListener('click', function () { map.flyToBounds(HOME_BOUNDS, { duration: 0.6 }); });
   map.addLayer(renderer);   // create the overlay SVG now so hatch patterns can go in its <defs>
@@ -210,6 +210,7 @@
 
   function popupNode(p, q) {
     var d = el('div', 'pop');
+    d.style.borderTopColor = p.color;
     var h = el('h3', null, p.name_zh);
     if (p.subtype) h.appendChild(el('span', 'badge', p.subtype));
     if (p.type === 'culture') h.appendChild(el('span', 'badge', '文化範圍'));
@@ -254,6 +255,7 @@
       pointToLayer: function (f, ll) { return L.circleMarker(ll, { radius: 7 }); },
     });
     layer.bindTooltip(tooltipNode(p), { sticky: true, className: 'ptip', direction: 'top', offset: [0, -8] });
+    layer.on('tooltipopen', function (e) { var t = e.tooltip.getElement(); if (t) t.style.borderLeftColor = p.color; });
     layer.bindPopup(function () { return popupNode(p, q); }, { maxWidth: 320, autoPanPadding: [20, 20] });
     layer.on('mouseover', function () { layer.setStyle({ weight: 3, opacity: 1 }); });
     layer.on('mouseout', function () { layer.setStyle(styleFor(p, q)); });
@@ -322,10 +324,34 @@
         b.title = '飛到' + p.name_zh;
         b.addEventListener('click', function () { flyTo(p.id); });
         var li = el('li');
+        li.dataset.q = (p.name_zh + ' ' + (p.name_en || '') + ' ' + nm.textContent).toLowerCase();
         li.appendChild(b);
         ul.appendChild(li);
       });
+    filterLegend();
   }
+
+  // 圖例篩選：依政權中英文名或目前統治者名字過濾；空白時全部顯示
+  var legendFilter = $('legendFilter');
+  function filterLegend() {
+    var ul = $('legend');
+    var items = ul.querySelectorAll('li[data-q]');
+    if (!items.length) return;
+    var q = legendFilter ? legendFilter.value.trim().toLowerCase() : '';
+    var n = 0;
+    Array.prototype.forEach.call(items, function (li) {
+      var ok = !q || li.dataset.q.indexOf(q) !== -1;
+      li.hidden = !ok;
+      if (ok) n++;
+    });
+    var none = ul.querySelector('li.nomatch');
+    if (q && !n) {
+      if (!none) { none = el('li', 'empty nomatch'); ul.appendChild(none); }
+      none.textContent = '這一年沒有符合「' + legendFilter.value.trim() + '」的政權。';
+    } else if (none) none.remove();
+    $('count').textContent = q ? '符合 ' + n + '／' + items.length + ' 個' : items.length + ' 個';
+  }
+  if (legendFilter) legendFilter.addEventListener('input', filterLegend);
 
   function flyTo(id) {
     var cur = shown.get(id);
@@ -349,15 +375,65 @@
     slider.value = String(y);
     if (!(opts && opts.fromInput)) yearInput.value = String(y);
     yearText.textContent = fmtYear(y);
+    renderEra();
     if (changed || (opts && opts.force)) render();
     needChunks(y);
     updateChunkNote();
     renderEvents();
     prevBtn.disabled = !events.some(function (e) { return e.year < year; });
     nextBtn.disabled = !events.some(function (e) { return e.year > year; });
+    stepBtns.forEach(function (b) { b.disabled = stepped(Number(b.dataset.step)) === year; });
     clearTimeout(urlTimer);
     urlTimer = setTimeout(syncUrl, 250);
   }
+
+  // 時代色帶與地圖角落的年份圖名框（只在這一頁有）
+  var ERAS = [
+    { name: '古典時代', short: '古典', start: MIN, end: 500 },
+    { name: '中世紀', short: '中世紀', start: 501, end: 1500 },
+    { name: '近世', short: '近世', start: 1501, end: 1800 },
+    { name: '近現代', short: '近代', start: 1801, end: MAX },
+  ];
+  function eraOf(y) { return ERAS.filter(function (e) { return y >= e.start && y <= e.end; })[0] || null; }
+  function buildEras() {
+    var wrap = $('eras');
+    if (!wrap) return;
+    ERAS.forEach(function (e) {
+      var b = el('button', null, e.short);
+      b.type = 'button';
+      b.dataset.start = String(e.start);
+      b.title = e.name + '（' + fmtShort(e.start) + '～' + fmtShort(e.end) + '）：跳到 ' + fmtYear(e.start);
+      b.setAttribute('aria-label', b.title);
+      var a = (e.start - MIN) / (MAX - MIN), z = (Math.min(e.end + 1, MAX) - MIN) / (MAX - MIN);
+      b.style.left = (a * 100) + '%';
+      b.style.width = ((z - a) * 100) + '%';
+      b.addEventListener('click', function () { stop(); setYear(e.start); });
+      wrap.appendChild(b);
+    });
+  }
+  function renderEra() {
+    var e = eraOf(year);
+    var name = e ? e.name : '';
+    if ($('eraName')) $('eraName').textContent = name;
+    if ($('cartYear')) $('cartYear').textContent = fmtYear(year);
+    if ($('cartEra')) $('cartEra').textContent = name;
+    var wrap = $('eras');
+    if (wrap) Array.prototype.forEach.call(wrap.children, function (b) {
+      b.setAttribute('aria-current', String(!!e && Number(b.dataset.start) === e.start));
+    });
+  }
+  buildEras();
+
+  // 前後 1／10／100 年：沒有西元 0 年，先換成天文年數再加減
+  function stepped(n) {
+    var a = year < 0 ? year + 1 : year;
+    var b = a + n;
+    return clamp(b <= 0 ? b - 1 : b);
+  }
+  var stepBtns = Array.prototype.slice.call(document.querySelectorAll('[data-step]'));
+  stepBtns.forEach(function (b) {
+    b.addEventListener('click', function () { stop(); setYear(stepped(Number(b.dataset.step))); });
+  });
 
   function syncUrl() {
     var u = new URL(location.href);
