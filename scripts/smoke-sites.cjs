@@ -204,6 +204,21 @@ async function main() {
     check((await p.locator('#eventBox').innerText()).includes('凱撒遇刺'), 'ancient-world-beta: dated event of the month');
     await p.click('#nextEv');
     check(!(await p.locator('#yearText').innerText()).includes('前 44 年 3 月'), 'ancient-world-beta: next change moves the month');
+    // the monthly page shares the yearly page's wars of the time, judged by month
+    await p.goto(base + 'ancient-world-beta/?year=1453&month=5');
+    const bwar = p.locator('#wars .wbtn', { hasText: '君士坦丁堡陷落' });
+    await bwar.waitFor({ timeout: 15000 }).catch(() => {});
+    check(await bwar.count() === 1, 'ancient-world-beta: wars of the month list the fall of Constantinople in May 1453');
+    check((await p.locator('#cartYear').innerText()).includes('1453 年 5 月'), 'ancient-world-beta: map cartouche shows the month');
+    if (await bwar.count() === 1) {
+      await bwar.click();
+      check(await p.locator('#warChip').isVisible(), 'ancient-world-beta: choosing a war shows the battlefield chip');
+    }
+    await p.goto(base + 'ancient-world-beta/?year=1453&month=7');
+    await p.waitForFunction(() => !/載入戰爭資料/.test(document.getElementById('wars').innerText), null, { timeout: 15000 }).catch(() => {});
+    check(await p.locator('#wars .wbtn', { hasText: '君士坦丁堡陷落' }).count() === 0, 'ancient-world-beta: a war that ended in May is gone in July');
+    await p.fill('#legendFilter', '鄂圖曼');
+    check(await p.locator('#legend li[data-q]:not([hidden])').count() >= 1, 'ancient-world-beta: the polity filter works');
   }
   clean(p, 'ancient-world rulers and beta');
 

@@ -47,3 +47,33 @@ test('幾個年份的戰爭清單', () => {
   assert.ok(at(1453).includes('君士坦丁堡陷落'));
   assert.ok(at(1950).includes('韓戰'));
 });
+
+// 逐月版用 atlas.js 的 warActive 判斷這個月有沒有在打
+test('逐月判斷戰爭是否進行中（atlas.js）', async () => {
+  const vm = await import('node:vm');
+  const ctx = { window: {}, console };
+  vm.runInNewContext(fs.readFileSync(root + 'public/ancient-world/atlas.js', 'utf8'), ctx);
+  const A = ctx.window.AWAtlas;
+  const byName = (n) => wars.find((w) => w.name_zh === n);
+  const fall = byName('君士坦丁堡陷落');   // 1453 年 4 月～5 月
+  assert.ok(A.warActive(fall, { year: 1453, month: 4 }));
+  assert.ok(A.warActive(fall, { year: 1453, month: 5 }));
+  assert.ok(!A.warActive(fall, { year: 1453, month: 3 }));
+  assert.ok(!A.warActive(fall, { year: 1453, month: 6 }));
+  assert.ok(A.warActive(fall, { year: 1453, month: null }));   // 逐年版：整年
+  const ww2 = byName('第二次世界大戰');   // 1939 年 9 月～1945 年 9 月
+  assert.ok(!A.warActive(ww2, { year: 1939, month: 8 }));
+  assert.ok(A.warActive(ww2, { year: 1939, month: 9 }));
+  assert.ok(!A.warActive(ww2, { year: 1945, month: 10 }));
+  const punic = byName('第二次布匿戰爭');   // 只有年份：前 218～前 201 年，整年都算
+  assert.ok(A.warActive(punic, { year: -218, month: 1 }));
+  assert.ok(A.warActive(punic, { year: -201, month: 12 }));
+  assert.ok(!A.warActive(punic, { year: -219, month: 12 }));
+  // 跨過西元 0 年
+  assert.ok(A.warActive({ start: -2, end: 3 }, { year: 1, month: 6 }));
+  // 戰役：有月份的只算那個月
+  const cannae = punic.battles.find((b) => b.name_zh === '坎尼會戰');
+  assert.ok(A.battleNow(cannae, { year: -216, month: 7 }));
+  assert.ok(!A.battleNow(cannae, { year: -216, month: 8 }));
+  assert.ok(A.battleNow(cannae, { year: -216, month: null }));
+});

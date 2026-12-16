@@ -6,7 +6,8 @@ Leaflet 由 CDN（unpkg，固定版本與 SRI）載入，沒有建置步驟。
 ```
 public/ancient-world/
 ├── index.html            頁面（CSP 寫在 meta）
-├── app.js                地圖、時間軸、圖例的程式
+├── atlas.js              地圖、圖例、簡介、分檔載入、時代色帶、此時戰爭、側欄收合（逐年版與逐月 beta 共用）
+├── app.js                逐年的時間軸（逐月 beta 的在 ../ancient-world-beta/app.js）
 ├── app.css               樣式（與 china-map 同一套配色，支援深色模式）
 └── data/
     ├── polities.json     政權與各時期疆域（到 1500 年）   ← 平常只改這兩個檔
@@ -22,7 +23,7 @@ scripts/
 └── ancient-world-split.py              把完整資料分成上面三個檔，或合回一個檔
 ```
 
-**改了資料或程式後**，把 `app.js` 開頭的 `VERSION`（三個 polities 檔都用它當 `?v=`） 和 `index.html` 裡 `app.js?v=`、`app.css?v=` 改成新的字串（例如當天日期，同一天第二次改就加字母，如 `20261215b`），瀏覽器才會重新下載，不會混用快取裡的舊檔（GitHub Pages 會讓瀏覽器快取檔案約 10 分鐘）。
+**改了資料或程式後**，把 `app.js` 與 `../ancient-world-beta/app.js` 開頭的 `VERSION`（資料檔都用它當 `?v=`） 和兩頁 `index.html` 裡 `atlas.js?v=`、`app.js?v=`、`app.css?v=` 改成新的字串（例如當天日期，同一天第二次改就加字母，如 `20261215b`），瀏覽器才會重新下載，不會混用快取裡的舊檔（GitHub Pages 會讓瀏覽器快取檔案約 10 分鐘）。
 
 本機預覽：`python3 -m http.server -d public 8000`，開 <http://localhost:8000/ancient-world/?year=-334>。
 
@@ -232,7 +233,7 @@ python3 scripts/ancient-world-split.py split --in /tmp/merged.json --dir public/
   - 英、西、葡、法、丹、荷的海外殖民地，名單直接取本圖宗主國的名單，`src` 寫「本圖…的統治者名單」。
   - 120 個沒有簡介的政權補上一句簡介（多為獨立年月日），84 個英文首都名改成中文。
   - 新增 68 個 1500～2000 年的大事，全部有月日。
-- 逐月 beta 版在 `public/ancient-world-beta/`（網址 `/kioo/ancient-world-beta/?year=1066&month=12`），讀主地圖的 `data/`，範圍和主地圖一樣到 2000 年，1501 年以後的疆域與統治者也是走到那段才下載：時間軸以月為單位，「上一變化／下一變化」跳到下一個有日期的大事或即位。疆域仍是逐年資料，同一年內不會變。大事的月、日在 `data/event-dates.json`（以年份＋中文標題對應 `events.json`，182 個能確定月份的事件，其中 104 個在 1501 年以後），其他事件列在「本年大事」。
+- 逐月 beta 版在 `public/ancient-world-beta/`（網址 `/kioo/ancient-world-beta/?year=1066&month=12`），讀主地圖的 `data/`，範圍和主地圖一樣到 2000 年，1501 年以後的疆域與統治者也是走到那段才下載：時間軸以月為單位，「上一變化／下一變化」跳到下一個有日期的大事或即位。疆域仍是逐年資料，同一年內不會變。大事的月、日在 `data/event-dates.json`（以年份＋中文標題對應 `events.json`，182 個能確定月份的事件，其中 104 個在 1501 年以後），其他事件列在「本年大事」。版面與逐年版相同（地圖下方的時間軸、時代色帶、角落年份框、此時戰爭、可收合與可篩選的側欄），共用 `atlas.js`；步進鈕多了前後 1 個月。「此時戰爭」依 `wars.json` 的起訖年月判斷該月是否進行中，只有年份的以整年計；戰役有月份的只在那個月標成當月戰役。
 
 ## 目前的資料狀態
 
