@@ -477,7 +477,8 @@
   }
 
   function grams(text, k) {
-    var t = String(text || '').replace(/[\s\p{P}\p{S}\d]/gu, '');
+    // 只比漢字：英文人名、數字、標點在每回合都可能一樣，不算重複
+    var t = String(text || '').replace(/[^\u3400-\u4dbf\u4e00-\u9fff]/g, '');
     var out = Object.create(null), n = 0;
     for (var i = 0; i + k <= t.length; i++) { var g = t.slice(i, i + k); if (!out[g]) { out[g] = true; n++; } }
     return { set: out, n: n };
