@@ -94,6 +94,14 @@ ul.list li button:hover, ul.list li button:focus-visible { background: var(--acc
 }
 .city-TPE { background: #0b6bcb; }
 .city-NTPC { background: #7048e8; }
+.city-MRT { background: #3d4a5c; }
+/* Taipei Metro line colours (same as web-gamma/mrt-trtc.json) */
+.mrt-BR { background: #c48c31; }
+.mrt-R { background: #e3002c; }
+.mrt-G { background: #008659; }
+.mrt-O { background: #f8b61c; color: #1c2430; }
+.mrt-BL { background: #0070bd; }
+.mrt-Y { background: #fedb00; color: #1c2430; }
 #route-head h2 .city-tag { font-size: 12px; vertical-align: 3px; }
 .r-od { color: var(--muted); font-size: 13px; }
 
