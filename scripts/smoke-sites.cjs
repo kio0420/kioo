@@ -104,8 +104,30 @@ async function main() {
     check(p.violations.length === 0, `${what}: no CSP violations ${p.violations.length ? JSON.stringify(p.violations.slice(0, 2)) : ''}`);
   };
 
-  // ---- 12axes
+  // ---- hub (index.html): every site link and every preview image exists in the built site,
+  // and the category filter hides the other sections.
   let p = await page();
+  await p.goto(base + 'index.html');
+  await p.waitForSelector('.site-card');
+  const hub = await p.evaluate(() => ({
+    links: [...document.querySelectorAll('main a[href]')].map((a) => a.getAttribute('href')),
+    imgs: [...document.querySelectorAll('.site-shot img')].flatMap((i) => (i.getAttribute('srcset') || '').split(',').map((x) => x.trim().split(' ')[0])),
+  }));
+  check(hub.links.length >= 11, `hub: lists all sites and their other versions (${hub.links.length} links)`);
+  for (const href of [...hub.links, ...hub.imgs]) {
+    let rel = decodeURI(href.replace(/^\.\//, '').split(/[?#]/)[0]);
+    if (rel === '' || rel.endsWith('/')) rel += 'index.html';
+    check(fs.existsSync(path.join(ROOT, rel)), `hub: ${href} exists`);
+  }
+  await p.click('.chip[data-f="transit"]');
+  const shown = await p.evaluate(() => [...document.querySelectorAll('.hub-sec')].filter((s) => !s.hidden).map((s) => s.id));
+  check(shown.length === 1 && shown[0] === 'cat-transit', `hub: filter shows only the transit section (${shown})`);
+  await p.click('.view-seg[data-v="list"]');
+  check(await p.evaluate(() => document.querySelector('.hub-wrap').classList.contains('is-list')), 'hub: list view toggles');
+  clean(p, 'hub');
+
+  // ---- 12axes
+  p = await page();
   for (const pg of ['index', 'axes', 'method', 'credits']) await p.goto(base + pg + '.html');
   await p.goto(base + 'quiz.html?mode=mini');
   for (let i = 0; i < 60 && !p.url().includes('result.html'); i++) {
