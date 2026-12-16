@@ -1,8 +1,63 @@
 name: taipei-bus-pulse gamma analyses
+
+# Runs the three analyses of the gamma site's analysis page (web-gamma/analysis.html) on the
+# rolling history that tbp-sample.yml keeps as a workflow artifact, and commits the small
+# result files (web-gamma/analysis/*.json) to the branch it ran on. Raw data is only read
+# inside the runner and is never committed. On main it only uploads the results as an
+# artifact: changes to main go through a pull request.
+# Read-only for the sampling: it never changes or deletes tbp-sample.yml's artifacts.
 on:
+  push:
+    branches: ["claude/gamma-analyses"]
+    paths:
+      - ".github/workflows/tbp-analysis.yml"
+      - "taipei-bus-pulse/scripts/gamma_analysis.py"
+      - "taipei-bus-pulse/src/tbp/analysis/gamma.py"
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tbp-analysis-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: taipei-bus-pulse
+
 jobs:
-  noop:
+  analyse:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write # commit the result files to this (non-main) branch
+      actions: read # read tbp-sample.yml's history artifact
     steps:
-      - run: echo placeholder
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          version: "0.11.33"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: taipei-bus-pulse/uv.lock
+      - run: uv sync --locked
+      - name: Analyse the newest history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run python scripts/gamma_analysis.py --out web-gamma/analysis
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tbp-gamma-analysis
+          path: taipei-bus-pulse/web-gamma/analysis
+          retention-days: 90
+          if-no-files-found: error
+      - name: Commit the results to this branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add web-gamma/analysis
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "臺北公車脈動伽瑪版：更新分析結果（$(date -u +%F)）"
+          git push origin "HEAD:${GITHUB_REF#refs/heads/}"

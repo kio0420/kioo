@@ -225,6 +225,23 @@ def export_stats(
         typer.echo(f"{f} ({f.stat().st_size:,} bytes)")
 
 
+@app.command("analyze-gamma")
+def analyze_gamma(
+    out: Annotated[Path, typer.Option(help="Output directory")] = Path("web-gamma/analysis"),
+    note: Annotated[str, typer.Option(help="Shown on the analysis page")] = "",
+) -> None:
+    """Write the gamma analysis page's JSON files (web-gamma/analysis.html) from the lake."""
+    from tbp.analysis.gamma import analyze
+
+    try:
+        files = analyze(get_settings(), out, note=note)
+    except ValueError as e:
+        typer.echo(f"{e}；請先執行 collect 與 derive。", err=True)
+        raise typer.Exit(2) from e
+    for f in files:
+        typer.echo(f"{f} ({f.stat().st_size:,} bytes)")
+
+
 @app.command()
 def serve(
     city: CityOption = None,
