@@ -200,6 +200,26 @@ async function main() {
   const uiOverflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(uiOverflow <= 0, `ui-reference: no sideways page scroll at phone width (${uiOverflow}px over)`);
 
+  // ---- ui-reference kit: swatches, icons from the sprite, CSS read from examples.css, no CSP problems, fits a phone
+  p = await page();
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.goto(base + 'ui-reference/kit/');
+  await p.waitForFunction(() => document.querySelectorAll('#examples pre').length === 6
+    && ![...document.querySelectorAll('#examples pre')].some((x) => /讀取|請/.test(x.textContent)), null, { timeout: 10000 });
+  const kit = await p.evaluate(() => ({
+    swatches: document.querySelectorAll('.swatch').length,
+    icons: document.querySelectorAll('#icons .icon-btn').length,
+    iconDrawn: (() => { const u = document.querySelector('#icons use'); const b = u && u.getBBox ? u.getBBox() : null; return !!b && b.width > 0; })(),
+    tomato9: getComputedStyle(document.documentElement).getPropertyValue('--tomato-9').trim(),
+    overflow: document.documentElement.scrollWidth - window.innerWidth,
+  }));
+  check(kit.swatches === 72, `ui-reference kit: 6 colour scales of 12 (${kit.swatches})`);
+  check(kit.icons === 23 && kit.iconDrawn, `ui-reference kit: icons drawn from the sprite (${kit.icons}, drawn ${kit.iconDrawn})`);
+  check(/^#[0-9a-f]{6}$/.test(kit.tomato9), `ui-reference kit: colors.css loaded (${kit.tomato9})`);
+  check(kit.overflow <= 0, `ui-reference kit: no sideways page scroll at phone width (${kit.overflow}px over)`);
+  check(p.errors.length === 0, `ui-reference kit: no page errors ${p.errors.length ? JSON.stringify(p.errors.slice(0, 2)) : ''}`);
+  check(p.violations.length === 0, `ui-reference kit: no CSP violations ${p.violations.length ? JSON.stringify(p.violations.slice(0, 2)) : ''}`);
+
   // ---- ancient-world: rulers in the legend; the monthly beta lists a dated event and an accession.
   // External requests are blocked here, so these run only when Leaflet (from unpkg) is available;
   // the lookup itself is covered by scripts/ancient-world-rulers.test.mjs.

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="可直接用的 UI 範例包：從 Radix Colors、Open Props、Tabler Icons 三個 MIT 授權的開源專案挑出配色、間距與圖示，附 kioo 用的範例元件。">
+<title>UI 範例包｜kioo</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="colors.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="examples.css">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<header class="top">
+  <p class="crumb"><a href="../">← UI 設計參考</a></p>
+  <h1>UI 範例包</h1>
+  <p class="dek">從三個 MIT 授權的開源專案挑出適合 kioo 靜態網站的配色、間距與圖示。下載檔案放進專案、用 &lt;link&gt; 引入就能用，不需要建置工具，也不從外部網站載入。</p>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="sec" aria-labelledby="h-files">
+    <h2 id="h-files">檔案與引用方式</h2>
+    <ul class="files">
+      <li><a href="colors.css" download>colors.css</a>：Radix Colors 3.0.0 的 sand、tomato、amber、blue、grass、plum 六組色票，含深色模式</li>
+      <li><a href="tokens.css" download>tokens.css</a>：Open Props 1.7.23 的間距、圓角、陰影與動畫曲線</li>
+      <li><a href="icons.svg" download>icons.svg</a>：Tabler Icons 3.59.0 挑出的 23 個圖示</li>
+      <li><a href="examples.css" download>examples.css</a>：下面三個範例元件的樣式</li>
+      <li><a href="LICENSE.txt" download>LICENSE.txt</a>：三個專案的完整 MIT 授權，複製檔案時請一起保留</li>
+    </ul>
+    <div class="code" data-copy-from="usage"><pre id="usage">&lt;link rel="stylesheet" href="colors.css"&gt;
+&lt;link rel="stylesheet" href="tokens.css"&gt;
+
+&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="icons.svg#bus"&gt;&lt;/use&gt;&lt;/svg&gt;
+
+.card { padding: var(--size-3); border-radius: var(--radius-2);
+        background: var(--sand-2); color: var(--sand-12); box-shadow: var(--shadow-2); }</pre></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-colors">
+    <div class="sec-head">
+      <h2 id="h-colors">配色（Radix Colors）</h2>
+      <div class="seg" role="group" aria-label="預覽模式">
+        <button type="button" data-mode="" aria-pressed="true">跟系統</button>
+        <button type="button" data-mode="light" aria-pressed="false">亮色</button>
+        <button type="button" data-mode="dark" aria-pressed="false">深色</button>
+      </div>
+    </div>
+    <p class="sec-desc">每組 12 階，各有用途：1–2 頁面背景，3–5 元件底色，6–8 邊框，9–10 實心按鈕，11–12 文字。點色塊複製變數名稱。</p>
+    <ol class="roles" aria-label="各階用途">
+      <li>1–2 背景</li><li>3–5 元件</li><li>6–8 邊框</li><li>9–10 實心</li><li>11–12 文字</li>
+    </ol>
+    <div id="scales" class="scales"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-tokens">
+    <h2 id="h-tokens">間距、圓角與陰影（Open Props）</h2>
+    <p class="sec-desc">用固定幾個數字取代隨手寫的 px，整個網站的留白與圓角就會一致。點項目複製變數。</p>
+    <h3>間距 --size-1 到 --size-10</h3>
+    <div id="sizes" class="sizes"></div>
+    <h3>圓角 --radius-1 到 --radius-6</h3>
+    <div id="radii" class="radii"></div>
+    <h3>陰影 --shadow-1 到 --shadow-3</h3>
+    <div id="shadows" class="shadows"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-icons">
+    <h2 id="h-icons">圖示（Tabler Icons）</h2>
+    <p class="sec-desc">依 kioo 的地圖、選舉、交通、塔羅與測驗網站挑選。圖示顏色跟著文字色，大小跟著字級。點圖示複製使用的程式碼。</p>
+    <ul id="icons" class="icons"></ul>
+  </section>
+
+  <section class="sec" aria-labelledby="h-examples">
+    <h2 id="h-examples">組合範例</h2>
+    <p class="sec-desc">用上面的變數和圖示組出 kioo 會用到的小元件，HTML 和 CSS 都可以直接複製。</p>
+    <div id="examples" class="examples"></div>
+  </section>
+</main>
+
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+<footer class="foot">
+  <p>配色來自 Radix Colors（© Radix），間距與陰影來自 Open Props（© Adam Argyle），圖示來自 Tabler Icons（© Paweł Kuna），皆為 MIT 授權，完整條文見 <a href="LICENSE.txt">LICENSE.txt</a>。範例元件與本頁由 kioo 製作。</p>
+  <p><a href="../">回到 UI 設計參考</a></p>
+</footer>
+
+<script src="examples-data.js"></script>
+<script src="kit.js"></script>
+</body>
+</html>
