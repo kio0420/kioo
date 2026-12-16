@@ -2,6 +2,7 @@
 // Everything that touches the page lives here; planner.js stays pure.
 import {
   buildNetwork,
+  mrtRouteDirs,
   plan,
   buildStopIndex,
   suggestStops,
@@ -13,7 +14,7 @@ import {
   DEFAULTS,
 } from "./planner.js";
 
-const LEG_COLORS = ["#0b6bcb", "#d9480f"];
+const LEG_COLORS = ["#0b6bcb", "#d9480f", "#7048e8"]; // bus legs; metro legs use the line colour
 const WALK_COLOR = "#5d6b7c";
 const FIELDS = { o: { badge: "A", name: "起點" }, d: { badge: "B", name: "終點" } };
 
@@ -30,6 +31,8 @@ const nextFrame = () => new Promise((r) => setTimeout(r, 0));
 
 export function initPlanner(ctx) {
   const { map, $, esc, cityTag } = ctx;
+  // Line colours are CSS classes (style.css): the page's CSP blocks inline style attributes.
+  const mrtTag = (line) => `<span class="city-tag city-MRT mrt-${esc(line)}">捷運</span>`;
   const S = {
     open: false,
     pts: { o: null, d: null },
@@ -224,7 +227,6 @@ export function initPlanner(ctx) {
         for (const [c, snap] of Object.entries(snapshots)) {
           if (!failedCities[c]) notes.push(`${CITY_LABEL[c] ?? c}站牌暫用 ${snap.update_time ?? "較早"} 的備份資料`);
         }
-        S.dataNote = notes.join("；");
         const dirs = [];
         for (const [city, byRoute] of Object.entries(byCity)) {
           for (const [rid, list] of byRoute) {
@@ -239,6 +241,15 @@ export function initPlanner(ctx) {
             }
           }
         }
+        // Gamma: Taipei Metro from the file published with the site (TRTC open data).
+        try {
+          const res = await fetch("./mrt-trtc.json");
+          if (!res.ok) throw new Error(String(res.status));
+          dirs.push(...mrtRouteDirs(await res.json()));
+        } catch {
+          notes.push("捷運資料載入失敗，結果不含捷運");
+        }
+        S.dataNote = notes.join("；");
         const net = buildNetwork(dirs);
         S.index = buildStopIndex(net);
         S.net = net;
@@ -337,7 +348,7 @@ export function initPlanner(ctx) {
       // Gamma: every route of every leg, parallel routes included (one feed per city anyway).
       for (const l of o.legs) {
         if (l.type !== "ride") continue;
-        for (const r of l.alts ?? [l]) routes.set(`${r.city}:${r.route_id}`, { city: r.city, route_id: r.route_id });
+        for (const r of l.alts ?? [l]) if (r.city !== "MRT") routes.set(`${r.city}:${r.route_id}`, { city: r.city, route_id: r.route_id });
       }
     }
     const src = ctx.getSource();
@@ -416,26 +427,31 @@ export function initPlanner(ctx) {
     if (r.status === "same") {
       lines.push("起點和終點幾乎在同一個地方，不需要搭車");
     } else if (r.status === "no-stops") {
-      if (r.originMissing) lines.push("起點附近 600 公尺內沒有公車站");
-      if (r.destMissing) lines.push("終點附近 600 公尺內沒有公車站");
+      if (r.originMissing) lines.push("起點附近 600 公尺內沒有公車站或捷運站");
+      if (r.destMissing) lines.push("終點附近 600 公尺內沒有公車站或捷運站");
     } else if (r.status === "none") {
-      lines.push(dep.now ? "目前找不到有車的直達或轉乘一次路線（可能已過末班車）" : "這個時間找不到有車的直達或轉乘一次路線（可能不在營運時間）");
+      lines.push(dep.now ? "目前找不到有車的直達或轉乘兩次以內的路線（可能已過末班車）" : "這個時間找不到有車的直達或轉乘兩次以內的路線（可能不在營運時間）");
     } else if (r.status === "walk") {
-      lines.push(`直接走路比搭公車快（約 ${minutes(r.directWalkSec)} 分）`);
+      lines.push(`直接走路比搭車快（約 ${minutes(r.directWalkSec)} 分）`);
     }
     setMsg(lines.join("；"), opts.length && !lines.length ? "" : "warn");
     $("pl-results").innerHTML = opts.map((opt, i) => optionHtml(opt, i)).join("");
     const note = $("pl-note");
     const parts = [];
-    if (opts.some((x) => !x.walkOnly)) {
+    const rides = opts.flatMap((x) => x.legs.filter((l) => l.type === "ride"));
+    if (rides.some((l) => !l.mrt)) {
       parts.push(
         speed
           ? `乘車時間以${speed.weekend ? "假日" : "平日"}${speed.exact ? "該時段" : ` ${speed.hour} 點（最接近的取樣時段）`}的公車平均時速約 ${Math.round(speed.kmh)} km/h（站間直線距離）估算`
           : `乘車時間以時速 ${DEFAULTS.speedKmh} km/h 估算`,
       );
       parts.push("候車時間依各路線公告的首末班和班距估算");
-      if (opts.some((x) => x.transfers)) parts.push("排序時每轉乘一次多算 5 分鐘，直達優先");
     }
+    if (rides.some((l) => l.mrt)) {
+      parts.push("捷運乘車、候車和站內轉乘時間依臺北捷運公司公布的站間時間、班距和轉乘時間估算，營運時間以 06:00 到 24:00 計");
+      if (rides.some((l) => (l.alts ?? [l]).some((a) => a.estimated))) parts.push("環狀線的班距是估計值");
+    }
+    if (opts.some((x) => x.transfers)) parts.push("排序時每轉乘一次多算 5 分鐘，直達優先");
     parts.push("步行以直線距離換算");
     if (opts.some((x) => !x.walkOnly)) parts.push(dep.now ? (final ? "已套用即時到站資訊" : "取得即時到站資訊中…") : `出發時間 ${clockText(dep.clock.min)}（${dep.clock.holiday ? "假日" : "平日"}），不套用即時到站`);
     if (S.dataNote) parts.push(S.dataNote);
@@ -466,11 +482,20 @@ export function initPlanner(ctx) {
       .map((l) => {
         if (l.type === "walk") {
           if (l.kind === "transfer") {
-            const rides = opt.legs.filter((x) => x.type === "ride");
-            const same = l.dist < 30 || rides[0].alight.name === rides[1].board.name;
+            if (l.inStation) {
+              const to = l.toName && l.toName !== l.fromName ? `到 ${esc(l.toName)}` : "";
+              return `<div class="st st-walk">站內轉乘${to}，約 ${minutes(l.sec)} 分</div>`;
+            }
+            // Gamma: leaving or entering a metro station is never "the same stop".
+            if (l.fromMetro || l.toMetro) {
+              const to = esc(l.toName);
+              const how = l.fromMetro && l.toMetro ? `出站後步行到 ${to} 進站` : l.fromMetro ? `出站後步行到公車站 ${to}` : `步行到 ${to} 進站`;
+              return `<div class="st st-walk">轉乘：${how}，約 ${minutes(l.sec)} 分</div>`;
+            }
+            const same = l.dist < 30 || l.fromName === l.toName;
             return same
               ? `<div class="st st-walk">同站轉乘</div>`
-              : `<div class="st st-walk">轉乘：步行 ${minutes(l.sec)} 分到 ${esc(rides[1].board.name)}</div>`;
+              : `<div class="st st-walk">轉乘：步行 ${minutes(l.sec)} 分到 ${esc(l.toName)}</div>`;
           }
           if (l.kind === "end") return `<div class="st st-walk">步行 ${minutes(l.sec)} 分 到目的地</div>`;
           return `<div class="st st-walk">步行 ${minutes(l.sec)} 分</div>`;
@@ -478,7 +503,10 @@ export function initPlanner(ctx) {
         const walkIn = opt.legs[0].sec;
         const wait = waitText(l, walkIn);
         // Gamma: parallel routes are one option; the alighting stop tells the direction.
-        const who = l.alts
+        const names = l.alts ? [...new Set(l.alts.map((a) => a.name))] : [];
+        const who = l.mrt
+          ? `${mrtTag(l.line)}<b>${esc(l.name)}</b>${names.length > 1 ? `、${names.slice(1).map(esc).join("、")}` : ""}（往 ${[...new Set((l.alts ?? [l]).map((a) => a.headsign))].map(esc).join(" 或 ")}）`
+          : l.alts
           ? `${l.alts
               .slice(0, 4)
               .map((a) => `${cityTag(a.city)}<b>${esc(a.name)}</b>`)
@@ -494,7 +522,7 @@ export function initPlanner(ctx) {
     const badge = opt.fastest ? '<span class="pl-fast">最快</span>' : "";
     return (
       `<li><button type="button" class="pl-opt" data-i="${i}" aria-pressed="false">` +
-      `<div class="pl-sum"><b>${minutes(opt.total)} 分</b>${badge}<span>${opt.transfers ? "轉乘 1 次" : "直達"}・步行 ${minutes(opt.walkSec)} 分${arrive}</span></div>` +
+      `<div class="pl-sum"><b>${minutes(opt.total)} 分</b>${badge}<span>${opt.transfers ? `轉乘 ${opt.transfers} 次` : "直達"}・步行 ${minutes(opt.walkSec)} 分${arrive}</span></div>` +
       `${steps}</button></li>`
     );
   }
@@ -521,14 +549,17 @@ export function initPlanner(ctx) {
       const rd = S.net.rds[l.rd];
       const list = rd.stops.slice(l.boardIdx, l.alightIdx + 1);
       let shapes = {};
-      try {
-        shapes = await ctx.loadShapes(rd.city);
-      } catch {
-        /* straight lines between stops */
+      // Gamma: metro legs are drawn station to station in the line colour (no bus shapes).
+      if (!rd.mrt) {
+        try {
+          shapes = await ctx.loadShapes(rd.city);
+        } catch {
+          /* straight lines between stops */
+        }
       }
       if (my !== S.drawToken) return;
-      const color = LEG_COLORS[l.legIndex % LEG_COLORS.length];
-      const path = ctx.routePath(list, shapes);
+      const color = rd.mrt ? rd.color : LEG_COLORS[l.legIndex % LEG_COLORS.length];
+      const path = rd.mrt ? { coords: list.map((x) => [x.lon, x.lat]) } : ctx.routePath(list, shapes);
       ride.push({ type: "Feature", properties: { color }, geometry: { type: "LineString", coordinates: path.coords } });
       for (const c of path.coords) bounds.extend(c);
       pts.push({ type: "Feature", properties: { color, label: `上車 ${l.board.name}` }, geometry: { type: "Point", coordinates: [l.board.lon, l.board.lat] } });

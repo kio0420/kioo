@@ -54,8 +54,8 @@ jobs:
         run: node --test scripts/ancient-world-rulers.test.mjs
       - name: Bus map trip planner unit tests
         run: node --test taipei-bus-pulse/web-beta/planner.test.mjs
-      - name: Bus map gamma unit tests (trip planner, stats clean-up)
-        run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs
+      - name: Bus map gamma unit tests (trip planner, metro, stats clean-up)
+        run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/planner-mrt.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs
       - name: Python syntax (council, election-map, china-map)
         run: python3 -m py_compile council/scripts/*.py election-map/*.py election-map/tools/*.py china-map/tools/*.py
       - name: US election map is reproducible from its sources
@@ -77,6 +77,8 @@ jobs:
           for f in index.html stats.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-beta/$f"; done
           python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-gamma --gamma
           test -f /tmp/bus-gamma/stats-clean.js
+          test -f /tmp/bus-gamma/mrt-trtc.json
+          python3 -I taipei-bus-pulse/scripts/build_mrt.py --check
           for f in index.html stats.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-gamma/$f"; done
       - name: Council config completeness (warning only)
         run: |

@@ -148,7 +148,14 @@ def test_gamma_build_has_its_own_files_and_the_beta_sample(bp: ModuleType, tmp_p
     bp.build("", tmp_path / "gamma", gamma=True)
     gamma = tmp_path / "gamma"
     names = {p.name for p in gamma.iterdir()}
-    assert {"index.html", "stats.html", "stats.js", "stats-clean.js", "config.js"} <= names
+    assert {
+        "index.html",
+        "stats.html",
+        "stats.js",
+        "stats-clean.js",
+        "config.js",
+        "mrt-trtc.json",
+    } <= names
     assert "伽瑪版" in (gamma / "index.html").read_text(encoding="utf-8")
     assert (gamma / "stats-data" / "stats.json").is_file()
     assert (gamma / "stats-data-sample" / "stats.json").is_file()
@@ -156,6 +163,7 @@ def test_gamma_build_has_its_own_files_and_the_beta_sample(bp: ModuleType, tmp_p
     bp.build("", tmp_path / "beta", beta=True)
     assert "伽瑪版" not in (tmp_path / "beta" / "index.html").read_text(encoding="utf-8")
     assert not (tmp_path / "beta" / "stats-clean.js").exists()
+    assert not (tmp_path / "beta" / "mrt-trtc.json").exists()
 
 
 def stats_dir(tmp_path: Path, **files: Any) -> Path:

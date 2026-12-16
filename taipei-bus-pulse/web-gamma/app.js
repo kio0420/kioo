@@ -2,7 +2,7 @@
 import { API_BASE, DATA_MODE } from "./config.js";
 import { initPlanner } from "./planner-ui.js";
 
-const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市" };
+const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市", MRT: "捷運" };
 const routeKey = (r) => `${r.city}:${r.route_id}`;
 const POLL_MS = 20000;
 const MAX_BUS_AGE_S = 300;

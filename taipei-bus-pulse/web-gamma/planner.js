@@ -1,9 +1,12 @@
-// Bus trip planner core: pure functions on plain data (no DOM, no fetch), so it can be
-// unit tested with node. Bus only, at most one transfer, straight-line walking.
+// Trip planner core: pure functions on plain data (no DOM, no fetch), so it can be
+// unit tested with node. Buses and (gamma) Taipei Metro, at most two transfers,
+// straight-line walking.
 //
 // A "route direction" (rd) is one ordered stop list of one route in one direction:
 //   {city, route_id, go_back, name, stops: [{stop_id, name, lon, lat}, ...], sched?}
 // sched (gamma, optional) is routeSchedule(): first/last bus and headways from GetRoute.
+// mrt (gamma, optional) marks a metro service pattern, see mrtRouteDirs(): its ride times
+// come from the timetable's station-to-station times instead of the bus speed.
 // Routes are identified by (city, route_id): ids are not unique across the two cities.
 
 export const DEFAULTS = {
@@ -28,6 +31,15 @@ export const DEFAULTS = {
   samePointM: 30, // origin and destination closer than this: nothing to plan
   walkOptionM: 2000, // offer "walk all the way" as an option up to this straight-line distance
   groupRideDiffSec: 180, // parallel routes are merged into one option if their rides differ less
+  // gamma: metro and two transfers
+  mrtEnterSec: 120, // street to platform (gates, stairs)
+  mrtExitSec: 60, // platform to street
+  mrtTransferR: 400, // walk between a metro station and a bus stop or another station (m)
+  mrtSameLineTransferMin: 1, // two patterns of one line at one station (same platform)
+  mrtOtherLineTransferMin: 3, // two lines at one station when the operator gives no time
+  maxTransfers: 2,
+  twoTransferCandidates: 8, // middle routes rebuilt in full for the two-transfer options
+  twoTransferGainSec: 300, // a second transfer must save at least this much
 };
 
 const R_EARTH = 6371008.8;
@@ -46,6 +58,10 @@ export const walkSecFor = (straightM, o = DEFAULTS) => (straightM * o.walkDetour
 const CELL_LON = 0.0065; // ~655 m at 25 N
 const CELL_LAT = 0.006; // ~663 m
 const cellKey = (cx, cy) => cx * 100003 + cy;
+// Gamma: a finer grid of the bus stops for transfer lookups (250-400 m), so a lookup in the
+// city centre does not scan thousands of stop entries.
+const FINE_LON = 0.0029; // ~293 m at 25 N
+const FINE_LAT = 0.0027; // ~298 m
 
 export function routeKeyOf(rd) {
   return `${rd.city}:${rd.route_id}`;
@@ -61,18 +77,174 @@ export function buildNetwork(routeDirs, o = DEFAULTS) {
     for (let i = 1; i < stops.length; i++) {
       cum[i] = cum[i - 1] + distM(stops[i - 1].lon, stops[i - 1].lat, stops[i].lon, stops[i].lat) * o.rideDetour;
     }
-    rds.push({ ...r, stops, cum, id: rds.length, rkey: `${r.city}:${r.route_id}` });
+    const rd = { ...r, stops, cum, id: rds.length, rkey: `${r.city}:${r.route_id}` };
+    if (r.mrt) {
+      if (stops.length !== r.stops.length) continue; // a metro pattern is all or nothing
+      // arr[i]: arrival at stop i after leaving the first stop; dep[i]: leaving stop i.
+      const arr = new Float64Array(stops.length);
+      const dep = new Float64Array(stops.length);
+      for (let i = 1; i < stops.length; i++) {
+        arr[i] = dep[i - 1] + r.mrt.run[i - 1];
+        dep[i] = arr[i] + (r.mrt.dwell[i] ?? 0);
+      }
+      rd.arr = arr;
+      rd.dep = dep;
+    }
+    rds.push(rd);
   }
   const grid = new Map();
+  const fine = new Map();
+  const metro = []; // (rd, idx) pairs of metro stops
   for (const rd of rds) {
     rd.stops.forEach((s, i) => {
       const k = cellKey(Math.floor(s.lon / CELL_LON), Math.floor(s.lat / CELL_LAT));
       let a = grid.get(k);
       if (!a) grid.set(k, (a = []));
       a.push(rd.id, i);
+      if (rd.mrt) {
+        metro.push(rd.id, i);
+        return;
+      }
+      const f = cellKey(Math.floor(s.lon / FINE_LON), Math.floor(s.lat / FINE_LAT));
+      let b = fine.get(f);
+      if (!b) fine.set(f, (b = []));
+      b.push(rd.id, i);
     });
   }
-  return { rds, grid };
+  return { rds, grid, fine, metro, nbCache: new Map() };
+}
+
+// Gamma: every stop one can transfer to from a stop at (lon, lat): bus stops within
+// transferR, metro stops within mrtTransferR, and from a metro stop (fromMetro) bus stops
+// within mrtTransferR too. Static, so cached on the network. [{rd, idx, d}]
+export function transferStops(net, lon, lat, fromMetro, o = DEFAULTS) {
+  const key = `${fromMetro ? "M" : "B"}${lon},${lat}`;
+  const hit = net.nbCache.get(key);
+  if (hit) return hit;
+  const out = [];
+  const busR = fromMetro ? o.mrtTransferR : o.transferR;
+  const reach = Math.ceil(busR / 280);
+  const cx = Math.floor(lon / FINE_LON);
+  const cy = Math.floor(lat / FINE_LAT);
+  for (let dx = -reach; dx <= reach; dx++) {
+    for (let dy = -reach; dy <= reach; dy++) {
+      const a = net.fine?.get(cellKey(cx + dx, cy + dy));
+      if (!a) continue;
+      for (let j = 0; j < a.length; j += 2) {
+        const s = net.rds[a[j]].stops[a[j + 1]];
+        const d = distM(lon, lat, s.lon, s.lat);
+        if (d <= busR) out.push({ rd: a[j], idx: a[j + 1], d });
+      }
+    }
+  }
+  const m = net.metro ?? [];
+  for (let j = 0; j < m.length; j += 2) {
+    const s = net.rds[m[j]].stops[m[j + 1]];
+    const d = distM(lon, lat, s.lon, s.lat);
+    if (d <= o.mrtTransferR) out.push({ rd: m[j], idx: m[j + 1], d });
+  }
+  net.nbCache.set(key, out);
+  return out;
+}
+
+// ------------------------------------------------------------------ metro (gamma)
+
+// mrt-trtc.json (scripts/build_mrt.py) -> route directions for buildNetwork(): every service
+// pattern in both directions, stops at the station centroids (mean of the exits).
+export function mrtRouteDirs(data) {
+  const out = [];
+  if (!data?.services || !data?.stations) return out;
+  const xfer = {
+    transfer: new Map(Object.entries(data.transfer_min ?? {})),
+    links: new Map(),
+  };
+  for (const [a, b, min] of data.links ?? []) {
+    xfer.links.set(`${a}|${b}`, min);
+    xfer.links.set(`${b}|${a}`, min);
+  }
+  for (const s of data.services) {
+    const line = data.lines?.[s.line] ?? {};
+    const n = s.stations.length;
+    if (n < 2 || s.run.length !== n - 1) continue;
+    for (const gb of [0, 1]) {
+      const keys = gb ? [...s.stations].reverse() : s.stations;
+      const stops = keys.map((k) => {
+        const st = data.stations[k];
+        return st ? { stop_id: `MRT:${k}`, name: st.name, lon: st.lon, lat: st.lat, key: k } : null;
+      });
+      if (stops.some((x) => !x)) continue;
+      out.push({
+        city: "MRT",
+        route_id: s.id,
+        go_back: gb,
+        name: line.name ?? s.line,
+        line: s.line,
+        color: line.color ?? "#555555",
+        stops,
+        mrt: {
+          run: gb ? [...s.run].reverse() : s.run,
+          dwell: gb ? [...(s.dwell ?? [])].reverse() : s.dwell ?? [],
+          hours: s.hours ?? [360, 1440],
+          headways: s.headways ?? {},
+          estimated: !!s.headways_estimated,
+          xfer,
+        },
+      });
+    }
+  }
+  return out;
+}
+
+// Wait for a metro train at stop idx (same contract as scheduledWait). The headway spans
+// are by departure time from the pattern's first station; a span with headway 0 has no
+// train of this pattern (a short turn outside the peaks).
+export function mrtWait(rd, idx, arriveSec, clock, o = DEFAULTS) {
+  const m = rd.mrt;
+  const spans = (clock?.holiday ? m.headways.holiday : m.headways.weekday) ?? m.headways.weekday ?? [];
+  const at = (hw) => ({ sec: Math.max(o.minWaitSec, (hw * 60) / 2), kind: "headway", headwaySec: hw * 60 });
+  if (!clock) {
+    const hw = spans.find((x) => x[2] > 0)?.[2];
+    return hw ? at(hw) : { sec: o.defaultWaitSec, kind: "default", headwaySec: null };
+  }
+  const t = clock.min + arriveSec / 60;
+  const off = (rd.dep ? rd.dep[idx] : 0) / 60;
+  const [first, last] = m.hours ?? [360, 1440];
+  for (const tt of [t, t + 1440, t - 1440]) {
+    const t0 = tt - off; // when a train standing here now left the first station
+    if (t0 < first || t0 > last) continue;
+    const span = spans.find((x) => t0 >= x[0] && (t0 < x[1] || (x[1] === last && t0 <= last)));
+    if (!span || !(span[2] > 0)) return null;
+    return at(span[2]);
+  }
+  for (const tt of [t, t - 1440]) {
+    const t0 = tt - off;
+    if (t0 < first && (first - t0) * 60 <= o.firstBusMaxWaitSec) {
+      const span = spans.find((x) => first >= x[0] && first < x[1]);
+      if (!span || !(span[2] > 0)) return null;
+      return { sec: Math.max(o.minWaitSec, (first - t0) * 60), kind: "first", headwaySec: span[2] * 60 };
+    }
+  }
+  return null;
+}
+
+const enterSec = (rd, o) => (rd.mrt ? o.mrtEnterSec : 0);
+const exitSec = (rd, o) => (rd.mrt ? o.mrtExitSec : 0);
+
+// Seconds from leaving rd1 at stop x to standing at rd2's stop y, d metres away: inside a
+// metro station the operator's transfer time, otherwise the walk plus leaving/entering.
+export function transferSecFor(rd1, x, rd2, y, d, o = DEFAULTS) {
+  if (rd1.mrt && rd2.mrt) {
+    const k1 = rd1.stops[x].key;
+    const k2 = rd2.stops[y].key;
+    const xfer = rd1.mrt.xfer;
+    if (k1 === k2) {
+      const min = xfer?.transfer.get(k1) ?? (rd1.line === rd2.line ? o.mrtSameLineTransferMin : o.mrtOtherLineTransferMin);
+      return { sec: min * 60, inStation: true };
+    }
+    const link = xfer?.links.get(`${k1}|${k2}`);
+    if (link) return { sec: link * 60, inStation: true };
+  }
+  return { sec: walkSecFor(d, o) + exitSec(rd1, o) + enterSec(rd2, o), inStation: false };
 }
 
 // Every (rd, stop index) within radiusM of the point (radiusM must not exceed ~600).
@@ -156,6 +328,7 @@ export function routeSchedule(t, goBack) {
 // kind is "headway" | "first" | "default", or null when no bus is due (before the first bus
 // by more than firstBusMaxWaitSec, or after the last one). Without a schedule: default wait.
 export function scheduledWait(rd, idx, arriveSec, clock, o = DEFAULTS) {
+  if (rd.mrt) return mrtWait(rd, idx, arriveSec, clock, o);
   const dflt = { sec: o.defaultWaitSec, kind: "default", headwaySec: null };
   if (!clock || !rd.sched) return dflt;
   const w = rd.sched.weekday;
@@ -295,7 +468,14 @@ export function plan(net, origin, dest, opts = {}) {
     if (!waitCache.has(k)) waitCache.set(k, normWait(waitFn(rd, rd.stops[idx], { legIndex, arriveSec, idx }), o.defaultWaitSec));
     return waitCache.get(k);
   };
-  const rideSec = (rd, b, a) => (rd.cum[a] - rd.cum[b]) / speed + o.dwellSec * (a - b - 1);
+  // Bus: distance over the speed plus a dwell per intermediate stop; metro: the timetable.
+  const rideSec = (rd, b, a) => (rd.mrt ? rd.arr[a] - rd.dep[b] : (rd.cum[a] - rd.cum[b]) / speed + o.dwellSec * (a - b - 1));
+  // Ride time as "arrival at a" minus "departure from b", for the two-transfer scan.
+  const arrRel = (rd, i) => (rd.mrt ? rd.arr[i] : rd.cum[i] / speed + o.dwellSec * i);
+  const depRel = (rd, i) => (rd.mrt ? rd.dep[i] : rd.cum[i] / speed + o.dwellSec * (i + 1));
+  const enter = (rd) => enterSec(rd, o);
+  const exit = (rd) => exitSec(rd, o);
+  const xferSec = (rd1, x, rd2, y, d) => transferSecFor(rd1, x, rd2, y, d, o);
 
   const best = new Map(); // dedupe key (route sequence) -> option
   const offer = (key, opt) => {
@@ -323,15 +503,30 @@ export function plan(net, origin, dest, opts = {}) {
     live: w.live,
     rideSec: rideSec(rd, b, a),
     legIndex,
+    ...(rd.mrt ? { mrt: true, line: rd.line, color: rd.color, estimated: rd.mrt.estimated } : {}),
   });
-  const walkLeg = (kind, from, to, m) => ({
+  // extraSec: entering or leaving a metro station (included in sec).
+  const walkLeg = (kind, from, to, m, extraSec = 0, inStation = false) => ({
     type: "walk",
     kind,
     from: [from.lon, from.lat],
     to: [to.lon, to.lat],
     dist: m,
-    sec: walkSecFor(m, o),
+    sec: walkSecFor(m, o) + extraSec,
+    ...(extraSec ? { extraSec } : {}),
+    ...(inStation ? { inStation: true } : {}),
   });
+  const transferLeg = (rd1, x, rd2, y, d) => {
+    const t = xferSec(rd1, x, rd2, y, d);
+    const leg = walkLeg("transfer", rd1.stops[x], rd2.stops[y], d, 0, t.inStation);
+    leg.sec = t.sec;
+    if (!t.inStation) leg.extraSec = exit(rd1) + enter(rd2) || undefined;
+    leg.toName = rd2.stops[y].name;
+    leg.fromName = rd1.stops[x].name;
+    if (rd1.mrt) leg.fromMetro = true;
+    if (rd2.mrt) leg.toMetro = true;
+    return leg;
+  };
 
   // ---- direct trips
   for (const [rdId, boards] of ob.byRd) {
@@ -340,19 +535,19 @@ export function plan(net, origin, dest, opts = {}) {
     const rd = net.rds[rdId];
     let pick = null;
     for (const b of boards) {
-      const w = walkSecFor(b.d, o);
+      const w = walkSecFor(b.d, o) + enter(rd);
       let wait;
       for (const a of alights) {
         if (a.idx <= b.idx) continue; // never ride backwards
         wait ??= waitAt(rd, b.idx, 0, w);
         if (!wait) break; // no bus at this stop now
-        const total = w + wait.sec + rideSec(rd, b.idx, a.idx) + walkSecFor(a.d, o);
+        const total = w + wait.sec + rideSec(rd, b.idx, a.idx) + exit(rd) + walkSecFor(a.d, o);
         if (!pick || total < pick.total) pick = { b, a, w, wait, total };
       }
     }
     if (!pick) continue;
-    const walkIn = walkLeg("start", origin, rd.stops[pick.b.idx], pick.b.d);
-    const walkOut = walkLeg("end", rd.stops[pick.a.idx], dest, pick.a.d);
+    const walkIn = walkLeg("start", origin, rd.stops[pick.b.idx], pick.b.d, enter(rd));
+    const walkOut = walkLeg("end", rd.stops[pick.a.idx], dest, pick.a.d, exit(rd));
     const ride = rideLeg(rd, pick.b.idx, pick.a.idx, pick.wait, 0);
     offer(rd.rkey, {
       transfers: 0,
@@ -378,9 +573,10 @@ export function plan(net, origin, dest, opts = {}) {
       arr.push(rdId, i);
     }
   }
+  // Bus to bus within transferR; to or from a metro stop within mrtTransferR.
   const nearCache = new Map();
-  const nearDest = (s) => {
-    const key = `${s.lon},${s.lat}`;
+  const nearDest = (s, fromMetro) => {
+    const key = `${fromMetro ? "M" : "B"}${s.lon},${s.lat}`;
     let out = nearCache.get(key);
     if (out) return out;
     out = [];
@@ -393,7 +589,7 @@ export function plan(net, origin, dest, opts = {}) {
         for (let j = 0; j < arr.length; j += 2) {
           const t = net.rds[arr[j]].stops[arr[j + 1]];
           const d = distM(s.lon, s.lat, t.lon, t.lat);
-          if (d <= o.transferR) out.push({ rd: arr[j], idx: arr[j + 1], d });
+          if (d <= o.transferR || (d <= o.mrtTransferR && (fromMetro || net.rds[arr[j]].mrt))) out.push({ rd: arr[j], idx: arr[j + 1], d });
         }
       }
     }
@@ -401,10 +597,12 @@ export function plan(net, origin, dest, opts = {}) {
     return out;
   };
   const bestPair = new Map();
+  // Gamma: the best arrival after one ride at each stop location, for the two-transfer search.
+  const afterFirst = new Map(); // location key -> {t, rd1, b, x}
   for (const [rd1Id, boards] of ob.byRd) {
     const rd1 = net.rds[rd1Id];
     for (const b of boards) {
-      const w1 = walkSecFor(b.d, o);
+      const w1 = walkSecFor(b.d, o) + enter(rd1);
       const last = Math.min(rd1.stops.length - 1, b.idx + o.maxDownstream);
       if (last <= b.idx) continue;
       const wait1 = waitAt(rd1, b.idx, 0, w1);
@@ -412,17 +610,21 @@ export function plan(net, origin, dest, opts = {}) {
       for (let x = b.idx + 1; x <= last; x++) {
         const sx = rd1.stops[x];
         const t1 = w1 + wait1.sec + rideSec(rd1, b.idx, x);
-        for (const e of nearDest(sx)) {
+        const lk = `${rd1.mrt ? "M" : "B"}${sx.lon},${sx.lat}`;
+        const cur1 = afterFirst.get(lk);
+        if (!cur1 || t1 < cur1.t) afterFirst.set(lk, { t: t1, rd1, b, x, wait1 });
+        for (const e of nearDest(sx, !!rd1.mrt)) {
           const rd2 = net.rds[e.rd];
           if (rd2.rkey === rd1.rkey) continue;
+          if (e.d > o.transferR && !rd1.mrt && !rd2.mrt) continue;
           const y = e.idx;
-          const tw = walkSecFor(e.d, o);
+          const tw = xferSec(rd1, x, rd2, y, e.d).sec;
           let wait2;
           for (const a of de.byRd.get(e.rd)) {
             if (a.idx <= y) continue;
             wait2 ??= waitAt(rd2, y, 1, t1 + tw);
             if (!wait2) break;
-            const total = t1 + tw + wait2.sec + rideSec(rd2, y, a.idx) + walkSecFor(a.d, o);
+            const total = t1 + tw + wait2.sec + rideSec(rd2, y, a.idx) + exit(rd2) + walkSecFor(a.d, o);
             const k = `${rd1Id}|${e.rd}`;
             const cur = bestPair.get(k);
             if (!cur || total < cur.total) bestPair.set(k, { rd1, rd2, b, x, y, a, wait1, wait2, total, tm: e.d });
@@ -433,9 +635,9 @@ export function plan(net, origin, dest, opts = {}) {
   }
   for (const p of bestPair.values()) {
     const { rd1, rd2 } = p;
-    const walkIn = walkLeg("start", origin, rd1.stops[p.b.idx], p.b.d);
-    const mid = walkLeg("transfer", rd1.stops[p.x], rd2.stops[p.y], p.tm);
-    const walkOut = walkLeg("end", rd2.stops[p.a.idx], dest, p.a.d);
+    const walkIn = walkLeg("start", origin, rd1.stops[p.b.idx], p.b.d, enter(rd1));
+    const mid = transferLeg(rd1, p.x, rd2, p.y, p.tm);
+    const walkOut = walkLeg("end", rd2.stops[p.a.idx], dest, p.a.d, exit(rd2));
     offer(`${rd1.rkey}>${rd2.rkey}`, {
       transfers: 1,
       total: p.total,
@@ -449,6 +651,115 @@ export function plan(net, origin, dest, opts = {}) {
       ],
       routes: [rd1.rkey, rd2.rkey],
     });
+  }
+
+  // ---- two transfers (gamma): a first ride from the origin side and a last ride to the
+  // destination side, joined by a middle ride. Each stop where a middle route can be boarded
+  // gets the earliest time one can stand there (one ride and a transfer); each stop where it
+  // can be left gets the estimated time still needed from there (transfer, wait, last ride,
+  // walk). One pass along every middle route then joins the two.
+  if (o.maxTransfers >= 2 && afterFirst.size) {
+    const boardAt = new Map(); // rd2 id -> Map(idx -> {t, f})
+    for (const f of afterFirst.values()) {
+      const sx = f.rd1.stops[f.x];
+      for (const e of transferStops(net, sx.lon, sx.lat, !!f.rd1.mrt, o)) {
+        const rd2 = net.rds[e.rd];
+        if (rd2.rkey === f.rd1.rkey || e.idx >= rd2.stops.length - 1) continue;
+        if (!rd2.mrt && !f.rd1.mrt && e.d > o.transferR) continue;
+        const t = f.t + xferSec(f.rd1, f.x, rd2, e.idx, e.d).sec;
+        let m = boardAt.get(e.rd);
+        if (!m) boardAt.set(e.rd, (m = new Map()));
+        const cur = m.get(e.idx);
+        if (!cur || t < cur.t) m.set(e.idx, { t, f, d: e.d });
+      }
+    }
+    // The last ride's wait is not known before the time one gets there: estimate it at
+    // about half the straight walking time from the start, then check it exactly below.
+    const estArrive = Math.min(result.directWalkSec * 0.5, 3600);
+    const beforeLast = new Map(); // location key -> {rem, rd3, y, a}
+    for (const [rd3Id, alights] of de.byRd) {
+      const rd3 = net.rds[rd3Id];
+      for (const a of alights) {
+        const tail = exit(rd3) + walkSecFor(a.d, o);
+        for (let y = Math.max(0, a.idx - o.maxDownstream); y < a.idx; y++) {
+          const w = waitAt(rd3, y, 2, estArrive);
+          if (!w) continue;
+          const rem = w.sec + rideSec(rd3, y, a.idx) + tail;
+          const sy = rd3.stops[y];
+          const lk = `${rd3.mrt ? "M" : "B"}${sy.lon},${sy.lat}`;
+          const cur = beforeLast.get(lk);
+          if (!cur || rem < cur.rem) beforeLast.set(lk, { rem, rd3, y, a });
+        }
+      }
+    }
+    const leaveAt = new Map(); // rd2 id -> Map(idx -> {rem, g})
+    for (const g of beforeLast.values()) {
+      const sy = g.rd3.stops[g.y];
+      for (const e of transferStops(net, sy.lon, sy.lat, !!g.rd3.mrt, o)) {
+        if (!boardAt.has(e.rd)) continue;
+        const rd2 = net.rds[e.rd];
+        if (rd2.rkey === g.rd3.rkey || e.idx === 0) continue;
+        if (!rd2.mrt && !g.rd3.mrt && e.d > o.transferR) continue;
+        const rem = xferSec(rd2, e.idx, g.rd3, g.y, e.d).sec + g.rem;
+        let m = leaveAt.get(e.rd);
+        if (!m) leaveAt.set(e.rd, (m = new Map()));
+        const cur = m.get(e.idx);
+        if (!cur || rem < cur.rem) m.set(e.idx, { rem, g, d: e.d });
+      }
+    }
+    const found = [];
+    for (const [rd2Id, ups] of leaveAt) {
+      const rd2 = net.rds[rd2Id];
+      const downs = boardAt.get(rd2Id);
+      let cur = null; // best boarding so far: {base, p, info}
+      let bestHere = null;
+      for (let i = 0; i < rd2.stops.length; i++) {
+        const u = ups.get(i);
+        if (u && cur && cur.info.f.rd1.rkey !== u.g.rd3.rkey) {
+          const total = cur.base + arrRel(rd2, i) + u.rem;
+          if (!bestHere || total < bestHere.total) bestHere = { total, rd2, p: cur.p, q: i, bi: cur.info, ai: u };
+        }
+        const dn = downs.get(i);
+        // A wait is never negative, so skip the lookup when this stop cannot beat the best.
+        if (dn && (!cur || dn.t - depRel(rd2, i) < cur.base)) {
+          const w = waitAt(rd2, i, 1, dn.t);
+          if (w) {
+            const base = dn.t + w.sec - depRel(rd2, i);
+            if (!cur || base < cur.base) cur = { base, p: i, info: dn };
+          }
+        }
+      }
+      if (bestHere) found.push(bestHere);
+    }
+    found.sort((a, b) => a.total - b.total);
+    for (const c of found.slice(0, o.twoTransferCandidates)) {
+      // Rebuild exactly, with the last wait at the real arrival time.
+      const { f } = c.bi;
+      const { g } = c.ai;
+      const { rd1, b, x, wait1 } = f;
+      const { rd2, p, q } = c;
+      const { rd3, y, a } = g;
+      const walkIn = walkLeg("start", origin, rd1.stops[b.idx], b.d, enter(rd1));
+      const leg1 = rideLeg(rd1, b.idx, x, wait1, 0);
+      const mid1 = transferLeg(rd1, x, rd2, p, c.bi.d);
+      const t2 = walkIn.sec + wait1.sec + leg1.rideSec + mid1.sec;
+      const wait2 = waitAt(rd2, p, 1, t2);
+      if (!wait2) continue;
+      const leg2 = rideLeg(rd2, p, q, wait2, 1);
+      const mid2 = transferLeg(rd2, q, rd3, y, c.ai.d);
+      const t3 = t2 + wait2.sec + leg2.rideSec + mid2.sec;
+      const wait3 = waitAt(rd3, y, 2, t3);
+      if (!wait3) continue;
+      const leg3 = rideLeg(rd3, y, a.idx, wait3, 2);
+      const walkOut = walkLeg("end", rd3.stops[a.idx], dest, a.d, exit(rd3));
+      offer(`${rd1.rkey}>${rd2.rkey}>${rd3.rkey}`, {
+        transfers: 2,
+        total: t3 + wait3.sec + leg3.rideSec + walkOut.sec,
+        walkSec: walkIn.sec + mid1.sec + mid2.sec + walkOut.sec,
+        legs: [walkIn, leg1, mid1, leg2, mid2, leg3, walkOut],
+        routes: [rd1.rkey, rd2.rkey, rd3.rkey],
+      });
+    }
   }
 
   // Gamma: walking all the way beats any bus that is not faster.
@@ -466,17 +777,27 @@ export function plan(net, origin, dest, opts = {}) {
   const seenFirst = new Set();
   // A transfer onto a route that also runs direct from the origin area is a detour
   // (ride one stop, then catch the bus you could have boarded): drop it unless it is faster.
+  // Metro patterns of one line (e.g. the short Banan service) count as the same route here.
+  const rideKeys = (l) => (l.alts ?? [l]).map((r) => (r.line ? `MRT:${r.line}` : `${r.city}:${r.route_id}`));
   const directBy = new Map();
   for (const opt of sorted) {
     if (opt.walkOnly || opt.transfers) continue;
-    for (const k of opt.routes ?? []) if (!directBy.has(k) || directBy.get(k) > opt.total) directBy.set(k, opt.total);
+    const ride = opt.legs.find((l) => l.type === "ride");
+    for (const k of rideKeys(ride)) if (!directBy.has(k) || directBy.get(k) > opt.total) directBy.set(k, opt.total);
   }
+  // A second transfer must pay for itself: keep a two-transfer trip only when it is clearly
+  // faster than the best trip with fewer transfers.
+  let bestFewer = Infinity;
+  for (const opt of sorted) if (opt.transfers < 2 && opt.total < bestFewer) bestFewer = opt.total;
   for (const opt of sorted) {
+    if (opt.transfers >= 2 && opt.total > bestFewer - o.twoTransferGainSec) continue;
     if (opt.transfers) {
       const second = opt.legs.filter((l) => l.type === "ride")[1];
-      const keys = (second.alts ?? [second]).map((r) => `${r.city}:${r.route_id}`);
-      if (keys.some((k) => directBy.has(k) && directBy.get(k) <= opt.total + 60)) continue;
+      const covered = (k) => directBy.has(k) && directBy.get(k) <= opt.total + 60;
+      if (rideKeys(second).some(covered)) continue;
       const rides = opt.legs.filter((l) => l.type === "ride");
+      // Same for the first ride: riding it all the way already gets there as fast.
+      if (rideKeys(rides[0]).some(covered)) continue;
       const k = `${rides[0].city}:${rides[0].route_id}@${rides[0].alight.name}`;
       if (seenFirst.has(k)) continue;
       seenFirst.add(k);
@@ -527,7 +848,7 @@ function groupParallel(options, o) {
         const k = `${r.city}:${r.route_id}`;
         if (seen.has(k)) continue;
         seen.add(k);
-        alts.push({ city: r.city, route_id: r.route_id, name: r.name, headsign: r.headsign, go_back: r.go_back, waitSec: r.waitSec, live: r.live, headwaySec: r.headwaySec, rd: r.rd });
+        alts.push({ city: r.city, route_id: r.route_id, name: r.name, headsign: r.headsign, go_back: r.go_back, waitSec: r.waitSec, live: r.live, headwaySec: r.headwaySec, rd: r.rd, ...(r.mrt ? { mrt: true, line: r.line, color: r.color, estimated: r.estimated } : {}) });
       }
       if (alts.length < 2) return;
       let wait = Math.min(...alts.map((a) => a.waitSec));
