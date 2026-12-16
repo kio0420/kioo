@@ -204,10 +204,11 @@ path.land{fill:var(--land);fill-opacity:1;stroke:var(--coast);stroke-width:.8}
 .timebar{min-width:0;padding:12px 16px 14px;background:var(--card);border:1px solid var(--rule);border-radius:4px;box-shadow:var(--shadow);margin:0 4px}
 .tl-below .legendwrap h2{margin-top:2px}
 @media (min-width:960px){
-  .main.tl-below{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"map panel" "time panel";row-gap:10px}
+  .main.tl-below{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"map panel" "time panel";grid-template-rows:auto auto;row-gap:10px}
   .tl-below>.mapcard{grid-area:map}
   .tl-below>.timebar{grid-area:time}
-  .tl-below>.panel{grid-area:panel}
+  /* 圖例不撐高版面：高度跟「地圖＋時間軸」一樣，超出的在自己裡面捲動 */
+  .tl-below>.panel{grid-area:panel;align-self:stretch;contain:size;position:relative;top:auto;max-height:none}
   .tl-below .mapcard #map{height:calc(100vh - 380px);height:calc(100dvh - 380px);min-height:400px;max-height:820px}
   .timebar{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"year year event" "ename ename event" "eras eras eras" "track track track" "scale scale scale" "steps ctrl speed";column-gap:18px;align-items:center}
   .timebar>.yearline{grid-area:year;justify-content:flex-start;gap:14px}
