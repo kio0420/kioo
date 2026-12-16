@@ -6,7 +6,7 @@
   // years are historical: -1 is 1 BC, 1 is AD 1, and there is no year 0
   var MIN = -500, MAX = 2000, DEFAULT_YEAR = -500;
   // 改資料或程式時一起改這個字串（也改 index.html 裡 app.js、app.css 的 ?v=），瀏覽器才不會用快取裡的舊檔
-  var VERSION = '20261216c';
+  var VERSION = '20261216e';
   // 1500 年以後的疆域很大，分檔放，年份第一次走到（或接近）那段時才下載；檔名與年份要和 scripts/ancient-world-split.py 的 --cuts 一致
   var CHUNKS = [
     { from: 1501, to: 1800, file: 'data/polities-1501-1800.json' },
@@ -28,6 +28,7 @@
   var polities = [], events = [];
   var year = DEFAULT_YEAR, speed = 1, timer = null, urlTimer = null;
   var shown = new Map();   // polity id -> { key, layer, period }
+  var wars = [], warSel = null, warLayer = null, warsFailed = false;   // data/wars.json：此時戰爭
 
   // ---------- helpers ----------
   function el(tag, cls, text) {
@@ -160,6 +161,8 @@
   $('home').addEventListener('click', function () { map.flyToBounds(HOME_BOUNDS, { duration: 0.6 }); });
   map.addLayer(renderer);   // create the overlay SVG now so hatch patterns can go in its <defs>
   map.createPane('land').style.zIndex = 350;
+  map.createPane('wars').style.zIndex = 450;   // 戰場範圍和戰役標記蓋在政權上面
+  var warRenderer = L.svg({ pane: 'wars', padding: 0.5 });
 
   // hatch patterns for culture areas live in the overlay SVG's <defs>
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -385,6 +388,7 @@
     needChunks(y);
     updateChunkNote();
     renderEvents();
+    if (changed || (opts && opts.force)) renderWars();
     prevBtn.disabled = !events.some(function (e) { return e.year < year; });
     nextBtn.disabled = !events.some(function (e) { return e.year > year; });
     stepBtns.forEach(function (b) { b.disabled = stepped(Number(b.dataset.step)) === year; });
@@ -443,6 +447,7 @@
   function syncUrl() {
     var u = new URL(location.href);
     u.searchParams.set('year', String(year));
+    if (warSel) u.searchParams.set('war', warSel.id); else u.searchParams.delete('war');
     history.replaceState(null, '', u.pathname + u.search + u.hash);
   }
 
@@ -542,11 +547,208 @@
   }
   window.addEventListener('popstate', function () { setYear(yearFromUrl()); });
 
+
+  // ---------- 此時戰爭 ----------
+  // 每場戰爭：id（Wikidata）、name_zh、start/end（可有 start_month/end_month）、sides、bounds、battles[{name_zh,lat,lon,year,month}]、place
+  function validWar(w) {
+    var num = function (v) { return typeof v === 'number' && isFinite(v); };
+    var ll = function (a) { return Array.isArray(a) && a.length === 2 && num(a[0]) && num(a[1]) && Math.abs(a[0]) <= 90 && Math.abs(a[1]) <= 180; };
+    if (!w || typeof w.id !== 'string' || !/^Q\d+$/.test(w.id) || typeof w.name_zh !== 'string') return false;
+    if (!num(w.start) || !num(w.end) || w.start > w.end) return false;
+    if (!Array.isArray(w.bounds) || !ll(w.bounds[0]) || !ll(w.bounds[1])) return false;
+    w.sides = Array.isArray(w.sides) ? w.sides.filter(function (x) { return typeof x === 'string'; }) : [];
+    w.battles = Array.isArray(w.battles) ? w.battles.filter(function (b) { return b && typeof b.name_zh === 'string' && ll([b.lat, b.lon]); }) : [];
+    if (w.place && !ll(w.place)) delete w.place;
+    return true;
+  }
+  function fmtYM(y, m) { return (y < 0 ? '前 ' + (-y) : String(y)) + ' 年' + (m ? ' ' + m + ' 月' : ''); }
+  function warSpan(w) {
+    var a = fmtYM(w.start, w.start_month), b = fmtYM(w.end, w.end_month);
+    return a === b ? a : a + '～' + b;
+  }
+  function warsAt(y) {
+    return wars.filter(function (w) { return w.start <= y && y <= w.end; })
+      .sort(function (a, b) { return (b.rank || 0) - (a.rank || 0) || a.start - b.start; });
+  }
+  function wikiLink(lang, title) {
+    var a = el('a', null, lang === 'zh' ? '中文維基百科' : '英文維基百科');
+    a.href = 'https://' + lang + '.wikipedia.org/' + (lang === 'zh' ? 'zh-tw/' : 'wiki/') + encodeURIComponent(title.replace(/ /g, '_'));
+    a.target = '_blank'; a.rel = 'noopener';
+    return a;
+  }
+  function battleDate(b) { return b.year == null ? '' : fmtYM(b.year, b.month); }
+
+  function warDetail(w) {
+    var d = el('div', 'wdetail');
+    if (w.sides.length) {
+      var p = el('p', 'wsides');
+      if (w.sides_main) {
+        p.appendChild(el('b', null, '交戰雙方：'));
+        p.appendChild(document.createTextNode(w.sides.join(' 對 ')));
+      } else {
+        // Wikidata 的參戰方清單沒有排序，也常先列小盟友，所以照實標明
+        p.appendChild(el('b', null, '參戰方（Wikidata 所列）：'));
+        p.appendChild(document.createTextNode(w.sides.join('、') + (w.sides_more ? ' 等 ' + (w.sides.length + w.sides_more) + ' 方' : '')));
+      }
+      d.appendChild(p);
+    }
+    if (w.battles.length) {
+      d.appendChild(el('p', 'wsub', '主要戰役（點了地圖移過去）'));
+      var ul = el('ul', 'wbattles');
+      w.battles.slice().sort(function (a, b) { return (a.year == null) - (b.year == null) || (a.year - b.year) || ((a.month || 0) - (b.month || 0)); })
+        .forEach(function (b) {
+          var bt = el('button', b.year === year ? 'now' : null);
+          bt.type = 'button';
+          bt.appendChild(el('span', 'bn', b.name_zh));
+          if (b.year != null) bt.appendChild(el('span', 'bd', battleDate(b)));
+          bt.addEventListener('click', function () { focusMap(); map.flyTo([b.lat, b.lon], Math.max(map.getZoom(), 6), { duration: 0.8 }); });
+          var li = el('li'); li.appendChild(bt); ul.appendChild(li);
+        });
+      d.appendChild(ul);
+    } else if (w.place) {
+      d.appendChild(el('p', 'wsub', w.place_approx ? '地圖上標的是主要戰場的約略位置。' : '地圖上標的是戰爭地點。'));
+    }
+    var src = el('p', 'wsrc');
+    src.appendChild(document.createTextNode('來源：'));
+    if (w.zhwiki) { src.appendChild(wikiLink('zh', w.zhwiki)); src.appendChild(document.createTextNode('・')); }
+    if (w.enwiki) { src.appendChild(wikiLink('en', w.enwiki)); src.appendChild(document.createTextNode('・')); }
+    var wd = el('a', null, 'Wikidata ' + w.id);
+    wd.href = 'https://www.wikidata.org/wiki/' + w.id; wd.target = '_blank'; wd.rel = 'noopener';
+    src.appendChild(wd);
+    d.appendChild(src);
+    return d;
+  }
+
+  function renderWars() {
+    var ul = $('wars');
+    if (!ul) return;
+    ul.textContent = '';
+    var list = warsAt(year);
+    if (warSel && list.indexOf(warSel) === -1) clearWar(true);
+    $('warCount').textContent = list.length ? list.length + ' 場' : '';
+    if (!list.length) {
+      ul.appendChild(el('li', 'empty', warsFailed ? '戰爭資料載入失敗，請重新整理頁面。' : !wars.length ? '載入戰爭資料…' : '資料裡這一年沒有收錄的戰爭。'));
+      return;
+    }
+    list.forEach(function (w) {
+      var li = el('li', w === warSel ? 'sel' : null);
+      var b = el('button', 'wbtn');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(w === warSel));
+      b.appendChild(el('span', 'wn', w.name_zh));
+      b.appendChild(el('span', 'wy', warSpan(w)));
+      if (w.sides_main) b.appendChild(el('span', 'ws', w.sides.join(' 對 ')));
+      else if (w.sides.length >= 2 && w.sides.length <= 3 && !w.sides_more) b.appendChild(el('span', 'ws', w.sides.join('、')));
+      b.title = w === warSel ? '取消顯示' + w.name_zh : '縮放到' + w.name_zh + '的戰場';
+      b.addEventListener('click', function () { if (warSel === w) clearWar(); else selectWar(w, true); });
+      li.appendChild(b);
+      if (w === warSel) li.appendChild(warDetail(w));
+      ul.appendChild(li);
+    });
+    if (warSel) drawWar(warSel);
+  }
+
+  // 窄螢幕上清單在地圖下方：點了先把地圖捲回畫面
+  function focusMap() {
+    if (window.matchMedia && window.matchMedia('(max-width:959px)').matches) {
+      var r = $('map').getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) $('map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function drawWar(w) {
+    if (warLayer) map.removeLayer(warLayer);
+    var g = L.layerGroup();
+    L.rectangle(w.bounds, { renderer: warRenderer, color: '#8c1c13', weight: 2, dashArray: '7 5', fill: true, fillColor: '#8c1c13', fillOpacity: 0.05, interactive: false }).addTo(g);
+    var pts = w.battles.length ? w.battles : (w.place ? [{ name_zh: w.name_zh + (w.place_approx ? '（約略位置）' : ''), lat: w.place[0], lon: w.place[1] }] : []);
+    pts.forEach(function (b) {
+      var now = b.year === year || !w.battles.length;
+      var m = L.circleMarker([b.lat, b.lon], {
+        renderer: warRenderer, radius: now ? 8 : 6, color: '#8c1c13', weight: 2,
+        fillColor: now ? '#d8432c' : '#fff8ee', fillOpacity: 0.95,
+      });
+      var t = el('div');
+      t.appendChild(el('b', null, '⚔ ' + b.name_zh));
+      if (b.year != null) t.appendChild(el('span', 's', battleDate(b)));
+      m.bindTooltip(t, { className: 'ptip wtip', direction: 'top', offset: [0, -6], permanent: now });
+      m.addTo(g);
+    });
+    g.addTo(map);
+    warLayer = g;
+    var chip = $('warChip');
+    chip.textContent = '';
+    chip.appendChild(el('span', 'k', '戰場'));
+    chip.appendChild(el('b', null, w.name_zh));
+    chip.appendChild(el('span', 'y', warSpan(w)));
+    var x = el('button', 'x', '✕');
+    x.type = 'button';
+    x.setAttribute('aria-label', '關閉戰場標示');
+    x.addEventListener('click', function () { clearWar(); });
+    chip.appendChild(x);
+    chip.hidden = false;
+  }
+
+  function selectWar(w, fly) {
+    warSel = w;
+    renderWars();
+    if (fly) {
+      focusMap();
+      map.closePopup();
+      map.flyToBounds(w.bounds, { padding: [24, 24], maxZoom: 7, duration: 0.8 });
+    }
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(syncUrl, 250);
+  }
+  function clearWar(quiet) {
+    warSel = null;
+    if (warLayer) { map.removeLayer(warLayer); warLayer = null; }
+    $('warChip').hidden = true;
+    if (!quiet) renderWars();
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(syncUrl, 250);
+  }
+
+  // 側欄兩個區塊可以收合；選擇記在這台裝置上
+  function setupFold(btnId, bodyId, key, defaultOpen) {
+    var btn = $(btnId), body = $(bodyId);
+    if (!btn || !body) return;
+    var saved = null;
+    try { saved = localStorage.getItem(key); } catch (e) { /* storage blocked */ }
+    var open = saved == null ? defaultOpen : saved === '1';
+    var apply = function () {
+      btn.setAttribute('aria-expanded', String(open));
+      body.hidden = !open;
+      btn.parentNode.parentNode.classList.toggle('closed', !open);
+    };
+    apply();
+    btn.addEventListener('click', function () {
+      open = !open;
+      apply();
+      try { localStorage.setItem(key, open ? '1' : '0'); } catch (e) { /* storage blocked */ }
+    });
+  }
+  var narrow = !!(window.matchMedia && window.matchMedia('(max-width:959px)').matches);
+  setupFold('warToggle', 'warBody', 'ancientWorld.fold.wars', true);
+  setupFold('legendToggle', 'legendBody', 'ancientWorld.fold.polities', !narrow);
+
   // ---------- load ----------
   function getJSON(url) {
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error(url + '：HTTP ' + r.status);
       return r.json();
+    });
+  }
+  // 戰爭資料不擋地圖：地圖先畫，戰爭清單之後才出現
+  function loadWars() {
+    getJSON('data/wars.json?v=' + VERSION).then(function (list) {
+      wars = (Array.isArray(list) ? list : []).filter(validWar);
+      var id = new URLSearchParams(location.search).get('war');
+      var w = id && wars.filter(function (x) { return x.id === id; })[0];
+      if (w && w.start <= year && year <= w.end) selectWar(w, true); else renderWars();
+    }).catch(function (err) {
+      console.error(err);
+      warsFailed = true;
+      renderWars();
     });
   }
   // 統治者資料載入失敗時地圖照常顯示，只是彈出視窗少了政體與統治者
@@ -562,6 +764,7 @@
       $('loading').hidden = true;
       year = NaN;
       setYear(yearFromUrl(), { force: true });
+      loadWars();
     })
     .catch(function (err) {
       console.error(err);
