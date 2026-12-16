@@ -269,8 +269,8 @@ footer a { color: inherit; }
       <option value="1974">1974 期中（參眾兩院、州長）</option><option value="1972">1972 大選（總統、參眾兩院、州長）</option><option value="1970">1970 期中（參眾兩院、州長）</option>
       <option value="1968">1968 大選（總統、參眾兩院、州長）</option><option value="1966">1966 期中（參眾兩院、州長）</option><option value="1964">1964 大選（總統、參眾兩院、州長）</option>
       <option value="1962">1962 期中（參眾兩院、州長）</option><option value="1960">1960 大選（總統、參眾兩院、州長）</option><option value="1958">1958 期中（參眾兩院、州長）</option>
-      <option value="1956">1956 大選（參眾兩院、州長）</option><option value="1954">1954 期中（參眾兩院、州長）</option><option value="1952">1952 大選（參眾兩院、州長）</option>
-      <option value="1950">1950 期中（參眾兩院、州長）</option><option value="1948">1948 大選（參眾兩院、州長）</option><option value="1946">1946 期中（參眾兩院、州長）</option>
+      <option value="1956">1956 大選（總統、參眾兩院、州長）</option><option value="1954">1954 期中（參眾兩院、州長）</option><option value="1952">1952 大選（總統、參眾兩院、州長）</option>
+      <option value="1950">1950 期中（參眾兩院、州長）</option><option value="1948">1948 大選（總統、參眾兩院、州長）</option><option value="1946">1946 期中（參眾兩院、州長）</option>
     </select>
   </label>
   </div>
@@ -611,6 +611,11 @@ footer a { color: inherit; }
     return t;
   }
 
+  // Electoral votes in a past year: 531 for the 48 states (1948–56), 537 in 1960, 538 from 1964.
+  function presTotal() {
+    return Object.entries(races).filter(([k]) => k.startsWith("pres-")).reduce((n, [, r]) => n + (r.ev || 0), 0) || 538;
+  }
+
   // Seat counts after a past election: the composition, with the races of that year split by margin.
   function resultTally() {
     const t = { D: 0, R: 0, toss: 0, seg: { "Safe D": 0, "Likely D": 0, "Lean D": 0, "Toss-up": 0, "Lean R": 0, "Likely R": 0, "Safe R": 0 }, baseD: 0, baseR: 0, total: 0 };
@@ -623,11 +628,11 @@ footer a { color: inherit; }
       for (const r of list) {
         const split = r.evSplit || { [r.winner]: r.ev };
         for (const [side, n] of Object.entries(split)) {
-          const rt = side === r.winner ? r.rating : "Lean " + side;
+          const rt = side === r.winner ? r.rating : side === "O" ? "Other" : "Lean " + side;
           t.seg[rt] = (t.seg[rt] || 0) + n;
         }
       }
-      t.total = 538;
+      t.total = presTotal();
     } else {
       for (const r of list) t.seg[r.rating]++;
       t.total = chamber === "senate" ? comp.seats || 100 : (comp.D || 0) + (comp.R || 0) + (comp.I || 0) || 50;
@@ -727,7 +732,10 @@ footer a { color: inherit; }
   function renderResultCards() {
     const comp = hist().comp || {};
     const cards = [];
-    if (comp.pres) cards.push({ name: "總統（選舉人票）", D: comp.pres.D.ev, R: comp.pres.R.ev, total: year === "1960" ? 537 : 538, maj: year === "1960" ? 269 : 270, sub: `${comp.pres.D.name} ${comp.pres.D.pct}% · ${comp.pres.R.name} ${comp.pres.R.pct}%（普選票）${comp.pres.O ? ` · ${comp.pres.O.name} ${comp.pres.O.ev} 票` : ""}` });
+    if (comp.pres) {
+      const n = presTotal(), p = comp.pres;
+      cards.push({ name: "總統（選舉人票）", pres: true, D: p.D.ev, R: p.R.ev, total: n, maj: Math.floor(n / 2) + 1, sub: `${p.D.name} ${p.D.pct}% · ${p.R.name} ${p.R.pct}%（普選票）${p.O ? ` · ${p.O.name} ${p.O.ev} 票` : ""}${p.abstain ? ` · ${p.abstain} 票棄權` : ""}` });
+    }
     if (comp.senate) {
       // Before 1959 the Senate had 96 seats (98 after Alaska). I sat with the Democrats, IR with the Republicans
       // (James Buckley, NY Conservative, 1971–77), I0 with neither (Wayne Morse in 1953–55).
@@ -739,7 +747,7 @@ footer a { color: inherit; }
     $("proj").innerHTML = cards.map((c) => {
       // Senate ties go to the Vice President's party (Harris in 2021–25, Vance from 2025).
       const dCtl = c.D >= c.maj || (c.D === c.half && !c.tieR), rCtl = c.R >= c.maj || (c.R === c.half && c.tieR);
-      const ctl = dCtl ? `<span class="ctl" style="background:var(--dem)">${c.total === 538 ? "民主黨勝選" : "民主黨過半"}</span>` : rCtl ? `<span class="ctl" style="background:var(--rep)">${c.total === 538 ? "共和黨勝選" : "共和黨過半"}</span>` : `<span class="ctl" style="background:var(--toss)">無人過半</span>`;
+      const ctl = dCtl ? `<span class="ctl" style="background:var(--dem)">${c.pres ? "民主黨勝選" : "民主黨過半"}</span>` : rCtl ? `<span class="ctl" style="background:var(--rep)">${c.pres ? "共和黨勝選" : "共和黨過半"}</span>` : `<span class="ctl" style="background:var(--toss)">無人過半</span>`;
       return `<div class="pcard"><div class="row1"><span class="ch">${c.name}</span>${ctl}</div>
         <div class="score"><span class="d">${c.D}<small>民主</small></span><span class="r"><small>共和</small>${c.R}</span></div>
         <div class="pbar2" role="img" aria-label="${c.name}：民主 ${c.D}、共和 ${c.R}，過半 ${c.maj}"><span style="width:${(c.D / c.total) * 100}%;background:var(--dem)"></span><span style="width:${(c.R / c.total) * 100}%;background:var(--rep);margin-left:auto"></span><i style="left:calc(${(c.maj / c.total) * 100}% - 1px)"></i></div>
@@ -983,7 +991,7 @@ footer a { color: inherit; }
     }
     const cand = (who, pct, col, won) => `<div class="cand"><span class="who">${esc(who || "–")}${won ? ` <span class="sub">✔ 當選</span>` : ""}</span><span class="pct" style="color:var(${col})">${typeof pct === "number" ? pct + "%" : "–"}</span><div class="pbar"><span style="width:${typeof pct === "number" ? pct : 0}%;background:var(${col})"></span></div></div>`;
     const m = pollMargin(r);
-    const split = r.evSplit ? Object.entries(r.evSplit).map(([k, v]) => (k === "D" ? "民主 " : "共和 ") + v).join("、") : "";
+    const split = r.evSplit ? Object.entries(r.evSplit).map(([k, v]) => ({ D: "民主 ", R: "共和 ", O: "其他 " })[k] + v).join("、") : "";
     return `<h2>${esc(name)} · ${year} ${CH[chamber].name}${r.special ? "（補選）" : ""}${r.oddYear ? `（${r.oddYear} 年）` : ""}</h2>
       <div>${chipFor(r.rating)}${flipTag(r)}</div>
       <div class="cands">${r.winner === "I" && r.other ? cand(r.other.name + `（${r.other.party || "無黨籍"}）`, r.other.pct, "--other", true) : ""}${cand(r.dem, r.demPct, "--dem", r.winner === "D")}${cand(r.rep, r.repPct, "--rep", r.winner === "R")}${r.other && r.winner !== "I" ? cand(r.other.name, r.other.pct, "--other", r.winner === "O") : ""}</div>
@@ -1064,7 +1072,7 @@ footer a { color: inherit; }
         const rt = ratingOf(x.r);
         const right = act ? (chamber === "house" ? headline(x.r).replace(/^已確定 /, "") : actualShort(actualOf(chamber + "-" + x.ab))) : chamber === "house"
           ? `${p === "D" ? (x.r.safeD + x.r.likelyD + x.r.leanD) : (x.r.safeR + x.r.likelyR + x.r.leanR)}/${x.r.seats} 席`
-          : chamber === "pres" ? `${x.r.ev} 票`
+          : chamber === "pres" ? `${x.r.evSplit ? x.r.evSplit[p] || 0 : x.r.ev} 票`
           : (x.m !== null ? fmtM(x.m) : "");
         return `<button class="row" data-st="${x.ab}"><span class="ab">${x.ab}</span><span>${esc(GEO[x.ab].name)}<br>${x.adv === "tilt" ? `<span class="sub">${act ? "計票中 · 目前領先" : "拉鋸 · 民調些微領先"}</span>` : chipFor(rt)}</span><span class="mg">${right}</span></button>`;
       }).join("") || `<p class="sub">目前沒有${name}優勢州。</p>`}</div>`;
@@ -1228,6 +1236,9 @@ footer a { color: inherit; }
     const gn = gc ? (gc.D || 0) + (gc.R || 0) + (gc.I || 0) : 50;
     CH.gov.majority = Math.floor(gn / 2) + 1;
     CH.gov.note = `${gn} 州州長`;
+    const pn = y === "2026" ? 538 : presTotal();
+    CH.pres.majority = Math.floor(pn / 2) + 1;
+    CH.pres.note = `${pn} 張選舉人票，過半 ${CH.pres.majority}`;
     DGEO = y === "2026" ? DGEO_LIVE : HIST[y].dgeo;
     RATING_ZH = y === "2026" ? RATING_ZH_FORECAST : RATING_ZH_RESULT;
     if (!hasChamber(chamber)) chamber = ["senate", "pres", "house", "gov"].find(hasChamber) || "senate";
