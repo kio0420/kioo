@@ -5,17 +5,20 @@
     python3 -I taipei-bus-pulse/scripts/build_pages.py "" dist/taipei-bus-pulse-beta --beta
     python3 -I taipei-bus-pulse/scripts/build_pages.py "" dist/taipei-bus-pulse-gamma --gamma
 
-With --beta it builds the test copy from web-beta/ instead: the same map plus the historical
-statistics page (stats.html), whose JSON files (written by `tbp export-stats` on the machine
-that collects data) are copied from web-beta/stats-data/ after a sanity check. With
---stats-data=DIR a newer export in DIR (the weekday sampling of tbp-sample.yml, fetched by
-deploy.yml) is used instead when it passes the same check; DIR may hold weekday/ and
-weekend/ exports, published in stats-data/ and stats-data-weekend/. The committed sample is
-always published in stats-data-sample/ as well and the page offers every set it finds.
+With --beta it builds the test copy from web-beta/ instead, and with --gamma the gamma copy
+from web-gamma/. Every copy has the historical statistics page (stats.html), whose JSON files
+(written by `tbp export-stats` on the machine that collects data) are copied from
+web-beta/stats-data/ after a sanity check. With --stats-data=DIR a newer export in DIR (the
+weekday sampling of tbp-sample.yml, fetched by deploy.yml) is used instead when it passes the
+same check; DIR may hold weekday/ and weekend/ exports, published in stats-data/ and
+stats-data-weekend/. The committed sample is always published in stats-data-sample/ as well
+and the page offers every set it finds.
 
-With --gamma it builds the gamma copy from web-gamma/ the same way; it has no committed
-sample of its own and publishes the beta's. The gamma's fixes, metro and trip planner changes
-were moved into web-beta/ on 2026-12-16, so the two copies now differ only in their labels.
+Moves between the copies (they differ only in their labels after each move):
+- 2026-12-16: the gamma's fixes, metro and trip planner changes went into web-beta/.
+- 2026-12-17: the beta's trip planner, stats page and metro went into the main copy web/, and
+  the gamma's 資料分析 page, 常用站牌 / 到站提醒 / 異常警示 went into web-beta/. The beta and
+  gamma publish the same analysis results, from web-gamma/analysis/ (tbp-analysis.yml).
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -24,7 +27,7 @@ these that is valid: the live GetStop file, the snapshot currently published on 
 (so a broken source never replaces a good copy), the seed committed in scripts/stop-seeds/.
 A city with no valid source is skipped with a warning; the build never fails because of it.
 
-Copies web/{index.html,app.js,style.css} and writes config.js. When an API base URL is
+Copies the copy's files (MAIN_FILES, BETA_FILES) and writes config.js. When an API base URL is
 given it must be an https:// URL; its origin is added to the page's CSP connect-src so the
 map may call it (otherwise the CSP would block every API request). Standard library only.
 """
@@ -46,9 +49,11 @@ from urllib.parse import urlsplit
 WEB = Path(__file__).resolve().parents[1] / "web"
 WEB_BETA = Path(__file__).resolve().parents[1] / "web-beta"
 WEB_GAMMA = Path(__file__).resolve().parents[1] / "web-gamma"
-FILES = ("index.html", "app.js", "style.css")
-BETA_FILES = (
-    *FILES,
+# Since 2026-12-17 the main copy has the trip planner and the stats page (the beta of 12-16).
+MAIN_FILES = (
+    "index.html",
+    "app.js",
+    "style.css",
     "planner.js",
     "planner-ui.js",
     "stats.html",
@@ -57,16 +62,18 @@ BETA_FILES = (
     "stats-clean.js",
     "mrt-trtc.json",
 )
-# Since 2026-12-16 the beta holds everything the gamma copy had; the gamma copy adds the
-# 資料分析 page, 常用站牌 / 到站提醒 / 異常警示 and their result files (analysis/).
-GAMMA_FILES = (
-    *BETA_FILES,
+# Since 2026-12-17 the beta holds everything the gamma copy had: the 資料分析 page,
+# 常用站牌 / 到站提醒 / 異常警示 and the analysis results (analysis/).
+BETA_FILES = (
+    *MAIN_FILES,
     "analysis.html",
     "analysis.js",
     "analysis.css",
     "extras.js",
     "extras-core.js",
 )
+GAMMA_FILES = BETA_FILES
+ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; beta and gamma share it
 GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
 STATS_DIR = "stats-data"
 SAMPLE_DIR = "stats-data-sample"
@@ -261,32 +268,31 @@ def build(
     api_base = api_base.strip().rstrip("/")
     out.mkdir(parents=True, exist_ok=True)
     web = WEB_GAMMA if gamma else WEB_BETA if beta else WEB
-    for name in GAMMA_FILES if gamma else BETA_FILES if beta else FILES:
+    for name in GAMMA_FILES if gamma else BETA_FILES if beta else MAIN_FILES:
         shutil.copyfile(web / name, out / name)
-    if gamma:
+    if beta or gamma:
         # Results of tbp-analysis.yml (src/tbp/analysis/gamma.py); the page says if one is gone.
         (out / "analysis").mkdir(exist_ok=True)
         for name in GAMMA_ANALYSIS:
-            src = web / "analysis" / name
+            src = ANALYSIS_SRC / name
             if src.is_file():
                 shutil.copyfile(src, out / "analysis" / name)
             else:
                 print(f"::warning::analysis/{name} missing", file=sys.stderr)
-    if beta or gamma:
-        sample = WEB_BETA / STATS_DIR  # the gamma copy publishes the beta's sample
-        # The committed sample stays available in stats-data-sample/ (the page can switch to
-        # it); stats-data/ gets the newer export (e.g. from tbp-sample.yml) when there is a
-        # valid one, otherwise the committed sample as well.
-        copy_stats_data(sample, out, SAMPLE_DIR)
-        weekday = weekend = None
-        if stats_src and stats_src.is_dir():
-            split = (stats_src / "weekday").is_dir() or (stats_src / "weekend").is_dir()
-            weekday = stats_src / "weekday" if split else stats_src
-            weekend = stats_src / "weekend" if split else None
-        if weekend and weekend.is_dir():
-            copy_stats_data(weekend, out, WEEKEND_DIR)
-        if not (weekday and weekday.is_dir() and copy_stats_data(weekday, out)):
-            copy_stats_data(sample, out)
+    sample = WEB_BETA / STATS_DIR  # every copy publishes the beta's committed sample
+    # The committed sample stays available in stats-data-sample/ (the page can switch to it);
+    # stats-data/ gets the newer export (e.g. from tbp-sample.yml) when there is a valid one,
+    # otherwise the committed sample as well.
+    copy_stats_data(sample, out, SAMPLE_DIR)
+    weekday = weekend = None
+    if stats_src and stats_src.is_dir():
+        split = (stats_src / "weekday").is_dir() or (stats_src / "weekend").is_dir()
+        weekday = stats_src / "weekday" if split else stats_src
+        weekend = stats_src / "weekend" if split else None
+    if weekend and weekend.is_dir():
+        copy_stats_data(weekend, out, WEEKEND_DIR)
+    if not (weekday and weekday.is_dir() and copy_stats_data(weekday, out)):
+        copy_stats_data(sample, out)
     html = (out / "index.html").read_text(encoding="utf-8")
     if html.count(CONNECT_SRC) != 1:
         raise RuntimeError("index.html: expected exactly one CSP connect-src directive")

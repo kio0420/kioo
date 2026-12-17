@@ -1,9 +1,9 @@
 name: taipei-bus-pulse gamma analyses
 
-# Runs the three analyses of the gamma site's analysis page (web-gamma/analysis.html) on the
-# rolling history that tbp-sample.yml keeps as a workflow artifact, and commits the small
-# result files (web-gamma/analysis/*.json) to the branch it ran on. Raw data is only read
-# inside the runner and is never committed. On main it only uploads the results as an
+# Runs the three analyses of the analysis page (analysis.html of the beta and gamma copies) on
+# the rolling history that tbp-sample.yml keeps as a workflow artifact, and commits the small
+# result files (web-gamma/analysis/*.json; both copies publish them) to the branch it ran on.
+# Raw data is only read inside the runner and is never committed. On main it only uploads the results as an
 # artifact: changes to main go through a pull request.
 # Read-only for the sampling: it never changes or deletes tbp-sample.yml's artifacts.
 on:

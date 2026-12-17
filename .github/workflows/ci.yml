@@ -56,8 +56,10 @@ jobs:
         run: node --test scripts/ancient-world-rulers.test.mjs
       - name: Ancient world wars data tests
         run: node --test scripts/ancient-world-wars.test.mjs
-      - name: Bus map beta unit tests (trip planner, metro, stats clean-up)
-        run: node --test taipei-bus-pulse/web-beta/planner.test.mjs taipei-bus-pulse/web-beta/planner-mrt.test.mjs taipei-bus-pulse/web-beta/stats-clean.test.mjs
+      - name: Bus map unit tests (trip planner, metro, stats clean-up)
+        run: node --test taipei-bus-pulse/web/planner.test.mjs taipei-bus-pulse/web/planner-mrt.test.mjs taipei-bus-pulse/web/stats-clean.test.mjs
+      - name: Bus map beta unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
+        run: node --test taipei-bus-pulse/web-beta/planner.test.mjs taipei-bus-pulse/web-beta/planner-mrt.test.mjs taipei-bus-pulse/web-beta/stats-clean.test.mjs taipei-bus-pulse/web-beta/planner-gamma.test.mjs taipei-bus-pulse/web-beta/extras-core.test.mjs
       - name: Bus map gamma unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
         run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/planner-mrt.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs taipei-bus-pulse/web-gamma/planner-gamma.test.mjs taipei-bus-pulse/web-gamma/extras-core.test.mjs
       - name: Python syntax (council, election-map, china-map, ancient-world wars)
@@ -75,12 +77,18 @@ jobs:
             echo "::error::build_pages.py accepted an http:// API base"; exit 1
           fi
           grep -q 'integrity="sha384-' taipei-bus-pulse/web/index.html
-          grep -q 'Content-Security-Policy' taipei-bus-pulse/web/index.html
+          for f in index.html stats.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web/$f"; done
+          test -f /tmp/bus-ok/stats.html
+          test -f /tmp/bus-ok/planner.js
+          test -f /tmp/bus-ok/mrt-trtc.json
+          test -f /tmp/bus-ok/stats-data/stats.json
           python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-beta --beta
           test -f /tmp/bus-beta/stats.html
           test -f /tmp/bus-beta/stats-clean.js
           test -f /tmp/bus-beta/mrt-trtc.json
-          for f in index.html stats.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-beta/$f"; done
+          test -f /tmp/bus-beta/analysis.html
+          test -f /tmp/bus-beta/analysis/own-eta.json
+          for f in index.html stats.html analysis.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-beta/$f"; done
           python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-gamma --gamma
           test -f /tmp/bus-gamma/stats-clean.js
           test -f /tmp/bus-gamma/mrt-trtc.json

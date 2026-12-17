@@ -11,11 +11,18 @@ import {
   scheduledWait,
   taipeiClock,
   clockFromLocal,
+  segmentRideCum,
+  indexSegments,
+  reachable,
+  isochroneCells,
   DEFAULTS,
 } from "./planner.js";
 
 const LEG_COLORS = ["#0b6bcb", "#d9480f", "#7048e8"]; // bus legs; metro legs use the line colour
 const WALK_COLOR = "#5d6b7c";
+// Gamma: isochrone bands (15 / 30 / 45 minutes), darkest for the nearest.
+const ISO_BANDS = [900, 1800, 2700];
+const ISO_COLORS = ["#2b8a3e", "#f59f00", "#e8590c"];
 const FIELDS = { o: { badge: "A", name: "起點" }, d: { badge: "B", name: "終點" } };
 
 const minutes = (sec) => Math.max(1, Math.round(sec / 60));
@@ -42,6 +49,7 @@ export function initPlanner(ctx) {
     index: null,
     netLoad: null,
     statsLoad: null, // gamma: stats.json copies, read once; the speed is picked per trip time
+    segLoad: new Map(), // gamma: stats dir -> Promise<Map> of per-segment speeds (both cities)
     dataNote: "", // gamma: missing city or stop snapshot, shown under the results
     options: [],
     sel: -1,
@@ -55,7 +63,21 @@ export function initPlanner(ctx) {
     map.addSource("plan-ride", { type: "geojson", data: emptyFc() });
     map.addSource("plan-walk", { type: "geojson", data: emptyFc() });
     map.addSource("plan-pts", { type: "geojson", data: emptyFc() });
+    map.addSource("plan-iso", { type: "geojson", data: emptyFc() });
     const before = map.getLayer("buses") ? "buses" : undefined;
+    map.addLayer(
+      {
+        id: "plan-iso",
+        type: "fill",
+        source: "plan-iso",
+        paint: {
+          "fill-color": ["match", ["get", "band"], 0, ISO_COLORS[0], 1, ISO_COLORS[1], ISO_COLORS[2]],
+          "fill-opacity": 0.32,
+          "fill-antialias": false,
+        },
+      },
+      before,
+    );
     map.addLayer(
       {
         id: "plan-ride",
@@ -115,9 +137,11 @@ export function initPlanner(ctx) {
     map.getSource("plan-walk").setData({ type: "FeatureCollection", features: walk });
     map.getSource("plan-pts").setData({ type: "FeatureCollection", features: pts });
   }
+  const setIso = (features) => map.getSource("plan-iso")?.setData({ type: "FeatureCollection", features });
   const clearDrawing = () => {
     S.drawToken++;
     setSources([], [], []);
+    setIso([]);
   };
 
   // ------------------------------------------------------------ markers and points
@@ -286,6 +310,68 @@ export function initPlanner(ctx) {
     return null;
   }
 
+  // Gamma: per-segment speeds from the same sampling as the average speed (weekend first on
+  // holidays). Both cities of the first set that has any are merged into one Map.
+  function loadSegmentsFrom(dir) {
+    if (!S.segLoad.has(dir)) {
+      S.segLoad.set(
+        dir,
+        Promise.all(
+          ["TPE", "NTPC"].map((c) =>
+            fetch(`./${dir}/segments-${c}.json`)
+              .then((res) => (res.ok ? res.json() : null))
+              .catch(() => null),
+          ),
+        ).then((all) => {
+          const m = new Map();
+          for (const j of all) if (j) indexSegments(j, m);
+          return m;
+        }),
+      );
+    }
+    return S.segLoad.get(dir);
+  }
+  async function loadSegments(clock) {
+    const order = clock.holiday ? ["stats-data-weekend", "stats-data", "stats-data-sample"] : ["stats-data", "stats-data-sample"];
+    for (const dir of order) {
+      const m = await loadSegmentsFrom(dir);
+      if (m.size) return { segs: m, weekend: dir.endsWith("weekend") };
+    }
+    return null;
+  }
+  // The trip's hour, the average speed and, where there is data, each segment's own speed.
+  async function speedModel(clock) {
+    const [speed, seg] = await Promise.all([loadSpeed(clock), loadSegments(clock)]);
+    // The stats speed is straight-line distance between stops over time, while ride
+    // distances already include the rideDetour factor: scale it so it is not counted twice.
+    const speedKmh = speed ? speed.kmh * DEFAULTS.rideDetour : DEFAULTS.speedKmh;
+    const hour = Math.floor(clock.min / 60) % 24;
+    const rideCum = seg ? segmentRideCum(seg.segs, hour, speedKmh / DEFAULTS.rideDetour) : undefined;
+    return { speed, speedKmh, rideCum, segs: seg?.segs ?? null };
+  }
+  // Share of the shown bus segments that rode at their own measured speed.
+  function segShare(opts, model) {
+    if (!model?.rideCum || !S.net) return null;
+    let own = 0;
+    let all = 0;
+    const seen = new Set();
+    for (const opt of opts) {
+      for (const l of opt.legs) {
+        if (l.type !== "ride" || l.mrt) continue;
+        // Parallel routes merged into one option count by the route drawn for it.
+        const rd = S.net.rds[l.rd];
+        const key = `${l.rd}:${l.boardIdx}:${l.alightIdx}`;
+        if (!rd || seen.has(key)) continue;
+        seen.add(key);
+        for (let i = l.boardIdx + 1; i <= l.alightIdx; i++) {
+          all++;
+          if (model.rideCum.known(rd, i)) own++;
+        }
+      }
+    }
+    return all ? { own, all } : null;
+  }
+
   // ------------------------------------------------------------ departure time (gamma)
   function departure() {
     if ($("pl-when").value !== "at") return { now: true, clock: taipeiClock() };
@@ -395,12 +481,12 @@ export function initPlanner(ctx) {
     }
     if (my !== S.token) return;
     const dep = departure();
-    const speed = await loadSpeed(dep.clock);
+    S.dep = dep;
+    const model = await speedModel(dep.clock);
     if (my !== S.token) return;
-    // The stats speed is straight-line distance between stops over time, while ride
-    // distances already include the rideDetour factor: scale it so it is not counted twice.
-    const speedKmh = speed ? speed.kmh * DEFAULTS.rideDetour : DEFAULTS.speedKmh;
-    const common = { speedKmh, clock: dep.clock, maxOptions: 10 };
+    const { speedKmh } = model;
+    // Gamma: buses ride each segment at its own measured speed where there is one.
+    const common = { speedKmh, clock: dep.clock, maxOptions: 10, rideCum: model.rideCum };
     const { o, d } = S.pts;
     await nextFrame();
     if (my !== S.token) return;
@@ -408,18 +494,82 @@ export function initPlanner(ctx) {
     // routes tell which live data to read), one more with live arrivals: not three runs.
     const first = plan(net, o, d, common);
     if (dep.now && first.options.some((x) => !x.walkOnly)) {
-      render(first, false, speed, dep);
+      render(first, false, model, dep);
       const live = await fetchLive(first.options);
       if (my !== S.token) return;
       await nextFrame();
       if (my !== S.token) return;
-      render(plan(net, o, d, { ...common, waitFn: liveWait(live, dep.clock, { ...DEFAULTS, speedKmh }) }), true, speed, dep);
+      render(plan(net, o, d, { ...common, waitFn: liveWait(live, dep.clock, { ...DEFAULTS, speedKmh }) }), true, model, dep);
     } else {
-      render(first, true, speed, dep);
+      render(first, true, model, dep);
     }
   }
 
-  function render(r, final, speed, dep) {
+  // Gamma: isochrone from A: where buses, the metro and walking get you in 15 / 30 / 45
+  // minutes from the chosen departure time (timetable waits, no live arrivals).
+  async function runIso() {
+    const my = ++S.token;
+    clearResults();
+    setMsg("計算等時圈中…（首次需下載站牌資料）", "info");
+    let net;
+    try {
+      net = await ensureNetwork();
+    } catch (err) {
+      if (my === S.token) setMsg(`站牌資料載入失敗：${err.message}`, "warn");
+      return;
+    }
+    if (my !== S.token) return;
+    const dep = departure();
+    S.dep = dep;
+    const model = await speedModel(dep.clock);
+    if (my !== S.token) return;
+    await nextFrame();
+    if (my !== S.token) return;
+    const origin = S.pts.o;
+    const r = reachable(net, origin, { speedKmh: model.speedKmh, clock: dep.clock, rideCum: model.rideCum, maxSec: ISO_BANDS.at(-1) });
+    const iso = isochroneCells(origin, r.points, ISO_BANDS);
+    const km2 = (cells) => (cells * iso.cellM * iso.cellM) / 1e6;
+    let cum = 0;
+    const rows = iso.bands.map((b, i) => {
+      cum += b.cells;
+      const stops = r.points.filter((p) => p.sec <= b.sec).length;
+      return `<li class="pl-iso-row"><span class="pl-iso-sw iso-${i}" aria-hidden="true"></span><b>${b.sec / 60} 分鐘內</b><span>約 ${km2(cum).toFixed(1)} 平方公里，${stops} 個站牌</span></li>`;
+    });
+    setMsg(r.points.length ? "" : "起點附近 600 公尺內沒有可以搭的公車或捷運，只畫出走路範圍", r.points.length ? "" : "warn");
+    $("pl-results").innerHTML = rows.join("");
+    const feats = [];
+    let w = Infinity;
+    let so = Infinity;
+    let e = -Infinity;
+    let n = -Infinity;
+    iso.bands.forEach((b, band) => {
+      for (const [x0, y0, x1, y1] of b.rects) {
+        feats.push({ type: "Feature", properties: { band }, geometry: { type: "Polygon", coordinates: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]] } });
+        w = Math.min(w, x0);
+        so = Math.min(so, y0);
+        e = Math.max(e, x1);
+        n = Math.max(n, y1);
+      }
+    });
+    if (ctx.mapUsable()) {
+      await layersReady;
+      if (my !== S.token) return;
+      setIso(feats);
+      if (Number.isFinite(w)) map.fitBounds([[w, so], [e, n]], { padding: 40, duration: 600 });
+    }
+    const note = $("pl-note");
+    note.hidden = false;
+    note.textContent = [
+      `以${dep.now ? "現在" : ` ${clockText(dep.clock.min)}`}（${dep.clock.holiday ? "假日" : "平日"}）從 A 出發計算，最多轉乘兩次`,
+      "候車時間依各路線公告的首末班和班距估算，不套用即時到站",
+      model.speed ? `乘車時間用實測的站間車速，沒有資料的站間用平均時速約 ${Math.round(model.speed.kmh)} km/h` : `乘車時間以時速 ${DEFAULTS.speedKmh} km/h 估算`,
+      "下車後最多再走 600 公尺，步行以直線距離換算，格子約 200 公尺見方",
+      ...(S.dataNote ? [S.dataNote] : []),
+    ].join("；");
+  }
+
+  function render(r, final, model, dep) {
+    const speed = model.speed;
     const opts = r.options.slice(0, SHOW_OPTIONS);
     S.options = opts;
     S.dep = dep;
@@ -445,6 +595,14 @@ export function initPlanner(ctx) {
           ? `乘車時間以${speed.weekend ? "假日" : "平日"}${speed.exact ? "該時段" : ` ${speed.hour} 點（最接近的取樣時段）`}的公車平均時速約 ${Math.round(speed.kmh)} km/h（站間直線距離）估算`
           : `乘車時間以時速 ${DEFAULTS.speedKmh} km/h 估算`,
       );
+      const share = segShare(opts, model);
+      if (share) {
+        parts.push(
+          share.own
+            ? `其中 ${Math.round((share.own / share.all) * 100)}% 的站間改用該站間實測的平均車速（${share.own}/${share.all} 段）`
+            : "這些路段沒有足夠的實測車速，全程用平均車速",
+        );
+      }
       parts.push("候車時間依各路線公告的首末班和班距估算");
     }
     if (rides.some((l) => l.mrt)) {
@@ -609,6 +767,10 @@ export function initPlanner(ctx) {
   $("plan-open").addEventListener("click", () => (S.open ? close() : open()));
   $("pl-close").addEventListener("click", close);
   $("pl-swap").addEventListener("click", swap);
+  $("pl-iso").addEventListener("click", () => {
+    if (S.pts.o) runIso();
+    else setMsg("請先設定起點（A）", "warn");
+  });
   $("pl-go").addEventListener("click", () => {
     if (S.pts.o && S.pts.d) runPlan();
     else setMsg("請先設定起點和終點", "warn");

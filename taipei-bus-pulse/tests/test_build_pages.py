@@ -133,48 +133,66 @@ def test_committed_seeds_are_valid(bp: ModuleType, city: str) -> None:
     assert len(snap["stops"]) > 25_000
 
 
-def test_beta_build_has_stats_page_and_leaves_main_alone(bp: ModuleType, tmp_path: Path) -> None:
+def test_main_build_has_planner_and_stats_but_no_analysis(bp: ModuleType, tmp_path: Path) -> None:
+    # since 2026-12-17 the main copy has the beta's trip planner and stats page
     bp.build("", tmp_path / "main")
-    bp.build("", tmp_path / "beta", beta=True)
-    main = {p.name for p in (tmp_path / "main").iterdir()}
-    beta = {p.name for p in (tmp_path / "beta").iterdir()}
-    assert "stats.html" not in main
-    assert {"index.html", "stats.html", "stats.js", "stats.css", "config.js"} <= beta
-    assert "./stats.html" in (tmp_path / "beta" / "index.html").read_text(encoding="utf-8")
-    assert "stats.html" not in (tmp_path / "main" / "index.html").read_text(encoding="utf-8")
-
-
-def test_gamma_build_has_its_own_files_and_the_beta_sample(bp: ModuleType, tmp_path: Path) -> None:
-    bp.build("", tmp_path / "gamma", gamma=True)
-    gamma = tmp_path / "gamma"
-    names = {p.name for p in gamma.iterdir()}
+    main = tmp_path / "main"
+    names = {p.name for p in main.iterdir()}
     assert {
         "index.html",
         "stats.html",
         "stats.js",
         "stats-clean.js",
-        "config.js",
+        "planner.js",
+        "planner-ui.js",
         "mrt-trtc.json",
-        "analysis.html",
-        "analysis.js",
-        "analysis.css",
-        "extras.js",
-        "extras-core.js",
+        "config.js",
     } <= names
-    for name in ("own-eta.json", "eta-error.json", "bunching.json"):
-        assert (gamma / "analysis" / name).is_file()
-    assert "伽瑪版" in (gamma / "index.html").read_text(encoding="utf-8")
-    assert "./analysis.html" in (gamma / "index.html").read_text(encoding="utf-8")
-    assert (gamma / "stats-data" / "stats.json").is_file()
-    assert (gamma / "stats-data-sample" / "stats.json").is_file()
-    # the beta copy is still built from web-beta/, and since 2026-12-16 it has the gamma's files
-    bp.build("", tmp_path / "beta", beta=True)
-    beta = tmp_path / "beta"
-    assert "伽瑪版" not in (beta / "index.html").read_text(encoding="utf-8")
-    assert "測試版" in (beta / "index.html").read_text(encoding="utf-8")
-    assert (beta / "stats-clean.js").is_file()
-    assert (beta / "mrt-trtc.json").is_file()
-    assert not (beta / "analysis.html").exists()
+    html = (main / "index.html").read_text(encoding="utf-8")
+    assert "./stats.html" in html
+    assert "測試版" not in html and "伽瑪版" not in html
+    assert "測試版" not in (main / "stats.html").read_text(encoding="utf-8")
+    assert "analysis.html" not in names
+    assert "./analysis.html" not in html
+    assert (main / "stats-data" / "stats.json").is_file()
+    assert (main / "stats-data-sample" / "stats.json").is_file()
+
+
+def test_beta_and_gamma_builds_have_the_analysis_page(bp: ModuleType, tmp_path: Path) -> None:
+    for label, flag in (("測試版", "beta"), ("伽瑪版", "gamma")):
+        bp.build("", tmp_path / flag, **{flag: True})
+        out = tmp_path / flag
+        names = {p.name for p in out.iterdir()}
+        assert {
+            "index.html",
+            "stats.html",
+            "stats.js",
+            "stats-clean.js",
+            "config.js",
+            "mrt-trtc.json",
+            "analysis.html",
+            "analysis.js",
+            "analysis.css",
+            "extras.js",
+            "extras-core.js",
+        } <= names
+        for name in ("own-eta.json", "eta-error.json", "bunching.json"):
+            assert (out / "analysis" / name).is_file()
+        html = (out / "index.html").read_text(encoding="utf-8")
+        assert label in html
+        assert "./analysis.html" in html
+        assert label in (out / "analysis.html").read_text(encoding="utf-8")
+        assert (out / "stats-data" / "stats.json").is_file()
+        assert (out / "stats-data-sample" / "stats.json").is_file()
+    assert "伽瑪版" not in (tmp_path / "beta" / "index.html").read_text(encoding="utf-8")
+
+
+def test_copies_differ_only_in_their_labels() -> None:
+    root = Path(__file__).resolve().parents[1]
+    for name in sorted(p.name for p in (root / "web-gamma").iterdir() if p.is_file()):
+        gamma = (root / "web-gamma" / name).read_bytes().replace("伽瑪版".encode(), b"X")
+        beta = (root / "web-beta" / name).read_bytes().replace("測試版".encode(), b"X")
+        assert beta == gamma, name
 
 
 def stats_dir(tmp_path: Path, **files: Any) -> Path:

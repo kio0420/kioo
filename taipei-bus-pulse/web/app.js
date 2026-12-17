@@ -1,7 +1,8 @@
 // 臺北公車脈動 – live map of Taipei City and New Taipei City buses. Plain ES module, no build step.
 import { API_BASE, DATA_MODE } from "./config.js";
+import { initPlanner } from "./planner-ui.js";
 
-const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市" };
+const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市", MRT: "捷運" };
 const routeKey = (r) => `${r.city}:${r.route_id}`;
 const POLL_MS = 20000;
 const MAX_BUS_AGE_S = 300;
@@ -164,6 +165,70 @@ function memo(cache, key, load) {
   return cache.get(key);
 }
 
+// Road-following paths between consecutive stops, traced from GPS fixes collected by the
+// collector (`tbp export-stats` writes stats-data/shapes-<CITY>.json). Optional: without it
+// a route is drawn stop to stop in straight lines.
+const shapeLoads = new Map();
+function loadShapes(city) {
+  if (!shapeLoads.has(city)) {
+    shapeLoads.set(
+      city,
+      // The committed sample and the automatic exports, merged (later ones win).
+      Promise.all(
+        ["stats-data-sample", "stats-data-weekend", "stats-data"].map((dir) =>
+          fetch(`./${dir}/shapes-${city}.json`, { cache: "no-cache" })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((o) => (o && typeof o.shapes === "object" ? o.shapes : {}))
+            .catch(() => ({})),
+        ),
+      ).then((all) => Object.assign({}, ...all)),
+    );
+  }
+  return shapeLoads.get(city);
+}
+
+// Stop list -> polyline, using a traced path between two stops where there is one.
+function routePath(list, shapes) {
+  const coords = [];
+  let traced = 0;
+  list.forEach((s, i) => {
+    coords.push([s.lon, s.lat]);
+    const next = list[i + 1];
+    const mid = next && shapes?.[`${s.stop_id}-${next.stop_id}`];
+    if (mid) {
+      coords.push(...mid);
+      traced++;
+    }
+  });
+  return { coords, traced, pairs: Math.max(0, list.length - 1) };
+}
+
+// Gamma: first/last bus and headway fields of GetRoute, kept for the trip planner. A route
+// has one row per sub route x operator: take the earliest first bus, the latest last bus
+// (a last bus before 04:00 counts as after midnight) and the first headway given.
+const TIME_FIELDS = ["goFirstBusTime", "backFirstBusTime", "holidayGoFirstBusTime", "holidayBackFirstBusTime"];
+const LAST_FIELDS = ["goLastBusTime", "backLastBusTime", "holidayGoLastBusTime", "holidayBackLastBusTime"];
+const HEADWAY_FIELDS = ["peakHeadway", "offPeakHeadway", "holidayPeakHeadway", "holidayOffPeakHeadway"];
+function mergeTimes(t, row) {
+  const val = (f) => {
+    const v = String(row[f] ?? "").trim();
+    return /^\d{3,4}$/.test(v) ? v.padStart(4, "0") : null;
+  };
+  const late = (v) => (Number(v) < 400 ? Number(v) + 2400 : Number(v));
+  for (const f of TIME_FIELDS) {
+    const v = val(f);
+    if (v && (!t[f] || Number(v) < Number(t[f]))) t[f] = v;
+  }
+  for (const f of LAST_FIELDS) {
+    const v = val(f);
+    if (v && (!t[f] || late(v) > late(t[f]))) t[f] = v;
+  }
+  for (const f of HEADWAY_FIELDS) {
+    const v = String(row[f] ?? "").trim();
+    if (v && !t[f]) t[f] = v;
+  }
+}
+
 class DirectSource {
   constructor() {
     this.label = "直連開放資料";
@@ -202,12 +267,17 @@ class DirectSource {
         }
         const p = String(r.providerName ?? "").trim();
         if (p && !route.providers.includes(p)) route.providers.push(p);
+        mergeTimes((route.times ??= {}), r);
       }
     });
   }
   async routes() {
     // One city failing must not hide the other city's routes.
     const results = await Promise.allSettled(this.cities.map((c) => this._loadCityRoutes(c)));
+    // Gamma: remember which cities are missing, so the trip planner can say so.
+    this.routeErrors = Object.fromEntries(
+      results.flatMap((r, i) => (r.status === "rejected" ? [[this.cities[i], r.reason?.message ?? String(r.reason)]] : [])),
+    );
     const failed = results.filter((r) => r.status === "rejected");
     if (failed.length === results.length) throw failed[0].reason;
     return [...this.routeByKey.values()];
@@ -313,6 +383,28 @@ class DirectSource {
     const all = byRoute.get(route.route_id) ?? [];
     const pick = (gb) => all.filter((s) => (gb === 1 ? s.go_back === 1 : s.go_back !== 1));
     return { city: route.city, route_id: route.route_id, name_zh: route.name_zh, go: pick(0), back: pick(1), snapshot };
+  }
+  // Every route's stop lists for both cities (the trip planner indexes them once).
+  async allStops(onProgress) {
+    await this.routes();
+    const byCity = {};
+    const errors = [];
+    const res = await Promise.allSettled(this.cities.map((c) => this._loadCityStops(c, onProgress)));
+    const failedCities = {};
+    const snapshots = {};
+    res.forEach((r, i) => {
+      if (r.status === "fulfilled") {
+        byCity[this.cities[i]] = r.value.byRoute;
+        if (r.value.snapshot) snapshots[this.cities[i]] = r.value.snapshot;
+      } else {
+        errors.push(r.reason);
+        failedCities[this.cities[i]] = r.reason?.message ?? String(r.reason);
+      }
+    });
+    if (!Object.keys(byCity).length) throw errors[0];
+    // Gamma: which cities failed (stops or routes) and which came from the published snapshot.
+    for (const [c, msg] of Object.entries(this.routeErrors ?? {})) failedCities[c] ??= msg;
+    return { byCity, failed: errors.map((e) => e.message), failedCities, snapshots };
   }
   async eta(route) {
     const cached = this.etaCache.get(route.city);
@@ -475,28 +567,104 @@ const state = {
   eta: new Map(),
   timer: null,
   mapReady: false,
+  pendingGeo: null, // newest bus positions, drawn when the map is ready
   failures: 0,
   selectedBus: null, // "CITY:bus_id" of the clicked bus, drawn in red
   popup: null,
+  shapes: null, // traced stop-to-stop paths of the selected route's city
+  paths: { go: null, back: null }, // drawn polylines of the selected route
 };
 
-const map = new maplibregl.Map({
-  container: "map",
-  style: STYLE_URL,
-  center: [121.5, 25.03], // covers Taipei City and New Taipei City
-  zoom: 11,
-  attributionControl: { compact: true },
-});
-map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "bottom-right");
-map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), "bottom-right");
+let planner = null;
+
+// Gamma: the map is optional. When MapLibre (unpkg), WebGL or the base map style is not
+// available, route search, stop lists and arrival estimates still work and a note says why.
+function webglSupported() {
+  try {
+    const c = document.createElement("canvas");
+    return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+// Stand-in for the map when it cannot be created: every method is a harmless no-op.
+function nullMap() {
+  const stub = new Proxy(function () {}, {
+    get: (_t, key) => (key === "then" ? undefined : () => stub),
+    set: () => true,
+    apply: () => stub,
+  });
+  return stub;
+}
+
+function showMapNote(msg) {
+  const el = $("map-note");
+  if (!el) return;
+  el.textContent = msg;
+  el.hidden = !msg;
+}
+
+// On phones the panel is a bottom sheet over the map: keep controls and fitted routes above it.
+// Gamma: set up before the map, so the legend sits above the sheet even if the map fails
+// (in the beta a map error stopped the script before this ran, and the legend covered the hint).
+const mobileQuery = window.matchMedia("(max-width: 720px)");
+function panelInset() {
+  return mobileQuery.matches ? $("panel").offsetHeight : 0;
+}
+function syncPanelInset() {
+  document.documentElement.style.setProperty("--panel-h", `${panelInset()}px`);
+}
+new ResizeObserver(syncPanelInset).observe($("panel"));
+mobileQuery.addEventListener("change", syncPanelInset);
+syncPanelInset();
+
+function createMap() {
+  if (typeof maplibregl === "undefined") throw new Error("地圖程式庫沒有載入（可能被網路或外掛封鎖）");
+  if (!webglSupported()) throw new Error("這個瀏覽器或裝置不支援 WebGL");
+  const m = new maplibregl.Map({
+    container: "map",
+    style: STYLE_URL,
+    center: [121.5, 25.03], // covers Taipei City and New Taipei City
+    zoom: 11,
+    attributionControl: { compact: true },
+  });
+  m.addControl(new maplibregl.NavigationControl({ showCompass: true }), "bottom-right");
+  m.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), "bottom-right");
+  return m;
+}
+
+let map;
+let mapFailed = false;
+try {
+  map = createMap();
+} catch (err) {
+  mapFailed = true;
+  map = nullMap();
+  $("legend").hidden = true;
+  showMapNote(`地圖無法顯示：${err.message}。仍可搜尋路線、查看站序與預估到站。`);
+}
 
 const mapLoaded = new Promise((resolve) => {
+  if (mapFailed) return; // never resolves: nothing waits on it for data (see refresh)
   map.on("load", () => {
     setupLayers(map);
     state.mapReady = true;
+    showMapNote("");
+    if (state.pendingGeo) motion.update(state.pendingGeo);
+    drawRoute();
     resolve();
   });
 });
+if (!mapFailed) {
+  map.on("error", (e) => {
+    if (state.mapReady) return; // a missing tile later on is not worth a note
+    showMapNote(`底圖載入失敗（${e?.error?.message ?? "未知原因"}）。仍可搜尋路線、查看站序與預估到站。`);
+  });
+  setTimeout(() => {
+    if (!state.mapReady) showMapNote("地圖載入較慢，仍可先搜尋路線、查看預估到站。");
+  }, 15000);
+}
 
 // ---------------------------------------------------- bus selection
 
@@ -540,10 +708,11 @@ function selectBus(feature) {
 function followSelectedBus(geo) {
   if (!state.selectedBus || !state.popup) return;
   const f = geo.features.find((x) => `${x.properties.city}:${x.properties.bus_id}` === state.selectedBus);
-  if (f) state.popup.setLngLat(f.geometry.coordinates).setHTML(popupHtml(f.properties));
+  if (f) state.popup.setHTML(popupHtml(f.properties));
 }
 
 map.on("click", "buses", (e) => {
+  if (planner?.picking()) return; // the click picks a trip point instead
   const f = e.features?.[0];
   if (f) selectBus(f);
 });
@@ -627,11 +796,13 @@ function routeGeo(stops) {
   const points = [];
   for (const dir of ["go", "back"]) {
     const list = stops?.[dir] ?? [];
+    const path = routePath(list, state.shapes);
+    state.paths[dir] = list.length > 1 ? path.coords : null;
     if (list.length > 1) {
       lines.push({
         type: "Feature",
         properties: { dir, active: dir === state.dir },
-        geometry: { type: "LineString", coordinates: list.map((s) => [s.lon, s.lat]) },
+        geometry: { type: "LineString", coordinates: path.coords },
       });
     }
     if (dir === state.dir) {
@@ -684,6 +855,13 @@ async function selectRoute(key, { fit = true } = {}) {
   if (!r) return;
   state.route = r;
   state.stops = null;
+  state.shapes = null;
+  state.paths = { go: null, back: null };
+  loadShapes(r.city).then((shapes) => {
+    if (state.route !== r) return;
+    state.shapes = shapes;
+    drawRoute();
+  });
   $("stops-note").hidden = true;
   state.eta = new Map();
   history.replaceState(null, "", `#route=${key}`);
@@ -715,11 +893,14 @@ async function selectRoute(key, { fit = true } = {}) {
     if (fit) {
       const all = [...state.stops.go, ...state.stops.back];
       if (all.length) {
-        const b = new maplibregl.LngLatBounds();
-        for (const s of all) b.extend([s.lon, s.lat]);
-        await mapLoaded;
-        const inset = panelInset();
-        map.fitBounds(b, { padding: { top: 70, right: 50, left: 50, bottom: 50 + inset }, maxZoom: 15, duration: 600 });
+        // Gamma: fit once the map is ready without holding up the stop list and ETAs.
+        mapLoaded.then(() => {
+          if (state.route !== r) return;
+          const b = new maplibregl.LngLatBounds();
+          for (const s of all) b.extend([s.lon, s.lat]);
+          const inset = panelInset();
+          map.fitBounds(b, { padding: { top: 70, right: 50, left: 50, bottom: 50 + inset }, maxZoom: 15, duration: 600 });
+        });
       }
     }
   } catch (err) {
@@ -734,6 +915,7 @@ async function selectRoute(key, { fit = true } = {}) {
 
 function clearRoute() {
   state.route = null;
+  state.paths = { go: null, back: null };
   $("stops-note").hidden = true;
   state.stops = null;
   state.eta = new Map();
@@ -745,6 +927,166 @@ function clearRoute() {
   refresh();
 }
 
+// ---------------------------------------------------- smooth movement
+// The feeds give one GPS fix per bus about every 20 s. Instead of jumping, each bus glides
+// from where it is drawn to its newest fix over the next polling interval (so it is drawn
+// up to ~20 s behind the newest fix). On the selected route it follows the route's path;
+// elsewhere it moves in a straight line (fixes are only ~100–200 m apart).
+
+const R_EARTH = 6371008.8;
+const rad = (d) => (d * Math.PI) / 180;
+function metres(a, b) {
+  const dLat = rad(b[1] - a[1]), dLon = rad(b[0] - a[0]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[1])) * Math.cos(rad(b[1])) * Math.sin(dLon / 2) ** 2;
+  return 2 * R_EARTH * Math.asin(Math.sqrt(h));
+}
+function bearing(a, b) {
+  const y = Math.sin(rad(b[0] - a[0])) * Math.cos(rad(b[1]));
+  const x = Math.cos(rad(a[1])) * Math.sin(rad(b[1])) - Math.sin(rad(a[1])) * Math.cos(rad(b[1])) * Math.cos(rad(b[0] - a[0]));
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+// Closest point of a polyline to p: {i (segment), t (0..1 within it), along (m), off (m)}.
+function project(line, p) {
+  const kx = Math.cos(rad(p[1])) * 111320, ky = 110540; // local metres per degree
+  let best = null, along = 0;
+  for (let i = 0; i < line.length - 1; i++) {
+    const a = line[i], b = line[i + 1];
+    const dx = (b[0] - a[0]) * kx, dy = (b[1] - a[1]) * ky;
+    const len2 = dx * dx + dy * dy, len = Math.sqrt(len2);
+    let t = len2 ? (((p[0] - a[0]) * kx * dx + (p[1] - a[1]) * ky * dy) / len2) : 0;
+    t = Math.max(0, Math.min(1, t));
+    const ex = (a[0] - p[0]) * kx + dx * t, ey = (a[1] - p[1]) * ky + dy * t;
+    const off = Math.hypot(ex, ey);
+    if (!best || off < best.off) best = { i, t, along: along + len * t, off };
+    along += len;
+  }
+  return best;
+}
+const MAX_OFF_PATH_M = 60; // a fix farther than this from the route line is not on it
+const MAX_GLIDE_M = 1500; // larger moves (a new trip, a GPS jump) are drawn as a jump
+
+// Sub-polyline of `line` from the projection of `from` to that of `to`, or null.
+function glidePath(line, from, to) {
+  const a = project(line, from), b = project(line, to);
+  if (!a || !b || a.off > MAX_OFF_PATH_M || b.off > MAX_OFF_PATH_M) return null;
+  if (b.along < a.along || b.along - a.along > MAX_GLIDE_M) return null;
+  const at = (q) => {
+    const p = line[q.i], n = line[q.i + 1];
+    return [p[0] + (n[0] - p[0]) * q.t, p[1] + (n[1] - p[1]) * q.t];
+  };
+  const pts = [at(a)];
+  for (let i = a.i + 1; i <= b.i; i++) pts.push(line[i]);
+  pts.push(at(b));
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + metres(pts[i - 1], pts[i]));
+  return { pts, cum, total: cum[cum.length - 1] };
+}
+
+function pointAlong(path, d) {
+  const { pts, cum } = path;
+  for (let i = 1; i < pts.length; i++) {
+    if (cum[i] >= d) {
+      const seg = cum[i] - cum[i - 1];
+      const t = seg ? (d - cum[i - 1]) / seg : 1;
+      const a = pts[i - 1], b = pts[i];
+      return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], az: seg > 1 ? bearing(a, b) : null };
+    }
+  }
+  return { p: pts[pts.length - 1], az: null };
+}
+
+const motion = {
+  on: true,
+  buses: new Map(), // "CITY:bus_id" -> {from, to, t0, dur, props, path}
+  raf: 0,
+  lastDraw: 0,
+  key: (p) => `${p.city}:${p.bus_id}`,
+  at(b, now) {
+    const t = Math.max(0, Math.min(1, (now - b.t0) / b.dur));
+    if (b.path) {
+      const r = pointAlong(b.path, t * b.path.total);
+      return { p: r.p, az: r.az ?? b.az, done: t >= 1 };
+    }
+    const p = [b.from[0] + (b.to[0] - b.from[0]) * t, b.from[1] + (b.to[1] - b.from[1]) * t];
+    return { p, az: b.az, done: t >= 1 };
+  },
+  update(geo) {
+    const now = performance.now();
+    const next = new Map();
+    for (const f of geo.features) {
+      const props = f.properties;
+      const k = this.key(props);
+      const to = f.geometry.coordinates;
+      const prev = this.buses.get(k);
+      let from = to;
+      if (this.on && prev) {
+        const cur = this.at(prev, now).p;
+        if (metres(cur, to) <= MAX_GLIDE_M) from = cur;
+      }
+      const moved = metres(from, to) > 3;
+      let path = null;
+      if (moved && state.route && props.city === state.route.city && props.route_id === state.route.route_id) {
+        const line = state.paths[props.go_back === 1 ? "back" : "go"];
+        if (line) path = glidePath(line, from, to);
+      }
+      const az = moved ? bearing(from, to) : (props.azimuth ?? prev?.az ?? null);
+      // Glide over one polling interval; a bus with no new fix just settles quickly.
+      const fresh = !prev || prev.props.data_time !== props.data_time;
+      next.set(k, { from, to, t0: now, dur: fresh ? POLL_MS : 1500, props, path, az });
+    }
+    this.buses = next;
+    this.draw(now, true);
+    this.loop();
+  },
+  draw(now, force = false) {
+    // Fewer frames when every bus in both cities is on the map, fewer still zoomed out
+    // (where a few metres of movement do not show anyway).
+    const every = this.buses.size <= 600 ? 80 : state.mapReady && map.getZoom() < 12 ? 1000 : 250;
+    if (!force && now - this.lastDraw < every) return null; // skipped: not drawn yet
+    this.lastDraw = now;
+    const features = [];
+    let moving = false;
+    let selected = null;
+    for (const b of this.buses.values()) {
+      const r = this.on ? this.at(b, now) : { p: b.to, az: b.props.azimuth, done: true };
+      if (!r.done) moving = true;
+      const props = r.az == null ? b.props : { ...b.props, azimuth: Math.round(r.az) };
+      features.push({ type: "Feature", geometry: { type: "Point", coordinates: r.p }, properties: props });
+      if (state.selectedBus === this.key(b.props)) selected = r.p;
+    }
+    if (state.mapReady) map.getSource("buses").setData({ type: "FeatureCollection", features });
+    if (selected && state.popup) state.popup.setLngLat(selected);
+    return moving;
+  },
+  loop() {
+    if (this.raf) return;
+    const step = (now) => {
+      this.raf = 0;
+      const moving = this.draw(now);
+      // Keep going while something moves or a throttled frame is still pending.
+      if (moving !== false) this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  },
+};
+
+const smoothBox = $("smooth");
+try {
+  motion.on = localStorage.getItem("tbp-smooth") !== "0";
+} catch {
+  /* storage unavailable: keep the default */
+}
+smoothBox.checked = motion.on;
+smoothBox.addEventListener("change", () => {
+  motion.on = smoothBox.checked;
+  try {
+    localStorage.setItem("tbp-smooth", motion.on ? "1" : "0");
+  } catch {
+    /* ignore */
+  }
+  motion.draw(performance.now(), true);
+});
+
 // ---------------------------------------------------- polling
 
 async function refresh() {
@@ -755,8 +1097,9 @@ async function refresh() {
   try {
     const geo = await src.buses(route);
     if (state.route === route) {
-      await mapLoaded;
-      map.getSource("buses").setData(geo);
+      // Gamma: keep the newest positions for the map instead of waiting for it to load.
+      state.pendingGeo = geo;
+      if (state.mapReady) motion.update(geo);
       followSelectedBus(geo);
       setStatus({ count: geo.features.length, time: fmtTime(geo.update_time ? new Date(geo.update_time) : null) });
       if (geo.partial_error) errors.push(`部分城市：${geo.partial_error}`);
@@ -818,16 +1161,27 @@ document.addEventListener("visibilitychange", () => {
   else clearTimeout(state.timer);
 });
 
-// On phones the panel is a bottom sheet over the map: keep controls and fitted routes above it.
-const mobileQuery = window.matchMedia("(max-width: 720px)");
-function panelInset() {
-  return mobileQuery.matches ? $("panel").offsetHeight : 0;
-}
-function syncPanelInset() {
-  document.documentElement.style.setProperty("--panel-h", `${panelInset()}px`);
-}
-new ResizeObserver(syncPanelInset).observe($("panel"));
-mobileQuery.addEventListener("change", syncPanelInset);
+
+// Trip planner: stop lists come from a DirectSource (also when the page itself uses the API).
+let plannerSource = null;
+planner = initPlanner({
+  map,
+  mapLoaded,
+  mapUsable: () => !mapFailed,
+  $,
+  esc,
+  cityTag,
+  loadShapes,
+  routePath,
+  panelInset,
+  clearRoute,
+  getSource: () => state.source,
+  getPlannerSource: async () => {
+    if (state.source instanceof DirectSource) return state.source;
+    plannerSource ??= new DirectSource();
+    return plannerSource;
+  },
+});
 
 async function loadRoutes() {
   for (;;) {
