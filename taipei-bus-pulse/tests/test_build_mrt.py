@@ -1,4 +1,4 @@
-"""scripts/build_mrt.py: the trip planner's Taipei Metro file (beta and gamma) (no network)."""
+"""scripts/build_mrt.py: the trip planner's Taipei Metro file, all three copies (no network)."""
 
 from __future__ import annotations
 

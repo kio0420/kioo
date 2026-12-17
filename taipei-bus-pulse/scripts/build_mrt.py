@@ -1,4 +1,4 @@
-"""Build mrt-trtc.json (web-beta/ and web-gamma/), the Taipei Metro data of the trip planner.
+"""Build mrt-trtc.json (web/, web-beta/ and web-gamma/), the Taipei Metro data of the trip planner.
 
     python3 -I taipei-bus-pulse/scripts/build_mrt.py            # write the JSON
     python3 -I taipei-bus-pulse/scripts/build_mrt.py --check    # fail if it is out of date
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = Path(__file__).resolve().parent / "mrt-source"
 OUT = ROOT / "web-gamma" / "mrt-trtc.json"
 # Every copy of the map that ships the metro planner gets the same file.
-OUTS = (ROOT / "web-beta" / "mrt-trtc.json", OUT)
+OUTS = (ROOT / "web" / "mrt-trtc.json", ROOT / "web-beta" / "mrt-trtc.json", OUT)
 
 # Line id -> (name, colour). Colours are the lines' usual map colours.
 LINES = {
