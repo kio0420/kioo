@@ -465,7 +465,7 @@ ul.list li.x-fav-row button.x-del { position: absolute; right: 12px; top: 10px; 
   footer { font-size: 11px; padding: 4px 10px; line-height: 1.4; }
 }
 @media (max-width: 560px) {
-  .appbar .brand-name { display: none; }
+  .appbar .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (max-width: 420px) {
   .appbar .pages a { padding: 0 7px; }

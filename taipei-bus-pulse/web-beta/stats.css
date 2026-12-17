@@ -174,7 +174,7 @@ footer { font-size: 12px; padding: 28px 20px 40px; border-top: 1px solid var(--b
   .grid2 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
-  .appbar .brand-name { display: none; }
+  .appbar .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (max-width: 420px) {
   .appbar .pages a { padding: 0 7px; }
