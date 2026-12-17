@@ -3,8 +3,11 @@ import hashlib
 import os
 import re
 import zipfile
-import xlrd
-import openpyxl
+try:  # 只有讀 2026 年的 Excel 檔（build.py）需要；build_history.py 讀 CSV 不需要
+    import xlrd
+    import openpyxl
+except ImportError:  # pragma: no cover
+    xlrd = openpyxl = None
 import warnings
 
 warnings.filterwarnings('ignore')

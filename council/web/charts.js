@@ -46,13 +46,14 @@ export function scatter(host, pts, o) {
 export function rankedBars(host, items, seats) {
   const max = Math.max(...items.map((x) => x.votes), 1);
   const box = el('div', { class: 'rbars' });
+  const headK = seats == null || items.some((x) => x.outcome === 'tie') ? -1 : items.findIndex((x) => x.outcome === 'lost');
   items.forEach((it, k) => {
     if (seats != null && k === seats && seats > 0 && seats < items.length) box.append(el('div', { class: 'cutline' }, el('span', null, `當選線（應選 ${seats} 席）`)));
     // 與個人頁共用 outcomes()：同票卡在當選線上的候選人一律標「同票待抽籤」
     const tag = seats == null ? null
       : it.outcome === 'tie' ? el('span', { class: 'badge warn sm' }, '同票待抽籤')
       : it.outcome === 'elected' ? el('span', { class: 'badge ok sm' }, '當選')
-      : k === seats ? el('span', { class: 'badge no sm' }, '落選頭') : null;
+      : k === headK ? el('span', { class: 'badge no sm' }, '落選頭') : null;
     box.append(el('div', { class: 'rrow' + (seats != null && it.outcome === 'lost' ? ' out' : '') },
       el('span', { class: 'rk' }, it.rank), el('span', { class: 'rn' }, it.name, el('small', null, ' ' + it.party), ' ', tag),
       el('span', { class: 'rbar' }, el('i', { style: { width: (it.votes / max * 100).toFixed(1) + '%', background: it.color } })),

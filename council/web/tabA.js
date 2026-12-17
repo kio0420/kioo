@@ -1,5 +1,5 @@
 // 分頁 A：候選人個人
-import { el, n0, pct, partyColor, seqScale, rankOf, div, outcomes, OUTCOME_ZH, OUTCOME_NOTE } from './util.js';
+import { el, n0, pct, partyColor, seqScale, rankOf, div, outcomesOf, outcomeNote, OUTCOME_ZH } from './util.js';
 import { geoRows } from './data.js';
 import { makeTable } from './tables.js';
 import { legendSeq } from './map.js';
@@ -9,7 +9,7 @@ export function renderA(ctx, root) {
   const { d, j, geo } = ctx, c = d.cands[j], color = partyColor(c.party), T = ctx.T;
   const V = d.villages, S = d.stations;
   const tv = d.total.votes[j], rate = div(tv, d.total.valid), rk = totalRanks(d)[j];
-  const outcome = d.seats == null ? null : outcomes(d.total.votes, d.seats)[j];
+  const outcome = d.seats == null ? null : outcomesOf(d)[j];
 
   root.append(badgeIndig(d));
   const sum = el('div', { class: 'cards' });
@@ -17,8 +17,8 @@ export function renderA(ctx, root) {
   sum.append(card('候選人', `${c.no} 號 ${c.name}`, el('div', { class: 'sub' }, el('i', { class: 'dot', style: { background: color } }), ' ', c.party)),
     card('全選區得票', n0(tv)), card('得票率（占選區有效票）', pct(rate)),
     card('名次', `第 ${rk} 名 / ${d.nc} 人`),
-    card('結果（推估）', d.seats == null ? '席次未設定' : el('span', { class: 'badge ' + (outcome === 'elected' ? 'ok' : outcome === 'tie' ? 'warn' : 'no') }, OUTCOME_ZH[outcome]),
-      d.seats == null ? el('div', { class: 'sub' }, '請於 config/districts.csv 設定') : el('div', { class: 'sub' }, `應選 ${d.seats} 席；${OUTCOME_NOTE}`)));
+    card(d.official ? '結果' : '結果（推估）', d.seats == null ? '席次未設定' : el('span', { class: 'badge ' + (outcome === 'elected' ? 'ok' : outcome === 'tie' ? 'warn' : 'no') }, OUTCOME_ZH[outcome]),
+      d.seats == null ? el('div', { class: 'sub' }, '請於 config/districts.csv 設定') : el('div', { class: 'sub' }, `應選 ${d.seats} 席；${outcomeNote(d)}`)));
   root.append(sum);
 
   // ---- 逐里 / 逐所 資料 ----
