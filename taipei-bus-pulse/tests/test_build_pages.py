@@ -5,6 +5,7 @@ from __future__ import annotations
 import gzip
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -181,15 +182,42 @@ def test_beta_and_gamma_builds_have_the_analysis_page(bp: ModuleType, tmp_path: 
         html = (out / "index.html").read_text(encoding="utf-8")
         assert label in html
         assert "./analysis.html" in html
+        assert ("nav.js" in names) == (flag == "beta")
         assert label in (out / "analysis.html").read_text(encoding="utf-8")
         assert (out / "stats-data" / "stats.json").is_file()
         assert (out / "stats-data-sample" / "stats.json").is_file()
     assert "伽瑪版" not in (tmp_path / "beta" / "index.html").read_text(encoding="utf-8")
 
 
+# The beta's new look (2026-12-17) changed only its pages and style sheets.
+BETA_REDESIGNED = {
+    "index.html",
+    "style.css",
+    "stats.html",
+    "stats.css",
+    "analysis.html",
+}
+
+
+def test_beta_pages_keep_the_ids_their_scripts_use() -> None:
+    root = Path(__file__).resolve().parents[1]
+    for page in ("index.html", "stats.html", "analysis.html"):
+        ids = set(
+            re.findall(r'id="([^"]+)"', (root / "web-gamma" / page).read_text(encoding="utf-8"))
+        )
+        beta = set(
+            re.findall(r'id="([^"]+)"', (root / "web-beta" / page).read_text(encoding="utf-8"))
+        )
+        assert ids <= beta, (page, sorted(ids - beta))
+        for href in ("./", "./stats.html", "./analysis.html"):
+            assert f'href="{href}"' in (root / "web-beta" / page).read_text(encoding="utf-8")
+
+
 def test_copies_differ_only_in_their_labels() -> None:
     root = Path(__file__).resolve().parents[1]
     for name in sorted(p.name for p in (root / "web-gamma").iterdir() if p.is_file()):
+        if name in BETA_REDESIGNED:
+            continue
         gamma = (root / "web-gamma" / name).read_bytes().replace("伽瑪版".encode(), b"X")
         beta = (root / "web-beta" / name).read_bytes().replace("測試版".encode(), b"X")
         assert beta == gamma, name

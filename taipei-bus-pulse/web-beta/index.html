@@ -13,19 +13,26 @@
 <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+<!-- Icons: Tabler Icons 3.59.0 (MIT License, Copyright (c) 2020-2026 Paweł Kuna), same set as /ui-reference/kit/ -->
+<nav class="appbar" aria-label="公車脈動各頁">
+  <h1 class="brand"><a href="./"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M16 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 17h-2v-11a1 1 0 0 1 1 -1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8"/><path d="M16 5l1.5 7l4.5 0"/><path d="M2 10l15 0"/><path d="M7 5l0 5"/><path d="M12 5l0 5"/></svg><span class="brand-name">臺北公車脈動</span> <span class="beta">測試版</span></a></h1>
+  <div class="pages">
+    <a href="./" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5"/><path d="M9 4v13"/><path d="M15 7v5.5"/><path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879"/><path d="M19 18v.01"/></svg><span>即時地圖</span></a>
+    <a href="./stats.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6"/><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10"/><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14"/><path d="M4 20h14"/></svg><span>歷史統計</span></a>
+    <a href="./analysis.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3.2a9 9 0 1 0 10.8 10.8a1 1 0 0 0 -1 -1h-6.8a2 2 0 0 1 -2 -2v-7a.9 .9 0 0 0 -1 -.8"/><path d="M15 3.5a9 9 0 0 1 5.5 5.5h-4.5a1 1 0 0 1 -1 -1v-4.5"/></svg><span>資料分析</span></a>
+  </div>
+  <a class="hub" href="../" title="kioo 所有網站" aria-label="kioo 所有網站"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg><span>所有網站</span></a>
+</nav>
 <div id="main">
   <aside id="panel" aria-label="路線面板">
     <header>
-      <div class="title-row">
-        <h1>臺北公車脈動 <span class="beta">測試版</span></h1>
-        <button id="plan-open" class="btn" type="button" aria-expanded="false" aria-controls="planner">路線規劃</button>
-        <a class="btn" href="./stats.html">歷史統計</a>
-        <a class="btn" href="./analysis.html">資料分析</a>
-        <button id="toggle" class="btn" type="button" aria-expanded="true" aria-controls="panel-body">收合</button>
-      </div>
       <p class="sub">臺北市＋新北市即時公車位置；搜尋路線可看站序與預估到站。</p>
       <div id="rem-banner" class="rem-banner" role="alert" hidden><span id="rem-text"></span><button id="rem-close" class="btn" type="button">知道了</button></div>
-      <input id="search" type="search" placeholder="搜尋路線，例如 307、藍38、紅25、內湖" autocomplete="off" aria-label="搜尋路線" />
+      <div class="find-row">
+        <div class="search-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg><input id="search" type="search" placeholder="搜尋路線，如 307、藍38" autocomplete="off" aria-label="搜尋路線" /></div>
+        <button id="plan-open" class="btn plan-btn" type="button" aria-expanded="false" aria-controls="planner"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4"/><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5"/></svg><span>路線規劃</span></button>
+        <button id="toggle" class="btn" type="button" aria-expanded="true" aria-controls="panel-body">收合</button>
+      </div>
     </header>
     <div id="route-head" hidden>
       <div class="row">

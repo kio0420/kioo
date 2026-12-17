@@ -12,20 +12,29 @@
 <link rel="stylesheet" href="./analysis.css" />
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-row">
-    <div>
-      <h1>臺北公車脈動 · 資料分析 <span class="beta">測試版</span></h1>
-      <p id="range" class="muted">載入中…</p>
-    </div>
-    <div class="top-acts"><a class="btn" href="./stats.html">歷史統計</a> <a class="btn" href="./">← 即時地圖</a></div>
+<!-- Icons: Tabler Icons 3.59.0 (MIT License, Copyright (c) 2020-2026 Paweł Kuna), same set as /ui-reference/kit/ -->
+<nav class="appbar" aria-label="公車脈動各頁">
+  <a class="brand" href="./"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M16 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 17h-2v-11a1 1 0 0 1 1 -1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8"/><path d="M16 5l1.5 7l4.5 0"/><path d="M2 10l15 0"/><path d="M7 5l0 5"/><path d="M12 5l0 5"/></svg><span class="brand-name">臺北公車脈動</span> <span class="beta">測試版</span></a>
+  <div class="pages">
+    <a href="./"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5"/><path d="M9 4v13"/><path d="M15 7v5.5"/><path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879"/><path d="M19 18v.01"/></svg><span>即時地圖</span></a>
+    <a href="./stats.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6"/><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10"/><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14"/><path d="M4 20h14"/></svg><span>歷史統計</span></a>
+    <a href="./analysis.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3.2a9 9 0 1 0 10.8 10.8a1 1 0 0 0 -1 -1h-6.8a2 2 0 0 1 -2 -2v-7a.9 .9 0 0 0 -1 -.8"/><path d="M15 3.5a9 9 0 0 1 5.5 5.5h-4.5a1 1 0 0 1 -1 -1v-4.5"/></svg><span>資料分析</span></a>
   </div>
-  <nav class="wrap tabs" aria-label="分析分頁">
+  <a class="hub" href="../" title="kioo 所有網站" aria-label="kioo 所有網站"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg><span>所有網站</span></a>
+</nav>
+<header class="page-head">
+  <div class="wrap">
+    <h1>資料分析</h1>
+    <p id="range" class="muted">載入中…</p>
+  </div>
+</header>
+<nav class="sections" aria-label="分析分頁">
+  <div class="wrap">
     <a href="#own">自己的到站預估</a>
     <a href="#error">預估為什麼不準</a>
     <a href="#bunching">串車從哪裡開始</a>
-  </nav>
-</header>
+  </div>
+</nav>
 
 <main class="wrap">
   <div id="notice" class="notice" role="status" hidden></div>
@@ -87,5 +96,6 @@
 </main>
 <footer class="wrap muted" id="foot"></footer>
 <script type="module" src="./analysis.js"></script>
+<script type="module" src="./nav.js"></script>
 </body>
 </html>

@@ -19,6 +19,8 @@ Moves between the copies (they differ only in their labels after each move):
 - 2026-12-17: the beta's trip planner, stats page and metro went into the main copy web/, and
   the gamma's 資料分析 page, 常用站牌 / 到站提醒 / 異常警示 went into web-beta/. The beta and
   gamma publish the same analysis results, from web-gamma/analysis/ (tbp-analysis.yml).
+- 2026-12-17: the beta got a new look (index/stats/analysis HTML and CSS, nav.js for the
+  section links); its scripts and data files are still the gamma's.
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -64,7 +66,7 @@ MAIN_FILES = (
 )
 # Since 2026-12-17 the beta holds everything the gamma copy had: the 資料分析 page,
 # 常用站牌 / 到站提醒 / 異常警示 and the analysis results (analysis/).
-BETA_FILES = (
+GAMMA_FILES = (
     *MAIN_FILES,
     "analysis.html",
     "analysis.js",
@@ -72,7 +74,8 @@ BETA_FILES = (
     "extras.js",
     "extras-core.js",
 )
-GAMMA_FILES = BETA_FILES
+# The beta's new look (2026-12-17) adds nav.js, the section links of stats/analysis.
+BETA_FILES = (*GAMMA_FILES, "nav.js")
 ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; beta and gamma share it
 GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
 STATS_DIR = "stats-data"
