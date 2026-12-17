@@ -39,6 +39,19 @@ python3 -I scripts/build.py raw/source.zip
 
 輸出格式見 `DATA_SCHEMA.md`；驗證報告在 `reports/validation.md`、`reports/unmatched_summary.md`。
 
+## 歷屆資料
+
+2022、2018、2014、2009／2010 的全國地圖與議員分頁資料由 `scripts/build_history.py` 產生，來源是中選會選舉資料庫的開票檔（voteData 的 CSV；可用 GitHub 上 kiang/db.cec.gov.tw 的整理檔，或中選會的 votedata.zip，只讀需要的資料夾）。原始檔不放進版控。在 repo 根目錄：
+
+```
+python3 -I council/scripts/build_history.py <voteData 目錄或 votedata.zip> [--rounds 2009-2010,2014,2018,2022]
+```
+
+- 輸出：`public/election-map/history/{年份}.json`（全國地圖，格式同 `data.json`，`ref` 為 null）、`council/data/history/{年份}/`（議員分頁，格式同 `data/`，見 `DATA_SCHEMA.md`）、`reports/history_{年份}.md`（加總驗證與村里對應）。
+- 縣市與鄉鎮市區一律換成現行名稱（例：2009 年的桃園縣、中壢市換成桃園市、中壢區），當年名稱放在 `was`。村里對到 2021 年的村里圖資；當年村里名稱或範圍不同而對不到的列在各年份的 `unmatched.csv`，地圖上以斜線表示。
+- 歷屆的應選席次與當選人依中選會公告（`elected`），不用名次推估。2022 年嘉義市長採 12 月 18 日的重行選舉。
+- 不需要 xlrd、openpyxl。
+
 ## 設定 config/districts.csv
 
 欄位：`縣市,選區,類型,應選席次,推斷依據`。

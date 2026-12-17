@@ -178,6 +178,7 @@ async function main() {
     ['council (old URL)', 'council/'], ['council #constructor (old URL)', 'council/#/新北市/第5選舉區/6/constructor'],
     ['election-map', 'election-map/'], ['election-map #constructor', 'election-map/#constructor'],
     ['election-map #議員', 'election-map/#議員/新北市/第5選舉區/6/B'], ['election-map #議員/constructor', 'election-map/#議員/constructor/constructor/constructor/constructor'],
+    ['election-map #2022/constructor', 'election-map/#2022/constructor/constructor'], ['election-map #議員/2018/constructor', 'election-map/#議員/2018/constructor/constructor/constructor/constructor'],
     ['us-election-map', 'us-election-map/'], ['us-election-map #constructor', 'us-election-map/#constructor'],
     ['china-map', 'china-map/'], ['china-map #constructor', 'china-map/#constructor'], ['china-map #110108', 'china-map/#110108'],
     ['ancient-world', 'ancient-world/'], ['ancient-world ?year=-221', 'ancient-world/?year=-221'], ['ancient-world ?year=100', 'ancient-world/?year=100'], ['ancient-world ?year=500', 'ancient-world/?year=500'], ['ancient-world ?year=constructor', 'ancient-world/?year=constructor'], ['ancient-world ?year=1990', 'ancient-world/?year=1990'],
@@ -292,6 +293,28 @@ async function main() {
   await p.waitForFunction(() => decodeURIComponent(location.hash).startsWith('#議員/臺中市/'), null, { timeout: 15000 });
   check(await p.isVisible('#vCouncil'), 'election-map: county link opens the council tab for that county');
   clean(p, 'election-map tabs');
+
+  // ---- election-map: past rounds (2022, 2018, 2014, 2009/2010) on both tabs
+  p = await page();
+  await p.goto(base + encodeURI('election-map/#2022/臺北市'));
+  await p.locator('#detail h2', { hasText: '臺北市' }).waitFor({ timeout: 15000 });
+  check((await p.textContent('#rounds a[aria-current="true"]')) === '2022', 'election-map: #2022 selects the 2022 round');
+  check(await p.locator('#seg .tile').count() === 5 && await p.locator('#seg .tile[data-k="ref"]').count() === 0, 'election-map: past rounds have no referendum layer');
+  check(/蔣萬安/.test(await p.textContent('#detail')), 'election-map: 2022 Taipei mayor result is shown');
+  await p.click('#rounds a:text-is("2009／2010")');
+  await p.waitForFunction(() => decodeURIComponent(location.hash) === '#2009-2010/臺北市', null, { timeout: 15000 });
+  await p.goto(base + encodeURI('election-map/#2009-2010/桃園市/中壢區'));
+  await p.locator('#detail h2', { hasText: '當年為中壢市' }).waitFor({ timeout: 15000 });
+  check(true, 'election-map: 2009/2010 shows the old town name');
+  await p.click('#rounds a:text-is("2026")');
+  await p.waitForFunction(() => decodeURIComponent(location.hash) === '#桃園市/中壢區', null, { timeout: 15000 });
+  await p.locator('#seg .tile[data-k="ref"]').waitFor({ timeout: 15000 });
+  check(true, 'election-map: back to 2026 keeps the town and brings back the referendum layer');
+  await p.goto(base + encodeURI('election-map/#議員/2018/臺北市/第1選舉區//D'));
+  await p.locator('#vCouncil .rbars').waitFor({ timeout: 15000 });
+  check(/當選/.test(await p.textContent('#vCouncil .rbars')), 'election-map: 2018 council district shows official winners');
+  check((await p.textContent('#headline')).includes('2018'), 'election-map: council headline names the round');
+  clean(p, 'election-map past rounds');
 
   // ---- ancient-world what-if: a year after 1500 waits for the later data file, then picks the polity from the URL
   p = await page();

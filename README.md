@@ -104,6 +104,7 @@ node scripts/smoke-sites.cjs dist
   - **全國地圖**（網址 `#縣市/鄉鎮`）：縣市長、鄉鎮市區長、議員最大黨、藍綠得票差、公投與投票率圖層。
   - **議員選區分析**（網址 `#議員/縣市/選區/號次/分頁`）：原本的「議員選舉分析」網站併入成為這個分頁。程式在 `council/web/`，用中選會的投開票所明細以 Python 產生各縣市、選區、村里的資料（`council/data/`）；`scripts/assemble-site.sh` 把兩者複製到 `election-map/council/`，頁面在切到這個分頁時才載入。樣式放在 shadow DOM 裡，和地圖的樣式互不影響。說明與重建方式見 [council/README.md](council/README.md)。
   - 舊網址 `/council/#縣市/選區/號次/分頁` 會轉到 `/election-map/#議員/縣市/選區/號次/分頁`（`council/index.html`）。
+  - **歷屆資料**：頁面上方的「年份」可切換 2026、2022、2018、2014、2009／2010。歷屆在網址的縣市前加年份（`#2022/臺北市`、`#議員/2018/臺北市/…`）；全國地圖讀 `public/election-map/history/{年份}.json`，議員分頁讀 `council/data/history/{年份}/`，都由 `council/scripts/build_history.py` 從中選會選舉資料庫的開票檔產生（重建方式見 [council/README.md](council/README.md#歷屆資料)）。
   - 注意：`config/districts.csv` 的應選席次目前全部空白，補齊前網站不會顯示當選結果。
 - **2026 美國期中選舉地圖**（`election-map/`）：參眾兩院、州長的賽前預測與開票結果，以及 1960–2024 年歷屆結果。改完原始碼或資料後，執行 `python3 -I election-map/build.py` 與 `bash election-map/publish_site.sh` 更新發布檔。說明見 [election-map/README.md](election-map/README.md)。
 

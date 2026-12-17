@@ -1,7 +1,7 @@
 // 各分頁共用：地圖區塊、側欄、徽章、表格小工具
 import { el, clear, n0, pct, partyColor, rankOf, theme } from './util.js';
 import { createMap } from './map.js';
-import { unmatchedCount, typeLabel } from './data.js';
+import { unmatchedCount, typeLabel, getRound, CURRENT } from './data.js';
 
 export const INDIG_NOTE = '原住民選區：與一般選區範圍重疊，地圖以村里呈現該選區原住民選票';
 export const badgeIndig = (d) => (d.indig ? el('div', { class: 'badge warn' }, INDIG_NOTE, d.type.includes('待確認') ? '（類型為推斷，待確認平地／山地）' : '') : document.createDocumentFragment());
@@ -22,7 +22,8 @@ export function mapBlock(ctx, cfg) {
     onSelect: (gk) => { clear(panel); panel.append(cfg.panelFn(gk)); },
   });
   mcol.append(cfg.legend, nn);
-  unmatchedCount(ctx.cinfo.name).then((n) => { nn.textContent = `圖資 2021 年（taiwan-atlas），${n} 個村里無法對應，見 data/unmatched.csv。`; });
+  const um = getRound() === CURRENT ? 'data/unmatched.csv' : `data/history/${getRound()}/unmatched.csv`;
+  unmatchedCount(ctx.cinfo.name).then((n) => { nn.textContent = `圖資 2021 年（taiwan-atlas），${n} 個村里無法對應，見 ${um}。`; });
   return { root, map: m, select: (gk) => { m.select(gk); clear(panel); panel.append(cfg.panelFn(gk)); } };
 }
 

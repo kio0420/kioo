@@ -58,10 +58,18 @@ h1{font-size:clamp(22px,3.2vw,32px);line-height:1.3;margin:0 0 6px;font-weight:7
 .views a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
 .views a:focus-visible{box-shadow:none;outline-offset:-2px}
 .xlink{color:var(--ink);font-weight:500}
+/* 屆次切換：2026 與歷屆（2022、2018、2014、2009／2010） */
+.rounds{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-6px 0 14px;font-size:13px}
+.rounds .rl{color:var(--muted);margin-right:2px}
+.rounds a{border:1px solid var(--rule);border-radius:999px;padding:3px 11px;text-decoration:none;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rounds a:hover{border-color:var(--ink);color:var(--ink)}
+.rounds a[aria-current="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink);font-weight:700}
+.rnote{margin:-6px 0 14px;color:var(--muted);font-size:12.5px;max-width:60em}
 #vCouncil{min-height:60vh}
 
 /* 數字卡＝圖層切換：每張卡先給頭條數字，按下切換地圖 */
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.tiles.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .tile{display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:9px 11px 10px;box-shadow:none;transition:border-color .15s,box-shadow .15s,background .15s}
 .tile:hover{border-color:var(--edge)}
 .tile[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),var(--shadow);background:var(--card)}
@@ -184,7 +192,7 @@ footer li{margin:3px 0}
 .back{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:5px 13px;font-size:13.5px}
 .back:hover{background:var(--panel)}
 .crumb{font-size:13.5px;color:var(--muted)}
-@media (max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.tiles,.tiles.n5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){
   .page{padding-top:16px}
   .views a{padding:8px 12px 7px;font-size:14px;flex:1 1 auto;text-align:center}
@@ -209,17 +217,19 @@ footer li{margin:3px 0}
 <header class="topbar">
   <div class="col tb">
     <a class="home" href="../"><span class="dot" aria-hidden="true"></span>kioo 站台總覽</a>
-    <span class="tb-r">2026 九合一選舉</span>
+    <span class="tb-r" id="tbr">2026 九合一選舉</span>
   </div>
 </header>
 <div class="page"><div class="col">
-  <p class="eyebrow">中選會 115 年地方公職人員選舉暨公民投票第 22 案</p>
+  <p class="eyebrow" id="eyebrow">中選會 115 年地方公職人員選舉暨公民投票第 22 案</p>
   <h1 id="headline">載入資料中…</h1>
   <p class="dek" id="dek"></p>
   <nav class="views" aria-label="檢視">
     <a id="vtMap" href="#">全國地圖</a>
     <a id="vtCouncil" href="#%E8%AD%B0%E5%93%A1/">議員選區分析</a>
   </nav>
+  <nav class="rounds" id="rounds" aria-label="選舉年份"></nav>
+  <p class="rnote" id="rnote" hidden></p>
   <div id="vCouncil" hidden></div>
   <div id="vMap">
   <div id="err" role="alert" hidden></div>
@@ -255,15 +265,16 @@ footer li{margin:3px 0}
     <section class="detail" id="detail" aria-live="polite" tabindex="-1"></section>
   </div>
   <footer>
-    <p class="src">資料來源：中央選舉委員會 115 年地方公職人員選舉暨公民投票第 22 案開票結果；政黨名稱依檔案原文。地圖圖資：縣市與鄉鎮市區界線取自 <a href="https://github.com/dkaoster/taiwan-atlas" target="_blank" rel="noopener">taiwan-atlas</a>（© 2020 Daniel Kao，MIT 授權）的 towns-10t，其原始資料為內政部國土測繪中心「<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">鄉鎮市區界線（TWD97經緯度）</a>」，依<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a>使用；本站另行投影並轉為 SVG。</p>
+    <p class="src"><span id="srcData">資料來源：中央選舉委員會 115 年地方公職人員選舉暨公民投票第 22 案開票結果；政黨名稱依檔案原文。</span>地圖圖資：縣市與鄉鎮市區界線取自 <a href="https://github.com/dkaoster/taiwan-atlas" target="_blank" rel="noopener">taiwan-atlas</a>（© 2020 Daniel Kao，MIT 授權）的 towns-10t，其原始資料為內政部國土測繪中心「<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">鄉鎮市區界線（TWD97經緯度）</a>」，依<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a>使用；本站另行投影並轉為 SVG。</p>
     <details>
       <summary>計算方式與圖例說明</summary>
       <ul>
-        <li>縣市議員得票包含原住民選區（平地／山地原住民）；單一候選人選區依開票檔推算，席次未知者標示為「可能同額」。</li>
+        <li>縣市議員得票包含原住民選區（平地／山地原住民）。<span class="only-cur">單一候選人選區依開票檔推算，席次未知者標示為「可能同額」。</span><span class="only-hist" hidden>同額競選依中選會公告的當選人數判定。</span></li>
+        <li class="only-hist" hidden>歷屆資料（2022、2018、2014、2009／2010）取自中選會選舉資料庫的開票檔（經 <a href="https://github.com/kiang/db.cec.gov.tw" target="_blank" rel="noopener">kiang/db.cec.gov.tw</a> 整理），只有選舉、沒有公投，因此不顯示公投圖層。地圖一律用現行縣市與鄉鎮市區界線；當年名稱不同的（例如 2009 年的桃園縣、中壢市）在明細中註明當年名稱。2009／2010 年五都改制前後，臺北縣、臺中縣、臺南縣、高雄縣的鄉鎮市長選舉停辦，五都的區長為官派，地圖以「無此選舉」表示。</li>
         <li>金門縣、連江縣為示意插圖位置（左側虛線框），不代表實際地理位置與比例。</li>
         <li>鄉鎮市區長層：直轄市僅原住民區有區長選舉，省轄市區無此選舉，於地圖以灰色斜線表示「無此選舉」；細斜線表示同額競選。</li>
         <li>藍綠得票差＝國民黨縣市長候選人得票率減民進黨縣市長候選人得票率（占有效票，百分點）。只有一黨提名的縣市無法比較，地圖以灰色斜線標示，數字為該黨候選人得票率，不列入色階與領先統計。鄉鎮層用縣市長候選人在該鄉鎮的得票。</li>
-        <li>勝選者圖層：色相為政黨，顏色越深得票率越高（縣市長與鄉鎮市區長 35%→70%；議員最大黨為政黨得票占有效票 25%→55%）。公投同意率＝同意票占有效票。投票率採縣市長選舉投票率。</li>
+        <li>勝選者圖層：色相為政黨，顏色越深得票率越高（縣市長與鄉鎮市區長 35%→70%；議員最大黨為政黨得票占有效票 25%→55%）。<span class="only-cur">公投同意率＝同意票占有效票。</span>投票率採縣市長選舉投票率。</li>
         <li>上方數字卡：縣市長與鄉鎮市區長為各黨當選席次；藍綠得票差為兩黨都提名的縣市中各黨領先的縣市數；議員最大黨為各黨居首的縣市數；公投同意率與投票率為全國合計。</li>
         <li>各議員選舉區的候選人、同選區比較、政黨與村里分布，見上方「議員選區分析」分頁（資料與說明見該分頁頁尾）。</li>
       </ul>
@@ -273,9 +284,10 @@ footer li{margin:3px 0}
 </div></div>
 <script>
 {
-const PC={'中國國民黨':'#1f5fbf','民主進步黨':'#1b9e4b','台灣民眾黨':'#28b8b0','無黨籍':'#8a8f98','時代力量':'#f2b705','社會民主黨':'#e0679a','親民黨':'#f08a24','新黨':'#d8c21c','台灣基進':'#8c1c1c','台聯黨':'#a8631f','勞動黨':'#c0392b','台灣綠黨':'#7fbf3f','民國黨':'#6d5a3a'};
+const PC={'中國國民黨':'#1f5fbf','民主進步黨':'#1b9e4b','台灣民眾黨':'#28b8b0','無黨籍':'#8a8f98','時代力量':'#f2b705','社會民主黨':'#e0679a','親民黨':'#f08a24','新黨':'#d8c21c','台灣基進':'#8c1c1c','台聯黨':'#a8631f','勞動黨':'#c0392b','台灣綠黨':'#7fbf3f','民國黨':'#6d5a3a',
+  '台灣團結聯盟':'#a8631f','綠黨':'#7fbf3f','基進黨':'#8c1c1c','無黨團結聯盟':'#b0477a'};
 const OTHER='#8d6fb0';
-const SN={'中國國民黨':'國民黨','民主進步黨':'民進黨','台灣民眾黨':'民眾黨'};
+const SN={'中國國民黨':'國民黨','民主進步黨':'民進黨','台灣民眾黨':'民眾黨','台灣團結聯盟':'台聯','無黨團結聯盟':'無盟'};
 const KMT='中國國民黨',DPP='民主進步黨';
 const col=p=>PC[p]||OTHER, sn=p=>SN[p]||p;
 const NS='http://www.w3.org/2000/svg';
@@ -297,7 +309,19 @@ const LAYERS=[
  {k:'ref',name:'公投同意率',s:'公投同意率'},
  {k:'turn',name:'投票率',s:'投票率'}];
 const DOM={mayor:[.35,.7],chief:[.35,.7],council:[.25,.55]};
-const S={layer:'mayor',county:null,town:null,hover:null,listAll:false};
+/* 屆次：2026 用 data.json；歷屆用 history/*.json（由 council/scripts/build_history.py 產生，沒有公投） */
+const CUR='2026';
+const ROUNDS=[
+ {k:'2026',label:'2026',file:'data.json',eye:'中選會 115 年地方公職人員選舉暨公民投票第 22 案',top:'2026 九合一選舉'},
+ {k:'2022',label:'2022',file:'history/2022.json',eye:'中選會 111 年地方公職人員選舉',top:'2022 九合一選舉'},
+ {k:'2018',label:'2018',file:'history/2018.json',eye:'中選會 107 年地方公職人員選舉',top:'2018 九合一選舉'},
+ {k:'2014',label:'2014',file:'history/2014.json',eye:'中選會 103 年地方公職人員選舉',top:'2014 七合一選舉'},
+ {k:'2009-2010',label:'2009／2010',file:'history/2009-2010.json',eye:'中選會 98 年縣市長等選舉與 99 年直轄市長等選舉',top:'2009／2010 地方選舉'}];
+const RK=k=>ROUNDS.find(r=>r.k===k)||ROUNDS[0];
+const RD={};
+const rp=()=>S.round===CUR?'':S.round+'/';
+function hashRound(){let x='';try{x=decodeURIComponent(location.hash.slice(1))}catch(e){}const a=x.replace(/^\//,'').split('/');if(a[0]===COUNCIL)a.shift();return ROUNDS.some(r=>r.k===a[0])?a[0]:CUR}
+const S={round:null,layer:'mayor',county:null,town:null,hover:null,listAll:false};
 let LAST={ext:null,dom:null};
 let D,G,CU=[],TU={},RES=[],RBY={},VB=[0,0,1000,1200],anim=0,LP={};
 const map=$('map');
@@ -305,6 +329,7 @@ const map=$('map');
 /* ---------- units ---------- */
 function winner(cands,votes){const i=argmax(votes);return{i,c:cands[i],v:votes[i]}}
 function buildUnits(){
+  CU=[];TU={};
   for(const[name,c]of Object.entries(D.counties)){
     const chiefs=[];
     for(const[tn,t]of Object.entries(c.towns))if(t.townChief){const w=winner(t.townChief.cands,t.townChief.votes);chiefs.push({town:tn,party:w.c.party,name:w.c.name,share:t.townChief.valid?w.v/t.townChief.valid:0,unc:t.townChief.uncontested})}
@@ -312,14 +337,14 @@ function buildUnits(){
     const cs=c.uncontested.filter(x=>x.startsWith('議員'));
     CU.push({id:name,name,level:'county',county:name,d:G.counties[name].d,bbox:G.counties[name].bbox,
       cands:c.mayor.cands,mv:c.mayor.total.votes,mvalid:c.mayor.total.valid,turnout:c.mayor.total.turnout,
-      council:c.council,ref:c.ref,village:c.village,chiefs,chiefCnt:cnt,councilUnc:cs,raw:c});
+      council:c.council,ref:c.ref||null,village:c.village,chiefs,chiefCnt:cnt,councilUnc:cs,raw:c});
   }
 }
 function townUnits(cn){
   if(TU[cn])return TU[cn];
   const c=D.counties[cn];
   return TU[cn]=Object.entries(c.towns).map(([tn,t])=>({id:cn+'|'+tn,name:tn,level:'town',county:cn,d:(G.towns[cn+'|'+tn]||{d:''}).d,
-    cands:c.mayor.cands,mv:t.mayor.votes,mvalid:t.mayor.valid,turnout:t.mayor.turnout,council:t.council,ref:t.ref,village:t.village,chief:t.townChief,raw:t}));
+    cands:c.mayor.cands,mv:t.mayor.votes,mvalid:t.mayor.valid,turnout:t.mayor.turnout,council:t.council,ref:t.ref||null,village:t.village,chief:t.townChief,raw:t}));
 }
 const curUnits=()=>S.county?townUnits(S.county):CU;
 
@@ -356,7 +381,7 @@ function evalU(u,L){
     if(u.level==='county'&&u.councilUnc.length)r.uncN=u.councilUnc.length;
   }else if(L==='ref'){
     r.kind='seq';r.base='var(--ref)';
-    if(!u.ref.valid){r.na=true;r.text='無資料';return r}
+    if(!u.ref||!u.ref.valid){r.na=true;r.text='無資料';return r}
     r.val=u.ref.agree/u.ref.valid;r.text=pc(r.val);r.sub='同意 '+nf(u.ref.agree)+'／有效 '+nf(u.ref.valid);
   }else{
     r.kind='seq';r.base='var(--turn)';r.val=u.turnout/100;r.text=u.turnout.toFixed(2)+'%';r.sub='投 '+nf(u.mv.length?sum(u.mv):0)+'…';r.sub='';
@@ -379,7 +404,7 @@ function extents(res,L){
 }
 
 /* ---------- sentences ---------- */
-const tw=c=>c.endsWith('縣')?'縣長':'市長';
+const tw=c=>{const w=(D&&D.counties[c]&&D.counties[c].was)||c;return w.endsWith('縣')?'縣長':'市長'};
 function groupCount(arr,keyf){const m={};for(const x of arr){const k=keyf(x);(m[k]=m[k]||[]).push(x)}return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)}
 function mayorSentence(){
   const g=groupCount(CU,u=>winner(u.cands,u.mv).c.party);
@@ -465,10 +490,11 @@ function mkPath(u,cls){
 function pick(u){
   hideTip();
   if(u.level==='county'){
-    if(S.county===u.id){location.hash='#'+u.id}else location.hash='#'+u.id;
-  }else location.hash=(S.town===u.name?'#'+u.county:'#'+u.county+'/'+u.name);
+    location.hash='#'+rp()+u.id;
+  }else location.hash='#'+rp()+(S.town===u.name?u.county:u.county+'/'+u.name);
 }
 function buildMap(){
+  gC.replaceChildren();gIn.replaceChildren();gT.replaceChildren();for(const k of Object.keys(els))delete els[k];
   for(const u of CU)gC.append(mkPath(u,'c'));
   for(const i of G.insets){gIn.append(s('rect',{x:i.x,y:i.y,width:i.w,height:i.h,class:'inset'}))}
 }
@@ -668,9 +694,16 @@ function chiefTable(rows,showTown){
     h('tbody',null,rows.map(x=>h('tr',null,h('td',null,x.town),h('td',{class:'l'},swatch(x.party),x.name+'（'+sn(x.party)+'）',x.unc?h('span',{class:'badge'},'同額'):null),h('td',null,pc(x.share)),h('td',{class:'l'},mini(x.share,col(x.party))))))));
 }
 const COUNCIL='議員';
-const councilLink=cn=>h('p',{class:'note'},h('a',{class:'xlink',href:'#'+encodeURIComponent(COUNCIL)+'/'+(cn?encodeURIComponent(cn):'')},(cn?'看'+cn:'看')+'各議員選舉區的候選人與村里分布 →'));
-function cleanUnc(x){return x.replace(/議員第(\d+)選舉區:僅1位候選人\((.*?);席次未知,可能同額\)/,(m,a,b)=>`第 ${a} 選舉區：${b.replace(',','，')}（僅 1 位候選人，可能同額）`)}
+const councilLink=cn=>h('p',{class:'note'},h('a',{class:'xlink',href:'#'+encodeURIComponent(COUNCIL)+'/'+(S.round===CUR?'':S.round+'/')+(cn?encodeURIComponent(cn):'')},(cn?'看'+cn:'看')+'各議員選舉區的候選人與村里分布 →'));
+function cleanUnc(x){return x.replace(/議員(第\d+選舉區):同額競選（(.*)）/,(m,a,b)=>`${a.replace(/(\d+)/,' $1 ')}：${b}（同額競選）`).replace(/議員第(\d+)選舉區:僅1位候選人\((.*?);席次未知,可能同額\)/,(m,a,b)=>`第 ${a} 選舉區：${b.replace(',','，')}（僅 1 位候選人，可能同額）`)}
 
+const SIX=['新北市','臺北市','桃園市','臺中市','臺南市','高雄市'];
+function noChief(cn,town){
+  const old={'新北市':'臺北縣','臺中市':'臺中縣','臺南市':'臺南縣','高雄市':'高雄縣'}[cn];
+  if(S.round==='2009-2010'&&old)return '無此選舉。'+old+'改制為'+cn+'，原本的鄉鎮市長選舉停辦，改制後的區長為官派。';
+  if(town)return '無此選舉。'+(cn.endsWith('市')&&!SIX.includes(cn)?'省轄市區不辦理區長選舉。':'直轄市僅原住民區有區長選舉。');
+  return '無此選舉。直轄市僅原住民區有區長選舉，省轄市區不辦理。';
+}
 function renderDetail(){
   const box=$('detail');box.replaceChildren();
   const cn=S.county,tn=S.town;
@@ -678,52 +711,55 @@ function renderDetail(){
     const tot={valid:sum(CU.map(u=>u.mvalid)),invalid:sum(CU.map(u=>u.raw.mayor.total.invalid)),cast:sum(CU.map(u=>u.raw.mayor.total.cast)),electors:sum(CU.map(u=>u.raw.mayor.total.electors))};tot.turnout=tot.cast/tot.electors*100;
     const pv={},seats={},cv={},cvalid=sum(CU.map(u=>u.council.valid));
     for(const u of CU){u.cands.forEach((c,i)=>pv[c.party]=(pv[c.party]||0)+u.mv[i]);const w=winner(u.cands,u.mv).c.party;seats[w]=(seats[w]||0)+1;for(const[p,v]of Object.entries(u.council.partyVotes))cv[p]=(cv[p]||0)+v}
-    const ref={agree:sum(CU.map(u=>u.ref.agree)),disagree:sum(CU.map(u=>u.ref.disagree)),valid:sum(CU.map(u=>u.ref.valid)),invalid:sum(CU.map(u=>u.ref.invalid)),cast:sum(CU.map(u=>u.ref.cast)),electors:sum(CU.map(u=>u.ref.electors))};
+    const hasRef=CU.every(u=>u.ref);
+    const ref=hasRef&&{agree:sum(CU.map(u=>u.ref.agree)),disagree:sum(CU.map(u=>u.ref.disagree)),valid:sum(CU.map(u=>u.ref.valid)),invalid:sum(CU.map(u=>u.ref.invalid)),cast:sum(CU.map(u=>u.ref.cast)),electors:sum(CU.map(u=>u.ref.electors))};
     const vil={count:sum(CU.map(u=>u.village.count)),uncontested:sum(CU.map(u=>u.village.uncontested))};
     const chiefs=CU.flatMap(u=>u.chiefs);const cg=groupCount(chiefs,x=>x.party);
     const sheets=sum(CU.map(u=>u.councilUnc.length));
-    box.append(h('h2',null,'全國合計'),h('p',{class:'sub'},'22 縣市加總；未選取任何縣市。點選地圖或排行查看單一縣市。'),
+    box.append(h('h2',null,'全國合計'+(S.round===CUR?'':'（'+RK(S.round).label+'）')),h('p',{class:'sub'},'22 縣市加總；未選取任何縣市。點選地圖或排行查看單一縣市。'),
       h('div',{class:'cards'},
         h('div',{class:'card'},h('h3',null,'縣市長：各黨得票與席次'),partyTable(pv,tot.valid,p=>seats[p]||0,10,'席次'),h('div',{style:'height:8px'}),totalsList(tot)),
         h('div',{class:'card'},h('h3',null,'鄉鎮市區長當選政黨（'+chiefs.length+' 席）'),
           h('div',{class:'tw'},h('table',null,h('tbody',null,cg.map(([p,a])=>h('tr',null,h('td',null,swatch(p),p),h('td',null,a.length+' 席'),h('td',{class:'l'},mini(a.length/chiefs.length,col(p)))))))),
           h('p',{class:'note'},'同額競選 '+chiefs.filter(x=>x.unc).length+' 席。')),
         h('div',{class:'card'},h('h3',null,'縣市議員：各黨得票（含原住民選區）'),partyTable(cv,cvalid,null,10),councilLink(null)),
-        refCard(ref,'公民投票第 22 案（全國合計）'),
-        villageCard(vil,h('dl',{class:'kv',style:'margin-top:6px'},h('dt',null,'議員單一候選人選區'),h('dd',null,sheets+' 區')),'議員單一候選人選區依開票檔推算，席次未知者可能同額。')));
+        hasRef?refCard(ref,'公民投票第 22 案（全國合計）'):null,
+        hasRef?villageCard(vil,h('dl',{class:'kv',style:'margin-top:6px'},h('dt',null,'議員單一候選人選區'),h('dd',null,sheets+' 區')),'議員單一候選人選區依開票檔推算，席次未知者可能同額。')
+          :villageCard(vil,h('dl',{class:'kv',style:'margin-top:6px'},h('dt',null,'議員同額競選選區'),h('dd',null,sheets+' 區')),'同額競選依中選會公告的當選人數判定。')));
     return;
   }
   const cu=CU.find(x=>x.id===cn),c=cu.raw;
   if(!tn){
     const sheets=cu.councilUnc;
-    box.append(h('h2',null,cn),h('p',{class:'sub'},'縣市層級　'+Object.keys(c.towns).length+' 個鄉鎮市區'+(c.mayor.uncontested?'　縣市長同額競選':'')),
+    box.append(h('h2',null,cn+(c.was?'（當年為'+c.was+'）':'')),h('p',{class:'sub'},'縣市層級　'+Object.keys(c.towns).length+' 個鄉鎮市區'+(c.mayor.uncontested?'　縣市長同額競選':'')+(c.mayor.note?'　'+tw(c.was||cn)+'：'+c.mayor.note:'')),
       h('div',{class:'cards'},
-        h('div',{class:'card'},h('h3',null,tw(cn)+'選舉'),candTable(c.mayor.cands,c.mayor.total.votes,c.mayor.total.valid,{tag:'當選'}),h('div',{style:'height:8px'}),totalsList(c.mayor.total)),
+        h('div',{class:'card'},h('h3',null,tw(c.was||cn)+'選舉'),candTable(c.mayor.cands,c.mayor.total.votes,c.mayor.total.valid,{tag:'當選'}),h('div',{style:'height:8px'}),totalsList(c.mayor.total)),
         h('div',{class:'card'},h('h3',null,'鄉鎮市區長選舉'+(cu.chiefs.length?'（'+cu.chiefs.length+' 席）':'')),
-          cu.chiefs.length?chiefTable(cu.chiefs,true):h('p',{class:'note'},'無此選舉。直轄市僅原住民區有區長選舉，省轄市區不辦理。')),
+          cu.chiefs.length?chiefTable(cu.chiefs,true):h('p',{class:'note'},noChief(cn))),
         h('div',{class:'card'},h('h3',null,'縣市議員：各黨得票（含原住民選區）'),partyTable(c.council.partyVotes,c.council.valid,null,12),h('p',{class:'note'},'議員選舉區 '+c.council.sheets+' 個。'),councilLink(cn)),
-        refCard(c.ref),
-        villageCard(c.village,sheets.length?h('div',null,h('p',{class:'note'},'議員單一候選人選區 '+sheets.length+' 區',h('span',{class:'badge'},'同額')),h('ul',{class:'note',style:'margin:4px 0 0;padding-left:1.1em'},sheets.map(x=>h('li',null,cleanUnc(x))))):null,cu.chiefs.some(x=>x.unc)?'鄉鎮市區長同額：'+cu.chiefs.filter(x=>x.unc).map(x=>x.town).join('、'):null)));
+        c.ref?refCard(c.ref):null,
+        villageCard(c.village,sheets.length?h('div',null,h('p',{class:'note'},(c.ref?'議員單一候選人選區 ':'議員同額競選選區 ')+sheets.length+' 區',h('span',{class:'badge'},'同額')),h('ul',{class:'note',style:'margin:4px 0 0;padding-left:1.1em'},sheets.map(x=>h('li',null,cleanUnc(x))))):null,cu.chiefs.some(x=>x.unc)?'鄉鎮市區長同額：'+cu.chiefs.filter(x=>x.unc).map(x=>x.town).join('、'):null)));
     return;
   }
   const t=c.towns[tn],tu=townUnits(cn).find(x=>x.name===tn);
   const chief=t.townChief;
-  box.append(h('h2',null,cn+' '+tn),h('p',{class:'sub'},'鄉鎮市區層級'+(chief&&chief.uncontested?'　':''),chief&&chief.uncontested?h('span',{class:'badge'},'同額'):null),
+  box.append(h('h2',null,cn+' '+tn+(t.was?'（當年為'+t.was+'）':'')),h('p',{class:'sub'},'鄉鎮市區層級'+(chief&&chief.uncontested?'　':''),chief&&chief.uncontested?h('span',{class:'badge'},'同額'):null),
     h('div',{class:'cards'},
-      h('div',{class:'card'},h('h3',null,tw(cn)+'選舉（本鄉鎮得票）'),candTable(c.mayor.cands,t.mayor.votes,t.mayor.valid,{tag:'本區領先'}),h('div',{style:'height:8px'}),totalsList(t.mayor)),
+      h('div',{class:'card'},h('h3',null,tw(c.was||cn)+'選舉（本鄉鎮得票）'),candTable(c.mayor.cands,t.mayor.votes,t.mayor.valid,{tag:'本區領先'}),h('div',{style:'height:8px'}),totalsList(t.mayor)),
       h('div',{class:'card'},h('h3',null,chief?chief.title+'選舉':'鄉鎮市區長選舉'),
         chief?h('div',null,candTable(chief.cands,chief.votes,chief.valid,{tag:'當選'}),h('div',{style:'height:8px'}),totalsList(chief),chief.uncontested?h('p',{class:'note'},h('span',{class:'badge'},'同額'),' 僅一位候選人。'):null):
-        h('p',{class:'note'},'無此選舉。'+(cn.endsWith('市')&&!['新北市','臺北市','桃園市','臺中市','臺南市','高雄市'].includes(cn)?'省轄市區不辦理區長選舉。':'直轄市僅原住民區有區長選舉。')),
+        h('p',{class:'note'},noChief(cn,true)),
         h('div',{style:'height:0'})),
       h('div',{class:'card'},h('h3',null,'縣市議員：各黨得票（含原住民選區）'),partyTable(t.council.partyVotes,t.council.valid,null,12),councilLink(cn)),
-      refCard(t.ref),
+      t.ref?refCard(t.ref):null,
       villageCard(t.village,null,'點選同一鄉鎮或「返回」回到縣市層級。')));
 }
 
 /* ---------- state / routing ---------- */
 function parseHash(){
   let x='';try{x=decodeURIComponent(location.hash.slice(1))}catch(e){}
-  const[c,t]=x.split('/');
+  const a=x.split('/');if(ROUNDS.some(r=>r.k===a[0]))a.shift();
+  const[c,t]=a;
   if(c&&Object.hasOwn(D.counties,c)){return{county:c,town:t&&Object.hasOwn(D.counties[c].towns,t)?t:null}}
   return{county:null,town:null};
 }
@@ -731,7 +767,7 @@ function apply(first){
   const p=parseHash();const prev=S.county;S.county=p.county;S.town=p.town;S.hover=null;if(S.county!==prev)S.listAll=false;
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===S.layer)));
   $('back').hidden=!S.county;
-  const crumb=$('crumb');crumb.textContent=S.county?'全國 › '+S.county+(S.town?' › '+S.town:''):'全國・22 縣市';
+  const crumb=$('crumb'),yl=S.round===CUR?'':RK(S.round).label+' 年・';crumb.textContent=yl+(S.county?'全國 › '+S.county+(S.town?' › '+S.town:''):'全國・22 縣市');
   gT.replaceChildren();
   if(S.county){const b=G.counties[S.county].bbox;map.style.aspectRatio=String(clamp(b[2]/b[3],.8,1.5).toFixed(3))}else map.style.aspectRatio='';
   if(S.county!==prev||first){animateTo(targetVB(),first||!prev&&!S.county)}
@@ -740,7 +776,7 @@ function apply(first){
   renderDetail();
 }
 let lt=0;function drawLabelsSoon(){clearTimeout(lt);if(!anim||VB.every((v,i)=>Math.abs(v-targetVB()[i])<.01))drawLabels()}
-function setLayer(k){S.layer=k;S.hover=null;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));paint();drawLabels()}
+function setLayer(k){S.layer=k;S.layerPick=k;S.hover=null;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));paint();drawLabels()}
 
 /* ---------- 數字卡 ---------- */
 function inkOn(hex){const m=/^#([0-9a-f]{6})$/i.exec(hex);if(!m)return '#fff';const n=parseInt(m[1],16),l=(.2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255))/255;return l>.62?'#1a1712':'#fff'}
@@ -761,54 +797,108 @@ function tileData(k){
   return{node:h('span',{class:'big'},t),say:'全國 '+t,cap:'全國・縣市長選舉'};
 }
 
+function buildTiles(){
+  const seg=$('seg');seg.replaceChildren();
+  const ls=LAYERS.filter(l=>l.k!=='ref'||CU.every(u=>u.ref));
+  seg.classList.toggle('n5',ls.length===5);
+  if(!ls.some(l=>l.k===S.layer))S.layer='mayor';
+  else if(S.layerPick&&ls.some(l=>l.k===S.layerPick))S.layer=S.layerPick;
+  for(const l of ls){const td=tileData(l.k);
+    seg.append(h('button',{type:'button',class:'tile','data-k':l.k,'aria-pressed':String(l.k===S.layer),title:l.name+'：'+td.say,'aria-label':l.name+'：'+td.say,onclick:()=>setLayer(l.k)},
+      h('span',{class:'tl'},l.s),td.node,h('span',{class:'cap'},td.cap)))}
+}
+function loadRound(k){
+  if(RD[k])return RD[k];
+  return RD[k]=fetch(RK(k).file).then(r=>{if(!r.ok)throw new Error(RK(k).file+' HTTP '+r.status);return r.json()}).catch(e=>{delete RD[k];throw e});
+}
+/* 換屆：重建縣市單元、地圖、數字卡與標題；地理圖資共用 */
+function useRound(k,data){
+  D=data;S.round=k;
+  buildUnits();buildMap();buildTiles();
+  const R=RK(k),cur=k===CUR;
+  V.head=(cur?'':R.label+' 年：')+mayorSentence();
+  $('eyebrow').textContent=R.eye;$('tbr').textContent=R.top;
+  $('srcData').textContent=cur?'資料來源：中央選舉委員會 115 年地方公職人員選舉暨公民投票第 22 案開票結果；政黨名稱依檔案原文。'
+    :'資料來源：中央選舉委員會選舉資料庫 '+R.label+' 年地方選舉開票結果（投開票所明細彙總）；政黨名稱依檔案原文。';
+  document.querySelectorAll('footer .only-cur').forEach(x=>{x.hidden=!cur});
+  document.querySelectorAll('footer .only-hist').forEach(x=>{x.hidden=cur});
+}
+async function showRound(k,first){
+  const my=++V.rtok;
+  try{
+    const data=await loadRound(k);
+    if(my!==V.rtok)return;
+    $('err').hidden=true;
+    if(S.round!==k)useRound(k,data);
+    $('load').hidden=true;$('app').hidden=false;
+    V.mapReady=true;
+    if(V.view==='map'){setMapText();apply(first)}
+  }catch(e){
+    if(my!==V.rtok)return;
+    $('load').hidden=true;const er=$('err');er.hidden=false;er.textContent='無法載入選舉資料（'+(e&&e.message||e)+'）。請確認 '+RK(k).file+' 與 geo.json 位於同一目錄，並以網頁伺服器開啟。';
+    if(V.view==='map')$('headline').textContent=VIEW.map.title();
+  }
+}
 async function init(){
   try{
-    const[a,b]=await Promise.all([fetch('data.json'),fetch('geo.json')]);
-    if(!a.ok||!b.ok)throw new Error('HTTP '+(a.ok?b.status:a.status));
-    D=await a.json();G=await b.json();
-    buildUnits();buildMap();
-    const seg=$('seg');
-    for(const l of LAYERS){const td=tileData(l.k);
-      seg.append(h('button',{type:'button',class:'tile','data-k':l.k,'aria-pressed':String(l.k===S.layer),title:l.name+'：'+td.say,'aria-label':l.name+'：'+td.say,onclick:()=>setLayer(l.k)},
-        h('span',{class:'tl'},l.s),td.node,h('span',{class:'cap'},td.cap)))}
+    const b=await fetch('geo.json');
+    if(!b.ok)throw new Error('geo.json HTTP '+b.status);
+    G=await b.json();
     $('more').addEventListener('click',()=>{S.listAll=!S.listAll;renderList(LAST.ext,S.layer)});
-    $('back').addEventListener('click',()=>{location.hash=''});
-    $('load').hidden=true;$('app').hidden=false;
-    let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(V.view==='map'){setVB(targetVB());drawLabels()}},120)});
-    V.head=mayorSentence();V.mapReady=true;
-    if(V.view==='map'){$('headline').textContent=V.head;apply(true)}
-    document.fonts&&document.fonts.ready.then(()=>{if(V.view==='map')drawLabels()});
+    $('back').addEventListener('click',()=>{location.hash=rp()?'#'+rp():''});
+    let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(V.view==='map'&&V.mapReady){setVB(targetVB());drawLabels()}},120)});
+    V.geoReady=true;
+    await showRound(hashRound(),true); // 議員分頁開頭也先備好地圖，切回全國地圖時不必再等
+    document.fonts&&document.fonts.ready.then(()=>{if(V.view==='map'&&V.mapReady)drawLabels()});
   }catch(e){
     $('load').hidden=true;const er=$('err');er.hidden=false;er.textContent='無法載入選舉資料（'+(e&&e.message||e)+'）。請確認 data.json 與 geo.json 位於同一目錄，並以網頁伺服器開啟。';
-    V.head='2026 九合一選舉地圖';if(V.view==='map')$('headline').textContent=V.head;
+    if(V.view==='map')$('headline').textContent=VIEW.map.title();
   }
 }
 
 /* ---------- views: 全國地圖 (#縣市/鄉鎮) | 議員選區分析 (#議員/縣市/選區/號次/分頁) ---------- */
-const V={view:null,head:'',mapReady:false,mapHash:'#',councilHash:'#'+encodeURIComponent(COUNCIL)+'/',council:null};
+const V={view:null,head:'',mapReady:false,geoReady:false,rtok:0,mapHash:'#',councilHash:'#'+encodeURIComponent(COUNCIL)+'/',council:null};
 const VIEW={
-  map:{title:'2026 九合一選舉地圖',dek:'縣市長、鄉鎮市區長、縣市議員、公投與投票率五組結果。點選縣市放大到鄉鎮市區，再點選鄉鎮查看明細。'},
-  council:{head:'縣市議員選區分析',dek:'用投開票所明細看各議員選舉區：候選人個人、同選區比較、政黨與選區整體四個分頁。選縣市、選舉區與候選人，或直接點地圖上的村里。'}};
-function isCouncil(){let x='';try{x=decodeURIComponent(location.hash.slice(1))}catch(e){}return x.replace(/^\//,'').split('/')[0]===COUNCIL}
+  map:{title:()=>S.round&&S.round!==CUR?RK(S.round).label+' 地方選舉地圖':'2026 九合一選舉地圖',
+    dek:()=>S.round&&S.round!==CUR?'縣市長、鄉鎮市區長、縣市議員與投票率四組結果。點選縣市放大到鄉鎮市區，再點選鄉鎮查看明細；上方可切換年份。'
+      :'縣市長、鄉鎮市區長、縣市議員、公投與投票率五組結果。點選縣市放大到鄉鎮市區，再點選鄉鎮查看明細；上方可切換到 2022、2018、2014、2009／2010 年。'},
+  council:{head:'縣市議員選區分析',dek:()=>'用投開票所明細看各議員選舉區：候選人個人、同選區比較、政黨與選區整體四個分頁。選縣市、選舉區與候選人，或直接點地圖上的村里。'}};
+/* 網址：#[議員/][屆次/]其餘；2026 不寫屆次 */
+function hsplit(hash){let x='';try{x=decodeURIComponent((hash||'#').slice(1))}catch(e){}const a=x.replace(/^\//,'').split('/');const c=a[0]===COUNCIL;if(c)a.shift();let r=CUR;if(ROUNDS.some(q=>q.k===a[0]))r=a.shift();return{c,r,rest:a.filter(Boolean)}}
+function hmake(c,r,rest){const a=[...(c?[COUNCIL]:[]),...(r===CUR?[]:[r]),...rest];return '#'+a.map(encodeURIComponent).join('/')+(c&&!rest.length?'/':'')}
+function isCouncil(){return hsplit(location.hash).c}
 function loadCouncil(){
   if(V.council)return V.council;
   return V.council=import('./council/web/app.js').then(m=>m.mount($('vCouncil'),{isActive:()=>V.view==='council'})).catch(e=>{
     V.council=null;const box=$('vCouncil');box.replaceChildren(h('div',{id:'err2',role:'alert',style:'border:1px solid var(--err);color:var(--err);padding:12px 14px;margin:16px 0;font-weight:500'},'無法載入議員選區分析（'+(e&&e.message||e)+'）。請重新整理頁面再試一次。'));return null});
 }
+function setMapText(){
+  document.title=VIEW.map.title();$('headline').textContent=V.head||'載入資料中…';$('dek').textContent=VIEW.map.dek();
+  const rn=$('rnote'),cur=!S.round||S.round===CUR;rn.hidden=cur||!D||!D.note;if(!rn.hidden)rn.textContent=D.note;
+}
+/* 頁籤與年份連結：換分頁時沿用目前年份，換年份時保留縣市（議員分頁只保留縣市，因各屆選區不同） */
+function navLinks(){
+  const H=hsplit(location.hash),k=H.r,M=hsplit(V.mapHash),C=hsplit(V.councilHash);
+  $('vtMap').setAttribute('href',hmake(false,k,H.c?M.rest:H.rest));
+  $('vtCouncil').setAttribute('href',hmake(true,k,H.c?H.rest:(C.r===k?C.rest:C.rest.slice(0,1))));
+  const nav=$('rounds');nav.replaceChildren(h('span',{class:'rl'},'年份'));
+  for(const q of ROUNDS)nav.append(h('a',{href:hmake(H.c,q.k,H.c?H.rest.slice(0,1):H.rest),'aria-current':q.k===k?'true':null},q.label));
+}
 function route(){
-  const c=isCouncil(),was=V.view;V.view=c?'council':'map';
+  const H=hsplit(location.hash),c=H.c,was=V.view;V.view=c?'council':'map';
   if(c)V.councilHash=location.hash;else V.mapHash=location.hash||'#';
   $('vMap').hidden=c;$('vCouncil').hidden=!c;
-  $('vtMap').setAttribute('href',V.mapHash);$('vtCouncil').setAttribute('href',V.councilHash);
+  navLinks();
   if(c){$('vtCouncil').setAttribute('aria-current','page');$('vtMap').removeAttribute('aria-current')}
   else{$('vtMap').setAttribute('aria-current','page');$('vtCouncil').removeAttribute('aria-current')}
-  $('dek').textContent=VIEW[V.view].dek;
   if(c){
-    hideTip();$('headline').textContent=VIEW.council.head;
-    Promise.resolve(loadCouncil()).then(m=>m&&V.view==='council'&&m.show()).then(()=>{if(V.view==='council'){V.councilHash=location.hash;$('vtCouncil').setAttribute('href',V.councilHash)}});
+    hideTip();$('rnote').hidden=true;$('dek').textContent=VIEW.council.dek();
+    $('headline').textContent=VIEW.council.head+(H.r===CUR?'':'（'+RK(H.r).label+' 年）');
+    Promise.resolve(loadCouncil()).then(m=>m&&V.view==='council'&&m.show()).then(()=>{if(V.view==='council'){V.councilHash=location.hash;navLinks()}});
   }else{
-    document.title=VIEW.map.title;$('headline').textContent=V.head||'載入資料中…';
-    if(V.mapReady)apply(was!=='map');
+    if(V.mapReady&&S.round===H.r){setMapText();apply(was!=='map')}
+    else{if(!V.mapReady){$('headline').textContent='載入資料中…';$('dek').textContent=VIEW.map.dek()}else{$('load').hidden=false;$('load').textContent='讀取 '+RK(H.r).label+' 年資料…'}
+      if(V.geoReady)showRound(H.r,true)}
   }
 }
 addEventListener('hashchange',route);
