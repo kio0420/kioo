@@ -179,6 +179,8 @@ async function main() {
     ['election-map', 'election-map/'], ['election-map #constructor', 'election-map/#constructor'],
     ['election-map #議員', 'election-map/#議員/新北市/第5選舉區/6/B'], ['election-map #議員/constructor', 'election-map/#議員/constructor/constructor/constructor/constructor'],
     ['election-map #2022/constructor', 'election-map/#2022/constructor/constructor'], ['election-map #議員/2018/constructor', 'election-map/#議員/2018/constructor/constructor/constructor/constructor'],
+    ['president-map', 'president-map/'], ['president-map #constructor', 'president-map/#constructor/constructor/constructor/constructor'],
+    ['president-map #2004/臺東縣/卑南鄉', 'president-map/#2004/臺東縣/卑南鄉'], ['president-map #1996/__proto__', 'president-map/#1996/__proto__/toString'],
     ['us-election-map', 'us-election-map/'], ['us-election-map #constructor', 'us-election-map/#constructor'],
     ['china-map', 'china-map/'], ['china-map #constructor', 'china-map/#constructor'], ['china-map #110108', 'china-map/#110108'],
     ['ancient-world', 'ancient-world/'], ['ancient-world ?year=-221', 'ancient-world/?year=-221'], ['ancient-world ?year=100', 'ancient-world/?year=100'], ['ancient-world ?year=500', 'ancient-world/?year=500'], ['ancient-world ?year=constructor', 'ancient-world/?year=constructor'], ['ancient-world ?year=1990', 'ancient-world/?year=1990'],
@@ -315,6 +317,29 @@ async function main() {
   check(/當選/.test(await p.textContent('#vCouncil .rbars')), 'election-map: 2018 council district shows official winners');
   check((await p.textContent('#headline')).includes('2018'), 'election-map: council headline names the round');
   clean(p, 'election-map past rounds');
+
+  // ---- president-map: county → town → village and polling stations; switching year keeps the place
+  p = await page();
+  await p.goto(base + encodeURI('president-map/#2024/臺北市/大安區'));
+  await p.locator('#detail h2', { hasText: '大安區' }).waitFor({ timeout: 15000 });
+  check((await p.textContent('#rounds a[aria-current="true"]')) === '2024', 'president-map: #2024 selects 2024');
+  check(await p.locator('#tiles .tile').count() === 5, 'president-map: 2024 has a tile for each of the 3 tickets plus winner and turnout');
+  check(await p.locator('#map path.u.v').count() > 40, 'president-map: a town shows its villages on the map');
+  check(await p.locator('#detail table').nth(2).locator('tbody tr').count() > 50, 'president-map: the town lists its polling stations');
+  await p.locator('#list .row').first().click();
+  await p.waitForFunction(() => decodeURIComponent(location.hash).split('/').length === 4, null, { timeout: 15000 });
+  check(/的投開票所/.test(await p.textContent('#detail')), 'president-map: picking a village filters the polling stations');
+  await p.click('#rounds a:text-is("2000")');
+  await p.locator('#detail h2', { hasText: '2000' }).waitFor({ timeout: 15000 });
+  check(decodeURIComponent(await p.evaluate(() => location.hash)) === '#2000/臺北市/大安區', 'president-map: switching year keeps the town');
+  check(/宋楚瑜/.test(await p.textContent('#tiles')), 'president-map: 2000 shows its five tickets');
+  await p.goto(base + encodeURI('president-map/#2004/新北市'));
+  await p.locator('#detail h2', { hasText: '新北市' }).waitFor({ timeout: 15000 });
+  check(/當年為臺北縣/.test(await p.textContent('#detail .sub')), 'president-map: 2004 notes the old county name');
+  await p.click('#vtog');
+  await p.waitForFunction(() => document.querySelectorAll('#map path.u.v').length > 500, null, { timeout: 15000 });
+  check(true, 'president-map: the village toggle shows every village in the county');
+  clean(p, 'president-map');
 
   // ---- ancient-world what-if: a year after 1500 waits for the later data file, then picks the polity from the URL
   p = await page();

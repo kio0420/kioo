@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>總統大選地圖 1996–2024</title>
+<meta name="description" content="1996 到 2024 年中華民國總統副總統選舉，從全國、縣市、鄉鎮市區到村里與每個投開票所的開票結果地圖。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{
+  --ground:#fbf7f2; --panel:#f5efe6; --card:#fffdf9; --ink:#1a1712; --muted:#6a6358; --rule:#d8cfc1; --edge:#7d7466;
+  --ghost:#ece5d9; --na:#e3dccf; --hatch:#1a1712; --focus:#1a1712; --ring:#e9b949; --track:#e9e2d6;
+  --turn:#5b4a9c; --err:#a3281c;
+  --shadow:0 1px 2px rgba(26,23,18,.06),0 4px 14px -6px rgba(26,23,18,.14);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#17140f; --panel:#201c16; --card:#1d1914; --ink:#f0ebe2; --muted:#a49c8f; --rule:#3a342a; --edge:#8a8170;
+    --ghost:#26211a; --na:#2c271f; --hatch:#f0ebe2; --focus:#f0ebe2; --ring:#e2b341; --track:#2a251d;
+    --turn:#9a86d8; --err:#ff8f80; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px -6px rgba(0,0,0,.5); color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","WenQuanYi Zen Hei",system-ui,sans-serif;font-size:15px;line-height:1.55;overflow-x:hidden}
+.page{padding:22px max(5vw,16px,env(safe-area-inset-right,0px)) 48px max(5vw,16px,env(safe-area-inset-left,0px))}
+.col{max-width:1320px;margin:0 auto}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 5px var(--ring);border-radius:4px}
+.topbar{border-bottom:2px solid var(--ink);background:var(--panel);padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px))}
+.tb{display:flex;align-items:center;gap:12px;min-height:44px}
+.home{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;padding:6px 0}
+.home:hover{text-decoration:underline;text-decoration-color:var(--ring);text-decoration-thickness:2px;text-underline-offset:4px}
+.home .dot{width:14px;height:14px;border-radius:4px;background:var(--ring);border:2px solid var(--ink);flex:none}
+.tb-r{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+h1{font-size:clamp(22px,3.2vw,32px);line-height:1.3;margin:0 0 6px;font-weight:700;letter-spacing:.01em;max-width:34em;text-wrap:balance}
+.dek{margin:0 0 16px;color:var(--muted);max-width:46em;font-size:14px}
+.rounds{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px;font-size:13px}
+.rounds .rl{color:var(--muted);margin-right:2px}
+.rounds a{border:1px solid var(--rule);border-radius:999px;padding:3px 11px;text-decoration:none;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rounds a:hover{border-color:var(--ink);color:var(--ink)}
+.rounds a[aria-current="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 18px}
+.tile{display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:9px 11px 10px;transition:border-color .15s,box-shadow .15s}
+.tile:hover{border-color:var(--edge)}
+.tile[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),var(--shadow)}
+.tile .tl{font-size:12.5px;font-weight:700;line-height:1.2;display:flex;align-items:center;gap:6px;min-width:0}
+.tile .tl::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.tile[aria-pressed="true"] .tl::before{background:var(--ink);border-color:var(--ink)}
+.tile .big{font-size:20px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.tile .cap{font-size:11.5px;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+.tile .win{font-size:10.5px;border:1px solid var(--ink);border-radius:3px;padding:0 4px;font-weight:500;letter-spacing:0}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.mapcard{position:relative;min-width:0}
+.maphead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:34px;margin:0 0 6px}
+.crumb{font-size:13.5px;color:var(--muted)}
+.crumb a{color:var(--ink);text-decoration:none;font-weight:500}
+.crumb a:hover{text-decoration:underline}
+#map{display:block;width:100%;aspect-ratio:5/6;max-height:88vh;margin:0 auto;touch-action:manipulation}
+@media (min-width:900px){
+  .main{grid-template-columns:minmax(0,6fr) minmax(0,4fr);align-items:start}
+  .mapcard{position:sticky;top:12px}
+  #map{max-height:calc(100vh - 150px)}
+}
+#map path{vector-effect:non-scaling-stroke}
+.u{stroke:var(--edge);stroke-width:.7;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
+.u.c{stroke-width:.9}
+.u.v{stroke-width:.45}
+.u:focus,#map:focus{outline:none}
+.u:focus-visible{outline:none;stroke:var(--focus);stroke-width:2.4}
+.gh{fill:var(--ghost);stroke:var(--edge);stroke-width:.5;opacity:.85;cursor:pointer}
+.gh:hover{fill:var(--na)}
+.tl2{fill:none;stroke:var(--ink);stroke-width:1.2;pointer-events:none;stroke-linejoin:round}
+.ov{pointer-events:none}
+.hl{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;pointer-events:none}
+.sl{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;pointer-events:none}
+.sl2{fill:none;stroke:var(--ground);stroke-width:5.5;pointer-events:none;stroke-linejoin:round}
+.inset{fill:none;stroke:var(--edge);stroke-width:1;stroke-dasharray:4 3}
+.lab{font-family:inherit;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:var(--ground);stroke-width:3px;stroke-linejoin:round;stroke-opacity:.85}
+.lab.il{text-anchor:start}
+.hp-na{stroke:var(--muted);opacity:.8}
+.legend{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.swr{display:inline-block;width:30px;height:11px;border-radius:2px;border:1px solid color-mix(in oklab,var(--ink) 25%,transparent)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;flex:none;vertical-align:-1px;border:1px solid color-mix(in oklab,var(--ink) 25%,transparent)}
+.sw.na{background:repeating-linear-gradient(-45deg,var(--muted) 0 1.2px,var(--na) 1.2px 4px)}
+.ramp{display:inline-block;width:130px;max-width:30vw;height:10px;border:1px solid var(--rule);border-radius:2px}
+.tog{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13px}
+.tog[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--ground)}
+.back{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:4px 13px;font-size:13.5px}
+.back:hover{background:var(--panel)}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:7px 10px;font-size:13px;line-height:1.45;max-width:260px;box-shadow:var(--shadow)}
+#tip .s{color:var(--muted);font-size:12px}
+.readout{display:flex;align-items:center;gap:10px;margin-top:8px;padding:9px 12px;background:var(--card);border:1px solid var(--rule);border-radius:8px;min-height:58px;font-size:13.5px;line-height:1.35}
+.readout .rk{flex:none;width:14px;height:14px;border-radius:3px;border:1px solid color-mix(in oklab,var(--ink) 25%,transparent)}
+.readout .rt{min-width:0;flex:1}
+.readout .rn{font-weight:700}
+.readout .rs{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.readout .hint{color:var(--muted)}
+.readout .go{flex:none;border:1px solid var(--ink);background:transparent;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.stack{display:flex;height:10px;margin:5px 0 2px;background:var(--track);border-radius:3px;overflow:hidden}
+.stack i{display:block;height:100%}
+.stack i+i{border-left:1px solid var(--card)}
+.listcard{min-width:0}
+.sentence{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--rule);font-size:15px;font-weight:500;line-height:1.6}
+.row{display:grid;grid-template-columns:minmax(4.4em,7em) minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:42px;text-align:left;background:transparent;border:0;border-bottom:1px solid color-mix(in oklab,var(--rule) 60%,transparent);padding:5px 6px;min-width:0}
+.row:hover,.row.on{background:var(--panel)}
+.row.sel{background:var(--panel);box-shadow:inset 3px 0 0 var(--ink)}
+.row .n{font-size:13.5px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.row .n small{display:block;color:var(--muted);font-size:11.5px}
+.row .tr{position:relative;height:10px;background:var(--track);border-radius:2px;min-width:0;display:flex;overflow:hidden}
+.row .tr i{display:block;height:100%}
+.row .vl{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:3.6em;font-weight:500}
+.more{display:block;width:100%;margin-top:8px;border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:9px 12px;font-size:13.5px;font-weight:500}
+@media (min-width:900px){.more{display:none!important}}
+@media (max-width:899px){.list.clip>.row:nth-child(n+11){display:none}}
+.badge{display:inline-block;font-size:11px;line-height:1.2;padding:1px 5px;border:1px solid var(--muted);color:var(--muted);border-radius:3px;margin-left:5px;vertical-align:1px;white-space:nowrap}
+.detail{margin-top:32px;border-top:2px solid var(--ink);padding-top:12px;scroll-margin-top:12px}
+.detail:focus{outline:none}
+.detail h2{font-size:clamp(19px,2.4vw,24px);margin:0 0 2px;line-height:1.3}
+.detail .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.card{min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px 14px}
+.card.wide{grid-column:1/-1}
+.card h3{font-size:14.5px;margin:0 0 8px;font-weight:700}
+.tw{overflow-x:auto;max-width:100%}
+.tw.tall{max-height:520px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--muted);text-align:right;padding:3px 6px;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:12px;background:var(--card);position:sticky;top:0}
+td{padding:5px 6px;border-bottom:1px solid color-mix(in oklab,var(--rule) 60%,transparent);text-align:right;vertical-align:middle;white-space:nowrap}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+td.l{white-space:normal}
+tr.win td{font-weight:700}
+td .sw{margin-right:5px}
+td.top{font-weight:700}
+tbody tr.pick{background:var(--panel)}
+tbody tr[data-go]{cursor:pointer}
+tbody tr[data-go]:hover{background:var(--panel)}
+.mb{display:inline-block;width:70px;height:8px;background:var(--track);border-radius:2px;overflow:hidden;vertical-align:middle;position:relative}
+.mb i{position:absolute;left:0;top:0;bottom:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13.5px;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--rule)}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.note.warn{color:var(--ink);border-left:3px solid var(--ring);padding-left:8px}
+footer{margin-top:36px;border-top:1px solid var(--rule);padding-top:12px;color:var(--muted);font-size:12.5px}
+footer p{margin:0 0 8px;max-width:72em}
+footer summary{cursor:pointer;font-weight:500;color:var(--ink);padding:4px 0;width:max-content;max-width:100%}
+footer ul{margin:6px 0 0;padding-left:1.1em;max-width:72em}
+footer li{margin:3px 0}
+#err{border:1px solid var(--err);color:var(--err);padding:12px 14px;margin:16px 0;font-weight:500;border-radius:6px}
+#load{color:var(--muted);padding:30px 0}
+@media (max-width:600px){
+  .page{padding-top:16px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .tile{padding:7px 8px 8px}
+  .tile .big{font-size:17px}
+  .row{min-height:46px}
+}
+@media (prefers-reduced-motion:reduce){.u,.tile{transition:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="col tb">
+    <a class="home" href="../"><span class="dot" aria-hidden="true"></span>kioo 站台總覽</a>
+    <span class="tb-r" id="tbr">總統大選地圖</span>
+  </div>
+</header>
+<div class="page"><div class="col">
+  <p class="eyebrow" id="eyebrow">中華民國總統副總統選舉 1996–2024</p>
+  <h1 id="headline">載入資料中…</h1>
+  <p class="dek" id="dek">從全國、縣市、鄉鎮市區一路點到村里，再看每個投開票所的開票結果。上方數字卡切換地圖圖層。</p>
+  <nav class="rounds" id="rounds" aria-label="選舉年份"></nav>
+  <div id="err" role="alert" hidden></div>
+  <noscript><p>這個地圖需要 JavaScript。開票資料的 JSON 檔放在 <a href="data/index.json">data/</a>。</p></noscript>
+  <div id="load">讀取開票資料與地圖…</div>
+  <div id="app" hidden>
+    <div class="tiles" id="tiles" role="group" aria-label="地圖圖層：選一項，地圖與排行跟著換"></div>
+    <div class="main">
+      <div class="mapcard">
+        <div class="maphead">
+          <button class="back" id="back" type="button" hidden>← 返回</button>
+          <span class="crumb" id="crumb"></span>
+          <button class="tog" id="vtog" type="button" aria-pressed="false" hidden>顯示村里</button>
+        </div>
+        <svg id="map" viewBox="0 0 1000 1200" role="group" aria-label="臺灣總統大選地圖">
+          <defs>
+            <pattern id="pNa" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-45)"><line class="hp-na" x1="0" y1="0" x2="0" y2="6" stroke-width="1.1"/></pattern>
+          </defs>
+          <g id="gIn"></g><g id="gG"></g><g id="gU"></g><g id="gH" class="ov"></g><g id="gT" class="ov"></g>
+          <g id="gHL"><path class="sl2" id="sl2" d=""/><path class="sl" id="sl" d=""/><path class="hl" id="hl" d=""/></g>
+          <g id="gLab"></g>
+        </svg>
+        <div class="legend" id="legend"></div>
+        <div class="readout" id="readout" aria-live="polite"></div>
+        <div id="tip" hidden></div>
+      </div>
+      <div class="listcard">
+        <p class="sentence" id="sentence"></p>
+        <div class="list clip" id="list"></div>
+        <button class="more" id="more" type="button" hidden></button>
+      </div>
+    </div>
+    <section class="detail" id="detail" aria-live="polite" tabindex="-1"></section>
+  </div>
+  <footer>
+    <p>資料來源：中央選舉委員會「選舉資料庫」歷屆總統副總統選舉開票檔（經 <a href="https://github.com/kiang/db.cec.gov.tw" target="_blank" rel="noopener">kiang/db.cec.gov.tw</a> 整理）；候選人、政黨名稱依檔案原文。</p>
+    <p>地圖圖資：縣市與鄉鎮市區界線取自 <a href="https://github.com/dkaoster/taiwan-atlas" target="_blank" rel="noopener">taiwan-atlas</a>（© 2020 Daniel Kao，MIT 授權）的 towns-10t，原始資料為內政部國土測繪中心「<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">鄉鎮市區界線（TWD97經緯度）</a>」；村里界線為內政部國土測繪中心「<a href="https://data.gov.tw/dataset/7438" target="_blank" rel="noopener">村（里）界（TWD97經緯度）</a>」2021 年版。兩者皆依<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a>使用，本站另行投影並轉為 SVG，與 <a href="../election-map/">九合一選舉地圖</a>共用。</p>
+    <details>
+      <summary>計算方式與資料說明</summary>
+      <ul>
+        <li>得票率＝候選人得票占有效票；投票率＝投票數占選舉人數。勝選者圖層的顏色是該地得票最多的候選人，顏色越深代表得票率越高。候選人圖層與投票率圖層的色階依目前畫面上各地的最低到最高值。</li>
+        <li>地圖一律用現行的縣市、鄉鎮市區與 2021 年的村里界線。當年名稱不同的（例如 2004 年的臺北縣三峽鎮）在明細中註明當年名稱；鄉鎮市區後來合併的（例如臺南市中區、西區合併為中西區）合在一起計算。</li>
+        <li>村里這些年有合併、分割和改名。當年的村里對不上現行村里的，在排行中標為「圖上沒有」，地圖上沒有開票資料的現行村里以灰色斜線表示。同一個投開票所跨好幾個村里開票時，這幾個村里合成一塊顯示。</li>
+        <li>各級合計直接用中選會開票檔，與投開票所加總核對過；8 屆的全國合計都和檔案中的全國合計相同。少數鄉鎮的檔案彼此不一致，處理方式寫在該鄉鎮的明細，以及專案的 reports 資料夾。</li>
+        <li>2004 年臺東縣除臺東市以外的 15 個鄉鎮，投開票所資料與村里、鄉鎮合計不一致，這些鄉鎮的鄉鎮與村里數字依村里合計，投開票所明細僅供參考。2000 年陳水扁的全國得票在選舉資料庫中為 4,977,697 票，比中選會當年公告的 4,977,737 票少 40 票，本站依資料庫。</li>
+        <li>金門縣、連江縣在全國地圖上為示意插圖位置（左側虛線框），不代表實際地理位置與比例。</li>
+      </ul>
+    </details>
+  </footer>
+</div></div>
+<script>
+{
+'use strict';
+const PC={'中國國民黨':'#1f5fbf','民主進步黨':'#1b9e4b','台灣民眾黨':'#28b8b0','親民黨':'#f08a24','新黨':'#d8c21c','無黨籍':'#8a8f98'};
+const NC={'宋楚瑜':'#f08a24','林洋港':'#8d6fb0','陳履安':'#a8631f','許信良':'#6f7680'};
+const SN={'中國國民黨':'國民黨','民主進步黨':'民進黨','台灣民眾黨':'民眾黨'};
+const ccol=c=>NC[c.name]||PC[c.party]||'#8d6fb0', sn=p=>SN[p]||p;
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const has=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
+const h=(t,a,...k)=>{const e=document.createElement(t);if(a)for(const[x,v]of Object.entries(a)){if(v==null||v===false)continue;if(x==='class')e.className=v;else if(x==='style')e.style.cssText=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v===true?'':v)}for(const c of k.flat(9))if(c!=null&&c!==false)e.append(c);return e};
+const s=(t,a)=>{const e=document.createElementNS(NS,t);if(a)for(const[x,v]of Object.entries(a))if(v!=null)e.setAttribute(x,v);return e};
+const nf=n=>Math.round(n).toLocaleString('en-US');
+const pc=(x,d=1)=>(x*100).toFixed(d)+'%';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const argmax=a=>{let b=0;for(let i=1;i<a.length;i++)if(a[i]>a[b])b=i;return b};
+const enc=encodeURIComponent;
+const GEO='../election-map/geo.json', VGEO=c=>'../election-map/council/data/geo/'+enc(c)+'.json';
+const NUM=/-?\d*\.?\d+(?:e-?\d+)?/g;
+function bboxOfPath(p){
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  for(const seg of p.split(/z/i)){
+    const t=seg.trim();if(!t)continue;
+    const body=t.replace(/^M/,'');const li=body.indexOf('l');
+    const a=(li<0?body:body.slice(0,li)).match(NUM)||[];let x=+a[0],y=+a[1];
+    const up=()=>{if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y};up();
+    if(li>=0){const r=body.slice(li+1).match(NUM)||[];for(let i=0;i+1<r.length;i+=2){x+=+r[i];y+=+r[i+1];up()}}
+  }
+  return[x0,y0,x1-x0,y1-y0];
+}
+function unionBox(bs){let b=null;for(const q of bs){if(!q||!isFinite(q[0]))continue;if(!b)b=[q[0],q[1],q[0]+q[2],q[1]+q[3]];else{b[0]=Math.min(b[0],q[0]);b[1]=Math.min(b[1],q[1]);b[2]=Math.max(b[2],q[0]+q[2]);b[3]=Math.max(b[3],q[1]+q[3])}}return b&&[b[0],b[1],b[2]-b[0],b[3]-b[1]]}
+
+/* ---------- data ---------- */
+const cache={};
+function getJSON(url){
+  if(cache[url])return cache[url];
+  return cache[url]=fetch(url).then(r=>{if(!r.ok)throw new Error(decodeURIComponent(url)+' 讀取失敗（HTTP '+r.status+'）');return r.json()}).catch(e=>{delete cache[url];throw e});
+}
+let IDX,G,Y,CD,CG,VU=null;
+const S={year:null,county:null,town:null,vil:null,layer:'win',vmode:false,hover:null,listAll:false};
+const map=$('map');let VB=[0,0,1000,1200],SPACE='tw',anim=0,LP={},RES=[],RBY={},EXT=null;
+
+function share(u,i){return u.valid?u.votes[i]/u.valid:0}
+function turnout(u){return u.electors?u.cast/u.electors:0}
+function place(){
+  if(S.vil&&VU){const v=VU.byId.get(S.town+'|'+S.vil);if(v)return v}
+  if(S.town)return Object.assign({name:S.town,level:'town',county:S.county},Y.counties[S.county].towns[S.town]);
+  if(S.county)return Object.assign({name:S.county,level:'county'},Y.counties[S.county].total,{was:Y.counties[S.county].was});
+  return Object.assign({name:'全國',level:'nation'},Y.total);
+}
+const placeName=()=>S.vil?S.county+S.town+' '+S.vil:S.town?S.county+' '+S.town:S.county||'全國';
+
+/* ---------- hash ---------- */
+function parseHash(){
+  let x='';try{x=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  const a=x.split('/').filter(Boolean);
+  const ys=IDX.years.map(y=>String(y.year));
+  const y=ys.includes(a[0])?a.shift():ys[ys.length-1];
+  return{year:+y,county:a[0]||null,town:a[1]||null,vil:a[2]||null};
+}
+function go(year,county,town,vil){
+  const p=[year,county,town,vil].filter(Boolean).map(x=>enc(String(x)));
+  const nh='#'+p.join('/');
+  if(location.hash===nh)route();else location.hash=nh;
+}
+let rtok=0;
+async function route(){
+  const tok=++rtok;
+  const q=parseHash();
+  try{
+    Y=await getJSON('data/'+q.year+'.json');
+    if(tok!==rtok)return;
+    let c=q.county&&has(Y.counties,q.county)?q.county:null;
+    let t=c&&q.town&&has(Y.counties[c].towns,q.town)?q.town:null;
+    const yearChanged=S.year!==q.year,countyChanged=S.county!==c;
+    S.year=q.year;S.county=c;S.town=t;S.vil=null;S.hover=null;
+    if(!c)S.vmode=false;
+    if(yearChanged||countyChanged)S.listAll=false;
+    if(c&&(t||S.vmode)){
+      $('crumb').textContent='讀取村里資料…';
+      const[cd,cg]=await Promise.all([getJSON('data/'+q.year+'/'+enc(c)+'.json'),getJSON(VGEO(c))]);
+      if(tok!==rtok)return;
+      CD=cd;CG=cg;buildVU();
+      if(t&&q.vil&&VU.byId.has(t+'|'+q.vil))S.vil=q.vil;
+    }else{CD=null;CG=null;VU=null}
+    if(yearChanged)renderRounds();
+    render();
+  }catch(e){showErr(e)}
+}
+function showErr(e){const b=$('err');b.hidden=false;b.textContent='讀不到資料：'+(e&&e.message||e)+'。請重新整理頁面再試一次。';$('load').hidden=true}
+
+/* ---------- village units ---------- */
+function buildVU(){
+  if(VU&&VU.cd===CD&&VU.cg===CG)return;
+  const v=CD.villages,byId=new Map(),list=[];
+  const geoKeys=Object.keys(CG.villages);
+  const ofUnit=new Map();
+  for(const k of geoKeys){const u=has(CD.unitOf,k)?CD.unitOf[k]:k;if(!ofUnit.has(u))ofUnit.set(u,[]);ofUnit.get(u).push(k)}
+  for(let i=0;i<v.town.length;i++){
+    const id=v.town[i]+'|'+v.village[i];
+    const keys=ofUnit.get(id)||[];
+    const u={id,name:v.village[i],level:'vil',county:CD.county,town:v.town[i],members:v.members[i],keys,ds:keys.map(k=>CG.villages[k]),
+      votes:v.votes[i],valid:v.valid[i],invalid:v.invalid[i],cast:v.cast[i],electors:v.electors[i],nStations:v.nStations[i],nomap:!keys.length};
+    byId.set(id,u);list.push(u);
+  }
+  const nd=new Set(CD.noData);
+  const townBox={};for(const[t,d]of Object.entries(CG.towns))townBox[t]=bboxOfPath(d);
+  const vb=CG.viewBox.split(/\s+/).map(Number);
+  VU={cd:CD,cg:CG,byId,list,noData:geoKeys.filter(k=>nd.has(k)||!byId.has(has(CD.unitOf,k)?CD.unitOf[k]:k)),townBox,vb};
+}
+
+/* ---------- units for the current level ---------- */
+function units(){
+  if(!S.county)return Object.entries(Y.counties).map(([n,c])=>Object.assign({id:n,name:n,level:'county',ds:[G.counties[n].d],was:c.was},c.total));
+  if(!S.town&&!S.vmode)return Object.entries(Y.counties[S.county].towns).map(([n,t])=>Object.assign({id:S.county+'|'+n,name:n,level:'town',county:S.county,ds:[(G.towns[S.county+'|'+n]||{d:''}).d]},t));
+  return S.town?VU.list.filter(u=>u.town===S.town):VU.list;
+}
+function evalU(u){
+  const L=S.layer,r={u,na:!u.valid,val:0,text:'',sub:''};
+  if(r.na){r.text='無資料';return r}
+  if(L==='win'){const i=argmax(u.votes);r.ci=i;r.val=share(u,i);r.text=pc(r.val);r.sub=Y.cands[i].name}
+  else if(L==='turn'){r.val=turnout(u);r.text=pc(r.val,2)}
+  else{const i=+L.slice(1);r.ci=i;r.val=share(u,i);r.text=pc(r.val)}
+  return r;
+}
+function domWin(){const n=Y.cands.length;return n>=3?[.3,.65]:[.45,.75]}
+function fillFor(r){
+  if(r.na)return 'var(--na)';
+  if(S.layer==='win'){const[a,b]=domWin();const t=clamp((r.val-a)/(b-a));return `color-mix(in oklab, ${ccol(Y.cands[r.ci])} ${(25+75*t).toFixed(0)}%, var(--ground))`}
+  const base=S.layer==='turn'?'var(--turn)':ccol(Y.cands[r.ci]);
+  const t=EXT.max>EXT.min?(r.val-EXT.min)/(EXT.max-EXT.min):.5;
+  return `color-mix(in oklab, ${base} ${(8+92*t).toFixed(0)}%, var(--ground))`;
+}
+
+/* ---------- map geometry ---------- */
+function scale(){const r=map.getBoundingClientRect();return Math.min(r.width/VB[2],r.height/VB[3])||1}
+function setVB(v){
+  VB=v;map.setAttribute('viewBox',v.map(x=>x.toFixed(2)).join(' '));
+  const k=1/scale(),p=$('pNa'),l=p.firstElementChild;p.setAttribute('width',5*k);p.setAttribute('height',5*k);l.setAttribute('y2',5*k);l.setAttribute('stroke-width',1.1*k);
+}
+function fitBox(b,pad=.1){
+  const r=map.getBoundingClientRect(),A=(r.width/r.height)||(5/6);
+  let w=b[2]*(1+pad*2),hh=b[3]*(1+pad*2);if(w/hh<A)w=hh*A;else hh=w/A;
+  return[b[0]+b[2]/2-w/2,b[1]+b[3]/2-hh/2,w,hh];
+}
+function animateTo(to,instant){
+  cancelAnimationFrame(anim);
+  if(instant||matchMedia('(prefers-reduced-motion:reduce)').matches){setVB(to);drawLabels();return}
+  const from=VB.slice(),t0=performance.now(),dur=600;$('gLab').replaceChildren();
+  const step=now=>{const t=clamp((now-t0)/dur),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;setVB(from.map((f,i)=>f+(to[i]-f)*e));if(t<1)anim=requestAnimationFrame(step);else drawLabels()};
+  anim=requestAnimationFrame(step);
+}
+const els=new Map();
+function bindPath(p,u){
+  p.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){setHover(u.id);showTip(e,u)}});
+  p.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')moveTip(e)});
+  p.addEventListener('pointerleave',()=>{setHover(null);hideTip()});
+  p.addEventListener('click',()=>pick(u));
+}
+function drawMap(){
+  const gU=$('gU'),gG=$('gG'),gH=$('gH'),gT=$('gT'),gIn=$('gIn');
+  for(const g of[gU,gG,gH,gT,gIn])g.replaceChildren();els.clear();LP={};
+  const space=S.county&&(S.town||S.vmode)?'v:'+S.county:'tw';
+  const spaceChanged=space!==SPACE;SPACE=space;
+  if(space==='tw'){
+    if(!S.county){for(const i of G.insets)gIn.append(s('rect',{x:i.x,y:i.y,width:i.w,height:i.h,class:'inset'}))}
+    else for(const n of Object.keys(Y.counties))if(n!==S.county){const p=s('path',{d:G.counties[n].d,class:'gh'});p.addEventListener('click',()=>go(S.year,n));gG.append(p)}
+  }else{
+    for(const[t,d]of Object.entries(CG.towns)){
+      if(S.town&&t!==S.town){const p=s('path',{d,class:'gh'});p.addEventListener('click',()=>go(S.year,S.county,t));gG.append(p)}
+    }
+    for(const k of VU.noData){const[t]=k.split('|');if(S.town&&t!==S.town)continue;gH.append(s('path',{d:CG.villages[k],fill:'var(--na)',stroke:'var(--edge)','stroke-width':.4}));gH.append(s('path',{d:CG.villages[k],fill:'url(#pNa)'}))}
+    if(!S.town)for(const d of Object.values(CG.towns))gT.append(s('path',{d,class:'tl2'}));
+  }
+  const us=units();RES=[];RBY={};
+  const raw=us.map(evalU);const ok=raw.filter(r=>!r.na);
+  EXT={min:Math.min(...ok.map(r=>r.val)),max:Math.max(...ok.map(r=>r.val))};
+  for(const r of raw){
+    RES.push(r);RBY[r.u.id]=r;
+    if(!r.u.ds||!r.u.ds.length||!r.u.ds[0])continue;
+    const p=s('path',{d:r.u.ds.join(''),class:'u '+(r.u.level==='county'?'c':r.u.level==='vil'?'v':'t'),tabindex:0,role:'button','aria-label':r.u.name+' '+layerName()+' '+r.text});
+    p.style.fill=fillFor(r);bindPath(p,r.u);
+    p.addEventListener('focus',()=>setHover(r.u.id));p.addEventListener('blur',()=>setHover(null));
+    p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(r.u)}});
+    gU.append(p);els.set(r.u.id,p);
+    if(r.na)gH.append(s('path',{d:r.u.ds.join(''),fill:'url(#pNa)'}));
+  }
+  let target;
+  if(space==='tw')target=S.county?fitBox(G.counties[S.county].bbox,.12):[0,0,1000,1200];
+  else target=S.town?fitBox(VU.townBox[S.town]||[0,0,VU.vb[2],VU.vb[3]],.08):fitBox([0,0,VU.vb[2],VU.vb[3]],.02);
+  animateTo(target,spaceChanged||!VB);
+  updateHL();
+}
+function pathOf(id){const r=RBY[id];return r&&r.u.ds?r.u.ds.join(''):''}
+function updateHL(){
+  $('hl').setAttribute('d',S.hover?pathOf(S.hover):'');
+  const sel=S.vil?pathOf(S.town+'|'+S.vil):'';
+  $('sl').setAttribute('d',sel);$('sl2').setAttribute('d',sel);
+  for(const r of document.querySelectorAll('.row'))r.classList.toggle('on',r.dataset.id===S.hover);
+  renderReadout();
+}
+function setHover(id){S.hover=id;updateHL()}
+function pick(u){
+  hideTip();
+  if(u.level==='county')go(S.year,u.name);
+  else if(u.level==='town')go(S.year,S.county,u.name);
+  else if(!S.town)go(S.year,S.county,u.town,u.name);
+  else go(S.year,S.county,S.town,S.vil===u.name?null:u.name);
+}
+
+/* labels: largest inside cell of a coarse grid */
+function lpoint(id){
+  if(LP[id])return LP[id];
+  const el=els.get(id);if(!el||!el.getBBox)return null;
+  let b;try{b=el.getBBox()}catch(e){return null}
+  const N=16,cw=b.width/N,ch=b.height/N,ins=[],pt=map.createSVGPoint?map.createSVGPoint():null;
+  if(!pt||!el.isPointInFill)return LP[id]={x:b.x+b.width/2,y:b.y+b.height/2,rw:b.width*.5,rh:b.height*.5};
+  for(let j=0;j<N;j++){ins[j]=[];for(let i=0;i<N;i++){pt.x=b.x+(i+.5)*cw;pt.y=b.y+(j+.5)*ch;ins[j][i]=el.isPointInFill(pt)}}
+  let best=null,bs=-1;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(!ins[j][i])continue;let sc=0;for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++)if(ins[j+dj]&&ins[j+dj][i+di])sc++;sc-=Math.hypot(i-N/2,j-N/2)/N*.5;if(sc>bs){bs=sc;best=[i,j]}}
+  if(!best)return LP[id]={x:b.x+b.width/2,y:b.y+b.height/2,rw:b.width*.5,rh:b.height*.5};
+  let l=best[0],r=best[0];while(l>0&&ins[best[1]][l-1])l--;while(r<N-1&&ins[best[1]][r+1])r++;
+  let t=best[1],bt=best[1];while(t>0&&ins[t-1][best[0]])t--;while(bt<N-1&&ins[bt+1][best[0]])bt++;
+  return LP[id]={x:b.x+(best[0]+.5)*cw,y:b.y+(best[1]+.5)*ch,rw:(r-l+1)*cw,rh:(bt-t+1)*ch};
+}
+function drawLabels(){
+  const g=$('gLab');g.replaceChildren();const k=1/scale(),fs=11.5*k;
+  if(SPACE==='tw'&&!S.county)for(const i of G.insets){const t=s('text',{x:i.x+6*k,y:i.y+i.h-7*k,class:'lab il','font-size':fs});t.textContent=i.label+'（示意）';g.append(t)}
+  const many=RES.length>120;
+  for(const r of RES){
+    const u=r.u;if(SPACE==='tw'&&!S.county&&(u.id==='連江縣'||u.id==='金門縣'))continue;
+    if(many&&!S.town)continue;
+    const p=lpoint(u.id);if(!p)continue;
+    const nm=u.level==='vil'?u.name.split('、')[0].replace(/[村里]$/,''):u.name;
+    const nw=nm.length*fs*1.02;
+    if(p.rw<nw||p.rh<fs*1.3)continue;
+    const showV=!r.na&&S.county&&p.rw>=r.text.length*fs*.62&&p.rh>=fs*2.7;
+    const t=s('text',{x:p.x,y:p.y-(showV?fs*.6:0),class:'lab','font-size':fs});t.textContent=nm;g.append(t);
+    if(showV){const v=s('text',{x:p.x,y:p.y+fs*.75,class:'lab','font-size':fs*.88});v.textContent=r.text;g.append(v)}
+  }
+}
+
+/* tooltip & readout */
+const tip=$('tip');
+const layerName=()=>S.layer==='win'?'得票最多':S.layer==='turn'?'投票率':Y.cands[+S.layer.slice(1)].name+' 得票率';
+function stackOf(u){return h('span',{class:'stack','aria-hidden':'true'},Y.cands.map((c,i)=>h('i',{style:`width:${(share(u,i)*100).toFixed(2)}%;background:${ccol(c)}`})))}
+function candSummary(u){const o=Y.cands.map((c,i)=>[i,share(u,i)]).sort((a,b)=>b[1]-a[1]);return o.map(([i,v])=>Y.cands[i].name+' '+pc(v)).join('、')}
+function showTip(e,u){
+  const r=RBY[u.id];if(!r)return;
+  tip.replaceChildren(...[h('b',null,u.level==='vil'?u.town+' '+u.name:u.name),
+    r.na?h('div',null,'無資料'):h('div',null,candSummary(u)),
+    !r.na?h('div',{class:'s'},'投票率 '+pc(turnout(u),2)):null,
+    u.was?h('div',{class:'s'},'當年：'+u.was):null].filter(Boolean));
+  tip.hidden=false;moveTip(e);
+}
+function moveTip(e){const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+hh>innerHeight-8)y=e.clientY-hh-14;tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,y)+'px'}
+function hideTip(){tip.hidden=true}
+function renderReadout(){
+  const box=$('readout');
+  let r=S.hover&&RBY[S.hover],u=r&&r.u,fill=r?fillFor(r):'';
+  if(!u){u=place();r=null}
+  if(u.level==='nation'&&!S.hover){box.replaceChildren(h('span',{class:'hint'},'滑過或點一下地圖上的縣市看數字；點選縣市會放大到鄉鎮市區，再點鄉鎮市區看村里與投開票所。'));return}
+  const name=u.level==='vil'?u.town+' '+u.name:u.name;
+  const isSel=!S.hover||(S.vil&&S.hover===S.town+'|'+S.vil);
+  box.replaceChildren(...[
+    r?h('span',{class:'rk',style:'background:'+fill}):null,
+    h('span',{class:'rt'},h('span',{class:'rn'},name),'　',u.valid?candSummary(u):'無資料',u.valid?stackOf(u):null,
+      h('span',{class:'rs'},[u.valid?'投票率 '+pc(turnout(u),2):'',u.nomap?'圖上沒有這個村里':'',u.was?'當年：'+u.was:''].filter(Boolean).join('・'))),
+    isSel&&u.level!=='nation'?h('button',{type:'button',class:'go',onclick:()=>{const d=$('detail');d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});d.focus({preventScroll:true})}},'看明細 ↓'):null].filter(Boolean));
+}
+
+/* ---------- panels ---------- */
+function renderRounds(){
+  const n=$('rounds');n.replaceChildren(h('span',{class:'rl'},'年份'));
+  for(const y of IDX.years){
+    const a=h('a',{href:'#'+[y.year,S.county,S.town].filter(Boolean).map(x=>enc(String(x))).join('/'),'aria-current':y.year===S.year?'true':'false',title:'第 '+y.term+' 任・'+y.winner+'當選'},String(y.year));
+    n.append(a);
+  }
+}
+function renderTiles(){
+  const t=$('tiles');t.replaceChildren();const u=place();
+  const lay=[{k:'win'},...Y.cands.map((c,i)=>({k:'c'+i,i})),{k:'turn'}];
+  for(const L of lay){
+    let tl,big,cap,dot=null;
+    if(L.k==='win'){const i=argmax(u.votes);tl='得票最多';big=[Y.cands[i].name];cap=u.valid?sn(Y.cands[i].party)+'・'+pc(share(u,i)):'無資料'}
+    else if(L.k==='turn'){tl='投票率';big=[u.electors?pc(turnout(u),2):'—'];cap='投票 '+nf(u.cast)+'／選舉人 '+nf(u.electors)}
+    else{const c=Y.cands[L.i];tl=c.no+' 號 '+c.name;dot=ccol(c);big=[u.valid?pc(share(u,L.i)):'—',c.elected?h('span',{class:'win'},'當選'):null];cap=(c.vp?'副手 '+c.vp+'・':'')+sn(c.party)+'・'+nf(u.votes[L.i])+' 票'}
+    t.append(h('button',{type:'button',class:'tile','aria-pressed':S.layer===L.k?'true':'false',onclick:()=>{S.layer=L.k;render(true)}},
+      h('span',{class:'tl'},dot?h('i',{class:'sw',style:'background:'+dot}):null,tl),h('span',{class:'big'},big),h('span',{class:'cap'},cap)));
+  }
+}
+function renderLegend(){
+  const g=$('legend');g.replaceChildren();
+  const ramp=base=>`linear-gradient(to right in oklab, color-mix(in oklab, ${base} 8%, var(--ground)), ${base})`;
+  if(S.layer==='win'){
+    const shown=[...new Set(RES.filter(r=>!r.na).map(r=>r.ci))].sort();
+    const[a,b]=domWin();
+    g.append(...shown.map(i=>h('span',{class:'lg'},h('i',{class:'swr',style:`background:linear-gradient(to right in oklab, color-mix(in oklab, ${ccol(Y.cands[i])} 25%, var(--ground)), ${ccol(Y.cands[i])})`}),Y.cands[i].name)),
+      h('span',{class:'lg'},'顏色由淺到深：得票率 '+pc(a,0)+' → '+pc(b,0)+'＋'));
+  }else{
+    const base=S.layer==='turn'?'var(--turn)':ccol(Y.cands[+S.layer.slice(1)]);
+    if(isFinite(EXT.min))g.append(h('span',{class:'lg'},layerName(),' ',pc(EXT.min,S.layer==='turn'?2:1),h('span',{class:'ramp',style:'background:'+ramp(base)}),pc(EXT.max,S.layer==='turn'?2:1)));
+  }
+  if(RES.some(r=>r.na)||(VU&&SPACE!=='tw'&&VU.noData.length))g.append(h('span',{class:'lg'},h('i',{class:'sw na'}),'當年沒有開票資料'));
+}
+function sentence(){
+  const ok=RES.filter(r=>!r.na);if(!ok.length)return '';
+  const unit=!S.county?'縣市':!S.town&&!S.vmode?'鄉鎮市區':'村里';
+  const u=place();const where=S.town?S.town:S.county||'全國';
+  if(S.layer==='win'){
+    const cnt=new Map();for(const r of ok)cnt.set(r.ci,(cnt.get(r.ci)||0)+1);
+    const parts=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).map(([i,n])=>Y.cands[i].name+' '+n+' 個');
+    const i=argmax(u.votes);
+    const head=S.county?`${where}由${Y.cands[i].name}得票最多（${pc(share(u,i))}）`:`${Y.cands[i].name}以 ${pc(share(u,i))} 的得票率當選第 ${Y.term} 任總統`;
+    return `${head}；${ok.length} 個${unit}中，${parts.length>1?'得票居首的分別是 ':'全部由 '}${parts.length>1?parts.join('、'):Y.cands[i].name+' 居首'}。`;
+  }
+  const so=[...ok].sort((a,b)=>b.val-a.val),hi=so[0],lo=so[so.length-1];
+  const d=S.layer==='turn'?2:1;const nm=u=>u.level==='vil'&&!S.town?u.town+u.name:u.name;
+  const tot=S.layer==='turn'?pc(turnout(u),2):pc(share(u,+S.layer.slice(1)));
+  return `${layerName()}最高為 ${nm(hi.u)}（${pc(hi.val,d)}），最低為 ${nm(lo.u)}（${pc(lo.val,d)}）；${where}${S.layer==='turn'?'':'整體'}為 ${tot}。`;
+}
+function renderList(){
+  const list=$('list');list.replaceChildren();
+  const rows=[...RES].sort((a,b)=>(a.na-b.na)||(b.val-a.val)||a.u.name.localeCompare(b.u.name,'zh-Hant'));
+  for(const r of rows){
+    const u=r.u;
+    let bar;
+    if(r.na)bar=h('span',{class:'tr'});
+    else if(S.layer==='win')bar=h('span',{class:'tr'},Y.cands.map((c,i)=>h('i',{style:`width:${(share(u,i)*100).toFixed(2)}%;background:${ccol(c)}`})));
+    else{const base=S.layer==='turn'?'var(--turn)':ccol(Y.cands[r.ci]);bar=h('span',{class:'tr'},h('i',{style:`width:${(r.val*100).toFixed(2)}%;background:${base}`}))}
+    const sub=[S.layer==='win'&&!r.na?r.sub:'',u.level==='vil'&&!S.town?u.town:''].filter(Boolean).join('・');
+    const sel=u.level==='vil'&&S.vil&&u.id===S.town+'|'+S.vil;
+    const b=h('button',{type:'button',class:'row'+(sel?' sel':''),'data-id':u.id,onclick:()=>pick(u),
+      onpointerenter:e=>{if(e.pointerType!=='touch')setHover(u.id)},onpointerleave:()=>setHover(null)},
+      h('span',{class:'n'},u.name,u.nomap?h('span',{class:'badge'},'圖上沒有'):null,sub?h('small',null,sub):null),bar,h('span',{class:'vl'},r.text));
+    list.append(b);
+  }
+  list.classList.toggle('clip',!S.listAll);
+  const m=$('more');m.hidden=S.listAll||rows.length<=10;m.textContent='顯示全部 '+rows.length+' 個';
+}
+function renderHead(){
+  const y=IDX.years.find(x=>x.year===S.year);const w=Y.cands.find(c=>c.elected)||Y.cands[argmax(Y.total.votes)];
+  const wi=Y.cands.indexOf(w);
+  $('eyebrow').textContent=`中選會 第 ${Y.term} 任總統副總統選舉・投票日 ${Y.date.replace(/-/g,'/')}`;
+  $('headline').textContent=`${S.year} 總統大選：${w.name}、${w.vp} 以 ${pc(share(Y.total,wi))} 當選`;
+  $('tbr').textContent=S.year+' 總統大選';
+  document.title=`${S.year} 總統大選地圖${S.county?'：'+placeName():''}`;
+  const cr=$('crumb');cr.replaceChildren();
+  const seg=[['全國',()=>go(S.year)]];if(S.county)seg.push([S.county,()=>go(S.year,S.county)]);if(S.town)seg.push([S.town,()=>go(S.year,S.county,S.town)]);if(S.vil)seg.push([S.vil,null]);
+  seg.forEach(([t,f],i)=>{if(i)cr.append(' › ');cr.append(f&&i<seg.length-1?h('a',{href:'#',onclick:e=>{e.preventDefault();f()}},t):h('span',null,t))});
+  const back=$('back');back.hidden=!S.county;
+  back.textContent=S.vil?'← 返回'+S.town:S.town?'← 返回'+S.county:'← 返回全國';
+  const vt=$('vtog');vt.hidden=!S.county||!!S.town;vt.setAttribute('aria-pressed',S.vmode?'true':'false');
+}
+function render(layerOnly){
+  $('load').hidden=true;$('app').hidden=false;
+  renderHead();renderTiles();drawMap();
+  $('sentence').textContent=sentence();renderList();renderLegend();
+  if(!layerOnly)renderDetail();
+}
+
+/* ---------- detail ---------- */
+function candTable(u){
+  const i0=argmax(u.votes);
+  return h('div',{class:'tw'},h('table',null,
+    h('thead',null,h('tr',null,h('th',{class:'l'},'候選人'),h('th',null,'政黨'),h('th',null,'得票'),h('th',null,'得票率'),h('th',null,''))),
+    h('tbody',null,Y.cands.map((c,i)=>h('tr',{class:i===i0&&u.valid?'win':null},
+      h('td',{class:'l'},h('i',{class:'sw',style:'background:'+ccol(c)}),c.no+' 號 '+c.name+(c.vp?'／'+c.vp:''),c.elected&&u.level==='nation'?h('span',{class:'badge'},'當選'):null),
+      h('td',null,sn(c.party)),h('td',null,nf(u.votes[i])),h('td',null,u.valid?pc(share(u,i),2):'—'),
+      h('td',null,h('span',{class:'mb'},h('i',{style:`width:${(share(u,i)*100).toFixed(1)}%;background:${ccol(c)}`}))))))));
+}
+function kv(u){
+  return h('dl',{class:'kv'},
+    h('dt',null,'有效票'),h('dd',null,nf(u.valid)),h('dt',null,'無效票'),h('dd',null,nf(u.invalid)),
+    h('dt',null,'投票數'),h('dd',null,nf(u.cast)),h('dt',null,'選舉人數'),h('dd',null,nf(u.electors)),
+    h('dt',null,'投票率'),h('dd',null,u.electors?pc(turnout(u),2):'—'),h('dt',null,'投開票所'),h('dd',null,nf(u.nStations||0)+' 所'));
+}
+function subTable(title,rows,onpick,selId){
+  const tb=h('tbody');
+  for(const r of rows){
+    const i0=argmax(r.votes);
+    const tr=h('tr',{class:r.id===selId?'pick':null,'data-go':'1',tabindex:0,onclick:()=>onpick(r),onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();onpick(r)}}},
+      h('td',{class:'l'},r.name,r.was?h('span',{class:'badge'},r.was):null,r.nomap?h('span',{class:'badge'},'圖上沒有'):null),
+      Y.cands.map((c,i)=>h('td',{class:r.valid&&i===i0?'top':null,style:r.valid&&i===i0?'color:'+ccol(c):null},r.valid?pc(share(r,i)):'—')),
+      h('td',null,r.electors?pc(turnout(r),1):'—'),h('td',null,nf(r.valid)));
+    tb.append(tr);
+  }
+  return h('div',{class:'card wide'},h('h3',null,title),h('div',{class:'tw tall'},h('table',null,
+    h('thead',null,h('tr',null,h('th',{class:'l'},'名稱'),Y.cands.map(c=>h('th',null,c.name)),h('th',null,'投票率'),h('th',null,'有效票'))),tb)));
+}
+function stationCard(){
+  const st=CD.stations,rows=[];
+  for(let i=0;i<st.town.length;i++){if(st.town[i]!==S.town)continue;if(S.vil&&st.unit[i]!==S.vil)continue;rows.push(i)}
+  rows.sort((a,b)=>(+st.st[a]||0)-(+st.st[b]||0));
+  const off=CD.off.includes(S.town);
+  const tb=h('tbody',null,rows.map(i=>{const v=st.votes[i],i0=argmax(v);const r={votes:v,valid:st.valid[i]};
+    return h('tr',null,h('td',{class:'l'},'第 '+st.st[i]+' 所'),h('td',{class:'l'},st.village[i]),
+      Y.cands.map((c,k)=>h('td',{class:st.valid[i]&&k===i0?'top':null,style:st.valid[i]&&k===i0?'color:'+ccol(c):null},nf(v[k]))),
+      h('td',null,nf(st.valid[i])),h('td',null,st.electors[i]?pc(st.cast[i]/st.electors[i],1):'—'))}));
+  return h('div',{class:'card wide'},h('h3',null,(S.vil?S.vil:S.town)+'的投開票所（'+rows.length+' 所）'),
+    off?h('p',{class:'note warn'},'這個鄉鎮在中選會檔案中，投開票所的數字與村里、鄉鎮合計不一致。上方的鄉鎮與村里數字依合計，下表為檔案中的投開票所原始數字，僅供參考。'):null,
+    rows.length?h('div',{class:'tw tall'},h('table',null,h('thead',null,h('tr',null,h('th',{class:'l'},'投開票所'),h('th',{class:'l'},'村里'),Y.cands.map(c=>h('th',null,c.name)),h('th',null,'有效票'),h('th',null,'投票率'))),tb))
+      :h('p',{class:'note'},'這個村里沒有單獨的投開票所資料。'),
+    h('p',{class:'note'},'同一個投開票所可能涵蓋好幾個村里，村里欄依中選會檔案。'));
+}
+function renderDetail(){
+  const d=$('detail');d.replaceChildren();const u=place();
+  const was=u.was?'（當年為'+u.was+'）':'';
+  d.append(h('h2',null,S.year+' 總統大選・'+placeName()),
+    h('p',{class:'sub'},`第 ${Y.term} 任總統副總統選舉，投票日 ${Y.date.replace(/-/g,'/')}${was}`));
+  const cards=h('div',{class:'cards'});
+  cards.append(h('div',{class:'card'},h('h3',null,'候選人得票'),candTable(u),kv(u)));
+  if(u.level==='vil'&&u.members&&u.members.length>1)cards.append(h('div',{class:'card'},h('h3',null,'合併顯示的村里'),h('p',{class:'note'},'這幾個村里共用投開票所，無法分開計票：'+u.members.join('、'))));
+  if(!S.county){
+    const rows=Object.entries(Y.counties).map(([n,c])=>Object.assign({id:n,name:n,was:c.was},c.total));
+    cards.append(subTable('各縣市',rows,r=>go(S.year,r.name)));
+  }else if(!S.town){
+    const rows=Object.entries(Y.counties[S.county].towns).map(([n,t])=>Object.assign({id:n,name:n},t));
+    cards.append(subTable(S.county+'各鄉鎮市區',rows,r=>go(S.year,S.county,r.name)));
+    if(!S.vmode)cards.append(h('p',{class:'note'},'點選鄉鎮市區可以看各村里與每個投開票所。'));
+  }else{
+    const vs=VU.list.filter(v=>v.town===S.town);
+    cards.append(subTable(S.town+'各村里',vs,r=>go(S.year,S.county,S.town,S.vil===r.name?null:r.name),S.vil?S.town+'|'+S.vil:null));
+    cards.append(stationCard());
+    const nm=vs.filter(v=>v.nomap);
+    if(nm.length)cards.append(h('p',{class:'note card wide'},'當年的 '+nm.map(v=>v.name).join('、')+' 對不上 2021 年的村里界線（村里後來合併、分割或改名），只列在表中，地圖上沒有。'));
+  }
+  d.append(cards);
+}
+
+/* ---------- boot ---------- */
+$('back').addEventListener('click',()=>{if(S.vil)go(S.year,S.county,S.town);else if(S.town)go(S.year,S.county);else go(S.year)});
+$('vtog').addEventListener('click',()=>{S.vmode=!S.vmode;route()});
+$('more').addEventListener('click',()=>{S.listAll=true;renderList()});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!Y||!els.size)return;LP={};drawMap()},200)});
+(async()=>{
+  try{
+    [IDX,G]=await Promise.all([getJSON('data/index.json'),getJSON(GEO)]);
+    for(const c of Object.values(G.counties))if(!c.bbox)c.bbox=bboxOfPath(c.d);
+    addEventListener('hashchange',route);
+    await route();
+  }catch(e){showErr(e)}
+})();
+}
+</script>
+</body>
+</html>

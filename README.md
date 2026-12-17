@@ -18,6 +18,7 @@
 | 十二向度：政治光譜自省 | [/kioo/axes.html](https://kio0420.github.io/kioo/axes.html) | `src/`、`data/` | Vite + TypeScript | [docs/axes.md](docs/axes.md) |
 | 星語塔羅 | [/kioo/tarot/](https://kio0420.github.io/kioo/tarot/) | `public/tarot/` | 純靜態 JS | [public/tarot/README.md](public/tarot/README.md) |
 | 2026 九合一選舉地圖（含「議員選區分析」分頁：[/kioo/election-map/#議員/](https://kio0420.github.io/kioo/election-map/#%E8%AD%B0%E5%93%A1/)） | [/kioo/election-map/](https://kio0420.github.io/kioo/election-map/) | `public/election-map/`（議員分頁的程式與資料在 `council/`） | 純靜態 + Python 資料處理（議員分頁） | 本頁〈[選舉網站](#選舉網站)〉、[council/README.md](council/README.md) |
+| 總統大選地圖 1996–2024 | [/kioo/president-map/](https://kio0420.github.io/kioo/president-map/) | `public/president-map/`（資料由 `president-map/build.py` 產生） | 純靜態 + Python 資料處理 | [president-map/README.md](president-map/README.md) |
 | 2026 美國期中選舉地圖 | [/kioo/us-election-map/](https://kio0420.github.io/kioo/us-election-map/) | `election-map/`（發布檔在 `public/us-election-map/`） | Python 產生單一 HTML | [election-map/README.md](election-map/README.md) |
 | 臺北公車脈動 | [/kioo/taipei-bus-pulse/](https://kio0420.github.io/kioo/taipei-bus-pulse/) | `taipei-bus-pulse/` | Python（收集、分析、API）+ 地圖 | [taipei-bus-pulse/README.md](taipei-bus-pulse/README.md) |
 | 中國行政區劃地圖（Beta 測試版：[/kioo/china-map-beta/](https://kio0420.github.io/kioo/china-map-beta/)） | [/kioo/china-map/](https://kio0420.github.io/kioo/china-map/) | `public/china-map/`（資料產生腳本在 `china-map/tools/`） | 純靜態 JS + MapLibre（OpenFreeMap 底圖） | [china-map/README.md](china-map/README.md) |
@@ -34,11 +35,13 @@ kioo/
 ├── public/               建置時原封不動複製到 dist/
 │   ├── tarot/                星語塔羅
 │   ├── election-map/         九合一選舉地圖（臺灣；議員分頁由 council/ 在組裝時加入）
+│   ├── president-map/        總統大選地圖 1996–2024（頁面與 data/ 開票資料）
 │   ├── china-map/            中國行政區劃地圖（頁面與產生好的資料）
 │   ├── china-map-beta/       中國行政區劃地圖的 Beta 測試版（共用 china-map/data/）
 │   ├── ancient-world/        古典世界歷史地圖（頁面與 data/ 資料）
 │   └── us-election-map/      美國期中選舉地圖的發布檔（由 election-map/ 產生，不要直接改）
 ├── election-map/         美國期中選舉地圖的原始碼、資料與產生腳本
+├── president-map/        總統大選地圖的資料產生腳本與驗證報告
 ├── council/              九合一地圖的「議員選區分析」分頁（資料處理腳本、前端、產生的資料；index.html 是舊網址的轉址頁）
 ├── china-map/tools/      中國行政區劃地圖的資料產生腳本
 ├── taipei-bus-pulse/     臺北公車脈動（獨立的 Python 專案，Pages 只發布 web/）
@@ -106,6 +109,7 @@ node scripts/smoke-sites.cjs dist
   - 舊網址 `/council/#縣市/選區/號次/分頁` 會轉到 `/election-map/#議員/縣市/選區/號次/分頁`（`council/index.html`）。
   - **歷屆資料**：頁面上方的「年份」可切換 2026、2022、2018、2014、2009／2010。歷屆在網址的縣市前加年份（`#2022/臺北市`、`#議員/2018/臺北市/…`）；全國地圖讀 `public/election-map/history/{年份}.json`，議員分頁讀 `council/data/history/{年份}/`，都由 `council/scripts/build_history.py` 從中選會選舉資料庫的開票檔產生（重建方式見 [council/README.md](council/README.md#歷屆資料)）。
   - 注意：`config/districts.csv` 的應選席次目前全部空白，補齊前網站不會顯示當選結果。
+- **總統大選地圖 1996–2024**（`public/president-map/`）：8 屆總統副總統選舉，從全國、縣市、鄉鎮市區看到村里與每個投開票所（網址 `#年份/縣市/鄉鎮/村里`）。開票資料由 `president-map/build.py` 從中選會選舉資料庫的開票檔產生；村里地圖和九合一地圖共用 `council/data/geo/`（部署後在 `election-map/council/data/geo/`）。說明與重建方式見 [president-map/README.md](president-map/README.md)。
 - **2026 美國期中選舉地圖**（`election-map/`）：參眾兩院、州長的賽前預測與開票結果，以及 1960–2024 年歷屆結果。改完原始碼或資料後，執行 `python3 -I election-map/build.py` 與 `bash election-map/publish_site.sh` 更新發布檔。說明見 [election-map/README.md](election-map/README.md)。
 
 ### 中國行政區劃地圖
