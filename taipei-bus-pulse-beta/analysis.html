@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: blob:; worker-src blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="description" content="雙北公車資料分析：自己推算的到站預估和官方預估比較、預估誤差的來源、串車從哪一站開始。" />
+<title>資料分析 · 臺北公車脈動（測試版）</title>
+<link rel="stylesheet" href="./stats.css" />
+<link rel="stylesheet" href="./analysis.css" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <h1>臺北公車脈動 · 資料分析 <span class="beta">測試版</span></h1>
+      <p id="range" class="muted">載入中…</p>
+    </div>
+    <div class="top-acts"><a class="btn" href="./stats.html">歷史統計</a> <a class="btn" href="./">← 即時地圖</a></div>
+  </div>
+  <nav class="wrap tabs" aria-label="分析分頁">
+    <a href="#own">自己的到站預估</a>
+    <a href="#error">預估為什麼不準</a>
+    <a href="#bunching">串車從哪裡開始</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <section id="own">
+    <h2>自己的到站預估</h2>
+    <p class="muted">用其他幾天同一時段、同一段站間的車速中位數，加上停站時間，從公車當下的位置推算到站時間；每一天都只用其他天的資料來算，再和官方預估、實際到站時間比較。「全市平均」是只用全市平均車速的簡單版本，當作比較基準。</p>
+    <div id="own-kpis" class="kpis"></div>
+    <div class="filters" role="group" aria-label="到站前幾分鐘">
+      <span class="muted">到站前</span>
+      <div class="seg" id="own-h"></div>
+    </div>
+    <div class="grid2 gap-top">
+      <figure class="card"><figcaption>平均絕對誤差，依時段和平假日（秒）</figcaption><div id="own-groups" class="tbl-wrap"></div></figure>
+      <figure class="card"><figcaption>平均絕對誤差，依公車還有幾站到（秒）</figcaption><div id="own-ahead" class="tbl-wrap"></div></figure>
+    </div>
+    <div class="grid2 gap-top">
+      <figure class="card"><figcaption>自己的預估比官方準最多的路線（到站前 5 分鐘）</figcaption><div id="own-best" class="tbl-wrap"></div></figure>
+      <figure class="card"><figcaption>自己的預估比官方差最多的路線（到站前 5 分鐘）</figcaption><div id="own-worst" class="tbl-wrap"></div></figure>
+    </div>
+  </section>
+
+  <section id="error">
+    <h2>預估為什麼不準</h2>
+    <p class="muted">官方預估和實際到站的差距，依路線長度、站牌離起點多遠和時段拆開。誤差正值＝公車比預估早到。</p>
+    <div class="filters" role="group" aria-label="到站前幾分鐘">
+      <span class="muted">到站前</span>
+      <div class="seg" id="err-h"></div>
+    </div>
+    <div id="err-kpis" class="kpis"></div>
+    <div class="grid2 gap-top">
+      <figure class="card"><figcaption>依路線長度</figcaption><div id="err-length" class="chart"></div></figure>
+      <figure class="card"><figcaption>依站牌離起點的距離</figcaption><div id="err-from" class="chart"></div></figure>
+      <figure class="card"><figcaption>依時段</figcaption><div id="err-period" class="chart"></div></figure>
+      <figure class="card"><figcaption>依平假日和城市</figcaption><div id="err-kind" class="chart"></div></figure>
+    </div>
+    <h3>路線長度 × 離起點距離（平均絕對誤差，秒）</h3>
+    <div id="err-lxf" class="tbl-wrap"></div>
+    <h3>時段 × 離起點距離（平均絕對誤差，秒）</h3>
+    <div id="err-pxf" class="tbl-wrap"></div>
+  </section>
+
+  <section id="bunching">
+    <h2>串車從哪裡開始</h2>
+    <p id="bun-rule" class="muted"></p>
+    <div class="grid2">
+      <figure class="card"><figcaption>串車比例，依站牌在路線上的位置（起點 0%，終點 100%）</figcaption><div id="bun-tenth" class="chart"></div></figure>
+      <figure class="card"><figcaption>串車比例，依時段和離起點的距離</figcaption><div id="bun-overall" class="tbl-wrap"></div></figure>
+    </div>
+    <h3>單一路線沿路的串車比例</h3>
+    <div class="filters">
+      <label class="route-search"><span class="muted">路線</span> <input id="bun-q" type="search" list="bun-list" placeholder="輸入路線名稱，例如 307" autocomplete="off" /></label>
+      <datalist id="bun-list"></datalist>
+    </div>
+    <div id="bun-route"></div>
+    <h3>串車開始得最早的路線</h3>
+    <div id="bun-early" class="tbl-wrap"></div>
+  </section>
+</main>
+<footer class="wrap muted" id="foot"></footer>
+<script type="module" src="./analysis.js"></script>
+</body>
+</html>

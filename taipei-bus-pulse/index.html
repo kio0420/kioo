@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<!-- connect-src: scripts/build_pages.py adds the API origin when TBP_API_BASE is set. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js; style-src 'self' https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css; connect-src 'self' https://tcgbusfs.blob.core.windows.net https://tiles.openfreemap.org; img-src 'self' data: blob:; worker-src blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="description" content="雙北（臺北市、新北市）公車即時位置地圖：搜尋路線、查看各站預估到站時間。資料來源：臺北市公共運輸處。" />
+<title>臺北公車脈動</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div id="main">
+  <aside id="panel" aria-label="路線面板">
+    <header>
+      <div class="title-row">
+        <h1>臺北公車脈動</h1>
+        <button id="plan-open" class="btn" type="button" aria-expanded="false" aria-controls="planner">路線規劃</button>
+        <a class="btn" href="./stats.html">歷史統計</a>
+        <button id="toggle" class="btn" type="button" aria-expanded="true" aria-controls="panel-body">收合</button>
+      </div>
+      <p class="sub">臺北市＋新北市即時公車位置；搜尋路線可看站序與預估到站。</p>
+      <input id="search" type="search" placeholder="搜尋路線，例如 307、藍38、紅25、內湖" autocomplete="off" aria-label="搜尋路線" />
+    </header>
+    <div id="route-head" hidden>
+      <div class="row">
+        <div>
+          <h2 id="route-name"></h2>
+          <div id="route-od" class="r-od"></div>
+        </div>
+        <button id="clear" class="btn" type="button">全部路線</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="btn" role="tab" data-dir="go" aria-selected="true">去程</button>
+        <button class="btn" role="tab" data-dir="back" aria-selected="false">返程</button>
+      </div>
+      <p id="stops-note" class="snapshot-note" role="status" hidden></p>
+    </div>
+    <section id="planner" aria-label="路線規劃" hidden>
+      <div class="pl-form">
+        <div class="pl-field">
+          <span class="pl-badge a">A</span>
+          <div class="pl-box">
+            <input id="pl-in-o" type="text" placeholder="起點：輸入站名" autocomplete="off" aria-label="起點" />
+            <ul id="pl-sug-o" class="pl-sug" hidden></ul>
+            <div class="pl-acts"><button id="pl-pick-o" class="btn" type="button">在地圖上點選</button><button id="pl-gps-o" class="btn" type="button">目前位置</button></div>
+          </div>
+        </div>
+        <button id="pl-swap" class="btn pl-swap" type="button" aria-label="對調起點和終點" title="對調起點和終點">⇅</button>
+        <div class="pl-field">
+          <span class="pl-badge b">B</span>
+          <div class="pl-box">
+            <input id="pl-in-d" type="text" placeholder="終點：輸入站名" autocomplete="off" aria-label="終點" />
+            <ul id="pl-sug-d" class="pl-sug" hidden></ul>
+            <div class="pl-acts"><button id="pl-pick-d" class="btn" type="button">在地圖上點選</button><button id="pl-gps-d" class="btn" type="button">目前位置</button></div>
+          </div>
+        </div>
+        <div class="pl-when">
+          <select id="pl-when" aria-label="出發時間"><option value="now">現在出發</option><option value="at">自訂出發時間</option></select>
+          <input id="pl-at" type="datetime-local" aria-label="出發日期和時間" hidden />
+        </div>
+        <div class="pl-main-acts"><button id="pl-go" class="btn primary" type="button">規劃</button><button id="pl-close" class="btn" type="button">關閉</button></div>
+      </div>
+      <p id="pl-msg" class="pl-msg" role="status" hidden></p>
+      <ul id="pl-results" class="list pl-list"></ul>
+      <p id="pl-note" class="hint" hidden></p>
+    </section>
+    <div id="panel-body">
+      <ul id="results" class="list"></ul>
+      <ul id="stops" class="list stops" hidden></ul>
+      <p id="hint" class="hint">輸入路線名稱或起訖站搜尋。</p>
+    </div>
+  </aside>
+  <div id="map" role="region" aria-label="公車地圖"></div>
+  <div id="status" aria-live="polite">
+    <div><span>車輛</span><b id="s-count">–</b></div>
+    <div><span>資料時間</span><b id="s-time">–</b></div>
+    <div><span><span id="s-dot" class="dot"></span><span id="s-src">連線中</span></span><b id="s-health"></b></div>
+    <label class="smooth" title="公車在兩次更新（約 20 秒）之間平滑移動，顯示位置最多落後最新資料約 20 秒"><input id="smooth" type="checkbox" checked /> 平滑移動</label>
+  </div>
+  <div id="legend" aria-hidden="true">
+    <span><i class="lg-ok"></i>正常</span><span><i class="lg-warn"></i>異常狀態</span><span><i class="lg-off"></i>非營運</span><span><i class="lg-sel"></i>已選取</span>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div id="map-note" role="status" hidden></div>
+</div>
+<footer>資料來源：臺北市公共運輸處（臺北市、新北市公車動態資訊）｜<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a>｜底圖 © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></footer>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
