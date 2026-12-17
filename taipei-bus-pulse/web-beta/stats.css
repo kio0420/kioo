@@ -173,9 +173,16 @@ footer { font-size: 12px; padding: 28px 20px 40px; border-top: 1px solid var(--b
   .kpi { padding: 10px 12px; }
   .grid2 { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 420px) {
+@media (max-width: 560px) {
   .appbar .brand-name { display: none; }
+}
+@media (max-width: 420px) {
   .appbar .pages a { padding: 0 7px; }
+  .appbar .pages { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .appbar .pages::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 380px) {
+  .appbar .pages .ic { display: none; }
 }
 .legend-row i.sq { height: 10px; width: 10px; }
 .tip .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }

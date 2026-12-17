@@ -464,9 +464,16 @@ ul.list li.x-fav-row button.x-del { position: absolute; right: 12px; top: 10px; 
   #map-note { left: 50%; top: calc((100% - var(--panel-h, 0px)) / 2); max-width: min(360px, calc(100% - 32px)); }
   footer { font-size: 11px; padding: 4px 10px; line-height: 1.4; }
 }
-@media (max-width: 420px) {
+@media (max-width: 560px) {
   .appbar .brand-name { display: none; }
+}
+@media (max-width: 420px) {
   .appbar .pages a { padding: 0 7px; }
+  .appbar .pages { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .appbar .pages::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 380px) {
+  .appbar .pages .ic { display: none; }
   .plan-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (prefers-reduced-motion: no-preference) {
