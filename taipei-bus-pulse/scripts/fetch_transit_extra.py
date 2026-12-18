@@ -8,9 +8,10 @@ the status of every request, so a failed source is visible instead of silently m
 scripts/build_transit_extra.py then builds the small files the page loads, offline.
 
 Sources (all 政府資料開放授權條款第 1 版):
-- TDX 運輸資料流通服務 Rail/Metro API for 淡海輕軌 (NTDLRT), 安坑輕軌 (NTALRT) and
-  桃園機場捷運 (TYMC). With TDX_CLIENT_ID / TDX_CLIENT_SECRET in the environment a token is
-  used; without them the calls are made anonymously (TDX allows a small daily quota per IP).
+- OpenStreetMap (ODbL) via the Overpass API: the stations and their order on 淡海輕軌,
+  安坑輕軌 and 桃園機場捷運 (route relations and their stop members). No key.
+- TDX 運輸資料流通服務 Rail/Metro API (official timetables of NTDLRT, NTALRT, TYMC): only
+  when TDX_CLIENT_ID / TDX_CLIENT_SECRET are set, since TDX answers 401 without a member key.
 - YouBike 2.0 stations: Taipei from the city's feed on tcgbusfs (no key), New Taipei from
   data.ntpc.gov.tw (no key), with TDX Bike/Station as the fallback for New Taipei.
 Standard library only.
@@ -33,6 +34,18 @@ TOKEN_URL = "https://tdx.transportdata.tw/auth/realms/TDXConnect/protocol/openid
 OPERATORS = ("NTDLRT", "NTALRT", "TYMC")
 RAIL_ENDPOINTS = ("Station", "StationOfLine", "Line", "S2STravelTime", "Frequency",
                   "FirstLastTimetable", "LineTransfer", "StationOfRoute", "Route")
+OVERPASS = "https://overpass-api.de/api/interpreter"
+# Route relations of the three systems inside Taiwan, with their member nodes (stops).
+OVERPASS_QUERY = """[out:json][timeout:120];
+area["ISO3166-1"="TW"][admin_level=2]->.tw;
+(
+  rel(area.tw)[type=route][route~"^(light_rail|tram|subway|train|railway)$"][name~"淡海|安坑|機場"];
+  rel(area.tw)[type=route][route~"^(light_rail|tram|subway|train|railway)$"][network~"淡海|安坑|機場|桃園捷運|新北捷運"];
+);
+out body;
+node(r);
+out body;
+"""
 BIKE_TPE = "https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json"
 BIKE_NTPC = "https://data.ntpc.gov.tw/api/datasets/010e5b15-3823-4b20-b401-b1cf000550c5/csv/file"
 UA = "taipei-bus-pulse-transit-fetch/1.0"
@@ -68,8 +81,14 @@ def main() -> int:
     log: dict[str, object] = {"fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                               "tdx_token": bool(bearer), "requests": []}
     reqs: list[dict[str, object]] = []
-    jobs = [(f"tdx-{op}-{ep}.json", f"{TDX}/v2/Rail/Metro/{ep}/{op}?%24format=JSON")
-            for op in OPERATORS for ep in RAIL_ENDPOINTS]
+    jobs: list[tuple[str, str]] = []
+    if bearer:
+        jobs += [(f"tdx-{op}-{ep}.json", f"{TDX}/v2/Rail/Metro/{ep}/{op}?%24format=JSON")
+                 for op in OPERATORS for ep in RAIL_ENDPOINTS]
+    else:
+        log["tdx_note"] = "TDX_CLIENT_ID / TDX_CLIENT_SECRET not set: official timetables skipped"
+    ov = OVERPASS + "?" + urllib.parse.urlencode({"data": OVERPASS_QUERY})
+    jobs.append(("osm-rail-extra.json", ov))
     jobs += [("youbike-tpe.json", BIKE_TPE), ("youbike-ntpc.csv", BIKE_NTPC)]
     for name, url in jobs:
         try:
@@ -85,7 +104,7 @@ def main() -> int:
         reqs.append(entry)
         time.sleep(1.5)
     ok_ntpc = any(r.get("file") == "youbike-ntpc.csv" and r.get("status") == 200 for r in reqs)
-    if not ok_ntpc:
+    if not ok_ntpc and bearer:
         url = f"{TDX}/v2/Bike/Station/City/NewTaipei?%24format=JSON"
         try:
             status, data = get(url, bearer)
