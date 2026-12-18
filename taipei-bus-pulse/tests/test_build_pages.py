@@ -179,6 +179,8 @@ def test_beta_and_gamma_builds_have_the_analysis_page(bp: ModuleType, tmp_path: 
         } <= names
         for name in ("own-eta.json", "eta-error.json", "bunching.json"):
             assert (out / "analysis" / name).is_file()
+        # Posted versus actual headways: testing on gamma only.
+        assert (out / "analysis" / "headway.json").is_file() == (flag == "gamma")
         html = (out / "index.html").read_text(encoding="utf-8")
         assert label in html
         assert "./analysis.html" in html
