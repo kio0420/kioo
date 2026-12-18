@@ -1,0 +1,207 @@
+{
+ "fetched_at": "2026-12-18T01:09:34Z",
+ "tdx_token": false,
+ "requests": [
+  {
+   "file": "tdx-NTDLRT-Station.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Station/NTDLRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTDLRT-StationOfLine.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/StationOfLine/NTDLRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTDLRT-Line.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Line/NTDLRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTDLRT-S2STravelTime.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/S2STravelTime/NTDLRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTDLRT-Frequency.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Frequency/NTDLRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTDLRT-FirstLastTimetable.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/FirstLastTimetable/NTDLRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTDLRT-LineTransfer.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/LineTransfer/NTDLRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTDLRT-StationOfRoute.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/StationOfRoute/NTDLRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTDLRT-Route.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Route/NTDLRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTALRT-Station.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Station/NTALRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTALRT-StationOfLine.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/StationOfLine/NTALRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTALRT-Line.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Line/NTALRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTALRT-S2STravelTime.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/S2STravelTime/NTALRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTALRT-Frequency.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Frequency/NTALRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTALRT-FirstLastTimetable.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/FirstLastTimetable/NTALRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTALRT-LineTransfer.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/LineTransfer/NTALRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTALRT-StationOfRoute.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/StationOfRoute/NTALRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-NTALRT-Route.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Route/NTALRT?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-TYMC-Station.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Station/TYMC?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-TYMC-StationOfLine.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/StationOfLine/TYMC?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-TYMC-Line.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Line/TYMC?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-TYMC-S2STravelTime.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/S2STravelTime/TYMC?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-TYMC-Frequency.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Frequency/TYMC?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-TYMC-FirstLastTimetable.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/FirstLastTimetable/TYMC?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-TYMC-LineTransfer.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/LineTransfer/TYMC?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-TYMC-StationOfRoute.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/StationOfRoute/TYMC?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "tdx-TYMC-Route.json",
+   "url": "https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Route/TYMC?%24format=JSON",
+   "status": 401,
+   "bytes": 22,
+   "body": "Valid API Key Required"
+  },
+  {
+   "file": "youbike-tpe.json",
+   "url": "https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json",
+   "status": 200,
+   "bytes": 959164
+  },
+  {
+   "file": "youbike-ntpc.csv",
+   "url": "https://data.ntpc.gov.tw/api/datasets/010e5b15-3823-4b20-b401-b1cf000550c5/csv/file",
+   "status": 200,
+   "bytes": 412939
+  }
+ ]
+}
