@@ -15,6 +15,9 @@ import {
   indexSegments,
   reachable,
   isochroneCells,
+  indexTripRange,
+  periodOfMin,
+  slowTotal,
   DEFAULTS,
 } from "./planner.js";
 import { buildBikeIndex, applyLive, clearLive, planWithBike, BIKE_DEFAULTS } from "./bike.js";
@@ -357,14 +360,22 @@ export function initPlanner(ctx) {
     return null;
   }
   // The trip's hour, the average speed and, where there is data, each segment's own speed.
+  // Gamma: how much longer rides and waits are when slow (資料分析頁的 trip-range.json).
+  function loadTripRange() {
+    S.rangeLoad ??= fetch("./analysis/trip-range.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((j) => (j ? { ...indexTripRange(j), days: Array.isArray(j.days) ? j.days.length : 0 } : null))
+      .catch(() => null);
+    return S.rangeLoad;
+  }
   async function speedModel(clock) {
-    const [speed, seg] = await Promise.all([loadSpeed(clock), loadSegments(clock)]);
+    const [speed, seg, range] = await Promise.all([loadSpeed(clock), loadSegments(clock), loadTripRange()]);
     // The stats speed is straight-line distance between stops over time, while ride
     // distances already include the rideDetour factor: scale it so it is not counted twice.
     const speedKmh = speed ? speed.kmh * DEFAULTS.rideDetour : DEFAULTS.speedKmh;
     const hour = Math.floor(clock.min / 60) % 24;
     const rideCum = seg ? segmentRideCum(seg.segs, hour, speedKmh / DEFAULTS.rideDetour) : undefined;
-    return { speed, speedKmh, rideCum, segs: seg?.segs ?? null };
+    return { speed, speedKmh, rideCum, segs: seg?.segs ?? null, range };
   }
   // Share of the shown bus segments that rode at their own measured speed.
   function segShare(opts, model) {
@@ -638,6 +649,7 @@ export function initPlanner(ctx) {
     const opts = r.options.slice(0, SHOW_OPTIONS);
     S.options = opts;
     S.dep = dep;
+    S.range = model.range ?? null;
     const lines = [];
     if (r.status === "same") {
       lines.push("起點和終點幾乎在同一個地方，不需要搭車");
@@ -669,6 +681,9 @@ export function initPlanner(ctx) {
         );
       }
       parts.push("候車時間依各路線公告的首末班和班距估算");
+      if (S.range && opts.some((x) => slowOf(x))) {
+        parts.push(`「慢的時候」是近 ${S.range.days} 天取樣中較慢的一成情況：公車乘車時間用同路線（沒有資料的用同城市）實測的塞車倍數，候車用實際班距算的等車時間`);
+      }
     }
     const rideAlts = rides.flatMap((l) => l.alts ?? [l]);
     if (rideAlts.some((a) => a.mrt && !a.timesEstimated)) {
@@ -699,6 +714,17 @@ export function initPlanner(ctx) {
     if (l.waitKind === "first") return `等首班車，約 ${minutes(l.waitSec)} 分`;
     if (l.waitKind === "headway" && l.headwaySec && !l.alts) return `預估候車 ${minutes(l.waitSec)} 分（班距約 ${minutes(l.headwaySec)} 分）`;
     return `預估候車 ${minutes(l.waitSec)} 分`;
+  }
+
+  function slowHtml(opt) {
+    const r = slowOf(opt);
+    return r ? `<span class="pl-slow">慢的時候約 ${minutes(r.sec)} 分</span>` : "";
+  }
+  // Gamma: the slow total of an option, when it is at least a minute longer.
+  function slowOf(opt) {
+    if (!S.range || !S.dep) return null;
+    const r = slowTotal(opt, S.range, periodOfMin(S.dep.clock.min));
+    return r && r.extra >= 60 ? r : null;
   }
 
   function optionHtml(opt, i) {
@@ -764,7 +790,7 @@ export function initPlanner(ctx) {
     const badge = opt.fastest ? '<span class="pl-fast">最快</span>' : "";
     return (
       `<li><button type="button" class="pl-opt" data-i="${i}" aria-pressed="false">` +
-      `<div class="pl-sum"><b>${minutes(opt.total)} 分</b>${badge}<span>${opt.bikeOnly ? "YouBike" : `${opt.bike ? "YouBike＋" : ""}${opt.transfers ? `轉乘 ${opt.transfers} 次` : "直達"}`}・步行 ${minutes(opt.walkSec)} 分${arrive}</span></div>` +
+      `<div class="pl-sum"><b>${minutes(opt.total)} 分</b>${badge}${slowHtml(opt)}<span>${opt.bikeOnly ? "YouBike" : `${opt.bike ? "YouBike＋" : ""}${opt.transfers ? `轉乘 ${opt.transfers} 次` : "直達"}`}・步行 ${minutes(opt.walkSec)} 分${arrive}</span></div>` +
       `${steps}</button></li>`
     );
   }

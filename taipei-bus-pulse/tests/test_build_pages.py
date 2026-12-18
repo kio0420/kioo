@@ -181,6 +181,8 @@ def test_beta_and_gamma_builds_have_the_analysis_page(bp: ModuleType, tmp_path: 
             assert (out / "analysis" / name).is_file()
         # Posted versus actual headways: testing on gamma only.
         assert (out / "analysis" / "headway.json").is_file() == (flag == "gamma")
+        # The planner's slow times: gamma only (the file comes from tbp-analysis.yml).
+        assert (out / "analysis" / "trip-range.json").exists() <= (flag == "gamma")
         html = (out / "index.html").read_text(encoding="utf-8")
         assert label in html
         assert "./analysis.html" in html
@@ -250,6 +252,7 @@ GAMMA_TESTING = {
     "rail-extra.json",
     "youbike-stations.json",
     "planner-transit-extra.test.mjs",
+    "planner-range.test.mjs",
 }
 GAMMA_TESTING_IDS = {
     "pl-bike",

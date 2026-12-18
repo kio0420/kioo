@@ -83,7 +83,7 @@ BETA_FILES = (*GAMMA_FILES, "nav.js")
 ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; beta and gamma share it
 GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
 # Testing on gamma only (2026-12-18): posted versus actual headways.
-GAMMA_ONLY_ANALYSIS = ("headway.json",)
+GAMMA_ONLY_ANALYSIS = ("headway.json", "trip-range.json")  # trip-range: the planner's slow times
 STATS_DIR = "stats-data"
 SAMPLE_DIR = "stats-data-sample"
 WEEKEND_DIR = "stats-data-weekend"

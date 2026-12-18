@@ -120,7 +120,7 @@ def test_gamma_analyses(
     out = tmp_path / "analysis"
     files = analyze(settings, out, note="測試")
     assert sorted(f.name for f in files) == [
-        "bunching.json", "eta-error.json", "headway.json", "own-eta.json",
+        "bunching.json", "eta-error.json", "headway.json", "own-eta.json", "trip-range.json",
     ]  # fmt: skip
 
     err = json.loads((out / "eta-error.json").read_text("utf-8"))
@@ -177,6 +177,21 @@ def test_gamma_analyses(
     routes = rows_of(hw["routes"], hw["columns"]["routes"])
     assert [(r["route"], r["period"], r["days"]) for r in routes] == [("307", "am", 3)]
 
+    tr = json.loads((out / "trip-range.json").read_text("utf-8"))
+    ride = rows_of(tr["ride"], tr["columns"]["ride"])
+    # One stretch per bus and day; only bus 4 is slower than the segment medians
+    # (6 of its 11 segments take 50 s more), so the slowest tenth is above 1.
+    assert [(r["route_id"], r["period"], r["n"]) for r in ride] == [(ROUTE, "am", 8 * len(DAYS))]
+    late = (11 * RUN_S + 6 * 50) / (11 * RUN_S)
+    assert ride[0]["p50"] == 1.0
+    assert ride[0]["slow"] == round(1 + 0.7 * (late - 1), 2)  # quantile_cont at 0.9 of 24
+    city = rows_of(tr["ride_city"], tr["columns"]["ride_city"])
+    assert {r["period"] for r in city} == {"am", "all"}
+    wait = rows_of(tr["wait"], tr["columns"]["wait"])
+    assert [(r["route_id"], r["period"], r["n"]) for r in wait] == [(ROUTE, "am", am["n"])]
+    assert wait[0]["mean_s"] / 60 == pytest.approx(am["wait_min"], abs=0.06)
+    assert wait[0]["slow_s"] > wait[0]["mean_s"]
+
 
 def test_headway_skips_gaps_between_windows(settings: Settings, tmp_path: Path) -> None:
     """A gap whose earlier bus came in another window (or another day) is not a headway."""
@@ -194,3 +209,14 @@ def test_headway_skips_gaps_between_windows(settings: Settings, tmp_path: Path) 
     hw = json.loads((out / "headway.json").read_text("utf-8"))
     periods = [r[0] for r in hw["total"]]
     assert "noon" not in periods
+
+
+def test_random_wait_quantile() -> None:
+    # Buses exactly 10 minutes apart: the wait is uniform on 0-10 minutes.
+    assert gamma.random_wait_quantile([600.0] * 40, 0.9) == pytest.approx(540)
+    # One 20-minute gap and one 0-length gap: same as 20 minutes apart.
+    assert gamma.random_wait_quantile([1200.0, 0.0], 0.5) == pytest.approx(600)
+    # A short and a long gap: the long one is hit 3 times as often.
+    # P(W > w) = (max(300 - w, 0) + max(900 - w, 0)) / 1200; at 0.1 that is w = 780.
+    assert gamma.random_wait_quantile([300.0, 900.0], 0.9) == pytest.approx(780)
+    assert gamma.random_wait_quantile([], 0.9) == 0
