@@ -163,6 +163,13 @@ def test_gamma_analyses(
     # Bus 4 running late only moves time between gaps: the mean stays near the posted one.
     assert 0.95 <= am["ratio"] <= 1.05
     assert 50 < am["close_pct"] < 100
+    # Average wait for someone reaching a stop at a random moment: E[h²] / (2·E[h]).
+    gaps = [h["headway_s"] for d in DAYS for h in simulate(d)["headways"] if h["headway_s"] > 0]
+    assert am["wait_min"] == round(sum(h * h for h in gaps) / (2 * sum(gaps)) / 60, 1)
+    assert am["even_wait_min"] == round(sum(gaps) / len(gaps) / 2 / 60, 1)
+    assert am["posted_wait_min"] == HEADWAY_S / 2 / 60
+    # Uneven gaps (bus 4 late, bus 5 close behind) make the wait longer than even spacing.
+    assert am["wait_min"] > am["even_wait_min"]
     bins = {r["bin"]: r["n"] for r in rows_of(hw["bins"], hw["columns"]["bins"])
             if r["period"] == "all"}  # fmt: skip
     assert sum(bins.values()) == am["n"]

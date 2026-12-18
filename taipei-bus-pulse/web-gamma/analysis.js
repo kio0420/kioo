@@ -320,9 +320,9 @@ function drawHeadway(d) {
     }
     const sorted = [...rows].sort((a, b) => a.go_back - b.go_back || pOrder.indexOf(a.period) - pOrder.indexOf(b.period));
     $("hw-route").innerHTML = table(
-      ["方向", "時段", "天數", "班距筆數", "公告", "實際平均", "實際中位數", "倍數", "接近公告", "脫班", "串車"],
-      sorted.map((x) => [DIR[x.go_back] ?? x.go_back, label(x.period), num(x.days), num(x.n), min(x.posted_min), min(x.actual_mean_min), min(x.actual_median_min), ratioCell(x.ratio), pct(x.close_pct), pct(x.gap_pct), pct(x.bunched_pct)]),
-      { numeric: [2, 3, 4, 5, 6, 7, 8, 9, 10] },
+      ["方向", "時段", "天數", "班距筆數", "公告", "實際平均", "實際中位數", "倍數", "接近公告", "脫班", "串車", "平均等車"],
+      sorted.map((x) => [DIR[x.go_back] ?? x.go_back, label(x.period), num(x.days), num(x.n), min(x.posted_min), min(x.actual_mean_min), min(x.actual_median_min), ratioCell(x.ratio), pct(x.close_pct), pct(x.gap_pct), pct(x.bunched_pct), min(x.wait_min)]),
+      { numeric: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
     );
   };
   const input = $("hw-q");
@@ -335,13 +335,77 @@ function drawHeadway(d) {
   }
 }
 
+// ------------------------------------------------------------------ average wait
+// From the same headways: someone who reaches the stop at a random moment.
+function drawWait(d) {
+  const total = objs(d.columns.total, d.total);
+  if (!total.length || total[0].wait_min === undefined) {
+    $("wt-rule").textContent = "這份分析結果還沒有等車時間，下次重算後就會出現。";
+    return;
+  }
+  const groups = objs(d.columns.group, [...(d.by_kind ?? []), ...(d.by_city ?? [])]);
+  const routes = objs(d.columns.routes, d.routes);
+  const periods = ["all", "am", "noon", "pm"].filter((p) => total.some((t) => t.period === p));
+  $("wt-rule").textContent =
+    `用上面同一批班距算的：假設人隨時走到站牌，平均要等多久。` +
+    `車來得不平均時，人比較容易碰上長的空檔，所以平均等車時間會比「班距的一半」長。` +
+    `「準時的話」是照公告班距、車平均分布時要等的時間（公告班距的一半）。` +
+    `取樣時段短，比整個時段還長的空檔看不到，所以實際可能等得更久。`;
+  const min = (v) => (v == null ? "—" : `${v} 分`);
+  const more = (a, b) => (a == null || b == null ? null : Math.round((a - b) * 10) / 10);
+  const moreCell = (v) => ({ text: v == null ? "—" : `${v > 0 ? "+" : ""}${v} 分`, cls: v == null ? "" : v > 1 ? "worse" : v <= 0 ? "better" : "" });
+  const pick = (p) => {
+    const t = total.find((x) => x.period === p);
+    $("wt-kpis").innerHTML = t
+      ? `<div class="kpi"><div class="k">實際平均等車</div><div class="v">${t.wait_min} <small>分</small></div><div class="s">${num(t.n)} 筆班距</div></div>
+         <div class="kpi"><div class="k">準時的話</div><div class="v">${t.posted_wait_min} <small>分</small></div><div class="s">公告平均班距 ${t.posted_min} 分的一半</div></div>
+         <div class="kpi"><div class="k">比準時多等</div><div class="v">${more(t.wait_min, t.posted_wait_min)} <small>分</small></div><div class="s">實際平均等車減準時的話</div></div>
+         <div class="kpi"><div class="k">車來得不平均多等</div><div class="v">${more(t.wait_min, t.even_wait_min)} <small>分</small></div><div class="s">同樣車次平均分布只要 ${t.even_wait_min} 分</div></div>`
+      : `<p class="empty">這個時段資料不足</p>`;
+    const gRows = groups.filter((x) => p === "all" || x.period === p).map((x) => [
+      p === "all" ? `${label(x.period)} ${label(x.group)}` : label(x.group),
+      min(x.posted_wait_min),
+      min(x.wait_min),
+      moreCell(more(x.wait_min, x.posted_wait_min)),
+    ]);
+    $("wt-groups").innerHTML = table(["", "準時的話", "實際平均等車", "多等"], gRows, { numeric: [1, 2, 3] });
+    const listed = routes.filter((x) => (p === "all" || x.period === p) && x.n >= HW_LIST_MIN_N && x.wait_min != null);
+    $("wt-worst").innerHTML = table(
+      ["路線", "時段", "準時的話", "實際平均等車", "多等"],
+      [...listed]
+        .sort((a, b) => b.wait_min - b.posted_wait_min - (a.wait_min - a.posted_wait_min))
+        .slice(0, 15)
+        .map((x) => [
+          { html: `${esc(x.route ?? x.route_id)} ${esc(DIR[x.go_back] ?? "")} ${cityTag(x.city)}` },
+          label(x.period),
+          min(x.posted_wait_min),
+          min(x.wait_min),
+          moreCell(more(x.wait_min, x.posted_wait_min)),
+        ]),
+      { numeric: [2, 3, 4] },
+    );
+  };
+  const el = $("wt-p");
+  el.innerHTML = periods.map((p) => `<button type="button" data-p="${p}" aria-pressed="${p === "all"}">${esc(PERIOD[p])}</button>`).join("");
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-p]");
+    if (!b) return;
+    for (const x of el.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+    pick(b.dataset.p);
+  });
+  pick(periods[0] ?? "all");
+}
+
 // ------------------------------------------------------------------ main
 async function main() {
   const tasks = [
     ["own-eta.json", drawOwn],
     ["eta-error.json", drawError],
     ["bunching.json", drawBunching],
-    ["headway.json", drawHeadway],
+    ["headway.json", (d) => {
+      drawHeadway(d);
+      drawWait(d);
+    }],
   ];
   const errors = [];
   let meta = null;

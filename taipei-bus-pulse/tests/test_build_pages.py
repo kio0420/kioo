@@ -255,6 +255,7 @@ GAMMA_TESTING_IDS = {
     "pl-bike",
     *("headway", "hw-rule", "hw-p", "hw-kpis", "hw-bins", "hw-groups", "hw-q", "hw-list"),
     *("hw-route", "hw-worst", "hw-best"),
+    *("wait", "wt-rule", "wt-p", "wt-kpis", "wt-groups", "wt-worst"),
 }
 
 

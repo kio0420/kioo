@@ -357,16 +357,26 @@ def _headway_metrics_sql() -> str:
         "AS close_pct, "
         f"round(100.0 * avg(CASE WHEN ratio > {GAP_SHARE} THEN 1 ELSE 0 END), 1) AS gap_pct, "
         f"round(100.0 * avg(CASE WHEN headway_s < greatest({BUNCH_MIN_S}, {BUNCH_SHARE} * sched) "
-        "THEN 1 ELSE 0 END), 1) AS bunched_pct"
+        "THEN 1 ELSE 0 END), 1) AS bunched_pct, "
+        # Someone who reaches the stop at a random moment lands in a long gap more often than
+        # in a short one, so the mean wait is E[h²] / (2·E[h]), not half the mean headway.
+        "round(sum(headway_s * headway_s) / (2 * sum(headway_s)) / 60, 1) AS wait_min, "
+        "round(avg(headway_s) / 2 / 60, 1) AS even_wait_min, "
+        "round(avg(sched) / 2 / 60, 1) AS posted_wait_min"
     )
 
 
 HEADWAY_COLUMNS = ["n", "actual_mean_min", "actual_median_min", "posted_min", "ratio",
-                   "close_pct", "gap_pct", "bunched_pct"]  # fmt: skip
+                   "close_pct", "gap_pct", "bunched_pct",
+                   # average wait for someone who reaches the stop at a random moment:
+                   # with the real gaps, if the same buses came evenly, if they kept the
+                   # posted headway
+                   "wait_min", "even_wait_min", "posted_wait_min"]  # fmt: skip
 
 
 def headway(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
-    """How the real gap between buses compares with the posted headway.
+    """How the real gap between buses compares with the posted headway, and how long
+    someone who reaches the stop at a random moment waits on average.
 
     Every headway at every stop counts once (a pair of buses is counted at each stop they
     both pass). Only headways whose two arrivals fall in the same sampling window of the
