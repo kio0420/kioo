@@ -1,12 +1,12 @@
 {
- "fetched_at": "2026-12-18T01:18:15Z",
+ "fetched_at": "2026-12-18T01:19:30Z",
  "tdx_token": false,
  "requests": [
   {
    "file": "youbike-tpe.json",
    "url": "https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json",
    "status": 200,
-   "bytes": 959143
+   "bytes": 959133
   },
   {
    "file": "youbike-ntpc.csv",
@@ -17,25 +17,30 @@
   {
    "file": "osm-rail-extra.json",
    "url": "https://overpass-api.de/api/interpreter",
-   "error": "<urlopen error [Errno 101] Network is unreachable>"
+   "status": 502,
+   "bytes": 534,
+   "body": "# 502 Gateway Timeout\n\nThis Overpass API server is currently at capacity. All query workers are busy\nand the request queue is full.\n\n## What to do\n\nRetry your request using exponential backoff: wait a short interval, then retry.\nIf the request fails again, double the wait time and retry again.\n\n## For heavy or automated use\n\nThis public endpoint is intended for browser-based and human-operated tools.\nFor automated or high-volume use, run a local Overpass API instance:\n\nhttps://github.com/b1tw153/Overpass-API/blob/main/README.md\n"
   },
   {
    "file": "osm-rail-extra.json",
    "url": "https://overpass.kumi.systems/api/interpreter",
    "status": 200,
-   "bytes": 634
+   "bytes": 634,
+   "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"\n    \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\" lang=\"en\"/>\n  <title>OSM3S Response</title>\n</head>\n<body>\n\n<p>The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.</p>\n<p><strong style=\"color:#FF0000\">Error</strong>: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Uni"
   },
   {
    "file": "osm-rail-extra.json",
    "url": "https://overpass.private.coffee/api/interpreter",
    "status": 200,
-   "bytes": 634
+   "bytes": 634,
+   "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"\n    \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\" lang=\"en\"/>\n  <title>OSM3S Response</title>\n</head>\n<body>\n\n<p>The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.</p>\n<p><strong style=\"color:#FF0000\">Error</strong>: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Uni"
   },
   {
    "file": "osm-rail-extra.json",
    "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
    "status": 504,
-   "bytes": 160
+   "bytes": 160,
+   "body": "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
   }
  ],
  "tdx_note": "TDX_CLIENT_ID / TDX_CLIENT_SECRET not set: official timetables skipped"
