@@ -60,3 +60,20 @@ test("live waits, first buses, metro and walk-only add nothing", () => {
   assert.equal(slowTotal({ walkOnly: true, total: 300, legs: [walk] }, range, "am"), null);
   assert.equal(slowTotal(opt(ride()), null, "am"), null);
 });
+
+test("accessFeatures: squares and classes from access.json", async () => {
+  const { accessFeatures, ACCESS_BREAKS } = await import("./planner.js");
+  const fs = accessFeatures({
+    grid_m: 1000,
+    columns: ["lon", "lat", "km2", "stops"],
+    cells: [[121.5, 25.05, 12.3, 40], [121.51, 25.05, 60, 900], [121.52, 25.05, "x", 1], "bad"],
+  });
+  assert.equal(fs.length, 2);
+  assert.deepEqual(fs.map((f) => f.properties.cls), [0, ACCESS_BREAKS.length]);
+  const ring = fs[0].geometry.coordinates[0];
+  assert.equal(ring.length, 5);
+  // About 1 km tall.
+  assert.ok(Math.abs((ring[2][1] - ring[0][1]) * 111320 - 1000) < 1);
+  assert.deepEqual(accessFeatures(null), []);
+  assert.deepEqual(accessFeatures({ columns: ["lon"], cells: [[1]] }), []);
+});

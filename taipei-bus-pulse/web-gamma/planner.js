@@ -1287,3 +1287,34 @@ export function isochroneCells(origin, points, bandsSec = [900, 1800, 2700], { c
   }
   return { bands: out, cellM };
 }
+
+// ------------------------------------------------------------------ accessibility map (gamma)
+
+// Classes of the 可及性地圖: km² reachable within 30 minutes (scripts/build_access.mjs).
+export const ACCESS_BREAKS = [15, 25, 40, 55];
+
+// access.json -> GeoJSON squares {class, km2, stops}; bad rows are skipped.
+export function accessFeatures(json, breaks = ACCESS_BREAKS) {
+  const cols = Array.isArray(json?.columns) ? json.columns : [];
+  const ix = (k) => cols.indexOf(k);
+  const [iLon, iLat, iKm, iStops] = ["lon", "lat", "km2", "stops"].map(ix);
+  const gridM = Number(json?.grid_m) > 0 ? Number(json.grid_m) : 1000;
+  if ([iLon, iLat, iKm].some((i) => i < 0) || !Array.isArray(json?.cells)) return [];
+  const out = [];
+  for (const r of json.cells) {
+    if (!Array.isArray(r)) continue;
+    const lon = Number(r[iLon]);
+    const lat = Number(r[iLat]);
+    const km2 = Number(r[iKm]);
+    if (![lon, lat, km2].every(Number.isFinite)) continue;
+    const dLat = gridM / 2 / 111320;
+    const dLon = gridM / 2 / (111320 * Math.cos(rad(lat)));
+    const cls = breaks.filter((b) => km2 >= b).length;
+    out.push({
+      type: "Feature",
+      properties: { cls, km2, stops: iStops >= 0 ? Number(r[iStops]) || 0 : 0 },
+      geometry: { type: "Polygon", coordinates: [[[lon - dLon, lat - dLat], [lon + dLon, lat - dLat], [lon + dLon, lat + dLat], [lon - dLon, lat + dLat], [lon - dLon, lat - dLat]]] },
+    });
+  }
+  return out;
+}

@@ -31,3 +31,7 @@ cp dist/taipei-bus-pulse/stops-*.json dist/taipei-bus-pulse-beta/ 2>/dev/null ||
 python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse-gamma --gamma \
   --stats-data="${TBP_STATS_DIR:-}" --analysis-data="${TBP_ANALYSIS_DIR:-}"
 cp dist/taipei-bus-pulse/stops-*.json dist/taipei-bus-pulse-gamma/ 2>/dev/null || true
+# Gamma: 可及性地圖 (how far 30 minutes reach from each square kilometre), from the stops
+# above. Optional: without it the map says that the data is missing.
+node taipei-bus-pulse/scripts/build_access.mjs dist/taipei-bus-pulse-gamma ||
+  echo "::warning::accessibility map not built"

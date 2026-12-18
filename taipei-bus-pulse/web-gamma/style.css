@@ -276,7 +276,7 @@ body.planning #search, body.planning #route-head, body.planning #panel-body, bod
 .pl-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
 .pl-acts .btn { font-size: 13px; padding: 3px 8px; }
 .pl-swap { align-self: flex-start; margin-left: 34px; padding: 1px 10px; }
-.pl-main-acts { display: flex; gap: 8px; margin-top: 4px; }
+.pl-main-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .pl-sug {
   list-style: none;
   margin: 2px 0 0;
