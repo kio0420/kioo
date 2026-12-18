@@ -1,8 +1,8 @@
-"""Four analyses for the gamma site's analysis page (web-gamma/analysis.html).
+"""Analyses for the gamma site's analysis page (web-gamma/analysis.html).
 
     uv run tbp analyze-gamma --out web-gamma/analysis
 
-Reads the derived tables of every day in the lake and writes four small JSON files:
+Reads the derived tables of every day in the lake and writes small JSON files:
 
 - ``eta-error.json``: why the official arrival estimates miss. The error of
   ``eta_accuracy`` split by route length, the stop's distance from the first stop, the
@@ -15,7 +15,10 @@ Reads the derived tables of every day in the lake and writes four small JSON fil
   the official estimate and with a citywide average speed on the same arrivals.
 - ``headway.json``: posted versus actual headways. For the routes with a posted headway
   (``peak_headway`` / ``off_peak_headway`` of GetRoute), how long the gap between two buses
-  at a stop really is, compared with the posted one, by window, day type, city and route.
+  at a stop really is, compared with the posted one, by window, day type, city and route,
+  and the average wait of someone who reaches the stop at a random moment.
+- ``trip-range.json``: for the trip planner, how much longer a ride and the wait for it are
+  when they are slow (the slowest tenth), per route direction and window.
 
 Only aggregates are written; nothing here keeps raw data. Every number carries its sample
 size, and groups with fewer than ``MIN_N`` samples are left out.
@@ -357,16 +360,26 @@ def _headway_metrics_sql() -> str:
         "AS close_pct, "
         f"round(100.0 * avg(CASE WHEN ratio > {GAP_SHARE} THEN 1 ELSE 0 END), 1) AS gap_pct, "
         f"round(100.0 * avg(CASE WHEN headway_s < greatest({BUNCH_MIN_S}, {BUNCH_SHARE} * sched) "
-        "THEN 1 ELSE 0 END), 1) AS bunched_pct"
+        "THEN 1 ELSE 0 END), 1) AS bunched_pct, "
+        # Someone who reaches the stop at a random moment lands in a long gap more often than
+        # in a short one, so the mean wait is E[h²] / (2·E[h]), not half the mean headway.
+        "round(sum(headway_s * headway_s) / (2 * sum(headway_s)) / 60, 1) AS wait_min, "
+        "round(avg(headway_s) / 2 / 60, 1) AS even_wait_min, "
+        "round(avg(sched) / 2 / 60, 1) AS posted_wait_min"
     )
 
 
 HEADWAY_COLUMNS = ["n", "actual_mean_min", "actual_median_min", "posted_min", "ratio",
-                   "close_pct", "gap_pct", "bunched_pct"]  # fmt: skip
+                   "close_pct", "gap_pct", "bunched_pct",
+                   # average wait for someone who reaches the stop at a random moment:
+                   # with the real gaps, if the same buses came evenly, if they kept the
+                   # posted headway
+                   "wait_min", "even_wait_min", "posted_wait_min"]  # fmt: skip
 
 
 def headway(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
-    """How the real gap between buses compares with the posted headway.
+    """How the real gap between buses compares with the posted headway, and how long
+    someone who reaches the stop at a random moment waits on average.
 
     Every headway at every stop counts once (a pair of buses is counted at each stop they
     both pass). Only headways whose two arrivals fall in the same sampling window of the
@@ -665,6 +678,123 @@ def own_eta(con: duckdb.DuckDBPyConnection, days: list[date]) -> dict[str, Any]:
 # --- entry point ---------------------------------------------------------------------------
 
 
+# --- 5. trip time range for the planner (gamma) -------------------------------------------
+
+TRIP_MIN_SEGS = 5  # a stretch of one bus counts when it covers at least this many segments
+TRIP_MIN_N = 20  # stretches per route direction and window before it gets its own factor
+WAIT_MIN_N = 30  # headways per route direction and window before it gets its own wait
+SLOW_Q = 0.9  # "slow" is the slowest tenth
+TRIP_BREAK_S = 20 * 60  # a pause this long (or going back along the route) starts a new stretch
+
+
+def random_wait_quantile(gaps: list[float], q: float) -> float:
+    """The `q` quantile of the wait of someone who reaches the stop at a random moment.
+
+    With gaps h_i the wait is longer than w with probability Σ max(h_i − w, 0) / Σ h_i
+    (a gap is hit in proportion to its length, and inside it the wait is uniform).
+    """
+    hs = sorted(g for g in gaps if g > 0)
+    total = sum(hs)
+    if not hs:
+        return 0.0
+    target = (1 - q) * total  # Σ max(h − w, 0) at the answer
+    above = 0.0  # sum of the gaps longer than the current w
+    for k in range(len(hs) - 1, -1, -1):
+        lower = hs[k - 1] if k else 0.0
+        above += hs[k]
+        count = len(hs) - k
+        # On [lower, hs[k]] the excess is above − count·w, falling to its value at hs[k].
+        if above - count * lower >= target:
+            return (above - target) / count
+    return 0.0
+
+
+def trip_range(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
+    """How much longer a bus ride and the wait for it take when they are slow.
+
+    Ride: one bus's consecutive segments in one window form a stretch; its time is compared
+    with the median time of the same segments in that window (so a typical ride is about
+    1.0). The planner multiplies its estimate (from median segment speeds) by the slow
+    quantile of that ratio. Wait: the slow quantile of the random-arrival wait from the real
+    headways of each route direction (every route, posted headway or not).
+    """
+    con.execute(
+        f"""CREATE OR REPLACE TEMP TABLE tr_seg AS
+        WITH s AS (
+            SELECT city, route_id, go_back, car_id, date, from_seq_no AS seq, travel_s,
+                   depart_time, arrive_time, period_of(depart_time) AS period
+            FROM segment_speeds
+            WHERE route_id IS NOT NULL AND travel_s > 0 AND travel_s < 3600
+              AND period_of(depart_time) <> 'other'
+        ),
+        b AS (
+            SELECT *, CASE WHEN lag(seq) OVER w IS NULL OR seq <= lag(seq) OVER w
+                             OR period <> lag(period) OVER w
+                             OR epoch(depart_time - lag(arrive_time) OVER w) > {TRIP_BREAK_S}
+                           THEN 1 ELSE 0 END AS brk
+            FROM s
+            WINDOW w AS (PARTITION BY city, route_id, go_back, car_id, date ORDER BY depart_time)
+        )
+        SELECT *, sum(brk) OVER (PARTITION BY city, route_id, go_back, car_id, date
+                                 ORDER BY depart_time ROWS UNBOUNDED PRECEDING) AS stretch
+        FROM b"""
+    )
+    con.execute(
+        f"""CREATE OR REPLACE TEMP TABLE tr AS
+        WITH m AS (
+            SELECT city, route_id, go_back, seq, period, median(travel_s) AS med
+            FROM tr_seg GROUP BY ALL HAVING count(*) >= 3
+        )
+        SELECT s.city, s.route_id, s.go_back, s.period,
+               sum(s.travel_s) / sum(m.med) AS ratio
+        FROM tr_seg s JOIN m USING (city, route_id, go_back, seq, period)
+        GROUP BY s.city, s.route_id, s.go_back, s.car_id, s.date, s.period, s.stretch
+        HAVING count(*) >= {TRIP_MIN_SEGS} AND sum(m.med) > 0"""
+    )
+    q = f"round(quantile_cont(ratio, 0.5), 2), round(quantile_cont(ratio, {SLOW_Q}), 2)"
+    ride = _rows(
+        con,
+        f"""SELECT city, route_id, go_back, period, count(*), {q} FROM tr
+            GROUP BY ALL HAVING count(*) >= {TRIP_MIN_N} ORDER BY ALL""",
+    )
+    ride_city = _rows(
+        con,
+        f"""SELECT city, period, count(*), {q} FROM tr GROUP BY ALL
+            UNION ALL SELECT city, 'all', count(*), {q} FROM tr GROUP BY ALL
+            ORDER BY ALL""",
+    )
+    gaps = con.execute(
+        f"""SELECT city, route_id, go_back, period_of(arrive_time) AS period,
+                   list(headway_s) AS hs
+            FROM headways
+            WHERE route_id IS NOT NULL AND headway_s > 0 AND prev_arrive_time IS NOT NULL
+              AND period_of(arrive_time) <> 'other'
+              AND period_of(prev_arrive_time) = period_of(arrive_time)
+              AND CAST(prev_arrive_time AS DATE) = CAST(arrive_time AS DATE)
+            GROUP BY ALL HAVING count(*) >= {WAIT_MIN_N} ORDER BY ALL"""
+    ).fetchall()
+    wait = [
+        [city, rid, gb, period, len(hs),
+         round(sum(h * h for h in hs) / (2 * sum(hs))),
+         round(random_wait_quantile(hs, SLOW_Q))]
+        for city, rid, gb, period, hs in gaps
+    ]  # fmt: skip
+    return {
+        "columns": {
+            "ride": ["city", "route_id", "go_back", "period", "n", "p50", "slow"],
+            "ride_city": ["city", "period", "n", "p50", "slow"],
+            "wait": ["city", "route_id", "go_back", "period", "n", "mean_s", "slow_s"],
+        },
+        "rule": {
+            "slow_q": SLOW_Q, "trip_min_segs": TRIP_MIN_SEGS, "trip_min_n": TRIP_MIN_N,
+            "wait_min_n": WAIT_MIN_N,
+        },
+        "ride": ride,
+        "ride_city": ride_city,
+        "wait": wait,
+    }  # fmt: skip
+
+
 def analyze(settings: Settings, out: Path, note: str = "") -> list[Path]:
     con = db.memory_connect(settings.duckdb_temp_dir)
     db.register_lake_views(con, settings.lake_dir)
@@ -687,5 +817,6 @@ def analyze(settings: Settings, out: Path, note: str = "") -> list[Path]:
         _write(out / "bunching.json", {**meta, **bunching(con)}),
         _write(out / "own-eta.json", {**meta, **own_eta(con, days)}),
         _write(out / "headway.json", {**meta, **headway(con)}),
+        _write(out / "trip-range.json", {**meta, **trip_range(con)}),
     ]
     return files

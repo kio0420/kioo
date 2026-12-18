@@ -25,6 +25,7 @@
     <a href="#error">預估為什麼不準</a>
     <a href="#bunching">串車從哪裡開始</a>
     <a href="#headway">表定和實際班距</a>
+    <a href="#wait">實際平均等車時間</a>
   </nav>
 </header>
 
@@ -107,6 +108,20 @@
     <div class="grid2 gap-top">
       <figure class="card"><figcaption>實際比公告慢最多的路線</figcaption><div id="hw-worst" class="tbl-wrap"></div></figure>
       <figure class="card"><figcaption>最接近公告的路線</figcaption><div id="hw-best" class="tbl-wrap"></div></figure>
+    </div>
+  </section>
+
+  <section id="wait">
+    <h2>實際平均等車時間</h2>
+    <p id="wt-rule" class="muted"></p>
+    <div class="filters" role="group" aria-label="時段">
+      <span class="muted">時段</span>
+      <div class="seg" id="wt-p"></div>
+    </div>
+    <div id="wt-kpis" class="kpis"></div>
+    <div class="grid2 gap-top">
+      <figure class="card"><figcaption>依平假日和城市</figcaption><div id="wt-groups" class="tbl-wrap"></div></figure>
+      <figure class="card"><figcaption>比照公告班距多等最久的路線</figcaption><div id="wt-worst" class="tbl-wrap"></div></figure>
     </div>
   </section>
 </main>

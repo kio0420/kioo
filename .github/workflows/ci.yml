@@ -61,7 +61,7 @@ jobs:
       - name: Bus map beta unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
         run: node --test taipei-bus-pulse/web-beta/planner.test.mjs taipei-bus-pulse/web-beta/planner-mrt.test.mjs taipei-bus-pulse/web-beta/stats-clean.test.mjs taipei-bus-pulse/web-beta/planner-gamma.test.mjs taipei-bus-pulse/web-beta/extras-core.test.mjs
       - name: Bus map gamma unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
-        run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/planner-mrt.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs taipei-bus-pulse/web-gamma/planner-gamma.test.mjs taipei-bus-pulse/web-gamma/extras-core.test.mjs taipei-bus-pulse/web-gamma/planner-transit-extra.test.mjs
+        run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/planner-mrt.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs taipei-bus-pulse/web-gamma/planner-gamma.test.mjs taipei-bus-pulse/web-gamma/extras-core.test.mjs taipei-bus-pulse/web-gamma/planner-transit-extra.test.mjs taipei-bus-pulse/web-gamma/planner-range.test.mjs taipei-bus-pulse/scripts/build_access.test.mjs
       - name: Python syntax (council, president-map, election-map, china-map, ancient-world wars)
         run: python3 -m py_compile council/scripts/*.py president-map/*.py election-map/*.py election-map/tools/*.py china-map/tools/*.py scripts/ancient-world-wars/*.py
       - name: US election map is reproducible from its sources
