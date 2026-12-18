@@ -193,6 +193,44 @@ def test_beta_and_gamma_builds_have_the_analysis_page(bp: ModuleType, tmp_path: 
     assert "伽瑪版" not in (tmp_path / "beta" / "index.html").read_text(encoding="utf-8")
 
 
+def test_gamma_publishes_newer_analysis_results(bp: ModuleType, tmp_path: Path) -> None:
+    # tbp-analysis.yml recomputes the results every day on main; deploy.yml fetches them.
+    newer = tmp_path / "newer"
+    newer.mkdir()
+    good = {"version": 1, "days": ["2026-12-18"], "total": {}}
+    (newer / "headway.json").write_text(json.dumps(good), encoding="utf-8")
+    (newer / "bunching.json").write_text('{"version": 1, "days": []}', encoding="utf-8")
+    (newer / "own-eta.json").write_text("not json", encoding="utf-8")
+    for flag in ("beta", "gamma"):
+        bp.build("", tmp_path / flag, analysis_src=newer, **{flag: True})
+    gamma = tmp_path / "gamma" / "analysis"
+    assert json.loads((gamma / "headway.json").read_text(encoding="utf-8")) == good
+    # Files that fail the check (or are missing) fall back to the committed ones.
+    committed = bp.ANALYSIS_SRC
+    for name in ("bunching.json", "own-eta.json", "eta-error.json"):
+        assert (gamma / name).read_bytes() == (committed / name).read_bytes()
+    # The beta keeps the committed results.
+    for name in ("bunching.json", "own-eta.json", "eta-error.json"):
+        beta = tmp_path / "beta" / "analysis" / name
+        assert beta.read_bytes() == (committed / name).read_bytes()
+
+
+def test_analysis_results_check(bp: ModuleType, tmp_path: Path) -> None:
+    f = tmp_path / "a.json"
+    assert not bp.valid_analysis(f)
+    for text, ok in (
+        ('{"version": 1, "days": ["2026-12-18"]}', True),
+        ('{"version": 2, "days": ["2026-12-18"]}', False),
+        ('{"version": 1, "days": []}', False),
+        ("[1, 2]", False),
+        ("{", False),
+    ):
+        f.write_text(text, encoding="utf-8")
+        assert bp.valid_analysis(f) is ok, text
+    f.write_text('{"version": 1, "days": ["x"], "pad": "' + "x" * bp.MAX_ANALYSIS_FILE + '"}')
+    assert not bp.valid_analysis(f)
+
+
 # The beta's new look (2026-12-17) changed only its pages and style sheets.
 BETA_REDESIGNED = {
     "index.html",

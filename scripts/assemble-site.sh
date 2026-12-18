@@ -15,6 +15,7 @@ cp council/index.html dist/council/index.html
 # Validates TBP_API_BASE (https only) and adds its origin to the bus map's CSP.
 # Since 2026-12-17 the main copy also has the trip planner and the historical statistics page.
 # TBP_STATS_DIR (optional): newer stats export to publish instead of the committed sample
+# TBP_ANALYSIS_DIR (optional): newer 資料分析 results for the gamma copy (tbp-analysis.yml)
 # (deploy.yml fetches the latest one made by tbp-sample.yml).
 python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse --stop-snapshots \
   --stats-data="${TBP_STATS_DIR:-}"
@@ -28,5 +29,5 @@ cp dist/taipei-bus-pulse/stops-*.json dist/taipei-bus-pulse-beta/ 2>/dev/null ||
 
 # Gamma copy (taipei-bus-pulse/web-gamma/): new features are tried here first; same stats.
 python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse-gamma --gamma \
-  --stats-data="${TBP_STATS_DIR:-}"
+  --stats-data="${TBP_STATS_DIR:-}" --analysis-data="${TBP_ANALYSIS_DIR:-}"
 cp dist/taipei-bus-pulse/stops-*.json dist/taipei-bus-pulse-gamma/ 2>/dev/null || true

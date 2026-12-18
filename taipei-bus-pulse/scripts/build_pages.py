@@ -12,7 +12,9 @@ web-beta/stats-data/ after a sanity check. With --stats-data=DIR a newer export 
 weekday sampling of tbp-sample.yml, fetched by deploy.yml) is used instead when it passes the
 same check; DIR may hold weekday/ and weekend/ exports, published in stats-data/ and
 stats-data-weekend/. The committed sample is always published in stats-data-sample/ as well
-and the page offers every set it finds.
+and the page offers every set it finds. With --analysis-data=DIR (gamma only) the newer
+results of the 資料分析 page in DIR (recomputed every day by tbp-analysis.yml on main, fetched
+by deploy.yml) replace the committed web-gamma/analysis/ files that they pass a sanity check.
 
 Moves between the copies (they differ only in their labels after each move):
 - 2026-12-16: the gamma's fixes, metro and trip planner changes went into web-beta/.
@@ -86,6 +88,7 @@ STATS_DIR = "stats-data"
 SAMPLE_DIR = "stats-data-sample"
 WEEKEND_DIR = "stats-data-weekend"
 MAX_STATS_FILE = 15_000_000
+MAX_ANALYSIS_FILE = 5_000_000
 STATS_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
 CONNECT_SRC = "connect-src 'self' "
 
@@ -264,6 +267,17 @@ def copy_stats_data(src: Path, out: Path, dest: str = STATS_DIR) -> list[str]:
     return names
 
 
+def valid_analysis(path: Path) -> bool:
+    """A result file of tbp-analysis.yml that can replace the committed one."""
+    try:
+        if not path.is_file() or path.stat().st_size > MAX_ANALYSIS_FILE:
+            return False
+        obj = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return isinstance(obj, dict) and obj.get("version") == 1 and bool(obj.get("days"))
+
+
 def build(
     api_base: str,
     out: Path,
@@ -271,6 +285,7 @@ def build(
     beta: bool = False,
     gamma: bool = False,
     stats_src: Path | None = None,
+    analysis_src: Path | None = None,
 ) -> None:
     api_base = api_base.strip().rstrip("/")
     out.mkdir(parents=True, exist_ok=True)
@@ -282,6 +297,10 @@ def build(
         (out / "analysis").mkdir(exist_ok=True)
         for name in (*GAMMA_ANALYSIS, *GAMMA_ONLY_ANALYSIS) if gamma else GAMMA_ANALYSIS:
             src = ANALYSIS_SRC / name
+            # Gamma (2026-12-18, testing): newer results recomputed every day on main.
+            if gamma and analysis_src and valid_analysis(analysis_src / name):
+                src = analysis_src / name
+                print(f"analysis/{name}: newer results")
             if src.is_file():
                 shutil.copyfile(src, out / "analysis" / name)
             else:
@@ -319,7 +338,14 @@ def build(
 if __name__ == "__main__":
     flags = {"--stop-snapshots", "--beta", "--gamma"}
     stats = [a.removeprefix("--stats-data=") for a in sys.argv[1:] if a.startswith("--stats-data=")]
-    args = [a for a in sys.argv[1:] if a not in flags and not a.startswith("--stats-data=")]
+    analysis = [
+        a.removeprefix("--analysis-data=") for a in sys.argv[1:] if a.startswith("--analysis-data=")
+    ]
+    args = [
+        a
+        for a in sys.argv[1:]
+        if a not in flags and not a.startswith(("--stats-data=", "--analysis-data="))
+    ]
     if len(args) != 2:
         sys.exit(__doc__)
     try:
@@ -329,6 +355,7 @@ if __name__ == "__main__":
             beta="--beta" in sys.argv[1:],
             gamma="--gamma" in sys.argv[1:],
             stats_src=Path(stats[-1]) if stats and stats[-1] else None,
+            analysis_src=Path(analysis[-1]) if analysis and analysis[-1] else None,
         )
     except ValueError as e:
         sys.exit(f"error: {e}")
