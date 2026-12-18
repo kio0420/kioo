@@ -34,7 +34,13 @@ TOKEN_URL = "https://tdx.transportdata.tw/auth/realms/TDXConnect/protocol/openid
 OPERATORS = ("NTDLRT", "NTALRT", "TYMC")
 RAIL_ENDPOINTS = ("Station", "StationOfLine", "Line", "S2STravelTime", "Frequency",
                   "FirstLastTimetable", "LineTransfer", "StationOfRoute", "Route")
-OVERPASS = "https://overpass-api.de/api/interpreter"
+# The main instance first, then public mirrors (the main one is not always reachable).
+OVERPASS = (
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+)
 # Route relations of the three systems inside Taiwan, with their member nodes (stops).
 OVERPASS_QUERY = """[out:json][timeout:120];
 area["ISO3166-1"="TW"][admin_level=2]->.tw;
@@ -69,7 +75,7 @@ def get(url: str, bearer: str | None) -> tuple[int, bytes]:
         headers["Authorization"] = f"Bearer {bearer}"
     req = urllib.request.Request(url, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=90) as res:
+        with urllib.request.urlopen(req, timeout=180) as res:
             return res.status, res.read()
     except urllib.error.HTTPError as e:
         return e.code, e.read()
@@ -87,8 +93,6 @@ def main() -> int:
                  for op in OPERATORS for ep in RAIL_ENDPOINTS]
     else:
         log["tdx_note"] = "TDX_CLIENT_ID / TDX_CLIENT_SECRET not set: official timetables skipped"
-    ov = OVERPASS + "?" + urllib.parse.urlencode({"data": OVERPASS_QUERY})
-    jobs.append(("osm-rail-extra.json", ov))
     jobs += [("youbike-tpe.json", BIKE_TPE), ("youbike-ntpc.csv", BIKE_NTPC)]
     for name, url in jobs:
         try:
@@ -103,6 +107,17 @@ def main() -> int:
             entry["body"] = data[:300].decode("utf-8", "replace")
         reqs.append(entry)
         time.sleep(1.5)
+    for base in OVERPASS:
+        url = base + "?" + urllib.parse.urlencode({"data": OVERPASS_QUERY})
+        try:
+            status, data = get(url, None)
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            reqs.append({"file": "osm-rail-extra.json", "url": base, "error": str(e)})
+            continue
+        reqs.append({"file": "osm-rail-extra.json", "url": base, "status": status, "bytes": len(data)})
+        if status == 200 and b'"elements"' in data:
+            (OUT / "osm-rail-extra.json").write_bytes(data)
+            break
     ok_ntpc = any(r.get("file") == "youbike-ntpc.csv" and r.get("status") == 200 for r in reqs)
     if not ok_ntpc and bearer:
         url = f"{TDX}/v2/Bike/Station/City/NewTaipei?%24format=JSON"
