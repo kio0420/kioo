@@ -1,8 +1,8 @@
-"""Three analyses for the gamma site's analysis page (web-gamma/analysis.html).
+"""Four analyses for the gamma site's analysis page (web-gamma/analysis.html).
 
     uv run tbp analyze-gamma --out web-gamma/analysis
 
-Reads the derived tables of every day in the lake and writes three small JSON files:
+Reads the derived tables of every day in the lake and writes four small JSON files:
 
 - ``eta-error.json``: why the official arrival estimates miss. The error of
   ``eta_accuracy`` split by route length, the stop's distance from the first stop, the
@@ -13,6 +13,9 @@ Reads the derived tables of every day in the lake and writes three small JSON fi
   from the first stop.
 - ``own-eta.json``: an own arrival estimate from per-segment travel times, compared with
   the official estimate and with a citywide average speed on the same arrivals.
+- ``headway.json``: posted versus actual headways. For the routes with a posted headway
+  (``peak_headway`` / ``off_peak_headway`` of GetRoute), how long the gap between two buses
+  at a stop really is, compared with the posted one, by window, day type, city and route.
 
 Only aggregates are written; nothing here keeps raw data. Every number carries its sample
 size, and groups with fewer than ``MIN_N`` samples are left out.
@@ -323,6 +326,126 @@ def _profile(rows: list[tuple[Any, ...]]) -> list[Any]:
     ]  # fmt: skip
 
 
+# --- 4. posted versus actual headways ------------------------------------------------------
+
+# Length of each sampling window in minutes. A posted headway longer than a third of its
+# window is left out: in a short window only the short gaps of such a route can be seen.
+PERIOD_MINUTES = {"am": 150, "noon": 60, "pm": 150}
+HEADWAY_ROUTE_MIN_N = 30  # headways of a route direction in a window before it is listed
+# (label, lower bound of actual / posted); a ratio belongs to the last bin it reaches.
+RATIO_BINS = (
+    ("不到一半", 0.0),
+    ("0.5–0.8 倍", 0.5),
+    ("0.8–1.2 倍", 0.8),
+    ("1.2–1.5 倍", 1.2),
+    ("1.5–2 倍", 1.5),
+    ("2 倍以上", 2.0),
+)
+ON_TIME = (0.8, 1.2)  # actual / posted counted as "close to the posted headway"
+GAP_SHARE = 2.0  # the same rule as is_gap in derive/headways.py
+
+
+def _headway_metrics_sql() -> str:
+    lo, hi = ON_TIME
+    return (
+        "count(*) AS n, "
+        "round(avg(headway_s) / 60, 1) AS actual_mean_min, "
+        "round(median(headway_s) / 60, 1) AS actual_median_min, "
+        "round(avg(sched) / 60, 1) AS posted_min, "
+        "round(avg(headway_s) / avg(sched), 2) AS mean_ratio, "
+        f"round(100.0 * avg(CASE WHEN ratio BETWEEN {lo} AND {hi} THEN 1 ELSE 0 END), 1) "
+        "AS close_pct, "
+        f"round(100.0 * avg(CASE WHEN ratio > {GAP_SHARE} THEN 1 ELSE 0 END), 1) AS gap_pct, "
+        f"round(100.0 * avg(CASE WHEN headway_s < greatest({BUNCH_MIN_S}, {BUNCH_SHARE} * sched) "
+        "THEN 1 ELSE 0 END), 1) AS bunched_pct"
+    )
+
+
+HEADWAY_COLUMNS = ["n", "actual_mean_min", "actual_median_min", "posted_min", "ratio",
+                   "close_pct", "gap_pct", "bunched_pct"]  # fmt: skip
+
+
+def headway(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
+    """How the real gap between buses compares with the posted headway.
+
+    Every headway at every stop counts once (a pair of buses is counted at each stop they
+    both pass). Only headways whose two arrivals fall in the same sampling window of the
+    same day are used, so the hours between windows never count as a gap.
+    """
+    limit = " ".join(f"WHEN '{p}' THEN {m * 60 // 3}" for p, m in PERIOD_MINUTES.items())
+    con.execute(
+        f"""CREATE OR REPLACE TEMP TABLE hw AS
+        WITH h AS (
+            SELECT city, route_id, go_back, headway_s, scheduled_headway_s AS sched, date,
+                   period_of(arrive_time) AS period, kind_of(date) AS kind
+            FROM headways
+            WHERE route_id IS NOT NULL AND headway_s > 0 AND scheduled_headway_s > 0
+              AND prev_arrive_time IS NOT NULL
+              AND period_of(arrive_time) <> 'other'
+              AND period_of(prev_arrive_time) = period_of(arrive_time)
+              AND CAST(prev_arrive_time AS DATE) = CAST(arrive_time AS DATE)
+        )
+        SELECT *, headway_s / sched AS ratio FROM h
+        WHERE sched <= CASE period {limit} END"""
+    )
+    m = _headway_metrics_sql()
+
+    def by(col: str) -> list[list[Any]]:
+        return _rows(
+            con,
+            f"SELECT period, {col} AS g, {m} FROM hw GROUP BY ALL "
+            f"HAVING count(*) >= {MIN_N} ORDER BY ALL",
+        )
+
+    total = _rows(con, f"SELECT period, {m} FROM hw GROUP BY ALL ORDER BY period")
+    total += _rows(con, f"SELECT 'all', {m} FROM hw HAVING count(*) > 0")
+    ratio_bin = _bin_sql("ratio", RATIO_BINS)
+    bins = _rows(
+        con,
+        f"""SELECT period, {ratio_bin} AS b, count(*) FROM hw GROUP BY ALL
+            UNION ALL SELECT 'all', {ratio_bin}, count(*) FROM hw GROUP BY ALL
+            ORDER BY ALL""",
+    )
+    routes = _rows(
+        con,
+        f"""SELECT hw.city, hw.route_id, hw.go_back, any_value(rl.route_name) AS route,
+                   hw.period, count(DISTINCT hw.date) AS days, {m},
+                   round(stddev_samp(hw.headway_s) / nullif(avg(hw.headway_s), 0), 2) AS cv
+            FROM hw LEFT JOIN rlen rl USING (city, route_id, go_back)
+            GROUP BY hw.city, hw.route_id, hw.go_back, hw.period
+            HAVING count(*) >= {HEADWAY_ROUTE_MIN_N}
+            ORDER BY hw.city, hw.route_id, hw.go_back, hw.period""",
+    )
+    cover = con.execute(
+        """SELECT count(DISTINCT (city, route_id, go_back)) FILTER (WHERE scheduled_headway_s > 0),
+                  count(DISTINCT (city, route_id, go_back))
+           FROM headways WHERE route_id IS NOT NULL"""
+    ).fetchone()
+    posted, observed = (int(cover[0] or 0), int(cover[1] or 0)) if cover else (0, 0)
+    return {
+        "columns": {
+            "total": ["period", *HEADWAY_COLUMNS],
+            "group": ["period", "group", *HEADWAY_COLUMNS],
+            "bins": ["period", "bin", "n"],
+            "routes": ["city", "route_id", "go_back", "route", "period", "days",
+                       *HEADWAY_COLUMNS, "cv"],
+        },
+        "rule": {
+            "close": list(ON_TIME), "gap": GAP_SHARE, "bunch_share": BUNCH_SHARE,
+            "bunch_min_s": BUNCH_MIN_S, "route_min_n": HEADWAY_ROUTE_MIN_N,
+            "max_posted_min": {p: m // 3 for p, m in PERIOD_MINUTES.items()},
+        },
+        "ratio_bins": [b[0] for b in RATIO_BINS],
+        "directions_posted": posted,
+        "directions_observed": observed,
+        "total": total,
+        "bins": bins,
+        "by_kind": by("kind"),
+        "by_city": by("city"),
+        "routes": routes,
+    }  # fmt: skip
+
+
 # --- 3. own arrival estimate ---------------------------------------------------------------
 
 
@@ -563,5 +686,6 @@ def analyze(settings: Settings, out: Path, note: str = "") -> list[Path]:
         _write(out / "eta-error.json", {**meta, **eta_error(con)}),
         _write(out / "bunching.json", {**meta, **bunching(con)}),
         _write(out / "own-eta.json", {**meta, **own_eta(con, days)}),
+        _write(out / "headway.json", {**meta, **headway(con)}),
     ]
     return files
