@@ -43,6 +43,7 @@
       <p id="route-alert" class="snapshot-note" role="status" hidden></p>
     </div>
     <section id="planner" aria-label="路線規劃" hidden>
+      <div class="pl-trip" hidden><span class="pl-trip-od"></span><button class="btn pl-edit" type="button">修改</button></div>
       <div class="pl-form">
         <div class="pl-field">
           <span class="pl-badge a">A</span>
@@ -70,7 +71,7 @@
       </div>
       <p id="pl-msg" class="pl-msg" role="status" hidden></p>
       <ul id="pl-results" class="list pl-list"></ul>
-      <p id="pl-note" class="hint" hidden></p>
+      <details id="pl-note" class="pl-how" hidden><summary>這些時間怎麼估的</summary><ul></ul></details>
     </section>
     <div id="panel-body">
       <section id="favs" class="x-favs" aria-label="常用站牌和異常路線" hidden>

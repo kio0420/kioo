@@ -187,7 +187,7 @@ def test_beta_and_gamma_builds_have_the_analysis_page(bp: ModuleType, tmp_path: 
         assert label in html
         assert "./analysis.html" in html
         assert ("nav.js" in names) == (flag == "beta")
-        for name in ("bike.js", "rail-extra.json", "youbike-stations.json"):
+        for name in ("bike.js", "rail-extra.json", "youbike-stations.json", "plan-view.js"):
             assert (name in names) == (flag == "gamma")
         assert label in (out / "analysis.html").read_text(encoding="utf-8")
         assert (out / "stats-data" / "stats.json").is_file()
@@ -255,6 +255,8 @@ GAMMA_TESTING = {
     "youbike-stations.json",
     "planner-transit-extra.test.mjs",
     "planner-range.test.mjs",
+    "plan-view.js",  # route option cards and timeline (2026-12-18)
+    "plan-view.test.mjs",
 }
 GAMMA_TESTING_IDS = {
     "pl-bike",
