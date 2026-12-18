@@ -202,8 +202,10 @@ BETA_REDESIGNED = {
     "analysis.html",
 }
 # Gamma-only testing (2026-12-18): light rail, the Airport MRT and YouBike in the trip
-# planner. The beta gets them only when they are moved over.
+# planner, and posted versus actual headways on the analysis page. The beta gets them only
+# when they are moved over.
 GAMMA_TESTING = {
+    "analysis.js",
     "planner.js",
     "planner-ui.js",
     "bike.js",
@@ -211,7 +213,11 @@ GAMMA_TESTING = {
     "youbike-stations.json",
     "planner-transit-extra.test.mjs",
 }
-GAMMA_TESTING_IDS = {"pl-bike"}
+GAMMA_TESTING_IDS = {
+    "pl-bike",
+    *("headway", "hw-rule", "hw-p", "hw-kpis", "hw-bins", "hw-groups", "hw-q", "hw-list"),
+    *("hw-route", "hw-worst", "hw-best"),
+}
 
 
 def test_beta_pages_keep_the_ids_their_scripts_use() -> None:
