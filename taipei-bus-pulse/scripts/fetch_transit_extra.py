@@ -42,11 +42,10 @@ OVERPASS = (
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 )
 # Route relations of the three systems inside Taiwan, with their member nodes (stops).
-OVERPASS_QUERY = """[out:json][timeout:120];
-area["ISO3166-1"="TW"][admin_level=2]->.tw;
+OVERPASS_QUERY = """[out:json][timeout:120][bbox:24.85,121.15,25.25,121.65];
 (
-  rel(area.tw)[type=route][route~"^(light_rail|tram|subway|train|railway)$"][name~"淡海|安坑|機場"];
-  rel(area.tw)[type=route][route~"^(light_rail|tram|subway|train|railway)$"][network~"淡海|安坑|機場|桃園捷運|新北捷運"];
+  rel[type=route][route~"^(light_rail|tram|subway|train|railway)$"][name~"淡海|安坑|機場"];
+  rel[type=route][route~"^(light_rail|tram|subway|train|railway)$"][network~"淡海|安坑|機場|桃園捷運|新北捷運"];
 );
 out body;
 node(r);
@@ -114,8 +113,12 @@ def main() -> int:
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             reqs.append({"file": "osm-rail-extra.json", "url": base, "error": str(e)})
             continue
-        reqs.append({"file": "osm-rail-extra.json", "url": base, "status": status, "bytes": len(data)})
-        if status == 200 and b'"elements"' in data:
+        entry2: dict[str, object] = {"file": "osm-rail-extra.json", "url": base, "status": status,
+                                     "bytes": len(data)}
+        if len(data) < 4000:
+            entry2["body"] = data[:600].decode("utf-8", "replace")
+        reqs.append(entry2)
+        if status == 200 and b'"type": "relation"' in data.replace(b'"type":"', b'"type": "'):
             (OUT / "osm-rail-extra.json").write_bytes(data)
             break
     ok_ntpc = any(r.get("file") == "youbike-ntpc.csv" and r.get("status") == 200 for r in reqs)
