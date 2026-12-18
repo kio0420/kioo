@@ -24,6 +24,6 @@ python3 -I taipei-bus-pulse/scripts/build_mrt.py --check  # 檢查提交的檔�
 - **環狀線班距**：班距檔沒有環狀線，暫用全天 10 分鐘，資料檔標示 `headways_estimated`，頁面結果會註明是估計值。
 - **營運時間**：首末班以起站 06:00 到 24:00 計（班距檔的 OperationTime），各站依行駛時間往後推。
 - **站內轉乘**：轉乘檔有的站用公布時間；沒有的站，同一條線不同營運模式算 1 分鐘、不同線 3 分鐘。新埔和新埔民生兩站以轉乘通道相連，用轉乘檔的時間。
-- **還沒有納入**：淡海輕軌、安坑輕軌、機場捷運。
+- **淡海輕軌、安坑輕軌、機場捷運**：不在這份資料，另見 `../transit-source/README.md`（`scripts/build_transit_extra.py` 產生 `web-gamma/rail-extra.json`）。
 
 更新資料時，換掉這裡的 CSV、修改 `build_mrt.py` 的資料日期（`updated`）後重新產生，並確認 `node --test taipei-bus-pulse/web-gamma/planner-mrt.test.mjs` 通過。

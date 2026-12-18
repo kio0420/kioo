@@ -183,6 +183,8 @@ def test_beta_and_gamma_builds_have_the_analysis_page(bp: ModuleType, tmp_path: 
         assert label in html
         assert "./analysis.html" in html
         assert ("nav.js" in names) == (flag == "beta")
+        for name in ("bike.js", "rail-extra.json", "youbike-stations.json"):
+            assert (name in names) == (flag == "gamma")
         assert label in (out / "analysis.html").read_text(encoding="utf-8")
         assert (out / "stats-data" / "stats.json").is_file()
         assert (out / "stats-data-sample" / "stats.json").is_file()
@@ -197,6 +199,17 @@ BETA_REDESIGNED = {
     "stats.css",
     "analysis.html",
 }
+# Gamma-only testing (2026-12-18): light rail, the Airport MRT and YouBike in the trip
+# planner. The beta gets them only when they are moved over.
+GAMMA_TESTING = {
+    "planner.js",
+    "planner-ui.js",
+    "bike.js",
+    "rail-extra.json",
+    "youbike-stations.json",
+    "planner-transit-extra.test.mjs",
+}
+GAMMA_TESTING_IDS = {"pl-bike"}
 
 
 def test_beta_pages_keep_the_ids_their_scripts_use() -> None:
@@ -208,7 +221,7 @@ def test_beta_pages_keep_the_ids_their_scripts_use() -> None:
         beta = set(
             re.findall(r'id="([^"]+)"', (root / "web-beta" / page).read_text(encoding="utf-8"))
         )
-        assert ids <= beta, (page, sorted(ids - beta))
+        assert ids - GAMMA_TESTING_IDS <= beta, (page, sorted(ids - beta))
         for href in ("./", "./stats.html", "./analysis.html"):
             assert f'href="{href}"' in (root / "web-beta" / page).read_text(encoding="utf-8")
 
@@ -216,7 +229,7 @@ def test_beta_pages_keep_the_ids_their_scripts_use() -> None:
 def test_copies_differ_only_in_their_labels() -> None:
     root = Path(__file__).resolve().parents[1]
     for name in sorted(p.name for p in (root / "web-gamma").iterdir() if p.is_file()):
-        if name in BETA_REDESIGNED:
+        if name in BETA_REDESIGNED or name in GAMMA_TESTING:
             continue
         gamma = (root / "web-gamma" / name).read_bytes().replace("伽瑪版".encode(), b"X")
         beta = (root / "web-beta" / name).read_bytes().replace("測試版".encode(), b"X")

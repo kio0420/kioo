@@ -1,5 +1,6 @@
 // Trip planner core: pure functions on plain data (no DOM, no fetch), so it can be
-// unit tested with node. Buses and (gamma) Taipei Metro, at most two transfers,
+// unit tested with node. Buses and (gamma) Taipei Metro, light rail and Airport MRT
+// (the same metro format), at most two transfers,
 // straight-line walking.
 //
 // A "route direction" (rd) is one ordered stop list of one route in one direction:
@@ -180,6 +181,7 @@ export function mrtRouteDirs(data) {
         name: line.name ?? s.line,
         line: s.line,
         color: line.color ?? "#555555",
+        label: line.label ?? "捷運", // light rail and Airport MRT (rail-extra.json) say so
         stops,
         mrt: {
           run: gb ? [...s.run].reverse() : s.run,
@@ -187,6 +189,7 @@ export function mrtRouteDirs(data) {
           hours: s.hours ?? [360, 1440],
           headways: s.headways ?? {},
           estimated: !!s.headways_estimated,
+          timesEstimated: !!s.times_estimated,
           xfer,
         },
       });
@@ -583,7 +586,7 @@ export function plan(net, origin, dest, opts = {}) {
     live: w.live,
     rideSec: rideSec(rd, b, a),
     legIndex,
-    ...(rd.mrt ? { mrt: true, line: rd.line, color: rd.color, estimated: rd.mrt.estimated } : {}),
+    ...(rd.mrt ? { mrt: true, line: rd.line, color: rd.color, label: rd.label, estimated: rd.mrt.estimated, timesEstimated: rd.mrt.timesEstimated } : {}),
   });
   // extraSec: entering or leaving a metro station (included in sec).
   const walkLeg = (kind, from, to, m, extraSec = 0, inStation = false) => ({
@@ -928,7 +931,7 @@ function groupParallel(options, o) {
         const k = `${r.city}:${r.route_id}`;
         if (seen.has(k)) continue;
         seen.add(k);
-        alts.push({ city: r.city, route_id: r.route_id, name: r.name, headsign: r.headsign, go_back: r.go_back, waitSec: r.waitSec, live: r.live, headwaySec: r.headwaySec, rd: r.rd, ...(r.mrt ? { mrt: true, line: r.line, color: r.color, estimated: r.estimated } : {}) });
+        alts.push({ city: r.city, route_id: r.route_id, name: r.name, headsign: r.headsign, go_back: r.go_back, waitSec: r.waitSec, live: r.live, headwaySec: r.headwaySec, rd: r.rd, ...(r.mrt ? { mrt: true, line: r.line, color: r.color, label: r.label, estimated: r.estimated, timesEstimated: r.timesEstimated } : {}) });
       }
       if (alts.length < 2) return;
       let wait = Math.min(...alts.map((a) => a.waitSec));
@@ -963,7 +966,7 @@ export function baseNames(norm) {
   const out = new Set();
   const base = norm.replace(/\([^()]*\)$/, "");
   out.add(base);
-  const mrt = /^捷運(.+?)站$/.exec(base);
+  const mrt = /^(?:機場捷運|捷運|輕軌)(.+?)站$/.exec(base);
   if (mrt) out.add(mrt[1]);
   return out;
 }
