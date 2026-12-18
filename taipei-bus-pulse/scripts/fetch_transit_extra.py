@@ -42,14 +42,16 @@ OVERPASS = (
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 )
 # Route relations of the three systems inside Taiwan, with their member nodes (stops).
-OVERPASS_QUERY = """[out:json][timeout:120][bbox:24.85,121.15,25.25,121.65];
+OVERPASS_QUERY = """[out:json][timeout:90][bbox:24.85,121.15,25.25,121.65];
 (
   rel[type=route][route~"^(light_rail|tram|subway|train|railway)$"][name~"淡海|安坑|機場"];
-  rel[type=route][route~"^(light_rail|tram|subway|train|railway)$"][network~"淡海|安坑|機場|桃園捷運|新北捷運"];
-);
+  rel[type=route][route~"^(light_rail|tram|subway|train|railway)$"][network~"淡海|安坑|機場|桃園"];
+)->.r;
+.r out body;
+node(r.r);
 out body;
-node(r);
-out body;
+nwr[railway~"^(station|halt)$"][name][network~"淡海|安坑|機場|桃園|新北"];
+out center tags;
 """
 BIKE_TPE = "https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json"
 BIKE_NTPC = "https://data.ntpc.gov.tw/api/datasets/010e5b15-3823-4b20-b401-b1cf000550c5/csv/file"
@@ -106,7 +108,11 @@ def main() -> int:
             entry["body"] = data[:300].decode("utf-8", "replace")
         reqs.append(entry)
         time.sleep(1.5)
-    for base in OVERPASS:
+    # The public instances are often busy: retry with growing pauses before giving up.
+    tries = [(OVERPASS[0], 0), (OVERPASS[0], 30), (OVERPASS[1], 0), (OVERPASS[0], 90),
+             (OVERPASS[2], 0), (OVERPASS[3], 0), (OVERPASS[0], 180)]
+    for base, pause in tries:
+        time.sleep(pause)
         url = base + "?" + urllib.parse.urlencode({"data": OVERPASS_QUERY})
         try:
             status, data = get(url, None)
