@@ -74,6 +74,8 @@ GAMMA_FILES = (
     "extras.js",
     "extras-core.js",
 )
+# Gamma only (2026-12-18, testing): light rail, the Airport MRT and YouBike in the trip planner.
+GAMMA_ONLY = ("bike.js", "rail-extra.json", "youbike-stations.json")
 # The beta's new look (2026-12-17) adds nav.js, the section links of stats/analysis.
 BETA_FILES = (*GAMMA_FILES, "nav.js")
 ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; beta and gamma share it
@@ -271,7 +273,7 @@ def build(
     api_base = api_base.strip().rstrip("/")
     out.mkdir(parents=True, exist_ok=True)
     web = WEB_GAMMA if gamma else WEB_BETA if beta else WEB
-    for name in GAMMA_FILES if gamma else BETA_FILES if beta else MAIN_FILES:
+    for name in (*GAMMA_FILES, *GAMMA_ONLY) if gamma else BETA_FILES if beta else MAIN_FILES:
         shutil.copyfile(web / name, out / name)
     if beta or gamma:
         # Results of tbp-analysis.yml (src/tbp/analysis/gamma.py); the page says if one is gone.

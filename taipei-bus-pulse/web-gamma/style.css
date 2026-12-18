@@ -102,6 +102,12 @@ ul.list li button:hover, ul.list li button:focus-visible { background: var(--acc
 .mrt-O { background: #f8b61c; color: #1c2430; }
 .mrt-BL { background: #0070bd; }
 .mrt-Y { background: #fedb00; color: #1c2430; }
+/* Light rail and Airport MRT (same as web-gamma/rail-extra.json), YouBike */
+.mrt-V { background: #8cc540; color: #1c2430; }
+.mrt-VB { background: #1aa0d8; }
+.mrt-K { background: #c8a465; color: #1c2430; }
+.mrt-A { background: #8246af; }
+.city-BIKE { background: #e8a400; color: #1c2430; }
 #route-head h2 .city-tag { font-size: 12px; vertical-align: 3px; }
 .r-od { color: var(--muted); font-size: 13px; }
 
@@ -302,7 +308,9 @@ body.planning #search, body.planning #route-head, body.planning #panel-body, bod
 .live-tag { font-size: 11px; color: #fff; background: #2b8a3e; border-radius: 4px; padding: 0 4px; }
 .pl-picking { cursor: crosshair !important; }
 .pl-when { display: flex; flex-wrap: wrap; gap: 6px; margin-left: 34px; }
-.pl-when select, .pl-when input { font: inherit; font-size: 14px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); }
+.pl-when .pl-bike { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; }
+.pl-when .pl-bike input { padding: 0; }
+.pl-when select, .pl-when input[type="datetime-local"] { font: inherit; font-size: 14px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); }
 .pl-sug-info { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
 .pl-fast { font-size: 11px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 4px; padding: 1px 5px; }
 @media (max-width: 720px) {

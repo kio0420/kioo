@@ -32,8 +32,17 @@ OUT = Path(__file__).resolve().parent / "transit-source"
 TDX = "https://tdx.transportdata.tw/api/basic"
 TOKEN_URL = "https://tdx.transportdata.tw/auth/realms/TDXConnect/protocol/openid-connect/token"
 OPERATORS = ("NTDLRT", "NTALRT", "TYMC")
-RAIL_ENDPOINTS = ("Station", "StationOfLine", "Line", "S2STravelTime", "Frequency",
-                  "FirstLastTimetable", "LineTransfer", "StationOfRoute", "Route")
+RAIL_ENDPOINTS = (
+    "Station",
+    "StationOfLine",
+    "Line",
+    "S2STravelTime",
+    "Frequency",
+    "FirstLastTimetable",
+    "LineTransfer",
+    "StationOfRoute",
+    "Route",
+)
 # The main instance first, then public mirrors (the main one is not always reachable).
 OVERPASS = (
     "https://overpass-api.de/api/interpreter",
@@ -85,13 +94,19 @@ def get(url: str, bearer: str | None) -> tuple[int, bytes]:
 def main() -> int:
     OUT.mkdir(exist_ok=True)
     bearer = token()
-    log: dict[str, object] = {"fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                              "tdx_token": bool(bearer), "requests": []}
+    log: dict[str, object] = {
+        "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "tdx_token": bool(bearer),
+        "requests": [],
+    }
     reqs: list[dict[str, object]] = []
     jobs: list[tuple[str, str]] = []
     if bearer:
-        jobs += [(f"tdx-{op}-{ep}.json", f"{TDX}/v2/Rail/Metro/{ep}/{op}?%24format=JSON")
-                 for op in OPERATORS for ep in RAIL_ENDPOINTS]
+        jobs += [
+            (f"tdx-{op}-{ep}.json", f"{TDX}/v2/Rail/Metro/{ep}/{op}?%24format=JSON")
+            for op in OPERATORS
+            for ep in RAIL_ENDPOINTS
+        ]
     else:
         log["tdx_note"] = "TDX_CLIENT_ID / TDX_CLIENT_SECRET not set: official timetables skipped"
     jobs += [("youbike-tpe.json", BIKE_TPE), ("youbike-ntpc.csv", BIKE_NTPC)]
@@ -109,8 +124,15 @@ def main() -> int:
         reqs.append(entry)
         time.sleep(1.5)
     # The public instances are often busy: retry with growing pauses before giving up.
-    tries = [(OVERPASS[0], 0), (OVERPASS[0], 30), (OVERPASS[1], 0), (OVERPASS[0], 90),
-             (OVERPASS[2], 0), (OVERPASS[3], 0), (OVERPASS[0], 180)]
+    tries = [
+        (OVERPASS[0], 0),
+        (OVERPASS[0], 30),
+        (OVERPASS[1], 0),
+        (OVERPASS[0], 90),
+        (OVERPASS[2], 0),
+        (OVERPASS[3], 0),
+        (OVERPASS[0], 180),
+    ]
     for base, pause in tries:
         time.sleep(pause)
         url = base + "?" + urllib.parse.urlencode({"data": OVERPASS_QUERY})
@@ -119,8 +141,12 @@ def main() -> int:
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             reqs.append({"file": "osm-rail-extra.json", "url": base, "error": str(e)})
             continue
-        entry2: dict[str, object] = {"file": "osm-rail-extra.json", "url": base, "status": status,
-                                     "bytes": len(data)}
+        entry2: dict[str, object] = {
+            "file": "osm-rail-extra.json",
+            "url": base,
+            "status": status,
+            "bytes": len(data),
+        }
         if len(data) < 4000:
             entry2["body"] = data[:600].decode("utf-8", "replace")
         reqs.append(entry2)
@@ -134,13 +160,20 @@ def main() -> int:
             status, data = get(url, bearer)
             if status == 200:
                 (OUT / "tdx-bike-NewTaipei.json").write_bytes(data)
-            reqs.append({"file": "tdx-bike-NewTaipei.json", "url": url, "status": status,
-                         "bytes": len(data)})
+            reqs.append(
+                {
+                    "file": "tdx-bike-NewTaipei.json",
+                    "url": url,
+                    "status": status,
+                    "bytes": len(data),
+                }
+            )
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             reqs.append({"file": "tdx-bike-NewTaipei.json", "url": url, "error": str(e)})
     log["requests"] = reqs
-    (OUT / "fetch-log.json").write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n",
-                                       encoding="utf-8")
+    (OUT / "fetch-log.json").write_text(
+        json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
     return 0
 
 
