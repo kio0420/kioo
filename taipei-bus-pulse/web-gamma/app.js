@@ -572,6 +572,8 @@ const state = {
   failures: 0,
   selectedBus: null, // "CITY:bus_id" of the clicked bus, drawn in red
   popup: null,
+  pickedStop: null, // gamma: index in the shown direction's stop list of the stop clicked on the map
+  stopPopup: null,
   shapes: null, // traced stop-to-stop paths of the selected route's city
   paths: { go: null, back: null }, // drawn polylines of the selected route
 };
@@ -809,9 +811,9 @@ function routeGeo(stops) {
       });
     }
     if (dir === state.dir) {
-      for (const s of list) {
-        points.push({ type: "Feature", properties: { dir, name: s.name_zh }, geometry: { type: "Point", coordinates: [s.lon, s.lat] } });
-      }
+      list.forEach((s, i) => {
+        points.push({ type: "Feature", properties: { dir, name: s.name_zh, i }, geometry: { type: "Point", coordinates: [s.lon, s.lat] } });
+      });
     }
   }
   return { lines: { type: "FeatureCollection", features: lines }, points: { type: "FeatureCollection", features: points } };
@@ -837,17 +839,73 @@ function renderStops() {
     return;
   }
   ul.innerHTML = list
-    .map((s) => {
+    .map((s, i) => {
       const e = state.eta.get(s.stop_id);
       let cls = "";
       if (e && e.eta_code === 0) cls = e.eta_seconds < 180 ? "soon" : "ok";
       const acts = extras ? `<span class="x-acts">${extras.stopButtons(state.route, state.dir === "back" ? 1 : 0, s)}</span>` : "";
-      return `<li><span class="seq">${esc(s.seq_no)}</span><span class="name">${esc(s.name_zh)}</span><span class="eta ${cls}">${esc(e ? e.text : "–")}</span>${acts}</li>`;
+      const picked = i === state.pickedStop ? ' class="picked"' : "";
+      return `<li data-i="${i}"${picked}><span class="seq">${esc(s.seq_no)}</span><span class="name">${esc(s.name_zh)}</span><span class="eta ${cls}">${esc(e ? e.text : "–")}</span>${acts}</li>`;
     })
     .join("");
+  updateStopPopup();
 }
 
+// ---------------------------------------------------- stop picked on the map
+
+function stopPopupHtml(s) {
+  const e = state.eta.get(s.stop_id);
+  const dirName = state.dir === "back" ? "返程" : "去程";
+  return (
+    `<div class="popup-title">${esc(s.seq_no)}. ${esc(s.name_zh)}</div>` +
+    `<div>${esc(state.route?.name_zh ?? "")}｜${dirName}</div>` +
+    `<div>預估到站：${esc(e ? e.text : "–")}</div>`
+  );
+}
+
+function updateStopPopup() {
+  const s = state.stops?.[state.dir]?.[state.pickedStop];
+  if (state.stopPopup && s) state.stopPopup.setHTML(stopPopupHtml(s));
+}
+
+function clearPickedStop() {
+  state.pickedStop = null;
+  const popup = state.stopPopup;
+  state.stopPopup = null;
+  popup?.remove();
+  $("stops").querySelector("li.picked")?.classList.remove("picked");
+}
+
+function pickStop(i) {
+  const s = state.stops?.[state.dir]?.[i];
+  if (!s) return;
+  clearPickedStop();
+  state.pickedStop = i;
+  const li = $("stops").querySelector(`li[data-i="${i}"]`);
+  if (li) {
+    li.classList.add("picked");
+    li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  if (!state.mapReady) return;
+  const popup = new maplibregl.Popup({ offset: 10 }).setLngLat([s.lon, s.lat]).setHTML(stopPopupHtml(s)).addTo(map);
+  popup.on("close", () => {
+    if (state.stopPopup !== popup) return; // replaced by another stop
+    clearPickedStop();
+  });
+  state.stopPopup = popup;
+}
+
+map.on("click", "route-stops", (e) => {
+  if (planner?.picking()) return; // the click picks a trip point instead
+  const f = e.features?.[0];
+  if (!f) return;
+  pickStop(Number(f.properties.i));
+});
+map.on("mouseenter", "route-stops", () => (map.getCanvas().style.cursor = "pointer"));
+map.on("mouseleave", "route-stops", () => (map.getCanvas().style.cursor = ""));
+
 function setDir(dir) {
+  if (dir !== state.dir) clearPickedStop();
   state.dir = dir;
   for (const b of document.querySelectorAll(".tabs .btn")) b.setAttribute("aria-selected", String(b.dataset.dir === dir));
   drawRoute();
@@ -858,6 +916,7 @@ async function selectRoute(key, { fit = true } = {}) {
   const r = state.routes.find((x) => routeKey(x) === key);
   if (!r) return;
   state.route = r;
+  clearPickedStop();
   $("route-alert").hidden = true;
   extras?.renderFavs();
   state.stops = null;
@@ -920,6 +979,7 @@ async function selectRoute(key, { fit = true } = {}) {
 }
 
 function clearRoute() {
+  clearPickedStop();
   state.route = null;
   state.paths = { go: null, back: null };
   $("stops-note").hidden = true;

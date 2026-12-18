@@ -133,6 +133,8 @@ ul.list li button:hover, ul.list li button:focus-visible { background: var(--acc
 .stops .eta { flex: none; font-variant-numeric: tabular-nums; color: var(--muted); }
 .stops .eta.soon { color: var(--back); font-weight: 700; }
 .stops .eta.ok { color: var(--accent); font-weight: 600; }
+/* Gamma: the stop clicked on the map. */
+.stops li.picked { background: var(--accent-weak); box-shadow: inset 3px 0 0 var(--accent); }
 
 #status {
   position: absolute;
