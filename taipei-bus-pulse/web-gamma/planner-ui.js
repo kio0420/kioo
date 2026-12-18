@@ -23,6 +23,7 @@ import {
   DEFAULTS,
 } from "./planner.js";
 import { buildBikeIndex, applyLive, clearLive, planWithBike, BIKE_DEFAULTS } from "./bike.js";
+import { optionHtml as cardHtml, minutes, clockText } from "./plan-view.js";
 
 // Gamma: Taipei's live YouBike counts (same host as the bus feeds; New Taipei has no live
 // feed the page may read, so its stations are assumed usable).
@@ -39,14 +40,9 @@ const ISO_COLORS = ["#2b8a3e", "#f59f00", "#e8590c"];
 const ACCESS_COLORS = ["#fde0c5", "#facba6", "#f59e72", "#e8590c", "#a33c06"];
 const FIELDS = { o: { badge: "A", name: "起點" }, d: { badge: "B", name: "終點" } };
 
-const minutes = (sec) => Math.max(1, Math.round(sec / 60));
 const CITY_LABEL = { TPE: "臺北市", NTPC: "新北市" };
 const DEFAULT_CENTER = [121.5173, 25.0478]; // Taipei Main Station, when there is no map
 const SHOW_OPTIONS = 5;
-const clockText = (min) => {
-  const m = ((Math.round(min) % 1440) + 1440) % 1440;
-  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-};
 // Let the page paint the "planning" message before a long synchronous computation.
 const nextFrame = () => new Promise((r) => setTimeout(r, 0));
 
@@ -558,7 +554,7 @@ export function initPlanner(ctx) {
     clearDrawing();
   }
 
-  async function runPlan() {
+  async function runPlan({ fold = false } = {}) {
     const my = ++S.token;
     clearResults();
     setMsg("規劃中…（首次需下載站牌資料）", "info");
@@ -598,6 +594,7 @@ export function initPlanner(ctx) {
     const first = withBike(plan(net, o, d, common), common);
     if (dep.now && first.options.some((x) => !x.walkOnly && !x.bikeOnly)) {
       render(first, false, model, dep);
+      if (fold && S.options.length) foldForm(true);
       const live = await fetchLive(first.options);
       if (my !== S.token) return;
       await nextFrame();
@@ -606,6 +603,7 @@ export function initPlanner(ctx) {
       render(withBike(plan(net, o, d, liveOpts), common), true, model, dep);
     } else {
       render(first, true, model, dep);
+      if (fold && S.options.length) foldForm(true);
     }
   }
 
@@ -661,15 +659,13 @@ export function initPlanner(ctx) {
       setIso(feats);
       if (Number.isFinite(w)) map.fitBounds([[w, so], [e, n]], { padding: 40, duration: 600 });
     }
-    const note = $("pl-note");
-    note.hidden = false;
-    note.textContent = [
+    setNote([
       `以${dep.now ? "現在" : ` ${clockText(dep.clock.min)}`}（${dep.clock.holiday ? "假日" : "平日"}）從 A 出發計算，最多轉乘兩次`,
       "候車時間依各路線公告的首末班和班距估算，不套用即時到站",
       model.speed ? `乘車時間用實測的站間車速，沒有資料的站間用平均時速約 ${Math.round(model.speed.kmh)} km/h` : `乘車時間以時速 ${DEFAULTS.speedKmh} km/h 估算`,
       "下車後最多再走 600 公尺，步行以直線距離換算，格子約 200 公尺見方",
       ...(S.dataNote ? [S.dataNote] : []),
-    ].join("；");
+    ], "計算方式");
   }
 
   // Gamma: 可及性地圖. How many km² each square kilometre reaches within 30 minutes, worked
@@ -704,7 +700,7 @@ export function initPlanner(ctx) {
     $("pl-results").innerHTML =
       `<li class="pl-iso-row"><b>各地 ${mins} 分鐘內能到多大範圍</b><span>中位數約 ${median} 平方公里</span></li>` +
       labels
-        .map((l, i) => `<li class="pl-iso-row"><span class="pl-iso-sw" style="background:${ACCESS_COLORS[i]}" aria-hidden="true"></span><b>${l} 平方公里</b><span>${counts[i]} 格</span></li>`)
+        .map((l, i) => `<li class="pl-iso-row"><span class="pl-iso-sw acc-${i}" aria-hidden="true"></span><b>${l} 平方公里</b><span>${counts[i]} 格</span></li>`)
         .reverse()
         .join("");
     if (ctx.mapUsable()) {
@@ -724,14 +720,12 @@ export function initPlanner(ctx) {
       }
       map.fitBounds([[w, so], [e, n]], { padding: 40, duration: 600 });
     }
-    const note = $("pl-note");
-    note.hidden = false;
-    note.textContent = [
+    setNote([
       `每一格約 ${(d.grid_m ?? 1000) / 1000} 公里見方，以格子中心${d.clock ?? "平日 08:00 出發"}，${mins} 分鐘內走路、搭公車和捷運（最多轉乘兩次）能到的面積計算`,
       "候車時間依各路線公告的首末班和班距估算，乘車時間用實測的站間車速，和等時圈的算法相同",
       `點方格可以看數字；資料在 ${String(d.generated_at ?? "").slice(0, 10)} 網站更新時算好`,
       ...(Array.isArray(d.notes) ? d.notes.map(String) : []),
-    ].join("；");
+    ], "計算方式");
   }
 
   function render(r, final, model, dep) {
@@ -752,8 +746,17 @@ export function initPlanner(ctx) {
       lines.push(`直接走路比搭車快（約 ${minutes(r.directWalkSec)} 分）`);
     }
     setMsg(lines.join("；"), opts.length && !lines.length ? "" : "warn");
-    $("pl-results").innerHTML = opts.map((opt, i) => optionHtml(opt, i)).join("");
-    const note = $("pl-note");
+    // Gamma: one line on when the trip starts and whether live arrivals are in, then the cards.
+    const transit = opts.some((x) => !x.walkOnly);
+    const status = !transit
+      ? ""
+      : dep.now
+      ? `現在出發・${final ? "已套用即時到站資訊" : "正在取得即時到站資訊…"}`
+      : `${clockText(dep.clock.min)} 出發（${dep.clock.holiday ? "假日" : "平日"}）・依時刻表估算，不套用即時到站`;
+    $("pl-results").innerHTML =
+      (status && opts.length ? `<li class="pl-status${dep.now && !final ? " busy" : ""}">${esc(status)}</li>` : "") +
+      opts.map((opt, i) => cardHtml(opt, i, viewFor(opt, i, 0))).join("");
+    sizeBars($("pl-results"));
     const parts = [];
     const rides = opts.flatMap((x) => x.legs.filter((l) => l.type === "ride"));
     if (rides.some((l) => !l.mrt)) {
@@ -791,105 +794,77 @@ export function initPlanner(ctx) {
     } else if (S.bikeNote) parts.push(S.bikeNote);
     if (opts.some((x) => x.transfers)) parts.push("排序時每轉乘一次多算 5 分鐘，直達優先");
     parts.push("步行以直線距離換算");
-    if (opts.some((x) => !x.walkOnly)) parts.push(dep.now ? (final ? "已套用即時到站資訊" : "取得即時到站資訊中…") : `出發時間 ${clockText(dep.clock.min)}（${dep.clock.holiday ? "假日" : "平日"}），不套用即時到站`);
     if (S.dataNote) parts.push(S.dataNote);
-    note.hidden = !opts.length && !S.dataNote;
-    note.textContent = parts.join("；");
+    setNote(opts.length || S.dataNote ? parts : []);
     if (opts.length) selectOption(0, { fit: S.lastFitToken !== S.token });
     S.lastFitToken = S.token;
   }
 
-  function waitText(l, walkIn) {
-    if (l.live) return l.legIndex === 0 ? `約 ${minutes(walkIn + l.waitSec)} 分後到站` : `預估候車 ${minutes(l.waitSec)} 分`;
-    if (l.waitKind === "first") return `等首班車，約 ${minutes(l.waitSec)} 分`;
-    if (l.waitKind === "headway" && l.headwaySec && !l.alts) return `預估候車 ${minutes(l.waitSec)} 分（班距約 ${minutes(l.headwaySec)} 分）`;
-    return `預估候車 ${minutes(l.waitSec)} 分`;
-  }
-
-  function slowHtml(opt) {
-    const r = slowOf(opt);
-    return r ? `<span class="pl-slow">慢的時候約 ${minutes(r.sec)} 分</span>` : "";
-  }
   // Gamma: the slow total of an option, when it is at least a minute longer.
   function slowOf(opt) {
     if (!S.range || !S.dep) return null;
     const r = slowTotal(opt, S.range, periodOfMin(S.dep.clock.min));
     return r && r.extra >= 60 ? r : null;
   }
-
-  function optionHtml(opt, i) {
-    const dep = S.dep;
-    const arrive = dep ? `・${clockText(dep.clock.min + opt.total / 60)} 抵達` : "";
-    if (opt.walkOnly) {
-      return (
-        `<li><button type="button" class="pl-opt" data-i="${i}" aria-pressed="false">` +
-        `<div class="pl-sum"><b>${minutes(opt.total)} 分</b><span>步行${arrive}</span></div>` +
-        `<div class="st st-walk">直接走到目的地（直線約 ${Math.round(opt.legs[0].dist)} 公尺）</div></button></li>`
-      );
-    }
-    const steps = opt.legs
-      .map((l) => {
-        if (l.type === "bike") {
-          const live = (x) => (x ? `（即時：${x.bikes} 輛可借、${x.free} 個空位）` : "");
-          return (
-            `<div class="st st-bike"><span class="city-tag city-BIKE">YouBike</span>在 <b>${esc(l.fromName)}</b> 借車${esc(live(l.fromLive))}` +
-            `<span class="st-sub">騎約 ${minutes(l.rideSec)} 分（直線約 ${(l.dist / 1000).toFixed(1)} 公里），在 <b>${esc(l.toName)}</b> 還車${esc(live(l.toLive))}</span></div>`
-          );
-        }
-        if (l.type === "walk") {
-          if (l.kind === "toBike") return `<div class="st st-walk">步行 ${minutes(l.sec)} 分到 YouBike ${esc(l.toName)}</div>`;
-          if (l.kind === "fromBike") return `<div class="st st-walk">還車後步行 ${minutes(l.sec)} 分${l === opt.legs.at(-1) ? " 到目的地" : ""}</div>`;
-          if (l.kind === "transfer") {
-            if (l.inStation) {
-              const to = l.toName && l.toName !== l.fromName ? `到 ${esc(l.toName)}` : "";
-              return `<div class="st st-walk">站內轉乘${to}，約 ${minutes(l.sec)} 分</div>`;
-            }
-            // Gamma: leaving or entering a metro station is never "the same stop".
-            if (l.fromMetro || l.toMetro) {
-              const to = esc(l.toName);
-              const how = l.fromMetro && l.toMetro ? `出站後步行到 ${to} 進站` : l.fromMetro ? `出站後步行到公車站 ${to}` : `步行到 ${to} 進站`;
-              return `<div class="st st-walk">轉乘：${how}，約 ${minutes(l.sec)} 分</div>`;
-            }
-            const same = l.dist < 30 || l.fromName === l.toName;
-            return same
-              ? `<div class="st st-walk">同站轉乘</div>`
-              : `<div class="st st-walk">轉乘：步行 ${minutes(l.sec)} 分到 ${esc(l.toName)}</div>`;
-          }
-          if (l.kind === "end") return `<div class="st st-walk">步行 ${minutes(l.sec)} 分 到目的地</div>`;
-          return `<div class="st st-walk">步行 ${minutes(l.sec)} 分</div>`;
-        }
-        const walkIn = opt.legs.slice(0, opt.legs.indexOf(l)).reduce((t, x) => t + (x.type === "ride" ? 0 : x.sec), 0);
-        const wait = waitText(l, walkIn);
-        // Gamma: parallel routes are one option; the alighting stop tells the direction.
-        const names = l.alts ? [...new Set(l.alts.map((a) => a.name))] : [];
-        const who = l.mrt
-          ? `${mrtTag(l.line, l.label)}<b>${esc(l.name)}</b>${names.length > 1 ? `、${names.slice(1).map(esc).join("、")}` : ""}（往 ${[...new Set((l.alts ?? [l]).map((a) => a.headsign))].map(esc).join(" 或 ")}）`
-          : l.alts
-          ? `${l.alts
-              .slice(0, 4)
-              .map((a) => `${cityTag(a.city)}<b>${esc(a.name)}</b>`)
-              .join("、")}${l.alts.length > 4 ? ` 等 ${l.alts.length} 條路線` : ""} 任一班（往 ${esc(l.alight.name)} 方向）`
-          : `${cityTag(l.city)}<b>${esc(l.name)}</b>（往 ${esc(l.headsign)}）`;
-        return (
-          `<div class="st st-ride">搭 ${who}於 <b>${esc(l.board.name)}</b> 上車` +
-          `<span class="st-sub">${esc(wait)}${l.live ? ' <span class="live-tag">即時</span>' : ""}</span>` +
-          `<span class="st-sub">${esc(l.stopsCount)} 站，於 <b>${esc(l.alight.name)}</b> 下車（乘車約 ${minutes(l.rideSec)} 分）</span></div>`
-        );
-      })
-      .join("");
-    const badge = opt.fastest ? '<span class="pl-fast">最快</span>' : "";
-    return (
-      `<li><button type="button" class="pl-opt" data-i="${i}" aria-pressed="false">` +
-      `<div class="pl-sum"><b>${minutes(opt.total)} 分</b>${badge}${slowHtml(opt)}<span>${opt.bikeOnly ? "YouBike" : `${opt.bike ? "YouBike＋" : ""}${opt.transfers ? `轉乘 ${opt.transfers} 次` : "直達"}`}・步行 ${minutes(opt.walkSec)} 分${arrive}</span></div>` +
-      `${steps}</button></li>`
-    );
+  // Gamma: what plan-view.js needs to draw a card (plan-view.js has no page or map).
+  function viewFor(opt, i, sel) {
+    return {
+      esc,
+      startMin: S.dep.clock.min,
+      slowSec: slowOf(opt)?.sec ?? 0,
+      selected: i === sel,
+      mapLinks: ctx.mapUsable(),
+      stopsBetween: (l) => {
+        const rd = S.net?.rds[l.rd];
+        return rd ? rd.stops.slice(l.boardIdx + 1, l.alightIdx).map((x) => x.name) : [];
+      },
+    };
+  }
+  // The bar of walking / waiting / riding: widths in proportion to the seconds. Set from
+  // script, because the page's CSP blocks inline style attributes.
+  function sizeBars(root) {
+    for (const el of root.querySelectorAll(".pl-bar .seg")) el.style.flexGrow = el.dataset.s;
+  }
+  // Gamma: the explanations under the results, folded away and one item per line.
+  function setNote(parts, title = "這些時間怎麼估的") {
+    const note = $("pl-note");
+    note.hidden = !parts.length;
+    note.querySelector("summary").textContent = title;
+    note.querySelector("ul").innerHTML = parts.map((p) => `<li>${esc(p)}</li>`).join("");
+  }
+  // Gamma: after 規劃 the form folds into one line (A → B, 修改) so the options get the room.
+  function foldForm(fold) {
+    const p = $("planner");
+    const trip = p.querySelector(".pl-trip");
+    p.classList.toggle("pl-done", fold);
+    trip.hidden = !fold;
+    if (!fold) return;
+    const when = S.dep?.now === false ? `${clockText(S.dep.clock.min)} 出發` : "現在出發";
+    p.querySelector(".pl-trip-od").innerHTML =
+      `<span class="pl-badge a">A</span><span class="pl-trip-name">${esc($("pl-in-o").value || "起點")}</span>` +
+      `<span class="pl-trip-to" aria-hidden="true">→</span><span class="pl-badge b">B</span><span class="pl-trip-name">${esc($("pl-in-d").value || "終點")}</span>` +
+      `<span class="pl-trip-when">${esc(when)}${$("pl-bike").checked ? "・可騎 YouBike" : ""}</span>`;
+  }
+  // Gamma: a stop name in the timeline shows that stop on the map.
+  function showStop(lon, lat) {
+    if (!ctx.mapUsable() || !Number.isFinite(lon) || !Number.isFinite(lat)) return;
+    map.flyTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 16), padding: { top: 0, right: 0, left: 0, bottom: ctx.panelInset() }, duration: 600 });
   }
 
-  async function selectOption(i, { fit = true } = {}) {
+  async function selectOption(i, { fit = true, scroll = false } = {}) {
     const opt = S.options[i];
     if (!opt) return;
     S.sel = i;
-    for (const b of $("pl-results").querySelectorAll(".pl-opt")) b.setAttribute("aria-pressed", String(Number(b.dataset.i) === i));
+    // Gamma: the selected card opens its timeline; the others stay one short summary each.
+    for (const b of $("pl-results").querySelectorAll(".pl-opt")) {
+      const on = Number(b.dataset.i) === i;
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-expanded", String(on));
+      b.closest(".pl-card").classList.toggle("sel", on);
+      const tl = document.getElementById(b.getAttribute("aria-controls"));
+      if (tl) tl.hidden = !on;
+      if (on && scroll) b.closest(".pl-card").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
     const my = ++S.drawToken;
     if (!ctx.mapUsable()) return; // gamma: the list still works, there is just nothing to draw on
     await layersReady;
@@ -966,6 +941,7 @@ export function initPlanner(ctx) {
       hideSuggest(f);
     }
     clearResults();
+    foldForm(false);
     setMsg("");
     document.body.classList.remove("planning");
     $("planner").hidden = true;
@@ -982,9 +958,15 @@ export function initPlanner(ctx) {
   });
   $("pl-access").addEventListener("click", runAccess);
   $("pl-go").addEventListener("click", () => {
-    if (S.pts.o && S.pts.d) runPlan();
+    if (S.pts.o && S.pts.d) runPlan({ fold: true });
     else setMsg("請先設定起點和終點", "warn");
   });
+  $("planner")
+    .querySelector(".pl-edit")
+    .addEventListener("click", () => {
+      foldForm(false);
+      $("pl-in-o").focus();
+    });
   for (const f of ["o", "d"]) {
     const input = $(`pl-in-${f}`);
     input.addEventListener("input", () => showSuggest(f));
@@ -1020,8 +1002,13 @@ export function initPlanner(ctx) {
     if (S.pts.o && S.pts.d) runPlan();
   });
   $("pl-results").addEventListener("click", (e) => {
+    const stop = e.target.closest(".tl-stop");
+    if (stop) {
+      showStop(Number(stop.dataset.lon), Number(stop.dataset.lat));
+      return;
+    }
     const b = e.target.closest("button[data-i]");
-    if (b) selectOption(Number(b.dataset.i));
+    if (b) selectOption(Number(b.dataset.i), { scroll: true });
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && S.pick) {

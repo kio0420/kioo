@@ -76,8 +76,9 @@ GAMMA_FILES = (
     "extras.js",
     "extras-core.js",
 )
-# Gamma only (2026-12-18, testing): light rail, the Airport MRT and YouBike in the trip planner.
-GAMMA_ONLY = ("bike.js", "rail-extra.json", "youbike-stations.json")
+# Gamma only (2026-12-18, testing): light rail, the Airport MRT and YouBike in the trip planner,
+# and the redesigned route option cards (plan-view.js).
+GAMMA_ONLY = ("bike.js", "rail-extra.json", "youbike-stations.json", "plan-view.js")
 # The beta's new look (2026-12-17) adds nav.js, the section links of stats/analysis.
 BETA_FILES = (*GAMMA_FILES, "nav.js")
 ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; beta and gamma share it
