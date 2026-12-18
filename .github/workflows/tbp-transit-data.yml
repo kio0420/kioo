@@ -1,11 +1,11 @@
 name: taipei-bus-pulse transit open data
 
 # Downloads the open data of the gamma trip planner's light rail, Airport MRT and YouBike
-# (scripts/fetch_transit_extra.py) and commits the raw files to the branch it ran on, so
-# scripts/build_transit_extra.py can rebuild the page's data offline. Never touches main
-# directly (changes to main go through a pull request) and never touches the sampling.
+# (scripts/fetch_transit_extra.py), rebuilds the gamma page's files from them
+# (scripts/build_transit_extra.py) and commits both to the branch it ran on. Never touches
+# main directly (changes to main go through a pull request) and never touches the sampling.
 # Optional secrets TDX_CLIENT_ID / TDX_CLIENT_SECRET: a TDX member key; without them the TDX
-# calls are made anonymously.
+# calls are skipped (TDX answers 401 to anonymous calls).
 on:
   push:
     branches: ["claude/gamma-transit-extra"]
@@ -39,11 +39,13 @@ jobs:
           TDX_CLIENT_ID: ${{ secrets.TDX_CLIENT_ID }}
           TDX_CLIENT_SECRET: ${{ secrets.TDX_CLIENT_SECRET }}
         run: python3 -I scripts/fetch_transit_extra.py
+      - name: Rebuild the gamma page's data
+        run: python3 -I scripts/build_transit_extra.py
       - name: Commit the files to this branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
-          git add scripts/transit-source
+          git add scripts/transit-source web-gamma/rail-extra.json web-gamma/youbike-stations.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "臺北公車脈動伽瑪版：下載輕軌、機場捷運與 YouBike 開放資料（$(date -u +%F)）"
           git push origin "HEAD:${GITHUB_REF#refs/heads/}"
