@@ -80,6 +80,8 @@ GAMMA_ONLY = ("bike.js", "rail-extra.json", "youbike-stations.json")
 BETA_FILES = (*GAMMA_FILES, "nav.js")
 ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; beta and gamma share it
 GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
+# Testing on gamma only (2026-12-18): posted versus actual headways.
+GAMMA_ONLY_ANALYSIS = ("headway.json",)
 STATS_DIR = "stats-data"
 SAMPLE_DIR = "stats-data-sample"
 WEEKEND_DIR = "stats-data-weekend"
@@ -278,7 +280,7 @@ def build(
     if beta or gamma:
         # Results of tbp-analysis.yml (src/tbp/analysis/gamma.py); the page says if one is gone.
         (out / "analysis").mkdir(exist_ok=True)
-        for name in GAMMA_ANALYSIS:
+        for name in (*GAMMA_ANALYSIS, *GAMMA_ONLY_ANALYSIS) if gamma else GAMMA_ANALYSIS:
             src = ANALYSIS_SRC / name
             if src.is_file():
                 shutil.copyfile(src, out / "analysis" / name)

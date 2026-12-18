@@ -1,4 +1,4 @@
-// Gamma: 資料分析 page. Reads the three result files that tbp-analysis.yml writes to
+// Gamma: 資料分析 page. Reads the result files that tbp-analysis.yml writes to
 // analysis/ (src/tbp/analysis/gamma.py) and draws them; nothing here talks to the live feeds.
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
@@ -229,12 +229,119 @@ function drawBunching(d) {
   );
 }
 
+// ------------------------------------------------------------------ posted vs actual headways
+// Routes in the best / worst lists need this many headways in the chosen window.
+const HW_LIST_MIN_N = 100;
+
+function drawHeadway(d) {
+  const r = d.rule;
+  const mx = r.max_posted_min ?? {};
+  const days = d.days ?? [];
+  $("hw-rule").textContent =
+    `資料：${days[0] ?? ""} 到 ${days.at(-1) ?? ""}，共 ${days.length} 天。` +
+    `只比有公告班距的路線（${num(d.directions_posted)} / ${num(d.directions_observed)} 個路線方向有公告，其餘官方沒有提供）。` +
+    `每一筆是同一站前後兩班車的間隔，兩班都要在同一天的同一個取樣時段內。` +
+    `「接近公告」是實際班距在公告的 ${r.close[0]}–${r.close[1]} 倍之間，「脫班」是超過 ${r.gap} 倍，「串車」是短於 ${Math.round(r.bunch_share * 100)}%（最少 ${r.bunch_min_s} 秒）。` +
+    `取樣時段短，公告班距太長的路線看不完整，所以早上和傍晚只比公告 ${mx.am ?? 50} 分鐘以內、中午只比 ${mx.noon ?? 20} 分鐘以內的路線。`;
+  const total = objs(d.columns.total, d.total);
+  const groups = objs(d.columns.group, [...(d.by_kind ?? []), ...(d.by_city ?? [])]);
+  const bins = objs(d.columns.bins, d.bins);
+  const routes = objs(d.columns.routes, d.routes);
+  const order = d.ratio_bins ?? [];
+  const periods = ["all", "am", "noon", "pm"].filter((p) => total.some((t) => t.period === p));
+  const ratioCell = (v) => ({ text: v == null ? "—" : `${v} 倍`, cls: v == null ? "" : v > 1.2 ? "worse" : v >= 0.8 ? "better" : "" });
+  const min = (v) => (v == null ? "—" : `${v} 分`);
+  const pick = (p) => {
+    const t = total.find((x) => x.period === p);
+    $("hw-kpis").innerHTML = t
+      ? `<div class="kpi"><div class="k">實際平均班距</div><div class="v">${t.actual_mean_min} <small>分</small></div><div class="s">公告平均 ${t.posted_min} 分；${num(t.n)} 筆班距</div></div>
+         <div class="kpi"><div class="k">實際是公告的</div><div class="v">${t.ratio} <small>倍</small></div><div class="s">中位數 ${t.actual_median_min} 分</div></div>
+         <div class="kpi"><div class="k">接近公告</div><div class="v">${pct(t.close_pct)}</div><div class="s">公告的 ${r.close[0]}–${r.close[1]} 倍</div></div>
+         <div class="kpi"><div class="k">脫班／串車</div><div class="v">${pct(t.gap_pct)} <small>／ ${pct(t.bunched_pct)}</small></div><div class="s">超過 ${r.gap} 倍／太短</div></div>`
+      : `<p class="empty">這個時段資料不足</p>`;
+    const inP = bins.filter((b) => b.period === p);
+    const sum = inP.reduce((a, b) => a + b.n, 0);
+    $("hw-bins").innerHTML = hbars(
+      order.filter((o) => inP.some((b) => b.bin === o)).map((o) => ({ label: o, value: (100 * inP.find((b) => b.bin === o).n) / Math.max(1, sum) })),
+      { unit: "%" },
+    );
+    // by_kind / by_city are per window; "all" lists every window.
+    const gRows = groups.filter((x) => p === "all" || x.period === p).map((x) => [
+      p === "all" ? `${label(x.period)} ${label(x.group)}` : label(x.group),
+      num(x.n),
+      min(x.posted_min),
+      min(x.actual_mean_min),
+      ratioCell(x.ratio),
+      pct(x.close_pct),
+      pct(x.gap_pct),
+    ]);
+    $("hw-groups").innerHTML = table(["", "班距筆數", "公告", "實際平均", "倍數", "接近公告", "脫班"], gRows, { numeric: [1, 2, 3, 4, 5, 6] });
+    const listed = routes.filter((x) => (p === "all" || x.period === p) && x.n >= HW_LIST_MIN_N);
+    const row = (x) => [
+      { html: `${esc(x.route ?? x.route_id)} ${esc(DIR[x.go_back] ?? "")} ${cityTag(x.city)}` },
+      label(x.period),
+      min(x.posted_min),
+      min(x.actual_mean_min),
+      ratioCell(x.ratio),
+      pct(x.close_pct),
+    ];
+    const head = ["路線", "時段", "公告", "實際平均", "倍數", "接近公告"];
+    const nums = { numeric: [2, 3, 4, 5] };
+    $("hw-worst").innerHTML = table(head, [...listed].sort((a, b) => b.ratio - a.ratio).slice(0, 15).map(row), nums);
+    $("hw-best").innerHTML = table(head, [...listed].sort((a, b) => b.close_pct - a.close_pct || Math.abs(a.ratio - 1) - Math.abs(b.ratio - 1)).slice(0, 15).map(row), nums);
+  };
+  const el = $("hw-p");
+  el.innerHTML = periods.map((p) => `<button type="button" data-p="${p}" aria-pressed="${p === "all"}">${esc(PERIOD[p])}</button>`).join("");
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-p]");
+    if (!b) return;
+    for (const x of el.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+    pick(b.dataset.p);
+  });
+  pick(periods[0] ?? "all");
+
+  // One route: every direction and window it has.
+  const nameOf = (x) => `${x.route ?? x.route_id}（${CITY[x.city] ?? x.city}）`;
+  const byName = new Map();
+  for (const x of routes) {
+    const k = nameOf(x);
+    if (!byName.has(k)) byName.set(k, []);
+    byName.get(k).push(x);
+  }
+  $("hw-list").innerHTML = [...byName.keys()]
+    .sort((a, b) => a.localeCompare(b, "zh-Hant", { numeric: true }))
+    .map((n) => `<option value="${esc(n)}"></option>`)
+    .join("");
+  const pOrder = ["am", "noon", "pm"];
+  const show = (rows) => {
+    if (!rows?.length) {
+      $("hw-route").innerHTML = `<p class="empty">找不到這條路線。只列出有公告班距、同一時段至少 ${r.route_min_n} 筆班距的路線。</p>`;
+      return;
+    }
+    const sorted = [...rows].sort((a, b) => a.go_back - b.go_back || pOrder.indexOf(a.period) - pOrder.indexOf(b.period));
+    $("hw-route").innerHTML = table(
+      ["方向", "時段", "天數", "班距筆數", "公告", "實際平均", "實際中位數", "倍數", "接近公告", "脫班", "串車"],
+      sorted.map((x) => [DIR[x.go_back] ?? x.go_back, label(x.period), num(x.days), num(x.n), min(x.posted_min), min(x.actual_mean_min), min(x.actual_median_min), ratioCell(x.ratio), pct(x.close_pct), pct(x.gap_pct), pct(x.bunched_pct)]),
+      { numeric: [2, 3, 4, 5, 6, 7, 8, 9, 10] },
+    );
+  };
+  const input = $("hw-q");
+  const find = (q) => byName.get(q) ?? [...byName.entries()].find(([k]) => k.startsWith(`${q}（`))?.[1];
+  input.addEventListener("change", () => show(find(input.value.trim())));
+  const first = [...byName.entries()].sort((a, b) => b[1].reduce((s, x) => s + x.n, 0) - a[1].reduce((s, x) => s + x.n, 0))[0];
+  if (first) {
+    input.value = first[0];
+    show(first[1]);
+  }
+}
+
 // ------------------------------------------------------------------ main
 async function main() {
   const tasks = [
     ["own-eta.json", drawOwn],
     ["eta-error.json", drawError],
     ["bunching.json", drawBunching],
+    ["headway.json", drawHeadway],
   ];
   const errors = [];
   let meta = null;

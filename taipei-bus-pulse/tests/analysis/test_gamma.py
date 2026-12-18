@@ -77,6 +77,7 @@ def simulate(day: date) -> dict[str, list[dict[str, Any]]]:
             hws.append(
                 {"route_id": ROUTE, "go_back": 0, "stop_id": c["stop_id"],
                  "seq_no": c["seq_no"], "car_id": c["car_id"], "arrive_time": c["arrive_time"],
+                 "prev_arrive_time": p["arrive_time"],
                  "headway_s": int((c["arrive_time"] - p["arrive_time"]).total_seconds()),
                  "scheduled_headway_s": HEADWAY_S}
             )  # fmt: skip
@@ -118,7 +119,9 @@ def test_gamma_analyses(
     build_lake(settings)
     out = tmp_path / "analysis"
     files = analyze(settings, out, note="測試")
-    assert sorted(f.name for f in files) == ["bunching.json", "eta-error.json", "own-eta.json"]
+    assert sorted(f.name for f in files) == [
+        "bunching.json", "eta-error.json", "headway.json", "own-eta.json",
+    ]  # fmt: skip
 
     err = json.loads((out / "eta-error.json").read_text("utf-8"))
     assert err["days"] == [d.isoformat() for d in DAYS]
@@ -147,3 +150,40 @@ def test_gamma_analyses(
     # Bus 5 closes in on bus 4 after stop 6: bunching starts somewhere after it.
     assert prof["start_seq"] is not None and prof["start_seq"] > 6
     assert prof["peak_pct"] > prof["base_pct"]
+
+    hw = json.loads((out / "headway.json").read_text("utf-8"))
+    assert hw["directions_posted"] == hw["directions_observed"] == 1
+    tot = rows_of(hw["total"], hw["columns"]["total"])
+    assert [r["period"] for r in tot] == ["am", "all"]
+    am = tot[0]
+    # 7 gaps at each of the 12 stops on each of the 3 days, less the one each day where
+    # bus 5 reaches the last stop together with bus 4 (a zero gap is not a headway).
+    assert am["n"] == (7 * N_STOPS - 1) * len(DAYS)
+    assert am["posted_min"] == HEADWAY_S / 60
+    # Bus 4 running late only moves time between gaps: the mean stays near the posted one.
+    assert 0.95 <= am["ratio"] <= 1.05
+    assert 50 < am["close_pct"] < 100
+    bins = {r["bin"]: r["n"] for r in rows_of(hw["bins"], hw["columns"]["bins"])
+            if r["period"] == "all"}  # fmt: skip
+    assert sum(bins.values()) == am["n"]
+    assert bins["0.8–1.2 倍"] == round(am["n"] * am["close_pct"] / 100)
+    routes = rows_of(hw["routes"], hw["columns"]["routes"])
+    assert [(r["route"], r["period"], r["days"]) for r in routes] == [("307", "am", 3)]
+
+
+def test_headway_skips_gaps_between_windows(settings: Settings, tmp_path: Path) -> None:
+    """A gap whose earlier bus came in another window (or another day) is not a headway."""
+    build_lake(settings)
+    day = DAYS[0]
+    noon = datetime(day.year, day.month, day.day, 12, 10, tzinfo=TAIPEI)
+    late = [
+        {"route_id": ROUTE, "go_back": 0, "stop_id": 101, "seq_no": 1, "car_id": 99,
+         "arrive_time": noon, "prev_arrive_time": noon - timedelta(hours=2, minutes=40),
+         "headway_s": 9600, "scheduled_headway_s": HEADWAY_S}
+    ]  # fmt: skip
+    put(settings.lake_dir, "headways", day, simulate(day)["headways"] + late)
+    out = tmp_path / "analysis"
+    analyze(settings, out)
+    hw = json.loads((out / "headway.json").read_text("utf-8"))
+    periods = [r[0] for r in hw["total"]]
+    assert "noon" not in periods
