@@ -1,0 +1,105 @@
+"""Download the open data behind the gamma trip planner's light rail, Airport MRT and YouBike.
+
+    python3 -I taipei-bus-pulse/scripts/fetch_transit_extra.py
+
+Run by .github/workflows/tbp-transit-data.yml (the development container cannot reach these
+hosts). Writes the responses unchanged to scripts/transit-source/, plus fetch-log.json with
+the status of every request, so a failed source is visible instead of silently missing.
+scripts/build_transit_extra.py then builds the small files the page loads, offline.
+
+Sources (all 政府資料開放授權條款第 1 版):
+- TDX 運輸資料流通服務 Rail/Metro API for 淡海輕軌 (NTDLRT), 安坑輕軌 (NTALRT) and
+  桃園機場捷運 (TYMC). With TDX_CLIENT_ID / TDX_CLIENT_SECRET in the environment a token is
+  used; without them the calls are made anonymously (TDX allows a small daily quota per IP).
+- YouBike 2.0 stations: Taipei from the city's feed on tcgbusfs (no key), New Taipei from
+  data.ntpc.gov.tw (no key), with TDX Bike/Station as the fallback for New Taipei.
+Standard library only.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent / "transit-source"
+TDX = "https://tdx.transportdata.tw/api/basic"
+TOKEN_URL = "https://tdx.transportdata.tw/auth/realms/TDXConnect/protocol/openid-connect/token"
+OPERATORS = ("NTDLRT", "NTALRT", "TYMC")
+RAIL_ENDPOINTS = ("Station", "StationOfLine", "Line", "S2STravelTime", "Frequency",
+                  "FirstLastTimetable", "LineTransfer", "StationOfRoute", "Route")
+BIKE_TPE = "https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json"
+BIKE_NTPC = "https://data.ntpc.gov.tw/api/datasets/010e5b15-3823-4b20-b401-b1cf000550c5/csv/file"
+UA = "taipei-bus-pulse-transit-fetch/1.0"
+
+
+def token() -> str | None:
+    cid, secret = os.environ.get("TDX_CLIENT_ID"), os.environ.get("TDX_CLIENT_SECRET")
+    if not cid or not secret:
+        return None
+    body = urllib.parse.urlencode(
+        {"grant_type": "client_credentials", "client_id": cid, "client_secret": secret}
+    ).encode()
+    req = urllib.request.Request(TOKEN_URL, data=body, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=60) as res:
+        return str(json.load(res)["access_token"])
+
+
+def get(url: str, bearer: str | None) -> tuple[int, bytes]:
+    headers = {"User-Agent": UA, "Accept-Encoding": "identity"}
+    if bearer and url.startswith(TDX):
+        headers["Authorization"] = f"Bearer {bearer}"
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=90) as res:
+            return res.status, res.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+
+
+def main() -> int:
+    OUT.mkdir(exist_ok=True)
+    bearer = token()
+    log: dict[str, object] = {"fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                              "tdx_token": bool(bearer), "requests": []}
+    reqs: list[dict[str, object]] = []
+    jobs = [(f"tdx-{op}-{ep}.json", f"{TDX}/v2/Rail/Metro/{ep}/{op}?%24format=JSON")
+            for op in OPERATORS for ep in RAIL_ENDPOINTS]
+    jobs += [("youbike-tpe.json", BIKE_TPE), ("youbike-ntpc.csv", BIKE_NTPC)]
+    for name, url in jobs:
+        try:
+            status, data = get(url, bearer)
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            reqs.append({"file": name, "url": url, "error": str(e)})
+            continue
+        entry: dict[str, object] = {"file": name, "url": url, "status": status, "bytes": len(data)}
+        if status == 200:
+            (OUT / name).write_bytes(data)
+        else:
+            entry["body"] = data[:300].decode("utf-8", "replace")
+        reqs.append(entry)
+        time.sleep(1.5)
+    ok_ntpc = any(r.get("file") == "youbike-ntpc.csv" and r.get("status") == 200 for r in reqs)
+    if not ok_ntpc:
+        url = f"{TDX}/v2/Bike/Station/City/NewTaipei?%24format=JSON"
+        try:
+            status, data = get(url, bearer)
+            if status == 200:
+                (OUT / "tdx-bike-NewTaipei.json").write_bytes(data)
+            reqs.append({"file": "tdx-bike-NewTaipei.json", "url": url, "status": status,
+                         "bytes": len(data)})
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            reqs.append({"file": "tdx-bike-NewTaipei.json", "url": url, "error": str(e)})
+    log["requests"] = reqs
+    (OUT / "fetch-log.json").write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n",
+                                       encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
