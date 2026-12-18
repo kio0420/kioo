@@ -242,10 +242,12 @@ BETA_REDESIGNED = {
     "analysis.html",
 }
 # Gamma-only testing (2026-12-18): light rail, the Airport MRT and YouBike in the trip
-# planner, and posted versus actual headways on the analysis page. The beta gets them only
+# planner, posted versus actual headways on the analysis page, and clicking a route stop on
+# the map to find it in the stop list (app.js). The beta gets them only
 # when they are moved over.
 GAMMA_TESTING = {
     "analysis.js",
+    "app.js",
     "planner.js",
     "planner-ui.js",
     "bike.js",
