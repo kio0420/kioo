@@ -230,7 +230,7 @@ python3 scripts/ancient-world-split.py split --in /tmp/merged.json --dir public/
 - 統治者：2000 年仍存在的政權依 Wikidata 元首職位任職紀錄（1985 年以後）接到 2025 年，原本只到 2000 年的在位者改為實際卸任日期；仍在任的寫到 `2025`。Wikidata 不全或有誤的（阿富汗、利比亞、尼泊爾、英國與英聯邦王國、日本、泰國、盧森堡等，以及 2025 年的幾次換人）依維基百科人工補上；瑞士只收聯邦主席，越南只收國家主席。`rulers-1501-2000.json` 改名 `rulers-1501-2025.json`。
 - 事件增加 36 個（2001～2025 年，都有月日）；戰爭增加 30 場（阿富汗、伊拉克、敘利亞、俄烏、加薩、蘇丹、緬甸等，仍在進行的畫到 2025 年，見 `scripts/ancient-world-wars/overrides.py`）。
 
-重新產生時，把 2000 年仍存在的政權的 `end` 改成 2025，轉換時用 `--clio-max 2025 --max-year 2025`，`merge-after` 用 `--after 2000`，再把 2024 年結束的段延到 2025、加上手繪的占領區，最後 `split --cuts 1500,1800,2000`。
+重新產生時，把 2000 年仍存在的政權的 `end` 改成 2025，轉換時用 `--clio-max 2025 --max-year 2025`，`merge-after` 用 `--after 2000`，再用 `scripts/ancient-world-after-2000.py` 把 2024 年結束的段延到 2025、加上手繪的占領區，然後 `carve-late --from 2001`，最後 `split --cuts 1500,1800,2000`。
 
 ## 統治者、政體與逐月 beta 版
 
