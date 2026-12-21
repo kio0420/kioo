@@ -466,6 +466,30 @@ function drawRouteCard(files) {
   }
 }
 
+// ------------------------------------------------------------------ AI summary (optional)
+// analysis/summary.json: a few sentences written by a local language model on the author's
+// computer (scripts/llm_summary.py), from numbers picked and checked by plain code.
+async function drawSummary(meta) {
+  let s;
+  try {
+    const res = await fetch("./analysis/summary.json");
+    if (!res.ok) return; // not written yet: show nothing
+    s = await res.json();
+  } catch {
+    return;
+  }
+  if (s?.version !== 1 || typeof s.text !== "string" || !s.text.trim()) return;
+  const days = Array.isArray(s.days) ? s.days : [];
+  const newest = meta?.days?.at(-1);
+  const stale = newest && days.at(-1) && days.at(-1) < newest ? `下面的數字已經更新到 ${esc(newest)}，這段摘要比較舊。` : "";
+  const facts = Array.isArray(s.facts) ? s.facts.map((f) => `<li>${esc(f)}</li>`).join("") : "";
+  const el = $("ai-summary");
+  el.innerHTML = `<h2>白話摘要</h2><p class="ai-text">${esc(s.text)}</p>
+    <p class="muted">由本地 AI 模型（${esc(s.model ?? "")}）依 ${esc(days[0] ?? "")} 到 ${esc(days.at(-1) ?? "")} 的分析數字寫成，數字已用程式核對過；寫於 ${esc(String(s.generated_at ?? "").slice(0, 10))}。${stale}</p>
+    ${facts ? `<details><summary>模型拿到的數字</summary><ul>${facts}</ul></details>` : ""}`;
+  el.hidden = false;
+}
+
 // ------------------------------------------------------------------ main
 async function main() {
   const tasks = [
@@ -499,6 +523,7 @@ async function main() {
     tripRange: files["trip-range.json"] ?? null,
     ownEta: files["own-eta.json"] ?? null,
   });
+  drawSummary(meta);
   if (meta) {
     const days = meta.days ?? [];
     $("range").textContent = `${days[0] ?? ""} 到 ${days.at(-1) ?? ""}，共 ${days.length} 天的取樣；${Object.values(meta.periods ?? {}).join("、")}`;
