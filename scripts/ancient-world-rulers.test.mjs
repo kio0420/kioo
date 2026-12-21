@@ -9,20 +9,20 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dir = root + 'public/ancient-world/';
 const raw = JSON.parse(fs.readFileSync(dir + 'data/rulers.json', 'utf8'));
-const rawLate = JSON.parse(fs.readFileSync(dir + 'data/rulers-1501-2000.json', 'utf8'));
+const rawLate = JSON.parse(fs.readFileSync(dir + 'data/rulers-1501-2025.json', 'utf8'));
 const polities = JSON.parse(fs.readFileSync(dir + 'data/polities.json', 'utf8'));
-const latePolities = ['polities-1501-1800.json', 'polities-1801-2000.json']
+const latePolities = ['polities-1501-1800.json', 'polities-1801-2000.json', 'polities-2001-2025.json']
   .flatMap((f) => JSON.parse(fs.readFileSync(dir + 'data/' + f, 'utf8')));
 const events = JSON.parse(fs.readFileSync(dir + 'data/events.json', 'utf8'));
 const dates = JSON.parse(fs.readFileSync(dir + 'data/event-dates.json', 'utf8'));
 
 // rulers.js is a browser script that sets window.AWRulers and loads its data with fetch
 const win = {};
-const fakeFetch = async (url) => ({ ok: true, json: async () => (url.includes('1501-2000') ? rawLate : raw) });
+const fakeFetch = async (url) => ({ ok: true, json: async () => (url.includes('1501-2025') ? rawLate : raw) });
 vm.runInNewContext(fs.readFileSync(dir + 'rulers.js', 'utf8'), { window: win, fetch: fakeFetch, Object, Array, String, Number, Math, JSON, RegExp, Error });
 const R = win.AWRulers;
 await R.load('data/rulers.json');
-await R.load('data/rulers-1501-2000.json');
+await R.load('data/rulers-1501-2025.json');
 const names = (id, y, m) => R.rulersAt(id, y, m).map((r) => r.name);
 
 test('every polity has a form of government, and only known polities are listed', () => {
@@ -45,8 +45,9 @@ test('ruler dates are valid and in order', () => {
       assert.equal(r.length, 3, id);
       assert.ok(typeof r[0] === 'string' && r[0] && !/[<>]/.test(r[0]), id + ' name');
       assert.match(r[1], re, id + ' ' + r[0]); assert.match(r[2], re, id + ' ' + r[0]);
-      const k = (s) => { const [y, m = '01', d = '01'] = s.replace(/^-/, 'N').split('-'); return (s.startsWith('-') ? -1 : 1) * Number(y.replace('N', '')) * 10000 + Number(m) * 100 + Number(d); };
-      assert.ok(k(r[1]) <= k(r[2]) || r[1].startsWith('-'), id + ' ' + r[0] + ' starts after it ends');
+      // a date with only a year (or year and month) covers the whole year (month) when it is the end, as in rulers.js
+      const k = (s, end) => { const [y, m = end ? '12' : '01', d = end ? '31' : '01'] = s.replace(/^-/, 'N').split('-'); return (s.startsWith('-') ? -1 : 1) * Number(y.replace('N', '')) * 10000 + Number(m) * 100 + Number(d); };
+      assert.ok(k(r[1]) <= k(r[2], true) || r[1].startsWith('-'), id + ' ' + r[0] + ' starts after it ends');
     }
   }
 });
@@ -74,6 +75,14 @@ test('rulers by year and month', () => {
   assert.deepEqual(names('zhao_state', -300), ['趙武靈王']);
   assert.deepEqual(names('west_francia', 1700), ['路易十四']);
   assert.ok(names('papal_states', 1800).length === 1);
+  // 2001～2025 年
+  assert.deepEqual(names('usa', 2010), ['巴拉克·奧巴馬']);
+  assert.deepEqual(names('prc', 2020), ['習近平']);
+  assert.deepEqual(names('roc', 2025), ['賴清德']);
+  assert.deepEqual(names('united_kingdom', 2024), ['查爾斯三世']);
+  assert.ok(names('south_sudan', 2015).length === 1);
+  assert.match(R.govAt('afghanistan', 2010), /伊斯蘭共和國/);
+  assert.match(R.govAt('afghanistan', 2023), /酋長國/);
 });
 
 test('event dates match existing events', () => {

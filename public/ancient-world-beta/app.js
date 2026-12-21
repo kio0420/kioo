@@ -14,7 +14,7 @@
   var A = window.AWAtlas;
   var MIN = A.MIN, MAX = A.MAX, DEFAULT_YEAR = -500;
   // 改資料或程式時一起改這個字串（也改 index.html 裡 atlas.js、app.js、app.css 的 ?v=），瀏覽器才不會用快取裡的舊檔
-  var VERSION = '20261216f';
+  var VERSION = '20261221a';
   var DATA = '../ancient-world/data/';
   var el = A.el, fmtYear = A.fmtYear, clamp = A.clamp;
 

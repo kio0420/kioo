@@ -2,6 +2,7 @@
 
   python3 scripts/ancient-world-split.py split --in full.json --dir public/ancient-world/data --cuts 1500,1800
       writes polities.json (periods up to 1500), polities-1501-1800.json and polities-1801-2000.json
+      (--cuts 1500,1800,2000 also writes polities-2001-2025.json, as the map does since the 2025 extension)
   python3 scripts/ancient-world-split.py join --dir public/ancient-world/data --out full.json
       puts them back together (e.g. as --base for ancient-world-basemaps.mjs)
 

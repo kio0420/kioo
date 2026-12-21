@@ -175,7 +175,7 @@ test('toMarkdown', () => {
   assert.match(md, /> 我的決定：突圍\n> 快/);
 });
 
-test('1500 年以後的分檔：併進來後年份接得上、範圍到 2000 年', () => {
+test('1500 年以後的分檔：併進來後年份接得上、範圍到 2025 年', () => {
   const all = JSON.parse(JSON.stringify(polities));
   const before = all.length;
   let added = 0;
@@ -196,6 +196,8 @@ test('1500 年以後的分檔：併進來後年份接得上、範圍到 2000 年
   assert.ok(ids(1700).includes('qing') && ids(1700).includes('ottoman'));
   assert.ok(ids(1650).includes('mughal'));
   assert.ok(ids(1990).includes('prc') && ids(1990).includes('usa'));
+  assert.ok(ids(2020).includes('south_sudan') && ids(2020).includes('serbia_republic') && ids(2025).includes('usa'));
+  assert.ok(!ids(2020).includes('serbia_montenegro') && !ids(2010).includes('taliban'));
   // 跨過 1500 年的政權（明朝）在兩個檔裡的疆域接得上
   const ming = all.find((p) => p.id === 'ming');
   assert.ok(C.periodAt(ming, 1500) && C.periodAt(ming, 1501) && C.periodAt(ming, 1600));

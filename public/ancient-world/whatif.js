@@ -727,7 +727,7 @@
   var pageReady = false;
   (function loadRulers() {
     if (!window.AWRulers) return;
-    ['data/rulers.json', 'data/rulers-1501-2000.json'].forEach(function (f) {
+    ['data/rulers.json', 'data/rulers-1501-2025.json'].forEach(function (f) {
       window.AWRulers.load(f).then(function () { if (pageReady && currentYear() != null) refresh(false); })
         .catch(function (err) { console.error(err); });
     });

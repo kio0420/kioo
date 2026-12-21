@@ -61,7 +61,7 @@ const zh: Dict = {
   siteChinaName: '中國行政區劃地圖',
   siteChinaDesc: '省、地、縣三級邊界的互動地圖，點進任一區縣可看到所轄的四萬多個鄉、鎮、街道；放大可看街道，並有全國聯外道路、鐵路與高鐵。',
   siteAncientName: '古典世界歷史地圖',
-  siteAncientDesc: '西元前 500 年～西元 2000 年的世界歷史地圖：拖動時間軸，看各政權的疆域變化、當年的統治者與戰爭，點地圖上的區塊看簡介。',
+  siteAncientDesc: '西元前 500 年～西元 2025 年的世界歷史地圖：拖動時間軸，看各政權的疆域變化、當年的統治者與戰爭，點地圖上的區塊看簡介。',
   siteAncientWhatifName: '歷史 what-if 推演',
   siteAncientWhatifNote: '在真實歷史的時間點做決定，由你接上的 AI 模型推演後果',
   siteAncientBetaName: '逐月 beta 版',
