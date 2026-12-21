@@ -114,6 +114,8 @@ ul.list li button:hover, ul.list li button:focus-visible { background: var(--acc
 #route-head { padding: 12px 16px; border-bottom: 1px solid var(--border); }
 #route-head .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 #route-head h2 { margin: 0; font-size: 20px; }
+#route-head .r-card { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--accent); }
+#route-head .r-card[hidden] { display: none; }
 .btn {
   font: inherit;
   font-size: 14px;

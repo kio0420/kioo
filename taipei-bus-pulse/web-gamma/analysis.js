@@ -1,5 +1,7 @@
 // Gamma: 資料分析 page. Reads the result files that tbp-analysis.yml writes to
 // analysis/ (src/tbp/analysis/gamma.py) and draws them; nothing here talks to the live feeds.
+import { indexRoutes, routeNames, findRoute, rowsOf, verdicts, PERIOD_NAME, DIR_NAME } from "./route-card.js";
+
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -396,6 +398,74 @@ function drawWait(d) {
   pick(periods[0] ?? "all");
 }
 
+// ------------------------------------------------------------------ 路線健檢 (route health card)
+const ROUTE_HASH = /^#route=((?:TPE|NTPC):\d+)$/;
+
+function drawRouteCard(files) {
+  const index = indexRoutes(files);
+  const body = $("rc-body");
+  if (!index.size) {
+    body.innerHTML = `<p class="empty">分析結果沒有載入，看不到路線健檢。</p>`;
+    return;
+  }
+  $("rc-list").innerHTML = routeNames(index)
+    .map((n) => `<option value="${esc(n)}"></option>`)
+    .join("");
+  const min = (v) => (v == null ? "—" : `${v} 分`);
+  const show = (e) => {
+    if (!e) {
+      body.innerHTML = `<p class="empty">找不到這條路線。只有取樣時段內資料夠多的路線才列得出來。</p>`;
+      return;
+    }
+    const say = verdicts(e)
+      .map((v) => `<li class="rc-${esc(v.tone)}">${esc(v.text)}</li>`)
+      .join("");
+    const rows = rowsOf(e);
+    const tbl = table(
+      ["方向", "時段", "實際班距", "公告班距", "平均等車", "最慢一成的乘車", "串車比例"],
+      rows.map((r) => [
+        DIR_NAME[r.go_back],
+        PERIOD_NAME[r.period],
+        min(r.actual_min),
+        min(r.posted_min),
+        min(r.wait_min),
+        r.ride_slow == null ? "—" : `平常的 ${r.ride_slow} 倍`,
+        pct(r.bunched_pct),
+      ]),
+      { numeric: [2, 3, 4, 5, 6] },
+    );
+    const charts = e.dirs
+      .map((d, g) =>
+        d.bunch && d.bunch.stops.length > 1
+          ? `<figure class="card chart"><figcaption>${esc(DIR_NAME[g])}沿路串車比例</figcaption>${profileChart(d.bunch)}</figure>`
+          : "",
+      )
+      .join("");
+    body.innerHTML = `<p class="bun-head">${cityTag(e.city)} <b>${esc(e.name)}</b> <a class="btn" href="./#route=${esc(e.key)}">在地圖上看</a></p>
+      ${say ? `<ul class="rc-say">${say}</ul>` : ""}
+      ${rows.length ? `<div class="tbl-wrap">${tbl}</div>` : ""}
+      ${charts ? `<div class="grid2 gap-top">${charts}</div>` : ""}`;
+  };
+  const input = $("rc-q");
+  const pick = (e) => {
+    if (e) input.value = e.name;
+    show(e);
+  };
+  input.addEventListener("change", () => {
+    const e = findRoute(index, input.value);
+    show(e);
+    if (e) history.replaceState(null, "", `#route=${e.key}`);
+  });
+  // From the map's route panel: analysis.html#route=TPE:16111.
+  const m = ROUTE_HASH.exec(location.hash);
+  if (m) {
+    pick(index.get(m[1]) ?? null);
+    $("route").scrollIntoView();
+  } else {
+    pick(findRoute(index, "307") ?? index.values().next().value);
+  }
+}
+
 // ------------------------------------------------------------------ main
 async function main() {
   const tasks = [
@@ -406,13 +476,16 @@ async function main() {
       drawHeadway(d);
       drawWait(d);
     }],
+    ["trip-range.json", () => {}], // only for 路線健檢
   ];
+  const files = {};
   const errors = [];
   let meta = null;
   await Promise.all(
     tasks.map(async ([name, draw]) => {
       try {
         const d = await load(name);
+        files[name] = d;
         meta ??= d;
         draw(d);
       } catch (err) {
@@ -420,6 +493,12 @@ async function main() {
       }
     }),
   );
+  drawRouteCard({
+    headway: files["headway.json"] ?? null,
+    bunching: files["bunching.json"] ?? null,
+    tripRange: files["trip-range.json"] ?? null,
+    ownEta: files["own-eta.json"] ?? null,
+  });
   if (meta) {
     const days = meta.days ?? [];
     $("range").textContent = `${days[0] ?? ""} 到 ${days.at(-1) ?? ""}，共 ${days.length} 天的取樣；${Object.values(meta.periods ?? {}).join("、")}`;

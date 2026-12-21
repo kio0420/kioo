@@ -936,6 +936,9 @@ async function selectRoute(key, { fit = true } = {}) {
   $("route-head").hidden = false;
   $("route-name").innerHTML = `${cityTag(r.city)}${esc(r.name_zh)}`;
   $("route-od").textContent = [r.departure_zh, r.destination_zh].filter(Boolean).join(" – ");
+  // Gamma: this route's 路線健檢 card on the analysis page.
+  $("route-card").href = `./analysis.html#route=${key}`;
+  $("route-card").hidden = false;
   setDir("go");
   try {
     state.stops = await state.source.stops(r, {
@@ -988,6 +991,7 @@ function clearRoute() {
   state.eta = new Map();
   history.replaceState(null, "", location.pathname + location.search);
   $("route-head").hidden = true;
+  $("route-card").hidden = true;
   $("stops").hidden = true;
   drawRoute();
   renderResults();

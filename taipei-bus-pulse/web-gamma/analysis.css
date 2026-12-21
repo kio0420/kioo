@@ -20,3 +20,8 @@ td.h3 { background: rgba(232, 89, 12, 0.38); }
 .route-search input { margin-left: 6px; }
 .bun-head { margin: 12px 0 4px; font-size: 15px; }
 .legend-row i.b-mark { background: #e8590c; }
+/* 路線健檢 (route-card.js) */
+.rc-say { margin: 8px 0 12px; padding-left: 20px; line-height: 1.6; }
+.rc-say li.rc-warn::marker { color: #e8590c; }
+.rc-say li.rc-ok::marker { color: #2b8a3e; }
+.bun-head .btn { margin-left: 8px; font-size: 13px; }

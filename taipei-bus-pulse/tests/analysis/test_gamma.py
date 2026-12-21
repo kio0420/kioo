@@ -142,6 +142,10 @@ def test_gamma_analyses(
     # The travel times repeat every day, so the segment model is close (only bus 4 is late).
     assert h5["own_mae_s"] < 20
     assert h5["own_better_pct"] > 80
+    # Every route is listed for the 路線健檢 card (here the one route).
+    routes = rows_of(own["routes"], own["columns"]["routes"])
+    assert own["routes_count"] == len(routes) == 1
+    assert routes[0]["route"] == "307" and routes[0]["off_mae_s"] == OFFICIAL_ERR
 
     bun = json.loads((out / "bunching.json").read_text("utf-8"))
     assert bun["routes"] == 1

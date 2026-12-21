@@ -187,7 +187,8 @@ def test_beta_and_gamma_builds_have_the_analysis_page(bp: ModuleType, tmp_path: 
         assert label in html
         assert "./analysis.html" in html
         assert ("nav.js" in names) == (flag == "beta")
-        for name in ("bike.js", "rail-extra.json", "youbike-stations.json", "plan-view.js"):
+        for name in ("bike.js", "rail-extra.json", "youbike-stations.json", "plan-view.js",
+                     "route-card.js"):  # fmt: skip
             assert (name in names) == (flag == "gamma")
         assert label in (out / "analysis.html").read_text(encoding="utf-8")
         assert (out / "stats-data" / "stats.json").is_file()
@@ -257,6 +258,9 @@ GAMMA_TESTING = {
     "planner-range.test.mjs",
     "plan-view.js",  # route option cards and timeline (2026-12-18)
     "plan-view.test.mjs",
+    "route-card.js",  # 路線健檢 card on the analysis page (2026-12-21)
+    "route-card.test.mjs",
+    "analysis.css",  # the card's styles
 }
 GAMMA_TESTING_IDS = {
     "pl-bike",
@@ -264,6 +268,7 @@ GAMMA_TESTING_IDS = {
     *("headway", "hw-rule", "hw-p", "hw-kpis", "hw-bins", "hw-groups", "hw-q", "hw-list"),
     *("hw-route", "hw-worst", "hw-best"),
     *("wait", "wt-rule", "wt-p", "wt-kpis", "wt-groups", "wt-worst"),
+    *("route", "rc-q", "rc-list", "rc-body", "route-card"),
 }
 
 

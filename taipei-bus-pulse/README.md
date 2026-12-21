@@ -219,6 +219,8 @@ gh api -X POST repos/kio0420/kioo/actions/workflows/tbp-sample.yml/dispatches -f
 
 **2026-12-16 起，下面這些伽瑪版的修正和新功能都已搬進測試版 `web-beta/`**（含捷運規劃、`stats-clean.js`、`mrt-trtc.json` 和單元測試），兩份只差標題上的「測試版／伽瑪版」字樣。`scripts/build_mrt.py` 會同時寫入兩份的 `mrt-trtc.json`。以後的改動請兩份一起改，或決定保留哪一份。
 
+**2026-12-21 起只在伽瑪版（測試中）：路線健檢**。資料分析頁最上面新增「路線健檢」：輸入一條路線，一次看它各方向、各取樣時段的實際和公告班距、平均等車、最慢一成班次的乘車時間是平常幾倍、串車比例和沿路串車圖，上面用幾句白話列出最值得注意的地方（班距比公告慢很多、從哪一站開始容易串車、塞車時多慢、官方預估差多少）。數字都來自分析頁既有的結果檔（`headway.json`、`bunching.json`、`trip-range.json`、`own-eta.json`；`own-eta.json` 現在列出全部路線，不只最好和最差各 15 條），整理和白話句子在 `web-gamma/route-card.js`（測試 `route-card.test.mjs`）。地圖選路線後，路線名稱下方有連到這條路線健檢的連結（`analysis.html#route=城市:路線ID`）。只有取樣時段內資料夠多的路線才列得出來。
+
 伽瑪版（現在也是測試版）和原本測試版的差別：
 
 - **地圖載不出來時仍可使用**：MapLibre（unpkg）、WebGL 或底圖載入失敗時，地圖中央顯示原因，路線搜尋、站序和預估到站照常運作；選路線、更新資料不再等地圖載入。
