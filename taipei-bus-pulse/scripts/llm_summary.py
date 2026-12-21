@@ -14,7 +14,9 @@ Runs on your own computer, next to a local model that serves an OpenAI-compatibl
 5. writes web-gamma/analysis/summary.json, which the gamma analysis page shows at the top.
 
 Commit and push that file to publish it (see README). GitHub Actions cannot run this: it has
-no GPU and cannot reach your computer. Standard library only.
+no GPU and cannot reach your computer. Standard library only, and it runs on Python 3.8+
+(many people's Anaconda is older than the project's 3.12), so it avoids newer syntax at
+runtime.
 """
 
 from __future__ import annotations
@@ -24,10 +26,9 @@ import json
 import re
 import sys
 import urllib.request
-from collections.abc import Callable
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 SITE = "https://kio0420.github.io/kioo/taipei-bus-pulse-gamma/analysis/"
 FILES = ("headway.json", "own-eta.json", "bunching.json", "trip-range.json")
@@ -53,7 +54,7 @@ def rows(d: dict[str, Any], key: str, cols_key: str | None = None) -> list[dict[
     cols = d["columns"][cols_key or key] if isinstance(d.get("columns"), dict) else None
     if cols is None:
         raise ValueError(f"no columns for {key}")
-    return [dict(zip(cols, r, strict=True)) for r in d.get(key, [])]
+    return [dict(zip(cols, r)) for r in d.get(key, [])]  # noqa: B905 - Python 3.8
 
 
 def facts(data: dict[str, dict[str, Any]]) -> tuple[list[str], dict[str, Any]]:
@@ -130,7 +131,10 @@ def clean(text: str) -> str:
     return THINK_RE.sub("", text).strip()
 
 
-Chat = Callable[[list[dict[str, str]]], str]
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    Chat = Callable[[list[dict[str, str]]], str]
 
 
 def write_summary(chat: Chat, lines: list[str]) -> tuple[str, int]:
@@ -225,7 +229,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     summary = {
         "version": SCHEMA_VERSION,
-        "generated_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
+        "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),  # noqa: UP017
         "days": meta["days"],
         "results_generated_at": meta["generated_from"],
         "model": model,

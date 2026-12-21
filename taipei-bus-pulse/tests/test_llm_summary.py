@@ -114,3 +114,13 @@ def test_main_writes_the_page_file(
     monkeypatch.setattr(ls, "openai_chat", lambda base, model, t, n: lambda m: "亂寫 123。")
     assert ls.main(["--analysis", str(tmp_path / "a"), "--out", str(out)]) == 1
     assert not out.exists()
+
+
+def test_runs_on_old_python() -> None:
+    # People run this with their own Anaconda, often older than the project's 3.12.
+    import ast
+
+    src = (SCRIPTS / "llm_summary.py").read_text(encoding="utf-8")
+    ast.parse(src, feature_version=(3, 8))
+    for newer in ("from datetime import UTC", "strict=True", "datetime.UTC"):
+        assert newer not in src, newer

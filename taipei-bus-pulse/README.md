@@ -227,7 +227,7 @@ gh api -X POST repos/kio0420/kioo/actions/workflows/tbp-sample.yml/dispatches -f
 - 寫完會檢查：摘要裡每個數字都必須是給它的數字，也不能有簡體字；不通過就把問題告訴模型重寫一次，再不通過就不寫檔。
 - GitHub Actions 沒有 GPU，也連不到你的電腦，所以這一步只能在你自己的電腦上跑；網頁也不會直接連你的電腦。
 
-用法（LM Studio：載入模型，到 Developer 按 Start Server）：
+用法（LM Studio：載入模型，到 Developer 按 Start Server；Python 3.8 以上就能跑，不需要 uv。Windows PowerShell 用 `python`、路徑用 `\`，舊版 PowerShell 不支援 `&&`，最後三個 git 指令要分行執行）：
 
 ```
 cd taipei-bus-pulse
