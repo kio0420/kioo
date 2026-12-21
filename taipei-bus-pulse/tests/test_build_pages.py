@@ -6,6 +6,7 @@ import gzip
 import importlib.util
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -218,6 +219,25 @@ def test_gamma_publishes_newer_analysis_results(bp: ModuleType, tmp_path: Path) 
         assert beta.read_bytes() == (committed / name).read_bytes()
 
 
+def test_gamma_publishes_the_summary_only_when_written(
+    bp: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # summary.json (scripts/llm_summary.py) is committed by hand; until then the page hides it.
+    src = tmp_path / "analysis"
+    shutil.copytree(bp.ANALYSIS_SRC, src)
+    (src / "summary.json").unlink(missing_ok=True)
+    monkeypatch.setattr(bp, "ANALYSIS_SRC", src)
+    bp.build("", tmp_path / "g1", gamma=True)
+    assert not (tmp_path / "g1" / "analysis" / "summary.json").exists()
+    (src / "summary.json").write_text(
+        '{"version": 1, "days": ["2026-12-20"], "text": "x"}', "utf-8"
+    )
+    bp.build("", tmp_path / "g2", gamma=True)
+    bp.build("", tmp_path / "b2", beta=True)
+    assert (tmp_path / "g2" / "analysis" / "summary.json").is_file()
+    assert not (tmp_path / "b2" / "analysis" / "summary.json").exists()
+
+
 def test_analysis_results_check(bp: ModuleType, tmp_path: Path) -> None:
     f = tmp_path / "a.json"
     assert not bp.valid_analysis(f)
@@ -268,7 +288,7 @@ GAMMA_TESTING_IDS = {
     *("headway", "hw-rule", "hw-p", "hw-kpis", "hw-bins", "hw-groups", "hw-q", "hw-list"),
     *("hw-route", "hw-worst", "hw-best"),
     *("wait", "wt-rule", "wt-p", "wt-kpis", "wt-groups", "wt-worst"),
-    *("route", "rc-q", "rc-list", "rc-body", "route-card"),
+    *("route", "rc-q", "rc-list", "rc-body", "route-card", "ai-summary"),
 }
 
 

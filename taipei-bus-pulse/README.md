@@ -221,6 +221,24 @@ gh api -X POST repos/kio0420/kioo/actions/workflows/tbp-sample.yml/dispatches -f
 
 **2026-12-21 起只在伽瑪版（測試中）：路線健檢**。資料分析頁最上面新增「路線健檢」：輸入一條路線，一次看它各方向、各取樣時段的實際和公告班距、平均等車、最慢一成班次的乘車時間是平常幾倍、串車比例和沿路串車圖，上面用幾句白話列出最值得注意的地方（班距比公告慢很多、從哪一站開始容易串車、塞車時多慢、官方預估差多少）。數字都來自分析頁既有的結果檔（`headway.json`、`bunching.json`、`trip-range.json`、`own-eta.json`；`own-eta.json` 現在列出全部路線，不只最好和最差各 15 條），整理和白話句子在 `web-gamma/route-card.js`（測試 `route-card.test.mjs`）。地圖選路線後，路線名稱下方有連到這條路線健檢的連結（`analysis.html#route=城市:路線ID`）。只有取樣時段內資料夠多的路線才列得出來。
 
+**2026-12-21 起只在伽瑪版（測試中）：本地 AI 白話摘要**。`scripts/llm_summary.py` 在自己電腦上執行，用本機的小模型（9B、14B 都可以）把分析結果寫成三到五句白話，存成 `web-gamma/analysis/summary.json`；伽瑪版資料分析頁有這個檔案時，會在最上面顯示「白話摘要」，沒有就不顯示。
+
+- 數字都由程式先挑好（班距和公告比、平均等車、官方和自己的預估誤差、串車、塞車時乘車多慢），模型只負責寫成句子，不讓它計算。
+- 寫完會檢查：摘要裡每個數字都必須是給它的數字，也不能有簡體字；不通過就把問題告訴模型重寫一次，再不通過就不寫檔。
+- GitHub Actions 沒有 GPU，也連不到你的電腦，所以這一步只能在你自己的電腦上跑；網頁也不會直接連你的電腦。
+
+用法（LM Studio：載入模型，到 Developer 按 Start Server）：
+
+```
+cd taipei-bus-pulse
+python3 scripts/llm_summary.py --dry-run     # 先看要給模型的數字
+python3 scripts/llm_summary.py               # 預設 http://localhost:1234/v1、第一個載入的模型
+python3 scripts/llm_summary.py --base http://localhost:11434/v1 --model qwen3:14b   # Ollama
+git add web-gamma/analysis/summary.json && git commit -m "伽瑪版：更新白話摘要" && git push
+```
+
+預設讀線上伽瑪版的最新分析結果（`--analysis 資料夾` 可改讀本機的）。推上 main 後網站會重新部署。分析每天會更新，摘要要你重跑才會更新；摘要比下面的數字舊時，頁面會註明。會思考的模型（輸出 `<think>`）會先自動去掉思考內容；如果回來是空的，把 `--max-tokens` 調大。
+
 伽瑪版（現在也是測試版）和原本測試版的差別：
 
 - **地圖載不出來時仍可使用**：MapLibre（unpkg）、WebGL 或底圖載入失敗時，地圖中央顯示原因，路線搜尋、站序和預估到站照常運作；選路線、更新資料不再等地圖載入。

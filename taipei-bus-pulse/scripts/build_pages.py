@@ -92,6 +92,9 @@ ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; beta and g
 GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
 # Testing on gamma only (2026-12-18): posted versus actual headways.
 GAMMA_ONLY_ANALYSIS = ("headway.json", "trip-range.json")  # trip-range: the planner's slow times
+# The plain-language summary written by a local model (scripts/llm_summary.py), committed by
+# hand; the page shows nothing when it is not there.
+OPTIONAL_ANALYSIS = ("summary.json",)
 STATS_DIR = "stats-data"
 SAMPLE_DIR = "stats-data-sample"
 WEEKEND_DIR = "stats-data-weekend"
@@ -303,7 +306,8 @@ def build(
     if beta or gamma:
         # Results of tbp-analysis.yml (src/tbp/analysis/gamma.py); the page says if one is gone.
         (out / "analysis").mkdir(exist_ok=True)
-        for name in (*GAMMA_ANALYSIS, *GAMMA_ONLY_ANALYSIS) if gamma else GAMMA_ANALYSIS:
+        names = (*GAMMA_ANALYSIS, *GAMMA_ONLY_ANALYSIS, *OPTIONAL_ANALYSIS)
+        for name in names if gamma else GAMMA_ANALYSIS:
             src = ANALYSIS_SRC / name
             # Gamma (2026-12-18, testing): newer results recomputed every day on main.
             if gamma and analysis_src and valid_analysis(analysis_src / name):
@@ -311,7 +315,7 @@ def build(
                 print(f"analysis/{name}: newer results")
             if src.is_file():
                 shutil.copyfile(src, out / "analysis" / name)
-            else:
+            elif name not in OPTIONAL_ANALYSIS:
                 print(f"::warning::analysis/{name} missing", file=sys.stderr)
     sample = WEB_BETA / STATS_DIR  # every copy publishes the beta's committed sample
     # The committed sample stays available in stats-data-sample/ (the page can switch to it);
