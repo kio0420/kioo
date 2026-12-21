@@ -239,6 +239,21 @@ gh api -X POST repos/kio0420/kioo/actions/workflows/tbp-sample.yml/dispatches -f
 
 根本的修正應該在資料處理端（`scripts/actions_stats.py` 不收 `manual-*` 的取樣、`tbp derive` 算班距時跳過收集缺口），那樣所有版本的數字都會一起變；測試版和伽瑪版目前是在頁面上先排除。
 
+### 每天摘要長期保存（`tbp-daily`）
+
+GitHub Actions 的滾動歷史（`tbp-history`）只留最近 10 個平日和 4 個假日，兩週前的衍生資料表就沒了。`.github/workflows/tbp-daily.yml` 在每次取樣跑完後檢查有沒有新的歷史；有的話用 `scripts/daily_archive.py` 下載上一份摘要封存、補上還沒有的日子（`tbp daily-summary`），再整份重新上傳成 artifact `tbp-daily`。每天重新上傳一次，90 天的保存期限就跟著重算，所以封存會一直累積；已經封存的日子不會被改或刪，新封存少了任何一天就停下來、不上傳。
+
+每天一個資料夾（只有彙總，沒有原始資料）：
+
+| 檔案 | 內容 |
+|---|---|
+| `<日期>/summary.json` | 整天依城市 × 時段（早上、中午、傍晚）：資料量（到站筆數、車數、第一筆和最後一筆時間，看得出哪個時段沒收到）、班距與平均等車、串車比例、有公告班距的路線和公告比、官方預估各提前時間的誤差、車速中位數和最慢一成 |
+| `<日期>/routes.parquet` | 同樣的數字，依路線方向 × 時段 |
+| `<日期>/segments.parquet` | 每段站間 × 時段的行駛時間中位數和最慢一成（該時段至少 2 趟），用來找每天都慢的路段 |
+| `index.json` | 封存裡有哪些日子 |
+
+規則和資料分析頁相同：班距只算同一天同一時段內的兩班車；串車是班距短於 max(60 秒, 公告班距或當天該時段班距中位數的四分之一)。封存目前不上網站，之後的趨勢、元旦、下雨等分析從這裡讀。本機要看的話，到 Actions 的 `taipei-bus-pulse daily summaries` 下載 `tbp-daily`，或在有 lake 的電腦上執行 `uv run tbp daily-summary --out daily-archive`。
+
 ## 資料說明
 
 - 來源：臺北市 `https://tcgbusfs.blob.core.windows.net/blobbus/`、新北市 `https://tcgbusfs.blob.core.windows.net/ntpcbus/`，免金鑰、格式相同。各 feed 的欄位、代碼、RouteID 的兩種意思、兩城市的差異（BOM、城市判斷、ID、GetRoute 重複列）見 [DESIGN §2](docs/DESIGN.md#2-資料來源已實測2026-12-01)。

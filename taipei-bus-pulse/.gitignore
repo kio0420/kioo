@@ -13,4 +13,5 @@ dist/
 # local data and outputs (never commit)
 data/
 reports/
+daily-archive/
 .env
