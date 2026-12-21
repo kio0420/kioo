@@ -303,7 +303,7 @@ const en: Dict = {
   siteChinaName: 'China Administrative Divisions Map',
   siteChinaDesc: 'An interactive map of China\'s provinces, prefectures and counties; open any county to list its 40,000-plus townships and subdistricts; zoom in for streets, plus nationwide roads, railways and high-speed rail (Chinese only).',
   siteAncientName: 'Classical World History Map',
-  siteAncientDesc: 'A world map from 500 BC to AD 2000: drag the timeline to see how states\' borders change, with each year\'s rulers and wars; click a region for a summary (Chinese only).',
+  siteAncientDesc: 'A world map from 500 BC to AD 2025: drag the timeline to see how states\' borders change, with each year\'s rulers and wars; click a region for a summary (Chinese only).',
   siteAncientWhatifName: 'Historical what-if',
   siteAncientWhatifNote: 'Make decisions at real moments in history; an AI model you connect plays out what follows',
   siteAncientBetaName: 'Month-by-month beta',
