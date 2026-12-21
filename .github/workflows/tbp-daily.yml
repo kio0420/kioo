@@ -52,6 +52,12 @@ jobs:
           # After a sampling run: only when it made a history that is not kept yet.
           ONLY_IF_NEW: ${{ github.event_name == 'workflow_run' && '--only-if-new' || '' }}
         run: uv run python scripts/daily_archive.py --out daily-archive $ONLY_IF_NEW
+      - name: TEMP show a sample
+        if: steps.run.outputs.ran == 'true'
+        run: |
+          du -sh daily-archive/* | head -20
+          python3 -c "import json;d=json.load(open('daily-archive/2026-12-20/summary.json'));[print(k, json.dumps(d[k], ensure_ascii=False)) for k in ('coverage','headway','eta','speed')]"
+          uv run python -c "import duckdb;print(duckdb.sql(\"select count(*), count(distinct (city,route_id,go_back)) from 'daily-archive/2026-12-20/routes.parquet'\").fetchall());print(duckdb.sql(\"select count(*) from 'daily-archive/2026-12-20/segments.parquet'\").fetchall());print(duckdb.sql(\"select * from 'daily-archive/2026-12-18/routes.parquet' where route_name='307'\").fetchall())"
       - if: steps.run.outputs.ran == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
