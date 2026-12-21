@@ -672,6 +672,8 @@ def own_eta(con: duckdb.DuckDBPyConnection, days: list[date]) -> dict[str, Any]:
         "routes_best": routes[:15],
         "routes_worst": list(reversed(routes[-15:])) if len(routes) > 15 else [],
         "routes_count": len(routes),
+        # Every route (5 minutes ahead), for the 路線健檢 card; best first, as above.
+        "routes": routes,
     }
 
 

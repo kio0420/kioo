@@ -407,6 +407,12 @@ async function main() {
     check(await p.locator('#notice').isHidden(), `${name} analysis: all result files load`);
     await p.click('#err-h button[data-h="10"]');
     check(/10 分鐘/.test(await p.innerText('#err-h [aria-pressed="true"]')), `${name} analysis: horizon picker switches`);
+    if (name === 'bus gamma') {
+      // 路線健檢: opens on 307 with plain-word lines and the per-window table
+      await p.waitForSelector('#rc-body .rc-say li', { timeout: 15000 });
+      check(/307/.test(await p.innerText('#rc-body .bun-head')), `${name} analysis: route card shows 307`);
+      check((await p.locator('#rc-body table tbody tr').count()) > 0, `${name} analysis: route card table`);
+    }
     clean(p, `${name} analysis`);
   }
 
