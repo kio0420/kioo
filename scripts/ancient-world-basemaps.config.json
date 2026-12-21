@@ -7202,7 +7202,7 @@
         {
           "name": "Kingdom of Sweden",
           "from": 1523,
-          "to": 2000
+          "to": 2025
         },
         "Swedish Empire"
       ]
@@ -7335,7 +7335,10 @@
         "Dutch Gold Coast",
         "Dutch Ceylon",
         "Dutch Cape Colony",
-        "Netherlands Antilles"
+        "Netherlands Antilles",
+        "Aruba",
+        "Curaçao",
+        "Sint Maarten"
       ]
     },
     "danish_colonies": {
@@ -8174,7 +8177,21 @@
         "Durrani Dynasty",
         "Kingdom of Afghanistan",
         "Republic of Afghanistan",
-        "Afghanistan"
+        {
+          "name": "Afghanistan",
+          "to": 2001
+        },
+        {
+          "name": "Afghanistan",
+          "rowYear": 2006,
+          "from": 2002,
+          "to": 2005,
+          "certainty": "medium"
+        },
+        {
+          "name": "Afghanistan",
+          "from": 2006
+        }
       ]
     },
     "uruguay": {
@@ -8764,7 +8781,15 @@
     "iraq": {
       "clio": [
         "Kingdom of Iraq",
-        "Iraqi Republic"
+        "Iraqi Republic",
+        "Republic of Iraq",
+        {
+          "name": "Republic of Iraq",
+          "rowYear": 2014,
+          "from": 2006,
+          "to": 2013,
+          "certainty": "medium"
+        }
       ]
     },
     "south_africa": {
@@ -8802,7 +8827,7 @@
         {
           "name": "Ethiopia",
           "from": 1975,
-          "to": 2000
+          "to": 2025
         }
       ]
     },
@@ -8924,7 +8949,8 @@
       "clio": [
         "Kingdom of Libya",
         "Libyan Arab Republic",
-        "Great Socialist People's Libyan Arab Jamahiriya"
+        "Great Socialist People's Libyan Arab Jamahiriya",
+        "State of Libya"
       ]
     },
     "egypt_republic": {
@@ -9438,7 +9464,11 @@
     },
     "russian_federation": {
       "clio": [
-        "Russian Federation"
+        "Russian Federation",
+        {
+          "name": "Chechen Republic",
+          "from": 2001
+        }
       ]
     },
     "russian_backed_separatists": {
@@ -9486,7 +9516,7 @@
         {
           "name": "Georgia",
           "from": 1918,
-          "to": 2000
+          "to": 2025
         }
       ]
     },
@@ -9518,7 +9548,7 @@
         {
           "name": "Swiss Confederation",
           "from": 1799,
-          "to": 2000
+          "to": 2025
         }
       ]
     },
@@ -9529,7 +9559,8 @@
     },
     "nepal": {
       "clio": [
-        "Kingdom of Nepal"
+        "Kingdom of Nepal",
+        "Nepal"
       ]
     },
     "naples_napoleonic": {
@@ -9908,6 +9939,54 @@
           "from": 1313,
           "to": 1313
         }
+      ]
+    },
+    "serbia_republic": {
+      "clio": [
+        "Republic of Serbia"
+      ]
+    },
+    "montenegro_republic": {
+      "clio": [
+        "Montenegro"
+      ]
+    },
+    "south_sudan": {
+      "clio": [
+        {
+          "name": "South Sudan",
+          "rowYear": 2014,
+          "from": 2011,
+          "to": 2013
+        },
+        "South Sudan"
+      ]
+    },
+    "east_timor": {
+      "clio": [
+        {
+          "name": "East Timor",
+          "rowYear": 2006,
+          "from": 2002,
+          "to": 2005
+        },
+        "East Timor"
+      ]
+    },
+    "gaza_hamas": {
+      "clio": [
+        {
+          "name": "Gaza/Hamas",
+          "rowYear": 2014,
+          "from": 2007,
+          "to": 2013
+        },
+        "Gaza/Hamas"
+      ]
+    },
+    "syrian_opposition": {
+      "clio": [
+        "Syrian Mujahideen"
       ]
     }
   },

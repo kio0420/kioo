@@ -69,7 +69,7 @@ for q, w in W.items():
     if not s or not e: drop.append((q, 'no dates', w['lab'].get('en'))); continue
     if s[0] > e[0]: drop.append((q, 'start>end', w['lab'].get('en'))); continue
     if e[0] - s[0] > 100 and q not in KEEP_LONG: drop.append((q, 'too long', w['lab'].get('en'))); continue
-    if e[0] < -500 or s[0] > 2000: continue
+    if e[0] < -500 or s[0] > 2025: continue
     name = NAMES.get(q) or zhname(w['lab'])
     if not name: drop.append((q, 'no zh name', w['lab'].get('en'))); continue
     # battles inside the war's years (one year of slack), most-linked first

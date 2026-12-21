@@ -6,13 +6,14 @@
   'use strict';
 
   // years are historical: -1 is 1 BC, 1 is AD 1, and there is no year 0
-  var MIN = -500, MAX = 2000;
+  var MIN = -500, MAX = 2025;
   // 1500 年以後的疆域很大，分檔放，年份第一次走到（或接近）那段時才下載；檔名與年份要和 scripts/ancient-world-split.py 的 --cuts 一致
   var CHUNK_DEFS = [
     { from: 1501, to: 1800, file: 'polities-1501-1800.json' },
     { from: 1801, to: 2000, file: 'polities-1801-2000.json' },
+    { from: 2001, to: 2025, file: 'polities-2001-2025.json' },
   ];
-  var LATE_RULERS = 'rulers-1501-2000.json';
+  var LATE_RULERS = 'rulers-1501-2025.json';
   var PREFETCH = 30;   // 離下一段還有幾年就先開始下載，播放時才不會停在空白地圖
   var HOME_BOUNDS = [[4, -12], [57, 132]];
   var CERTAINTY = { high: '高', medium: '中', low: '低' };

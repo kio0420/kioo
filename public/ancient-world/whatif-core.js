@@ -82,7 +82,7 @@
 
   // 地圖資料分成幾個檔：data/polities.json 到 1500 年，之後的年份放在 data/polities-*.json。
   // 把後面檔案的政權併進 polities（會直接改它）：同一個 id 的把 periods 接在後面，新的 id 就加進去。回傳新加的政權數。
-  var POLITY_CHUNKS = ['data/polities-1501-1800.json', 'data/polities-1801-2000.json'];
+  var POLITY_CHUNKS = ['data/polities-1501-1800.json', 'data/polities-1801-2000.json', 'data/polities-2001-2025.json'];
   function mergePolities(polities, extra) {
     var byId = Object.create(null), added = 0;
     polities.forEach(function (p) { byId[p.id] = p; });

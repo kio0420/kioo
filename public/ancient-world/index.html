@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/leaflet@1.9.4/dist/leaflet.js; style-src 'self' https://fonts.googleapis.com https://unpkg.com/leaflet@1.9.4/dist/leaflet.css; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="西元前 500 年～西元 2000 年的世界歷史地圖：拖動時間軸，看波斯、希臘城邦、亞歷山大帝國、塞琉古、托勒密、孔雀王朝、戰國七雄與秦漢、三國兩晉南北朝、匈奴、帕提亞、薩珊、貴霜、笈多、羅馬、迦太基、匈人與日耳曼諸王國，隋唐、五代十國、遼宋、吐蕃、伊斯蘭哈里發國、拜占庭、法蘭克與基輔羅斯，蒙古帝國、元明、鄂圖曼、帖木兒、德里蘇丹國、馬利、阿茲特克與印加，到清朝、蒙兀兒、西班牙與葡萄牙帝國、拿破崙戰爭、殖民帝國、兩次世界大戰與冷戰後各國等的疆域變化。">
+<meta name="description" content="西元前 500 年～西元 2025 年的世界歷史地圖：拖動時間軸，看波斯、希臘城邦、亞歷山大帝國、塞琉古、托勒密、孔雀王朝、戰國七雄與秦漢、三國兩晉南北朝、匈奴、帕提亞、薩珊、貴霜、笈多、羅馬、迦太基、匈人與日耳曼諸王國，隋唐、五代十國、遼宋、吐蕃、伊斯蘭哈里發國、拜占庭、法蘭克與基輔羅斯，蒙古帝國、元明、鄂圖曼、帖木兒、德里蘇丹國、馬利、阿茲特克與印加，到清朝、蒙兀兒、西班牙與葡萄牙帝國、拿破崙戰爭、殖民帝國、兩次世界大戰與冷戰後各國等的疆域變化。">
 <title>古典世界歷史地圖</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-<link rel="stylesheet" href="app.css?v=20261216f">
+<link rel="stylesheet" href="app.css?v=20261221a">
 </head>
 <body>
 <header class="top">
   <div class="title">
     <h1>古典世界歷史地圖</h1>
-    <p class="dek">西元前 500 年～西元 2000 年。拖動地圖下方的時間軸，看各政權疆域的變化；點地圖上的區塊看簡介；美洲在地圖西邊，拖動地圖就看得到。</p>
+    <p class="dek">西元前 500 年～西元 2025 年。拖動地圖下方的時間軸，看各政權疆域的變化；點地圖上的區塊看簡介；美洲在地圖西邊，拖動地圖就看得到。</p>
   </div>
   <nav class="toplinks" aria-label="其他頁面">
     <a class="maplink" href="whatif.html">歷史 what-if 推演 →</a>
@@ -42,16 +42,16 @@
       <output id="yearText" class="yeartext" for="slider yearInput" aria-live="polite">西元前 500 年</output>
       <label class="yinput">
         <span class="sr">直接輸入年份（負數＝西元前，正數＝西元）</span>
-        <input id="yearInput" type="number" min="-500" max="2000" step="1" value="-500" inputmode="numeric">
+        <input id="yearInput" type="number" min="-500" max="2025" step="1" value="-500" inputmode="numeric">
       </label>
     </div>
     <div id="eraName" class="era"></div>
     <div id="eras" class="eras" role="group" aria-label="跳到時代"></div>
     <div class="track">
-      <input id="slider" type="range" min="-500" max="2000" step="1" value="-500" aria-label="年份">
+      <input id="slider" type="range" min="-500" max="2025" step="1" value="-500" aria-label="年份">
       <div id="ticks" class="ticks"></div>
     </div>
-    <div class="scale" aria-hidden="true"><span>前500</span><span>西元元年</span><span>500</span><span>1000</span><span>1500</span><span>2000</span></div>
+    <div class="scale" aria-hidden="true"><span>前500</span><span>西元元年</span><span>500</span><span>1000</span><span>1500</span><span>2025</span></div>
     <div class="steps" role="group" aria-label="前後移動年份">
       <button type="button" data-step="-100" aria-label="往前 100 年">−100</button>
       <button type="button" data-step="-10" aria-label="往前 10 年">−10</button>
@@ -104,7 +104,7 @@
   <details class="sources">
     <summary>資料來源、授權與說明</summary>
     <p>疆域資料：<a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">aourednik/historical-basemaps</a>（André Ourednik 等，<a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a>）的 world_bc500、world_bc400、world_bc323、world_bc300、world_bc200、world_bc100、world_bc1、world_100、world_200、world_300、world_400、world_500 快照，經轉換後使用。每個快照沿用到下一個快照之前，所以邊界只在快照年份準確，其間的變化未呈現（例如西羅馬帝國一直用 400 年的範圍到 476 年）。快照沒有分開的城邦、諸侯國與分裂時期的各國照快照合併顯示（希臘城邦、周諸國、五胡十六國、南印度諸王國）；快照之間沒有資料的政權借用前後快照的範圍（秦統一後、東晉、劉宋、巽伽、南越初年等，各自簡介有說明）；快照標錯朝代名稱的區塊（如 300 年的「Parthian Empire」、500 年的「Jin Empire」）依當年實際的政權顯示；快照沒有的年份不顯示（如日耳曼諸王國在 500 年以前）。快照之間的部分年份（阿契美尼德、馬其頓、新朝末年群雄等）是粗略的手繪區塊。點擊區塊可看每段疆域的來源。</p>
-    <p>另有大量政權（中國春秋戰國與十六國各國、朝鮮半島、東南亞、南阿拉伯、高加索、印度諸國等）及部分既有政權的逐年疆域取自 <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Seshat Cliopatria</a>（Seshat Global History Databank，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>），已簡化。有 Cliopatria 資料的年份優先使用它，此時合併顯示的區塊（周諸國、五胡十六國、印度諸王國）改由各國分別顯示；楚漢諸侯、三國各國也取自 Cliopatria。西元 501～1500 年的疆域主要取自 Cliopatria；它沒有的撒哈拉以南非洲諸國（辛巴威、貝南、奧約、莫諾莫塔帕、豪薩、莫西、斯瓦希里城邦）與墨西哥南部的米斯特克、薩波特克，改用 historical-basemaps 的 world_1000、world_1100、world_1200、world_1279、world_1300、world_1400、world_1492、world_1500 快照；兩者都沒有的地區不畫。西元 1501～2000 年的疆域同樣主要取自 Cliopatria，它沒有的部分（撒哈拉以南非洲諸國、北美與南美原住民的文化範圍等）改用 historical-basemaps 的 world_1530、world_1600、world_1650、world_1700、world_1715、world_1783、world_1800、world_1815、world_1880 快照；1500 年以後的資料比較大，年份走到那段時才下載。Cliopatria 資料本身也有粗略與缺漏之處；年份未逐一查證的政權在簡介中註明。</p>
+    <p>另有大量政權（中國春秋戰國與十六國各國、朝鮮半島、東南亞、南阿拉伯、高加索、印度諸國等）及部分既有政權的逐年疆域取自 <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Seshat Cliopatria</a>（Seshat Global History Databank，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>），已簡化。有 Cliopatria 資料的年份優先使用它，此時合併顯示的區塊（周諸國、五胡十六國、印度諸王國）改由各國分別顯示；楚漢諸侯、三國各國也取自 Cliopatria。西元 501～1500 年的疆域主要取自 Cliopatria；它沒有的撒哈拉以南非洲諸國（辛巴威、貝南、奧約、莫諾莫塔帕、豪薩、莫西、斯瓦希里城邦）與墨西哥南部的米斯特克、薩波特克，改用 historical-basemaps 的 world_1000、world_1100、world_1200、world_1279、world_1300、world_1400、world_1492、world_1500 快照；兩者都沒有的地區不畫。西元 1501～2000 年的疆域同樣主要取自 Cliopatria，它沒有的部分（撒哈拉以南非洲諸國、北美與南美原住民的文化範圍等）改用 historical-basemaps 的 world_1530、world_1600、world_1650、world_1700、world_1715、world_1783、world_1800、world_1815、world_1880 快照；2001～2025 年的疆域同樣取自 Cliopatria（它在 2000 年以後只有 2000、2006、2014、2024 年四組資料，之間的年份沿用；2025 年沿用 2024 年），俄羅斯占領的烏克蘭領土依戰線大略手繪。1500 年以後的資料比較大，年份走到那段時才下載。Cliopatria 資料本身也有粗略與缺漏之處；年份未逐一查證的政權在簡介中註明。</p>
     <p>年份以負數表示西元前、正數表示西元，沒有西元 0 年（前 1 年的下一年是西元 1 年）。政權起訖年份以英文維基百科為準，另有說明者見各自簡介；1501 年以後新增的政權已逐一與英文維基百科、Wikidata 比對，出處寫在各自簡介；查不到可靠來源的少數政權在簡介中註明。1501 年以後的政權與部分較早的政權，統治者名單取自 <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> 的元首職位任職紀錄（CC0），清、普魯士、卡扎爾、阮朝等常見王朝依維基百科整理；Wikidata 本身不完整，名單可能有缺漏。</p>
     <p>戰爭：起訖年月、參戰方、主要戰役與戰役座標取自 <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>（CC0），中文名稱參照中文維基百科並改用臺灣常用譯名；每場戰爭的簡介列出對應的維基百科條目與 Wikidata 項目。收錄的是 Wikidata 上有較多語言版本條目的戰爭（1500 年以前門檻較低），另外手動補上中國、朝鮮半島、日本、臺灣等地的戰爭；資料偏重歐洲與地中海，非洲與前哥倫布時期美洲的戰爭很少。Wikidata 沒有戰場座標的少數戰爭（簡介標「約略位置」）依維基百科條目標在主要戰場附近。整理程式在 scripts/ancient-world-wars/。</p>
     <p>海陸輪廓：<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>（公有領域），經 world-atlas 1:50m 陸地資料裁切簡化；海岸線為現代輪廓，與古代不同。地圖程式：<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>（BSD-2-Clause）。</p>
@@ -112,8 +112,8 @@
   <p><a href="../">← 回 kioo 站台總覽</a></p>
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
-<script src="rulers.js?v=20261216f"></script>
-<script src="atlas.js?v=20261216f"></script>
-<script src="app.js?v=20261216f"></script>
+<script src="rulers.js?v=20261221a"></script>
+<script src="atlas.js?v=20261221a"></script>
+<script src="app.js?v=20261221a"></script>
 </body>
 </html>
