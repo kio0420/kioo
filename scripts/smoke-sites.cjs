@@ -174,6 +174,46 @@ async function main() {
   check(await p.evaluate(() => !window.__xss && !document.querySelector('img[src="x"]')), 'tarot: imported/stored data never runs as HTML');
   clean(p, 'tarot');
 
+  // ---- tarot: question first, spread suggested, start button on the first screen
+  for (const [width, height] of [[360, 740], [375, 812], [500, 900], [1040, 800]]) {
+    p = await page();
+    await p.setViewportSize({ width, height });
+    await p.goto(base + 'tarot/');
+    const m = await p.evaluate(() => ({ b: document.querySelector('#btn-draw').getBoundingClientRect().bottom, w: document.documentElement.scrollWidth }));
+    check(m.b <= height && m.w <= width, `tarot: start button on the first screen at ${width}x${height} (bottom ${Math.round(m.b)}, width ${m.w})`);
+    clean(p, `tarot ${width}`);
+  }
+  p = await page();
+  await p.goto(base + 'tarot/');
+  const pick = () => p.innerText('#spread-pick');
+  check(/單張牌/.test(await pick()), 'tarot: blank question suggests one card');
+  await p.click('[data-topic="career"]');
+  await p.click('#examples button:nth-child(2)');
+  check(await p.inputValue('#question') === '我該留下還是換工作？' && /二選一/.test(await pick()), 'tarot: an example fills the question and the suggested spread');
+  await p.click('#btn-spread');
+  await p.click('.spread-btn[data-id="three"]');
+  await p.fill('#question', '這份工作適合我嗎？');
+  check(/你選的：時間之流/.test(await pick()), 'tarot: a spread picked by hand is kept when the question changes');
+  await p.uncheck('#allow-reversed');
+  await p.click('#btn-draw');
+  await p.click('#btn-skip');
+  check((await p.locator('.fan-card').count()) === 22, 'tarot: shuffle can be skipped');
+  await p.click('#btn-auto');
+  await p.click('#btn-reveal');
+  await p.waitForSelector('#result .summary');
+  const before = await p.innerText('#result');
+  check(!/逆位）|（逆位/.test(before) && await p.evaluate(() => JSON.parse(localStorage.getItem('tarot.readings'))[0].cards.every((c) => !c.reversed)), 'tarot: no reversed cards when switched off');
+  await p.click('[data-topic="love"]');
+  await p.click('#examples button:nth-child(3)');
+  check(/是非題/.test(await pick()) && await p.isDisabled('#allow-reversed') && await p.isChecked('#allow-reversed'), 'tarot: yes/no spread always includes reversed cards');
+  check(before === await p.innerText('#result') && (await p.locator('#board .slot').count()) === 3, 'tarot: editing the question keeps the finished reading');
+  await p.click('[data-topic="general"]');
+  await p.fill('#question', '');
+  check(!(await p.isChecked('#allow-reversed')), 'tarot: the reversed-cards choice comes back after the yes/no spread');
+  await p.click('#daily-card');
+  check(await p.locator('.panel.daily.open .keywords').count() === 1, 'tarot: daily card opens in place');
+  clean(p, 'tarot reading');
+
   // ---- maps: normal load and prototype-key hashes
   for (const [name, url] of [
     ['council (old URL)', 'council/'], ['council #constructor (old URL)', 'council/#/新北市/第5選舉區/6/constructor'],
@@ -434,7 +474,13 @@ async function main() {
   p = await page();
   await p.setViewportSize({ width: 360, height: 740 });
   await p.goto(base + 'horoscope/');
+  await p.waitForSelector('[data-sign="0"]');
+  check(await p.isHidden('#today-body') && await p.evaluate(() => {
+    const r = document.querySelector('[data-sign="11"]').getBoundingClientRect(); return r.bottom <= innerHeight;
+  }), 'horoscope: first visit shows all 12 signs on the first screen and no reading');
+  await p.click('[data-sign="9"]');
   await p.waitForSelector('#sign-reading .para');
+  check(await p.isHidden('#sign-picker') && (await p.locator('#sign-reading .do-dont dd').count()) === 2, 'horoscope: picking a sign shows its reading with 宜 and 不宜');
   check((await p.locator('#sign-reading .para').count()) === 3, 'horoscope: three paragraphs for the chosen sign');
   // SMOKE_SHOTS (optional): folder for review screenshots, uploaded by CI as an artifact
   const shot = async (pg, name) => {
@@ -447,15 +493,18 @@ async function main() {
   check(/沒有科學證據支持其預測力/.test(await p.innerText('.site-footer')), 'horoscope: footer disclaimer');
   const readAll = () => p.evaluate(() => [...Array(12).keys()].map((s) => {
     document.querySelector(`[data-sign="${s}"]`).click();
-    return document.querySelector('#sign-reading').innerText;
+    return document.querySelector('#today-body').innerText;
   }).join('|'));
   const firstRun = await readAll();
   await p.reload();
   await p.waitForSelector('#sign-reading .para');
+  check(/雙魚座/.test(await p.innerText('#sign-name')), 'horoscope: the last sign is remembered after a reload');
   check(firstRun === await readAll(), 'horoscope: the 12 signs are identical after a reload');
+  await p.focus('#change-sign');
+  await p.keyboard.press('Enter');
   await p.focus('[data-sign="3"]');
   await p.keyboard.press('Enter');
-  check(/巨蟹座/.test(await p.innerText('#sign-reading h3')), 'horoscope: sign picker works from the keyboard');
+  check(/巨蟹座/.test(await p.innerText('#sign-name')), 'horoscope: sign picker works from the keyboard');
   await p.focus('#sign-reading details summary');
   await p.keyboard.press('Enter');
   check(await p.locator('#sign-reading details').first().evaluate((d) => d.open), 'horoscope: 為什麼？ opens from the keyboard');
@@ -480,7 +529,14 @@ async function main() {
   check((await p.locator('#wheel svg').count()) === 1 && (await p.locator('#personal-reading .para').count()) === 3, 'horoscope: wheel and personal reading drawn');
   check(reqs.length === 0, `horoscope: no network request while entering birth data (${reqs.length})`);
   check(!p.url().includes('1990'), 'horoscope: birth data stays out of the URL');
-  check(await p.evaluate(() => localStorage.length === 0), 'horoscope: nothing stored without 記住我');
+  check(await p.evaluate(() => Object.keys(localStorage).join() === 'xingxiang.sign.v1' && localStorage['xingxiang.sign.v1'] === '3'), 'horoscope: only the sign is stored without 記住我');
+  await p.click('#b-clear');
+  check(await p.evaluate(() => localStorage.length === 0 && !document.querySelector('#sign-picker').hidden), 'horoscope: clearing removes the sign and returns to the first-visit view');
+  await p.click('#birth-form button[type="submit"]');
+  check(/出生日期/.test(await p.innerText('#form-error')), 'horoscope: the form is empty after clearing');
+  await p.fill('#b-date', '1990-01-01');
+  await p.click('#birth-form button[type="submit"]');
+  await p.waitForSelector('#natal-table tbody tr');
   const w2 = await p.evaluate(() => document.documentElement.scrollWidth);
   check(w2 <= 360, `horoscope: no sideways scroll with the chart drawn (${w2})`);
   await shot(p, 'chart-360');
@@ -491,6 +547,7 @@ async function main() {
   const rm = await browser.newContext({ reducedMotion: 'reduce' });
   const q = await rm.newPage();
   await q.goto(base + 'horoscope/');
+  await q.click('[data-sign="9"]');
   await q.waitForSelector('#sign-reading .para');
   check(await q.evaluate(() => getComputedStyle(document.querySelector('.card')).animationName) === 'none', 'horoscope: no animation with reduced motion');
   await q.setViewportSize({ width: 1280, height: 900 });

@@ -44,18 +44,30 @@
   <!-- 今日 -->
   <section id="page-today" class="page" hidden aria-labelledby="today-title">
     <h2 id="today-title" class="visually-hidden">今日運勢</h2>
-    <div class="day-switch" role="group" aria-label="切換日期">
-      <button type="button" data-day="-1">昨天</button>
-      <button type="button" data-day="0">今天</button>
-      <button type="button" data-day="1">明天</button>
-    </div>
-    <p id="today-date" class="date-line"></p>
+    <!-- 第一次來，或按了「換星座」 -->
+    <fieldset id="sign-picker" class="sign-picker">
+      <legend>你是哪個星座？</legend>
+      <div id="sign-buttons" class="sign-grid"></div>
+      <p class="small muted">選過的星座會記在這台裝置，下次直接顯示你的運勢。</p>
+    </fieldset>
 
-    <div class="card sky-card">
-      <div class="sky-head">
-        <h3>今日星空</h3>
-        <p class="muted small">台北時間中午 12:00 的行星位置</p>
+    <div id="today-body" hidden>
+      <div class="sign-bar">
+        <h3 id="sign-name" tabindex="-1"></h3>
+        <button type="button" id="change-sign">換星座</button>
       </div>
+      <div class="day-switch" role="group" aria-label="切換日期">
+        <button type="button" data-day="-1">昨天</button>
+        <button type="button" data-day="0">今天</button>
+        <button type="button" data-day="1">明天</button>
+      </div>
+      <p id="today-date" class="date-line"></p>
+      <article id="sign-reading" class="reading" aria-live="polite"></article>
+    </div>
+
+    <details class="card sky-card">
+      <summary><span id="sky-title" class="sky-title"></span><span id="sky-retro" class="muted small"></span></summary>
+      <p class="muted small">台北時間中午 12:00 的行星位置</p>
       <div class="sky-body">
         <div id="sky-wheel" class="sky-wheel"></div>
         <div>
@@ -63,14 +75,7 @@
           <p id="sky-aspects" class="small sky-aspects"></p>
         </div>
       </div>
-    </div>
-
-    <fieldset class="sign-picker">
-      <legend>選擇星座</legend>
-      <div id="sign-buttons" class="sign-grid"></div>
-    </fieldset>
-
-    <article id="sign-reading" class="reading" aria-live="polite"></article>
+    </details>
   </section>
 
   <!-- 我的星盤 -->
@@ -192,13 +197,13 @@
       <li>相位權重：合相 1.0；四分相、對分相 0.9；三分相 0.8；六分相 0.6。</li>
       <li>同分時依行星表的順序決定，不用亂數，所以同一天、同一輸入的結果永遠相同。</li>
       <li>相位不足兩個時，用太陽所在宮位補足。</li>
-      <li>五項指數從 3 星起算。某相位至少有一顆今日行星落在對應宮位（愛情 5、7；事業 6、10；財運 2、8；身心 1、12），才加減該指數：三分相 +1.0、六分相 +0.7、對分相 −0.6、四分相 −0.8，乘上重要度；合相含金星或木星 +0.8，含火星或土星 −0.6，兩類都有或都沒有為 0。四項各自四捨五入到半星，範圍 1～5，整體取四項平均。</li>
+      <li>五項指數滿分 5 分，從 3 分起算。某相位至少有一顆今日行星落在對應宮位（愛情 5、7；事業 6、10；財運 2、8；身心 1、12），才加減該指數：三分相 +1.0、六分相 +0.7、對分相 −0.6、四分相 −0.8，乘上重要度；合相含金星或木星 +0.8，含火星或土星 −0.6，兩類都有或都沒有為 0。四項各自四捨五入到 0.5 分，範圍 1～5，整體取四項平均。</li>
     </ul>
     <h3>本站自己決定的小細節</h3>
     <ul>
       <li>指數會把當天所有成立的相位都算進去，不只寫進文章的兩個。</li>
       <li>星座運勢的第二、三段寫「權重較高那顆行星」所在的宮位；如果那顆是月亮，改寫另一顆，因為月亮的宮位已經是第一段。個人運勢則寫今日行星所在的宮位。</li>
-      <li>每日小建議取自月亮宮位那一段。</li>
+      <li>今日主題、宜與不宜都取自月亮宮位那一段。</li>
       <li>不知道出生時間時以當地中午計算，月亮位置可能差約 7°。</li>
       <li>夏令時間撥快那一小時不存在、撥回那一小時出現兩次，本站會請你自己確認，不自動猜。</li>
       <li>縣市座標是縣市政府所在地的約略位置。</li>
@@ -211,6 +216,7 @@
 <footer class="site-footer">
   <div class="ornament" aria-hidden="true"><span>✦</span></div>
   <p>行星位置為天文計算；運勢解讀來自占星傳統，沒有科學證據支持其預測力，僅供娛樂與自我反思。</p>
+  <p class="sister-site">想問一件具體的事？<a href="../tarot/">到星語塔羅抽牌</a></p>
 </footer>
 
 <script src="vendor/astronomy.browser.min.js"></script>

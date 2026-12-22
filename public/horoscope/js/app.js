@@ -14,6 +14,7 @@
   };
   const TEXT_VS = '\uFE0E'; // 讓符號以文字（非彩色表情）顯示
   const STORE_KEY = 'xingxiang.birth.v1';
+  const SIGN_KEY = 'xingxiang.sign.v1'; // 只存星座編號 0–11，和出生資料分開
   const SIGN_DATES = ['3/21–4/19', '4/20–5/20', '5/21–6/21', '6/22–7/22', '7/23–8/22', '8/23–9/22', '9/23–10/23', '10/24–11/22', '11/23–12/21', '12/22–1/19', '1/20–2/18', '2/19–3/20'];
   const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
   const ELEMENT_CLASS = { '火': 'fire', '土': 'earth', '風': 'air', '水': 'water' };
@@ -96,23 +97,31 @@
     }
   }
 
-  function starsEl(v) {
-    const wrap = el('span', { class: 'stars', 'aria-hidden': 'true' });
-    for (let i = 1; i <= 5; i++) {
-      wrap.append(el('span', { class: v >= i ? '' : (v >= i - 0.5 ? 'half' : 'off'), text: '★' }));
-    }
-    return wrap;
-  }
-
   function renderReading(box, r, title, note) {
     box.replaceChildren();
-    box.append(el('h3', { class: 'reading-title', text: title }));
+    if (title) box.append(el('h3', { class: 'reading-title', text: title }));
     if (note) box.append(el('p', { class: 'small muted', text: note }));
     box.append(el('div', { class: 'theme-card' },
       el('span', { class: 'theme-label', text: '今日主題' }),
       el('p', { class: 'theme', text: r.theme }),
       el('span', { class: 'corner tl', 'aria-hidden': 'true', text: '✦' }),
       el('span', { class: 'corner br', 'aria-hidden': 'true', text: '✦' })));
+    box.append(el('dl', { class: 'do-dont' },
+      el('div', {}, el('dt', { text: '宜' }), el('dd', { text: r.tip })),
+      el('div', {}, el('dt', { text: '不宜' }), el('dd', { text: r.avoid }))));
+    const ul = el('ul', { class: 'indices', 'aria-label': '五項指數，滿分 5 分' });
+    for (const k of ['overall', 'love', 'career', 'money', 'wellbeing']) {
+      const v = r.indices[k];
+      const fill = el('span', { class: 'bar-fill' });
+      fill.style.width = `${(v / 5) * 100}%`;
+      ul.append(el('li', { class: k === 'overall' ? 'overall' : '' },
+        el('span', { class: 'idx-name', text: Horo.INDEX_NAMES[k] }),
+        el('span', { class: 'visually-hidden', text: `${v} 分` }),
+        el('span', { class: 'idx-val', 'aria-hidden': 'true', text: String(v) }),
+        el('span', { class: 'bar', 'aria-hidden': 'true' }, fill)));
+    }
+    box.append(ul);
+    box.append(el('p', { class: 'small muted', text: `指數依當日 ${r.aspectsConsidered} 個相位計算，方法見「如何計算」。` }));
     r.paragraphs.forEach((p) => {
       const facts = el('ul', {}, ...p.why.facts.map((f) => el('li', { text: f })));
       const basis = el('ul', {}, ...p.why.basis.map((b) => el('li', { text: basisLabel(b) })));
@@ -123,20 +132,6 @@
           el('div', { class: 'label', text: '對應的傳統意義' }), basis));
       box.append(el('div', { class: `para para-${p.kind === 'aspect' ? (p.aspect.key === 'conjunction' ? 'conj' : (['trine', 'sextile'].includes(p.aspect.key) ? 'flow' : 'tense')) : 'house'}` }, chipFor(p), el('p', { text: p.text }), det));
     });
-    box.append(el('p', { class: 'tip' }, el('span', { class: 'tip-icon', 'aria-hidden': 'true', text: '✧' }), el('strong', { text: '今天可以做：' }), r.tip));
-    const ul = el('ul', { class: 'indices', 'aria-label': '五項指數，滿分 5 星' });
-    for (const k of ['overall', 'love', 'career', 'money', 'wellbeing']) {
-      const v = r.indices[k];
-      const fill = el('span', { class: 'bar-fill' });
-      fill.style.width = `${(v / 5) * 100}%`;
-      ul.append(el('li', { class: k === 'overall' ? 'overall' : '' },
-        el('span', { class: 'idx-name', text: Horo.INDEX_NAMES[k] }), starsEl(v),
-        el('span', { class: 'visually-hidden', text: `${v} 星` }),
-        el('span', { class: 'idx-val', 'aria-hidden': 'true', text: String(v) }),
-        el('span', { class: 'bar', 'aria-hidden': 'true' }, fill)));
-    }
-    box.append(ul);
-    box.append(el('p', { class: 'small muted', text: `指數依當日 ${r.aspectsConsidered} 個相位計算，方法見「如何計算」。` }));
   }
 
   /* ---------- 今日 ---------- */
@@ -147,13 +142,39 @@
         el('span', { class: 'glyph', 'aria-hidden': 'true', text: signGlyph(i) }),
         el('span', { text: signName(i) }),
         el('span', { class: 'dates', text: `約 ${SIGN_DATES[i]}` }));
-      b.addEventListener('click', () => { state.sign = i; renderToday(); });
+      b.addEventListener('click', () => pickSign(i));
       grid.append(b);
     });
     for (const b of document.querySelectorAll('[data-day]')) b.addEventListener('click', () => { state.day = +b.dataset.day; renderToday(); });
-    // 預設選今天太陽所在的星座
-    state.sign = Horo.skyChart(dayYmd(0)).planets[0].sign;
+    $('#change-sign').addEventListener('click', () => {
+      showPicker(true);
+      $(`[data-sign="${state.sign}"]`).focus();
+    });
+    state.sign = savedSign();
+    showPicker(state.sign === null);
     renderToday();
+  }
+
+  function savedSign() {
+    try {
+      const v = JSON.parse(localStorage.getItem(SIGN_KEY));
+      return Number.isInteger(v) && v >= 0 && v < 12 ? v : null;
+    } catch (e) { return null; }
+  }
+
+  function pickSign(i) {
+    state.sign = i;
+    try { localStorage.setItem(SIGN_KEY, JSON.stringify(i)); } catch (e) { /* 不能儲存時，下次當作第一次來 */ }
+    renderToday();
+    showPicker(false);
+    // 選單收起來了，焦點和畫面都移到運勢開頭
+    $('#sign-name').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  function showPicker(open) {
+    $('#sign-picker').hidden = !open;
+    $('#today-body').hidden = open;
   }
 
   function renderToday() {
@@ -161,15 +182,20 @@
     for (const b of document.querySelectorAll('[data-day]')) b.setAttribute('aria-pressed', String(+b.dataset.day === state.day));
     for (const b of document.querySelectorAll('[data-sign]')) b.setAttribute('aria-pressed', String(+b.dataset.sign === state.sign));
     $('#today-date').textContent = dateLabel(ymd);
+    const day = ['昨天', '今天', '明天'][state.day + 1];
     const sky = Horo.skySummary(ymd);
-    $('#sky-wheel').replaceChildren(wheelSvg(Horo.skyChart(ymd), '今日星空圓盤：行星位置與右邊的列表相同'));
+    const retro = sky.planets.filter((p) => p.retrograde).map((p) => p.name);
+    $('#sky-title').textContent = `${day}的星空`;
+    $('#sky-retro').textContent = retro.length ? `${retro.join('、')}逆行中` : '沒有行星逆行';
+    $('#sky-wheel').replaceChildren(wheelSvg(Horo.skyChart(ymd), `${day}的星空圓盤：行星位置與旁邊的列表相同`));
     $('#sky-planets').replaceChildren(...sky.planets.map((p) => el('li', {},
       el('span', { class: 'g', 'aria-hidden': 'true', text: pGlyph(p.body) }),
       `${p.name} ${p.signName} ${p.deg}`,
       p.retrograde ? el('span', { class: 'retro', text: ' 逆行' }) : null)));
     $('#sky-aspects').textContent = sky.aspects.length ? `主要相位：${sky.aspects.map((a) => a.text).join('、')}` : '';
-    const r = Horo.signHoroscope(ymd, state.sign);
-    renderReading($('#sign-reading'), r, `${signName(state.sign)}・${['昨天', '今天', '明天'][state.day + 1]}`);
+    if (state.sign === null) return;
+    $('#sign-name').replaceChildren(el('span', { class: 'glyph', 'aria-hidden': 'true', text: signGlyph(state.sign) }), signName(state.sign));
+    renderReading($('#sign-reading'), Horo.signHoroscope(ymd, state.sign));
   }
 
   /* ---------- 我的星盤 ---------- */
@@ -278,7 +304,9 @@
   }
 
   function clearData() {
-    try { localStorage.removeItem(STORE_KEY); } catch (e) { /* 略過 */ }
+    try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(SIGN_KEY); } catch (e) { /* 略過 */ }
+    state.sign = null; state.day = 0;
+    showPicker(true); renderToday();
     $('#birth-form').reset();
     $('#b-time').disabled = false;
     $('#manual-loc').hidden = true;
@@ -286,7 +314,7 @@
     formError('');
     state.natal = null; state.natalInfo = null;
     $('#chart-result').hidden = true;
-    $('#clear-msg').textContent = '已清除這台裝置上儲存的出生資料，畫面上的星盤也已移除。';
+    $('#clear-msg').textContent = '已清除這台裝置上儲存的出生資料和星座，畫面上的星盤也已移除。';
   }
 
   function renderNatal() {

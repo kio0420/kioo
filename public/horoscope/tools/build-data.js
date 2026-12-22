@@ -277,12 +277,28 @@ const SELF = {
   pluto: ['今日冥王星與你的出生冥王星相合，轉化的力量深入你的核心。', '今日冥王星與你的出生冥王星和諧，深層改變能穩定進行。', '今日冥王星與你的出生冥王星形成張力，執著的議題浮現，適合放下舊包袱。']
 };
 
+/* ================= 文案：不宜（每篇的主題、宜、不宜都取自月亮宮位，所以只需要 12 句） ================= */
+const AVOID = [
+  '怕人擔心就硬撐。',
+  '心情不好時直接結帳。',
+  '訊息只看一半就下結論。',
+  '把整個晚上排給外面的事。',
+  '為了效率刪掉放鬆的時間。',
+  '熬夜趕不急的事。',
+  '猜對方的想法卻不開口問。',
+  '逼自己今天就要有答案。',
+  '還沒了解就否定新想法。',
+  '情緒正高時急著回話。',
+  '為了合群答應不想去的約。',
+  '把休息時間再排滿行程。'
+];
+
 /* ================= 組成 texts.json ================= */
 const TONES = ['conj', 'flow', 'tense'];
 const texts = { planetHouse: [], combo: [], self: [], planetSign: [] };
 for (const p of P) {
   PH[p].forEach(([theme, text, tip], i) => {
-    texts.planetHouse.push({ id: `${p}-house-${i + 1}`, planet: p, house: i + 1, theme, text, tip, basis: [`planet.${p}`, `house.${i + 1}`] });
+    texts.planetHouse.push({ id: `${p}-house-${i + 1}`, planet: p, house: i + 1, theme, text, tip, ...(p === 'moon' ? { avoid: AVOID[i] } : {}), basis: [`planet.${p}`, `house.${i + 1}`] });
   });
 }
 for (let i = 0; i < P.length; i++) {

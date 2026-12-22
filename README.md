@@ -17,6 +17,7 @@
 | 站台總覽 | [/kioo/](https://kio0420.github.io/kioo/) | `index.html`、`src/pages/hub.ts` | Vite + TypeScript | — |
 | 十二向度：政治光譜自省 | [/kioo/axes.html](https://kio0420.github.io/kioo/axes.html) | `src/`、`data/` | Vite + TypeScript | [docs/axes.md](docs/axes.md) |
 | 星語塔羅 | [/kioo/tarot/](https://kio0420.github.io/kioo/tarot/) | `public/tarot/` | 純靜態 JS | [public/tarot/README.md](public/tarot/README.md) |
+| 星象日報：每日星座運勢 | [/kioo/horoscope/](https://kio0420.github.io/kioo/horoscope/) | `public/horoscope/` | 純靜態 JS（astronomy-engine 算行星位置） | [public/horoscope/README.md](public/horoscope/README.md) |
 | 2026 九合一選舉地圖（含「議員選區分析」分頁：[/kioo/election-map/#議員/](https://kio0420.github.io/kioo/election-map/#%E8%AD%B0%E5%93%A1/)） | [/kioo/election-map/](https://kio0420.github.io/kioo/election-map/) | `public/election-map/`（議員分頁的程式與資料在 `council/`） | 純靜態 + Python 資料處理（議員分頁） | 本頁〈[選舉網站](#選舉網站)〉、[council/README.md](council/README.md) |
 | 總統大選地圖 1996–2024 | [/kioo/president-map/](https://kio0420.github.io/kioo/president-map/) | `public/president-map/`（資料由 `president-map/build.py` 產生） | 純靜態 + Python 資料處理 | [president-map/README.md](president-map/README.md) |
 | 2026 美國期中選舉地圖 | [/kioo/us-election-map/](https://kio0420.github.io/kioo/us-election-map/) | `election-map/`（發布檔在 `public/us-election-map/`） | Python 產生單一 HTML | [election-map/README.md](election-map/README.md) |
@@ -34,6 +35,7 @@ kioo/
 ├── docs/                 十二向度的開發說明與資料格式；古典世界歷史地圖說明
 ├── public/               建置時原封不動複製到 dist/
 │   ├── tarot/                星語塔羅
+│   ├── horoscope/            星象日報：每日星座運勢（data/ 由 tools/build-data.js 產生）
 │   ├── election-map/         九合一選舉地圖（臺灣；議員分頁由 council/ 在組裝時加入）
 │   ├── president-map/        總統大選地圖 1996–2024（頁面與 data/ 開票資料）
 │   ├── china-map/            中國行政區劃地圖（頁面與產生好的資料）
@@ -163,6 +165,7 @@ flowchart LR
 |---|---|---|
 | 十二向度 | 12axes 的題目與意識形態資料（MIT） | `LICENSE` 末段、`NOTICE`、網站「授權與來源」頁 |
 | 星語塔羅 | 1909 年萊德偉特牌面（公有領域）；哈伯星雲照片 NGC 6751（NASA/ESA，CC BY 4.0） | `public/tarot/img/cards/CREDITS.md`、`public/tarot/img/deco/CREDITS.md`、網站頁尾 |
+| 星象日報 | astronomy-engine 2.1.19（MIT） | `public/horoscope/vendor/astronomy.browser.min.js` 檔案開頭 |
 | 九合一選舉地圖 | 中選會開票資料與選舉資料庫；taiwan-atlas 鄉鎮市區界線與村里界（MIT，源自內政部國土測繪中心開放資料，政府資料開放授權條款第 1 版） | 兩個分頁各自的頁尾、`council/README.md` |
 | 美國期中選舉地圖 | FiveThirtyEight、MIT Election Data + Science Lab 等歷屆結果；us-atlas 州界（ISC）；人口普查局 TIGER/Line 選區（公有領域）與 rgao/redistricting_tracker | 網站頁尾、`election-map/data/district-map-sources.json` |
 | 臺北公車脈動 | 臺北市公共運輸處公車動態資料（政府資料開放授權條款第 1 版）；OpenFreeMap 底圖與 OpenStreetMap 資料；MapLibre GL JS（BSD-3-Clause） | 網站頁尾、`taipei-bus-pulse/README.md` |

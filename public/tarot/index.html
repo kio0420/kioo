@@ -36,39 +36,25 @@
     <!-- 占卜 -->
     <section id="view-reading" class="view active">
       <div class="deco-hero" aria-hidden="true"></div>
-      <div class="panel daily">
-        <div id="daily-card" class="daily-card" role="button" tabindex="0" aria-label="翻開今日的牌"></div>
-        <div class="daily-info">
-          <h2>每日一牌</h2>
-          <p id="daily-date" class="date"></p>
-          <div id="daily-text"><p class="muted">點擊牌面，翻開今天給你的提醒。</p></div>
-        </div>
-      </div>
-
       <div class="panel setup">
-        <h2>選擇牌陣</h2>
-        <div id="spread-list" class="spread-list"></div>
-        <p id="spread-desc" class="muted"></p>
-
-        <label class="field">
-          <span>你的問題（可留白）</span>
-          <input id="question" type="text" maxlength="100" placeholder="例如：這份工作適合我嗎？">
-        </label>
-
-        <div class="options">
-          <label class="field inline">
-            <span>問題類型</span>
-            <select id="topic">
-              <option value="general">綜合</option>
-              <option value="love">感情</option>
-              <option value="career">事業</option>
-            </select>
-          </label>
-          <label class="check"><input id="allow-reversed" type="checkbox" checked> 包含逆位</label>
+        <h2 id="ask-title">你想問什麼？</h2>
+        <div id="topic" class="segmented" role="group" aria-label="問題類型">
+          <button type="button" data-topic="love" aria-pressed="false">感情</button>
+          <button type="button" data-topic="career" aria-pressed="false">事業</button>
+          <button type="button" data-topic="general" aria-pressed="true">綜合</button>
         </div>
+        <input id="question" type="text" maxlength="100" autocomplete="off" aria-labelledby="ask-title" placeholder="寫下問題，也可以留白">
+        <div id="examples" class="examples" role="group" aria-label="範例問題，點一下就會填入"></div>
+
+        <div class="recommend">
+          <p id="spread-pick" class="recommend-text" aria-live="polite"></p>
+          <button id="btn-spread" class="btn small" type="button" aria-expanded="false" aria-controls="spread-list">更換牌陣</button>
+        </div>
+        <div id="spread-list" class="spread-list" role="group" aria-label="全部牌陣" hidden></div>
 
         <div class="actions">
-          <button id="btn-draw" class="btn primary">洗牌，開始占卜</button>
+          <button id="btn-draw" class="btn primary" type="button">洗牌，開始占卜</button>
+          <label class="check"><input id="allow-reversed" type="checkbox" checked> 包含逆位<small id="reversed-note" class="muted" hidden>（是非題需要逆位）</small></label>
         </div>
       </div>
 
@@ -76,7 +62,7 @@
       <div class="ritual" hidden>
         <p id="ritual-guide" class="ritual-guide" aria-live="polite"></p>
         <div id="fan" class="fan"></div>
-        <div class="ritual-actions"><button id="btn-auto" class="btn small" type="button" hidden>交給直覺，替我抽完</button></div>
+        <div class="ritual-actions"><button id="btn-skip" class="btn small" type="button" hidden>跳過洗牌動畫</button><button id="btn-auto" class="btn small" type="button" hidden>交給直覺，替我抽完</button></div>
       </div>
 
       <p id="board-swipe" class="board-swipe muted center" hidden></p>
@@ -86,6 +72,15 @@
         <button id="btn-reveal" class="btn" type="button" hidden>依序全部翻開</button>
       </div>
       <div id="result" class="result"></div>
+
+      <div class="panel daily">
+        <div id="daily-card" class="daily-card" role="button" tabindex="0" aria-label="翻開今日的牌"></div>
+        <div class="daily-info">
+          <h2>每日一牌</h2>
+          <p id="daily-date" class="date"></p>
+          <div id="daily-text"><p class="muted">點一下牌面，翻開今天給你的提醒。</p></div>
+        </div>
+      </div>
     </section>
 
     <!-- 牌義圖鑑 -->
@@ -136,6 +131,7 @@
 
   <div class="deco-divider" aria-hidden="true"></div>
   <footer class="site-footer">塔羅僅供參考與自我探索，重要決定請以自身判斷為主。
+    <p class="sister-site">也看看今天的星空：<a href="../horoscope/">星象日報｜每日星座運勢</a></p>
     <small class="site-credits">牌面：1909 年 Pamela Colman Smith 繪製之萊德偉特原版（公有領域）。深色主題星雲：NGC 6751，<a href="https://esahubble.org/images/opo0012a/" target="_blank" rel="noopener">NASA/ESA and The Hubble Heritage Team (STScI/AURA)</a>，<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY 4.0</a>，經縮放、模糊與格式轉換。詳見 <a href="img/cards/CREDITS.md">牌面</a>、<a href="img/deco/CREDITS.md">裝飾圖</a> 來源說明。</small>
   </footer>
 
@@ -144,6 +140,7 @@
   <script src="js/data/minor-wands-cups.js"></script>
   <script src="js/data/minor-swords-pentacles.js"></script>
   <script src="js/spreads.js"></script>
+  <script src="js/recommend.js"></script>
   <script src="js/app.js"></script>
   <script src="js/journal.js"></script>
   <script src="js/share.js"></script>
