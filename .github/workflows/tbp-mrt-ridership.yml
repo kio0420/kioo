@@ -1,0 +1,48 @@
+name: taipei-bus-pulse MRT ridership
+
+# Downloads Taipei Metro's newest monthly hourly ridership (scripts/fetch_mrt_ridership.py),
+# keeps only each station's average riders per hour (scripts/mrt-source/ridership.json),
+# rebuilds the gamma page's station file (scripts/build_mrt_station.py) and commits both to
+# the branch it ran on. Never touches main directly (changes to main go through a pull
+# request) and never touches the sampling. Run it by hand on a branch once a month.
+on:
+  push:
+    branches: ["claude/gamma-mrt-station"]
+    paths:
+      - ".github/workflows/tbp-mrt-ridership.yml"
+      - "taipei-bus-pulse/scripts/fetch_mrt_ridership.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tbp-mrt-ridership-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: taipei-bus-pulse
+
+jobs:
+  fetch:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # commit the summary to this (non-main) branch
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Download and summarise
+        run: python3 -I scripts/fetch_mrt_ridership.py
+      - name: Rebuild the gamma station file
+        run: if [ -f scripts/build_mrt_station.py ]; then python3 -I scripts/build_mrt_station.py; fi
+      - name: Commit the files to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add scripts/mrt-source/ridership.json
+          if [ -f web-gamma/mrt-stations.json ]; then git add web-gamma/mrt-stations.json; fi
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "臺北公車脈動伽瑪版：更新捷運各站分時人次（$(date -u +%F)）"
+          git push origin "HEAD:${GITHUB_REF#refs/heads/}"

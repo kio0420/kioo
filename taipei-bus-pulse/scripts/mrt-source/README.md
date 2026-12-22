@@ -15,6 +15,9 @@ python3 -I taipei-bus-pulse/scripts/build_mrt.py --check  # 檢查提交的檔�
 | `exits.csv` | [資料集 128428](https://data.gov.tw/dataset/128428) | 各站出入口經緯度，車站位置用該站所有出入口的平均 |
 | `headways.csv` | [資料集 131736](https://data.gov.tw/dataset/131736) | 各 RouteID 平日、假日各時段的班距（分鐘） |
 | `transfers.csv` | [資料集 128417](https://data.gov.tw/dataset/128417) | 各轉乘站站內轉乘的步行分鐘數 |
+| `ridership.json` | [資料集 128506](https://data.gov.tw/dataset/128506) | 最新一個月「每日分時各站 OD 流量」彙整成每站每小時平均進站、出站人次（平日、假日分開），由 `.github/workflows/tbp-mrt-ridership.yml` 執行 `scripts/fetch_mrt_ridership.py` 下載整理（原始檔一個月約 300 MB，不進 repo） |
+
+伽瑪版的捷運站資訊卡另外讀 `web-gamma/mrt-stations.json`（各站出入口和是否為無障礙出入口、每小時人次），由 `scripts/build_mrt_station.py` 從 `exits.csv` 和 `ridership.json` 產生（`--check` 由 CI 檢查）。每月更新人次：在分支上手動執行 `tbp-mrt-ridership.yml`，它會把新的 `ridership.json` 和 `mrt-stations.json` 提交到那個分支，再開 PR。
 
 檔案內容照原始 CSV 保留（欄位、順序都沒改）。開發環境連不到 data.taipei，這次是用網頁擷取工具下載後存檔，再逐項檢查：每個營運模式的站序首尾相接、重複的區間時間一致、119 個車站都有出入口座標、站間速度在合理範圍（時速 15 到 90 公里）、車站位置和另一份公開站點清單相差 400 公尺內（十四張站相差約 660 公尺，以官方出入口為準）。
 
