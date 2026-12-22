@@ -460,3 +460,14 @@ ul.pl-list button.tl-stop:hover, ul.pl-list button.tl-stop:focus-visible { backg
 .mrt-exit { background: #3d4a5c; color: #fff; font-size: 11px; line-height: 1; padding: 3px 5px; border-radius: 4px; border: 1px solid #fff; }
 .mrt-exit.acc { background: #0b6bcb; }
 #results .r-mrt { display: flex; align-items: center; gap: 6px; }
+
+/* Gamma: 今天表定 box under the route name (bus-schedule.js). */
+.route-sched { margin-top: 6px; font-size: 13px; border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
+.route-sched summary { cursor: pointer; color: var(--muted); }
+.route-sched .rs-row { margin: 6px 0; }
+.route-sched .rs-name { font-weight: 600; margin-bottom: 2px; }
+.route-sched .rs-time { display: inline-block; margin: 0 6px 2px 0; padding: 1px 6px; border-radius: 4px; background: var(--accent-weak); font-variant-numeric: tabular-nums; }
+.route-sched .rs-time.last { background: var(--warn-bg); color: var(--warn-text); }
+.route-sched .rs-bands { margin: 0; padding-left: 18px; font-variant-numeric: tabular-nums; }
+.route-sched .rs-bands li.now { font-weight: 600; }
+.route-sched .rs-note, .route-sched .rs-none { color: var(--muted); margin: 4px 0; }

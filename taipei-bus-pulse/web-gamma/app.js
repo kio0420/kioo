@@ -1,4 +1,5 @@
 // 臺北公車脈動 – live map of Taipei City and New Taipei City buses. Plain ES module, no build step.
+import { carTypeName, clock, indexSemiTable, indexTimeTable, routeTimetable, summaryLine } from "./bus-schedule.js";
 import { API_BASE, DATA_MODE } from "./config.js";
 import { initPlanner } from "./planner-ui.js";
 import { initExtras } from "./extras.js";
@@ -269,6 +270,10 @@ class DirectSource {
         }
         const p = String(r.providerName ?? "").trim();
         if (p && !route.providers.includes(p)) route.providers.push(p);
+        // Gamma: the sub routes, for the timetable files (keyed by sub route).
+        if (sub !== null && !(route.subs ??= []).some((x) => x.id === sub)) {
+          route.subs.push({ id: sub, name: String(r.pathAttributeName ?? "").trim() || route.name_zh });
+        }
         mergeTimes((route.times ??= {}), r);
       }
     });
@@ -327,6 +332,7 @@ class DirectSource {
             speed_kmh: toInt(b.Speed),
             azimuth: az !== null && az >= 0 && az <= 360 ? az : null,
             bus_status: toInt(b.BusStatus),
+            car_type: toInt(b.CarType),
             data_time: t.toISOString(),
             age_s: Math.max(0, age),
           },
@@ -407,6 +413,17 @@ class DirectSource {
     // Gamma: which cities failed (stops or routes) and which came from the published snapshot.
     for (const [c, msg] of Object.entries(this.routeErrors ?? {})) failedCities[c] ??= msg;
     return { byCity, failed: errors.map((e) => e.message), failedCities, snapshots };
+  }
+  // Gamma: the city's GetTimeTable and GetSemiTimeTable as indexes ({tt, semi}; a file that
+  // fails is null). Loaded once, on the first route with the box open.
+  timetables(city) {
+    return memo(this.loads, `timetables:${city}`, async () => {
+      const [tt, semi] = await Promise.allSettled([fetchFeed(city, "GetTimeTable"), fetchFeed(city, "GetSemiTimeTable")]);
+      return {
+        tt: tt.status === "fulfilled" ? indexTimeTable(tt.value.BusInfo) : null,
+        semi: semi.status === "fulfilled" ? indexSemiTable(semi.value.BusInfo) : null,
+      };
+    });
   }
   async eta(route) {
     const cached = this.etaCache.get(route.city);
@@ -681,6 +698,7 @@ function popupHtml(p) {
     `<div class="popup-title">${esc(p.route_name && p.route_name !== "null" ? p.route_name : "（未知路線）")}</div>` +
     `<div>${esc(p.city_zh ?? CITY_NAMES[p.city] ?? "")}｜車牌：${esc(p.bus_id)}</div>` +
     `<div>速度：${p.speed_kmh === null || p.speed_kmh === "null" ? "–" : esc(p.speed_kmh) + " km/h"}</div>` +
+    (carTypeName(p.car_type) ? `<div>車型：${esc(carTypeName(p.car_type))}</div>` : "") +
     `<div>資料時間：${esc(fmtTime(t))}（${ago} 秒前）</div>`
   );
 }
@@ -914,12 +932,73 @@ map.on("click", "route-stops", (e) => {
 map.on("mouseenter", "route-stops", () => (map.getCanvas().style.cursor = "pointer"));
 map.on("mouseleave", "route-stops", () => (map.getCanvas().style.cursor = ""));
 
+// Gamma: 今天表定 box under the route name: GetRoute's first/last bus and headways for the
+// direction shown, and, when the route has them, today's fixed departures (GetTimeTable) or
+// headway bands (GetSemiTimeTable). The timetable files load when the box is opened.
+const schedBox = { route: null, files: null };
+function drawSchedule() {
+  const box = $("route-sched");
+  const r = state.route;
+  if (!r) {
+    box.hidden = true;
+    return;
+  }
+  const gb = state.dir === "back" ? 1 : 0;
+  const files = schedBox.route === r ? schedBox.files : null;
+  const t = routeTimetable(r, gb, new Date(), files?.tt ?? null, files?.semi ?? null);
+  const line = summaryLine(t);
+  box.querySelector("summary").textContent = `今天${t.holiday ? "（假日）" : ""}表定：${line || "點開看發車時刻"}`;
+  const body = box.querySelector(".rs-body");
+  const rows = [];
+  if (!files) rows.push(`<p class="rs-note">${box.open ? "載入時刻表中…" : ""}</p>`);
+  else {
+    for (const f of t.fixed) {
+      const next = f.next.length
+        ? f.next.map((d) => `<span class="rs-time${d.last ? " last" : ""}">${clock(d.min)}${d.last ? " 末班" : ""}</span>`).join("")
+        : `<span class="rs-none">今天已經沒有班次</span>`;
+      rows.push(`<div class="rs-row"><div class="rs-name">${esc(f.name)}（今天 ${f.count} 班）</div><div>${next}</div></div>`);
+    }
+    for (const b of t.bands) {
+      const list = b.bands
+        .map((x) => `<li${x === b.now ? ' class="now"' : ""}>${clock(x.start)}–${clock(x.end)} 每 ${x.lo === x.hi ? x.lo : `${x.lo}–${x.hi}`} 分</li>`)
+        .join("");
+      rows.push(`<div class="rs-row"><div class="rs-name">${esc(b.name)} 各時段班距</div><ul class="rs-bands">${list}</ul></div>`);
+    }
+    if (!t.fixed.length && !t.bands.length) {
+      rows.push(`<p class="rs-note">這條路線沒有公布固定發車時刻，只有上面的首末班和班距。</p>`);
+    } else {
+      rows.push(`<p class="rs-note">起點表定發車時間，不分去返程；實際到站看下面的預估。</p>`);
+    }
+    if (files.tt === null || files.semi === null) rows.push(`<p class="rs-note">部分時刻表檔案暫時載入失敗。</p>`);
+  }
+  body.innerHTML = rows.join("");
+  box.hidden = false;
+}
+async function loadSchedule() {
+  const r = state.route;
+  if (!r || schedBox.route === r || !state.source.timetables) return;
+  drawSchedule();
+  try {
+    const files = await state.source.timetables(r.city);
+    if (state.route !== r) return;
+    schedBox.route = r;
+    schedBox.files = files;
+  } catch {
+    if (state.route !== r) return;
+    schedBox.route = r;
+    schedBox.files = { tt: null, semi: null };
+  }
+  drawSchedule();
+}
+$("route-sched").addEventListener("toggle", () => $("route-sched").open && loadSchedule());
+
 function setDir(dir) {
   if (dir !== state.dir) clearPickedStop();
   state.dir = dir;
   for (const b of document.querySelectorAll(".tabs .btn")) b.setAttribute("aria-selected", String(b.dataset.dir === dir));
   drawRoute();
   renderStops();
+  drawSchedule();
 }
 
 async function selectRoute(key, { fit = true } = {}) {
@@ -950,6 +1029,7 @@ async function selectRoute(key, { fit = true } = {}) {
   $("route-card").href = `./analysis.html#route=${key}`;
   $("route-card").hidden = false;
   setDir("go");
+  if ($("route-sched").open) loadSchedule();
   try {
     state.stops = await state.source.stops(r, {
       onProgress: (pct) => {
@@ -994,6 +1074,7 @@ async function selectRoute(key, { fit = true } = {}) {
 function clearRoute() {
   clearPickedStop();
   state.route = null;
+  drawSchedule();
   state.paths = { go: null, back: null };
   $("stops-note").hidden = true;
   $("route-alert").hidden = true;
@@ -1195,6 +1276,7 @@ async function refresh() {
         state.eta = new Map(eta.stops.map((e) => [e.stop_id, e]));
         renderStops();
         if (state.stops) extras?.onRouteEta(route, state.stops, state.eta);
+        drawSchedule(); // Gamma: the next departures move on with the clock
       }
     } catch (err) {
       errors.push(`預估到站：${err.message}`);
