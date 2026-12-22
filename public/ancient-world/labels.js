@@ -83,15 +83,29 @@
       area += a;
       if (a > bigA) { bigA = a; big = p; }
     });
-    var lab = { area: area, pt: null };
+    var lab = { area: area, big: big, box: null, pt: null };
     if (big) {
-      var ip = innerPoint(big);
       var b = { s: Infinity, n: -Infinity, w: Infinity, e: -Infinity };
       big[0].forEach(function (c) { b.s = Math.min(b.s, c[1]); b.n = Math.max(b.n, c[1]); b.w = Math.min(b.w, c[0]); b.e = Math.max(b.e, c[0]); });
-      lab.pt = ip; lab.box = b;
+      lab.box = b;
     }
     q._lab = lab;
     return lab;
+  }
+  // 標籤位置比較費時，等真的可能標出來時才算；外圈先抽稀到最多約 120 點
+  function thin(r, max) {
+    if (r.length <= max) return r;
+    var k = Math.ceil(r.length / max), out = [];
+    for (var i = 0; i < r.length; i += k) out.push(r[i]);
+    out.push(r[r.length - 1]);
+    return out;
+  }
+  function labelPoint(lab) {
+    if (!lab.pt && lab.big) {
+      // 只用外圈（內部的洞多半很小，忽略不影響放字的位置）
+      lab.pt = innerPoint([thin(lab.big[0], 120)]);
+    }
+    return lab.pt;
   }
 
   // 標籤用的短名：去掉括號裡的補充說明
@@ -118,13 +132,17 @@
       var cands = [];
       items.forEach(function (it) {
         var lab = info(it.q);
-        if (!lab.pt) return;
+        if (!lab.box) return;
         var nw = map.latLngToContainerPoint([lab.box.n, lab.box.w]), se = map.latLngToContainerPoint([lab.box.s, lab.box.e]);
         var w = Math.abs(se.x - nw.x), h = Math.abs(se.y - nw.y);
-        var c = map.latLngToContainerPoint([lab.pt.lat, lab.pt.lng]);
+        // 外框完全在畫面外、或小到連一個字都放不下的，不必算位置
+        if (Math.max(nw.x, se.x) < view.x0 || Math.min(nw.x, se.x) > view.x1 || Math.max(nw.y, se.y) < view.y0 || Math.min(nw.y, se.y) > view.y1) return;
+        if (w < 24 || h < 14) return;
+        var pt = labelPoint(lab);
+        var c = map.latLngToContainerPoint([pt.lat, pt.lng]);
         if (c.x < view.x0 || c.x > view.x1 || c.y < view.y0 || c.y > view.y1) return;
         // 離邊界最遠的距離（像素）決定字能多大：至少要放得下半個字高
-        var rpx = Math.abs(map.latLngToContainerPoint([lab.pt.lat + lab.pt.r, lab.pt.lng]).y - c.y);
+        var rpx = Math.abs(map.latLngToContainerPoint([pt.lat + pt.r, pt.lng]).y - c.y);
         var name = shortName(it.p);
         var n = Math.max(1, Array.from(name).length);
         var culture = it.p.type === 'culture';
@@ -132,19 +150,29 @@
         // 字寬太寬就縮小，縮到 11px 還放不下（或內部太窄）就不標
         while (fs > 11 && n * fs * 1.08 > w * 0.92) fs -= 1;
         if (n * fs * 1.08 > w * 0.92 || h < fs * 1.2 || rpx < fs * 0.55) return;
-        var tw = n * fs * 1.08, th = fs * 1.3;
-        cands.push({ it: it, name: name, fs: fs, x: c.x, y: c.y, w: tw, h: th, area: lab.area, culture: culture });
+        cands.push({ it: it, name: name, n: n, fs: fs, x: c.x, y: c.y, area: lab.area, culture: culture });
       });
       // 大的先放；和已放的重疊就跳過
       cands.sort(function (a, b) { return (a.culture - b.culture) || (b.area - a.area); });
       var placed = [];
       var origin = map.containerPointToLayerPoint([0, 0]);
-      cands.forEach(function (c) {
-        var box = { x0: c.x - c.w / 2 - 3, x1: c.x + c.w / 2 + 3, y0: c.y - c.h / 2 - 2, y1: c.y + c.h / 2 + 2 };
+      var boxAt = function (c, fs) {
+        var w = c.n * fs * 1.08, h = fs * 1.3;
+        return { x0: c.x - w / 2 - 3, x1: c.x + w / 2 + 3, y0: c.y - h / 2 - 2, y1: c.y + h / 2 + 2 };
+      };
+      var free = function (box) {
         for (var i = 0; i < placed.length; i++) {
           var o = placed[i];
-          if (box.x0 < o.x1 && box.x1 > o.x0 && box.y0 < o.y1 && box.y1 > o.y0) return;
+          if (box.x0 < o.x1 && box.x1 > o.x0 && box.y0 < o.y1 && box.y1 > o.y0) return false;
         }
+        return true;
+      };
+      cands.forEach(function (c) {
+        // 撞到別的標籤時先把字縮小再試，縮到 11px 還撞到才不標
+        var fs = c.fs, box = boxAt(c, fs);
+        while (!free(box) && fs > 11) { fs = Math.max(11, fs - 2); box = boxAt(c, fs); }
+        if (!free(box)) return;
+        c.fs = fs;
         placed.push(box);
         var d = document.createElement('div');
         d.className = 'plabel' + (c.culture ? ' culture' : '') + (c.fs >= 16 ? ' big' : '');
