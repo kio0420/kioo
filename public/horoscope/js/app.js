@@ -350,16 +350,19 @@
     if (n.asc !== null) {
       const [ax, ay] = pt(n.asc, R1 + 2), [bx, by] = pt(n.asc, 18);
       svg.append(S('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: gold, 'stroke-width': 1.5 }));
-      svg.append(S('text', { x: 8, y: C - 8, fill: gold, 'font-size': 12 }, 'ASC'));
+      svg.append(S('text', { x: 6, y: C - 14, fill: gold, 'font-size': 12 }, 'ASC'));
     }
     // 行星：太近時往外推開
     const ps = n.planets.map((p) => ({ p, disp: p.lon })).sort((a, b) => a.disp - b.disp);
-    for (let pass = 0; pass < 6; pass++) {
+    const MIN_GAP = 11; // 度：符號之間至少留這麼寬
+    for (let pass = 0; pass < 30; pass++) {
+      let moved = false;
       for (let i = 0; i < ps.length; i++) {
         const a = ps[i], b = ps[(i + 1) % ps.length];
         const gap = Astro.norm360(b.disp - a.disp);
-        if (gap < 8 && ps.length > 1) { a.disp -= (8 - gap) / 2; b.disp += (8 - gap) / 2; }
+        if (gap < MIN_GAP && ps.length > 1) { a.disp -= (MIN_GAP - gap) / 2; b.disp += (MIN_GAP - gap) / 2; moved = true; }
       }
+      if (!moved) break;
     }
     for (const { p, disp } of ps) {
       const [tx, ty] = pt(p.lon, R2), [ux, uy] = pt(p.lon, R2 - 8);
