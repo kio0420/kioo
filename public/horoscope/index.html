@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星象日報｜每日星座運勢</title>
+<meta name="description" content="用真實行星位置算出每日星座運勢，每一句都能點開看依據。">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <h1 class="brand"><span aria-hidden="true">✦</span> 星象日報</h1>
+  <nav aria-label="主要頁面">
+    <ul class="nav">
+      <li><a href="#today" data-route="today">今日</a></li>
+      <li><a href="#chart" data-route="chart">我的星盤</a></li>
+      <li><a href="#dict" data-route="dict">星象辭典</a></li>
+      <li><a href="#how" data-route="how">如何計算</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <p id="loading" class="muted">載入中…</p>
+  <p id="load-error" class="notice" hidden>資料載入失敗。請用本機伺服器開啟（例如在專案資料夾執行 <code>python3 -m http.server</code>），不要直接雙擊 index.html。</p>
+
+  <!-- 今日 -->
+  <section id="page-today" class="page" hidden aria-labelledby="today-title">
+    <h2 id="today-title" class="visually-hidden">今日運勢</h2>
+    <div class="day-switch" role="group" aria-label="切換日期">
+      <button type="button" data-day="-1">昨天</button>
+      <button type="button" data-day="0">今天</button>
+      <button type="button" data-day="1">明天</button>
+    </div>
+    <p id="today-date" class="date-line"></p>
+
+    <div class="card">
+      <h3>今日星象</h3>
+      <p class="muted small">台北時間中午 12:00 的行星位置</p>
+      <ul id="sky-planets" class="sky-list"></ul>
+      <p id="sky-aspects" class="small"></p>
+    </div>
+
+    <fieldset class="sign-picker">
+      <legend>選擇星座</legend>
+      <div id="sign-buttons" class="sign-grid"></div>
+    </fieldset>
+
+    <article id="sign-reading" class="reading" aria-live="polite"></article>
+  </section>
+
+  <!-- 我的星盤 -->
+  <section id="page-chart" class="page" hidden aria-labelledby="chart-title">
+    <h2 id="chart-title">我的星盤</h2>
+    <p class="muted small">出生資料只在你的瀏覽器裡計算，不會上傳，也不會放進網址。</p>
+    <form id="birth-form" class="card form" novalidate>
+      <div class="field">
+        <label for="b-date">出生日期</label>
+        <input id="b-date" name="date" type="date" required min="1900-01-01" max="2100-12-31">
+      </div>
+      <div class="field">
+        <label for="b-time">出生時間</label>
+        <input id="b-time" name="time" type="time" value="12:00">
+        <label class="check"><input id="b-notime" type="checkbox"> 不知道出生時間</label>
+      </div>
+      <div class="field">
+        <label for="b-city">出生地</label>
+        <select id="b-city"></select>
+      </div>
+      <div id="manual-loc" class="field-row" hidden>
+        <div class="field">
+          <label for="b-lat">緯度（北緯為正）</label>
+          <input id="b-lat" type="number" step="0.0001" min="-90" max="90" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="b-lon">經度（東經為正）</label>
+          <input id="b-lon" type="number" step="0.0001" min="-180" max="180" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="b-tz">時區（IANA，例如 Asia/Tokyo）</label>
+          <input id="b-tz" type="text" list="tz-list" autocomplete="off" spellcheck="false" value="Asia/Taipei">
+          <datalist id="tz-list"></datalist>
+        </div>
+      </div>
+      <div class="field">
+        <label class="check"><input id="b-remember" type="checkbox"> 記住我（存在這台裝置的瀏覽器）</label>
+      </div>
+      <div id="dst-choice" class="notice" hidden></div>
+      <p id="form-error" class="notice" role="alert" hidden></p>
+      <div class="actions">
+        <button type="submit" class="primary">計算星盤</button>
+        <button type="button" id="b-clear">清除我的資料</button>
+      </div>
+      <p id="clear-msg" class="small muted" role="status"></p>
+    </form>
+
+    <div id="chart-result" hidden>
+      <div id="chart-notes"></div>
+      <div class="chart-layout">
+        <figure class="wheel-wrap">
+          <div id="wheel"></div>
+          <figcaption class="small muted">圓形星盤；右邊（手機在下方）的表格是相同的內容。</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table id="natal-table">
+            <caption>出生時的行星位置</caption>
+            <thead><tr><th scope="col">行星</th><th scope="col">星座</th><th scope="col">度數</th><th scope="col">宮位</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <h3>今日個人運勢</h3>
+      <div class="day-switch" role="group" aria-label="切換個人運勢日期">
+        <button type="button" data-pday="-1">昨天</button>
+        <button type="button" data-pday="0">今天</button>
+        <button type="button" data-pday="1">明天</button>
+      </div>
+      <article id="personal-reading" class="reading" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <!-- 星象辭典 -->
+  <section id="page-dict" class="page" hidden aria-labelledby="dict-title">
+    <h2 id="dict-title">星象辭典</h2>
+    <form id="dict-form" class="card form">
+      <div class="field-row">
+        <div class="field">
+          <label for="d-planet">行星</label>
+          <select id="d-planet"></select>
+        </div>
+        <div class="field">
+          <label for="d-kind">查詢</label>
+          <select id="d-kind"><option value="sign">在星座</option><option value="house">在宮位</option></select>
+        </div>
+        <div class="field">
+          <label for="d-value">星座或宮位</label>
+          <select id="d-value"></select>
+        </div>
+      </div>
+      <div id="dict-result" aria-live="polite"></div>
+    </form>
+    <div id="dict-lists"></div>
+  </section>
+
+  <!-- 如何計算 -->
+  <section id="page-how" class="page prose" hidden aria-labelledby="how-title">
+    <h2 id="how-title">如何計算</h2>
+    <h3>行星位置</h3>
+    <p>行星位置用開源天文程式庫 astronomy-engine 在你的瀏覽器裡計算，採用回歸黃道和從地球看到的視位置。這部分是天文學，和 Swiss Ephemeris 交叉核對過的驗收數值相差不到 0.01°。</p>
+    <ol>
+      <li>把當地時間依時區換成世界時。台灣在 1974、1975、1979 年等實施過夏令時間，所以不寫死 +8 小時，而是查時區資料。</li>
+      <li>計算太陽、月亮和八顆行星（含冥王星）的黃經。</li>
+      <li>黃經每 30° 是一個星座，0° 是牡羊座起點。</li>
+      <li>比較前後 12 小時的黃經，往回走就是逆行。</li>
+      <li>用出生時間、經緯度算出上升點。</li>
+    </ol>
+    <h3>宮位與相位</h3>
+    <p>本站用「整宮制」：上升點所在的星座整個是第 1 宮，下一個星座是第 2 宮，依此類推。星座運勢則把你的太陽星座當成第 1 宮。</p>
+    <p>兩顆行星的夾角接近 0°、60°、90°、120°、180°，而且差距在容許度內，才算形成相位。</p>
+    <div id="how-orbs"></div>
+    <h3>本站的計分方式</h3>
+    <p><strong>以下的權重與計分是本站的設計，不是占星傳統。</strong></p>
+    <ul>
+      <li>每篇運勢用當天台北時間中午 12:00 的行星位置，換日以台北時間為準。</li>
+      <li>第一段固定寫「月亮今天在第幾宮」，作為當日主題。</li>
+      <li>每個相位的重要度 = 行星權重 × 相位權重 × (1 − 誤差 ÷ 容許度)，選最高的兩個寫成第二、三段。</li>
+      <li>行星權重取兩顆中較高者：月亮 1.0；太陽、水星、金星、火星 0.9；木星、土星 0.7；天王星、海王星、冥王星 0.5。個人運勢只看今日行星的權重。</li>
+      <li>相位權重：合相 1.0；四分相、對分相 0.9；三分相 0.8；六分相 0.6。</li>
+      <li>同分時依行星表的順序決定，不用亂數，所以同一天、同一輸入的結果永遠相同。</li>
+      <li>相位不足兩個時，用太陽所在宮位補足。</li>
+      <li>五項指數從 3 星起算。某相位至少有一顆今日行星落在對應宮位（愛情 5、7；事業 6、10；財運 2、8；身心 1、12），才加減該指數：三分相 +1.0、六分相 +0.7、對分相 −0.6、四分相 −0.8，乘上重要度；合相含金星或木星 +0.8，含火星或土星 −0.6，兩類都有或都沒有為 0。四項各自四捨五入到半星，範圍 1～5，整體取四項平均。</li>
+    </ul>
+    <h3>本站自己決定的小細節</h3>
+    <ul>
+      <li>指數會把當天所有成立的相位都算進去，不只寫進文章的兩個。</li>
+      <li>星座運勢的第二、三段寫「權重較高那顆行星」所在的宮位；如果那顆是月亮，改寫另一顆，因為月亮的宮位已經是第一段。個人運勢則寫今日行星所在的宮位。</li>
+      <li>每日小建議取自月亮宮位那一段。</li>
+      <li>不知道出生時間時以當地中午計算，月亮位置可能差約 7°。</li>
+      <li>夏令時間撥快那一小時不存在、撥回那一小時出現兩次，本站會請你自己確認，不自動猜。</li>
+      <li>縣市座標是縣市政府所在地的約略位置。</li>
+    </ul>
+    <h3>占星的限制</h3>
+    <p>行星位置可以精確計算，但「金星在第 7 宮代表感情順利」這類解讀來自占星傳統，沒有科學證據支持它能預測生活中的事。研究也發現，人很容易覺得籠統的描述特別準（巴納姆效應）。這裡的文字適合拿來當成每天整理心情、想想自己需要什麼的提示，不適合用來做健康、法律、財務或感情上的重大決定。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>行星位置為天文計算；運勢解讀來自占星傳統，沒有科學證據支持其預測力，僅供娛樂與自我反思。</p>
+</footer>
+
+<script src="vendor/astronomy.browser.min.js"></script>
+<script src="js/astro.js"></script>
+<script src="js/horoscope.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

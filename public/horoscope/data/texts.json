@@ -1,0 +1,4884 @@
+{
+ "planetHouse": [
+  {
+   "id": "sun-house-1",
+   "planet": "sun",
+   "house": 1,
+   "theme": "把自己放到前面",
+   "text": "太陽走過第 1 宮，活力和存在感都比較強。適合主動表達想法、整理外型，讓別人看見你想走的方向。",
+   "tip": "今天由你先開口提出一個想法。",
+   "basis": [
+    "planet.sun",
+    "house.1"
+   ]
+  },
+  {
+   "id": "sun-house-2",
+   "planet": "sun",
+   "house": 2,
+   "theme": "把價值算清楚",
+   "text": "太陽走過第 2 宮，自我價值容易和收入、財物連在一起。適合檢視開銷和報酬，想清楚什麼真正值得投入。",
+   "tip": "列出這個月三筆最值得的花費。",
+   "basis": [
+    "planet.sun",
+    "house.2"
+   ]
+  },
+  {
+   "id": "sun-house-3",
+   "planet": "sun",
+   "house": 3,
+   "theme": "說出你的觀點",
+   "text": "太陽走過第 3 宮，表達欲和好奇心變強。適合寫下想法、上課或主持討論，也可以主動聯絡久未聯繫的手足或同學。",
+   "tip": "傳一則訊息給久沒聯絡的人。",
+   "basis": [
+    "planet.sun",
+    "house.3"
+   ]
+  },
+  {
+   "id": "sun-house-4",
+   "planet": "sun",
+   "house": 4,
+   "theme": "回到根源充電",
+   "text": "太陽走過第 4 宮，注意力會回到家庭和住所。適合整理居家環境、陪家人吃頓飯，從熟悉的地方找回活力。",
+   "tip": "整理家裡一個角落。",
+   "basis": [
+    "planet.sun",
+    "house.4"
+   ]
+  },
+  {
+   "id": "sun-house-5",
+   "planet": "sun",
+   "house": 5,
+   "theme": "讓自己玩得開心",
+   "text": "太陽走過第 5 宮，創作和玩樂的能量上升。適合投入喜歡的興趣，或用輕鬆的方式表達好感，讓自己發光。",
+   "tip": "留一小時給純粹好玩的事。",
+   "basis": [
+    "planet.sun",
+    "house.5"
+   ]
+  },
+  {
+   "id": "sun-house-6",
+   "planet": "sun",
+   "house": 6,
+   "theme": "把日子過順",
+   "text": "太陽走過第 6 宮，活力集中在日常工作和作息上。適合把待辦清單排好、調整睡眠和運動，從小事累積成就感。",
+   "tip": "把明天要做的事排成三件。",
+   "basis": [
+    "planet.sun",
+    "house.6"
+   ]
+  },
+  {
+   "id": "sun-house-7",
+   "planet": "sun",
+   "house": 7,
+   "theme": "在關係裡看見自己",
+   "text": "太陽走過第 7 宮，伴侶和合作對象成為焦點。適合談共同目標，也可以留意自己在關係中想扮演什麼角色。",
+   "tip": "問合作對象一句「你怎麼看」。",
+   "basis": [
+    "planet.sun",
+    "house.7"
+   ]
+  },
+  {
+   "id": "sun-house-8",
+   "planet": "sun",
+   "house": 8,
+   "theme": "面對深層的事",
+   "text": "太陽走過第 8 宮，力量轉向共享資源與內在轉變。適合整理共同帳務、談清楚分工，也可以誠實面對放著的感受。",
+   "tip": "核對一筆和別人共用的帳。",
+   "basis": [
+    "planet.sun",
+    "house.8"
+   ]
+  },
+  {
+   "id": "sun-house-9",
+   "planet": "sun",
+   "house": 9,
+   "theme": "把視野打開",
+   "text": "太陽走過第 9 宮，探索和學習的渴望變強。適合規劃一趟遠行、讀一本拓展觀點的書，替信念找新的養分。",
+   "tip": "讀一篇和平常領域不同的文章。",
+   "basis": [
+    "planet.sun",
+    "house.9"
+   ]
+  },
+  {
+   "id": "sun-house-10",
+   "planet": "sun",
+   "house": 10,
+   "theme": "讓努力被看見",
+   "text": "太陽走過第 10 宮，事業和社會角色特別受關注。適合主動報告成果、爭取負責的位置，把專業放到檯面上。",
+   "tip": "把一項成果整理成三句話報告。",
+   "basis": [
+    "planet.sun",
+    "house.10"
+   ]
+  },
+  {
+   "id": "sun-house-11",
+   "planet": "sun",
+   "house": 11,
+   "theme": "和同伴一起前進",
+   "text": "太陽走過第 11 宮，朋友和社群帶來活力。適合參加聚會或線上社群，也可以把心中的願望說給信任的人聽。",
+   "tip": "回應一個社群裡的邀請。",
+   "basis": [
+    "planet.sun",
+    "house.11"
+   ]
+  },
+  {
+   "id": "sun-house-12",
+   "planet": "sun",
+   "house": 12,
+   "theme": "安靜地充電",
+   "text": "太陽走過第 12 宮，自我需要退到幕後休息。適合獨處、寫日記或整理心事，讓潛意識裡的念頭慢慢浮上來。",
+   "tip": "睡前寫下今天的三個念頭。",
+   "basis": [
+    "planet.sun",
+    "house.12"
+   ]
+  },
+  {
+   "id": "moon-house-1",
+   "planet": "moon",
+   "house": 1,
+   "theme": "照顧自己的感受",
+   "text": "月亮走過第 1 宮，情緒比較容易寫在臉上。適合先照顧自己的需要，也可以把感受坦白說出來，不必硬撐。",
+   "tip": "今天說一次「我需要休息一下」。",
+   "basis": [
+    "planet.moon",
+    "house.1"
+   ]
+  },
+  {
+   "id": "moon-house-2",
+   "planet": "moon",
+   "house": 2,
+   "theme": "用安穩感花錢",
+   "text": "月亮走過第 2 宮，安全感和金錢、物品連在一起。容易想用消費安撫心情，適合先記帳，再決定要不要買。",
+   "tip": "想買的東西先放進清單，明天再看。",
+   "basis": [
+    "planet.moon",
+    "house.2"
+   ]
+  },
+  {
+   "id": "moon-house-3",
+   "planet": "moon",
+   "house": 3,
+   "theme": "把話說清楚",
+   "text": "月亮走過第 3 宮，情緒容易跟著訊息起伏。適合回覆擱著的對話，也可以先問清楚，再下結論。",
+   "tip": "把一則拖延的訊息回完。",
+   "basis": [
+    "planet.moon",
+    "house.3"
+   ]
+  },
+  {
+   "id": "moon-house-4",
+   "planet": "moon",
+   "house": 4,
+   "theme": "回家充電",
+   "text": "月亮走過第 4 宮，對家和熟悉環境的需要變強。適合早點回家、煮點簡單的東西，讓住所成為情緒的避風港。",
+   "tip": "為自己準備一頓簡單的家常飯。",
+   "basis": [
+    "planet.moon",
+    "house.4"
+   ]
+  },
+  {
+   "id": "moon-house-5",
+   "planet": "moon",
+   "house": 5,
+   "theme": "讓心情玩一下",
+   "text": "月亮走過第 5 宮，情緒想透過玩樂和創作抒發。適合做點手作、唱歌或看喜歡的作品，戀愛上也容易心動。",
+   "tip": "做一件讓你笑出來的小事。",
+   "basis": [
+    "planet.moon",
+    "house.5"
+   ]
+  },
+  {
+   "id": "moon-house-6",
+   "planet": "moon",
+   "house": 6,
+   "theme": "照顧作息",
+   "text": "月亮走過第 6 宮，情緒和日常作息互相影響。適合把工作節奏放穩，按時吃飯、早點睡，用規律換來安心。",
+   "tip": "今天準時吃午餐。",
+   "basis": [
+    "planet.moon",
+    "house.6"
+   ]
+  },
+  {
+   "id": "moon-house-7",
+   "planet": "moon",
+   "house": 7,
+   "theme": "在關係裡被理解",
+   "text": "月亮走過第 7 宮，情緒容易隨伴侶或合作對象起伏。適合多聽對方的感受，也可以溫和說出自己需要的支持。",
+   "tip": "問身邊的人「你今天還好嗎」。",
+   "basis": [
+    "planet.moon",
+    "house.7"
+   ]
+  },
+  {
+   "id": "moon-house-8",
+   "planet": "moon",
+   "house": 8,
+   "theme": "誠實面對感受",
+   "text": "月亮走過第 8 宮，深層的情緒和信任議題浮現。適合和親近的人談共享資源或心裡的不安，不必急著有答案。",
+   "tip": "寫下一件最近一直在意的事。",
+   "basis": [
+    "planet.moon",
+    "house.8"
+   ]
+  },
+  {
+   "id": "moon-house-9",
+   "planet": "moon",
+   "house": 9,
+   "theme": "讓心去遠方",
+   "text": "月亮走過第 9 宮，情緒渴望新鮮和意義。適合看旅遊資料、上一堂課，或和人聊信念，替心情換個視野。",
+   "tip": "查一個你想去的地方。",
+   "basis": [
+    "planet.moon",
+    "house.9"
+   ]
+  },
+  {
+   "id": "moon-house-10",
+   "planet": "moon",
+   "house": 10,
+   "theme": "情緒穩住再上場",
+   "text": "月亮走過第 10 宮，情緒容易在工作場合被看見。適合在事業場合先穩住心情再發言，也可以留意自己在意誰的評價。",
+   "tip": "重要會議前先深呼吸三次。",
+   "basis": [
+    "planet.moon",
+    "house.10"
+   ]
+  },
+  {
+   "id": "moon-house-11",
+   "planet": "moon",
+   "house": 11,
+   "theme": "找朋友取暖",
+   "text": "月亮走過第 11 宮，和朋友、社群的連結帶來安全感。適合約朋友聊聊，也可以想想自己真正的願望是什麼。",
+   "tip": "約一位朋友這週見面。",
+   "basis": [
+    "planet.moon",
+    "house.11"
+   ]
+  },
+  {
+   "id": "moon-house-12",
+   "planet": "moon",
+   "house": 12,
+   "theme": "給自己獨處的時間",
+   "text": "月亮走過第 12 宮，情緒想退回內在。容易感到疲倦或敏感，適合獨處、早點休息，讓潛意識的訊息浮現。",
+   "tip": "今晚留半小時不看手機。",
+   "basis": [
+    "planet.moon",
+    "house.12"
+   ]
+  },
+  {
+   "id": "mercury-house-1",
+   "planet": "mercury",
+   "house": 1,
+   "theme": "說出你的想法",
+   "text": "水星走過第 1 宮，思考和表達變得靈活。適合自我介紹、更新個人檔案，把腦中的想法清楚說給別人聽。",
+   "tip": "更新一次你的自我介紹。",
+   "basis": [
+    "planet.mercury",
+    "house.1"
+   ]
+  },
+  {
+   "id": "mercury-house-2",
+   "planet": "mercury",
+   "house": 2,
+   "theme": "算清楚再交易",
+   "text": "水星走過第 2 宮，思緒常繞著收入和財物打轉。適合比價、整理帳目或談報酬，先算清楚再做交易決定。",
+   "tip": "比較一項常用支出的價格。",
+   "basis": [
+    "planet.mercury",
+    "house.2"
+   ]
+  },
+  {
+   "id": "mercury-house-3",
+   "planet": "mercury",
+   "house": 3,
+   "theme": "多問多學",
+   "text": "水星走過第 3 宮，溝通和學習進入順手狀態。適合寫作、上課、處理文件，也適合和手足或鄰居交換消息。",
+   "tip": "學一個新的小技巧並記下來。",
+   "basis": [
+    "planet.mercury",
+    "house.3"
+   ]
+  },
+  {
+   "id": "mercury-house-4",
+   "planet": "mercury",
+   "house": 4,
+   "theme": "和家人好好談",
+   "text": "水星走過第 4 宮，思考的焦點回到家庭和住所。適合討論家務分工、整理家裡文件，或聽長輩說說過去。",
+   "tip": "和家人確認一件家裡的安排。",
+   "basis": [
+    "planet.mercury",
+    "house.4"
+   ]
+  },
+  {
+   "id": "mercury-house-5",
+   "planet": "mercury",
+   "house": 5,
+   "theme": "用文字玩創作",
+   "text": "水星走過第 5 宮，思考帶著玩心。適合寫點創作、玩益智遊戲，戀愛中也容易用幽默的訊息拉近距離。",
+   "tip": "寫一段只給自己看的短文。",
+   "basis": [
+    "planet.mercury",
+    "house.5"
+   ]
+  },
+  {
+   "id": "mercury-house-6",
+   "planet": "mercury",
+   "house": 6,
+   "theme": "把流程理順",
+   "text": "水星走過第 6 宮，思緒集中在日常工作細節。適合整理流程、回覆郵件、排好作息表，把瑣事一次清掉。",
+   "tip": "一口氣清掉五封待回的信。",
+   "basis": [
+    "planet.mercury",
+    "house.6"
+   ]
+  },
+  {
+   "id": "mercury-house-7",
+   "planet": "mercury",
+   "house": 7,
+   "theme": "談出共識",
+   "text": "水星走過第 7 宮，溝通重心放在伴侶和合作對象。適合協商與簽約前的討論，也可以把彼此的期待說清楚。",
+   "tip": "把一個合作細節寫成文字確認。",
+   "basis": [
+    "planet.mercury",
+    "house.7"
+   ]
+  },
+  {
+   "id": "mercury-house-8",
+   "planet": "mercury",
+   "house": 8,
+   "theme": "讀懂細節",
+   "text": "水星走過第 8 宮，思考適合往深處挖。適合研究共享資源、保險或合約條款，也可以釐清一直沒說破的心事。",
+   "tip": "把一份合約或條款重讀一遍。",
+   "basis": [
+    "planet.mercury",
+    "house.8"
+   ]
+  },
+  {
+   "id": "mercury-house-9",
+   "planet": "mercury",
+   "house": 9,
+   "theme": "學新東西",
+   "text": "水星走過第 9 宮，求知欲被遠方的消息吸引。適合讀書、報名課程、規劃行程，也適合和人討論信念與觀點。",
+   "tip": "收藏一堂想上的課。",
+   "basis": [
+    "planet.mercury",
+    "house.9"
+   ]
+  },
+  {
+   "id": "mercury-house-10",
+   "planet": "mercury",
+   "house": 10,
+   "theme": "把專業說出來",
+   "text": "水星走過第 10 宮，溝通和事業目標緊密相連。適合簡報、寫企劃或和主管對話，讓專業能力被看見。",
+   "tip": "把工作進度寄給相關的人。",
+   "basis": [
+    "planet.mercury",
+    "house.10"
+   ]
+  },
+  {
+   "id": "mercury-house-11",
+   "planet": "mercury",
+   "house": 11,
+   "theme": "交換點子",
+   "text": "水星走過第 11 宮，朋友和社群裡的對話帶來靈感。適合參加討論、加入群組，把願望拆成可以討論的計畫。",
+   "tip": "在社群裡分享一個點子。",
+   "basis": [
+    "planet.mercury",
+    "house.11"
+   ]
+  },
+  {
+   "id": "mercury-house-12",
+   "planet": "mercury",
+   "house": 12,
+   "theme": "先想清楚再說",
+   "text": "水星走過第 12 宮，思緒偏向內在和潛意識。適合寫日記、冥想或安靜研究，重要訊息可以多想一下再送出。",
+   "tip": "把今天的煩惱寫在紙上。",
+   "basis": [
+    "planet.mercury",
+    "house.12"
+   ]
+  },
+  {
+   "id": "venus-house-1",
+   "planet": "venus",
+   "house": 1,
+   "theme": "讓自己好看",
+   "text": "金星走過第 1 宮，個人魅力和美感提升。適合打理外表、穿喜歡的衣服，用溫和的態度讓人更願意靠近。",
+   "tip": "穿一件讓你心情好的衣服。",
+   "basis": [
+    "planet.venus",
+    "house.1"
+   ]
+  },
+  {
+   "id": "venus-house-2",
+   "planet": "venus",
+   "house": 2,
+   "theme": "為喜歡的事花錢",
+   "text": "金星走過第 2 宮，享受和財物的議題變得明顯。適合買真正喜歡的小東西，也可以想想什麼讓你覺得有價值。",
+   "tip": "為自己買一樣小小的好東西。",
+   "basis": [
+    "planet.venus",
+    "house.2"
+   ]
+  },
+  {
+   "id": "venus-house-3",
+   "planet": "venus",
+   "house": 3,
+   "theme": "說好聽的話",
+   "text": "金星走過第 3 宮，溝通變得柔和有禮。適合傳一則感謝訊息、修補小誤會，學習和美感相關的事物也順手。",
+   "tip": "傳一則謝謝給幫過你的人。",
+   "basis": [
+    "planet.venus",
+    "house.3"
+   ]
+  },
+  {
+   "id": "venus-house-4",
+   "planet": "venus",
+   "house": 4,
+   "theme": "讓家更舒服",
+   "text": "金星走過第 4 宮，對美感的追求轉到家庭和住所。適合布置房間、和家人共度輕鬆時光，讓家變得更溫暖。",
+   "tip": "在房間放一樣讓你開心的東西。",
+   "basis": [
+    "planet.venus",
+    "house.4"
+   ]
+  },
+  {
+   "id": "venus-house-5",
+   "planet": "venus",
+   "house": 5,
+   "theme": "適合談戀愛",
+   "text": "金星走過第 5 宮，戀愛和玩樂的氣氛特別濃。適合約會、看展或投入創作，享受讓自己快樂的事情。",
+   "tip": "安排一個只為了開心的行程。",
+   "basis": [
+    "planet.venus",
+    "house.5"
+   ]
+  },
+  {
+   "id": "venus-house-6",
+   "planet": "venus",
+   "house": 6,
+   "theme": "在日常裡找美好",
+   "text": "金星走過第 6 宮，享受融入日常工作和作息。適合整理工作環境、和同事好好相處，用小儀式照顧身體。",
+   "tip": "替自己泡一杯好喝的飲料。",
+   "basis": [
+    "planet.venus",
+    "house.6"
+   ]
+  },
+  {
+   "id": "venus-house-7",
+   "planet": "venus",
+   "house": 7,
+   "theme": "關係變甜",
+   "text": "金星走過第 7 宮，伴侶與合作關係的互動變得和諧。適合表達欣賞、討論共同計畫，談合作也容易有共識。",
+   "tip": "具體說出你欣賞對方的一點。",
+   "basis": [
+    "planet.venus",
+    "house.7"
+   ]
+  },
+  {
+   "id": "venus-house-8",
+   "planet": "venus",
+   "house": 8,
+   "theme": "談信任與親密",
+   "text": "金星走過第 8 宮，愛情和共享資源的議題交織。適合加深信任、談清楚共同開銷，也可以感受親密關係的轉變。",
+   "tip": "和伴侶或家人聊聊共同開銷。",
+   "basis": [
+    "planet.venus",
+    "house.8"
+   ]
+  },
+  {
+   "id": "venus-house-9",
+   "planet": "venus",
+   "house": 9,
+   "theme": "欣賞遠方的美",
+   "text": "金星走過第 9 宮，美感和信念被遠方的事物吸引。適合規劃旅行、接觸異國文化，或上一堂藝術相關的課。",
+   "tip": "看一部其他國家的電影。",
+   "basis": [
+    "planet.venus",
+    "house.9"
+   ]
+  },
+  {
+   "id": "venus-house-10",
+   "planet": "venus",
+   "house": 10,
+   "theme": "用好人緣做事",
+   "text": "金星走過第 10 宮，魅力能幫助事業和名聲。適合在工作場合展現親和力，處理需要協調的業務也比較順。",
+   "tip": "稱讚一位同事做得好的地方。",
+   "basis": [
+    "planet.venus",
+    "house.10"
+   ]
+  },
+  {
+   "id": "venus-house-11",
+   "planet": "venus",
+   "house": 11,
+   "theme": "和朋友同樂",
+   "text": "金星走過第 11 宮，友情和社群生活帶來享受。適合參加聚會、和朋友一起做喜歡的事，願望也容易被支持。",
+   "tip": "和朋友約一頓好吃的。",
+   "basis": [
+    "planet.venus",
+    "house.11"
+   ]
+  },
+  {
+   "id": "venus-house-12",
+   "planet": "venus",
+   "house": 12,
+   "theme": "對自己溫柔",
+   "text": "金星走過第 12 宮，愛與享受轉向內在。適合獨處時聽音樂、泡澡，也容易有些心事想放在心底。",
+   "tip": "安排一段只屬於自己的放鬆時間。",
+   "basis": [
+    "planet.venus",
+    "house.12"
+   ]
+  },
+  {
+   "id": "mars-house-1",
+   "planet": "mars",
+   "house": 1,
+   "theme": "主動出擊",
+   "text": "火星走過第 1 宮，行動力和衝勁變強。適合開始新計畫、運動流汗，也可以留意語氣，別讓急躁變成衝突。",
+   "tip": "今天做一次讓自己流汗的運動。",
+   "basis": [
+    "planet.mars",
+    "house.1"
+   ]
+  },
+  {
+   "id": "mars-house-2",
+   "planet": "mars",
+   "house": 2,
+   "theme": "積極賺取",
+   "text": "火星走過第 2 宮，行動力集中在收入和財物上。適合爭取報酬、推進賺錢計畫，衝動消費則可以先緩一緩。",
+   "tip": "為一項收入目標踏出第一步。",
+   "basis": [
+    "planet.mars",
+    "house.2"
+   ]
+  },
+  {
+   "id": "mars-house-3",
+   "planet": "mars",
+   "house": 3,
+   "theme": "說話直接",
+   "text": "火星走過第 3 宮，溝通變得直接又快速。適合處理拖延的聯絡和文件，討論時可以留意別讓爭辯變成口角。",
+   "tip": "把一件拖延的聯絡今天搞定。",
+   "basis": [
+    "planet.mars",
+    "house.3"
+   ]
+  },
+  {
+   "id": "mars-house-4",
+   "planet": "mars",
+   "house": 4,
+   "theme": "動手整理家",
+   "text": "火星走過第 4 宮，能量灌注到家庭和住所。適合大掃除、搬動家具，家人之間若有摩擦，先降溫再談。",
+   "tip": "花二十分鐘清掉家裡一堆雜物。",
+   "basis": [
+    "planet.mars",
+    "house.4"
+   ]
+  },
+  {
+   "id": "mars-house-5",
+   "planet": "mars",
+   "house": 5,
+   "theme": "熱情投入",
+   "text": "火星走過第 5 宮，對戀愛、創作和玩樂的熱情升高。適合運動比賽或大膽創作，追求喜歡的人也比較敢行動。",
+   "tip": "做一件需要一點勇氣的有趣事。",
+   "basis": [
+    "planet.mars",
+    "house.5"
+   ]
+  },
+  {
+   "id": "mars-house-6",
+   "planet": "mars",
+   "house": 6,
+   "theme": "衝刺工作量",
+   "text": "火星走過第 6 宮，日常工作效率提升。適合一口氣處理累積的任務，也可以把多出來的精力放在規律運動。",
+   "tip": "先完成今天最難的那件工作。",
+   "basis": [
+    "planet.mars",
+    "house.6"
+   ]
+  },
+  {
+   "id": "mars-house-7",
+   "planet": "mars",
+   "house": 7,
+   "theme": "合作中的拉扯",
+   "text": "火星走過第 7 宮，伴侶和合作中容易出現競爭感。適合把分歧直接攤開談，也可以把對手當成激勵自己的力量。",
+   "tip": "爭論前先說好「各講三分鐘」。",
+   "basis": [
+    "planet.mars",
+    "house.7"
+   ]
+  },
+  {
+   "id": "mars-house-8",
+   "planet": "mars",
+   "house": 8,
+   "theme": "面對深層議題",
+   "text": "火星走過第 8 宮，行動力指向共享資源與深層轉變。適合處理共同帳務或拖延的難題，先確認彼此的界線。",
+   "tip": "處理一件一直逃避的麻煩事。",
+   "basis": [
+    "planet.mars",
+    "house.8"
+   ]
+  },
+  {
+   "id": "mars-house-9",
+   "planet": "mars",
+   "house": 9,
+   "theme": "為信念行動",
+   "text": "火星走過第 9 宮，對遠行和學習充滿衝勁。適合出發探索、報名有挑戰的課程，討論信念時也容易變得激動。",
+   "tip": "為一個想學的東西排出時間。",
+   "basis": [
+    "planet.mars",
+    "house.9"
+   ]
+  },
+  {
+   "id": "mars-house-10",
+   "planet": "mars",
+   "house": 10,
+   "theme": "爭取表現",
+   "text": "火星走過第 10 宮，事業企圖心強烈。適合推進重要專案、主動爭取機會，和上司相處時記得保持合作的姿態。",
+   "tip": "主動接下一項有挑戰的任務。",
+   "basis": [
+    "planet.mars",
+    "house.10"
+   ]
+  },
+  {
+   "id": "mars-house-11",
+   "planet": "mars",
+   "house": 11,
+   "theme": "帶動團體",
+   "text": "火星走過第 11 宮，在朋友和社群中更有行動力。適合發起活動、帶頭做事，意見不同時先理解大家共同的願望。",
+   "tip": "發起一個小小的揪團。",
+   "basis": [
+    "planet.mars",
+    "house.11"
+   ]
+  },
+  {
+   "id": "mars-house-12",
+   "planet": "mars",
+   "house": 12,
+   "theme": "把火氣收好",
+   "text": "火星走過第 12 宮，行動力轉向幕後。容易感到煩躁卻說不出原因，適合獨自運動或安靜處理隱藏的事。",
+   "tip": "用散步把悶住的情緒走掉。",
+   "basis": [
+    "planet.mars",
+    "house.12"
+   ]
+  },
+  {
+   "id": "jupiter-house-1",
+   "planet": "jupiter",
+   "house": 1,
+   "theme": "機會靠近你",
+   "text": "木星走過第 1 宮，自信和樂觀擴大。適合嘗試新的自我形象、主動爭取機會，只是承諾時記得量力而為。",
+   "tip": "答應一個能讓你成長的邀請。",
+   "basis": [
+    "planet.jupiter",
+    "house.1"
+   ]
+  },
+  {
+   "id": "jupiter-house-2",
+   "planet": "jupiter",
+   "house": 2,
+   "theme": "收入有空間",
+   "text": "木星走過第 2 宮，收入和財物的機會擴張。適合規劃長期的理財習慣、提升專業價值，花費上別太樂觀。",
+   "tip": "設定一個每月固定存下的小目標。",
+   "basis": [
+    "planet.jupiter",
+    "house.2"
+   ]
+  },
+  {
+   "id": "jupiter-house-3",
+   "planet": "jupiter",
+   "house": 3,
+   "theme": "學習的好時機",
+   "text": "木星走過第 3 宮，溝通和學習帶來機會。適合寫作、教學、拓展人脈，短程移動中也容易遇到好消息。",
+   "tip": "把學到的一件事分享給別人。",
+   "basis": [
+    "planet.jupiter",
+    "house.3"
+   ]
+  },
+  {
+   "id": "jupiter-house-4",
+   "planet": "jupiter",
+   "house": 4,
+   "theme": "家庭更寬敞",
+   "text": "木星走過第 4 宮，家庭和住所的議題擴展。適合討論搬家或改善居住空間，也容易從家人那裡得到支持。",
+   "tip": "想一個讓家更舒服的改善點子。",
+   "basis": [
+    "planet.jupiter",
+    "house.4"
+   ]
+  },
+  {
+   "id": "jupiter-house-5",
+   "planet": "jupiter",
+   "house": 5,
+   "theme": "盡情創作",
+   "text": "木星走過第 5 宮，戀愛、創作和玩樂的機會變多。適合發表作品、嘗試新嗜好，談戀愛也比較樂觀大方。",
+   "tip": "把一個創作點子做出初稿。",
+   "basis": [
+    "planet.jupiter",
+    "house.5"
+   ]
+  },
+  {
+   "id": "jupiter-house-6",
+   "planet": "jupiter",
+   "house": 6,
+   "theme": "工作有幫手",
+   "text": "木星走過第 6 宮，日常工作中容易出現改善的機會。適合學新工具、優化作息，也可以留意別把工作排太滿。",
+   "tip": "試用一個能省時間的新工具。",
+   "basis": [
+    "planet.jupiter",
+    "house.6"
+   ]
+  },
+  {
+   "id": "jupiter-house-7",
+   "planet": "jupiter",
+   "house": 7,
+   "theme": "好的合作",
+   "text": "木星走過第 7 宮，伴侶與合作關係帶來擴張。適合談合作、找夥伴，也容易遇到願意支持你的人。",
+   "tip": "向一位可能的夥伴提出合作想法。",
+   "basis": [
+    "planet.jupiter",
+    "house.7"
+   ]
+  },
+  {
+   "id": "jupiter-house-8",
+   "planet": "jupiter",
+   "house": 8,
+   "theme": "資源互相流動",
+   "text": "木星走過第 8 宮，共享資源與深層轉變帶來機會。適合談分潤、整理共同財務，也能從難關中長出新的信念。",
+   "tip": "整理一份和別人共用的資源清單。",
+   "basis": [
+    "planet.jupiter",
+    "house.8"
+   ]
+  },
+  {
+   "id": "jupiter-house-9",
+   "planet": "jupiter",
+   "house": 9,
+   "theme": "把世界看大",
+   "text": "木星走過第 9 宮，信念和遠行的渴望大幅擴展。適合規劃旅行、進修或研究哲學，視野打開得很快。",
+   "tip": "為一個想去的地方做旅費計畫。",
+   "basis": [
+    "planet.jupiter",
+    "house.9"
+   ]
+  },
+  {
+   "id": "jupiter-house-10",
+   "planet": "jupiter",
+   "house": 10,
+   "theme": "事業往上爬",
+   "text": "木星走過第 10 宮，事業和名聲有擴張的機會。適合爭取升遷、展示成果，也可以想想你想被怎樣記住。",
+   "tip": "把一項目標寫成明確的里程碑。",
+   "basis": [
+    "planet.jupiter",
+    "house.10"
+   ]
+  },
+  {
+   "id": "jupiter-house-11",
+   "planet": "jupiter",
+   "house": 11,
+   "theme": "貴人在群體裡",
+   "text": "木星走過第 11 宮，朋友和社群帶來機會，也有助於實現願望。適合參加活動、拓展人脈，大方說出夢想。",
+   "tip": "參加一個新的社群活動。",
+   "basis": [
+    "planet.jupiter",
+    "house.11"
+   ]
+  },
+  {
+   "id": "jupiter-house-12",
+   "planet": "jupiter",
+   "house": 12,
+   "theme": "內在的寬容",
+   "text": "木星走過第 12 宮，擴張的力量轉向內在。適合冥想、做志工或幫助別人，也容易在獨處時想通事情。",
+   "tip": "默默為別人做一件好事。",
+   "basis": [
+    "planet.jupiter",
+    "house.12"
+   ]
+  },
+  {
+   "id": "saturn-house-1",
+   "planet": "saturn",
+   "house": 1,
+   "theme": "把自己站穩",
+   "text": "土星走過第 1 宮，責任感讓你顯得更沉穩。適合設下個人界線、建立長期習慣，感到壓力時記得慢慢來。",
+   "tip": "選一個習慣連續做七天。",
+   "basis": [
+    "planet.saturn",
+    "house.1"
+   ]
+  },
+  {
+   "id": "saturn-house-2",
+   "planet": "saturn",
+   "house": 2,
+   "theme": "打好財務底子",
+   "text": "土星走過第 2 宮，收入和財物需要紀律。適合做預算、減少不必要的開銷，慢慢累積的價值比較踏實。",
+   "tip": "寫下這個月的預算上限。",
+   "basis": [
+    "planet.saturn",
+    "house.2"
+   ]
+  },
+  {
+   "id": "saturn-house-3",
+   "planet": "saturn",
+   "house": 3,
+   "theme": "說話要負責",
+   "text": "土星走過第 3 宮，溝通和學習需要耐心。適合準備考試、仔細核對文件，說出口的承諾也要記得兌現。",
+   "tip": "把重要文件再檢查一次。",
+   "basis": [
+    "planet.saturn",
+    "house.3"
+   ]
+  },
+  {
+   "id": "saturn-house-4",
+   "planet": "saturn",
+   "house": 4,
+   "theme": "家裡的責任",
+   "text": "土星走過第 4 宮，家庭和住所的責任變得明顯。適合處理房屋修繕或家人的安排，替家裡建立穩定的規則。",
+   "tip": "列出家裡待修的一件事並排時間。",
+   "basis": [
+    "planet.saturn",
+    "house.4"
+   ]
+  },
+  {
+   "id": "saturn-house-5",
+   "planet": "saturn",
+   "house": 5,
+   "theme": "認真對待喜歡的事",
+   "text": "土星走過第 5 宮，戀愛和創作需要時間沉澱。適合為興趣下功夫練習，感情上也容易想得比較謹慎。",
+   "tip": "為喜歡的興趣練習二十分鐘。",
+   "basis": [
+    "planet.saturn",
+    "house.5"
+   ]
+  },
+  {
+   "id": "saturn-house-6",
+   "planet": "saturn",
+   "house": 6,
+   "theme": "規律帶來成果",
+   "text": "土星走過第 6 宮，日常工作和作息需要紀律。適合建立固定流程、調整睡眠，照顧身體要靠長期累積。",
+   "tip": "設定今晚的固定就寢時間。",
+   "basis": [
+    "planet.saturn",
+    "house.6"
+   ]
+  },
+  {
+   "id": "saturn-house-7",
+   "planet": "saturn",
+   "house": 7,
+   "theme": "關係需要承諾",
+   "text": "土星走過第 7 宮，伴侶和合作中的責任浮現。適合談清楚彼此的期待與界線，穩定的關係需要時間經營。",
+   "tip": "和對方確認一件彼此的約定。",
+   "basis": [
+    "planet.saturn",
+    "house.7"
+   ]
+  },
+  {
+   "id": "saturn-house-8",
+   "planet": "saturn",
+   "house": 8,
+   "theme": "處理沉重的帳",
+   "text": "土星走過第 8 宮，共享資源和債務需要負責處理。適合整理共同帳務與還款計畫，也可以慢慢面對深層的恐懼。",
+   "tip": "把一筆共同支出的規則寫下來。",
+   "basis": [
+    "planet.saturn",
+    "house.8"
+   ]
+  },
+  {
+   "id": "saturn-house-9",
+   "planet": "saturn",
+   "house": 9,
+   "theme": "信念需要檢驗",
+   "text": "土星走過第 9 宮，學習和信念需要扎實功夫。適合長期進修、深入一個領域，遠行計畫也要多預留時間。",
+   "tip": "把一個學習目標排進行事曆。",
+   "basis": [
+    "planet.saturn",
+    "house.9"
+   ]
+  },
+  {
+   "id": "saturn-house-10",
+   "planet": "saturn",
+   "house": 10,
+   "theme": "責任與界線",
+   "text": "土星走過第 10 宮，事業和名聲伴隨更多責任。工作上想快速推進時，可以先把責任與界線談清楚。",
+   "tip": "和主管確認一件工作的權責範圍。",
+   "basis": [
+    "planet.saturn",
+    "house.10"
+   ]
+  },
+  {
+   "id": "saturn-house-11",
+   "planet": "saturn",
+   "house": 11,
+   "theme": "篩選人際圈",
+   "text": "土星走過第 11 宮，朋友和社群關係需要整理。適合把時間留給真正重要的人，願望也要拆成實際的步驟。",
+   "tip": "把一個願望拆成三個步驟。",
+   "basis": [
+    "planet.saturn",
+    "house.11"
+   ]
+  },
+  {
+   "id": "saturn-house-12",
+   "planet": "saturn",
+   "house": 12,
+   "theme": "安靜收尾",
+   "text": "土星走過第 12 宮，限制感轉向內在。適合獨處反思、處理隱藏的事，把舊的擔憂一件件收尾。",
+   "tip": "結束一件拖了很久的小事。",
+   "basis": [
+    "planet.saturn",
+    "house.12"
+   ]
+  },
+  {
+   "id": "uranus-house-1",
+   "planet": "uranus",
+   "house": 1,
+   "theme": "做不一樣的自己",
+   "text": "天王星走過第 1 宮，想要獨立和改變形象的念頭變強。適合嘗試新造型或新作風，別為了反叛而衝動。",
+   "tip": "換一條平常不走的路線。",
+   "basis": [
+    "planet.uranus",
+    "house.1"
+   ]
+  },
+  {
+   "id": "uranus-house-2",
+   "planet": "uranus",
+   "house": 2,
+   "theme": "用新方法理財",
+   "text": "天王星走過第 2 宮，收入和財物容易出現突變。適合嘗試新的收入方式或記帳工具，花錢時多留一點彈性。",
+   "tip": "試用一個新的記帳方式。",
+   "basis": [
+    "planet.uranus",
+    "house.2"
+   ]
+  },
+  {
+   "id": "uranus-house-3",
+   "planet": "uranus",
+   "house": 3,
+   "theme": "靈感跳出來",
+   "text": "天王星走過第 3 宮，思考和溝通充滿創新。適合腦力激盪、學新科技，對話中也容易冒出意外的點子。",
+   "tip": "把突然想到的點子記在手機裡。",
+   "basis": [
+    "planet.uranus",
+    "house.3"
+   ]
+  },
+  {
+   "id": "uranus-house-4",
+   "planet": "uranus",
+   "house": 4,
+   "theme": "家裡想變化",
+   "text": "天王星走過第 4 宮，家庭和住所想要改變。適合調整擺設或生活規則，家人間的突發狀況也可以彈性應對。",
+   "tip": "換一個家具或物品的位置。",
+   "basis": [
+    "planet.uranus",
+    "house.4"
+   ]
+  },
+  {
+   "id": "uranus-house-5",
+   "planet": "uranus",
+   "house": 5,
+   "theme": "玩點新花樣",
+   "text": "天王星走過第 5 宮，戀愛、創作和玩樂想要新鮮感。適合嘗試沒玩過的活動，感情上也容易被特別的人吸引。",
+   "tip": "嘗試一項從沒玩過的活動。",
+   "basis": [
+    "planet.uranus",
+    "house.5"
+   ]
+  },
+  {
+   "id": "uranus-house-6",
+   "planet": "uranus",
+   "house": 6,
+   "theme": "改造日常",
+   "text": "天王星走過第 6 宮，日常工作和作息想要突破。適合導入新工具、改變工作方式，也留意作息被打亂的情況。",
+   "tip": "用新方法處理一項例行工作。",
+   "basis": [
+    "planet.uranus",
+    "house.6"
+   ]
+  },
+  {
+   "id": "uranus-house-7",
+   "planet": "uranus",
+   "house": 7,
+   "theme": "關係需要空間",
+   "text": "天王星走過第 7 宮，伴侶和合作中渴望獨立。適合給彼此空間、嘗試新的合作模式，突然的變化先觀察再回應。",
+   "tip": "和對方談談各自需要的空間。",
+   "basis": [
+    "planet.uranus",
+    "house.7"
+   ]
+  },
+  {
+   "id": "uranus-house-8",
+   "planet": "uranus",
+   "house": 8,
+   "theme": "突破舊模式",
+   "text": "天王星走過第 8 宮，共享資源和深層議題可能突然轉變。適合重新檢視共同財務規則，舊的心結也容易解開。",
+   "tip": "檢查一項自動扣款是否還需要。",
+   "basis": [
+    "planet.uranus",
+    "house.8"
+   ]
+  },
+  {
+   "id": "uranus-house-9",
+   "planet": "uranus",
+   "house": 9,
+   "theme": "換個角度看世界",
+   "text": "天王星走過第 9 宮，信念和學習方向想要創新。適合接觸新觀點、計畫說走就走的旅程，但保留回程的彈性。",
+   "tip": "讀一個和你立場不同的觀點。",
+   "basis": [
+    "planet.uranus",
+    "house.9"
+   ]
+  },
+  {
+   "id": "uranus-house-10",
+   "planet": "uranus",
+   "house": 10,
+   "theme": "走自己的路",
+   "text": "天王星走過第 10 宮，事業和社會角色可能出現轉折。適合提出創新做法、思考轉型，重大決定先多收集資訊。",
+   "tip": "寫下一個想在工作上改變的地方。",
+   "basis": [
+    "planet.uranus",
+    "house.10"
+   ]
+  },
+  {
+   "id": "uranus-house-11",
+   "planet": "uranus",
+   "house": 11,
+   "theme": "志同道合",
+   "text": "天王星走過第 11 宮，朋友和社群帶來新鮮的刺激。適合認識不同領域的人、加入新群組，願望也可能換個樣子。",
+   "tip": "和一位不同領域的人聊聊天。",
+   "basis": [
+    "planet.uranus",
+    "house.11"
+   ]
+  },
+  {
+   "id": "uranus-house-12",
+   "planet": "uranus",
+   "house": 12,
+   "theme": "潛意識的閃光",
+   "text": "天王星走過第 12 宮，突變發生在內在和潛意識。適合安靜留意直覺和夢，也容易突然想通過去卡住的事。",
+   "tip": "醒來時記下你記得的夢。",
+   "basis": [
+    "planet.uranus",
+    "house.12"
+   ]
+  },
+  {
+   "id": "neptune-house-1",
+   "planet": "neptune",
+   "house": 1,
+   "theme": "跟著直覺走",
+   "text": "海王星走過第 1 宮，直覺和想像力變強，自我形象也比較模糊。適合藝術表達，做決定時多確認細節。",
+   "tip": "重要決定前先寫下事實清單。",
+   "basis": [
+    "planet.neptune",
+    "house.1"
+   ]
+  },
+  {
+   "id": "neptune-house-2",
+   "planet": "neptune",
+   "house": 2,
+   "theme": "看清錢的流向",
+   "text": "海王星走過第 2 宮，收入和財物的狀況容易模糊。適合把帳目寫清楚，夢想型的消費可以多想一下再付款。",
+   "tip": "把最近一週的花費記下來。",
+   "basis": [
+    "planet.neptune",
+    "house.2"
+   ]
+  },
+  {
+   "id": "neptune-house-3",
+   "planet": "neptune",
+   "house": 3,
+   "theme": "話要說明白",
+   "text": "海王星走過第 3 宮，溝通容易出現誤會，想像力卻很豐富。適合寫詩或創作，重要訊息記得再三確認。",
+   "tip": "重要的約定再傳一次文字確認。",
+   "basis": [
+    "planet.neptune",
+    "house.3"
+   ]
+  },
+  {
+   "id": "neptune-house-4",
+   "planet": "neptune",
+   "house": 4,
+   "theme": "家的夢想",
+   "text": "海王星走過第 4 宮，對家庭和住所抱有理想。適合想像理想的家，也可以留意家人之間沒說清楚的期待。",
+   "tip": "畫下你理想中的房間樣子。",
+   "basis": [
+    "planet.neptune",
+    "house.4"
+   ]
+  },
+  {
+   "id": "neptune-house-5",
+   "planet": "neptune",
+   "house": 5,
+   "theme": "浪漫的想像",
+   "text": "海王星走過第 5 宮，戀愛和創作充滿浪漫想像。適合寫作、音樂或繪畫，感情上可以分辨想像和現實。",
+   "tip": "用音樂或畫畫表達今天的心情。",
+   "basis": [
+    "planet.neptune",
+    "house.5"
+   ]
+  },
+  {
+   "id": "neptune-house-6",
+   "planet": "neptune",
+   "house": 6,
+   "theme": "溫柔照顧自己",
+   "text": "海王星走過第 6 宮，日常工作和作息容易變得鬆散。適合用直覺安排步調，也可以把容易忘記的事寫下來。",
+   "tip": "把待辦事項寫在顯眼的地方。",
+   "basis": [
+    "planet.neptune",
+    "house.6"
+   ]
+  },
+  {
+   "id": "neptune-house-7",
+   "planet": "neptune",
+   "house": 7,
+   "theme": "看清對方",
+   "text": "海王星走過第 7 宮，伴侶和合作關係容易帶著濾鏡。適合發揮同理心，談合作時把條件寫清楚會比較安心。",
+   "tip": "把一項合作條件寫成白紙黑字。",
+   "basis": [
+    "planet.neptune",
+    "house.7"
+   ]
+  },
+  {
+   "id": "neptune-house-8",
+   "planet": "neptune",
+   "house": 8,
+   "theme": "深層的直覺",
+   "text": "海王星走過第 8 宮，共享資源和深層情感的界線變模糊。適合留意直覺，共同財務則需要更清楚的紀錄。",
+   "tip": "核對一筆共同帳目的明細。",
+   "basis": [
+    "planet.neptune",
+    "house.8"
+   ]
+  },
+  {
+   "id": "neptune-house-9",
+   "planet": "neptune",
+   "house": 9,
+   "theme": "心靈的遠行",
+   "text": "海王星走過第 9 宮，夢想和信念想往遠方延伸。適合閱讀心靈或藝術類書籍，計畫旅行時再確認一次細節。",
+   "tip": "讀一本讓你感動的書幾頁。",
+   "basis": [
+    "planet.neptune",
+    "house.9"
+   ]
+  },
+  {
+   "id": "neptune-house-10",
+   "planet": "neptune",
+   "house": 10,
+   "theme": "夢想與事業",
+   "text": "海王星走過第 10 宮，事業方向帶著夢想色彩，也可能有點模糊。適合思考工作的意義，把目標寫具體。",
+   "tip": "把職涯夢想寫成一個具體目標。",
+   "basis": [
+    "planet.neptune",
+    "house.10"
+   ]
+  },
+  {
+   "id": "neptune-house-11",
+   "planet": "neptune",
+   "house": 11,
+   "theme": "共同的夢",
+   "text": "海王星走過第 11 宮，朋友和社群帶來理想與共鳴。適合參與公益或創作社群，對人的期待也可以實際一點。",
+   "tip": "參與一件你相信的公益小事。",
+   "basis": [
+    "planet.neptune",
+    "house.11"
+   ]
+  },
+  {
+   "id": "neptune-house-12",
+   "planet": "neptune",
+   "house": 12,
+   "theme": "靜下來聽內心",
+   "text": "海王星走過第 12 宮，直覺和潛意識特別活躍。適合冥想、獨處或做創作，容易感到疲倦時就早點休息。",
+   "tip": "安靜坐五分鐘，只注意呼吸。",
+   "basis": [
+    "planet.neptune",
+    "house.12"
+   ]
+  },
+  {
+   "id": "pluto-house-1",
+   "planet": "pluto",
+   "house": 1,
+   "theme": "重新定義自己",
+   "text": "冥王星走過第 1 宮，轉化的力量集中在自我。適合放下舊形象、重建生活方式，也可以留意對控制的執著。",
+   "tip": "放下一個不再適合你的習慣。",
+   "basis": [
+    "planet.pluto",
+    "house.1"
+   ]
+  },
+  {
+   "id": "pluto-house-2",
+   "planet": "pluto",
+   "house": 2,
+   "theme": "價值重整",
+   "text": "冥王星走過第 2 宮，收入和價值感面臨轉化。適合檢視對金錢的執著，把資源集中在真正重要的地方。",
+   "tip": "整理出一樣可以捨棄的物品。",
+   "basis": [
+    "planet.pluto",
+    "house.2"
+   ]
+  },
+  {
+   "id": "pluto-house-3",
+   "planet": "pluto",
+   "house": 3,
+   "theme": "說出深層的話",
+   "text": "冥王星走過第 3 宮，溝通和思考帶著穿透力。適合深入研究一個主題，對話中也可以留意別用言語控制別人。",
+   "tip": "深入查一個你好奇很久的問題。",
+   "basis": [
+    "planet.pluto",
+    "house.3"
+   ]
+  },
+  {
+   "id": "pluto-house-4",
+   "planet": "pluto",
+   "house": 4,
+   "theme": "家的轉化",
+   "text": "冥王星走過第 4 宮，家庭和根源的議題浮現。適合整理家族記憶、清理舊物，讓住所跟著你一起轉變。",
+   "tip": "清掉一箱很久沒用的舊東西。",
+   "basis": [
+    "planet.pluto",
+    "house.4"
+   ]
+  },
+  {
+   "id": "pluto-house-5",
+   "planet": "pluto",
+   "house": 5,
+   "theme": "全心投入",
+   "text": "冥王星走過第 5 宮，戀愛和創作的熱情很強烈。適合深度投入一項作品，感情上可以留意佔有欲帶來的壓力。",
+   "tip": "為一項作品專心投入一小時。",
+   "basis": [
+    "planet.pluto",
+    "house.5"
+   ]
+  },
+  {
+   "id": "pluto-house-6",
+   "planet": "pluto",
+   "house": 6,
+   "theme": "改掉舊習慣",
+   "text": "冥王星走過第 6 宮，日常工作和作息需要轉化。適合徹底改造工作流程，也可以戒掉一個消耗你的習慣。",
+   "tip": "刪掉一個消耗你時間的程式。",
+   "basis": [
+    "planet.pluto",
+    "house.6"
+   ]
+  },
+  {
+   "id": "pluto-house-7",
+   "planet": "pluto",
+   "house": 7,
+   "theme": "關係中的權力",
+   "text": "冥王星走過第 7 宮，伴侶和合作中的權力議題浮現。適合誠實談彼此的需求，讓關係走向更深的信任。",
+   "tip": "說出一個你在關係中的真正需要。",
+   "basis": [
+    "planet.pluto",
+    "house.7"
+   ]
+  },
+  {
+   "id": "pluto-house-8",
+   "planet": "pluto",
+   "house": 8,
+   "theme": "深層轉變",
+   "text": "冥王星走過第 8 宮，共享資源和深層轉變的力量很強。適合處理信任議題、整理共同財務，讓舊的模式結束。",
+   "tip": "取消一項不再需要的共同訂閱。",
+   "basis": [
+    "planet.pluto",
+    "house.8"
+   ]
+  },
+  {
+   "id": "pluto-house-9",
+   "planet": "pluto",
+   "house": 9,
+   "theme": "信念重塑",
+   "text": "冥王星走過第 9 宮，信念和世界觀面臨轉化。適合深入研究一門學問，也可以重新檢視一直相信的觀點。",
+   "tip": "寫下一個你最近改變的看法。",
+   "basis": [
+    "planet.pluto",
+    "house.9"
+   ]
+  },
+  {
+   "id": "pluto-house-10",
+   "planet": "pluto",
+   "house": 10,
+   "theme": "掌握方向盤",
+   "text": "冥王星走過第 10 宮，事業和社會角色的權力議題浮現。適合承擔影響力更大的位置，也想想追求權力的理由。",
+   "tip": "想清楚工作上最想掌握的一件事。",
+   "basis": [
+    "planet.pluto",
+    "house.10"
+   ]
+  },
+  {
+   "id": "pluto-house-11",
+   "planet": "pluto",
+   "house": 11,
+   "theme": "群體的力量",
+   "text": "冥王星走過第 11 宮，朋友和社群帶來深層的影響。適合思考自己在團體中的角色，願望也可能重新定義。",
+   "tip": "想想哪個群體真正讓你成長。",
+   "basis": [
+    "planet.pluto",
+    "house.11"
+   ]
+  },
+  {
+   "id": "pluto-house-12",
+   "planet": "pluto",
+   "house": 12,
+   "theme": "面對陰影",
+   "text": "冥王星走過第 12 宮，轉化發生在潛意識和隱藏的事。適合獨處反思、寫下內心的恐懼，慢慢放下舊的包袱。",
+   "tip": "寫下一個你想放下的擔憂。",
+   "basis": [
+    "planet.pluto",
+    "house.12"
+   ]
+  }
+ ],
+ "combo": [
+  {
+   "id": "combo-sun-moon-conj",
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "tone": "conj",
+   "text": "太陽與月亮相合，意志和情緒朝同一個方向，適合開始新的習慣。",
+   "basis": [
+    "planet.sun",
+    "planet.moon",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-sun-moon-flow",
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "tone": "flow",
+   "text": "太陽與月亮互相支持，想做的事和心裡的感受比較一致。",
+   "basis": [
+    "planet.sun",
+    "planet.moon",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-sun-moon-tense",
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "tone": "tense",
+   "text": "太陽與月亮形成張力，想要的和需要的有落差，可以先照顧感受。",
+   "basis": [
+    "planet.sun",
+    "planet.moon",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-sun-mercury-conj",
+   "planets": [
+    "sun",
+    "mercury"
+   ],
+   "tone": "conj",
+   "text": "太陽與水星相合，自我和想法緊密結合，適合清楚說出主張。",
+   "basis": [
+    "planet.sun",
+    "planet.mercury",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-sun-mercury-flow",
+   "planets": [
+    "sun",
+    "mercury"
+   ],
+   "tone": "flow",
+   "text": "太陽與水星順暢配合，表達自信又有條理，適合溝通協商。",
+   "basis": [
+    "planet.sun",
+    "planet.mercury",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-sun-mercury-tense",
+   "planets": [
+    "sun",
+    "mercury"
+   ],
+   "tone": "tense",
+   "text": "太陽與水星互相拉扯，想法容易太主觀，說話前可以多聽一句。",
+   "basis": [
+    "planet.sun",
+    "planet.mercury",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-sun-venus-conj",
+   "planets": [
+    "sun",
+    "venus"
+   ],
+   "tone": "conj",
+   "text": "太陽與金星相合，自我和美感、愛情融合，人緣和魅力都提升。",
+   "basis": [
+    "planet.sun",
+    "planet.venus",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-sun-venus-flow",
+   "planets": [
+    "sun",
+    "venus"
+   ],
+   "tone": "flow",
+   "text": "太陽與金星互相支持，享受和自信並行，適合表達好感。",
+   "basis": [
+    "planet.sun",
+    "planet.venus",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-sun-venus-tense",
+   "planets": [
+    "sun",
+    "venus"
+   ],
+   "tone": "tense",
+   "text": "太陽與金星形成張力，想被喜歡的心情和自我主張需要取捨。",
+   "basis": [
+    "planet.sun",
+    "planet.venus",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-sun-mars-conj",
+   "planets": [
+    "sun",
+    "mars"
+   ],
+   "tone": "conj",
+   "text": "太陽與火星相合，活力和行動力一起放大，適合衝刺目標。",
+   "basis": [
+    "planet.sun",
+    "planet.mars",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-sun-mars-flow",
+   "planets": [
+    "sun",
+    "mars"
+   ],
+   "tone": "flow",
+   "text": "太陽與火星順勢配合，有勇氣也有方向，適合主動爭取。",
+   "basis": [
+    "planet.sun",
+    "planet.mars",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-sun-mars-tense",
+   "planets": [
+    "sun",
+    "mars"
+   ],
+   "tone": "tense",
+   "text": "太陽與火星互相衝撞，好勝心容易變成衝突，留意急躁的語氣。",
+   "basis": [
+    "planet.sun",
+    "planet.mars",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-sun-jupiter-conj",
+   "planets": [
+    "sun",
+    "jupiter"
+   ],
+   "tone": "conj",
+   "text": "太陽與木星相合，自信和機會一起擴大，適合大方爭取。",
+   "basis": [
+    "planet.sun",
+    "planet.jupiter",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-sun-jupiter-flow",
+   "planets": [
+    "sun",
+    "jupiter"
+   ],
+   "tone": "flow",
+   "text": "太陽與木星互相支持，樂觀帶來機會，適合拓展計畫。",
+   "basis": [
+    "planet.sun",
+    "planet.jupiter",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-sun-jupiter-tense",
+   "planets": [
+    "sun",
+    "jupiter"
+   ],
+   "tone": "tense",
+   "text": "太陽與木星形成張力，容易過度樂觀或承諾太多，量力而為就好。",
+   "basis": [
+    "planet.sun",
+    "planet.jupiter",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-sun-saturn-conj",
+   "planets": [
+    "sun",
+    "saturn"
+   ],
+   "tone": "conj",
+   "text": "太陽與土星相合，自我和責任綁在一起，適合認真做長期規劃。",
+   "basis": [
+    "planet.sun",
+    "planet.saturn",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-sun-saturn-flow",
+   "planets": [
+    "sun",
+    "saturn"
+   ],
+   "tone": "flow",
+   "text": "太陽與土星互相支持，紀律讓努力穩穩累積，適合扎根。",
+   "basis": [
+    "planet.sun",
+    "planet.saturn",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-sun-saturn-tense",
+   "planets": [
+    "sun",
+    "saturn"
+   ],
+   "tone": "tense",
+   "text": "太陽與土星互相拉扯，容易感到被限制或壓力大，先完成一小步。",
+   "basis": [
+    "planet.sun",
+    "planet.saturn",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-sun-uranus-conj",
+   "planets": [
+    "sun",
+    "uranus"
+   ],
+   "tone": "conj",
+   "text": "太陽與天王星相合，想要獨立和改變的念頭被放大，適合嘗試新做法。",
+   "basis": [
+    "planet.sun",
+    "planet.uranus",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-sun-uranus-flow",
+   "planets": [
+    "sun",
+    "uranus"
+   ],
+   "tone": "flow",
+   "text": "太陽與天王星順暢配合，創新的點子容易被接受，適合突破慣例。",
+   "basis": [
+    "planet.sun",
+    "planet.uranus",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-sun-uranus-tense",
+   "planets": [
+    "sun",
+    "uranus"
+   ],
+   "tone": "tense",
+   "text": "太陽與天王星形成張力，突發變化容易打亂計畫，保留一點彈性。",
+   "basis": [
+    "planet.sun",
+    "planet.uranus",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-sun-neptune-conj",
+   "planets": [
+    "sun",
+    "neptune"
+   ],
+   "tone": "conj",
+   "text": "太陽與海王星相合，自我和夢想交融，靈感多但方向容易模糊。",
+   "basis": [
+    "planet.sun",
+    "planet.neptune",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-sun-neptune-flow",
+   "planets": [
+    "sun",
+    "neptune"
+   ],
+   "tone": "flow",
+   "text": "太陽與海王星互相支持，直覺和同理心變強，適合創作與助人。",
+   "basis": [
+    "planet.sun",
+    "planet.neptune",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-sun-neptune-tense",
+   "planets": [
+    "sun",
+    "neptune"
+   ],
+   "tone": "tense",
+   "text": "太陽與海王星互相拉扯，容易看不清目標，重要決定再確認一次。",
+   "basis": [
+    "planet.sun",
+    "planet.neptune",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-sun-pluto-conj",
+   "planets": [
+    "sun",
+    "pluto"
+   ],
+   "tone": "conj",
+   "text": "太陽與冥王星相合，意志力變得強烈，適合專注推動深層改變。",
+   "basis": [
+    "planet.sun",
+    "planet.pluto",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-sun-pluto-flow",
+   "planets": [
+    "sun",
+    "pluto"
+   ],
+   "tone": "flow",
+   "text": "太陽與冥王星順勢配合，執行力和影響力增強，適合處理難題。",
+   "basis": [
+    "planet.sun",
+    "planet.pluto",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-sun-pluto-tense",
+   "planets": [
+    "sun",
+    "pluto"
+   ],
+   "tone": "tense",
+   "text": "太陽與冥王星形成張力，權力和控制的議題浮現，可以先放鬆掌控。",
+   "basis": [
+    "planet.sun",
+    "planet.pluto",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-moon-mercury-conj",
+   "planets": [
+    "moon",
+    "mercury"
+   ],
+   "tone": "conj",
+   "text": "月亮與水星相合，感受和想法緊緊相連，適合把心情說出來。",
+   "basis": [
+    "planet.moon",
+    "planet.mercury",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-moon-mercury-flow",
+   "planets": [
+    "moon",
+    "mercury"
+   ],
+   "tone": "flow",
+   "text": "月亮與水星互相支持，情緒和理性配合良好，溝通更貼心。",
+   "basis": [
+    "planet.moon",
+    "planet.mercury",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-moon-mercury-tense",
+   "planets": [
+    "moon",
+    "mercury"
+   ],
+   "tone": "tense",
+   "text": "月亮與水星互相拉扯，心情容易影響判斷，重要的話可以晚點再說。",
+   "basis": [
+    "planet.moon",
+    "planet.mercury",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-moon-venus-conj",
+   "planets": [
+    "moon",
+    "venus"
+   ],
+   "tone": "conj",
+   "text": "月亮與金星相合，情緒柔軟又渴望享受，適合和喜歡的人相處。",
+   "basis": [
+    "planet.moon",
+    "planet.venus",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-moon-venus-flow",
+   "planets": [
+    "moon",
+    "venus"
+   ],
+   "tone": "flow",
+   "text": "月亮與金星互相支持，安全感和美好感受一起出現，適合放鬆。",
+   "basis": [
+    "planet.moon",
+    "planet.venus",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-moon-venus-tense",
+   "planets": [
+    "moon",
+    "venus"
+   ],
+   "tone": "tense",
+   "text": "月亮與金星形成張力，容易想用享受填補心情，留意衝動消費。",
+   "basis": [
+    "planet.moon",
+    "planet.venus",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-moon-mars-conj",
+   "planets": [
+    "moon",
+    "mars"
+   ],
+   "tone": "conj",
+   "text": "月亮與火星相合，情緒和行動一起升溫，有衝勁也容易急躁。",
+   "basis": [
+    "planet.moon",
+    "planet.mars",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-moon-mars-flow",
+   "planets": [
+    "moon",
+    "mars"
+   ],
+   "tone": "flow",
+   "text": "月亮與火星順勢配合，感覺對了就能立刻行動，適合處理待辦。",
+   "basis": [
+    "planet.moon",
+    "planet.mars",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-moon-mars-tense",
+   "planets": [
+    "moon",
+    "mars"
+   ],
+   "tone": "tense",
+   "text": "月亮與火星互相衝撞，情緒容易被激起，先冷靜再回應。",
+   "basis": [
+    "planet.moon",
+    "planet.mars",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-moon-jupiter-conj",
+   "planets": [
+    "moon",
+    "jupiter"
+   ],
+   "tone": "conj",
+   "text": "月亮與木星相合，心情開闊樂觀，容易感到被支持。",
+   "basis": [
+    "planet.moon",
+    "planet.jupiter",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-moon-jupiter-flow",
+   "planets": [
+    "moon",
+    "jupiter"
+   ],
+   "tone": "flow",
+   "text": "月亮與木星互相支持，安全感和信心增加，適合向人求助。",
+   "basis": [
+    "planet.moon",
+    "planet.jupiter",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-moon-jupiter-tense",
+   "planets": [
+    "moon",
+    "jupiter"
+   ],
+   "tone": "tense",
+   "text": "月亮與木星形成張力，情緒容易被放大，吃喝和花費可以適量。",
+   "basis": [
+    "planet.moon",
+    "planet.jupiter",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-moon-saturn-conj",
+   "planets": [
+    "moon",
+    "saturn"
+   ],
+   "tone": "conj",
+   "text": "月亮與土星相合，情緒比較沉重，適合安靜處理責任。",
+   "basis": [
+    "planet.moon",
+    "planet.saturn",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-moon-saturn-flow",
+   "planets": [
+    "moon",
+    "saturn"
+   ],
+   "tone": "flow",
+   "text": "月亮與土星互相支持，情緒穩定又有耐心，適合做需要專注的事。",
+   "basis": [
+    "planet.moon",
+    "planet.saturn",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-moon-saturn-tense",
+   "planets": [
+    "moon",
+    "saturn"
+   ],
+   "tone": "tense",
+   "text": "月亮與土星互相拉扯，容易感到孤單或有壓力，給自己一點溫柔。",
+   "basis": [
+    "planet.moon",
+    "planet.saturn",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-moon-uranus-conj",
+   "planets": [
+    "moon",
+    "uranus"
+   ],
+   "tone": "conj",
+   "text": "月亮與天王星相合，心情變化快，渴望自由和新鮮感。",
+   "basis": [
+    "planet.moon",
+    "planet.uranus",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-moon-uranus-flow",
+   "planets": [
+    "moon",
+    "uranus"
+   ],
+   "tone": "flow",
+   "text": "月亮與天王星順暢配合，直覺靈活，適合臨時調整計畫。",
+   "basis": [
+    "planet.moon",
+    "planet.uranus",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-moon-uranus-tense",
+   "planets": [
+    "moon",
+    "uranus"
+   ],
+   "tone": "tense",
+   "text": "月亮與天王星形成張力，情緒起伏比較突然，行程記得保留緩衝。",
+   "basis": [
+    "planet.moon",
+    "planet.uranus",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-moon-neptune-conj",
+   "planets": [
+    "moon",
+    "neptune"
+   ],
+   "tone": "conj",
+   "text": "月亮與海王星相合，感受細膩又敏感，適合創作和放空。",
+   "basis": [
+    "planet.moon",
+    "planet.neptune",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-moon-neptune-flow",
+   "planets": [
+    "moon",
+    "neptune"
+   ],
+   "tone": "flow",
+   "text": "月亮與海王星互相支持，同理心變強，適合陪伴和傾聽。",
+   "basis": [
+    "planet.moon",
+    "planet.neptune",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-moon-neptune-tense",
+   "planets": [
+    "moon",
+    "neptune"
+   ],
+   "tone": "tense",
+   "text": "月亮與海王星互相拉扯，容易想太多或界線模糊，先確認事實。",
+   "basis": [
+    "planet.moon",
+    "planet.neptune",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-moon-pluto-conj",
+   "planets": [
+    "moon",
+    "pluto"
+   ],
+   "tone": "conj",
+   "text": "月亮與冥王星相合，情緒深刻又強烈，適合面對真實的感受。",
+   "basis": [
+    "planet.moon",
+    "planet.pluto",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-moon-pluto-flow",
+   "planets": [
+    "moon",
+    "pluto"
+   ],
+   "tone": "flow",
+   "text": "月亮與冥王星順勢配合，能看穿表面的情緒，適合深談。",
+   "basis": [
+    "planet.moon",
+    "planet.pluto",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-moon-pluto-tense",
+   "planets": [
+    "moon",
+    "pluto"
+   ],
+   "tone": "tense",
+   "text": "月亮與冥王星形成張力，安全感被挑動，留意控制或嫉妒的情緒。",
+   "basis": [
+    "planet.moon",
+    "planet.pluto",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-mercury-venus-conj",
+   "planets": [
+    "mercury",
+    "venus"
+   ],
+   "tone": "conj",
+   "text": "水星與金星相合，說話溫和又有美感，適合寫情書或談合作。",
+   "basis": [
+    "planet.mercury",
+    "planet.venus",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-mercury-venus-flow",
+   "planets": [
+    "mercury",
+    "venus"
+   ],
+   "tone": "flow",
+   "text": "水星與金星互相支持，溝通圓融，適合協調和社交。",
+   "basis": [
+    "planet.mercury",
+    "planet.venus",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-mercury-venus-tense",
+   "planets": [
+    "mercury",
+    "venus"
+   ],
+   "tone": "tense",
+   "text": "水星與金星形成張力，想說好聽話卻可能說不清，重點要講明白。",
+   "basis": [
+    "planet.mercury",
+    "planet.venus",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-mercury-mars-conj",
+   "planets": [
+    "mercury",
+    "mars"
+   ],
+   "tone": "conj",
+   "text": "水星與火星相合，思考快又直接，適合辯論和解決問題。",
+   "basis": [
+    "planet.mercury",
+    "planet.mars",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-mercury-mars-flow",
+   "planets": [
+    "mercury",
+    "mars"
+   ],
+   "tone": "flow",
+   "text": "水星與火星順勢配合，想到就能做到，適合處理文件和雜事。",
+   "basis": [
+    "planet.mercury",
+    "planet.mars",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-mercury-mars-tense",
+   "planets": [
+    "mercury",
+    "mars"
+   ],
+   "tone": "tense",
+   "text": "水星與火星互相衝撞，言語容易帶刺，訊息送出前再讀一遍。",
+   "basis": [
+    "planet.mercury",
+    "planet.mars",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-mercury-jupiter-conj",
+   "planets": [
+    "mercury",
+    "jupiter"
+   ],
+   "tone": "conj",
+   "text": "水星與木星相合，思考變得宏觀，適合學習和規劃大方向。",
+   "basis": [
+    "planet.mercury",
+    "planet.jupiter",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-mercury-jupiter-flow",
+   "planets": [
+    "mercury",
+    "jupiter"
+   ],
+   "tone": "flow",
+   "text": "水星與木星互相支持，好消息和好點子容易出現，適合交流。",
+   "basis": [
+    "planet.mercury",
+    "planet.jupiter",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-mercury-jupiter-tense",
+   "planets": [
+    "mercury",
+    "jupiter"
+   ],
+   "tone": "tense",
+   "text": "水星與木星形成張力，容易忽略細節或說太多，記得核對重點。",
+   "basis": [
+    "planet.mercury",
+    "planet.jupiter",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-mercury-saturn-conj",
+   "planets": [
+    "mercury",
+    "saturn"
+   ],
+   "tone": "conj",
+   "text": "水星與土星相合，思考嚴謹專注，適合處理需要耐心的工作。",
+   "basis": [
+    "planet.mercury",
+    "planet.saturn",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-mercury-saturn-flow",
+   "planets": [
+    "mercury",
+    "saturn"
+   ],
+   "tone": "flow",
+   "text": "水星與土星互相支持，判斷務實穩健，適合做計畫和核對文件。",
+   "basis": [
+    "planet.mercury",
+    "planet.saturn",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-mercury-saturn-tense",
+   "planets": [
+    "mercury",
+    "saturn"
+   ],
+   "tone": "tense",
+   "text": "水星與土星互相拉扯，溝通容易卡住或想得太悲觀，一步步釐清。",
+   "basis": [
+    "planet.mercury",
+    "planet.saturn",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-mercury-uranus-conj",
+   "planets": [
+    "mercury",
+    "uranus"
+   ],
+   "tone": "conj",
+   "text": "水星與天王星相合，靈感突然湧現，適合腦力激盪。",
+   "basis": [
+    "planet.mercury",
+    "planet.uranus",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-mercury-uranus-flow",
+   "planets": [
+    "mercury",
+    "uranus"
+   ],
+   "tone": "flow",
+   "text": "水星與天王星順暢配合，新想法容易被理解，適合學新科技。",
+   "basis": [
+    "planet.mercury",
+    "planet.uranus",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-mercury-uranus-tense",
+   "planets": [
+    "mercury",
+    "uranus"
+   ],
+   "tone": "tense",
+   "text": "水星與天王星形成張力，想法跳太快或訊息突然變動，先確認再行動。",
+   "basis": [
+    "planet.mercury",
+    "planet.uranus",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-mercury-neptune-conj",
+   "planets": [
+    "mercury",
+    "neptune"
+   ],
+   "tone": "conj",
+   "text": "水星與海王星相合，想像力豐富但邏輯模糊，適合創作。",
+   "basis": [
+    "planet.mercury",
+    "planet.neptune",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-mercury-neptune-flow",
+   "planets": [
+    "mercury",
+    "neptune"
+   ],
+   "tone": "flow",
+   "text": "水星與海王星互相支持，直覺和思考結合，適合寫作與藝術。",
+   "basis": [
+    "planet.mercury",
+    "planet.neptune",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-mercury-neptune-tense",
+   "planets": [
+    "mercury",
+    "neptune"
+   ],
+   "tone": "tense",
+   "text": "水星與海王星互相拉扯，容易誤會或聽錯訊息，重要的事寫下來。",
+   "basis": [
+    "planet.mercury",
+    "planet.neptune",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-mercury-pluto-conj",
+   "planets": [
+    "mercury",
+    "pluto"
+   ],
+   "tone": "conj",
+   "text": "水星與冥王星相合，思考深入而專注，適合研究和調查。",
+   "basis": [
+    "planet.mercury",
+    "planet.pluto",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-mercury-pluto-flow",
+   "planets": [
+    "mercury",
+    "pluto"
+   ],
+   "tone": "flow",
+   "text": "水星與冥王星順勢配合，說話有說服力，適合談判。",
+   "basis": [
+    "planet.mercury",
+    "planet.pluto",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-mercury-pluto-tense",
+   "planets": [
+    "mercury",
+    "pluto"
+   ],
+   "tone": "tense",
+   "text": "水星與冥王星形成張力，言語容易變成權力拉扯，別急著說服別人。",
+   "basis": [
+    "planet.mercury",
+    "planet.pluto",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-venus-mars-conj",
+   "planets": [
+    "venus",
+    "mars"
+   ],
+   "tone": "conj",
+   "text": "金星與火星相合，愛情和行動一起升溫，吸引力變強。",
+   "basis": [
+    "planet.venus",
+    "planet.mars",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-venus-mars-flow",
+   "planets": [
+    "venus",
+    "mars"
+   ],
+   "tone": "flow",
+   "text": "金星與火星互相支持，熱情和溫柔平衡，適合約會和創作。",
+   "basis": [
+    "planet.venus",
+    "planet.mars",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-venus-mars-tense",
+   "planets": [
+    "venus",
+    "mars"
+   ],
+   "tone": "tense",
+   "text": "金星與火星互相衝撞，想要的和想給的不同步，先聽聽彼此需求。",
+   "basis": [
+    "planet.venus",
+    "planet.mars",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-venus-jupiter-conj",
+   "planets": [
+    "venus",
+    "jupiter"
+   ],
+   "tone": "conj",
+   "text": "金星與木星相合，享受和機會一起擴大，適合社交和慶祝。",
+   "basis": [
+    "planet.venus",
+    "planet.jupiter",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-venus-jupiter-flow",
+   "planets": [
+    "venus",
+    "jupiter"
+   ],
+   "tone": "flow",
+   "text": "金星與木星互相支持，人緣和機會都不錯，適合談合作。",
+   "basis": [
+    "planet.venus",
+    "planet.jupiter",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-venus-jupiter-tense",
+   "planets": [
+    "venus",
+    "jupiter"
+   ],
+   "tone": "tense",
+   "text": "金星與木星形成張力，容易過度享受或花太多，適量就好。",
+   "basis": [
+    "planet.venus",
+    "planet.jupiter",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-venus-saturn-conj",
+   "planets": [
+    "venus",
+    "saturn"
+   ],
+   "tone": "conj",
+   "text": "金星與土星相合，愛情和責任結合，適合認真談承諾。",
+   "basis": [
+    "planet.venus",
+    "planet.saturn",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-venus-saturn-flow",
+   "planets": [
+    "venus",
+    "saturn"
+   ],
+   "tone": "flow",
+   "text": "金星與土星互相支持，關係穩定踏實，適合經營長期的感情。",
+   "basis": [
+    "planet.venus",
+    "planet.saturn",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-venus-saturn-tense",
+   "planets": [
+    "venus",
+    "saturn"
+   ],
+   "tone": "tense",
+   "text": "金星與土星互相拉扯，容易覺得不被重視或關係冷淡，耐心表達需要。",
+   "basis": [
+    "planet.venus",
+    "planet.saturn",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-venus-uranus-conj",
+   "planets": [
+    "venus",
+    "uranus"
+   ],
+   "tone": "conj",
+   "text": "金星與天王星相合，愛情和美感渴望新鮮，容易遇到意外的吸引。",
+   "basis": [
+    "planet.venus",
+    "planet.uranus",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-venus-uranus-flow",
+   "planets": [
+    "venus",
+    "uranus"
+   ],
+   "tone": "flow",
+   "text": "金星與天王星順暢配合，關係裡有新意，適合嘗試新活動。",
+   "basis": [
+    "planet.venus",
+    "planet.uranus",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-venus-uranus-tense",
+   "planets": [
+    "venus",
+    "uranus"
+   ],
+   "tone": "tense",
+   "text": "金星與天王星形成張力，感情或計畫容易突然變動，給彼此空間。",
+   "basis": [
+    "planet.venus",
+    "planet.uranus",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-venus-neptune-conj",
+   "planets": [
+    "venus",
+    "neptune"
+   ],
+   "tone": "conj",
+   "text": "金星與海王星相合，浪漫和夢想交融，適合藝術與欣賞美。",
+   "basis": [
+    "planet.venus",
+    "planet.neptune",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-venus-neptune-flow",
+   "planets": [
+    "venus",
+    "neptune"
+   ],
+   "tone": "flow",
+   "text": "金星與海王星互相支持，溫柔和同理心增加，適合修補關係。",
+   "basis": [
+    "planet.venus",
+    "planet.neptune",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-venus-neptune-tense",
+   "planets": [
+    "venus",
+    "neptune"
+   ],
+   "tone": "tense",
+   "text": "金星與海王星互相拉扯，容易把人想得太美，留意現實面。",
+   "basis": [
+    "planet.venus",
+    "planet.neptune",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-venus-pluto-conj",
+   "planets": [
+    "venus",
+    "pluto"
+   ],
+   "tone": "conj",
+   "text": "金星與冥王星相合，愛情變得強烈深刻，渴望真正的連結。",
+   "basis": [
+    "planet.venus",
+    "planet.pluto",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-venus-pluto-flow",
+   "planets": [
+    "venus",
+    "pluto"
+   ],
+   "tone": "flow",
+   "text": "金星與冥王星順勢配合，關係能走向更深的信任與轉化。",
+   "basis": [
+    "planet.venus",
+    "planet.pluto",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-venus-pluto-tense",
+   "planets": [
+    "venus",
+    "pluto"
+   ],
+   "tone": "tense",
+   "text": "金星與冥王星形成張力，佔有欲或嫉妒容易被挑起，先誠實面對自己。",
+   "basis": [
+    "planet.venus",
+    "planet.pluto",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-mars-jupiter-conj",
+   "planets": [
+    "mars",
+    "jupiter"
+   ],
+   "tone": "conj",
+   "text": "火星與木星相合，行動力和機會一起放大，適合大膽出擊。",
+   "basis": [
+    "planet.mars",
+    "planet.jupiter",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-mars-jupiter-flow",
+   "planets": [
+    "mars",
+    "jupiter"
+   ],
+   "tone": "flow",
+   "text": "火星與木星互相支持，衝勁有方向，適合推動計畫。",
+   "basis": [
+    "planet.mars",
+    "planet.jupiter",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-mars-jupiter-tense",
+   "planets": [
+    "mars",
+    "jupiter"
+   ],
+   "tone": "tense",
+   "text": "火星與木星形成張力，容易衝太快或冒太大的險，先評估再行動。",
+   "basis": [
+    "planet.mars",
+    "planet.jupiter",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-mars-saturn-conj",
+   "planets": [
+    "mars",
+    "saturn"
+   ],
+   "tone": "conj",
+   "text": "火星與土星相合，行動被責任約束，適合踏實地做難事。",
+   "basis": [
+    "planet.mars",
+    "planet.saturn",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-mars-saturn-flow",
+   "planets": [
+    "mars",
+    "saturn"
+   ],
+   "tone": "flow",
+   "text": "火星與土星互相支持，衝勁和紀律合作，適合長期耕耘。",
+   "basis": [
+    "planet.mars",
+    "planet.saturn",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-mars-saturn-tense",
+   "planets": [
+    "mars",
+    "saturn"
+   ],
+   "tone": "tense",
+   "text": "火星與土星互相拉扯，想衝卻被卡住，容易感到挫折，放慢步調。",
+   "basis": [
+    "planet.mars",
+    "planet.saturn",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-mars-uranus-conj",
+   "planets": [
+    "mars",
+    "uranus"
+   ],
+   "tone": "conj",
+   "text": "火星與天王星相合，行動突然又大膽，適合突破，也記得注意安全。",
+   "basis": [
+    "planet.mars",
+    "planet.uranus",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-mars-uranus-flow",
+   "planets": [
+    "mars",
+    "uranus"
+   ],
+   "tone": "flow",
+   "text": "火星與天王星順暢配合，反應快又有創意，適合處理突發狀況。",
+   "basis": [
+    "planet.mars",
+    "planet.uranus",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-mars-uranus-tense",
+   "planets": [
+    "mars",
+    "uranus"
+   ],
+   "tone": "tense",
+   "text": "火星與天王星形成張力，衝動和突發狀況增加，動作放慢一點。",
+   "basis": [
+    "planet.mars",
+    "planet.uranus",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-mars-neptune-conj",
+   "planets": [
+    "mars",
+    "neptune"
+   ],
+   "tone": "conj",
+   "text": "火星與海王星相合，行動被夢想帶動，方向卻可能模糊。",
+   "basis": [
+    "planet.mars",
+    "planet.neptune",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-mars-neptune-flow",
+   "planets": [
+    "mars",
+    "neptune"
+   ],
+   "tone": "flow",
+   "text": "火星與海王星互相支持，直覺引導行動，適合藝術和助人。",
+   "basis": [
+    "planet.mars",
+    "planet.neptune",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-mars-neptune-tense",
+   "planets": [
+    "mars",
+    "neptune"
+   ],
+   "tone": "tense",
+   "text": "火星與海王星互相拉扯，容易提不起勁或白忙一場，先確認目標。",
+   "basis": [
+    "planet.mars",
+    "planet.neptune",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-mars-pluto-conj",
+   "planets": [
+    "mars",
+    "pluto"
+   ],
+   "tone": "conj",
+   "text": "火星與冥王星相合，行動力強烈而專注，適合處理艱難任務。",
+   "basis": [
+    "planet.mars",
+    "planet.pluto",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-mars-pluto-flow",
+   "planets": [
+    "mars",
+    "pluto"
+   ],
+   "tone": "flow",
+   "text": "火星與冥王星順勢配合，意志堅定，適合推動深層改變。",
+   "basis": [
+    "planet.mars",
+    "planet.pluto",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-mars-pluto-tense",
+   "planets": [
+    "mars",
+    "pluto"
+   ],
+   "tone": "tense",
+   "text": "火星與冥王星形成張力，競爭和衝突容易升高，避免硬碰硬。",
+   "basis": [
+    "planet.mars",
+    "planet.pluto",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-jupiter-saturn-conj",
+   "planets": [
+    "jupiter",
+    "saturn"
+   ],
+   "tone": "conj",
+   "text": "木星與土星相合，擴張和責任重新整合，適合規劃長期方向。",
+   "basis": [
+    "planet.jupiter",
+    "planet.saturn",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-jupiter-saturn-flow",
+   "planets": [
+    "jupiter",
+    "saturn"
+   ],
+   "tone": "flow",
+   "text": "木星與土星互相支持，機會和紀律並行，適合穩健擴展。",
+   "basis": [
+    "planet.jupiter",
+    "planet.saturn",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-jupiter-saturn-tense",
+   "planets": [
+    "jupiter",
+    "saturn"
+   ],
+   "tone": "tense",
+   "text": "木星與土星互相拉扯，想前進又怕風險，在樂觀與保守間找平衡。",
+   "basis": [
+    "planet.jupiter",
+    "planet.saturn",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-jupiter-uranus-conj",
+   "planets": [
+    "jupiter",
+    "uranus"
+   ],
+   "tone": "conj",
+   "text": "木星與天王星相合，機會帶著意外，適合嘗試創新的計畫。",
+   "basis": [
+    "planet.jupiter",
+    "planet.uranus",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-jupiter-uranus-flow",
+   "planets": [
+    "jupiter",
+    "uranus"
+   ],
+   "tone": "flow",
+   "text": "木星與天王星順暢配合，突破帶來機會，適合接受新挑戰。",
+   "basis": [
+    "planet.jupiter",
+    "planet.uranus",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-jupiter-uranus-tense",
+   "planets": [
+    "jupiter",
+    "uranus"
+   ],
+   "tone": "tense",
+   "text": "木星與天王星形成張力，機會來得突然也走得快，別太衝動。",
+   "basis": [
+    "planet.jupiter",
+    "planet.uranus",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-jupiter-neptune-conj",
+   "planets": [
+    "jupiter",
+    "neptune"
+   ],
+   "tone": "conj",
+   "text": "木星與海王星相合，信念和夢想一起擴大，適合靈性與藝術。",
+   "basis": [
+    "planet.jupiter",
+    "planet.neptune",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-jupiter-neptune-flow",
+   "planets": [
+    "jupiter",
+    "neptune"
+   ],
+   "tone": "flow",
+   "text": "木星與海王星互相支持，理想和同理心增加，適合參與公益。",
+   "basis": [
+    "planet.jupiter",
+    "planet.neptune",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-jupiter-neptune-tense",
+   "planets": [
+    "jupiter",
+    "neptune"
+   ],
+   "tone": "tense",
+   "text": "木星與海王星互相拉扯，容易過度理想化，承諾前看清楚條件。",
+   "basis": [
+    "planet.jupiter",
+    "planet.neptune",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-jupiter-pluto-conj",
+   "planets": [
+    "jupiter",
+    "pluto"
+   ],
+   "tone": "conj",
+   "text": "木星與冥王星相合，機會和影響力一起擴大，適合規劃大型目標。",
+   "basis": [
+    "planet.jupiter",
+    "planet.pluto",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-jupiter-pluto-flow",
+   "planets": [
+    "jupiter",
+    "pluto"
+   ],
+   "tone": "flow",
+   "text": "木星與冥王星順勢配合，資源容易集中，適合推動重要計畫。",
+   "basis": [
+    "planet.jupiter",
+    "planet.pluto",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-jupiter-pluto-tense",
+   "planets": [
+    "jupiter",
+    "pluto"
+   ],
+   "tone": "tense",
+   "text": "木星與冥王星形成張力，野心和控制欲變強，留意分寸。",
+   "basis": [
+    "planet.jupiter",
+    "planet.pluto",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-saturn-uranus-conj",
+   "planets": [
+    "saturn",
+    "uranus"
+   ],
+   "tone": "conj",
+   "text": "土星與天王星相合，舊規則和新做法相遇，適合改造制度。",
+   "basis": [
+    "planet.saturn",
+    "planet.uranus",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-saturn-uranus-flow",
+   "planets": [
+    "saturn",
+    "uranus"
+   ],
+   "tone": "flow",
+   "text": "土星與天王星順暢配合，創新也能穩穩落地，適合改革。",
+   "basis": [
+    "planet.saturn",
+    "planet.uranus",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-saturn-uranus-tense",
+   "planets": [
+    "saturn",
+    "uranus"
+   ],
+   "tone": "tense",
+   "text": "土星與天王星互相拉扯，想維持現狀和想改變的力量衝突，找折衷點。",
+   "basis": [
+    "planet.saturn",
+    "planet.uranus",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-saturn-neptune-conj",
+   "planets": [
+    "saturn",
+    "neptune"
+   ],
+   "tone": "conj",
+   "text": "土星與海王星相合，夢想需要面對現實，適合把理想落實。",
+   "basis": [
+    "planet.saturn",
+    "planet.neptune",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-saturn-neptune-flow",
+   "planets": [
+    "saturn",
+    "neptune"
+   ],
+   "tone": "flow",
+   "text": "土星與海王星互相支持，直覺和紀律合作，適合長期創作。",
+   "basis": [
+    "planet.saturn",
+    "planet.neptune",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-saturn-neptune-tense",
+   "planets": [
+    "saturn",
+    "neptune"
+   ],
+   "tone": "tense",
+   "text": "土星與海王星互相拉扯，現實和理想落差大，先做一個小目標。",
+   "basis": [
+    "planet.saturn",
+    "planet.neptune",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-saturn-pluto-conj",
+   "planets": [
+    "saturn",
+    "pluto"
+   ],
+   "tone": "conj",
+   "text": "土星與冥王星相合，責任和轉化的壓力很深，適合重建結構。",
+   "basis": [
+    "planet.saturn",
+    "planet.pluto",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-saturn-pluto-flow",
+   "planets": [
+    "saturn",
+    "pluto"
+   ],
+   "tone": "flow",
+   "text": "土星與冥王星順勢配合，能耐心完成深層改變。",
+   "basis": [
+    "planet.saturn",
+    "planet.pluto",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-saturn-pluto-tense",
+   "planets": [
+    "saturn",
+    "pluto"
+   ],
+   "tone": "tense",
+   "text": "土星與冥王星形成張力，壓力和權力議題交織，穩住步調。",
+   "basis": [
+    "planet.saturn",
+    "planet.pluto",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-uranus-neptune-conj",
+   "planets": [
+    "uranus",
+    "neptune"
+   ],
+   "tone": "conj",
+   "text": "天王星與海王星相合，創新和夢想交融，靈感很多。",
+   "basis": [
+    "planet.uranus",
+    "planet.neptune",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-uranus-neptune-flow",
+   "planets": [
+    "uranus",
+    "neptune"
+   ],
+   "tone": "flow",
+   "text": "天王星與海王星互相支持，直覺帶來新點子，適合創作。",
+   "basis": [
+    "planet.uranus",
+    "planet.neptune",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-uranus-neptune-tense",
+   "planets": [
+    "uranus",
+    "neptune"
+   ],
+   "tone": "tense",
+   "text": "天王星與海王星互相拉扯，變化和模糊同時出現，先穩住核心。",
+   "basis": [
+    "planet.uranus",
+    "planet.neptune",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-uranus-pluto-conj",
+   "planets": [
+    "uranus",
+    "pluto"
+   ],
+   "tone": "conj",
+   "text": "天王星與冥王星相合，突變和轉化一起發生，適合大膽改變。",
+   "basis": [
+    "planet.uranus",
+    "planet.pluto",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-uranus-pluto-flow",
+   "planets": [
+    "uranus",
+    "pluto"
+   ],
+   "tone": "flow",
+   "text": "天王星與冥王星順勢配合，改變的力量有方向，適合突破舊模式。",
+   "basis": [
+    "planet.uranus",
+    "planet.pluto",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-uranus-pluto-tense",
+   "planets": [
+    "uranus",
+    "pluto"
+   ],
+   "tone": "tense",
+   "text": "天王星與冥王星形成張力，劇烈變化帶來壓力，給自己調適的時間。",
+   "basis": [
+    "planet.uranus",
+    "planet.pluto",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "combo-neptune-pluto-conj",
+   "planets": [
+    "neptune",
+    "pluto"
+   ],
+   "tone": "conj",
+   "text": "海王星與冥王星相合，夢想和轉化深深交織，適合反思人生方向。",
+   "basis": [
+    "planet.neptune",
+    "planet.pluto",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "combo-neptune-pluto-flow",
+   "planets": [
+    "neptune",
+    "pluto"
+   ],
+   "tone": "flow",
+   "text": "海王星與冥王星互相支持，直覺能帶來深層轉變，適合長期沉澱。",
+   "basis": [
+    "planet.neptune",
+    "planet.pluto",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "combo-neptune-pluto-tense",
+   "planets": [
+    "neptune",
+    "pluto"
+   ],
+   "tone": "tense",
+   "text": "海王星與冥王星互相拉扯，理想和執著互相牽動，先看清自己的動機。",
+   "basis": [
+    "planet.neptune",
+    "planet.pluto",
+    "tone.tense"
+   ]
+  }
+ ],
+ "self": [
+  {
+   "id": "self-sun-conj",
+   "planet": "sun",
+   "tone": "conj",
+   "text": "太陽回到出生時的位置，自我與活力重新出發，像是你的個人新年。",
+   "basis": [
+    "planet.sun",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "self-sun-flow",
+   "planet": "sun",
+   "tone": "flow",
+   "text": "今日太陽與你的出生太陽和諧，自信容易自然流露。",
+   "basis": [
+    "planet.sun",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "self-sun-tense",
+   "planet": "sun",
+   "tone": "tense",
+   "text": "今日太陽與你的出生太陽形成張力，自我方向受到考驗，適合調整步伐。",
+   "basis": [
+    "planet.sun",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "self-moon-conj",
+   "planet": "moon",
+   "tone": "conj",
+   "text": "月亮回到出生時的位置，情緒回到熟悉的節奏，適合照顧安全感。",
+   "basis": [
+    "planet.moon",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "self-moon-flow",
+   "planet": "moon",
+   "tone": "flow",
+   "text": "今日月亮與你的出生月亮和諧，心情穩定，習慣容易維持。",
+   "basis": [
+    "planet.moon",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "self-moon-tense",
+   "planet": "moon",
+   "tone": "tense",
+   "text": "今日月亮與你的出生月亮形成張力，情緒需求被挑動，先照顧自己。",
+   "basis": [
+    "planet.moon",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "self-mercury-conj",
+   "planet": "mercury",
+   "tone": "conj",
+   "text": "水星回到出生時的位置，思考與溝通回到你最自然的方式。",
+   "basis": [
+    "planet.mercury",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "self-mercury-flow",
+   "planet": "mercury",
+   "tone": "flow",
+   "text": "今日水星與你的出生水星和諧，想法清楚，表達順暢。",
+   "basis": [
+    "planet.mercury",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "self-mercury-tense",
+   "planet": "mercury",
+   "tone": "tense",
+   "text": "今日水星與你的出生水星形成張力，想法容易卡住，換個角度說說看。",
+   "basis": [
+    "planet.mercury",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "self-venus-conj",
+   "planet": "venus",
+   "tone": "conj",
+   "text": "金星回到出生時的位置，愛情與美感重新被喚醒，適合重視喜歡的事。",
+   "basis": [
+    "planet.venus",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "self-venus-flow",
+   "planet": "venus",
+   "tone": "flow",
+   "text": "今日金星與你的出生金星和諧，享受和人際互動都很順。",
+   "basis": [
+    "planet.venus",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "self-venus-tense",
+   "planet": "venus",
+   "tone": "tense",
+   "text": "今日金星與你的出生金星形成張力，喜好和價值需要重新協調。",
+   "basis": [
+    "planet.venus",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "self-mars-conj",
+   "planet": "mars",
+   "tone": "conj",
+   "text": "火星回到出生時的位置，行動力重新啟動，適合開始新的挑戰。",
+   "basis": [
+    "planet.mars",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "self-mars-flow",
+   "planet": "mars",
+   "tone": "flow",
+   "text": "今日火星與你的出生火星和諧，衝勁剛剛好，適合推進計畫。",
+   "basis": [
+    "planet.mars",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "self-mars-tense",
+   "planet": "mars",
+   "tone": "tense",
+   "text": "今日火星與你的出生火星形成張力，容易急躁或起衝突，放慢一點。",
+   "basis": [
+    "planet.mars",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "self-jupiter-conj",
+   "planet": "jupiter",
+   "tone": "conj",
+   "text": "木星回歸，擴張與機會進入新的十二年循環，適合訂下大方向。",
+   "basis": [
+    "planet.jupiter",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "self-jupiter-flow",
+   "planet": "jupiter",
+   "tone": "flow",
+   "text": "今日木星與你的出生木星和諧，信念和機會互相支持。",
+   "basis": [
+    "planet.jupiter",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "self-jupiter-tense",
+   "planet": "jupiter",
+   "tone": "tense",
+   "text": "今日木星與你的出生木星形成張力，容易過度擴張，先檢視承諾。",
+   "basis": [
+    "planet.jupiter",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "self-saturn-conj",
+   "planet": "saturn",
+   "tone": "conj",
+   "text": "土星回歸，責任與時間來到重要關卡，適合認真檢視人生結構。",
+   "basis": [
+    "planet.saturn",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "self-saturn-flow",
+   "planet": "saturn",
+   "tone": "flow",
+   "text": "今日土星與你的出生土星和諧，紀律帶來踏實的進展。",
+   "basis": [
+    "planet.saturn",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "self-saturn-tense",
+   "planet": "saturn",
+   "tone": "tense",
+   "text": "今日土星與你的出生土星形成張力，限制感變強，正好重新整理責任。",
+   "basis": [
+    "planet.saturn",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "self-uranus-conj",
+   "planet": "uranus",
+   "tone": "conj",
+   "text": "今日天王星與你的出生天王星相合，渴望獨立和創新的感覺被喚醒。",
+   "basis": [
+    "planet.uranus",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "self-uranus-flow",
+   "planet": "uranus",
+   "tone": "flow",
+   "text": "今日天王星與你的出生天王星和諧，改變能順利融入生活。",
+   "basis": [
+    "planet.uranus",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "self-uranus-tense",
+   "planet": "uranus",
+   "tone": "tense",
+   "text": "今日天王星與你的出生天王星形成張力，想突破現狀，適合一步步改變。",
+   "basis": [
+    "planet.uranus",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "self-neptune-conj",
+   "planet": "neptune",
+   "tone": "conj",
+   "text": "今日海王星與你的出生海王星相合，夢想和直覺被重新喚起。",
+   "basis": [
+    "planet.neptune",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "self-neptune-flow",
+   "planet": "neptune",
+   "tone": "flow",
+   "text": "今日海王星與你的出生海王星和諧，直覺清楚，適合沉澱理想。",
+   "basis": [
+    "planet.neptune",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "self-neptune-tense",
+   "planet": "neptune",
+   "tone": "tense",
+   "text": "今日海王星與你的出生海王星形成張力，容易對方向迷惘，先確認現實。",
+   "basis": [
+    "planet.neptune",
+    "tone.tense"
+   ]
+  },
+  {
+   "id": "self-pluto-conj",
+   "planet": "pluto",
+   "tone": "conj",
+   "text": "今日冥王星與你的出生冥王星相合，轉化的力量深入你的核心。",
+   "basis": [
+    "planet.pluto",
+    "tone.conj"
+   ]
+  },
+  {
+   "id": "self-pluto-flow",
+   "planet": "pluto",
+   "tone": "flow",
+   "text": "今日冥王星與你的出生冥王星和諧，深層改變能穩定進行。",
+   "basis": [
+    "planet.pluto",
+    "tone.flow"
+   ]
+  },
+  {
+   "id": "self-pluto-tense",
+   "planet": "pluto",
+   "tone": "tense",
+   "text": "今日冥王星與你的出生冥王星形成張力，執著的議題浮現，適合放下舊包袱。",
+   "basis": [
+    "planet.pluto",
+    "tone.tense"
+   ]
+  }
+ ],
+ "planetSign": [
+  {
+   "id": "sun-sign-aries",
+   "planet": "sun",
+   "sign": "aries",
+   "text": "太陽在牡羊座：自我、活力、權威的力量，會以「直接、搶先、衝勁」的方式表現。火象、開創星座。這是太陽的擢升位置，力量受到提升。",
+   "basis": [
+    "planet.sun",
+    "sign.aries",
+    "dignity.exaltation"
+   ]
+  },
+  {
+   "id": "sun-sign-taurus",
+   "planet": "sun",
+   "sign": "taurus",
+   "text": "太陽在金牛座：自我、活力、權威的力量，會以「穩定、務實、重感官」的方式表現。土象、固定星座。",
+   "basis": [
+    "planet.sun",
+    "sign.taurus"
+   ]
+  },
+  {
+   "id": "sun-sign-gemini",
+   "planet": "sun",
+   "sign": "gemini",
+   "text": "太陽在雙子座：自我、活力、權威的力量，會以「好奇、靈活、多線並行」的方式表現。風象、變動星座。",
+   "basis": [
+    "planet.sun",
+    "sign.gemini"
+   ]
+  },
+  {
+   "id": "sun-sign-cancer",
+   "planet": "sun",
+   "sign": "cancer",
+   "text": "太陽在巨蟹座：自我、活力、權威的力量，會以「保護、念舊、重歸屬」的方式表現。水象、開創星座。",
+   "basis": [
+    "planet.sun",
+    "sign.cancer"
+   ]
+  },
+  {
+   "id": "sun-sign-leo",
+   "planet": "sun",
+   "sign": "leo",
+   "text": "太陽在獅子座：自我、活力、權威的力量，會以「自信、表現、慷慨」的方式表現。火象、固定星座。這是太陽守護的星座，力量容易發揮。",
+   "basis": [
+    "planet.sun",
+    "sign.leo",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "sun-sign-virgo",
+   "planet": "sun",
+   "sign": "virgo",
+   "text": "太陽在處女座：自我、活力、權威的力量，會以「分析、改善、重細節」的方式表現。土象、變動星座。",
+   "basis": [
+    "planet.sun",
+    "sign.virgo"
+   ]
+  },
+  {
+   "id": "sun-sign-libra",
+   "planet": "sun",
+   "sign": "libra",
+   "text": "太陽在天秤座：自我、活力、權威的力量，會以「協調、公平、重關係」的方式表現。風象、開創星座。這是太陽的失勢位置，表現容易受到壓抑。",
+   "basis": [
+    "planet.sun",
+    "sign.libra",
+    "dignity.fall"
+   ]
+  },
+  {
+   "id": "sun-sign-scorpio",
+   "planet": "sun",
+   "sign": "scorpio",
+   "text": "太陽在天蠍座：自我、活力、權威的力量，會以「深入、專注、重信任」的方式表現。水象、固定星座。",
+   "basis": [
+    "planet.sun",
+    "sign.scorpio"
+   ]
+  },
+  {
+   "id": "sun-sign-sagittarius",
+   "planet": "sun",
+   "sign": "sagittarius",
+   "text": "太陽在射手座：自我、活力、權威的力量，會以「探索、坦率、重意義」的方式表現。火象、變動星座。",
+   "basis": [
+    "planet.sun",
+    "sign.sagittarius"
+   ]
+  },
+  {
+   "id": "sun-sign-capricorn",
+   "planet": "sun",
+   "sign": "capricorn",
+   "text": "太陽在摩羯座：自我、活力、權威的力量，會以「紀律、耐心、重成果」的方式表現。土象、開創星座。",
+   "basis": [
+    "planet.sun",
+    "sign.capricorn"
+   ]
+  },
+  {
+   "id": "sun-sign-aquarius",
+   "planet": "sun",
+   "sign": "aquarius",
+   "text": "太陽在水瓶座：自我、活力、權威的力量，會以「獨立、理性、重群體」的方式表現。風象、固定星座。這是太陽的落陷位置，力量較難直接發揮。",
+   "basis": [
+    "planet.sun",
+    "sign.aquarius",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "sun-sign-pisces",
+   "planet": "sun",
+   "sign": "pisces",
+   "text": "太陽在雙魚座：自我、活力、權威的力量，會以「同理、想像、界線柔軟」的方式表現。水象、變動星座。",
+   "basis": [
+    "planet.sun",
+    "sign.pisces"
+   ]
+  },
+  {
+   "id": "moon-sign-aries",
+   "planet": "moon",
+   "sign": "aries",
+   "text": "月亮在牡羊座：情緒、習慣、安全感的力量，會以「直接、搶先、衝勁」的方式表現。火象、開創星座。",
+   "basis": [
+    "planet.moon",
+    "sign.aries"
+   ]
+  },
+  {
+   "id": "moon-sign-taurus",
+   "planet": "moon",
+   "sign": "taurus",
+   "text": "月亮在金牛座：情緒、習慣、安全感的力量，會以「穩定、務實、重感官」的方式表現。土象、固定星座。這是月亮的擢升位置，力量受到提升。",
+   "basis": [
+    "planet.moon",
+    "sign.taurus",
+    "dignity.exaltation"
+   ]
+  },
+  {
+   "id": "moon-sign-gemini",
+   "planet": "moon",
+   "sign": "gemini",
+   "text": "月亮在雙子座：情緒、習慣、安全感的力量，會以「好奇、靈活、多線並行」的方式表現。風象、變動星座。",
+   "basis": [
+    "planet.moon",
+    "sign.gemini"
+   ]
+  },
+  {
+   "id": "moon-sign-cancer",
+   "planet": "moon",
+   "sign": "cancer",
+   "text": "月亮在巨蟹座：情緒、習慣、安全感的力量，會以「保護、念舊、重歸屬」的方式表現。水象、開創星座。這是月亮守護的星座，力量容易發揮。",
+   "basis": [
+    "planet.moon",
+    "sign.cancer",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "moon-sign-leo",
+   "planet": "moon",
+   "sign": "leo",
+   "text": "月亮在獅子座：情緒、習慣、安全感的力量，會以「自信、表現、慷慨」的方式表現。火象、固定星座。",
+   "basis": [
+    "planet.moon",
+    "sign.leo"
+   ]
+  },
+  {
+   "id": "moon-sign-virgo",
+   "planet": "moon",
+   "sign": "virgo",
+   "text": "月亮在處女座：情緒、習慣、安全感的力量，會以「分析、改善、重細節」的方式表現。土象、變動星座。",
+   "basis": [
+    "planet.moon",
+    "sign.virgo"
+   ]
+  },
+  {
+   "id": "moon-sign-libra",
+   "planet": "moon",
+   "sign": "libra",
+   "text": "月亮在天秤座：情緒、習慣、安全感的力量，會以「協調、公平、重關係」的方式表現。風象、開創星座。",
+   "basis": [
+    "planet.moon",
+    "sign.libra"
+   ]
+  },
+  {
+   "id": "moon-sign-scorpio",
+   "planet": "moon",
+   "sign": "scorpio",
+   "text": "月亮在天蠍座：情緒、習慣、安全感的力量，會以「深入、專注、重信任」的方式表現。水象、固定星座。這是月亮的失勢位置，表現容易受到壓抑。",
+   "basis": [
+    "planet.moon",
+    "sign.scorpio",
+    "dignity.fall"
+   ]
+  },
+  {
+   "id": "moon-sign-sagittarius",
+   "planet": "moon",
+   "sign": "sagittarius",
+   "text": "月亮在射手座：情緒、習慣、安全感的力量，會以「探索、坦率、重意義」的方式表現。火象、變動星座。",
+   "basis": [
+    "planet.moon",
+    "sign.sagittarius"
+   ]
+  },
+  {
+   "id": "moon-sign-capricorn",
+   "planet": "moon",
+   "sign": "capricorn",
+   "text": "月亮在摩羯座：情緒、習慣、安全感的力量，會以「紀律、耐心、重成果」的方式表現。土象、開創星座。這是月亮的落陷位置，力量較難直接發揮。",
+   "basis": [
+    "planet.moon",
+    "sign.capricorn",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "moon-sign-aquarius",
+   "planet": "moon",
+   "sign": "aquarius",
+   "text": "月亮在水瓶座：情緒、習慣、安全感的力量，會以「獨立、理性、重群體」的方式表現。風象、固定星座。",
+   "basis": [
+    "planet.moon",
+    "sign.aquarius"
+   ]
+  },
+  {
+   "id": "moon-sign-pisces",
+   "planet": "moon",
+   "sign": "pisces",
+   "text": "月亮在雙魚座：情緒、習慣、安全感的力量，會以「同理、想像、界線柔軟」的方式表現。水象、變動星座。",
+   "basis": [
+    "planet.moon",
+    "sign.pisces"
+   ]
+  },
+  {
+   "id": "mercury-sign-aries",
+   "planet": "mercury",
+   "sign": "aries",
+   "text": "水星在牡羊座：思考、溝通、交易的力量，會以「直接、搶先、衝勁」的方式表現。火象、開創星座。",
+   "basis": [
+    "planet.mercury",
+    "sign.aries"
+   ]
+  },
+  {
+   "id": "mercury-sign-taurus",
+   "planet": "mercury",
+   "sign": "taurus",
+   "text": "水星在金牛座：思考、溝通、交易的力量，會以「穩定、務實、重感官」的方式表現。土象、固定星座。",
+   "basis": [
+    "planet.mercury",
+    "sign.taurus"
+   ]
+  },
+  {
+   "id": "mercury-sign-gemini",
+   "planet": "mercury",
+   "sign": "gemini",
+   "text": "水星在雙子座：思考、溝通、交易的力量，會以「好奇、靈活、多線並行」的方式表現。風象、變動星座。這是水星守護的星座，力量容易發揮。",
+   "basis": [
+    "planet.mercury",
+    "sign.gemini",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "mercury-sign-cancer",
+   "planet": "mercury",
+   "sign": "cancer",
+   "text": "水星在巨蟹座：思考、溝通、交易的力量，會以「保護、念舊、重歸屬」的方式表現。水象、開創星座。",
+   "basis": [
+    "planet.mercury",
+    "sign.cancer"
+   ]
+  },
+  {
+   "id": "mercury-sign-leo",
+   "planet": "mercury",
+   "sign": "leo",
+   "text": "水星在獅子座：思考、溝通、交易的力量，會以「自信、表現、慷慨」的方式表現。火象、固定星座。",
+   "basis": [
+    "planet.mercury",
+    "sign.leo"
+   ]
+  },
+  {
+   "id": "mercury-sign-virgo",
+   "planet": "mercury",
+   "sign": "virgo",
+   "text": "水星在處女座：思考、溝通、交易的力量，會以「分析、改善、重細節」的方式表現。土象、變動星座。這是水星守護的星座，力量容易發揮。這是水星的擢升位置，力量受到提升。",
+   "basis": [
+    "planet.mercury",
+    "sign.virgo",
+    "dignity.domicile",
+    "dignity.exaltation"
+   ]
+  },
+  {
+   "id": "mercury-sign-libra",
+   "planet": "mercury",
+   "sign": "libra",
+   "text": "水星在天秤座：思考、溝通、交易的力量，會以「協調、公平、重關係」的方式表現。風象、開創星座。",
+   "basis": [
+    "planet.mercury",
+    "sign.libra"
+   ]
+  },
+  {
+   "id": "mercury-sign-scorpio",
+   "planet": "mercury",
+   "sign": "scorpio",
+   "text": "水星在天蠍座：思考、溝通、交易的力量，會以「深入、專注、重信任」的方式表現。水象、固定星座。",
+   "basis": [
+    "planet.mercury",
+    "sign.scorpio"
+   ]
+  },
+  {
+   "id": "mercury-sign-sagittarius",
+   "planet": "mercury",
+   "sign": "sagittarius",
+   "text": "水星在射手座：思考、溝通、交易的力量，會以「探索、坦率、重意義」的方式表現。火象、變動星座。這是水星的落陷位置，力量較難直接發揮。",
+   "basis": [
+    "planet.mercury",
+    "sign.sagittarius",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "mercury-sign-capricorn",
+   "planet": "mercury",
+   "sign": "capricorn",
+   "text": "水星在摩羯座：思考、溝通、交易的力量，會以「紀律、耐心、重成果」的方式表現。土象、開創星座。",
+   "basis": [
+    "planet.mercury",
+    "sign.capricorn"
+   ]
+  },
+  {
+   "id": "mercury-sign-aquarius",
+   "planet": "mercury",
+   "sign": "aquarius",
+   "text": "水星在水瓶座：思考、溝通、交易的力量，會以「獨立、理性、重群體」的方式表現。風象、固定星座。",
+   "basis": [
+    "planet.mercury",
+    "sign.aquarius"
+   ]
+  },
+  {
+   "id": "mercury-sign-pisces",
+   "planet": "mercury",
+   "sign": "pisces",
+   "text": "水星在雙魚座：思考、溝通、交易的力量，會以「同理、想像、界線柔軟」的方式表現。水象、變動星座。這是水星的落陷位置，力量較難直接發揮。這是水星的失勢位置，表現容易受到壓抑。",
+   "basis": [
+    "planet.mercury",
+    "sign.pisces",
+    "dignity.detriment",
+    "dignity.fall"
+   ]
+  },
+  {
+   "id": "venus-sign-aries",
+   "planet": "venus",
+   "sign": "aries",
+   "text": "金星在牡羊座：愛情、美感、享受的力量，會以「直接、搶先、衝勁」的方式表現。火象、開創星座。這是金星的落陷位置，力量較難直接發揮。",
+   "basis": [
+    "planet.venus",
+    "sign.aries",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "venus-sign-taurus",
+   "planet": "venus",
+   "sign": "taurus",
+   "text": "金星在金牛座：愛情、美感、享受的力量，會以「穩定、務實、重感官」的方式表現。土象、固定星座。這是金星守護的星座，力量容易發揮。",
+   "basis": [
+    "planet.venus",
+    "sign.taurus",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "venus-sign-gemini",
+   "planet": "venus",
+   "sign": "gemini",
+   "text": "金星在雙子座：愛情、美感、享受的力量，會以「好奇、靈活、多線並行」的方式表現。風象、變動星座。",
+   "basis": [
+    "planet.venus",
+    "sign.gemini"
+   ]
+  },
+  {
+   "id": "venus-sign-cancer",
+   "planet": "venus",
+   "sign": "cancer",
+   "text": "金星在巨蟹座：愛情、美感、享受的力量，會以「保護、念舊、重歸屬」的方式表現。水象、開創星座。",
+   "basis": [
+    "planet.venus",
+    "sign.cancer"
+   ]
+  },
+  {
+   "id": "venus-sign-leo",
+   "planet": "venus",
+   "sign": "leo",
+   "text": "金星在獅子座：愛情、美感、享受的力量，會以「自信、表現、慷慨」的方式表現。火象、固定星座。",
+   "basis": [
+    "planet.venus",
+    "sign.leo"
+   ]
+  },
+  {
+   "id": "venus-sign-virgo",
+   "planet": "venus",
+   "sign": "virgo",
+   "text": "金星在處女座：愛情、美感、享受的力量，會以「分析、改善、重細節」的方式表現。土象、變動星座。這是金星的失勢位置，表現容易受到壓抑。",
+   "basis": [
+    "planet.venus",
+    "sign.virgo",
+    "dignity.fall"
+   ]
+  },
+  {
+   "id": "venus-sign-libra",
+   "planet": "venus",
+   "sign": "libra",
+   "text": "金星在天秤座：愛情、美感、享受的力量，會以「協調、公平、重關係」的方式表現。風象、開創星座。這是金星守護的星座，力量容易發揮。",
+   "basis": [
+    "planet.venus",
+    "sign.libra",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "venus-sign-scorpio",
+   "planet": "venus",
+   "sign": "scorpio",
+   "text": "金星在天蠍座：愛情、美感、享受的力量，會以「深入、專注、重信任」的方式表現。水象、固定星座。這是金星的落陷位置，力量較難直接發揮。",
+   "basis": [
+    "planet.venus",
+    "sign.scorpio",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "venus-sign-sagittarius",
+   "planet": "venus",
+   "sign": "sagittarius",
+   "text": "金星在射手座：愛情、美感、享受的力量，會以「探索、坦率、重意義」的方式表現。火象、變動星座。",
+   "basis": [
+    "planet.venus",
+    "sign.sagittarius"
+   ]
+  },
+  {
+   "id": "venus-sign-capricorn",
+   "planet": "venus",
+   "sign": "capricorn",
+   "text": "金星在摩羯座：愛情、美感、享受的力量，會以「紀律、耐心、重成果」的方式表現。土象、開創星座。",
+   "basis": [
+    "planet.venus",
+    "sign.capricorn"
+   ]
+  },
+  {
+   "id": "venus-sign-aquarius",
+   "planet": "venus",
+   "sign": "aquarius",
+   "text": "金星在水瓶座：愛情、美感、享受的力量，會以「獨立、理性、重群體」的方式表現。風象、固定星座。",
+   "basis": [
+    "planet.venus",
+    "sign.aquarius"
+   ]
+  },
+  {
+   "id": "venus-sign-pisces",
+   "planet": "venus",
+   "sign": "pisces",
+   "text": "金星在雙魚座：愛情、美感、享受的力量，會以「同理、想像、界線柔軟」的方式表現。水象、變動星座。這是金星的擢升位置，力量受到提升。",
+   "basis": [
+    "planet.venus",
+    "sign.pisces",
+    "dignity.exaltation"
+   ]
+  },
+  {
+   "id": "mars-sign-aries",
+   "planet": "mars",
+   "sign": "aries",
+   "text": "火星在牡羊座：行動、競爭、衝突的力量，會以「直接、搶先、衝勁」的方式表現。火象、開創星座。這是火星守護的星座，力量容易發揮。",
+   "basis": [
+    "planet.mars",
+    "sign.aries",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "mars-sign-taurus",
+   "planet": "mars",
+   "sign": "taurus",
+   "text": "火星在金牛座：行動、競爭、衝突的力量，會以「穩定、務實、重感官」的方式表現。土象、固定星座。這是火星的落陷位置，力量較難直接發揮。",
+   "basis": [
+    "planet.mars",
+    "sign.taurus",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "mars-sign-gemini",
+   "planet": "mars",
+   "sign": "gemini",
+   "text": "火星在雙子座：行動、競爭、衝突的力量，會以「好奇、靈活、多線並行」的方式表現。風象、變動星座。",
+   "basis": [
+    "planet.mars",
+    "sign.gemini"
+   ]
+  },
+  {
+   "id": "mars-sign-cancer",
+   "planet": "mars",
+   "sign": "cancer",
+   "text": "火星在巨蟹座：行動、競爭、衝突的力量，會以「保護、念舊、重歸屬」的方式表現。水象、開創星座。這是火星的失勢位置，表現容易受到壓抑。",
+   "basis": [
+    "planet.mars",
+    "sign.cancer",
+    "dignity.fall"
+   ]
+  },
+  {
+   "id": "mars-sign-leo",
+   "planet": "mars",
+   "sign": "leo",
+   "text": "火星在獅子座：行動、競爭、衝突的力量，會以「自信、表現、慷慨」的方式表現。火象、固定星座。",
+   "basis": [
+    "planet.mars",
+    "sign.leo"
+   ]
+  },
+  {
+   "id": "mars-sign-virgo",
+   "planet": "mars",
+   "sign": "virgo",
+   "text": "火星在處女座：行動、競爭、衝突的力量，會以「分析、改善、重細節」的方式表現。土象、變動星座。",
+   "basis": [
+    "planet.mars",
+    "sign.virgo"
+   ]
+  },
+  {
+   "id": "mars-sign-libra",
+   "planet": "mars",
+   "sign": "libra",
+   "text": "火星在天秤座：行動、競爭、衝突的力量，會以「協調、公平、重關係」的方式表現。風象、開創星座。這是火星的落陷位置，力量較難直接發揮。",
+   "basis": [
+    "planet.mars",
+    "sign.libra",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "mars-sign-scorpio",
+   "planet": "mars",
+   "sign": "scorpio",
+   "text": "火星在天蠍座：行動、競爭、衝突的力量，會以「深入、專注、重信任」的方式表現。水象、固定星座。這是火星守護的星座，力量容易發揮。",
+   "basis": [
+    "planet.mars",
+    "sign.scorpio",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "mars-sign-sagittarius",
+   "planet": "mars",
+   "sign": "sagittarius",
+   "text": "火星在射手座：行動、競爭、衝突的力量，會以「探索、坦率、重意義」的方式表現。火象、變動星座。",
+   "basis": [
+    "planet.mars",
+    "sign.sagittarius"
+   ]
+  },
+  {
+   "id": "mars-sign-capricorn",
+   "planet": "mars",
+   "sign": "capricorn",
+   "text": "火星在摩羯座：行動、競爭、衝突的力量，會以「紀律、耐心、重成果」的方式表現。土象、開創星座。這是火星的擢升位置，力量受到提升。",
+   "basis": [
+    "planet.mars",
+    "sign.capricorn",
+    "dignity.exaltation"
+   ]
+  },
+  {
+   "id": "mars-sign-aquarius",
+   "planet": "mars",
+   "sign": "aquarius",
+   "text": "火星在水瓶座：行動、競爭、衝突的力量，會以「獨立、理性、重群體」的方式表現。風象、固定星座。",
+   "basis": [
+    "planet.mars",
+    "sign.aquarius"
+   ]
+  },
+  {
+   "id": "mars-sign-pisces",
+   "planet": "mars",
+   "sign": "pisces",
+   "text": "火星在雙魚座：行動、競爭、衝突的力量，會以「同理、想像、界線柔軟」的方式表現。水象、變動星座。",
+   "basis": [
+    "planet.mars",
+    "sign.pisces"
+   ]
+  },
+  {
+   "id": "jupiter-sign-aries",
+   "planet": "jupiter",
+   "sign": "aries",
+   "text": "木星在牡羊座：擴張、機會、信念的力量，會以「直接、搶先、衝勁」的方式表現。火象、開創星座。",
+   "basis": [
+    "planet.jupiter",
+    "sign.aries"
+   ]
+  },
+  {
+   "id": "jupiter-sign-taurus",
+   "planet": "jupiter",
+   "sign": "taurus",
+   "text": "木星在金牛座：擴張、機會、信念的力量，會以「穩定、務實、重感官」的方式表現。土象、固定星座。",
+   "basis": [
+    "planet.jupiter",
+    "sign.taurus"
+   ]
+  },
+  {
+   "id": "jupiter-sign-gemini",
+   "planet": "jupiter",
+   "sign": "gemini",
+   "text": "木星在雙子座：擴張、機會、信念的力量，會以「好奇、靈活、多線並行」的方式表現。風象、變動星座。這是木星的落陷位置，力量較難直接發揮。",
+   "basis": [
+    "planet.jupiter",
+    "sign.gemini",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "jupiter-sign-cancer",
+   "planet": "jupiter",
+   "sign": "cancer",
+   "text": "木星在巨蟹座：擴張、機會、信念的力量，會以「保護、念舊、重歸屬」的方式表現。水象、開創星座。這是木星的擢升位置，力量受到提升。",
+   "basis": [
+    "planet.jupiter",
+    "sign.cancer",
+    "dignity.exaltation"
+   ]
+  },
+  {
+   "id": "jupiter-sign-leo",
+   "planet": "jupiter",
+   "sign": "leo",
+   "text": "木星在獅子座：擴張、機會、信念的力量，會以「自信、表現、慷慨」的方式表現。火象、固定星座。",
+   "basis": [
+    "planet.jupiter",
+    "sign.leo"
+   ]
+  },
+  {
+   "id": "jupiter-sign-virgo",
+   "planet": "jupiter",
+   "sign": "virgo",
+   "text": "木星在處女座：擴張、機會、信念的力量，會以「分析、改善、重細節」的方式表現。土象、變動星座。這是木星的落陷位置，力量較難直接發揮。",
+   "basis": [
+    "planet.jupiter",
+    "sign.virgo",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "jupiter-sign-libra",
+   "planet": "jupiter",
+   "sign": "libra",
+   "text": "木星在天秤座：擴張、機會、信念的力量，會以「協調、公平、重關係」的方式表現。風象、開創星座。",
+   "basis": [
+    "planet.jupiter",
+    "sign.libra"
+   ]
+  },
+  {
+   "id": "jupiter-sign-scorpio",
+   "planet": "jupiter",
+   "sign": "scorpio",
+   "text": "木星在天蠍座：擴張、機會、信念的力量，會以「深入、專注、重信任」的方式表現。水象、固定星座。",
+   "basis": [
+    "planet.jupiter",
+    "sign.scorpio"
+   ]
+  },
+  {
+   "id": "jupiter-sign-sagittarius",
+   "planet": "jupiter",
+   "sign": "sagittarius",
+   "text": "木星在射手座：擴張、機會、信念的力量，會以「探索、坦率、重意義」的方式表現。火象、變動星座。這是木星守護的星座，力量容易發揮。",
+   "basis": [
+    "planet.jupiter",
+    "sign.sagittarius",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "jupiter-sign-capricorn",
+   "planet": "jupiter",
+   "sign": "capricorn",
+   "text": "木星在摩羯座：擴張、機會、信念的力量，會以「紀律、耐心、重成果」的方式表現。土象、開創星座。這是木星的失勢位置，表現容易受到壓抑。",
+   "basis": [
+    "planet.jupiter",
+    "sign.capricorn",
+    "dignity.fall"
+   ]
+  },
+  {
+   "id": "jupiter-sign-aquarius",
+   "planet": "jupiter",
+   "sign": "aquarius",
+   "text": "木星在水瓶座：擴張、機會、信念的力量，會以「獨立、理性、重群體」的方式表現。風象、固定星座。",
+   "basis": [
+    "planet.jupiter",
+    "sign.aquarius"
+   ]
+  },
+  {
+   "id": "jupiter-sign-pisces",
+   "planet": "jupiter",
+   "sign": "pisces",
+   "text": "木星在雙魚座：擴張、機會、信念的力量，會以「同理、想像、界線柔軟」的方式表現。水象、變動星座。這是木星守護的星座，力量容易發揮。",
+   "basis": [
+    "planet.jupiter",
+    "sign.pisces",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "saturn-sign-aries",
+   "planet": "saturn",
+   "sign": "aries",
+   "text": "土星在牡羊座：責任、限制、時間的力量，會以「直接、搶先、衝勁」的方式表現。火象、開創星座。這是土星的失勢位置，表現容易受到壓抑。",
+   "basis": [
+    "planet.saturn",
+    "sign.aries",
+    "dignity.fall"
+   ]
+  },
+  {
+   "id": "saturn-sign-taurus",
+   "planet": "saturn",
+   "sign": "taurus",
+   "text": "土星在金牛座：責任、限制、時間的力量，會以「穩定、務實、重感官」的方式表現。土象、固定星座。",
+   "basis": [
+    "planet.saturn",
+    "sign.taurus"
+   ]
+  },
+  {
+   "id": "saturn-sign-gemini",
+   "planet": "saturn",
+   "sign": "gemini",
+   "text": "土星在雙子座：責任、限制、時間的力量，會以「好奇、靈活、多線並行」的方式表現。風象、變動星座。",
+   "basis": [
+    "planet.saturn",
+    "sign.gemini"
+   ]
+  },
+  {
+   "id": "saturn-sign-cancer",
+   "planet": "saturn",
+   "sign": "cancer",
+   "text": "土星在巨蟹座：責任、限制、時間的力量，會以「保護、念舊、重歸屬」的方式表現。水象、開創星座。這是土星的落陷位置，力量較難直接發揮。",
+   "basis": [
+    "planet.saturn",
+    "sign.cancer",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "saturn-sign-leo",
+   "planet": "saturn",
+   "sign": "leo",
+   "text": "土星在獅子座：責任、限制、時間的力量，會以「自信、表現、慷慨」的方式表現。火象、固定星座。這是土星的落陷位置，力量較難直接發揮。",
+   "basis": [
+    "planet.saturn",
+    "sign.leo",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "saturn-sign-virgo",
+   "planet": "saturn",
+   "sign": "virgo",
+   "text": "土星在處女座：責任、限制、時間的力量，會以「分析、改善、重細節」的方式表現。土象、變動星座。",
+   "basis": [
+    "planet.saturn",
+    "sign.virgo"
+   ]
+  },
+  {
+   "id": "saturn-sign-libra",
+   "planet": "saturn",
+   "sign": "libra",
+   "text": "土星在天秤座：責任、限制、時間的力量，會以「協調、公平、重關係」的方式表現。風象、開創星座。這是土星的擢升位置，力量受到提升。",
+   "basis": [
+    "planet.saturn",
+    "sign.libra",
+    "dignity.exaltation"
+   ]
+  },
+  {
+   "id": "saturn-sign-scorpio",
+   "planet": "saturn",
+   "sign": "scorpio",
+   "text": "土星在天蠍座：責任、限制、時間的力量，會以「深入、專注、重信任」的方式表現。水象、固定星座。",
+   "basis": [
+    "planet.saturn",
+    "sign.scorpio"
+   ]
+  },
+  {
+   "id": "saturn-sign-sagittarius",
+   "planet": "saturn",
+   "sign": "sagittarius",
+   "text": "土星在射手座：責任、限制、時間的力量，會以「探索、坦率、重意義」的方式表現。火象、變動星座。",
+   "basis": [
+    "planet.saturn",
+    "sign.sagittarius"
+   ]
+  },
+  {
+   "id": "saturn-sign-capricorn",
+   "planet": "saturn",
+   "sign": "capricorn",
+   "text": "土星在摩羯座：責任、限制、時間的力量，會以「紀律、耐心、重成果」的方式表現。土象、開創星座。這是土星守護的星座，力量容易發揮。",
+   "basis": [
+    "planet.saturn",
+    "sign.capricorn",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "saturn-sign-aquarius",
+   "planet": "saturn",
+   "sign": "aquarius",
+   "text": "土星在水瓶座：責任、限制、時間的力量，會以「獨立、理性、重群體」的方式表現。風象、固定星座。這是土星守護的星座，力量容易發揮。",
+   "basis": [
+    "planet.saturn",
+    "sign.aquarius",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "saturn-sign-pisces",
+   "planet": "saturn",
+   "sign": "pisces",
+   "text": "土星在雙魚座：責任、限制、時間的力量，會以「同理、想像、界線柔軟」的方式表現。水象、變動星座。",
+   "basis": [
+    "planet.saturn",
+    "sign.pisces"
+   ]
+  },
+  {
+   "id": "uranus-sign-aries",
+   "planet": "uranus",
+   "sign": "aries",
+   "text": "天王星在牡羊座：突變、獨立、創新的力量，會以「直接、搶先、衝勁」的方式表現。火象、開創星座。",
+   "basis": [
+    "planet.uranus",
+    "sign.aries"
+   ]
+  },
+  {
+   "id": "uranus-sign-taurus",
+   "planet": "uranus",
+   "sign": "taurus",
+   "text": "天王星在金牛座：突變、獨立、創新的力量，會以「穩定、務實、重感官」的方式表現。土象、固定星座。",
+   "basis": [
+    "planet.uranus",
+    "sign.taurus"
+   ]
+  },
+  {
+   "id": "uranus-sign-gemini",
+   "planet": "uranus",
+   "sign": "gemini",
+   "text": "天王星在雙子座：突變、獨立、創新的力量，會以「好奇、靈活、多線並行」的方式表現。風象、變動星座。",
+   "basis": [
+    "planet.uranus",
+    "sign.gemini"
+   ]
+  },
+  {
+   "id": "uranus-sign-cancer",
+   "planet": "uranus",
+   "sign": "cancer",
+   "text": "天王星在巨蟹座：突變、獨立、創新的力量，會以「保護、念舊、重歸屬」的方式表現。水象、開創星座。",
+   "basis": [
+    "planet.uranus",
+    "sign.cancer"
+   ]
+  },
+  {
+   "id": "uranus-sign-leo",
+   "planet": "uranus",
+   "sign": "leo",
+   "text": "天王星在獅子座：突變、獨立、創新的力量，會以「自信、表現、慷慨」的方式表現。火象、固定星座。這是天王星的落陷位置（現代占星），力量較難直接發揮。",
+   "basis": [
+    "planet.uranus",
+    "sign.leo",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "uranus-sign-virgo",
+   "planet": "uranus",
+   "sign": "virgo",
+   "text": "天王星在處女座：突變、獨立、創新的力量，會以「分析、改善、重細節」的方式表現。土象、變動星座。",
+   "basis": [
+    "planet.uranus",
+    "sign.virgo"
+   ]
+  },
+  {
+   "id": "uranus-sign-libra",
+   "planet": "uranus",
+   "sign": "libra",
+   "text": "天王星在天秤座：突變、獨立、創新的力量，會以「協調、公平、重關係」的方式表現。風象、開創星座。",
+   "basis": [
+    "planet.uranus",
+    "sign.libra"
+   ]
+  },
+  {
+   "id": "uranus-sign-scorpio",
+   "planet": "uranus",
+   "sign": "scorpio",
+   "text": "天王星在天蠍座：突變、獨立、創新的力量，會以「深入、專注、重信任」的方式表現。水象、固定星座。",
+   "basis": [
+    "planet.uranus",
+    "sign.scorpio"
+   ]
+  },
+  {
+   "id": "uranus-sign-sagittarius",
+   "planet": "uranus",
+   "sign": "sagittarius",
+   "text": "天王星在射手座：突變、獨立、創新的力量，會以「探索、坦率、重意義」的方式表現。火象、變動星座。",
+   "basis": [
+    "planet.uranus",
+    "sign.sagittarius"
+   ]
+  },
+  {
+   "id": "uranus-sign-capricorn",
+   "planet": "uranus",
+   "sign": "capricorn",
+   "text": "天王星在摩羯座：突變、獨立、創新的力量，會以「紀律、耐心、重成果」的方式表現。土象、開創星座。",
+   "basis": [
+    "planet.uranus",
+    "sign.capricorn"
+   ]
+  },
+  {
+   "id": "uranus-sign-aquarius",
+   "planet": "uranus",
+   "sign": "aquarius",
+   "text": "天王星在水瓶座：突變、獨立、創新的力量，會以「獨立、理性、重群體」的方式表現。風象、固定星座。這是天王星守護的星座（現代占星），力量容易發揮。",
+   "basis": [
+    "planet.uranus",
+    "sign.aquarius",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "uranus-sign-pisces",
+   "planet": "uranus",
+   "sign": "pisces",
+   "text": "天王星在雙魚座：突變、獨立、創新的力量，會以「同理、想像、界線柔軟」的方式表現。水象、變動星座。",
+   "basis": [
+    "planet.uranus",
+    "sign.pisces"
+   ]
+  },
+  {
+   "id": "neptune-sign-aries",
+   "planet": "neptune",
+   "sign": "aries",
+   "text": "海王星在牡羊座：夢想、直覺、模糊的力量，會以「直接、搶先、衝勁」的方式表現。火象、開創星座。",
+   "basis": [
+    "planet.neptune",
+    "sign.aries"
+   ]
+  },
+  {
+   "id": "neptune-sign-taurus",
+   "planet": "neptune",
+   "sign": "taurus",
+   "text": "海王星在金牛座：夢想、直覺、模糊的力量，會以「穩定、務實、重感官」的方式表現。土象、固定星座。",
+   "basis": [
+    "planet.neptune",
+    "sign.taurus"
+   ]
+  },
+  {
+   "id": "neptune-sign-gemini",
+   "planet": "neptune",
+   "sign": "gemini",
+   "text": "海王星在雙子座：夢想、直覺、模糊的力量，會以「好奇、靈活、多線並行」的方式表現。風象、變動星座。",
+   "basis": [
+    "planet.neptune",
+    "sign.gemini"
+   ]
+  },
+  {
+   "id": "neptune-sign-cancer",
+   "planet": "neptune",
+   "sign": "cancer",
+   "text": "海王星在巨蟹座：夢想、直覺、模糊的力量，會以「保護、念舊、重歸屬」的方式表現。水象、開創星座。",
+   "basis": [
+    "planet.neptune",
+    "sign.cancer"
+   ]
+  },
+  {
+   "id": "neptune-sign-leo",
+   "planet": "neptune",
+   "sign": "leo",
+   "text": "海王星在獅子座：夢想、直覺、模糊的力量，會以「自信、表現、慷慨」的方式表現。火象、固定星座。",
+   "basis": [
+    "planet.neptune",
+    "sign.leo"
+   ]
+  },
+  {
+   "id": "neptune-sign-virgo",
+   "planet": "neptune",
+   "sign": "virgo",
+   "text": "海王星在處女座：夢想、直覺、模糊的力量，會以「分析、改善、重細節」的方式表現。土象、變動星座。這是海王星的落陷位置（現代占星），力量較難直接發揮。",
+   "basis": [
+    "planet.neptune",
+    "sign.virgo",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "neptune-sign-libra",
+   "planet": "neptune",
+   "sign": "libra",
+   "text": "海王星在天秤座：夢想、直覺、模糊的力量，會以「協調、公平、重關係」的方式表現。風象、開創星座。",
+   "basis": [
+    "planet.neptune",
+    "sign.libra"
+   ]
+  },
+  {
+   "id": "neptune-sign-scorpio",
+   "planet": "neptune",
+   "sign": "scorpio",
+   "text": "海王星在天蠍座：夢想、直覺、模糊的力量，會以「深入、專注、重信任」的方式表現。水象、固定星座。",
+   "basis": [
+    "planet.neptune",
+    "sign.scorpio"
+   ]
+  },
+  {
+   "id": "neptune-sign-sagittarius",
+   "planet": "neptune",
+   "sign": "sagittarius",
+   "text": "海王星在射手座：夢想、直覺、模糊的力量，會以「探索、坦率、重意義」的方式表現。火象、變動星座。",
+   "basis": [
+    "planet.neptune",
+    "sign.sagittarius"
+   ]
+  },
+  {
+   "id": "neptune-sign-capricorn",
+   "planet": "neptune",
+   "sign": "capricorn",
+   "text": "海王星在摩羯座：夢想、直覺、模糊的力量，會以「紀律、耐心、重成果」的方式表現。土象、開創星座。",
+   "basis": [
+    "planet.neptune",
+    "sign.capricorn"
+   ]
+  },
+  {
+   "id": "neptune-sign-aquarius",
+   "planet": "neptune",
+   "sign": "aquarius",
+   "text": "海王星在水瓶座：夢想、直覺、模糊的力量，會以「獨立、理性、重群體」的方式表現。風象、固定星座。",
+   "basis": [
+    "planet.neptune",
+    "sign.aquarius"
+   ]
+  },
+  {
+   "id": "neptune-sign-pisces",
+   "planet": "neptune",
+   "sign": "pisces",
+   "text": "海王星在雙魚座：夢想、直覺、模糊的力量，會以「同理、想像、界線柔軟」的方式表現。水象、變動星座。這是海王星守護的星座（現代占星），力量容易發揮。",
+   "basis": [
+    "planet.neptune",
+    "sign.pisces",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "pluto-sign-aries",
+   "planet": "pluto",
+   "sign": "aries",
+   "text": "冥王星在牡羊座：權力、執著、轉化的力量，會以「直接、搶先、衝勁」的方式表現。火象、開創星座。",
+   "basis": [
+    "planet.pluto",
+    "sign.aries"
+   ]
+  },
+  {
+   "id": "pluto-sign-taurus",
+   "planet": "pluto",
+   "sign": "taurus",
+   "text": "冥王星在金牛座：權力、執著、轉化的力量，會以「穩定、務實、重感官」的方式表現。土象、固定星座。這是冥王星的落陷位置（現代占星），力量較難直接發揮。",
+   "basis": [
+    "planet.pluto",
+    "sign.taurus",
+    "dignity.detriment"
+   ]
+  },
+  {
+   "id": "pluto-sign-gemini",
+   "planet": "pluto",
+   "sign": "gemini",
+   "text": "冥王星在雙子座：權力、執著、轉化的力量，會以「好奇、靈活、多線並行」的方式表現。風象、變動星座。",
+   "basis": [
+    "planet.pluto",
+    "sign.gemini"
+   ]
+  },
+  {
+   "id": "pluto-sign-cancer",
+   "planet": "pluto",
+   "sign": "cancer",
+   "text": "冥王星在巨蟹座：權力、執著、轉化的力量，會以「保護、念舊、重歸屬」的方式表現。水象、開創星座。",
+   "basis": [
+    "planet.pluto",
+    "sign.cancer"
+   ]
+  },
+  {
+   "id": "pluto-sign-leo",
+   "planet": "pluto",
+   "sign": "leo",
+   "text": "冥王星在獅子座：權力、執著、轉化的力量，會以「自信、表現、慷慨」的方式表現。火象、固定星座。",
+   "basis": [
+    "planet.pluto",
+    "sign.leo"
+   ]
+  },
+  {
+   "id": "pluto-sign-virgo",
+   "planet": "pluto",
+   "sign": "virgo",
+   "text": "冥王星在處女座：權力、執著、轉化的力量，會以「分析、改善、重細節」的方式表現。土象、變動星座。",
+   "basis": [
+    "planet.pluto",
+    "sign.virgo"
+   ]
+  },
+  {
+   "id": "pluto-sign-libra",
+   "planet": "pluto",
+   "sign": "libra",
+   "text": "冥王星在天秤座：權力、執著、轉化的力量，會以「協調、公平、重關係」的方式表現。風象、開創星座。",
+   "basis": [
+    "planet.pluto",
+    "sign.libra"
+   ]
+  },
+  {
+   "id": "pluto-sign-scorpio",
+   "planet": "pluto",
+   "sign": "scorpio",
+   "text": "冥王星在天蠍座：權力、執著、轉化的力量，會以「深入、專注、重信任」的方式表現。水象、固定星座。這是冥王星守護的星座（現代占星），力量容易發揮。",
+   "basis": [
+    "planet.pluto",
+    "sign.scorpio",
+    "dignity.domicile"
+   ]
+  },
+  {
+   "id": "pluto-sign-sagittarius",
+   "planet": "pluto",
+   "sign": "sagittarius",
+   "text": "冥王星在射手座：權力、執著、轉化的力量，會以「探索、坦率、重意義」的方式表現。火象、變動星座。",
+   "basis": [
+    "planet.pluto",
+    "sign.sagittarius"
+   ]
+  },
+  {
+   "id": "pluto-sign-capricorn",
+   "planet": "pluto",
+   "sign": "capricorn",
+   "text": "冥王星在摩羯座：權力、執著、轉化的力量，會以「紀律、耐心、重成果」的方式表現。土象、開創星座。",
+   "basis": [
+    "planet.pluto",
+    "sign.capricorn"
+   ]
+  },
+  {
+   "id": "pluto-sign-aquarius",
+   "planet": "pluto",
+   "sign": "aquarius",
+   "text": "冥王星在水瓶座：權力、執著、轉化的力量，會以「獨立、理性、重群體」的方式表現。風象、固定星座。",
+   "basis": [
+    "planet.pluto",
+    "sign.aquarius"
+   ]
+  },
+  {
+   "id": "pluto-sign-pisces",
+   "planet": "pluto",
+   "sign": "pisces",
+   "text": "冥王星在雙魚座：權力、執著、轉化的力量，會以「同理、想像、界線柔軟」的方式表現。水象、變動星座。",
+   "basis": [
+    "planet.pluto",
+    "sign.pisces"
+   ]
+  }
+ ]
+}

@@ -5,6 +5,7 @@
 //   - regression tests: tarot journal import XSS (a02c042), tarot quiz-stats injection,
 //     prototype-key URL hashes (#constructor) on the maps
 //   - the ancient-world what-if page plays rounds against a mock OpenAI-compatible API (/mock-llm/v1)
+//   - the horoscope site works at 360 px, from the keyboard and offline, with no request for birth data
 //   - the bus map (main, beta and gamma copies) explains a missing map instead of hanging; the
 //     beta and gamma analysis pages draw their result files
 // External requests (fonts, map tiles, open data) are blocked so the test is offline.
@@ -427,6 +428,61 @@ async function main() {
     }
     clean(p, `${name} analysis`);
   }
+
+  // ---- horoscope (星象日報): 360 px without sideways scroll, keyboard, reduced motion,
+  // birth chart computed offline with no network request, same results after a reload
+  p = await page();
+  await p.setViewportSize({ width: 360, height: 740 });
+  await p.goto(base + 'horoscope/');
+  await p.waitForSelector('#sign-reading .para');
+  check((await p.locator('#sign-reading .para').count()) === 3, 'horoscope: three paragraphs for the chosen sign');
+  check(/沒有科學證據支持其預測力/.test(await p.innerText('.site-footer')), 'horoscope: footer disclaimer');
+  const readAll = () => p.evaluate(() => [...Array(12).keys()].map((s) => {
+    document.querySelector(`[data-sign="${s}"]`).click();
+    return document.querySelector('#sign-reading').innerText;
+  }).join('|'));
+  const firstRun = await readAll();
+  await p.reload();
+  await p.waitForSelector('#sign-reading .para');
+  check(firstRun === await readAll(), 'horoscope: the 12 signs are identical after a reload');
+  await p.focus('[data-sign="3"]');
+  await p.keyboard.press('Enter');
+  check(/巨蟹座/.test(await p.innerText('#sign-reading h3')), 'horoscope: sign picker works from the keyboard');
+  await p.focus('#sign-reading details summary');
+  await p.keyboard.press('Enter');
+  check(await p.locator('#sign-reading details').first().evaluate((d) => d.open), 'horoscope: 為什麼？ opens from the keyboard');
+  for (const r of ['today', 'chart', 'dict', 'how']) {
+    await p.goto(base + 'horoscope/#' + r);
+    await p.waitForTimeout(100);
+    const w = await p.evaluate(() => document.documentElement.scrollWidth);
+    check(w <= 360, `horoscope #${r}: no sideways scroll at 360 px (${w})`);
+  }
+  await p.goto(base + 'horoscope/#chart');
+  await p.waitForSelector('#b-date');
+  const reqs = [];
+  p.on('request', (r) => reqs.push(r.url()));
+  await p.context().setOffline(true);
+  await p.fill('#b-date', '1990-01-01');
+  await p.fill('#b-time', '12:00');
+  await p.selectOption('#b-city', 'taipei');
+  await p.click('#birth-form button[type="submit"]');
+  await p.waitForSelector('#natal-table tbody tr');
+  const natal = await p.innerText('#natal-table');
+  check(/土星\s+摩羯座[^\n]*第 10 宮/.test(natal), 'horoscope: offline birth chart puts Saturn in house 10');
+  check((await p.locator('#wheel svg').count()) === 1 && (await p.locator('#personal-reading .para').count()) === 3, 'horoscope: wheel and personal reading drawn');
+  check(reqs.length === 0, `horoscope: no network request while entering birth data (${reqs.length})`);
+  check(!p.url().includes('1990'), 'horoscope: birth data stays out of the URL');
+  check(await p.evaluate(() => localStorage.length === 0), 'horoscope: nothing stored without 記住我');
+  const w2 = await p.evaluate(() => document.documentElement.scrollWidth);
+  check(w2 <= 360, `horoscope: no sideways scroll with the chart drawn (${w2})`);
+  await p.context().setOffline(false);
+  clean(p, 'horoscope');
+  const rm = await browser.newContext({ reducedMotion: 'reduce' });
+  const q = await rm.newPage();
+  await q.goto(base + 'horoscope/');
+  await q.waitForSelector('#sign-reading .para');
+  check(await q.evaluate(() => getComputedStyle(document.querySelector('.card')).animationName) === 'none', 'horoscope: no animation with reduced motion');
+  await rm.close();
 
   await browser.close();
   server.close();
