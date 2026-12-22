@@ -85,6 +85,7 @@ GAMMA_ONLY = (
     "youbike-stations.json",
     "plan-view.js",
     "route-card.js",
+    "bus-schedule.js",
 )
 # The beta's new look (2026-12-17) adds nav.js, the section links of stats/analysis.
 BETA_FILES = (*GAMMA_FILES, "nav.js")
