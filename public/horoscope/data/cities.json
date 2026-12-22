@@ -1,0 +1,27 @@
+{
+ "note": "縣市政府所在地的約略經緯度（四捨五入到 0.0001°，臺北市沿用規格的測試座標）",
+ "cities": [
+  {"id":"taipei","name":"臺北市","lat":25.0330,"lon":121.5654,"tz":"Asia/Taipei"},
+  {"id":"newtaipei","name":"新北市","lat":25.0120,"lon":121.4650,"tz":"Asia/Taipei"},
+  {"id":"keelung","name":"基隆市","lat":25.1283,"lon":121.7419,"tz":"Asia/Taipei"},
+  {"id":"taoyuan","name":"桃園市","lat":24.9937,"lon":121.3010,"tz":"Asia/Taipei"},
+  {"id":"hsinchucity","name":"新竹市","lat":24.8066,"lon":120.9686,"tz":"Asia/Taipei"},
+  {"id":"hsinchucounty","name":"新竹縣","lat":24.8270,"lon":121.0128,"tz":"Asia/Taipei"},
+  {"id":"miaoli","name":"苗栗縣","lat":24.5602,"lon":120.8214,"tz":"Asia/Taipei"},
+  {"id":"taichung","name":"臺中市","lat":24.1618,"lon":120.6469,"tz":"Asia/Taipei"},
+  {"id":"changhua","name":"彰化縣","lat":24.0809,"lon":120.5385,"tz":"Asia/Taipei"},
+  {"id":"nantou","name":"南投縣","lat":23.9029,"lon":120.6904,"tz":"Asia/Taipei"},
+  {"id":"yunlin","name":"雲林縣","lat":23.7092,"lon":120.4313,"tz":"Asia/Taipei"},
+  {"id":"chiayicity","name":"嘉義市","lat":23.4801,"lon":120.4491,"tz":"Asia/Taipei"},
+  {"id":"chiayicounty","name":"嘉義縣","lat":23.4588,"lon":120.2930,"tz":"Asia/Taipei"},
+  {"id":"tainan","name":"臺南市","lat":22.9999,"lon":120.2270,"tz":"Asia/Taipei"},
+  {"id":"kaohsiung","name":"高雄市","lat":22.6205,"lon":120.3120,"tz":"Asia/Taipei"},
+  {"id":"pingtung","name":"屏東縣","lat":22.6760,"lon":120.4945,"tz":"Asia/Taipei"},
+  {"id":"yilan","name":"宜蘭縣","lat":24.7303,"lon":121.7631,"tz":"Asia/Taipei"},
+  {"id":"hualien","name":"花蓮縣","lat":23.9910,"lon":121.6110,"tz":"Asia/Taipei"},
+  {"id":"taitung","name":"臺東縣","lat":22.7559,"lon":121.1504,"tz":"Asia/Taipei"},
+  {"id":"penghu","name":"澎湖縣","lat":23.5655,"lon":119.5793,"tz":"Asia/Taipei"},
+  {"id":"kinmen","name":"金門縣","lat":24.4365,"lon":118.3186,"tz":"Asia/Taipei"},
+  {"id":"lienchiang","name":"連江縣","lat":26.1580,"lon":119.9497,"tz":"Asia/Taipei"}
+ ]
+}
