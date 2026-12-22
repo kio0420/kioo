@@ -253,6 +253,11 @@
         return clip(r.name, 30) + (r.reign ? '（' + clip(r.reign, 40) + '）' : '');
       }).join('、') + '。元首不一定是實際掌權的人（例如議會內閣制的首相、攝政或權臣），請依史實判斷誰在做決定');
     }
+    if (setup.power && setup.power.length) {
+      L.push('- 這一年的實際掌權者與政府首長：' + setup.power.slice(0, 4).map(function (r) {
+        return clip(r.title, 20) + ' ' + clip(r.name, 30) + (r.party ? '（' + clip(r.party, 30) + '）' : '') + (r.reign ? '（' + clip(r.reign, 40) + '）' : '');
+      }).join('、'));
+    }
     L.push('- 起始情境：' + (setup.scenario || '由你依史實選這一年裡最值得玩家做決定的時刻'));
     L.push('- 寫實程度：' + (REALISM[setup.realism] || REALISM.balanced));
     L.push('- 每回合的時間：' + (PACE[setup.pace] || PACE.auto).text + '；玩家指定要跳過多久就照玩家的');

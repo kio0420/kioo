@@ -100,3 +100,26 @@ test('what-if 推演頁用得到的現代元首', () => {
   assert.deepEqual(names('usa', 1995), ['比爾·柯林頓']);
   assert.deepEqual(names('roc', 1995), ['李登輝']);
 });
+
+test('實際掌權者與政府首長（power）', () => {
+  const re = /^-?\d+(-\d\d(-\d\d)?)?$/;
+  for (const [id, e] of [...Object.entries(raw.polities), ...Object.entries(rawLate.polities)]) {
+    for (const r of e.power || []) {
+      assert.ok(r.length === 4 || r.length === 5, id);
+      assert.ok(typeof r[0] === 'string' && r[0] && !/[<>]/.test(r[0]), id + ' name');
+      assert.match(r[1], re, id + ' ' + r[0]); assert.match(r[2], re, id + ' ' + r[0]);
+      assert.ok(typeof r[3] === 'string' && r[3], id + ' ' + r[0] + ' title');
+    }
+  }
+  const who = (id, y, m) => R.powerAt(id, y, m).map((r) => R.label(r));
+  assert.ok(who('united_kingdom', 1941).some((n) => n.includes('邱吉爾') && n.includes('保守黨')));
+  assert.ok(who('japan', 2015).some((n) => n.includes('安倍晉三')));
+  assert.ok(who('eastern_han', 210).some((n) => n.includes('曹操')));
+  assert.ok(who('kamakura', 1250).some((n) => n.includes('北條時賴')));
+  assert.ok(who('qing', 1645).some((n) => n.includes('多爾袞')));
+  assert.ok(who('franks', 730).some((n) => n.includes('查理·馬特')));
+  assert.deepEqual(names('tokugawa', 1700), ['東山天皇']);
+  assert.ok(who('tokugawa', 1700).some((n) => n.includes('德川綱吉')));
+  assert.equal(R.powerGroups('kamakura', 1250).map((g) => g.title).join('、'), '征夷大將軍、執權');
+  assert.match(R.govAt('belgium', 1900), /王國/);
+});

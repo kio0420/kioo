@@ -280,6 +280,8 @@ GAMMA_TESTING = {
     "route-card.js",  # 路線健檢 card on the analysis page (2026-12-21)
     "route-card.test.mjs",
     "analysis.css",  # the card's styles
+    *("mrt-stations.json", "mrt-station.js", "mrt-card.js"),  # 捷運站資訊卡 (2026-12-22)
+    "mrt-station.test.mjs",
     "bus-schedule.js",  # 今天表定 box and bus types on the bus map (2026-12-22)
     "bus-schedule.test.mjs",
 }
@@ -289,7 +291,7 @@ GAMMA_TESTING_IDS = {
     *("headway", "hw-rule", "hw-p", "hw-kpis", "hw-bins", "hw-groups", "hw-q", "hw-list"),
     *("hw-route", "hw-worst", "hw-best"),
     *("wait", "wt-rule", "wt-p", "wt-kpis", "wt-groups", "wt-worst"),
-    *("route", "rc-q", "rc-list", "rc-body", "route-card", "ai-summary"),
+    *("route", "rc-q", "rc-list", "rc-body", "route-card", "ai-summary", "mrt-card"),
     "route-sched",
 }
 
