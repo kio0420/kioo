@@ -150,13 +150,15 @@
     return m >= 1 && m <= 12 ? m : 0;
   }
   function leaderOf(id, year, month) {
-    var R = window.AWRulers, out = { gov: '', title: '', leaders: [] };
+    var R = window.AWRulers, out = { gov: '', title: '', leaders: [], power: [] };
     if (!R || !id || year == null) return out;
     var info = R.info(id);
     if (!info) return out;
     out.gov = R.govAt(id, year) || '';
     out.title = info.title || '';
     out.leaders = R.rulersAt(id, year, month || undefined).map(function (r) { return { name: r.name, reign: R.reign(r) }; });
+    // 實際掌權者與政府首長（攝政、將軍、首相與執政黨……）
+    if (R.powerAt) out.power = R.powerAt(id, year, month || undefined).map(function (r) { return { name: r.name, title: r.title, party: r.party, reign: R.reign(r) }; });
     return out;
   }
   function defaultRole(ld) {
@@ -175,7 +177,7 @@
     return {
       year: y, month: mo || null, polityId: p ? p.id : null, countryName: country, countryNameEn: p ? p.name_en : '',
       role: $('role').value.trim() || defaultRole(ld), scenario: $('scenario').value.trim(), realism: realism, pace: pace,
-      gov: ld.gov, leaderTitle: ld.title, leaders: ld.leaders,
+      gov: ld.gov, leaderTitle: ld.title, leaders: ld.leaders, power: ld.power,
     };
   }
 
@@ -196,7 +198,8 @@
     var ref = C.buildReference(polities, events, s);
     var groups = [
       ['你的國家', ref.me ? [ref.me.p.name_zh] : []],
-      ['這一年的政體與' + (s.leaderTitle || '元首'), (s.gov ? ['政體：' + s.gov] : []).concat(s.leaders.map(function (r) { return r.name + '（' + r.reign + '）'; }))],
+      ['這一年的政體與' + (s.leaderTitle || '元首'), (s.gov ? ['政體：' + s.gov] : []).concat(s.leaders.map(function (r) { return r.name + '（' + r.reign + '）'; }))
+        .concat((s.power || []).map(function (r) { return r.title + '：' + r.name + (r.party ? '（' + r.party + '）' : '') + '（' + r.reign + '）'; }))],
       ['鄰近的勢力', ref.near.map(function (a) { return a.p.name_zh; })],
       ['同時期其他的大國', ref.powers.map(function (a) { return a.p.name_zh; })],
       ['之前不久的大事', ref.past.map(function (e) { return C.fmtYear(e.year) + ' ' + e.title_zh; })],
