@@ -1,59 +1,60 @@
-"""TEMP: print what keyless open-data sources return (fields, size, CORS). Not for merging."""
+"""TEMP round 2: distributions and the newest MRT OD file. Not for merging."""
 
 from __future__ import annotations
 
+import collections
+import csv
 import gzip
+import io
 import json
 import urllib.request
 
-ORIGIN = "https://kio0420.github.io"
-BUS = ["GetTimeTable", "GetSemiTimeTable", "GetCarInfo", "GetCarUnusual", "GetProvider",
-       "GetStopLocation", "GetOrgPathAttribute", "GetIStop"]
-URLS = [f"https://tcgbusfs.blob.core.windows.net/{c}/{n}.gz" for c in ("blobbus", "ntpcbus") for n in BUS]
-URLS += [
-    "https://tcgbusfs.blob.core.windows.net/blobtisv/GetVDDATA.xml.gz",
-    "https://tcgbusfs.blob.core.windows.net/blobtisv/GetVD.xml.gz",
-    "https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json",
-    "https://data.ntpc.gov.tw/api/datasets/010e5b15-3823-4b20-b401-b1cf000550c5/json?page=0&size=3",
-    "https://data.taipei/api/dataset/63f31c7e-7fc3-418b-bd82-b95158755b4d/resource/eb481f58-1238-4cff-8caa-fa7bb20cb4f4/download",
-    "https://data.taipei/api/dataset/f0a32701-d708-4dd7-beb1-9450b4e5eb8e/resource/0307345f-bef3-4bc0-be06-38c3f15c84fb/download",
-    "https://api.open-meteo.com/v1/forecast?latitude=25.0478&longitude=121.517&hourly=precipitation,rain&past_days=3&forecast_days=1&timezone=Asia%2FTaipei",
-    "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=25.0478&longitude=121.517&start_date=2026-12-10&end_date=2026-12-20&hourly=precipitation&timezone=Asia%2FTaipei",
-]
+UA = {"User-Agent": "taipei-bus-pulse-transit-fetch/1.0"}
 
 
-def show(url: str) -> None:
-    print(f"\n===== {url}")
-    req = urllib.request.Request(url, headers={"Origin": ORIGIN, "User-Agent": "tbp-probe"})
+def get(url: str, limit: int = 400_000_000) -> bytes:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r:
+        data = r.read(limit)
+    return gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data
+
+
+def bus(city: str, name: str) -> list[dict]:
+    return json.loads(get(f"https://tcgbusfs.blob.core.windows.net/{city}/{name}.gz").decode("utf-8-sig"))["BusInfo"]
+
+
+for city in ("blobbus", "ntpcbus"):
+    print(f"\n##### {city}")
+    cars = bus(city, "GetCarInfo")
+    print("CarType", collections.Counter(c.get("CarType") for c in cars).most_common())
+    unu = bus(city, "GetCarUnusual")
+    print("StatusCode", collections.Counter(c.get("StatusCode") for c in unu).most_common())
+    bd = bus(city, "GetBusData")
+    ids = {b.get("BusID") for b in bd}
+    print("BusData rows", len(bd), "keys", list(bd[0])[:30])
+    print("BusData first", json.dumps(bd[0], ensure_ascii=False)[:500])
+    carids = {str(c.get("BusId")) for c in cars}
+    carnums = {c.get("CarNum") for c in cars}
+    print("BusData BusID in CarInfo.CarNum:", sum(1 for i in ids if i in carnums), "/", len(ids), "| in BusId:", sum(1 for i in ids if str(i) in carids))
+    tt = bus(city, "GetTimeTable")
+    print("TimeTable DateType", collections.Counter(t["DateType"] for t in tt).most_common(), "paths", len({t["PathAttributeId"] for t in tt}))
+    print("TimeTable DateValue", collections.Counter(t["DateValue"] for t in tt).most_common(10))
+    st = bus(city, "GetSemiTimeTable")
+    print("Semi paths", len({t["PathAttributeId"] for t in st}))
+    routes = bus(city, "GetRoute")
+    print("Route rows", len(routes), "pathAttributeIds", len({r.get("pathAttributeId") for r in routes}), "keys", list(routes[0])[:40])
+
+idx = get("https://data.taipei/api/dataset/63f31c7e-7fc3-418b-bd82-b95158755b4d/resource/eb481f58-1238-4cff-8caa-fa7bb20cb4f4/download").decode("utf-8-sig")
+rows = list(csv.DictReader(io.StringIO(idx)))
+print("\n##### OD index rows", len(rows), "last", rows[-3:])
+url = rows[-1]["URL"].replace("http://", "https://")
+for u in (url, rows[-1]["URL"]):
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            data = r.read(60_000_000)
-            h = r.headers
-            print("status", r.status, "| type", h.get("Content-Type"), "| ACAO", h.get("Access-Control-Allow-Origin"), "| bytes", len(data))
+        raw = get(u)
+        break
     except Exception as e:  # noqa: BLE001
-        print("ERROR", repr(e)[:300])
-        return
-    if data[:2] == b"\x1f\x8b":
-        data = gzip.decompress(data)
-        print("gunzipped bytes", len(data))
-    text = data.decode("utf-8-sig", errors="replace")
-    try:
-        obj = json.loads(text)
-    except ValueError:
-        lines = text.splitlines()
-        print("lines", len(lines))
-        print("\n".join(l[:400] for l in lines[:6]))
-        return
-    if isinstance(obj, dict):
-        print("keys", list(obj)[:20])
-        for k, v in obj.items():
-            if isinstance(v, list):
-                print(f"list {k}: {len(v)} items; first:", json.dumps(v[:2], ensure_ascii=False)[:900])
-            elif isinstance(v, dict):
-                print(f"dict {k}:", json.dumps(v, ensure_ascii=False)[:600])
-    elif isinstance(obj, list):
-        print("list", len(obj), "first:", json.dumps(obj[:2], ensure_ascii=False)[:900])
-
-
-for u in URLS:
-    show(u)
+        print("fail", u[:80], repr(e)[:200])
+print("OD bytes", len(raw))
+text = raw.decode("utf-8-sig", errors="replace")
+lines = text.splitlines()
+print("OD lines", len(lines))
+print("\n".join(lines[:6]))
