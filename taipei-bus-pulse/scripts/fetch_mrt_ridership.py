@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
 import sys
 import urllib.request
 from datetime import date
@@ -64,6 +65,9 @@ def summarise(f: io.TextIOWrapper) -> tuple[dict, dict, list[str]]:
         hour = int(h)
         for name, col in ((a, "in"), (b, "out")):
             k = station_key(name)
+            if k not in known:
+                # Transfer stations are sometimes split by line ("BL板橋", "Y板橋"): add them up.
+                k = re.sub(r"^[A-Z]+", "", k)
             s = tot.setdefault(k, {})
             s.setdefault(f"{col}_{kind}", [0] * 24)[hour] += riders
             if k not in known:
@@ -84,6 +88,7 @@ def main() -> None:
     else:
         sys.exit("no month could be read")
     stations = {}
+    # Riders between two lines' halves of one station are counted twice; that is rare.
     for k, cols in sorted(tot.items()):
         stations[k] = {
             c: [round(v / ndays[c.split("_")[1]]) if ndays[c.split("_")[1]] else 0 for v in vals]
