@@ -175,26 +175,57 @@
   let currentDraw = [];
   let currentMeta = {};
   let phase = "idle"; // idle | shuffling | picking | dealt | done
-  let ritualToken = 0; // 換牌陣或重新洗牌時作廢進行中的動畫
+  let ritualToken = 0; // 重新洗牌時作廢進行中的動畫
   let deck = [];
   let allowReversed = true;
 
+  // 表單上選的牌陣（推薦或手動）和桌面上的牌陣分開：洗牌時才套用，改問題不會清掉已有的結果
+  let topic = "general";
+  let manualSpread = null; // 使用者自己選的牌陣 id；null 表示跟著推薦走
+  let wantReversed = true; // 使用者對「包含逆位」的選擇（是非題會暫時鎖定為開啟）
+
   function initReading() {
-    const list = $("#spread-list");
-    list.innerHTML = SPREADS.map((s) => `
-      <button class="spread-btn" data-id="${s.id}">
+    $("#spread-list").innerHTML = `
+      <button type="button" class="spread-btn" data-id=""><strong>依問題推薦</strong><small>自動挑選</small></button>` +
+      SPREADS.map((s) => `
+      <button type="button" class="spread-btn" data-id="${s.id}" title="${s.desc}">
         <strong>${s.name}</strong><small>${s.positions.length} 張</small>
       </button>`).join("");
-    list.addEventListener("click", (e) => {
+    $("#spread-list").addEventListener("click", (e) => {
       const btn = e.target.closest(".spread-btn");
-      if (btn) selectSpread(btn.dataset.id);
+      if (!btn) return;
+      manualSpread = btn.dataset.id || null;
+      toggleSpreadList(false);
+      $("#btn-spread").focus();
+      renderSetup();
     });
-    selectSpread(currentSpread.id);
+    $("#btn-spread").addEventListener("click", () => toggleSpreadList($("#spread-list").hidden));
+
+    $("#topic").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-topic]");
+      if (!btn) return;
+      topic = btn.dataset.topic;
+      renderExamples();
+      renderSetup();
+    });
+    $("#examples").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      $("#question").value = btn.textContent;
+      manualSpread = null;
+      renderSetup();
+    });
+    $("#question").addEventListener("input", renderSetup);
+    $("#allow-reversed").addEventListener("change", (e) => { wantReversed = e.target.checked; });
+    renderExamples();
+    renderSetup();
 
     $("#btn-draw").addEventListener("click", startRitual);
     $("#btn-reveal").addEventListener("click", revealAll);
     $("#btn-auto").addEventListener("click", autoPick);
+    $("#btn-skip").addEventListener("click", () => skipShuffle());
     $("#fan").addEventListener("click", (e) => {
+      if (phase === "shuffling") { skipShuffle(); return; }
       const btn = e.target.closest(".fan-card");
       if (btn) pickFromFan(btn);
     });
@@ -213,25 +244,41 @@
     board.addEventListener("keydown", activate);
   }
 
-  function selectSpread(id) {
-    currentSpread = SPREADS.find((s) => s.id === id);
-    $$(".spread-btn").forEach((b) => b.classList.toggle("active", b.dataset.id === id));
-    $("#spread-desc").textContent = currentSpread.desc;
-    resetRitual();
+  function renderExamples() {
+    $("#examples").innerHTML = window.TarotRecommend.EXAMPLES[topic]
+      .map((q) => `<button type="button">${q}</button>`).join("");
   }
 
-  function resetRitual() {
-    ritualToken++;
-    phase = "idle";
-    currentDraw = [];
-    $(".ritual").hidden = true;
-    $("#fan").innerHTML = "";
-    renderBoard();
-    $("#result").innerHTML = "";
-    $("#btn-reveal").hidden = true;
-    $("#board-hint").hidden = true;
-    $("#board-swipe").hidden = true;
-    $("#btn-draw").textContent = "洗牌，開始占卜";
+  function toggleSpreadList(open) {
+    $("#spread-list").hidden = !open;
+    $("#btn-spread").setAttribute("aria-expanded", String(open));
+    $("#btn-spread").textContent = open ? "收起牌陣" : "更換牌陣";
+  }
+
+  // 目前表單會用到的牌陣
+  function chosenSpread() {
+    const id = manualSpread || window.TarotRecommend.recommend($("#question").value, topic).spreadId;
+    return SPREADS.find((s) => s.id === id);
+  }
+
+  function renderSetup() {
+    const s = chosenSpread();
+    $$("#topic button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.topic === topic)));
+    $$(".spread-btn").forEach((b) => {
+      const on = b.dataset.id === (manualSpread || "");
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    const why = manualSpread ? s.desc : window.TarotRecommend.recommend($("#question").value, topic).why;
+    const html = `<strong>${manualSpread ? "你選的" : "推薦"}：${s.name}・${s.positions.length} 張</strong><small>${why}</small>`;
+    // 內容沒變就不重寫，避免每打一個字螢幕報讀器就念一次
+    const box = $("#spread-pick");
+    if (box.dataset.key !== html) { box.innerHTML = html; box.dataset.key = html; }
+    // 是非題用逆位代表「否」，沒有逆位就永遠不會出現否
+    const rev = $("#allow-reversed");
+    rev.disabled = !!s.yesNo;
+    rev.checked = s.yesNo ? true : wantReversed;
+    $("#reversed-note").hidden = !s.yesNo;
   }
 
   function setGuide(html) {
@@ -283,12 +330,15 @@
     window.scrollTo({ top: Math.max(0, top), behavior });
   }
 
+  let skipShuffle = () => {}; // 洗牌動畫進行中時，呼叫它就直接進入選牌
+
   async function startRitual() {
     const token = ++ritualToken;
-    allowReversed = $("#allow-reversed").checked;
+    currentSpread = chosenSpread();
+    allowReversed = !!currentSpread.yesNo || wantReversed;
     deck = shuffle(CARDS);
     currentDraw = currentSpread.positions.map(() => null);
-    currentMeta = { question: $("#question").value.trim(), topic: $("#topic").value, recordId: null };
+    currentMeta = { question: $("#question").value.trim(), topic, recordId: null };
     phase = "shuffling";
     renderBoard();
     $("#result").innerHTML = "";
@@ -307,9 +357,15 @@
     $("#fan").innerHTML = `<div class="shuffle-stack" aria-hidden="true">${Array.from({ length: 5 }, () => cardHtml(null)).join("")}</div>`;
     scrollToEl(ritual);
 
-    await wait(1900);
+    toggleSpreadList(false);
+    const skip = $("#btn-skip");
+    skip.hidden = reduceMotion();
+    await Promise.race([wait(1900), new Promise((r) => { skipShuffle = r; })]);
     if (token !== ritualToken) return;
+    const hadFocus = document.activeElement === skip;
+    skip.hidden = true;
     renderFan();
+    if (hadFocus) $(".fan-card").focus();
   }
 
   function renderFan() {
@@ -592,6 +648,7 @@
 
     function reveal(save) {
       revealCard($(".tcard", box), card);
+      box.closest(".daily").classList.add("open");
       box.removeAttribute("role");
       box.tabIndex = -1;
       $("#daily-text").innerHTML = `

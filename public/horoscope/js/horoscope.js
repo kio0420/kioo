@@ -202,6 +202,7 @@
       theme: moonPara.entry.theme,
       paragraphs,
       tip: moonPara.entry.tip,
+      avoid: moonPara.entry.avoid,
       indices: indices(aspects, firstHouseSign, mode),
       aspectsConsidered: aspects.length
     };

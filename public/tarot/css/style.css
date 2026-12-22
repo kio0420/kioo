@@ -204,10 +204,42 @@ input[type="text"], input[type="search"], select {
 input[type="text"]::placeholder, input[type="search"]::placeholder { color: var(--muted); opacity: .75; }
 input:focus, select:focus, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 input[type="checkbox"] { accent-color: var(--gold); }
-.options { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-bottom: 16px; }
 .check { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* 提問區：類型 → 問題 → 範例 → 推薦牌陣 → 洗牌 */
+.setup [hidden] { display: none; }
+.setup > h2 { margin-bottom: 10px; }
+.segmented { display: flex; max-width: 420px; border: 1px solid var(--border); border-radius: 999px; padding: 3px; background: var(--bg-2); }
+.segmented button {
+  flex: 1; min-height: 44px; font: inherit; cursor: pointer; letter-spacing: .08em;
+  background: none; border: none; border-radius: 999px; color: var(--muted);
+}
+.segmented button:hover { color: var(--text); }
+.segmented button[aria-pressed="true"] { background: var(--gold-grad); color: var(--on-gold); font-weight: 700; }
+#question { display: block; width: 100%; min-height: 48px; margin: 12px 0 8px; }
+.examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.examples button {
+  min-height: 44px; font: inherit; font-size: .95rem; line-height: 1.4; text-align: left; cursor: pointer; padding: 6px 14px;
+  background: none; color: var(--text); border: 1px solid var(--border); border-radius: 10px;
+}
+.examples button:hover { border-color: var(--gold); }
+.recommend {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0; padding: 10px 14px;
+  border-radius: 10px; background: color-mix(in srgb, var(--gold) 11%, transparent);
+}
+.recommend-text { margin: 0; line-height: 1.5; min-width: 0; }
+.recommend-text strong { display: block; color: var(--gold-2); }
+.recommend-text small { font-size: .88rem; }
+.recommend .btn { flex: none; min-height: 44px; letter-spacing: .04em; }
+.setup .spread-list { margin-bottom: 12px; }
+.setup .actions { align-items: center; gap: 8px 20px; }
+.setup .btn.primary { min-height: 48px; }
+.setup .check { min-height: 44px; }
+.setup .check input { width: 18px; height: 18px; }
+.board:empty { display: none; }
+.site-footer .sister-site { margin: .4em 0; }
+.site-footer .sister-site a { color: var(--gold); display: inline-block; padding: 8px 0; }
 .btn {
   font: inherit; cursor: pointer; padding: 10px 24px; border-radius: 999px; letter-spacing: .1em;
   border: 1px solid var(--gold); background: transparent; color: var(--gold-2);
@@ -474,7 +506,7 @@ input[type="checkbox"] { accent-color: var(--gold); }
 @media (max-width: 640px) {
   :root { --cw: 84px; }
   .site-header { padding: 12px 16px; }
-  .tab { padding: 6px 10px; font-size: .9rem; }
+  .tab { padding: 6px 7px; min-height: 44px; font-size: .9rem; letter-spacing: .02em; white-space: nowrap; }
   .board { gap: 22px 10px; }
   .fan { --fw: 44px; --pad: 30px; --tilt: .9deg; }
   .guide-main { font-size: 1.05rem; letter-spacing: .1em; }
@@ -489,12 +521,18 @@ input[type="checkbox"] { accent-color: var(--gold); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* ---------- 首頁每日一牌 ---------- */
-.panel.daily { display: flex; gap: 24px; align-items: center; }
+/* ---------- 首頁每日一牌：橫式小卡，翻開後就地展開 ---------- */
+.panel.daily { display: flex; gap: 18px; align-items: center; padding: 14px 18px; }
 .panel.daily .daily-card { margin: 0; }
-.panel.daily .daily-card .tcard { --cw: 120px; }
+.panel.daily .daily-card .tcard { --cw: 56px; }
+.panel.daily.open { align-items: flex-start; padding: 18px; }
+.panel.daily.open .daily-card .tcard { --cw: 96px; }
 .daily-info { flex: 1; min-width: 0; }
-.daily-info .date { margin-bottom: .4em; }
+.daily-info h2 { font-size: 1.1rem; margin-bottom: 0; }
+.daily-info .date { margin-bottom: .2em; font-size: .9rem; }
+.panel.daily #daily-text { margin: 0; }
+.panel.daily #daily-text .keywords { justify-content: flex-start; }
+.panel.daily #daily-text .muted { margin: 0; }
 
 /* ---------- 結果操作 ---------- */
 .result-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
@@ -526,12 +564,13 @@ textarea {
 
 @media (max-width: 640px) {
   .site-header { justify-content: center; }
-  .panel.daily { flex-direction: column; text-align: center; }
-  .panel.daily .keywords { justify-content: center; }
+  /* 讓「洗牌，開始占卜」留在第一個畫面 */
+  main { padding-top: 14px; }
+  .panel.setup { padding: 16px; }
+  .examples { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .setup .btn.primary { width: 100%; }
+  .panel.daily.open .daily-card .tcard { --cw: 72px; }
 }
-
-.panel.daily #daily-text { margin: 0; }
-@media (max-width: 640px) { .panel.daily #daily-text { margin: 0 auto; } }
 /* 手機版凱爾特十字：十張牌改成左右滑動、一次看一張（不再縮成 54px、也不讓橫置牌蓋住第 1 張） */
 @media (max-width: 640px) {
   .board.spread-celtic {
@@ -560,7 +599,7 @@ textarea {
   pointer-events: none;
 }
 .deco-hero {
-  height: 120px; margin: -4px auto 14px; max-width: 1000px;
+  height: 72px; margin: -12px auto 12px; max-width: 1000px;
   background: linear-gradient(90deg, var(--gold) 0%, var(--gold-2) 50%, var(--gold) 100%);
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 160%22%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221%22%3E%3Cellipse cx=%22600%22 cy=%22150%22 rx=%22150%22 ry=%22150%22 opacity=%22.5%22/%3E%3Cellipse cx=%22600%22 cy=%22150%22 rx=%22118%22 ry=%22118%22 opacity=%22.35%22 stroke-dasharray=%222 5%22/%3E%3C/g%3E%3Cpath d=%22M614 40A44 44 0 1 0 614 124A36 36 0 1 1 614 40Z%22 fill=%22%23fff%22 transform=%22translate%280%2C-8%29%22 opacity=%220%22/%3E%3Cg transform=%22translate%280%2C0%29%22%3E%3Ccircle cx=%22376%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22440%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M440 65A15 15 0 0 1 440 95A7.5 15 0 0 0 440 65Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22504%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M504 65A15 15 0 0 1 504 95Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22568%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M568 65A15 15 0 0 1 568 95A7.5 15 0 0 1 568 65Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22632%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22632%22 cy=%2280%22 r=%2215%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22696%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M696 65A15 15 0 0 0 696 95A7.5 15 0 0 0 696 65Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22760%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M760 65A15 15 0 0 0 760 95Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22824%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M824 65A15 15 0 0 0 824 95A7.5 15 0 0 1 824 65Z%22 fill=%22%23fff%22/%3E%3C/g%3E%3Cpath d=%22M40 80H310M890 80H1160%22 stroke=%22%23fff%22 stroke-width=%221%22 fill=%22none%22 opacity=%22.6%22/%3E%3Cpath d=%22M310 80L298 80%22 stroke=%22%23fff%22/%3E%3Cpath d=%22M296 73Q297.5 78.5 303 80Q297.5 81.5 296 87Q294.5 81.5 289 80Q294.5 78.5 296 73Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M904 73Q905.5 78.5 911 80Q905.5 81.5 904 87Q902.5 81.5 897 80Q902.5 78.5 904 73Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M60 27L83.4 34.2M83.4 34.2L101.4 48.6M101.4 48.6L123 54M123 54L130.2 77.4M130.2 77.4L164.4 73.8M164.4 73.8L160.8 48.6M160.8 48.6L123 54%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221%22 stroke-dasharray=%223 3%22 opacity=%22.7%22/%3E%3Cpath d=%22M60 23Q60.9 26.1 64 27Q60.9 27.9 60 31Q59.1 27.9 56 27Q59.1 26.1 60 23Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M83.4 31.2Q84.1 33.5 86.4 34.2Q84.1 34.9 83.4 37.2Q82.7 34.9 80.4 34.2Q82.7 33.5 83.4 31.2Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M101.4 45.6Q102.1 47.9 104.4 48.6Q102.1 49.3 101.4 51.6Q100.7 49.3 98.4 48.6Q100.7 47.9 101.4 45.6Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M123 50Q123.9 53.1 127 54Q123.9 54.9 123 58Q122.1 54.9 119 54Q122.1 53.1 123 50Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M130.2 74.4Q130.9 76.7 133.2 77.4Q130.9 78.1 130.2 80.4Q129.5 78.1 127.2 77.4Q129.5 76.7 130.2 74.4Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M164.4 70.8Q165.1 73.1 167.4 73.8Q165.1 74.5 164.4 76.8Q163.7 74.5 161.4 73.8Q163.7 73.1 164.4 70.8Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M160.8 45.1Q161.6 47.8 164.3 48.6Q161.6 49.4 160.8 52.1Q160 49.4 157.3 48.6Q160 47.8 160.8 45.1Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M1050 40L1069.8 68.8M1069.8 68.8L1095 49M1095 49L1120.2 74.2M1120.2 74.2L1143.6 32.8%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221%22 stroke-dasharray=%223 3%22 opacity=%22.7%22/%3E%3Cpath d=%22M1050 36.5Q1050.8 39.2 1053.5 40Q1050.8 40.8 1050 43.5Q1049.2 40.8 1046.5 40Q1049.2 39.2 1050 36.5Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M1069.8 65.8Q1070.5 68.1 1072.8 68.8Q1070.5 69.5 1069.8 71.8Q1069.1 69.5 1066.8 68.8Q1069.1 68.1 1069.8 65.8Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M1095 45Q1095.9 48.1 1099 49Q1095.9 49.9 1095 53Q1094.1 49.9 1091 49Q1094.1 48.1 1095 45Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M1120.2 71.2Q1120.9 73.5 1123.2 74.2Q1120.9 74.9 1120.2 77.2Q1119.5 74.9 1117.2 74.2Q1119.5 73.5 1120.2 71.2Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M1143.6 29.3Q1144.4 32 1147.1 32.8Q1144.4 33.6 1143.6 36.3Q1142.8 33.6 1140.1 32.8Q1142.8 32 1143.6 29.3Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M210 25Q211.1 28.9 215 30Q211.1 31.1 210 35Q208.9 31.1 205 30Q208.9 28.9 210 25Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M330 124Q330.9 127.1 334 128Q330.9 128.9 330 132Q329.1 128.9 326 128Q329.1 127.1 330 124Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M470 20.5Q470.8 23.2 473.5 24Q470.8 24.8 470 27.5Q469.2 24.8 466.5 24Q469.2 23.2 470 20.5Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M740 130.5Q740.8 133.2 743.5 134Q740.8 134.8 740 137.5Q739.2 134.8 736.5 134Q739.2 133.2 740 130.5Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M880 25Q881.1 28.9 885 30Q881.1 31.1 880 35Q878.9 31.1 875 30Q878.9 28.9 880 25Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M980 116Q980.9 119.1 984 120Q980.9 120.9 980 124Q979.1 120.9 976 120Q979.1 119.1 980 116Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M150 117Q150.7 119.3 153 120Q150.7 120.7 150 123Q149.3 120.7 147 120Q149.3 119.3 150 117Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M1100 107Q1100.7 109.3 1103 110Q1100.7 110.7 1100 113Q1099.3 110.7 1097 110Q1099.3 109.3 1100 107Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22270%22 cy=%2260%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22420%22 cy=%22130%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22520%22 cy=%2240%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22690%22 cy=%2236%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22800%22 cy=%22122%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22930%22 cy=%2270%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%221030%22 cy=%2252%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22120%22 cy=%2270%22 r=%221.4%22 fill=%22%23fff%22/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 160%22%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221%22%3E%3Cellipse cx=%22600%22 cy=%22150%22 rx=%22150%22 ry=%22150%22 opacity=%22.5%22/%3E%3Cellipse cx=%22600%22 cy=%22150%22 rx=%22118%22 ry=%22118%22 opacity=%22.35%22 stroke-dasharray=%222 5%22/%3E%3C/g%3E%3Cpath d=%22M614 40A44 44 0 1 0 614 124A36 36 0 1 1 614 40Z%22 fill=%22%23fff%22 transform=%22translate%280%2C-8%29%22 opacity=%220%22/%3E%3Cg transform=%22translate%280%2C0%29%22%3E%3Ccircle cx=%22376%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22440%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M440 65A15 15 0 0 1 440 95A7.5 15 0 0 0 440 65Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22504%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M504 65A15 15 0 0 1 504 95Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22568%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M568 65A15 15 0 0 1 568 95A7.5 15 0 0 1 568 65Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22632%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Ccircle cx=%22632%22 cy=%2280%22 r=%2215%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22696%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M696 65A15 15 0 0 0 696 95A7.5 15 0 0 0 696 65Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22760%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M760 65A15 15 0 0 0 760 95Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22824%22 cy=%2280%22 r=%2215%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M824 65A15 15 0 0 0 824 95A7.5 15 0 0 1 824 65Z%22 fill=%22%23fff%22/%3E%3C/g%3E%3Cpath d=%22M40 80H310M890 80H1160%22 stroke=%22%23fff%22 stroke-width=%221%22 fill=%22none%22 opacity=%22.6%22/%3E%3Cpath d=%22M310 80L298 80%22 stroke=%22%23fff%22/%3E%3Cpath d=%22M296 73Q297.5 78.5 303 80Q297.5 81.5 296 87Q294.5 81.5 289 80Q294.5 78.5 296 73Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M904 73Q905.5 78.5 911 80Q905.5 81.5 904 87Q902.5 81.5 897 80Q902.5 78.5 904 73Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M60 27L83.4 34.2M83.4 34.2L101.4 48.6M101.4 48.6L123 54M123 54L130.2 77.4M130.2 77.4L164.4 73.8M164.4 73.8L160.8 48.6M160.8 48.6L123 54%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221%22 stroke-dasharray=%223 3%22 opacity=%22.7%22/%3E%3Cpath d=%22M60 23Q60.9 26.1 64 27Q60.9 27.9 60 31Q59.1 27.9 56 27Q59.1 26.1 60 23Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M83.4 31.2Q84.1 33.5 86.4 34.2Q84.1 34.9 83.4 37.2Q82.7 34.9 80.4 34.2Q82.7 33.5 83.4 31.2Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M101.4 45.6Q102.1 47.9 104.4 48.6Q102.1 49.3 101.4 51.6Q100.7 49.3 98.4 48.6Q100.7 47.9 101.4 45.6Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M123 50Q123.9 53.1 127 54Q123.9 54.9 123 58Q122.1 54.9 119 54Q122.1 53.1 123 50Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M130.2 74.4Q130.9 76.7 133.2 77.4Q130.9 78.1 130.2 80.4Q129.5 78.1 127.2 77.4Q129.5 76.7 130.2 74.4Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M164.4 70.8Q165.1 73.1 167.4 73.8Q165.1 74.5 164.4 76.8Q163.7 74.5 161.4 73.8Q163.7 73.1 164.4 70.8Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M160.8 45.1Q161.6 47.8 164.3 48.6Q161.6 49.4 160.8 52.1Q160 49.4 157.3 48.6Q160 47.8 160.8 45.1Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M1050 40L1069.8 68.8M1069.8 68.8L1095 49M1095 49L1120.2 74.2M1120.2 74.2L1143.6 32.8%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221%22 stroke-dasharray=%223 3%22 opacity=%22.7%22/%3E%3Cpath d=%22M1050 36.5Q1050.8 39.2 1053.5 40Q1050.8 40.8 1050 43.5Q1049.2 40.8 1046.5 40Q1049.2 39.2 1050 36.5Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M1069.8 65.8Q1070.5 68.1 1072.8 68.8Q1070.5 69.5 1069.8 71.8Q1069.1 69.5 1066.8 68.8Q1069.1 68.1 1069.8 65.8Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M1095 45Q1095.9 48.1 1099 49Q1095.9 49.9 1095 53Q1094.1 49.9 1091 49Q1094.1 48.1 1095 45Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M1120.2 71.2Q1120.9 73.5 1123.2 74.2Q1120.9 74.9 1120.2 77.2Q1119.5 74.9 1117.2 74.2Q1119.5 73.5 1120.2 71.2Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M1143.6 29.3Q1144.4 32 1147.1 32.8Q1144.4 33.6 1143.6 36.3Q1142.8 33.6 1140.1 32.8Q1142.8 32 1143.6 29.3Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M210 25Q211.1 28.9 215 30Q211.1 31.1 210 35Q208.9 31.1 205 30Q208.9 28.9 210 25Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M330 124Q330.9 127.1 334 128Q330.9 128.9 330 132Q329.1 128.9 326 128Q329.1 127.1 330 124Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M470 20.5Q470.8 23.2 473.5 24Q470.8 24.8 470 27.5Q469.2 24.8 466.5 24Q469.2 23.2 470 20.5Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M740 130.5Q740.8 133.2 743.5 134Q740.8 134.8 740 137.5Q739.2 134.8 736.5 134Q739.2 133.2 740 130.5Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M880 25Q881.1 28.9 885 30Q881.1 31.1 880 35Q878.9 31.1 875 30Q878.9 28.9 880 25Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M980 116Q980.9 119.1 984 120Q980.9 120.9 980 124Q979.1 120.9 976 120Q979.1 119.1 980 116Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M150 117Q150.7 119.3 153 120Q150.7 120.7 150 123Q149.3 120.7 147 120Q149.3 119.3 150 117Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M1100 107Q1100.7 109.3 1103 110Q1100.7 110.7 1100 113Q1099.3 110.7 1097 110Q1099.3 109.3 1100 107Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22270%22 cy=%2260%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22420%22 cy=%22130%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22520%22 cy=%2240%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22690%22 cy=%2236%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22800%22 cy=%22122%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22930%22 cy=%2270%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%221030%22 cy=%2252%22 r=%221.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22120%22 cy=%2270%22 r=%221.4%22 fill=%22%23fff%22/%3E%3C/svg%3E");
   -webkit-mask-size: auto 100%; mask-size: auto 100%;
@@ -584,7 +623,7 @@ textarea {
 }
 .site-footer::before { content: "☾ ✦ ☽"; }
 @media (max-width: 640px) {
-  .deco-hero { height: 76px; margin-bottom: 8px; }
+  .deco-hero { display: none; }
   .panel.daily::after { width: 130px; height: 130px; right: -30px; top: -30px; }
 }
 

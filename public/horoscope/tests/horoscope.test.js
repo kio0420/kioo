@@ -57,9 +57,22 @@ test('行星在宮位：提到行星與宮位、主題 20 字內、40～70 字',
   }
 });
 
+test('月亮 12 個宮位都有一宜一不宜，運勢會帶出來', () => {
+  const moon = texts.planetHouse.filter((x) => x.planet === 'moon');
+  assert.strictEqual(moon.length, 12);
+  for (const x of moon) {
+    assert.ok(x.avoid && len(x.avoid) <= 20, `${x.id} 的不宜`);
+    assert.notStrictEqual(x.avoid, x.tip);
+  }
+  assert.strictEqual(new Set(moon.map((x) => x.avoid)).size, 12);
+  const r = Horo.signHoroscope('2026-12-22', 0);
+  assert.strictEqual(r.tip, r.paragraphs[0].entry.tip);
+  assert.strictEqual(r.avoid, r.paragraphs[0].entry.avoid);
+});
+
 test('文案用語：沒有禁用字詞', () => {
   for (const group of Object.values(texts)) for (const x of group) {
-    for (const s of [x.text, x.theme || '', x.tip || '']) for (const w of FORBIDDEN) assert.ok(!s.includes(w), `${x.id} 含「${w}」`);
+    for (const s of [x.text, x.theme || '', x.tip || '', x.avoid || '']) for (const w of FORBIDDEN) assert.ok(!s.includes(w), `${x.id} 含「${w}」`);
   }
 });
 

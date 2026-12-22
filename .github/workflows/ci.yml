@@ -52,6 +52,8 @@ jobs:
         run: node --test scripts/ancient-world-whatif.test.mjs
       - name: Horoscope astronomy acceptance values, copy library and scoring
         run: cd public/horoscope && node tools/build-data.js >/dev/null && git diff --exit-code -- data && node --test tests/*.test.js
+      - name: Tarot spread recommendation rules
+        run: node --test scripts/tarot-recommend.test.mjs
       - name: UI reference page data tests
         run: node --test scripts/ui-reference.test.mjs
       - name: Ancient world rulers data tests
