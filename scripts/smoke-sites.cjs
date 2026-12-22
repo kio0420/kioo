@@ -395,6 +395,16 @@ async function main() {
     await p.goto(base + dir);
     await p.waitForSelector('#map-note:not([hidden])', { timeout: 15000 });
     check(/地圖無法顯示/.test(await p.innerText('#map-note')), `${name}: says the map is unavailable instead of hanging`);
+    if (name === 'bus gamma') {
+      // 捷運站資訊卡: typing a station name lists it; choosing it opens the card
+      await p.fill('#search', '台北車站');
+      await p.waitForSelector('#results button[data-mrt]', { timeout: 15000 });
+      await p.click('#results button[data-mrt]');
+      await p.waitForSelector('#mrt-card:not([hidden]) .mrt-times tbody tr', { timeout: 15000 });
+      check((await p.locator('#mrt-card .mrt-times tbody tr').count()) >= 4, `${name}: station card lists trains each way`);
+      check((await p.locator('#mrt-card .mrt-exits button').count()) >= 4, `${name}: station card lists the exits`);
+      check(await p.locator('#mrt-card .mrt-bars').count() === 1, `${name}: station card draws the hourly riders`);
+    }
     check(p.errors.length === 0, `${name}: no page errors ${p.errors.length ? JSON.stringify(p.errors.slice(0, 2)) : ''}`);
   }
   // beta and gamma 資料分析 page: draws the three committed result files

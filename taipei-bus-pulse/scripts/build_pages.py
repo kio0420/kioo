@@ -85,6 +85,10 @@ GAMMA_ONLY = (
     "youbike-stations.json",
     "plan-view.js",
     "route-card.js",
+    # 捷運站資訊卡 (2026-12-22): exits and hourly riders, the card and its pure functions
+    "mrt-stations.json",
+    "mrt-station.js",
+    "mrt-card.js",
 )
 # The beta's new look (2026-12-17) adds nav.js, the section links of stats/analysis.
 BETA_FILES = (*GAMMA_FILES, "nav.js")

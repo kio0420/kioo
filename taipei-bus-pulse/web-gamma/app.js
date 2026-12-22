@@ -2,6 +2,7 @@
 import { API_BASE, DATA_MODE } from "./config.js";
 import { initPlanner } from "./planner-ui.js";
 import { initExtras } from "./extras.js";
+import { initMrtCard } from "./mrt-card.js";
 
 const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市", MRT: "捷運" };
 const routeKey = (r) => `${r.city}:${r.route_id}`;
@@ -580,6 +581,7 @@ const state = {
 
 let planner = null;
 let extras = null; // gamma: 常用站牌, 到站提醒, 異常警示 (extras.js)
+let mrtCard = null; // gamma: 捷運站資訊卡 (mrt-card.js)
 
 // Gamma: the map is optional. When MapLibre (unpkg), WebGL or the base map style is not
 // available, route search, stop lists and arrival estimates still work and a note says why.
@@ -779,7 +781,15 @@ function renderResults() {
   const list = $("results");
   if (state.route) return;
   const found = searchRoutes(q);
-  list.innerHTML = found
+  // Gamma: metro and light-rail stations matching the text, above the bus routes.
+  const stations = mrtCard?.search(q) ?? [];
+  list.innerHTML = stations
+    .map(
+      (st) =>
+        `<li><button type="button" data-mrt="${esc(st.key)}"><span class="r-mrt">${mrtCard.lineChips(st)}<span class="r-name">${esc(st.name)}</span></span>` +
+        `<div class="r-od">${esc(st.lines.map((l) => l.name).join("、"))}・出口、首末班、人潮</div></button></li>`,
+    )
+    .join("") + found
     .map(
       (r) =>
         `<li><button type="button" data-key="${esc(routeKey(r))}">${cityTag(r.city)}<span class="r-name">${esc(r.name_zh)}</span>` +
@@ -789,8 +799,8 @@ function renderResults() {
   const hint = $("hint");
   if (!state.routes.length) hint.textContent = "路線資料載入中…";
   else if (!q.trim()) hint.textContent = "輸入路線名稱或起訖站搜尋。";
-  else if (!found.length) hint.textContent = "找不到符合的路線。";
-  hint.hidden = q.trim() !== "" && found.length > 0;
+  else if (!found.length && !stations.length) hint.textContent = "找不到符合的路線或捷運站。";
+  hint.hidden = q.trim() !== "" && found.length + stations.length > 0;
   extras?.renderFavs();
 }
 
@@ -1225,6 +1235,11 @@ $("search").addEventListener("keydown", (e) => {
   }
 });
 $("results").addEventListener("click", (e) => {
+  const st = e.target.closest("button[data-mrt]");
+  if (st) {
+    mrtCard?.show(st.dataset.mrt);
+    return;
+  }
   const btn = e.target.closest("button[data-key]");
   if (btn) selectRoute(btn.dataset.key);
 });
@@ -1262,6 +1277,11 @@ planner = initPlanner({
     return plannerSource;
   },
 });
+
+// Gamma: 捷運站資訊卡. The station list loads in the background; the search shows stations
+// once it is there.
+mrtCard = initMrtCard({ getMap: () => (state.mapReady ? map : null) });
+mrtCard.ready.then(() => $("search").value.trim() && renderResults()).catch(() => {});
 
 // Gamma: 常用站牌, 到站提醒 and 異常警示.
 extras = initExtras({
