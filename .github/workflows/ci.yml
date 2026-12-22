@@ -127,3 +127,13 @@ jobs:
           npm install --no-save --ignore-scripts playwright@1.63.0
           npx --no-install playwright install --with-deps chromium
       - run: node scripts/smoke-sites.cjs dist
+        env:
+          SMOKE_SHOTS: ${{ runner.temp }}/smoke-shots
+      - name: Review screenshots (horoscope site)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: smoke-screenshots
+          path: ${{ runner.temp }}/smoke-shots
+          retention-days: 7
+          if-no-files-found: ignore

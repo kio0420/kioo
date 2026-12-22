@@ -12,8 +12,21 @@
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
+<div class="sky-bg" aria-hidden="true"></div>
 <header class="site-header">
-  <h1 class="brand"><span aria-hidden="true">✦</span> 星象日報</h1>
+  <div class="brand-row">
+    <svg class="emblem" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <circle cx="24" cy="24" r="21" class="emb-ring"/>
+      <ellipse cx="24" cy="24" rx="21" ry="8" class="emb-orbit" transform="rotate(-24 24 24)"/>
+      <circle cx="24" cy="24" r="6" class="emb-sun"/>
+      <circle cx="41" cy="16.5" r="2.4" class="emb-planet"/>
+      <path d="M10 9l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" class="emb-star"/>
+    </svg>
+    <div>
+      <h1 class="brand">星象日報</h1>
+      <p class="tagline">用今天真實的星空寫成的運勢</p>
+    </div>
+  </div>
   <nav aria-label="主要頁面">
     <ul class="nav">
       <li><a href="#today" data-route="today">今日</a></li>
@@ -38,11 +51,18 @@
     </div>
     <p id="today-date" class="date-line"></p>
 
-    <div class="card">
-      <h3>今日星象</h3>
-      <p class="muted small">台北時間中午 12:00 的行星位置</p>
-      <ul id="sky-planets" class="sky-list"></ul>
-      <p id="sky-aspects" class="small"></p>
+    <div class="card sky-card">
+      <div class="sky-head">
+        <h3>今日星空</h3>
+        <p class="muted small">台北時間中午 12:00 的行星位置</p>
+      </div>
+      <div class="sky-body">
+        <div id="sky-wheel" class="sky-wheel"></div>
+        <div>
+          <ul id="sky-planets" class="sky-list"></ul>
+          <p id="sky-aspects" class="small sky-aspects"></p>
+        </div>
+      </div>
     </div>
 
     <fieldset class="sign-picker">
@@ -189,6 +209,7 @@
 </main>
 
 <footer class="site-footer">
+  <div class="ornament" aria-hidden="true"><span>✦</span></div>
   <p>行星位置為天文計算；運勢解讀來自占星傳統，沒有科學證據支持其預測力，僅供娛樂與自我反思。</p>
 </footer>
 

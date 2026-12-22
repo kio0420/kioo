@@ -16,6 +16,9 @@
   const STORE_KEY = 'xingxiang.birth.v1';
   const SIGN_DATES = ['3/21–4/19', '4/20–5/20', '5/21–6/21', '6/22–7/22', '7/23–8/22', '8/23–9/22', '9/23–10/23', '10/24–11/22', '11/23–12/21', '12/22–1/19', '1/20–2/18', '2/19–3/20'];
   const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+  const ELEMENT_CLASS = { '火': 'fire', '土': 'earth', '風': 'air', '水': 'water' };
+  const ELEMENT_COLOR = { fire: '#f2a58a', earth: '#bcd99c', air: '#a3cbf2', water: '#8fd6cf' };
+  const ASPECT_GLYPH = { conjunction: '☌', sextile: '⚹', square: '□', trine: '△', opposition: '☍' };
 
   let M, TX, CITIES;
   const state = { day: 0, sign: null, pday: 0, natal: null, natalInfo: null, pendingAmbiguous: null };
@@ -52,6 +55,22 @@
   const pKey = (body) => Horo.KEY[body];
   const pName = (body) => M.planet[pKey(body)].name;
   const pGlyph = (body) => M.planet[pKey(body)].glyph + TEXT_VS;
+  const elemOf = (i) => ELEMENT_CLASS[M.sign[Astro.SIGNS[i]].element];
+  const BODY_OF = Object.fromEntries(Object.entries(Horo.KEY).map(([b, k]) => [k, b]));
+
+  // 段落上方的小標：哪個星象
+  function chipFor(p) {
+    if (p.kind === 'aspect') {
+      const a = p.aspect;
+      return el('span', { class: 'chip' },
+        el('span', { class: 'chip-g', 'aria-hidden': 'true', text: `${pGlyph(a.a.body)} ${ASPECT_GLYPH[a.key]}${TEXT_VS} ${pGlyph(a.b.body)}` }),
+        `${p.aspect.mode === 'natal' ? '今日' : ''}${pName(a.a.body)} ${M.aspect[a.key].name} ${p.aspect.mode === 'natal' ? '出生' : ''}${pName(a.b.body)}`);
+    }
+    const body = BODY_OF[p.entry.planet];
+    return el('span', { class: 'chip' },
+      el('span', { class: 'chip-g', 'aria-hidden': 'true', text: pGlyph(body) }),
+      `${pName(body)}・第 ${p.entry.house} 宮`);
+  }
 
   function dateLabel(ymd) {
     const [y, m, d] = ymd.split('-').map(Number);
@@ -87,9 +106,13 @@
 
   function renderReading(box, r, title, note) {
     box.replaceChildren();
-    box.append(el('h3', { text: title }));
+    box.append(el('h3', { class: 'reading-title', text: title }));
     if (note) box.append(el('p', { class: 'small muted', text: note }));
-    box.append(el('p', { class: 'theme', text: r.theme }));
+    box.append(el('div', { class: 'theme-card' },
+      el('span', { class: 'theme-label', text: '今日主題' }),
+      el('p', { class: 'theme', text: r.theme }),
+      el('span', { class: 'corner tl', 'aria-hidden': 'true', text: '✦' }),
+      el('span', { class: 'corner br', 'aria-hidden': 'true', text: '✦' })));
     r.paragraphs.forEach((p) => {
       const facts = el('ul', {}, ...p.why.facts.map((f) => el('li', { text: f })));
       const basis = el('ul', {}, ...p.why.basis.map((b) => el('li', { text: basisLabel(b) })));
@@ -98,13 +121,19 @@
         el('div', { class: 'why' },
           el('div', { class: 'label', text: '星象' }), facts,
           el('div', { class: 'label', text: '對應的傳統意義' }), basis));
-      box.append(el('div', { class: 'para' }, el('p', { text: p.text }), det));
+      box.append(el('div', { class: `para para-${p.kind === 'aspect' ? (p.aspect.key === 'conjunction' ? 'conj' : (['trine', 'sextile'].includes(p.aspect.key) ? 'flow' : 'tense')) : 'house'}` }, chipFor(p), el('p', { text: p.text }), det));
     });
-    box.append(el('p', { class: 'tip' }, el('strong', { text: '今天可以做：' }), r.tip));
+    box.append(el('p', { class: 'tip' }, el('span', { class: 'tip-icon', 'aria-hidden': 'true', text: '✧' }), el('strong', { text: '今天可以做：' }), r.tip));
     const ul = el('ul', { class: 'indices', 'aria-label': '五項指數，滿分 5 星' });
     for (const k of ['overall', 'love', 'career', 'money', 'wellbeing']) {
       const v = r.indices[k];
-      ul.append(el('li', {}, el('span', { text: Horo.INDEX_NAMES[k] }), starsEl(v), el('span', { class: 'visually-hidden', text: `${v} 星` }), el('span', { class: 'small muted', 'aria-hidden': 'true', text: String(v) })));
+      const fill = el('span', { class: 'bar-fill' });
+      fill.style.width = `${(v / 5) * 100}%`;
+      ul.append(el('li', { class: k === 'overall' ? 'overall' : '' },
+        el('span', { class: 'idx-name', text: Horo.INDEX_NAMES[k] }), starsEl(v),
+        el('span', { class: 'visually-hidden', text: `${v} 星` }),
+        el('span', { class: 'idx-val', 'aria-hidden': 'true', text: String(v) }),
+        el('span', { class: 'bar', 'aria-hidden': 'true' }, fill)));
     }
     box.append(ul);
     box.append(el('p', { class: 'small muted', text: `指數依當日 ${r.aspectsConsidered} 個相位計算，方法見「如何計算」。` }));
@@ -114,7 +143,7 @@
   function setupToday() {
     const grid = $('#sign-buttons');
     Astro.SIGNS.forEach((k, i) => {
-      const b = el('button', { type: 'button', 'data-sign': i, 'aria-pressed': 'false' },
+      const b = el('button', { type: 'button', 'data-sign': i, 'aria-pressed': 'false', class: `sign-btn el-${elemOf(i)}` },
         el('span', { class: 'glyph', 'aria-hidden': 'true', text: signGlyph(i) }),
         el('span', { text: signName(i) }),
         el('span', { class: 'dates', text: `約 ${SIGN_DATES[i]}` }));
@@ -133,6 +162,7 @@
     for (const b of document.querySelectorAll('[data-sign]')) b.setAttribute('aria-pressed', String(+b.dataset.sign === state.sign));
     $('#today-date').textContent = dateLabel(ymd);
     const sky = Horo.skySummary(ymd);
+    $('#sky-wheel').replaceChildren(wheelSvg(Horo.skyChart(ymd), '今日星空圓盤：行星位置與右邊的列表相同'));
     $('#sky-planets').replaceChildren(...sky.planets.map((p) => el('li', {},
       el('span', { class: 'g', 'aria-hidden': 'true', text: pGlyph(p.body) }),
       `${p.name} ${p.signName} ${p.deg}`,
@@ -293,14 +323,15 @@
   }
 
   /* ---------- 圓形星盤（SVG） ---------- */
-  function wheelSvg(n) {
+  function wheelSvg(n, label) {
     const NS = 'http://www.w3.org/2000/svg';
     const S = (tag, a = {}, text) => { const x = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) x.setAttribute(k, v); if (text != null) x.textContent = text; return x; };
     const C = 200, R1 = 192, R2 = 160, R3 = 108;
     const base = n.asc !== null ? n.asc : n.firstHouseSign * 30; // 上升（或第 1 宮起點）在左邊
     const ang = (lon) => (180 + (lon - base)) * Math.PI / 180;
     const pt = (lon, r) => [C + r * Math.cos(ang(lon)), C - r * Math.sin(ang(lon))];
-    const svg = S('svg', { viewBox: '0 0 400 400', role: 'img', 'aria-label': '圓形星盤，內容與旁邊的表格相同' });
+    const svg = S('svg', { viewBox: '0 0 400 400', role: 'img', 'aria-label': label || '圓形星盤，內容與旁邊的表格相同' });
+    svg.append(S('circle', { cx: C, cy: C, r: R2, fill: 'rgba(17,28,63,.55)' }));
     const gold = '#e0c27a', dim = 'rgba(224,194,122,.45)';
     svg.append(S('circle', { cx: C, cy: C, r: R1, fill: 'none', stroke: gold, 'stroke-width': 1.2 }));
     svg.append(S('circle', { cx: C, cy: C, r: R2, fill: 'none', stroke: dim }));
@@ -309,7 +340,7 @@
       const [x1, y1] = pt(i * 30, R3), [x2, y2] = pt(i * 30, R1);
       svg.append(S('line', { x1, y1, x2, y2, stroke: dim }));
       const [gx, gy] = pt(i * 30 + 15, (R1 + R2) / 2);
-      svg.append(S('text', { x: gx, y: gy, fill: gold, 'font-size': 17, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, signGlyph(i)));
+      svg.append(S('text', { x: gx, y: gy, fill: ELEMENT_COLOR[elemOf(i)], 'font-size': 17, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, signGlyph(i)));
       if (n.housesShown) {
         const [hx, hy] = pt(i * 30 + 15, R3 - 14);
         const h = Astro.house(i, n.firstHouseSign);
@@ -319,16 +350,19 @@
     if (n.asc !== null) {
       const [ax, ay] = pt(n.asc, R1 + 2), [bx, by] = pt(n.asc, 18);
       svg.append(S('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: gold, 'stroke-width': 1.5 }));
-      svg.append(S('text', { x: 8, y: C - 8, fill: gold, 'font-size': 12 }, 'ASC'));
+      svg.append(S('text', { x: 6, y: C - 14, fill: gold, 'font-size': 12 }, 'ASC'));
     }
     // 行星：太近時往外推開
     const ps = n.planets.map((p) => ({ p, disp: p.lon })).sort((a, b) => a.disp - b.disp);
-    for (let pass = 0; pass < 6; pass++) {
+    const MIN_GAP = 11; // 度：符號之間至少留這麼寬
+    for (let pass = 0; pass < 30; pass++) {
+      let moved = false;
       for (let i = 0; i < ps.length; i++) {
         const a = ps[i], b = ps[(i + 1) % ps.length];
         const gap = Astro.norm360(b.disp - a.disp);
-        if (gap < 8 && ps.length > 1) { a.disp -= (8 - gap) / 2; b.disp += (8 - gap) / 2; }
+        if (gap < MIN_GAP && ps.length > 1) { a.disp -= (MIN_GAP - gap) / 2; b.disp += (MIN_GAP - gap) / 2; moved = true; }
       }
+      if (!moved) break;
     }
     for (const { p, disp } of ps) {
       const [tx, ty] = pt(p.lon, R2), [ux, uy] = pt(p.lon, R2 - 8);
