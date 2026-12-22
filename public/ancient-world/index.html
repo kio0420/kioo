@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-<link rel="stylesheet" href="app.css?v=20261221a">
+<link rel="stylesheet" href="app.css?v=20261222a">
 </head>
 <body>
 <header class="top">
@@ -44,11 +44,13 @@
         <span class="sr">直接輸入年份（負數＝西元前，正數＝西元）</span>
         <input id="yearInput" type="number" min="-500" max="2025" step="1" value="-500" inputmode="numeric">
       </label>
+      <button type="button" id="share" class="sharebtn" title="複製這一年的網址，貼給別人就會打開同一年">複製連結</button>
+      <span class="kbdhint" aria-hidden="true">鍵盤：<kbd>←</kbd><kbd>→</kbd> 一年・加 <kbd>Shift</kbd> 十年・<kbd>PgUp</kbd><kbd>PgDn</kbd> 百年・<kbd>空白鍵</kbd> 播放</span>
     </div>
     <div id="eraName" class="era"></div>
     <div id="eras" class="eras" role="group" aria-label="跳到時代"></div>
     <div class="track">
-      <input id="slider" type="range" min="-500" max="2025" step="1" value="-500" aria-label="年份">
+      <input id="slider" type="range" min="-500" max="2025" step="1" value="-500" aria-label="年份" aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight PageUp PageDown Space">
       <div id="ticks" class="ticks"></div>
     </div>
     <div class="scale" aria-hidden="true"><span>前500</span><span>西元元年</span><span>500</span><span>1000</span><span>1500</span><span>2025</span></div>
@@ -113,7 +115,8 @@
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script src="rulers.js?v=20261221a"></script>
-<script src="atlas.js?v=20261221a"></script>
-<script src="app.js?v=20261221a"></script>
+<script src="labels.js?v=20261222a"></script>
+<script src="atlas.js?v=20261222a"></script>
+<script src="app.js?v=20261222a"></script>
 </body>
 </html>

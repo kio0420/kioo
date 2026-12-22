@@ -51,6 +51,16 @@ button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{ou
 @media (max-width:959px){.mapcard #map{height:54vh;height:54svh;min-height:300px;max-height:560px}}
 .home{position:absolute;left:10px;top:84px;z-index:500;width:32px;height:32px;border:1px solid var(--edge);border-radius:4px;background:var(--card);color:var(--ink);font-size:16px;line-height:1;box-shadow:var(--shadow)}
 .home:hover{background:var(--panel)}
+.maptool{position:absolute;left:10px;z-index:500;width:32px;height:32px;border:1px solid var(--edge);border-radius:4px;background:var(--card);color:var(--ink);font-size:14px;line-height:1;box-shadow:var(--shadow);font-family:var(--serif);font-weight:700}
+.maptool:hover{background:var(--panel)}
+.labeltoggle{top:122px}
+.labeltoggle[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+/* 地圖上的國名（labels.js）：襯線字、字邊加紙色描邊，點擊穿透到底下的疆域 */
+.plabel{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap}
+.plabel span{display:block;transform:translate(-50%,-50%);font-family:var(--serif);font-weight:700;color:var(--ink);line-height:1.2;letter-spacing:.06em;
+  text-shadow:0 0 2px var(--ground),0 0 3px var(--ground),0 0 5px var(--ground),1px 1px 0 var(--ground),-1px -1px 0 var(--ground),1px -1px 0 var(--ground),-1px 1px 0 var(--ground)}
+.plabel.big span{letter-spacing:.18em}
+.plabel.culture span{font-weight:600;font-style:italic;color:var(--muted)}
 .loading{position:absolute;inset:0;z-index:600;display:grid;place-items:center;color:var(--muted);font-size:14px;background:var(--sea)}
 .loading[hidden]{display:none}
 .chunknote{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:650;display:flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--card);font-size:13px;color:var(--ink);box-shadow:var(--shadow)}
@@ -102,6 +112,12 @@ path.land{fill:var(--land);fill-opacity:1;stroke:var(--coast);stroke-width:.8}
 @media (max-width:959px){.panel{margin:0 4px}}
 .yearline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .yeartext{font-family:var(--serif);font-size:clamp(24px,3vw,30px);font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.sharebtn{border:1px solid var(--rule);background:var(--ground);border-radius:999px;padding:3px 12px;font-size:12.5px;min-height:30px;white-space:nowrap}
+.sharebtn:hover{border-color:var(--edge);background:var(--panel)}
+.sharebtn.done{border-color:var(--gold);color:var(--gold)}
+.kbdhint{display:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.kbdhint kbd{font:inherit;font-size:11px;padding:0 4px;margin:0 1px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;background:var(--card)}
+@media (hover:hover) and (min-width:1100px){.kbdhint{display:inline}}
 .era{display:block;font-size:12.5px;color:var(--gold);letter-spacing:.12em;margin:0 0 2px}
 .era:empty{display:none}
 #yearInput{width:6.5em;padding:5px 8px;border:1px solid var(--edge);border-radius:4px;background:var(--ground);font-variant-numeric:tabular-nums;font-size:15px}
@@ -170,6 +186,9 @@ path.land{fill:var(--land);fill-opacity:1;stroke:var(--coast);stroke-width:.8}
 .lfilter{display:block;margin:0 0 4px}
 .lfilter input{width:100%;padding:6px 10px 6px 30px;border:1px solid var(--rule);border-radius:999px;background:var(--ground) no-repeat 10px 50%/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23887a66' stroke-width='1.8'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E");font-size:13.5px}
 .lfilter input:focus{border-color:var(--edge)}
+.lsort{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.lsort .lbl{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.lsort .seg button{min-height:28px;padding:3px 6px;font-size:12.5px}
 .legend{margin:0;padding:0;list-style:none}
 .legend li[hidden]{display:none}
 .legend button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid color-mix(in oklab,var(--rule) 70%,transparent);padding:6px 4px;font-size:13.5px;min-width:0;border-radius:3px}

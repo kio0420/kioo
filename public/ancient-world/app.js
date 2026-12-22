@@ -14,7 +14,7 @@
   var A = window.AWAtlas;
   var MIN = A.MIN, MAX = A.MAX, DEFAULT_YEAR = -500;
   // 改資料或程式時一起改這個字串（也改 index.html 裡 atlas.js、app.js、app.css 的 ?v=），瀏覽器才不會用快取裡的舊檔
-  var VERSION = '20261221a';
+  var VERSION = '20261221a';   // 資料版本；只改介面（app.css、atlas.js、labels.js、app.js）時改 index.html 裡的 ?v= 就好
   var el = A.el, fmtYear = A.fmtYear, clamp = A.clamp;
 
   var slider = $('slider'), yearInput = $('yearInput'), yearText = $('yearText');
@@ -114,6 +114,7 @@
       t.style.left = ((y - MIN) / (MAX - MIN) * 100) + '%';
       t.title = fmtYear(y) + '：' + titles.join('、');
       t.setAttribute('aria-label', t.title);
+      t.tabIndex = -1;   // 幾百個刻度不放進 Tab 順序；鍵盤用 ← → 與「上一／下一事件」
       t.addEventListener('click', function () { stop(); setYear(y); });
       wrap.appendChild(t);
     });
@@ -166,6 +167,46 @@
       document.querySelectorAll('[data-speed]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
       if (timer) play();
     });
+  });
+
+  // ---------- 鍵盤快捷鍵（參考 GeaCron、Running Reality、OWID 的時間軸）----------
+  // ← →：一年；加 Shift：十年；PageUp／PageDown：一百年；Home／End：最早／最晚；空白鍵：播放／暫停。
+  // 焦點在輸入框或地圖上時不攔截（地圖的方向鍵是平移）；在按鈕上時空白鍵照舊按下按鈕。滑桿本身已會處理方向鍵。
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable], .leaflet-container')) return;
+    var onControl = !!(t && t.closest && t.closest('button, a, summary'));   // 空白鍵留給按鈕、連結本身
+    var n = 0;
+    if (e.key === 'ArrowLeft') n = e.shiftKey ? -10 : -1;
+    else if (e.key === 'ArrowRight') n = e.shiftKey ? 10 : 1;
+    else if (e.key === 'PageUp') n = -100;
+    else if (e.key === 'PageDown') n = 100;
+    if (n) { e.preventDefault(); stop(); setYear(stepped(n)); return; }
+    if (e.key === 'Home') { e.preventDefault(); stop(); setYear(MIN); return; }
+    if (e.key === 'End') { e.preventDefault(); stop(); setYear(MAX); return; }
+    if ((e.key === ' ' || e.key === 'Spacebar') && !onControl) { e.preventDefault(); if (timer) stop(); else play(); }
+  });
+  // 滑桿上 Shift＋方向鍵一次走十年（原生只走一年）
+  slider.addEventListener('keydown', function (e) {
+    if (!e.shiftKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    e.preventDefault(); stop(); setYear(stepped(e.key === 'ArrowLeft' ? -10 : 10));
+  });
+
+  // ---------- 複製這一年的連結（網址已帶 year 與選取的戰爭）----------
+  var shareBtn = $('share'), shareTimer = null;
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    syncUrl();
+    var url = location.href;
+    var done = function (msg, ok) {
+      shareBtn.textContent = msg;
+      shareBtn.classList.toggle('done', ok);
+      clearTimeout(shareTimer);
+      shareTimer = setTimeout(function () { shareBtn.textContent = '複製連結'; shareBtn.classList.remove('done'); }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done('已複製 ✓', true); }, function () { done('請從網址列複製', false); });
+    } else done('請從網址列複製', false);
   });
 
   function yearFromUrl() {

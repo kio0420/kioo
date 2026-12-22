@@ -153,6 +153,8 @@
     map.createPane('land').style.zIndex = 350;
     map.createPane('wars').style.zIndex = 450;   // 戰場範圍和戰役標記蓋在政權上面
     var warRenderer = L.svg({ pane: 'wars', padding: 0.5 });
+    // 地圖上直接標國名（labels.js）；沒載入時地圖照常，只是沒有標籤
+    var labels = window.AWLabels ? AWLabels.create(map, { container: $('map').parentNode }) : null;
 
     // hatch patterns for culture areas live in the overlay SVG's <defs>
     var SVGNS = 'http://www.w3.org/2000/svg';
@@ -294,6 +296,7 @@
       active.slice().sort(function (a, b) { return b.entry.area - a.entry.area; })
         .forEach(function (a) { a.entry.layer.bringToFront(); });
       renderLegend(active);
+      if (labels) labels.set(active.map(function (a) { return { p: a.p, q: a.entry.period }; }));
     }
 
     function boundsArea(b) {
@@ -306,7 +309,7 @@
       ul.textContent = '';
       $('count').textContent = active.length ? active.length + ' 個' : '';
       if (!active.length) { ul.appendChild(el('li', 'empty', chunkWaiting(now().year) ? '正在載入這一年的資料…' : '這一年沒有資料。')); return; }
-      active.slice().sort(function (a, b) { return a.p.start - b.p.start || a.p.name_zh.localeCompare(b.p.name_zh, 'zh-Hant'); })
+      active.slice().sort(legendOrder)
         .forEach(function (a) {
           var p = a.p, q = a.entry.period;
           var b = el('button');
@@ -334,6 +337,42 @@
         });
       filterLegend();
     }
+
+    // 圖例排序：依疆域大小（預設，大國在前）、依建立年代或依名稱；選擇記在這台裝置上
+    var SORTS = [{ id: 'size', label: '大小' }, { id: 'start', label: '年代' }, { id: 'name', label: '名稱' }];
+    var sortBy = 'size';
+    try { var savedSort = localStorage.getItem('ancientWorld.legendSort'); if (SORTS.some(function (x) { return x.id === savedSort; })) sortBy = savedSort; } catch (e) { /* storage blocked */ }
+    function sizeOf(a) { return window.AWLabels ? AWLabels.info(a.entry.period).area : (a.entry.area || 0); }
+    function byName(a, b) { return a.p.name_zh.localeCompare(b.p.name_zh, 'zh-Hant'); }
+    function legendOrder(a, b) {
+      if (sortBy === 'name') return byName(a, b);
+      if (sortBy === 'size') return sizeOf(b) - sizeOf(a) || byName(a, b);
+      return a.p.start - b.p.start || byName(a, b);
+    }
+    (function buildSort() {
+      var anchor = $('legend');
+      if (!anchor) return;
+      var row = el('div', 'lsort');
+      row.appendChild(el('span', 'lbl', '排序'));
+      var seg = el('div', 'seg');
+      seg.setAttribute('role', 'group');
+      seg.setAttribute('aria-label', '政權清單排序');
+      SORTS.forEach(function (o) {
+        var b = el('button', null, o.label);
+        b.type = 'button';
+        b.dataset.sort = o.id;
+        b.setAttribute('aria-pressed', String(o.id === sortBy));
+        b.addEventListener('click', function () {
+          sortBy = o.id;
+          try { localStorage.setItem('ancientWorld.legendSort', sortBy); } catch (e) { /* storage blocked */ }
+          Array.prototype.forEach.call(seg.children, function (x) { x.setAttribute('aria-pressed', String(x.dataset.sort === sortBy)); });
+          render();
+        });
+        seg.appendChild(b);
+      });
+      row.appendChild(seg);
+      anchor.parentNode.insertBefore(row, anchor);
+    })();
 
     // 圖例篩選：依政權中英文名或目前統治者名字過濾；空白時全部顯示
     var legendFilter = $('legendFilter');
