@@ -436,6 +436,14 @@ async function main() {
   await p.goto(base + 'horoscope/');
   await p.waitForSelector('#sign-reading .para');
   check((await p.locator('#sign-reading .para').count()) === 3, 'horoscope: three paragraphs for the chosen sign');
+  // SMOKE_SHOTS (optional): folder for review screenshots, uploaded by CI as an artifact
+  const shot = async (pg, name) => {
+    if (!process.env.SMOKE_SHOTS) return;
+    fs.mkdirSync(process.env.SMOKE_SHOTS, { recursive: true });
+    await pg.screenshot({ path: path.join(process.env.SMOKE_SHOTS, `horoscope-${name}.png`), fullPage: true });
+  };
+  await p.evaluate(() => document.querySelector('#sign-reading details').open = true);
+  await shot(p, 'today-360');
   check(/沒有科學證據支持其預測力/.test(await p.innerText('.site-footer')), 'horoscope: footer disclaimer');
   const readAll = () => p.evaluate(() => [...Array(12).keys()].map((s) => {
     document.querySelector(`[data-sign="${s}"]`).click();
@@ -475,6 +483,9 @@ async function main() {
   check(await p.evaluate(() => localStorage.length === 0), 'horoscope: nothing stored without 記住我');
   const w2 = await p.evaluate(() => document.documentElement.scrollWidth);
   check(w2 <= 360, `horoscope: no sideways scroll with the chart drawn (${w2})`);
+  await shot(p, 'chart-360');
+  await p.setViewportSize({ width: 1280, height: 900 });
+  await shot(p, 'chart-1280');
   await p.context().setOffline(false);
   clean(p, 'horoscope');
   const rm = await browser.newContext({ reducedMotion: 'reduce' });
@@ -482,6 +493,10 @@ async function main() {
   await q.goto(base + 'horoscope/');
   await q.waitForSelector('#sign-reading .para');
   check(await q.evaluate(() => getComputedStyle(document.querySelector('.card')).animationName) === 'none', 'horoscope: no animation with reduced motion');
+  await q.setViewportSize({ width: 1280, height: 900 });
+  await shot(q, 'today-1280');
+  await q.goto(base + 'horoscope/#dict');
+  await shot(q, 'dict-1280');
   await rm.close();
 
   await browser.close();
