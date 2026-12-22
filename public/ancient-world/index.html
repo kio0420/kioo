@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-<link rel="stylesheet" href="app.css?v=20261221a">
+<link rel="stylesheet" href="app.css?v=20261222b">
 </head>
 <body>
 <header class="top">
@@ -44,25 +44,26 @@
         <span class="sr">直接輸入年份（負數＝西元前，正數＝西元）</span>
         <input id="yearInput" type="number" min="-500" max="2025" step="1" value="-500" inputmode="numeric">
       </label>
+      <button type="button" id="share" class="sharebtn" title="複製這一年的網址，貼給別人就會打開同一年">複製連結</button>
     </div>
     <div id="eraName" class="era"></div>
     <div id="eras" class="eras" role="group" aria-label="跳到時代"></div>
     <div class="track">
-      <input id="slider" type="range" min="-500" max="2025" step="1" value="-500" aria-label="年份">
+      <input id="slider" type="range" min="-500" max="2025" step="1" value="-500" aria-label="年份" aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight PageUp PageDown Space">
       <div id="ticks" class="ticks"></div>
     </div>
     <div class="scale" aria-hidden="true"><span>前500</span><span>西元元年</span><span>500</span><span>1000</span><span>1500</span><span>2025</span></div>
     <div class="steps" role="group" aria-label="前後移動年份">
-      <button type="button" data-step="-100" aria-label="往前 100 年">−100</button>
-      <button type="button" data-step="-10" aria-label="往前 10 年">−10</button>
-      <button type="button" data-step="-1" aria-label="往前 1 年">−1</button>
-      <button type="button" data-step="1" aria-label="往後 1 年">+1</button>
-      <button type="button" data-step="10" aria-label="往後 10 年">+10</button>
-      <button type="button" data-step="100" aria-label="往後 100 年">+100</button>
+      <button type="button" data-step="-100" aria-label="往前 100 年" title="往前 100 年（鍵盤 PageUp）">−100</button>
+      <button type="button" data-step="-10" aria-label="往前 10 年" title="往前 10 年（鍵盤 Shift＋←）">−10</button>
+      <button type="button" data-step="-1" aria-label="往前 1 年" title="往前 1 年（鍵盤 ←）">−1</button>
+      <button type="button" data-step="1" aria-label="往後 1 年" title="往後 1 年（鍵盤 →）">+1</button>
+      <button type="button" data-step="10" aria-label="往後 10 年" title="往後 10 年（鍵盤 Shift＋→）">+10</button>
+      <button type="button" data-step="100" aria-label="往後 100 年" title="往後 100 年（鍵盤 PageDown）">+100</button>
     </div>
     <div class="controls">
       <button type="button" id="prevEv" class="btn" title="上一個事件">◀ 上一事件</button>
-      <button type="button" id="play" class="btn play" aria-pressed="false">▶ 播放</button>
+      <button type="button" id="play" class="btn play" aria-pressed="false" title="播放／暫停（鍵盤空白鍵）">▶ 播放</button>
       <button type="button" id="nextEv" class="btn" title="下一個事件">下一事件 ▶</button>
     </div>
     <div class="speed">
@@ -113,7 +114,8 @@
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script src="rulers.js?v=20261221a"></script>
-<script src="atlas.js?v=20261221a"></script>
-<script src="app.js?v=20261221a"></script>
+<script src="labels.js?v=20261222a"></script>
+<script src="atlas.js?v=20261222b"></script>
+<script src="app.js?v=20261222a"></script>
 </body>
 </html>
