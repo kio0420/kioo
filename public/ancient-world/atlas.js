@@ -238,6 +238,18 @@
           dl.appendChild(el('dt', null, title));
           dl.appendChild(dd);
         }
+        // 實際掌權者與政府首長（攝政、將軍、首相與執政黨……），依職稱分列
+        if (AWRulers.powerGroups) AWRulers.powerGroups(p.id, t.year, t.month || undefined).forEach(function (g) {
+          var pd = el('dd', 'rulers power');
+          g.people.slice(0, 3).forEach(function (r) {
+            var li = el('span', 'ru', AWRulers.label(r));
+            li.appendChild(el('small', null, AWRulers.reign(r)));
+            pd.appendChild(li);
+          });
+          if (g.people.length > 3) pd.appendChild(el('span', 'ru', '等 ' + g.people.length + ' 位'));
+          dl.appendChild(el('dt', null, g.title));
+          dl.appendChild(pd);
+        });
       }
       d.appendChild(dl);
       if (p.note) d.appendChild(el('p', null, p.note));
@@ -324,6 +336,8 @@
           if (p.type === 'culture') nm.appendChild(el('span', 'badge', '文化'));
           var cur = rulersNow(p.id);
           if (cur.length) nm.appendChild(el('span', 'ru', cur.map(function (r) { return r.name; }).slice(0, 2).join('、') + (cur.length > 2 ? '等' : '')));
+          // 掌權者的名字只放進搜尋字串，清單上照舊只列君主，保持易讀
+          var pw = window.AWRulers && AWRulers.powerAt ? AWRulers.powerAt(p.id, now().year, now().month || undefined) : [];
           b.appendChild(nm);
           // with years_note, a start/end on the map's edge means "before / after the map's range"
           var open = !!p.years_note;
@@ -331,7 +345,7 @@
           b.title = '飛到' + p.name_zh;
           b.addEventListener('click', function () { flyTo(p.id); });
           var li = el('li');
-          li.dataset.q = (p.name_zh + ' ' + (p.name_en || '') + ' ' + nm.textContent).toLowerCase();
+          li.dataset.q = (p.name_zh + ' ' + (p.name_en || '') + ' ' + nm.textContent + ' ' + pw.map(AWRulers.label).join(' ')).toLowerCase();
           li.appendChild(b);
           ul.appendChild(li);
         });

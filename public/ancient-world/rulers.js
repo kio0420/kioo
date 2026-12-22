@@ -36,6 +36,11 @@
             var a = parse(r[1], false), b = parse(r[2], true);
             return a && b ? { name: String(r[0]), from: a, to: b } : null;
           }).filter(Boolean),
+          // 實際掌權者與政府首長（攝政、將軍、宮相、首相……）：[名字, 起, 迄, 職稱, 政黨]
+          power: (Array.isArray(e.power) ? e.power : []).map(function (r) {
+            var a = parse(r[1], false), b = parse(r[2], true);
+            return a && b ? { name: String(r[0]), from: a, to: b, title: String(r[3] || ''), party: r[4] ? String(r[4]) : '' } : null;
+          }).filter(Boolean),
         };
       });
       return data;
@@ -63,6 +68,27 @@
     return e.rulers.filter(function (r) { return r.from.idx <= hi && r.to.idx >= lo; });
   }
 
+  // power holders (regents, shoguns, prime ministers …) in office during the given year or month
+  function powerAt(id, year, month) {
+    var e = data[id];
+    if (!e || !e.power) return [];
+    var lo = year * 12 + (month ? month - 1 : 0), hi = year * 12 + (month ? month - 1 : 11);
+    return e.power.filter(function (r) { return r.from.idx <= hi && r.to.idx >= lo; });
+  }
+
+  // the same, grouped by title in the order the titles first appear: [{ title, people: [...] }]
+  function powerGroups(id, year, month) {
+    var out = [], at = Object.create(null);
+    powerAt(id, year, month).forEach(function (r) {
+      var t = r.title || '實際掌權者';
+      if (!at[t]) { at[t] = { title: t, people: [] }; out.push(at[t]); }
+      at[t].people.push(r);
+    });
+    return out;
+  }
+
+  function label(r) { return r.party ? r.name + '（' + r.party + '）' : r.name; }
+
   // rulers whose reign starts in the given month (only dates known to the month count)
   function startsIn(id, year, month) {
     var e = data[id];
@@ -74,5 +100,5 @@
   function reign(r) { return fmtDate(r.from) + '～' + fmtDate(r.to); }
   function info(id) { return data[id] || null; }
 
-  window.AWRulers = { load: load, govAt: govAt, rulersAt: rulersAt, startsIn: startsIn, reign: reign, info: info, fmtDate: fmtDate };
+  window.AWRulers = { load: load, govAt: govAt, rulersAt: rulersAt, powerAt: powerAt, powerGroups: powerGroups, label: label, startsIn: startsIn, reign: reign, info: info, fmtDate: fmtDate };
 })();
