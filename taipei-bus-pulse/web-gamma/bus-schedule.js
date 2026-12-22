@@ -127,6 +127,18 @@ export function routeTimetable(route, goBack, now, tt, semi) {
     const b = semi?.get(sub.id)?.get(day);
     if (b?.length) bands.push({ name: sub.name, bands: b, now: b.find((x) => nowMin >= x.start && nowMin < x.end) ?? null });
   }
+  // Sub routes with the same list (e.g. 307's two branches) are shown once, names joined.
+  const merge = (items, key) => {
+    const out = [];
+    for (const it of items) {
+      const same = out.find((o) => key(o) === key(it));
+      if (same) same.name = `${same.name}、${it.name}`;
+      else out.push({ ...it });
+    }
+    return out;
+  };
+  const fixedOnce = merge(fixed, (f) => JSON.stringify([f.count, f.next, f.last]));
+  const bandsOnce = merge(bands, (b) => JSON.stringify(b.bands));
   return {
     holiday,
     nowMin,
@@ -134,8 +146,8 @@ export function routeTimetable(route, goBack, now, tt, semi) {
     last: pick("last"),
     peak: headwayText(hol ? t.holidayPeakHeadway : t.peakHeadway),
     off: headwayText(hol ? t.holidayOffPeakHeadway : t.offPeakHeadway),
-    fixed,
-    bands,
+    fixed: fixedOnce,
+    bands: bandsOnce,
   };
 }
 

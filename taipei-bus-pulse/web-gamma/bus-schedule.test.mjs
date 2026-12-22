@@ -112,6 +112,15 @@ test("route timetable: GetRoute times plus fixed departures of each sub route", 
   assert.equal(clock(sun.first), "06:10");
   assert.equal(sun.peak, "12–15 分");
   assert.deepEqual(sun.fixed[0].next.map((d) => clock(d.min)), []);
+  // Two sub routes with the same bands are shown once.
+  const semi = indexSemiTable(
+    [157462, 157463].map((pid) => ({ PathAttributeId: pid, StartTime: "0730", EndTime: "1530", LongHeadway: "5", LowHeadway: "10", DateType: "0", DateValue: "3" })),
+  );
+  const r307 = { subs: [{ id: 157462, name: "307往板橋" }, { id: 157463, name: "307往撫遠街" }], times: {} };
+  const b = routeTimetable(r307, 0, tue8, null, semi).bands;
+  assert.equal(b.length, 1);
+  assert.equal(b[0].name, "307往板橋、307往撫遠街");
+  assert.deepEqual(b[0].now, { start: 450, end: 930, lo: 5, hi: 10 });
   // No timetable files: still the GetRoute line.
   assert.deepEqual(routeTimetable(route, 0, tue8, null, null).fixed, []);
 });
