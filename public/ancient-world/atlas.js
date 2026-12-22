@@ -411,18 +411,21 @@
     }
 
     // ---------- later years, loaded on demand ----------
-    // 同一個 id 的政權把 periods 接在後面，新的 id 就加進去
+    // 同一個 id 的政權把 periods 併進去（依年份排好），新的 id 就加進去。
+    // 分檔不一定照順序到：直接開 ?year=1990 時，預先下載的 2001～2025 可能比 1801～2000 先到，
+    // 所以不能只接在最後面，否則較早那段會被當成重疊而整段略過（1990 年只剩幾個政權）。
     function mergeChunk(list, file) {
       var byId = new Map();
       polities.forEach(function (p) { byId.set(p.id, p); });
       validate(list, file).forEach(function (p) {
         var cur = byId.get(p.id);
         if (!cur) { polities.push(p); byId.set(p.id, p); return; }
-        var last = cur.periods[cur.periods.length - 1].end;
         p.periods.forEach(function (q) {
-          if (q.start > last) { cur.periods.push(q); last = q.end; }
-          else console.warn(file + '（' + p.id + '）：疆域年份與前一個檔案重疊，略過');
+          var clash = cur.periods.some(function (o) { return q.start <= o.end && o.start <= q.end; });
+          if (clash) { console.warn(file + '（' + p.id + '）：疆域年份與另一個檔案重疊，略過'); return; }
+          cur.periods.push(q);
         });
+        cur.periods.sort(function (a, b) { return a.start - b.start; });
         if (p.start < cur.start) cur.start = p.start;
         if (p.end > cur.end) cur.end = p.end;
       });
