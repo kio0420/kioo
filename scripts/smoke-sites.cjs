@@ -441,6 +441,10 @@ async function main() {
     if (!process.env.SMOKE_SHOTS) return;
     fs.mkdirSync(process.env.SMOKE_SHOTS, { recursive: true });
     await pg.screenshot({ path: path.join(process.env.SMOKE_SHOTS, `horoscope-${name}.png`), fullPage: true });
+    if (process.env.SMOKE_SHOTS_LOG) { // temporary: review copy in the job log
+      const b = await pg.screenshot({ type: 'jpeg', quality: 55, fullPage: true });
+      console.log(`SHOT ${name} ${b.toString('base64')}`);
+    }
   };
   await p.evaluate(() => document.querySelector('#sign-reading details').open = true);
   await shot(p, 'today-360');
