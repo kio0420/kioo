@@ -20,6 +20,7 @@ covering half an hour past the window); its temperature is the mean of the hours
 from __future__ import annotations
 
 import json
+import time
 import urllib.parse
 import urllib.request
 from collections.abc import Callable
@@ -41,6 +42,8 @@ RAIN_HOURS = {"am": (8, 9, 10), "noon": (13,), "pm": (18, 19, 20)}
 TEMP_HOURS = {"am": (7, 8, 9), "noon": (12, 13), "pm": (17, 18, 19)}
 WET_MM = 0.1  # an hour with at least this much counts as a rainy hour
 TIMEOUT_S = 30
+TRIES = 2  # a download that fails is tried once more after RETRY_S
+RETRY_S = 5
 
 Get = Callable[[str], Any]
 
@@ -60,8 +63,15 @@ def url(lat: float, lon: float, day: date) -> str:
 
 def _get(address: str) -> Any:
     req = urllib.request.Request(address, headers={"User-Agent": "taipei-bus-pulse-daily/1.0"})
-    with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:  # noqa: S310 - fixed https host
-        return json.load(r)
+    for attempt in range(TRIES):
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:  # noqa: S310 - fixed host
+                return json.load(r)
+        except OSError:
+            if attempt == TRIES - 1:
+                raise
+            time.sleep(RETRY_S)
+    raise AssertionError("unreachable")
 
 
 def _num(v: Any) -> float | None:

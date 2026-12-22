@@ -69,6 +69,8 @@ def add_weather(out: Path, get: day_weather.Get | None = None) -> tuple[int, lis
         tmp = target.with_suffix(".tmp")
         tmp.write_text(json.dumps(w, ensure_ascii=False, separators=(",", ":")), "utf-8")
         tmp.replace(target)
+        rain = ", ".join(f"{c} {v['rain_mm']} mm" for c, v in w["cities"].items())
+        print(f"weather {name}: {rain}")
         added += 1
     return added, failed
 
