@@ -30,6 +30,9 @@ Moves between the copies (they differ only in their labels after each move):
   route stop on the map, the 今天表定 box and bus types, the 可及性地圖, the planner's slow
   times (analysis/trip-range.json), the 白話摘要 slot and the daily recomputed analysis results.
   The beta now differs from the main copy in those files (tests/test_build_pages.py).
+- 2026-12-23 (second batch): the route option cards with their timeline, 路線健檢 and the
+  捷運站資訊卡 went into web-beta/ as well. Still gamma only: light rail, the Airport MRT and
+  YouBike in the trip planner, and the 表定和實際班距 / 等車時間 sections.
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -83,34 +86,30 @@ GAMMA_FILES = (
     "extras.js",
     "extras-core.js",
 )
-# Gamma only (2026-12-18, testing): light rail, the Airport MRT and YouBike in the trip planner,
-# and the redesigned route option cards (plan-view.js); 路線健檢 on the analysis page
-# (route-card.js, 2026-12-21).
+# Gamma only (2026-12-18, testing): light rail, the Airport MRT and YouBike in the trip planner.
 GAMMA_ONLY = (
     "bike.js",
     "rail-extra.json",
     "youbike-stations.json",
-    "plan-view.js",
-    "route-card.js",
-    # 捷運站資訊卡 (2026-12-22): exits and hourly riders, the card and its pure functions
-    "mrt-stations.json",
-    "mrt-station.js",
-    "mrt-card.js",
 )
 # Moved from the gamma into the beta on 2026-12-23, not yet in the main copy: the 今天表定 box
 # and bus types (bus-schedule.js; the stop click, 可及性地圖 and slow times live in files that
-# every copy has).
-BETA_TESTING = ("bus-schedule.js",)
+# every copy has), and in a second batch the route option cards (plan-view.js), 路線健檢 on the
+# analysis page (route-card.js) and the 捷運站資訊卡 (mrt-station.js, mrt-card.js).
+BETA_TESTING = ("bus-schedule.js", "plan-view.js", "route-card.js", "mrt-station.js", "mrt-card.js")
+# Data that a workflow refreshes in web-gamma/ only (tbp-mrt-ridership.yml): the beta and the
+# gamma both publish that one copy. mrt-stations.json: the 捷運站資訊卡's exits and riders.
+GAMMA_DATA = ("mrt-stations.json",)
 # Since 2026-12-23 the main copy has the beta's new look; nav.js is the section links of
 # stats/analysis.
 MAIN_FILES = (*GAMMA_FILES, "nav.js")
 BETA_FILES = (*MAIN_FILES, *BETA_TESTING)
 ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; all copies share it
 GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
-# The planner's slow times (gamma 2026-12-18, beta 2026-12-23).
-BETA_ANALYSIS = ("trip-range.json",)
-# Testing on gamma only (2026-12-18): posted versus actual headways.
-GAMMA_ONLY_ANALYSIS = ("headway.json",)
+# The planner's slow times (gamma 2026-12-18, beta 2026-12-23) and the headways behind 路線健檢
+# (beta 2026-12-23; the beta's page has no 表定和實際班距 section yet).
+BETA_ANALYSIS = ("trip-range.json", "headway.json")
+GAMMA_ONLY_ANALYSIS: tuple[str, ...] = ()
 # The plain-language summary written by a local model (scripts/llm_summary.py), committed by
 # hand; the page shows nothing when it is not there.
 OPTIONAL_ANALYSIS = ("summary.json",)
@@ -323,6 +322,9 @@ def build(
     gamma_files = (*GAMMA_FILES, *BETA_TESTING, *GAMMA_ONLY)
     for name in gamma_files if gamma else BETA_FILES if beta else MAIN_FILES:
         shutil.copyfile(web / name, out / name)
+    if gamma or beta:
+        for name in GAMMA_DATA:
+            shutil.copyfile(WEB_GAMMA / name, out / name)
     # Every copy has the 資料分析 page (the main copy since 2026-12-23): results of
     # tbp-analysis.yml (src/tbp/analysis/gamma.py); the page says if one is gone.
     (out / "analysis").mkdir(exist_ok=True)

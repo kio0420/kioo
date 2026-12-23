@@ -3,6 +3,7 @@ import { carTypeName, clock, indexSemiTable, indexTimeTable, routeTimetable, sum
 import { API_BASE, DATA_MODE } from "./config.js";
 import { initPlanner } from "./planner-ui.js";
 import { initExtras } from "./extras.js";
+import { initMrtCard } from "./mrt-card.js";
 
 const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市", MRT: "捷運" };
 const routeKey = (r) => `${r.city}:${r.route_id}`;
@@ -269,7 +270,7 @@ class DirectSource {
         }
         const p = String(r.providerName ?? "").trim();
         if (p && !route.providers.includes(p)) route.providers.push(p);
-        // the sub routes, for the timetable files (keyed by sub route).
+        // Gamma: the sub routes, for the timetable files (keyed by sub route).
         if (sub !== null && !(route.subs ??= []).some((x) => x.id === sub)) {
           route.subs.push({ id: sub, name: String(r.pathAttributeName ?? "").trim() || route.name_zh });
         }
@@ -413,7 +414,7 @@ class DirectSource {
     for (const [c, msg] of Object.entries(this.routeErrors ?? {})) failedCities[c] ??= msg;
     return { byCity, failed: errors.map((e) => e.message), failedCities, snapshots };
   }
-  // the city's GetTimeTable and GetSemiTimeTable as indexes ({tt, semi}; a file that
+  // Gamma: the city's GetTimeTable and GetSemiTimeTable as indexes ({tt, semi}; a file that
   // fails is null). Loaded once, on the first route with the box open.
   timetables(city) {
     return memo(this.loads, `timetables:${city}`, async () => {
@@ -589,7 +590,7 @@ const state = {
   failures: 0,
   selectedBus: null, // "CITY:bus_id" of the clicked bus, drawn in red
   popup: null,
-  pickedStop: null, // index in the shown direction's stop list of the stop clicked on the map
+  pickedStop: null, // gamma: index in the shown direction's stop list of the stop clicked on the map
   stopPopup: null,
   shapes: null, // traced stop-to-stop paths of the selected route's city
   paths: { go: null, back: null }, // drawn polylines of the selected route
@@ -597,6 +598,7 @@ const state = {
 
 let planner = null;
 let extras = null; // gamma: 常用站牌, 到站提醒, 異常警示 (extras.js)
+let mrtCard = null; // gamma: 捷運站資訊卡 (mrt-card.js)
 
 // Gamma: the map is optional. When MapLibre (unpkg), WebGL or the base map style is not
 // available, route search, stop lists and arrival estimates still work and a note says why.
@@ -797,7 +799,15 @@ function renderResults() {
   const list = $("results");
   if (state.route) return;
   const found = searchRoutes(q);
-  list.innerHTML = found
+  // Gamma: metro and light-rail stations matching the text, above the bus routes.
+  const stations = mrtCard?.search(q) ?? [];
+  list.innerHTML = stations
+    .map(
+      (st) =>
+        `<li><button type="button" data-mrt="${esc(st.key)}"><span class="r-mrt">${mrtCard.lineChips(st)}<span class="r-name">${esc(st.name)}</span></span>` +
+        `<div class="r-od">${esc(st.lines.map((l) => l.name).join("、"))}・出口、首末班、人潮</div></button></li>`,
+    )
+    .join("") + found
     .map(
       (r) =>
         `<li><button type="button" data-key="${esc(routeKey(r))}">${cityTag(r.city)}<span class="r-name">${esc(r.name_zh)}</span>` +
@@ -807,8 +817,8 @@ function renderResults() {
   const hint = $("hint");
   if (!state.routes.length) hint.textContent = "路線資料載入中…";
   else if (!q.trim()) hint.textContent = "輸入路線名稱或起訖站搜尋。";
-  else if (!found.length) hint.textContent = "找不到符合的路線。";
-  hint.hidden = q.trim() !== "" && found.length > 0;
+  else if (!found.length && !stations.length) hint.textContent = "找不到符合的路線或捷運站。";
+  hint.hidden = q.trim() !== "" && found.length + stations.length > 0;
   extras?.renderFavs();
 }
 
@@ -922,7 +932,7 @@ map.on("click", "route-stops", (e) => {
 map.on("mouseenter", "route-stops", () => (map.getCanvas().style.cursor = "pointer"));
 map.on("mouseleave", "route-stops", () => (map.getCanvas().style.cursor = ""));
 
-// 今天表定 box under the route name: GetRoute's first/last bus and headways for the
+// Gamma: 今天表定 box under the route name: GetRoute's first/last bus and headways for the
 // direction shown, and, when the route has them, today's fixed departures (GetTimeTable) or
 // headway bands (GetSemiTimeTable). The timetable files load when the box is opened.
 const schedBox = { route: null, files: null };
@@ -1015,6 +1025,9 @@ async function selectRoute(key, { fit = true } = {}) {
   $("route-head").hidden = false;
   $("route-name").innerHTML = `${cityTag(r.city)}${esc(r.name_zh)}`;
   $("route-od").textContent = [r.departure_zh, r.destination_zh].filter(Boolean).join(" – ");
+  // Gamma: this route's 路線健檢 card on the analysis page.
+  $("route-card").href = `./analysis.html#route=${key}`;
+  $("route-card").hidden = false;
   setDir("go");
   if ($("route-sched").open) loadSchedule();
   try {
@@ -1069,6 +1082,7 @@ function clearRoute() {
   state.eta = new Map();
   history.replaceState(null, "", location.pathname + location.search);
   $("route-head").hidden = true;
+  $("route-card").hidden = true;
   $("stops").hidden = true;
   drawRoute();
   renderResults();
@@ -1262,7 +1276,7 @@ async function refresh() {
         state.eta = new Map(eta.stops.map((e) => [e.stop_id, e]));
         renderStops();
         if (state.stops) extras?.onRouteEta(route, state.stops, state.eta);
-        drawSchedule(); // the next departures move on with the clock
+        drawSchedule(); // Gamma: the next departures move on with the clock
       }
     } catch (err) {
       errors.push(`預估到站：${err.message}`);
@@ -1303,6 +1317,11 @@ $("search").addEventListener("keydown", (e) => {
   }
 });
 $("results").addEventListener("click", (e) => {
+  const st = e.target.closest("button[data-mrt]");
+  if (st) {
+    mrtCard?.show(st.dataset.mrt);
+    return;
+  }
   const btn = e.target.closest("button[data-key]");
   if (btn) selectRoute(btn.dataset.key);
 });
@@ -1341,6 +1360,10 @@ planner = initPlanner({
   },
 });
 
+// Gamma: 捷運站資訊卡. The station list loads in the background; the search shows stations
+// once it is there.
+mrtCard = initMrtCard({ getMap: () => (state.mapReady ? map : null) });
+mrtCard.ready.then(() => $("search").value.trim() && renderResults()).catch(() => {});
 
 // Gamma: 常用站牌, 到站提醒 and 異常警示.
 extras = initExtras({
