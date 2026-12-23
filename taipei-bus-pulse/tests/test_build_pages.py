@@ -136,13 +136,16 @@ def test_committed_seeds_are_valid(bp: ModuleType, city: str) -> None:
 
 
 def test_main_build_has_everything_the_beta_has(bp: ModuleType, tmp_path: Path) -> None:
-    # since 2026-12-23 the main copy has the beta's new look, 資料分析 page and extras; the
-    # gamma features moved into the beta that day (BETA_TESTING) are not in it yet
+    # since 2026-12-23 the main copy has the beta's new look, 資料分析 page and extras, and since
+    # 2026-12-24 its 資料分析 additions and trip planner; the map-page features still in the
+    # beta (BETA_TESTING) are not in it yet
     bp.build("", tmp_path / "main")
     main = tmp_path / "main"
     names = {p.name for p in main.iterdir()}
     assert set(bp.MAIN_FILES) | {"config.js"} <= names
-    for name in (*bp.GAMMA_ONLY, *bp.BETA_TESTING, *bp.GAMMA_DATA):
+    for name in ("plan-view.js", "route-card.js", "bike.js", *bp.MAIN_DATA):
+        assert name in names
+    for name in (*bp.GAMMA_ONLY, *bp.BETA_TESTING, *(set(bp.GAMMA_DATA) - set(bp.MAIN_DATA))):
         assert name not in names
     html = (main / "index.html").read_text(encoding="utf-8")
     for href in ("./stats.html", "./analysis.html"):
@@ -152,33 +155,26 @@ def test_main_build_has_everything_the_beta_has(bp: ModuleType, tmp_path: Path) 
         assert "測試版" not in text and "伽瑪版" not in text, page
     for name in ("own-eta.json", "eta-error.json", "bunching.json"):
         assert (main / "analysis" / name).is_file()
-    assert not (main / "analysis" / "headway.json").exists()
-    assert not (main / "analysis" / "trip-range.json").exists()
+    assert (main / "analysis" / "headway.json").is_file()
+    assert (main / "analysis" / "trip-range.json").is_file()
     assert (main / "stats-data" / "stats.json").is_file()
     assert (main / "stats-data-sample" / "stats.json").is_file()
 
 
 # Gamma features moved into the beta on 2026-12-23 and not yet into the main copy: clicking a
-# route stop on the map, the 今天表定 box and bus types, the 可及性地圖, the planner's slow
-# times and the 白話摘要 slot; then the route option cards, 路線健檢 and the 捷運站資訊卡.
+# route stop on the map, the 今天表定 box and bus types, the 捷運站資訊卡 and its station search,
+# and the 路線健檢 link under a route's name. The 資料分析 additions and the trip planner went
+# into the main copy on 2026-12-24.
 BETA_TESTING_NEW = {
     "bus-schedule.js",
     "bus-schedule.test.mjs",
-    "planner-range.test.mjs",
-    *("plan-view.js", "plan-view.test.mjs", "route-card.js", "route-card.test.mjs"),
     *("mrt-station.js", "mrt-station.test.mjs", "mrt-card.js"),
-    "planner-rail-extra.test.mjs",  # light rail and the Airport MRT (2026-12-23)
-    *("bike.js", "planner-bike.test.mjs"),  # YouBike in the trip planner (2026-12-23)
 }
 BETA_TESTING_CHANGED = {
     "app.js",
-    "planner.js",
-    "planner-ui.js",
     "index.html",
     "style.css",
-    "analysis.html",
-    "analysis.js",
-    "analysis.css",
+    "planner-rail-extra.test.mjs",  # the beta's also tests the station search (mrt-station.js)
 }
 
 
@@ -245,6 +241,7 @@ def test_gamma_publishes_newer_analysis_results(bp: ModuleType, tmp_path: Path) 
     (newer / "trip-range.json").write_text(json.dumps(trip), encoding="utf-8")
     for flag in ("beta", "gamma"):
         bp.build("", tmp_path / flag, analysis_src=newer, **{flag: True})
+    bp.build("", tmp_path / "main", analysis_src=newer)
     gamma = tmp_path / "gamma" / "analysis"
     assert json.loads((gamma / "headway.json").read_text(encoding="utf-8")) == good
     # Files that fail the check (or are missing) fall back to the committed ones.
@@ -255,7 +252,11 @@ def test_gamma_publishes_newer_analysis_results(bp: ModuleType, tmp_path: Path) 
     beta = tmp_path / "beta" / "analysis"
     for name in ("bunching.json", "own-eta.json", "eta-error.json"):
         assert (beta / name).read_bytes() == (committed / name).read_bytes()
-    for out in (gamma, beta):
+    # And the main copy since 2026-12-24.
+    main = tmp_path / "main" / "analysis"
+    for name in ("bunching.json", "own-eta.json", "eta-error.json"):
+        assert (main / name).read_bytes() == (committed / name).read_bytes()
+    for out in (gamma, beta, main):
         assert json.loads((out / "trip-range.json").read_text(encoding="utf-8")) == trip
         assert json.loads((out / "headway.json").read_text(encoding="utf-8")) == good
 
@@ -278,8 +279,9 @@ def test_gamma_publishes_the_summary_only_when_written(
     assert (tmp_path / "g2" / "analysis" / "summary.json").is_file()
     # the beta has the 白話摘要 slot since 2026-12-23
     assert (tmp_path / "b2" / "analysis" / "summary.json").is_file()
+    # and the main copy since 2026-12-24
     bp.build("", tmp_path / "m2")
-    assert not (tmp_path / "m2" / "analysis" / "summary.json").exists()
+    assert (tmp_path / "m2" / "analysis" / "summary.json").is_file()
 
 
 def test_analysis_results_check(bp: ModuleType, tmp_path: Path) -> None:
@@ -424,3 +426,18 @@ def test_weekend_only_export_keeps_the_sample_as_default(bp: ModuleType, tmp_pat
     sample = (bp.WEB_BETA / "stats-data" / "stats.json").read_text()
     assert (tmp_path / "beta" / "stats-data" / "stats.json").read_text() == sample
     assert (tmp_path / "beta" / "stats-data-weekend" / "stats.json").exists()
+
+
+# Map-page elements of the beta that the main copy does not have yet (BETA_TESTING_NEW).
+MAP_PAGE_TESTING_IDS = {"route-card", "route-sched", "mrt-card"}
+
+
+def test_main_pages_have_the_ids_of_the_beta_planner_and_analysis_page() -> None:
+    # since 2026-12-24 the main copy has the beta's trip planner and 資料分析 page
+    root = Path(__file__).resolve().parents[1]
+    for page in ("index.html", "analysis.html"):
+        main, beta = (
+            set(re.findall(r'id="([^"]+)"', (root / d / page).read_text(encoding="utf-8")))
+            for d in ("web", "web-beta")
+        )
+        assert main == beta - MAP_PAGE_TESTING_IDS, (page, sorted(main ^ beta))
