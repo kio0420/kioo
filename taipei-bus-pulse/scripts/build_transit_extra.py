@@ -1,11 +1,11 @@
-"""Build the gamma trip planner's YouBike and light rail / Airport MRT data files.
+"""Build the beta and gamma trip planners' YouBike and light rail / Airport MRT data files.
 
     python3 -I taipei-bus-pulse/scripts/build_transit_extra.py            # write the JSON
     python3 -I taipei-bus-pulse/scripts/build_transit_extra.py --check    # fail if out of date
 
 Inputs are the files that scripts/fetch_transit_extra.py downloaded to scripts/transit-source/
-(see the README there). Outputs, both in web-gamma/ (the beta publishes that copy of
-rail-extra.json too, build_pages.GAMMA_DATA, since 2026-12-23):
+(see the README there). Outputs, both in web-gamma/ (the beta publishes those copies too,
+build_pages.GAMMA_DATA, since 2026-12-23):
 - youbike-stations.json: every YouBike 2.0 station in service in both cities (position,
   docks). The page reads Taipei's live bike counts at run time; New Taipei has no live
   source the page may read, so those stations show their docks only.

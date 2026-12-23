@@ -1,8 +1,9 @@
 name: taipei-bus-pulse transit open data
 
-# Downloads the open data of the gamma trip planner's light rail, Airport MRT and YouBike
-# (scripts/fetch_transit_extra.py), rebuilds the gamma page's files from them
-# (scripts/build_transit_extra.py) and commits both to the branch it ran on. Never touches
+# Downloads the open data of the trip planner's light rail, Airport MRT and YouBike
+# (scripts/fetch_transit_extra.py), rebuilds the files in web-gamma/ from them
+# (scripts/build_transit_extra.py; the beta publishes the same files, build_pages.GAMMA_DATA)
+# and commits both to the branch it ran on. Never touches
 # main directly (changes to main go through a pull request) and never touches the sampling.
 # Optional secrets TDX_CLIENT_ID / TDX_CLIENT_SECRET: a TDX member key; without them the TDX
 # calls are skipped (TDX answers 401 to anonymous calls).

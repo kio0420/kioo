@@ -22,10 +22,17 @@ import {
   ACCESS_BREAKS,
   DEFAULTS,
 } from "./planner.js";
+import { buildBikeIndex, applyLive, clearLive, planWithBike, BIKE_DEFAULTS } from "./bike.js";
 import { optionHtml as cardHtml, minutes, clockText } from "./plan-view.js";
+
+// Gamma: Taipei's live YouBike counts (same host as the bus feeds; New Taipei has no live
+// feed the page may read, so its stations are assumed usable).
+const BIKE_KMH = BIKE_DEFAULTS.bikeKmh;
+const YOUBIKE_LIVE_TPE = "https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json";
 
 const LEG_COLORS = ["#0b6bcb", "#d9480f", "#7048e8"]; // bus legs; metro legs use the line colour
 const WALK_COLOR = "#5d6b7c";
+const BIKE_COLOR = "#e8a400"; // gamma: YouBike legs
 // Gamma: isochrone bands (15 / 30 / 45 minutes), darkest for the nearest.
 const ISO_BANDS = [900, 1800, 2700];
 const ISO_COLORS = ["#2b8a3e", "#f59f00", "#e8590c"];
@@ -58,6 +65,8 @@ export function initPlanner(ctx) {
     sel: -1,
     token: 0,
     drawToken: 0,
+    bikes: null, // gamma: YouBike station index, loaded when 可騎 YouBike is first ticked
+    bikeLoad: null,
   };
 
   // ------------------------------------------------------------ map layers
@@ -300,8 +309,7 @@ export function initPlanner(ctx) {
         } catch {
           notes.push("捷運資料載入失敗，結果不含捷運");
         }
-        // 淡海輕軌, 安坑輕軌 and 桃園機場捷運 (scripts/build_transit_extra.py; the beta publishes
-        // web-gamma's copy, see build_pages.GAMMA_DATA).
+        // Gamma: 淡海輕軌, 安坑輕軌 and 桃園機場捷運 (scripts/build_transit_extra.py).
         try {
           const res = await fetch("./rail-extra.json");
           if (!res.ok) throw new Error(String(res.status));
@@ -414,6 +422,40 @@ export function initPlanner(ctx) {
       }
     }
     return all ? { own, all } : null;
+  }
+
+  // ------------------------------------------------------------ YouBike (gamma)
+  function loadBikes() {
+    S.bikeLoad ??= fetch("./youbike-stations.json")
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      })
+      .then((j) => (S.bikes = buildBikeIndex(j)))
+      .catch((err) => {
+        S.bikeLoad = null;
+        throw err;
+      });
+    return S.bikeLoad;
+  }
+  // Live counts for a trip leaving now (Taipei stations only). Returns a note for the results.
+  async function refreshBikeLive(idx, now) {
+    if (!now) {
+      clearLive(idx);
+      return "沒有套用 YouBike 即時車數";
+    }
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      const res = await fetch(YOUBIKE_LIVE_TPE, { signal: ctrl.signal, cache: "no-cache" });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(String(res.status));
+      const n = applyLive(idx, await res.json(), Date.now());
+      return n ? "臺北市 YouBike 站已排除沒車可借或沒位可還的站，新北市沒有即時車數" : "沒有取得 YouBike 即時車數";
+    } catch {
+      clearLive(idx);
+      return "YouBike 即時車數讀取失敗，借還車站沒有檢查車數";
+    }
   }
 
   // ------------------------------------------------------------ departure time (gamma)
@@ -536,8 +578,21 @@ export function initPlanner(ctx) {
     if (my !== S.token) return;
     // Gamma: one run for the timetable estimate (its first options are shown at once and its
     // routes tell which live data to read), one more with live arrivals: not three runs.
-    const first = plan(net, o, d, common);
-    if (dep.now && first.options.some((x) => !x.walkOnly)) {
+    // Gamma: with 可騎 YouBike, bike options are added to the transit ones (planWithBike).
+    let bikes = null;
+    S.bikeNote = "";
+    if ($("pl-bike").checked) {
+      try {
+        bikes = await loadBikes();
+        S.bikeNote = await refreshBikeLive(bikes, dep.now);
+      } catch {
+        S.bikeNote = "YouBike 站點資料載入失敗，結果不含 YouBike";
+      }
+      if (my !== S.token) return;
+    }
+    const withBike = (r, opts) => (bikes ? planWithBike(net, bikes, o, d, opts, r) : r);
+    const first = withBike(plan(net, o, d, common), common);
+    if (dep.now && first.options.some((x) => !x.walkOnly && !x.bikeOnly)) {
       render(first, false, model, dep);
       if (fold && S.options.length) foldForm(true);
       const live = await fetchLive(first.options);
@@ -545,7 +600,7 @@ export function initPlanner(ctx) {
       await nextFrame();
       if (my !== S.token) return;
       const liveOpts = { ...common, waitFn: liveWait(live, dep.clock, { ...DEFAULTS, speedKmh }) };
-      render(plan(net, o, d, liveOpts), true, model, dep);
+      render(withBike(plan(net, o, d, liveOpts), common), true, model, dep);
     } else {
       render(first, true, model, dep);
       if (fold && S.options.length) foldForm(true);
@@ -731,6 +786,12 @@ export function initPlanner(ctx) {
     // Gamma: light rail and Airport MRT have no official timetable here (TDX needs a key).
     const est = [...new Set(rideAlts.filter((a) => a.timesEstimated).map((a) => a.name))];
     if (est.length) parts.push(`${est.join("、")}的乘車時間、班距和營運時間是依營運公司公布的資訊估計，不是官方時刻表`);
+    if (opts.some((x) => x.bike)) {
+      parts.push(`YouBike 以時速 ${BIKE_KMH} 公里、直線距離加三成估算，借車和還車各算 1 分鐘`);
+      if (S.bikeNote) parts.push(S.bikeNote);
+    } else if ($("pl-bike").checked && S.bikeNote && !S.bikeNote.includes("失敗")) {
+      parts.push("這趟沒有比較快的 YouBike 組合");
+    } else if (S.bikeNote) parts.push(S.bikeNote);
     if (opts.some((x) => x.transfers)) parts.push("排序時每轉乘一次多算 5 分鐘，直達優先");
     parts.push("步行以直線距離換算");
     if (S.dataNote) parts.push(S.dataNote);
@@ -782,7 +843,7 @@ export function initPlanner(ctx) {
     p.querySelector(".pl-trip-od").innerHTML =
       `<span class="pl-badge a">A</span><span class="pl-trip-name">${esc($("pl-in-o").value || "起點")}</span>` +
       `<span class="pl-trip-to" aria-hidden="true">→</span><span class="pl-badge b">B</span><span class="pl-trip-name">${esc($("pl-in-d").value || "終點")}</span>` +
-      `<span class="pl-trip-when">${esc(when)}</span>`;
+      `<span class="pl-trip-when">${esc(when)}${$("pl-bike").checked ? "・可騎 YouBike" : ""}</span>`;
   }
   // Gamma: a stop name in the timeline shows that stop on the map.
   function showStop(lon, lat) {
@@ -812,6 +873,15 @@ export function initPlanner(ctx) {
     const pts = [];
     const bounds = new maplibregl.LngLatBounds();
     for (const l of opt.legs) {
+      if (l.type === "bike") {
+        // Gamma: a YouBike ride is a straight line in the bike colour, docks marked.
+        ride.push({ type: "Feature", properties: { color: BIKE_COLOR }, geometry: { type: "LineString", coordinates: [l.from, l.to] } });
+        bounds.extend(l.from);
+        bounds.extend(l.to);
+        pts.push({ type: "Feature", properties: { color: BIKE_COLOR, label: `借車 ${l.fromName}` }, geometry: { type: "Point", coordinates: l.from } });
+        pts.push({ type: "Feature", properties: { color: BIKE_COLOR, label: `還車 ${l.toName}` }, geometry: { type: "Point", coordinates: l.to } });
+        continue;
+      }
       if (l.type === "walk") {
         walk.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [l.from, l.to] } });
         bounds.extend(l.from);
@@ -926,6 +996,9 @@ export function initPlanner(ctx) {
     if (S.pts.o && S.pts.d) runPlan();
   });
   $("pl-at").addEventListener("change", () => {
+    if (S.pts.o && S.pts.d) runPlan();
+  });
+  $("pl-bike").addEventListener("change", () => {
     if (S.pts.o && S.pts.d) runPlan();
   });
   $("pl-results").addEventListener("click", (e) => {

@@ -3,7 +3,7 @@
 這裡的檔案是 `scripts/build_transit_extra.py` 的輸入，產生兩個檔案，放在 `web-gamma/`：
 
 - `web-gamma/rail-extra.json`：淡海輕軌（綠山線、藍海線）、安坑輕軌、桃園機場捷運（普通車、直達車），格式和 `mrt-trtc.json` 相同。測試版（2026-12-23 起）也發布這一份，給路線規劃和捷運站搜尋用
-- `web-gamma/youbike-stations.json`：臺北市和新北市的 YouBike 2.0 站點（代號、名稱、座標、車柱數），目前只有伽瑪版用
+- `web-gamma/youbike-stations.json`：臺北市和新北市的 YouBike 2.0 站點（代號、名稱、座標、車柱數）。測試版（2026-12-23 起）也發布這一份，給路線規劃的「可騎 YouBike」用
 
 ```sh
 python3 -I taipei-bus-pulse/scripts/build_transit_extra.py          # 重新產生
