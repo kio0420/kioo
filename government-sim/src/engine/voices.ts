@@ -2,7 +2,7 @@ import { GROUPS } from './types';
 import type { GameState, GroupId, MonthReport, Policy } from './types';
 
 export type Tone = 'support' | 'wait' | 'unhappy' | 'angry';
-export type VoiceLines = Record<GroupId, Record<Tone, string>>;
+export type VoiceLines = Record<GroupId, Record<Tone, string[]>>;
 export interface Voice { group: GroupId; support: number; tone: Tone; text: string }
 
 const VOICES_PER_MONTH = 4;
@@ -27,7 +27,9 @@ export function monthVoices(state: GameState, report: MonthReport, policies: Pol
   return reactions.map(({ group, changes }) => {
     const { support } = state.groups[group];
     const tone = toneOf(support);
-    let text = lines[group][tone];
+    // 由種子與月份挑一句，同一份月報重看時不會變；每月往後移，十個月內不重複。
+    const pool = lines[group][tone];
+    let text = pool[(Math.abs(state.seed) + report.month + GROUPS.indexOf(group) * 3) % pool.length];
     // 只引用當月選的政策；延遲後果的反應用通用民意，不透露原因。
     for (const change of changes) {
       const policy = picks.includes(change.source) && policies.find((p) => p.id === change.source);

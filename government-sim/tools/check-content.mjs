@@ -8,6 +8,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const GROUPS = ['labor', 'middle', 'youth', 'rural', 'public', 'business'];
 const STATS = ['trust', 'economy', 'treasury', 'liberty', 'stability', 'checks'];
+const TONES = ['support', 'wait', 'unhappy', 'angry'];
+const LINES_PER_TONE = 10;
+const QUOTA = { measure: 27, law: 14, reform: 4 };
+const MIN_INCIDENTS = 80;
 const AXES = ['economy', 'authority'];
 const CATEGORIES = ['economy', 'labor', 'health', 'education', 'security', 'defense', 'environment', 'institution'];
 /** 各層級允許的生效月數 */
@@ -152,6 +156,34 @@ export function checkIncidents(incidents) {
   return errors;
 }
 
+export const loadVoices = () => readList('voices/standard.json');
+
+/** 通用民意：六個群體、四種語氣，各 LINES_PER_TONE 句，全部不重複。 */
+export function checkVoices(voices) {
+  const errors = [];
+  const seen = new Set();
+  for (const group of GROUPS) for (const tone of TONES) {
+    const lines = voices[group]?.[tone];
+    if (!Array.isArray(lines) || lines.length !== LINES_PER_TONE) errors.push(`民意 ${group}.${tone}：必須有 ${LINES_PER_TONE} 句`);
+    for (const line of Array.isArray(lines) ? lines : []) {
+      if (!isText(line) || seen.has(line)) errors.push(`民意 ${group}.${tone}：空白或重複：${line}`);
+      seen.add(line);
+    }
+  }
+  return errors;
+}
+
+/** 題庫完成後的規模：八類各 45 張，27 項措施、14 張法案、4 項改革。 */
+export function checkTotals(cards, incidents) {
+  const errors = [];
+  for (const category of CATEGORIES) for (const [tier, need] of Object.entries(QUOTA)) {
+    const count = cards.filter((c) => c.category === category && c.tier === tier).length;
+    if (count !== need) errors.push(`${category} 的 ${tier} 有 ${count} 張，應該是 ${need} 張`);
+  }
+  if (incidents.length < MIN_INCIDENTS) errors.push(`突發事件只有 ${incidents.length} 則，至少要 ${MIN_INCIDENTS} 則`);
+  return errors;
+}
+
 export function loadPolicies() {
   const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'content', 'policies');
   return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().flatMap((f) => {
@@ -165,11 +197,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const cards = loadPolicies();
   const crises = loadCrisisCards();
   const incidents = loadIncidents();
-  const errors = [...checkPolicies([...cards, ...crises]), ...checkIncidents(incidents)];
+  const errors = [...checkPolicies([...cards, ...crises]), ...checkIncidents(incidents), ...checkVoices(loadVoices()), ...checkTotals(cards, incidents)];
   if (errors.length > 0) {
     console.error(errors.join('\n'));
     process.exitCode = 1;
   } else {
-    console.log(`檢查通過：政策卡 ${cards.length} 張、危機應變卡 ${crises.length} 張、突發事件 ${incidents.length} 則`);
+    console.log(`檢查通過：政策卡 ${cards.length} 張、危機應變卡 ${crises.length} 張、突發事件 ${incidents.length} 則、通用民意 ${GROUPS.length * TONES.length * LINES_PER_TONE} 句`);
   }
 }

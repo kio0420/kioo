@@ -1,15 +1,1663 @@
 [
-  {"id": "security-measure-002", "title": "擴建監視系統", "category": "security", "tier": "measure", "description": "在主要路口增設具辨識功能的攝影機。", "implementationMonths": 0, "effects": {"treasury": -1, "stability": 2, "liberty": -2}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 2}, "reactions": {"public": 1, "rural": 1, "youth": -2}, "delayed": [{"afterMonths": 0, "then": {"eventWeight": {"abuse": 1.5}, "forMonths": 12}}], "requires": [], "excludes": [], "quotes": {"support": "機車被偷，兩天就找到人。", "oppose": "走到哪裡都有眼睛在看。"}, "scene": "surveillance"},
-  {"id": "security-measure-003", "title": "打擊詐騙專案", "category": "security", "tier": "measure", "description": "警方與銀行合作，攔阻可疑匯款。", "implementationMonths": 0, "effects": {"treasury": -1, "stability": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 1}, "reactions": {"middle": 1, "rural": 1, "business": -1}, "delayed": [{"afterMonths": 6, "then": {"reactions": {"business": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "差點被騙走的退休金，保住了。", "oppose": "正常匯貨款也被凍結三天。"}},
-  {"id": "security-measure-004", "title": "社區矯治試辦", "category": "security", "tier": "measure", "description": "輕罪犯改為社區服務，減少入獄。", "implementationMonths": 0, "effects": {"treasury": 1, "liberty": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -1}, "reactions": {"youth": 1, "middle": -1, "public": -1}, "delayed": [{"afterMonths": 9, "then": {"effects": {"stability": 1}}}], "requires": [], "excludes": [], "quotes": {"support": "犯過錯的人，也需要一條回來的路。", "oppose": "偷東西的人，隔天就在樓下掃地？"}, "scene": "court"},
-  {"id": "security-measure-005", "title": "廉政專案調查", "category": "security", "tier": "measure", "description": "清查近年大型採購與工程標案。", "implementationMonths": 0, "effects": {"checks": 2}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -1}, "reactions": {"middle": 2, "public": -2}, "delayed": [{"afterMonths": 0, "then": {"eventWeight": {"exposure": 1.5}, "forMonths": 12}}], "requires": [], "excludes": [], "quotes": {"support": "該查的人，一個都不要漏。", "oppose": "認真辦事的人，也被當成嫌犯。"}, "scene": "court"},
-  {"id": "security-measure-006", "title": "補發警消加班費", "category": "security", "tier": "measure", "description": "結清積欠的加班費並增加人力。", "implementationMonths": 0, "effects": {"treasury": -3, "stability": 1}, "mainAxis": null, "lean": {"economy": 0, "authority": 0}, "reactions": {"public": 2, "youth": -1}, "delayed": [{"afterMonths": 5, "then": {"reactions": {"labor": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "三年的加班費，總算入帳了。", "oppose": "鎮壓我們的時候，也算加班嗎？"}},
-  {"id": "security-measure-007", "title": "清理街頭攤販", "category": "security", "tier": "measure", "description": "取締占用人行道與車道的攤位。", "implementationMonths": 0, "effects": {"stability": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 1}, "reactions": {"middle": 1, "business": 1, "labor": -2}, "delayed": [{"afterMonths": 4, "then": {"reactions": {"labor": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "人行道終於可以走了。", "oppose": "不讓我擺攤，全家要吃什麼？"}, "scene": "economy"},
-  {"id": "security-measure-008", "title": "劃設集會管制區", "category": "security", "tier": "measure", "description": "政府機關周邊禁止未申請的集會。", "implementationMonths": 0, "effects": {"stability": 1, "liberty": -2}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 2}, "reactions": {"public": 1, "business": 1, "youth": -2}, "delayed": [{"afterMonths": 6, "then": {"reactions": {"youth": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "上班時間終於不用繞路。", "oppose": "抗議還要對方同意，那叫什麼抗議？"}, "scene": "protest"},
-  {"id": "security-measure-009", "title": "擴大法律扶助", "category": "security", "tier": "measure", "description": "補助低收入者聘請律師。", "implementationMonths": 0, "effects": {"treasury": -1, "liberty": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -1}, "reactions": {"labor": 1, "youth": 1, "public": -1}, "delayed": [{"afterMonths": 7, "then": {"effects": {"checks": 1}}}], "requires": [], "excludes": [], "quotes": {"support": "原來我也請得起律師。", "oppose": "案子拖得更久，我們卷宗堆到天花板。"}, "scene": "court"},
-  {"id": "security-law-001", "title": "加重刑罰法", "category": "security", "tier": "law", "description": "提高暴力與毒品犯罪的刑期。", "implementationMonths": 3, "effects": {"stability": 3, "liberty": -2}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 4}, "reactions": {"rural": 2, "public": 2, "youth": -2}, "delayed": [{"afterMonths": 12, "then": {"effects": {"stability": -1, "treasury": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "做壞事就該付出代價。", "oppose": "關得更久，不代表會變得更好。"}, "scene": "court"},
-  {"id": "security-law-002", "title": "通訊監察法", "category": "security", "tier": "law", "description": "情治單位可調閱通訊紀錄，事後再報備。", "implementationMonths": 4, "effects": {"liberty": -6, "stability": 3, "checks": -2}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 5}, "reactions": {"public": 2, "youth": -3, "middle": -2}, "delayed": [{"afterMonths": 6, "then": {"effects": {"checks": -2}}}], "requires": [], "excludes": ["security-reform-001"], "quotes": {"support": "抓得到人，靠的就是即時情報。", "oppose": "我傳給家人的訊息，也有人在看？"}, "scene": "surveillance"},
-  {"id": "security-law-003", "title": "揭弊者保護法", "category": "security", "tier": "law", "description": "保障內部舉報者的工作與人身安全。", "implementationMonths": 4, "effects": {"checks": 4}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -3}, "reactions": {"middle": 2, "youth": 1, "public": -2, "business": -1}, "delayed": [{"afterMonths": 9, "then": {"effects": {"trust": 1}}}], "requires": [], "excludes": [], "quotes": {"support": "說真話的人，不該是第一個被開除的。", "oppose": "同事之間互相提防，工作怎麼做？"}, "scene": "court"},
-  {"id": "security-law-004", "title": "國民法官法", "category": "security", "tier": "law", "description": "重大刑案由民眾與法官共同審理。", "implementationMonths": 5, "effects": {"checks": 2, "treasury": -1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -3}, "reactions": {"youth": 2, "middle": 1, "public": -2}, "delayed": [{"afterMonths": 9, "then": {"effects": {"trust": 1}}}], "requires": [], "excludes": [], "quotes": {"support": "判決終於有一般人的聲音。", "oppose": "專業的事交給抽籤抽到的人？"}, "scene": "court"},
-  {"id": "security-reform-001", "title": "司法獨立改革", "category": "security", "tier": "reform", "description": "法官任命與預算脫離行政部門。", "implementationMonths": 8, "effects": {"checks": 8}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -5}, "reactions": {"middle": 3, "youth": 2, "public": -2}, "delayed": [{"afterMonths": 12, "then": {"effects": {"economy": 1}}}], "requires": [], "excludes": ["security-law-002", "institution-reform-002"], "quotes": {"support": "法官不用看誰的臉色，這才叫法治。", "oppose": "以後政府想做事，處處都被擋。"}, "scene": "court"}
+  {
+    "id": "security-measure-002",
+    "title": "擴建監視系統",
+    "category": "security",
+    "tier": "measure",
+    "description": "在主要路口增設具辨識功能的攝影機。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 2,
+      "liberty": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "rural": 1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 0,
+        "then": {
+          "eventWeight": {
+            "abuse": 1.5
+          },
+          "forMonths": 12
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "機車被偷，兩天就找到人。",
+      "oppose": "走到哪裡都有眼睛在看。"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "security-measure-003",
+    "title": "打擊詐騙專案",
+    "category": "security",
+    "tier": "measure",
+    "description": "警方與銀行合作，攔阻可疑匯款。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "business": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "差點被騙走的退休金，保住了。",
+      "oppose": "正常匯貨款也被凍結三天。"
+    }
+  },
+  {
+    "id": "security-measure-004",
+    "title": "社區矯治試辦",
+    "category": "security",
+    "tier": "measure",
+    "description": "輕罪犯改為社區服務，減少入獄。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 1,
+      "liberty": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": -1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "犯過錯的人，也需要一條回來的路。",
+      "oppose": "偷東西的人，隔天就在樓下掃地？"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "security-measure-005",
+    "title": "廉政專案調查",
+    "category": "security",
+    "tier": "measure",
+    "description": "清查近年大型採購與工程標案。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 2,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 0,
+        "then": {
+          "eventWeight": {
+            "exposure": 1.5
+          },
+          "forMonths": 12
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "該查的人，一個都不要漏。",
+      "oppose": "認真辦事的人，也被當成嫌犯。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "security-measure-006",
+    "title": "補發警消加班費",
+    "category": "security",
+    "tier": "measure",
+    "description": "結清積欠的加班費並增加人力。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3,
+      "stability": 1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "reactions": {
+            "labor": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "三年的加班費，總算入帳了。",
+      "oppose": "鎮壓我們的時候，也算加班嗎？"
+    }
+  },
+  {
+    "id": "security-measure-007",
+    "title": "清理街頭攤販",
+    "category": "security",
+    "tier": "measure",
+    "description": "取締占用人行道與車道的攤位。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1,
+      "labor": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "reactions": {
+            "labor": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "人行道終於可以走了。",
+      "oppose": "不讓我擺攤，全家要吃什麼？"
+    },
+    "scene": "economy"
+  },
+  {
+    "id": "security-measure-008",
+    "title": "劃設集會管制區",
+    "category": "security",
+    "tier": "measure",
+    "description": "政府機關周邊禁止未申請的集會。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1,
+      "liberty": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "business": 1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "上班時間終於不用繞路。",
+      "oppose": "抗議還要對方同意，那叫什麼抗議？"
+    },
+    "scene": "protest"
+  },
+  {
+    "id": "security-measure-009",
+    "title": "擴大法律扶助",
+    "category": "security",
+    "tier": "measure",
+    "description": "補助低收入者聘請律師。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "liberty": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "labor": 1,
+      "youth": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "checks": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "原來我也請得起律師。",
+      "oppose": "案子拖得更久，我們卷宗堆到天花板。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "security-law-001",
+    "title": "加重刑罰法",
+    "category": "security",
+    "tier": "law",
+    "description": "提高暴力與毒品犯罪的刑期。",
+    "implementationMonths": 3,
+    "effects": {
+      "stability": 3,
+      "liberty": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "rural": 2,
+      "public": 2,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "stability": -1,
+            "treasury": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "security-law-011"
+    ],
+    "quotes": {
+      "support": "做壞事就該付出代價。",
+      "oppose": "關得更久，不代表會變得更好。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "security-law-002",
+    "title": "通訊監察法",
+    "category": "security",
+    "tier": "law",
+    "description": "情治單位可調閱通訊紀錄，事後再報備。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": -6,
+      "stability": 3,
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 5
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -3,
+      "middle": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "checks": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "security-reform-001",
+      "security-law-009"
+    ],
+    "quotes": {
+      "support": "抓得到人，靠的就是即時情報。",
+      "oppose": "我傳給家人的訊息，也有人在看？"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "security-law-003",
+    "title": "揭弊者保護法",
+    "category": "security",
+    "tier": "law",
+    "description": "保障內部舉報者的工作與人身安全。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "middle": 2,
+      "youth": 1,
+      "public": -2,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "說真話的人，不該是第一個被開除的。",
+      "oppose": "同事之間互相提防，工作怎麼做？"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "security-law-004",
+    "title": "國民法官法",
+    "category": "security",
+    "tier": "law",
+    "description": "重大刑案由民眾與法官共同審理。",
+    "implementationMonths": 5,
+    "effects": {
+      "checks": 2,
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "判決終於有一般人的聲音。",
+      "oppose": "專業的事交給抽籤抽到的人？"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "security-reform-001",
+    "title": "司法獨立改革",
+    "category": "security",
+    "tier": "reform",
+    "description": "法官任命與預算脫離行政部門。",
+    "implementationMonths": 8,
+    "effects": {
+      "checks": 8
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -5
+    },
+    "reactions": {
+      "middle": 3,
+      "youth": 2,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "security-law-002",
+      "institution-reform-002"
+    ],
+    "quotes": {
+      "support": "法官不用看誰的臉色，這才叫法治。",
+      "oppose": "以後政府想做事，處處都被擋。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "security-measure-010",
+    "title": "增設派出所",
+    "category": "security",
+    "tier": "measure",
+    "description": "在警力不足的地區增設據點。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "晚上回家的那條路，終於有燈。",
+      "oppose": "門口多了警車，生意反而變差。"
+    }
+  },
+  {
+    "id": "security-measure-011",
+    "title": "假釋審查從嚴",
+    "category": "security",
+    "tier": "measure",
+    "description": "提高重罪犯假釋門檻。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "treasury": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他才關了一半，憑什麼出來？",
+      "oppose": "監獄已經睡到走廊上了。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "security-measure-012",
+    "title": "酒駕零容忍",
+    "category": "security",
+    "tier": "measure",
+    "description": "加強臨檢，並公布累犯姓名。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我先生就是被那種人撞的。",
+      "oppose": "吃一碗薑母鴨也要被攔下來。"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "security-measure-013",
+    "title": "毒品替代療法",
+    "category": "security",
+    "tier": "measure",
+    "description": "成癮者接受治療可以免除刑責。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "stability": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他還在，而且上個月開始上班了。",
+      "oppose": "犯法的人不用關，守法的人排隊看病。"
+    },
+    "scene": "health"
+  },
+  {
+    "id": "security-measure-014",
+    "title": "社區巡守隊補助",
+    "category": "security",
+    "tier": "measure",
+    "description": "補助志工裝備與保險。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "public": 1,
+      "youth": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "幾個老鄰居走一圈，小偷就不來了。",
+      "oppose": "他們對我的刺青問了三次。"
+    }
+  },
+  {
+    "id": "security-measure-015",
+    "title": "查緝地下錢莊",
+    "category": "security",
+    "tier": "measure",
+    "description": "專案打擊暴力討債與高利貸。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 2,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "那些人終於不再站在我家樓下。",
+      "oppose": "銀行不借，他們不借，我找誰借？"
+    },
+    "scene": "scandal"
+  },
+  {
+    "id": "security-measure-016",
+    "title": "校園安全警衛",
+    "category": "security",
+    "tier": "measure",
+    "description": "每所學校配置一名警衛。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "送她到門口，我才敢去上班。",
+      "oppose": "進學校像進機場。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "security-measure-017",
+    "title": "監獄超收改善",
+    "category": "security",
+    "tier": "measure",
+    "description": "整修牢房並增加教化課程。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "liberty": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "labor": 1,
+      "middle": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "關完出來會什麼，才決定他還會不會進去。",
+      "oppose": "受害人都沒冷氣吹，他們有？"
+    }
+  },
+  {
+    "id": "security-measure-018",
+    "title": "情報經費增加",
+    "category": "security",
+    "tier": "measure",
+    "description": "擴大國內情資蒐集的預算。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": 2
+          }
+        }
+      },
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "liberty": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "很多事沒發生，是因為有人先知道。",
+      "oppose": "我的電話裡最近一直有回音。"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "security-measure-019",
+    "title": "快打部隊",
+    "category": "security",
+    "tier": "measure",
+    "description": "成立機動警力，十分鐘內到場。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 2,
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "店裡有人鬧事，五分鐘就壓制了。",
+      "oppose": "只是音樂大聲一點，來了二十個人。"
+    }
+  },
+  {
+    "id": "security-measure-020",
+    "title": "開放監視影像調閱",
+    "category": "security",
+    "tier": "measure",
+    "description": "民眾可以申請調閱住家附近的影像。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1,
+      "liberty": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "找了三天，終於看到是誰撞了我的車。",
+      "oppose": "前男友也申請了，他知道我幾點回家。"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "security-measure-021",
+    "title": "槍枝自首專案",
+    "category": "security",
+    "tier": "measure",
+    "description": "限期繳出非法槍枝可以免刑。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "桌上那一排，每一把都少一個受害人。",
+      "oppose": "山上打獵的老槍，也被當成黑槍。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "security-measure-022",
+    "title": "派員協助鄰里調解",
+    "category": "security",
+    "tier": "measure",
+    "description": "把噪音、停車等糾紛交給調解員。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": 1,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "吵了兩年，喝完一壺茶就和好了。",
+      "oppose": "調解員走了，狗還是照叫。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "security-measure-023",
+    "title": "提高交通罰款",
+    "category": "security",
+    "tier": "measure",
+    "description": "闖紅燈與違停罰款加倍。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": -1,
+      "labor": -1,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "斑馬線終於可以慢慢走了。",
+      "oppose": "送貨停三分鐘，一天白做。"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "security-measure-024",
+    "title": "獎勵檢舉違規",
+    "category": "security",
+    "tier": "measure",
+    "description": "檢舉交通、環境違規可以領獎金。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -1,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "巷口的垃圾山，三天就清掉了。",
+      "oppose": "隔壁鄰居每天拿手機對著我家。"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "security-measure-025",
+    "title": "人口販運防制",
+    "category": "security",
+    "tier": "measure",
+    "description": "成立跨國專案，救援受困國民。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1,
+      "liberty": 1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "電話通了，她說媽，我要回家。",
+      "oppose": "出去的時候勸不聽，回來要大家出錢。"
+    }
+  },
+  {
+    "id": "security-measure-026",
+    "title": "開放警局參觀日",
+    "category": "security",
+    "tier": "measure",
+    "description": "公開執勤紀錄，並邀民眾座談。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "原來他們一天要接一百通電話。",
+      "oppose": "事情都做不完了，還要當導遊。"
+    },
+    "scene": "institution"
+  },
+  {
+    "id": "security-measure-027",
+    "title": "限制夜店營業",
+    "category": "security",
+    "tier": "measure",
+    "description": "夜店凌晨一點必須打烊。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1,
+      "youth": -2,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "樓下終於安靜了，我睡了整晚。",
+      "oppose": "一點打烊，計程車和小吃攤也跟著收。"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "security-law-005",
+    "title": "警察監督法",
+    "category": "security",
+    "tier": "law",
+    "description": "成立獨立機關調查警察不當執法。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "liberty": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "那天的錄影，終於有人願意看。",
+      "oppose": "抓人之前要先想，會不會被告。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "security-law-006",
+    "title": "反恐法",
+    "category": "security",
+    "tier": "law",
+    "description": "可以對嫌疑人先行羈押三十天。",
+    "implementationMonths": 4,
+    "effects": {
+      "stability": 3,
+      "liberty": -3,
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 2,
+      "middle": 1,
+      "youth": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "寧可多問幾個，也不要再有一次爆炸。",
+      "oppose": "我只是同名同姓，被關了二十六天。"
+    }
+  },
+  {
+    "id": "security-law-007",
+    "title": "廢除死刑法",
+    "category": "security",
+    "tier": "law",
+    "description": "廢除死刑，改為終身監禁。",
+    "implementationMonths": 3,
+    "effects": {
+      "liberty": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": -2,
+      "rural": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國家不該有權利殺錯人。",
+      "oppose": "他吃飽睡好，我女兒回不來。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "security-law-008",
+    "title": "槍砲管制法",
+    "category": "security",
+    "tier": "law",
+    "description": "全面登錄獵槍並提高持有門檻。",
+    "implementationMonths": 4,
+    "effects": {
+      "stability": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "少一把槍，就少一個寡婦。",
+      "oppose": "我們打獵打了三百年。"
+    }
+  },
+  {
+    "id": "security-law-009",
+    "title": "個人資料保護法",
+    "category": "security",
+    "tier": "law",
+    "description": "政府與企業取用個資都要經過同意。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": 3,
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -1,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "business": -2,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "security-law-002",
+      "security-reform-003"
+    ],
+    "quotes": {
+      "support": "推銷電話從一天五通變成零。",
+      "oppose": "寄一封生日卡片也要客人簽同意書。"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "security-law-010",
+    "title": "青少年宵禁法",
+    "category": "security",
+    "tier": "law",
+    "description": "未滿十八歲晚上十一點後不得在外。",
+    "implementationMonths": 4,
+    "effects": {
+      "stability": 1,
+      "liberty": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1,
+      "youth": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "知道他在家，我才睡得著。",
+      "oppose": "打工到十點半，回家被攔了兩次。"
+    }
+  },
+  {
+    "id": "security-law-011",
+    "title": "毒品除罪化法",
+    "category": "security",
+    "tier": "law",
+    "description": "持有少量軟性毒品改為罰鍰。",
+    "implementationMonths": 3,
+    "effects": {
+      "liberty": 2,
+      "treasury": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 2,
+      "public": -2,
+      "middle": -1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "if": {
+          "stat": "stability",
+          "gte": 55
+        },
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        },
+        "else": {
+          "effects": {
+            "stability": -3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "security-law-001"
+    ],
+    "quotes": {
+      "support": "警察有時間去抓真正的大盤了。",
+      "oppose": "學校後面現在聞得到味道。"
+    },
+    "scene": "health"
+  },
+  {
+    "id": "security-law-012",
+    "title": "組織犯罪防制法",
+    "category": "security",
+    "tier": "law",
+    "description": "加入幫派即可起訴，並沒收不法所得。",
+    "implementationMonths": 4,
+    "effects": {
+      "stability": 2,
+      "treasury": 1,
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "middle": 2,
+      "business": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "菜市場第一次沒有人來收保護費。",
+      "oppose": "認識一個兄弟，就變成幫派成員。"
+    },
+    "scene": "scandal"
+  },
+  {
+    "id": "security-law-013",
+    "title": "家庭暴力防治法",
+    "category": "security",
+    "tier": "law",
+    "description": "保護令當天核發，加害人必須離家。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": 1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": 1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "那天晚上，是他走，不是我走。",
+      "oppose": "吵個架，警察就要我去睡車上。"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "security-law-014",
+    "title": "網路犯罪法",
+    "category": "security",
+    "tier": "law",
+    "description": "平台必須保留紀錄並配合下架。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1,
+      "youth": -2,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "騙走我退休金的網站，當天就關了。",
+      "oppose": "轉貼一張圖，我就收到通知書。"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "security-reform-002",
+    "title": "警政民選制度",
+    "category": "security",
+    "tier": "reform",
+    "description": "各地警察局長改由居民直接選出。",
+    "implementationMonths": 9,
+    "effects": {
+      "checks": 3,
+      "liberty": 1,
+      "stability": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 2,
+      "rural": 2,
+      "middle": 1,
+      "public": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "if": {
+          "stat": "checks",
+          "gte": 55
+        },
+        "then": {
+          "effects": {
+            "stability": 3
+          }
+        },
+        "else": {
+          "effects": {
+            "stability": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "局長現在會來我們的里民大會。",
+      "oppose": "局長忙著握手，誰來辦案？"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "security-reform-003",
+    "title": "國家安全總署",
+    "category": "security",
+    "tier": "reform",
+    "description": "把情報、邊境與網路警察併為一個機關。",
+    "implementationMonths": 9,
+    "effects": {
+      "stability": 4,
+      "liberty": -3,
+      "checks": -4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "public": 3,
+      "middle": 1,
+      "youth": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 11,
+        "then": {
+          "effects": {
+            "stability": 2
+          }
+        }
+      }
+    ],
+    "requires": [
+      "security-law-006"
+    ],
+    "excludes": [
+      "security-law-009"
+    ],
+    "quotes": {
+      "support": "以前三個單位互相推，現在一通電話就好。",
+      "oppose": "沒有人知道他們有多少人，連國會也不知道。"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "security-reform-004",
+    "title": "修復式司法",
+    "category": "security",
+    "tier": "reform",
+    "description": "輕罪以道歉、賠償與社區服務取代監禁。",
+    "implementationMonths": 9,
+    "effects": {
+      "treasury": 2,
+      "liberty": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -1,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 2,
+      "labor": 1,
+      "middle": -1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "stability": 3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他站在我面前說對不起，我等了三年。",
+      "oppose": "打傷人掃三個月地，就算了？"
+    },
+    "scene": "court"
+  }
 ]

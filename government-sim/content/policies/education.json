@@ -1,16 +1,1687 @@
 [
-  {"id": "education-measure-001", "title": "學貸減免", "category": "education", "tier": "measure", "description": "在學期間免息，並延後畢業還款。", "implementationMonths": 0, "effects": {"treasury": -2}, "mainAxis": "economy", "lean": {"economy": -1, "authority": 0}, "reactions": {"youth": 2, "middle": -1}, "delayed": [{"afterMonths": 6, "then": {"reactions": {"youth": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "畢業第一份薪水，不用先拿去還債。", "oppose": "我當年一毛一毛還完，現在卻有人免還。"}, "scene": "classroom"},
-  {"id": "education-measure-002", "title": "教師加薪", "category": "education", "tier": "measure", "description": "調高中小學教師的本薪。", "implementationMonths": 0, "effects": {"treasury": -2}, "mainAxis": null, "lean": {"economy": 0, "authority": 0}, "reactions": {"public": 2, "business": -1}, "delayed": [{"afterMonths": 6, "then": {"reactions": {"labor": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "留得住好老師，學校才會好。", "oppose": "每個人都要加薪，錢從哪裡來？"}, "scene": "classroom"},
-  {"id": "education-measure-003", "title": "偏鄉小校補助", "category": "education", "tier": "measure", "description": "補助學生不足百人的學校繼續營運。", "implementationMonths": 0, "effects": {"treasury": -2}, "mainAxis": "economy", "lean": {"economy": -1, "authority": 0}, "reactions": {"rural": 2, "middle": -1}, "delayed": [{"afterMonths": 8, "then": {"reactions": {"rural": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "學校還在，村子就還在。", "oppose": "十個學生配八個老師，這合理嗎？"}, "scene": "classroom"},
-  {"id": "education-measure-004", "title": "免費營養午餐", "category": "education", "tier": "measure", "description": "公立中小學全面提供免費午餐。", "implementationMonths": 0, "effects": {"treasury": -2}, "mainAxis": "economy", "lean": {"economy": -1, "authority": 0}, "reactions": {"labor": 1, "rural": 1, "business": -1}, "delayed": [{"afterMonths": 5, "then": {"effects": {"treasury": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "孩子說今天的菜有雞腿。", "oppose": "有錢人的小孩也免費，太浪費了。"}, "scene": "care"},
-  {"id": "education-measure-005", "title": "調漲大學學費", "category": "education", "tier": "measure", "description": "允許公立大學調高學費。", "implementationMonths": 0, "effects": {"treasury": 3}, "mainAxis": "economy", "lean": {"economy": 1, "authority": 0}, "reactions": {"business": 1, "youth": -2}, "delayed": [{"afterMonths": 6, "then": {"reactions": {"youth": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "大學有經費，才養得出我們要的人才。", "oppose": "多打一份工，還有時間念書嗎？"}},
-  {"id": "education-measure-006", "title": "藝文補助", "category": "education", "tier": "measure", "description": "補助劇團、獨立書店與影像創作。", "implementationMonths": 0, "effects": {"treasury": -1, "liberty": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -1}, "reactions": {"youth": 2, "rural": -1}, "delayed": [{"afterMonths": 6, "then": {"effects": {"economy": 1}}}], "requires": [], "excludes": [], "quotes": {"support": "小劇場終於可以演完這一季。", "oppose": "路都沒修，卻有錢演戲？"}, "scene": "culture"},
-  {"id": "education-measure-007", "title": "愛國教育週", "category": "education", "tier": "measure", "description": "全國學校舉辦升旗、軍樂與歷史活動。", "implementationMonths": 0, "effects": {"liberty": -1, "stability": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 1}, "reactions": {"public": 2, "youth": -2}, "delayed": [{"afterMonths": 6, "then": {"reactions": {"youth": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "年輕人應該記得國家怎麼來的。", "oppose": "排隊揮旗子，不等於愛國。"}, "scene": "army"},
-  {"id": "education-measure-008", "title": "公共媒體增資", "category": "education", "tier": "measure", "description": "提高公共電視與廣播的預算。", "implementationMonths": 0, "effects": {"treasury": -2, "checks": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -1}, "reactions": {"middle": 1, "youth": 1, "business": -1}, "delayed": [{"afterMonths": 9, "then": {"effects": {"liberty": 1}}}], "requires": [], "excludes": [], "quotes": {"support": "至少有一家媒體不用看廣告主臉色。", "oppose": "拿稅金跟民營電視台搶收視。"}, "scene": "culture"},
-  {"id": "education-measure-009", "title": "校園手機禁令", "category": "education", "tier": "measure", "description": "上課期間統一保管學生手機。", "implementationMonths": 0, "effects": {"liberty": -1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 1}, "reactions": {"middle": 1, "public": 1, "youth": -2}, "delayed": [{"afterMonths": 6, "then": {"reactions": {"youth": 1}}}], "requires": [], "excludes": [], "quotes": {"support": "小孩終於會抬頭聽課了。", "oppose": "把我們當犯人，還說是為我們好。"}, "scene": "media"},
-  {"id": "education-law-001", "title": "公立大學免學費", "category": "education", "tier": "law", "description": "公立大學學費由政府全額負擔。", "implementationMonths": 5, "effects": {"treasury": -5}, "mainAxis": "economy", "lean": {"economy": -3, "authority": 0}, "reactions": {"youth": 3, "middle": -1, "business": -1}, "delayed": [{"afterMonths": 12, "then": {"effects": {"economy": 2}}}], "requires": [], "excludes": [], "quotes": {"support": "家裡沒錢，也能念想念的科系。", "oppose": "沒念大學的人，也要替別人繳學費？"}},
-  {"id": "education-law-002", "title": "統一課綱法", "category": "education", "tier": "law", "description": "由中央審定全國教材與歷史內容。", "implementationMonths": 4, "effects": {"liberty": -4, "stability": 2}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 4}, "reactions": {"public": 2, "rural": 1, "youth": -3}, "delayed": [{"afterMonths": 9, "then": {"effects": {"checks": -2}}}], "requires": [], "excludes": ["education-reform-001"], "quotes": {"support": "全國學一樣的東西，才有共識。", "oppose": "課本上少了哪幾頁，我們都知道。"}, "scene": "classroom"},
-  {"id": "education-law-003", "title": "媒體所有權限制法", "category": "education", "tier": "law", "description": "限制單一集團持有的電視台與報社數量。", "implementationMonths": 4, "effects": {"checks": 3}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -3}, "reactions": {"youth": 1, "middle": 1, "business": -2}, "delayed": [{"afterMonths": 6, "then": {"effects": {"liberty": 1}}}], "requires": [], "excludes": [], "quotes": {"support": "打開電視，不再每台都講一樣的話。", "oppose": "我們合法投資，憑什麼要賣掉？"}, "scene": "culture"},
-  {"id": "education-law-004", "title": "技職教育法", "category": "education", "tier": "law", "description": "擴大建教合作，提高技術學校經費。", "implementationMonths": 4, "effects": {"treasury": -2}, "mainAxis": "economy", "lean": {"economy": -2, "authority": 0}, "reactions": {"labor": 2, "youth": 1, "middle": -1}, "delayed": [{"afterMonths": 12, "then": {"effects": {"economy": 2}}}], "requires": [], "excludes": [], "quotes": {"support": "有一技之長，也值得被尊重。", "oppose": "經費都給技職，普通高中怎麼辦？"}, "scene": "labor"},
-  {"id": "education-reform-001", "title": "教育自治改革", "category": "education", "tier": "reform", "description": "教材、人事與經費交由學校和地方決定。", "implementationMonths": 8, "effects": {"liberty": 4, "checks": 2, "stability": -2}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -5}, "reactions": {"youth": 3, "middle": 2, "public": -3}, "delayed": [{"afterMonths": 12, "then": {"effects": {"economy": 1}}}], "requires": [], "excludes": ["education-law-002"], "quotes": {"support": "學校終於可以教真正重要的事。", "oppose": "各校各做各的，標準在哪裡？"}, "scene": "classroom"}
+  {
+    "id": "education-measure-001",
+    "title": "學貸減免",
+    "category": "education",
+    "tier": "measure",
+    "description": "在學期間免息，並延後畢業還款。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "畢業第一份薪水，不用先拿去還債。",
+      "oppose": "我當年一毛一毛還完，現在卻有人免還。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-measure-002",
+    "title": "教師加薪",
+    "category": "education",
+    "tier": "measure",
+    "description": "調高中小學教師的本薪。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 2,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "labor": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "留得住好老師，學校才會好。",
+      "oppose": "每個人都要加薪，錢從哪裡來？"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-measure-003",
+    "title": "偏鄉小校補助",
+    "category": "education",
+    "tier": "measure",
+    "description": "補助學生不足百人的學校繼續營運。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "學校還在，村子就還在。",
+      "oppose": "十個學生配八個老師，這合理嗎？"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-measure-004",
+    "title": "免費營養午餐",
+    "category": "education",
+    "tier": "measure",
+    "description": "公立中小學全面提供免費午餐。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "rural": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "treasury": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "孩子說今天的菜有雞腿。",
+      "oppose": "有錢人的小孩也免費，太浪費了。"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "education-measure-005",
+    "title": "調漲大學學費",
+    "category": "education",
+    "tier": "measure",
+    "description": "允許公立大學調高學費。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "大學有經費，才養得出我們要的人才。",
+      "oppose": "多打一份工，還有時間念書嗎？"
+    }
+  },
+  {
+    "id": "education-measure-006",
+    "title": "藝文補助",
+    "category": "education",
+    "tier": "measure",
+    "description": "補助劇團、獨立書店與影像創作。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "liberty": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 2,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "小劇場終於可以演完這一季。",
+      "oppose": "路都沒修，卻有錢演戲？"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "education-measure-007",
+    "title": "愛國教育週",
+    "category": "education",
+    "tier": "measure",
+    "description": "全國學校舉辦升旗、軍樂與歷史活動。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "年輕人應該記得國家怎麼來的。",
+      "oppose": "排隊揮旗子，不等於愛國。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "education-measure-008",
+    "title": "公共媒體增資",
+    "category": "education",
+    "tier": "measure",
+    "description": "提高公共電視與廣播的預算。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "liberty": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "至少有一家媒體不用看廣告主臉色。",
+      "oppose": "拿稅金跟民營電視台搶收視。"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "education-measure-009",
+    "title": "校園手機禁令",
+    "category": "education",
+    "tier": "measure",
+    "description": "上課期間統一保管學生手機。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "youth": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "小孩終於會抬頭聽課了。",
+      "oppose": "把我們當犯人，還說是為我們好。"
+    },
+    "scene": "media"
+  },
+  {
+    "id": "education-law-001",
+    "title": "公立大學免學費",
+    "category": "education",
+    "tier": "law",
+    "description": "公立大學學費由政府全額負擔。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -5
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 3,
+      "middle": -1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "家裡沒錢，也能念想念的科系。",
+      "oppose": "沒念大學的人，也要替別人繳學費？"
+    }
+  },
+  {
+    "id": "education-law-002",
+    "title": "統一課綱法",
+    "category": "education",
+    "tier": "law",
+    "description": "由中央審定全國教材與歷史內容。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": -4,
+      "stability": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "public": 2,
+      "rural": 1,
+      "youth": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "checks": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "education-reform-001"
+    ],
+    "quotes": {
+      "support": "全國學一樣的東西，才有共識。",
+      "oppose": "課本上少了哪幾頁，我們都知道。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-law-003",
+    "title": "媒體所有權限制法",
+    "category": "education",
+    "tier": "law",
+    "description": "限制單一集團持有的電視台與報社數量。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "liberty": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "打開電視，不再每台都講一樣的話。",
+      "oppose": "我們合法投資，憑什麼要賣掉？"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "education-law-004",
+    "title": "技職教育法",
+    "category": "education",
+    "tier": "law",
+    "description": "擴大建教合作，提高技術學校經費。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "youth": 1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有一技之長，也值得被尊重。",
+      "oppose": "經費都給技職，普通高中怎麼辦？"
+    },
+    "scene": "labor"
+  },
+  {
+    "id": "education-reform-001",
+    "title": "教育自治改革",
+    "category": "education",
+    "tier": "reform",
+    "description": "教材、人事與經費交由學校和地方決定。",
+    "implementationMonths": 8,
+    "effects": {
+      "liberty": 4,
+      "checks": 2,
+      "stability": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -5
+    },
+    "reactions": {
+      "youth": 3,
+      "middle": 2,
+      "public": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "education-law-002"
+    ],
+    "quotes": {
+      "support": "學校終於可以教真正重要的事。",
+      "oppose": "各校各做各的，標準在哪裡？"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-measure-010",
+    "title": "補助課後輔導",
+    "category": "education",
+    "tier": "measure",
+    "description": "學校開設免費課後班，照顧到晚上七點。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "下班再去接，他功課都寫完了。",
+      "oppose": "老師的下班時間，沒有人在意。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-measure-011",
+    "title": "擴編圖書館",
+    "category": "education",
+    "tier": "measure",
+    "description": "延長開館時間，增加偏鄉行動書車。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "business": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "書車來的那天，全村小孩都在路口等。",
+      "oppose": "現在誰還去圖書館？"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "education-measure-012",
+    "title": "程式教育進校園",
+    "category": "education",
+    "tier": "measure",
+    "description": "國小開始教程式設計。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "女兒寫了一個幫阿嬤記藥的小程式。",
+      "oppose": "我們學校連電腦都湊不滿一班。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-measure-013",
+    "title": "母語教學補助",
+    "category": "education",
+    "tier": "measure",
+    "description": "補助學校開設各族群的母語課。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "rural": 2,
+      "youth": 1,
+      "public": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "孫子第一次用我們的話叫我阿公。",
+      "oppose": "英文都學不好了，還要多一科。"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "education-measure-014",
+    "title": "取締補習班超收",
+    "category": "education",
+    "tier": "measure",
+    "description": "限制晚上十點後上課，並檢查人數。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": -1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "reactions": {
+            "youth": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我終於可以在十一點以前睡覺。",
+      "oppose": "學校教不夠，補習班又不准開。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-measure-015",
+    "title": "校舍耐震補強",
+    "category": "education",
+    "tier": "measure",
+    "description": "三年內補強所有老舊教室。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1,
+      "public": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "地震那天，整棟樓只掉了一塊磁磚。",
+      "oppose": "教室搬來搬去，孩子在貨櫃屋上課。"
+    },
+    "scene": "quake"
+  },
+  {
+    "id": "education-measure-016",
+    "title": "國際交換學生",
+    "category": "education",
+    "tier": "measure",
+    "description": "補助高中生出國交換一年。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我第一次用英文跟人吵架，還吵贏了。",
+      "oppose": "出得去的，都是本來就有錢的。"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "education-measure-017",
+    "title": "電影拍攝補助",
+    "category": "education",
+    "tier": "measure",
+    "description": "拍攝國片可以申請補助與場地協助。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "business": 1,
+      "public": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "片尾名單上，有我們整個村子。",
+      "oppose": "補助了十部，我一部都沒聽過。"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "education-measure-018",
+    "title": "學校午睡改革",
+    "category": "education",
+    "tier": "measure",
+    "description": "高中可以自由決定要不要午睡。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 2,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 3,
+        "then": {
+          "reactions": {
+            "youth": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "中午終於可以練團了。",
+      "oppose": "走廊吵成這樣，下午怎麼上課？"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-measure-019",
+    "title": "畢業旅行補助",
+    "category": "education",
+    "tier": "measure",
+    "description": "弱勢學生畢業旅行全額補助。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "rural": 1,
+      "business": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "reactions": {
+            "youth": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他本來跟老師說，那天剛好有事。",
+      "oppose": "錢應該花在課本上。"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "education-measure-020",
+    "title": "獎勵學術研究",
+    "category": "education",
+    "tier": "measure",
+    "description": "增加大學研究經費與博士生津貼。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "business": 1,
+      "labor": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "repeatMonths": 2,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "津貼夠付房租，我可以專心做實驗。",
+      "oppose": "研究那麼多，菜價有便宜嗎？"
+    }
+  },
+  {
+    "id": "education-measure-021",
+    "title": "科學博覽會",
+    "category": "education",
+    "tier": "measure",
+    "description": "辦理全國巡迴科學展。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "兒子回家以後，把吹風機拆了。",
+      "oppose": "門票不貴，但一家四口加車錢就貴了。"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "education-measure-022",
+    "title": "校園徵兵宣傳",
+    "category": "education",
+    "tier": "measure",
+    "description": "軍方可以進入高中介紹志願役。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有些孩子真的適合這條路。",
+      "oppose": "數學課上到一半，變成在看戰車。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "education-measure-023",
+    "title": "刪減社團經費",
+    "category": "education",
+    "tier": "measure",
+    "description": "把社團預算移去補強主科。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "高三了，還是先顧成績。",
+      "oppose": "熱音社的鼓被搬去當講桌。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-measure-024",
+    "title": "公立博物館免費日",
+    "category": "education",
+    "tier": "measure",
+    "description": "每月第一個週日免費參觀。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "第一次看到真的恐龍骨頭，我四十歲。",
+      "oppose": "擠到只看得見前面的人的頭。"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "education-measure-025",
+    "title": "教科書免費",
+    "category": "education",
+    "tier": "measure",
+    "description": "國中小課本由政府全額負擔。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "middle": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "三個孩子，開學少了六千元。",
+      "oppose": "寫過的課本，明年還要再花一次錢。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-measure-026",
+    "title": "網路素養課程",
+    "category": "education",
+    "tier": "measure",
+    "description": "教學生分辨假訊息與詐騙。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "孫女教我，那個帥哥將軍是假的。",
+      "oppose": "到底誰決定哪個是假消息？"
+    },
+    "scene": "media"
+  },
+  {
+    "id": "education-measure-027",
+    "title": "獎勵企業認養學校",
+    "category": "education",
+    "tier": "measure",
+    "description": "企業捐錢給學校可以抵稅並掛名。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "youth": -1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "體育館漏了八年，今年修好了。",
+      "oppose": "操場上有一塊很大的速食店招牌。"
+    }
+  },
+  {
+    "id": "education-law-005",
+    "title": "終身學習法",
+    "category": "education",
+    "tier": "law",
+    "description": "每位國民每年有一筆進修額度。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -4
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "middle": 2,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "repeatMonths": 2,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "五十歲，我第一次考上證照。",
+      "oppose": "額度都被瑜伽教室領走了。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-law-006",
+    "title": "私立大學退場法",
+    "category": "education",
+    "tier": "law",
+    "description": "招生不足的私立大學必須停辦。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1,
+      "youth": -2,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "treasury": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "education-reform-003"
+    ],
+    "quotes": {
+      "support": "與其空著，不如早點處理。",
+      "oppose": "讀到一半，學校沒了。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-law-007",
+    "title": "實驗教育法",
+    "category": "education",
+    "tier": "law",
+    "description": "允許家長與團體自辦學校。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 1,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 2,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他終於不再每天早上肚子痛。",
+      "oppose": "有錢人自己開學校，我們的學校更沒人理。"
+    }
+  },
+  {
+    "id": "education-law-008",
+    "title": "學生權利法",
+    "category": "education",
+    "tier": "law",
+    "description": "禁止服裝儀容處罰，學生可以申訴。",
+    "implementationMonths": 3,
+    "effects": {
+      "liberty": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 3,
+      "public": -1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "checks": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "頭髮是我的，這次是真的。",
+      "oppose": "以後連叫他起來都要先問律師。"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "education-law-009",
+    "title": "教師評鑑法",
+    "category": "education",
+    "tier": "law",
+    "description": "定期評鑑，不適任教師必須離開。",
+    "implementationMonths": 4,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 3,
+      "public": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "那個每天放影片的老師終於走了。",
+      "oppose": "誰敢當嚴格的老師？家長一句話就扣分。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-law-010",
+    "title": "國語文保護法",
+    "category": "education",
+    "tier": "law",
+    "description": "公共場所與媒體必須優先使用國語。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": -2,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 2,
+      "rural": -1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "看得懂招牌，才像是同一個國家。",
+      "oppose": "店名改了，我阿嬤反而找不到。"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "education-law-011",
+    "title": "大學自主招生法",
+    "category": "education",
+    "tier": "law",
+    "description": "各大學自訂考試與名額。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": -1
+    },
+    "reactions": {
+      "business": 1,
+      "youth": 1,
+      "middle": -1,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "作品集寫了三年，總算有人看。",
+      "oppose": "光是報名費和車錢，就花掉一個月薪水。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-law-012",
+    "title": "幼兒義務教育法",
+    "category": "education",
+    "tier": "law",
+    "description": "五歲起納入義務教育，全面免費。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -5
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": 2,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一個月省下一萬二，我回去上班了。",
+      "oppose": "教室不夠，兩班擠成一班。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-law-013",
+    "title": "文化資產保存法",
+    "category": "education",
+    "tier": "law",
+    "description": "老建築列管後不得拆除，修繕由國家補助。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": 1,
+      "business": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "戲院的紅椅子還在，我阿公坐過第三排。",
+      "oppose": "我家的房子，連窗戶都不能換。"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "education-law-014",
+    "title": "宗教學校設立法",
+    "category": "education",
+    "tier": "law",
+    "description": "宗教團體可以設立正式學校。",
+    "implementationMonths": 4,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "rural": 2,
+      "public": 1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "孩子多學一點做人的道理，沒什麼不好。",
+      "oppose": "生物課的演化論，老師說跳過。"
+    }
+  },
+  {
+    "id": "education-reform-002",
+    "title": "廢除升學考試",
+    "category": "education",
+    "tier": "reform",
+    "description": "取消全國統一考試，改看在校表現。",
+    "implementationMonths": 9,
+    "effects": {
+      "liberty": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -2,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 3,
+      "middle": -2,
+      "rural": 1
+    },
+    "delayed": [
+      {
+        "afterMonths": 11,
+        "if": {
+          "stat": "checks",
+          "gte": 50
+        },
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        },
+        "else": {
+          "effects": {
+            "trust": -3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "高三那年，我學會了木工。",
+      "oppose": "成績變成看誰跟老師比較好。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-reform-003",
+    "title": "公私立學校整併",
+    "category": "education",
+    "tier": "reform",
+    "description": "私立中學全部轉為公立。",
+    "implementationMonths": 11,
+    "effects": {
+      "treasury": -7
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -4,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 3,
+      "rural": 1,
+      "middle": -1,
+      "business": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "stability": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "education-law-006"
+    ],
+    "quotes": {
+      "support": "鄰居董事長的兒子，現在坐我女兒旁邊。",
+      "oppose": "我繳那麼多學費，就是不想要這樣。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "education-reform-004",
+    "title": "雙語國家計畫",
+    "category": "education",
+    "tier": "reform",
+    "description": "政府文件與學校全面使用兩種語言。",
+    "implementationMonths": 9,
+    "effects": {
+      "treasury": -5
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "middle": 1,
+      "rural": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "外商在這裡開了第一間研發中心。",
+      "oppose": "區公所的表格，我連名字欄都找不到。"
+    },
+    "scene": "trade"
+  }
 ]

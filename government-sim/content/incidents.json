@@ -1,32 +1,3307 @@
 [
-  {"id": "leak", "title": "部長群組對話外流", "text": "內閣群組的截圖登上頭條，有人在裡面嘲笑抗議民眾。", "scene": "media", "choices": [{"label": "公開道歉", "outcome": {"effects": {"trust": -1}, "reactions": {"youth": 1, "labor": 1}}}, {"label": "追查是誰外流", "outcome": {"effects": {"checks": -2, "trust": -1}, "reactions": {"public": -1}}}, {"label": "說是假造的", "outcome": {"effects": {"trust": -2}, "reactions": {"middle": -1}}}]},
-  {"id": "strikepay", "title": "垃圾清運停擺", "text": "清潔隊員集體請假，首都街頭三天沒人收垃圾。", "scene": "protest", "choices": [{"label": "答應加薪", "outcome": {"effects": {"treasury": -3}, "reactions": {"labor": 2, "public": 1}}}, {"label": "調派軍人代班", "outcome": {"effects": {"stability": 1}, "reactions": {"labor": -2, "public": -1}}}, {"label": "讓市民自己處理", "outcome": {"effects": {"stability": -2}, "reactions": {"middle": -2}}}]},
-  {"id": "celebrity", "title": "當紅歌手逃漏稅", "text": "稅務機關查出國民歌手三年沒繳稅，粉絲在網路上求情。", "scene": "tax", "choices": [{"label": "依法追稅", "outcome": {"effects": {"treasury": 2, "checks": 1}, "reactions": {"youth": -2}}}, {"label": "准許分期補繳", "outcome": {"effects": {"treasury": 1}, "reactions": {"middle": -1}}}, {"label": "低調結案", "outcome": {"effects": {"checks": -2}, "reactions": {"youth": 1, "middle": -2}}}]},
-  {"id": "bridge", "title": "老橋出現裂縫", "text": "工程師警告，每天十萬人通行的大橋可能撐不過雨季。", "scene": "transport", "choices": [{"label": "立刻封橋重建", "outcome": {"effects": {"treasury": -5, "stability": 2}, "reactions": {"middle": -1}}}, {"label": "夜間分段補強", "outcome": {"effects": {"treasury": -2}, "reactions": {"labor": -1}}}, {"label": "等雨季過後再說", "outcome": {"effects": {"stability": -3, "trust": -2}}}]},
-  {"id": "whale", "title": "鯨魚擱淺", "text": "一頭鯨魚擱淺在觀光海灘，全國都在看直播。", "scene": "environment", "choices": [{"label": "動員救援", "outcome": {"effects": {"treasury": -1, "trust": 1}, "reactions": {"youth": 2}}}, {"label": "交給地方處理", "outcome": {"reactions": {"rural": -1}}}, {"label": "改成現場教學", "outcome": {"reactions": {"youth": -1, "middle": 1}}}]},
-  {"id": "factory", "title": "百年工廠要外移", "text": "老牌製造商說，沒有補助就把三千個工作搬到國外。", "scene": "labor", "choices": [{"label": "給補助", "outcome": {"effects": {"treasury": -4}, "reactions": {"labor": 2, "business": 1, "youth": -1}}}, {"label": "要求返還土地", "outcome": {"reactions": {"business": -2, "labor": -1}, "effects": {"trust": 1}}}, {"label": "祝他們順利", "outcome": {"effects": {"economy": -2}, "reactions": {"labor": -2, "business": 1}}}]},
-  {"id": "exam", "title": "大考題目外洩", "text": "升學考試前一天，題目出現在補習班的講義裡。", "scene": "classroom", "choices": [{"label": "全國重考", "outcome": {"effects": {"treasury": -2}, "reactions": {"youth": -2, "middle": 1}}}, {"label": "只懲處補習班", "outcome": {"reactions": {"middle": -2, "youth": -1}}}, {"label": "調整計分方式", "outcome": {"reactions": {"youth": 1, "middle": -2}, "effects": {"trust": -1}}}]},
-  {"id": "judge", "title": "法官要求迴避", "text": "總理的親戚捲入土地官司，承辦法官說受到關切。", "scene": "court", "choices": [{"label": "公開所有往來紀錄", "outcome": {"effects": {"checks": 3, "trust": -1}}}, {"label": "發聲明否認", "outcome": {"effects": {"trust": -2}, "reactions": {"middle": -1}}}, {"label": "換掉承辦法官", "outcome": {"effects": {"checks": -4}, "reactions": {"middle": -2, "youth": -2}}}]},
-  {"id": "temple", "title": "廟會與噪音", "text": "三百年的廟會被新搬來的住戶檢舉，雙方都找上政府。", "scene": "culture", "choices": [{"label": "保護傳統", "outcome": {"reactions": {"rural": 2, "middle": -2}}}, {"label": "限制音量與時間", "outcome": {"reactions": {"middle": 1, "rural": -2}}}, {"label": "補助隔音設備", "outcome": {"effects": {"treasury": -2}, "reactions": {"rural": 1, "middle": 1}}}]},
-  {"id": "doctor", "title": "鄉下最後一位醫師", "text": "服務四十年的老醫師要退休，沒有人願意接手。", "scene": "health", "choices": [{"label": "重金聘請", "outcome": {"effects": {"treasury": -2}, "reactions": {"rural": 2}}}, {"label": "派公費醫師輪值", "outcome": {"reactions": {"rural": 1, "public": -1}}}, {"label": "開設遠距看診", "outcome": {"effects": {"treasury": -1, "economy": 1}, "reactions": {"rural": -1}}}]},
-  {"id": "data", "title": "戶政資料外洩", "text": "八百萬人的個資在暗網上兜售。", "scene": "surveillance", "choices": [{"label": "成立獨立調查", "outcome": {"effects": {"checks": 2, "trust": -1, "treasury": -1}}}, {"label": "全面更換證件", "outcome": {"effects": {"treasury": -5}, "reactions": {"middle": 1}}}, {"label": "呼籲民眾改密碼", "outcome": {"effects": {"trust": -3}, "reactions": {"middle": -2, "youth": -2}}}]},
-  {"id": "farmprice", "title": "高麗菜價格崩盤", "text": "收成太好，一顆菜賣不到運費，農民把菜倒在部會門口。", "scene": "environment", "choices": [{"label": "政府收購", "outcome": {"effects": {"treasury": -3}, "reactions": {"rural": 2, "youth": -1}}}, {"label": "辦促銷活動", "outcome": {"effects": {"treasury": -1}, "reactions": {"rural": 1}}}, {"label": "市場自己會調整", "outcome": {"reactions": {"rural": -3, "business": 1}}}]},
-  {"id": "athlete", "title": "國手拒絕握手", "text": "代表隊選手在頒獎台上拒絕和首長握手，影片瘋傳。", "scene": "culture", "choices": [{"label": "尊重個人選擇", "outcome": {"effects": {"liberty": 1}, "reactions": {"youth": 2, "public": -2}}}, {"label": "取消獎金", "outcome": {"effects": {"liberty": -2}, "reactions": {"youth": -3, "public": 1}}}, {"label": "私下約見面談", "outcome": {"effects": {"trust": 1}, "reactions": {"public": -1}}}]},
-  {"id": "bank", "title": "地方銀行擠兌", "text": "謠言說銀行快倒了，提款機前排起長龍。", "scene": "economy", "if": {"stat": "economy", "lt": 55}, "choices": [{"label": "出面擔保", "outcome": {"effects": {"treasury": -3, "stability": 1}, "reactions": {"middle": 1}}}, {"label": "由大銀行合併", "outcome": {"reactions": {"business": 1, "labor": -1}}}, {"label": "追查散布謠言者", "outcome": {"effects": {"liberty": -1, "stability": -1}}}]},
-  {"id": "gift", "title": "外國元首送來的禮物", "text": "友邦送來一座巨大的雕像，運費與安置費要我們自己出。", "scene": "trade", "choices": [{"label": "放在首都廣場", "outcome": {"effects": {"treasury": -2}, "reactions": {"business": 1, "youth": -1}}}, {"label": "婉拒", "outcome": {"reactions": {"business": -1, "middle": 1}}}, {"label": "改送地方美術館", "outcome": {"effects": {"treasury": -1}, "reactions": {"rural": 1}}}]},
-  {"id": "teacher", "title": "老師的課外教材", "text": "一位老師用時事當教材，家長質疑是在洗腦。", "scene": "classroom", "choices": [{"label": "支持教學自主", "outcome": {"effects": {"liberty": 1}, "reactions": {"youth": 2, "public": -1}}}, {"label": "要求停課檢討", "outcome": {"effects": {"liberty": -2}, "reactions": {"youth": -2, "public": 1}}}, {"label": "開公聽會", "capital": 1, "outcome": {"effects": {"checks": 1, "trust": 1}}}]},
-  {"id": "donor", "title": "金主的婚宴", "text": "政黨最大捐款人辦婚宴，十二位首長的公務車停在門口。", "scene": "tax", "choices": [{"label": "全體公開道歉", "outcome": {"effects": {"trust": -1}, "reactions": {"middle": 1}}}, {"label": "各自付停車費", "outcome": {"effects": {"trust": -2}, "reactions": {"middle": -1}}}, {"label": "強調是私人行程", "outcome": {"effects": {"checks": -1}, "reactions": {"middle": -2, "labor": -1}}}]},
-  {"id": "river", "title": "河川變成橘色", "text": "上游工廠說排放合格，下游居民拿出一桶橘色的水。", "scene": "environment", "choices": [{"label": "勒令停工", "outcome": {"effects": {"economy": -2}, "reactions": {"rural": 2, "business": -2}}}, {"label": "要求限期改善", "outcome": {"reactions": {"rural": -1, "business": -1}}}, {"label": "重新採樣", "outcome": {"reactions": {"rural": -2}, "effects": {"trust": -1}}}]},
-  {"id": "game", "title": "政府推出的手遊", "text": "觀光單位花大錢做的手遊，下載人數三十七人。", "scene": "media", "choices": [{"label": "下架並檢討", "outcome": {"effects": {"treasury": -1, "trust": 1}, "reactions": {"public": -1}}}, {"label": "加碼行銷", "outcome": {"effects": {"treasury": -3}, "reactions": {"youth": -1}}}, {"label": "說重點不是下載量", "outcome": {"effects": {"trust": -2}, "reactions": {"youth": -1}}}]},
-  {"id": "pension", "title": "老兵絕食", "text": "一位退伍老兵在國會前絕食，要求補發年金。", "scene": "army", "choices": [{"label": "親自探視並補發", "outcome": {"effects": {"treasury": -2}, "reactions": {"public": 2}}}, {"label": "安排溝通小組", "outcome": {"reactions": {"public": -1}, "effects": {"trust": -1}}}, {"label": "強制送醫", "outcome": {"effects": {"liberty": -2, "stability": 1}, "reactions": {"public": -2}}}]},
-  {"id": "satellite", "title": "衛星發射成功", "text": "第一顆自製衛星進入軌道，全國停下來看直播。", "scene": "defense", "if": {"stat": "economy", "gte": 45}, "choices": [{"label": "追加太空預算", "outcome": {"effects": {"treasury": -3, "economy": 2}, "reactions": {"youth": 1}}}, {"label": "把功勞給團隊", "outcome": {"effects": {"trust": 1}, "reactions": {"youth": 1}}}, {"label": "開慶功晚會", "outcome": {"effects": {"treasury": -2, "trust": -1}, "reactions": {"public": 1}}}]},
-  {"id": "poll", "title": "民調公司被爆造假", "text": "一家親政府的民調公司承認竄改數字。", "scene": "vote", "choices": [{"label": "終止所有合約", "outcome": {"effects": {"checks": 1, "trust": 1, "treasury": -1}}}, {"label": "說沒有合作關係", "outcome": {"effects": {"trust": -2}}}, {"label": "要求所有民調送審", "outcome": {"effects": {"liberty": -3, "checks": -2}, "reactions": {"youth": -2}}}]},
-  {"id": "cat", "title": "官邸的貓走失", "text": "總理官邸的貓不見了，搜尋影片的點閱率超過國情報告。", "scene": "culture", "choices": [{"label": "全力找貓", "outcome": {"reactions": {"public": -1, "youth": 1}, "effects": {"trust": 1}}}, {"label": "專心國政", "outcome": {"reactions": {"middle": 1, "youth": -1}}}, {"label": "趁機推廣領養", "outcome": {"reactions": {"youth": 1, "middle": 1}, "effects": {"treasury": -1}}}]},
-  {"id": "housingfire", "title": "違建大火", "text": "頂樓加蓋的出租套房起火，住的全是學生。", "scene": "housing", "choices": [{"label": "全面拆除違建", "outcome": {"effects": {"treasury": -2, "stability": 2}, "reactions": {"youth": -1, "middle": -1}}}, {"label": "補助裝設偵煙器", "outcome": {"effects": {"treasury": -2}, "reactions": {"youth": 1, "middle": 1}}}, {"label": "追究房東", "outcome": {"reactions": {"middle": -1, "youth": 1}}}]},
-  {"id": "border", "title": "漁船被扣押", "text": "鄰國扣押一艘漁船，十二名船員下落不明。", "scene": "defense", "choices": [{"label": "派艦前往", "outcome": {"effects": {"treasury": -2, "stability": -2}, "reactions": {"public": 2, "business": -1}}}, {"label": "透過第三國談判", "outcome": {"reactions": {"rural": -1}, "effects": {"trust": 1}}}, {"label": "付錢贖回", "outcome": {"effects": {"treasury": -3}, "reactions": {"rural": 2, "public": -2}}}]},
-  {"id": "strategy", "title": "智庫的密件", "text": "外流報告建議政府「在任期前半年做完所有不受歡迎的事」。", "scene": "institution", "choices": [{"label": "承認並公開全文", "outcome": {"effects": {"checks": 2, "trust": -1}}}, {"label": "說只是學術討論", "outcome": {"effects": {"trust": -2}, "reactions": {"youth": -1}}}, {"label": "開除撰稿人", "outcome": {"effects": {"checks": -1, "liberty": -1}, "reactions": {"youth": -1}}}]},
-  {"id": "surplus", "title": "稅收超出預期", "text": "年底結算，國庫多了一筆意料外的收入。", "scene": "tax", "if": {"stat": "economy", "gte": 60}, "choices": [{"label": "全民普發", "outcome": {"effects": {"treasury": -3}, "reactions": {"labor": 2, "middle": 2, "youth": 1}}}, {"label": "存進國庫", "outcome": {"effects": {"treasury": 5}, "reactions": {"labor": -1}}}, {"label": "投入研發", "outcome": {"effects": {"treasury": -1, "economy": 3}, "reactions": {"business": 1, "labor": -1}}}]},
-  {"id": "newspaper", "title": "老報社要關門", "text": "發行七十年的報社付不出薪水，希望政府伸手。", "scene": "culture", "choices": [{"label": "成立媒體基金", "outcome": {"effects": {"treasury": -2, "checks": 2}, "reactions": {"business": -1}}}, {"label": "買下版面登廣告", "outcome": {"effects": {"treasury": -2, "checks": -2, "trust": 1}}}, {"label": "讓市場決定", "outcome": {"effects": {"checks": -1}, "reactions": {"youth": -1, "business": 1}}}]},
-  {"id": "crowd", "title": "演唱會踩踏意外", "text": "散場時出口堵塞，三十多人受傷。", "scene": "protest", "choices": [{"label": "檢討所有大型活動", "outcome": {"effects": {"liberty": -1, "stability": 2}, "reactions": {"youth": -1}}}, {"label": "慰問並負擔醫藥費", "outcome": {"effects": {"treasury": -1, "trust": 1}, "reactions": {"youth": 1}}}, {"label": "究責主辦單位", "outcome": {"reactions": {"business": -2, "middle": 1}}}]},
-  {"id": "genius", "title": "留學人才回國潮", "text": "海外工程師想回國，但要求稅務優惠。", "scene": "trade", "if": {"stat": "economy", "gte": 50}, "choices": [{"label": "給五年優惠", "outcome": {"effects": {"treasury": -2, "economy": 3}, "reactions": {"labor": -1}}}, {"label": "一視同仁", "outcome": {"reactions": {"labor": 1, "business": -1}}}, {"label": "只給重點產業", "outcome": {"effects": {"treasury": -1, "economy": 1}, "reactions": {"business": 1, "middle": -1}}}]}
+  {
+    "id": "leak",
+    "title": "部長群組對話外流",
+    "text": "內閣群組的截圖登上頭條，有人在裡面嘲笑抗議民眾。",
+    "scene": "media",
+    "choices": [
+      {
+        "label": "公開道歉",
+        "outcome": {
+          "effects": {
+            "trust": -1
+          },
+          "reactions": {
+            "youth": 1,
+            "labor": 1
+          }
+        }
+      },
+      {
+        "label": "追查是誰外流",
+        "outcome": {
+          "effects": {
+            "checks": -2,
+            "trust": -1
+          },
+          "reactions": {
+            "public": -1
+          }
+        }
+      },
+      {
+        "label": "說是假造的",
+        "outcome": {
+          "effects": {
+            "trust": -2
+          },
+          "reactions": {
+            "middle": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "strikepay",
+    "title": "垃圾清運停擺",
+    "text": "清潔隊員集體請假，首都街頭三天沒人收垃圾。",
+    "scene": "protest",
+    "choices": [
+      {
+        "label": "答應加薪",
+        "outcome": {
+          "effects": {
+            "treasury": -3
+          },
+          "reactions": {
+            "labor": 2,
+            "public": 1
+          }
+        }
+      },
+      {
+        "label": "調派軍人代班",
+        "outcome": {
+          "effects": {
+            "stability": 1
+          },
+          "reactions": {
+            "labor": -2,
+            "public": -1
+          }
+        }
+      },
+      {
+        "label": "讓市民自己處理",
+        "outcome": {
+          "effects": {
+            "stability": -2
+          },
+          "reactions": {
+            "middle": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "celebrity",
+    "title": "當紅歌手逃漏稅",
+    "text": "稅務機關查出國民歌手三年沒繳稅，粉絲在網路上求情。",
+    "scene": "tax",
+    "choices": [
+      {
+        "label": "依法追稅",
+        "outcome": {
+          "effects": {
+            "treasury": 2,
+            "checks": 1
+          },
+          "reactions": {
+            "youth": -2
+          }
+        }
+      },
+      {
+        "label": "准許分期補繳",
+        "outcome": {
+          "effects": {
+            "treasury": 1
+          },
+          "reactions": {
+            "middle": -1
+          }
+        }
+      },
+      {
+        "label": "低調結案",
+        "outcome": {
+          "effects": {
+            "checks": -2
+          },
+          "reactions": {
+            "youth": 1,
+            "middle": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "bridge",
+    "title": "老橋出現裂縫",
+    "text": "工程師警告，每天十萬人通行的大橋可能撐不過雨季。",
+    "scene": "transport",
+    "choices": [
+      {
+        "label": "立刻封橋重建",
+        "outcome": {
+          "effects": {
+            "treasury": -5,
+            "stability": 2
+          },
+          "reactions": {
+            "middle": -1
+          }
+        }
+      },
+      {
+        "label": "夜間分段補強",
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "labor": -1
+          }
+        }
+      },
+      {
+        "label": "等雨季過後再說",
+        "outcome": {
+          "effects": {
+            "stability": -3,
+            "trust": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "whale",
+    "title": "鯨魚擱淺",
+    "text": "一頭鯨魚擱淺在觀光海灘，全國都在看直播。",
+    "scene": "environment",
+    "choices": [
+      {
+        "label": "動員救援",
+        "outcome": {
+          "effects": {
+            "treasury": -1,
+            "trust": 1
+          },
+          "reactions": {
+            "youth": 2
+          }
+        }
+      },
+      {
+        "label": "交給地方處理",
+        "outcome": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      },
+      {
+        "label": "改成現場教學",
+        "outcome": {
+          "reactions": {
+            "youth": -1,
+            "middle": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "factory",
+    "title": "百年工廠要外移",
+    "text": "老牌製造商說，沒有補助就把三千個工作搬到國外。",
+    "scene": "labor",
+    "choices": [
+      {
+        "label": "給補助",
+        "outcome": {
+          "effects": {
+            "treasury": -4
+          },
+          "reactions": {
+            "labor": 2,
+            "business": 1,
+            "youth": -1
+          }
+        }
+      },
+      {
+        "label": "要求返還土地",
+        "outcome": {
+          "reactions": {
+            "business": -2,
+            "labor": -1
+          },
+          "effects": {
+            "trust": 1
+          }
+        }
+      },
+      {
+        "label": "祝他們順利",
+        "outcome": {
+          "effects": {
+            "economy": -2
+          },
+          "reactions": {
+            "labor": -2,
+            "business": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "exam",
+    "title": "大考題目外洩",
+    "text": "升學考試前一天，題目出現在補習班的講義裡。",
+    "scene": "classroom",
+    "choices": [
+      {
+        "label": "全國重考",
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "youth": -2,
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "只懲處補習班",
+        "outcome": {
+          "reactions": {
+            "middle": -2,
+            "youth": -1
+          }
+        }
+      },
+      {
+        "label": "調整計分方式",
+        "outcome": {
+          "reactions": {
+            "youth": 1,
+            "middle": -2
+          },
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "judge",
+    "title": "法官要求迴避",
+    "text": "總理的親戚捲入土地官司，承辦法官說受到關切。",
+    "scene": "court",
+    "choices": [
+      {
+        "label": "公開所有往來紀錄",
+        "outcome": {
+          "effects": {
+            "checks": 3,
+            "trust": -1
+          }
+        }
+      },
+      {
+        "label": "發聲明否認",
+        "outcome": {
+          "effects": {
+            "trust": -2
+          },
+          "reactions": {
+            "middle": -1
+          }
+        }
+      },
+      {
+        "label": "換掉承辦法官",
+        "outcome": {
+          "effects": {
+            "checks": -4
+          },
+          "reactions": {
+            "middle": -2,
+            "youth": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "temple",
+    "title": "廟會與噪音",
+    "text": "三百年的廟會被新搬來的住戶檢舉，雙方都找上政府。",
+    "scene": "culture",
+    "choices": [
+      {
+        "label": "保護傳統",
+        "outcome": {
+          "reactions": {
+            "rural": 2,
+            "middle": -2
+          }
+        }
+      },
+      {
+        "label": "限制音量與時間",
+        "outcome": {
+          "reactions": {
+            "middle": 1,
+            "rural": -2
+          }
+        }
+      },
+      {
+        "label": "補助隔音設備",
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "rural": 1,
+            "middle": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "doctor",
+    "title": "鄉下最後一位醫師",
+    "text": "服務四十年的老醫師要退休，沒有人願意接手。",
+    "scene": "health",
+    "choices": [
+      {
+        "label": "重金聘請",
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "rural": 2
+          }
+        }
+      },
+      {
+        "label": "派公費醫師輪值",
+        "outcome": {
+          "reactions": {
+            "rural": 1,
+            "public": -1
+          }
+        }
+      },
+      {
+        "label": "開設遠距看診",
+        "outcome": {
+          "effects": {
+            "treasury": -1,
+            "economy": 1
+          },
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "data",
+    "title": "戶政資料外洩",
+    "text": "八百萬人的個資在暗網上兜售。",
+    "scene": "surveillance",
+    "choices": [
+      {
+        "label": "成立獨立調查",
+        "outcome": {
+          "effects": {
+            "checks": 2,
+            "trust": -1,
+            "treasury": -1
+          }
+        }
+      },
+      {
+        "label": "全面更換證件",
+        "outcome": {
+          "effects": {
+            "treasury": -5
+          },
+          "reactions": {
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "呼籲民眾改密碼",
+        "outcome": {
+          "effects": {
+            "trust": -3
+          },
+          "reactions": {
+            "middle": -2,
+            "youth": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "farmprice",
+    "title": "高麗菜價格崩盤",
+    "text": "收成太好，一顆菜賣不到運費，農民把菜倒在部會門口。",
+    "scene": "environment",
+    "choices": [
+      {
+        "label": "政府收購",
+        "outcome": {
+          "effects": {
+            "treasury": -3
+          },
+          "reactions": {
+            "rural": 2,
+            "youth": -1
+          }
+        }
+      },
+      {
+        "label": "辦促銷活動",
+        "outcome": {
+          "effects": {
+            "treasury": -1
+          },
+          "reactions": {
+            "rural": 1
+          }
+        }
+      },
+      {
+        "label": "市場自己會調整",
+        "outcome": {
+          "reactions": {
+            "rural": -3,
+            "business": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "athlete",
+    "title": "國手拒絕握手",
+    "text": "代表隊選手在頒獎台上拒絕和首長握手，影片瘋傳。",
+    "scene": "culture",
+    "choices": [
+      {
+        "label": "尊重個人選擇",
+        "outcome": {
+          "effects": {
+            "liberty": 1
+          },
+          "reactions": {
+            "youth": 2,
+            "public": -2
+          }
+        }
+      },
+      {
+        "label": "取消獎金",
+        "outcome": {
+          "effects": {
+            "liberty": -2
+          },
+          "reactions": {
+            "youth": -3,
+            "public": 1
+          }
+        }
+      },
+      {
+        "label": "私下約見面談",
+        "outcome": {
+          "effects": {
+            "trust": 1
+          },
+          "reactions": {
+            "public": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "bank",
+    "title": "地方銀行擠兌",
+    "text": "謠言說銀行快倒了，提款機前排起長龍。",
+    "scene": "economy",
+    "if": {
+      "stat": "economy",
+      "lt": 55
+    },
+    "choices": [
+      {
+        "label": "出面擔保",
+        "outcome": {
+          "effects": {
+            "treasury": -3,
+            "stability": 1
+          },
+          "reactions": {
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "由大銀行合併",
+        "outcome": {
+          "reactions": {
+            "business": 1,
+            "labor": -1
+          }
+        }
+      },
+      {
+        "label": "追查散布謠言者",
+        "outcome": {
+          "effects": {
+            "liberty": -1,
+            "stability": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gift",
+    "title": "外國元首送來的禮物",
+    "text": "友邦送來一座巨大的雕像，運費與安置費要我們自己出。",
+    "scene": "trade",
+    "choices": [
+      {
+        "label": "放在首都廣場",
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "business": 1,
+            "youth": -1
+          }
+        }
+      },
+      {
+        "label": "婉拒",
+        "outcome": {
+          "reactions": {
+            "business": -1,
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "改送地方美術館",
+        "outcome": {
+          "effects": {
+            "treasury": -1
+          },
+          "reactions": {
+            "rural": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "teacher",
+    "title": "老師的課外教材",
+    "text": "一位老師用時事當教材，家長質疑是在洗腦。",
+    "scene": "classroom",
+    "choices": [
+      {
+        "label": "支持教學自主",
+        "outcome": {
+          "effects": {
+            "liberty": 1
+          },
+          "reactions": {
+            "youth": 2,
+            "public": -1
+          }
+        }
+      },
+      {
+        "label": "要求停課檢討",
+        "outcome": {
+          "effects": {
+            "liberty": -2
+          },
+          "reactions": {
+            "youth": -2,
+            "public": 1
+          }
+        }
+      },
+      {
+        "label": "開公聽會",
+        "capital": 1,
+        "outcome": {
+          "effects": {
+            "checks": 1,
+            "trust": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "donor",
+    "title": "金主的婚宴",
+    "text": "政黨最大捐款人辦婚宴，十二位首長的公務車停在門口。",
+    "scene": "tax",
+    "choices": [
+      {
+        "label": "全體公開道歉",
+        "outcome": {
+          "effects": {
+            "trust": -1
+          },
+          "reactions": {
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "各自付停車費",
+        "outcome": {
+          "effects": {
+            "trust": -2
+          },
+          "reactions": {
+            "middle": -1
+          }
+        }
+      },
+      {
+        "label": "強調是私人行程",
+        "outcome": {
+          "effects": {
+            "checks": -1
+          },
+          "reactions": {
+            "middle": -2,
+            "labor": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "river",
+    "title": "河川變成橘色",
+    "text": "上游工廠說排放合格，下游居民拿出一桶橘色的水。",
+    "scene": "environment",
+    "choices": [
+      {
+        "label": "勒令停工",
+        "outcome": {
+          "effects": {
+            "economy": -2
+          },
+          "reactions": {
+            "rural": 2,
+            "business": -2
+          }
+        }
+      },
+      {
+        "label": "要求限期改善",
+        "outcome": {
+          "reactions": {
+            "rural": -1,
+            "business": -1
+          }
+        }
+      },
+      {
+        "label": "重新採樣",
+        "outcome": {
+          "reactions": {
+            "rural": -2
+          },
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "game",
+    "title": "政府推出的手遊",
+    "text": "觀光單位花大錢做的手遊，下載人數三十七人。",
+    "scene": "media",
+    "choices": [
+      {
+        "label": "下架並檢討",
+        "outcome": {
+          "effects": {
+            "treasury": -1,
+            "trust": 1
+          },
+          "reactions": {
+            "public": -1
+          }
+        }
+      },
+      {
+        "label": "加碼行銷",
+        "outcome": {
+          "effects": {
+            "treasury": -3
+          },
+          "reactions": {
+            "youth": -1
+          }
+        }
+      },
+      {
+        "label": "說重點不是下載量",
+        "outcome": {
+          "effects": {
+            "trust": -2
+          },
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "pension",
+    "title": "老兵絕食",
+    "text": "一位退伍老兵在國會前絕食，要求補發年金。",
+    "scene": "army",
+    "choices": [
+      {
+        "label": "親自探視並補發",
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "public": 2
+          }
+        }
+      },
+      {
+        "label": "安排溝通小組",
+        "outcome": {
+          "reactions": {
+            "public": -1
+          },
+          "effects": {
+            "trust": -1
+          }
+        }
+      },
+      {
+        "label": "強制送醫",
+        "outcome": {
+          "effects": {
+            "liberty": -2,
+            "stability": 1
+          },
+          "reactions": {
+            "public": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "satellite",
+    "title": "衛星發射成功",
+    "text": "第一顆自製衛星進入軌道，全國停下來看直播。",
+    "scene": "defense",
+    "if": {
+      "stat": "economy",
+      "gte": 45
+    },
+    "choices": [
+      {
+        "label": "追加太空預算",
+        "outcome": {
+          "effects": {
+            "treasury": -3,
+            "economy": 2
+          },
+          "reactions": {
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "把功勞給團隊",
+        "outcome": {
+          "effects": {
+            "trust": 1
+          },
+          "reactions": {
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "開慶功晚會",
+        "outcome": {
+          "effects": {
+            "treasury": -2,
+            "trust": -1
+          },
+          "reactions": {
+            "public": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "poll",
+    "title": "民調公司被爆造假",
+    "text": "一家親政府的民調公司承認竄改數字。",
+    "scene": "vote",
+    "choices": [
+      {
+        "label": "終止所有合約",
+        "outcome": {
+          "effects": {
+            "checks": 1,
+            "trust": 1,
+            "treasury": -1
+          }
+        }
+      },
+      {
+        "label": "說沒有合作關係",
+        "outcome": {
+          "effects": {
+            "trust": -2
+          }
+        }
+      },
+      {
+        "label": "要求所有民調送審",
+        "outcome": {
+          "effects": {
+            "liberty": -3,
+            "checks": -2
+          },
+          "reactions": {
+            "youth": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cat",
+    "title": "官邸的貓走失",
+    "text": "總理官邸的貓不見了，搜尋影片的點閱率超過國情報告。",
+    "scene": "culture",
+    "choices": [
+      {
+        "label": "全力找貓",
+        "outcome": {
+          "reactions": {
+            "public": -1,
+            "youth": 1
+          },
+          "effects": {
+            "trust": 1
+          }
+        }
+      },
+      {
+        "label": "專心國政",
+        "outcome": {
+          "reactions": {
+            "middle": 1,
+            "youth": -1
+          }
+        }
+      },
+      {
+        "label": "趁機推廣領養",
+        "outcome": {
+          "reactions": {
+            "youth": 1,
+            "middle": 1
+          },
+          "effects": {
+            "treasury": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "housingfire",
+    "title": "違建大火",
+    "text": "頂樓加蓋的出租套房起火，住的全是學生。",
+    "scene": "housing",
+    "choices": [
+      {
+        "label": "全面拆除違建",
+        "outcome": {
+          "effects": {
+            "treasury": -2,
+            "stability": 2
+          },
+          "reactions": {
+            "youth": -1,
+            "middle": -1
+          }
+        }
+      },
+      {
+        "label": "補助裝設偵煙器",
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "youth": 1,
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "追究房東",
+        "outcome": {
+          "reactions": {
+            "middle": -1,
+            "youth": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "border",
+    "title": "漁船被扣押",
+    "text": "鄰國扣押一艘漁船，十二名船員下落不明。",
+    "scene": "defense",
+    "choices": [
+      {
+        "label": "派艦前往",
+        "outcome": {
+          "effects": {
+            "treasury": -2,
+            "stability": -2
+          },
+          "reactions": {
+            "public": 2,
+            "business": -1
+          }
+        }
+      },
+      {
+        "label": "透過第三國談判",
+        "outcome": {
+          "reactions": {
+            "rural": -1
+          },
+          "effects": {
+            "trust": 1
+          }
+        }
+      },
+      {
+        "label": "付錢贖回",
+        "outcome": {
+          "effects": {
+            "treasury": -3
+          },
+          "reactions": {
+            "rural": 2,
+            "public": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "strategy",
+    "title": "智庫的密件",
+    "text": "外流報告建議政府「在任期前半年做完所有不受歡迎的事」。",
+    "scene": "institution",
+    "choices": [
+      {
+        "label": "承認並公開全文",
+        "outcome": {
+          "effects": {
+            "checks": 2,
+            "trust": -1
+          }
+        }
+      },
+      {
+        "label": "說只是學術討論",
+        "outcome": {
+          "effects": {
+            "trust": -2
+          },
+          "reactions": {
+            "youth": -1
+          }
+        }
+      },
+      {
+        "label": "開除撰稿人",
+        "outcome": {
+          "effects": {
+            "checks": -1,
+            "liberty": -1
+          },
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "surplus",
+    "title": "稅收超出預期",
+    "text": "年底結算，國庫多了一筆意料外的收入。",
+    "scene": "tax",
+    "if": {
+      "stat": "economy",
+      "gte": 60
+    },
+    "choices": [
+      {
+        "label": "全民普發",
+        "outcome": {
+          "effects": {
+            "treasury": -3
+          },
+          "reactions": {
+            "labor": 2,
+            "middle": 2,
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "存進國庫",
+        "outcome": {
+          "effects": {
+            "treasury": 5
+          },
+          "reactions": {
+            "labor": -1
+          }
+        }
+      },
+      {
+        "label": "投入研發",
+        "outcome": {
+          "effects": {
+            "treasury": -1,
+            "economy": 3
+          },
+          "reactions": {
+            "business": 1,
+            "labor": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "newspaper",
+    "title": "老報社要關門",
+    "text": "發行七十年的報社付不出薪水，希望政府伸手。",
+    "scene": "culture",
+    "choices": [
+      {
+        "label": "成立媒體基金",
+        "outcome": {
+          "effects": {
+            "treasury": -2,
+            "checks": 2
+          },
+          "reactions": {
+            "business": -1
+          }
+        }
+      },
+      {
+        "label": "買下版面登廣告",
+        "outcome": {
+          "effects": {
+            "treasury": -2,
+            "checks": -2,
+            "trust": 1
+          }
+        }
+      },
+      {
+        "label": "讓市場決定",
+        "outcome": {
+          "effects": {
+            "checks": -1
+          },
+          "reactions": {
+            "youth": -1,
+            "business": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "crowd",
+    "title": "演唱會踩踏意外",
+    "text": "散場時出口堵塞，三十多人受傷。",
+    "scene": "protest",
+    "choices": [
+      {
+        "label": "檢討所有大型活動",
+        "outcome": {
+          "effects": {
+            "liberty": -1,
+            "stability": 2
+          },
+          "reactions": {
+            "youth": -1
+          }
+        }
+      },
+      {
+        "label": "慰問並負擔醫藥費",
+        "outcome": {
+          "effects": {
+            "treasury": -1,
+            "trust": 1
+          },
+          "reactions": {
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "究責主辦單位",
+        "outcome": {
+          "reactions": {
+            "business": -2,
+            "middle": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "genius",
+    "title": "留學人才回國潮",
+    "text": "海外工程師想回國，但要求稅務優惠。",
+    "scene": "trade",
+    "if": {
+      "stat": "economy",
+      "gte": 50
+    },
+    "choices": [
+      {
+        "label": "給五年優惠",
+        "outcome": {
+          "effects": {
+            "treasury": -2,
+            "economy": 3
+          },
+          "reactions": {
+            "labor": -1
+          }
+        }
+      },
+      {
+        "label": "一視同仁",
+        "outcome": {
+          "reactions": {
+            "labor": 1,
+            "business": -1
+          }
+        }
+      },
+      {
+        "label": "只給重點產業",
+        "outcome": {
+          "effects": {
+            "treasury": -1,
+            "economy": 1
+          },
+          "reactions": {
+            "business": 1,
+            "middle": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "typhoon",
+    "title": "颱風假爭議",
+    "text": "氣象局說風雨未達標準，網路上十萬人要求明天放假。",
+    "scene": "quake",
+    "choices": [
+      {
+        "label": "宣布放假",
+        "outcome": {
+          "effects": {
+            "economy": -2
+          },
+          "reactions": {
+            "labor": 1,
+            "youth": 2,
+            "business": -2
+          }
+        }
+      },
+      {
+        "label": "照常上班上課",
+        "outcome": {
+          "reactions": {
+            "youth": -2,
+            "business": 1
+          },
+          "effects": {
+            "trust": -1
+          }
+        }
+      },
+      {
+        "label": "交給各地首長決定",
+        "outcome": {
+          "effects": {
+            "checks": 1,
+            "trust": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "subway",
+    "title": "地鐵首日故障",
+    "text": "新路線通車第一天，列車停在兩站中間一小時。",
+    "scene": "transport",
+    "choices": [
+      {
+        "label": "總理到場道歉",
+        "outcome": {
+          "effects": {
+            "trust": 1,
+            "treasury": -1
+          }
+        }
+      },
+      {
+        "label": "開除局長",
+        "outcome": {
+          "reactions": {
+            "public": -2,
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "說這是正常磨合",
+        "outcome": {
+          "reactions": {
+            "middle": -2
+          },
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "panda",
+    "title": "動物園的熊貓",
+    "text": "友邦要送一對熊貓，每年飼養費不便宜。",
+    "scene": "culture",
+    "choices": [
+      {
+        "label": "歡喜收下",
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "middle": 1,
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "轉請對方送別的",
+        "outcome": {
+          "effects": {
+            "stability": 1,
+            "trust": -1
+          }
+        }
+      },
+      {
+        "label": "婉拒並說明理由",
+        "outcome": {
+          "effects": {
+            "treasury": 1
+          },
+          "reactions": {
+            "middle": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "blackbox",
+    "title": "空難黑盒子",
+    "text": "客機衝出跑道，黑盒子顯示塔台下了錯誤指令。",
+    "scene": "crash",
+    "choices": [
+      {
+        "label": "公開完整錄音",
+        "outcome": {
+          "effects": {
+            "checks": 2,
+            "trust": 1
+          },
+          "reactions": {
+            "public": -2
+          }
+        }
+      },
+      {
+        "label": "先安撫家屬再公布",
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "只公布摘要",
+        "outcome": {
+          "effects": {
+            "checks": -2,
+            "trust": -2
+          },
+          "reactions": {
+            "middle": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "milk",
+    "title": "奶粉驗出雜質",
+    "text": "三款奶粉檢出工業原料，超市的貨架一夜清空。",
+    "scene": "health",
+    "choices": [
+      {
+        "label": "全面下架並賠償",
+        "outcome": {
+          "effects": {
+            "treasury": -3
+          },
+          "reactions": {
+            "middle": 2,
+            "business": -2
+          }
+        }
+      },
+      {
+        "label": "只下架問題批號",
+        "outcome": {
+          "reactions": {
+            "middle": -1,
+            "business": 1
+          }
+        }
+      },
+      {
+        "label": "等第二次檢驗",
+        "outcome": {
+          "effects": {
+            "trust": -2
+          },
+          "reactions": {
+            "middle": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "idol",
+    "title": "偶像要去當兵",
+    "text": "當紅男團要求延後入伍，粉絲與退伍軍人吵成一團。",
+    "scene": "army",
+    "choices": [
+      {
+        "label": "一視同仁",
+        "outcome": {
+          "reactions": {
+            "public": 2,
+            "youth": -1
+          }
+        }
+      },
+      {
+        "label": "准許以演出替代",
+        "outcome": {
+          "reactions": {
+            "youth": 2,
+            "public": -2
+          },
+          "effects": {
+            "economy": 1
+          }
+        }
+      },
+      {
+        "label": "修法讓運動員與藝人都適用",
+        "capital": 1,
+        "outcome": {
+          "reactions": {
+            "youth": 1,
+            "public": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "fishery",
+    "title": "漁會選舉買票",
+    "text": "漁會理事長選舉，每票喊到五千元。",
+    "scene": "scandal",
+    "choices": [
+      {
+        "label": "檢察官全面搜索",
+        "outcome": {
+          "effects": {
+            "checks": 1,
+            "trust": 1
+          },
+          "reactions": {
+            "rural": -2
+          }
+        }
+      },
+      {
+        "label": "勸導了事",
+        "outcome": {
+          "reactions": {
+            "rural": 1
+          },
+          "effects": {
+            "checks": -1
+          }
+        }
+      },
+      {
+        "label": "延後選舉",
+        "outcome": {
+          "effects": {
+            "stability": -1
+          },
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "robotaxi",
+    "title": "無人車撞人",
+    "text": "試營運的無人計程車在路口擦撞行人。",
+    "scene": "transport",
+    "choices": [
+      {
+        "label": "暫停所有測試",
+        "outcome": {
+          "effects": {
+            "economy": -1
+          },
+          "reactions": {
+            "middle": 1,
+            "business": -2
+          }
+        }
+      },
+      {
+        "label": "罰款後繼續",
+        "outcome": {
+          "effects": {
+            "treasury": 1
+          },
+          "reactions": {
+            "business": 1,
+            "middle": -1
+          }
+        }
+      },
+      {
+        "label": "要求公開演算法",
+        "outcome": {
+          "effects": {
+            "checks": 1
+          },
+          "reactions": {
+            "business": -1,
+            "youth": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "museum",
+    "title": "國寶出借摔破",
+    "text": "借給外國展覽的千年瓷器碎成七片。",
+    "scene": "culture",
+    "choices": [
+      {
+        "label": "要求賠償並召回全部",
+        "outcome": {
+          "effects": {
+            "treasury": 2
+          },
+          "reactions": {
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "低調修復",
+        "outcome": {
+          "effects": {
+            "trust": -1
+          }
+        }
+      },
+      {
+        "label": "把修復過程辦成展覽",
+        "outcome": {
+          "effects": {
+            "treasury": -1
+          },
+          "reactions": {
+            "youth": 1,
+            "middle": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nurse",
+    "title": "護理師集體離職",
+    "text": "一間大醫院的急診室，一週走了二十位護理師。",
+    "scene": "health",
+    "choices": [
+      {
+        "label": "立刻加薪",
+        "outcome": {
+          "effects": {
+            "treasury": -3
+          },
+          "reactions": {
+            "public": 2,
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "向別院借調",
+        "outcome": {
+          "reactions": {
+            "public": -1
+          },
+          "effects": {
+            "stability": -1
+          }
+        }
+      },
+      {
+        "label": "開放外籍護理師",
+        "outcome": {
+          "effects": {
+            "economy": 1
+          },
+          "reactions": {
+            "public": -1,
+            "youth": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "speech",
+    "title": "致詞念錯國名",
+    "text": "你在國宴上把友邦的名字念成它的敵國。",
+    "scene": "trade",
+    "choices": [
+      {
+        "label": "當場自嘲道歉",
+        "outcome": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      },
+      {
+        "label": "隔天派特使說明",
+        "outcome": {
+          "effects": {
+            "treasury": -1,
+            "stability": 1
+          }
+        }
+      },
+      {
+        "label": "當作沒有這回事",
+        "outcome": {
+          "effects": {
+            "trust": -2
+          },
+          "reactions": {
+            "business": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "webcam",
+    "title": "議場攝影機沒關",
+    "text": "休會時的議場直播，錄到議員分贓的對話。",
+    "scene": "media",
+    "choices": [
+      {
+        "label": "要求涉案議員退出",
+        "capital": 2,
+        "outcome": {
+          "effects": {
+            "checks": 2,
+            "trust": 2
+          }
+        }
+      },
+      {
+        "label": "說是私人談話",
+        "outcome": {
+          "effects": {
+            "checks": -2,
+            "trust": -2
+          }
+        }
+      },
+      {
+        "label": "從此關閉休息時間直播",
+        "outcome": {
+          "effects": {
+            "checks": -2
+          },
+          "reactions": {
+            "public": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dam",
+    "title": "水庫剩兩週的水",
+    "text": "連續一百天沒下雨，水庫露出沉沒的老村。",
+    "scene": "environment",
+    "choices": [
+      {
+        "label": "分區停水",
+        "outcome": {
+          "reactions": {
+            "middle": -1,
+            "business": -1
+          },
+          "effects": {
+            "stability": -1
+          }
+        }
+      },
+      {
+        "label": "休耕省水",
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "rural": -2
+          }
+        }
+      },
+      {
+        "label": "向鄰國買水",
+        "outcome": {
+          "effects": {
+            "treasury": -4,
+            "stability": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "scamking",
+    "title": "詐騙集團豪宅",
+    "text": "詐騙首腦的豪宅登上雜誌封面，受害人看到照片哭了。",
+    "scene": "scandal",
+    "choices": [
+      {
+        "label": "成立專案追贓",
+        "outcome": {
+          "effects": {
+            "treasury": -1,
+            "stability": 1
+          },
+          "reactions": {
+            "middle": 2
+          }
+        }
+      },
+      {
+        "label": "修法加重刑責",
+        "outcome": {
+          "effects": {
+            "liberty": -1
+          },
+          "reactions": {
+            "middle": 1,
+            "labor": 1
+          }
+        }
+      },
+      {
+        "label": "說司法自有程序",
+        "outcome": {
+          "reactions": {
+            "middle": -2
+          },
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "drone",
+    "title": "不明無人機",
+    "text": "三架無人機飛過軍營上空，拍下整片營區。",
+    "scene": "surveillance",
+    "choices": [
+      {
+        "label": "下令擊落",
+        "outcome": {
+          "effects": {
+            "stability": -1
+          },
+          "reactions": {
+            "public": 2
+          }
+        }
+      },
+      {
+        "label": "公開照片求線索",
+        "outcome": {
+          "effects": {
+            "checks": 1
+          },
+          "reactions": {
+            "public": -1
+          }
+        }
+      },
+      {
+        "label": "低調加強管制",
+        "outcome": {
+          "effects": {
+            "liberty": -1,
+            "stability": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "strikepilot",
+    "title": "機師罷工",
+    "text": "連假前一天，機師宣布罷飛。",
+    "scene": "transport",
+    "choices": [
+      {
+        "label": "出面協調",
+        "capital": 2,
+        "outcome": {
+          "effects": {
+            "stability": 1
+          },
+          "reactions": {
+            "labor": 1
+          }
+        }
+      },
+      {
+        "label": "宣布罷工違法",
+        "outcome": {
+          "reactions": {
+            "labor": -2,
+            "business": 1
+          },
+          "effects": {
+            "liberty": -2
+          }
+        }
+      },
+      {
+        "label": "讓勞資自己談",
+        "outcome": {
+          "reactions": {
+            "middle": -2
+          },
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lottery",
+    "title": "兩億元沒人領",
+    "text": "頭獎得主遲遲沒有出現，期限只剩三天。",
+    "scene": "welfare",
+    "choices": [
+      {
+        "label": "延長兌獎期限",
+        "outcome": {
+          "reactions": {
+            "middle": 1
+          },
+          "effects": {
+            "trust": -1
+          }
+        }
+      },
+      {
+        "label": "充公做公益",
+        "outcome": {
+          "effects": {
+            "treasury": 2
+          },
+          "reactions": {
+            "labor": 1
+          }
+        }
+      },
+      {
+        "label": "公布購買店家協尋",
+        "outcome": {
+          "effects": {
+            "liberty": -1
+          },
+          "reactions": {
+            "middle": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "statue",
+    "title": "銅像半夜被推倒",
+    "text": "廣場上的開國元勳銅像，早上只剩一雙鞋。",
+    "scene": "protest",
+    "choices": [
+      {
+        "label": "原地重建",
+        "outcome": {
+          "effects": {
+            "treasury": -1
+          },
+          "reactions": {
+            "public": 2,
+            "youth": -1
+          }
+        }
+      },
+      {
+        "label": "改放紀念牌",
+        "outcome": {
+          "reactions": {
+            "youth": 1,
+            "public": -1
+          }
+        }
+      },
+      {
+        "label": "辦公聽會決定",
+        "outcome": {
+          "effects": {
+            "checks": 1,
+            "stability": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "startup",
+    "title": "獨角獸要搬走",
+    "text": "估值最高的新創公司說，這裡的法規太慢。",
+    "scene": "economy",
+    "choices": [
+      {
+        "label": "成立專案小組",
+        "capital": 1,
+        "outcome": {
+          "effects": {
+            "economy": 1
+          },
+          "reactions": {
+            "business": 1
+          }
+        }
+      },
+      {
+        "label": "祝福他們",
+        "outcome": {
+          "reactions": {
+            "youth": -1,
+            "business": -1
+          },
+          "effects": {
+            "economy": -1
+          }
+        }
+      },
+      {
+        "label": "提供補助",
+        "outcome": {
+          "effects": {
+            "treasury": -3,
+            "economy": 1
+          },
+          "reactions": {
+            "business": 1,
+            "labor": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "snack",
+    "title": "百年小吃要漲價",
+    "text": "連排隊三小時的滷味攤都貼出漲價公告。",
+    "scene": "economy",
+    "choices": [
+      {
+        "label": "吃一碗並說明物價",
+        "outcome": {
+          "effects": {
+            "trust": 1
+          },
+          "reactions": {
+            "labor": -1
+          }
+        }
+      },
+      {
+        "label": "補助小店原料",
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "labor": 1,
+            "rural": 1
+          }
+        }
+      },
+      {
+        "label": "查有沒有聯合漲價",
+        "outcome": {
+          "effects": {
+            "checks": 1
+          },
+          "reactions": {
+            "business": -2,
+            "middle": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "bee",
+    "title": "蜜蜂不見了",
+    "text": "果農發現蜂箱空了一半，今年可能沒有水果。",
+    "scene": "environment",
+    "choices": [
+      {
+        "label": "禁用三種農藥",
+        "outcome": {
+          "reactions": {
+            "youth": 1,
+            "business": -1,
+            "rural": -1
+          }
+        }
+      },
+      {
+        "label": "補助人工授粉",
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "rural": 2
+          }
+        }
+      },
+      {
+        "label": "先研究再說",
+        "outcome": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "twins",
+    "title": "代理孕母的官司",
+    "text": "一對雙胞胎有兩個媽媽，法院不知道該判給誰。",
+    "scene": "court",
+    "choices": [
+      {
+        "label": "推動修法",
+        "capital": 1,
+        "outcome": {
+          "effects": {
+            "liberty": 1
+          },
+          "reactions": {
+            "youth": 1,
+            "rural": -1
+          }
+        }
+      },
+      {
+        "label": "尊重法院判決",
+        "outcome": {
+          "effects": {
+            "checks": 1
+          }
+        }
+      },
+      {
+        "label": "呼籲維護傳統家庭",
+        "outcome": {
+          "effects": {
+            "liberty": -1
+          },
+          "reactions": {
+            "rural": 1,
+            "youth": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "marathon",
+    "title": "馬拉松封路",
+    "text": "三萬人路跑，救護車卡在路口十五分鐘。",
+    "scene": "culture",
+    "choices": [
+      {
+        "label": "以後移到郊區",
+        "outcome": {
+          "reactions": {
+            "middle": -1
+          },
+          "effects": {
+            "stability": 1
+          }
+        }
+      },
+      {
+        "label": "加開緊急通道",
+        "outcome": {
+          "effects": {
+            "treasury": -1
+          },
+          "reactions": {
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "不處理",
+        "outcome": {
+          "effects": {
+            "trust": -1
+          },
+          "reactions": {
+            "middle": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "priest",
+    "title": "宗教領袖開口",
+    "text": "最大教團的長老公開批評政府冷血。",
+    "scene": "institution",
+    "choices": [
+      {
+        "label": "登門拜訪",
+        "outcome": {
+          "reactions": {
+            "rural": 1,
+            "youth": -1
+          },
+          "effects": {
+            "trust": 1
+          }
+        }
+      },
+      {
+        "label": "公開反駁",
+        "outcome": {
+          "reactions": {
+            "rural": -2,
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "查教團帳目",
+        "outcome": {
+          "effects": {
+            "checks": -1
+          },
+          "reactions": {
+            "rural": -2,
+            "middle": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "bitcoin",
+    "title": "虛擬幣交易所倒閉",
+    "text": "八萬人的錢一夜消失，執行長在國外曬太陽。",
+    "scene": "crash",
+    "choices": [
+      {
+        "label": "動用基金賠償",
+        "outcome": {
+          "effects": {
+            "treasury": -4
+          },
+          "reactions": {
+            "youth": 2,
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "請求引渡",
+        "outcome": {
+          "effects": {
+            "stability": 1
+          },
+          "reactions": {
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "投資自負盈虧",
+        "outcome": {
+          "reactions": {
+            "youth": -2,
+            "business": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "library",
+    "title": "圖書館下架風波",
+    "text": "家長團體要求下架一批童書。",
+    "scene": "classroom",
+    "choices": [
+      {
+        "label": "拒絕下架",
+        "outcome": {
+          "effects": {
+            "liberty": 1
+          },
+          "reactions": {
+            "youth": 1,
+            "rural": -1
+          }
+        }
+      },
+      {
+        "label": "全部下架",
+        "outcome": {
+          "effects": {
+            "liberty": -2
+          },
+          "reactions": {
+            "rural": 1,
+            "youth": -2
+          }
+        }
+      },
+      {
+        "label": "交給館員專業判斷",
+        "outcome": {
+          "effects": {
+            "checks": 1,
+            "trust": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "goldmine",
+    "title": "國家公園發現金礦",
+    "text": "地質隊在保護區底下，找到二十年份的黃金。",
+    "scene": "economy",
+    "choices": [
+      {
+        "label": "開採",
+        "outcome": {
+          "effects": {
+            "treasury": 6
+          },
+          "reactions": {
+            "business": 2,
+            "youth": -3,
+            "rural": -1
+          }
+        }
+      },
+      {
+        "label": "永久封存",
+        "outcome": {
+          "reactions": {
+            "youth": 2,
+            "business": -1
+          }
+        }
+      },
+      {
+        "label": "小規模試採",
+        "outcome": {
+          "effects": {
+            "treasury": 2
+          },
+          "reactions": {
+            "youth": -1,
+            "business": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hacker",
+    "title": "總理府網頁被改",
+    "text": "首頁變成一隻跳舞的羊，持續了四小時。",
+    "scene": "surveillance",
+    "choices": [
+      {
+        "label": "自嘲並徵求資安高手",
+        "outcome": {
+          "reactions": {
+            "youth": 1
+          },
+          "effects": {
+            "trust": 1
+          }
+        }
+      },
+      {
+        "label": "嚴辦駭客",
+        "outcome": {
+          "reactions": {
+            "public": 1
+          },
+          "effects": {
+            "liberty": -1
+          }
+        }
+      },
+      {
+        "label": "撤換資訊主管",
+        "outcome": {
+          "reactions": {
+            "public": -1
+          },
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "grandma",
+    "title": "百歲人瑞的願望",
+    "text": "一百零三歲的阿嬤說，想看到山上的橋修好。",
+    "scene": "care",
+    "choices": [
+      {
+        "label": "立刻動工",
+        "outcome": {
+          "effects": {
+            "treasury": -2,
+            "trust": 1
+          },
+          "reactions": {
+            "rural": 2
+          }
+        }
+      },
+      {
+        "label": "送上祝壽匾額",
+        "outcome": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      },
+      {
+        "label": "排進明年預算",
+        "outcome": {
+          "reactions": {
+            "rural": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "rent",
+    "title": "租屋黑市",
+    "text": "二十四個學生擠在一戶，每人月付八千。",
+    "scene": "housing",
+    "choices": [
+      {
+        "label": "突擊稽查",
+        "outcome": {
+          "reactions": {
+            "youth": 1,
+            "business": -1
+          },
+          "effects": {
+            "stability": 1
+          }
+        }
+      },
+      {
+        "label": "蓋臨時宿舍",
+        "outcome": {
+          "effects": {
+            "treasury": -3
+          },
+          "reactions": {
+            "youth": 2
+          }
+        }
+      },
+      {
+        "label": "呼籲房東自律",
+        "outcome": {
+          "reactions": {
+            "youth": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "whistle",
+    "title": "吹哨者求助",
+    "text": "一位科長帶著隨身碟，說部裡有假帳。",
+    "scene": "scandal",
+    "choices": [
+      {
+        "label": "保護並調查",
+        "outcome": {
+          "effects": {
+            "checks": 2,
+            "trust": 1
+          },
+          "reactions": {
+            "public": -1
+          }
+        }
+      },
+      {
+        "label": "轉給原單位處理",
+        "outcome": {
+          "effects": {
+            "checks": -2,
+            "trust": -1
+          }
+        }
+      },
+      {
+        "label": "要他先不要聲張",
+        "outcome": {
+          "effects": {
+            "checks": -3
+          },
+          "reactions": {
+            "public": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "concert",
+    "title": "外國巨星指名要來",
+    "text": "巨星要求封閉市中心三天，並派警力護送。",
+    "scene": "culture",
+    "choices": [
+      {
+        "label": "全力配合",
+        "outcome": {
+          "effects": {
+            "treasury": -2,
+            "economy": 1
+          },
+          "reactions": {
+            "youth": 2,
+            "middle": -1
+          }
+        }
+      },
+      {
+        "label": "只借體育場",
+        "outcome": {
+          "reactions": {
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "拒絕特權",
+        "outcome": {
+          "reactions": {
+            "middle": 1,
+            "youth": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "peddler",
+    "title": "邊境小販被抓",
+    "text": "老婦人推車過邊境賣菜，被鄰國扣留。",
+    "scene": "tents",
+    "choices": [
+      {
+        "label": "派員交涉",
+        "capital": 1,
+        "outcome": {
+          "reactions": {
+            "rural": 2
+          },
+          "effects": {
+            "stability": 1
+          }
+        }
+      },
+      {
+        "label": "公開抗議",
+        "outcome": {
+          "reactions": {
+            "public": 1
+          },
+          "effects": {
+            "stability": -1
+          }
+        }
+      },
+      {
+        "label": "付罰金了事",
+        "outcome": {
+          "effects": {
+            "treasury": -1
+          },
+          "reactions": {
+            "rural": 1,
+            "public": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "smog",
+    "title": "灰色的星期一",
+    "text": "空氣品質連續五天紫爆，操場上沒有人。",
+    "scene": "environment",
+    "choices": [
+      {
+        "label": "工廠停工三天",
+        "outcome": {
+          "effects": {
+            "economy": -2
+          },
+          "reactions": {
+            "middle": 1,
+            "youth": 1,
+            "business": -2
+          }
+        }
+      },
+      {
+        "label": "發放口罩",
+        "outcome": {
+          "effects": {
+            "treasury": -1
+          },
+          "reactions": {
+            "middle": -1
+          }
+        }
+      },
+      {
+        "label": "說是境外污染",
+        "outcome": {
+          "effects": {
+            "trust": -2
+          },
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "judgegift",
+    "title": "法官收了一盒茶葉",
+    "text": "茶葉底下，壓著三十萬元現金。",
+    "scene": "court",
+    "choices": [
+      {
+        "label": "停職並公開調查",
+        "outcome": {
+          "effects": {
+            "checks": 2
+          },
+          "reactions": {
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "交給司法院自己處理",
+        "outcome": {
+          "reactions": {
+            "middle": -1
+          },
+          "effects": {
+            "checks": 1
+          }
+        }
+      },
+      {
+        "label": "勸他退休",
+        "outcome": {
+          "effects": {
+            "checks": -2,
+            "trust": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "subtitle",
+    "title": "公視的一句台詞",
+    "text": "戲裡的貪官和你的部長太像，部長要求停播。",
+    "scene": "media",
+    "choices": [
+      {
+        "label": "挺創作自由",
+        "outcome": {
+          "effects": {
+            "liberty": 1,
+            "trust": 1
+          },
+          "reactions": {
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "請電視台修改",
+        "outcome": {
+          "effects": {
+            "liberty": -2,
+            "checks": -1
+          },
+          "reactions": {
+            "youth": -1
+          }
+        }
+      },
+      {
+        "label": "邀劇組到官邸喝茶",
+        "outcome": {
+          "reactions": {
+            "youth": 1
+          },
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "schoolbus",
+    "title": "校車翻覆",
+    "text": "超載的校車翻進水溝，幸好沒有人喪命。",
+    "scene": "classroom",
+    "choices": [
+      {
+        "label": "全面汰換老舊校車",
+        "outcome": {
+          "effects": {
+            "treasury": -3
+          },
+          "reactions": {
+            "rural": 2,
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "吊銷業者執照",
+        "outcome": {
+          "reactions": {
+            "rural": -1,
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "增派臨檢",
+        "outcome": {
+          "effects": {
+            "stability": 1
+          },
+          "reactions": {
+            "labor": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "soldier",
+    "title": "哨兵睡著了",
+    "text": "一張哨兵打瞌睡的照片，被鄰國電視台播了整晚。",
+    "scene": "army",
+    "choices": [
+      {
+        "label": "檢討輪班制度",
+        "outcome": {
+          "reactions": {
+            "public": 1
+          },
+          "effects": {
+            "treasury": -1
+          }
+        }
+      },
+      {
+        "label": "嚴懲當事人",
+        "outcome": {
+          "reactions": {
+            "public": -1
+          },
+          "effects": {
+            "stability": 1
+          }
+        }
+      },
+      {
+        "label": "說照片是合成的",
+        "outcome": {
+          "effects": {
+            "trust": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tomato",
+    "title": "番茄丟向總理",
+    "text": "視察市場時，一顆番茄正中你的西裝。",
+    "scene": "protest",
+    "choices": [
+      {
+        "label": "擦掉繼續逛",
+        "outcome": {
+          "effects": {
+            "trust": 2
+          },
+          "reactions": {
+            "labor": 1
+          }
+        }
+      },
+      {
+        "label": "以妨害公務移送",
+        "outcome": {
+          "effects": {
+            "liberty": -1
+          },
+          "reactions": {
+            "youth": -1,
+            "public": 1
+          }
+        }
+      },
+      {
+        "label": "取消之後的行程",
+        "outcome": {
+          "effects": {
+            "trust": -1
+          },
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "airport",
+    "title": "機場大排長龍",
+    "text": "證照查驗系統當機，旅客從大廳排到停車場。",
+    "scene": "transport",
+    "choices": [
+      {
+        "label": "人工放行",
+        "outcome": {
+          "effects": {
+            "stability": -1
+          },
+          "reactions": {
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "發礦泉水和餐券",
+        "outcome": {
+          "effects": {
+            "treasury": -1
+          },
+          "reactions": {
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "要求廠商賠償",
+        "outcome": {
+          "effects": {
+            "treasury": 1
+          },
+          "reactions": {
+            "business": -1,
+            "middle": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "oldfriend",
+    "title": "老同學的電話",
+    "text": "大學室友打來，希望你關心他公司的標案。",
+    "scene": "institution",
+    "choices": [
+      {
+        "label": "掛斷並通報",
+        "outcome": {
+          "effects": {
+            "checks": 2
+          },
+          "reactions": {
+            "business": -1
+          }
+        }
+      },
+      {
+        "label": "說會請人了解",
+        "outcome": {
+          "effects": {
+            "checks": -3,
+            "treasury": -1
+          },
+          "reactions": {
+            "business": 1
+          }
+        }
+      },
+      {
+        "label": "勸他走正常管道",
+        "outcome": {
+          "effects": {
+            "checks": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "subsidyfraud",
+    "title": "幽靈農戶",
+    "text": "一個門牌登記了四百戶農民，全都領了補助。",
+    "scene": "environment",
+    "choices": [
+      {
+        "label": "追回全部款項",
+        "outcome": {
+          "effects": {
+            "treasury": 3
+          },
+          "reactions": {
+            "rural": -2,
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "只辦首謀",
+        "outcome": {
+          "effects": {
+            "treasury": 1,
+            "checks": 1
+          },
+          "reactions": {
+            "rural": -1
+          }
+        }
+      },
+      {
+        "label": "重新設計申請制度",
+        "outcome": {
+          "effects": {
+            "treasury": -1,
+            "checks": 1
+          },
+          "reactions": {
+            "rural": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "olympic",
+    "title": "要不要申辦運動會",
+    "text": "國際組織問你，八年後的運動會辦不辦。",
+    "scene": "culture",
+    "choices": [
+      {
+        "label": "舉全國之力申辦",
+        "outcome": {
+          "effects": {
+            "treasury": -5,
+            "stability": 1
+          },
+          "reactions": {
+            "middle": 1,
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "和鄰國合辦",
+        "capital": 1,
+        "outcome": {
+          "effects": {
+            "treasury": -2
+          },
+          "reactions": {
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "不辦",
+        "outcome": {
+          "effects": {
+            "treasury": 1
+          },
+          "reactions": {
+            "middle": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ghostword",
+    "title": "年度漢字是「亂」",
+    "text": "全民票選的年度代表字出爐，領先第二名三倍。",
+    "scene": "media",
+    "if": {
+      "stat": "trust",
+      "lt": 50
+    },
+    "choices": [
+      {
+        "label": "親自寫下這個字",
+        "outcome": {
+          "effects": {
+            "trust": 1
+          },
+          "reactions": {
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "說明年會更好",
+        "outcome": {
+          "effects": {
+            "trust": -1
+          }
+        }
+      },
+      {
+        "label": "質疑票選機制",
+        "outcome": {
+          "effects": {
+            "trust": -2
+          },
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "boom",
+    "title": "百貨公司排隊到凌晨",
+    "text": "景氣熱得發燙，周年慶第一天就破紀錄。",
+    "scene": "economy",
+    "if": {
+      "stat": "economy",
+      "gte": 60
+    },
+    "choices": [
+      {
+        "label": "呼籲理性消費",
+        "outcome": {
+          "reactions": {
+            "middle": 1,
+            "business": -1
+          }
+        }
+      },
+      {
+        "label": "加碼抽獎",
+        "outcome": {
+          "effects": {
+            "treasury": -1,
+            "economy": 1
+          },
+          "reactions": {
+            "middle": 1
+          }
+        }
+      },
+      {
+        "label": "趁機調高營業稅",
+        "outcome": {
+          "effects": {
+            "treasury": 4
+          },
+          "reactions": {
+            "business": -2,
+            "middle": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "layoffs",
+    "title": "科技廠一天裁兩千人",
+    "text": "員工到公司才發現，識別證刷不進去。",
+    "scene": "labor",
+    "if": {
+      "stat": "economy",
+      "lt": 45
+    },
+    "choices": [
+      {
+        "label": "要求公司出面",
+        "outcome": {
+          "reactions": {
+            "labor": 2,
+            "business": -1
+          }
+        }
+      },
+      {
+        "label": "發放緊急津貼",
+        "outcome": {
+          "effects": {
+            "treasury": -3
+          },
+          "reactions": {
+            "labor": 2,
+            "youth": 1
+          }
+        }
+      },
+      {
+        "label": "尊重市場機制",
+        "outcome": {
+          "reactions": {
+            "labor": -2,
+            "youth": -1,
+            "business": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quiet",
+    "title": "異常安靜的城市",
+    "text": "週末的廣場空蕩蕩，計程車司機說大家不太敢講話。",
+    "scene": "surveillance",
+    "if": {
+      "stat": "liberty",
+      "lt": 50
+    },
+    "choices": [
+      {
+        "label": "撤走便衣",
+        "outcome": {
+          "effects": {
+            "liberty": 3,
+            "stability": -1
+          }
+        }
+      },
+      {
+        "label": "繼續維持",
+        "outcome": {
+          "effects": {
+            "stability": 1,
+            "liberty": -1
+          },
+          "reactions": {
+            "youth": -1
+          }
+        }
+      },
+      {
+        "label": "辦一場免費音樂會",
+        "outcome": {
+          "effects": {
+            "treasury": -1,
+            "liberty": 1
+          },
+          "reactions": {
+            "youth": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tentcity",
+    "title": "車站裡的帳篷",
+    "text": "失業的人在車站大廳搭起一百頂帳篷。",
+    "scene": "tents",
+    "if": {
+      "stat": "economy",
+      "lt": 50
+    },
+    "choices": [
+      {
+        "label": "開放體育館收容",
+        "outcome": {
+          "effects": {
+            "treasury": -2,
+            "stability": 1
+          },
+          "reactions": {
+            "labor": 1
+          }
+        }
+      },
+      {
+        "label": "限期清空",
+        "outcome": {
+          "effects": {
+            "stability": 1,
+            "liberty": -1
+          },
+          "reactions": {
+            "labor": -2
+          }
+        }
+      },
+      {
+        "label": "請社工一一訪談",
+        "outcome": {
+          "effects": {
+            "treasury": -1
+          },
+          "reactions": {
+            "labor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "bonus",
+    "title": "年終該發幾個月",
+    "text": "公務員工會要求，國庫有錢就該分享。",
+    "scene": "welfare",
+    "if": {
+      "stat": "treasury",
+      "gte": 60
+    },
+    "choices": [
+      {
+        "label": "多發一個月",
+        "outcome": {
+          "effects": {
+            "treasury": -5
+          },
+          "reactions": {
+            "public": 3,
+            "middle": -2
+          }
+        }
+      },
+      {
+        "label": "維持不變",
+        "outcome": {
+          "reactions": {
+            "public": -1
+          }
+        }
+      },
+      {
+        "label": "把錢拿去還債",
+        "outcome": {
+          "effects": {
+            "treasury": 2
+          },
+          "reactions": {
+            "middle": 1,
+            "public": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "oldlaw",
+    "title": "八十年前的法條",
+    "text": "記者翻出一條沒廢掉的舊法：總理可以徵用任何一輛馬車。",
+    "scene": "institution",
+    "choices": [
+      {
+        "label": "一次清理過時法規",
+        "capital": 1,
+        "outcome": {
+          "effects": {
+            "checks": 2
+          }
+        }
+      },
+      {
+        "label": "徵用一輛來遊行",
+        "outcome": {
+          "reactions": {
+            "youth": 1
+          },
+          "effects": {
+            "trust": 1
+          }
+        }
+      },
+      {
+        "label": "不予置評",
+        "outcome": {
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ]
+  }
 ]
