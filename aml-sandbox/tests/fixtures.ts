@@ -2,7 +2,7 @@
 
 import { DAY, HOUR, parseDate } from '../core/calendar.ts';
 import type { EngineInput } from '../core/rules.ts';
-import type { Account, Person, Txn } from '../core/types.ts';
+import type { Account, Company, Country, Person, Txn } from '../core/types.ts';
 
 export const T0 = parseDate('2026-03-02') + 10 * HOUR; // 週一 10:00
 
@@ -31,8 +31,17 @@ export const cashIn = (acc: string, amount: number, ts: number) => txn(acc, 'IN'
 export const extIn = (acc: string, amount: number, ts: number, cp = 'XB01-****0001') => txn(acc, 'IN', amount, ts, { counterparty_ext: cp });
 export const extOut = (acc: string, amount: number, ts: number, cp = 'XB02-****0002') => txn(acc, 'OUT', amount, ts, { counterparty_ext: cp });
 
-export function input(transactions: Txn[], accounts: Account[] = [account()], persons: Person[] = [person()]): EngineInput {
-  return { accounts, persons, companies: [], transactions, start: '2026-01-01' };
+export function input(transactions: Txn[], accounts: Account[] = [account()], persons: Person[] = [person()], extra: Partial<EngineInput> = {}): EngineInput {
+  return { accounts, persons, companies: [], transactions, start: '2026-01-01', ...extra };
 }
 
 export { DAY, HOUR };
+
+export function company(id: string, industry: Company['industry'], size: Company['size'] = '微型'): Company {
+  return { company_id: id, name: `${id}（虛構）`, industry, size, responsible_person: 'P9', registered_country: 'TW', founded_date: '2010-01-01', city: '臺北市', risk_rating: '低' };
+}
+
+export const COUNTRIES: Country[] = [
+  { code: 'QM', name: '翠嶼國（虛構）', fatf_status: '一般', secrecy_index: 20, conflict_zone: false },
+  { code: 'QZ', name: '晨曦群島（虛構）', fatf_status: '高風險', secrecy_index: 90, conflict_zone: true },
+];

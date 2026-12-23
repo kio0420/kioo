@@ -6,10 +6,12 @@ import { DAY, HOUR, lunarNewYear, parseDate, startOfDay, twDate, twIso, weekday 
 import type { WorldConfig } from './config.ts';
 import { IMPLEMENTED_DECOYS, IMPLEMENTED_SCENARIOS } from './config.ts';
 import { at, counterTime, extAccount, Ledger, roundTo, timeOfDay } from './ledger.ts';
-import { activeAccounts, genVendor } from './normal.ts';
+import { genVendor } from './normal.ts';
 import { branchesOf, type Population } from './population.ts';
 import { Rng } from './rng.ts';
 import type { Account, Decoy, Instance, Person, Txn } from './types.ts';
+import { clean, extIn, extOut, type Ctx, type Injected, lerp, mainOf, pickPeople, pickPerson, split, startDay } from './inject-kit.ts';
+import { DECOY_INFO_2, DECOYS_2, SCENARIO_NAMES_2, SCENARIOS_2 } from './scenarios2.ts';
 
 export const CTR_THRESHOLD = 500_000;
 
@@ -20,6 +22,7 @@ export const SCENARIO_NAMES: Record<string, string> = {
   S04: '扇入（Fan-in）',
   S05: '扇出（Fan-out）',
   S06: '多層轉帳（Layering）',
+  ...SCENARIO_NAMES_2,
 };
 
 export const DECOY_INFO: Record<string, { name: string; mimics: string[] }> = {
@@ -27,75 +30,8 @@ export const DECOY_INFO: Record<string, { name: string; mimics: string[] }> = {
   D02: { name: '婚禮紅包一次存入現金', mimics: ['S01'] },
   D03: { name: '年終獎金加春節提領', mimics: ['S01', 'S02'] },
   D04: { name: '夜市攤商每天存現金', mimics: ['S16', 'S01'] },
+  ...DECOY_INFO_2,
 };
-
-interface Ctx {
-  ledger: Ledger;
-  pop: Population;
-  accountsOf: Map<string, Account[]>;
-  start: number;
-  end: number;
-  used: Set<string>;
-  persons: Person[];
-}
-
-/** 注入結果：交易用物件參照，等全部排序編號後才換成 txn_id。 */
-export interface Injected<T> {
-  record: Omit<T, 'txn_ids' | 'start' | 'end'>;
-  txns: Txn[];
-}
-
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const clean = (txns: Array<Txn | null | undefined>) => txns.filter((t): t is Txn => !!t);
-
-function mainOf(ctx: Ctx, ownerId: string): Account | undefined {
-  return activeAccounts(ctx, ownerId)[0];
-}
-
-/** 挑一個還沒用過、模擬開始前就開戶的人的主要帳戶。 */
-function pickPerson(ctx: Ctx, rng: Rng, filter: (p: Person, a: Account) => boolean = () => true): { p: Person; a: Account } | null {
-  for (let tries = 0; tries < 400; tries++) {
-    const p = rng.pick(ctx.persons);
-    if (ctx.used.has(p.person_id) || ctx.pop.newCustomers.has(p.person_id)) continue;
-    const a = mainOf(ctx, p.person_id);
-    if (!a || parseDate(a.open_date) > ctx.start) continue;
-    if (!filter(p, a)) continue;
-    ctx.used.add(p.person_id);
-    return { p, a };
-  }
-  return null;
-}
-
-function pickPeople(ctx: Ctx, rng: Rng, n: number): Array<{ p: Person; a: Account }> {
-  const out: Array<{ p: Person; a: Account }> = [];
-  for (let i = 0; i < n; i++) {
-    const x = pickPerson(ctx, rng);
-    if (x) out.push(x);
-  }
-  return out;
-}
-
-/** 情境開始的那一天：留 span 天給後續交易。 */
-function startDay(ctx: Ctx, rng: Rng, spanDays: number, earliest = ctx.start): number {
-  const days = Math.floor((ctx.end - ctx.start) / DAY);
-  const lo = Math.max(1, Math.ceil((earliest - ctx.start) / DAY));
-  const hi = Math.max(lo, days - Math.ceil(spanDays) - 2);
-  return ctx.start + rng.int(lo, hi) * DAY;
-}
-
-const extIn = (ctx: Ctx, a: Account, amount: number, ts: number, memo: string, cpExt: string, type: Txn['txn_type'] = '匯款', country = 'TW') =>
-  ctx.ledger.add({ account: a, direction: 'IN', amount, ts, channel: type === '跨境匯款' ? 'SWIFT' : '網銀', type, memo, cpExt, country });
-const extOut = (ctx: Ctx, a: Account, amount: number, ts: number, memo: string, cpExt: string, type: Txn['txn_type'] = '匯款', country = 'TW') =>
-  ctx.ledger.add({ account: a, direction: 'OUT', amount, ts, channel: type === '跨境匯款' ? 'SWIFT' : '網銀', type, memo, cpExt, country });
-
-/** 把一筆金額拆成 n 份（和不變），每份乘上一點抖動。 */
-function split(rng: Rng, total: number, n: number, jitter = 0.3, unit = 1000): number[] {
-  const w = Array.from({ length: n }, () => rng.lognormal(1, jitter));
-  const s = w.reduce((a, b) => a + b, 0);
-  const parts = w.map((x) => roundTo((total * x) / s, unit));
-  parts[n - 1] += Math.round(total) - parts.reduce((a, b) => a + b, 0);
-  return parts.map((x) => Math.max(unit, x));
-}
 
 // ------------------------------------------------------------------ 洗錢情境
 
@@ -390,7 +326,7 @@ const S06: ScenarioFn = (ctx, rng, d) => {
   };
 };
 
-const SCENARIOS: Record<string, ScenarioFn> = { S01, S02, S03, S04, S05, S06 };
+const SCENARIOS: Record<string, ScenarioFn> = { S01, S02, S03, S04, S05, S06, ...SCENARIOS_2 };
 
 // ------------------------------------------------------------------ 干擾案例
 
@@ -448,7 +384,7 @@ const D04: DecoyFn = (ctx, rng) => {
   return { record: decoyRecord('D04', [who.a.account_id]), txns: clean(txns) };
 };
 
-const DECOYS: Record<string, DecoyFn> = { D01, D02, D03, D04 };
+const DECOYS: Record<string, DecoyFn> = { D01, D02, D03, D04, ...DECOYS_2 };
 
 // ------------------------------------------------------------------ 注入
 

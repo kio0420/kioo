@@ -250,6 +250,7 @@ ${reveal}
     <p class="muted small">合併了 ${a.hit_ids.length} 次命中；同一條規則只算最嚴重的一次。</p>
   </section>
 </div>
+${relationsCard(m, a.customer)}
 <section class="card">
   <h2>資金流向圖</h2>
   <p class="muted small">${twDate(from)} 到 ${twDate(to)}。圓形是個人帳戶、方形是公司或行外帳戶、菱形是境外、三角形是現金；線越粗金額越大，粗紅線是告警的證據交易。點一下行內帳戶可以再展開一層。${g.hidden ? `另有 ${g.hidden} 個小額對手併成「其他」。` : ''}</p>
@@ -262,6 +263,19 @@ ${reveal}
   <p class="muted small">告警前後兩週，這位客戶所有帳戶的交易。淺紅底是規則引用的證據交易。</p>
   ${timeline(m, txns, evidence)}
 </section>`;
+}
+
+/** 關係群：用 Union-Find 串起來的客戶（同地址、同電話、代辦、密集轉帳、公司負責人）。 */
+function relationsCard(m: Model, customer: string): Raw {
+  const g = m.relations.groupOf.get(customer);
+  const members = g ? (m.relations.members.get(g) ?? []) : [];
+  const direct = m.relations.links.get(customer) ?? [];
+  if (members.length <= 1) return html`<section class="card"><h2>關係群</h2><p class="muted small">這位客戶沒有和其他客戶共用地址、電話、辦理人，也沒有密集互相轉帳。</p></section>`;
+  const shown = direct.slice(0, 12);
+  return html`<section class="card"><h2>關係群（${members.length} 位客戶）</h2>
+<p class="muted small">用 Union-Find 把共用地址、共用電話、同一個辦理人、密集互相轉帳（3 次以上且合計 50 萬以上）和公司負責人串在一起。下面是和這位客戶直接相連的人。</p>
+<ul class="roles">${shown.map((l) => html`<li>${ownerName(m, l.other).replace('（虛構）', '')} <span class="muted small">${l.other}</span>：${l.kind}</li>`)}</ul>
+${direct.length > shown.length ? html`<p class="muted small">還有 ${direct.length - shown.length} 個直接關係。</p>` : ''}</section>`;
 }
 
 function answerBox(t: Truthy, decision?: Decision): Raw {
@@ -363,7 +377,8 @@ export function aboutView(): Raw {
   <p>一座全部由程式產生的假銀行。人物、公司、帳戶和交易都是虛構的；系統在裡面藏好幾種洗錢手法，也放了「看起來可疑但其實合法」的干擾案例（賣房、婚禮紅包、年終獎金、生意好的攤商）。你的工作是當防制洗錢分析師：看規則產生的告警，打開案件，判斷要不要申報。</p>
   <p>因為答案是自己藏的，所以可以精確算出規則的偵測率、誤報和延遲，這是真實銀行做不到的事。</p>
   <h2>規則</h2>
-  <p>目前有 8 條規則（R01–R08），對應金管會核備的「銀行防制洗錢及打擊資恐注意事項範本」附錄的疑似洗錢態樣：大額通貨交易、現金累計、疑似分散存款、快進快出、新戶大額、靜止戶甦醒、扇入、扇出。大額通貨交易門檻用法定的新臺幣 50 萬元，其他門檻在範本裡寫作「特定金額」，沙盒用可調的參數表示。</p>
+  <p>目前有 24 條規則（R01–R24），對應金管會核備的「銀行防制洗錢及打擊資恐注意事項範本」附錄的疑似洗錢態樣：現金與分散存款、快進快出、新戶與靜止戶、扇入扇出、多層路徑與資金環（圖論）、發票偏離與營業項目不符、OBU 通道、代辦人、同地址開戶、提前還款、高風險地區與衝突地區、假制裁名單比對，以及自我偏離、同類群偏離、收入不符三條統計規則。大額通貨交易門檻用法定的新臺幣 50 萬元，其他門檻在範本裡寫作「特定金額」，沙盒用可調的參數表示。</p>
+  <p>多層路徑是從每筆大額入帳出發、時間只能往後走的深度優先搜尋；資金環是從大額轉出出發、在 30 天內走回起點的簡單環；名單比對用 Jaro–Winkler 字串相似度；自我偏離用中位數與 MAD 的穩健 z 分數。全部是看得懂的演算法和統計，沒有訓練任何模型。</p>
   <h2>分數</h2>
   <p>同一位客戶 7 天內的命中合併成一筆告警。每條規則的可疑貢獻是「權重 × 嚴重度」，多條規則用 noisy-OR 合併：越多條不同規則同時命中分數越高，但不會超過 100。≥ 80 紅（優先調查）、50–79 橙、30–49 黃（抽查）、30 以下灰（只記錄）。</p>
   <h2>界線</h2>

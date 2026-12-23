@@ -4,9 +4,19 @@
 
 import { DAY, HOUR, parseDate, twDate, twIso } from './calendar.ts';
 import { evaluate } from './expr.ts';
-import type { Account, Company, Person, RiskRating, Txn } from './types.ts';
+import { runGlobal } from './ops-global.ts';
+import { normalizeName } from './strings.ts';
+import { goodsMismatch } from './trade.ts';
+import type { Account, Company, Country, Industry, Person, RiskRating, Txn, WatchlistEntry } from './types.ts';
 
-export type Op = 'single' | 'window' | 'velocity' | 'new_account' | 'dormant';
+export type Op =
+  | 'single' | 'window' | 'velocity' | 'new_account' | 'dormant'
+  | 'path' | 'cycle' | 'shared_source' | 'operator' | 'address' | 'loan_prepay' | 'watchlist' | 'regular' | 'deviation' | 'peer';
+
+/** 需要 window 的運算元。 */
+export const NEEDS_WINDOW: Op[] = ['window', 'velocity', 'new_account', 'dormant', 'path', 'cycle', 'shared_source', 'operator', 'regular'];
+/** 跨帳戶的運算元（圖形、實體連結、名單、同類群），一次看全部帳戶。 */
+export const GLOBAL_OPS: Op[] = ['path', 'cycle', 'shared_source', 'operator', 'address', 'loan_prepay', 'watchlist', 'regular', 'deviation', 'peer'];
 type Cmp = { gte?: number | string; gt?: number | string; lte?: number | string; lt?: number | string; eq?: number | string };
 
 export interface ParamSpec {
@@ -35,6 +45,8 @@ export interface RuleDef {
   /** window：依方向分開累計（R02 存、提各自累計）。 */
   split_by?: 'direction';
   condition: Record<string, Cmp>;
+  /** 另一組條件：condition 全部成立，或 condition_any 裡任一組全部成立。 */
+  condition_any?: Array<Record<string, Cmp>>;
   params: Record<string, ParamSpec>;
   severity: string;
   weight: number;
@@ -42,7 +54,7 @@ export interface RuleDef {
   targets?: string[];
   enabled?: boolean;
   /** 只套用在某些客群（例如扇入規則不套用在中大型公司的日常收款）。 */
-  segment?: { owner_type?: Array<'person' | 'company'>; company_size?: string[] };
+  segment?: { owner_type?: Array<'person' | 'company'>; company_size?: string[]; industry?: string[] };
 }
 
 export interface Filter {
@@ -50,6 +62,13 @@ export interface Filter {
   direction?: 'IN' | 'OUT';
   channel?: string | string[];
   amount?: Cmp;
+  /** 對手國別的風險：high = FATF 名單上且保密指數 ≥ 70，或任何保密指數 ≥ 80。 */
+  country_risk?: Array<'high' | 'medium' | 'low'>;
+  conflict_zone?: boolean;
+  cross_border?: boolean;
+  has_invoice?: boolean;
+  /** 只看有辦理人、而且辦理人不是戶名本人（或公司負責人）的臨櫃交易。 */
+  third_party_operator?: boolean;
 }
 
 export interface RuleSet {
@@ -84,6 +103,8 @@ export interface EngineInput {
   transactions: Txn[];
   /** 模擬開始日（靜止戶的起算用）。 */
   start: string;
+  countries?: Country[];
+  watchlist?: WatchlistEntry[];
 }
 
 export interface Customer {
@@ -92,6 +113,12 @@ export interface Customer {
   risk: RiskRating;
   type: 'person' | 'company';
   size?: string;
+  industry?: Industry;
+  /** 同類群：個人是職業×收入帶，法人是產業×規模。 */
+  peer: string;
+  declared_income?: number;
+  address?: string;
+  responsible_person?: string;
 }
 
 // ------------------------------------------------------------------ 參數與檢查
@@ -123,7 +150,7 @@ export function duration(v: string, params: Record<string, number>): number {
   return n * (m[2] === 'd' ? DAY : HOUR);
 }
 
-function cmpOk(value: number, c: Cmp, params: Record<string, number>): boolean {
+export function cmpOk(value: number, c: Cmp, params: Record<string, number>): boolean {
   if (c.gte !== undefined && !(value >= resolve(c.gte, params))) return false;
   if (c.gt !== undefined && !(value > resolve(c.gt, params))) return false;
   if (c.lte !== undefined && !(value <= resolve(c.lte, params))) return false;
@@ -134,15 +161,36 @@ function cmpOk(value: number, c: Cmp, params: Record<string, number>): boolean {
 
 const asList = (v: string | string[] | undefined) => (v === undefined ? undefined : Array.isArray(v) ? v : [v]);
 
-function makeFilter(f: Filter | undefined, params: Record<string, number>): (t: Txn) => boolean {
+export function countryRisk(c: Country | undefined): 'high' | 'medium' | 'low' {
+  if (!c) return 'low';
+  if ((c.fatf_status !== '一般' && c.secrecy_index >= 70) || c.secrecy_index >= 80) return 'high';
+  if (c.fatf_status !== '一般') return 'medium';
+  return 'low';
+}
+
+export function makeFilter(f: Filter | undefined, params: Record<string, number>, index?: EngineIndex): (t: Txn) => boolean {
   if (!f) return () => true;
   const types = asList(f.txn_type);
   const channels = asList(f.channel);
-  return (t) =>
-    (!types || types.includes(t.txn_type)) &&
-    (!channels || channels.includes(t.channel)) &&
-    (!f.direction || t.direction === f.direction) &&
-    (!f.amount || cmpOk(t.amount, f.amount, params));
+  return (t) => {
+    if (types && !types.includes(t.txn_type)) return false;
+    if (channels && !channels.includes(t.channel)) return false;
+    if (f.direction && t.direction !== f.direction) return false;
+    if (f.amount && !cmpOk(t.amount, f.amount, params)) return false;
+    if (f.cross_border !== undefined && (t.counterparty_country !== 'TW') !== f.cross_border) return false;
+    if (f.has_invoice && (t.invoice_value === undefined || t.market_value === undefined)) return false;
+    if (f.country_risk || f.conflict_zone !== undefined) {
+      const c = index?.countries.get(t.counterparty_country);
+      if (f.country_risk && !f.country_risk.includes(countryRisk(c))) return false;
+      if (f.conflict_zone !== undefined && !!c?.conflict_zone !== f.conflict_zone) return false;
+    }
+    if (f.third_party_operator) {
+      if (!t.operator_person_id || !index) return false;
+      const owner = index.customerOf(t.account_id);
+      if (!owner || owner.id === t.operator_person_id || owner.responsible_person === t.operator_person_id) return false;
+    }
+    return true;
+  };
 }
 
 export function validateRuleSet(rs: RuleSet): string[] {
@@ -153,8 +201,8 @@ export function validateRuleSet(rs: RuleSet): string[] {
     const where = r.id ?? '(沒有 id)';
     if (!r.id || ids.has(r.id)) errors.push(`${where}：id 重複或缺少`);
     ids.add(r.id);
-    if (!['single', 'window', 'velocity', 'new_account', 'dormant'].includes(r.op)) errors.push(`${where}：未知的 op ${r.op}`);
-    if (r.op !== 'single' && !r.window) errors.push(`${where}：${r.op} 需要 window`);
+    if (!(r.op in METRIC_NAMES)) errors.push(`${where}：未知的 op ${r.op}`);
+    if (NEEDS_WINDOW.includes(r.op) && !r.window) errors.push(`${where}：${r.op} 需要 window`);
     if (r.op === 'dormant' && !r.gap) errors.push(`${where}：dormant 需要 gap`);
     if (typeof r.weight !== 'number' || r.weight < 0 || r.weight > 1) errors.push(`${where}：weight 要在 0–1`);
     if (!r.condition || typeof r.condition !== 'object') errors.push(`${where}：缺少 condition`);
@@ -171,9 +219,13 @@ export function validateRuleSet(rs: RuleSet): string[] {
       // 用全部是 1 的變數試算一次，抓出打錯的變數名稱與語法。
       const probe: Record<string, number> = { ...params };
       for (const k of Object.keys(r.condition ?? {})) probe[k] = 1;
+      for (const c of r.condition_any ?? []) for (const k of Object.keys(c)) probe[k] = 1;
       for (const k of METRIC_NAMES[r.op] ?? []) probe[k] = 1;
       evaluate(r.severity, probe);
-      for (const c of Object.values(r.condition ?? {})) for (const v of Object.values(c)) resolve(v as number | string, params);
+      for (const c of [...Object.values(r.condition ?? {}), ...(r.condition_any ?? []).flatMap((x) => Object.values(x))]) for (const v of Object.values(c)) resolve(v as number | string, params);
+      for (const k of [...Object.keys(r.condition ?? {}), ...(r.condition_any ?? []).flatMap((x) => Object.keys(x))]) {
+        if (!(METRIC_NAMES[r.op] ?? []).includes(k)) throw new Error(`${r.op} 沒有 ${k} 這個量`);
+      }
     } catch (e) {
       errors.push(`${where}：${(e as Error).message}`);
     }
@@ -181,12 +233,22 @@ export function validateRuleSet(rs: RuleSet): string[] {
   return errors;
 }
 
-const METRIC_NAMES: Record<Op, string[]> = {
-  single: ['amount'],
-  window: ['count', 'sum', 'distinct', 'window_days', 'max'],
+export const METRIC_NAMES: Record<Op, string[]> = {
+  single: ['amount', 'price_dev', 'goods_mismatch'],
+  window: ['count', 'sum', 'distinct', 'window_days', 'max', 'income_ratio'],
   velocity: ['in_sum', 'out_sum', 'out_ratio', 'hours', 'in_count', 'out_count'],
   new_account: ['in_sum', 'count', 'days_since_open'],
   dormant: ['in_sum', 'count', 'dormant_days'],
+  path: ['length', 'amount', 'retained', 'hours', 'accounts'],
+  cycle: ['length', 'amount', 'returned', 'days', 'accounts'],
+  shared_source: ['people', 'sum', 'count', 'window_days'],
+  operator: ['owners', 'sum', 'count', 'window_days'],
+  address: ['customers', 'new_customers', 'new_days'],
+  loan_prepay: ['amount', 'share', 'third_party', 'source_ratio'],
+  watchlist: ['score', 'amount'],
+  regular: ['count', 'spread', 'cv', 'avg', 'gap_hours'],
+  deviation: ['current', 'median', 'z', 'weeks'],
+  peer: ['flow', 'threshold', 'group_size', 'ratio'],
 };
 
 // ------------------------------------------------------------------ 解釋文字
@@ -231,7 +293,12 @@ export interface EngineIndex {
   byAccount: Map<string, Txn[]>;
   accounts: Map<string, Account>;
   customers: Map<string, Customer>;
+  accountsOf: Map<string, Account[]>;
+  countries: Map<string, Country>;
+  /** 假制裁名單（已正規化的名字）。 */
+  watchlist: Array<{ id: string; name: string }>;
   start: number;
+  customerOf: (accountId: string) => Customer | undefined;
 }
 
 export function buildIndex(input: EngineInput): EngineIndex {
@@ -243,9 +310,27 @@ export function buildIndex(input: EngineInput): EngineIndex {
   }
   for (const list of byAccount.values()) list.sort((a, b) => a.ts - b.ts || (a.txn_id < b.txn_id ? -1 : 1));
   const customers = new Map<string, Customer>();
-  for (const p of input.persons) customers.set(p.person_id, { id: p.person_id, name: p.name, risk: p.risk_rating, type: 'person' });
-  for (const c of input.companies) customers.set(c.company_id, { id: c.company_id, name: c.name, risk: c.risk_rating, type: 'company', size: c.size });
-  return { byAccount, accounts: new Map(input.accounts.map((a) => [a.account_id, a])), customers, start: parseDate(input.start) };
+  for (const p of input.persons) customers.set(p.person_id, { id: p.person_id, name: p.name, risk: p.risk_rating, type: 'person', peer: `${p.occupation}|${p.income_band}`, declared_income: p.declared_monthly_income, address: p.address_id });
+  for (const c of input.companies) customers.set(c.company_id, { id: c.company_id, name: c.name, risk: c.risk_rating, type: 'company', size: c.size, industry: c.industry, peer: `${c.industry}|${c.size}`, responsible_person: c.responsible_person });
+  const accounts = new Map(input.accounts.map((a) => [a.account_id, a]));
+  const accountsOf = new Map<string, Account[]>();
+  for (const a of input.accounts) {
+    if (!accountsOf.has(a.owner_id)) accountsOf.set(a.owner_id, []);
+    accountsOf.get(a.owner_id)!.push(a);
+  }
+  return {
+    byAccount,
+    accounts,
+    customers,
+    accountsOf,
+    countries: new Map((input.countries ?? []).map((c) => [c.code, c])),
+    watchlist: (input.watchlist ?? []).map((w) => ({ id: w.entry_id, name: normalizeName(w.listed_name) })),
+    start: parseDate(input.start),
+    customerOf: (id) => {
+      const a = accounts.get(id);
+      return a ? customers.get(a.owner_id) : undefined;
+    },
+  };
 }
 
 export function runRules(ruleSet: RuleSet, index: EngineIndex, opts: RunOptions = {}): Hit[] {
@@ -255,6 +340,19 @@ export function runRules(ruleSet: RuleSet, index: EngineIndex, opts: RunOptions 
     if (opts.only && !opts.only.includes(rule.id)) continue;
     const params = paramsOf(rule, opts.params?.[rule.id]);
     let seq = 0;
+    if (GLOBAL_OPS.includes(rule.op)) {
+      const byAcc = runGlobal(rule, params, index, opts.until);
+      for (const [accountId, cands] of [...byAcc.entries()].sort(([a], [b]) => (a < b ? -1 : 1))) {
+        const acc = index.accounts.get(accountId);
+        if (!acc || !inSegment(rule, acc, index)) continue;
+        cands.sort((x, y) => x.ts - y.ts);
+        for (const h of emitHits(rule, params, acc, cands.filter((c) => opts.until === undefined || c.ts < opts.until), index)) {
+          h.hit_id = `H-${rule.id}-${String(++seq).padStart(6, '0')}`;
+          hits.push(h);
+        }
+      }
+      continue;
+    }
     for (const [accountId, all] of index.byAccount) {
       const acc = index.accounts.get(accountId);
       if (!acc || !inSegment(rule, acc, index)) continue;
@@ -270,9 +368,10 @@ export function runRules(ruleSet: RuleSet, index: EngineIndex, opts: RunOptions 
   return hits;
 }
 
-function inSegment(rule: RuleDef, acc: Account, index: EngineIndex): boolean {
+export function inSegment(rule: RuleDef, acc: Account, index: EngineIndex): boolean {
   const seg = rule.segment;
   if (!seg) return true;
+  if (seg.industry && !seg.industry.includes(index.customers.get(acc.owner_id)?.industry ?? '')) return false;
   if (seg.owner_type && !seg.owner_type.includes(acc.owner_type)) {
     // 公司若在 company_size 名單內仍算在客群裡
     if (!(acc.owner_type === 'company' && seg.company_size?.includes(index.customers.get(acc.owner_id)?.size ?? ''))) return false;
@@ -280,7 +379,7 @@ function inSegment(rule: RuleDef, acc: Account, index: EngineIndex): boolean {
   return true;
 }
 
-interface Candidate {
+export interface Candidate {
   ts: number;
   from: number;
   metrics: Record<string, number>;
@@ -288,17 +387,25 @@ interface Candidate {
   key: string;
 }
 
+export function conditionOk(rule: RuleDef, params: Record<string, number>, m: Record<string, number>): boolean {
+  const all = (cond: Record<string, Cmp>) => Object.entries(cond).every(([k, c]) => m[k] !== undefined && cmpOk(m[k], c, params));
+  if (all(rule.condition)) return true;
+  return (rule.condition_any ?? []).some(all);
+}
+
 function runOne(rule: RuleDef, params: Record<string, number>, acc: Account, txns: Txn[], index: EngineIndex): Hit[] {
   const cands: Candidate[] = [];
   const winMs = rule.window ? duration(rule.window, params) : 0;
-  const filter = makeFilter(rule.filter, params);
-  const condOk = (m: Record<string, number>) => Object.entries(rule.condition).every(([k, c]) => m[k] !== undefined && cmpOk(m[k], c, params));
+  const filter = makeFilter(rule.filter, params, index);
+  const condOk = (m: Record<string, number>) => conditionOk(rule, params, m);
+  const owner = index.customers.get(acc.owner_id);
 
   switch (rule.op) {
     case 'single':
       for (const t of txns) {
         if (!filter(t)) continue;
-        const m = { amount: t.amount };
+        const r = t.invoice_value && t.market_value ? t.invoice_value / t.market_value : 1;
+        const m = { amount: t.amount, price_dev: Math.max(r, 1 / r), goods_mismatch: owner?.type === 'company' && goodsMismatch(owner.industry, t.goods_category) ? 1 : 0 };
         if (condOk(m)) cands.push({ ts: t.ts, from: t.ts, metrics: m, evidence: [t], key: '' });
       }
       break;
@@ -329,7 +436,8 @@ function runOne(rule: RuleDef, params: Record<string, number>, acc: Account, txn
           }
           let max = 0;
           for (let i = lo; i <= hi; i++) max = Math.max(max, list[i].amount);
-          const m = { count: hi - lo + 1, sum, distinct: cp.size, window_days: winMs / DAY, max };
+          const income = owner?.type === 'person' ? Math.max(20000, owner.declared_income ?? 0) : Infinity;
+          const m = { count: hi - lo + 1, sum, distinct: cp.size, window_days: winMs / DAY, max, income_ratio: sum / income };
           if (condOk(m)) cands.push({ ts: t.ts, from: list[lo].ts, metrics: m, evidence: list.slice(lo, hi + 1), key });
         }
       }
@@ -338,8 +446,8 @@ function runOne(rule: RuleDef, params: Record<string, number>, acc: Account, txn
 
     case 'velocity': {
       // 每一筆流出時往回看 window：流入多少、從第一筆流入之後流出多少。
-      const inF = makeFilter(rule.in_filter ?? { direction: 'IN' }, params);
-      const outF = makeFilter(rule.out_filter ?? { direction: 'OUT' }, params);
+      const inF = makeFilter(rule.in_filter ?? { direction: 'IN' }, params, index);
+      const outF = makeFilter(rule.out_filter ?? { direction: 'OUT' }, params, index);
       const ins = txns.filter((t) => t.direction === 'IN' && inF(t));
       const outs = txns.filter((t) => t.direction === 'OUT' && outF(t));
       let lo = 0;
@@ -408,7 +516,12 @@ function runOne(rule: RuleDef, params: Record<string, number>, acc: Account, txn
     }
   }
 
-  // ---- 去重 ----
+  return emitHits(rule, params, acc, cands, index);
+}
+
+/** 把候選命中去重後變成 Hit。cands 要依時間排序。 */
+export function emitHits(rule: RuleDef, params: Record<string, number>, acc: Account, cands: Candidate[], index: EngineIndex): Hit[] {
+  const winMs = rule.window ? duration(rule.window, params) : 0;
   const out: Hit[] = [];
   // 連續成立（兩次成立間隔不到一個視窗）算同一段，同一段只在嚴重度比之前記過的高 0.1 以上時再記。
   const episode = new Map<string, { lastTrigger: number; sev: number }>();

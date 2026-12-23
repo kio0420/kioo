@@ -18,6 +18,8 @@ export interface TxnInput {
   branch?: string;
   invoice?: number;
   market?: number;
+  goods?: string;
+  cpName?: string;
 }
 
 export class Ledger {
@@ -54,6 +56,8 @@ export class Ledger {
     if (t.branch) txn.branch = t.branch;
     if (t.invoice !== undefined) txn.invoice_value = Math.round(t.invoice);
     if (t.market !== undefined) txn.market_value = Math.round(t.market);
+    if (t.goods) txn.goods_category = t.goods;
+    if (t.cpName) txn.counterparty_name = t.cpName;
     this.txns.push(txn);
     return txn;
   }

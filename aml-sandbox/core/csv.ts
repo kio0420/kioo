@@ -5,7 +5,7 @@ import type { Txn } from './types.ts';
 
 export const TXN_COLUMNS = [
   'txn_id', 'ts', 'account_id', 'direction', 'amount', 'channel', 'txn_type', 'counterparty_account', 'counterparty_ext',
-  'counterparty_country', 'operator_person_id', 'branch', 'memo', 'invoice_value', 'market_value',
+  'counterparty_country', 'operator_person_id', 'branch', 'memo', 'invoice_value', 'market_value', 'goods_category', 'counterparty_name',
 ] as const;
 
 function cell(v: unknown): string {
@@ -68,7 +68,7 @@ export function csvToTxns(text: string): Txn[] {
       counterparty_country: get('counterparty_country') || 'TW',
       memo: get('memo'),
     };
-    const opt = (c: 'counterparty_account' | 'counterparty_ext' | 'operator_person_id' | 'branch') => {
+    const opt = (c: 'counterparty_account' | 'counterparty_ext' | 'operator_person_id' | 'branch' | 'goods_category' | 'counterparty_name') => {
       const v = get(c);
       if (v) t[c] = v;
     };
@@ -76,6 +76,8 @@ export function csvToTxns(text: string): Txn[] {
     opt('counterparty_ext');
     opt('operator_person_id');
     opt('branch');
+    opt('goods_category');
+    opt('counterparty_name');
     if (get('invoice_value')) t.invoice_value = Number(get('invoice_value'));
     if (get('market_value')) t.market_value = Number(get('market_value'));
     txns.push(t);

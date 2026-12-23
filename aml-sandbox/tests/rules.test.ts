@@ -13,7 +13,7 @@ const run = (id: string, transactions: Parameters<typeof input>[0], accounts?: P
 
 test('預設規則檔格式正確', () => {
   assert.deepEqual(validateRuleSet(RULES), []);
-  assert.equal(RULES.rules.length, 8);
+  assert.equal(RULES.rules.length, 24);
 });
 
 test('規則檢查抓得到打錯的變數與參數', () => {

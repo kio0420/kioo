@@ -21,13 +21,13 @@ const fakeHit = (rule: string, sev: number, weight: number, ts: number, customer
 });
 
 test('分數：noisy-OR 合併、客戶風險加成、類別加成', () => {
-  const customers = new Map([['P1', { id: 'P1', name: 'x', risk: '低' as const, type: 'person' as const }]]);
+  const customers = new Map([['P1', { id: 'P1', name: 'x', risk: '低' as const, type: 'person' as const, peer: '' }]]);
   const one = buildAlerts([fakeHit('R03', 0.8, 0.75, T0)], customers);
   assert.equal(one[0].score, 60);
   const two = buildAlerts([fakeHit('R03', 0.8, 0.75, T0), fakeHit('R02', 1, 0.5, T0 + HOUR)], customers);
   assert.equal(two.length, 1);
   assert.equal(two[0].score, 80); // 1 − (1−0.6)(1−0.5)
-  const high = new Map([['P1', { id: 'P1', name: 'x', risk: '高' as const, type: 'person' as const }]]);
+  const high = new Map([['P1', { id: 'P1', name: 'x', risk: '高' as const, type: 'person' as const, peer: '' }]]);
   assert.equal(buildAlerts([fakeHit('R03', 0.8, 0.75, T0)], high)[0].score, 78);
   const combo = buildAlerts([fakeHit('A', 0.5, 0.5, T0, 'P1', 'a'), fakeHit('B', 0.5, 0.5, T0, 'P1', 'b'), fakeHit('C', 0.5, 0.5, T0, 'P1', 'c')], customers);
   assert.equal(combo[0].score, Math.round(100 * (1 - 0.75 ** 3) * 1.1 * 10) / 10);
@@ -38,7 +38,7 @@ test('分數：noisy-OR 合併、客戶風險加成、類別加成', () => {
 });
 
 test('告警：同一客戶 7 天內的命中併成一筆，同一規則只算最嚴重的', () => {
-  const customers = new Map([['P1', { id: 'P1', name: 'x', risk: '低' as const, type: 'person' as const }]]);
+  const customers = new Map([['P1', { id: 'P1', name: 'x', risk: '低' as const, type: 'person' as const, peer: '' }]]);
   const alerts = buildAlerts([fakeHit('R03', 0.6, 0.75, T0), fakeHit('R03', 0.9, 0.75, T0 + DAY), fakeHit('R04', 0.5, 0.65, T0 + 8 * DAY)], customers);
   assert.equal(alerts.length, 2);
   assert.equal(alerts[0].score, 67.5);
@@ -131,5 +131,5 @@ test('評估器可以重算：給同樣的命中，結果相同', () => {
   const index = buildIndex(engineInput(world));
   const again = evaluate(truth, buildAlerts(res.hits, index.customers), res.hits, world.accounts, world.persons.length + world.companies.length);
   assert.deepEqual(again, res.report);
-  assert.equal(res.contribution!.rules.length, 8);
+  assert.equal(res.contribution!.rules.length, 24);
 });

@@ -9,7 +9,7 @@ import { Rng } from './rng.ts';
 import { inject, spanOf } from './scenarios.ts';
 import type { GroundTruth, Txn, World } from './types.ts';
 
-export const GENERATOR_VERSION = '0.1.0';
+export const GENERATOR_VERSION = '0.2.0';
 
 export function generateWorld(config: WorldConfig, extraNotes: string[] = []): { world: World; truth: GroundTruth } {
   const seed = config.world.seed;

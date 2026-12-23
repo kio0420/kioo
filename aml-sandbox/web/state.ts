@@ -53,7 +53,7 @@ export function toConfig(p: WorldParams): PartialConfig {
       laundering_instances: p.instances,
       decoy_ratio: p.decoyRatio,
       difficulty: DIFFICULTY_MIX[p.difficulty],
-      scenario_mix: { S01: 0.12, S02: 0.15, S03: 0.06, S04: 0.07, S05: 0.07, S06: 0.1 },
+      scenario_mix: { S01: 0.12, S02: 0.15, S03: 0.06, S04: 0.07, S05: 0.07, S06: 0.1, S07: 0.06, S08: 0.07, S09: 0.05, S10: 0.05, S11: 0.05, S12: 0.03, S13: 0.05, S14: 0.03, S15: 0.02, S16: 0.02 },
     },
   };
 }

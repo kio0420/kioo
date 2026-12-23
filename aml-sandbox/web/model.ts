@@ -4,6 +4,7 @@ import { DAY, parseIso } from '../core/calendar.ts';
 import type { Hit } from '../core/rules.ts';
 import type { Alert } from '../core/scoring.ts';
 import type { Account, Company, Decoy, Instance, Person, Txn } from '../core/types.ts';
+import { buildRelations, type Relations } from '../core/relations.ts';
 import type { Computed } from './state.ts';
 
 export interface Truthy {
@@ -28,6 +29,7 @@ export interface Model {
   laundering: Map<string, Array<{ inst: Instance; role: string }>>;
   decoyAccounts: Map<string, Decoy[]>;
   ruleNames: Map<string, string>;
+  relations: Relations;
 }
 
 export function buildModel(c: Computed, ruleNames: Record<string, string>): Model {
@@ -67,6 +69,7 @@ export function buildModel(c: Computed, ruleNames: Record<string, string>): Mode
     laundering,
     decoyAccounts,
     ruleNames: new Map(Object.entries(ruleNames)),
+    relations: buildRelations(c.world.persons, c.world.companies, c.world.accounts, c.world.transactions),
   };
 }
 

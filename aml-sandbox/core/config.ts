@@ -33,9 +33,9 @@ export const PRESETS: Record<PresetName, { persons: number; companies: number; m
   large: { persons: 200000, companies: 20000, months: 12, instances: 1000 },
 };
 
-/** 已實作的情境（M2）。設定檔裡其他代號會被忽略並列在警告中。 */
-export const IMPLEMENTED_SCENARIOS = ['S01', 'S02', 'S03', 'S04', 'S05', 'S06'];
-export const IMPLEMENTED_DECOYS = ['D01', 'D02', 'D03', 'D04'];
+/** 已實作的情境。設定檔裡其他代號會被忽略並列在警告中。 */
+export const IMPLEMENTED_SCENARIOS = ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S11', 'S12', 'S13', 'S14', 'S15', 'S16'];
+export const IMPLEMENTED_DECOYS = ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09'];
 
 const DEFAULT_PERSONA_MIX: Record<Persona, number> = {
   上班族: 0.42,
@@ -99,7 +99,7 @@ export function buildConfig(partial: PartialConfig = {}): { config: WorldConfig;
       decoy_ratio: partial.injection?.decoy_ratio ?? 3,
       difficulty: partial.injection?.difficulty ?? { 1: 0.2, 2: 0.3, 3: 0.3, 4: 0.15, 5: 0.05 },
       scenario_mix: partial.injection?.scenario_mix ?? DEFAULT_SCENARIO_MIX,
-      decoy_mix: partial.injection?.decoy_mix ?? { D01: 1, D02: 1, D03: 1, D04: 1 },
+      decoy_mix: partial.injection?.decoy_mix ?? { D01: 1, D02: 1, D03: 1, D04: 1, D05: 1, D06: 1, D07: 1, D08: 0.5, D09: 0.5 },
     },
   };
 
@@ -119,11 +119,11 @@ export function buildConfig(partial: PartialConfig = {}): { config: WorldConfig;
   }
 
   const skipped = Object.keys(c.injection.scenario_mix).filter((s) => !IMPLEMENTED_SCENARIOS.includes(s));
-  if (skipped.length) warnings.push(`情境 ${skipped.join('、')} 尚未實作（M6），這次不注入`);
+  if (skipped.length) warnings.push(`情境 ${skipped.join('、')} 不存在，這次不注入`);
   const usable = Object.entries(c.injection.scenario_mix).filter(([s, w]) => IMPLEMENTED_SCENARIOS.includes(s) && w > 0);
   if (c.injection.laundering_instances > 0 && usable.length === 0) throw new Error('scenario_mix 沒有任何已實作的情境');
   const skippedDecoys = Object.keys(c.injection.decoy_mix).filter((s) => !IMPLEMENTED_DECOYS.includes(s));
-  if (skippedDecoys.length) warnings.push(`干擾案例 ${skippedDecoys.join('、')} 尚未實作（M6），這次不注入`);
+  if (skippedDecoys.length) warnings.push(`干擾案例 ${skippedDecoys.join('、')} 不存在，這次不注入`);
   return { config, warnings };
 }
 

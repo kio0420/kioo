@@ -7,7 +7,7 @@ import type { GroundTruth, World } from './types.ts';
 
 /** 世界裡規則引擎看得到的部分（不含答案）。 */
 export function engineInput(world: World): EngineInput {
-  return { accounts: world.accounts, persons: world.persons, companies: world.companies, transactions: world.transactions, start: world.meta.start };
+  return { accounts: world.accounts, persons: world.persons, companies: world.companies, transactions: world.transactions, start: world.meta.start, countries: world.countries, watchlist: world.watchlist };
 }
 
 export interface PipelineOptions {

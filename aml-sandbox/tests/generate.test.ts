@@ -25,10 +25,10 @@ test('tiny 規模與輸出檔頭', () => {
   const { world } = tiny();
   assert.equal(world.persons.length, 200);
   assert.equal(world.companies.length, 20);
-  assert.ok(world.accounts.length > 300 && world.accounts.length < 420);
+  assert.ok(world.accounts.length > 300 && world.accounts.length < 460);
   assert.ok(world.transactions.length > 3000);
   assert.equal(world.meta.seed, 42);
-  assert.equal(world.meta.generator_version, '0.1.0');
+  assert.equal(world.meta.generator_version, '0.2.0');
   assert.ok(world.persons.every((p) => p.name.endsWith('（虛構）')));
 });
 
@@ -69,7 +69,7 @@ test('行內轉帳雙方各一筆、金額相同', () => {
 
 test('洩題測試：規則引擎讀得到的資料裡沒有答案欄位', () => {
   const { world } = tiny();
-  const allowedTxn = new Set(['txn_id', 'ts', 'account_id', 'direction', 'amount', 'channel', 'txn_type', 'counterparty_account', 'counterparty_ext', 'counterparty_country', 'operator_person_id', 'branch', 'memo', 'invoice_value', 'market_value']);
+  const allowedTxn = new Set(['txn_id', 'ts', 'account_id', 'direction', 'amount', 'channel', 'txn_type', 'counterparty_account', 'counterparty_ext', 'counterparty_country', 'operator_person_id', 'branch', 'memo', 'invoice_value', 'market_value', 'goods_category', 'counterparty_name']);
   for (const t of world.transactions) for (const k of Object.keys(t)) assert.ok(allowedTxn.has(k), `交易多了欄位 ${k}`);
   const text = JSON.stringify([world.accounts, world.persons, world.companies]) + txnsToCsv(world.transactions);
   for (const word of ['_scenario', 'scenario', 'instance', 'decoy', '人頭', '主嫌', 'S01-', 'D01-']) assert.ok(!text.includes(word), `資料檔出現 ${word}`);
@@ -192,10 +192,10 @@ test('難度越高，S01 每筆越不貼近 50 萬、拉得越長', () => {
   assert.ok(avg(hard.map((i) => (i.params.per_txn_ratio as number[])[1])) < avg(easy.map((i) => (i.params.per_txn_ratio as number[])[1])));
 });
 
-test('干擾案例：D01–D04 都會出現，帳戶不和洗錢案重疊', () => {
+test('干擾案例：D01–D09 都會出現，帳戶不和洗錢案重疊', () => {
   const { truth } = generateWorld(buildConfig({ world: { preset: 'small', seed: 3 } }).config);
   const types = new Set(truth.decoys.map((d) => d.type));
-  for (const k of ['D01', 'D02', 'D03', 'D04']) assert.ok(types.has(k), k);
+  for (const k of ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09']) assert.ok(types.has(k), k);
   const laundering = new Set(truth.instances.flatMap((i) => i.accounts));
   for (const d of truth.decoys) for (const a of d.accounts) assert.ok(!laundering.has(a));
 });
@@ -203,6 +203,6 @@ test('干擾案例：D01–D04 都會出現，帳戶不和洗錢案重疊', () =
 test('設定檢查', () => {
   assert.throws(() => buildConfig({ world: { preset: 'huge' as never } }), /未知的規模預設/);
   assert.throws(() => buildConfig({ world: { months: 30 } }), /1–24/);
-  const { warnings } = buildConfig({});
-  assert.ok(warnings.some((w) => w.includes('S07')));
+  const { warnings } = buildConfig({ injection: { scenario_mix: { S01: 1, S99: 1 } } });
+  assert.ok(warnings.some((w) => w.includes('S99')));
 });

@@ -39,6 +39,8 @@ export function readEngineInput(dir: string): EngineInput & { meta: WorldMeta } 
     companies: readJson(dir, 'companies.json'),
     transactions: csvToTxns(readFileSync(join(dir, 'transactions.csv'), 'utf8')),
     start: meta.start,
+    countries: readJson(dir, 'countries.json'),
+    watchlist: readJson(dir, 'watchlist.json'),
   };
 }
 

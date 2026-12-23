@@ -1,6 +1,6 @@
 {
   "name": "預設規則集",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "rules": [
     {
       "id": "R01",
@@ -9,15 +9,30 @@
       "ref": "金融機構防制洗錢辦法：大額通貨交易一定金額",
       "scope": "account",
       "op": "single",
-      "filter": { "txn_type": ["現金存款", "現金提款"] },
-      "condition": { "amount": { "gte": "${ctr_threshold}" } },
+      "filter": {
+        "txn_type": [
+          "現金存款",
+          "現金提款"
+        ]
+      },
+      "condition": {
+        "amount": {
+          "gte": "${ctr_threshold}"
+        }
+      },
       "params": {
-        "ctr_threshold": { "default": 500000, "desc": "大額通貨交易門檻（法定新臺幣 50 萬元）" }
+        "ctr_threshold": {
+          "default": 500000,
+          "desc": "大額通貨交易門檻（法定新臺幣 50 萬元）"
+        }
       },
       "severity": "clamp(0.3 + (amount / ctr_threshold - 1) * 0.2, 0.3, 0.6)",
       "weight": 0.25,
       "explain": "單筆現金 {amount|wan}，達大額通貨交易門檻 {ctr_threshold|wan}（依法申報，本身不代表可疑）",
-      "targets": ["S01", "S10"]
+      "targets": [
+        "S01",
+        "S10"
+      ]
     },
     {
       "id": "R02",
@@ -28,16 +43,40 @@
       "op": "window",
       "window": "${days}d",
       "split_by": "direction",
-      "filter": { "txn_type": ["現金存款", "現金提款"] },
-      "condition": { "sum": { "gte": "${min_total}" } },
+      "filter": {
+        "txn_type": [
+          "現金存款",
+          "現金提款"
+        ]
+      },
+      "condition": {
+        "sum": {
+          "gte": "${min_total}"
+        }
+      },
       "params": {
-        "days": { "default": 7, "min": 1, "max": 30, "step": 1, "desc": "累計天數" },
-        "min_total": { "default": 1500000, "min": 500000, "max": 5000000, "step": 100000, "desc": "累計門檻" }
+        "days": {
+          "default": 7,
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "desc": "累計天數"
+        },
+        "min_total": {
+          "default": 1500000,
+          "min": 500000,
+          "max": 5000000,
+          "step": 100000,
+          "desc": "累計門檻"
+        }
       },
       "severity": "clamp((sum / min_total - 1) * 0.5 + 0.5, 0, 1)",
       "weight": 0.5,
       "explain": "{window_days} 天內現金{count}筆合計 {sum|wan}（門檻 {min_total|wan}）",
-      "targets": ["S01", "S10"]
+      "targets": [
+        "S01",
+        "S10"
+      ]
     },
     {
       "id": "R03",
@@ -47,19 +86,61 @@
       "scope": "account",
       "op": "window",
       "window": "${days}d",
-      "filter": { "txn_type": "現金存款", "amount": { "gte": "${single_min}", "lt": "${ctr_threshold}" } },
-      "condition": { "count": { "gte": "${min_count}" }, "sum": { "gte": "${min_total}" } },
+      "filter": {
+        "txn_type": "現金存款",
+        "amount": {
+          "gte": "${single_min}",
+          "lt": "${ctr_threshold}"
+        }
+      },
+      "condition": {
+        "count": {
+          "gte": "${min_count}"
+        },
+        "sum": {
+          "gte": "${min_total}"
+        }
+      },
       "params": {
-        "days": { "default": 3, "min": 1, "max": 14, "step": 1, "desc": "視窗天數" },
-        "ctr_threshold": { "default": 500000, "desc": "大額通貨交易門檻" },
-        "single_min": { "default": 400000, "min": 100000, "max": 499999, "step": 10000, "desc": "單筆下限（略低於門檻）" },
-        "min_count": { "default": 3, "min": 2, "max": 10, "step": 1, "desc": "最少筆數" },
-        "min_total": { "default": 1200000, "min": 500000, "max": 5000000, "step": 100000, "desc": "合計門檻" }
+        "days": {
+          "default": 3,
+          "min": 1,
+          "max": 14,
+          "step": 1,
+          "desc": "視窗天數"
+        },
+        "ctr_threshold": {
+          "default": 500000,
+          "desc": "大額通貨交易門檻"
+        },
+        "single_min": {
+          "default": 400000,
+          "min": 100000,
+          "max": 499999,
+          "step": 10000,
+          "desc": "單筆下限（略低於門檻）"
+        },
+        "min_count": {
+          "default": 3,
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "desc": "最少筆數"
+        },
+        "min_total": {
+          "default": 1200000,
+          "min": 500000,
+          "max": 5000000,
+          "step": 100000,
+          "desc": "合計門檻"
+        }
       },
       "severity": "clamp((sum / min_total - 1) * 0.5 + 0.6, 0, 1)",
       "weight": 0.75,
       "explain": "{window_days} 天內 {count} 筆現金存款，每筆介於 {single_min|wan} 到 {ctr_threshold|wan} 之間，合計 {sum|wan}（門檻 {min_total|wan}）",
-      "targets": ["S01"]
+      "targets": [
+        "S01"
+      ]
     },
     {
       "id": "R04",
@@ -69,17 +150,54 @@
       "scope": "account",
       "op": "velocity",
       "window": "${hours}h",
-      "segment": { "owner_type": ["person"], "company_size": ["微型", "小"] },
-      "condition": { "in_sum": { "gte": "${min_in}" }, "out_ratio": { "gte": "${min_ratio}" } },
+      "segment": {
+        "owner_type": [
+          "person"
+        ],
+        "company_size": [
+          "微型",
+          "小"
+        ]
+      },
+      "condition": {
+        "in_sum": {
+          "gte": "${min_in}"
+        },
+        "out_ratio": {
+          "gte": "${min_ratio}"
+        }
+      },
       "params": {
-        "hours": { "default": 48, "min": 6, "max": 168, "step": 6, "desc": "入帳後幾小時內" },
-        "min_in": { "default": 500000, "min": 100000, "max": 5000000, "step": 100000, "desc": "入帳門檻" },
-        "min_ratio": { "default": 0.8, "min": 0.5, "max": 1, "step": 0.05, "desc": "轉出比例" }
+        "hours": {
+          "default": 48,
+          "min": 6,
+          "max": 168,
+          "step": 6,
+          "desc": "入帳後幾小時內"
+        },
+        "min_in": {
+          "default": 500000,
+          "min": 100000,
+          "max": 5000000,
+          "step": 100000,
+          "desc": "入帳門檻"
+        },
+        "min_ratio": {
+          "default": 0.8,
+          "min": 0.5,
+          "max": 1,
+          "step": 0.05,
+          "desc": "轉出比例"
+        }
       },
       "severity": "clamp(0.55 + (out_ratio - min_ratio) * 1.5 + log10(in_sum / min_in) * 0.25 + (hours < 12) * 0.1, 0, 1)",
       "weight": 0.65,
       "explain": "{hours|1} 小時內流入 {in_sum|wan}，流出 {out_sum|wan}（{out_ratio|pct}，門檻 {min_ratio|pct}）",
-      "targets": ["S02", "S03", "S06"]
+      "targets": [
+        "S02",
+        "S03",
+        "S06"
+      ]
     },
     {
       "id": "R05",
@@ -89,15 +207,34 @@
       "scope": "account",
       "op": "new_account",
       "window": "${days}d",
-      "condition": { "in_sum": { "gte": "${min_in}" } },
+      "condition": {
+        "in_sum": {
+          "gte": "${min_in}"
+        }
+      },
       "params": {
-        "days": { "default": 30, "min": 7, "max": 90, "step": 1, "desc": "開戶後幾天內" },
-        "min_in": { "default": 1000000, "min": 200000, "max": 5000000, "step": 100000, "desc": "累計流入門檻" }
+        "days": {
+          "default": 30,
+          "min": 7,
+          "max": 90,
+          "step": 1,
+          "desc": "開戶後幾天內"
+        },
+        "min_in": {
+          "default": 1000000,
+          "min": 200000,
+          "max": 5000000,
+          "step": 100000,
+          "desc": "累計流入門檻"
+        }
       },
       "severity": "clamp(0.55 + log10(in_sum / min_in) * 0.6, 0, 1)",
       "weight": 0.6,
       "explain": "開戶 {days_since_open|1} 天內累計流入 {in_sum|wan}（門檻 {min_in|wan}）",
-      "targets": ["S02", "S11"]
+      "targets": [
+        "S02",
+        "S11"
+      ]
     },
     {
       "id": "R06",
@@ -108,16 +245,40 @@
       "op": "dormant",
       "gap": "${dormant_days}d",
       "window": "${after_days}d",
-      "condition": { "in_sum": { "gte": "${min_in}" } },
+      "condition": {
+        "in_sum": {
+          "gte": "${min_in}"
+        }
+      },
       "params": {
-        "dormant_days": { "default": 180, "min": 90, "max": 730, "step": 30, "desc": "靜止天數" },
-        "after_days": { "default": 30, "min": 1, "max": 90, "step": 1, "desc": "甦醒後幾天內" },
-        "min_in": { "default": 500000, "min": 100000, "max": 5000000, "step": 100000, "desc": "流入門檻" }
+        "dormant_days": {
+          "default": 180,
+          "min": 90,
+          "max": 730,
+          "step": 30,
+          "desc": "靜止天數"
+        },
+        "after_days": {
+          "default": 30,
+          "min": 1,
+          "max": 90,
+          "step": 1,
+          "desc": "甦醒後幾天內"
+        },
+        "min_in": {
+          "default": 500000,
+          "min": 100000,
+          "max": 5000000,
+          "step": 100000,
+          "desc": "流入門檻"
+        }
       },
       "severity": "clamp(0.6 + log10(in_sum / min_in) * 0.4, 0, 1)",
       "weight": 0.75,
       "explain": "靜止 {dormant_days} 天後，甦醒 {after_days} 天內流入 {in_sum|wan}（門檻 {min_in|wan}）",
-      "targets": ["S03"]
+      "targets": [
+        "S03"
+      ]
     },
     {
       "id": "R07",
@@ -127,18 +288,59 @@
       "scope": "account",
       "op": "window",
       "window": "${days}d",
-      "segment": { "owner_type": ["person"], "company_size": ["微型"] },
-      "filter": { "direction": "IN", "txn_type": ["轉帳", "匯款", "跨境匯款"] },
-      "condition": { "distinct": { "gte": "${min_sources}" }, "sum": { "gte": "${min_total}" } },
+      "segment": {
+        "owner_type": [
+          "person"
+        ],
+        "company_size": [
+          "微型"
+        ]
+      },
+      "filter": {
+        "direction": "IN",
+        "txn_type": [
+          "轉帳",
+          "匯款",
+          "跨境匯款"
+        ]
+      },
+      "condition": {
+        "distinct": {
+          "gte": "${min_sources}"
+        },
+        "sum": {
+          "gte": "${min_total}"
+        }
+      },
       "params": {
-        "days": { "default": 7, "min": 1, "max": 30, "step": 1, "desc": "視窗天數" },
-        "min_sources": { "default": 10, "min": 3, "max": 50, "step": 1, "desc": "不同來源數" },
-        "min_total": { "default": 1000000, "min": 200000, "max": 5000000, "step": 100000, "desc": "合計門檻" }
+        "days": {
+          "default": 7,
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "desc": "視窗天數"
+        },
+        "min_sources": {
+          "default": 10,
+          "min": 3,
+          "max": 50,
+          "step": 1,
+          "desc": "不同來源數"
+        },
+        "min_total": {
+          "default": 1000000,
+          "min": 200000,
+          "max": 5000000,
+          "step": 100000,
+          "desc": "合計門檻"
+        }
       },
       "severity": "clamp(0.5 + (distinct / min_sources - 1) * 0.5 + log10(sum / min_total) * 0.3, 0, 1)",
       "weight": 0.6,
       "explain": "{window_days} 天內有 {distinct} 個不同來源匯入，合計 {sum|wan}（門檻 {min_sources} 個、{min_total|wan}）",
-      "targets": ["S04"]
+      "targets": [
+        "S04"
+      ]
     },
     {
       "id": "R08",
@@ -148,18 +350,824 @@
       "scope": "account",
       "op": "window",
       "window": "${days}d",
-      "segment": { "owner_type": ["person"], "company_size": ["微型"] },
-      "filter": { "direction": "OUT", "txn_type": ["轉帳", "匯款", "跨境匯款"] },
-      "condition": { "distinct": { "gte": "${min_targets}" }, "sum": { "gte": "${min_total}" } },
+      "segment": {
+        "owner_type": [
+          "person"
+        ],
+        "company_size": [
+          "微型"
+        ]
+      },
+      "filter": {
+        "direction": "OUT",
+        "txn_type": [
+          "轉帳",
+          "匯款",
+          "跨境匯款"
+        ]
+      },
+      "condition": {
+        "distinct": {
+          "gte": "${min_targets}"
+        },
+        "sum": {
+          "gte": "${min_total}"
+        }
+      },
       "params": {
-        "days": { "default": 7, "min": 1, "max": 30, "step": 1, "desc": "視窗天數" },
-        "min_targets": { "default": 10, "min": 3, "max": 50, "step": 1, "desc": "不同去向數" },
-        "min_total": { "default": 1000000, "min": 200000, "max": 5000000, "step": 100000, "desc": "合計門檻" }
+        "days": {
+          "default": 7,
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "desc": "視窗天數"
+        },
+        "min_targets": {
+          "default": 10,
+          "min": 3,
+          "max": 50,
+          "step": 1,
+          "desc": "不同去向數"
+        },
+        "min_total": {
+          "default": 1000000,
+          "min": 200000,
+          "max": 5000000,
+          "step": 100000,
+          "desc": "合計門檻"
+        }
       },
       "severity": "clamp(0.5 + (distinct / min_targets - 1) * 0.5 + log10(sum / min_total) * 0.3, 0, 1)",
       "weight": 0.55,
       "explain": "{window_days} 天內轉給 {distinct} 個不同對象，合計 {sum|wan}（門檻 {min_targets} 個、{min_total|wan}）",
-      "targets": ["S05"]
+      "targets": [
+        "S05"
+      ]
+    },
+    {
+      "id": "R09",
+      "name": "多層路徑",
+      "category": "存提匯款類",
+      "ref": "範本附錄 一-8",
+      "scope": "account",
+      "op": "path",
+      "window": "${days}d",
+      "condition": {
+        "length": {
+          "gte": "${min_len}"
+        }
+      },
+      "params": {
+        "days": {
+          "default": 7,
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "desc": "整條路徑最長幾天"
+        },
+        "hold_hours": {
+          "default": 48,
+          "min": 6,
+          "max": 168,
+          "step": 6,
+          "desc": "每一層最多停留幾小時"
+        },
+        "min_in": {
+          "default": 500000,
+          "min": 100000,
+          "max": 5000000,
+          "step": 100000,
+          "desc": "起點入帳門檻"
+        },
+        "retain": {
+          "default": 0.7,
+          "min": 0.3,
+          "max": 1,
+          "step": 0.05,
+          "desc": "每段至少保留起點金額的比例"
+        },
+        "min_len": {
+          "default": 3,
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "desc": "路徑最少幾段（含入帳那一段）"
+        },
+        "max_depth": {
+          "default": 8,
+          "min": 3,
+          "max": 10,
+          "step": 1,
+          "desc": "最多搜尋幾段"
+        }
+      },
+      "severity": "clamp(0.55 + (length - min_len) * 0.12 + (retained - retain) * 0.4, 0, 1)",
+      "weight": 0.75,
+      "explain": "{amount|wan} 入帳後 {hours|1} 小時內經過 {accounts} 個行內帳戶、共 {length} 段轉出，最後一段還有 {retained|pct}（門檻 {min_len} 段）",
+      "targets": [
+        "S06"
+      ]
+    },
+    {
+      "id": "R10",
+      "name": "循環金流",
+      "category": "存提匯款類",
+      "ref": "範本附錄 一-8、十一-3",
+      "scope": "account",
+      "op": "cycle",
+      "window": "${days}d",
+      "condition": {
+        "length": {
+          "gte": "${min_len}"
+        },
+        "returned": {
+          "gte": "${min_return}"
+        }
+      },
+      "params": {
+        "days": {
+          "default": 30,
+          "min": 3,
+          "max": 90,
+          "step": 1,
+          "desc": "一圈最長幾天"
+        },
+        "min_len": {
+          "default": 3,
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "desc": "環最少幾段"
+        },
+        "max_len": {
+          "default": 6,
+          "min": 3,
+          "max": 8,
+          "step": 1,
+          "desc": "環最多幾段"
+        },
+        "min_amount": {
+          "default": 300000,
+          "min": 100000,
+          "max": 5000000,
+          "step": 100000,
+          "desc": "起點轉出門檻"
+        },
+        "min_return": {
+          "default": 0.5,
+          "min": 0.2,
+          "max": 1,
+          "step": 0.05,
+          "desc": "回流比例"
+        }
+      },
+      "severity": "clamp(0.6 + (returned - min_return) * 0.6 + log10(amount / min_amount) * 0.2, 0, 1)",
+      "weight": 0.8,
+      "explain": "{amount|wan} 轉出後經過 {length} 段、{days|1} 天回到原帳戶，回流 {returned|pct}（門檻 {min_return|pct}）",
+      "targets": [
+        "S07"
+      ]
+    },
+    {
+      "id": "R11",
+      "name": "發票偏離",
+      "category": "貿易金融類",
+      "ref": "範本附錄 四-2",
+      "scope": "account",
+      "op": "single",
+      "filter": {
+        "has_invoice": true
+      },
+      "condition": {
+        "price_dev": {
+          "gte": "${min_dev}"
+        }
+      },
+      "params": {
+        "min_dev": {
+          "default": 2,
+          "min": 1.2,
+          "max": 5,
+          "step": 0.1,
+          "desc": "發票金額／市價（或倒數）的倍數"
+        }
+      },
+      "severity": "clamp(0.5 + (price_dev - min_dev) * 0.2, 0, 1)",
+      "weight": 0.7,
+      "explain": "發票金額和同類商品市價差 {price_dev|1} 倍（門檻 {min_dev|1} 倍），金額 {amount|wan}",
+      "targets": [
+        "S08"
+      ]
+    },
+    {
+      "id": "R12",
+      "name": "營業項目不符",
+      "category": "貿易金融類",
+      "ref": "範本附錄 四-6",
+      "scope": "account",
+      "op": "single",
+      "filter": {
+        "has_invoice": true
+      },
+      "condition": {
+        "goods_mismatch": {
+          "gte": 1
+        },
+        "amount": {
+          "gte": "${min_amount}"
+        }
+      },
+      "params": {
+        "min_amount": {
+          "default": 100000,
+          "min": 0,
+          "max": 5000000,
+          "step": 50000,
+          "desc": "金額下限"
+        }
+      },
+      "severity": "clamp(0.5 + log10(amount / max(1, min_amount)) * 0.15, 0, 0.8)",
+      "weight": 0.5,
+      "explain": "申報的商品不在這家公司的營業項目內，金額 {amount|wan}",
+      "targets": [
+        "S08"
+      ]
+    },
+    {
+      "id": "R13",
+      "name": "同一境外來源匯給多人",
+      "category": "OBU 類",
+      "ref": "範本附錄 三-1",
+      "scope": "account",
+      "op": "shared_source",
+      "window": "${days}d",
+      "filter": {
+        "direction": "IN",
+        "txn_type": "跨境匯款"
+      },
+      "condition": {
+        "people": {
+          "gte": "${min_people}"
+        }
+      },
+      "params": {
+        "days": {
+          "default": 30,
+          "min": 7,
+          "max": 90,
+          "step": 1,
+          "desc": "視窗天數"
+        },
+        "min_people": {
+          "default": 5,
+          "min": 2,
+          "max": 20,
+          "step": 1,
+          "desc": "不同境內客戶數"
+        }
+      },
+      "severity": "clamp(0.55 + (people - min_people) * 0.08 + log10(max(1, sum) / 1000000) * 0.1, 0, 1)",
+      "weight": 0.75,
+      "explain": "同一個境外帳戶 {window_days} 天內匯給 {people} 位不同客戶，合計 {sum|wan}（門檻 {min_people} 位）",
+      "targets": [
+        "S09"
+      ]
+    },
+    {
+      "id": "R14",
+      "name": "代辦人異常",
+      "category": "交易行為類",
+      "ref": "範本附錄 一-11、八-3",
+      "scope": "account",
+      "op": "operator",
+      "window": "${days}d",
+      "filter": {
+        "txn_type": [
+          "現金存款",
+          "現金提款"
+        ],
+        "amount": {
+          "gte": "${min_amount}"
+        }
+      },
+      "condition": {
+        "owners": {
+          "gte": "${min_owners}"
+        }
+      },
+      "params": {
+        "days": {
+          "default": 30,
+          "min": 7,
+          "max": 90,
+          "step": 1,
+          "desc": "視窗天數"
+        },
+        "min_owners": {
+          "default": 3,
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "desc": "不同戶名數"
+        },
+        "min_amount": {
+          "default": 100000,
+          "min": 10000,
+          "max": 500000,
+          "step": 10000,
+          "desc": "單筆現金下限"
+        }
+      },
+      "severity": "clamp(0.55 + (owners - min_owners) * 0.12 + log10(sum / 1000000) * 0.15, 0, 1)",
+      "weight": 0.75,
+      "explain": "同一位辦理人 {window_days} 天內替 {owners} 個不同戶名辦理 {count} 筆大額現金，合計 {sum|wan}（門檻 {min_owners} 個）",
+      "targets": [
+        "S10"
+      ]
+    },
+    {
+      "id": "R15",
+      "name": "同地址集中開戶",
+      "category": "客戶身分類",
+      "ref": "範本附錄 九-2",
+      "scope": "account",
+      "op": "address",
+      "condition": {
+        "customers": {
+          "gte": "${min_customers}"
+        },
+        "new_customers": {
+          "gte": "${min_new}"
+        }
+      },
+      "params": {
+        "min_customers": {
+          "default": 5,
+          "min": 2,
+          "max": 20,
+          "step": 1,
+          "desc": "同地址客戶數"
+        },
+        "min_new": {
+          "default": 3,
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "desc": "其中近期開戶的人數"
+        },
+        "new_days": {
+          "default": 60,
+          "min": 7,
+          "max": 180,
+          "step": 1,
+          "desc": "近期是幾天內"
+        }
+      },
+      "severity": "clamp(0.5 + (new_customers - min_new) * 0.1 + (customers - min_customers) * 0.04, 0, 1)",
+      "weight": 0.55,
+      "explain": "同一地址有 {customers} 位客戶，其中 {new_customers} 位在 {new_days} 天內開戶（門檻 {min_customers} 位、{min_new} 位）",
+      "targets": [
+        "S11"
+      ]
+    },
+    {
+      "id": "R16",
+      "name": "大額提前還款",
+      "category": "授信類",
+      "ref": "範本附錄 二-1",
+      "scope": "account",
+      "op": "loan_prepay",
+      "condition": {
+        "share": {
+          "gte": "${min_share}"
+        },
+        "third_party": {
+          "gte": 1
+        }
+      },
+      "params": {
+        "min_share": {
+          "default": 0.5,
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05,
+          "desc": "還款占貸款餘額的比例"
+        },
+        "lookback_days": {
+          "default": 7,
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "desc": "往前看幾天的資金來源"
+        },
+        "min_source": {
+          "default": 0.5,
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05,
+          "desc": "來自他人的資金占還款的比例"
+        }
+      },
+      "severity": "clamp(0.55 + (share - min_share) * 0.6, 0, 1)",
+      "weight": 0.75,
+      "explain": "一次還款 {amount|wan}，是貸款餘額的 {share|pct}，資金來自非本人（{source_ratio|pct}）",
+      "targets": [
+        "S12"
+      ]
+    },
+    {
+      "id": "R17",
+      "name": "高風險地區往來",
+      "category": "跨境交易類",
+      "ref": "範本附錄 一-15、十一-1～4",
+      "scope": "account",
+      "op": "window",
+      "window": "${days}d",
+      "filter": {
+        "cross_border": true,
+        "country_risk": [
+          "high"
+        ]
+      },
+      "condition": {
+        "max": {
+          "gte": "${single_min}"
+        }
+      },
+      "condition_any": [
+        {
+          "sum": {
+            "gte": "${min_total}"
+          }
+        }
+      ],
+      "params": {
+        "days": {
+          "default": 30,
+          "min": 7,
+          "max": 90,
+          "step": 1,
+          "desc": "累計天數"
+        },
+        "single_min": {
+          "default": 500000,
+          "min": 100000,
+          "max": 5000000,
+          "step": 100000,
+          "desc": "單筆門檻"
+        },
+        "min_total": {
+          "default": 2000000,
+          "min": 500000,
+          "max": 10000000,
+          "step": 100000,
+          "desc": "累計門檻"
+        }
+      },
+      "severity": "clamp(0.5 + log10(max(max, sum / 4) / single_min) * 0.4, 0, 1)",
+      "weight": 0.6,
+      "explain": "{window_days} 天內和高風險或高保密地區往來 {count} 筆、合計 {sum|wan}，最大一筆 {max|wan}",
+      "targets": [
+        "S13",
+        "S14"
+      ]
+    },
+    {
+      "id": "R18",
+      "name": "跨境入帳即提現",
+      "category": "跨境交易類",
+      "ref": "範本附錄 十一-2",
+      "scope": "account",
+      "op": "velocity",
+      "window": "${hours}h",
+      "in_filter": {
+        "direction": "IN",
+        "txn_type": "跨境匯款"
+      },
+      "out_filter": {
+        "direction": "OUT",
+        "txn_type": "現金提款"
+      },
+      "condition": {
+        "in_sum": {
+          "gte": "${min_in}"
+        },
+        "out_ratio": {
+          "gte": "${min_ratio}"
+        }
+      },
+      "params": {
+        "hours": {
+          "default": 24,
+          "min": 6,
+          "max": 168,
+          "step": 6,
+          "desc": "入帳後幾小時內"
+        },
+        "min_in": {
+          "default": 300000,
+          "min": 50000,
+          "max": 3000000,
+          "step": 50000,
+          "desc": "跨境入帳門檻"
+        },
+        "min_ratio": {
+          "default": 0.7,
+          "min": 0.3,
+          "max": 1,
+          "step": 0.05,
+          "desc": "提現比例"
+        }
+      },
+      "severity": "clamp(0.55 + (out_ratio - min_ratio) * 1 + log10(in_sum / min_in) * 0.2, 0, 1)",
+      "weight": 0.7,
+      "explain": "跨境入帳 {in_sum|wan} 後 {hours|1} 小時內提領現金 {out_sum|wan}（{out_ratio|pct}，門檻 {min_ratio|pct}）",
+      "targets": [
+        "S13"
+      ]
+    },
+    {
+      "id": "R19",
+      "name": "非營利團體跨境",
+      "category": "資恐類",
+      "ref": "範本附錄 十-2、十-3",
+      "scope": "account",
+      "op": "window",
+      "window": "${days}d",
+      "segment": {
+        "industry": [
+          "非營利團體"
+        ]
+      },
+      "filter": {
+        "direction": "OUT",
+        "txn_type": "跨境匯款",
+        "conflict_zone": true
+      },
+      "condition": {
+        "sum": {
+          "gte": "${min_total}"
+        }
+      },
+      "params": {
+        "days": {
+          "default": 30,
+          "min": 7,
+          "max": 90,
+          "step": 1,
+          "desc": "累計天數"
+        },
+        "min_total": {
+          "default": 1000000,
+          "min": 100000,
+          "max": 5000000,
+          "step": 100000,
+          "desc": "累計門檻"
+        }
+      },
+      "severity": "clamp(0.65 + log10(sum / min_total) * 0.4, 0, 1)",
+      "weight": 0.85,
+      "explain": "非營利團體 {window_days} 天內匯往衝突地區 {count} 筆、合計 {sum|wan}（門檻 {min_total|wan}）",
+      "targets": [
+        "S14"
+      ]
+    },
+    {
+      "id": "R20",
+      "name": "名單相似",
+      "category": "資恐類",
+      "ref": "範本附錄 十-1",
+      "scope": "account",
+      "op": "watchlist",
+      "condition": {
+        "score": {
+          "gte": "${min_score}"
+        }
+      },
+      "params": {
+        "min_score": {
+          "default": 0.92,
+          "min": 0.7,
+          "max": 1,
+          "step": 0.01,
+          "desc": "Jaro–Winkler 相似度門檻"
+        }
+      },
+      "severity": "clamp(0.6 + (score - min_score) * 5, 0, 1)",
+      "weight": 0.85,
+      "explain": "對手戶名和假制裁名單的相似度 {score|pct}（門檻 {min_score|pct}），金額 {amount|wan}",
+      "targets": [
+        "S15"
+      ]
+    },
+    {
+      "id": "R21",
+      "name": "金額相近間隔短",
+      "category": "存提匯款類",
+      "ref": "範本附錄 一-10",
+      "scope": "account",
+      "op": "regular",
+      "window": "${days}d",
+      "filter": {
+        "txn_type": [
+          "現金存款",
+          "現金提款",
+          "轉帳",
+          "匯款"
+        ],
+        "amount": {
+          "gte": "${min_amount}"
+        }
+      },
+      "condition": {
+        "spread": {
+          "lte": "${max_spread}"
+        },
+        "cv": {
+          "lte": "${max_cv}"
+        }
+      },
+      "params": {
+        "days": {
+          "default": 21,
+          "min": 3,
+          "max": 60,
+          "step": 1,
+          "desc": "這幾筆要在幾天內"
+        },
+        "min_count": {
+          "default": 5,
+          "min": 3,
+          "max": 12,
+          "step": 1,
+          "desc": "連續幾筆"
+        },
+        "max_spread": {
+          "default": 0.02,
+          "min": 0.001,
+          "max": 0.2,
+          "step": 0.001,
+          "desc": "金額差距上限（相對）"
+        },
+        "max_cv": {
+          "default": 0.2,
+          "min": 0.02,
+          "max": 1,
+          "step": 0.01,
+          "desc": "間隔的變異係數上限"
+        },
+        "min_amount": {
+          "default": 50000,
+          "min": 1000,
+          "max": 500000,
+          "step": 1000,
+          "desc": "單筆下限"
+        }
+      },
+      "severity": "clamp(0.55 + (max_spread - spread) * 10 + (max_cv - cv) * 1, 0, 1)",
+      "weight": 0.65,
+      "explain": "連續 {count} 筆約 {avg|wan}，金額差距 {spread|pct}、約每 {gap_hours|1} 小時一筆（間隔變異係數 {cv|1}）",
+      "targets": [
+        "S16"
+      ]
+    },
+    {
+      "id": "R22",
+      "name": "自我偏離",
+      "category": "統計偏離",
+      "ref": "通用",
+      "scope": "account",
+      "op": "deviation",
+      "condition": {
+        "z": {
+          "gte": "${min_z}"
+        },
+        "current": {
+          "gte": "${min_flow}"
+        }
+      },
+      "params": {
+        "weeks": {
+          "default": 8,
+          "min": 4,
+          "max": 12,
+          "step": 1,
+          "desc": "拿前幾週當基準"
+        },
+        "min_z": {
+          "default": 4,
+          "min": 2,
+          "max": 10,
+          "step": 0.5,
+          "desc": "穩健 z 分數門檻"
+        },
+        "min_flow": {
+          "default": 300000,
+          "min": 50000,
+          "max": 5000000,
+          "step": 50000,
+          "desc": "這 7 天流量下限"
+        }
+      },
+      "severity": "clamp(0.4 + (z - min_z) * 0.03, 0, 0.8)",
+      "weight": 0.4,
+      "explain": "這 7 天流量 {current|wan}，是前 {weeks} 週中位數 {median|wan} 的穩健 z 分數 {z|1}（門檻 {min_z|1}）",
+      "targets": []
+    },
+    {
+      "id": "R23",
+      "name": "同類群偏離",
+      "category": "統計偏離",
+      "ref": "通用",
+      "scope": "account",
+      "op": "peer",
+      "condition": {
+        "flow": {
+          "gte": "${min_flow}"
+        },
+        "ratio": {
+          "gt": 1
+        }
+      },
+      "params": {
+        "percentile": {
+          "default": 99.5,
+          "min": 90,
+          "max": 99.9,
+          "step": 0.1,
+          "desc": "同類群百分位"
+        },
+        "min_group": {
+          "default": 30,
+          "min": 5,
+          "max": 200,
+          "step": 1,
+          "desc": "同類群最少人數"
+        },
+        "min_flow": {
+          "default": 300000,
+          "min": 50000,
+          "max": 5000000,
+          "step": 50000,
+          "desc": "本月流入下限"
+        }
+      },
+      "severity": "clamp(0.4 + log10(ratio) * 0.5, 0, 0.8)",
+      "weight": 0.3,
+      "explain": "本月到目前流入 {flow|wan}，超過同類群（{group_size} 人）上個月第 99.5 百分位 {threshold|wan}",
+      "targets": []
+    },
+    {
+      "id": "R24",
+      "name": "收入不符",
+      "category": "統計偏離",
+      "ref": "通用",
+      "scope": "account",
+      "op": "window",
+      "window": "${days}d",
+      "segment": {
+        "owner_type": [
+          "person"
+        ]
+      },
+      "filter": {
+        "direction": "IN"
+      },
+      "condition": {
+        "income_ratio": {
+          "gte": "${min_ratio}"
+        },
+        "sum": {
+          "gte": "${min_total}"
+        }
+      },
+      "params": {
+        "days": {
+          "default": 30,
+          "min": 7,
+          "max": 90,
+          "step": 1,
+          "desc": "累計天數"
+        },
+        "min_ratio": {
+          "default": 10,
+          "min": 2,
+          "max": 50,
+          "step": 1,
+          "desc": "流入是申報月收入的幾倍"
+        },
+        "min_total": {
+          "default": 300000,
+          "min": 50000,
+          "max": 5000000,
+          "step": 50000,
+          "desc": "流入下限"
+        }
+      },
+      "severity": "clamp(0.4 + log10(income_ratio / min_ratio) * 0.5, 0, 0.8)",
+      "weight": 0.35,
+      "explain": "{window_days} 天流入 {sum|wan}，是申報月收入的 {income_ratio|1} 倍（門檻 {min_ratio} 倍）",
+      "targets": []
     }
   ]
 }

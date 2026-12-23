@@ -80,7 +80,7 @@ export interface Population {
   newCustomers: Set<string>;
 }
 
-function personName(rng: Rng): string {
+export function personName(rng: Rng): string {
   return rng.pick(SURNAMES) + rng.pick(GIVEN) + rng.pick(GIVEN) + FICTIONAL;
 }
 
@@ -231,6 +231,22 @@ export function buildPopulation(config: WorldConfig, seed: number): Population {
     if (c.industry === '貿易' || c.industry === '境外公司' || rngA.chance(0.1)) addAccount('company', c.company_id, '外幣', c.city, open, isNew);
   }
 
+  // 貸款：一部分有固定收入的人有房貸或信貸（S12 的大額提前還款從這裡挑）。
+  const rngL = Rng.sub(seed, 'loans');
+  for (const p of persons) {
+    if (newCustomers.has(p.person_id) || !['上班族', '公務員', '醫師工程師', '夜市攤商'].includes(p.persona)) continue;
+    const open = startMs - rngL.int(200, 15 * 365) * DAY;
+    if (rngL.chance(0.18)) {
+      const a = addAccount('person', p.person_id, '房貸', p.city, open, false);
+      a.loan_balance = Math.round(rngL.range(1_500_000, 9_000_000) / 1000) * 1000;
+      a.channels = { online: false, atm: false };
+    } else if (rngL.chance(0.1)) {
+      const a = addAccount('person', p.person_id, '信貸', p.city, open, false);
+      a.loan_balance = Math.round(rngL.range(100_000, 900_000) / 1000) * 1000;
+      a.channels = { online: false, atm: false };
+    }
+  }
+
   // 靜止戶：從「不是主要帳戶、不是新戶」的帳戶裡挑，超過一年沒有交易。
   const firstOf = new Set<string>();
   const seen = new Set<string>();
@@ -240,7 +256,7 @@ export function buildPopulation(config: WorldConfig, seed: number): Population {
       firstOf.add(a.account_id);
     }
   }
-  const candidates = accounts.filter((a) => !firstOf.has(a.account_id) && parseDate(a.open_date) < startMs - 400 * DAY);
+  const candidates = accounts.filter((a) => !firstOf.has(a.account_id) && a.loan_balance === undefined && parseDate(a.open_date) < startMs - 400 * DAY);
   const nDormant = Math.max(1, Math.round(accounts.length * config.population.dormant_ratio));
   for (const a of rngA.sample(candidates, nDormant)) {
     a.status = '靜止戶';

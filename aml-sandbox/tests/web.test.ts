@@ -21,7 +21,7 @@ test('worker 的計算：參數被限制在網頁能跑的範圍，結果齊全'
   assert.ok(computed.world.transactions.length > 3000);
   assert.ok(computed.alerts.length > 0);
   assert.equal(computed.report.recall.total, computed.truth.instances.length);
-  assert.ok(computed.contribution && computed.contribution.rules.length === 8);
+  assert.ok(computed.contribution && computed.contribution.rules.length === 24);
   assert.deepEqual(clampParams({ preset: 'medium' as never, seed: -5, months: 99, instances: 9999 }), { preset: 'small', seed: 0, months: 6, instances: 120, difficulty: 'normal', decoyRatio: 3 });
 });
 

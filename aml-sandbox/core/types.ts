@@ -57,7 +57,7 @@ export interface Company {
   risk_rating: RiskRating;
 }
 
-export type AccountType = '活期儲蓄' | '支票存款' | '外幣' | 'OBU';
+export type AccountType = '活期儲蓄' | '支票存款' | '外幣' | 'OBU' | '房貸' | '信貸';
 export type AccountStatus = '正常' | '靜止戶' | '警示帳戶' | '結清';
 
 export interface Account {
@@ -73,6 +73,8 @@ export interface Account {
   last_activity_before_start: string;
   /** 期初餘額（模擬開始時，新戶為 0 以外的開戶存入另計）。 */
   opening_balance: number;
+  /** 貸款帳戶：模擬開始時的未償本金。 */
+  loan_balance?: number;
 }
 
 export type Direction = 'IN' | 'OUT';
@@ -106,6 +108,10 @@ export interface Txn {
   memo: string;
   invoice_value?: number;
   market_value?: number;
+  /** 貿易交易申報的商品類別。 */
+  goods_category?: string;
+  /** 跨境匯款電文上的對手戶名。 */
+  counterparty_name?: string;
 }
 
 export interface Country {

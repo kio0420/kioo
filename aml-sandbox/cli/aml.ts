@@ -13,6 +13,7 @@ import { buildIndex, runRules, validateRuleSet, type Hit, type RuleSet } from '.
 import { alertFromJson, alertToJson, buildAlerts, DEFAULT_SCORING } from '../core/scoring.ts';
 import { evaluate, ruleContribution } from '../core/eval.ts';
 import { renderStats, worldStats } from '../core/stats.ts';
+import { applyWeights, tallyRules } from '../core/calibrate.ts';
 import { dirHash, readEngineInput, readRules, readTruth, writeJson, writeWorld } from './io.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -226,6 +227,43 @@ function cmdBench(a: Args): void {
   if (failed) process.exitCode = 1;
 }
 
+function parseSeeds(v: string): number[] {
+  const m = /^(\d+)\.\.(\d+)$/.exec(v);
+  if (m) {
+    const [lo, hi] = [Number(m[1]), Number(m[2])];
+    if (hi < lo || hi - lo > 100) throw new Error('--seeds 的範圍要像 101..110，最多 100 個');
+    return Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
+  }
+  const list = v.split(',').map(Number);
+  if (list.some((x) => !Number.isInteger(x) || x < 0)) throw new Error('--seeds 要是 101..110 或 101,102,103');
+  return list;
+}
+
+function cmdCalibrate(a: Args): void {
+  const rulesPath = str(a, 'rules', DEFAULT_RULES)!;
+  const rules = loadRules(rulesPath);
+  const seeds = parseSeeds(str(a, 'seeds', '101..110')!);
+  // 校準用的種子不能和基準世界的種子重疊
+  const benchSeeds = new Set<number>();
+  for (const n of ['bench-easy', 'bench-normal', 'bench-hard']) for (const s of (JSON.parse(readFileSync(join(ROOT, 'bench', `${n}.json`), 'utf8')) as BenchDef).seeds) benchSeeds.add(s);
+  const overlap = seeds.filter((s) => benchSeeds.has(s));
+  if (overlap.length) throw new Error(`種子 ${overlap.join('、')} 是基準世界用的，校準要用別的種子`);
+  const base = JSON.parse(readFileSync(join(ROOT, 'bench', 'bench-normal.json'), 'utf8')) as BenchDef;
+  const runs = seeds.map((seed) => {
+    const { config } = buildConfig({ ...base.config, world: { ...base.config.world, seed, name: `calibrate-${seed}` } });
+    const { world, truth } = generateWorld(config);
+    return { truth, hits: runPipeline(engineInput(world), truth, rules).hits, accounts: world.accounts };
+  });
+  const tally = tallyRules(rules, runs);
+  console.log(`在 ${seeds.length} 個校準世界上統計每條規則的命中精確度（${seeds[0]}${seeds.length > 1 ? `–${seeds[seeds.length - 1]}` : ''}）：`);
+  for (const t of tally) console.log(`  ${t.rule_id}  命中 ${String(t.hits).padStart(5)}　真的 ${String(t.true_hits).padStart(5)}　權重 ${t.weight_before} → ${t.weight_after}`);
+  const out = str(a, 'out');
+  if (out) {
+    writeFileSync(out, JSON.stringify(applyWeights(rules, tally, `校準：種子 ${seeds[0]}–${seeds[seeds.length - 1]}`), null, 2) + '\n');
+    console.log(`校準後的規則集 → ${out}`);
+  }
+}
+
 function cmdCheckRules(a: Args): void {
   const path = str(a, 'rules', DEFAULT_RULES)!;
   const rs = readRules(path);
@@ -243,6 +281,7 @@ const HELP = `洗錢偵測沙盒命令列（全部是合成資料）
   run    --world out/demo [--rules rules/my.json] [--mode daily|batch] [--threshold 50]
   eval   --world out/demo [--alerts out/demo/alerts.json] [--report out/demo/report.json] [--contrib] [--capacity 20]
   bench  [--rules rules/my.json] [--seeds 3] [--only bench-easy] [--check] [--update-expected]
+  calibrate [--seeds 101..110] [--rules rules/my.json] [--out rules/calibrated.json]   權重 = 平滑後的命中精確度
   check-rules [--rules rules/my.json]
 
 例：
@@ -260,6 +299,7 @@ function main(): void {
     case 'eval': return cmdEval(a);
     case 'bench': return cmdBench(a);
     case 'check-rules': return cmdCheckRules(a);
+    case 'calibrate': return cmdCalibrate(a);
     default:
       console.log(HELP);
       if (cmd && cmd !== 'help') process.exitCode = 1;

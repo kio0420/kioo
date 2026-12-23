@@ -3,7 +3,8 @@
 
 import { DAY, addMonths, dayOfMonth, isBusinessDay, lunarNewYear, month, parseDate, startOfDay, twDate, weekday } from './calendar.ts';
 import { at, counterTime, extAccount, Ledger, roundTo, timeOfDay } from './ledger.ts';
-import { COMPANY_PROFILE, type Population } from './population.ts';
+import { COMPANY_PROFILE, personName, type Population } from './population.ts';
+import { INDUSTRY_GOODS } from './trade.ts';
 import { Rng } from './rng.ts';
 import type { Account, Company, Person } from './types.ts';
 
@@ -55,8 +56,20 @@ function monthDay(m: { start: number; end: number }, d: number): number {
   return Math.min(t, m.end - DAY);
 }
 
+/** 能正常收付的帳戶（不含靜止戶與貸款帳戶），第一個是主要帳戶。 */
 export function activeAccounts(ctx: { accountsOf: Map<string, Account[]> }, ownerId: string): Account[] {
-  return (ctx.accountsOf.get(ownerId) ?? []).filter((a) => a.status !== '靜止戶');
+  return (ctx.accountsOf.get(ownerId) ?? []).filter((a) => a.status !== '靜止戶' && a.loan_balance === undefined);
+}
+
+export function loanAccounts(ctx: { accountsOf: Map<string, Account[]> }, ownerId: string): Account[] {
+  return (ctx.accountsOf.get(ownerId) ?? []).filter((a) => a.loan_balance !== undefined);
+}
+
+const FOREIGN_WORDS = ['Apex', 'Blue Harbor', 'Crown', 'Delta', 'Evergreen', 'Golden Gate', 'Horizon', 'Ivory', 'Jade', 'Lotus', 'Meridian', 'Nova', 'Orient', 'Pacific', 'Summit'];
+
+/** 境外對手的戶名（虛構）。 */
+export function foreignName(rng: Rng): string {
+  return `${rng.pick(FOREIGN_WORDS)} ${rng.pick(['Trading', 'Holdings', 'Industries', 'Supply', 'Partners'])} Ltd.（虛構）`;
 }
 
 export function generateNormal(seed: number, pop: Population, ledger: Ledger, startDate: string, nMonths: number): void {
@@ -120,6 +133,9 @@ function genPerson(ctx: Ctx, p: Person): void {
   const landlordAcc = landlordPerson && landlordPerson.person_id !== p.person_id ? activeAccounts(ctx, landlordPerson.person_id)[0] : undefined;
   const landlordExt = rng.pick(ctx.pools.landlords);
   const merchants = rng.sample(ctx.pools.merchants, 12);
+  const home = rng.pick(ctx.pools.migrantHomes);
+  const homeAcc = `${home}-****${String(rng.int(0, 9999)).padStart(4, '0')}`;
+  const homeName = personName(rng);
   const income = p.declared_monthly_income;
   const cardRatio = rng.range(0.15, 0.45);
 
@@ -231,8 +247,8 @@ function genPerson(ctx: Ctx, p: Person): void {
     }
     if (p.persona === '外籍移工') {
       const ts = at(monthDay(m, rng.int(11, 16)), timeOfDay(rng, 'day'));
-      const home = rng.pick(ctx.pools.migrantHomes);
-      if (ok(ts)) L.add({ account: main, direction: 'OUT', amount: roundTo(income * rng.range(0.4, 0.7), 100), ts, channel: '行動銀行', type: '跨境匯款', memo: '家用匯款', cpExt: `${home}-****${String(rng.int(0, 9999)).padStart(4, '0')}`, country: home });
+
+      if (ok(ts)) L.add({ account: main, direction: 'OUT', amount: roundTo(income * rng.range(0.4, 0.7), 100), ts, channel: '行動銀行', type: '跨境匯款', memo: '家用匯款', cpExt: homeAcc, country: home, cpName: homeName });
     }
     if (p.persona === '醫師工程師' && rng.chance(0.7)) {
       const ts = at(monthDay(m, rng.int(1, 28)), timeOfDay(rng, 'day'));
@@ -247,6 +263,11 @@ function genPerson(ctx: Ctx, p: Person): void {
       const fam = familyAcc();
       const ts = at(monthDay(m, rng.int(1, 28)), timeOfDay(rng, 'day'));
       if (fam && ok(ts)) L.transfer(main, fam, roundTo(rng.lognormal(3000, 0.7), 100), ts, '行動銀行', '');
+    }
+    for (const loan of loanAccounts(ctx, p.person_id)) {
+      const ts = at(monthDay(m, 10), timeOfDay(rng, 'night'));
+      const rate = loan.type === '房貸' ? 0.0055 : 0.03;
+      if (ok(ts)) L.transfer(main, loan, roundTo(loan.loan_balance! * rate, 1), ts, '自動扣款', '貸款月付', '貸款還款');
     }
     if (second && rng.chance(0.4)) {
       const ts = at(monthDay(m, rng.int(5, 12)), timeOfDay(rng, 'day'));
@@ -315,6 +336,8 @@ function genCompany(ctx: Ctx, c: Company): void {
   const trade = c.industry === '貿易' || c.industry === '境外公司';
   const partners = rng.sample(ctx.pop.countries.filter((k) => k.fatf_status === '一般'), rng.int(2, 4)).map((k) => k.code);
   const cashBusiness = c.industry === '餐飲' || c.industry === '零售';
+  const goods = INDUSTRY_GOODS[c.industry];
+  const partnerNames = Array.from({ length: 4 }, () => foreignName(rng));
   const operator = c.responsible_person;
 
   for (const m of ctx.months) {
@@ -337,7 +360,7 @@ function genCompany(ctx: Ctx, c: Company): void {
         if (trade && fx && rng.chance(0.5)) {
           const country = rng.pick(partners);
           const invoice = amt;
-          L.add({ account: fx, direction: 'IN', amount: amt, ts, channel: 'SWIFT', type: '跨境匯款', memo: '貨款', cpExt: `${country}-****${String(rng.int(0, 9999)).padStart(4, '0')}`, country, invoice, market: invoice * rng.lognormal(1, 0.08) });
+          L.add({ account: fx, direction: 'IN', amount: amt, ts, channel: 'SWIFT', type: '跨境匯款', memo: '貨款', cpExt: `${country}-****${String(rng.int(0, 9999)).padStart(4, '0')}`, country, invoice, market: invoice * rng.lognormal(1, 0.08), goods: rng.pick(goods), cpName: rng.pick(partnerNames) });
         } else {
           L.add({ account: main, direction: 'IN', amount: amt, ts, channel: '網銀', type: rng.chance(0.15) ? '票據' : '匯款', memo: '貨款', cpExt: rng.pick(customers) });
         }
@@ -384,7 +407,7 @@ function genCompany(ctx: Ctx, c: Company): void {
       const amt = roundTo(rng.lognormal((r * vendorShare) / Math.max(1, nv), 0.5), 1);
       if (trade && fx && rng.chance(0.5)) {
         const country = rng.pick(partners);
-        L.add({ account: fx, direction: 'OUT', amount: amt, ts, channel: 'SWIFT', type: '跨境匯款', memo: '進貨', cpExt: `${country}-****${String(rng.int(0, 9999)).padStart(4, '0')}`, country, invoice: amt, market: amt * rng.lognormal(1, 0.08) });
+        L.add({ account: fx, direction: 'OUT', amount: amt, ts, channel: 'SWIFT', type: '跨境匯款', memo: '進貨', cpExt: `${country}-****${String(rng.int(0, 9999)).padStart(4, '0')}`, country, invoice: amt, market: amt * rng.lognormal(1, 0.08), goods: rng.pick(goods), cpName: rng.pick(partnerNames) });
       } else {
         L.add({ account: main, direction: 'OUT', amount: amt, ts, channel: '網銀', type: '匯款', memo: '貨款', cpExt: rng.pick(vendors) });
       }
