@@ -130,9 +130,23 @@ export type PendingEvent =
   | { kind: 'incident'; id: string };
 
 /** 劇情事件：由遊戲狀態引發，選項在 stories.ts。其餘欄位是事件的主角。 */
-export type StoryId = 'court' | 'newparty' | 'ambition' | 'trolls';
+export type StoryId = 'court' | 'newparty' | 'ambition' | 'trolls' | 'disaster' | 'refugees' | 'tradewar' | 'meddling' | 'backing';
 export interface StoryEvent { kind: 'story'; id: StoryId; group?: GroupId; minister?: MinisterId; policy?: string; place?: string }
-export type BulletinId = 'duel-won' | 'duel-lost';
+export type BulletinId = 'duel-won' | 'duel-lost' | 'deal-broken' | 'aid';
+
+export type PowerId = 'north' | 'ocean' | 'east';
+export interface World {
+  /** relation 是 0 到 100 的外交關係 */
+  powers: Record<PowerId, { relation: number; deal: boolean; tariff: boolean }>;
+  /** 本月的外交行程已經用掉 */
+  met: boolean;
+  /** 外國介入這次選舉的影響（得票率百分點） */
+  meddle: number;
+}
+export interface Regions {
+  /** 選區 id → 地方對政府的好感（得票率百分點），每月消退 */
+  mood: Record<string, number>;
+}
 
 export type MediaId = 'public' | 'tycoon' | 'web';
 export interface Press {
@@ -191,6 +205,8 @@ export interface Politics {
   soothed: FactionId[];
   market: Market;
   press: Press;
+  world: World;
+  regions: Regions;
   /** 上個月被國會否決的法案，可以覆議 */
   rejected: string[];
   /** 本月已經送回覆議的法案 */
@@ -321,6 +337,8 @@ export interface ElectionResult {
   tactics: number;
   platform: number;
   rival: number;
+  /** 地方民心與外國介入。舊存檔的報告沒有這個欄位 */
+  local?: number;
   /** 執政陣營得票率 = 以上全部相加 */
   share: number;
   seats: Record<PartyId, number>;

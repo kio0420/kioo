@@ -163,7 +163,7 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
     map.paint(shares, id, !isBlind());
     detail.replaceChildren(
       h('div', null, h('strong', null, isBlind() ? d.name : `${d.name}　${percent(shares[id])}`),
-        h('span', null, `${standing(shares[id]).text}，占全國 ${Math.round(d.weight)}% 選票${bonus > 0 ? `，地方加成 ${signed(bonus)}` : ''}`)),
+        h('span', null, `${standing(shares[id]).text}，占全國 ${Math.round(d.weight)}% 選票${Math.abs(bonus) >= 0.05 ? `，地方加成 ${signed(bonus)}` : ''}`)),
       h('button', { type: 'button', class: 'primary', disabled: left === 0 || !canAffordStop(state), onclick: () => update(campaignIn(state, id), id) }, visitLabel));
     drawPlays();
   }
@@ -182,7 +182,7 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
   const line = trend(state);
   const cost = promiseCost(state);
   const note = lastPlay(state);
-  const parts = ([['拜票', effect.rally], ['手牌', effect.tactics], ['政見', effect.platform], ['對手攻勢', effect.rival], ['投機觀感', state.electionPenalty]] as const)
+  const parts = ([['拜票', effect.rally], ['手牌', effect.tactics], ['政見', effect.platform], ['對手攻勢', effect.rival], ['地方與外國', effect.local], ['投機觀感', state.electionPenalty]] as const)
     .filter(([, n]) => Math.abs(n) >= 0.05).map(([name, n]) => `${name} ${signed(n)}`).join('，');
 
   return h('div', { class: 'campaign war' },
@@ -250,7 +250,7 @@ export function electionNight(state: GameState, result: ElectionResult): HTMLEle
   const skip = h('button', { type: 'button', class: 'plain', onclick: () => reveal(order.length) }, '直接看結果');
   const seats = campSeats(state.parties);
   const parts = [`支持度 ${percent(result.support)}`, ...([['拜票', result.rally], ['手牌', result.tactics], ['政見', result.platform],
-    ['對手攻勢', result.rival], ['投機觀感', result.penalty], ['選情波動', result.swing]] as const)
+    ['對手攻勢', result.rival], ['地方與外國', result.local ?? 0], ['投機觀感', result.penalty], ['選情波動', result.swing]] as const)
     .filter(([, n]) => Math.abs(n) >= 0.05).map(([name, n]) => `${name} ${signed(n)}`)].join('，');
   const final = h('div', { class: 'final' }, hemicycle(result.seats), partyRows(result.seats, ' 席'), h('p', { class: 'hint' }, `${parts}。`));
   const title = h('h2', null, '開票中');

@@ -1,8 +1,10 @@
 import { CONFIG } from './config';
 import { amend, strikeDown } from './court';
 import { appoint, MINISTERS, random } from './politics';
-import type { GameState, GroupId, MinisterId, Outcome, StoryEvent, StoryId } from './types';
+import { createNation } from './nation';
+import type { GameState, GroupId, MinisterId, Outcome, PowerId, StoryEvent, StoryId } from './types';
 import { GROUPS } from './types';
+import { changeMood, hostile, POWERS, shiftRelation } from './world';
 
 export interface StoryChoice { id: string; capital?: number; outcome: Outcome; run?: (state: GameState) => void }
 
@@ -69,6 +71,39 @@ const STORIES: Record<StoryId, (state: GameState, event: StoryEvent) => StoryCho
     } },
     { id: 'scapegoat', capital: 2, outcome: { effects: { trust: -1 }, reactions: { youth: -1 } }, run: (s) => { s.politics!.press.trollHeat /= 2; } },
   ],
+  disaster: (_state, { place }) => [
+    { id: 'allout', capital: 1, outcome: { effects: { treasury: -5, stability: 1 } }, run: (s) => changeMood(s, place!, 8) },
+    { id: 'standard', outcome: { effects: { treasury: -2, stability: -1 } }, run: (s) => changeMood(s, place!, -1) },
+    { id: 'blame', outcome: { effects: { trust: -2, stability: -2 } }, run: (s) => changeMood(s, place!, -9) },
+  ],
+  refugees: () => [
+    { id: 'open', outcome: { effects: { treasury: -4, liberty: 2, stability: -3 }, reactions: { youth: 4, rural: -3, labor: -2 } }, run: (s) => {
+      shiftRelation(s, 'ocean', 10);
+      s.scheduled.push({ due: s.month + 9, source: 'refugee-workers', then: { effects: { economy: 4, treasury: 2 } } });
+    } },
+    { id: 'quota', outcome: { effects: { treasury: -2, stability: -1 }, reactions: { rural: -1, youth: 1 } }, run: (s) => {
+      shiftRelation(s, 'ocean', 3);
+      s.scheduled.push({ due: s.month + 9, source: 'refugee-workers', then: { effects: { economy: 1 } } });
+    } },
+    { id: 'closed', outcome: { effects: { liberty: -4, stability: 2 }, reactions: { rural: 2, public: 2, youth: -4 } }, run: (s) => shiftRelation(s, 'ocean', -12) },
+  ],
+  tradewar: (_state, { place }) => [
+    { id: 'yield', outcome: { effects: { trust: -1 }, reactions: { labor: -2, business: 1 } }, run: (s) => {
+      s.politics!.world.powers[place as PowerId].tariff = false;
+      shiftRelation(s, place as PowerId, 8);
+    } },
+    { id: 'hold', outcome: { effects: { economy: -3 }, reactions: { business: -3, labor: 1 } }, run: (s) => shiftRelation(s, place as PowerId, -5) },
+    { id: 'subsidy', outcome: { effects: { treasury: -5 }, reactions: { rural: 2, business: 1 } } },
+  ],
+  meddling: (_state, { place }) => [
+    { id: 'expose', capital: 2, outcome: { effects: { trust: 1, stability: -1 } }, run: (s) => shiftRelation(s, place as PowerId, -5) },
+    { id: 'retaliate', outcome: { effects: { stability: -2, economy: -1 }, reactions: { public: 2 } }, run: (s) => { shiftRelation(s, place as PowerId, -12); s.politics!.world.meddle -= 1; } },
+    { id: 'silence', outcome: { effects: { checks: -1 } }, run: (s) => { s.politics!.world.meddle -= 3; } },
+  ],
+  backing: (_state, { place }) => [
+    { id: 'accept', outcome: { effects: { checks: -4, liberty: -1 } }, run: (s) => { s.politics!.world.meddle += 3; } },
+    { id: 'refuse', outcome: { effects: { trust: 1, checks: 1 } }, run: (s) => shiftRelation(s, place as PowerId, -6) },
+  ],
 };
 export const STORY_IDS = Object.keys(STORIES) as StoryId[];
 
@@ -90,12 +125,24 @@ export function tellStory(state: GameState): void {
   const politics = state.politics!;
   const next = state.month + 1;
   for (const g of GROUPS) politics.grievance[g] = state.groups[g].support < CONFIG.newParty.below ? politics.grievance[g] + 1 : Math.max(0, politics.grievance[g] - 1);
-  if (politics.events.length > 0 || state.electionMonth !== null) return;
+  if (politics.events.length > 0) return;
   const quiet = (key: string) => next >= (politics.quietUntil[key] ?? 0);
   const push = (event: Omit<StoryEvent, 'kind'>, key: string, gap: number) => {
     politics.events.push({ kind: 'story', ...event });
     politics.quietUntil[key] = next + gap;
   };
+  if (state.electionMonth !== null) {
+    // 競選期最後一個月，敵視或友好的強權可能插手選舉。
+    const foe = hostile(state)[0];
+    const friend = POWERS.find((id) => politics.world.powers[id].relation >= CONFIG.world.allyAt + 5);
+    if (foe && random(state) < 0.6) push({ id: 'meddling', place: foe }, 'meddling', 0);
+    else if (friend && random(state) < 0.4) push({ id: 'backing', place: friend }, 'backing', 0);
+    return;
+  }
+  if (politics.crisis?.id === 'refugees' && quiet('refugees')) {
+    push({ id: 'refugees' }, 'refugees', 6);
+    return;
+  }
   if (politics.suit) {
     push({ id: 'court', policy: politics.suit }, 'court', 0);
     politics.suit = null;
@@ -110,6 +157,16 @@ export function tellStory(state: GameState): void {
   }
   if (politics.press.trollHeat > 0 && quiet('trolls') && random(state) < politics.press.trollHeat / CONFIG.press.exposeScale) {
     push({ id: 'trolls' }, 'trolls', 6);
+    return;
+  }
+  const target = POWERS.find((id) => politics.world.powers[id].tariff);
+  if (target && quiet('tradewar') && random(state) < 0.2) {
+    push({ id: 'tradewar', place: target }, 'tradewar', 9);
+    return;
+  }
+  if (quiet('disaster') && random(state) < CONFIG.regions.disaster) {
+    const nation = createNation(state.seed);
+    push({ id: 'disaster', place: nation[Math.floor(random(state) * nation.length)].id }, 'disaster', 6);
     return;
   }
   const star = [...MINISTERS].sort((a, b) => politics.cabinet[b].fame - politics.cabinet[a].fame)[0];

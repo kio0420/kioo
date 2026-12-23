@@ -15,10 +15,11 @@ import { hemicycle } from './hemicycle';
 import { directionText, GROUP_NAMES, leanText, MINISTER_NAMES, monthText, partyName, SHORT_NAMES, signed, STAT_NAMES, TIER_NAMES } from './labels';
 import { pressPanel } from './press';
 import { polarizationRadar } from './radar';
+import { worldPanel } from './world';
 import { STORY_TEXT } from './story-events';
 import { FACTION_TEXT, SCENARIO_TEXT } from './story-text';
 
-export type Tab = 'war' | 'bills' | 'parliament' | 'economy' | 'society' | 'cabinet';
+export type Tab = 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'society' | 'cabinet';
 /** 選卡畫面的暫時狀態。重畫時傳回同一份，選好的政策、分頁與捲動位置都不會丟失。 */
 export interface DeskView { picked: Set<string>; tab: Tab; bill?: string; district?: string }
 export const newView = (state: GameState): DeskView => ({ picked: new Set(), tab: isCampaign(state) ? 'war' : 'bills' });
@@ -353,11 +354,11 @@ export function deskView(desk: Desk): HTMLElement {
   };
   drawParliament();
 
-  const names: Record<Tab, string> = { war: '選戰', bills: '提案', parliament: '國會', economy: '財經', society: '社會', cabinet: '內閣' };
+  const names: Record<Tab, string> = { war: '選戰', bills: '提案', parliament: '國會', economy: '財經', world: '外交', society: '社會', cabinet: '內閣' };
   const panels: Partial<Record<Tab, HTMLElement>> = {
     ...(isCampaign(state) ? { war: h('div', null, campaignPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district)) } : {}),
     bills: billsPanel(desk, picked, toggle),
-    parliament, ...(state.politics ? { economy: h('div', null, economyPanel(state, desk.update)) } : {}), society: h('div', null, societyPanel(desk)),
+    parliament, ...(state.politics ? { economy: h('div', null, economyPanel(state, desk.update)), world: h('div', null, worldPanel(state, desk.update)) } : {}), society: h('div', null, societyPanel(desk)),
     ...(state.politics ? { cabinet: h('div', null, cabinetPanel(desk)) } : {}),
   };
   const keys = Object.keys(panels) as Tab[];
@@ -384,7 +385,7 @@ export function deskView(desk: Desk): HTMLElement {
   const goal = state.scenario?.done === null
     && h('p', { class: 'goal' }, h('strong', null, `${SCENARIO_TEXT[state.scenario.id].name}　`), `${SCENARIO_TEXT[state.scenario.id].goal}（還有 ${SCENARIOS[state.scenario.id].goal.by - state.month + 1} 個月）`);
   main.append(...[goal, alarm, debt].filter((x): x is HTMLElement => !!x), nav, ...(panels.war ? [panels.war] : []), h('div', { class: 'col' }, panels.bills), h('div', { class: 'col' }, parliament, panels.society),
-    h('div', { class: 'col' }, event, panels.cabinet, panels.economy), h('div', { class: 'bar' }, count, send));
+    h('div', { class: 'col' }, event, panels.cabinet, panels.economy, panels.world), h('div', { class: 'bar' }, count, send));
   draw();
   return main;
 }

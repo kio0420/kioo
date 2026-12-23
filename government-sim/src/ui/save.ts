@@ -1,4 +1,4 @@
-import { AXES, calmFactions, CONFIG, createMarket, politicsExtras, MEDIA, STORY_IDS, CRISIS_IDS, FACTION_IDS, GROUPS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
+import { AXES, calmFactions, CONFIG, createMarket, politicsExtras, MEDIA, POWERS, STORY_IDS, CRISIS_IDS, FACTION_IDS, GROUPS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
 import type { GameState, MonthReport } from '../engine';
 import { INCIDENT_BY_ID } from './content';
 import { BULLETIN_TEXT } from './story-events';
@@ -45,6 +45,8 @@ function isPolitics(v: unknown): boolean {
       || (x.kind === 'revolt' && isFaction(x.faction)) || (x.kind === 'protest' && isGroup(x.group)) || (x.kind === 'story' && STORY_IDS.some((s) => s === x.id) && (x.group === undefined || isGroup(x.group)) && (x.minister === undefined || isMinister(x.minister)) && (x.policy === undefined || isStr(x.policy)) && (x.place === undefined || isStr(x.place)))
       || (x.kind === 'incident' && INCIDENT_BY_ID.has(String(x.id)))))
     && isDict(v.press) && isDict(v.press.camps) && MEDIA.every((m) => isNum((v.press as { camps: Dict }).camps[m])) && listOf(v.press.worked, isStr) && isNum(v.press.trollHeat)
+    && isDict(v.world) && isNum(v.world.meddle) && isDict(v.world.powers) && POWERS.every((id) => { const x = ((v.world as Dict).powers as Dict)[id]; return isDict(x) && isNum(x.relation); })
+    && isDict(v.regions) && isDict(v.regions.mood) && isNumbers(v.regions.mood)
     && listOf(v.rejected, isStr) && listOf(v.overrides, isStr) && (v.suit === null || isStr(v.suit)) && isDict(v.grievance) && GROUPS.every((g) => isNum((v.grievance as Dict)[g]))
     && (v.party === null || (isDict(v.party) && isGroup(v.party.group))) && listOf(v.bulletins, isNews)
     && isMarket(v.market) && FACTION_IDS.every((id) => isDict(v.factions) && isNum(v.factions[id])) && listOf(v.soothed, isFaction)
@@ -125,7 +127,7 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
 function isElection(v: unknown): boolean {
   if (!isDict(v) || typeof v.won !== 'boolean') return false;
   const { seats } = v;
-  return [v.support, v.swing, v.penalty, v.rally, v.tactics, v.platform, v.rival, v.share].every(isNum) && isDict(seats) && PARTIES.every((p) => isNum(seats[p]))
+  return [v.support, v.swing, v.penalty, v.rally, v.tactics, v.platform, v.rival, v.share].every(isNum) && (v.local === undefined || isNum(v.local)) && isDict(seats) && PARTIES.every((p) => isNum(seats[p]))
     && isDict(v.districts) && Object.values(v.districts).every(isNum);
 }
 

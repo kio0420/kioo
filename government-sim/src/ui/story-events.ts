@@ -1,9 +1,9 @@
-import { duelOdds } from '../engine';
-import type { BulletinId, GameState, GroupId, StoryEvent, StoryId } from '../engine';
+import { createNation, duelOdds } from '../engine';
+import type { BulletinId, GameState, GroupId, PowerId, StoryEvent, StoryId } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import type { EventText } from './events-text';
-import { MINISTER_NAMES, SHORT_NAMES } from './labels';
+import { MINISTER_NAMES, POWER_NAMES, SHORT_NAMES } from './labels';
 
 /** 不滿的群體自組政黨時的黨名。 */
 export const NEW_PARTY_NAMES: Record<GroupId, string> = {
@@ -43,15 +43,60 @@ export const STORY_TEXT: Record<StoryId, { kicker: string; sources: string[]; of
       choices: [{ label: '承認並道歉', note: '痛一次，痕跡全部清掉。' }, { label: '全盤否認', note: '公共電視與網路媒體不會放過你。' }, { label: '推給外包廠商', note: '損失最小，但痕跡只清掉一半。' }],
     }),
   },
+  disaster: {
+    kicker: '地方災情', sources: ['全力救災', '照程序救災', '怪罪地方政府'],
+    of: (s, e) => {
+      const nation = createNation(s.seed);
+      const index = Math.max(0, nation.findIndex((d) => d.id === e.place));
+      const [title, text, scene] = DISASTERS[index % DISASTERS.length];
+      return { title: `${nation[index].name}${title}`, scene, text, choices: [
+        { label: '總理坐鎮，全力救災', note: `${nation[index].name}會記得很久，下次投票大幅加分。` }, { label: '照程序撥款', note: '該給的都給，沒有人特別感謝。' }, { label: '說是地方政府的責任', note: `不花錢，但${nation[index].name}會用選票回答。` }] };
+    },
+  },
+  refugees: {
+    kicker: '邊境政策', sources: ['開放邊境', '設定難民名額', '關閉邊境'],
+    of: () => ({
+      title: '邊境該不該開', scene: 'tents', text: '臨時營區已經住滿，國際組織、邊境居民與軍方都在等你決定。',
+      choices: [{ label: '開放收容', note: '短期花費大。九個月後，投入工作的人會帶動經濟。' }, { label: '設定名額', note: '每月收一定人數，誰都不完全滿意。' }, { label: '關閉邊境', note: '邊境安靜了，大洋聯盟公開譴責。' }],
+    }),
+  },
+  tradewar: {
+    kicker: '貿易戰', sources: ['取消關稅', '堅持關稅', '補貼受害產業'],
+    of: (_s, e) => ({
+      title: `${POWER_NAMES[e.place as PowerId]}報復`, scene: 'trade', text: `${POWER_NAMES[e.place as PowerId]}對我國農產品與零件加徵關稅，貨櫃在港口疊到第七層。`,
+      choices: [{ label: '取消關稅', note: '關係回溫，工會說你軟腳。' }, { label: '硬撐到底', note: '看誰先受不了。' }, { label: '補貼受害產業', note: '錢包先痛，民間比較不痛。' }],
+    }),
+  },
+  meddling: {
+    kicker: '選舉干預', sources: ['公布干預證據', '驅逐外交官', '壓下干預消息'],
+    of: (_s, e) => ({
+      title: `${POWER_NAMES[e.place as PowerId]}介入選舉`, scene: 'surveillance', text: `情報單位發現，${POWER_NAMES[e.place as PowerId]}出錢買下上千個廣告帳號，專門放你的假消息。`,
+      choices: [{ label: '公布全部證據', note: '選民看得到源頭，假消息失效。' }, { label: '驅逐外交官', note: '關係大壞，得票率仍少 1 個百分點。' }, { label: '壓下來不說', note: '怕引起恐慌，得票率少 3 個百分點。' }],
+    }),
+  },
+  backing: {
+    kicker: '選舉干預', sources: ['接受外國助選', '拒絕外國助選'],
+    of: (_s, e) => ({
+      title: `${POWER_NAMES[e.place as PowerId]}想幫你一把`, scene: 'trade', text: `大使私下表示，${POWER_NAMES[e.place as PowerId]}願意在投票前宣布一筆大投資，並替你說幾句好話。`,
+      choices: [{ label: '點頭答應', note: '得票率多 3 個百分點，但主權與制衡都讓了一步。' }, { label: '婉拒', note: '守住底線，對方有點不高興。' }],
+    }),
+  },
 };
+const DISASTERS: [string, string, string][] = [
+  ['水災', '一夜之間降下半年的雨量，堤防潰決，三個村子只剩屋頂。', 'quake'], ['工廠大火', '化學工廠燒了一整晚，黑煙蓋過市中心，附近學校全部停課。', 'labor'],
+  ['土石流', '山坡整片滑落，唯一的聯外道路被埋，直升機正在空投物資。', 'quake'], ['大停水', '水庫見底，居民提著水桶排隊，醫院開始限制手術。', 'environment'],
+];
 
 export const storySource = (source: string): string | null => {
   const [, id, choice] = source.split('-');
-  const index = { court: ['accept', 'amend', 'defy'], newparty: ['ally', 'ignore', 'smear'], ambition: ['promise', 'demote', 'duel'], trolls: ['admit', 'deny', 'scapegoat'] }[id as StoryId]?.indexOf(choice) ?? -1;
+  const index = { court: ['accept', 'amend', 'defy'], newparty: ['ally', 'ignore', 'smear'], ambition: ['promise', 'demote', 'duel'], trolls: ['admit', 'deny', 'scapegoat'],
+    disaster: ['allout', 'standard', 'blame'], refugees: ['open', 'quota', 'closed'], tradewar: ['yield', 'hold', 'subsidy'], meddling: ['expose', 'retaliate', 'silence'], backing: ['accept', 'refuse'] }[id as StoryId]?.indexOf(choice) ?? -1;
   return index < 0 ? null : STORY_TEXT[id as StoryId].sources[index];
 };
 
 export const BULLETIN_TEXT: Record<BulletinId, { title: string; good: boolean; scene: string; text: (name: string) => string }> = {
   'duel-won': { title: '總理保住黨主席', good: true, scene: 'vote', text: (n) => `黨員投票結果出爐，${n}在台上和你握手。黨內暫時沒有第二個聲音。` },
   'duel-lost': { title: '總理輸掉黨主席選舉', good: false, scene: 'vote', text: (n) => `${n}當選黨主席。你還是總理，但 4 名議員退黨，政治資本少了一半。` },
+  'deal-broken': { title: '貿易協定破裂', good: false, scene: 'trade', text: (n) => `關係持續惡化，${POWER_NAMES[n as PowerId]}宣布退出貿易協定。` },
+  aid: { title: '盟友伸出援手', good: true, scene: 'trade', text: (n) => `${POWER_NAMES[n as PowerId]}派出專家與物資，危機應變進度先加 1 點。` },
 };
