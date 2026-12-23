@@ -83,7 +83,13 @@ function serve() {
 }
 
 const failures = [];
-const check = (ok, msg) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${msg}`); if (!ok) failures.push(msg); };
+const check = (ok, msg) => {
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${msg}`);
+  if (ok) return;
+  failures.push(msg);
+  // On GitHub Actions, also as an annotation, so the failing check shows on the PR without the log
+  if (process.env.GITHUB_ACTIONS) console.log(`::error::${String(msg).replace(/[\r\n%]/g, ' ')}`);
+};
 
 async function main() {
   const server = await serve();
