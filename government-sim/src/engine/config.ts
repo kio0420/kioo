@@ -2,7 +2,7 @@ import type { GroupId, GroupState, PartyId, PartyState, Stats } from './types';
 
 /** 所有門檻、係數與開局數值。平衡調整只改這個檔案。 */
 export const CONFIG = {
-  saveVersion: 4,
+  saveVersion: 5,
   picksPerMonth: 5,
   termMonths: 48,
   /** 累計執政滿這麼多個月就是執政圓滿 */
@@ -65,10 +65,23 @@ export const CONFIG = {
   upkeep: 2,
   /** 政治資本：遊說與收拾殘局用 */
   /**
-   * 臨陣倒戈：法案與改革每次進提案時，有 chance 的機率少掉 min～max 票；
-   * 政府信任低於 calmTrust 時，每低 perVote 點再多跑一票。沒有這條，預設國會的一般法案必過，遊說沒有用處。
+   * 黨內派系的不滿（0 到 100）。跑票機率 = base + 不滿 × perAnger + 立場（不合、中立、相合）+ 信任不足的部分。
+   * 沒有派系跑票，預設國會的一般法案必過，遊說沒有用處。
    */
-  dissent: { chance: 0.6, min: 3, max: 12, calmTrust: 50, perVote: 5 },
+  factions: {
+    startAnger: 35,
+    drift: 0.06,
+    weight: { measure: 1.5, law: 5, reform: 10 },
+    worryTrust: 40,
+    rebel: { base: 0.08, perAnger: 0.005, side: [0.25, 0.05, -0.05], calmTrust: 50, perTrust: 0.01, votes: [3, 9] },
+    crossBelow: 45,
+    crossChance: 0.3,
+    crossVotes: [2, 4],
+    soothe: { capital: 2, crossCapital: 3, crossVotes: 3, calm: 25, envy: 7 },
+    revoltAt: 85,
+    revoltGap: 10,
+    expelSeats: [5, 8],
+  } as const,
   capital: { start: 8, monthly: 1, trustBonus: 55, max: 20 },
   cabinet: {
     ability: [40, 92] as const,
@@ -85,6 +98,8 @@ export const CONFIG = {
     scandalGap: 5,
     probeMonths: 3,
     /** 清廉度減掉這個值，就是查無實據的機率（%） */
+    /** 轉移話題後，事情在 probeMonths 個月後又被翻出來的機率 */
+    divertBackfire: 0.35,
     probeLuck: 30,
   },
   protest: {

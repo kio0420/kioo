@@ -1,5 +1,7 @@
 import { campSeats, isCampaign } from './election';
 import { CONFIG } from './config';
+import { calmFactions, dissentOf, expel, revolting, updateFactions } from './factions';
+import { LEADERS } from './leaders';
 import { nextRandom } from './rng';
 import { conditionHolds } from './schedule';
 import { policyReaction } from './settle';
@@ -30,15 +32,16 @@ export function appoint(state: GameState): Minister {
   const pick = (list: string[]) => list[Math.floor(random(state) * list.length)];
   return {
     name: pick(SURNAMES) + pick(GIVEN), face: Math.floor(random(state) * 1000),
-    ability: between(state, CONFIG.cabinet.ability), integrity: between(state, CONFIG.cabinet.integrity), settledFrom: 0,
+    ability: between(state, CONFIG.cabinet.ability), settledFrom: 0,
+    integrity: Math.max(0, between(state, CONFIG.cabinet.integrity) + (state.leader ? LEADERS[state.leader].integrity ?? 0 : 0)),
   };
 }
 
 export function createPolitics(state: GameState): Politics {
   return {
-    capital: CONFIG.capital.start,
+    capital: CONFIG.capital.start + (state.leader ? LEADERS[state.leader].capital : 0),
     cabinet: Object.fromEntries(MINISTERS.map((id) => [id, appoint(state)])) as Record<MinisterId, Minister>,
-    deals: {}, dissent: {}, events: [], decisions: [], changes: [], crisis: null, nextCrisis: between(state, CONFIG.crisis.firstMonth), unrest: [], probes: [],
+    deals: {}, factions: calmFactions(), dissent: {}, soothed: [], events: [], decisions: [], changes: [], crisis: null, nextCrisis: between(state, CONFIG.crisis.firstMonth), unrest: [], probes: [],
     quietUntil: {}, seen: [], regime: 'democracy', shift: { to: 'democracy', months: 0 },
     tally: { scandals: 0, protests: 0, crises: 0, crisesSolved: 0, sacked: 0 },
   };
@@ -123,17 +126,10 @@ export const publicAppeal = (state: GameState, policy: Policy) =>
 
 /** 動員民意只有在多數人支持這張法案時才有用，否則會幫倒忙。 */
 export const lobbyVotes = (state: GameState, policy: Policy, id: LobbyId) =>
-  (id === 'rally' && publicAppeal(state, policy) <= 0 ? -LOBBY.rally.votes : LOBBY[id].votes);
+  (id === 'rally' && publicAppeal(state, policy) <= 0 ? -LOBBY.rally.votes : LOBBY[id].votes + (id === 'decree' || !state.leader ? 0 : LEADERS[state.leader].lobbyVotes ?? 0));
 
-/** 這張法案本月有幾票臨陣倒戈。 */
-export function rollDissent(state: GameState): number {
-  const { chance, min, max, calmTrust, perVote } = CONFIG.dissent;
-  if (random(state) >= chance) return 0;
-  return between(state, [min, max]) + Math.floor(Math.max(0, calmTrust - state.stats.trust) / perVote);
-}
-
-/** 遊說換來的票，扣掉臨陣倒戈的票。表決與預估都用這個數字。 */
-export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) - (state.politics?.dissent[policy.id] ?? 0);
+/** 遊說換來的票，加上各派系的意外票數。表決與預估都用這個數字。 */
+export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy);
 
 export const dealVotes = (state: GameState, policy: Policy) =>
   (state.politics?.deals[policy.id] ?? []).reduce((sum, id) => sum + lobbyVotes(state, policy, id), 0);
@@ -160,7 +156,7 @@ export function lobbyFor(previous: GameState, policy: Policy, id: LobbyId): Game
 
 // ---- 突發事件 ----
 
-export interface EventChoice { id: string; capital?: number; outcome: Outcome; effect?: 'sack' | 'probe' | 'unrest' | 'crackdown' }
+export interface EventChoice { id: string; capital?: number; outcome: Outcome; effect?: 'sack' | 'probe' | 'divert' | 'concede' | 'expel' | 'defy' | 'unrest' | 'crackdown' }
 
 const PROTEST_COST: Record<GroupId, Outcome['effects']> = {
   labor: { economy: -2 }, middle: { trust: -1 }, youth: { stability: -2 }, rural: { stability: -1 }, public: { stability: -2 }, business: { economy: -3 },
@@ -176,13 +172,22 @@ export function eventChoices(state: GameState, event: PendingEvent, incidents: I
     return [
       { id: 'sack', capital: 2, effect: 'sack', outcome: { effects: { treasury: -3 * scale, stability: -1, trust: 2 }, reactions: { middle: 1 } } },
       { id: 'back', outcome: { effects: { trust: -3 * scale, checks: -2 }, reactions: { middle: -3 * scale, youth: -3 * scale, public: 1 } } },
-      ...(event.grave ? [] : [{ id: 'probe', effect: 'probe' as const, outcome: { effects: { checks: 2, stability: -1 }, reactions: { middle: -1 } } }]),
+      ...(event.grave ? [] : [{ id: 'probe', effect: 'probe' as const, outcome: { effects: { checks: 2, stability: -1 }, reactions: { middle: -1 } } },
+        { id: 'divert', effect: 'divert' as const, outcome: { effects: { treasury: -4, checks: -4 } } }]),
+    ];
+  }
+  if (event.kind === 'revolt') {
+    return [
+      { id: 'concede', capital: 3, effect: 'concede', outcome: { effects: { treasury: -4, checks: -1 } } },
+      { id: 'expel', effect: 'expel', outcome: { effects: { stability: -2, trust: 1 } } },
+      { id: 'defy', effect: 'defy', outcome: { effects: { trust: -4 } } },
     ];
   }
   const { group } = event;
+  const bonus = state.leader ? LEADERS[state.leader].talkBonus ?? 0 : 0;
   const others = GROUPS.filter((g) => g !== group && state.groups[g].support >= 45);
   return [
-    { id: 'talk', capital: 1, outcome: { effects: { treasury: -4 }, reactions: { [group]: 7, ...(others.length > 0 ? { [others[0]]: -1 } : {}) } } },
+    { id: 'talk', ...(bonus > 0 ? {} : { capital: 1 }), outcome: { effects: { treasury: -4 }, reactions: { [group]: 7 + bonus, ...(others.length > 0 ? { [others[0]]: -1 } : {}) } } },
     { id: 'ignore', effect: 'unrest', outcome: { effects: { ...PROTEST_COST[group], trust: -2 } } },
     { id: 'crackdown', effect: 'crackdown', outcome: { effects: { liberty: -5, checks: -2, stability: 4 }, reactions: { [group]: -4, ...(group === 'youth' ? {} : { youth: -3 }) } } },
   ];
@@ -207,6 +212,13 @@ export function resolveEvent(previous: GameState, index: number, choiceId: strin
       politics.tally.sacked += 1;
     }
     if (choice.effect === 'probe') politics.probes.push({ minister: event.minister, source: event.source, due: state.month + CONFIG.cabinet.probeMonths });
+  }
+  if (choice.effect === 'divert' && event.kind === 'scandal') {
+    politics.probes.push({ minister: event.minister, source: event.source, due: state.month + CONFIG.cabinet.probeMonths, diverted: true });
+  }
+  if (event.kind === 'revolt') {
+    politics.factions[event.faction] = choice.effect === 'defy' ? 70 : CONFIG.factions.startAnger;
+    if (choice.effect === 'expel') expel(state);
   }
   if (event.kind === 'protest') {
     if (choice.effect === 'unrest') politics.unrest.push({ group: event.group, until: state.month + CONFIG.protest.unrestMonths });
@@ -275,8 +287,8 @@ export function afterEnacted(state: GameState, enacted: Policy[], news: News[]):
     politics.quietUntil.scandal = state.month + CONFIG.cabinet.scandalGap;
   }
   if (politics.crisis) {
-    const { id, relief, until } = politics.crisis;
-    if (relief >= CONFIG.crisis.reliefNeeded) {
+    const { id, relief, until, need } = politics.crisis;
+    if (relief >= need) {
       politics.crisis = null;
       politics.tally.crisesSolved += 1;
       politics.capital = Math.min(CONFIG.capital.max, politics.capital + CONFIG.crisis.solvedCapital);
@@ -292,6 +304,8 @@ export function afterEnacted(state: GameState, enacted: Policy[], news: News[]):
   }
   for (const u of politics.unrest) apply(state, { effects: { trust: -1, stability: -1 } }, `unrest-${u.group}`);
   politics.unrest = politics.unrest.filter((u) => u.until > state.month);
+  if (state.leader && LEADERS[state.leader].monthly) apply(state, LEADERS[state.leader].monthly!, `leader-${state.leader}`);
+  updateFactions(state, enacted);
 }
 
 function currentRegime({ stats }: GameState): Regime {
@@ -301,11 +315,20 @@ function currentRegime({ stats }: GameState): Regime {
 }
 
 /** 月底：發放政治資本、檢查政體，並決定下個月的突發事件。month 還是剛結算完的月份。 */
+/** 開始一場危機並排定下一場，不套用開場衝擊。scale 放大持續時間與需要的應變。 */
+export function startCrisis(state: GameState, id: CrisisId, from = state.month, scale = 1): void {
+  const politics = state.politics!;
+  politics.crisis = { id, until: from + CONFIG.crisis.months * scale - 1, relief: 0, need: CONFIG.crisis.reliefNeeded * scale };
+  politics.nextCrisis = from + CONFIG.crisis.months * scale + between(state, CONFIG.crisis.gap);
+  politics.tally.crises += 1;
+}
+
 export function prepareNextMonth(state: GameState, incidents: Incident[], news: News[]): void {
   const politics = state.politics!;
   const next = state.month + 1;
   politics.deals = {};
   politics.dissent = {};
+  politics.soothed = [];
   politics.capital = Math.min(CONFIG.capital.max, politics.capital + CONFIG.capital.monthly + (state.stats.trust >= CONFIG.capital.trustBonus ? 1 : 0));
 
   const regime = currentRegime(state);
@@ -316,7 +339,9 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   }
 
   for (const probe of politics.probes.filter((p) => p.due <= next)) {
-    if (random(state) * 100 < politics.cabinet[probe.minister].integrity - CONFIG.cabinet.probeLuck) {
+    if (probe.diverted) {
+      if (random(state) < CONFIG.cabinet.divertBackfire) politics.events.push({ kind: 'scandal', minister: probe.minister, source: probe.source, grave: true });
+    } else if (random(state) * 100 < politics.cabinet[probe.minister].integrity - CONFIG.cabinet.probeLuck) {
       apply(state, { effects: { trust: 1 } }, 'probe-cleared');
       news.push({ type: 'cleared', minister: probe.minister });
     } else politics.events.push({ kind: 'scandal', minister: probe.minister, source: probe.source, grave: true });
@@ -337,11 +362,15 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
     politics.quietUntil[group] = next + CONFIG.protest.gap;
   }
 
+  const faction = next >= (politics.quietUntil.revolt ?? 0) ? revolting(state) : null;
+  if (faction) {
+    politics.events.push({ kind: 'revolt', faction });
+    politics.quietUntil.revolt = next + CONFIG.factions.revoltGap;
+  }
+
   if (!politics.crisis && next >= politics.nextCrisis) {
     const id = CRISIS_IDS[Math.floor(random(state) * CRISIS_IDS.length)];
-    politics.crisis = { id, until: next + CONFIG.crisis.months - 1, relief: 0 };
-    politics.nextCrisis = next + CONFIG.crisis.months + between(state, CONFIG.crisis.gap);
-    politics.tally.crises += 1;
+    startCrisis(state, id, next);
     apply(state, CRISES[id].start, `crisis-${id}`);
     news.push({ type: 'crisis-start', id });
   }
@@ -357,12 +386,14 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
 }
 
 /** 國會多數不足又失去信任時會被倒閣，被迫改選。 */
+export const loyalArmy = (state: GameState) => Boolean(state.leader && LEADERS[state.leader].loyalArmy);
+
 /** 離政變或革命的條件不到 warnWithin 點時先警告，兩者都接近時以政變優先。 */
 export function collapseRisk(state: GameState): 'coup' | 'revolution' | null {
   const { coup, revolution, warnWithin } = CONFIG.collapse;
   if (!state.politics) return null;
   const { stability, trust } = state.stats;
-  if (stability < coup.stability + warnWithin && state.groups.public.support < coup.army + warnWithin) return 'coup';
+  if (!loyalArmy(state) && stability < coup.stability + warnWithin && state.groups.public.support < coup.army + warnWithin) return 'coup';
   return stability < revolution.stability + warnWithin && trust < revolution.trust + warnWithin ? 'revolution' : null;
 }
 

@@ -2,7 +2,8 @@ import { dealCampaign, promiseCost } from './campaign';
 import { CONFIG } from './config';
 import { holdElection, isCampaign } from './election';
 import { averageSupport } from './game';
-import { afterEnacted, extraVotes, losesConfidence, prepareNextMonth, withMinister } from './politics';
+import { afterEnacted, extraVotes, losesConfidence, loyalArmy, prepareNextMonth, withMinister } from './politics';
+import { judgeScenario } from './scenarios';
 import { conditionHolds, schedulePolicy } from './schedule';
 import { AXES, GROUPS, STATS } from './types';
 import type { Change, GameState, GroupId, GroupState, Incident, MonthReport, News, Outcome, Policy, Stats, VoteResult } from './types';
@@ -138,23 +139,25 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
   state.eventModifiers = state.eventModifiers.filter((m) => m.until > month);
   state.history.push({
     month, picks: picks.map((p) => p.id), support: averageSupport(groups), stats: { ...stats },
-    rejected: votes.filter((v) => !v.passed).map((v) => v.policyId), decisions: state.politics?.decisions ?? [],
+    rejected: votes.filter((v) => !v.passed).map((v) => v.policyId), decisions: state.politics?.decisions ?? [], news,
   });
   if (state.politics) state.politics.decisions = [];
   const report: MonthReport = { month, votes, changes, ...(state.politics ? { news } : {}) };
 
   // 8. 破產、選舉與任期
   const { coup, revolution } = CONFIG.collapse;
-  if (state.politics && stats.stability < coup.stability && groups.public.support < coup.army) state.outcome = 'coup';
+  if (state.politics && !loyalArmy(state) && stats.stability < coup.stability && groups.public.support < coup.army) state.outcome = 'coup';
   else if (state.politics && stats.trust < revolution.trust && stats.stability < revolution.stability) state.outcome = 'revolution';
   else if (state.debtMonths >= CONFIG.bankruptcy.months) state.outcome = 'bankrupt';
   else if (month >= CONFIG.goalMonths) state.outcome = 'complete';
   else if (month === state.electionMonth) {
     const promised = promiseCost(state);
     report.election = holdElection(state);
+    state.history[state.history.length - 1].election = { won: report.election.won, share: report.election.share };
     if (report.election.won) addStat('treasury', -promised, 'promise');
   }
 
+  if (judgeScenario(state, month)) news.push({ type: 'goal', done: state.scenario!.done === true });
   if (state.politics && !state.outcome) prepareNextMonth(state, incidents, news);
   state.month = month + 1;
   state.proposals = [];

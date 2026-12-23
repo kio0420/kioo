@@ -5,6 +5,7 @@ import {
 } from '../engine';
 import type { ElectionResult, GameState, GroupId, PartyId, Tactic, TacticId } from '../engine';
 import { groupPortrait, leaderPortrait, scenePicture } from './art';
+import { changeText, isBlind, supportText } from './blind';
 import { hemicycle } from './hemicycle';
 import { GROUP_NAMES, ISSUE_TEXT, monthText, PARTY_NAMES, RIVAL_TEXT, SHORT_NAMES, signed, TACTIC_TEXT } from './labels';
 import { drawMap } from './map';
@@ -55,14 +56,14 @@ function districtMap(seed: number, onPick?: (id: string) => void) {
     return [d.id, { area, label, value, name: d.name }] as const;
   }));
   svg.append(labels);
-  const paint = (shares: Record<string, number>, selected?: string) => {
+  const paint = (shares: Record<string, number>, selected?: string, numbers = true) => {
     for (const [id, { area, label, value, name }] of areas) {
       const share = shares[id];
       const state = share === undefined ? { cls: 'pending', text: '尚未開票' } : standing(share);
       area.setAttribute('class', `area ${state.cls}${id === selected ? ' selected' : ''}`);
       label.setAttribute('class', state.cls);
-      value.textContent = share === undefined ? '' : share.toFixed(0);
-      area.setAttribute('aria-label', share === undefined ? `${name}，尚未開票` : `${name}，執政陣營 ${percent(share)}，${state.text}`);
+      value.textContent = share === undefined || !numbers ? '' : share.toFixed(0);
+      area.setAttribute('aria-label', share === undefined ? `${name}，尚未開票` : `${name}，${numbers ? `執政陣營 ${percent(share)}，` : ''}${state.text}`);
       if (id === selected) labels.before(area);
     }
   };
@@ -154,14 +155,14 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
     selected = id;
     const d = map.nation.find((x) => x.id === id)!;
     const bonus = rallyBonus(state.stops, id) + (effect.districts[id] ?? 0);
-    map.paint(shares, id);
+    map.paint(shares, id, !isBlind());
     detail.replaceChildren(
-      h('div', null, h('strong', null, `${d.name}　${percent(shares[id])}`),
+      h('div', null, h('strong', null, isBlind() ? d.name : `${d.name}　${percent(shares[id])}`),
         h('span', null, `${standing(shares[id]).text}，占全國 ${Math.round(d.weight)}% 選票${bonus > 0 ? `，地方加成 ${signed(bonus)}` : ''}`)),
       h('button', { type: 'button', class: 'primary', disabled: left === 0 || !canAffordStop(state), onclick: () => update(campaignIn(state, id), id) }, visitLabel));
     drawPlays();
   }
-  map.paint(shares);
+  map.paint(shares, undefined, !isBlind());
   if (initial) pick(initial);
   else { detail.append(h('p', null, '點一個選區，看選情並安排拜票。')); drawPlays(); }
 
@@ -172,7 +173,7 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
     ruling: camp > 0 ? part('ruling', share, camp) : share, ally: part('ally', share, camp),
     opposition: rest > 0 ? part('opposition', 100 - share, rest) : 100 - share, minor: part('minor', 100 - share, rest),
   };
-  const now = () => h('p', { class: 'now-line' }, h('span', null, '預估 ', h('strong', null, percent(share))), h('span', null, '競選資金 ', h('strong', null, campaign.funds)));
+  const now = () => h('p', { class: 'now-line' }, h('span', null, '預估 ', h('strong', null, isBlind() ? standing(share).text : percent(share))), h('span', null, '競選資金 ', h('strong', null, campaign.funds)));
   const line = trend(state);
   const cost = promiseCost(state);
   const note = lastPlay(state);
@@ -183,9 +184,9 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
     h('section', { class: 'sheet front' },
       h('div', { class: 'race' },
         h('h2', null, state.month === state.electionMonth ? '這個月底投票' : '下個月底投票'),
-        h('p', { class: 'big' }, percent(share)),
-        h('p', { class: 'finding' }, `執政陣營預估得票率，誤差 ±${CONFIG.election.swing}。${standing(share).text}，拿到 ${CONFIG.threshold.law} 席才能續任。`),
-        parts && h('p', { class: 'hint' }, `其中：${parts}。`)),
+        h('p', { class: 'big' }, isBlind() ? standing(share).text : percent(share)),
+        h('p', { class: 'finding' }, `${isBlind() ? '地方幹部回報的選情。' : `執政陣營預估得票率，誤差 ±${CONFIG.election.swing}。${standing(share).text}，`}拿到 ${CONFIG.threshold.law} 席才能續任。`),
+        !isBlind() && parts && h('p', { class: 'hint' }, `其中：${parts}。`)),
       h('p', { class: 'news' }, h('strong', null, '選戰快報'), RIVAL_TEXT[campaign.rivals[campaign.rivals.length - 1]],
         h('span', { class: 'down' }, boostText(RIVALS[campaign.rivals[campaign.rivals.length - 1]]).join('，'))),
       map.svg, legend(), detail,
@@ -208,7 +209,7 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
         const effects = (v: number) => {
           const boost = issueBoost(state, id, v);
           const total = GROUPS.reduce((sum, g) => sum + (state.groups[g].share * boost[g]) / 100, 0);
-          return v === 0 ? '不表態，沒有影響。' : `全國 ${signed(total)}。${GROUPS.filter((g) => Math.abs(boost[g]) >= 0.5).map((g) => `${SHORT_NAMES[g]} ${signed(boost[g])}`).join('，')}`;
+          return v === 0 ? '不表態，沒有影響。' : isBlind() ? `幕僚認為${total > 0.2 ? '有幫助' : total < -0.2 ? '會扣分' : '影響不大'}。` : `全國 ${signed(total)}。${GROUPS.filter((g) => Math.abs(boost[g]) >= 0.5).map((g) => `${SHORT_NAMES[g]} ${signed(boost[g])}`).join('，')}`;
         };
         const output = h('output', { for: `issue-${id}` }, describe(value));
         const result = h('p', { class: 'hint' }, effects(value));
@@ -225,13 +226,13 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
       }),
       h('p', { class: cost > 0 ? 'no' : 'hint' }, cost > 0 ? `勝選後要從國庫拿出 ${cost} 兌現。` : '擴大福利、強化國防、加速綠能、抑制房價，勝選後都要花國庫兌現。')),
     h('section', { class: 'sheet outlook' },
-      h('h2', null, '各黨預估得票'), partyRows(projection, '%'),
+      !isBlind() && [h('h2', null, '各黨預估得票'), partyRows(projection, '%')],
       h('h3', null, '選民結構'),
       h('ul', { class: 'voters' }, GROUPS.map((g) => h('li', null, groupPortrait(g, state.groups[g].support + effect.groups[g]),
         h('span', null, h('strong', null, GROUP_NAMES[g]), h('small', null, `占 ${state.groups[g].share}%`)),
-        h('span', null, h('strong', null, Math.round(state.groups[g].support + effect.groups[g])),
-          h('small', { class: effect.groups[g] >= 0.05 ? 'up' : effect.groups[g] <= -0.05 ? 'down' : '' }, `選戰 ${signed(effect.groups[g])}`))))),
-      line && h('h3', null, '支持度走勢'), line));
+        h('span', null, h('strong', null, supportText(state.groups[g].support + effect.groups[g])),
+          h('small', { class: effect.groups[g] >= 0.05 ? 'up' : effect.groups[g] <= -0.05 ? 'down' : '' }, `選戰 ${changeText(effect.groups[g])}`))))),
+      !isBlind() && line && [h('h3', null, '支持度走勢'), line]));
 }
 
 /** 開票：各區依序亮起，最後公布席次。 */
@@ -281,7 +282,7 @@ export function snapDialog(state: GameState, wait: number | null, opportunistic:
   const support = averageSupport(state.groups);
   const close = () => dialog.close();
   const body = wait === 0
-    ? [h('p', null, `現在的支持度是 ${percent(support)}，過 ${LINE}% 才會贏。`),
+    ? [h('p', null, isBlind() ? `幕僚說現在的民意是「${standing(support).text}」。` : `現在的支持度是 ${percent(support)}，過 ${LINE}% 才會贏。`),
       h('ul', { class: 'rules' },
         h('li', null, `從這個月開始競選 ${CONFIG.election.campaignMonths} 個月，月底投票。`),
         h('li', null, '競選期間只能推行政措施，可以拜票、打手牌和調整政見。'),

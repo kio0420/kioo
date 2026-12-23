@@ -1,4 +1,4 @@
-import { AXES, CONFIG, CRISIS_IDS, GROUPS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
+import { AXES, calmFactions, CONFIG, CRISIS_IDS, FACTION_IDS, GROUPS, LEADER_IDS, SCENARIO_IDS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
 import type { GameState, MonthReport } from '../engine';
 import { INCIDENT_BY_ID } from './content';
 
@@ -32,16 +32,18 @@ function isPolitics(v: unknown): boolean {
   if (!isDict(v) || !isDict(v.cabinet) || !isDict(v.deals) || !isDict(v.dissent) || !isDict(v.shift) || !isDict(v.tally) || !isDict(v.quietUntil)) return false;
   const { cabinet, crisis } = v;
   const isMinister = (id: unknown) => MINISTERS.some((m) => m === id);
+  const isFaction = (id: unknown) => FACTION_IDS.some((f) => f === id);
   const isGroup = (id: unknown) => GROUPS.some((g) => g === id);
   const isRegime = (x: unknown) => x === 'democracy' || x === 'flawed' || x === 'authoritarian';
   return isNum(v.capital) && isNum(v.nextCrisis) && isRegime(v.regime) && isRegime(v.shift.to) && isNum(v.shift.months)
     && MINISTERS.every((id) => { const m = cabinet[id]; return isDict(m) && isStr(m.name) && [m.face, m.ability, m.integrity, m.settledFrom].every(isNum); })
     && Object.values(v.deals).every((x) => listOf(x, (id) => LOBBY_IDS.some((l) => l === id)))
     && listOf(v.events, (x) => isDict(x) && ((x.kind === 'scandal' && isMinister(x.minister) && isStr(x.source) && typeof x.grave === 'boolean')
-      || (x.kind === 'protest' && isGroup(x.group)) || (x.kind === 'incident' && INCIDENT_BY_ID.has(String(x.id)))))
-    && Object.values(v.dissent).every(isNum) && listOf(v.decisions, isStr)
+      || (x.kind === 'revolt' && isFaction(x.faction)) || (x.kind === 'protest' && isGroup(x.group)) || (x.kind === 'incident' && INCIDENT_BY_ID.has(String(x.id)))))
+    && FACTION_IDS.every((id) => isDict(v.factions) && isNum(v.factions[id])) && listOf(v.soothed, isFaction)
+    && Object.values(v.dissent).every((x) => isDict(x) && Object.values(x).every(isNum)) && listOf(v.decisions, isStr)
     && listOf(v.changes, isChange)
-    && (crisis === null || (isDict(crisis) && CRISIS_IDS.some((c) => c === crisis.id) && isNum(crisis.until) && isNum(crisis.relief)))
+    && (crisis === null || (isDict(crisis) && CRISIS_IDS.some((c) => c === crisis.id) && isNum(crisis.until) && isNum(crisis.relief) && isNum(crisis.need)))
     && listOf(v.unrest, (x) => isDict(x) && isGroup(x.group) && isNum(x.until))
     && listOf(v.probes, (x) => isDict(x) && isMinister(x.minister) && isStr(x.source) && isNum(x.due))
     && listOf(v.seen, isStr) && Object.values(v.quietUntil).every(isNum) && Object.values(v.tally).every(isNum);
@@ -53,7 +55,19 @@ function isNews(x: unknown): boolean {
   if (!isDict(x)) return false;
   if (x.type === 'bungle' || x.type === 'cleared') return MINISTERS.some((m) => m === x.minister);
   if (x.type === 'regime') return x.to === 'democracy' || x.to === 'flawed' || x.to === 'authoritarian';
+  if (x.type === 'goal') return typeof x.done === 'boolean';
   return x.type === 'no-confidence' || (['crisis-start', 'crisis-solved', 'crisis-faded'].includes(String(x.type)) && CRISIS_IDS.some((c) => c === x.id));
+}
+
+const isScenario = (id: unknown) => SCENARIO_IDS.some((s) => s === id);
+
+/** 把第 4 版存檔補成第 5 版：派系從平常的不滿開始，過去的新聞無法補回。 */
+function upgrade(v: unknown): unknown {
+  if (!isDict(v) || v.version !== 4 || !Array.isArray(v.history)) return v;
+  return {
+    ...v, version: 5, history: v.history.map((x) => (isDict(x) ? { ...x, news: [] } : x)),
+    politics: isDict(v.politics) ? { ...v.politics, factions: calmFactions(), dissent: {}, soothed: [], crisis: isDict(v.politics.crisis) ? { ...v.politics.crisis, need: CONFIG.crisis.reliefNeeded } : null } : v.politics,
+  };
 }
 
 function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
@@ -78,9 +92,12 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && isNum(v.lastElection) && (v.electionMonth === null || isNum(v.electionMonth)) && isNum(v.electionPenalty)
     && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'bankrupt' || v.outcome === 'revolution' || v.outcome === 'coup' || v.outcome === 'complete')
     && listOf(v.history, (x) => isDict(x) && isNum(x.month) && listOf(x.picks, isStr) && isNum(x.support)
-      && isDict(x.stats) && Object.values(x.stats).every(isNum) && listOf(x.rejected, isStr) && listOf(x.decisions, isStr))
+      && isDict(x.stats) && Object.values(x.stats).every(isNum) && listOf(x.rejected, isStr) && listOf(x.decisions, isStr)
+      && listOf(x.news, isNews) && (x.election === undefined || (isDict(x.election) && typeof x.election.won === 'boolean' && isNum(x.election.share))))
     && listOf(v.stops, isStr) && (v.electionMonth === null ? v.campaign === null : isCampaign(v.campaign))
     && (v.politics === null || isPolitics(v.politics))
+    && (v.leader === undefined || LEADER_IDS.some((id) => id === v.leader)) && (v.blind === undefined || typeof v.blind === 'boolean')
+    && (v.scenario === undefined || (isDict(v.scenario) && isScenario(v.scenario.id) && (v.scenario.done === null || typeof v.scenario.done === 'boolean')))
     && (v.debtMonths === undefined || isNum(v.debtMonths)) && (v.cheated === undefined || typeof v.cheated === 'boolean');
 }
 
@@ -106,8 +123,10 @@ export function serialize(save: Save): string {
 export function parseSave(text: string, knownIds: ReadonlySet<string>): Save | null {
   let v: unknown;
   try { v = JSON.parse(text); } catch { return null; }
-  if (!isDict(v) || v.app !== APP || !isState(v.state, knownIds)) return null;
-  const { state, phase } = v;
+  if (!isDict(v) || v.app !== APP) return null;
+  const state = upgrade(v.state);
+  if (!isState(state, knownIds)) return null;
+  const { phase } = v;
   if (phase === 'choose' && state.proposals.length >= CONFIG.picksPerMonth) {
     return { state, report: isReport(v.report) ? v.report : null, phase };
   }

@@ -113,12 +113,17 @@ export interface Minister {
 
 export type CrisisId = 'finance' | 'energy' | 'threat' | 'epidemic' | 'quake' | 'food' | 'refugees' | 'blackout';
 export type LobbyId = 'caucus' | 'rider' | 'freeze' | 'pork' | 'rally' | 'decree';
+/** 執政黨：改革派與務實派；最大在野黨：溫和派與基本教義派 */
+export type FactionId = 'reform' | 'pragmatic' | 'moderate' | 'hardline';
+export type LeaderId = 'technocrat' | 'activist' | 'general' | 'boss';
+export type ScenarioId = 'storm' | 'minority' | 'farmland' | 'divided' | 'frontier';
 export type Regime = 'democracy' | 'flawed' | 'authoritarian';
 
 /** 要玩家當場決定的事件。沒有處理完就不能結算。 */
 export type PendingEvent =
   | { kind: 'scandal'; minister: MinisterId; source: string; grave: boolean }
   | { kind: 'protest'; group: GroupId }
+  | { kind: 'revolt'; faction: FactionId }
   | { kind: 'incident'; id: string };
 
 /** content/incidents.json 的一則突發事件。 */
@@ -137,6 +142,7 @@ export type News =
   | { type: 'cleared'; minister: MinisterId }
   | { type: 'crisis-start' | 'crisis-solved' | 'crisis-faded'; id: CrisisId }
   | { type: 'regime'; to: Regime }
+  | { type: 'goal'; done: boolean }
   | { type: 'no-confidence' };
 
 export interface Politics {
@@ -145,19 +151,23 @@ export interface Politics {
   cabinet: Record<MinisterId, Minister>;
   /** 法案 id → 本月已經用過的遊說手段 */
   deals: Record<string, LobbyId[]>;
-  /** 法案 id → 本月臨陣倒戈的票數，抽提案時決定 */
-  dissent: Record<string, number>;
+  /** 各派系的不滿，0 到 100 */
+  factions: Record<FactionId, number>;
+  /** 法案 id → 各派系本月的意外票數，抽提案時決定；負數是跑票 */
+  dissent: Record<string, Partial<Record<FactionId, number>>>;
+  /** 本月安撫過的派系 */
+  soothed: FactionId[];
   events: PendingEvent[];
   /** 本月處理過的事件，結算時併入 history */
   decisions: string[];
   /** 本月結算前就發生的變化，月報會一起列出 */
   changes: Change[];
   /** until 是最後一個受影響的月份 */
-  crisis: { id: CrisisId; until: number; relief: number } | null;
+  crisis: { id: CrisisId; until: number; relief: number; need: number } | null;
   nextCrisis: number;
   unrest: { group: GroupId; until: number }[];
   /** 移交調查中的弊案，到期可能變成更大的弊案 */
-  probes: { minister: MinisterId; source: string; due: number }[];
+  probes: { minister: MinisterId; source: string; due: number; diverted?: true }[];
   /** 群體或 scandal → 在這個月之前不會再發生 */
   quietUntil: Record<string, number>;
   seen: string[];
@@ -179,7 +189,6 @@ export interface Campaign {
   rivals: RivalId[];
 }
 
-/** 可以直接 JSON 序列化的完整遊戲狀態。 */
 /** 每月的紀錄。民調走勢只用 support，其餘留給年表與回顧，事後補不回來。 */
 export interface HistoryEntry {
   month: number;
@@ -192,8 +201,12 @@ export interface HistoryEntry {
   rejected: string[];
   /** 處理過的突發事件，格式與 Change.source 相同 */
   decisions: string[];
+  /** 這個月的新聞 */
+  news: News[];
+  election?: { won: boolean; share: number };
 }
 
+/** 可以直接 JSON 序列化的完整遊戲狀態。 */
 export interface GameState {
   version: number;
   seed: number;
@@ -226,6 +239,11 @@ export interface GameState {
   politics: Politics | null;
   /** 國庫已經連續幾個月低於破產界線 */
   debtMonths?: number;
+  leader?: LeaderId;
+  /** done 在目標月份判定前是 null */
+  scenario?: { id: ScenarioId; done: boolean | null };
+  /** 盲測模式：畫面不顯示精確數字 */
+  blind?: boolean;
   /** 這一局用過作弊 */
   cheated?: boolean;
 }

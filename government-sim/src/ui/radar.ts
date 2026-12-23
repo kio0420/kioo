@@ -5,7 +5,7 @@ import { SHORT_NAMES } from './labels';
 const RANGE = 68;
 
 /** 極化雷達圖：每個角是一個群體，離中心越遠，和全國平均立場差越多。虛線是開局的樣子。 */
-export function polarizationRadar(state: GameState, start: GameState): SVGSVGElement {
+export function polarizationRadar(state: GameState, start: GameState, numbers = true): SVGSVGElement {
   const [cx, cy, radius] = [170, 128, 88];
   const at = (i: number, value: number) => {
     const angle = (i / GROUPS.length) * Math.PI * 2 - Math.PI / 2;
@@ -18,7 +18,7 @@ export function polarizationRadar(state: GameState, start: GameState): SVGSVGEle
   const labels = GROUPS.map((g, i) => {
     const [x, y] = at(i, RANGE * 1.2);
     const anchor = Math.abs(Number(x) - cx) < 10 ? 'middle' : Number(x) > cx ? 'start' : 'end';
-    return `<text x="${anchor === 'start' ? Number(x) - 14 : anchor === 'end' ? Number(x) + 14 : x}" y="${Number(y) + 4}" text-anchor="${anchor}">${SHORT_NAMES[g]} ${Math.round(now[g])}</text>`;
+    return `<text x="${anchor === 'start' ? Number(x) - 14 : anchor === 'end' ? Number(x) + 14 : x}" y="${Number(y) + 4}" text-anchor="${anchor}">${SHORT_NAMES[g]}${numbers ? ` ${Math.round(now[g])}` : ''}</text>`;
   }).join('');
   const box = document.createElement('div');
   box.innerHTML = `<svg viewBox="0 0 340 256" role="img" class="radar">
@@ -27,6 +27,6 @@ ${GROUPS.map((_, i) => `<path d="M${cx} ${cy}L${at(i, RANGE).join(' ')}" class="
 <path d="${ring(GROUPS.map((g) => then[g]))}" class="then"/><path d="${ring(values)}" class="shape"/>
 ${values.map((v, i) => { const [x, y] = at(i, v); return `<circle cx="${x}" cy="${y}" r="4.5" class="dot-now"/>`; }).join('')}<g class="axis-text">${labels}</g></svg>`;
   const el = box.firstElementChild as SVGSVGElement;
-  el.setAttribute('aria-label', `極化雷達圖，數字越大代表和全國平均立場差越多：${GROUPS.map((g) => `${SHORT_NAMES[g]} ${Math.round(now[g])}`).join('，')}`);
+  el.setAttribute('aria-label', numbers ? `極化雷達圖，數字越大代表和全國平均立場差越多：${GROUPS.map((g) => `${SHORT_NAMES[g]} ${Math.round(now[g])}`).join('，')}` : '極化雷達圖');
   return el;
 }

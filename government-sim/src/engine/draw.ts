@@ -1,6 +1,6 @@
 import { CONFIG } from './config';
 import { isCampaign } from './election';
-import { rollDissent } from './politics';
+import { rollDissent } from './factions';
 import { nextRandom } from './rng';
 import type { GameState, Policy, Tier } from './types';
 
@@ -37,6 +37,6 @@ export function drawProposals(previous: GameState, policies: Policy[]): GameStat
   state.proposals = [...measures, ...laws, ...reforms].map((p) => p.id);
   if (state.proposals.length < CONFIG.picksPerMonth) throw new Error('題庫的卡片不足以提案');
   for (const id of state.proposals) if (!urgent.some((p) => p.id === id)) state.cooldown[id] = state.month + CONFIG.cooldownMonths;
-  if (state.politics) state.politics.dissent = Object.fromEntries([...laws, ...reforms].map((p) => [p.id, rollDissent(state)]));
+  if (state.politics) state.politics.dissent = Object.fromEntries([...laws, ...reforms].map((p) => [p.id, rollDissent(state, p)]));
   return state;
 }

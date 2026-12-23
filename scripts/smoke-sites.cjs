@@ -677,13 +677,16 @@ async function main() {
   await p.waitForSelector('.hero');
   const enterCode = async (code) => { await p.fill('#code', code); await p.click('.code-row .plain'); };
   await enterCode('nope');
-  check((await p.locator('.switch').count()) === 0, 'government-sim: a wrong code unlocks nothing');
+  check((await p.locator('.codes .switch').count()) === 0, 'government-sim: a wrong code unlocks nothing');
   await enterCode(' menu ');
-  check((await p.locator('.switch[aria-checked="true"]').count()) === 1, 'government-sim: a code unlocks the cheat menu');
+  check((await p.locator('.codes .switch[aria-checked="true"]').count()) === 1, 'government-sim: a code unlocks the cheat menu');
+  await p.click('[data-option="activist"]');
+  let widest = await wide();
+  await p.click('.bar .primary');
   await p.click('.chip:nth-child(3)');
   const sum = await p.evaluate(() => [...document.querySelectorAll('[id^="share-"]')].reduce((t, i) => t + Number(i.value), 0));
   check(sum === 100, `government-sim: population adds up to 100 (${sum})`);
-  let widest = await wide();
+  widest = Math.max(widest, await wide());
   await p.click('.bar .primary');
   check((await p.locator('.seat').count()) === 100, 'government-sim: 100 seats drawn');
   widest = Math.max(widest, await wide());
@@ -721,6 +724,12 @@ async function main() {
     widest = Math.max(widest, await wide());
     if (m < 12) await p.click('.bar .primary');
   }
+  await p.click('.menu summary');
+  await p.click('.open-timeline');
+  await p.locator('#moment').fill('0');
+  check(/第 1 年 1 月/.test(await p.innerText('.moment')) && await p.locator('.curve').isVisible(), 'government-sim: the timeline goes back to the first month');
+  widest = Math.max(widest, await wide());
+  await p.click('dialog .primary');
   check(/第 1 年 12 月月報/.test(await p.innerText('h1')), 'government-sim: played 12 months');
   await p.click('.menu summary');
   await p.click('.snap');

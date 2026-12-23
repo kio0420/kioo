@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  afterEnacted, bungleRisk, cancelElection, collapseRisk, CONFIG, countVotes, createGame, CRISIS_IDS, dealVotes, drawProposals, efficiency, eventChoices, extraVotes,
+  afterEnacted, bungleRisk, cancelElection, collapseRisk, CONFIG, countVotes, createGame, CRISIS_IDS, dealVotes, dissentOf, drawProposals, efficiency, eventChoices, extraVotes,
   GROUPS, LOBBY_IDS, lobbyBlock, lobbyFor, losesConfidence, MINISTERS, nextRandom, polarization, resolveEvent, scandalRisk, settleMonth, withMinister,
 } from '../src/engine';
 import type { GameState, News, PendingEvent, Policy } from '../src/engine';
@@ -195,7 +195,7 @@ describe('重大危機', () => {
   it('每種危機都有三張應變卡，危機期間強制換進提案，總數不變', () => {
     for (const id of CRISIS_IDS) {
       const state = calm();
-      state.politics!.crisis = { id, until: 4, relief: 0 };
+      state.politics!.crisis = { id, until: 4, relief: 0, need: 4 };
       const drawn = drawProposals(state, POLICIES);
       expect(drawn.proposals.filter((p) => POLICY_BY_ID.get(p)!.crisis === id)).toHaveLength(3);
       expect(drawn.proposals).toHaveLength(10);
@@ -205,7 +205,7 @@ describe('重大危機', () => {
 
   it('累積足夠應變就提早結束，否則每月受害到期滿', () => {
     const state = calm();
-    state.politics!.crisis = { id: 'finance', until: 4, relief: 0 };
+    state.politics!.crisis = { id: 'finance', until: 4, relief: 0, need: 4 };
     const responses = [card('紓困中小企業'), card('緊縮預算')];
     const solved = settleMonth(state, [...responses, ...blanks.slice(2)]);
     expect(solved.state.politics!.crisis).toBeNull();
@@ -286,7 +286,7 @@ it('隨機玩完整局：每個事件、新聞與來源都有文字，每個月�
       state = next;
     }
   }
-  expect(kinds).toEqual(new Set(['scandal', 'protest', 'incident']));
+  expect(kinds).toEqual(new Set(['scandal', 'protest', 'revolt', 'incident']));
   const plain = new Set(['decay', 'drift', 'tax', 'upkeep', 'deficit', 'public-opinion', 'promise']);
   for (const s of sources) expect(plain.has(s) || POLICY_BY_ID.has(s) || eventSource(s) !== null, s).toBe(true);
 });
@@ -299,7 +299,7 @@ it('部長職位齊全，afterEnacted 不會動到沒有政策的月份', () => 
   expect(state).toEqual(before);
 });
 
-describe('臨陣倒戈', () => {
+describe('派系跑票', () => {
   const bills = (state: GameState) => state.proposals.map((id) => POLICY_BY_ID.get(id)!).filter((p) => p.tier !== 'measure');
 
   it('預設國會的一般法案有時過不了，遊說補得回來', () => {
@@ -329,7 +329,8 @@ describe('臨陣倒戈', () => {
       for (let seed = 1; seed <= 40; seed++) {
         const s = game(seed);
         s.stats.trust = trust;
-        sum += Object.values(drawProposals(s, POLICIES).politics!.dissent).reduce((a, b) => a + b, 0);
+        const drawn = drawProposals(s, POLICIES);
+        sum -= bills(drawn).reduce((a, p) => a + dissentOf(drawn, p), 0);
       }
       return sum;
     };

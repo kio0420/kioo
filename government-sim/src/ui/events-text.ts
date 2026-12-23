@@ -1,9 +1,10 @@
-import type { CrisisId, GameState, GroupId, LobbyId, MinisterId, News, Outcome, PendingEvent, Regime, StatId } from '../engine';
+import type { CrisisId, GameState, GroupId, LeaderId, LobbyId, MinisterId, News, Outcome, PendingEvent, Regime, StatId } from '../engine';
+import { FACTION_TEXT, LEADER_TEXT, SCENARIO_TEXT } from './story-text';
 import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
 import { MINISTER_NAMES, REGIME_NAMES, SHORT_NAMES, signed, STAT_NAMES } from './labels';
 
 export const LOBBY_TEXT: Record<LobbyId, { name: string; note: string }> = {
-  caucus: { name: '派系協商', note: '和盟友各派系關起門來談，換取一致投票。' },
+  caucus: { name: '黨團協商', note: '和盟友關起門來談，換取一致投票。' },
   rider: { name: '追加農村補貼', note: '在法案裡夾帶在野黨要的補貼，通過後要付錢。' },
   freeze: { name: '凍結一項管制', note: '答應在野黨暫緩一項管制，通過後企業受惠。' },
   pork: { name: '加碼地方建設', note: '用預算換選區代表的票。錢先付，弊案更容易曝光。' },
@@ -45,6 +46,16 @@ export function eventText(state: GameState, event: PendingEvent): EventText {
       ],
     };
   }
+  if (event.kind === 'revolt') {
+    const { name, revolt } = FACTION_TEXT[event.faction];
+    return {
+      title: `${name}逼宮`, text: `${revolt}不處理的話，下一次表決會更難看。`, scene: 'vote', choices: [
+        { label: '讓出資源', note: '給出職位與預算，換取這一派歸隊。' },
+        { label: '開除黨籍', note: '帶頭的議員投奔在野小黨，執政黨少掉 5 到 8 席。' },
+        { label: '不予理會', note: '他們暫時忍下來，但不滿還在。' },
+      ],
+    };
+  }
   const minister = state.politics!.cabinet[event.minister];
   const { title, text } = SCANDALS[event.minister];
   const policy = POLICY_BY_ID.get(event.source)?.title;
@@ -54,7 +65,8 @@ export function eventText(state: GameState, event: PendingEvent): EventText {
     choices: [
       { label: `撤換${minister.name}`, note: '新部長隨機產生，上任前四個月能力打折。' },
       { label: '政治力挺', note: '主張這是政治操作，部長留任。' },
-      ...(event.grave ? [] : [{ label: '移交調查', note: '先拖三個月。清廉的部長可能還他清白，否則會變成更大的弊案。' }]),
+      ...(event.grave ? [] : [{ label: '移交調查', note: '先拖三個月。清廉的部長可能還他清白，否則會變成更大的弊案。' },
+        { label: '轉移話題', note: '趕在新聞前宣布一項大建設。頭條換掉了，但三個月後可能又被翻出來。' }]),
     ],
   };
 }
@@ -88,6 +100,9 @@ export function newsText(item: News, state: GameState): { title: string; text: s
     case 'crisis-solved': return { title: `${CRISIS_TEXT[item.id].name}落幕`, good: true, scene: CRISIS_TEXT[item.id].scene, text: '應變措施奏效，政府提早控制住局面，信任與政治資本上升。' };
     case 'crisis-faded': return { title: `${CRISIS_TEXT[item.id].name}逐漸平息`, good: false, scene: CRISIS_TEXT[item.id].scene, text: '風頭過了，但損失已經造成，沒有人把功勞算在政府頭上。' };
     case 'regime': return { title: `政體變化：${REGIME_NAMES[item.to]}`, good: item.to === 'democracy', scene: 'vote', text: REGIME_NEWS[item.to] };
+    case 'goal': return state.scenario && item.done
+      ? { title: '達成劇本目標', good: true, scene: SCENARIO_TEXT[state.scenario.id].scene, text: `「${SCENARIO_TEXT[state.scenario.id].name}」：${SCENARIO_TEXT[state.scenario.id].goal}。你做到了，可以繼續執政。` }
+      : { title: '沒有達成劇本目標', good: false, scene: 'institution', text: '時間到了，目標沒有完成。你還是總理，日子要過下去。' };
     case 'no-confidence': return { title: '國會通過倒閣', good: false, scene: 'vote', text: '政府失去信任，國會多數也不在你這邊。兩個月後改選。' };
   }
 }
@@ -98,7 +113,8 @@ const REGIME_NEWS: Record<Regime, string> = {
 };
 
 const EVENT_SOURCES: Record<string, string> = {
-  'scandal-sack': '撤換部長', 'scandal-back': '力挺部長', 'scandal-probe': '弊案移交調查', 'probe-cleared': '部長獲得清白', bungle: '執行不力',
+  'scandal-sack': '撤換部長', 'scandal-back': '力挺部長', 'scandal-probe': '弊案移交調查', 'scandal-divert': '轉移話題',
+  'revolt-concede': '向逼宮派系讓步', 'revolt-expel': '開除逼宮派系', 'revolt-defy': '不理會逼宮', 'probe-cleared': '部長獲得清白', bungle: '執行不力',
   'protest-talk': '與抗議者對話', 'protest-ignore': '冷處理抗議', 'protest-crackdown': '驅散抗議',
   'crisis-solved': '危機應變成功', overdrawn: '政治資本不足', 'cancel-election': '取消選舉',
 };
@@ -110,6 +126,7 @@ export function eventSource(source: string): string | null {
   const id = rest.join('-');
   if (kind === 'lobby') return LOBBY_TEXT[id as LobbyId]?.name ?? null;
   if (kind === 'incident') return INCIDENT_BY_ID.get(id)?.title ?? null;
+  if (kind === 'leader') return LEADER_TEXT[id as LeaderId] ? `${LEADER_TEXT[id as LeaderId].name}的專長` : null;
   if (kind === 'unrest') return `${SHORT_NAMES[id as GroupId]}持續抗議`;
   return kind === 'crisis' ? CRISIS_TEXT[id as CrisisId]?.name ?? null : null;
 }

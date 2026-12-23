@@ -46,7 +46,7 @@ describe('作弊菜單', () => {
     expect(applyCheat(state, 'capital').politics!.capital).toBe(CONFIG.capital.max);
     expect(Object.values(applyCheat(state, 'ministers').politics!.cabinet).every((m) => m.ability === 95 && m.integrity === 95)).toBe(true);
     expect(canCheat(state, 'crisis')).toBe(false);
-    state.politics!.crisis = { id: 'finance', until: 4, relief: 0 };
+    state.politics!.crisis = { id: 'finance', until: 4, relief: 0, need: 4 };
     expect(applyCheat(state, 'crisis').politics!.crisis).toBeNull();
   });
 

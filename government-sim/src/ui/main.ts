@@ -2,7 +2,10 @@ import './style.css';
 import { h } from '../../../src/ui/dom';
 import { downloadText } from '../../../src/ui/download';
 import { applyCheatMode, callElection, drawProposals, isCampaign, isOpportunistic, monthsUntilSnap, settleMonth } from '../engine';
+import { award } from './awards';
+import { setBlind } from './blind';
 import { cheatDialog, modeOn } from './cheats';
+import { timelineDialog } from './chronicle';
 import { INCIDENTS, POLICIES, POLICY_IDS } from './content';
 import { deskView, newView } from './desk';
 import type { DeskView } from './desk';
@@ -41,6 +44,7 @@ function notify(text: string): void {
 }
 
 function showSetup(): void {
+  setBlind(false);
   const stored = loadSave(POLICY_IDS);
   const save = stored?.state.outcome ? null : stored;
   show(setupView({
@@ -54,6 +58,7 @@ function showSetup(): void {
 function play(loaded: Save, view?: DeskView): void {
   const save = { ...loaded, state: applyCheatMode(loaded.state, modeOn('cheat')) };
   const { state, report, phase } = save;
+  setBlind(state.blind === true && !state.outcome);
   const stored = storeSave(save);
   const choose = (next: typeof state) => play({ state: drawProposals(next, POLICIES), report, phase: 'choose' });
   /** 本月內的決定（事件、遊說、拜票）：重畫但留在原地。 */
@@ -69,6 +74,7 @@ function play(loaded: Save, view?: DeskView): void {
   const desk = view ?? newView(state);
   const menu = h('details', { class: 'menu' }, h('summary', null, '選單'),
     h('div', null,
+      h('button', { type: 'button', class: 'open-timeline', onclick: openTimeline }, '時光軸'),
       !state.outcome && h('button', { type: 'button', class: 'snap', onclick: openSnap }, '提前大選'),
       !state.outcome && modeOn('menu') && h('button', { type: 'button', class: 'open-cheats', onclick: openCheats }, '作弊菜單'),
       h('button', { type: 'button', onclick: () => downloadText(`政府模擬器-第${state.month}月.json`, serialize(save), 'application/json') }, '匯出存檔'),
@@ -78,7 +84,7 @@ function play(loaded: Save, view?: DeskView): void {
   if (phase === 'report' && report) {
     show(statusBand(state, monthTitle(state, phase), menu, report), reportView(state, report, state.outcome
       ? { label: '看執政總結', go: () => show(statusBand(state, '執政總結', menu), endView(state, showSetup)) }
-      : { label: isCampaign(state) ? '進入選戰' : `看${monthText(state.month)}提案`, go: () => choose(state) }));
+      : { label: isCampaign(state) ? '進入選戰' : `看${monthText(state.month)}提案`, go: () => choose(state) }, award(state)));
   } else {
     show(statusBand(state, monthTitle(state, phase), menu, report),
       deskView({ state, view: desk, update, submit: (picks) => play({ ...settleMonth(state, picks, INCIDENTS), phase: 'report' }) }));
@@ -86,6 +92,13 @@ function play(loaded: Save, view?: DeskView): void {
   if (!stored && !warned) {
     warned = true;
     notify('瀏覽器不允許儲存，關掉頁面就會失去進度。可以用選單匯出存檔。');
+  }
+
+  function openTimeline(): void {
+    menu.removeAttribute('open');
+    const dialog = timelineDialog(state);
+    document.body.append(dialog);
+    dialog.showModal();
   }
 
   function openCheats(): void {

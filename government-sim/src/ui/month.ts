@@ -1,10 +1,13 @@
 import { h } from '../../../src/ui/dom';
 import { averageSupport, campSeats, CONFIG, GROUPS, isCampaign, monthVoices, STATS } from '../engine';
-import type { Change, GameState, GroupId, MonthReport, StatId } from '../engine';
+import type { AchievementId, Change, GameState, GroupId, MonthReport, StatId } from '../engine';
 import { groupPortrait, nationScene, policyScene, scenePicture, statIcon } from './art';
+import { freshAwards } from './awards';
+import { changeText, isBlind, statText, supportText } from './blind';
+import { article, timeline } from './chronicle';
 import { POLICIES, POLICY_BY_ID, VOICE_LINES } from './content';
 import { meter } from './desk';
-import { electionNight, trend } from './election';
+import { electionNight } from './election';
 import { eventSource, newsText } from './events-text';
 import { GROUP_NAMES, monthText, REGIME_NAMES, signed, SOURCE_NAMES, STAT_NAMES, TONE_NAMES } from './labels';
 
@@ -18,7 +21,7 @@ export function statusBand(state: GameState, title: string, menu: HTMLElement, l
   const scene = `首都全景：${mood}，${economy >= 50 ? '市區燈火通明' : '市區燈光稀疏'}${stability < 40 ? '，街上冒出濃煙' : ''}`;
   const delta = (s: StatId) => {
     const total = last?.changes.filter((c) => c.kind === 'stat' && c.key === s).reduce((sum, c) => sum + c.delta, 0) ?? 0;
-    return Math.abs(total) >= 0.05 && h('small', { class: total > 0 ? 'up' : 'down' }, signed(total));
+    return Math.abs(total) >= 0.05 && h('small', { class: total > 0 ? 'up' : 'down' }, changeText(total));
   };
   const term = state.month - state.lastElection;
   const facts = state.outcome ? [] : [`任期第 ${term} / ${CONFIG.termMonths} 個月`, `執政陣營 ${campSeats(state.parties)} 席`,
@@ -28,7 +31,7 @@ export function statusBand(state: GameState, title: string, menu: HTMLElement, l
     facts.length > 0 && h('p', { class: 'term' }, facts.map((f) => h('span', null, f))),
     h('dl', { class: 'stats' }, STATS.map((s) =>
       h('div', { class: state.stats[s] < (s === 'treasury' ? 0 : 35) ? 'low' : '' },
-        h('dt', null, statIcon(s), STAT_NAMES[s]), h('dd', null, round(state.stats[s]), delta(s), meter(state.stats[s]))))));
+        h('dt', null, statIcon(s), STAT_NAMES[s]), h('dd', null, statText(state.stats[s]), delta(s), meter(state.stats[s]))))));
 }
 
 /** 一項數值的本月變化，點開可以看每個來源。 */
@@ -38,15 +41,15 @@ function changeRow(name: string, picture: Node, value: number, changes: Change[]
   return h('details', { class: 'change' },
     h('summary', null,
       picture, h('span', { class: 'name' }, name),
-      h('span', { class: 'value' }, round(value)),
-      h('span', { class: `delta ${shown > 0 ? 'up' : shown < 0 ? 'down' : ''}` }, signed(total)),
+      h('span', { class: 'value' }, (bar ? supportText : statText)(value)),
+      h('span', { class: `delta ${shown > 0 ? 'up' : shown < 0 ? 'down' : ''}` }, changeText(total)),
       bar && meter(value)),
     changes.length > 0
-      ? h('ul', null, changes.map((c) => h('li', null, h('span', null, sourceName(c.source)), h('span', null, signed(c.delta)))))
+      ? h('ul', null, changes.map((c) => h('li', null, h('span', null, sourceName(c.source)), h('span', null, isBlind() ? (c.delta > 0 ? '加分' : '扣分') : signed(c.delta)))))
       : h('p', null, '本月沒有變化。'));
 }
 
-export function reportView(state: GameState, report: MonthReport, next: { label: string; go: () => void }): HTMLElement {
+export function reportView(state: GameState, report: MonthReport, next: { label: string; go: () => void }, awards: AchievementId[] = []): HTMLElement {
   const picks = state.history.find((x) => x.month === report.month)?.picks ?? [];
   const changesOf = (kind: Change['kind'], key: GroupId | StatId) => report.changes.filter((c) => c.kind === kind && c.key === key);
   const debt = state.debtMonths ?? 0;
@@ -58,6 +61,7 @@ export function reportView(state: GameState, report: MonthReport, next: { label:
         const { title, text, scene, good } = newsText(item, state);
         return h('li', { class: good ? 'good' : 'bad' }, scenePicture(scene), h('div', null, h('h3', null, title), h('p', null, text)));
       }))),
+    freshAwards(awards),
     report.election && electionNight(state, report.election),
     h('section', { class: 'sheet' },
       h('h2', null, '人民怎麼說'),
@@ -65,7 +69,7 @@ export function reportView(state: GameState, report: MonthReport, next: { label:
         h('li', { class: `tone-${v.tone}` },
           groupPortrait(v.group, v.support),
           h('div', null, h('p', null, `「${v.text}」`),
-            h('span', null, `${GROUP_NAMES[v.group]}，支持度 ${round(v.support)}，${TONE_NAMES[v.tone]}`)))))),
+            h('span', null, `${GROUP_NAMES[v.group]}，${isBlind() ? '' : `支持度 ${round(v.support)}，`}${TONE_NAMES[v.tone]}`)))))),
     h('section', { class: 'sheet' },
       h('h2', null, '你批准的政策'),
       h('ul', { class: 'results' }, picks.map((id) => {
@@ -75,7 +79,7 @@ export function reportView(state: GameState, report: MonthReport, next: { label:
         const wait = passed && policy && policy.implementationMonths > 0 ? `，${policy.implementationMonths} 個月後生效` : '';
         return h('li', null, policy && policyScene(policy), h('span', null, sourceName(id)),
           h('span', { class: passed ? 'ok' : 'no' }, vote
-            ? `${passed ? '通過' : '否決'}，${Math.floor(vote.votes)} 票（門檻 ${vote.threshold}）${wait}` : '已執行'));
+            ? `${passed ? '通過' : '否決'}${isBlind() ? '' : `，${Math.floor(vote.votes)} 票（門檻 ${vote.threshold}）`}${wait}` : '已執行'));
       }))),
     h('section', { class: 'sheet' },
       h('h2', null, '各群體支持度'), h('p', { class: 'hint' }, '點一下看變化來自哪裡。'),
@@ -102,26 +106,24 @@ export function legacy(state: GameState): { grade: string; verdict: string } {
 
 export function endView(state: GameState, restart: () => void): HTMLElement {
   const months = state.month - 1;
-  const passed = state.passedLaws.map((id) => POLICY_BY_ID.get(id)?.title).filter(Boolean).join('、');
   const [title, story] = {
     complete: ['執政圓滿', '你完成了兩屆任期'], defeat: ['敗選下台', '選民選擇了別人'], bankrupt: ['國家破產', '國庫付不出薪水，政府停擺'],
     revolution: ['人民革命', '群眾衝進總理府，你從後門離開'], coup: ['軍事政變', '戰車開上首都大道，電視台開始播放軍樂'],
   }[state.outcome ?? 'complete'];
   const { grade, verdict } = legacy(state);
   const tally = state.politics?.tally;
-  const line = trend(state);
-  return h('main', null, h('section', { class: 'sheet' },
+  return h('main', { class: 'end' }, h('section', { class: 'sheet' },
     h('h2', null, title),
     h('div', { class: 'grade' }, h('strong', null, grade), h('p', null, h('b', null, '歷史評價'), verdict)),
     h('p', null, `${story}，總共執政 ${months} 個月。最後的政府信任是 ${round(state.stats.trust)}。`),
-    h('p', null, passed ? `留下的法案：${passed}。` : '沒有任何法案通過。'),
     tally && h('ul', { class: 'tally-list' }, ([['弊案', tally.scandals], ['撤換部長', tally.sacked], ['抗爭', tally.protests], ['重大危機', tally.crises], ['成功化解', tally.crisesSolved], ['通過法案', state.passedLaws.length]] as const)
       .map(([name, n]) => h('li', null, h('strong', null, n), h('span', null, name)))),
-    line && h('h3', null, '最後一年的支持度'), line,
-    state.cheated && h('p', { class: 'hint' }, '這一局用過作弊。'),
+    state.blind && h('p', { class: 'finding' }, '盲測結束，以下公布真實數字。'),
     h('ul', { class: 'cabinet' }, GROUPS.map((g) => h('li', null, groupPortrait(g, state.groups[g].support),
       h('span', null, `${GROUP_NAMES[g]} ${round(state.groups[g].support)}`)))),
-    h('div', { class: 'actions' }, h('button', { type: 'button', class: 'primary', onclick: restart }, '回到開局設定'))));
+    h('div', { class: 'actions' }, h('button', { type: 'button', class: 'primary', onclick: restart }, '回到開局設定'))),
+    h('section', { class: 'sheet' }, h('h2', null, '歷史條目'), article(state)),
+    h('section', { class: 'sheet' }, h('h2', null, '時光軸'), timeline(state)));
 }
 
 export const monthTitle = (state: GameState, phase: 'report' | 'choose') =>
