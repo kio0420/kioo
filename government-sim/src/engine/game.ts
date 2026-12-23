@@ -1,9 +1,10 @@
 import { CONFIG, DEFAULT_GROUPS, DEFAULT_PARTIES, DEFAULT_STATS } from './config';
+import { inherit } from './legacy';
 import { LEADERS } from './leaders';
 import { createPolitics, startCrisis } from './politics';
 import { applyScenario, SCENARIOS } from './scenarios';
 import { GROUPS, PARTIES, STATS } from './types';
-import type { GameState, GroupId, LeaderId, PartyId, ScenarioId } from './types';
+import type { GameState, GroupId, LeaderId, Legacy, PartyId, Policy, ScenarioId } from './types';
 
 export interface GameOptions {
   seed: number;
@@ -17,6 +18,9 @@ export interface GameOptions {
   /** 劇本會固定人口與席次，蓋過 shares 與 seats */
   scenario?: ScenarioId;
   blind?: boolean;
+  /** 接手上一局的國家。劇本有自己的開局，會忽略這項 */
+  legacy?: Legacy;
+  custom?: Policy[];
 }
 
 /** 各群體支持度依人口占比的加權平均。 */
@@ -64,6 +68,8 @@ export function createGame(options: GameOptions): GameState {
     outcome: null,
     politics: null,
   };
+  if (options.legacy && !options.scenario) inherit(state, options.legacy);
+  if (options.custom?.length) state.custom = options.custom;
   if (options.scenario) applyScenario(state, options.scenario);
   if (options.leader) {
     state.leader = options.leader;
@@ -75,6 +81,7 @@ export function createGame(options: GameOptions): GameState {
   state.stats.trust = averageSupport(groups);
   if (options.politics) {
     state.politics = createPolitics(state);
+    if (state.legacy) state.politics.market.gap = Math.round((state.politics.market.gap + options.legacy!.gap) / 2);
     if (scenario?.crisis) startCrisis(state, scenario.crisis, 1, 2);
   }
   return state;

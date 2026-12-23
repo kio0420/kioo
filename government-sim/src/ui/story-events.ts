@@ -74,6 +74,21 @@ export const STORY_TEXT: Record<StoryId, { kicker: string; sources: string[]; of
       choices: [{ label: '公布全部證據', note: '選民看得到源頭，假消息失效。' }, { label: '驅逐外交官', note: '關係大壞，得票率仍少 1 個百分點。' }, { label: '壓下來不說', note: '怕引起恐慌，得票率少 3 個百分點。' }],
     }),
   },
+  mayor: {
+    kicker: '地方抗命', sources: ['向市長讓步', '與市長打官司', '刪減地方補助'],
+    of: (s, e) => {
+      const name = createNation(s.seed).find((d) => d.id === e.place)?.name ?? '';
+      return { title: `${name}市長公開抗命`, scene: 'protest', text: `${name}市長拒絕執行中央的新規定，還在直播裡說：「這是我們自己的城市。」`,
+        choices: [{ label: '給預算換合作', note: `${name}的民心上升。` }, { label: '交給法院', note: '依法處理，拖得有點久。' }, { label: '刪減補助', note: `國庫省了一筆，${name}的民心大跌。` }] };
+    },
+  },
+  layoffs: {
+    kicker: '產業轉型', sources: ['轉職訓練', '資遣補貼', '不管裁員'],
+    of: (_s, e) => ({
+      title: '轉型的代價', scene: 'labor', text: `舊工廠一間間關門，${SHORT_NAMES[e.group!]}圍在大門口。有人在同一條產線做了二十年，不知道明天要去哪裡。`,
+      choices: [{ label: '全額補助轉職訓練', note: '貴，但他們有路可走。' }, { label: '發一筆資遣費', note: '錢花完了，問題還在。' }, { label: '這是市場的選擇', note: '他們會記得這句話。' }],
+    }),
+  },
   backing: {
     kicker: '選舉干預', sources: ['接受外國助選', '拒絕外國助選'],
     of: (_s, e) => ({
@@ -90,7 +105,8 @@ const DISASTERS: [string, string, string][] = [
 export const storySource = (source: string): string | null => {
   const [, id, choice] = source.split('-');
   const index = { court: ['accept', 'amend', 'defy'], newparty: ['ally', 'ignore', 'smear'], ambition: ['promise', 'demote', 'duel'], trolls: ['admit', 'deny', 'scapegoat'],
-    disaster: ['allout', 'standard', 'blame'], refugees: ['open', 'quota', 'closed'], tradewar: ['yield', 'hold', 'subsidy'], meddling: ['expose', 'retaliate', 'silence'], backing: ['accept', 'refuse'] }[id as StoryId]?.indexOf(choice) ?? -1;
+    disaster: ['allout', 'standard', 'blame'], refugees: ['open', 'quota', 'closed'], tradewar: ['yield', 'hold', 'subsidy'], meddling: ['expose', 'retaliate', 'silence'], backing: ['accept', 'refuse'],
+    mayor: ['yield', 'court', 'punish'], layoffs: ['retrain', 'payoff', 'ignore'] }[id as StoryId]?.indexOf(choice) ?? -1;
   return index < 0 ? null : STORY_TEXT[id as StoryId].sources[index];
 };
 
@@ -98,5 +114,9 @@ export const BULLETIN_TEXT: Record<BulletinId, { title: string; good: boolean; s
   'duel-won': { title: '總理保住黨主席', good: true, scene: 'vote', text: (n) => `黨員投票結果出爐，${n}在台上和你握手。黨內暫時沒有第二個聲音。` },
   'duel-lost': { title: '總理輸掉黨主席選舉', good: false, scene: 'vote', text: (n) => `${n}當選黨主席。你還是總理，但 4 名議員退黨，政治資本少了一半。` },
   'deal-broken': { title: '貿易協定破裂', good: false, scene: 'trade', text: (n) => `關係持續惡化，${POWER_NAMES[n as PowerId]}宣布退出貿易協定。` },
+  'midterm-won': { title: '地方選舉過關', good: true, scene: 'vote', text: (n) => `執政陣營拿下 12 個市長中的 ${n} 個，市長們會配合你施政。` },
+  'midterm-lost': { title: '地方選舉失利', good: false, scene: 'vote', text: (n) => `執政陣營只剩 ${n} 個市長，黨內開始有人要你負責。` },
+  'lines-drawn': { title: '新選區界線生效', good: true, scene: 'institution', text: () => '地圖上多了幾條彎彎曲曲的線，在野黨說那是一隻蜥蜴。' },
+  'lines-struck': { title: '選區重劃遭推翻', good: false, scene: 'court', text: () => '法院認為新界線明顯偏袒執政黨，全部作廢。' },
   aid: { title: '盟友伸出援手', good: true, scene: 'trade', text: (n) => `${POWER_NAMES[n as PowerId]}派出專家與物資，危機應變進度先加 1 點。` },
 };

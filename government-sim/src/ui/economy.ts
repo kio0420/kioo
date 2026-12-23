@@ -1,10 +1,10 @@
 import { h } from '../../../src/ui/dom';
-import { CONFIG, interestDue, isJunk, RATE_STANCES, RATINGS, setRate, STATS } from '../engine';
+import { CONFIG, interestDue, isJunk, RATE_STANCES, RATINGS, SECTORS, setFocus, setRate, STATS, WORKERS } from '../engine';
 import type { GameState, RateStance, Rating, StatId } from '../engine';
 import { isBlind, statText } from './blind';
 import { POLICY_BY_ID } from './content';
 import { sourceName } from './events-text';
-import { signed, STAT_NAMES } from './labels';
+import { SECTOR_NAMES, SHORT_NAMES, signed, STAT_NAMES } from './labels';
 
 const RATE_TEXT: Record<RateStance, { name: string; note: string }> = {
   cut: { name: '降息', note: '刺激經濟，但物價往上，貧富差距也會拉大。' },
@@ -33,8 +33,26 @@ export function economyPanel(state: GameState, update: (next: GameState) => void
       h('button', { type: 'button', class: 'chip', id: `rate-${r}`, 'aria-pressed': String(market.rate === r), onclick: () => update(setRate(state, r)) }, RATE_TEXT[r].name))),
     h('p', { class: 'finding' }, RATE_TEXT[market.rate].note),
     h('p', { class: 'hint' }, `每次改變方向，權力制衡 −${CONFIG.market.meddling}，因為央行應該獨立。花費超過 ${CONFIG.market.calmSpending} 的月份會推高物價。`),
+    industryPart(state, update),
     h('h3', null, '誰在影響國家數值'),
     h('div', { class: 'chips three' }, STATS.map((s) => h('button', { type: 'button', class: 'chip', 'data-influence': s, onclick: () => { document.body.append(influenceDialog(state, s)); document.querySelector<HTMLDialogElement>('dialog.influence')?.showModal(); } }, STAT_NAMES[s]))));
+}
+
+/** 產業結構與扶植方向。 */
+function industryPart(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const { industry: { mix, start, focus }, capital } = state.politics!;
+  const c = CONFIG.industry;
+  const bar = h('div', { class: 'mix', role: 'img', 'aria-label': `產業占比：${SECTORS.map((s) => `${SECTOR_NAMES[s]} ${Math.round(mix[s])}%`).join('，')}` }, SECTORS.map((s) => {
+    const part = h('span', { class: `i-${s}` });
+    part.style.width = `${mix[s]}%`;
+    return part;
+  }));
+  return h('div', { class: 'industry' }, h('h3', null, '產業結構'), bar,
+    h('div', { class: 'seg two', role: 'group', 'aria-label': '扶植產業' }, SECTORS.map((s) => h('button', {
+      type: 'button', class: `chip k-${s}`, id: `focus-${s}`, 'aria-pressed': String(focus === s), disabled: focus !== s && capital < c.capital, onclick: () => update(setFocus(state, focus === s ? null : s)),
+    }, `${SECTOR_NAMES[s]} ${Math.round(mix[s])}%`, h('small', null, isBlind() || Math.abs(mix[s] - start[s]) < 0.05 ? '開局水準' : `比開局 ${signed(mix[s] - start[s])}`)))),
+    h('p', { class: 'hint' }, focus ? `正在扶植${SECTOR_NAMES[focus]}，國庫每月 −${c.cost}。再按一次停止。被擠壓的產業裡，${SHORT_NAMES[WORKERS[SECTORS.filter((s) => s !== focus).sort((a, b) => mix[a] / start[a] - mix[b] / start[b])[0]]]}最不滿。`
+      : `選一個產業扶植（政治資本 −${c.capital}，國庫每月 −${c.cost}）。科技帶動經濟但拉大差距，製造業穩住勞工，農漁業穩住鄉村，服務業增加稅收。`));
 }
 
 /** 影響圖：左邊是來源，線越粗影響越大；還沒發生的後果只顯示問號。 */

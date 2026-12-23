@@ -116,7 +116,16 @@ export const CONFIG = {
     exposeScale: 160,
   },
   world: { dealAt: 60, dealBreaks: 40, allyAt: 72, hostileAt: 30, drift: 0.05, visit: 9, jealous: 4 },
-  regions: { fade: 0.95, disaster: 0.07 },
+  regions: {
+    fade: 0.95, disaster: 0.07,
+    /** 每月可以經營幾個選區 */
+    perMonth: 1,
+    /** 大選後第幾個月舉行地方選舉 */
+    midterm: 24,
+    redraw: { capital: 5, gain: 2.5, outcome: { effects: { checks: -7, trust: -2 }, reactions: { youth: -3, middle: -2 } } },
+  },
+  industry: { capital: 2, cost: 0.6, step: 0.5, pain: 0.3, floor: 6, ceiling: 55, layoffsAfter: 6 },
+  committee: { against: 0.4, neutral: 0.15, votes: -7, bargain: 2, force: { effects: { checks: -3, stability: -1 } } },
   court: { base: 0.15, overrideCapital: 3, overrideVotes: 5, overrideFail: { trust: -3 } },
   newParty: { below: 38, months: 6, minShare: 10, seats: 3 },
   ambition: { fame: 60, trust: 50, chance: 0.3, gap: 14 },

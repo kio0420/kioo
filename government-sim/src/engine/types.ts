@@ -130,9 +130,9 @@ export type PendingEvent =
   | { kind: 'incident'; id: string };
 
 /** 劇情事件：由遊戲狀態引發，選項在 stories.ts。其餘欄位是事件的主角。 */
-export type StoryId = 'court' | 'newparty' | 'ambition' | 'trolls' | 'disaster' | 'refugees' | 'tradewar' | 'meddling' | 'backing';
+export type StoryId = 'court' | 'newparty' | 'ambition' | 'trolls' | 'disaster' | 'refugees' | 'tradewar' | 'meddling' | 'backing' | 'mayor' | 'layoffs';
 export interface StoryEvent { kind: 'story'; id: StoryId; group?: GroupId; minister?: MinisterId; policy?: string; place?: string }
-export type BulletinId = 'duel-won' | 'duel-lost' | 'deal-broken' | 'aid';
+export type BulletinId = 'duel-won' | 'duel-lost' | 'deal-broken' | 'aid' | 'midterm-won' | 'midterm-lost' | 'lines-drawn' | 'lines-struck';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {
@@ -146,7 +146,23 @@ export interface World {
 export interface Regions {
   /** 選區 id → 地方對政府的好感（得票率百分點），每月消退 */
   mood: Record<string, number>;
+  /** 選區 id → 市長屬於執政陣營還是在野黨 */
+  mayors: Record<string, 'camp' | 'rival'>;
+  /** 選區重劃對下次大選的影響（得票率百分點）；0 代表這一屆還沒動過 */
+  lines: number;
+  /** 本月經營過的選區 */
+  worked: string[];
 }
+export type SectorId = 'farm' | 'factory' | 'tech' | 'service';
+export interface Industry {
+  /** 各產業占比（%），合計 100 */
+  mix: Record<SectorId, number>;
+  start: Record<SectorId, number>;
+  focus: SectorId | null;
+  months: number;
+}
+/** 上一局留下的國家 */
+export interface Legacy { outcome: GameOutcome; months: number; stats: Stats; gap: number; leans: Record<GroupId, Lean> }
 
 export type MediaId = 'public' | 'tycoon' | 'web';
 export interface Press {
@@ -207,6 +223,9 @@ export interface Politics {
   press: Press;
   world: World;
   regions: Regions;
+  industry: Industry;
+  /** 本月被卡在委員會的法案 */
+  boycott: string | null;
   /** 上個月被國會否決的法案，可以覆議 */
   rejected: string[];
   /** 本月已經送回覆議的法案 */
@@ -304,6 +323,10 @@ export interface GameState {
   /** 每個國家數值累計受哪些來源影響，用來畫影響圖；只留影響最大的幾項 */
   influence?: Record<StatId, Record<string, number>>;
   leader?: LeaderId;
+  /** 接手上一局的國家時，前任怎麼下台的 */
+  legacy?: { outcome: GameOutcome; months: number };
+  /** 這一局使用的玩家自製卡 */
+  custom?: Policy[];
   /** done 在目標月份判定前是 null */
   scenario?: { id: ScenarioId; done: boolean | null };
   /** 盲測模式：畫面不顯示精確數字 */

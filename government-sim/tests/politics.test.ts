@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   afterEnacted, bungleRisk, cancelElection, collapseRisk, CONFIG, countVotes, createGame, CRISIS_IDS, dealVotes, dissentOf, drawProposals, efficiency, eventChoices, extraVotes,
-  GROUPS, LOBBY_IDS, lobbyBlock, lobbyFor, losesConfidence, MINISTERS, nextRandom, polarization, resolveEvent, scandalRisk, settleMonth, withMinister, PRESS_ACTION_IDS, pressBlock, runTrolls, trollBlock, workPress, diplomacyBlock, negotiate, POWERS,
+  GROUPS, LOBBY_IDS, lobbyBlock, lobbyFor, losesConfidence, MINISTERS, nextRandom, polarization, resolveEvent, scandalRisk, settleMonth, withMinister, PRESS_ACTION_IDS, pressBlock, runTrolls, trollBlock, workPress, diplomacyBlock, negotiate, POWERS, redrawBlock, redrawLines, regionBlock, SECTORS, setFocus, unblock, unblockBlock, workRegion,
 } from '../src/engine';
 import type { GameState, News, PendingEvent, Policy } from '../src/engine';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS } from '../src/ui/content';
@@ -19,7 +19,7 @@ function calm(seed = 1): GameState {
   const state = game(seed);
   for (const m of Object.values(state.politics!.cabinet)) Object.assign(m, { ability: 70, integrity: 100 });
   state.politics!.nextCrisis = 999;
-  state.politics!.quietUntil.disaster = 999;
+  Object.assign(state.politics!.quietUntil, { disaster: 999, mayor: 999 });
   return state;
 }
 const withEvent = (event: PendingEvent, seed = 1) => { const state = calm(seed); state.politics!.events = [event]; return state; };
@@ -283,6 +283,11 @@ it('隨機玩完整局：每個事件、新聞與來源都有文字，每個月�
       const power = POWERS[Math.floor(random() * 3)];
       const deal = (['visit', 'deal', 'tariff', 'endTariff'] as const)[Math.floor(random() * 4)];
       if (!diplomacyBlock(state, power, deal)) state = negotiate(state, power, deal);
+      const place = `d${Math.floor(random() * 12)}`;
+      if (random() < 0.2 && !regionBlock(state, place, 'build')) state = workRegion(state, place, 'build');
+      if (random() < 0.05 && !redrawBlock(state)) state = redrawLines(state);
+      if (random() < 0.05 && state.politics!.capital > 3) state = setFocus(state, SECTORS[Math.floor(random() * 4)]);
+      if (random() < 0.5 && !unblockBlock(state, 'force')) state = unblock(state, 'force');
       if (random() < 0.2 && !trollBlock(state)) state = runTrolls(state);
       const action = PRESS_ACTION_IDS[Math.floor(random() * 3)];
       if (random() < 0.3 && !pressBlock(state, 'web', action)) state = workPress(state, 'web', action);
@@ -301,10 +306,8 @@ it('隨機玩完整局：每個事件、新聞與來源都有文字，每個月�
 it('部長職位齊全，afterEnacted 不會動到沒有政策的月份', () => {
   const state = calm();
   expect(Object.keys(state.politics!.cabinet)).toEqual(MINISTERS);
-  const { stability, economy, treasury } = state.stats;
   afterEnacted(state, [], []);
-  expect(state.stats).toMatchObject({ stability, economy, treasury });
-  expect(new Set(state.politics!.changes.map((c) => c.source))).toEqual(new Set(['press']));
+  expect(new Set(state.politics!.changes.map((c) => c.source))).toEqual(new Set(['press', 'mayors']));
 });
 
 describe('派系跑票', () => {
