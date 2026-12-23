@@ -10,11 +10,12 @@ import { INCIDENTS, POLICIES, POLICY_IDS } from './content';
 import { deskView, newView } from './desk';
 import type { DeskView } from './desk';
 import { snapDialog } from './election';
-import { monthText } from './labels';
+import { monthText, setMinorName } from './labels';
 import { endView, monthTitle, reportView, statusBand } from './month';
 import { loadSave, parseSave, serialize, storeSave } from './save';
 import type { Save } from './save';
 import { setupView } from './setup';
+import { NEW_PARTY_NAMES } from './story-events';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 let warned = false;
@@ -59,6 +60,7 @@ function play(loaded: Save, view?: DeskView): void {
   const save = { ...loaded, state: applyCheatMode(loaded.state, modeOn('cheat')) };
   const { state, report, phase } = save;
   setBlind(state.blind === true && !state.outcome);
+  setMinorName(state.politics?.party ? NEW_PARTY_NAMES[state.politics.party.group] : null);
   const stored = storeSave(save);
   const choose = (next: typeof state) => play({ state: drawProposals(next, POLICIES), report, phase: 'choose' });
   /** 本月內的決定（事件、遊說、拜票）：重畫但留在原地。 */

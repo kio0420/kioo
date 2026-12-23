@@ -1,6 +1,6 @@
 import { PARTIES } from '../engine';
 import type { PartyId } from '../engine';
-import { PARTY_NAMES } from './labels';
+import { partyName } from './labels';
 
 const NS = 'http://www.w3.org/2000/svg';
 /** 五排座位，合計 100 席。 */
@@ -11,7 +11,7 @@ export function hemicycle(seats: Record<PartyId, number>): SVGSVGElement {
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 232 122');
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', PARTIES.map((p) => `${PARTY_NAMES[p]} ${seats[p]} 席`).join('，'));
+  svg.setAttribute('aria-label', PARTIES.map((p) => `${partyName(p)} ${seats[p]} 席`).join('，'));
   const dots = ROWS.flatMap(({ r, n }) => Array.from({ length: n }, (_, i) => {
     const angle = Math.PI * (1 - i / (n - 1));
     return { angle, x: 116 + r * Math.cos(angle), y: 114 - r * Math.sin(angle) };

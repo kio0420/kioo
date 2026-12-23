@@ -2,7 +2,7 @@ import type { GroupId, GroupState, PartyId, PartyState, Stats } from './types';
 
 /** 所有門檻、係數與開局數值。平衡調整只改這個檔案。 */
 export const CONFIG = {
-  saveVersion: 6,
+  saveVersion: 7,
   picksPerMonth: 5,
   termMonths: 48,
   /** 累計執政滿這麼多個月就是執政圓滿 */
@@ -107,6 +107,17 @@ export const CONFIG = {
     /** 各評等欠債時的每月利率 */
     interest: [0.005, 0.008, 0.012, 0.02, 0.03, 0.045, 0.06],
   },
+  press: {
+    drift: 0.12,
+    /** 風向一面倒時，每月對信任的影響 */
+    trust: 1.2,
+    trollCapital: 1, trollCost: 2, trollGain: 1.2, trollPush: 1.5, trollHeat: 30, trollCool: 4,
+    /** 每月曝光機率是痕跡除以這個值 */
+    exposeScale: 160,
+  },
+  court: { base: 0.15, overrideCapital: 3, overrideVotes: 5, overrideFail: { trust: -3 } },
+  newParty: { below: 38, months: 6, minShare: 10, seats: 3 },
+  ambition: { fame: 60, trust: 50, chance: 0.3, gap: 14 },
   capital: { start: 8, monthly: 1, trustBonus: 55, max: 20 },
   cabinet: {
     ability: [40, 92] as const,

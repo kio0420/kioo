@@ -3,6 +3,8 @@ import { CONFIG } from './config';
 import { calmFactions, dissentOf, expel, revolting, updateFactions } from './factions';
 import { LEADERS } from './leaders';
 import { createMarket, updateMarket } from './market';
+import { createPress, updatePress } from './press';
+import { storyChoices, tellStory } from './stories';
 import { nextRandom } from './rng';
 import { conditionHolds } from './schedule';
 import { policyReaction } from './settle';
@@ -33,13 +35,22 @@ export function appoint(state: GameState): Minister {
   const pick = (list: string[]) => list[Math.floor(random(state) * list.length)];
   return {
     name: pick(SURNAMES) + pick(GIVEN), face: Math.floor(random(state) * 1000),
-    ability: between(state, CONFIG.cabinet.ability), settledFrom: 0,
+    ability: between(state, CONFIG.cabinet.ability), settledFrom: 0, fame: 20,
     integrity: Math.max(0, between(state, CONFIG.cabinet.integrity) + (state.leader ? LEADERS[state.leader].integrity ?? 0 : 0)),
+  };
+}
+
+/** 第 7 版起新增的欄位。存檔缺少時也用這份補上。 */
+export function politicsExtras(): Pick<Politics, 'press' | 'rejected' | 'overrides' | 'suit' | 'grievance' | 'party' | 'bulletins'> {
+  return {
+    press: createPress(), rejected: [], overrides: [], suit: null, party: null, bulletins: [],
+    grievance: Object.fromEntries(GROUPS.map((g) => [g, 0])) as Record<GroupId, number>,
   };
 }
 
 export function createPolitics(state: GameState): Politics {
   return {
+    ...politicsExtras(),
     capital: CONFIG.capital.start + (state.leader ? LEADERS[state.leader].capital : 0),
     cabinet: Object.fromEntries(MINISTERS.map((id) => [id, appoint(state)])) as Record<MinisterId, Minister>,
     deals: {}, factions: calmFactions(), dissent: {}, soothed: [], market: createMarket(state), events: [], decisions: [], changes: [], crisis: null, nextCrisis: between(state, CONFIG.crisis.firstMonth), unrest: [], probes: [],
@@ -133,7 +144,7 @@ export const lobbyVotes = (state: GameState, policy: Policy, id: LobbyId) =>
 export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy);
 
 export const dealVotes = (state: GameState, policy: Policy) =>
-  (state.politics?.deals[policy.id] ?? []).reduce((sum, id) => sum + lobbyVotes(state, policy, id), 0);
+  (state.politics?.deals[policy.id] ?? []).reduce((sum, id) => sum + lobbyVotes(state, policy, id), 0) + (state.politics?.overrides.includes(policy.id) ? CONFIG.court.overrideVotes : 0);
 
 export function lobbyBlock(state: GameState, policy: Policy, id: LobbyId): 'done' | 'capital' | 'regime' | 'unavailable' | null {
   const { politics } = state;
@@ -184,6 +195,7 @@ export function eventChoices(state: GameState, event: PendingEvent, incidents: I
       { id: 'defy', effect: 'defy', outcome: { effects: { trust: -4 } } },
     ];
   }
+  if (event.kind === 'story') return storyChoices(state, event).map(({ id, capital, outcome }) => ({ id, outcome, ...(capital ? { capital } : {}) }));
   const { group } = event;
   const bonus = state.leader ? LEADERS[state.leader].talkBonus ?? 0 : 0;
   const others = GROUPS.filter((g) => g !== group && state.groups[g].support >= 45);
@@ -201,7 +213,7 @@ export function resolveEvent(previous: GameState, index: number, choiceId: strin
   const event = politics?.events[index];
   const choice = event && eventChoices(previous, event, incidents).find((c) => c.id === choiceId);
   if (!politics || !event || !choice) throw new Error('沒有這個事件或選項');
-  const source = event.kind === 'incident' ? `incident-${event.id}` : `${event.kind}-${choice.id}`;
+  const source = event.kind === 'incident' ? `incident-${event.id}` : event.kind === 'story' ? `story-${event.id}-${choice.id}` : `${event.kind}-${choice.id}`;
   apply(state, choice.outcome, source);
   const owed = Math.max(0, (choice.capital ?? 0) - politics.capital);
   politics.capital = Math.max(0, politics.capital - (choice.capital ?? 0));
@@ -217,6 +229,7 @@ export function resolveEvent(previous: GameState, index: number, choiceId: strin
   if (choice.effect === 'divert' && event.kind === 'scandal') {
     politics.probes.push({ minister: event.minister, source: event.source, due: state.month + CONFIG.cabinet.probeMonths, diverted: true });
   }
+  if (event.kind === 'story') storyChoices(previous, event).find((c) => c.id === choiceId)?.run?.(state);
   if (event.kind === 'revolt') {
     politics.factions[event.faction] = choice.effect === 'defy' ? 70 : CONFIG.factions.startAnger;
     if (choice.effect === 'expel') expel(state);
@@ -308,6 +321,12 @@ export function afterEnacted(state: GameState, enacted: Policy[], news: News[]):
   if (state.leader && LEADERS[state.leader].monthly) apply(state, LEADERS[state.leader].monthly!, `leader-${state.leader}`);
   updateFactions(state, enacted);
   updateMarket(state, enacted, news);
+  updatePress(state, enacted);
+  for (const id of MINISTERS) {
+    const m = politics.cabinet[id];
+    const hits = enacted.filter((p) => MINISTER_OF[p.category] === id && publicAppeal(state, p) > 0).length;
+    m.fame = Math.min(100, Math.max(0, m.fame + hits * (2 + effectiveAbility(m, state.month) / 25) + (20 - m.fame) * 0.05));
+  }
 }
 
 function currentRegime({ stats }: GameState): Regime {
@@ -331,6 +350,7 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   politics.deals = {};
   politics.dissent = {};
   politics.soothed = [];
+  politics.overrides = [];
   politics.capital = Math.min(CONFIG.capital.max, politics.capital + CONFIG.capital.monthly + (state.stats.trust >= CONFIG.capital.trustBonus ? 1 : 0));
 
   const regime = currentRegime(state);
@@ -376,6 +396,8 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
     apply(state, CRISES[id].start, `crisis-${id}`);
     news.push({ type: 'crisis-start', id });
   }
+
+  tellStory(state);
 
   const free = incidents.filter((x) => !politics.seen.includes(x.id) && (!x.if || conditionHolds(x.if, state.stats)));
   if (politics.events.length === 0 && free.length > 0 && random(state) < CONFIG.incidentRate) {

@@ -1,7 +1,7 @@
 import { h } from '../../../src/ui/dom';
 import {
   AXES, canSoothe, collapseRisk, CONFIG, countVotes, createGame, dealVotes, effectiveAbility, eventChoices, extraVotes, FACTION_IDS, FACTIONS, GROUPS, isCampaign, LOBBY, LOBBY_IDS, lobbyBlock, lobbyFor,
-  lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, PARTIES, polarization, policyReaction, resolveEvent, scandalRisk, SCENARIOS, soothe, sootheBlock,
+  lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, overrideBill, overrideBlock, PARTIES, polarization, policyReaction, resolveEvent, scandalRisk, SCENARIOS, soothe, sootheBlock,
 } from '../engine';
 import type { GameState, GroupId, MinisterId, Policy, Tier } from '../engine';
 import { groupPortrait, ministerPortrait, policyScene, scenePicture } from './art';
@@ -12,8 +12,10 @@ import { INCIDENTS, POLICY_BY_ID } from './content';
 import { campaignPanel, trend } from './election';
 import { CRISIS_TEXT, eventText, LOBBY_TEXT, outcomeParts } from './events-text';
 import { hemicycle } from './hemicycle';
-import { directionText, GROUP_NAMES, leanText, MINISTER_NAMES, monthText, PARTY_NAMES, SHORT_NAMES, signed, STAT_NAMES, TIER_NAMES } from './labels';
+import { directionText, GROUP_NAMES, leanText, MINISTER_NAMES, monthText, partyName, SHORT_NAMES, signed, STAT_NAMES, TIER_NAMES } from './labels';
+import { pressPanel } from './press';
 import { polarizationRadar } from './radar';
+import { STORY_TEXT } from './story-events';
 import { FACTION_TEXT, SCENARIO_TEXT } from './story-text';
 
 export type Tab = 'war' | 'bills' | 'parliament' | 'economy' | 'society' | 'cabinet';
@@ -43,7 +45,7 @@ function eventPanel({ state, update }: Desk): HTMLElement | null {
   const capital = state.politics!.capital;
   return h('section', { class: `sheet event e-${event.kind}`, id: 'event', tabindex: -1 },
     scenePicture(scene),
-    h('p', { class: 'kicker' }, `${{ scandal: '內閣弊案', protest: '社會抗爭', revolt: '黨內逼宮', incident: '突發事件' }[event.kind]}${events.length > 1 ? `，還有 ${events.length - 1} 件` : ''}`),
+    h('p', { class: 'kicker' }, `${event.kind === 'story' ? STORY_TEXT[event.id].kicker : { scandal: '內閣弊案', protest: '社會抗爭', revolt: '黨內逼宮', incident: '突發事件' }[event.kind]}${events.length > 1 ? `，還有 ${events.length - 1} 件` : ''}`),
     h('h2', null, title), h('p', null, text),
     h('ul', { class: 'choices' }, options.map((o, i) => h('li', null,
       h('button', { type: 'button', id: `choice-${o.id}`, onclick: () => update(resolveEvent(state, 0, o.id, INCIDENTS)) },
@@ -141,12 +143,25 @@ function factionList({ state, update }: Desk, bill: Policy): HTMLElement {
   })));
 }
 
+/** 上個月被否決的法案，可以挑一張送回覆議。 */
+function overrideList({ state, update }: Desk): HTMLElement | null {
+  const bills = (state.politics?.rejected ?? []).filter((id) => ['done', 'capital', null].includes(overrideBlock(state, id) as 'done' | null)).flatMap((id) => POLICY_BY_ID.get(id) ?? []);
+  if (bills.length === 0) return null;
+  const { overrideCapital, overrideVotes, overrideFail } = CONFIG.court;
+  return h('div', null, h('h3', null, '覆議'), h('p', { class: 'hint' }, `上個月被否決的法案，每月可以送回一張，固票 +${overrideVotes}。再輸一次，信任 ${signed(overrideFail.trust)}。`),
+    bills.map((p) => {
+      const block = overrideBlock(state, p.id);
+      return h('button', { type: 'button', class: 'plain', id: `override-${p.id}`, disabled: block !== null, onclick: () => update(overrideBill(state, p)) },
+        state.politics!.overrides.includes(p.id) ? `「${p.title}」已送回提案` : block === 'capital' ? `「${p.title}」政治資本不足` : `「${p.title}」送回國會（資本 −${overrideCapital}）`);
+    }));
+}
+
 function parliamentPanel(desk: Desk, redraw: () => void): HTMLElement {
   const { state, view, update } = desk;
   const bills = state.proposals.flatMap((id) => POLICY_BY_ID.get(id) ?? []).filter((p) => p.tier !== 'measure');
   const seats = Object.fromEntries(PARTIES.map((p) => [p, state.parties[p].seats])) as Record<(typeof PARTIES)[number], number>;
   const head = h('h2', null, '國會表決與遊說');
-  if (bills.length === 0) return h('section', { class: 'sheet' }, head, hemicycle(seats), h('p', { class: 'finding' }, isCampaign(state) ? '競選期間國會休會。' : '這個月沒有需要表決的法案。'));
+  if (bills.length === 0) return h('section', { class: 'sheet' }, head, hemicycle(seats), overrideList(desk), h('p', { class: 'finding' }, isCampaign(state) ? '競選期間國會休會。' : '這個月沒有需要表決的法案。'));
   const bill = bills.find((p) => p.id === view.bill) ?? bills.find((p) => view.picked.has(p.id)) ?? bills[0];
   const need = CONFIG.threshold[bill.tier as 'law' | 'reform'];
   const decree = state.politics?.deals[bill.id]?.includes('decree');
@@ -185,7 +200,7 @@ function parliamentPanel(desk: Desk, redraw: () => void): HTMLElement {
     })),
     h('div', { class: 'tally' }, h('span', null, `門檻 ${need} 票`), h('strong', { class: passes ? 'ok' : 'no' }, forecast)),
     !isBlind() && bar,
-    !isBlind() && h('ul', { class: 'party-votes' }, PARTIES.map((p) => h('li', { class: `s-${p}` }, h('span', null, PARTY_NAMES[p]),
+    !isBlind() && h('ul', { class: 'party-votes' }, PARTIES.map((p) => h('li', { class: `s-${p}` }, h('span', null, partyName(p)),
       h('strong', null, `${Math.round(countVotes(bill, state.parties, [p]))} / ${state.parties[p].seats}`)))),
     state.politics && factionList(desk, bill),
     state.politics && [
@@ -199,6 +214,7 @@ function parliamentPanel(desk: Desk, redraw: () => void): HTMLElement {
           effectList(outcomeParts(now ?? {}, capital)), onPass && h('span', { class: 'effects' }, '通過後：', effectList(outcomeParts(onPass)))));
       })),
       h('p', { class: 'hint' }, '遊說的代價立刻付出。記得回提案把這張法案選起來，才會送進表決。'),
+      overrideList(desk),
     ]);
 }
 
@@ -222,7 +238,7 @@ function upcoming(state: GameState): HTMLElement {
   }));
 }
 
-function societyPanel({ state }: Desk): HTMLElement[] {
+function societyPanel({ state, update }: Desk): HTMLElement[] {
   const start = createGame({ seed: 0, shares: Object.fromEntries(GROUPS.map((g) => [g, state.groups[g].share])) as Record<GroupId, number> });
   const [now, then] = [polarization(state), polarization(start)];
   const [x, y] = AXES.map((axis) => GROUPS.reduce((sum, g) => sum + state.groups[g].share * state.groups[g].lean[axis], 0) / 100);
@@ -245,6 +261,7 @@ function societyPanel({ state }: Desk): HTMLElement[] {
       polarizationRadar(state, start, !isBlind()),
       h('p', { class: 'hint' }, '離中心越遠，和全國平均立場差越多。虛線是開局的樣子。'),
       h('details', { class: 'more' }, h('summary', null, `看政治座標（經濟${leanText('economy', x)}，權力${leanText('authority', y)}）`), h('div', { class: 'compass' }, compass(state.groups, x, y)))),
+    ...(state.politics ? [pressPanel(state, update)] : []),
     h('section', { class: 'sheet' }, h('h2', null, '進行中的政策'), upcoming(state)),
   ];
 }
@@ -257,7 +274,7 @@ export function cabinetList(state: GameState): HTMLElement {
   return h('ul', { class: 'ministers' }, MINISTERS.map((id) => {
     const m = cabinet[id];
     const ability = effectiveAbility(m, state.month);
-    const flags = [state.month < m.settledFrom && '剛上任，能力打折', probes.some((p) => p.minister === id) && '調查中'].filter(Boolean).join('，');
+    const flags = [state.month < m.settledFrom && '剛上任，能力打折', probes.some((p) => p.minister === id) && '調查中', m.fame >= CONFIG.ambition.fame && '聲望很高，可能挑戰你'].filter(Boolean).join('，');
     return h('li', null, ministerPortrait(id, m.face),
       h('div', null, h('strong', null, MINISTER_NAMES[id]), h('span', null, m.name),
         h('div', { class: 'score' }, h('span', null, '能力'), h('b', null, statText(ability)), meter(ability, tone(ability))),
