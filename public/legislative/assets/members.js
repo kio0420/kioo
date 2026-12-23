@@ -118,7 +118,7 @@ async function renderVoteStats(l, all) {
 <div class="card stat"><b class="num">${s.breaks.length}</b><span>和黨團多數不同</span></div>
 <div class="card stat"><b class="num">${s.abstain}</b><span>棄權</span></div>
 </div>
-<p class="muted">投票參與率是在任期間有出現在名單上的比例，公報分不出在場沒按和不在場，所以不叫出席率。</p>
+<p class="muted">投票參與率是在任期間有出現在名單上的比例，公報分不出在場沒按和不在場，所以不叫出席率。院長、副院長主持院會，依慣例很少投票。</p>
 <h3>和黨團多數不同的表決</h3>
 ${breaks.length ? `<table class="list"><thead><tr><th>議題</th><th>這位委員</th><th>結果</th><th class="hide-sm">日期</th></tr></thead><tbody>${breaks.slice(0, 50).map((v) => `<tr><td><a href="../votes/?id=${encodeURIComponent(v.voteId)}">${esc(v.motion || '（議題未載明）')}</a><br><span class="muted">${esc(TYPE_LABEL[v.motionType] || '')}</span></td><td>${mine(v)}</td><td>${resultTag(v.result)}</td><td class="d num hide-sm">${esc(v.date || '')}</td></tr>`).join('')}</tbody></table>${breaks.length > 50 ? `<p class="muted">只列最近 50 次，共 ${breaks.length} 次。</p>` : ''}` : '<p class="muted">沒有。</p>'}
 <h3>投票最像的委員</h3>${s.mostSimilar.length ? `<ol>${who(s.mostSimilar)}</ol>` : '<p class="muted">共同表決太少，不計算。</p>'}
