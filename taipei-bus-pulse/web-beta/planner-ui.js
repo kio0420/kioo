@@ -300,6 +300,15 @@ export function initPlanner(ctx) {
         } catch {
           notes.push("捷運資料載入失敗，結果不含捷運");
         }
+        // 淡海輕軌, 安坑輕軌 and 桃園機場捷運 (scripts/build_transit_extra.py; the beta publishes
+        // web-gamma's copy, see build_pages.GAMMA_DATA).
+        try {
+          const res = await fetch("./rail-extra.json");
+          if (!res.ok) throw new Error(String(res.status));
+          dirs.push(...mrtRouteDirs(await res.json()));
+        } catch {
+          notes.push("輕軌和機場捷運資料載入失敗，結果不含輕軌和機場捷運");
+        }
         S.dataNote = notes.join("；");
         const net = buildNetwork(dirs);
         S.index = buildStopIndex(net);

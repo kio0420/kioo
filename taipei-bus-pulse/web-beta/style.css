@@ -171,6 +171,11 @@ ul.list li button:focus-visible { background: var(--accent-weak); outline: 2px s
 .mrt-O { background: #f8b61c; color: #1c2430; }
 .mrt-BL { background: #0070bd; }
 .mrt-Y { background: #fedb00; color: #1c2430; }
+/* Light rail and the Airport MRT (web-gamma/rail-extra.json) */
+.mrt-V { background: #8cc540; color: #1c2430; }
+.mrt-VB { background: #1aa0d8; }
+.mrt-K { background: #c8a465; color: #1c2430; }
+.mrt-A { background: #8246af; }
 #route-head h2 .city-tag { font-size: 12px; vertical-align: 4px; }
 .r-od { color: var(--muted); font-size: 13px; }
 
@@ -509,6 +514,10 @@ ul.list li.x-fav-row button.x-del { position: absolute; right: 12px; top: 10px; 
 .c-mrt-O { --c: #f8b61c; --on: #1c2430; }
 .c-mrt-BL { --c: #0070bd; }
 .c-mrt-Y { --c: #fedb00; --on: #1c2430; }
+.c-mrt-V { --c: #8cc540; --on: #1c2430; }
+.c-mrt-VB { --c: #1aa0d8; }
+.c-mrt-K { --c: #c8a465; --on: #1c2430; }
+.c-mrt-A { --c: #8246af; }
 /* plan-view.js draws small filled icons; the page's own .ic icons are 18px outlines */
 .pl-list .ic { width: 14px; height: 14px; vertical-align: -2px; fill: currentColor; stroke: none; }
 

@@ -30,6 +30,9 @@ Moves between the copies (they differ only in their labels after each move):
   route stop on the map, the 今天表定 box and bus types, the 可及性地圖, the planner's slow
   times (analysis/trip-range.json), the 白話摘要 slot and the daily recomputed analysis results.
   The beta now differs from the main copy in those files (tests/test_build_pages.py).
+- 2026-12-23: the gamma's light rail and Airport MRT went into the beta's trip planner and
+  station search; the beta publishes web-gamma/rail-extra.json (GAMMA_DATA). YouBike in the
+  planner stays in the gamma.
 - 2026-12-23 (second batch): the route option cards with their timeline, 路線健檢 and the
   捷運站資訊卡 went into web-beta/ as well.
 - 2026-12-23 (third batch): the 表定和實際班距 / 實際平均等車時間 sections of the 資料分析 page
@@ -88,10 +91,9 @@ GAMMA_FILES = (
     "extras.js",
     "extras-core.js",
 )
-# Gamma only (2026-12-18, testing): light rail, the Airport MRT and YouBike in the trip planner.
+# Gamma only (2026-12-18, testing): YouBike in the trip planner.
 GAMMA_ONLY = (
     "bike.js",
-    "rail-extra.json",
     "youbike-stations.json",
 )
 # Moved from the gamma into the beta on 2026-12-23, not yet in the main copy: the 今天表定 box
@@ -99,9 +101,11 @@ GAMMA_ONLY = (
 # every copy has), and in a second batch the route option cards (plan-view.js), 路線健檢 on the
 # analysis page (route-card.js) and the 捷運站資訊卡 (mrt-station.js, mrt-card.js).
 BETA_TESTING = ("bus-schedule.js", "plan-view.js", "route-card.js", "mrt-station.js", "mrt-card.js")
-# Data that a workflow refreshes in web-gamma/ only (tbp-mrt-ridership.yml): the beta and the
-# gamma both publish that one copy. mrt-stations.json: the 捷運站資訊卡's exits and riders.
-GAMMA_DATA = ("mrt-stations.json",)
+# Data that a workflow refreshes in web-gamma/ only: the beta and the gamma both publish that
+# one copy. mrt-stations.json (tbp-mrt-ridership.yml): the 捷運站資訊卡's exits and riders.
+# rail-extra.json (tbp-transit-data.yml, scripts/build_transit_extra.py): 淡海輕軌, 安坑輕軌 and
+# 桃園機場捷運 for the trip planner and the station search (beta since 2026-12-23).
+GAMMA_DATA = ("mrt-stations.json", "rail-extra.json")
 # Since 2026-12-23 the main copy has the beta's new look; nav.js is the section links of
 # stats/analysis.
 MAIN_FILES = (*GAMMA_FILES, "nav.js")
