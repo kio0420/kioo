@@ -1,8 +1,9 @@
 import './style.css';
 import { h } from '../../../src/ui/dom';
 import { downloadText } from '../../../src/ui/download';
-import { callElection, campaignIn, drawProposals, isCampaign, isOpportunistic, monthsUntilSnap, settleMonth } from '../engine';
+import { applyCheatMode, callElection, campaignIn, drawProposals, isCampaign, isOpportunistic, monthsUntilSnap, settleMonth } from '../engine';
 import type { Policy } from '../engine';
+import { cheatDialog, modeOn } from './cheats';
 import { POLICIES, POLICY_IDS } from './content';
 import { campaignPanel, snapDialog } from './election';
 import { monthText } from './labels';
@@ -48,7 +49,9 @@ function showSetup(): void {
   }));
 }
 
-function play(save: Save): void {
+/** picked 只在同一個月重畫選卡畫面時傳入，保留已經選好的政策。 */
+function play(loaded: Save, picked = new Set<string>()): void {
+  const save = { ...loaded, state: applyCheatMode(loaded.state, modeOn('cheat')) };
   const { state, report, phase } = save;
   /** 競選期會隨著拜票更新，匯出時要用最新的狀態 */
   let current = state;
@@ -57,6 +60,7 @@ function play(save: Save): void {
   const menu = h('details', { class: 'menu' }, h('summary', null, '選單'),
     h('div', null,
       !state.outcome && h('button', { type: 'button', class: 'snap', onclick: openSnap }, '提前大選'),
+      !state.outcome && modeOn('menu') && h('button', { type: 'button', class: 'open-cheats', onclick: openCheats }, '作弊菜單'),
       h('button', { type: 'button', onclick: () => downloadText(`政府模擬器-第${state.month}月.json`, serialize({ ...save, state: current }), 'application/json') }, '匯出存檔'),
       h('button', { type: 'button', onclick: importFile }, '匯入存檔'),
       h('button', { type: 'button', onclick: showSetup }, '回到開局畫面')));
@@ -75,11 +79,18 @@ function play(save: Save): void {
     }, district));
     if (isCampaign(state)) drawCampaign();
     show(statusBand(state, monthTitle(state, phase), menu),
-      chooseView(state, isCampaign(state) ? slot : null, (picks: Policy[]) => play({ ...settleMonth(current, picks), phase: 'report' })));
+      chooseView(state, isCampaign(state) ? slot : null, picked, (picks: Policy[]) => play({ ...settleMonth(current, picks), phase: 'report' })));
   }
   if (!stored && !warned) {
     warned = true;
     notify('瀏覽器不允許儲存，關掉頁面就會失去進度。可以用選單匯出存檔。');
+  }
+
+  function openCheats(): void {
+    menu.removeAttribute('open');
+    const dialog = cheatDialog(current, (next) => play({ ...save, state: next }, picked));
+    document.body.append(dialog);
+    dialog.showModal();
   }
 
   function openSnap(): void {

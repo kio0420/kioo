@@ -78,6 +78,16 @@ main { display: grid; gap: 16px; max-width: 760px; margin: 0 auto; padding: 16px
 .cabinet li { display: grid; gap: 6px; justify-items: center; text-align: center; font-size: .92rem; }
 .cabinet .portrait { width: 76px; height: 76px; border-radius: 12px; }
 
+.codes { margin-top: 8px; }
+.code-row { display: flex; gap: 8px; }
+.code-row input { flex: 1; min-height: 48px; padding: 0 14px; font: inherit; letter-spacing: .06em; color: var(--ink); background: var(--bg); border: 1px solid var(--muted); border-radius: 8px; }
+.code-row .plain { flex: none; }
+.codes .finding:empty { display: none; }
+.modes li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.modes strong { display: block; } .modes span { color: var(--muted); font-size: .92rem; }
+.switch { flex: none; min-width: 72px; min-height: 44px; border: 1px solid var(--muted); border-radius: 22px; background: none; color: var(--muted); font-weight: 700; }
+.switch[aria-checked="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+
 /* 國家現況 */
 .view { position: relative; }
 .view .scene { width: 100%; height: clamp(200px, 50vw, 340px); }
@@ -99,6 +109,9 @@ main { display: grid; gap: 16px; max-width: 760px; margin: 0 auto; padding: 16px
 dialog { width: min(440px, calc(100vw - 32px)); background: var(--panel); color: var(--ink); border: 2px solid var(--gold); border-radius: 12px; padding: 22px 20px; }
 dialog[open] { display: grid; gap: 14px; }
 dialog::backdrop { background: rgb(4 9 24 / .75); }
+.cheat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cheat-grid .plain { padding: 8px 10px; border-width: 1px; }
+.cheat-grid .plain:disabled { opacity: .45; }
 .rules { list-style: disc; padding-left: 1.2em; display: grid; gap: 6px; }
 
 /* 月報 */

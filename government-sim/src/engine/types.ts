@@ -117,6 +117,8 @@ export interface GameState {
   /** 這次競選已經拜票的選區 id，依先後排列 */
   stops: string[];
   outcome: GameOutcome | null;
+  /** 這一局用過作弊 */
+  cheated?: boolean;
 }
 
 export interface VoteResult {

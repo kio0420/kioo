@@ -675,6 +675,11 @@ async function main() {
   const wide = () => p.evaluate(() => document.documentElement.scrollWidth);
   await p.goto(base + 'government-sim/');
   await p.waitForSelector('.hero');
+  const enterCode = async (code) => { await p.fill('#code', code); await p.click('.code-row .plain'); };
+  await enterCode('nope');
+  check((await p.locator('.switch').count()) === 0, 'government-sim: a wrong code unlocks nothing');
+  await enterCode(' menu ');
+  check((await p.locator('.switch[aria-checked="true"]').count()) === 1, 'government-sim: a code unlocks the cheat menu');
   await p.click('.chip:nth-child(3)');
   const sum = await p.evaluate(() => [...document.querySelectorAll('[id^="share-"]')].reduce((t, i) => t + Number(i.value), 0));
   check(sum === 100, `government-sim: population adds up to 100 (${sum})`);
@@ -683,6 +688,13 @@ async function main() {
   check((await p.locator('.seat').count()) === 100, 'government-sim: 100 seats drawn');
   widest = Math.max(widest, await wide());
   await p.click('.bar .primary');
+  await p.locator('.card').first().click();
+  await p.click('.menu summary');
+  await p.click('.open-cheats');
+  await p.click('[data-cheat="support-up"]');
+  await p.click('.cheats .primary');
+  check((await p.locator('.card[aria-pressed="true"]').count()) === 1, 'government-sim: cheating keeps the chosen policies');
+  await p.locator('.card').first().click();
   for (let m = 1; m <= 12; m++) {
     await p.waitForSelector('.choose');
     const cards = p.locator('.card');

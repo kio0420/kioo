@@ -83,14 +83,14 @@ function faces(groups: GroupId[], like: boolean): HTMLElement | false {
     groups.map((g) => h('span', { class: 'face' }, groupPortrait(g, like ? 100 : 0), h('small', null, SHORT_NAMES[g]))));
 }
 
-function policyCard(state: GameState, policy: Policy, toggle: (id: string) => boolean): HTMLElement {
+function policyCard(state: GameState, policy: Policy, chosen: boolean, toggle: (id: string) => boolean): HTMLElement {
   const treasury = policy.effects.treasury ?? 0;
   const likes = GROUPS.filter((g) => policyReaction(policy, g, state.groups[g]) > 0);
   const dislikes = GROUPS.filter((g) => policyReaction(policy, g, state.groups[g]) < 0);
   const minister = MINISTER_OF[policy.category] ?? 'justice';
   const votes = policy.tier === 'measure' ? null : { n: Math.floor(countVotes(policy, state.parties)), need: CONFIG.threshold[policy.tier] };
   const card = h('button', {
-    type: 'button', class: `card t-${policy.tier}`, 'aria-pressed': 'false', 'data-id': policy.id,
+    type: 'button', class: `card t-${policy.tier}`, 'aria-pressed': String(chosen), 'data-id': policy.id,
     onclick: () => card.setAttribute('aria-pressed', String(toggle(policy.id))),
   },
     h('span', { class: 'picture' }, policyScene(policy), h('span', { class: 'stamp', 'aria-hidden': 'true' }, '准')),
@@ -105,8 +105,8 @@ function policyCard(state: GameState, policy: Policy, toggle: (id: string) => bo
   return card;
 }
 
-export function chooseView(state: GameState, campaign: HTMLElement | null, submit: (picks: Policy[]) => void): HTMLElement {
-  const picked = new Set<string>();
+/** picked 是已批准的政策 id，會就地更新；畫面重畫時傳回同一份就不會丟失選擇。 */
+export function chooseView(state: GameState, campaign: HTMLElement | null, picked: Set<string>, submit: (picks: Policy[]) => void): HTMLElement {
   const proposals = state.proposals.flatMap((id) => POLICY_BY_ID.get(id) ?? []);
   const count = h('p', { role: 'status' });
   const send = h('button', {
@@ -122,6 +122,7 @@ export function chooseView(state: GameState, campaign: HTMLElement | null, submi
     send.textContent = missing > 0 ? `還差 ${missing} 項` : '送出本月政策';
   };
   const main = h('main', { class: 'choose' }, campaign);
+  const markFull = () => main.classList.toggle('full', picked.size === CONFIG.picksPerMonth);
   const toggle = (id: string) => {
     if (picked.has(id)) picked.delete(id);
     else if (picked.size < CONFIG.picksPerMonth) picked.add(id);
@@ -129,7 +130,7 @@ export function chooseView(state: GameState, campaign: HTMLElement | null, submi
       count.textContent = '已經選滿五項，先取消一項再換。';
       return false;
     }
-    main.classList.toggle('full', picked.size === CONFIG.picksPerMonth);
+    markFull();
     draw();
     return picked.has(id);
   };
@@ -141,9 +142,10 @@ export function chooseView(state: GameState, campaign: HTMLElement | null, submi
     const cards = proposals.filter((p) => p.tier === tier);
     if (cards.length === 0) continue;
     main.append(h('section', null, h('h2', null, TIER_NAMES[tier]), h('p', { class: 'hint' }, notes[tier]),
-      h('div', { class: 'cards' }, cards.map((p) => policyCard(state, p, toggle)))));
+      h('div', { class: 'cards' }, cards.map((p) => policyCard(state, p, picked.has(p.id), toggle)))));
   }
   main.append(h('div', { class: 'bar' }, count, send));
+  markFull();
   draw();
   return main;
 }
@@ -156,6 +158,7 @@ export function endView(state: GameState, restart: () => void): HTMLElement {
     h('h2', null, complete ? '執政圓滿' : '敗選下台'),
     h('p', null, `${complete ? '你完成了兩屆任期' : '選民選擇了別人'}，總共執政 ${months} 個月。最後的政府信任是 ${round(state.stats.trust)}。`),
     h('p', null, passed ? `留下的法案：${passed}。` : '沒有任何法案通過。'),
+    state.cheated && h('p', { class: 'hint' }, '這一局用過作弊。'),
     h('ul', { class: 'cabinet' }, GROUPS.map((g) => h('li', null, groupPortrait(g, state.groups[g].support),
       h('span', null, `${GROUP_NAMES[g]} ${round(state.groups[g].support)}`)))),
     h('div', { class: 'actions' }, h('button', { type: 'button', class: 'primary', onclick: restart }, '回到開局設定'))));

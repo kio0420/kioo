@@ -40,7 +40,7 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && isNum(v.lastElection) && (v.electionMonth === null || isNum(v.electionMonth)) && isNum(v.electionPenalty)
     && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'complete')
     && listOf(v.history, (x) => isDict(x) && isNum(x.month) && listOf(x.picks, isStr) && isNum(x.support))
-    && listOf(v.stops, isStr);
+    && listOf(v.stops, isStr) && (v.cheated === undefined || typeof v.cheated === 'boolean');
 }
 
 function isElection(v: unknown): boolean {

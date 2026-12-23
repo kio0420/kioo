@@ -23,6 +23,13 @@ export const CONFIG = {
     /** 社會穩定低於這個值，或國庫為負，就算危機 */
     crisisStability: 40,
   },
+  /** 輸入碼解鎖的作弊。支持度下限要夠高，一個月的跌幅才不會輸掉選舉。 */
+  cheats: {
+    minSupport: 80,
+    minTreasury: 100,
+    supportStep: 10,
+    parliament: { ruling: 60, ally: 10, opposition: 20, minor: 10 },
+  },
   /** 每月提案張數 */
   proposals: { measure: 6, law: 3, reform: 1 },
   /** 出現過的卡隔幾個月才會再出現 */

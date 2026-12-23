@@ -4,6 +4,7 @@ import {
 } from '../engine';
 import type { GameState, GroupId, PartyId } from '../engine';
 import { groupPortrait, ministerPortrait, nationScene } from './art';
+import { codeSection } from './cheats';
 import { compass } from './compass';
 import { hemicycle } from './hemicycle';
 import { GROUP_CARES, GROUP_NAMES, leanText, MINISTER_NAMES, PARTY_NAMES } from './labels';
@@ -143,7 +144,7 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
           resume && h('button', { type: 'button', class: 'primary', onclick: resume.go }, resume.label),
           h('button', { type: 'button', class: 'plain', onclick: importFile }, '匯入存檔')))),
     h('nav', { class: 'tabs', 'aria-label': '開局步驟' }, tabs),
-    steps, bar);
+    steps, codeSection(), bar);
   go(0);
   return view;
 
