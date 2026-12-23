@@ -214,7 +214,7 @@ def build(term, out, max_bill_pages):
                {"term": term, "legislators": legs}, compact=False)
     meta["legislators"] = {"count": len(legs), "api": leg_meta}
 
-    raw_bills, bill_meta = c.list_all("/bills", {"屆": term}, limit=100, max_pages=max_bill_pages)
+    raw_bills, bill_meta = c.list_all("/bills", {"屆": term}, limit=500, max_pages=max_bill_pages)
     meta["sourceFields"]["bills"] = field_names(raw_bills)
     bills = [normalize_bill(r) for r in raw_bills]
     bills = [b for b in bills if b["id"]]
@@ -246,7 +246,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--term", type=int, default=11)
     ap.add_argument("--out", default=DEFAULT_OUT)
-    ap.add_argument("--max-bill-pages", type=int, default=600)
+    ap.add_argument("--max-bill-pages", type=int, default=200)
     a = ap.parse_args()
     build(a.term, a.out, a.max_bill_pages)
 

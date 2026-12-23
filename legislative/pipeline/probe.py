@@ -51,8 +51,9 @@ class Probe:
     def __init__(self, client):
         self.c = client
         self.results = []
+        self.saved = {}
 
-    def hit(self, label, path, params=None, accept="application/json", keep_text=0):
+    def hit(self, label, path, params=None, accept="application/json", keep_text=0, save_as=None):
         url = path if path.startswith("http") else self.c.url(path, params)
         rec = {"label": label, "url": url}
         try:
@@ -66,15 +67,17 @@ class Probe:
                    bytes=len(body))
         data = None
         text = body.decode("utf-8", "replace")
+        if save_as and status == 200:
+            self.saved[save_as] = text
         try:
             data = json.loads(text)
         except ValueError:
             rec["textStart"] = text[: keep_text or 400]
         if isinstance(data, dict):
             rec["topKeys"] = list(data.keys())
-            meta = {k: data[k] for k in ("total", "total_page", "page", "limit", "filter", "sort", "field")
-                    if k in data}
-            rec["meta"] = shorten(meta)
+            meta = {k: data[k] for k in ("total", "total_page", "page", "limit", "filter", "sort", "field",
+                                         "id_fields", "supported_filter_fields", "output_fields") if k in data}
+            rec["meta"] = meta
             lk = guess_list_key(data)
             if lk:
                 items = data[lk]
@@ -120,10 +123,11 @@ def run(out_dir):
     p = Probe(c)
 
     # --- 文件與根目錄 ---
-    for label, path in [("root", BASE + "/"), ("swagger.yaml", BASE + "/swagger.yaml"),
+    for label, path in [("root", BASE + "/"), 
                         ("swagger.json", BASE + "/swagger.json"), ("api-docs", BASE + "/api-docs"),
                         ("html-docs", "https://ly.govapi.tw/")]:
         p.hit(label, path, accept="*/*")
+    p.hit("swagger.yaml", BASE + "/swagger.yaml", accept="*/*", save_as="swagger.yaml")
 
     # --- 委員 ---
     leg = p.hit("legislators term 11", "/legislators", {"屆": 11, "limit": 5})
@@ -170,7 +174,7 @@ def run(out_dir):
             p.hit(f"one gazette {tmpl}", tmpl.format(i=gid))
         for tmpl in ("/gazette/{i}/agendas", "/gazettes/{i}/agendas"):
             p.hit(f"gazette agendas {tmpl}", tmpl.format(i=gid))
-    ag = p.hit("gazette_agendas 院會紀錄", "/gazette_agendas", {"屆": 11, "類別代碼": 3, "limit": 20})
+    ag = p.hit("gazette_agendas term 11", "/gazette_agendas", {"屆": 11, "limit": 30})
     if not (isinstance(ag, dict) and ag.get(guess_list_key(ag))):
         ag = p.hit("gazette_agendas any", "/gazette_agendas", {"limit": 20})
     aitems = ag.get(guess_list_key(ag), []) if isinstance(ag, dict) else []
@@ -215,6 +219,9 @@ def run(out_dir):
     report = {"generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
               "base": BASE, "requests": c.requests, "results": p.results}
     os.makedirs(out_dir, exist_ok=True)
+    for name, text in p.saved.items():
+        with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f:
+            f.write(text)
     path = os.path.join(out_dir, "report.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)

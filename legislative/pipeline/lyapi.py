@@ -111,9 +111,13 @@ class Client:
         return items, meta
 
 
+META_KEYS = {"filter", "sort", "field", "id_fields", "supported_filter_fields", "output_fields"}
+
+
 def guess_list_key(data):
-    """回應裡唯一一個值是 list 的欄位，就是資料所在。"""
+    """回應裡放資料的 list 欄位（LYAPI 用端點名稱，例：legislators、gazetteagendas）。
+    id_fields、supported_filter_fields、output_fields 也是 list，要排除（M0 實測）。"""
     if not isinstance(data, dict):
         return None
-    lists = [k for k, v in data.items() if isinstance(v, list) and k not in ("filter", "sort", "field")]
-    return lists[0] if len(lists) == 1 else (lists[0] if lists else None)
+    lists = [k for k, v in data.items() if isinstance(v, list) and k not in META_KEYS]
+    return lists[0] if lists else None
