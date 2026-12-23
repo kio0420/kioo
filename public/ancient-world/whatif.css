@@ -105,3 +105,30 @@ button:disabled{opacity:.45;cursor:default}
 .help summary{cursor:pointer;color:var(--muted)}
 .help ol{padding-left:1.3em;margin:6px 0 0}
 .help code{font-size:12px;background:var(--panel);padding:0 3px;overflow-wrap:anywhere}
+
+/* ---------- 深藍＋金色版面（chrono.css）裡的推演頁 ---------- */
+.chrono .wf{max-width:1600px;padding:12px}
+.chrono .card{background:var(--nv1);border:1px solid #2b3c5e;border-radius:8px;box-shadow:var(--shadow)}
+.chrono .card h2{font-family:var(--serif);color:#f4ecda;border-bottom:1px solid #33456a;letter-spacing:.04em}
+.chrono .field label,.chrono .field .lbl{color:#e3dccb}
+.chrono .field input[type=text],.chrono .field input[type=url],.chrono .field input[type=password],.chrono .field input[type=number],.chrono .field select,.chrono .field textarea,.chrono .decide textarea{background:var(--nv0);border-color:#3a4c70;color:var(--ink)}
+.chrono .field input:focus,.chrono .field select:focus,.chrono .field textarea:focus,.chrono .decide textarea:focus{border-color:var(--goldc)}
+.chrono .chip,.chrono .opt{background:var(--nv2);border-color:#3a4c70;color:var(--ink)}
+.chrono .chip:hover,.chrono .opt:hover{border-color:var(--goldc)}
+.chrono .opt b{color:var(--gold2)}
+.chrono .btn.primary{background:var(--goldc);border-color:var(--goldc);color:#1b1407;font-weight:700}
+.chrono .btn.primary:hover{background:var(--gold2);opacity:1}
+.chrono .resume{background:var(--nv2);border-left-color:var(--goldc)}
+.chrono .refbox,.chrono .think pre,.chrono .help code{background:var(--nv0)}
+.chrono .log{border-top-color:#33456a}
+.chrono .round{border-bottom-color:#26365a}
+.chrono .round h3{font-family:var(--serif);color:#f4ecda}
+.chrono .round h3 .yr{color:var(--gold2);font-family:"Noto Sans TC",system-ui,sans-serif}
+.chrono .round .you{background:var(--nv2);border-left-color:var(--goldc)}
+.chrono .round .sec h4{color:var(--gold2)}
+.chrono .round .reac li{border-left-color:#4a5a7c}
+.chrono .msg.err,.chrono .round .warn{color:#f08a6c}
+.chrono .ai[open] summary{border-bottom-color:#33456a}
+.chrono .mapbox #map{height:320px;border:1px solid #6d5a33;border-radius:4px}
+.chrono .statusbox dt{color:#c9b27a}
+.chrono .foot{max-width:1600px}

@@ -16,16 +16,31 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <link rel="stylesheet" href="app.css?v=20261216e">
-<link rel="stylesheet" href="whatif.css?v=20261216b">
+<link rel="stylesheet" href="chrono.css?v=20261223b">
+<link rel="stylesheet" href="whatif.css?v=20261223a">
 </head>
-<body>
-<header class="top">
-  <div class="title">
-    <h1>歷史 what-if 推演</h1>
-    <p class="dek">選一個年份、國家和角色，在真實歷史的時間點做決定，由你設定的 AI 模型（例如自己電腦上的 LM Studio）推演後果和各方的反應，一回合一回合進行。</p>
+<body class="chrono whatif-page">
+<header class="cx-top">
+  <div class="cx-brand">
+    <svg class="cx-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2"/>
+      <path d="M24 3 27 21 24 24 21 21Z M24 45 21 27 24 24 27 27Z" fill="currentColor"/>
+      <path d="M3 24 21 21 24 24 21 27Z M45 24 27 27 24 24 27 21Z" fill="currentColor" opacity=".55"/>
+    </svg>
+    <div class="title">
+      <h1>歷史 what-if 推演</h1>
+      <p class="dek">選一個年份、國家和角色，在真實歷史的時間點做決定，由你設定的 AI 模型（例如自己電腦上的 LM Studio）一回合一回合推演後果和各方的反應</p>
+    </div>
   </div>
-  <a class="maplink" href="./">← 回歷史地圖</a>
+  <a class="cx-home" href="../">kioo 站台總覽</a>
 </header>
+<nav class="cx-tabs" aria-label="其他頁面">
+  <a href="./">世界地圖</a>
+  <a href="whatif.html" aria-current="page">歷史 what-if 推演</a>
+  <a href="../ancient-world-beta/">逐月 beta 版</a>
+  <a href="./#sources">資料來源與說明</a>
+</nav>
 
 <main class="wf">
   <!-- 設定一局 -->

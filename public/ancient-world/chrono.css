@@ -1,5 +1,6 @@
-/* 古典世界歷史地圖：主頁的「深藍＋金色＋羊皮紙地圖」版面（2026-12 改版）。
-   只有 index.html 載入這個檔案（body.chrono），蓋在 app.css 上面；whatif.html 與逐月 beta 版照舊只用 app.css。
+/* 古典世界歷史地圖：「深藍＋金色＋羊皮紙地圖」版面（2026-12 改版）。
+   主頁、逐月 beta 版與 what-if 推演頁都載入這個檔案（body.chrono），蓋在 app.css 上面；
+   beta 的差異在 ../ancient-world-beta/beta.css，what-if 的在 whatif.css。
    不分淺色／深色模式：外框一律深藍，地圖一律羊皮紙色。 */
 body.chrono{
   --nv0:#0d1628; --nv1:#14203a; --nv2:#1c2b49; --nv3:#26385b;
@@ -154,7 +155,7 @@ body.chrono{
 .chrono .eventbox .ev{background:var(--nv2);border-left-color:var(--goldc)}
 .chrono .eventbox .ev b{color:var(--gold2)}
 .chrono .eventbox .ev span{color:#c3c9d4}
-.chrono .eventbox .near{display:none}
+.chrono:not(.beta-page) .eventbox .near{display:none}
 .cx-chron{padding-top:10px;border-top:1px solid #26365a}
 .chronlist{list-style:none;margin:0 0 4px;padding:0 0 0 2px;position:relative}
 .chronlist::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:#4a5a7c}
