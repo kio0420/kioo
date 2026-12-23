@@ -84,6 +84,10 @@ ${l.endDate ? `<dt>離職</dt><dd class="num">${esc(l.endDate)}${l.leaveReason ?
   }
 }
 
+function pct(x) {
+  return x === null || x === undefined ? '—' : `${(x * 100).toFixed(1)}%`;
+}
+
 async function renderVoteStats(l, all) {
   const el = $('votestats');
   let stats;
