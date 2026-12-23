@@ -6,9 +6,10 @@ import { award } from './awards';
 import { setBlind } from './blind';
 import { cheatDialog, modeOn } from './cheats';
 import { timelineDialog } from './chronicle';
-import { INCIDENTS, POLICIES, POLICY_IDS } from './content';
+import { INCIDENTS, POLICIES, POLICY_IDS, useCustom } from './content';
 import { deskView, newView } from './desk';
 import type { DeskView } from './desk';
+import { keepLegacy } from './heritage';
 import { snapDialog } from './election';
 import { monthText, setMinorName } from './labels';
 import { endView, monthTitle, reportView, statusBand } from './month';
@@ -50,7 +51,7 @@ function showSetup(): void {
   const save = stored?.state.outcome ? null : stored;
   show(setupView({
     resume: save && { label: `繼續，${monthText(save.phase === 'report' ? save.state.month - 1 : save.state.month)}`, go: () => play(save) },
-    start: (state) => play({ state: drawProposals(state, POLICIES), report: null, phase: 'choose' }),
+    start: (state) => { useCustom(state.custom); play({ state: drawProposals(state, POLICIES), report: null, phase: 'choose' }); },
     importFile,
   }));
 }
@@ -59,6 +60,8 @@ function showSetup(): void {
 function play(loaded: Save, view?: DeskView): void {
   const save = { ...loaded, state: applyCheatMode(loaded.state, modeOn('cheat')) };
   const { state, report, phase } = save;
+  useCustom(state.custom);
+  keepLegacy(state);
   setBlind(state.blind === true && !state.outcome);
   setMinorName(state.politics?.party ? NEW_PARTY_NAMES[state.politics.party.group] : null);
   const stored = storeSave(save);

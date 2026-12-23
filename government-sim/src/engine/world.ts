@@ -96,15 +96,4 @@ export function updateWorld(state: GameState, enacted: Policy[], news: News[]): 
     politics.market.inflation = Math.min(20, politics.market.inflation + 0.06 * tariffs);
   }
   politics.world.met = false;
-  for (const [id, mood] of Object.entries(politics.regions.mood)) {
-    const next = Math.round(mood * CONFIG.regions.fade * 100) / 100;
-    if (Math.abs(next) < 0.3) delete politics.regions.mood[id];
-    else politics.regions.mood[id] = next;
-  }
-}
-
-/** 天災與地方經營在一個選區留下的好感或怨氣（得票率百分點）。 */
-export function changeMood(state: GameState, district: string, delta: number): void {
-  const { mood } = state.politics!.regions;
-  mood[district] = Math.max(-15, Math.min(15, (mood[district] ?? 0) + delta));
 }

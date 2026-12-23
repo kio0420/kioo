@@ -3,6 +3,8 @@ import { CONFIG } from './config';
 import { calmFactions, dissentOf, expel, revolting, updateFactions } from './factions';
 import { LEADERS } from './leaders';
 import { createMarket, updateMarket } from './market';
+import { createIndustry, updateIndustry } from './industry';
+import { createRegions, updateRegions } from './regions';
 import { createPress, updatePress } from './press';
 import { allies, createWorld, hostile, updateWorld } from './world';
 import { storyChoices, tellStory } from './stories';
@@ -42,16 +44,16 @@ export function appoint(state: GameState): Minister {
 }
 
 /** 第 7 版起新增的欄位。存檔缺少時也用這份補上。 */
-export function politicsExtras(): Pick<Politics, 'press' | 'world' | 'regions' | 'rejected' | 'overrides' | 'suit' | 'grievance' | 'party' | 'bulletins'> {
+export function politicsExtras(state: GameState): Pick<Politics, 'industry' | 'boycott' | 'press' | 'world' | 'regions' | 'rejected' | 'overrides' | 'suit' | 'grievance' | 'party' | 'bulletins'> {
   return {
-    press: createPress(), world: createWorld(), regions: { mood: {} }, rejected: [], overrides: [], suit: null, party: null, bulletins: [],
+    press: createPress(), world: createWorld(), regions: createRegions(state), industry: createIndustry(), boycott: null, rejected: [], overrides: [], suit: null, party: null, bulletins: [],
     grievance: Object.fromEntries(GROUPS.map((g) => [g, 0])) as Record<GroupId, number>,
   };
 }
 
 export function createPolitics(state: GameState): Politics {
   return {
-    ...politicsExtras(),
+    ...politicsExtras(state),
     capital: CONFIG.capital.start + (state.leader ? LEADERS[state.leader].capital : 0),
     cabinet: Object.fromEntries(MINISTERS.map((id) => [id, appoint(state)])) as Record<MinisterId, Minister>,
     deals: {}, factions: calmFactions(), dissent: {}, soothed: [], market: createMarket(state), events: [], decisions: [], changes: [], crisis: null, nextCrisis: between(state, CONFIG.crisis.firstMonth), unrest: [], probes: [],
@@ -141,8 +143,8 @@ export const publicAppeal = (state: GameState, policy: Policy) =>
 export const lobbyVotes = (state: GameState, policy: Policy, id: LobbyId) =>
   (id === 'rally' && publicAppeal(state, policy) <= 0 ? -LOBBY.rally.votes : LOBBY[id].votes + (id === 'decree' || !state.leader ? 0 : LEADERS[state.leader].lobbyVotes ?? 0));
 
-/** 遊說換來的票，加上各派系的意外票數。表決與預估都用這個數字。 */
-export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy);
+/** 遊說換來的票，加上各派系的意外票數，扣掉委員會杯葛流失的票。表決與預估都用這個數字。 */
+export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy) + (state.politics?.boycott === policy.id ? CONFIG.committee.votes : 0);
 
 export const dealVotes = (state: GameState, policy: Policy) =>
   (state.politics?.deals[policy.id] ?? []).reduce((sum, id) => sum + lobbyVotes(state, policy, id), 0) + (state.politics?.overrides.includes(policy.id) ? CONFIG.court.overrideVotes : 0);
@@ -324,6 +326,8 @@ export function afterEnacted(state: GameState, enacted: Policy[], news: News[]):
   updateMarket(state, enacted, news);
   updatePress(state, enacted);
   updateWorld(state, enacted, news);
+  updateIndustry(state);
+  updateRegions(state, news);
   for (const id of MINISTERS) {
     const m = politics.cabinet[id];
     const hits = enacted.filter((p) => MINISTER_OF[p.category] === id && publicAppeal(state, p) > 0).length;
@@ -353,6 +357,7 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   politics.dissent = {};
   politics.soothed = [];
   politics.overrides = [];
+  politics.boycott = null;
   politics.capital = Math.min(CONFIG.capital.max, politics.capital + CONFIG.capital.monthly + (state.stats.trust >= CONFIG.capital.trustBonus ? 1 : 0));
 
   const regime = currentRegime(state);
@@ -439,6 +444,7 @@ export function cancelElection(previous: GameState): GameState {
   const state = structuredClone(previous);
   apply(state, { effects: { trust: -8, checks: -5, stability: -10 }, reactions: { youth: -8, middle: -6 } }, 'cancel-election');
   Object.assign(state, { electionMonth: null, electionPenalty: 0, stops: [], campaign: null, lastElection: state.month, proposals: [] });
+  state.politics!.regions.lines = 0;
   state.politics!.world.meddle = 0;
   return state;
 }

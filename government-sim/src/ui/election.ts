@@ -29,7 +29,7 @@ const standing = (share: number) => {
 const percent = (n: number) => `${n.toFixed(1)}%`;
 
 /** 選區地圖。shares 沒有的選區顯示為尚未開票。 */
-function districtMap(seed: number, onPick?: (id: string) => void) {
+export function districtMap(seed: number, onPick?: (id: string) => void) {
   const nation = createNation(seed);
   const { viewBox, districts } = drawMap(seed, nation.length);
   const svg = node('svg', { viewBox, class: 'map', role: 'group', 'aria-label': '選區地圖' });
@@ -70,7 +70,7 @@ function districtMap(seed: number, onPick?: (id: string) => void) {
   return { svg, nation, paint };
 }
 
-const legend = () => h('p', { class: 'legend' },
+export const legend = () => h('p', { class: 'legend' },
   [['safe', '執政領先'], ['close', '拉鋸'], ['lost', '在野領先']].map(([cls, text]) => h('span', { class: cls }, text)));
 
 /** 過去一年的支持度走勢，附勝選線。 */

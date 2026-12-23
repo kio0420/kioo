@@ -4,7 +4,9 @@ import { appoint, MINISTERS, random } from './politics';
 import { createNation } from './nation';
 import type { GameState, GroupId, MinisterId, Outcome, PowerId, StoryEvent, StoryId } from './types';
 import { GROUPS } from './types';
-import { changeMood, hostile, POWERS, shiftRelation } from './world';
+import { WORKERS } from './industry';
+import { changeMood, friendlyMayors } from './regions';
+import { hostile, POWERS, shiftRelation } from './world';
 
 export interface StoryChoice { id: string; capital?: number; outcome: Outcome; run?: (state: GameState) => void }
 
@@ -100,6 +102,16 @@ const STORIES: Record<StoryId, (state: GameState, event: StoryEvent) => StoryCho
     { id: 'retaliate', outcome: { effects: { stability: -2, economy: -1 }, reactions: { public: 2 } }, run: (s) => { shiftRelation(s, place as PowerId, -12); s.politics!.world.meddle -= 1; } },
     { id: 'silence', outcome: { effects: { checks: -1 } }, run: (s) => { s.politics!.world.meddle -= 3; } },
   ],
+  mayor: (_state, { place }) => [
+    { id: 'yield', outcome: { effects: { treasury: -3 } }, run: (s) => changeMood(s, place!, 5) },
+    { id: 'court', capital: 1, outcome: { effects: { checks: 1, stability: -1 } } },
+    { id: 'punish', outcome: { effects: { treasury: 2, checks: -3, trust: -1 } }, run: (s) => changeMood(s, place!, -7) },
+  ],
+  layoffs: (_state, { group }) => [
+    { id: 'retrain', outcome: { effects: { treasury: -5 }, reactions: { [group!]: 3 } } },
+    { id: 'payoff', outcome: { effects: { treasury: -3, economy: -1 }, reactions: { [group!]: 1 } } },
+    { id: 'ignore', outcome: { effects: { stability: -2 }, reactions: { [group!]: -5 } } },
+  ],
   backing: (_state, { place }) => [
     { id: 'accept', outcome: { effects: { checks: -4, liberty: -1 } }, run: (s) => { s.politics!.world.meddle += 3; } },
     { id: 'refuse', outcome: { effects: { trust: 1, checks: 1 } }, run: (s) => shiftRelation(s, place as PowerId, -6) },
@@ -167,6 +179,17 @@ export function tellStory(state: GameState): void {
   if (quiet('disaster') && random(state) < CONFIG.regions.disaster) {
     const nation = createNation(state.seed);
     push({ id: 'disaster', place: nation[Math.floor(random(state) * nation.length)].id }, 'disaster', 6);
+    return;
+  }
+  const { focus, months, mix, start } = politics.industry;
+  if (focus && months >= CONFIG.industry.layoffsAfter && quiet('layoffs') && random(state) < 0.3) {
+    const shrunk = (Object.keys(mix) as (keyof typeof mix)[]).sort((a, b) => mix[a] / start[a] - mix[b] / start[b])[0];
+    push({ id: 'layoffs', group: WORKERS[shrunk] }, 'layoffs', 14);
+    return;
+  }
+  if (friendlyMayors(state) <= 6 && quiet('mayor') && random(state) < 0.08) {
+    const foes = Object.keys(politics.regions.mayors).filter((id) => politics.regions.mayors[id] === 'rival');
+    push({ id: 'mayor', place: foes[Math.floor(random(state) * foes.length)] }, 'mayor', 10);
     return;
   }
   const star = [...MINISTERS].sort((a, b) => politics.cabinet[b].fame - politics.cabinet[a].fame)[0];

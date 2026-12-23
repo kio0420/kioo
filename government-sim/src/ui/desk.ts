@@ -1,7 +1,7 @@
 import { h } from '../../../src/ui/dom';
 import {
   AXES, canSoothe, collapseRisk, CONFIG, countVotes, createGame, dealVotes, effectiveAbility, eventChoices, extraVotes, FACTION_IDS, FACTIONS, GROUPS, isCampaign, LOBBY, LOBBY_IDS, lobbyBlock, lobbyFor,
-  lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, overrideBill, overrideBlock, PARTIES, polarization, policyReaction, resolveEvent, scandalRisk, SCENARIOS, soothe, sootheBlock,
+  lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, overrideBill, overrideBlock, unblock, unblockBlock, PARTIES, polarization, policyReaction, resolveEvent, scandalRisk, SCENARIOS, soothe, sootheBlock,
 } from '../engine';
 import type { GameState, GroupId, MinisterId, Policy, Tier } from '../engine';
 import { groupPortrait, ministerPortrait, policyScene, scenePicture } from './art';
@@ -15,11 +15,12 @@ import { hemicycle } from './hemicycle';
 import { directionText, GROUP_NAMES, leanText, MINISTER_NAMES, monthText, partyName, SHORT_NAMES, signed, STAT_NAMES, TIER_NAMES } from './labels';
 import { pressPanel } from './press';
 import { polarizationRadar } from './radar';
+import { regionPanel } from './regions';
 import { worldPanel } from './world';
 import { STORY_TEXT } from './story-events';
 import { FACTION_TEXT, SCENARIO_TEXT } from './story-text';
 
-export type Tab = 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'society' | 'cabinet';
+export type Tab = 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
 /** 選卡畫面的暫時狀態。重畫時傳回同一份，選好的政策、分頁與捲動位置都不會丟失。 */
 export interface DeskView { picked: Set<string>; tab: Tab; bill?: string; district?: string }
 export const newView = (state: GameState): DeskView => ({ picked: new Set(), tab: isCampaign(state) ? 'war' : 'bills' });
@@ -144,6 +145,15 @@ function factionList({ state, update }: Desk, bill: Policy): HTMLElement {
   })));
 }
 
+/** 這張法案被卡在委員會時的說明與解法。 */
+function boycottNote({ state, update }: Desk, bill: Policy): HTMLElement | false {
+  if (state.politics?.boycott !== bill.id) return false;
+  const { votes, bargain, force } = CONFIG.committee;
+  return h('div', { class: 'boycott' }, h('p', { class: 'warning' }, `在野黨把這張法案卡在委員會${isBlind() ? '' : `，票數 ${signed(votes)}`}。`), h('div', { class: 'seg two' },
+    h('button', { type: 'button', class: 'chip', id: 'unblock-bargain', disabled: unblockBlock(state, 'bargain') !== null, onclick: () => update(unblock(state, 'bargain')) }, '朝野協商', h('small', null, `資本 −${bargain}`)),
+    h('button', { type: 'button', class: 'chip', id: 'unblock-force', onclick: () => update(unblock(state, 'force')) }, '強行表決', h('small', null, outcomeParts(force).map((x) => x.text).join(' ')))));
+}
+
 /** 上個月被否決的法案，可以挑一張送回覆議。 */
 function overrideList({ state, update }: Desk): HTMLElement | null {
   const bills = (state.politics?.rejected ?? []).filter((id) => ['done', 'capital', null].includes(overrideBlock(state, id) as 'done' | null)).flatMap((id) => POLICY_BY_ID.get(id) ?? []);
@@ -203,6 +213,7 @@ function parliamentPanel(desk: Desk, redraw: () => void): HTMLElement {
     !isBlind() && bar,
     !isBlind() && h('ul', { class: 'party-votes' }, PARTIES.map((p) => h('li', { class: `s-${p}` }, h('span', null, partyName(p)),
       h('strong', null, `${Math.round(countVotes(bill, state.parties, [p]))} / ${state.parties[p].seats}`)))),
+    boycottNote(desk, bill),
     state.politics && factionList(desk, bill),
     state.politics && [
       h('p', { class: 'now-line' }, h('span', null, dealt !== 0 ? `遊說 ${signed(dealt)} 票` : '還沒遊說'), h('span', null, '政治資本 ', h('strong', null, state.politics.capital))),
@@ -354,11 +365,13 @@ export function deskView(desk: Desk): HTMLElement {
   };
   drawParliament();
 
-  const names: Record<Tab, string> = { war: '選戰', bills: '提案', parliament: '國會', economy: '財經', world: '外交', society: '社會', cabinet: '內閣' };
+  const names: Record<Tab, string> = { war: '選戰', bills: '提案', parliament: '國會', economy: '財經', world: '外交', regions: '地方', society: '社會', cabinet: '內閣' };
   const panels: Partial<Record<Tab, HTMLElement>> = {
     ...(isCampaign(state) ? { war: h('div', null, campaignPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district)) } : {}),
     bills: billsPanel(desk, picked, toggle),
-    parliament, ...(state.politics ? { economy: h('div', null, economyPanel(state, desk.update)), world: h('div', null, worldPanel(state, desk.update)) } : {}), society: h('div', null, societyPanel(desk)),
+    parliament, ...(state.politics ? { economy: h('div', null, economyPanel(state, desk.update)), world: h('div', null, worldPanel(state, desk.update)),
+      // 競選期已經有選戰地圖，不再放第二張。
+      ...(isCampaign(state) ? {} : { regions: h('div', null, regionPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district)) }) } : {}), society: h('div', null, societyPanel(desk)),
     ...(state.politics ? { cabinet: h('div', null, cabinetPanel(desk)) } : {}),
   };
   const keys = Object.keys(panels) as Tab[];
@@ -384,7 +397,7 @@ export function deskView(desk: Desk): HTMLElement {
     && h('p', { class: 'warning alarm', role: 'status' }, `國庫已經連續 ${state.debtMonths} 個月低於 ${CONFIG.bankruptcy.limit}，滿 ${CONFIG.bankruptcy.months} 個月就會破產。`);
   const goal = state.scenario?.done === null
     && h('p', { class: 'goal' }, h('strong', null, `${SCENARIO_TEXT[state.scenario.id].name}　`), `${SCENARIO_TEXT[state.scenario.id].goal}（還有 ${SCENARIOS[state.scenario.id].goal.by - state.month + 1} 個月）`);
-  main.append(...[goal, alarm, debt].filter((x): x is HTMLElement => !!x), nav, ...(panels.war ? [panels.war] : []), h('div', { class: 'col' }, panels.bills), h('div', { class: 'col' }, parliament, panels.society),
+  main.append(...[goal, alarm, debt].filter((x): x is HTMLElement => !!x), nav, ...(panels.war ? [panels.war] : []), h('div', { class: 'col' }, panels.bills), h('div', { class: 'col' }, parliament, panels.regions, panels.society),
     h('div', { class: 'col' }, event, panels.cabinet, panels.economy, panels.world), h('div', { class: 'bar' }, count, send));
   draw();
   return main;

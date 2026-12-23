@@ -95,7 +95,10 @@ export function holdElection(state: GameState): ElectionResult {
   state.electionPenalty = 0;
   state.stops = [];
   state.campaign = null;
-  if (state.politics) state.politics.world.meddle = 0;
+  if (state.politics) {
+    state.politics.world.meddle = 0;
+    state.politics.regions.lines = 0;
+  }
   state.lastElection = state.month;
   if (!won) state.outcome = 'defeat';
   return { support, swing, penalty, rally, tactics, platform, rival, local, share, seats, districts, won };

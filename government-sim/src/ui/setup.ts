@@ -8,6 +8,8 @@ import { awardList } from './awards';
 import { codeSection } from './cheats';
 import { compass } from './compass';
 import { cabinetList } from './desk';
+import { customCards, customSection } from './custom';
+import { loadLegacy } from './heritage';
 import { hemicycle } from './hemicycle';
 import { GROUP_CARES, GROUP_NAMES, leanText, PARTY_NAMES } from './labels';
 import { outcomeParts } from './events-text';
@@ -95,7 +97,9 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
   let leader: LeaderId | undefined;
   let scenario: ScenarioId | undefined;
   let blind = false;
-  const options = () => ({ shares, seats, ...(leader ? { leader } : {}), ...(scenario ? { scenario } : {}), ...(blind ? { blind } : {}) });
+  const past = loadLegacy();
+  let inheriting = false;
+  const options = () => ({ shares, seats, ...(leader ? { leader } : {}), ...(scenario ? { scenario } : {}), ...(blind ? { blind } : {}), ...(inheriting && past && !scenario ? { legacy: past } : {}), ...(customCards().length > 0 ? { custom: customCards() } : {}) });
   const drawCabinet = () => cabinet.replaceChildren(cabinetList(createGame({ seed, politics: true, ...options() })));
   drawCabinet();
   const drawSeats = () => {
@@ -159,13 +163,21 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
     onclick: () => { blind = !blind; blindSwitch.setAttribute('aria-checked', String(blind)); blindSwitch.textContent = blind ? '開啟' : '關閉'; },
   }, '關閉');
 
+  const ENDS = { complete: '完成兩屆任期', defeat: '敗選下台', bankrupt: '讓國家破產', coup: '被政變推翻', revolution: '被革命推翻' };
+  const heirSwitch = h('button', {
+    type: 'button', class: 'switch', role: 'switch', id: 'inherit', 'aria-checked': 'false', 'aria-label': '接手上一局的國家',
+    onclick: () => { inheriting = !inheriting; heirSwitch.setAttribute('aria-checked', String(inheriting)); heirSwitch.textContent = inheriting ? '開啟' : '關閉'; drawNation(); drawCabinet(); },
+  }, '關閉');
+
   const steps = [
     h('div', { class: 'step-page' },
       h('section', { class: 'sheet' }, h('h2', null, '你是誰'), leaders),
       h('section', { class: 'sheet' }, h('h2', null, '從哪裡開始'), scenarios),
       h('section', { class: 'sheet' },
-        h('ul', { class: 'modes' }, h('li', null, h('div', null, h('strong', null, '盲測模式'), h('span', null, '不顯示精確數字，只能從民眾的語氣和新聞判斷。下台後才公布。')), blindSwitch)),
-        awardList())),
+        h('ul', { class: 'modes' }, h('li', null, h('div', null, h('strong', null, '盲測模式'), h('span', null, '不顯示精確數字，只能從民眾的語氣和新聞判斷。下台後才公布。')), blindSwitch),
+          past && h('li', null, h('div', null, h('strong', null, '接手上一局的國家'), h('span', null, `前任執政 ${past.months} 個月後${ENDS[past.outcome]}。國家數值與人民立場會留下一半的影響；玩劇本時不適用。`)), heirSwitch)),
+        awardList()),
+      customSection()),
     h('div', { class: 'step-page' },
       h('section', { class: 'sheet' }, h('h2', null, '你的人民'), map, nation),
       h('section', { class: 'sheet' }, fixed[0], peopleField)),
