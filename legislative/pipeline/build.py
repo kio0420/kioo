@@ -16,7 +16,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from cnnum import cn_to_int  # noqa: E402
-from lyapi import Client  # noqa: E402
+from lyapi import ApiError, Client  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 DEFAULT_OUT = os.path.join(ROOT, "public", "legislative", "data")
@@ -192,6 +192,20 @@ def field_names(items):
     return keys
 
 
+BILL_FIELDS = ["議案編號", "議案名稱", "提案單位/提案委員", "議案狀態", "屆", "議案類別", "提案來源", "會議代碼",
+               "會期", "法律編號", "最新進度日期", "提案日期", "提案人", "連署人", "議案流程"]
+
+
+def fetch_bills(c, term, max_pages, meta):
+    """列表預設不含議案流程與連署人（M0 實測），用 output_fields 指定；不接受就退回預設欄位。"""
+    try:
+        return c.list_all("/bills", {"屆": term, "output_fields": BILL_FIELDS}, limit=100, max_pages=max_pages)
+    except ApiError as e:
+        meta["warnings"].append(f"bills with output_fields failed: {e}")
+        print(f"::warning::bills with output_fields failed: {e} {e.body[:200]}")
+        return c.list_all("/bills", {"屆": term}, limit=100, max_pages=max_pages)
+
+
 def build(term, out, max_bill_pages):
     c = Client()
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -214,8 +228,10 @@ def build(term, out, max_bill_pages):
                {"term": term, "legislators": legs}, compact=False)
     meta["legislators"] = {"count": len(legs), "api": leg_meta}
 
-    raw_bills, bill_meta = c.list_all("/bills", {"屆": term}, limit=500, max_pages=max_bill_pages)
+    raw_bills, bill_meta = fetch_bills(c, term, max_bill_pages, meta)
     meta["sourceFields"]["bills"] = field_names(raw_bills)
+    flows = [st for r in raw_bills for st in (r.get("議案流程") or [])[:1] if isinstance(st, dict)]
+    meta["sourceFields"]["billFlow"] = field_names(flows)
     bills = [normalize_bill(r) for r in raw_bills]
     bills = [b for b in bills if b["id"]]
     seen = set()
@@ -246,9 +262,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--term", type=int, default=11)
     ap.add_argument("--out", default=DEFAULT_OUT)
-    ap.add_argument("--max-bill-pages", type=int, default=200)
+    ap.add_argument("--max-bill-pages", type=int, default=400)
     a = ap.parse_args()
-    build(a.term, a.out, a.max_bill_pages)
+    try:
+        build(a.term, a.out, a.max_bill_pages)
+    except Exception as e:  # noqa: BLE001 - 讓錯誤出現在 Actions 的註記裡
+        print(f"::error::build failed: {e!r}")
+        raise
 
 
 if __name__ == "__main__":

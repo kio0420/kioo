@@ -1,0 +1,190 @@
+"""M2：從第 N 屆公報的院會紀錄解析所有記名表決。
+
+用法：python3 -I legislative/pipeline/votes_build.py [--term 11] [--full]
+
+1. 列出該屆所有公報章節（/gazette_agendas），挑出院會紀錄
+2. 只處理還沒處理過的章節（解析器版本變了或給 --full 就全部重做）
+3. 抓章節的處理後文字（gazette_agenda_doc/.../txt），用委員名冊切名單
+4. 套用 overrides/votes.json 的人工修正
+5. 依會期寫 public/legislative/data/votes/{term}-{session}.json；
+   需人工檢查的寫到 legislative/review/queue-{term}.json
+
+投票以一個字串存（規格書 §4.4）：第 k 個字元是名冊第 k 位委員的票。
+  Y 贊成　N 反對　A 棄權　- 在任但不在名單上（未投或不在場，不臆測）　. 當時不在任
+"""
+
+import argparse
+import collections
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from build import DEFAULT_OUT, OVERRIDES, ROOT, write_json  # noqa: E402
+from lyapi import ApiError, Client  # noqa: E402
+from names import Roster  # noqa: E402
+from votes import meeting_id, parse_votes  # noqa: E402
+
+PARSER_VERSION = 1
+REVIEW_DIR = os.path.join(ROOT, "legislative", "review")
+PROBE_DIR = os.path.join(HERE, "probe")
+
+
+def is_plenary(agenda):
+    """院會紀錄的章節。M0 實測：委員會紀錄的 section 是委員會名稱，類別代碼 3。"""
+    section = agenda.get("section") or ""
+    title = agenda.get("案由") or ""
+    if "院會" in section or section.startswith("立法院第"):
+        return True
+    return bool(re.match(r"^(立法院)?第\d+屆第\d+會期第\d+次(臨時會第\d+次)?會議", title)) or "院會紀錄" in title
+
+
+def txt_url(agenda):
+    for doc in agenda.get("處理後公報網址") or []:
+        if isinstance(doc, dict) and doc.get("type") == "txt" and str(doc.get("url", "")).startswith("https://"):
+            return doc["url"]
+    return None
+
+
+def in_office(leg, date):
+    if not date:
+        return True
+    if leg.get("startDate") and date < leg["startDate"]:
+        return False
+    if leg.get("endDate") and date > leg["endDate"]:
+        return False
+    return True
+
+
+def load_json(path, default):
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--term", type=int, default=11)
+    ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--full", action="store_true", help="重新處理所有章節")
+    ap.add_argument("--max-docs", type=int, default=2000)
+    a = ap.parse_args()
+    term = a.term
+    c = Client()
+
+    legs = load_json(os.path.join(a.out, f"legislators-{term}.json"), None)
+    if not legs:
+        raise SystemExit("legislators file missing; run build.py first")
+    legs = legs["legislators"]
+    order = [lg["id"] for lg in legs]
+    pos = {lid: k for k, lid in enumerate(order)}
+    roster = Roster((lg["id"], [lg["name"]] + (lg.get("aliases") or [])) for lg in legs)
+
+    agendas, _ = c.list_all("/gazette_agendas", {"屆": term}, limit=100)
+    sections = collections.Counter((ag.get("類別代碼"), ag.get("section")) for ag in agendas)
+    write_json(os.path.join(PROBE_DIR, f"agenda-sections-{term}.json"),
+               [{"類別代碼": k[0], "section": k[1], "count": v} for k, v in sections.most_common()], compact=False)
+    plenary = [ag for ag in agendas if is_plenary(ag)]
+    print(f"agendas {len(agendas)}, plenary {len(plenary)}")
+
+    vote_dir = os.path.join(a.out, "votes")
+    index_path = os.path.join(vote_dir, f"index-{term}.json")
+    index = load_json(index_path, {"parserVersion": PARSER_VERSION, "agendas": {}})
+    full = a.full or index.get("parserVersion") != PARSER_VERSION
+    if full:
+        index = {"parserVersion": PARSER_VERSION, "agendas": {}}
+
+    # 現有的表決（依會期），重做的章節會被取代
+    sessions = {}
+    if not full:
+        for name in os.listdir(vote_dir) if os.path.isdir(vote_dir) else []:
+            m = re.match(rf"^{term}-(\w+)\.json$", name)
+            if m:
+                sessions[m.group(1)] = load_json(os.path.join(vote_dir, name), {}).get("votes", [])
+
+    overrides = {k: v for k, v in load_json(os.path.join(OVERRIDES, "votes.json"), {}).items() if not k.startswith("_")}
+    todo = [ag for ag in plenary if ag.get("公報議程編號") not in index["agendas"]][: a.max_docs]
+    done_ids = set()
+    new_votes = []
+    for ag in todo:
+        aid = ag["公報議程編號"]
+        url = txt_url(ag)
+        if not url:
+            index["agendas"][aid] = {"votes": 0, "note": "no txt"}
+            continue
+        try:
+            status, _, body = c.get_raw(url, accept="text/plain")
+        except ApiError as e:
+            print(f"::warning::{aid}: {e}")
+            continue
+        if status != 200:
+            print(f"::warning::{aid}: HTTP {status}")
+            continue
+        text = body.decode("utf-8", "replace")
+        date = (ag.get("會議日期") or [None])[0]
+        parsed = parse_votes(text, roster)
+        for v in parsed:
+            vid = f"{aid}_{v['seq']:02d}"
+            vdate = (v["time"] or "")[:10] or date
+            codes = ["." if not in_office(lg, vdate) else "-" for lg in legs]
+            for lid, code in v["ballots"].items():
+                codes[pos[lid]] = code
+            ov = overrides.get(vid, {})
+            for lid, code in (ov.get("ballots") or {}).items():
+                if lid in pos and code in "YNA-.":
+                    codes[pos[lid]] = code
+            mid = meeting_id(v["meeting"])
+            session = mid.split("-")[2] if mid else str(ag.get("會期") or "x")
+            new_votes.append((session, {
+                "voteId": vid,
+                "term": term,
+                "session": int(session) if session.isdigit() else None,
+                "meetId": mid,
+                "date": vdate,
+                "time": v["time"],
+                "motion": v["motion"],
+                "motionType": ov.get("motionType", v["motionType"]),
+                "result": ov.get("result") or v["result"],
+                "tally": v["tally"],
+                "b": "".join(codes),
+                "source": {"gazette": str(ag.get("公報編號")), "agenda": aid, "line": v["line"],
+                           "page": ag.get("公報網網址")},
+                "parseQuality": "ok" if ov.get("ballots") else v["parseQuality"],
+                "issues": v["issues"],
+                "override": ov.get("note"),
+            }))
+        index["agendas"][aid] = {"votes": len(parsed), "date": date}
+        done_ids.add(aid)
+        print(f"{aid}: {len(parsed)} votes")
+
+    for s in list(sessions):
+        sessions[s] = [v for v in sessions[s] if v["source"]["agenda"] not in done_ids]
+    for s, v in new_votes:
+        sessions.setdefault(s, []).append(v)
+
+    review = []
+    for s, votes in sessions.items():
+        votes.sort(key=lambda v: (v["time"] or v["date"] or "", v["voteId"]))
+        write_json(os.path.join(vote_dir, f"{term}-{s}.json"),
+                   {"term": term, "session": s, "roster": order, "votes": votes})
+        review += [{"voteId": v["voteId"], "parseQuality": v["parseQuality"], "issues": v["issues"],
+                    "page": v["source"]["page"]} for v in votes if v["parseQuality"] != "ok"]
+    index["sessions"] = sorted(sessions, key=lambda x: (len(x), x))
+    index["counts"] = {s: len(v) for s, v in sessions.items()}
+    write_json(index_path, index, compact=False)
+    write_json(os.path.join(REVIEW_DIR, f"queue-{term}.json"), review, compact=False)
+    total = sum(len(v) for v in sessions.values())
+    ok = total - len(review)
+    print(f"::notice::votes {total} ({ok} ok, {len(review)} need review) from {len(index['agendas'])} plenary sections; "
+          f"{len(todo)} fetched this run, {c.requests} requests")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:  # noqa: BLE001
+        print(f"::error::votes build failed: {e!r}")
+        raise

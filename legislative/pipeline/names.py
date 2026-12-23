@@ -12,6 +12,7 @@
 完全不用 AI，結果可重現。
 """
 
+import re
 import unicodedata
 
 # 原住民族名的間隔號在不同轉檔裡寫法不一，統一成「‧」。
@@ -25,9 +26,29 @@ COST_SPAN_SPACE = 2       # 一個名字跨過空白（王　拓）
 COST_TOKEN = 0.01         # 同分時偏好較少、較長的名字
 
 
+_LATIN = re.compile(r"[A-Za-z][A-Za-z'’\-]*")
+
+
+def strip_latin(s: str) -> str:
+    """去掉原住民族名的羅馬拼音（伍麗華Saidhai‧Tahovecahe → 伍麗華），只靠漢字部分比對。
+    名冊和公報寫法常不同（公報用空白、名冊用間隔號），拼音部分不可靠。
+    去掉後落單、旁邊不是漢字的間隔號也一併拿掉。"""
+    s = _LATIN.sub(" ", s)
+    out = []
+    for i, ch in enumerate(s):
+        if ch == "‧":
+            prev = s[i - 1] if i > 0 else " "
+            nxt = s[i + 1] if i + 1 < len(s) else " "
+            if prev in _SPACES or nxt in _SPACES or prev == "‧" or nxt == "‧":
+                out.append(" ")
+                continue
+        out.append(ch)
+    return "".join(out)
+
+
 def normalize(name: str) -> str:
-    """名字比對用的正規化：全形半形統一、間隔號統一、去空白。"""
-    s = unicodedata.normalize("NFKC", name).translate(_DOTS)
+    """名字比對用的正規化：全形半形統一、間隔號統一、去拼音、去空白。"""
+    s = strip_latin(unicodedata.normalize("NFKC", name).translate(_DOTS))
     return "".join(ch for ch in s if ch not in _SPACES)
 
 
@@ -61,7 +82,7 @@ class Roster:
 
 def split_names(text: str, roster: Roster):
     """回傳 (names, unknown)。names 是名冊裡的正規化姓名，依原文順序；unknown 是切不出來的字段。"""
-    raw = unicodedata.normalize("NFKC", text).translate(_DOTS)
+    raw = strip_latin(unicodedata.normalize("NFKC", text).translate(_DOTS))
     chars = []
     space_before = []  # space_before[i]：第 i 個字前面原本有空白
     pending_space = True

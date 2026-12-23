@@ -10,10 +10,14 @@ from cnnum import cn_to_int
 from names import Roster, normalize, split_names
 
 HEADER = "表決結果名單"
-CATEGORY = re.compile(r"^\s*(?:[一二三四]、)?\s*(贊成|反對|棄權)(?:者)?\s*[：:]\s*([^\s人]*)\s*人")
-# 只由漢字、間隔號與空白組成的一行，視為名單內容
-NAME_LINE = re.compile(r"^[\u3400-\u9fff\uf900-\ufaff‧・·．\s\u3000]+$")
-PRESENT = re.compile(r"在場委員\s*([0-9０-９零〇○一二兩三四五六七八九十百千]+)\s*人")
+# 「一、贊成者：七十五人」（舊格式）或「贊成：」（第 11 屆的電子表決格式，人數另列）
+CATEGORY = re.compile(r"^\s*(?:[一二三四]、)?\s*(贊成|反對|棄權)(?:者)?\s*[：:]\s*(?:([0-9０-９零〇○一二兩三四五六七八九十百千]+)\s*[人位]\s*)?")
+# 名單內容：漢字、間隔號、空白，以及原住民族名的羅馬拼音
+NAME_LINE = re.compile(r"^[\u3400-\u9fff\uf900-\ufaffA-Za-z'’\-‧・·．\s\u3000]+$")
+# 第 11 屆格式在名單前有幾行表決資訊
+META = re.compile(r"^\s*(會議名稱|表決時間|表決議題|表決結果|表決型態)\s*[：:]\s*(.*)$")
+META_COUNTS = {"出席人數": "present", "贊成人數": "yes", "反對人數": "no", "棄權人數": "abstain"}
+PRESENT = re.compile(r"在場(?:出席)?委員\s*([0-9０-９零〇○一二兩三四五六七八九十百千]+)\s*[人位]")
 VOTE_CODE = {"贊成": "Y", "反對": "N", "棄權": "A"}
 LOOKBACK = 3000  # 往前找「在場委員 N 人」與動議說明的字數
 
@@ -25,8 +29,19 @@ def _lines_with_offsets(text):
         pos += len(line)
 
 
+def _parse_meta(block, key, value):
+    meta = block["meta"]
+    if key == "表決結果":
+        for label, k in META_COUNTS.items():
+            m = re.search(label + r"\s*[：:]\s*([0-9０-９]+)", value)
+            if m:
+                meta.setdefault("counts", {})[k] = cn_to_int(m.group(1))
+        return
+    meta[key] = value.strip()
+
+
 def find_vote_blocks(text):
-    """回傳原始表決區塊清單：{offset, line, categories: {贊成: {count, text}}, context}。"""
+    """回傳原始表決區塊清單：{offset, line, meta, categories: {贊成: {count, text}}, context}。"""
     lines = list(_lines_with_offsets(text))
     blocks = []
     prev_end = 0  # 上一個名單結束的位置；「在場委員」只往回找到這裡，免得拿到上一次表決的數字
@@ -36,21 +51,22 @@ def find_vote_blocks(text):
         if HEADER not in line:
             i += 1
             continue
-        block = {"offset": off, "line": i + 1, "categories": {}, "countErrors": []}
+        block = {"offset": off, "line": i + 1, "meta": {}, "categories": {}, "countErrors": []}
         j = i + 1
         current = None
+        last_meta = None
         while j < len(lines):
             _, ln = lines[j]
             m = CATEGORY.match(ln)
             if m:
                 current = m.group(1)
-                try:
-                    count = cn_to_int(m.group(2)) if m.group(2) else None
-                except ValueError:
-                    count = None
-                    block["countErrors"].append(m.group(2))
+                count = None
+                if m.group(2):
+                    try:
+                        count = cn_to_int(m.group(2))
+                    except ValueError:
+                        block["countErrors"].append(m.group(2))
                 block["categories"][current] = {"count": count, "text": ""}
-                # 同一行冒號後若還有名字（少見），也收進來
                 rest = ln[m.end():]
                 if rest.strip() and NAME_LINE.match(rest):
                     block["categories"][current]["text"] += rest + "\n"
@@ -59,17 +75,82 @@ def find_vote_blocks(text):
             if not ln.strip():
                 j += 1
                 continue
+            if current is None:
+                mm = META.match(ln)
+                if mm:
+                    last_meta = mm.group(1)
+                    _parse_meta(block, last_meta, mm.group(2))
+                    # 同一行可能有兩個欄位：「會議名稱：…　　表決型態：記名表決」
+                    for extra in re.finditer(r"[\u3000\s]{2,}(表決型態)\s*[：:]\s*(\S+)", ln):
+                        block["meta"][extra.group(1)] = extra.group(2)
+                    if last_meta == "會議名稱":
+                        block["meta"]["會議名稱"] = re.split(r"[\u3000\s]{2,}", block["meta"]["會議名稱"])[0]
+                    j += 1
+                    continue
+                if last_meta == "表決議題" and ln.startswith(("\u3000", " ")):
+                    block["meta"]["表決議題"] = (block["meta"].get("表決議題", "") + " " + ln.strip()).strip()
+                    j += 1
+                    continue
             if current and NAME_LINE.match(ln):
                 block["categories"][current]["text"] += ln + "\n"
                 j += 1
                 continue
             break  # 名單結束（遇到主席發言、程式碼框或其他段落）
+        # 人數只寫在表決資訊行的格式：補進各類別
+        counts = block["meta"].get("counts", {})
+        for cat, key in (("贊成", "yes"), ("反對", "no"), ("棄權", "abstain")):
+            if key in counts:
+                block["categories"].setdefault(cat, {"count": None, "text": ""})
+                if block["categories"][cat]["count"] is None:
+                    block["categories"][cat]["count"] = counts[key]
         start = max(prev_end, off - LOOKBACK)
         block["context"] = text[start:off]
         blocks.append(block)
         prev_end = lines[j][0] if j < len(lines) else len(text)
         i = j
     return blocks
+
+
+def parse_vote_time(s):
+    """「中華民國115年11月20日 下午1時40分41秒」→ 2026-11-20T13:40:41"""
+    if not s:
+        return None
+    m = re.search(r"(\d+)年(\d+)月(\d+)日\s*(上午|下午|中午)?\s*(\d+)時(\d+)分(?:(\d+)秒)?", s)
+    if not m:
+        return None
+    y, mo, d = int(m.group(1)) + 1911, int(m.group(2)), int(m.group(3))
+    h = int(m.group(5))
+    if m.group(4) == "下午" and h < 12:
+        h += 12
+    return f"{y:04d}-{mo:02d}-{d:02d}T{h:02d}:{int(m.group(6)):02d}:{int(m.group(7) or 0):02d}"
+
+
+def meeting_id(name):
+    """「立法院第11屆第6會期第8次會議」→ 院會-11-6-8；臨時會另標。"""
+    if not name:
+        return None
+    m = re.search(r"第(\d+)屆第(\d+)會期第(\d+)次臨時會第(\d+)次會議", name)
+    if m:
+        return f"臨時會-{m.group(1)}-{m.group(2)}-{m.group(3)}-{m.group(4)}"
+    m = re.search(r"第(\d+)屆第(\d+)會期第(\d+)次會議", name)
+    if m:
+        return f"院會-{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    return None
+
+
+def result_of(context, tally):
+    """主席宣布的結果（「贊成者多數……通過」「贊成者少數，不通過」），找不到才用票數比。"""
+    tail = context[-300:]
+    i = tail.rfind("報告表決結果")
+    if i >= 0:
+        stmt = tail[i:]
+        if "不通過" in stmt or "贊成者少數" in stmt:
+            return "fail"
+        if "通過" in stmt or "贊成者多數" in stmt:
+            return "pass"
+    if tally.get("yes") is not None and tally.get("no") is not None:
+        return "pass" if tally["yes"] > tally["no"] else "fail"
+    return None
 
 
 def _present_count(context):
@@ -139,7 +220,9 @@ def parse_votes(text, roster: Roster):
                                  "unknownPieces": len(unk), "listed": listed})
         for key in ("yes", "no", "abstain"):
             tally.setdefault(key, 0)  # 公報沒列的類別就是 0 人
-        tally["present"] = _present_count(block["context"])
+        tally["present"] = block["meta"].get("counts", {}).get("present")
+        if tally["present"] is None:
+            tally["present"] = _present_count(block["context"])
         dup = sorted({n for cat in names_by_cat.values() for n in cat
                       if sum(n in c for c in names_by_cat.values()) > 1})
         quality = "ok"
@@ -147,12 +230,15 @@ def parse_votes(text, roster: Roster):
             quality = "unknown-names"
         if mismatch or block["countErrors"]:
             quality = "count-mismatch"
-        motion = _motion_text(block["context"])
+        motion = block["meta"].get("表決議題") or _motion_text(block["context"])
         out.append({
             "seq": n,
             "line": block["line"],
+            "meeting": block["meta"].get("會議名稱"),
+            "time": parse_vote_time(block["meta"].get("表決時間")),
             "motion": motion,
             "motionType": classify_motion(motion),
+            "result": result_of(block["context"], tally),
             "tally": tally,
             "ballots": ballots,
             "names": names_by_cat,
@@ -165,4 +251,4 @@ def parse_votes(text, roster: Roster):
     return out
 
 
-__all__ = ["find_vote_blocks", "parse_votes", "classify_motion", "normalize", "Roster"]
+__all__ = ["find_vote_blocks", "parse_votes", "classify_motion", "meeting_id", "parse_vote_time", "normalize", "Roster"]

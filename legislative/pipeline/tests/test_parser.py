@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 
 from cnnum import cn_to_int  # noqa: E402
 from names import Roster, normalize, split_names  # noqa: E402
-from votes import classify_motion, parse_votes  # noqa: E402
+from votes import classify_motion, meeting_id, parse_vote_time, parse_votes  # noqa: E402
 
 
 def fixture(name):
@@ -85,6 +85,9 @@ class VoteBlocks(unittest.TestCase):
             codes = list(vote["ballots"].values())
             self.assertEqual((codes.count("Y"), codes.count("N"), codes.count("A")), (y, n, a))
 
+    def test_results(self):
+        self.assertEqual([v["result"] for v in self.votes], ["pass", "fail", "fail"])
+
     def test_present_count_belongs_to_its_own_vote(self):
         self.assertIsNone(self.votes[0]["tally"]["present"])
         self.assertEqual(self.votes[1]["tally"]["present"], 170)
@@ -108,6 +111,37 @@ class VoteBlocks(unittest.TestCase):
         self.assertEqual(classify_motion("贊成民進黨黨團修正動議"), "amendment")
         self.assertEqual(classify_motion("贊成本案逕付二讀"), "direct-second-reading")
         self.assertEqual(classify_motion(None), "other")
+
+
+class ElectronicVoteFormat(unittest.TestCase):
+    """第 11 屆公報的電子表決格式：名單前有會議名稱、表決時間、議題、人數，名單只寫「贊成：」。"""
+
+    def setUp(self):
+        r = Roster((n, n) for n in json.loads(fixture("roster_11.json")))
+        self.votes = parse_votes(fixture("gazette_1159101_vote.txt"), r)
+
+    def test_one_vote_with_metadata(self):
+        self.assertEqual(len(self.votes), 1)
+        v = self.votes[0]
+        self.assertEqual(v["meeting"], "立法院第11屆第6會期第8次會議")
+        self.assertEqual(meeting_id(v["meeting"]), "院會-11-6-8")
+        self.assertEqual(v["time"], "2026-11-20T13:40:41")
+        self.assertEqual(v["motion"], "議事日程草案報告事項 民進黨黨團提議")
+        self.assertEqual(v["tally"], {"yes": 39, "no": 58, "abstain": 0, "present": 97})
+        self.assertEqual(v["parseQuality"], "ok", v["issues"])
+        self.assertEqual(v["result"], "fail")
+
+    def test_aboriginal_names_with_romanization(self):
+        ballots = self.votes[0]["ballots"]
+        self.assertEqual(ballots.get("伍麗華Saidhai‧Tahovecahe"), "Y")
+        self.assertEqual(ballots.get("鄭天財Sra Kacaw"), "N")
+        self.assertEqual(ballots.get("范雲"), "Y")  # 公報寫「范　雲」
+        self.assertEqual(ballots.get("高金素梅"), "N")
+
+    def test_vote_time_and_meeting_parsing(self):
+        self.assertEqual(parse_vote_time("中華民國115年1月2日 上午9時5分"), "2026-01-02T09:05:00")
+        self.assertEqual(parse_vote_time("中華民國115年1月2日 下午12時5分1秒"), "2026-01-02T12:05:01")
+        self.assertEqual(meeting_id("立法院第11屆第3會期第1次臨時會第2次會議"), "臨時會-11-3-1-2")
 
 
 if __name__ == "__main__":
