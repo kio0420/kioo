@@ -9,8 +9,8 @@ import {
 
 const read = (f) => JSON.parse(readFileSync(new URL(`./${f}`, import.meta.url), "utf8"));
 const mrt = read("mrt-trtc.json");
-// The beta has no light rail or Airport MRT on its pages; the functions are tested on the
-// gamma copy's rail-extra.json all the same.
+// The beta publishes the gamma copy's rail-extra.json (light rail, Airport MRT; build_pages
+// GAMMA_DATA), so the functions are tested on that file.
 const rail = read("../web-gamma/rail-extra.json");
 const index = buildStationIndex([mrt, rail]);
 const nameOf = (k) => displayName(index.get(k)?.name ?? k);
