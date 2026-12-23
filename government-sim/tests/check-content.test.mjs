@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { checkPolicies, loadPolicies } from '../tools/check-content.mjs';
+import { SCENES } from '../src/ui/art';
 
 /** 複製標準範例並改壞指定的卡片。 */
 function broken(id, change) {
@@ -8,9 +10,20 @@ function broken(id, change) {
   return checkPolicies(cards);
 }
 
-it('十張標準範例全部通過', () => {
-  expect(loadPolicies()).toHaveLength(10);
+it('題庫 120 張全部通過，張數與 manifest 相符', () => {
+  const read = (file) => JSON.parse(readFileSync(new URL(`../content/${file}`, import.meta.url), 'utf8'));
+  const count = (tier) => loadPolicies().filter((c) => c.tier === tier).length;
+  expect(['measure', 'law', 'reform'].map(count)).toEqual([72, 36, 12]);
+  for (const { file, cards } of read('manifest.json').batches) expect(read(file)).toHaveLength(cards);
   expect(checkPolicies(loadPolicies())).toEqual([]);
+});
+
+it('指定的插圖都存在，互斥關係是雙向的', () => {
+  const cards = loadPolicies();
+  for (const c of cards) {
+    expect(SCENES, c.id).toHaveProperty(c.scene ?? c.category);
+    for (const id of c.excludes) expect(cards.find((x) => x.id === id).excludes).toContain(c.id);
+  }
 });
 
 it.each([

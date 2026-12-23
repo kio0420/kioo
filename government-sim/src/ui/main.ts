@@ -1,7 +1,7 @@
 import './style.css';
 import { h } from '../../../src/ui/dom';
 import { downloadText } from '../../../src/ui/download';
-import { applyCheatMode, callElection, campaignIn, drawProposals, isCampaign, isOpportunistic, monthsUntilSnap, settleMonth } from '../engine';
+import { applyCheatMode, callElection, drawProposals, isCampaign, isOpportunistic, monthsUntilSnap, settleMonth } from '../engine';
 import type { Policy } from '../engine';
 import { cheatDialog, modeOn } from './cheats';
 import { POLICIES, POLICY_IDS } from './content';
@@ -72,10 +72,12 @@ function play(loaded: Save, picked = new Set<string>()): void {
   } else {
     // 拜票只更新選戰面板，已經選的政策和捲動位置都留著。
     const slot = h('div', { class: 'slot' });
-    const drawCampaign = (district?: string) => slot.replaceChildren(campaignPanel(current, (id) => {
-      current = campaignIn(current, id);
+    const drawCampaign = (district?: string) => slot.replaceChildren(campaignPanel(current, (next, selected) => {
+      const focused = document.activeElement?.id;
+      current = next;
       storeSave({ ...save, state: current });
-      drawCampaign(id);
+      drawCampaign(selected);
+      if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
     }, district));
     if (isCampaign(state)) drawCampaign();
     show(statusBand(state, monthTitle(state, phase), menu),

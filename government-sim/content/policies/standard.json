@@ -69,7 +69,8 @@
     "quotes": {
       "support": "這個月終於不用在房租和吃飯之間二選一。",
       "oppose": "錢最後還不是進了房東口袋。"
-    }
+    },
+    "scene": "housing"
   },
   {
     "id": "security-measure-001",
@@ -217,7 +218,8 @@
     "quotes": {
       "support": "第一線的辛苦終於被看見。",
       "oppose": "人事費越來越高，稅單遲早寄到我們這裡。"
-    }
+    },
+    "scene": "institution"
   },
   {
     "id": "labor-law-001",
@@ -296,7 +298,10 @@
       }
     ],
     "requires": [],
-    "excludes": [],
+    "excludes": [
+      "economy-law-002",
+      "economy-reform-001"
+    ],
     "quotes": {
       "support": "省下來的稅可以拿去擴廠。",
       "oppose": "老闆減稅，我的薪水有變多嗎？"
@@ -338,7 +343,8 @@
     "quotes": {
       "support": "網路上總算有人管了。",
       "oppose": "今天管假訊息，明天會不會管到我的貼文？"
-    }
+    },
+    "scene": "media"
   },
   {
     "id": "health-reform-001",

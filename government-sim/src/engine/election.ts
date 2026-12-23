@@ -1,6 +1,7 @@
+import { campaignEffect, dealCampaign } from './campaign';
 import { CONFIG } from './config';
 import { averageSupport } from './game';
-import { createNation, districtShares, nationalRallyBonus } from './nation';
+import { createNation, districtShares } from './nation';
 import { nextRandom } from './rng';
 import type { ElectionResult, GameState, PartyId } from './types';
 
@@ -30,12 +31,21 @@ export function callElection(previous: GameState): GameState {
   state.electionPenalty = isOpportunistic(state) ? CONFIG.election.opportunismPenalty : 0;
   state.electionMonth = state.month + CONFIG.election.campaignMonths - 1;
   state.proposals = [];
+  dealCampaign(state);
   return state;
 }
 
 /** 目前預估的執政陣營得票率，不含隨機誤差。 */
-export const projectedShare = (state: GameState) =>
-  averageSupport(state.groups) + state.electionPenalty + nationalRallyBonus(createNation(state.seed), state.stops);
+export function projectedShare(state: GameState): number {
+  const { rally, tactics, platform, rival } = campaignEffect(state);
+  return averageSupport(state.groups) + state.electionPenalty + rally + tactics + platform + rival;
+}
+
+/** 各選區目前的得票率，加權平均等於 share。 */
+export function sharesByDistrict(state: GameState, share: number): Record<string, number> {
+  const { groups, districts } = campaignEffect(state);
+  return districtShares(createNation(state.seed), state.groups, state.stops, share, groups, districts);
+}
 
 /** 本月還能拜票幾站。沒用完的可以留到下個月。 */
 export function stopsLeft(state: GameState): number {
@@ -45,11 +55,18 @@ export function stopsLeft(state: GameState): number {
   return Math.max(0, elapsed * stopsPerMonth - state.stops.length);
 }
 
+/** 資金夠不夠再跑一站。 */
+export const canAffordStop = (state: GameState) => (state.campaign?.funds ?? 0) >= CONFIG.campaign.stopCost;
+
 /** 到一個選區拜票。 */
 export function campaignIn(previous: GameState, district: string): GameState {
   if (stopsLeft(previous) === 0) throw new Error('本月的拜票行程已經排滿');
   if (!createNation(previous.seed).some((d) => d.id === district)) throw new Error('沒有這個選區');
-  return { ...structuredClone(previous), stops: [...previous.stops, district] };
+  if (!canAffordStop(previous)) throw new Error('競選資金不夠');
+  const state = structuredClone(previous);
+  state.stops.push(district);
+  state.campaign!.funds -= CONFIG.campaign.stopCost;
+  return state;
 }
 
 /** 依得票率重新分配席次。陣營內部維持原本的比例。 */
@@ -68,17 +85,17 @@ export function holdElection(state: GameState): ElectionResult {
   const swing = (roll.value * 2 - 1) * CONFIG.election.swing;
   const support = averageSupport(state.groups);
   const penalty = state.electionPenalty;
-  const nation = createNation(state.seed);
-  const rally = nationalRallyBonus(nation, state.stops);
-  const share = support + swing + penalty + rally;
-  const districts = districtShares(nation, state.groups, state.stops, share);
+  const { rally, tactics, platform, rival } = campaignEffect(state);
+  const share = support + swing + penalty + rally + tactics + platform + rival;
+  const districts = sharesByDistrict(state, share);
   const seats = electSeats(state.parties, share);
   for (const id of Object.keys(seats) as PartyId[]) state.parties[id].seats = seats[id];
   const won = campSeats(state.parties) >= CONFIG.threshold.law;
   state.electionMonth = null;
   state.electionPenalty = 0;
   state.stops = [];
+  state.campaign = null;
   state.lastElection = state.month;
   if (!won) state.outcome = 'defeat';
-  return { support, swing, penalty, rally, share, seats, districts, won };
+  return { support, swing, penalty, rally, tactics, platform, rival, share, seats, districts, won };
 }

@@ -48,6 +48,7 @@ export function createGame(options: GameOptions): GameState {
     electionMonth: null,
     electionPenalty: 0,
     stops: [],
+    campaign: null,
     outcome: null,
   };
 }

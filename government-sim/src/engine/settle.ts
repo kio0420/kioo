@@ -1,3 +1,4 @@
+import { dealCampaign, promiseCost } from './campaign';
 import { CONFIG } from './config';
 import { holdElection, isCampaign } from './election';
 import { averageSupport } from './game';
@@ -57,6 +58,14 @@ export function settleMonth(previous: GameState, picks: Policy[]): { state: Game
     for (const g of GROUPS) addSupport(g, (CONFIG.decay.neutral - groups[g].support) * CONFIG.decay.rate, 'decay');
   }
 
+  // 國家數值回落，與熱度消退同時開始
+  if (month >= CONFIG.decay.fromMonth) {
+    for (const key of ['economy', 'stability', 'checks'] as const) {
+      const { neutral, rate } = CONFIG.drift[key];
+      addStat(key, (neutral - stats[key]) * rate, 'drift');
+    }
+  }
+
   // 2. 國會表決
   const votes: VoteResult[] = [];
   const enacted = picks.filter((policy) => {
@@ -109,6 +118,7 @@ export function settleMonth(previous: GameState, picks: Policy[]): { state: Game
 
   // 6. 稅收（用月初的經濟）與赤字
   addStat('treasury', previous.stats.economy / CONFIG.taxDivisor, 'tax');
+  if (month >= CONFIG.decay.fromMonth) addStat('treasury', -CONFIG.upkeep, 'upkeep');
   if (stats.treasury < 0) addStat('economy', CONFIG.deficitEconomyPenalty, 'deficit');
   clampAll();
 
@@ -117,13 +127,19 @@ export function settleMonth(previous: GameState, picks: Policy[]): { state: Game
   for (const t of trustChanges) addStat('trust', t.delta, t.source);
   clampAll();
 
+  state.debtMonths = stats.treasury < CONFIG.bankruptcy.limit ? (state.debtMonths ?? 0) + 1 : 0;
   state.eventModifiers = state.eventModifiers.filter((m) => m.until > month);
   state.history.push({ month, picks: picks.map((p) => p.id), support: averageSupport(groups) });
   const report: MonthReport = { month, votes, changes };
 
-  // 8. 選舉與任期
-  if (month >= CONFIG.goalMonths) state.outcome = 'complete';
-  else if (month === state.electionMonth) report.election = holdElection(state);
+  // 8. 破產、選舉與任期
+  if (state.debtMonths >= CONFIG.bankruptcy.months) state.outcome = 'bankrupt';
+  else if (month >= CONFIG.goalMonths) state.outcome = 'complete';
+  else if (month === state.electionMonth) {
+    const promised = promiseCost(state);
+    report.election = holdElection(state);
+    if (report.election.won) addStat('treasury', -promised, 'promise');
+  }
 
   state.month = month + 1;
   state.proposals = [];
@@ -133,5 +149,6 @@ export function settleMonth(previous: GameState, picks: Policy[]): { state: Game
     && state.month > termEnd - CONFIG.election.campaignMonths) {
     state.electionMonth = termEnd;
   }
+  if (isCampaign(state)) dealCampaign(state);
   return { state, report };
 }

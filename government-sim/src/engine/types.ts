@@ -1,3 +1,5 @@
+import type { RivalId, TacticId } from './campaign';
+
 export const GROUPS = ['labor', 'middle', 'youth', 'rural', 'public', 'business'] as const;
 export type GroupId = (typeof GROUPS)[number];
 
@@ -43,6 +45,8 @@ export interface Policy {
   id: string;
   title: string;
   category: string;
+  /** 插圖名稱，見 src/ui/art.ts 的 SCENES；省略時用類別的插圖 */
+  scene?: string;
   tier: Tier;
   description: string;
   implementationMonths: number;
@@ -86,8 +90,20 @@ export interface EventModifier {
   source: string;
 }
 
-/** defeat 敗選下台；complete 執政圓滿 */
-export type GameOutcome = 'defeat' | 'complete';
+/** defeat 敗選下台；bankrupt 國家破產；complete 執政圓滿 */
+export type GameOutcome = 'defeat' | 'bankrupt' | 'complete';
+
+export type IssueId = 'livelihood' | 'defense' | 'energy' | 'housing';
+
+/** 一次選戰的狀態。手牌與在野黨招數的內容在 campaign.ts。 */
+export interface Campaign {
+  funds: number;
+  hand: TacticId[];
+  /** all 是這次實際的全國加減，已經算進成敗；district 是指定的選區 */
+  played: { id: TacticId; all: number; district?: string }[];
+  platform: Record<IssueId, number>;
+  rivals: RivalId[];
+}
 
 /** 可以直接 JSON 序列化的完整遊戲狀態。 */
 export interface GameState {
@@ -116,7 +132,11 @@ export interface GameState {
   electionPenalty: number;
   /** 這次競選已經拜票的選區 id，依先後排列 */
   stops: string[];
+  /** 不在競選期時是 null */
+  campaign: Campaign | null;
   outcome: GameOutcome | null;
+  /** 國庫已經連續幾個月低於破產界線 */
+  debtMonths?: number;
   /** 這一局用過作弊 */
   cheated?: boolean;
 }
@@ -142,7 +162,11 @@ export interface ElectionResult {
   swing: number;
   penalty: number;
   rally: number;
-  /** 執政陣營得票率 = support + swing + penalty + rally */
+  /** 手牌、政見與在野黨攻勢的影響 */
+  tactics: number;
+  platform: number;
+  rival: number;
+  /** 執政陣營得票率 = 以上全部相加 */
   share: number;
   seats: Record<PartyId, number>;
   /** 選區 id → 執政陣營在該區的得票率 */

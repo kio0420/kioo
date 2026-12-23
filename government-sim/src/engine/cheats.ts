@@ -4,12 +4,12 @@ import { GROUPS, PARTIES } from './types';
 import type { GameState } from './types';
 
 /** 作弊菜單的項目。每一項都回傳新的狀態，不修改傳入的狀態。 */
-export const CHEATS = ['treasury', 'stats', 'support-up', 'support-down', 'parliament', 'snap'] as const;
+export const CHEATS = ['treasury', 'stats', 'support-up', 'support-down', 'parliament', 'snap', 'funds'] as const;
 export type CheatId = (typeof CHEATS)[number];
 
-/** 提前大選的作弊只在還要等待時才有用。 */
+/** 提前大選只在還要等待時有用，競選資金只在競選期有用。 */
 export const canCheat = (state: GameState, id: CheatId) =>
-  !state.outcome && (id !== 'snap' || (monthsUntilSnap(state) ?? 0) > 0) && (id !== 'parliament' || !isCampaign(state));
+  !state.outcome && (id !== 'snap' || (monthsUntilSnap(state) ?? 0) > 0) && (id !== 'funds' || state.campaign !== null) && (id !== 'parliament' || !isCampaign(state));
 
 export function applyCheat(previous: GameState, id: CheatId): GameState {
   if (!canCheat(previous, id)) throw new Error('現在不能用這個作弊項目');
@@ -22,6 +22,7 @@ export function applyCheat(previous: GameState, id: CheatId): GameState {
   if (id === 'support-up') for (const g of GROUPS) groups[g].support = Math.min(100, groups[g].support + supportStep);
   if (id === 'support-down') for (const g of GROUPS) groups[g].support = Math.max(0, groups[g].support - supportStep);
   if (id === 'parliament') for (const p of PARTIES) parties[p].seats = parliament[p];
+  if (id === 'funds') state.campaign!.funds += CONFIG.cheats.campaignFunds;
   if (id === 'snap') state.lastElection = state.month - 1 - CONFIG.election.snapAfterMonths;
   return state;
 }

@@ -1,11 +1,12 @@
 import { h } from '../../../src/ui/dom';
 import {
-  averageSupport, campSeats, CONFIG, createNation, districtShares, PARTIES, projectedShare, rallyBonus, stopsLeft,
+  averageSupport, campaignEffect, campaignIn, campSeats, canAffordStop, CONFIG, createNation, GROUPS, ISSUE_IDS, issueBoost, PARTIES,
+  PLATFORM_LIMIT, playTactic, projectedShare, promiseCost, rallyBonus, RIVALS, setPlatform, sharesByDistrict, stopsLeft, tacticBlock, TACTICS,
 } from '../engine';
-import type { ElectionResult, GameState, PartyId } from '../engine';
-import { leaderPortrait } from './art';
+import type { ElectionResult, GameState, GroupId, PartyId, Tactic, TacticId } from '../engine';
+import { groupPortrait, leaderPortrait, tacticScene } from './art';
 import { hemicycle } from './hemicycle';
-import { monthText, PARTY_NAMES, signed } from './labels';
+import { GROUP_NAMES, ISSUE_TEXT, monthText, PARTY_NAMES, RIVAL_TEXT, SHORT_NAMES, signed, TACTIC_TEXT } from './labels';
 import { drawMap } from './map';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -101,25 +102,68 @@ function partyRows(seats: Record<PartyId, number>, unit: string): HTMLElement {
   }));
 }
 
-/** 競選期的選戰面板：地圖、拜票、民調走勢與各黨預估。 */
-export function campaignPanel(state: GameState, visit: (district: string) => void, initial?: string): HTMLElement {
+const boostText = (groups: Partial<Record<GroupId, number>>) =>
+  GROUPS.filter((g) => groups[g]).map((g) => `${SHORT_NAMES[g]} ${signed(groups[g]!)}`);
+
+function tacticText(id: TacticId): string {
+  const t: Tactic = TACTICS[id];
+  return [
+    t.funds && `資金 +${t.funds}`, t.district && `選定選區 +${t.district}`,
+    t.clearsPenalty && '取消投機觀感，沒有時', t.all && `全國 ${signed(t.all)}`,
+    ...boostText(t.groups ?? {}), t.risk && `${Math.round(t.risk.chance * 100)}% 機率失敗變成 ${signed(t.risk.all)}`,
+  ].filter(Boolean).join('，').replace('沒有時，', '沒有時');
+}
+
+/** 剛打出去的那張手牌結果。 */
+function lastPlay(state: GameState): string | null {
+  const played = state.campaign?.played ?? [];
+  const last = played[played.length - 1];
+  if (!last) return null;
+  const t: Tactic = TACTICS[last.id];
+  const { name } = TACTIC_TEXT[last.id];
+  if (!t.risk) return `已打出「${name}」。`;
+  return last.all > 0 ? `「${name}」奏效，全國 ${signed(last.all)}。` : `「${name}」失敗，全國 ${signed(last.all)}。`;
+}
+
+const BLOCKS = { gone: '已打出', funds: '資金不足', district: '先選選區' };
+
+/** 競選期的選戰面板。update 收到新的狀態與目前選定的選區，由呼叫端重畫。 */
+export function campaignPanel(state: GameState, update: (next: GameState, district?: string) => void, initial?: string): HTMLElement {
+  const campaign = state.campaign!;
   const share = projectedShare(state);
-  const shares = districtShares(createNation(state.seed), state.groups, state.stops, share);
+  const effect = campaignEffect(state);
+  const shares = sharesByDistrict(state, share);
   const left = stopsLeft(state);
+  let selected = initial;
   const detail = h('div', { class: 'district', role: 'status' });
   const map = districtMap(state.seed, pick);
+  const visitLabel = left === 0 ? '行程已滿' : canAffordStop(state) ? `花 ${CONFIG.campaign.stopCost} 去拜票` : '資金不足';
+  const plays = campaign.hand.map((id) => {
+    const button = h('button', { type: 'button', class: 'primary', onclick: () => update(playTactic(state, id, selected), selected) });
+    return { id, button };
+  });
+  const drawPlays = () => {
+    for (const { id, button } of plays) {
+      const block = tacticBlock(state, id, selected);
+      button.toggleAttribute('disabled', block !== null);
+      button.textContent = block ? BLOCKS[block] : '打出';
+      button.setAttribute('aria-label', `${TACTIC_TEXT[id].name}：${button.textContent}`);
+    }
+  };
   function pick(id: string) {
+    selected = id;
     const d = map.nation.find((x) => x.id === id)!;
-    const bonus = rallyBonus(state.stops, id);
+    const bonus = rallyBonus(state.stops, id) + (effect.districts[id] ?? 0);
     map.paint(shares, id);
     detail.replaceChildren(
       h('div', null, h('strong', null, `${d.name}　${percent(shares[id])}`),
-        h('span', null, `${standing(shares[id]).text}，占全國 ${Math.round(d.weight)}% 選票${bonus > 0 ? `，拜票 ${signed(bonus)}` : ''}`)),
-      h('button', { type: 'button', class: 'primary', disabled: left === 0, onclick: () => visit(id) }, left > 0 ? '去拜票' : '行程已滿'));
+        h('span', null, `${standing(shares[id]).text}，占全國 ${Math.round(d.weight)}% 選票${bonus > 0 ? `，地方加成 ${signed(bonus)}` : ''}`)),
+      h('button', { type: 'button', class: 'primary', disabled: left === 0 || !canAffordStop(state), onclick: () => update(campaignIn(state, id), id) }, visitLabel));
+    drawPlays();
   }
   map.paint(shares);
   if (initial) pick(initial);
-  else detail.append(h('p', null, '點一個選區，看選情並安排拜票。'));
+  else { detail.append(h('p', null, '點一個選區，看選情並安排拜票。')); drawPlays(); }
 
   const camp = state.parties.ruling.seats + state.parties.ally.seats;
   const rest = 100 - camp;
@@ -128,17 +172,65 @@ export function campaignPanel(state: GameState, visit: (district: string) => voi
     ruling: camp > 0 ? part('ruling', share, camp) : share, ally: part('ally', share, camp),
     opposition: rest > 0 ? part('opposition', 100 - share, rest) : 100 - share, minor: part('minor', 100 - share, rest),
   };
-  const lastMonth = state.month === state.electionMonth;
+  const now = () => h('p', { class: 'now-line' }, h('span', null, '預估 ', h('strong', null, percent(share))), h('span', null, '競選資金 ', h('strong', null, campaign.funds)));
   const line = trend(state);
-  return h('section', { class: 'sheet campaign' },
-    h('div', { class: 'race' },
-      h('h2', null, lastMonth ? '這個月底投票' : '下個月底投票'),
-      h('p', { class: 'big' }, percent(share)),
-      h('p', { class: 'finding' }, `執政陣營預估得票率，誤差 ±${CONFIG.election.swing}。${standing(share).text}，拿到 ${CONFIG.threshold.law} 席才能續任。`)),
-    map.svg, legend(), detail,
-    h('p', { class: 'hint' }, `本月還能拜票 ${left} 站。同一區去越多次，效果越小。`),
-    line && h('h3', null, '支持度走勢'), line,
-    h('h3', null, '各黨預估得票'), partyRows(projection, '%'));
+  const cost = promiseCost(state);
+  const note = lastPlay(state);
+  const parts = ([['拜票', effect.rally], ['手牌', effect.tactics], ['政見', effect.platform], ['對手攻勢', effect.rival], ['投機觀感', state.electionPenalty]] as const)
+    .filter(([, n]) => Math.abs(n) >= 0.05).map(([name, n]) => `${name} ${signed(n)}`).join('，');
+
+  return h('div', { class: 'campaign war' },
+    h('section', { class: 'sheet front' },
+      h('div', { class: 'race' },
+        h('h2', null, state.month === state.electionMonth ? '這個月底投票' : '下個月底投票'),
+        h('p', { class: 'big' }, percent(share)),
+        h('p', { class: 'finding' }, `執政陣營預估得票率，誤差 ±${CONFIG.election.swing}。${standing(share).text}，拿到 ${CONFIG.threshold.law} 席才能續任。`),
+        parts && h('p', { class: 'hint' }, `其中：${parts}。`)),
+      h('p', { class: 'news' }, h('strong', null, '選戰快報'), RIVAL_TEXT[campaign.rivals[campaign.rivals.length - 1]],
+        h('span', { class: 'down' }, boostText(RIVALS[campaign.rivals[campaign.rivals.length - 1]]).join('，'))),
+      map.svg, legend(), detail,
+      h('p', { class: 'hint' }, `本月還能拜票 ${left} 站，每站花 ${CONFIG.campaign.stopCost}。同一區去越多次，效果越小。`)),
+    h('section', { class: 'sheet hand' },
+      h('h2', null, '競選手牌'), now(),
+      h('p', { class: 'finding', role: 'status' }, note ?? `有資金就能一直打，下個月會換一批並撥款 ${CONFIG.campaign.monthlyFunds}。`),
+      campaign.hand.length > 0
+        ? h('ul', { class: 'tactics' }, plays.map(({ id, button }) => h('li', null, tacticScene(TACTIC_TEXT[id].scene),
+          h('div', null, h('h3', null, TACTIC_TEXT[id].name), h('p', null, TACTIC_TEXT[id].note),
+            h('p', { class: 'effect' }, tacticText(id)), h('p', { class: 'price' }, TACTICS[id].cost === 0 ? '免費' : `花費 ${TACTICS[id].cost}`)), button)))
+        : h('p', null, '這個月的手牌都打完了。')),
+    h('section', { class: 'sheet platform' },
+      h('h2', null, '政見方向'), now(),
+      ISSUE_IDS.map((id) => {
+        const value = campaign.platform[id];
+        const { name, ends } = ISSUE_TEXT[id];
+        const describe = (v: number) => (v === 0 ? '中間' : `${Math.abs(v) === 1 ? '偏向' : '主打'}${ends[v < 0 ? 0 : 1]}`);
+        const effects = (v: number) => {
+          const boost = issueBoost(state, id, v);
+          const total = GROUPS.reduce((sum, g) => sum + (state.groups[g].share * boost[g]) / 100, 0);
+          return v === 0 ? '不表態，沒有影響。' : `全國 ${signed(total)}。${GROUPS.filter((g) => Math.abs(boost[g]) >= 0.5).map((g) => `${SHORT_NAMES[g]} ${signed(boost[g])}`).join('，')}`;
+        };
+        const output = h('output', { for: `issue-${id}` }, describe(value));
+        const result = h('p', { class: 'hint' }, effects(value));
+        const range = h('input', { type: 'range', id: `issue-${id}`, min: -PLATFORM_LIMIT, max: PLATFORM_LIMIT, step: 1, value, 'aria-valuetext': describe(value) }) as HTMLInputElement;
+        range.addEventListener('input', () => {
+          const v = Number(range.value);
+          output.textContent = describe(v);
+          range.setAttribute('aria-valuetext', describe(v));
+          result.textContent = effects(v);
+        });
+        range.addEventListener('change', () => update(setPlatform(state, id, Number(range.value)), selected));
+        return h('div', { class: 'issue' }, h('label', { for: range.id }, name), output, range,
+          h('span', { class: 'ends', 'aria-hidden': 'true' }, h('span', null, ends[0]), h('span', null, ends[1])), result);
+      }),
+      h('p', { class: cost > 0 ? 'no' : 'hint' }, cost > 0 ? `勝選後要從國庫拿出 ${cost} 兌現。` : '擴大福利、強化國防、加速綠能、抑制房價，勝選後都要花國庫兌現。')),
+    h('section', { class: 'sheet outlook' },
+      h('h2', null, '各黨預估得票'), partyRows(projection, '%'),
+      h('h3', null, '選民結構'),
+      h('ul', { class: 'voters' }, GROUPS.map((g) => h('li', null, groupPortrait(g, state.groups[g].support + effect.groups[g]),
+        h('span', null, h('strong', null, GROUP_NAMES[g]), h('small', null, `占 ${state.groups[g].share}%`)),
+        h('span', null, h('strong', null, Math.round(state.groups[g].support + effect.groups[g])),
+          h('small', { class: effect.groups[g] >= 0.05 ? 'up' : effect.groups[g] <= -0.05 ? 'down' : '' }, `選戰 ${signed(effect.groups[g])}`))))),
+      line && h('h3', null, '支持度走勢'), line));
 }
 
 /** 開票：各區依序亮起，最後公布席次。 */
@@ -149,8 +241,9 @@ export function electionNight(state: GameState, result: ElectionResult): HTMLEle
   const note = h('p', { class: 'finding', role: 'status' });
   const skip = h('button', { type: 'button', class: 'plain', onclick: () => reveal(order.length) }, '直接看結果');
   const seats = campSeats(state.parties);
-  const parts = [`支持度 ${percent(result.support)}`, result.rally > 0 && `拜票 ${signed(result.rally)}`,
-    result.penalty < 0 && `投機觀感 ${signed(result.penalty)}`, `選情波動 ${signed(result.swing)}`].filter(Boolean).join('，');
+  const parts = [`支持度 ${percent(result.support)}`, ...([['拜票', result.rally], ['手牌', result.tactics], ['政見', result.platform],
+    ['對手攻勢', result.rival], ['投機觀感', result.penalty], ['選情波動', result.swing]] as const)
+    .filter(([, n]) => Math.abs(n) >= 0.05).map(([name, n]) => `${name} ${signed(n)}`)].join('，');
   const final = h('div', { class: 'final' }, hemicycle(result.seats), partyRows(result.seats, ' 席'), h('p', { class: 'hint' }, `${parts}。`));
   const title = h('h2', null, '開票中');
   const panel = h('section', { class: 'sheet campaign night' },
@@ -190,7 +283,7 @@ export function snapDialog(state: GameState, wait: number | null, opportunistic:
     ? [h('p', null, `現在的支持度是 ${percent(support)}，過 ${LINE}% 才會贏。`),
       h('ul', { class: 'rules' },
         h('li', null, `從這個月開始競選 ${CONFIG.election.campaignMonths} 個月，月底投票。`),
-        h('li', null, '競選期間只能推行政措施，每個月可以拜票兩站。'),
+        h('li', null, '競選期間只能推行政措施，可以拜票、打手牌和調整政見。'),
         h('li', null, '贏了任期重新計算四年，輸了立刻下台。'),
         opportunistic && h('li', { class: 'no' }, `現在民意正高又沒有危機，選民會覺得你投機，得票率 ${signed(CONFIG.election.opportunismPenalty)}%。`)),
       h('div', { class: 'actions' },

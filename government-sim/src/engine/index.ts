@@ -1,4 +1,5 @@
 export * from './allocate';
+export * from './campaign';
 export * from './cheats';
 export * from './config';
 export * from './draw';

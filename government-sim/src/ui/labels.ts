@@ -1,4 +1,4 @@
-import type { Axis, GroupId, Lean, PartyId, StatId, Tier, Tone } from '../engine';
+import type { Axis, GroupId, IssueId, Lean, PartyId, RivalId, StatId, TacticId, Tier, Tone } from '../engine';
 
 export const GROUP_NAMES: Record<GroupId, string> = {
   labor: '勞工', middle: '中產階級', youth: '青年學生', rural: '農村居民', public: '軍公教', business: '企業主',
@@ -22,6 +22,36 @@ export const TONE_NAMES: Record<Tone, string> = { support: '支持', wait: '觀�
 
 export const SOURCE_NAMES: Record<string, string> = {
   decay: '熱度消退', tax: '稅收', deficit: '國庫赤字', 'public-opinion': '民意影響',
+  drift: '自然回落', upkeep: '例行支出', promise: '兌現政見',
+};
+
+/** scene 是手牌用的插圖，名稱見 art.ts 的 SCENES */
+export const TACTIC_TEXT: Record<TacticId, { name: string; note: string; scene: string }> = {
+  temple: { name: '廟口開講', note: '在選定的選區擺凳子，直接回答鄉親問題。', scene: 'housing' },
+  rally: { name: '造勢晚會', note: '包下體育場，把氣勢一次衝高。', scene: 'protest' },
+  festival: { name: '青年音樂節', note: '請樂團站台，順便登記首投族。', scene: 'culture' },
+  union: { name: '工會餐敘', note: '和工會幹部談下一屆的勞動政策。', scene: 'labor' },
+  street: { name: '老街掃街', note: '一家一家店握手，聽老闆抱怨房租。', scene: 'economy' },
+  summit: { name: '產業高峰會', note: '和企業代表閉門談投資，會後捐款進帳。', scene: 'trade' },
+  dinner: { name: '募款餐會', note: '一桌一桌敬酒，把競選經費補滿。', scene: 'welfare' },
+  online: { name: '網路宣傳', note: '短影音和梗圖同時上線。', scene: 'media' },
+  farmers: { name: '農會拜訪', note: '到產銷班坐一個下午，談收購價格。', scene: 'environment' },
+  veterans: { name: '眷村茶會', note: '和退休軍警與老師喝茶敘舊。', scene: 'army' },
+  debate: { name: '電視辯論', note: '全國直播，一句話可能翻盤，也可能失言。', scene: 'vote' },
+  attack: { name: '攻擊廣告', note: '翻出對手的舊帳，小心反噬。', scene: 'surveillance' },
+  cleanup: { name: '危機公關', note: '召開記者會，消除投機宣布大選的觀感。', scene: 'institution' },
+};
+export const RIVAL_TEXT: Record<RivalId, string> = {
+  prices: '在野黨帶著菜籃到菜市場，批評物價失控。', housing: '在野黨公布房價十年走勢，矛頭指向政府。',
+  campus: '在野黨在各大學開講，主打「換人做做看」。', countryside: '在野黨下鄉三十場，說政府只照顧都市。',
+  morale: '退休將領替在野黨站台，批評政府不挺基層。', investors: '在野黨找企業聯名登報，要求穩定的投資環境。',
+};
+/** 滑桿兩端：[-2 側, +2 側] */
+export const ISSUE_TEXT: Record<IssueId, { name: string; ends: [string, string] }> = {
+  livelihood: { name: '經濟民生', ends: ['擴大福利', '自由市場'] },
+  defense: { name: '國防外交', ends: ['對話和解', '強化國防'] },
+  energy: { name: '能源環境', ends: ['加速綠能', '穩定供電'] },
+  housing: { name: '居住正義', ends: ['抑制房價', '開發優先'] },
 };
 
 const AXIS_ENDS: Record<Axis, [negative: string, positive: string]> = {

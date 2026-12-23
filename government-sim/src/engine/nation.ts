@@ -61,13 +61,14 @@ export function nationalRallyBonus(nation: District[], stops: string[]): number 
 
 /**
  * 各區的執政陣營得票率。各區依選票加權平均後剛好等於 share（全國得票率），
- * 所以地圖與全國結果永遠一致。
+ * 所以地圖與全國結果永遠一致。boost 是選戰對各群體的加減，extra 是手牌對特定選區的加成。
  */
-export function districtShares(nation: District[], groups: GameState['groups'], stops: string[], share: number): Record<string, number> {
+export function districtShares(nation: District[], groups: GameState['groups'], stops: string[], share: number,
+  boost: Partial<Record<GroupId, number>> = {}, extra: Record<string, number> = {}): Record<string, number> {
   const local = nation.map((d) => {
     const size = GROUPS.reduce((sum, g) => sum + groups[g].share * d.mix[g], 0);
-    const support = size > 0 ? GROUPS.reduce((sum, g) => sum + groups[g].share * d.mix[g] * groups[g].support, 0) / size : 0;
-    return support + d.bias + rallyBonus(stops, d.id);
+    const support = size > 0 ? GROUPS.reduce((sum, g) => sum + groups[g].share * d.mix[g] * (groups[g].support + (boost[g] ?? 0)), 0) / size : 0;
+    return support + d.bias + rallyBonus(stops, d.id) + (extra[d.id] ?? 0);
   });
   const mean = nation.reduce((sum, d, i) => sum + (d.weight * local[i]) / 100, 0);
   return Object.fromEntries(nation.map((d, i) => [d.id, share + local[i] - mean]));

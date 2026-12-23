@@ -193,6 +193,33 @@ dialog::backdrop { background: rgb(4 9 24 / .75); }
 .final { display: grid; gap: 14px; } .night > .plain { justify-self: center; }
 .won { box-shadow: inset 0 0 0 3px var(--gold); } .lost-race { box-shadow: inset 0 0 0 3px var(--down); } .lost-race .big { color: var(--down); }
 
+.war { display: grid; gap: 16px; }
+.news { background: var(--raised); border-left: 4px solid var(--down); border-radius: 0 8px 8px 0; padding: 10px 14px; }
+.news strong { display: block; color: var(--down); font-size: .9rem; } .news span { display: block; font-weight: 700; }
+.now-line { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
+.now-line strong { color: var(--gold); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.tactics { display: grid; gap: 12px; }
+.tactics li { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px; background: var(--raised); border-radius: 10px; overflow: hidden; padding: 0 12px 12px; }
+.tactics .policy-art { grid-column: 1 / -1; height: 72px; width: calc(100% + 24px); margin-inline: -12px; }
+.tactics h3 { margin: 0; } .tactics p { font-size: .92rem; color: var(--muted); }
+.tactics .effect { color: var(--ink); font-weight: 700; } .tactics .price { color: var(--gold); font-weight: 700; }
+.tactics .primary { padding-inline: 14px; }
+.issue { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+.issue label { font-weight: 700; } .issue output { color: var(--gold); font-weight: 700; }
+.issue > input, .issue > .ends, .issue > .hint { grid-column: 1 / -1; } .issue input { width: 100%; height: 44px; margin: 0; accent-color: var(--gold); }
+.ends { display: flex; justify-content: space-between; font-size: .9rem; } .issue .hint { font-size: .9rem; margin-top: 4px; }
+.voters { display: grid; gap: 10px; } .voters li { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; }
+.voters .portrait { width: 44px; height: 44px; } .voters span { display: grid; line-height: 1.35; } .voters span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.voters small { color: var(--muted); font-size: .86rem; } .voters .up { color: var(--up); } .voters .down { color: var(--down); }
+.warning { background: #4a1f28; border: 2px solid var(--down); border-radius: 10px; padding: 12px 16px; font-weight: 700; }
+
+@media (min-width: 1000px) {
+  /* 桌面三欄：行動在左、地圖在中間、預估在右 */
+  .war { width: min(1240px, 100vw - 40px); margin-inline: calc(50% - min(620px, 50vw - 20px)); grid-template: "hand front outlook" auto "hand platform outlook" 1fr / 330px 1fr 310px; align-items: start; }
+  .hand { grid-area: hand; } .platform { grid-area: platform; } .front { grid-area: front; } .outlook { grid-area: outlook; }
+  .war .sheet { padding: 18px 16px; } .war .parties { grid-template-columns: 1fr; }
+  .tactics .policy-art { height: 48px; } .tactics li { gap: 6px 10px; }
+}
 @media (min-width: 700px) {
   main { gap: 20px; padding-top: 20px; }
   .cards { grid-template-columns: 1fr 1fr; } .stats { grid-template-columns: repeat(6, 1fr); } .chips { grid-template-columns: repeat(4, 1fr); }

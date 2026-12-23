@@ -53,10 +53,10 @@ export function drawMap(seed: number, count: number): CountryMap {
   });
   const split = () => sites.map((s) => sites.reduce((cell, other) => (other === s ? cell : nearer(cell, s, other)), outline));
   // 往重心移動幾次，讓選區大小接近。
-  for (let i = 0; i < 4; i++) sites = split().map(centroid);
+  for (let i = 0; i < 14; i++) sites = split().map(centroid);
 
   const waves = Array.from({ length: 6 }, (_, i) => ({
-    fx: (random() * 2 - 1) * 0.02 * (i + 1), fy: (random() * 2 - 1) * 0.02 * (i + 1), px: random() * 6.28, py: random() * 6.28, size: 15 / (i + 1),
+    fx: (random() * 2 - 1) * 0.02 * (i + 1), fy: (random() * 2 - 1) * 0.02 * (i + 1), px: random() * 6.28, py: random() * 6.28, size: 9 / (i + 1),
   }));
   const warp = ([x, y]: Point): Point => {
     let [dx, dy] = [0, 0];

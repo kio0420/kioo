@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import standard from '../content/policies/standard.json';
 import {
-  callElection, campaignIn, campSeats, createNation, districtShares, nationalRallyBonus, stopsLeft, createGame, drawProposals, electSeats, GROUPS, monthsUntilSnap, projectedShare, settleMonth,
+  callElection, campaignEffect, campaignIn, campSeats, createNation, districtShares, nationalRallyBonus, stopsLeft, createGame, drawProposals, electSeats, GROUPS, monthsUntilSnap, projectedShare, settleMonth,
 } from '../src/engine';
 import type { GameState, MonthReport, Policy } from '../src/engine';
 
@@ -51,7 +51,7 @@ describe('提前大選', () => {
     const ready = withSupport(advance(createGame({ seed: 1 }), 13).state, 60);
     ready.stats.trust = 61;
     expect(callElection(ready).electionPenalty).toBe(-3);
-    expect(projectedShare(callElection(ready))).toBe(57);
+    expect(projectedShare(callElection(ready))).toBeCloseTo(57 + campaignEffect(callElection(ready)).rival, 10);
     const crisis = structuredClone(ready);
     crisis.stats.treasury = -1;
     expect(callElection(crisis).electionPenalty).toBe(0);
@@ -143,7 +143,9 @@ describe('任期', () => {
     expect(advance(createGame({ seed: 1 }), 46).state.electionMonth).toBeNull();
     const campaign = advance(createGame({ seed: 1 }), 47).state;
     expect(campaign.electionMonth).toBe(48);
+    expect(campaign.campaign?.hand).toHaveLength(5);
     const { state, report } = advance(withSupport(campaign, 60), 49);
+    expect(state.campaign).toBeNull();
     expect(report?.election?.won).toBe(true);
     expect(state.lastElection).toBe(48);
   });

@@ -47,7 +47,10 @@ function meter(value: number): HTMLElement {
 export function reportView(state: GameState, report: MonthReport, next: { label: string; go: () => void }): HTMLElement {
   const picks = state.history.find((x) => x.month === report.month)?.picks ?? [];
   const changesOf = (kind: Change['kind'], key: GroupId | StatId) => report.changes.filter((c) => c.kind === kind && c.key === key);
+  const debt = state.debtMonths ?? 0;
   return h('main', null,
+    !state.outcome && debt > 0 && h('p', { class: 'warning', role: 'alert' },
+      `國庫已經連續 ${debt} 個月低於 ${CONFIG.bankruptcy.limit}，滿 ${CONFIG.bankruptcy.months} 個月國家就會破產。`),
     report.election && electionNight(state, report.election),
     h('section', { class: 'sheet' },
       h('h2', null, '人民怎麼說'),
@@ -153,10 +156,12 @@ export function chooseView(state: GameState, campaign: HTMLElement | null, picke
 export function endView(state: GameState, restart: () => void): HTMLElement {
   const months = state.month - 1;
   const passed = state.passedLaws.map((id) => POLICY_BY_ID.get(id)?.title).filter(Boolean).join('、');
-  const complete = state.outcome === 'complete';
+  const [title, story] = {
+    complete: ['執政圓滿', '你完成了兩屆任期'], defeat: ['敗選下台', '選民選擇了別人'], bankrupt: ['國家破產', '國庫付不出薪水，政府停擺'],
+  }[state.outcome ?? 'complete'];
   return h('main', null, h('section', { class: 'sheet' },
-    h('h2', null, complete ? '執政圓滿' : '敗選下台'),
-    h('p', null, `${complete ? '你完成了兩屆任期' : '選民選擇了別人'}，總共執政 ${months} 個月。最後的政府信任是 ${round(state.stats.trust)}。`),
+    h('h2', null, title),
+    h('p', null, `${story}，總共執政 ${months} 個月。最後的政府信任是 ${round(state.stats.trust)}。`),
     h('p', null, passed ? `留下的法案：${passed}。` : '沒有任何法案通過。'),
     state.cheated && h('p', { class: 'hint' }, '這一局用過作弊。'),
     h('ul', { class: 'cabinet' }, GROUPS.map((g) => h('li', null, groupPortrait(g, state.groups[g].support),

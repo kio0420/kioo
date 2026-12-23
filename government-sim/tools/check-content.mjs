@@ -58,7 +58,8 @@ export function checkPolicies(cards) {
     };
 
     for (const field of FIELDS) expect(field in card, `缺少欄位 ${field}`);
-    onlyKeys(card, FIELDS, '卡片');
+    onlyKeys(card, [...FIELDS, 'scene'], '卡片');
+    if ('scene' in card) expect(isText(card.scene), 'scene 不能空白');
 
     expect(CATEGORIES.includes(card.category), `不認得的類別 ${card.category}`);
     expect(Object.hasOwn(MONTHS, card.tier), `不認得的層級 ${card.tier}`);

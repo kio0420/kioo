@@ -1,4 +1,4 @@
-import { AXES, CONFIG, GROUPS, PARTIES, STATS } from '../engine';
+import { AXES, CONFIG, GROUPS, ISSUE_IDS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
 import type { GameState, MonthReport } from '../engine';
 
 export type Phase = 'report' | 'choose';
@@ -17,6 +17,15 @@ const isLean = (v: unknown) => isDict(v) && AXES.every((a) => isNum(v[a]));
 const isNumbers = (v: unknown) => v === undefined || (isDict(v) && Object.values(v).every(isNum));
 const isOutcome = (v: unknown) => isDict(v) && isNumbers(v.effects) && isNumbers(v.reactions) && isNumbers(v.eventWeight)
   && (v.forMonths === undefined || isNum(v.forMonths));
+
+function isCampaign(v: unknown): boolean {
+  if (!isDict(v)) return false;
+  const { platform } = v;
+  const isTactic = (id: unknown) => TACTIC_IDS.some((x) => x === id);
+  return isNum(v.funds) && listOf(v.hand, isTactic) && listOf(v.rivals, (id) => RIVAL_IDS.some((x) => x === id))
+    && listOf(v.played, (x) => isDict(x) && isTactic(x.id) && isNum(x.all) && (x.district === undefined || isStr(x.district)))
+    && isDict(platform) && ISSUE_IDS.every((id) => Number.isInteger(platform[id]) && Math.abs(platform[id] as number) <= PLATFORM_LIMIT);
+}
 
 function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
   if (!isDict(v)) return false;
@@ -38,15 +47,16 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && listOf(v.eventModifiers, (x) => isDict(x) && isStr(x.tag) && isNum(x.multiplier) && isNum(x.until))
     && knownIds(v.passedLaws) && knownIds(v.proposals) && isDict(v.cooldown) && Object.values(v.cooldown).every(isNum)
     && isNum(v.lastElection) && (v.electionMonth === null || isNum(v.electionMonth)) && isNum(v.electionPenalty)
-    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'complete')
+    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'bankrupt' || v.outcome === 'complete')
     && listOf(v.history, (x) => isDict(x) && isNum(x.month) && listOf(x.picks, isStr) && isNum(x.support))
-    && listOf(v.stops, isStr) && (v.cheated === undefined || typeof v.cheated === 'boolean');
+    && listOf(v.stops, isStr) && (v.electionMonth === null ? v.campaign === null : isCampaign(v.campaign))
+    && (v.debtMonths === undefined || isNum(v.debtMonths)) && (v.cheated === undefined || typeof v.cheated === 'boolean');
 }
 
 function isElection(v: unknown): boolean {
   if (!isDict(v) || typeof v.won !== 'boolean') return false;
   const { seats } = v;
-  return [v.support, v.swing, v.penalty, v.rally, v.share].every(isNum) && isDict(seats) && PARTIES.every((p) => isNum(seats[p]))
+  return [v.support, v.swing, v.penalty, v.rally, v.tactics, v.platform, v.rival, v.share].every(isNum) && isDict(seats) && PARTIES.every((p) => isNum(seats[p]))
     && isDict(v.districts) && Object.values(v.districts).every(isNum);
 }
 

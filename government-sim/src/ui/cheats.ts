@@ -74,6 +74,7 @@ const LABELS: Record<CheatId, string> = {
   'support-down': `全體支持度 −${supportStep}`,
   parliament: `國會拿下 ${parliament.ruling + parliament.ally} 席`,
   snap: '解鎖提前大選',
+  funds: `競選資金 +${CONFIG.cheats.campaignFunds}`,
 };
 
 /** 遊戲中的作弊菜單。可以連按，關閉時才把結果交回去。 */
@@ -84,7 +85,7 @@ export function cheatDialog(initial: GameState, done: (state: GameState) => void
     type: 'button', class: 'plain', 'data-cheat': id, onclick: () => { state = applyCheat(state, id); draw(); },
   }, LABELS[id]));
   const draw = () => {
-    now.textContent = `支持度 ${Math.round(averageSupport(state.groups))}，信任 ${Math.round(state.stats.trust)}，國庫 ${Math.round(state.stats.treasury)}，執政陣營 ${campSeats(state.parties)} 席。`;
+    now.textContent = `支持度 ${Math.round(averageSupport(state.groups))}，信任 ${Math.round(state.stats.trust)}，國庫 ${Math.round(state.stats.treasury)}，執政陣營 ${campSeats(state.parties)} 席${state.campaign ? `，競選資金 ${state.campaign.funds}` : ''}。`;
     CHEATS.forEach((id, i) => buttons[i].toggleAttribute('disabled', !canCheat(state, id)));
   };
   const dialog = h('dialog', { class: 'cheats', 'aria-labelledby': 'cheat-title' },

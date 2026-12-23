@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import standard from '../content/policies/standard.json';
 import {
-  averageSupport, countVotes, createGame, DEFAULT_PARTIES, GROUPS, nextRandom, policyReaction, settleMonth, vote,
+  averageSupport, CONFIG, countVotes, createGame, DEFAULT_PARTIES, GROUPS, nextRandom, policyReaction, settleMonth, vote,
 } from '../src/engine';
 import type { GameState, MonthReport, Policy } from '../src/engine';
 
@@ -113,7 +113,7 @@ describe('生效與延遲後果', () => {
       .toEqual([[1, 5], [2, -1], [3, -1], [4, -1], [5, -1], [6, -1], [7, -1]]);
   });
 
-  it.each([[60, 2], [51, 2], [50, -2]])('基本工資：開局經濟 %d，到期時 %d', (economy, delta) => {
+  it.each([[60, 2], [54, 2], [48, -2]])('基本工資：開局經濟 %d，到期時 %d', (economy, delta) => {
     const start = createGame({ seed: 1 });
     start.stats.economy = economy;
     const { reports } = run(start, [card('調高基本工資')], 10);
@@ -141,10 +141,10 @@ describe('生效與延遲後果', () => {
 });
 
 describe('每月結算', () => {
-  it('第二個月起支持度往 54 靠近 5%', () => {
+  it('第二個月起支持度往 42 靠近 5%', () => {
     const first = settleMonth(createGame({ seed: 1 }), BLANKS).state;
     expect(first.groups.middle.support).toBe(60);
-    expect(settleMonth(first, BLANKS).state.groups.middle.support).toBeCloseTo(59.7, 10);
+    expect(settleMonth(first, BLANKS).state.groups.middle.support).toBeCloseTo(59.1, 10);
   });
 
   it('立場加成只給法案，而且要立場夠鮮明', () => {
@@ -214,5 +214,24 @@ describe('可重現', () => {
     expect(roll(42)).toEqual(roll(42));
     expect(roll(42)).not.toEqual(roll(43));
     expect(roll(42).every((v) => v >= 0 && v < 1)).toBe(true);
+  });
+});
+
+describe('例行支出、回落與破產', () => {
+  it('第一個月不套用，之後每月扣例行支出，數值往中間回落', () => {
+    const { reports } = run(createGame({ seed: 1 }), [], 3);
+    expect(statDeltas(reports, 'treasury', 'upkeep')).toEqual([[2, -CONFIG.upkeep], [3, -CONFIG.upkeep]]);
+    expect(statDeltas(reports, 'stability', 'drift')[0]).toEqual([2, (50 - 65) * CONFIG.drift.stability.rate]);
+  });
+
+  it('國庫連續六個月低於 -30 就破產，中間回升會重新計算', () => {
+    const poor = (state: GameState) => { const next = structuredClone(state); next.stats.treasury = -60; return next; };
+    let state = createGame({ seed: 1 });
+    for (let m = 1; m <= 5; m++) state = settleMonth(poor(state), withBlanks()).state;
+    expect(state).toMatchObject({ debtMonths: 5, outcome: null });
+    const rescued = structuredClone(state);
+    rescued.stats.treasury = 50;
+    expect(settleMonth(rescued, withBlanks()).state.debtMonths).toBe(0);
+    expect(settleMonth(poor(state), withBlanks()).state.outcome).toBe('bankrupt');
   });
 });

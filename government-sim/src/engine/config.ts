@@ -2,7 +2,7 @@ import type { GroupId, GroupState, PartyId, PartyState, Stats } from './types';
 
 /** 所有門檻、係數與開局數值。平衡調整只改這個檔案。 */
 export const CONFIG = {
-  saveVersion: 2,
+  saveVersion: 3,
   picksPerMonth: 5,
   termMonths: 48,
   /** 累計執政滿這麼多個月就是執政圓滿 */
@@ -23,11 +23,23 @@ export const CONFIG = {
     /** 社會穩定低於這個值，或國庫為負，就算危機 */
     crisisStability: 40,
   },
+  campaign: {
+    startFunds: 12,
+    monthlyFunds: 8,
+    /** 拜票一站的花費 */
+    stopCost: 2,
+    handSize: 5,
+    /** 政見每格的平方乘上這個值，就是全體的懷疑（百分點） */
+    doubt: 0.1,
+    /** 勝選後，花錢的政見每格從國庫扣多少 */
+    promiseCost: 3,
+  },
   /** 輸入碼解鎖的作弊。支持度下限要夠高，一個月的跌幅才不會輸掉選舉。 */
   cheats: {
     minSupport: 80,
     minTreasury: 100,
     supportStep: 10,
+    campaignFunds: 20,
     parliament: { ruling: 60, ally: 10, opposition: 20, minor: 10 },
   },
   /** 每月提案張數 */
@@ -36,9 +48,23 @@ export const CONFIG = {
   cooldownMonths: 12,
   /**
    * 熱度消退：支持度每月往 neutral 靠近的比例，從第二個月起。
-   * 規格原為 50，但模擬顯示這樣幾乎不可能贏得選舉，所以調高。
+   * 規格原為 50。題庫擴充到 120 張後，隨機亂選也必定連任，所以調低，
+   * 讓執政久了自然流失民意。調整後用 tools/simulate.mjs 確認。
    */
-  decay: { neutral: 54, rate: 0.05, fromMonth: 2 },
+  decay: { neutral: 42, rate: 0.05, fromMonth: 2 },
+  /**
+   * 國家數值每月往 neutral 回落的比例，從第二個月起。規格沒有這條規則，
+   * 但沒有它，經濟、穩定與制衡會一路漲到 100，選什麼都沒有差別。
+   */
+  drift: {
+    economy: { neutral: 50, rate: 0.04 },
+    stability: { neutral: 50, rate: 0.04 },
+    checks: { neutral: 50, rate: 0.04 },
+  },
+  /** 每月例行支出，從第二個月起。規格沒有這條規則，但沒有它，國庫永遠是滿的。 */
+  upkeep: 3,
+  /** 國庫連續這麼多個月低於 limit 就破產 */
+  bankruptcy: { limit: -30, months: 6 },
   /** 通過門檻（席）。規格原為改革 67 席，但預設國會永遠達不到，改為 57。 */
   threshold: { law: 51, reform: 57 },
   /** 政黨立場影響贊成率（百分點） */

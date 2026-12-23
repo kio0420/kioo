@@ -51,14 +51,14 @@ describe('抽卡', () => {
     expect(drawProposals(state, cards).proposals.every((id) => id.startsWith('公開政府支出'))).toBe(true);
   });
 
-  it('只用十張標準範例可以玩到第一次大選', () => {
+  it('題庫只有十張卡也抽得出每個月的提案', () => {
     let state = createGame({ seed: 5 });
-    for (let m = 1; m <= 48; m++) {
+    for (let m = 1; m <= 20; m++) {
       state = drawProposals(state, policies);
       expect(state.proposals.some((id) => state.passedLaws.includes(id))).toBe(false);
       state = settleMonth(state, proposed(state).reverse().slice(0, 5)).state;
     }
-    expect(state.month).toBe(49);
+    expect(state.month).toBe(21);
   });
 
   it('不能選提案以外的卡', () => {
