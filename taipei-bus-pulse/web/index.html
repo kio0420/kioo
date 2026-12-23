@@ -10,20 +10,29 @@
 <meta name="description" content="雙北（臺北市、新北市）公車即時位置地圖：搜尋路線、查看各站預估到站時間。資料來源：臺北市公共運輸處。" />
 <title>臺北公車脈動</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous" />
-<link rel="stylesheet" href="./style.css" />
+<link rel="stylesheet" href="./style.css?v=20261217" />
 </head>
 <body>
+<!-- Icons: Tabler Icons 3.59.0 (MIT License, Copyright (c) 2020-2026 Paweł Kuna), same set as /ui-reference/kit/ -->
+<nav class="appbar" aria-label="公車脈動各頁">
+  <h1 class="brand"><a href="./"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M16 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 17h-2v-11a1 1 0 0 1 1 -1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8"/><path d="M16 5l1.5 7l4.5 0"/><path d="M2 10l15 0"/><path d="M7 5l0 5"/><path d="M12 5l0 5"/></svg><span class="brand-name">臺北公車脈動</span></a></h1>
+  <div class="pages">
+    <a href="./" aria-current="page"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5"/><path d="M9 4v13"/><path d="M15 7v5.5"/><path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879"/><path d="M19 18v.01"/></svg><span>即時地圖</span></a>
+    <a href="./stats.html"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6"/><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10"/><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14"/><path d="M4 20h14"/></svg><span>歷史統計</span></a>
+    <a href="./analysis.html"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.2a9 9 0 1 0 10.8 10.8a1 1 0 0 0 -1 -1h-6.8a2 2 0 0 1 -2 -2v-7a.9 .9 0 0 0 -1 -.8"/><path d="M15 3.5a9 9 0 0 1 5.5 5.5h-4.5a1 1 0 0 1 -1 -1v-4.5"/></svg><span>資料分析</span></a>
+  </div>
+  <a class="hub" href="../" title="kioo 所有網站" aria-label="kioo 所有網站"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg><span>所有網站</span></a>
+</nav>
 <div id="main">
   <aside id="panel" aria-label="路線面板">
     <header>
-      <div class="title-row">
-        <h1>臺北公車脈動</h1>
-        <button id="plan-open" class="btn" type="button" aria-expanded="false" aria-controls="planner">路線規劃</button>
-        <a class="btn" href="./stats.html">歷史統計</a>
+      <p class="sub">臺北市＋新北市即時公車位置；搜尋路線可看站序與預估到站。</p>
+      <div id="rem-banner" class="rem-banner" role="alert" hidden><span id="rem-text"></span><button id="rem-close" class="btn" type="button">知道了</button></div>
+      <div class="find-row">
+        <div class="search-box"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg><input id="search" type="search" placeholder="搜尋路線，如 307、藍38" autocomplete="off" aria-label="搜尋路線" /></div>
+        <button id="plan-open" class="btn plan-btn" type="button" aria-expanded="false" aria-controls="planner"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4"/><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5"/></svg><span>路線規劃</span></button>
         <button id="toggle" class="btn" type="button" aria-expanded="true" aria-controls="panel-body">收合</button>
       </div>
-      <p class="sub">臺北市＋新北市即時公車位置；搜尋路線可看站序與預估到站。</p>
-      <input id="search" type="search" placeholder="搜尋路線，例如 307、藍38、紅25、內湖" autocomplete="off" aria-label="搜尋路線" />
     </header>
     <div id="route-head" hidden>
       <div class="row">
@@ -38,6 +47,7 @@
         <button class="btn" role="tab" data-dir="back" aria-selected="false">返程</button>
       </div>
       <p id="stops-note" class="snapshot-note" role="status" hidden></p>
+      <p id="route-alert" class="snapshot-note" role="status" hidden></p>
     </div>
     <section id="planner" aria-label="路線規劃" hidden>
       <div class="pl-form">
@@ -62,13 +72,22 @@
           <select id="pl-when" aria-label="出發時間"><option value="now">現在出發</option><option value="at">自訂出發時間</option></select>
           <input id="pl-at" type="datetime-local" aria-label="出發日期和時間" hidden />
         </div>
-        <div class="pl-main-acts"><button id="pl-go" class="btn primary" type="button">規劃</button><button id="pl-close" class="btn" type="button">關閉</button></div>
+        <div class="pl-main-acts"><button id="pl-go" class="btn primary" type="button">規劃</button><button id="pl-iso" class="btn" type="button" title="從起點 A 出發，15、30、45 分鐘能到的範圍">等時圈</button><button id="pl-close" class="btn" type="button">關閉</button></div>
       </div>
       <p id="pl-msg" class="pl-msg" role="status" hidden></p>
       <ul id="pl-results" class="list pl-list"></ul>
       <p id="pl-note" class="hint" hidden></p>
     </section>
     <div id="panel-body">
+      <section id="favs" class="x-favs" aria-label="常用站牌和異常路線" hidden>
+        <div class="x-head"><h2>常用站牌</h2><label class="x-min">提醒時間 <select id="rem-min" aria-label="車快到時提前幾分鐘提醒"><option value="1">1 分鐘前</option><option value="3" selected>3 分鐘前</option><option value="5">5 分鐘前</option><option value="10">10 分鐘前</option></select></label></div>
+        <ul id="favs-list" class="list x-list"></ul>
+        <p id="favs-empty" class="hint">選一條路線後，按站名旁的 ☆ 加入常用站牌（只存在這個瀏覽器）；按「提醒」可以在網頁開著時，車快到就提醒你。</p>
+        <ul id="rems-list" class="list x-list"></ul>
+        <div class="x-head"><h2>異常路線</h2><button id="scan-go" class="btn" type="button">檢查雙北路線</button></div>
+        <p id="scan-note" class="hint" hidden></p>
+        <ul id="scan-list" class="list"></ul>
+      </section>
       <ul id="results" class="list"></ul>
       <ul id="stops" class="list stops" hidden></ul>
       <p id="hint" class="hint">輸入路線名稱或起訖站搜尋。</p>

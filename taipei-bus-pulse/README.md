@@ -152,11 +152,11 @@ sudo nginx -t && sudo systemctl reload nginx
 
 | 版本 | 資料夾 | 網址 | 內容 |
 |---|---|---|---|
-| 正式版 | `web/` | `taipei-bus-pulse/` | 即時地圖、路線規劃（公車與捷運，最多轉乘兩次）、歷史統計頁 |
-| 測試版 | `web-beta/` | `taipei-bus-pulse-beta/` | 正式版加上資料分析頁、等時圈、分段車速、常用站牌、到站提醒、異常警示 |
-| 伽瑪版 | `web-gamma/` | `taipei-bus-pulse-gamma/` | 目前和測試版相同，新功能先在這裡試 |
+| 正式版 | `web/` | `taipei-bus-pulse/` | 即時地圖、路線規劃（公車與捷運，最多轉乘兩次，用實測分段車速）、等時圈、歷史統計頁、資料分析頁、常用站牌、到站提醒、異常警示 |
+| 測試版 | `web-beta/` | `taipei-bus-pulse-beta/` | 目前和正式版相同 |
+| 伽瑪版 | `web-gamma/` | `taipei-bus-pulse-gamma/` | 新功能先在這裡試 |
 
-2026-12-17 把原本測試版的內容搬進正式版、伽瑪版的內容搬進測試版。三份檔案只差標題上的「測試版／伽瑪版」字樣（`tests/test_build_pages.py` 會檢查測試版和伽瑪版一致）。三個版本都發布同一份統計資料（`web-beta/stats-data/` 的樣本和 GitHub Actions 的自動取樣）；測試版和伽瑪版的資料分析頁都讀 `web-gamma/analysis/`（由 `.github/workflows/tbp-analysis.yml` 產生）。`scripts/build_mrt.py` 會同時寫入三份的 `mrt-trtc.json`。常用站牌和到站提醒存在瀏覽器裡，測試版和伽瑪版共用同一份。下面兩節記錄的是各功能當初在測試版、伽瑪版加入時的說明。
+2026-12-17 把原本測試版的內容搬進正式版、伽瑪版的內容搬進測試版；2026-12-23 再把測試版（新版面、資料分析頁、等時圈、分段車速、常用站牌、到站提醒、異常警示）搬進正式版，正式版和測試版只差標題上的「測試版」字樣，資料分析頁也讀同一份 `web-gamma/analysis/`。三份檔案只差標題上的「測試版／伽瑪版」字樣（`tests/test_build_pages.py` 會檢查測試版和伽瑪版一致）。三個版本都發布同一份統計資料（`web-beta/stats-data/` 的樣本和 GitHub Actions 的自動取樣）；測試版和伽瑪版的資料分析頁都讀 `web-gamma/analysis/`（由 `.github/workflows/tbp-analysis.yml` 產生）。`scripts/build_mrt.py` 會同時寫入三份的 `mrt-trtc.json`。常用站牌和到站提醒存在瀏覽器裡，三個版本共用同一份。下面兩節記錄的是各功能當初在測試版、伽瑪版加入時的說明。
 
 ### 測試版與歷史統計頁（`web-beta/`）
 

@@ -402,6 +402,84 @@ const normWait = (w, fallback) => {
   return Number.isFinite(w) ? { sec: w, live: false, kind: "default", headwaySec: null } : { sec: fallback, live: false, kind: "default", headwaySec: null };
 };
 
+// Gamma: running time (without dwells) from a route direction's first stop to stop i.
+// rideCum(rd) -> Float64Array of cumulative seconds per stop, or null for the plain
+// distance over `speed` (m/s). Cached per route direction for one planning run.
+function rideRunFn(rideCum, speed) {
+  if (!rideCum) return (rd, i) => rd.cum[i] / speed;
+  const cache = new Map();
+  return (rd, i) => {
+    let c = cache.get(rd.id);
+    if (c === undefined) {
+      c = rideCum(rd) ?? null;
+      cache.set(rd.id, c);
+    }
+    return c ? c[i] : rd.cum[i] / speed;
+  };
+}
+
+// Gamma: per-segment speeds. segs: Map "CITY:route_id:go_back:from_stop-to_stop" ->
+// {hours: Map hour -> [speed_kmh, n]} (from stats-data/segments-<CITY>.json, speeds over the
+// straight stop-to-stop distance). Returns a rideCum function for plan(): each segment at
+// its own median speed for `hour` (or the nearest sampled hour with enough samples), others
+// at `fallbackKmh` (also straight-line based). The result keeps how many segments used their
+// own speed, for the note under the results.
+export function segmentRideCum(segs, hour, fallbackKmh, { minN = 3, minKmh = 3, maxKmh = 60, maxHourGap = 3 } = {}) {
+  const stats = { own: 0, all: 0 };
+  const speedOf = (key) => {
+    const e = segs.get(key);
+    if (!e) return null;
+    let best = null;
+    for (const [h, [v, n]] of e.hours) {
+      if (!(n >= minN) || !Number.isFinite(v)) continue;
+      const gap = Math.min(Math.abs(h - hour), 24 - Math.abs(h - hour));
+      if (gap > maxHourGap) continue;
+      if (!best || gap < best.gap || (gap === best.gap && n > best.n)) best = { v, n, gap };
+    }
+    return best ? Math.min(maxKmh, Math.max(minKmh, best.v)) : null;
+  };
+  const fn = (rd) => {
+    if (rd.mrt) return null;
+    const st = rd.stops;
+    const c = new Float64Array(st.length);
+    for (let i = 1; i < st.length; i++) {
+      const d = distM(st[i - 1].lon, st[i - 1].lat, st[i].lon, st[i].lat);
+      const v = st[i - 1].stop_id != null && st[i].stop_id != null ? speedOf(`${rd.city}:${rd.route_id}:${rd.go_back}:${st[i - 1].stop_id}-${st[i].stop_id}`) : null;
+      stats.all++;
+      if (v) stats.own++;
+      c[i] = c[i - 1] + d / (((v ?? fallbackKmh) * 1000) / 3600);
+    }
+    return c;
+  };
+  fn.stats = stats;
+  // Whether the segment ending at stop i of rd has its own speed (for the note on results).
+  fn.known = (rd, i) =>
+    !rd.mrt && i > 0 && i < rd.stops.length && rd.stops[i - 1].stop_id != null && rd.stops[i].stop_id != null
+      ? speedOf(`${rd.city}:${rd.route_id}:${rd.go_back}:${rd.stops[i - 1].stop_id}-${rd.stops[i].stop_id}`) != null
+      : false;
+  return fn;
+}
+
+// segments-<CITY>.json -> the Map segmentRideCum() takes. Bad rows are skipped.
+export function indexSegments(json, into = new Map()) {
+  const city = json?.city;
+  const segs = Array.isArray(json?.segs) ? json.segs : [];
+  if (!city || !json?.hours) return into;
+  const keys = segs.map((r) => (Array.isArray(r) && r.length >= 10 ? `${city}:${r[0]}:${r[2]}:${r[9]}` : null));
+  for (const [h, rows] of Object.entries(json.hours)) {
+    const hour = Number(h);
+    if (!Number.isInteger(hour) || !Array.isArray(rows)) continue;
+    for (const row of rows) {
+      const key = Array.isArray(row) ? keys[row[0]] : null;
+      if (!key) continue;
+      let e = into.get(key);
+      if (!e) into.set(key, (e = { hours: new Map() }));
+      e.hours.set(hour, [Number(row[1]), Number(row[2])]);
+    }
+  }
+  return into;
+}
+
 // plan(net, origin, dest, opts)
 //   origin/dest: {lon, lat}
 //   opts: overrides of DEFAULTS plus
@@ -469,10 +547,12 @@ export function plan(net, origin, dest, opts = {}) {
     return waitCache.get(k);
   };
   // Bus: distance over the speed plus a dwell per intermediate stop; metro: the timetable.
-  const rideSec = (rd, b, a) => (rd.mrt ? rd.arr[a] - rd.dep[b] : (rd.cum[a] - rd.cum[b]) / speed + o.dwellSec * (a - b - 1));
+  // Gamma: with opts.rideCum, a bus rides each segment at that segment's own speed.
+  const run = rideRunFn(opts.rideCum, speed);
+  const rideSec = (rd, b, a) => (rd.mrt ? rd.arr[a] - rd.dep[b] : run(rd, a) - run(rd, b) + o.dwellSec * (a - b - 1));
   // Ride time as "arrival at a" minus "departure from b", for the two-transfer scan.
-  const arrRel = (rd, i) => (rd.mrt ? rd.arr[i] : rd.cum[i] / speed + o.dwellSec * i);
-  const depRel = (rd, i) => (rd.mrt ? rd.dep[i] : rd.cum[i] / speed + o.dwellSec * (i + 1));
+  const arrRel = (rd, i) => (rd.mrt ? rd.arr[i] : run(rd, i) + o.dwellSec * i);
+  const depRel = (rd, i) => (rd.mrt ? rd.dep[i] : run(rd, i) + o.dwellSec * (i + 1));
   const enter = (rd) => enterSec(rd, o);
   const exit = (rd) => exitSec(rd, o);
   const xferSec = (rd1, x, rd2, y, d) => transferSecFor(rd1, x, rd2, y, d, o);
@@ -976,4 +1056,167 @@ export function speedNearHour(stats, hour, minSamples = 30) {
     }
   }
   return null;
+}
+
+// ------------------------------------------------------------------ isochrone (gamma)
+
+// Earliest time (seconds after leaving `origin`) at which each stop can be reached on foot
+// or by bus / metro with up to opts.maxTransfers transfers, within opts.maxSec. Waits come
+// from the timetable (opts.clock) as in plan(); rides use opts.rideCum when given.
+// Returns {points: [{lon, lat, sec}], rides: number of route directions used}; each stop
+// location appears once (the earliest arrival at street level).
+export function reachable(net, origin, opts = {}) {
+  const o = { ...DEFAULTS, ...opts };
+  const maxSec = opts.maxSec ?? 2700;
+  const speed = o.speedKmh / 3.6;
+  const run = rideRunFn(opts.rideCum, speed);
+  const waitFn = opts.waitFn ?? ((rd, _s, { arriveSec, idx }) => scheduledWait(rd, idx, arriveSec, o.clock, o));
+  const arrRel = (rd, i) => (rd.mrt ? rd.arr[i] : run(rd, i) + o.dwellSec * i);
+  const depRel = (rd, i) => (rd.mrt ? rd.dep[i] : run(rd, i) + o.dwellSec * (i + 1));
+  const board = net.rds.map((rd) => new Float64Array(rd.stops.length).fill(Infinity));
+  const ride = net.rds.map((rd) => new Float64Array(rd.stops.length).fill(Infinity));
+  let marked = new Map(); // rd id -> smallest marked stop index this round
+  const mark = (m, rdId, idx) => {
+    const cur = m.get(rdId);
+    if (cur === undefined || idx < cur) m.set(rdId, idx);
+  };
+  for (const e of nearby(net, origin.lon, origin.lat, o.walkR)) {
+    const rd = net.rds[e.rd];
+    const t = walkSecFor(e.d, o) + enterSec(rd, o);
+    if (t < board[e.rd][e.idx] && t <= maxSec) {
+      board[e.rd][e.idx] = t;
+      mark(marked, e.rd, e.idx);
+    }
+  }
+  const used = new Set();
+  for (let round = 0; round <= o.maxTransfers && marked.size; round++) {
+    const improved = [];
+    for (const [rdId, from] of marked) {
+      const rd = net.rds[rdId];
+      let base = Infinity; // departure time of the best trip so far, minus depRel(boarding stop)
+      for (let i = from; i < rd.stops.length; i++) {
+        if (base < Infinity) {
+          const t = base + arrRel(rd, i);
+          if (t > maxSec) break;
+          if (t < ride[rdId][i]) {
+            ride[rdId][i] = t;
+            improved.push(rdId, i);
+            used.add(rdId);
+          }
+        }
+        const b = board[rdId][i];
+        if (b < Infinity && i < rd.stops.length - 1) {
+          const w = normWait(waitFn(rd, rd.stops[i], { legIndex: round, arriveSec: b, idx: i }), o.defaultWaitSec);
+          if (w) {
+            const nb = b + w.sec - depRel(rd, i);
+            if (nb < base) base = nb;
+          }
+        }
+      }
+    }
+    if (round === o.maxTransfers) break;
+    const next = new Map();
+    for (let k = 0; k < improved.length; k += 2) {
+      const rdId = improved[k];
+      const x = improved[k + 1];
+      const rd = net.rds[rdId];
+      const s = rd.stops[x];
+      const t = ride[rdId][x];
+      for (const n of transferStops(net, s.lon, s.lat, !!rd.mrt, o)) {
+        if (n.rd === rdId) continue;
+        const rd2 = net.rds[n.rd];
+        const nb = t + transferSecFor(rd, x, rd2, n.idx, n.d, o).sec;
+        if (nb < board[n.rd][n.idx] && nb <= maxSec) {
+          board[n.rd][n.idx] = nb;
+          mark(next, n.rd, n.idx);
+        }
+      }
+    }
+    marked = next;
+  }
+  const best = new Map();
+  const put = (lon, lat, sec) => {
+    const key = `${lon.toFixed(5)},${lat.toFixed(5)}`;
+    const cur = best.get(key);
+    if (!cur || sec < cur.sec) best.set(key, { lon, lat, sec });
+  };
+  net.rds.forEach((rd, rdId) => {
+    rd.stops.forEach((s, i) => {
+      const t = ride[rdId][i] + exitSec(rd, o);
+      if (t <= maxSec) put(s.lon, s.lat, t);
+    });
+  });
+  return { points: [...best.values()], rides: used.size };
+}
+
+// Isochrone shape on a grid of about cellM metres: a cell is reached within a band when some
+// reached point plus the walk to the cell centre (at most walkMaxM, straight line) fits in it;
+// the origin itself counts as a point at 0 s with no walking limit. Cells of one band are
+// merged into row runs. Returns {bands: [{sec, rects: [[w, s, e, n], ...], cells}]} with the
+// rects of a band covering only cells first reached in that band (draw them all together).
+export function isochroneCells(origin, points, bandsSec = [900, 1800, 2700], { cellM = 200, walkMaxM = 600, o = DEFAULTS } = {}) {
+  const maxBand = Math.max(...bandsSec);
+  const walkMps = (o.walkKmh * 1000) / 3600 / o.walkDetour; // straight-line metres per second
+  const latStep = cellM / 111320;
+  const lonStep = cellM / (111320 * Math.cos(rad(origin.lat)));
+  const cells = new Map(); // "x,y" -> best seconds
+  const add = (lon, lat, sec, maxWalkM) => {
+    const reach = Math.min(maxWalkM, (maxBand - sec) * walkMps);
+    if (reach < 0) return;
+    const cx = Math.round((lon - origin.lon) / lonStep);
+    const cy = Math.round((lat - origin.lat) / latStep);
+    const r = Math.ceil(reach / cellM) + 1;
+    for (let dx = -r; dx <= r; dx++) {
+      for (let dy = -r; dy <= r; dy++) {
+        const clon = origin.lon + (cx + dx) * lonStep;
+        const clat = origin.lat + (cy + dy) * latStep;
+        const d = distM(lon, lat, clon, clat);
+        if (d > reach) continue;
+        const t = sec + d / walkMps;
+        const k = `${cx + dx},${cy + dy}`;
+        const cur = cells.get(k);
+        if (cur === undefined || t < cur) cells.set(k, t);
+      }
+    }
+  };
+  add(origin.lon, origin.lat, 0, Infinity);
+  for (const p of points) add(p.lon, p.lat, p.sec, walkMaxM);
+  const sorted = [...bandsSec].sort((a, b) => a - b);
+  const out = sorted.map((sec) => ({ sec, rects: [], cells: 0 }));
+  const rows = new Map(); // band index -> y -> [x...]
+  for (const [k, t] of cells) {
+    const bi = sorted.findIndex((b) => t <= b);
+    if (bi < 0) continue;
+    const [x, y] = k.split(",").map(Number);
+    out[bi].cells++;
+    let byY = rows.get(bi);
+    if (!byY) rows.set(bi, (byY = new Map()));
+    let xs = byY.get(y);
+    if (!xs) byY.set(y, (xs = []));
+    xs.push(x);
+  }
+  for (const [bi, byY] of rows) {
+    for (const [y, xs] of byY) {
+      xs.sort((a, b) => a - b);
+      let start = xs[0];
+      let prev = xs[0];
+      const flush = () => {
+        out[bi].rects.push([
+          origin.lon + (start - 0.5) * lonStep,
+          origin.lat + (y - 0.5) * latStep,
+          origin.lon + (prev + 0.5) * lonStep,
+          origin.lat + (y + 0.5) * latStep,
+        ]);
+      };
+      for (let i = 1; i < xs.length; i++) {
+        if (xs[i] === prev + 1) prev = xs[i];
+        else {
+          flush();
+          start = prev = xs[i];
+        }
+      }
+      flush();
+    }
+  }
+  return { bands: out, cellM };
 }

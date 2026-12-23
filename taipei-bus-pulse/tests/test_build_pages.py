@@ -135,29 +135,36 @@ def test_committed_seeds_are_valid(bp: ModuleType, city: str) -> None:
     assert len(snap["stops"]) > 25_000
 
 
-def test_main_build_has_planner_and_stats_but_no_analysis(bp: ModuleType, tmp_path: Path) -> None:
-    # since 2026-12-17 the main copy has the beta's trip planner and stats page
+def test_main_build_has_everything_the_beta_has(bp: ModuleType, tmp_path: Path) -> None:
+    # since 2026-12-23 the main copy has the beta's new look, 資料分析 page and extras
     bp.build("", tmp_path / "main")
     main = tmp_path / "main"
     names = {p.name for p in main.iterdir()}
-    assert {
-        "index.html",
-        "stats.html",
-        "stats.js",
-        "stats-clean.js",
-        "planner.js",
-        "planner-ui.js",
-        "mrt-trtc.json",
-        "config.js",
-    } <= names
+    assert set(bp.BETA_FILES) | {"config.js"} <= names
+    for name in bp.GAMMA_ONLY:
+        assert name not in names
     html = (main / "index.html").read_text(encoding="utf-8")
-    assert "./stats.html" in html
-    assert "測試版" not in html and "伽瑪版" not in html
-    assert "測試版" not in (main / "stats.html").read_text(encoding="utf-8")
-    assert "analysis.html" not in names
-    assert "./analysis.html" not in html
+    for href in ("./stats.html", "./analysis.html"):
+        assert href in html
+    for page in ("index.html", "stats.html", "analysis.html"):
+        text = (main / page).read_text(encoding="utf-8")
+        assert "測試版" not in text and "伽瑪版" not in text, page
+    for name in ("own-eta.json", "eta-error.json", "bunching.json"):
+        assert (main / "analysis" / name).is_file()
+    assert not (main / "analysis" / "headway.json").exists()
     assert (main / "stats-data" / "stats.json").is_file()
     assert (main / "stats-data-sample" / "stats.json").is_file()
+
+
+def test_main_and_beta_differ_only_in_their_labels() -> None:
+    root = Path(__file__).resolve().parents[1]
+    beta_names = sorted(p.name for p in (root / "web-beta").iterdir() if p.is_file())
+    main_names = sorted(p.name for p in (root / "web").iterdir() if p.is_file())
+    assert main_names == beta_names
+    for name in beta_names:
+        beta = (root / "web-beta" / name).read_text(encoding="utf-8")
+        beta = beta.replace(' <span class="beta">測試版</span>', "").replace("（測試版）", "")
+        assert (root / "web" / name).read_text(encoding="utf-8") == beta, name
 
 
 def test_beta_and_gamma_builds_have_the_analysis_page(bp: ModuleType, tmp_path: Path) -> None:
