@@ -813,7 +813,7 @@ async function main() {
   await p.mouse.click(pt.x, pt.y);
   await p.waitForTimeout(200);
   pt = await at(14, 24);
-  check(near(pt.rgb, [36, 64, 160]) && /已修改 2 州/.test(await p.innerText('.statusbar')), `mod-workbench: owner bucket recolours the state at once (${pt.rgb})`);
+  check(near(pt.rgb, [36, 64, 160].map((v) => Math.round(v * 0.55 + 115))) && /已修改 2 州/.test(await p.innerText('.statusbar')), `mod-workbench: owner bucket recolours the (still selected, so lighter) state at once (${pt.rgb})`);
   await p.keyboard.press('Control+z');
   await p.waitForTimeout(200);
   check(/已修改 1 州/.test(await p.innerText('.statusbar')), 'mod-workbench: undo');
