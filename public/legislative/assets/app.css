@@ -103,3 +103,11 @@ code{font-size:12px;word-break:break-all}
 #plot .axis-label{fill:var(--muted);font-size:12px}
 #plot .dot{fill:var(--pc,var(--other));fill-opacity:.8;stroke:var(--card);stroke-width:1.5}
 #plot a:hover .dot,#plot a:focus .dot{stroke:var(--ink);stroke-width:2}
+.btn{font:inherit;background:var(--card);color:inherit;border:1px solid var(--rule2);border-radius:8px;padding:7px 14px;min-height:38px;cursor:pointer}
+#net{width:100%;height:auto;display:block}
+#net line{stroke:var(--rule2);stroke-opacity:.55}
+#net .dot{fill:var(--pc,var(--other));stroke:var(--card);stroke-width:1.5}
+#net .dot.g0{fill:#7a5ec2}#net .dot.g1{fill:#d17a22}#net .dot.g2{fill:#2a9d8f}#net .dot.g3{fill:#c2416b}#net .dot.g4{fill:#5c7c99}
+#net a:hover .dot,#net a:focus .dot{stroke:var(--ink);stroke-width:2}
+.net-phone{display:none}
+@media (max-width:640px){.net-wrap{display:none}.net-phone{display:block}}

@@ -78,6 +78,7 @@ jobs:
         run: |
           python3 -m py_compile legislative/pipeline/*.py
           python3 -I legislative/pipeline/tests/test_parser.py
+          python3 -I legislative/pipeline/tests/test_compute.py
       - name: US election map is reproducible from its sources
         run: |
           python3 -I election-map/independents.py

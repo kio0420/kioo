@@ -27,7 +27,7 @@ from lyapi import ApiError, Client  # noqa: E402
 from names import Roster  # noqa: E402
 from votes import meeting_id, parse_votes  # noqa: E402
 
-PARSER_VERSION = 5  # 5：西元年的表決時間； 2：以處理後文件為單位；3：沒寫人數的類別、漏了類別標題的名單；4：預算案類型
+PARSER_VERSION = 6  # 6：也解析議事錄、記錄每份文件的名單數； 5：西元年的表決時間； 2：以處理後文件為單位；3：沒寫人數的類別、漏了類別標題的名單；4：預算案類型
 REVIEW_DIR = os.path.join(ROOT, "legislative", "review")
 PROBE_DIR = os.path.join(HERE, "probe")
 
@@ -36,6 +36,16 @@ def is_plenary(agenda):
     """院會紀錄的章節。M0 實測（probe/agenda-sections-11.json）：類別代碼 1 是院會（1,103 個章節，
     section 多半是空的或「院會紀錄」），3 是委員會，8 是黨團協商，5 是議事錄。"""
     return agenda.get("類別代碼") == 1 or (agenda.get("section") or "") == "院會紀錄"
+
+
+def is_minutes(agenda):
+    """議事錄（類別代碼 5）。涵蓋率檢查（probe/coverage-11.json）發現約 18 場院會的院會紀錄沒有表決名單，
+    名單只出現在議事錄裡，所以議事錄也要解析；同一次表決在兩邊都有時保留院會紀錄的版本。"""
+    return agenda.get("類別代碼") == 5 or (agenda.get("section") or "") == "議事錄"
+
+
+def doc_kind(agenda):
+    return "院會紀錄" if is_plenary(agenda) else "議事錄"
 
 
 def txt_url(agenda):
@@ -84,7 +94,7 @@ def main():
     sections = collections.Counter((ag.get("類別代碼"), ag.get("section")) for ag in agendas)
     write_json(os.path.join(PROBE_DIR, f"agenda-sections-{term}.json"),
                [{"類別代碼": k[0], "section": k[1], "count": v} for k, v in sections.most_common()], compact=False)
-    plenary = [ag for ag in agendas if is_plenary(ag)]
+    plenary = [ag for ag in agendas if is_plenary(ag)] + [ag for ag in agendas if is_minutes(ag) and not is_plenary(ag)]
     print(f"agendas {len(agendas)}, plenary {len(plenary)}")
 
     vote_dir = os.path.join(a.out, "votes")
@@ -156,6 +166,7 @@ def main():
                 "tally": v["tally"],
                 "b": "".join(codes),
                 "source": {"gazette": str(ag.get("公報編號")), "agenda": aid, "section": ag.get("公報議程編號"),
+                           "kind": doc_kind(ag),
                            "line": v["line"],
                            "page": ag.get("公報網網址")},
                 "parseQuality": "ok" if ov.get("ballots") else v["parseQuality"],
@@ -164,7 +175,8 @@ def main():
                 # 需人工檢查時留一小段原文，方便對照（只寫進 review 佇列，不發布）
                 "snippet": None if v["parseQuality"] == "ok" else text[v["offset"]: v["offset"] + 300],
             }))
-        index["agendas"][aid] = {"votes": len(parsed), "date": date}
+        index["agendas"][aid] = {"votes": len(parsed), "date": date, "kind": doc_kind(ag),
+                                 "headers": text.count("表決結果名單")}
         done_ids.add(aid)
         print(f"{aid}: {len(parsed)} votes")
 
@@ -172,6 +184,22 @@ def main():
         sessions[s] = [v for v in sessions[s] if v["source"]["agenda"] not in done_ids]
     for s, v in new_votes:
         sessions.setdefault(s, []).append(v)
+
+    # 同一次表決可能同時出現在院會紀錄和議事錄：以（會議、表決時間到秒）判斷，保留院會紀錄的版本
+    dropped = 0
+    for s in sessions:
+        keep, seen = [], set()
+        ordered = sorted(sessions[s], key=lambda x: 0 if x["source"].get("kind", "院會紀錄") == "院會紀錄" else 1)
+        for vote in ordered:
+            key = (vote.get("meetId"), vote.get("time")) if vote.get("meetId") and vote.get("time") else None
+            if key and key in seen:
+                dropped += 1
+                continue
+            if key:
+                seen.add(key)
+            keep.append(vote)
+        sessions[s] = keep
+    print(f"duplicates dropped (same meeting and second in both documents): {dropped}")
 
     review = []
     for s, votes in sessions.items():

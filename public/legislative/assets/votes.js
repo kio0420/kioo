@@ -86,7 +86,7 @@ ${issues}
 <table class="list"><thead><tr><th>黨團</th><th>贊成</th><th>反對</th><th>棄權</th><th>未出現</th></tr></thead><tbody>${rows}</tbody></table>
 <h2>每位委員</h2>${lists}
 <h2>出處</h2>
-<p>公報章節 <span class="num">${esc(v.source.agenda)}</span>，處理後文字第 ${esc(v.source.line)} 行。${page ? `<a href="${esc(page)}" rel="noopener">看立法院公報原文</a>` : ''}</p>
+<p>公報${esc(v.source.kind || '院會紀錄')} <span class="num">${esc(v.source.agenda)}</span>，處理後文字第 ${esc(v.source.line)} 行。${page ? `<a href="${esc(page)}" rel="noopener">看立法院公報原文</a>` : ''}</p>
 <p class="muted">「未出現在名單」是在任但沒有出現在贊成、反對、棄權名單上，公報分不出是在場沒按還是不在場。</p>`;
 }
 

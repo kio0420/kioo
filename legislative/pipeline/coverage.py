@@ -75,9 +75,15 @@ def main():
     found = [(e["meetId"], r["agenda"], r["code"], r.get("voteHeaders"))
              for e in report["missing"] for r in e["agendas"] if r.get("voteHeaders")]
     report["votesOutsideSelection"] = found
+    # 已處理的文件裡，「表決結果名單」出現的次數比解析出的表決多：可能有格式沒認出來
+    report["underParsed"] = sorted(
+        [[doc, x.get("headers"), x.get("votes"), x.get("kind")] for doc, x in idx.get("agendas", {}).items()
+         if x.get("headers") is not None and x["headers"] > x.get("votes", 0)],
+        key=lambda r: r[1] - r[2], reverse=True)
     write_json(os.path.join(HERE, "probe", f"coverage-{term}.json"), report, compact=False)
     print(f"::notice::coverage: {report['withVotes']}/{len(meets)} plenary meetings have votes; "
-          f"{len(report['missing'])} without; {len(found)} unselected documents mention vote lists; fetched {fetched}")
+          f"{len(report['missing'])} without; {len(found)} unselected documents mention vote lists; "
+          f"{len(report['underParsed'])} documents have more list headers than parsed votes; fetched {fetched}")
 
 
 if __name__ == "__main__":

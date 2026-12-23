@@ -38,7 +38,7 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref }}
       - name: Parser unit tests
-        run: python3 -I legislative/pipeline/tests/test_parser.py -v
+        run: python3 -I legislative/pipeline/tests/test_parser.py -v && python3 -I legislative/pipeline/tests/test_compute.py -v
       - name: M0 probe (LYAPI and data.ly.gov.tw)
         if: github.event_name != 'schedule'
         run: python3 -I legislative/pipeline/probe.py || echo "::warning::probe failed"
