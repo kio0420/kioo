@@ -1,0 +1,7 @@
+# 工作台測試用的迷你假原版：自己手寫的，不是鋼鐵雄心4 的遊戲檔案
+ideologies = {
+	democratic = { types = { conservatism = { } liberalism = { } socialism = { } } }
+	communism = { types = { marxism = { } leninism = { } stalinism = { } } }
+	fascism = { types = { nazism = { } fascism_ideology = { } } }
+	neutrality = { types = { despotism = { } oligarchism = { } moderatism = { } } }
+}

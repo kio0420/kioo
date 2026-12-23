@@ -25,6 +25,7 @@
 | 中國行政區劃地圖（Beta 測試版：[/kioo/china-map-beta/](https://kio0420.github.io/kioo/china-map-beta/)） | [/kioo/china-map/](https://kio0420.github.io/kioo/china-map/) | `public/china-map/`（資料產生腳本在 `china-map/tools/`） | 純靜態 JS + MapLibre（OpenFreeMap 底圖） | [china-map/README.md](china-map/README.md) |
 | 古典世界歷史地圖 | [/kioo/ancient-world/](https://kio0420.github.io/kioo/ancient-world/) | `public/ancient-world/`（轉換腳本 `scripts/ancient-world-basemaps.mjs`） | 純靜態 JS + Leaflet | [docs/ancient-world.md](docs/ancient-world.md) |
 | 政府模擬器（開發中） | [/kioo/government-sim/](https://kio0420.github.io/kioo/government-sim/) | `government-sim/` | Vite + TypeScript | [government-sim/README.md](government-sim/README.md) |
+| 策略遊戲 Mod 工作台（開發中） | [/kioo/mod-workbench/](https://kio0420.github.io/kioo/mod-workbench/) | `mod-workbench/` | Vite + TypeScript + WebGL2 | [mod-workbench/README.md](mod-workbench/README.md) |
 
 ## 目錄結構
 
@@ -49,6 +50,7 @@ kioo/
 ├── china-map/tools/      中國行政區劃地圖的資料產生腳本
 ├── taipei-bus-pulse/     臺北公車脈動（獨立的 Python 專案，Pages 只發布 web/）
 ├── government-sim/       政府模擬器（Vite 入口 government-sim/index.html）
+├── mod-workbench/        策略遊戲 Mod 工作台（Vite 入口 mod-workbench/index.html）
 ├── scripts/              十二向度資料腳本、網站組裝與瀏覽器冒煙測試
 └── .github/              CI、部署與 Dependabot 設定
 ```
