@@ -1,4 +1,4 @@
-import { AXES, calmFactions, CONFIG, createMarket, politicsExtras, MEDIA, POWERS, SECTORS, STORY_IDS, CRISIS_IDS, FACTION_IDS, GROUPS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
+import { AXES, calmFactions, CONFIG, createMarket, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, GROUPS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
 import type { GameState, MonthReport } from '../engine';
 import { INCIDENT_BY_ID } from './content';
 import { isCustomCard } from './custom';
@@ -50,7 +50,7 @@ function isPolitics(v: unknown): boolean {
     && isDict(v.press) && isDict(v.press.camps) && MEDIA.every((m) => isNum((v.press as { camps: Dict }).camps[m])) && listOf(v.press.worked, isStr) && isNum(v.press.trollHeat)
     && isDict(v.world) && isNum(v.world.meddle) && isDict(v.world.powers) && POWERS.every((id) => { const x = ((v.world as Dict).powers as Dict)[id]; return isDict(x) && isNum(x.relation); })
     && isDict(v.regions) && isDict(v.regions.mood) && isNumbers(v.regions.mood) && isNum(v.regions.lines) && listOf(v.regions.worked, isStr) && isDict(v.regions.mayors) && Object.values(v.regions.mayors).every((m) => m === 'camp' || m === 'rival')
-    && isIndustry(v.industry) && (v.boycott === null || isStr(v.boycott))
+    && SYSTEMS.some((s) => s === v.system) && isNum(v.systemUntil) && typeof v.cohabiting === 'boolean' && isIndustry(v.industry) && (v.boycott === null || isStr(v.boycott))
     && listOf(v.rejected, isStr) && listOf(v.overrides, isStr) && (v.suit === null || isStr(v.suit)) && isDict(v.grievance) && GROUPS.every((g) => isNum((v.grievance as Dict)[g]))
     && (v.party === null || (isDict(v.party) && isGroup(v.party.group))) && listOf(v.bulletins, isNews)
     && isMarket(v.market) && FACTION_IDS.every((id) => isDict(v.factions) && isNum(v.factions[id])) && listOf(v.soothed, isFaction)

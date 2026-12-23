@@ -4,7 +4,7 @@ import { LEADERS } from './leaders';
 import { createPolitics, startCrisis } from './politics';
 import { applyScenario, SCENARIOS } from './scenarios';
 import { GROUPS, PARTIES, STATS } from './types';
-import type { GameState, GroupId, LeaderId, Legacy, PartyId, Policy, ScenarioId } from './types';
+import type { GameState, GroupId, LeaderId, Legacy, PartyId, Policy, ScenarioId, SystemId } from './types';
 
 export interface GameOptions {
   seed: number;
@@ -20,6 +20,7 @@ export interface GameOptions {
   blind?: boolean;
   /** 接手上一局的國家。劇本有自己的開局，會忽略這項 */
   legacy?: Legacy;
+  system?: SystemId;
   custom?: Policy[];
 }
 
@@ -81,6 +82,7 @@ export function createGame(options: GameOptions): GameState {
   state.stats.trust = averageSupport(groups);
   if (options.politics) {
     state.politics = createPolitics(state);
+    if (options.system) state.politics.system = options.system;
     if (state.legacy) state.politics.market.gap = Math.round((state.politics.market.gap + options.legacy!.gap) / 2);
     if (scenario?.crisis) startCrisis(state, scenario.crisis, 1, 2);
   }

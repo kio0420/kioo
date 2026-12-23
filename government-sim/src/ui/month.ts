@@ -9,7 +9,7 @@ import { POLICIES, POLICY_BY_ID, VOICE_LINES } from './content';
 import { meter } from './desk';
 import { electionNight } from './election';
 import { newsText, sourceName } from './events-text';
-import { GROUP_NAMES, monthText, REGIME_NAMES, signed, STAT_NAMES, TONE_NAMES } from './labels';
+import { GROUP_NAMES, monthText, REGIME_NAMES, signed, STAT_NAMES, SYSTEM_NAMES, TONE_NAMES } from './labels';
 
 const round = (n: number) => Math.round(n);
 
@@ -24,7 +24,7 @@ export function statusBand(state: GameState, title: string, menu: HTMLElement, l
   };
   const term = state.month - state.lastElection;
   const facts = state.outcome ? [] : [`任期第 ${term} / ${CONFIG.termMonths} 個月`, `執政陣營 ${campSeats(state.parties)} 席`,
-    ...(state.politics ? [REGIME_NAMES[state.politics.regime], `政治資本 ${state.politics.capital}`] : [])];
+    ...(state.politics ? [...(state.politics.system === 'cabinet' ? [] : [`${SYSTEM_NAMES[state.politics.system]}${state.politics.cohabiting ? '，共治中' : ''}`]), REGIME_NAMES[state.politics.regime], `政治資本 ${state.politics.capital}`] : [])];
   return h('header', { class: 'status' },
     h('div', { class: 'view' }, nationScene(state, scene), h('div', { class: 'status-top' }, h('h1', { tabindex: -1 }, title), menu)),
     facts.length > 0 && h('p', { class: 'term' }, facts.map((f) => h('span', null, f))),
