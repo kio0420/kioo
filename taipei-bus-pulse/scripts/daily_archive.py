@@ -36,7 +36,7 @@ import day_weather  # noqa: E402
 
 ARCHIVE = "tbp-daily"  # the artifact tbp-daily.yml uploads
 PATH_RE = re.compile(
-    r"^(?:index\.json|\d{4}-\d{2}-\d{2}/(?:summary\.json|routes\.parquet|segments\.parquet|weather\.json))$"
+    r"^(?:index\.json|\d{4}-\d{2}-\d{2}/(?:summary\.json|routes\.parquet|segments\.parquet|dwell\.parquet|weather\.json))$"
 )
 DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 

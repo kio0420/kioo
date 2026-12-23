@@ -32,7 +32,8 @@ def test_is_new(da: ModuleType) -> None:
 
 def test_archive_paths(da: ModuleType) -> None:
     for name in ("index.json", "2026-12-20/summary.json", "2026-12-20/routes.parquet",
-                 "2026-12-20/segments.parquet", "2026-12-20/weather.json"):  # fmt: skip
+                 "2026-12-20/segments.parquet", "2026-12-20/dwell.parquet",
+                 "2026-12-20/weather.json"):  # fmt: skip
         assert da.PATH_RE.match(name)
     for name in ("../index.json", "2026-12-20/../../x.json", "2026-12-20/a.json",
                  "x/summary.json", "2026-12-20/sub/summary.json", "summary.json"):  # fmt: skip
