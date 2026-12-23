@@ -1,5 +1,7 @@
-// Gamma: 資料分析 page. Reads the three result files that tbp-analysis.yml writes to
+// Gamma: 資料分析 page. Reads the result files that tbp-analysis.yml writes to
 // analysis/ (src/tbp/analysis/gamma.py) and draws them; nothing here talks to the live feeds.
+import { indexRoutes, routeNames, findRoute, rowsOf, verdicts, PERIOD_NAME, DIR_NAME } from "./route-card.js";
+
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -229,19 +231,285 @@ function drawBunching(d) {
   );
 }
 
+// ------------------------------------------------------------------ posted vs actual headways
+// Routes in the best / worst lists need this many headways in the chosen window.
+const HW_LIST_MIN_N = 100;
+
+function drawHeadway(d) {
+  const r = d.rule;
+  const mx = r.max_posted_min ?? {};
+  const days = d.days ?? [];
+  $("hw-rule").textContent =
+    `資料：${days[0] ?? ""} 到 ${days.at(-1) ?? ""}，共 ${days.length} 天。` +
+    `只比有公告班距的路線（${num(d.directions_posted)} / ${num(d.directions_observed)} 個路線方向有公告，其餘官方沒有提供）。` +
+    `每一筆是同一站前後兩班車的間隔，兩班都要在同一天的同一個取樣時段內。` +
+    `「接近公告」是實際班距在公告的 ${r.close[0]}–${r.close[1]} 倍之間，「脫班」是超過 ${r.gap} 倍，「串車」是短於 ${Math.round(r.bunch_share * 100)}%（最少 ${r.bunch_min_s} 秒）。` +
+    `取樣時段短，公告班距太長的路線看不完整，所以早上和傍晚只比公告 ${mx.am ?? 50} 分鐘以內、中午只比 ${mx.noon ?? 20} 分鐘以內的路線。`;
+  const total = objs(d.columns.total, d.total);
+  const groups = objs(d.columns.group, [...(d.by_kind ?? []), ...(d.by_city ?? [])]);
+  const bins = objs(d.columns.bins, d.bins);
+  const routes = objs(d.columns.routes, d.routes);
+  const order = d.ratio_bins ?? [];
+  const periods = ["all", "am", "noon", "pm"].filter((p) => total.some((t) => t.period === p));
+  const ratioCell = (v) => ({ text: v == null ? "—" : `${v} 倍`, cls: v == null ? "" : v > 1.2 ? "worse" : v >= 0.8 ? "better" : "" });
+  const min = (v) => (v == null ? "—" : `${v} 分`);
+  const pick = (p) => {
+    const t = total.find((x) => x.period === p);
+    $("hw-kpis").innerHTML = t
+      ? `<div class="kpi"><div class="k">實際平均班距</div><div class="v">${t.actual_mean_min} <small>分</small></div><div class="s">公告平均 ${t.posted_min} 分；${num(t.n)} 筆班距</div></div>
+         <div class="kpi"><div class="k">實際是公告的</div><div class="v">${t.ratio} <small>倍</small></div><div class="s">中位數 ${t.actual_median_min} 分</div></div>
+         <div class="kpi"><div class="k">接近公告</div><div class="v">${pct(t.close_pct)}</div><div class="s">公告的 ${r.close[0]}–${r.close[1]} 倍</div></div>
+         <div class="kpi"><div class="k">脫班／串車</div><div class="v">${pct(t.gap_pct)} <small>／ ${pct(t.bunched_pct)}</small></div><div class="s">超過 ${r.gap} 倍／太短</div></div>`
+      : `<p class="empty">這個時段資料不足</p>`;
+    const inP = bins.filter((b) => b.period === p);
+    const sum = inP.reduce((a, b) => a + b.n, 0);
+    $("hw-bins").innerHTML = hbars(
+      order.filter((o) => inP.some((b) => b.bin === o)).map((o) => ({ label: o, value: (100 * inP.find((b) => b.bin === o).n) / Math.max(1, sum) })),
+      { unit: "%" },
+    );
+    // by_kind / by_city are per window; "all" lists every window.
+    const gRows = groups.filter((x) => p === "all" || x.period === p).map((x) => [
+      p === "all" ? `${label(x.period)} ${label(x.group)}` : label(x.group),
+      num(x.n),
+      min(x.posted_min),
+      min(x.actual_mean_min),
+      ratioCell(x.ratio),
+      pct(x.close_pct),
+      pct(x.gap_pct),
+    ]);
+    $("hw-groups").innerHTML = table(["", "班距筆數", "公告", "實際平均", "倍數", "接近公告", "脫班"], gRows, { numeric: [1, 2, 3, 4, 5, 6] });
+    const listed = routes.filter((x) => (p === "all" || x.period === p) && x.n >= HW_LIST_MIN_N);
+    const row = (x) => [
+      { html: `${esc(x.route ?? x.route_id)} ${esc(DIR[x.go_back] ?? "")} ${cityTag(x.city)}` },
+      label(x.period),
+      min(x.posted_min),
+      min(x.actual_mean_min),
+      ratioCell(x.ratio),
+      pct(x.close_pct),
+    ];
+    const head = ["路線", "時段", "公告", "實際平均", "倍數", "接近公告"];
+    const nums = { numeric: [2, 3, 4, 5] };
+    $("hw-worst").innerHTML = table(head, [...listed].sort((a, b) => b.ratio - a.ratio).slice(0, 15).map(row), nums);
+    $("hw-best").innerHTML = table(head, [...listed].sort((a, b) => b.close_pct - a.close_pct || Math.abs(a.ratio - 1) - Math.abs(b.ratio - 1)).slice(0, 15).map(row), nums);
+  };
+  const el = $("hw-p");
+  el.innerHTML = periods.map((p) => `<button type="button" data-p="${p}" aria-pressed="${p === "all"}">${esc(PERIOD[p])}</button>`).join("");
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-p]");
+    if (!b) return;
+    for (const x of el.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+    pick(b.dataset.p);
+  });
+  pick(periods[0] ?? "all");
+
+  // One route: every direction and window it has.
+  const nameOf = (x) => `${x.route ?? x.route_id}（${CITY[x.city] ?? x.city}）`;
+  const byName = new Map();
+  for (const x of routes) {
+    const k = nameOf(x);
+    if (!byName.has(k)) byName.set(k, []);
+    byName.get(k).push(x);
+  }
+  $("hw-list").innerHTML = [...byName.keys()]
+    .sort((a, b) => a.localeCompare(b, "zh-Hant", { numeric: true }))
+    .map((n) => `<option value="${esc(n)}"></option>`)
+    .join("");
+  const pOrder = ["am", "noon", "pm"];
+  const show = (rows) => {
+    if (!rows?.length) {
+      $("hw-route").innerHTML = `<p class="empty">找不到這條路線。只列出有公告班距、同一時段至少 ${r.route_min_n} 筆班距的路線。</p>`;
+      return;
+    }
+    const sorted = [...rows].sort((a, b) => a.go_back - b.go_back || pOrder.indexOf(a.period) - pOrder.indexOf(b.period));
+    $("hw-route").innerHTML = table(
+      ["方向", "時段", "天數", "班距筆數", "公告", "實際平均", "實際中位數", "倍數", "接近公告", "脫班", "串車", "平均等車"],
+      sorted.map((x) => [DIR[x.go_back] ?? x.go_back, label(x.period), num(x.days), num(x.n), min(x.posted_min), min(x.actual_mean_min), min(x.actual_median_min), ratioCell(x.ratio), pct(x.close_pct), pct(x.gap_pct), pct(x.bunched_pct), min(x.wait_min)]),
+      { numeric: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
+    );
+  };
+  const input = $("hw-q");
+  const find = (q) => byName.get(q) ?? [...byName.entries()].find(([k]) => k.startsWith(`${q}（`))?.[1];
+  input.addEventListener("change", () => show(find(input.value.trim())));
+  const first = [...byName.entries()].sort((a, b) => b[1].reduce((s, x) => s + x.n, 0) - a[1].reduce((s, x) => s + x.n, 0))[0];
+  if (first) {
+    input.value = first[0];
+    show(first[1]);
+  }
+}
+
+// ------------------------------------------------------------------ average wait
+// From the same headways: someone who reaches the stop at a random moment.
+function drawWait(d) {
+  const total = objs(d.columns.total, d.total);
+  if (!total.length || total[0].wait_min === undefined) {
+    $("wt-rule").textContent = "這份分析結果還沒有等車時間，下次重算後就會出現。";
+    return;
+  }
+  const groups = objs(d.columns.group, [...(d.by_kind ?? []), ...(d.by_city ?? [])]);
+  const routes = objs(d.columns.routes, d.routes);
+  const periods = ["all", "am", "noon", "pm"].filter((p) => total.some((t) => t.period === p));
+  $("wt-rule").textContent =
+    `用上面同一批班距算的：假設人隨時走到站牌，平均要等多久。` +
+    `車來得不平均時，人比較容易碰上長的空檔，所以平均等車時間會比「班距的一半」長。` +
+    `「準時的話」是照公告班距、車平均分布時要等的時間（公告班距的一半）。` +
+    `取樣時段短，比整個時段還長的空檔看不到，所以實際可能等得更久。`;
+  const min = (v) => (v == null ? "—" : `${v} 分`);
+  const more = (a, b) => (a == null || b == null ? null : Math.round((a - b) * 10) / 10);
+  const moreCell = (v) => ({ text: v == null ? "—" : `${v > 0 ? "+" : ""}${v} 分`, cls: v == null ? "" : v > 1 ? "worse" : v <= 0 ? "better" : "" });
+  const pick = (p) => {
+    const t = total.find((x) => x.period === p);
+    $("wt-kpis").innerHTML = t
+      ? `<div class="kpi"><div class="k">實際平均等車</div><div class="v">${t.wait_min} <small>分</small></div><div class="s">${num(t.n)} 筆班距</div></div>
+         <div class="kpi"><div class="k">準時的話</div><div class="v">${t.posted_wait_min} <small>分</small></div><div class="s">公告平均班距 ${t.posted_min} 分的一半</div></div>
+         <div class="kpi"><div class="k">比準時多等</div><div class="v">${more(t.wait_min, t.posted_wait_min)} <small>分</small></div><div class="s">實際平均等車減準時的話</div></div>
+         <div class="kpi"><div class="k">車來得不平均多等</div><div class="v">${more(t.wait_min, t.even_wait_min)} <small>分</small></div><div class="s">同樣車次平均分布只要 ${t.even_wait_min} 分</div></div>`
+      : `<p class="empty">這個時段資料不足</p>`;
+    const gRows = groups.filter((x) => p === "all" || x.period === p).map((x) => [
+      p === "all" ? `${label(x.period)} ${label(x.group)}` : label(x.group),
+      min(x.posted_wait_min),
+      min(x.wait_min),
+      moreCell(more(x.wait_min, x.posted_wait_min)),
+    ]);
+    $("wt-groups").innerHTML = table(["", "準時的話", "實際平均等車", "多等"], gRows, { numeric: [1, 2, 3] });
+    const listed = routes.filter((x) => (p === "all" || x.period === p) && x.n >= HW_LIST_MIN_N && x.wait_min != null);
+    $("wt-worst").innerHTML = table(
+      ["路線", "時段", "準時的話", "實際平均等車", "多等"],
+      [...listed]
+        .sort((a, b) => b.wait_min - b.posted_wait_min - (a.wait_min - a.posted_wait_min))
+        .slice(0, 15)
+        .map((x) => [
+          { html: `${esc(x.route ?? x.route_id)} ${esc(DIR[x.go_back] ?? "")} ${cityTag(x.city)}` },
+          label(x.period),
+          min(x.posted_wait_min),
+          min(x.wait_min),
+          moreCell(more(x.wait_min, x.posted_wait_min)),
+        ]),
+      { numeric: [2, 3, 4] },
+    );
+  };
+  const el = $("wt-p");
+  el.innerHTML = periods.map((p) => `<button type="button" data-p="${p}" aria-pressed="${p === "all"}">${esc(PERIOD[p])}</button>`).join("");
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-p]");
+    if (!b) return;
+    for (const x of el.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+    pick(b.dataset.p);
+  });
+  pick(periods[0] ?? "all");
+}
+
+// ------------------------------------------------------------------ 路線健檢 (route health card)
+const ROUTE_HASH = /^#route=((?:TPE|NTPC):\d+)$/;
+
+function drawRouteCard(files) {
+  const index = indexRoutes(files);
+  const body = $("rc-body");
+  if (!index.size) {
+    body.innerHTML = `<p class="empty">分析結果沒有載入，看不到路線健檢。</p>`;
+    return;
+  }
+  $("rc-list").innerHTML = routeNames(index)
+    .map((n) => `<option value="${esc(n)}"></option>`)
+    .join("");
+  const min = (v) => (v == null ? "—" : `${v} 分`);
+  const show = (e) => {
+    if (!e) {
+      body.innerHTML = `<p class="empty">找不到這條路線。只有取樣時段內資料夠多的路線才列得出來。</p>`;
+      return;
+    }
+    const say = verdicts(e)
+      .map((v) => `<li class="rc-${esc(v.tone)}">${esc(v.text)}</li>`)
+      .join("");
+    const rows = rowsOf(e);
+    const tbl = table(
+      ["方向", "時段", "實際班距", "公告班距", "平均等車", "最慢一成的乘車", "串車比例"],
+      rows.map((r) => [
+        DIR_NAME[r.go_back],
+        PERIOD_NAME[r.period],
+        min(r.actual_min),
+        min(r.posted_min),
+        min(r.wait_min),
+        r.ride_slow == null ? "—" : `平常的 ${r.ride_slow} 倍`,
+        pct(r.bunched_pct),
+      ]),
+      { numeric: [2, 3, 4, 5, 6] },
+    );
+    const charts = e.dirs
+      .map((d, g) =>
+        d.bunch && d.bunch.stops.length > 1
+          ? `<figure class="card chart"><figcaption>${esc(DIR_NAME[g])}沿路串車比例</figcaption>${profileChart(d.bunch)}</figure>`
+          : "",
+      )
+      .join("");
+    body.innerHTML = `<p class="bun-head">${cityTag(e.city)} <b>${esc(e.name)}</b> <a class="btn" href="./#route=${esc(e.key)}">在地圖上看</a></p>
+      ${say ? `<ul class="rc-say">${say}</ul>` : ""}
+      ${rows.length ? `<div class="tbl-wrap">${tbl}</div>` : ""}
+      ${charts ? `<div class="grid2 gap-top">${charts}</div>` : ""}`;
+  };
+  const input = $("rc-q");
+  const pick = (e) => {
+    if (e) input.value = e.name;
+    show(e);
+  };
+  input.addEventListener("change", () => {
+    const e = findRoute(index, input.value);
+    show(e);
+    if (e) history.replaceState(null, "", `#route=${e.key}`);
+  });
+  // From the map's route panel: analysis.html#route=TPE:16111.
+  const m = ROUTE_HASH.exec(location.hash);
+  if (m) {
+    pick(index.get(m[1]) ?? null);
+    $("route").scrollIntoView();
+  } else {
+    pick(findRoute(index, "307") ?? index.values().next().value);
+  }
+}
+
+// ------------------------------------------------------------------ AI summary (optional)
+// analysis/summary.json: a few sentences written by a local language model on the author's
+// computer (scripts/llm_summary.py), from numbers picked and checked by plain code.
+async function drawSummary(meta) {
+  let s;
+  try {
+    const res = await fetch("./analysis/summary.json");
+    if (!res.ok) return; // not written yet: show nothing
+    s = await res.json();
+  } catch {
+    return;
+  }
+  if (s?.version !== 1 || typeof s.text !== "string" || !s.text.trim()) return;
+  const days = Array.isArray(s.days) ? s.days : [];
+  const newest = meta?.days?.at(-1);
+  const stale = newest && days.at(-1) && days.at(-1) < newest ? `下面的數字已經更新到 ${esc(newest)}，這段摘要比較舊。` : "";
+  const facts = Array.isArray(s.facts) ? s.facts.map((f) => `<li>${esc(f)}</li>`).join("") : "";
+  const el = $("ai-summary");
+  el.innerHTML = `<h2>白話摘要</h2><p class="ai-text">${esc(s.text)}</p>
+    <p class="muted">由本地 AI 模型（${esc(s.model ?? "")}）依 ${esc(days[0] ?? "")} 到 ${esc(days.at(-1) ?? "")} 的分析數字寫成，數字已用程式核對過；寫於 ${esc(String(s.generated_at ?? "").slice(0, 10))}。${stale}</p>
+    ${facts ? `<details><summary>模型拿到的數字</summary><ul>${facts}</ul></details>` : ""}`;
+  el.hidden = false;
+}
+
 // ------------------------------------------------------------------ main
 async function main() {
   const tasks = [
     ["own-eta.json", drawOwn],
     ["eta-error.json", drawError],
     ["bunching.json", drawBunching],
+    ["headway.json", (d) => {
+      drawHeadway(d);
+      drawWait(d);
+    }],
+    ["trip-range.json", () => {}], // only for 路線健檢
   ];
+  const files = {};
   const errors = [];
   let meta = null;
   await Promise.all(
     tasks.map(async ([name, draw]) => {
       try {
         const d = await load(name);
+        files[name] = d;
         meta ??= d;
         draw(d);
       } catch (err) {
@@ -249,6 +517,13 @@ async function main() {
       }
     }),
   );
+  drawRouteCard({
+    headway: files["headway.json"] ?? null,
+    bunching: files["bunching.json"] ?? null,
+    tripRange: files["trip-range.json"] ?? null,
+    ownEta: files["own-eta.json"] ?? null,
+  });
+  drawSummary(meta);
   if (meta) {
     const days = meta.days ?? [];
     $("range").textContent = `${days[0] ?? ""} 到 ${days.at(-1) ?? ""}，共 ${days.length} 天的取樣；${Object.values(meta.periods ?? {}).join("、")}`;

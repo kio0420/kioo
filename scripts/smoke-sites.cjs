@@ -618,20 +618,20 @@ async function main() {
     check(await p.locator('#notice').isHidden(), `${name} analysis: all result files load`);
     await p.click('#err-h button[data-h="10"]');
     check(/10 分鐘/.test(await p.innerText('#err-h [aria-pressed="true"]')), `${name} analysis: horizon picker switches`);
-    if (name !== 'bus main') {
-      // 路線健檢 (gamma, beta since 2026-12-23): opens on 307 with plain-word lines and the per-window table
+    {
+      // 路線健檢 (gamma, beta since 2026-12-23, main since 2026-12-24): opens on 307 with plain-word lines and the per-window table
       await p.waitForSelector('#rc-body .rc-say li', { timeout: 15000 });
       check(/307/.test(await p.innerText('#rc-body .bun-head')), `${name} analysis: route card shows 307`);
       check((await p.locator('#rc-body table tbody tr').count()) > 0, `${name} analysis: route card table`);
-      // 表定和實際班距 and 實際平均等車時間 (gamma, beta since 2026-12-23): figures and route lists
+      // 表定和實際班距 and 實際平均等車時間 (gamma, beta 2026-12-23, main 2026-12-24): figures and route lists
       await p.waitForSelector('#hw-kpis .kpi', { timeout: 15000 });
       await p.waitForSelector('#hw-bins svg', { timeout: 15000 });
       check((await p.locator('#hw-worst table tbody tr').count()) > 0, `${name} analysis: headway route list`);
       await p.waitForSelector('#wt-kpis .kpi', { timeout: 15000 });
       check((await p.locator('#wt-worst table tbody tr').count()) > 0, `${name} analysis: wait route list`);
     }
-    if (name !== 'bus main') {
-      // 白話摘要 (gamma, beta since 2026-12-23): hidden until a summary.json is committed (scripts/llm_summary.py)
+    {
+      // 白話摘要 (gamma, beta since 2026-12-23, main since 2026-12-24): hidden until a summary.json is committed (scripts/llm_summary.py)
       check(await p.locator('#ai-summary').isHidden() || /白話摘要/.test(await p.innerText('#ai-summary')), `${name} analysis: summary box hidden or filled`);
     }
     clean(p, `${name} analysis`);

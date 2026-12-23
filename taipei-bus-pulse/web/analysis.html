@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: blob:; worker-src blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta name="description" content="雙北公車資料分析：自己推算的到站預估和官方預估比較、預估誤差的來源、串車從哪一站開始。" />
+<meta name="description" content="雙北公車資料分析：單一路線健檢、自己推算的到站預估和官方預估比較、預估誤差的來源、串車從哪一站開始。" />
 <title>資料分析 · 臺北公車脈動</title>
 <link rel="stylesheet" href="./stats.css?v=20261217" />
-<link rel="stylesheet" href="./analysis.css?v=20261217" />
+<link rel="stylesheet" href="./analysis.css?v=20261223b" />
 </head>
 <body>
 <!-- Icons: Tabler Icons 3.59.0 (MIT License, Copyright (c) 2020-2026 Paweł Kuna), same set as /ui-reference/kit/ -->
@@ -30,14 +30,29 @@
 </header>
 <nav class="sections" aria-label="分析分頁">
   <div class="wrap">
+    <a href="#route">路線健檢</a>
     <a href="#own">自己的到站預估</a>
     <a href="#error">預估為什麼不準</a>
     <a href="#bunching">串車從哪裡開始</a>
+    <a href="#headway">表定和實際班距</a>
+    <a href="#wait">實際平均等車時間</a>
   </div>
 </nav>
 
 <main class="wrap">
   <div id="notice" class="notice" role="status" hidden></div>
+
+  <section id="ai-summary" class="card ai-sum" aria-label="今天的白話摘要" hidden></section>
+
+  <section id="route">
+    <h2>路線健檢</h2>
+    <p class="muted">輸入一條路線，一次看它這幾天的班距、等車、串車、塞車時的乘車時間和到站預估準度。</p>
+    <div class="filters">
+      <label class="route-search"><span class="muted">路線</span> <input id="rc-q" type="search" list="rc-list" placeholder="輸入路線名稱，例如 307" autocomplete="off" /></label>
+      <datalist id="rc-list"></datalist>
+    </div>
+    <div id="rc-body" aria-live="polite"></div>
+  </section>
 
   <section id="own">
     <h2>自己的到站預估</h2>
@@ -92,6 +107,44 @@
     <div id="bun-route"></div>
     <h3>串車開始得最早的路線</h3>
     <div id="bun-early" class="tbl-wrap"></div>
+  </section>
+
+  <section id="headway">
+    <h2>表定和實際班距</h2>
+    <p id="hw-rule" class="muted"></p>
+    <div class="filters" role="group" aria-label="時段">
+      <span class="muted">時段</span>
+      <div class="seg" id="hw-p"></div>
+    </div>
+    <div id="hw-kpis" class="kpis"></div>
+    <div class="grid2 gap-top">
+      <figure class="card"><figcaption>實際班距是公告班距的幾倍（班距筆數的比例）</figcaption><div id="hw-bins" class="chart"></div></figure>
+      <figure class="card"><figcaption>依平假日和城市</figcaption><div id="hw-groups" class="tbl-wrap"></div></figure>
+    </div>
+    <h3>單一路線的表定和實際班距</h3>
+    <div class="filters">
+      <label class="route-search"><span class="muted">路線</span> <input id="hw-q" type="search" list="hw-list" placeholder="輸入路線名稱，例如 307" autocomplete="off" /></label>
+      <datalist id="hw-list"></datalist>
+    </div>
+    <div id="hw-route" class="tbl-wrap"></div>
+    <div class="grid2 gap-top">
+      <figure class="card"><figcaption>實際比公告慢最多的路線</figcaption><div id="hw-worst" class="tbl-wrap"></div></figure>
+      <figure class="card"><figcaption>最接近公告的路線</figcaption><div id="hw-best" class="tbl-wrap"></div></figure>
+    </div>
+  </section>
+
+  <section id="wait">
+    <h2>實際平均等車時間</h2>
+    <p id="wt-rule" class="muted"></p>
+    <div class="filters" role="group" aria-label="時段">
+      <span class="muted">時段</span>
+      <div class="seg" id="wt-p"></div>
+    </div>
+    <div id="wt-kpis" class="kpis"></div>
+    <div class="grid2 gap-top">
+      <figure class="card"><figcaption>依平假日和城市</figcaption><div id="wt-groups" class="tbl-wrap"></div></figure>
+      <figure class="card"><figcaption>比照公告班距多等最久的路線</figcaption><div id="wt-worst" class="tbl-wrap"></div></figure>
+    </div>
   </section>
 </main>
 <footer class="wrap muted" id="foot"></footer>
