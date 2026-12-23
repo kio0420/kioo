@@ -34,6 +34,8 @@
     <a href="#own">自己的到站預估</a>
     <a href="#error">預估為什麼不準</a>
     <a href="#bunching">串車從哪裡開始</a>
+    <a href="#headway">表定和實際班距</a>
+    <a href="#wait">實際平均等車時間</a>
   </div>
 </nav>
 
@@ -105,6 +107,44 @@
     <div id="bun-route"></div>
     <h3>串車開始得最早的路線</h3>
     <div id="bun-early" class="tbl-wrap"></div>
+  </section>
+
+  <section id="headway">
+    <h2>表定和實際班距</h2>
+    <p id="hw-rule" class="muted"></p>
+    <div class="filters" role="group" aria-label="時段">
+      <span class="muted">時段</span>
+      <div class="seg" id="hw-p"></div>
+    </div>
+    <div id="hw-kpis" class="kpis"></div>
+    <div class="grid2 gap-top">
+      <figure class="card"><figcaption>實際班距是公告班距的幾倍（班距筆數的比例）</figcaption><div id="hw-bins" class="chart"></div></figure>
+      <figure class="card"><figcaption>依平假日和城市</figcaption><div id="hw-groups" class="tbl-wrap"></div></figure>
+    </div>
+    <h3>單一路線的表定和實際班距</h3>
+    <div class="filters">
+      <label class="route-search"><span class="muted">路線</span> <input id="hw-q" type="search" list="hw-list" placeholder="輸入路線名稱，例如 307" autocomplete="off" /></label>
+      <datalist id="hw-list"></datalist>
+    </div>
+    <div id="hw-route" class="tbl-wrap"></div>
+    <div class="grid2 gap-top">
+      <figure class="card"><figcaption>實際比公告慢最多的路線</figcaption><div id="hw-worst" class="tbl-wrap"></div></figure>
+      <figure class="card"><figcaption>最接近公告的路線</figcaption><div id="hw-best" class="tbl-wrap"></div></figure>
+    </div>
+  </section>
+
+  <section id="wait">
+    <h2>實際平均等車時間</h2>
+    <p id="wt-rule" class="muted"></p>
+    <div class="filters" role="group" aria-label="時段">
+      <span class="muted">時段</span>
+      <div class="seg" id="wt-p"></div>
+    </div>
+    <div id="wt-kpis" class="kpis"></div>
+    <div class="grid2 gap-top">
+      <figure class="card"><figcaption>依平假日和城市</figcaption><div id="wt-groups" class="tbl-wrap"></div></figure>
+      <figure class="card"><figcaption>比照公告班距多等最久的路線</figcaption><div id="wt-worst" class="tbl-wrap"></div></figure>
+    </div>
   </section>
 </main>
 <footer class="wrap muted" id="foot"></footer>
