@@ -1,0 +1,13 @@
+{
+  "name": "bench-normal",
+  "description": "small 世界，規格書預設的難度分布（1–5），S01–S06 依規格書比例。",
+  "config": {
+    "world": { "preset": "small", "start": "2026-01-01", "months": 3 },
+    "injection": {
+      "laundering_instances": 40,
+      "difficulty": { "1": 0.2, "2": 0.3, "3": 0.3, "4": 0.15, "5": 0.05 },
+      "scenario_mix": { "S01": 0.12, "S02": 0.15, "S03": 0.06, "S04": 0.07, "S05": 0.07, "S06": 0.1 }
+    }
+  },
+  "seeds": [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010]
+}

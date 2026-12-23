@@ -1,0 +1,18 @@
+{
+ "_note": "由 aml bench --seeds 3 --update-expected 產生，規則集 預設規則集 0.1.0",
+ "bench-easy": {
+  "recall": 0.952,
+  "precision": 0.642,
+  "composite": 86.233
+ },
+ "bench-normal": {
+  "recall": 0.792,
+  "precision": 0.636,
+  "composite": 78
+ },
+ "bench-hard": {
+  "recall": 0.437,
+  "precision": 0.535,
+  "composite": 56.767
+ }
+}

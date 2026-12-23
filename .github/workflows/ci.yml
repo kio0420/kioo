@@ -29,6 +29,11 @@ jobs:
         run: node government-sim/tools/check-content.mjs
       - name: Unit tests
         run: npm test
+      - name: AML sandbox type check, tests and benchmark worlds
+        run: |
+          npx tsc -p aml-sandbox/tsconfig.json
+          node --test aml-sandbox/tests/*.test.ts
+          node aml-sandbox/cli/aml.ts bench --seeds 3 --check
       - name: Build
         run: npm run build
 

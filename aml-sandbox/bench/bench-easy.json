@@ -1,0 +1,13 @@
+{
+  "name": "bench-easy",
+  "description": "small 世界，難度 1–2，只有 S01–S06。M4 的完成標準：預設規則在這裡 S01–S06 偵測率 ≥ 90%。",
+  "config": {
+    "world": { "preset": "small", "start": "2026-01-01", "months": 3 },
+    "injection": {
+      "laundering_instances": 42,
+      "difficulty": { "1": 0.5, "2": 0.5 },
+      "scenario_mix": { "S01": 1, "S02": 1, "S03": 1, "S04": 1, "S05": 1, "S06": 1 }
+    }
+  },
+  "seeds": [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010]
+}
