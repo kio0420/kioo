@@ -760,6 +760,38 @@ async function main() {
   check((/你贏了/.test(night) ? /第 2 年 2 月月報/ : /政府模擬器/).test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
   clean(p, 'government-sim');
 
+  // ---- AML sandbox: build a tiny world in the worker, open the top alert, its flow graph, decide, report
+  p = await page();
+  await p.goto(base + 'aml-sandbox/');
+  await p.waitForSelector('.world-form');
+  await p.selectOption('select[name="preset"]', 'tiny');
+  await p.fill('input[name="months"]', '1');
+  await p.fill('input[name="instances"]', '6');
+  await p.click('.world-form .primary');
+  await p.waitForSelector('.tiles .tile-v', { timeout: 30000 });
+  check(/藏進去的洗錢案/.test(await p.innerText('main')), 'aml-sandbox: the world is built in the worker');
+  await p.click('.nav a[href="#/alerts"]');
+  await p.waitForSelector('table.alerts tbody tr');
+  check((await p.locator('table.alerts tbody tr').count()) > 0, 'aml-sandbox: the alert queue lists alerts');
+  await p.locator('table.alerts tbody a').first().click();
+  await p.waitForSelector('svg.flow');
+  check((await p.locator('svg.flow g.node').count()) > 1, 'aml-sandbox: the case page draws the flow graph');
+  const nodesBefore = await p.locator('svg.flow g.node').count();
+  if (await p.locator('svg.flow g.node.clickable').count()) {
+    await p.locator('svg.flow g.node.clickable').first().click();
+    await p.waitForFunction(() => location.hash.includes('?x='));
+    check((await p.locator('svg.flow g.node').count()) >= nodesBefore, 'aml-sandbox: a node expands one more hop');
+  }
+  await p.click('.decide button[data-decision="申報"]');
+  check(await p.locator('.reveal').isVisible(), 'aml-sandbox: deciding reveals the answer');
+  await p.click('.nav a[href="#/report"]');
+  await p.waitForSelector('.barlist');
+  check(/判對/.test(await p.innerText('main')), 'aml-sandbox: the report counts the decision');
+  await p.reload();
+  await p.waitForSelector('.barlist', { timeout: 30000 });
+  check(/判對/.test(await p.innerText('main')), 'aml-sandbox: the same world and decisions come back after a reload');
+  clean(p, 'aml-sandbox');
+
   await browser.close();
   server.close();
   if (failures.length) {

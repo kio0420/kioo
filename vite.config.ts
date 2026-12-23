@@ -9,6 +9,7 @@ for (const p of pages) {
   if (existsSync(f)) input[p] = f;
 }
 input['government-sim'] = resolve(import.meta.dirname, 'government-sim/index.html');
+input['aml-sandbox'] = resolve(import.meta.dirname, 'aml-sandbox/index.html');
 
 // Content-Security-Policy for the built pages (GitHub Pages cannot send headers, so it is a
 // meta tag). The pages share an origin with the other sites on kio0420.github.io, so a CSP

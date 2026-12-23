@@ -12,9 +12,10 @@
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
+    "resolveJsonModule": true,
     "noEmit": true,
     "types": ["node"],
     "typeRoots": ["../node_modules/@types"]
   },
-  "include": ["core", "cli", "tests"]
+  "include": ["core", "cli", "tests", "web"]
 }
