@@ -29,7 +29,7 @@ jobs:
     # fork 來的 PR 拿不到寫入權限，也不該抓資料寫回去
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     permissions:
       contents: write
       actions: write # 在 main 更新資料後觸發 deploy.yml
@@ -50,6 +50,11 @@ jobs:
         id: votes
         run: python3 -I legislative/pipeline/votes_build.py --term 11
         continue-on-error: true
+      - name: M3/M4 statistics
+        id: stats
+        if: steps.votes.outcome == 'success'
+        run: python3 -I legislative/pipeline/compute.py --term 11
+        continue-on-error: true
       - name: Commit changed data
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,10 +69,12 @@ jobs:
             echo "no data change"; exit 0
           fi
           git commit -m "立法院觀測站：更新資料（${EVENT}）"
+          # 這段時間分支上若有新 commit，先接上再推（資料檔只有這個 workflow 會寫）
+          git pull --rebase origin "${BRANCH}"
           git push origin "HEAD:${BRANCH}"
           if [ "$EVENT" != "pull_request" ] && [ "$BRANCH" = "main" ]; then
             gh workflow run deploy.yml --ref main
           fi
       - name: Fail if a build step failed
-        if: steps.build.outcome == 'failure' || steps.votes.outcome == 'failure'
+        if: steps.build.outcome == 'failure' || steps.votes.outcome == 'failure' || steps.stats.outcome == 'failure'
         run: exit 1

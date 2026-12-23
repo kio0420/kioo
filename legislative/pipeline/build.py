@@ -196,17 +196,57 @@ BILL_FIELDS = ["議案編號", "議案名稱", "提案單位/提案委員", "議
                "會期", "法律編號", "最新進度日期", "提案日期", "提案人", "連署人", "議案流程"]
 
 
-def fetch_bills(c, term, max_pages, meta):
+def _list_bills(c, params, max_pages, meta):
     """列表預設不含議案流程與連署人（M0 實測），用 output_fields 指定；不接受就退回預設欄位。"""
     try:
-        return c.list_all("/bills", {"屆": term, "output_fields": BILL_FIELDS}, limit=100, max_pages=max_pages)
+        return c.list_all("/bills", {**params, "output_fields": BILL_FIELDS}, limit=100, max_pages=max_pages)
     except ApiError as e:
+        if e.status == 413:
+            raise
         meta["warnings"].append(f"bills with output_fields failed: {e}")
         print(f"::warning::bills with output_fields failed: {e} {e.body[:200]}")
-        return c.list_all("/bills", {"屆": term}, limit=100, max_pages=max_pages)
+        return c.list_all("/bills", params, limit=100, max_pages=max_pages)
 
 
-def build(term, out, max_bill_pages):
+def fetch_bills_full(c, term, max_pages, meta):
+    """LYAPI 只能翻到第 10,000 筆（再後面回 413「請縮小查詢範圍」，M0 實測），所以依會期分開抓。"""
+    raw, per_session, empty = [], {}, 0
+    for s in range(1, 13):
+        items, m = _list_bills(c, {"屆": term, "會期": s}, max_pages, meta)
+        per_session[s] = m.get("total")
+        raw += items
+        empty = empty + 1 if not items else 0
+        if empty >= 2:
+            break
+    return raw, {"mode": "full", "perSession": per_session}
+
+
+def fetch_bills_recent(c, term, cutoff, meta, max_pages=90):
+    """每日增量：列表依最新進度日期由新到舊，抓到比 cutoff 舊就停。"""
+    raw = []
+    for page in range(1, max_pages + 1):
+        data = c.get_json("/bills", {"屆": term, "output_fields": BILL_FIELDS, "page": page, "limit": 100})
+        batch = data.get("bills") or []
+        raw += batch
+        dates = [date_only(r.get("最新進度日期")) for r in batch if r.get("最新進度日期")]
+        if not batch or (dates and min(dates) < cutoff):
+            break
+    return raw, {"mode": "recent", "cutoff": cutoff, "fetched": len(raw)}
+
+
+def load_bill_shards(out, term):
+    bills = {}
+    d = os.path.join(out, "bills")
+    if os.path.isdir(d):
+        for name in os.listdir(d):
+            if name.startswith(f"{term}-") and name.endswith(".json"):
+                with open(os.path.join(d, name), encoding="utf-8") as f:
+                    for bill in json.load(f).get("bills", []):
+                        bills[bill["id"]] = bill
+    return bills
+
+
+def build(term, out, max_bill_pages, full=False):
     c = Client()
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     meta = {"generatedAt": now, "term": term, "source": "LYAPI v2 (ly.govapi.tw)", "warnings": [],
@@ -228,19 +268,22 @@ def build(term, out, max_bill_pages):
                {"term": term, "legislators": legs}, compact=False)
     meta["legislators"] = {"count": len(legs), "api": leg_meta}
 
-    raw_bills, bill_meta = fetch_bills(c, term, max_bill_pages, meta)
+    existing = {} if full else load_bill_shards(out, term)
+    if existing:
+        last = max((x.get("lastDate") or "") for x in existing.values())
+        cutoff = (dt.date.fromisoformat(last[:10]) - dt.timedelta(days=7)).isoformat() if last else "0000"
+        raw_bills, bill_meta = fetch_bills_recent(c, term, cutoff, meta)
+    else:
+        raw_bills, bill_meta = fetch_bills_full(c, term, max_bill_pages, meta)
     meta["sourceFields"]["bills"] = field_names(raw_bills)
     flows = [st for r in raw_bills for st in (r.get("議案流程") or [])[:1] if isinstance(st, dict)]
     meta["sourceFields"]["billFlow"] = field_names(flows)
-    bills = [normalize_bill(r) for r in raw_bills]
-    bills = [b for b in bills if b["id"]]
-    seen = set()
-    uniq = []
-    for b in bills:
-        if b["id"] not in seen:
-            seen.add(b["id"])
-            uniq.append(b)
-    bills = uniq
+    merged = dict(existing)
+    for r in raw_bills:
+        nb = normalize_bill(r)
+        if nb["id"]:
+            merged[nb["id"]] = nb
+    bills = list(merged.values())
     bills.sort(key=lambda b: (b["lastDate"] or "", b["id"]), reverse=True)
     # 列表頁用的精簡索引；完整歷程依會期拆檔，點開法案時才載入
     index = [{"i": b["id"], "n": b["name"], "s": b["session"], "st": b["status"], "d": b["lastDate"],
@@ -251,21 +294,20 @@ def build(term, out, max_bill_pages):
         by_session.setdefault(str(b["session"] or "x"), []).append(b)
     for s, lst in by_session.items():
         write_json(os.path.join(out, "bills", f"{term}-{s}.json"), {"term": term, "session": s, "bills": lst})
-    meta["bills"] = {"count": len(bills), "sessions": sorted(by_session), "api": bill_meta,
-                     "truncated": bool(bill_meta.get("total") and len(raw_bills) < int(bill_meta["total"]))}
+    meta["bills"] = {"count": len(bills), "sessions": sorted(by_session), "fetch": bill_meta}
     write_json(os.path.join(out, "meta.json"), meta, compact=False)
-    print(f"::notice::legislators {len(legs)}, bills {len(bills)} (api total {bill_meta.get('total')}), "
-          f"requests {c.requests}")
+    print(f"::notice::legislators {len(legs)}, bills {len(bills)} ({bill_meta}), requests {c.requests}")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--term", type=int, default=11)
     ap.add_argument("--out", default=DEFAULT_OUT)
-    ap.add_argument("--max-bill-pages", type=int, default=400)
+    ap.add_argument("--max-bill-pages", type=int, default=100)
+    ap.add_argument("--full", action="store_true", help="議案全部重抓（預設只抓最近有進度的）")
     a = ap.parse_args()
     try:
-        build(a.term, a.out, a.max_bill_pages)
+        build(a.term, a.out, a.max_bill_pages, a.full)
     except Exception as e:  # noqa: BLE001 - 讓錯誤出現在 Actions 的註記裡
         print(f"::error::build failed: {e!r}")
         raise

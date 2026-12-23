@@ -27,18 +27,15 @@ from lyapi import ApiError, Client  # noqa: E402
 from names import Roster  # noqa: E402
 from votes import meeting_id, parse_votes  # noqa: E402
 
-PARSER_VERSION = 1
+PARSER_VERSION = 2  # 2：改以處理後文件編號為單位（多個章節可能指向同一份文件）
 REVIEW_DIR = os.path.join(ROOT, "legislative", "review")
 PROBE_DIR = os.path.join(HERE, "probe")
 
 
 def is_plenary(agenda):
-    """院會紀錄的章節。M0 實測：委員會紀錄的 section 是委員會名稱，類別代碼 3。"""
-    section = agenda.get("section") or ""
-    title = agenda.get("案由") or ""
-    if "院會" in section or section.startswith("立法院第"):
-        return True
-    return bool(re.match(r"^(立法院)?第\d+屆第\d+會期第\d+次(臨時會第\d+次)?會議", title)) or "院會紀錄" in title
+    """院會紀錄的章節。M0 實測（probe/agenda-sections-11.json）：類別代碼 1 是院會（1,103 個章節，
+    section 多半是空的或「院會紀錄」），3 是委員會，8 是黨團協商，5 是議事錄。"""
+    return agenda.get("類別代碼") == 1 or (agenda.get("section") or "") == "院會紀錄"
 
 
 def txt_url(agenda):
@@ -96,6 +93,9 @@ def main():
     full = a.full or index.get("parserVersion") != PARSER_VERSION
     if full:
         index = {"parserVersion": PARSER_VERSION, "agendas": {}}
+        for name in os.listdir(vote_dir) if os.path.isdir(vote_dir) else []:
+            if re.match(rf"^{term}-\w+\.json$", name):
+                os.remove(os.path.join(vote_dir, name))
 
     # 現有的表決（依會期），重做的章節會被取代
     sessions = {}
@@ -106,15 +106,20 @@ def main():
                 sessions[m.group(1)] = load_json(os.path.join(vote_dir, name), {}).get("votes", [])
 
     overrides = {k: v for k, v in load_json(os.path.join(OVERRIDES, "votes.json"), {}).items() if not k.startswith("_")}
-    todo = [ag for ag in plenary if ag.get("公報議程編號") not in index["agendas"]][: a.max_docs]
+    # 章節和處理後文件的編號不一定一一對應（M0 實測差一號，也有兩個章節指向同一份），
+    # 所以以文件為單位處理，避免同一次表決算兩次。
+    docs = {}
+    for ag in plenary:
+        url = txt_url(ag)
+        m = re.search(r"/gazette_agenda_doc/([^/]+)/txt$", url or "")
+        if m:
+            docs.setdefault(m.group(1), (url, ag))
+    todo = [(doc, url, ag) for doc, (url, ag) in sorted(docs.items(), reverse=True)
+            if doc not in index["agendas"]][: a.max_docs]
     done_ids = set()
     new_votes = []
-    for ag in todo:
-        aid = ag["公報議程編號"]
-        url = txt_url(ag)
-        if not url:
-            index["agendas"][aid] = {"votes": 0, "note": "no txt"}
-            continue
+    for doc, url, ag in todo:
+        aid = doc
         try:
             status, _, body = c.get_raw(url, accept="text/plain")
         except ApiError as e:
@@ -150,11 +155,14 @@ def main():
                 "result": ov.get("result") or v["result"],
                 "tally": v["tally"],
                 "b": "".join(codes),
-                "source": {"gazette": str(ag.get("公報編號")), "agenda": aid, "line": v["line"],
+                "source": {"gazette": str(ag.get("公報編號")), "agenda": aid, "section": ag.get("公報議程編號"),
+                           "line": v["line"],
                            "page": ag.get("公報網網址")},
                 "parseQuality": "ok" if ov.get("ballots") else v["parseQuality"],
                 "issues": v["issues"],
                 "override": ov.get("note"),
+                # 需人工檢查時留一小段原文，方便對照（只寫進 review 佇列，不發布）
+                "snippet": None if v["parseQuality"] == "ok" else text[v["offset"]: v["offset"] + 300],
             }))
         index["agendas"][aid] = {"votes": len(parsed), "date": date}
         done_ids.add(aid)
@@ -168,17 +176,19 @@ def main():
     review = []
     for s, votes in sessions.items():
         votes.sort(key=lambda v: (v["time"] or v["date"] or "", v["voteId"]))
+        public = [{k: x for k, x in v.items() if k != "snippet"} for v in votes]
         write_json(os.path.join(vote_dir, f"{term}-{s}.json"),
-                   {"term": term, "session": s, "roster": order, "votes": votes})
+                   {"term": term, "session": s, "roster": order, "votes": public})
         review += [{"voteId": v["voteId"], "parseQuality": v["parseQuality"], "issues": v["issues"],
-                    "page": v["source"]["page"]} for v in votes if v["parseQuality"] != "ok"]
+                    "snippet": v.get("snippet"), "page": v["source"]["page"]}
+                   for v in votes if v["parseQuality"] != "ok"]
     index["sessions"] = sorted(sessions, key=lambda x: (len(x), x))
     index["counts"] = {s: len(v) for s, v in sessions.items()}
     write_json(index_path, index, compact=False)
     write_json(os.path.join(REVIEW_DIR, f"queue-{term}.json"), review, compact=False)
     total = sum(len(v) for v in sessions.values())
     ok = total - len(review)
-    print(f"::notice::votes {total} ({ok} ok, {len(review)} need review) from {len(index['agendas'])} plenary sections; "
+    print(f"::notice::votes {total} ({ok} ok, {len(review)} need review) from {len(index['agendas'])} plenary documents; "
           f"{len(todo)} fetched this run, {c.requests} requests")
 
 

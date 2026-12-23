@@ -1,4 +1,6 @@
-import { TERM, esc, loadJson, missingData, param, partyBadge, photoUrl, showUpdated } from './common.js';
+import {
+  TERM, TYPE_LABEL, esc, loadAllVotes, loadJson, missingData, param, partyBadge, photoUrl, resultTag, showUpdated,
+} from './common.js';
 
 showUpdated(document.getElementById('updated'));
 
@@ -69,7 +71,8 @@ ${l.endDate ? `<dt>離職</dt><dd class="num">${esc(l.endDate)}${l.leaveReason ?
 </dl></div></div>
 <h2>委員會</h2>${committees ? `<ul>${committees}</ul>` : '<p class="muted">沒有資料</p>'}
 <h2>提案</h2><div id="props"><p class="muted">載入中…</p></div>
-<h2>表決紀錄</h2><p class="notice">開發中：出席率、黨內一致率和倒戈清單要等公報表決解析接上第 11 屆資料後才會出現。</p>`;
+<h2>表決紀錄</h2><div id="votestats"><p class="muted">載入中…</p></div>`;
+  renderVoteStats(l, all);
   try {
     const bills = (await loadJson(`bills-${TERM}-index.json`)).bills.filter((b) => b.p === l.name);
     $('props').innerHTML = bills.length
@@ -79,6 +82,48 @@ ${l.endDate ? `<dt>離職</dt><dd class="num">${esc(l.endDate)}${l.leaveReason ?
   } catch (err) {
     missingData($('props'), err);
   }
+}
+
+function pct(x) {
+  return x === null || x === undefined ? '—' : `${(x * 100).toFixed(1)}%`;
+}
+
+async function renderVoteStats(l, all) {
+  const el = $('votestats');
+  let stats;
+  let votes;
+  try {
+    [stats, votes] = await Promise.all([loadJson(`stats/legislators-${TERM}.json`), loadAllVotes()]);
+  } catch (err) {
+    el.innerHTML = '<p class="notice">表決統計還沒產生。資料管線解析完第 11 屆公報後就會出現。</p>';
+    return;
+  }
+  const s = stats.legislators.find((x) => x.id === l.id);
+  if (!s || !s.eligible) {
+    el.innerHTML = '<p class="muted">在任期間沒有收錄到記名表決。</p>';
+    return;
+  }
+  const byId = Object.fromEntries(all.map((x) => [x.id, x]));
+  const voteById = Object.fromEntries(votes.map((v) => [v.voteId, v]));
+  const who = (list) => list.map(([id, r]) => `<li><a href="?id=${encodeURIComponent(id)}">${esc(byId[id]?.name || id)}</a> ${partyBadge(byId[id]?.party)} <span class="num">${pct(r)}</span></li>`).join('');
+  const breaks = s.breaks.map((id) => voteById[id]).filter(Boolean)
+    .sort((a, b) => (b.time || b.date || '').localeCompare(a.time || a.date || ''));
+  const mine = (v) => {
+    const k = v.roster.indexOf(l.id);
+    return { Y: '贊成', N: '反對', A: '棄權' }[v.b[k]] || '—';
+  };
+  el.innerHTML = `<div class="grid stats">
+<div class="card stat"><b class="num">${pct(s.participation)}</b><span>投票參與率（${s.voted}／${s.eligible} 次）</span></div>
+<div class="card stat"><b class="num">${pct(s.lineAgreement)}</b><span>和黨團多數相同（${s.lineVotes} 次可比）</span></div>
+<div class="card stat"><b class="num">${s.breaks.length}</b><span>和黨團多數不同</span></div>
+<div class="card stat"><b class="num">${s.abstain}</b><span>棄權</span></div>
+</div>
+<p class="muted">投票參與率是在任期間有出現在名單上的比例，公報分不出在場沒按和不在場，所以不叫出席率。</p>
+<h3>和黨團多數不同的表決</h3>
+${breaks.length ? `<table class="list"><thead><tr><th>議題</th><th>這位委員</th><th>結果</th><th class="hide-sm">日期</th></tr></thead><tbody>${breaks.slice(0, 50).map((v) => `<tr><td><a href="../votes/?id=${encodeURIComponent(v.voteId)}">${esc(v.motion || '（議題未載明）')}</a><br><span class="muted">${esc(TYPE_LABEL[v.motionType] || '')}</span></td><td>${mine(v)}</td><td>${resultTag(v.result)}</td><td class="d num hide-sm">${esc(v.date || '')}</td></tr>`).join('')}</tbody></table>${breaks.length > 50 ? `<p class="muted">只列最近 50 次，共 ${breaks.length} 次。</p>` : ''}` : '<p class="muted">沒有。</p>'}
+<h3>投票最像的委員</h3>${s.mostSimilar.length ? `<ol>${who(s.mostSimilar)}</ol>` : '<p class="muted">共同表決太少，不計算。</p>'}
+<h3>投票最不像的委員</h3>${s.leastSimilar.length ? `<ol>${who(s.leastSimilar)}</ol>` : '<p class="muted">—</p>'}
+<p class="muted">相似度只看有人贊成也有人反對的表決，是兩人都有出現在名單上時投法相同的比例。</p>`;
 }
 
 async function main() {

@@ -194,7 +194,9 @@ def classify_motion(text):
 def parse_votes(text, roster: Roster):
     """解析整段文字中的所有記名表決。roster 對到的是委員 id。"""
     out = []
-    for n, block in enumerate(find_vote_blocks(text), start=1):
+    blocks = [b for b in find_vote_blocks(text) if b["categories"] or b["meta"]]
+    # 沒有任何名單或表決資訊的「表決結果名單」只是內文提到（例：目錄、附件說明），不算一次表決
+    for n, block in enumerate(blocks, start=1):
         ballots = {}
         names_by_cat = {}
         unknown = []
@@ -234,6 +236,7 @@ def parse_votes(text, roster: Roster):
         out.append({
             "seq": n,
             "line": block["line"],
+            "offset": block["offset"],
             "meeting": block["meta"].get("會議名稱"),
             "time": parse_vote_time(block["meta"].get("表決時間")),
             "motion": motion,

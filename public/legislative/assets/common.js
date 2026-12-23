@@ -61,3 +61,26 @@ export function photoUrl(url) {
     return null;
   }
 }
+
+// ---- 表決（表決頁、委員頁共用） ----
+export const TYPE_LABEL = {
+  full: '全案表決', amendment: '修正動議', 're-amendment': '再修正動議', 'direct-second-reading': '逕付二讀',
+  reconsider: '復議', agenda: '議事日程', other: '其他',
+};
+
+// 載入全部表決，並把每次表決的票字串展開成 {委員 id: 代碼}
+export async function loadAllVotes() {
+  const idx = await loadJson(`votes/index-${TERM}.json`);
+  const files = await Promise.all((idx.sessions || []).map((s) => loadJson(`votes/${TERM}-${s}.json`)));
+  const votes = [];
+  for (const f of files) for (const v of f.votes) votes.push({ ...v, roster: f.roster });
+  votes.sort((a, b) => (b.time || b.date || '').localeCompare(a.time || a.date || ''));
+  return votes;
+}
+
+export function resultTag(r) {
+  if (r === 'pass') return '<span class="status done">通過</span>';
+  if (r === 'fail') return '<span class="status">不通過</span>';
+  return '<span class="status">—</span>';
+}
+
