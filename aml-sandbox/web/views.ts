@@ -16,14 +16,16 @@ export const NAV: Array<[Route['page'], string]> = [
   ['overview', '總覽'],
   ['alerts', '告警佇列'],
   ['tune', '調校實驗室'],
+  ['game', '藍隊關卡'],
+  ['red', '紅隊沙盒'],
   ['report', '成績單'],
   ['about', '說明'],
 ];
 
-export function shell(route: Route, body: Raw | string, opts: { answer: boolean; ready: boolean; busy: boolean }): string {
+export function shell(route: Route, body: Raw | string, opts: { answer: boolean; ready: boolean; busy: boolean; answerLocked?: boolean; bar?: Raw | string }): string {
   const nav = NAV.map(([page, label]) => {
     const active = route.page === page || (page === 'alerts' && route.page === 'case') || (page === 'report' && route.page === 'instance');
-    const disabled = !opts.ready && page !== 'world' && page !== 'about';
+    const disabled = !opts.ready && page !== 'world' && page !== 'about' && page !== 'game';
     return disabled
       ? html`<span class="nav-item is-disabled" aria-disabled="true">${label}</span>`
       : html`<a class="nav-item${active ? ' is-active' : ''}" href="#/${page}"${raw(active ? ' aria-current="page"' : '')}>${label}</a>`;
@@ -32,8 +34,9 @@ export function shell(route: Route, body: Raw | string, opts: { answer: boolean;
 <header class="top">
   <div class="brand"><a href="#/world">洗錢偵測沙盒</a><span class="tag">AML Sandbox</span></div>
   <nav class="nav" aria-label="頁面">${nav}</nav>
-  <label class="answer-toggle"><input type="checkbox" data-action="answer"${raw(opts.answer ? ' checked' : '')}${raw(opts.ready ? '' : ' disabled')}> 答案模式</label>
+  <label class="answer-toggle"${raw(opts.answerLocked ? ' title="關卡進行中，結束後才能看答案"' : '')}><input type="checkbox" data-action="answer"${raw(opts.answer ? ' checked' : '')}${raw(opts.ready && !opts.answerLocked ? '' : ' disabled')}> 答案模式</label>
 </header>
+${opts.bar ?? ''}
 <p class="disclaimer" role="note">本站資料全部為程式產生的虛構資料：人名、公司、帳號、國家都不是真的。這是教學用的沙盒，不是法遵系統，也不構成法律意見。</p>
 <main id="main" tabindex="-1"${raw(opts.busy ? ' aria-busy="true"' : '')}>${raw(String(body))}</main>
 <footer class="foot"><a href="../">← 回到網站合集</a> · 全部用規則和統計，不用 AI 或機器學習</footer>`.html;
@@ -487,6 +490,8 @@ export function aboutView(): Raw {
   <p>同一位客戶 7 天內的命中合併成一筆告警。每條規則的可疑貢獻是「權重 × 嚴重度」，多條規則用 noisy-OR 合併：越多條不同規則同時命中分數越高，但不會超過 100。≥ 80 紅（優先調查）、50–79 橙、30–49 黃（抽查）、30 以下灰（只記錄）。</p>
   <h2>資金流向的三種圖</h2>
   <p>案件頁可以切換網路圖、桑基圖和時間軸泳道圖。桑基圖是「追錢」：選一筆入帳，錢進到帳戶後 14 天內依時間先後轉出去的錢，先算成是這筆錢，一路往下游追，看錢分成幾股、每層停多久、最後是提現、匯到行外還是境外。這是簡化的算法，不管帳戶原本的餘額，只能當作調查的線索。泳道圖每個帳戶一條，流入在上、流出在下，快進快出和金額相近、間隔短的存款一眼就看得出來。</p>
+  <h2>遊戲模式</h2>
+  <p>藍隊關卡：每一關是一座固定的虛構銀行，只放某幾種手法和干擾案例，判定次數有上限，結束後揭曉答案算分。紅隊沙盒：反過來排一套金流，系統把它放進目前的世界，用目前的規則跑偵測；沒被抓到就是規則的漏洞，可以存成情境模板，調規則後重跑。紅隊只用沙盒裡的虛構帳戶和規則，目的是讓自己寫的規則變強。</p>
   <h2>調校實驗室</h2>
   <p>每條規則的參數都有範圍，可以在調校實驗室裡拖動、開關規則或改權重和告警門檻，偵測率、精確度、告警量會在背景重算。只有改到的規則會重跑，其他規則的命中留在記憶體裡，small 世界改一個參數通常不到一秒。取捨曲線記下每一次試過的設定；參數掃描把一個參數從最小掃到最大。調好的設定可以存成版本（存在這個瀏覽器裡），或匯出成 YAML、JSON 規則檔，JSON 可以直接給命令列用。</p>
   <h2>界線</h2>

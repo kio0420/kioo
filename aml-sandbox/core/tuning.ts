@@ -4,7 +4,7 @@
 import { DAY, parseIso, startOfDay } from './calendar.ts';
 import { evaluate, type Report } from './eval.ts';
 import { buildIndex, runRules, type EngineIndex, type EngineInput, type Hit, type ParamSpec, type RuleDef, type RuleSet } from './rules.ts';
-import { buildAlerts, DEFAULT_SCORING } from './scoring.ts';
+import { buildAlerts, DEFAULT_SCORING, type Alert } from './scoring.ts';
 import type { GroundTruth } from './types.ts';
 
 export interface RuleTune {
@@ -259,6 +259,15 @@ export class TuningSession {
     const result = { metrics: this.metrics(rep, hits.length), heatmap: this.heatmap(hits, rep), hits_by_rule: hitsByRule, ms: { rules: 0, score: 0 }, rerun };
     result.ms = { rules: Math.round(t1 - t0), score: Math.round(performance.now() - t1) };
     return result;
+  }
+
+  /** 用調過的設定產生告警佇列和成績單（套用到網頁的告警佇列用）。 */
+  apply(state: TuneState): { hits: Hit[]; alerts: Alert[]; report: Report } {
+    const hits = this.collect(state, []);
+    const scoring = { alert_threshold: state.threshold };
+    const alerts = buildAlerts(hits, this.index.customers, scoring);
+    const report = evaluate(this.truth, alerts, hits, this.accounts, this.customerCount, scoring);
+    return { hits, alerts, report };
   }
 
   /** 對一個參數掃過整個範圍（最多 maxPoints 個點，一定包含目前的值）；掃描時這條規則一律打開。 */

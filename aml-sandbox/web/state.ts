@@ -6,6 +6,7 @@ import type { Hit } from '../core/rules.ts';
 import type { Alert } from '../core/scoring.ts';
 import type { WorldStats } from '../core/stats.ts';
 import type { GroundTruth, World } from '../core/types.ts';
+import { levelById } from './levels.ts';
 
 export type Difficulty = 'easy' | 'normal' | 'hard';
 
@@ -16,6 +17,8 @@ export interface WorldParams {
   instances: number;
   difficulty: Difficulty;
   decoyRatio: number;
+  /** 藍隊關卡（L1…）：有設定時，世界照這一關的設定產生。 */
+  level?: string;
 }
 
 export const DEFAULT_PARAMS: WorldParams = { preset: 'small', seed: 42, months: 3, instances: 40, difficulty: 'normal', decoyRatio: 3 };
@@ -30,6 +33,8 @@ export const DIFFICULTY_LABEL: Record<Difficulty, string> = { easy: '容易（�
 
 /** 網頁只跑到 small（規格書 3.9）。 */
 export function clampParams(p: Partial<WorldParams>): WorldParams {
+  const lv = levelById(p.level);
+  if (lv) return { preset: 'small', seed: lv.seed, months: lv.months, instances: lv.instances, difficulty: lv.difficulty, decoyRatio: lv.decoyRatio, level: lv.id };
   const q = { ...DEFAULT_PARAMS, ...p };
   const preset = q.preset === 'tiny' ? 'tiny' : 'small';
   const int = (v: unknown, lo: number, hi: number, d: number) => {
@@ -47,6 +52,13 @@ export function clampParams(p: Partial<WorldParams>): WorldParams {
 }
 
 export function toConfig(p: WorldParams): PartialConfig {
+  const lv = levelById(p.level);
+  if (lv) {
+    return {
+      world: { preset: 'small', seed: lv.seed, months: lv.months, start: '2026-01-01', name: `level-${lv.id}` },
+      injection: { laundering_instances: lv.instances, decoy_ratio: lv.decoyRatio, difficulty: DIFFICULTY_MIX[lv.difficulty], scenario_mix: lv.scenario_mix, decoy_mix: lv.decoy_mix },
+    };
+  }
   return {
     world: { preset: p.preset, seed: p.seed, months: p.months, start: '2026-01-01', name: `${p.preset}-${p.seed}` },
     injection: {
@@ -81,12 +93,13 @@ export interface Dispositions {
 
 /** 世界的鍵：判定紀錄跟著世界存，換一個世界就是新的一局。 */
 export function worldKey(p: WorldParams): string {
+  if (p.level) return `aml-sandbox:v1:level:${p.level}`;
   return `aml-sandbox:v1:${p.preset}:${p.seed}:${p.months}:${p.instances}:${p.difficulty}:${p.decoyRatio}`;
 }
 
 /** 從網址 hash 解析路由：#/alerts、#/case/AL000001、#/instance/S01-0001。 */
 export interface Route {
-  page: 'world' | 'overview' | 'alerts' | 'case' | 'instance' | 'tune' | 'report' | 'about';
+  page: 'world' | 'overview' | 'alerts' | 'case' | 'instance' | 'tune' | 'game' | 'red' | 'report' | 'about';
   id?: string;
   query: Record<string, string>;
 }
@@ -105,7 +118,7 @@ export function parseRoute(hash: string): Route {
     }
   }
   const page = parts[0] ?? 'world';
-  const pages: Route['page'][] = ['world', 'overview', 'alerts', 'case', 'instance', 'tune', 'report', 'about'];
+  const pages: Route['page'][] = ['world', 'overview', 'alerts', 'case', 'instance', 'tune', 'game', 'red', 'report', 'about'];
   if (!pages.includes(page as Route['page'])) return { page: 'world', query };
   const id = parts[1] && /^[A-Za-z0-9-]{1,20}$/.test(parts[1]) ? parts[1] : undefined;
   return { page: page as Route['page'], id, query };

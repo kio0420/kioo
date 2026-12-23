@@ -35,6 +35,8 @@ export interface TuneView {
   versions: SavedVersion[];
   versionName: string;
   worldLabel: string;
+  /** 告警佇列目前是不是用調過的規則。 */
+  applied?: boolean;
 }
 
 /** 參數值怎麼顯示：金額用萬，其他照原樣。 */
@@ -88,12 +90,14 @@ export function tuneView(v: TuneView): Raw {
   return html`
 <section class="card">
   <h1>規則調校實驗室</h1>
-  <p class="lead">打開或關掉規則、拖動參數滑桿，右邊的偵測率和告警量會跟著重算。只有改到的規則會重跑。每算一次就在取捨曲線上留一個點，看得出哪組參數比較好。這裡的調整不會改到告警佇列和成績單，那兩頁一直用預設規則。</p>
+  <p class="lead">打開或關掉規則、拖動參數滑桿，右邊的偵測率和告警量會跟著重算。只有改到的規則會重跑。每算一次就在取捨曲線上留一個點，看得出哪組參數比較好。按「套用到告警佇列」之前，告警佇列和成績單都用預設規則；套用之後會換成這裡的設定（判定紀錄不變）。</p>
   <div class="tn-toolbar">
     ${slider('tune-threshold', { k: 'threshold' }, THRESHOLD_RANGE, v.state.threshold, '告警門檻', `${v.state.threshold} 分`, '分數到這裡才算合格告警（預設 50）')}
     <div class="tn-actions">
       <button type="button" data-action="tune-reset">回到預設</button>
       <button type="button" data-action="tune-clear-history">清掉曲線上的點</button>
+      <button type="button" class="primary" data-action="tune-apply">套用到告警佇列</button>
+      ${v.applied ? html`<button type="button" data-action="tune-unapply">告警佇列改回預設規則</button>` : ''}
     </div>
   </div>
   <div class="tn-save">

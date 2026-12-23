@@ -4,9 +4,16 @@ import './style.css';
 import rulesJson from '../rules/default.json' with { type: 'json' };
 import type { RuleSet } from '../core/rules.ts';
 import { changedRules, defaultTune, normalizeTune, snap, tunedRuleSet, toYaml, THRESHOLD_RANGE, tunable, WEIGHT_RANGE, type Sweep, type TuneMetrics, type TuneResult, type TuneState } from '../core/tuning.ts';
+import { EXAMPLE_PLAN, normalizePlan, RED_RESOURCES, type RedCast, type RedPlan, type RedResult } from '../core/redteam.ts';
+import type { Hit } from '../core/rules.ts';
+import type { Alert } from '../core/scoring.ts';
+import type { Report } from '../core/eval.ts';
+import { decidedCount, gameBar, gameView, levelScore, migrateDispositions, redView, type LevelRecord, type RedCtx } from './game.ts';
+import { levelById } from './levels.ts';
 import { buildModel, type Model } from './model.ts';
 import { clampParams, DEFAULT_PARAMS, parseRoute, worldKey, type Computed, type Decision, type Dispositions, type WorldParams } from './state.ts';
 import { fmtParam, tuneResultsView, tuneView, sweepView, type HistoryPoint, type SavedVersion, type TuneView } from './tune-view.ts';
+import { raw } from './html.ts';
 import { aboutView, alertsView, caseView, emptyView, flowViewOf, instanceView, notFoundView, overviewView, reportView, shell, worldView } from './views.ts';
 
 const RULES = rulesJson as unknown as RuleSet;
@@ -16,6 +23,9 @@ const PARAMS_KEY = 'aml-sandbox:params';
 const ANSWER_KEY = 'aml-sandbox:answer';
 const TUNE_KEY = 'aml-sandbox:tune';
 const VERSIONS_KEY = 'aml-sandbox:versions';
+const LEVELS_KEY = 'aml-sandbox:levels';
+const RED_PLAN_KEY = 'aml-sandbox:red-plan';
+const RED_TEMPLATES_KEY = 'aml-sandbox:red-templates';
 
 function load<T>(key: string, fallback: T): T {
   try {
@@ -60,9 +70,26 @@ const openRules = new Set<string>();
 let versions: SavedVersion[] = loadVersions();
 let versionName = '我的規則集';
 
+// ---- 套用調過的規則、遊戲模式 ----
+let baseComputed: Computed | null = null;
+let applied = false;
+let applyBusy = false;
+let records = load<Record<string, LevelRecord>>(LEVELS_KEY, {});
+let finished = false;
+let redPlan: RedPlan = normalizePlan(load<unknown>(RED_PLAN_KEY, EXAMPLE_PLAN));
+let redCast: RedCast[] | null = null;
+let redResult: RedResult | null = null;
+let redBusy = false;
+let redErrors: string[] = [];
+let redTemplateIndex: number | null = null;
+type RedTemplate = RedCtx['templates'][number];
+let redTemplates: RedTemplate[] = loadTemplates();
+
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
 type WorkerMsg =
-  | { type: 'done'; id: number; computed: Computed; tune: TuneResult; baseline: TuneMetrics }
+  | { type: 'done'; id: number; computed: Computed; tune: TuneResult; baseline: TuneMetrics; cast: RedCast[] }
+  | { type: 'applied'; id: number; world: number; hits: Hit[]; alerts: Alert[]; report: Report }
+  | { type: 'red'; id: number; world: number; result: RedResult }
   | { type: 'tuned'; id: number; world: number; result: TuneResult }
   | { type: 'swept'; id: number; world: number; sweep: Sweep }
   | { type: 'error'; of?: string; id: number; world?: number; message: string };
@@ -89,9 +116,35 @@ worker.addEventListener('message', (e: MessageEvent) => {
     paintTune(true);
     return;
   }
-  if (msg.type === 'error' && (msg.of === 'tune' || msg.of === 'sweep')) {
+  if (msg.type === 'applied') {
+    if (msg.world !== runId || !baseComputed) return;
+    applyBusy = false;
+    applied = true;
+    const before = model?.alertById ?? new Map();
+    model = buildModel({ ...baseComputed, hits: msg.hits, alerts: msg.alerts, report: msg.report, contribution: undefined }, RULE_NAMES);
+    disp = migrateDispositions(disp, before, msg.alerts);
+    save(worldKey(params), disp);
+    render();
+    return;
+  }
+  if (msg.type === 'red') {
+    if (msg.world !== runId) return;
+    redBusy = false;
+    redResult = msg.result;
+    if (redTemplateIndex !== null && redTemplates[redTemplateIndex] && !msg.result.errors.length) {
+      redTemplates[redTemplateIndex].last = { score: msg.result.score, caught: msg.result.caught.length };
+      save(RED_TEMPLATES_KEY, redTemplates);
+    }
+    redTemplateIndex = null;
+    render();
+    if (parseRoute(location.hash).page === 'red') document.getElementById('red-result')?.scrollIntoView({ block: 'start' });
+    return;
+  }
+  if (msg.type === 'error' && msg.of && msg.of !== 'run') {
     if (msg.of === 'tune') tuneBusy = false;
-    else sweepBusy = false;
+    else if (msg.of === 'sweep') sweepBusy = false;
+    else if (msg.of === 'apply') applyBusy = false;
+    else if (msg.of === 'red') redBusy = false;
     error = `重算失敗：${msg.message}`;
     render();
     return;
@@ -102,8 +155,15 @@ worker.addEventListener('message', (e: MessageEvent) => {
     error = `產生失敗：${msg.message}`;
   } else {
     model = buildModel(msg.computed, RULE_NAMES);
+    baseComputed = msg.computed;
+    applied = false;
+    applyBusy = false;
+    redCast = msg.cast;
+    redResult = null;
+    redBusy = false;
     params = msg.computed.params;
     disp = load<Dispositions>(worldKey(params), {});
+    finished = load<boolean>(`${worldKey(params)}:done`, false) === true;
     error = null;
     tuneResult = msg.tune;
     baseline = msg.baseline;
@@ -131,24 +191,31 @@ function run(p: WorldParams): void {
   render();
 }
 
+/** 關卡進行中：答案模式關著。 */
+const locked = () => !!levelById(params.level) && !finished;
+const showAnswer = () => answer && !locked();
+
 function render(): void {
   const route = parseRoute(location.hash);
   let body;
   if (route.page === 'world') body = worldView(params, model, busy, error);
+  else if (route.page === 'game') body = gameView({ current: levelById(params.level), finished, model, disp, records, tuned: applied, busy });
   else if (route.page === 'about') body = aboutView();
   else if (!model) body = busy ? worldView(params, null, busy, error) : emptyView();
   else if (route.page === 'overview') body = overviewView(model);
-  else if (route.page === 'alerts') body = alertsView(model, route.query, disp, answer);
+  else if (route.page === 'alerts') body = alertsView(model, route.query, disp, showAnswer());
   else if (route.page === 'report') body = reportView(model, disp);
   else if (route.page === 'tune') body = tuneView(tuneCtx());
+  else if (route.page === 'red') body = redView(redCtx());
   else if (route.page === 'case') {
     const a = route.id ? model.alertById.get(route.id) : undefined;
-    body = a ? caseView(model, a, disp, { expanded: expandedOf(route.query), answer, ...flowViewOf(route.query) }) : notFoundView('這筆告警');
+    body = a ? caseView(model, a, disp, { expanded: expandedOf(route.query), answer: showAnswer(), ...flowViewOf(route.query) }) : notFoundView('這筆告警');
   } else {
     const inst = route.id ? model.instanceById.get(route.id) : undefined;
     body = inst ? instanceView(model, inst, expandedOf(route.query), flowViewOf(route.query)) : notFoundView('這個案子');
   }
-  app.innerHTML = shell(route, body, { answer, ready: !!model, busy });
+  const lv = levelById(params.level);
+  app.innerHTML = shell(route, body, { answer: showAnswer(), ready: !!model, busy, answerLocked: locked(), bar: model && lv ? gameBar(lv, finished, decidedCount(disp)) : applied ? raw('<p class="game-bar" role="status">告警佇列和成績單目前用的是調校實驗室調過的規則 · <a href="#/tune">回調校實驗室</a></p>') : '' });
   const key = `${route.page}/${route.id ?? ''}`;
   if (key !== lastPage) {
     lastPage = key;
@@ -189,6 +256,7 @@ function tuneCtx(): TuneView {
     versions,
     versionName,
     worldLabel: worldLabel(),
+    applied,
   };
 }
 
@@ -370,6 +438,136 @@ function tuneClick(action: string, el: Element): boolean {
   return true;
 }
 
+// ------------------------------------------------------------------ 遊戲模式
+
+function loadTemplates(): RedTemplate[] {
+  const raw0 = load<unknown>(RED_TEMPLATES_KEY, []);
+  if (!Array.isArray(raw0)) return [];
+  return raw0.slice(0, 30).map((t) => {
+    const x = (t && typeof t === 'object' ? t : {}) as Partial<RedTemplate>;
+    const plan = normalizePlan(x.plan);
+    const last = x.last && typeof x.last.score === 'number' && typeof x.last.caught === 'number' ? { score: x.last.score, caught: x.last.caught } : undefined;
+    return { name: String(x.name ?? plan.name).slice(0, 40), saved_at: String(x.saved_at ?? ''), plan, last };
+  });
+}
+
+function redCtx(): RedCtx {
+  return { plan: redPlan, cast: redCast, result: redResult, busy: redBusy, ready: !!model && !busy && params.months >= 3, tuned: changedRules(RULES, tune).length > 0 || tune.threshold !== 50, templates: redTemplates, errors: redErrors };
+}
+
+function saveRedPlan(): void {
+  save(RED_PLAN_KEY, redPlan);
+}
+
+function runRed(): void {
+  if (!model || redBusy) return;
+  redBusy = true;
+  redErrors = [];
+  worker.postMessage({ type: 'red', plan: redPlan, state: tune, id: ++tuneSeq, world: runId });
+  render();
+}
+
+function redName(): string {
+  const el = document.getElementById('red-name') as HTMLInputElement | null;
+  return (el?.value ?? redPlan.name).trim().slice(0, 40) || '我的金流';
+}
+
+function gameClick(action: string, el: Element): void {
+  if (action === 'level-start') {
+    const lv = levelById(el.getAttribute('data-level') ?? '');
+    if (!lv) return;
+    save(`${worldKey({ ...params, level: lv.id })}:done`, false);
+    save(worldKey({ ...params, level: lv.id }), {});
+    run({ ...params, level: lv.id });
+    location.hash = '#/game';
+  } else if (action === 'level-end') {
+    const lv = levelById(params.level);
+    if (!lv || !model) return;
+    if (!confirm('結束這一關？結束後會揭曉答案，判定就不再算分。')) return;
+    finished = true;
+    save(`${worldKey(params)}:done`, true);
+    const sc = levelScore(model, disp);
+    const prev = records[lv.id];
+    if (!prev || sc.points > prev.best || sc.stars > prev.stars) records[lv.id] = { best: Math.max(sc.points, prev?.best ?? -Infinity), stars: Math.max(sc.stars, prev?.stars ?? 0), at: new Date().toISOString() };
+    save(LEVELS_KEY, records);
+    render();
+  } else if (action === 'tune-apply') {
+    if (!model || applyBusy) return;
+    applyBusy = true;
+    worker.postMessage({ type: 'apply', state: tune, id: ++tuneSeq, world: runId });
+    const b = el as HTMLButtonElement;
+    b.disabled = true;
+    b.textContent = '套用中…';
+  } else if (action === 'tune-unapply') {
+    if (!baseComputed) return;
+    applied = false;
+    const before = model?.alertById ?? new Map();
+    model = buildModel(baseComputed, RULE_NAMES);
+    disp = migrateDispositions(disp, before, baseComputed.alerts);
+    save(worldKey(params), disp);
+    render();
+  } else if (action === 'red-add') {
+    const last = redPlan.steps[redPlan.steps.length - 1];
+    redPlan.steps.push(last ? { ...last, day: Math.min(RED_RESOURCES.days, last.day + 1) } : { day: 1, from: 'CASH', to: 'M1', amount: 1_000_000, count: 1, gap_hours: 0 });
+    saveRedPlan();
+    render();
+  } else if (action === 'red-del') {
+    redPlan.steps.splice(Number(el.getAttribute('data-i')), 1);
+    saveRedPlan();
+    render();
+  } else if (action === 'red-example') {
+    redPlan = normalizePlan(structuredClone(EXAMPLE_PLAN));
+    saveRedPlan();
+    render();
+  } else if (action === 'red-clear') {
+    redPlan = { name: '我的金流', steps: [] };
+    saveRedPlan();
+    render();
+  } else if (action === 'red-run') {
+    runRed();
+  } else if (action === 'red-save') {
+    redPlan.name = redName();
+    redTemplates.unshift({ name: redPlan.name, saved_at: new Date().toISOString(), plan: structuredClone(redPlan), last: redResult && !redResult.errors.length ? { score: redResult.score, caught: redResult.caught.length } : undefined });
+    redTemplates = redTemplates.slice(0, 30);
+    save(RED_TEMPLATES_KEY, redTemplates);
+    saveRedPlan();
+    render();
+  } else if (action === 'red-export') {
+    redPlan.name = redName();
+    const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
+    download(`aml-red-${stamp}.json`, JSON.stringify({ kind: 'aml-sandbox-red-plan', version: 1, ...redPlan }, null, 2) + '\n', 'application/json');
+  } else if (action === 'red-load' || action === 'red-rerun') {
+    const i = Number(el.getAttribute('data-index'));
+    const t = redTemplates[i];
+    if (!t) return;
+    redPlan = normalizePlan(structuredClone(t.plan));
+    saveRedPlan();
+    if (action === 'red-rerun') {
+      redTemplateIndex = i;
+      runRed();
+    } else render();
+  } else if (action === 'red-delete') {
+    redTemplates.splice(Number(el.getAttribute('data-index')), 1);
+    save(RED_TEMPLATES_KEY, redTemplates);
+    render();
+  }
+}
+
+function onRedEdit(el: HTMLInputElement | HTMLSelectElement): void {
+  const i = Number(el.getAttribute('data-i'));
+  const f = el.getAttribute('data-field') as keyof RedPlan['steps'][number];
+  const s = redPlan.steps[i];
+  if (!s || !f) return;
+  if (f === 'from' || f === 'to') s[f] = el.value;
+  else {
+    const v = Number(el.value);
+    if (Number.isFinite(v)) s[f] = f === 'gap_hours' ? v : Math.round(v);
+  }
+  saveRedPlan();
+  redResult = null;
+  render();
+}
+
 function expandedOf(q: Record<string, string>): string[] {
   return (q.x ?? '').split(',').filter((x) => /^A\d{7}$/.test(x)).slice(0, 12);
 }
@@ -392,6 +590,11 @@ app.addEventListener('click', (e) => {
   if (action === 'decide') {
     const id = el.getAttribute('data-id')!;
     const decision = el.getAttribute('data-decision') as Decision;
+    const lv = levelById(params.level);
+    if (lv && !finished && !disp[id] && decision !== '觀察' && decidedCount(disp) >= lv.budget) {
+      alert(`這一關最多判定 ${lv.budget} 件，已經用完了。可以改掉之前的判定，或到「藍隊關卡」結束這一關。`);
+      return;
+    }
     if (disp[id]?.decision === decision) delete disp[id];
     else disp[id] = { decision, at: new Date().toISOString() };
     save(worldKey(params), disp);
@@ -399,7 +602,7 @@ app.addEventListener('click', (e) => {
   } else if (action === 'expand') {
     expand(el);
   } else if (action) {
-    tuneClick(action, el);
+    if (!tuneClick(action, el)) gameClick(action, el);
   }
 });
 
@@ -431,6 +634,10 @@ app.addEventListener(
 
 app.addEventListener('change', (e) => {
   const el = e.target as HTMLInputElement;
+  if (el.getAttribute('data-action') === 'red-edit') {
+    onRedEdit(el);
+    return;
+  }
   if (el.getAttribute('data-action') === 'tune-enable') {
     const id = el.dataset.rule ?? '';
     if (tune.rules[id]) {

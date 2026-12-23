@@ -266,3 +266,20 @@ td.hm-hi { color: #fff; }
 .lanes .tx-cross { fill: var(--purple); }
 .lanes .tx.ev { stroke: var(--red); stroke-width: 2.5; fill-opacity: .95; }
 .all-inst { margin-top: .6rem; }
+
+/* ---- M9：遊戲模式 ---- */
+.game-bar { margin: 0; padding: .45rem 1.2rem; font-size: .88rem; background: var(--orange-soft); border-bottom: 1px solid var(--line); }
+.level-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .8rem; }
+.level-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; display: flex; flex-direction: column; }
+.level-card.is-on { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.level-card p { margin: .4rem 0; }
+.level-card button { margin-top: auto; align-self: flex-start; }
+.lv-top { display: flex; justify-content: space-between; gap: .5rem; }
+.lv-stars { color: var(--yellow); letter-spacing: .1em; white-space: nowrap; }
+.game-live { border-color: var(--accent); }
+.red-steps input, .red-steps select { font: inherit; padding: .2rem .3rem; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--text); }
+.red-steps .rs-in { width: 4.2rem; }
+.red-steps .rs-amt { width: 8.5rem; }
+.error-list { color: var(--red); margin: .4rem 0; padding-left: 1.2rem; }
+.red-result.r-bad { border-left: 4px solid var(--red); }
+.red-result.r-ok { border-left: 4px solid var(--green); }
