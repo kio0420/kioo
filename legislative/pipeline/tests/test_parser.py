@@ -114,6 +114,13 @@ class VoteBlocks(unittest.TestCase):
         self.assertEqual(vote["parseQuality"], "inferred-split")
         self.assertEqual(vote["ballots"], {"彭紹瑾": "Y", "陳振盛": "Y", "周清玉": "N"})
 
+    def test_missing_yes_header_only(self):
+        text = ("表決結果名單：\n表決結果：出席人數：3　　贊成人數：2　　反對人數：1　　棄權人數：0\n"
+                "彭紹瑾　　陳振盛\n反對：\n周清玉\n棄權：\n\n主席：散會。\n")
+        vote = parse_votes(text, roster_3110())[0]
+        self.assertEqual(vote["parseQuality"], "inferred-split")
+        self.assertEqual(vote["ballots"], {"彭紹瑾": "Y", "陳振盛": "Y", "周清玉": "N"})
+
     def test_category_without_stated_count(self):
         text = "表決結果名單：\n贊成：\n彭紹瑾　　陳振盛\n反對：\n周清玉\n棄權：\n\n主席：散會。\n"
         vote = parse_votes(text, roster_3110())[0]
@@ -128,6 +135,8 @@ class VoteBlocks(unittest.TestCase):
         self.assertEqual(classify_motion("贊成國民黨黨團再修正動議"), "re-amendment")
         self.assertEqual(classify_motion("贊成民進黨黨團修正動議"), "amendment")
         self.assertEqual(classify_motion("贊成本案逕付二讀"), "direct-second-reading")
+        self.assertEqual(classify_motion("內政委員會　保留332 國民黨黨團提案"), "budget")
+        self.assertEqual(classify_motion("變更議程(抽出動議) 國民黨黨團提議(4)"), "agenda")
         self.assertEqual(classify_motion(None), "other")
 
 

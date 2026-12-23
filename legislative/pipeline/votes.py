@@ -181,8 +181,9 @@ MOTION_TYPES = [
     ("amendment", ("修正動議",)),
     ("reconsider", ("復議",)),
     ("direct-second-reading", ("逕付二讀", "逕付第二讀會")),
-    ("agenda", ("議事日程", "程序委員會")),
     ("full", ("全案", "三讀", "第三讀會")),
+    ("budget", ("保留", "預算案", "預算")),  # 總預算案審查時對保留案、各黨團提案的表決
+    ("agenda", ("議事日程", "程序委員會", "變更議程", "改交", "報告事項", "討論事項", "增列")),
 ]
 
 
@@ -211,19 +212,23 @@ def parse_votes(text, roster: Roster):
         inferred = False
         cats = dict(block["categories"])
         if "_unlabeled" in cats:
-            # 沒有類別標題：照公報固定順序（贊成、反對、棄權）依各類人數切開，標成需人工檢查
+            # 漏了類別標題的名單（整個漏掉，或只漏了「贊成：」）：照公報固定順序（贊成、反對、棄權），
+            # 把名單依各類人數分給沒有名字的類別，標成需人工檢查
             names, unk = split_names(cats.pop("_unlabeled")["text"], roster)
             counts = block["meta"].get("counts", {})
-            want = [counts.get("yes") or 0, counts.get("no") or 0, counts.get("abstain") or 0]
-            if not unk and sum(want) == len(names):
+            empty = [c for c in ("贊成", "反對", "棄權")
+                     if not (cats.get(c) and cats[c].get("text", "").strip())]
+            want = {"贊成": counts.get("yes") or 0, "反對": counts.get("no") or 0, "棄權": counts.get("abstain") or 0}
+            take = [c for c in empty if want[c]]
+            if not unk and take and sum(want[c] for c in take) == len(names):
                 start = 0
-                for cat, k in zip(("贊成", "反對", "棄權"), want):
-                    cats[cat] = {"count": k, "names": names[start:start + k]}
-                    start += k
+                for c in take:
+                    cats[c] = {"count": want[c], "names": names[start:start + want[c]]}
+                    start += want[c]
                 inferred = True
             else:
                 unknown += unk
-                mismatch.append({"category": "無標題", "stated": sum(want), "parsed": len(names)})
+                mismatch.append({"category": "無標題", "stated": sum(want[c] for c in empty), "parsed": len(names)})
         for cat, data in cats.items():
             if "names" in data:
                 names, unk = data["names"], []

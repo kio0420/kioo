@@ -27,7 +27,7 @@ from lyapi import ApiError, Client  # noqa: E402
 from names import Roster  # noqa: E402
 from votes import meeting_id, parse_votes  # noqa: E402
 
-PARSER_VERSION = 3  # 2：以處理後文件為單位；3：沒寫人數的類別、漏了類別標題的名單
+PARSER_VERSION = 4  # 2：以處理後文件為單位；3：沒寫人數的類別、漏了類別標題的名單；4：預算案類型
 REVIEW_DIR = os.path.join(ROOT, "legislative", "review")
 PROBE_DIR = os.path.join(HERE, "probe")
 
