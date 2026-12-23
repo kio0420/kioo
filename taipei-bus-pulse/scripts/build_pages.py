@@ -12,7 +12,7 @@ web-beta/stats-data/ after a sanity check. With --stats-data=DIR a newer export 
 weekday sampling of tbp-sample.yml, fetched by deploy.yml) is used instead when it passes the
 same check; DIR may hold weekday/ and weekend/ exports, published in stats-data/ and
 stats-data-weekend/. The committed sample is always published in stats-data-sample/ as well
-and the page offers every set it finds. With --analysis-data=DIR (gamma only) the newer
+and the page offers every set it finds. With --analysis-data=DIR (beta and gamma) the newer
 results of the 資料分析 page in DIR (recomputed every day by tbp-analysis.yml on main, fetched
 by deploy.yml) replace the committed web-gamma/analysis/ files that they pass a sanity check.
 
@@ -26,6 +26,10 @@ Moves between the copies (they differ only in their labels after each move):
 - 2026-12-23: the beta (new look, 資料分析 page, 等時圈, 分段車速, 常用站牌 / 到站提醒 / 異常警示)
   went into the main copy web/; the main copy now publishes the same analysis results as the
   beta. The beta and the main copy differ only in their labels.
+- 2026-12-23: the gamma's smallest features went into web-beta/ (BETA_TESTING): clicking a
+  route stop on the map, the 今天表定 box and bus types, the 可及性地圖, the planner's slow
+  times (analysis/trip-range.json), the 白話摘要 slot and the daily recomputed analysis results.
+  The beta now differs from the main copy in those files (tests/test_build_pages.py).
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -92,16 +96,21 @@ GAMMA_ONLY = (
     "mrt-stations.json",
     "mrt-station.js",
     "mrt-card.js",
-    "bus-schedule.js",
 )
-# The beta's new look (2026-12-17) adds nav.js, the section links of stats/analysis.
-BETA_FILES = (*GAMMA_FILES, "nav.js")
-# Since 2026-12-23 the main copy has everything the beta has.
-MAIN_FILES = BETA_FILES
+# Moved from the gamma into the beta on 2026-12-23, not yet in the main copy: the 今天表定 box
+# and bus types (bus-schedule.js; the stop click, 可及性地圖 and slow times live in files that
+# every copy has).
+BETA_TESTING = ("bus-schedule.js",)
+# Since 2026-12-23 the main copy has the beta's new look; nav.js is the section links of
+# stats/analysis.
+MAIN_FILES = (*GAMMA_FILES, "nav.js")
+BETA_FILES = (*MAIN_FILES, *BETA_TESTING)
 ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; all copies share it
 GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
+# The planner's slow times (gamma 2026-12-18, beta 2026-12-23).
+BETA_ANALYSIS = ("trip-range.json",)
 # Testing on gamma only (2026-12-18): posted versus actual headways.
-GAMMA_ONLY_ANALYSIS = ("headway.json", "trip-range.json")  # trip-range: the planner's slow times
+GAMMA_ONLY_ANALYSIS = ("headway.json",)
 # The plain-language summary written by a local model (scripts/llm_summary.py), committed by
 # hand; the page shows nothing when it is not there.
 OPTIONAL_ANALYSIS = ("summary.json",)
@@ -311,16 +320,22 @@ def build(
     api_base = api_base.strip().rstrip("/")
     out.mkdir(parents=True, exist_ok=True)
     web = WEB_GAMMA if gamma else WEB_BETA if beta else WEB
-    for name in (*GAMMA_FILES, *GAMMA_ONLY) if gamma else BETA_FILES if beta else MAIN_FILES:
+    gamma_files = (*GAMMA_FILES, *BETA_TESTING, *GAMMA_ONLY)
+    for name in gamma_files if gamma else BETA_FILES if beta else MAIN_FILES:
         shutil.copyfile(web / name, out / name)
     # Every copy has the 資料分析 page (the main copy since 2026-12-23): results of
     # tbp-analysis.yml (src/tbp/analysis/gamma.py); the page says if one is gone.
     (out / "analysis").mkdir(exist_ok=True)
-    names = (*GAMMA_ANALYSIS, *GAMMA_ONLY_ANALYSIS, *OPTIONAL_ANALYSIS)
-    for name in names if gamma else GAMMA_ANALYSIS:
+    if gamma:
+        names = (*GAMMA_ANALYSIS, *BETA_ANALYSIS, *GAMMA_ONLY_ANALYSIS, *OPTIONAL_ANALYSIS)
+    elif beta:
+        names = (*GAMMA_ANALYSIS, *BETA_ANALYSIS, *OPTIONAL_ANALYSIS)
+    else:
+        names = GAMMA_ANALYSIS
+    for name in names:
         src = ANALYSIS_SRC / name
-        # Gamma (2026-12-18, testing): newer results recomputed every day on main.
-        if gamma and analysis_src and valid_analysis(analysis_src / name):
+        # Gamma (2026-12-18) and beta (2026-12-23): newer results recomputed every day on main.
+        if (gamma or beta) and analysis_src and valid_analysis(analysis_src / name):
             src = analysis_src / name
             print(f"analysis/{name}: newer results")
         if src.is_file():

@@ -159,7 +159,8 @@ async function main() {
   const busCount = dirs.length;
   for (const name of ["mrt-trtc.json", "rail-extra.json"]) {
     if (existsSync(join(site, name))) dirs.push(...mrtRouteDirs(read(name)));
-    else notes.push(`沒有 ${name}`);
+    // The beta copy has no light rail or Airport MRT (rail-extra.json): not a missing file.
+    else if (name === "mrt-trtc.json") notes.push(`沒有 ${name}`);
   }
   const net = buildNetwork(dirs);
   const segs = new Map();
