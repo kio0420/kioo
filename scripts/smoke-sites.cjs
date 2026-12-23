@@ -568,6 +568,12 @@ async function main() {
       await p.waitForSelector('#rc-body .rc-say li', { timeout: 15000 });
       check(/307/.test(await p.innerText('#rc-body .bun-head')), `${name} analysis: route card shows 307`);
       check((await p.locator('#rc-body table tbody tr').count()) > 0, `${name} analysis: route card table`);
+      // 表定和實際班距 and 實際平均等車時間 (gamma, beta since 2026-12-23): figures and route lists
+      await p.waitForSelector('#hw-kpis .kpi', { timeout: 15000 });
+      await p.waitForSelector('#hw-bins svg', { timeout: 15000 });
+      check((await p.locator('#hw-worst table tbody tr').count()) > 0, `${name} analysis: headway route list`);
+      await p.waitForSelector('#wt-kpis .kpi', { timeout: 15000 });
+      check((await p.locator('#wt-worst table tbody tr').count()) > 0, `${name} analysis: wait route list`);
     }
     if (name !== 'bus main') {
       // 白話摘要 (gamma, beta since 2026-12-23): hidden until a summary.json is committed (scripts/llm_summary.py)
