@@ -23,6 +23,9 @@ Moves between the copies (they differ only in their labels after each move):
   gamma publish the same analysis results, from web-gamma/analysis/ (tbp-analysis.yml).
 - 2026-12-17: the beta got a new look (index/stats/analysis HTML and CSS, nav.js for the
   section links); its scripts and data files are still the gamma's.
+- 2026-12-23: the beta (new look, 資料分析 page, 等時圈, 分段車速, 常用站牌 / 到站提醒 / 異常警示)
+  went into the main copy web/; the main copy now publishes the same analysis results as the
+  beta. The beta and the main copy differ only in their labels.
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -53,8 +56,8 @@ from urllib.parse import urlsplit
 WEB = Path(__file__).resolve().parents[1] / "web"
 WEB_BETA = Path(__file__).resolve().parents[1] / "web-beta"
 WEB_GAMMA = Path(__file__).resolve().parents[1] / "web-gamma"
-# Since 2026-12-17 the main copy has the trip planner and the stats page (the beta of 12-16).
-MAIN_FILES = (
+# The trip planner and the stats page (in the main copy since 2026-12-17).
+BASE_FILES = (
     "index.html",
     "app.js",
     "style.css",
@@ -69,7 +72,7 @@ MAIN_FILES = (
 # Since 2026-12-17 the beta holds everything the gamma copy had: the 資料分析 page,
 # 常用站牌 / 到站提醒 / 異常警示 and the analysis results (analysis/).
 GAMMA_FILES = (
-    *MAIN_FILES,
+    *BASE_FILES,
     "analysis.html",
     "analysis.js",
     "analysis.css",
@@ -93,7 +96,9 @@ GAMMA_ONLY = (
 )
 # The beta's new look (2026-12-17) adds nav.js, the section links of stats/analysis.
 BETA_FILES = (*GAMMA_FILES, "nav.js")
-ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; beta and gamma share it
+# Since 2026-12-23 the main copy has everything the beta has.
+MAIN_FILES = BETA_FILES
+ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; all copies share it
 GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
 # Testing on gamma only (2026-12-18): posted versus actual headways.
 GAMMA_ONLY_ANALYSIS = ("headway.json", "trip-range.json")  # trip-range: the planner's slow times
@@ -308,20 +313,20 @@ def build(
     web = WEB_GAMMA if gamma else WEB_BETA if beta else WEB
     for name in (*GAMMA_FILES, *GAMMA_ONLY) if gamma else BETA_FILES if beta else MAIN_FILES:
         shutil.copyfile(web / name, out / name)
-    if beta or gamma:
-        # Results of tbp-analysis.yml (src/tbp/analysis/gamma.py); the page says if one is gone.
-        (out / "analysis").mkdir(exist_ok=True)
-        names = (*GAMMA_ANALYSIS, *GAMMA_ONLY_ANALYSIS, *OPTIONAL_ANALYSIS)
-        for name in names if gamma else GAMMA_ANALYSIS:
-            src = ANALYSIS_SRC / name
-            # Gamma (2026-12-18, testing): newer results recomputed every day on main.
-            if gamma and analysis_src and valid_analysis(analysis_src / name):
-                src = analysis_src / name
-                print(f"analysis/{name}: newer results")
-            if src.is_file():
-                shutil.copyfile(src, out / "analysis" / name)
-            elif name not in OPTIONAL_ANALYSIS:
-                print(f"::warning::analysis/{name} missing", file=sys.stderr)
+    # Every copy has the 資料分析 page (the main copy since 2026-12-23): results of
+    # tbp-analysis.yml (src/tbp/analysis/gamma.py); the page says if one is gone.
+    (out / "analysis").mkdir(exist_ok=True)
+    names = (*GAMMA_ANALYSIS, *GAMMA_ONLY_ANALYSIS, *OPTIONAL_ANALYSIS)
+    for name in names if gamma else GAMMA_ANALYSIS:
+        src = ANALYSIS_SRC / name
+        # Gamma (2026-12-18, testing): newer results recomputed every day on main.
+        if gamma and analysis_src and valid_analysis(analysis_src / name):
+            src = analysis_src / name
+            print(f"analysis/{name}: newer results")
+        if src.is_file():
+            shutil.copyfile(src, out / "analysis" / name)
+        elif name not in OPTIONAL_ANALYSIS:
+            print(f"::warning::analysis/{name} missing", file=sys.stderr)
     sample = WEB_BETA / STATS_DIR  # every copy publishes the beta's committed sample
     # The committed sample stays available in stats-data-sample/ (the page can switch to it);
     # stats-data/ gets the newer export (e.g. from tbp-sample.yml) when there is a valid one,

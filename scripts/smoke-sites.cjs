@@ -7,7 +7,7 @@
 //   - the ancient-world what-if page plays rounds against a mock OpenAI-compatible API (/mock-llm/v1)
 //   - the horoscope site works at 360 px, from the keyboard and offline, with no request for birth data
 //   - the bus map (main, beta and gamma copies) explains a missing map instead of hanging; the
-//     beta and gamma analysis pages draw their result files
+//     main, beta and gamma analysis pages draw their result files
 // External requests (fonts, map tiles, open data) are blocked so the test is offline.
 //
 // Usage: node scripts/smoke-sites.cjs dist
@@ -448,8 +448,8 @@ async function main() {
     }
     check(p.errors.length === 0, `${name}: no page errors ${p.errors.length ? JSON.stringify(p.errors.slice(0, 2)) : ''}`);
   }
-  // beta and gamma 資料分析 page: draws the three committed result files
-  for (const [name, dir] of [['bus beta', 'taipei-bus-pulse-beta/'], ['bus gamma', 'taipei-bus-pulse-gamma/']]) {
+  // 資料分析 page (main since 2026-12-23, beta, gamma): draws the three committed result files
+  for (const [name, dir] of [['bus main', 'taipei-bus-pulse/'], ['bus beta', 'taipei-bus-pulse-beta/'], ['bus gamma', 'taipei-bus-pulse-gamma/']]) {
     p = await page();
     await p.goto(base + dir + 'analysis.html');
     await p.waitForSelector('#own-kpis .kpi', { timeout: 15000 });
