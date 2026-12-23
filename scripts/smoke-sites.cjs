@@ -463,7 +463,9 @@ async function main() {
       await p.waitForSelector('#rc-body .rc-say li', { timeout: 15000 });
       check(/307/.test(await p.innerText('#rc-body .bun-head')), `${name} analysis: route card shows 307`);
       check((await p.locator('#rc-body table tbody tr').count()) > 0, `${name} analysis: route card table`);
-      // 白話摘要: hidden until a summary.json is committed (scripts/llm_summary.py)
+    }
+    if (name !== 'bus main') {
+      // 白話摘要 (gamma, beta since 2026-12-23): hidden until a summary.json is committed (scripts/llm_summary.py)
       check(await p.locator('#ai-summary').isHidden() || /白話摘要/.test(await p.innerText('#ai-summary')), `${name} analysis: summary box hidden or filled`);
     }
     clean(p, `${name} analysis`);

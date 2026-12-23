@@ -15,6 +15,11 @@ import {
   indexSegments,
   reachable,
   isochroneCells,
+  indexTripRange,
+  periodOfMin,
+  slowTotal,
+  accessFeatures,
+  ACCESS_BREAKS,
   DEFAULTS,
 } from "./planner.js";
 
@@ -23,6 +28,8 @@ const WALK_COLOR = "#5d6b7c";
 // Gamma: isochrone bands (15 / 30 / 45 minutes), darkest for the nearest.
 const ISO_BANDS = [900, 1800, 2700];
 const ISO_COLORS = ["#2b8a3e", "#f59f00", "#e8590c"];
+// 可及性地圖 classes (few to many km² within 30 minutes), light to dark.
+const ACCESS_COLORS = ["#fde0c5", "#facba6", "#f59e72", "#e8590c", "#a33c06"];
 const FIELDS = { o: { badge: "A", name: "起點" }, d: { badge: "B", name: "終點" } };
 
 const minutes = (sec) => Math.max(1, Math.round(sec / 60));
@@ -64,7 +71,29 @@ export function initPlanner(ctx) {
     map.addSource("plan-walk", { type: "geojson", data: emptyFc() });
     map.addSource("plan-pts", { type: "geojson", data: emptyFc() });
     map.addSource("plan-iso", { type: "geojson", data: emptyFc() });
+    map.addSource("plan-access", { type: "geojson", data: emptyFc() });
     const before = map.getLayer("buses") ? "buses" : undefined;
+    map.addLayer(
+      {
+        id: "plan-access",
+        type: "fill",
+        source: "plan-access",
+        paint: {
+          "fill-color": ["match", ["get", "cls"], 0, ACCESS_COLORS[0], 1, ACCESS_COLORS[1], 2, ACCESS_COLORS[2], 3, ACCESS_COLORS[3], ACCESS_COLORS[4]],
+          "fill-opacity": 0.55,
+          "fill-outline-color": "rgba(255,255,255,0.6)",
+        },
+      },
+      before,
+    );
+    map.on("click", "plan-access", (e) => {
+      const f = e.features?.[0];
+      if (!f || S.pick) return; // picking A or B on the map comes first
+      new maplibregl.Popup({ offset: 6 })
+        .setLngLat(e.lngLat)
+        .setText(`從這一格出發，${S.access?.minutes ?? 30} 分鐘內約可到 ${f.properties.km2} 平方公里、${f.properties.stops} 個站牌`)
+        .addTo(map);
+    });
     map.addLayer(
       {
         id: "plan-iso",
@@ -138,10 +167,12 @@ export function initPlanner(ctx) {
     map.getSource("plan-pts").setData({ type: "FeatureCollection", features: pts });
   }
   const setIso = (features) => map.getSource("plan-iso")?.setData({ type: "FeatureCollection", features });
+  const setAccess = (features) => map.getSource("plan-access")?.setData({ type: "FeatureCollection", features });
   const clearDrawing = () => {
     S.drawToken++;
     setSources([], [], []);
     setIso([]);
+    setAccess([]);
   };
 
   // ------------------------------------------------------------ markers and points
@@ -339,15 +370,23 @@ export function initPlanner(ctx) {
     }
     return null;
   }
+  // How much longer rides and waits are when slow (資料分析頁的 trip-range.json).
+  function loadTripRange() {
+    S.rangeLoad ??= fetch("./analysis/trip-range.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((j) => (j ? { ...indexTripRange(j), days: Array.isArray(j.days) ? j.days.length : 0 } : null))
+      .catch(() => null);
+    return S.rangeLoad;
+  }
   // The trip's hour, the average speed and, where there is data, each segment's own speed.
   async function speedModel(clock) {
-    const [speed, seg] = await Promise.all([loadSpeed(clock), loadSegments(clock)]);
+    const [speed, seg, range] = await Promise.all([loadSpeed(clock), loadSegments(clock), loadTripRange()]);
     // The stats speed is straight-line distance between stops over time, while ride
     // distances already include the rideDetour factor: scale it so it is not counted twice.
     const speedKmh = speed ? speed.kmh * DEFAULTS.rideDetour : DEFAULTS.speedKmh;
     const hour = Math.floor(clock.min / 60) % 24;
     const rideCum = seg ? segmentRideCum(seg.segs, hour, speedKmh / DEFAULTS.rideDetour) : undefined;
-    return { speed, speedKmh, rideCum, segs: seg?.segs ?? null };
+    return { speed, speedKmh, rideCum, segs: seg?.segs ?? null, range };
   }
   // Share of the shown bus segments that rode at their own measured speed.
   function segShare(opts, model) {
@@ -568,11 +607,74 @@ export function initPlanner(ctx) {
     ].join("；");
   }
 
+  // 可及性地圖. How many km² each square kilometre reaches within 30 minutes, worked
+  // out when the site was built (scripts/build_access.mjs), drawn as coloured squares.
+  async function runAccess() {
+    const my = ++S.token;
+    clearResults();
+    setMsg("載入可及性地圖中…", "info");
+    let d;
+    try {
+      const res = await fetch("./access.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error(String(res.status));
+      d = await res.json();
+    } catch (err) {
+      if (my === S.token) setMsg(`可及性地圖資料載入失敗（${err.message}），網站下次更新後再試`, "warn");
+      return;
+    }
+    if (my !== S.token) return;
+    const feats = accessFeatures(d);
+    if (!feats.length) {
+      setMsg("可及性地圖沒有資料", "warn");
+      return;
+    }
+    S.access = d;
+    setMsg("");
+    const mins = d.minutes ?? 30;
+    const b = ACCESS_BREAKS;
+    const labels = [`不到 ${b[0]}`, ...b.slice(0, -1).map((x, i) => `${x}–${b[i + 1]}`), `${b.at(-1)} 以上`];
+    const counts = labels.map((_, i) => feats.filter((f) => f.properties.cls === i).length);
+    const km = feats.map((f) => f.properties.km2).sort((x, y) => x - y);
+    const median = km[Math.floor(km.length / 2)];
+    $("pl-results").innerHTML =
+      `<li class="pl-iso-row"><b>各地 ${mins} 分鐘內能到多大範圍</b><span>中位數約 ${median} 平方公里</span></li>` +
+      labels
+        .map((l, i) => `<li class="pl-iso-row"><span class="pl-iso-sw acc-${i}" aria-hidden="true"></span><b>${l} 平方公里</b><span>${counts[i]} 格</span></li>`)
+        .reverse()
+        .join("");
+    if (ctx.mapUsable()) {
+      await layersReady;
+      if (my !== S.token) return;
+      setAccess(feats);
+      let w = Infinity;
+      let so = Infinity;
+      let e = -Infinity;
+      let n = -Infinity;
+      for (const f of feats) {
+        const [[x0, y0], , [x1, y1]] = f.geometry.coordinates[0];
+        w = Math.min(w, x0);
+        so = Math.min(so, y0);
+        e = Math.max(e, x1);
+        n = Math.max(n, y1);
+      }
+      map.fitBounds([[w, so], [e, n]], { padding: 40, duration: 600 });
+    }
+    const note = $("pl-note");
+    note.hidden = false;
+    note.textContent = [
+      `每一格約 ${(d.grid_m ?? 1000) / 1000} 公里見方，以格子中心${d.clock ?? "平日 08:00 出發"}，${mins} 分鐘內走路、搭公車和捷運（最多轉乘兩次）能到的面積計算`,
+      "候車時間依各路線公告的首末班和班距估算，乘車時間用實測的站間車速，和等時圈的算法相同",
+      `點方格可以看數字；資料在 ${String(d.generated_at ?? "").slice(0, 10)} 網站更新時算好`,
+      ...(Array.isArray(d.notes) ? d.notes.map(String) : []),
+    ].join("；");
+  }
+
   function render(r, final, model, dep) {
     const speed = model.speed;
     const opts = r.options.slice(0, SHOW_OPTIONS);
     S.options = opts;
     S.dep = dep;
+    S.range = model.range ?? null;
     const lines = [];
     if (r.status === "same") {
       lines.push("起點和終點幾乎在同一個地方，不需要搭車");
@@ -609,6 +711,9 @@ export function initPlanner(ctx) {
       parts.push("捷運乘車、候車和站內轉乘時間依臺北捷運公司公布的站間時間、班距和轉乘時間估算，營運時間以 06:00 到 24:00 計");
       if (rides.some((l) => (l.alts ?? [l]).some((a) => a.estimated))) parts.push("環狀線的班距是估計值");
     }
+    if (S.range && opts.some((x) => slowOf(x))) {
+      parts.push(`「慢的時候」是近 ${S.range.days} 天取樣中較慢的一成情況：公車乘車時間用同路線（沒有資料的用同城市）實測的塞車倍數，候車用實際班距算的等車時間`);
+    }
     if (opts.some((x) => x.transfers)) parts.push("排序時每轉乘一次多算 5 分鐘，直達優先");
     parts.push("步行以直線距離換算");
     if (opts.some((x) => !x.walkOnly)) parts.push(dep.now ? (final ? "已套用即時到站資訊" : "取得即時到站資訊中…") : `出發時間 ${clockText(dep.clock.min)}（${dep.clock.holiday ? "假日" : "平日"}），不套用即時到站`);
@@ -617,6 +722,13 @@ export function initPlanner(ctx) {
     note.textContent = parts.join("；");
     if (opts.length) selectOption(0, { fit: S.lastFitToken !== S.token });
     S.lastFitToken = S.token;
+  }
+
+  // The slow total of an option, when it is at least a minute longer.
+  function slowOf(opt) {
+    if (!S.range || !S.dep) return null;
+    const r = slowTotal(opt, S.range, periodOfMin(S.dep.clock.min));
+    return r && r.extra >= 60 ? r : null;
   }
 
   function waitText(l, walkIn) {
@@ -678,9 +790,11 @@ export function initPlanner(ctx) {
       })
       .join("");
     const badge = opt.fastest ? '<span class="pl-fast">最快</span>' : "";
+    const slowSec = slowOf(opt)?.sec;
+    const slow = slowSec ? `<span class="pl-slow">慢的時候約 ${minutes(slowSec)} 分</span>` : "";
     return (
       `<li><button type="button" class="pl-opt" data-i="${i}" aria-pressed="false">` +
-      `<div class="pl-sum"><b>${minutes(opt.total)} 分</b>${badge}<span>${opt.transfers ? `轉乘 ${opt.transfers} 次` : "直達"}・步行 ${minutes(opt.walkSec)} 分${arrive}</span></div>` +
+      `<div class="pl-sum"><b>${minutes(opt.total)} 分</b>${badge}<span>${opt.transfers ? `轉乘 ${opt.transfers} 次` : "直達"}・步行 ${minutes(opt.walkSec)} 分${arrive}</span>${slow}</div>` +
       `${steps}</button></li>`
     );
   }
@@ -771,6 +885,7 @@ export function initPlanner(ctx) {
     if (S.pts.o) runIso();
     else setMsg("請先設定起點（A）", "warn");
   });
+  $("pl-access").addEventListener("click", runAccess);
   $("pl-go").addEventListener("click", () => {
     if (S.pts.o && S.pts.d) runPlan();
     else setMsg("請先設定起點和終點", "warn");

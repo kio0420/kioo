@@ -479,3 +479,22 @@ ul.list li.x-fav-row button.x-del { position: absolute; right: 12px; top: 10px; 
 @media (prefers-reduced-motion: no-preference) {
   .btn, .appbar a, ul.list li button { transition: background-color 0.15s, color 0.15s; }
 }
+
+/* Moved from the gamma copy (2026-12-23): a route stop clicked on the map, the 可及性地圖
+   legend, the planner's slow times and the 今天表定 box under the route name. */
+.stops li.picked { background: var(--accent-weak); box-shadow: inset 3px 0 0 var(--accent); }
+.pl-iso-sw.acc-0 { background: #fde0c5; }
+.pl-iso-sw.acc-1 { background: #facba6; }
+.pl-iso-sw.acc-2 { background: #f59e72; }
+.pl-iso-sw.acc-3 { background: #e8590c; }
+.pl-iso-sw.acc-4 { background: #a33c06; }
+.pl-sum .pl-slow { color: var(--warn-text); }
+.route-sched { margin-top: 8px; font-size: 13px; border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 10px; }
+.route-sched summary { cursor: pointer; color: var(--muted); }
+.route-sched .rs-row { margin: 6px 0; }
+.route-sched .rs-name { font-weight: 600; margin-bottom: 2px; }
+.route-sched .rs-time { display: inline-block; margin: 0 6px 2px 0; padding: 1px 6px; border-radius: 4px; background: var(--accent-weak); font-variant-numeric: tabular-nums; }
+.route-sched .rs-time.last { background: var(--warn-bg); color: var(--warn-text); }
+.route-sched .rs-bands { margin: 0; padding-left: 18px; font-variant-numeric: tabular-nums; }
+.route-sched .rs-bands li.now { font-weight: 600; }
+.route-sched .rs-note, .route-sched .rs-none { color: var(--muted); margin: 4px 0; }

@@ -10,7 +10,7 @@
 <meta name="description" content="雙北（臺北市、新北市）公車即時位置地圖：搜尋路線、查看各站預估到站時間。資料來源：臺北市公共運輸處。" />
 <title>臺北公車脈動（測試版）</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous" />
-<link rel="stylesheet" href="./style.css?v=20261217" />
+<link rel="stylesheet" href="./style.css?v=20261223" />
 </head>
 <body>
 <!-- Icons: Tabler Icons 3.59.0 (MIT License, Copyright (c) 2020-2026 Paweł Kuna), same set as /ui-reference/kit/ -->
@@ -48,6 +48,7 @@
       </div>
       <p id="stops-note" class="snapshot-note" role="status" hidden></p>
       <p id="route-alert" class="snapshot-note" role="status" hidden></p>
+      <details id="route-sched" class="route-sched" hidden><summary></summary><div class="rs-body"></div></details>
     </div>
     <section id="planner" aria-label="路線規劃" hidden>
       <div class="pl-form">
@@ -72,7 +73,7 @@
           <select id="pl-when" aria-label="出發時間"><option value="now">現在出發</option><option value="at">自訂出發時間</option></select>
           <input id="pl-at" type="datetime-local" aria-label="出發日期和時間" hidden />
         </div>
-        <div class="pl-main-acts"><button id="pl-go" class="btn primary" type="button">規劃</button><button id="pl-iso" class="btn" type="button" title="從起點 A 出發，15、30、45 分鐘能到的範圍">等時圈</button><button id="pl-close" class="btn" type="button">關閉</button></div>
+        <div class="pl-main-acts"><button id="pl-go" class="btn primary" type="button">規劃</button><button id="pl-iso" class="btn" type="button" title="從起點 A 出發，15、30、45 分鐘能到的範圍">等時圈</button><button id="pl-access" class="btn" type="button" title="各地 30 分鐘內能到多大範圍">可及性地圖</button><button id="pl-close" class="btn" type="button">關閉</button></div>
       </div>
       <p id="pl-msg" class="pl-msg" role="status" hidden></p>
       <ul id="pl-results" class="list pl-list"></ul>
