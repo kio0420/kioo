@@ -266,7 +266,8 @@ export function render(): void {
             const lo = Math.min(...ns), hi = Math.max(...ns);
             return lo === hi ? String(lo) : `${lo}–${hi}`;
           })(),
-        })) : null));
+        })) : null,
+        h('p', { class: 'small' }, h('a', { href: 'ideologies.html' }, t('allIdeo', { n: ideologies.length })))));
 
       const figs = matchFigures(scores, figures, 3, axes);
       const dis = figureDisclaimer();
@@ -283,6 +284,7 @@ export function render(): void {
         h('p', { class: 'notice small', role: 'note' },
           h('strong', null, t('figNote')), ' ', pick(dis.zh, dis.en)),
         figs.some(({ figure }) => figure.photo) ? h('p', { class: 'muted small', id: 'fig-photo-note' }, t('figPhotoNote')) : null,
+        h('p', { class: 'small' }, h('a', { href: 'figures.html' }, t('allFig', { n: figures.length }))),
         categorySection(scores, figures, axes)));
 
       const cty = countrySection(scores, countries, axes, countryDisclaimer());

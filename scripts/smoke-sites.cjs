@@ -138,9 +138,26 @@ async function main() {
   check((await p.locator('.mode-card').count()) === 3 && (await p.locator('.cat-card').count()) === 4, '12axes: home shows 3 version cards and 4 axis areas');
   check((await p.locator('.cat-card li').count()) === 12, '12axes: axis overview lists 12 axes');
   check(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), '12axes: home has no sideways scrolling');
+  // list pages: every ideology listed and searchable; figures page in pages of 48 with a country filter
+  await p.goto(base + 'ideologies.html');
+  const nIdeo = await p.locator('#ideo-list > li').count();
+  check(nIdeo >= 50, `12axes: ideology list shows all ideologies (${nIdeo})`);
+  await p.fill('#ideo-q', 'zzzz-no-match');
+  check((await p.locator('#ideo-list > li:visible').count()) === 0, '12axes: ideology search filters the list');
+  await p.goto(base + 'figures.html');
+  check((await p.locator('#fig-list > li').count()) === 48, '12axes: figure list shows the first 48');
+  await p.click('#fig-more');
+  check((await p.locator('#fig-list > li').count()) === 96, '12axes: figure list shows more on request');
+  await p.selectOption('#fig-country', '台灣');
+  const nTw = await p.locator('#fig-list > li').count();
+  check(nTw > 0 && nTw < 48, `12axes: figure country filter (${nTw})`);
+  await p.locator('#fig-list details summary').first().click();
+  check((await p.locator('#fig-list .coord').count()) > 0, '12axes: figure coordinates open');
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), '12axes: figures page has no sideways scrolling');
+  clean(p, '12axes lists');
   if (process.env.SMOKE_SHOTS) {
     fs.mkdirSync(process.env.SMOKE_SHOTS, { recursive: true });
-    for (const [pg, q] of [['axes', ''], ['taiwan', ''], ['quiz', '?mode=mini']]) {
+    for (const [pg, q] of [['axes', ''], ['taiwan', ''], ['quiz', '?mode=mini'], ['ideologies', ''], ['figures', '']]) {
       await p.goto(base + pg + '.html' + q);
       await p.screenshot({ path: path.join(process.env.SMOKE_SHOTS, `axes-${pg}.png`), fullPage: true });
     }
