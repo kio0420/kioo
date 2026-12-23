@@ -4,7 +4,7 @@ import { getLang, initLang, setLang, t } from './i18n';
 import { SITES } from './sites';
 
 export interface PageOpts {
-  nav?: 'hub' | 'home' | 'tw' | 'method' | 'credits' | 'quiz' | 'result';
+  nav?: 'hub' | 'home' | 'tw' | 'method' | 'credits' | 'quiz' | 'result' | 'ideo' | 'fig';
   render: (main: HTMLElement) => void;
   title?: () => string;
   /** Taiwan edition page: applies the `.theme-tw` flavour (grille background etc.). */
@@ -39,6 +39,8 @@ export function mountPage(opts: PageOpts): void {
     const navLinks = h('nav', { class: 'nav', id: 'site-nav', 'aria-label': 'Main' },
       isHub ? null : [
         link('axes.html', 'navHome', 'home', '🧭'),
+        link('ideologies.html', 'navIdeo', 'ideo', '📚'),
+        link('figures.html', 'navFig', 'fig', '👥'),
         link('taiwan.html', 'navTw', 'tw', '🧋'),
         link('method.html', 'navMethod', 'method', '📐'),
         link('credits.html', 'navCredits', 'credits', '📜'),

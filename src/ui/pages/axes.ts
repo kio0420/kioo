@@ -25,8 +25,8 @@ export function render(): void {
           h('h1', null, t('heroTitle')),
           h('p', { class: 'lead' }, t('heroLead', { ideologies: ideologies.length, figures: figures.length })),
           h('ul', { class: 'hero-chips' },
-            h('li', null, h('span', { 'aria-hidden': 'true' }, '🎯 '), t('heroChipIdeo', { n: ideologies.length })),
-            h('li', null, h('span', { 'aria-hidden': 'true' }, '👤 '), t('heroChipFig', { n: figures.length })),
+            h('li', null, h('a', { href: 'ideologies.html' }, h('span', { 'aria-hidden': 'true' }, '🎯 '), t('heroChipIdeo', { n: ideologies.length }))),
+            h('li', null, h('a', { href: 'figures.html' }, h('span', { 'aria-hidden': 'true' }, '👤 '), t('heroChipFig', { n: figures.length }))),
             h('li', null, h('span', { 'aria-hidden': 'true' }, '✨ '), t('heroChipFind'))))));
 
       const resume = resumeSection(['std', 'tw']);

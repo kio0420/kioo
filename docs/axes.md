@@ -17,6 +17,8 @@
 | `axes.html` | 測驗首頁：介紹、選擇版本、繼續或刪除未完成的作答 |
 | `quiz.html?mode=full\|quick\|mini` | 作答 |
 | `result.html?m=…&r=…` | 結果；網址本身就包含 12 軸分數，可直接分享 |
+| `ideologies.html` | 意識形態流派列表：說明、維基連結、各軸座標，可搜尋 |
+| `figures.html` | 歷史人物列表：照片、國家、各軸估計座標與依據，可搜尋、依國家篩選，每次顯示 48 位 |
 | `method.html` | 計分方法與限制 |
 | `credits.html` | 授權與來源 |
 
