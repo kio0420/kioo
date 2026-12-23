@@ -5,15 +5,13 @@
   "issues": {
    "countMismatch": [
     {
-     "category": "贊成",
-     "stated": 54,
-     "parsed": 0,
-     "unknownPieces": 0,
-     "listed": 0
+     "category": "無標題",
+     "stated": 94,
+     "parsed": 54
     },
     {
-     "category": "反對",
-     "stated": 40,
+     "category": "贊成",
+     "stated": 54,
      "parsed": 0,
      "unknownPieces": 0,
      "listed": 0
