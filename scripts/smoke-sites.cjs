@@ -363,23 +363,54 @@ async function main() {
   p = await page();
   await p.goto(base + encodeURI('president-map/#2024/臺北市/大安區'));
   await p.locator('#detail h2', { hasText: '大安區' }).waitFor({ timeout: 15000 });
-  check((await p.textContent('#rounds a[aria-current="true"]')) === '2024', 'president-map: #2024 selects 2024');
-  check(await p.locator('#tiles .tile').count() === 5, 'president-map: 2024 has a tile for each of the 3 tickets plus winner and turnout');
+  check((await p.textContent('#rounds a[aria-current="true"] .yy')) === '2024', 'president-map: #2024 selects 2024');
+  check(await p.locator('#cands .cand').count() === 3, 'president-map: 2024 has a card for each of the 3 tickets');
   check(await p.locator('#map path.u.v').count() > 40, 'president-map: a town shows its villages on the map');
   check(await p.locator('#detail table').nth(2).locator('tbody tr').count() > 50, 'president-map: the town lists its polling stations');
-  await p.locator('#list .row').first().click();
+  await p.locator('#list .brow').first().click();
   await p.waitForFunction(() => decodeURIComponent(location.hash).split('/').length === 4, null, { timeout: 15000 });
   check(/的投開票所/.test(await p.textContent('#detail')), 'president-map: picking a village filters the polling stations');
-  await p.click('#rounds a:text-is("2000")');
+  await p.click('#rounds a:has(.yy:text-is("2000"))');
   await p.locator('#detail h2', { hasText: '2000' }).waitFor({ timeout: 15000 });
   check(decodeURIComponent(await p.evaluate(() => location.hash)) === '#2000/臺北市/大安區', 'president-map: switching year keeps the town');
-  check(/宋楚瑜/.test(await p.textContent('#tiles')), 'president-map: 2000 shows its five tickets');
+  check(/宋楚瑜/.test(await p.textContent('#cands')), 'president-map: 2000 shows its five tickets');
   await p.goto(base + encodeURI('president-map/#2004/新北市'));
   await p.locator('#detail h2', { hasText: '新北市' }).waitFor({ timeout: 15000 });
   check(/當年為臺北縣/.test(await p.textContent('#detail .sub')), 'president-map: 2004 notes the old county name');
   await p.click('#vtog');
   await p.waitForFunction(() => document.querySelectorAll('#map path.u.v').length > 500, null, { timeout: 15000 });
   check(true, 'president-map: the village toggle shows every village in the county');
+  // national view uses the counties of the time: 25 before the 2010 mergers, 22 after
+  await p.goto(base + encodeURI('president-map/#1996'));
+  await p.locator('#detail h2', { hasText: '1996' }).waitFor({ timeout: 15000 });
+  check(await p.locator('#map path.u.c').count() === 25 && /臺中縣/.test(await p.textContent('#list')) && /臺北縣/.test(await p.textContent('#list')),
+    'president-map: 1996 shows the 25 counties of the time (臺北縣, 臺中縣 and 臺中市 apart)');
+  check(/1996 首屆總統直選/.test(await p.textContent('#headline')) && await p.locator('#cands .cand.won .ribbon').count() === 1, 'president-map: 1996 banner and the winner\'s card');
+  await p.click('#modes [data-m="heat"]');
+  check(await p.locator('#heat .pill[aria-pressed="true"]').count() === 1, 'president-map: heat mode picks a candidate');
+  await p.click('#modes [data-m="win"]');
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#csv')]);
+  const csv = fs.readFileSync(await dl.path(), 'utf8');
+  check(csv.split('\n').length > 26 && csv.includes('臺中縣') && csv.includes('5813699'), 'president-map: CSV export has the county table');
+  await p.goto(base + encodeURI('president-map/#2016'));
+  await p.locator('#detail h2', { hasText: '2016' }).waitFor({ timeout: 15000 });
+  check(await p.locator('#map path.u.c').count() === 22 && !/臺北縣|桃園縣/.test(await p.textContent('#list')), 'president-map: 2016 shows the 22 current counties');
+  // review screenshots (desktop and phone width)
+  const pmShot = async (name) => {
+    if (!process.env.SMOKE_SHOTS) return;
+    fs.mkdirSync(process.env.SMOKE_SHOTS, { recursive: true });
+    await p.waitForTimeout(900);
+    await p.screenshot({ path: path.join(process.env.SMOKE_SHOTS, `president-map-${name}.png`), fullPage: true });
+  };
+  for (const [w, hh] of [[1280, 900], [390, 844]]) {
+    await p.setViewportSize({ width: w, height: hh });
+    for (const hash of ['1996', '2024', '2008/臺中市']) {
+      await p.goto(base + encodeURI('president-map/#' + hash));
+      await p.locator('#detail h2', { hasText: hash.slice(0, 4) }).waitFor({ timeout: 15000 });
+      check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `president-map #${hash} at ${w}px: no sideways scrolling`);
+      await pmShot(`${hash === '2008/臺中市' ? '2008-taichung' : hash}-${w}`);
+    }
+  }
   clean(p, 'president-map');
 
   // ---- ancient-world what-if: a year after 1500 waits for the later data file, then picks the polity from the URL

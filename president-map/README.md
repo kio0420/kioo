@@ -5,7 +5,8 @@
 8 屆中華民國總統副總統選舉（1996、2000、2004、2008、2012、2016、2020、2024）的開票地圖。
 從全國、縣市、鄉鎮市區一路點到村里，再看每個投開票所的得票。
 
-- 頁面：`public/president-map/index.html`（單一 HTML，沒有建置步驟）
+- 頁面：`public/president-map/index.html`（單一 HTML，沒有建置步驟）。版面：年份分頁、深藍橫幅與候選人卡、
+  地圖（勝選陣營／得票率熱度／各地第一三種顯示）、各地得票率堆疊長條、開票明細表與匯出 CSV。
 - 資料：`public/president-map/data/`（由本資料夾的 `build.py` 產生，不要手改）
 - 驗證報告：`president-map/reports/{年}.md`
 
@@ -20,6 +21,24 @@
 - 村里：`council/data/geo/{縣市}.json`（2021 年村里界線，和議員選區分析共用）。
   `scripts/assemble-site.sh` 把它複製到 `dist/election-map/council/data/geo/`，頁面從 `../election-map/council/data/geo/` 讀取，
   所以村里地圖只在組裝好的網站（`dist/`）上看得到，`npm run dev` 看不到。
+
+## 當年的縣市
+
+全國層級（地圖、比較長條、明細表、CSV）依各屆當時的縣市：
+
+- 2008 年以前（含）：25 縣市。臺北縣、桃園縣；臺中、臺南、高雄的縣與省轄市分開。
+- 2012 年：22 縣市，但仍是桃園縣（2014 年底才改制）。
+- 2016 年起：現行 22 縣市。
+
+開票資料（`data/{年}.json`）一律以現行縣市存放，頁面把臺中市、臺南市、高雄市的鄉鎮市區依當年歸屬相加，
+得到舊縣市的合計（省轄市轄區列在頁面的 `OLD_CITY`）。舊縣市的地圖界線是 `data/geo-era.json`，由
+`build_era_geo.py` 把現行鄉鎮市區界線合併而成（去掉相鄰鄉鎮的共用邊，再剪掉共用邊沒對齊留下的細碎片）：
+
+```sh
+python3 -I president-map/build_era_geo.py
+```
+
+點進縣市以後仍用現行縣市與鄉鎮市區，當年名稱在明細與麵包屑中註明。
 
 ## 重建資料
 
@@ -41,6 +60,7 @@ python3 -I president-map/build.py /tmp/cec/voteData --years 2024
 
 ## 產出格式
 
+- `data/geo-era.json`：2010 年合併前臺中縣／市、臺南縣／市、高雄縣／市的界線（SVG 路徑，與 geo.json 同座標）。
 - `data/index.json`：`{years: [{year, term, date, winner}]}`
 - `data/{年}.json`：`cands`（號次、總統、副總統、政黨、是否當選）、`total`（全國）、
   `counties.{縣市}.total` 與 `counties.{縣市}.towns.{鄉鎮}`。每一層都有 `votes`（依 `cands` 順序）、`valid`、`invalid`、`cast`、`electors`、`nStations`；
