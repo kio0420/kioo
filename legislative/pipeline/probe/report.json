@@ -1,0 +1,765 @@
+{
+ "generatedAt": "2026-12-23T11:22:54+00:00",
+ "base": "https://ly.govapi.tw/v2",
+ "requests": 32,
+ "results": [
+  {
+   "label": "root",
+   "url": "https://ly.govapi.tw/v2/",
+   "status": 200,
+   "contentType": "text/html; charset=UTF-8",
+   "bytes": 7317,
+   "textStart": "<!DOCTYPE html>\n<html lang=\"zh-tw\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link href=\"https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap\" rel=\"stylesheet\">\n  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css\" integrity=\"sha512-jnSuA4Ss2PkkikSOLtYs"
+  },
+  {
+   "label": "swagger.yaml",
+   "url": "https://ly.govapi.tw/v2/swagger.yaml",
+   "status": 200,
+   "contentType": "text/yaml;charset=UTF-8",
+   "bytes": 168406,
+   "textStart": "openapi: '3.0.0'\ninfo:\n  title: '立法院 API v2'\n  version: '2.0.0'\nservers:\n  -\n    url: 'https://ly.govapi.tw/v2'\npaths:\n  /stat:\n    get:\n      tags:\n        - Stat\n      summary: '取得統計資料'\n      operationId: 'getStat'\n      responses:\n        200:\n          description: '統計資料'\n  /bills:\n    get:\n      tags:\n        - Bill\n      summary: '取得議案列表'\n      operationId: 'listBills'\n      parameters:\n    "
+  },
+  {
+   "label": "swagger.json",
+   "url": "https://ly.govapi.tw/v2/swagger.json",
+   "status": 404,
+   "contentType": "text/html; charset=UTF-8",
+   "bytes": 22,
+   "textStart": "<h1>404 Not Found</h1>"
+  },
+  {
+   "label": "api-docs",
+   "url": "https://ly.govapi.tw/v2/api-docs",
+   "status": 404,
+   "contentType": "text/html; charset=UTF-8",
+   "bytes": 22,
+   "textStart": "<h1>404 Not Found</h1>"
+  },
+  {
+   "label": "html-docs",
+   "url": "https://ly.govapi.tw/",
+   "status": 404,
+   "contentType": "text/html",
+   "bytes": 150,
+   "textStart": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>openresty</center>\r\n</body>\r\n</html>\r\n"
+  },
+  {
+   "label": "legislators term 11",
+   "url": "https://ly.govapi.tw/v2/legislators?%E5%B1%86=11&limit=5",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 6860,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "legislators",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 123,
+    "total_page": 25,
+    "page": 1,
+    "limit": 5,
+    "filter": {
+     "屆": [
+      "11"
+     ]
+    }
+   },
+   "listKey": "id_fields",
+   "count": 2,
+   "fields": {},
+   "sample": [
+    "屆",
+    "委員姓名"
+   ]
+  },
+  {
+   "label": "legislators term 11 page 2",
+   "url": "https://ly.govapi.tw/v2/legislators?%E5%B1%86=11&limit=5&page=2",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 7988,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "legislators",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 123,
+    "total_page": 25,
+    "page": 2,
+    "limit": 5,
+    "filter": {
+     "屆": [
+      "11"
+     ]
+    }
+   },
+   "listKey": "id_fields",
+   "count": 2,
+   "fields": {},
+   "sample": [
+    "屆",
+    "委員姓名"
+   ]
+  },
+  {
+   "label": "legislators limit 200",
+   "url": "https://ly.govapi.tw/v2/legislators?%E5%B1%86=11&limit=200",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 181691,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "legislators",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 123,
+    "total_page": 1,
+    "page": 1,
+    "limit": 200,
+    "filter": {
+     "屆": [
+      "11"
+     ]
+    }
+   },
+   "listKey": "id_fields",
+   "count": 2,
+   "fields": {},
+   "sample": [
+    "屆",
+    "委員姓名"
+   ]
+  },
+  {
+   "label": "bills term 11",
+   "url": "https://ly.govapi.tw/v2/bills?%E5%B1%86=11&limit=5",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 7736,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "sort",
+    "output_fields",
+    "bills",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 25814,
+    "total_page": 5163,
+    "page": 1,
+    "limit": 5,
+    "filter": {
+     "屆": [
+      "11"
+     ]
+    },
+    "sort": [
+     "最新進度日期"
+    ]
+   },
+   "listKey": "id_fields",
+   "count": 1,
+   "fields": {},
+   "sample": [
+    "議案編號"
+   ]
+  },
+  {
+   "label": "bills term 11 session 1",
+   "url": "https://ly.govapi.tw/v2/bills?%E5%B1%86=11&%E6%9C%83%E6%9C%9F=1&limit=3",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 5636,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "sort",
+    "output_fields",
+    "bills",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 5514,
+    "total_page": 1838,
+    "page": 1,
+    "limit": 3,
+    "filter": {
+     "屆": [
+      "11"
+     ],
+     "會期": [
+      "1"
+     ]
+    },
+    "sort": [
+     "最新進度日期"
+    ]
+   },
+   "listKey": "id_fields",
+   "count": 1,
+   "fields": {},
+   "sample": [
+    "議案編號"
+   ]
+  },
+  {
+   "label": "meets term 11",
+   "url": "https://ly.govapi.tw/v2/meets?%E5%B1%86=11&limit=5",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 191654,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "sort",
+    "meets",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 2657,
+    "total_page": 532,
+    "page": 1,
+    "limit": 5,
+    "filter": {
+     "屆": [
+      "11"
+     ]
+    },
+    "sort": [
+     "屆",
+     "會期",
+     "…(+1 items)"
+    ]
+   },
+   "listKey": "id_fields",
+   "count": 1,
+   "fields": {},
+   "sample": [
+    "會議代碼"
+   ]
+  },
+  {
+   "label": "meets 院會",
+   "url": "https://ly.govapi.tw/v2/meets?%E5%B1%86=11&%E6%9C%83%E8%AD%B0%E7%A8%AE%E9%A1%9E=%E9%99%A2%E6%9C%83&limit=3",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 327831,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "sort",
+    "meets",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 121,
+    "total_page": 41,
+    "page": 1,
+    "limit": 3,
+    "filter": {
+     "屆": [
+      "11"
+     ],
+     "會議種類": [
+      "院會"
+     ]
+    },
+    "sort": [
+     "屆",
+     "會期",
+     "…(+1 items)"
+    ]
+   },
+   "listKey": "id_fields",
+   "count": 1,
+   "fields": {},
+   "sample": [
+    "會議代碼"
+   ]
+  },
+  {
+   "label": "gazettes",
+   "url": "https://ly.govapi.tw/v2/gazettes?limit=5",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 608,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "sort",
+    "gazettes",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 2547,
+    "total_page": 510,
+    "page": 1,
+    "limit": 5,
+    "filter": {},
+    "sort": [
+     "卷",
+     "期",
+     "…(+1 items)"
+    ]
+   },
+   "listKey": "id_fields",
+   "count": 1,
+   "fields": {},
+   "sample": [
+    "公報編號"
+   ]
+  },
+  {
+   "label": "gazette_agendas 院會紀錄",
+   "url": "https://ly.govapi.tw/v2/gazette_agendas?%E5%B1%86=11&%E9%A1%9E%E5%88%A5%E4%BB%A3%E7%A2%BC=3&limit=20",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 28039,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "sort",
+    "gazetteagendas",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 3747,
+    "total_page": 188,
+    "page": 1,
+    "limit": 20,
+    "filter": {
+     "屆": [
+      "11"
+     ]
+    },
+    "sort": [
+     "卷",
+     "期",
+     "…(+1 items)"
+    ]
+   },
+   "listKey": "id_fields",
+   "count": 1,
+   "fields": {},
+   "sample": [
+    "公報議程編號"
+   ]
+  },
+  {
+   "label": "vote text search",
+   "tried": 0,
+   "found": null
+  },
+  {
+   "label": "laws",
+   "url": "https://ly.govapi.tw/v2/laws?limit=3",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 1432,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "sort",
+    "laws",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 13343,
+    "total_page": 4448,
+    "page": 1,
+    "limit": 3,
+    "filter": {},
+    "sort": [
+     "最新版本.日期",
+     "法律編號"
+    ]
+   },
+   "listKey": "id_fields",
+   "count": 1,
+   "fields": {},
+   "sample": [
+    "法律編號"
+   ]
+  },
+  {
+   "label": "interpellations",
+   "url": "https://ly.govapi.tw/v2/interpellations?%E5%B1%86=11&limit=3",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 9864,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "interpellations",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 284,
+    "total_page": 95,
+    "page": 1,
+    "limit": 3,
+    "filter": {
+     "屆": [
+      "11"
+     ]
+    }
+   },
+   "listKey": "id_fields",
+   "count": 1,
+   "fields": {},
+   "sample": [
+    "質詢編號"
+   ]
+  },
+  {
+   "label": "ivods",
+   "url": "https://ly.govapi.tw/v2/ivods?limit=3",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 9236,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "sort",
+    "output_fields",
+    "ivods",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 106419,
+    "total_page": 35473,
+    "page": 1,
+    "limit": 3,
+    "filter": {},
+    "sort": [
+     "會議時間"
+    ]
+   },
+   "listKey": "id_fields",
+   "count": 1,
+   "fields": {},
+   "sample": [
+    "IVOD_ID"
+   ]
+  },
+  {
+   "label": "committees",
+   "url": "https://ly.govapi.tw/v2/committees?limit=3",
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 2237,
+   "topKeys": [
+    "total",
+    "total_page",
+    "page",
+    "limit",
+    "filter",
+    "id_fields",
+    "committees",
+    "supported_filter_fields"
+   ],
+   "meta": {
+    "total": 18,
+    "total_page": 6,
+    "page": 1,
+    "limit": 3,
+    "filter": {}
+   },
+   "listKey": "id_fields",
+   "count": 1,
+   "fields": {},
+   "sample": [
+    "委員會代號"
+   ]
+  },
+  {
+   "label": "data.ly.gov.tw home",
+   "url": "https://data.ly.gov.tw/",
+   "status": 200,
+   "contentType": "text/html;charset=utf-8",
+   "bytes": 30975,
+   "textStart": "\r\n\r\n\r\n\r\n\r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\r\n<html lang=\"zh-TW\" xmlns=\"http://www.w3.org/1999/xhtml \"\r\n\t\t\txmlns:fb='http://www.facebook.com/2008/fbml' \r\n\t\t\txmlns:og='http://ogp.me/ns#'>\r\n\t\t<head>\r\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n\t\t<meta property=\"og:site_name\" content=\"立法院開放資料服務平台\"/>\r\n\t\t<meta property"
+  },
+  {
+   "label": "data.ly.gov.tw dataset 9 page",
+   "url": "https://data.ly.gov.tw/getds.action?id=9",
+   "status": 200,
+   "contentType": "text/html;charset=utf-8",
+   "bytes": 21116,
+   "textStart": "\r\n\r\n\r\n\r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\r\n<html lang=\"zh-TW\" xmlns=\"http://www.w3.org/1999/xhtml\">\r\n\t\t<head>\r\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t<title>立法院開放資料服務平台-資料集</title>\r\n\t\t\r\n\r\n<meta http-equiv=\"x-ua-compatible\" content=\"IE="
+  },
+  {
+   "label": "data.ly.gov.tw dataset 9 json",
+   "url": "https://data.ly.gov.tw/odw/openDatasetJson.action?id=9&selectTerm=11&page=1",
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 160934,
+   "topKeys": [
+    "jsonList"
+   ],
+   "meta": {},
+   "listKey": "jsonList",
+   "count": 123,
+   "fields": {
+    "committee": [
+     "NoneType",
+     "str"
+    ],
+    "onboardDate": [
+     "str"
+    ],
+    "sex": [
+     "str"
+    ],
+    "degree": [
+     "str"
+    ],
+    "experience": [
+     "str"
+    ],
+    "picUrl": [
+     "str"
+    ],
+    "ename": [
+     "str"
+    ],
+    "areaName": [
+     "str"
+    ],
+    "leaveReason": [
+     "NoneType",
+     "str"
+    ],
+    "name": [
+     "str"
+    ],
+    "leaveDate": [
+     "NoneType",
+     "str"
+    ],
+    "partyGroup": [
+     "str"
+    ],
+    "term": [
+     "str"
+    ],
+    "tel": [
+     "str"
+    ],
+    "fax": [
+     "str"
+    ],
+    "addr": [
+     "str"
+    ],
+    "leaveFlag": [
+     "str"
+    ],
+    "party": [
+     "str"
+    ]
+   },
+   "sample": [
+    {
+     "committee": "第11屆第1會期：內政委員會;第11屆第2會期：內政委員會;第11屆第3會期：內政委員會;第11屆第4會期：內政委員會;第11屆第5會期：內政委員會;第11屆第6會期：內政委員會;",
+     "onboardDate": "2024/02/01",
+     "sex": "男",
+     "degree": "國立虎尾科技大學碩士學位",
+     "experience": "第18、19屆虎尾鎮鎮長\n第19、20屆虎尾鎮民代表會主席\n雲林縣鄉鎮市民代表會主席聯誼會會長\n第18屆虎尾鎮民代表\n雲林縣體育會副理事長\n雲林縣虎尾鎮體育會理事長\n崇德國中第4屆校友會理事長\n虎尾鎮立仁國小家長會長",
+     "picUrl": "http://www.ly.gov.tw//Images/Legislators/110001.jpg",
+     "ename": "TING,Hsueh-Chung",
+     "areaName": "雲林縣第1選舉區",
+     "leaveReason": null,
+     "name": "丁學忠",
+     "leaveDate": null,
+     "partyGroup": "中國國民黨",
+     "term": "11",
+     "tel": "國會研究室：02-2358-8156;虎尾聯合服務處：05-633-3789;北港聯合服務處：05-783-1116",
+     "fax": "國會研究室：02-2358-8165;虎尾聯合服務處：05-632-9166;北港聯合服務處：05-783-1171",
+     "addr": "國會研究室：100224台北市中正區濟南路1段3之1號0708室;虎尾聯合服務處：632004雲林縣虎尾鎮德興里北平路26號;北港聯合服務處：651002雲林縣北港鎮西勢里民主路71-5號",
+     "leaveFlag": "否",
+     "party": "中國國民黨"
+    },
+    {
+     "committee": "第11屆第1會期：內政委員會;第11屆第2會期：內政委員會;第11屆第3會期：內政委員會;第11屆第3會期：修憲委員會;第11屆第4會期：內政委員會;第11屆第5會期：外交及國防委員會;第11屆第5會期：修憲委員會;第11屆第6會期：外交及國防委員會;",
+     "onboardDate": "2024/02/01",
+     "sex": "男",
+     "degree": "龜山國小、大有國中、武陵高中;國立政治大學外交學系學士;倫敦政經學院（LSE）國際政治經濟學碩士",
+     "experience": "第二屆、第三屆桃園市議員\n國民黨桃園市黨部發言人\n國民黨桃園市黨部 「國民學堂」 專案執行秘書、執行長\n桃園市五人制足球協會總幹事",
+     "picUrl": "http://www.ly.gov.tw//Images/Legislators/110002.jpg",
+     "ename": "NIU，Hsu-Ting",
+     "areaName": "桃園市第1選舉區",
+     "leaveReason": null,
+     "name": "牛煦庭",
+     "leaveDate": null,
+     "partyGroup": "中國國民黨",
+     "term": "11",
+     "tel": "國會研究室：02-2358-8241;龜山服務處：03-397-3543;蘆竹服務處：03-222-2714",
+     "fax": "國會研究室：02-2358-8245;龜山服務處：03-329-9209",
+     "addr": "國會研究室：100221台北市中正區青島東路1號3111室;龜山服務處：333010桃園巿龜山區文化二路185巷10號1樓;蘆竹服務處：338018桃園巿蘆竹區新南路一段124號",
+     "leaveFlag": "否",
+     "party": "中國國民黨"
+    }
+   ]
+  },
+  {
+   "label": "data.ly.gov.tw dataset 16 json",
+   "url": "https://data.ly.gov.tw/odw/openDatasetJson.action?id=16&selectTerm=11&page=1",
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 123931,
+   "topKeys": [
+    "jsonList"
+   ],
+   "meta": {},
+   "listKey": "jsonList",
+   "count": 123,
+   "fields": {
+    "committee": [
+     "NoneType",
+     "str"
+    ],
+    "onboardDate": [
+     "str"
+    ],
+    "sex": [
+     "str"
+    ],
+    "degree": [
+     "str"
+    ],
+    "experience": [
+     "str"
+    ],
+    "picUrl": [
+     "str"
+    ],
+    "ename": [
+     "str"
+    ],
+    "areaName": [
+     "str"
+    ],
+    "leaveReason": [
+     "NoneType",
+     "str"
+    ],
+    "name": [
+     "str"
+    ],
+    "leaveDate": [
+     "NoneType",
+     "str"
+    ],
+    "partyGroup": [
+     "str"
+    ],
+    "term": [
+     "str"
+    ],
+    "leaveFlag": [
+     "str"
+    ],
+    "party": [
+     "str"
+    ]
+   },
+   "sample": [
+    {
+     "committee": "第11屆第1會期：內政委員會;第11屆第2會期：內政委員會;第11屆第3會期：內政委員會;第11屆第4會期：內政委員會;第11屆第5會期：內政委員會;第11屆第6會期：內政委員會;",
+     "onboardDate": "2024/02/01",
+     "sex": "男",
+     "degree": "國立虎尾科技大學碩士學位;",
+     "experience": "第18、19屆虎尾鎮鎮長;第19、20屆虎尾鎮民代表會主席;雲林縣鄉鎮市民代表會主席聯誼會會長;第18屆虎尾鎮民代表;雲林縣體育會副理事長;雲林縣虎尾鎮體育會理事長;崇德國中第4屆校友會理事長;虎尾鎮立仁國小家長會長;\n  ;",
+     "picUrl": "http://www.ly.gov.tw//Images/Legislators/110001.jpg",
+     "ename": "TING,Hsueh-Chung",
+     "areaName": "雲林縣第1選舉區",
+     "leaveReason": null,
+     "name": "丁學忠",
+     "leaveDate": null,
+     "partyGroup": "中國國民黨",
+     "term": "11",
+     "leaveFlag": "否",
+     "party": "中國國民黨"
+    },
+    {
+     "committee": "第11屆第1會期：司法及法制委員會;第11屆第1會期：經費稽核委員會;第11屆第2會期：程序委員會;第11屆第2會期：司法及法制委員會;第11屆第2會期：經費稽核委員會;第11屆第3會期：司法及法制委員會;第11屆第3會期：程序委員會;第11屆第3會期：修憲委員會;第11屆第4會期：司法及法制委員會;第11屆第5會期：…(+87)",
+     "onboardDate": "2024/02/01",
+     "sex": "女",
+     "degree": "德國慕尼黑大學法學院博士;德國慕尼黑大學法學院碩士;國立中興大學法律學系學士(現改制為國立台北大學);",
+     "experience": "清華大學通識教育中心主任,2018~2024年1月31日。;清大通識中心暨科法所合聘副教授,2005年8月~迄今。;國家通訊傳播委員會委員,2008年8月~2012年7月。;台大國發所兼任副教授,2014年2月~2017年2月。;\n  ;",
+     "picUrl": "http://www.ly.gov.tw//Images/Legislators/110049.jpg",
+     "ename": "Weng, Hsiao-Ling",
+     "areaName": "全國不分區及僑居國外國民",
+     "leaveReason": null,
+     "name": "翁曉玲",
+     "leaveDate": null,
+     "partyGroup": "中國國民黨",
+     "term": "11",
+     "leaveFlag": "否",
+     "party": "中國國民黨"
+    }
+   ]
+  },
+  {
+   "label": "data.ly.gov.tw dataset 9 csv",
+   "url": "https://data.ly.gov.tw/odw/usageFile.action?id=9&type=CSV&fname=9_11CSV-1.csv",
+   "error": "ApiError('500 https://data.ly.gov.tw/odw/usageFile.action?id=9&type=CSV&fname=9_11CSV-1.csv')"
+  }
+ ]
+}
