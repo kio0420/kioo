@@ -897,7 +897,6 @@ async function main() {
   await p.click('.decide button[data-decision="申報"]');
   check(/已判定 1 \/ 20/.test(await p.innerText('.game-bar')), 'aml-sandbox: the level counts decisions against its budget');
   await p.click('.nav a[href="#/game"]');
-  p.once('dialog', (d) => d.accept());
   await p.click('[data-action="level-end"]');
   await p.waitForSelector('.game-result');
   check(/抓到的洗錢案/.test(await p.innerText('.game-result')) && !(await p.locator('input[data-action="answer"]').isDisabled()), 'aml-sandbox: ending a level reveals the score and unlocks answer mode');
