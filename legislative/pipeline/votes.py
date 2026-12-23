@@ -122,7 +122,9 @@ def parse_vote_time(s):
     m = re.search(r"(\d+)年(\d+)月(\d+)日\s*(上午|下午|中午)?\s*(\d+)時(\d+)分(?:(\d+)秒)?", s)
     if not m:
         return None
-    y, mo, d = int(m.group(1)) + 1911, int(m.group(2)), int(m.group(3))
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if y < 1911:  # 民國年；少數文件直接寫西元年
+        y += 1911
     h = int(m.group(5))
     if m.group(4) == "下午" and h < 12:
         h += 12

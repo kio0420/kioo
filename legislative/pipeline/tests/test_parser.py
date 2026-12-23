@@ -168,6 +168,7 @@ class ElectronicVoteFormat(unittest.TestCase):
     def test_vote_time_and_meeting_parsing(self):
         self.assertEqual(parse_vote_time("中華民國115年1月2日 上午9時5分"), "2026-01-02T09:05:00")
         self.assertEqual(parse_vote_time("中華民國115年1月2日 下午12時5分1秒"), "2026-01-02T12:05:01")
+        self.assertEqual(parse_vote_time("中華民國2026年11月6日 上午10時0分0秒"), "2026-11-06T10:00:00")
         self.assertEqual(meeting_id("立法院第11屆第3會期第1次臨時會第2次會議"), "臨時會-11-3-1-2")
 
 
