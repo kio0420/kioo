@@ -208,8 +208,8 @@ table.mini { font-size: .85rem; margin-top: .4rem; }
 .ln-recall { fill: none; stroke: var(--accent); stroke-width: 2.5; }
 .ln-precision { fill: none; stroke: var(--orange); stroke-width: 2.5; }
 .cur-line { stroke: var(--muted); stroke-dasharray: 3 3; }
-.lg { font-size: .8rem; margin-left: .5rem; }
-.lg::before { content: ""; display: inline-block; width: 1rem; height: 3px; vertical-align: middle; margin-right: .25rem; }
+.lg-recall, .lg-precision, .lg-cur { font-size: .8rem; margin-left: .5rem; }
+.lg-recall::before, .lg-precision::before, .lg-cur::before { width: 1rem; height: 3px; margin-right: .25rem; }
 .lg-recall::before { background: var(--accent); }
 .lg-precision::before { background: var(--orange); }
 .lg-cur::before { border-top: 2px dashed var(--muted); height: 0; }
@@ -230,3 +230,39 @@ td.hm-decoy { background: color-mix(in srgb, var(--red) calc(var(--v, 0) * 85%),
 td.hm-zero { background: none; }
 tr.hm-sep > * { border-top: 3px solid var(--muted); }
 td.hm-hi { color: #fff; }
+
+/* ---- M8：三種資金流向圖 ---- */
+.flow-tabs { display: flex; gap: .3rem; flex-wrap: wrap; margin: .2rem 0 .6rem; border-bottom: 1px solid var(--line); }
+.flow-tabs a { padding: .35rem .8rem; text-decoration: none; color: var(--text); border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; margin-bottom: -1px; }
+.flow-tabs a.is-active { background: var(--card); border-color: var(--line); font-weight: 700; }
+.trace-pick { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin: .3rem 0 .5rem; }
+.trace-pick .chip.ev { border-color: var(--red); }
+.sankey-wrap, .lanes-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card-2); }
+.sankey, .lanes { width: 100%; min-width: 640px; height: auto; display: block; }
+.sk-link { fill: none; stroke: var(--accent); stroke-opacity: .32; }
+.sk-link:hover { stroke-opacity: .6; }
+.sk-link.stay { stroke: var(--gray); stroke-opacity: .25; }
+.sk-node rect { fill: #3d7bd9; }
+.sk-node.k-cash rect { fill: var(--yellow); }
+.sk-node.k-ext rect { fill: var(--gray); }
+.sk-node.k-foreign rect { fill: var(--purple); }
+.sk-node.k-stay rect { fill: var(--line); }
+.sk-node.mark-laundering rect { stroke: var(--red); stroke-width: 3; }
+.sk-node.mark-decoy rect { stroke: var(--orange); stroke-width: 3; stroke-dasharray: 4 3; }
+.sk-label { font-size: 11px; fill: var(--text); paint-order: stroke; stroke: var(--card-2); stroke-width: 3px; }
+.sk-amt { fill: var(--muted); }
+.lanes .lane-bg { fill: transparent; }
+.lanes .lane.odd .lane-bg { fill: var(--card); fill-opacity: .55; }
+.lanes .lane.mark-laundering .lane-bg { fill: var(--red-soft); fill-opacity: 1; }
+.lanes .lane.mark-decoy .lane-bg { fill: var(--orange-soft); fill-opacity: 1; }
+.lanes .lane-mid { stroke: var(--line); }
+.lanes .lane-label { font-size: 12px; fill: var(--text); }
+.lanes .lane-sub { font-size: 9px; fill: var(--muted); font-family: var(--mono); }
+.lanes .lane-link { stroke: var(--accent); stroke-opacity: .35; }
+.lanes .lane-link.ev { stroke: var(--red); stroke-opacity: .8; stroke-width: 2; }
+.lanes .tx { fill-opacity: .75; stroke: var(--card); stroke-width: 1; }
+.lanes .tx-transfer { fill: var(--accent); }
+.lanes .tx-cash { fill: var(--yellow); }
+.lanes .tx-cross { fill: var(--purple); }
+.lanes .tx.ev { stroke: var(--red); stroke-width: 2.5; fill-opacity: .95; }
+.all-inst { margin-top: .6rem; }

@@ -783,11 +783,31 @@ async function main() {
     await p.waitForFunction(() => location.hash.includes('?x='));
     check((await p.locator('svg.flow g.node').count()) >= nodesBefore, 'aml-sandbox: a node expands one more hop');
   }
+  const amlShot = async (name) => {
+    if (!process.env.SMOKE_SHOTS) return;
+    fs.mkdirSync(process.env.SMOKE_SHOTS, { recursive: true });
+    await p.screenshot({ path: path.join(process.env.SMOKE_SHOTS, `aml-sandbox-${name}.png`), fullPage: true });
+  };
+  await p.click('.flow-tabs a:nth-child(2)');
+  await p.waitForSelector('svg.sankey');
+  check((await p.locator('svg.sankey .sk-link').count()) > 0, 'aml-sandbox: the case page traces money into a Sankey diagram');
+  await amlShot('case-sankey');
+  await p.click('.flow-tabs a:nth-child(3)');
+  await p.waitForSelector('svg.lanes');
+  check((await p.locator('svg.lanes circle.tx').count()) > 0, 'aml-sandbox: the swimlane timeline draws the transactions');
+  await amlShot('case-lanes');
   await p.click('.decide button[data-decision="申報"]');
   check(await p.locator('.reveal').isVisible(), 'aml-sandbox: deciding reveals the answer');
   await p.click('.nav a[href="#/report"]');
   await p.waitForSelector('.barlist');
   check(/判對/.test(await p.innerText('main')), 'aml-sandbox: the report counts the decision');
+  await p.click('.all-inst summary');
+  await p.locator('.all-inst a').first().click();
+  await p.waitForSelector('svg.sankey');
+  check(/整個案子的注入交易/.test(await p.innerText('main')) && (await p.locator('svg.sankey .sk-node').count()) > 1, 'aml-sandbox: an injected case is drawn as a whole-case Sankey diagram');
+  await amlShot('instance-sankey');
+  await p.click('.nav a[href="#/report"]');
+  await p.waitForSelector('.barlist');
   await p.reload();
   await p.waitForSelector('.barlist', { timeout: 30000 });
   check(/判對/.test(await p.innerText('main')), 'aml-sandbox: the same world and decisions come back after a reload');
@@ -808,6 +828,7 @@ async function main() {
   check((await p.locator('#sweep-results table.mini tbody tr').count()) >= 5, 'aml-sandbox: the parameter sweep draws a curve');
   await p.click('[data-action="version-save"]');
   check((await p.locator('[data-action="version-load"]').count()) === 1, 'aml-sandbox: a rule-set version is saved');
+  await amlShot('tune');
   const [amlDl] = await Promise.all([p.waitForEvent('download'), p.click('.tn-save [data-action="export"][data-format="yaml"]')]);
   check(/^aml-rules-\d+\.yaml$/.test(amlDl.suggestedFilename()), `aml-sandbox: the rule set exports as YAML (${amlDl.suggestedFilename()})`);
   clean(p, 'aml-sandbox');

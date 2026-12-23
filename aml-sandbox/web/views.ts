@@ -5,6 +5,7 @@ import { DECOY_INFO, SCENARIO_NAMES } from '../core/scenarios.ts';
 import type { Alert } from '../core/scoring.ts';
 import type { Instance, Txn } from '../core/types.ts';
 import { barList, columnChart, scoreHistogram } from './charts.ts';
+import { buildLanes, instanceFlow, lanesSvg, sankeySvg, traceCandidates, traceMoney } from './flows.ts';
 import { buildGraph, graphSvg } from './graph.ts';
 import { html, money, pct, raw, type Raw, wan } from './html.ts';
 import { type Model, ownerName, truthOfAlert, type Truthy } from './model.ts';
@@ -218,9 +219,93 @@ function timeline(m: Model, txns: Txn[], evidence: Set<string>, highlight: Set<s
 ${txns.length > rows.length ? html`<p class="muted small">只列前 ${rows.length} 筆，共 ${txns.length} 筆。</p>` : ''}`;
 }
 
+export type FlowView = 'graph' | 'sankey' | 'lanes';
+
 export interface CaseOptions {
   expanded: string[];
   answer: boolean;
+  view?: FlowView;
+  /** 追錢的起點（一筆入帳的交易編號）。 */
+  trace?: string;
+}
+
+export function flowViewOf(q: Record<string, string>): { view: FlowView; trace?: string } {
+  const view = (['graph', 'sankey', 'lanes'] as const).includes(q.v as FlowView) ? (q.v as FlowView) : 'graph';
+  const trace = /^T\d{8}$/.test(q.t ?? '') ? q.t : undefined;
+  return { view, trace };
+}
+
+const qs = (q: Record<string, string | undefined>) => {
+  const parts = Object.entries(q).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v!)}`);
+  return parts.length ? `?${parts.join('&')}` : '';
+};
+
+interface FlowCtx {
+  base: string;
+  focus: string[];
+  from: number;
+  to: number;
+  answer: boolean;
+  evidence: Set<string>;
+  expanded: string[];
+  view: FlowView;
+  trace?: string;
+  /** 沒指定時預設的追錢起點。 */
+  defaultTrace?: string;
+  maxCounterparties?: number;
+  graphNote: string;
+  /** 答案頁：桑基圖預設畫整個案子的注入交易。 */
+  wholeTxns?: string[];
+}
+
+/** 資金流向的三種圖（網路圖、桑基圖、泳道圖），用網址的 v 參數切換。 */
+function flowCard(m: Model, c: FlowCtx): Raw {
+  const tabs: Array<[FlowView, string]> = [['graph', '網路圖'], ['sankey', '桑基圖（追錢）'], ['lanes', '時間軸泳道']];
+  const traceId = c.trace ?? (c.wholeTxns ? undefined : c.defaultTrace);
+  const nav = html`<nav class="flow-tabs" aria-label="資金流向的圖">${tabs.map(([v, label]) => html`<a href="${c.base}${qs({ v, t: c.trace, x: v === 'graph' ? c.expanded.join(',') : undefined })}" class="${v === c.view ? 'is-active' : ''}"${raw(v === c.view ? ' aria-current="true"' : '')}>${label}</a>`)}</nav>`;
+  const cands = traceCandidates(m, c.focus, c.from, c.to, c.evidence);
+  const picker = (view: FlowView) =>
+    cands.length
+      ? html`<div class="trace-pick"><span class="muted small">從這筆入帳追錢：</span>${cands.map((t) => html`<a class="chip${t.txn_id === traceId ? ' is-on' : ''}${c.evidence.has(t.txn_id) ? ' ev' : ''}" href="${c.base}${qs({ v: view === 'graph' ? 'sankey' : view, t: t.txn_id })}">${twIso(t.ts).slice(5, 10)} ${wan(t.amount)}</a>`)}</div>`
+      : html`<p class="muted small">這段期間沒有入帳可以追。</p>`;
+  const legend = html`<div class="legend"><span class="lg e-transfer">轉帳／匯款</span><span class="lg e-cash">現金</span><span class="lg e-cross">跨境</span>${c.answer ? html`<span class="lg mark-laundering">涉案帳戶</span><span class="lg mark-decoy">干擾案例</span>` : ''}</div>`;
+  let body: Raw;
+  if (c.view === 'sankey' && c.wholeTxns && !c.trace) {
+    const t = instanceFlow(m, c.wholeTxns, true);
+    body = t
+      ? html`${picker('sankey')}
+<p class="small">整個案子的注入交易，依時間先後分層：錢從左邊進來、經過哪些帳戶、最後從右邊離開。錢繞回出現過的帳戶時（資金環）會在後面再畫一次。案子期間從外面流進 ${wan(t.in_amount ?? 0)}，流到銀行外（提現、匯到行外或境外）${wan(t.exited_amount ?? 0)}。上面的按鈕可以改成從某一筆入帳往下追。</p>
+<div class="legend"><span class="lg mark-laundering">涉案帳戶</span></div>
+<div class="sankey-wrap">${raw(sankeySvg(t))}</div>`
+      : html`<p class="muted">這個案子沒有交易。</p>`;
+  } else if (c.view === 'sankey') {
+    const t = traceId ? traceMoney(m, traceId, c.answer) : null;
+    if (!t) body = html`${picker('sankey')}<p class="muted">選一筆入帳，看這筆錢之後流去哪裡。</p>`;
+    else {
+      const hops = Math.max(...t.nodes.map((n) => n.level)) - 1;
+      body = html`${picker('sankey')}${c.wholeTxns ? html`<p class="small"><a href="${c.base}${qs({ v: 'sankey' })}">← 回到整個案子的流向</a></p>` : ''}
+<p class="small">${twIso(t.start.ts).slice(0, 16).replace('T', ' ')} 存入 <code>${t.start.account_id}</code> 的 <b>${wan(t.start.amount)}</b>，往下追了 ${hops} 層、經過 ${t.accounts.length} 個行內帳戶；${pct(t.exited)} 在 14 天內離開銀行（提現、匯到行外或境外）。<a href="${c.base}${qs({ v: 'graph', t: t.start.txn_id, x: t.accounts.filter((a) => !c.focus.includes(a)).slice(0, 12).join(',') })}">在網路圖上展開這些帳戶 →</a></p>
+<p class="muted small">分配方式：錢進到帳戶後，之後依時間先後轉出去的錢先算成是這筆錢，直到分完（不管帳戶原本的餘額，是簡化的算法）。每一條帶子的寬度是金額，滑鼠停在上面看停留多久和是哪幾筆交易。灰色是 14 天內沒轉走、留在帳戶的部分。</p>
+${c.answer ? html`<div class="legend"><span class="lg mark-laundering">涉案帳戶</span><span class="lg mark-decoy">干擾案例</span></div>` : ''}
+<div class="sankey-wrap">${raw(sankeySvg(t))}</div>`;
+    }
+  } else if (c.view === 'lanes') {
+    const t = c.trace ? traceMoney(m, c.trace, c.answer) : null;
+    const accounts = [...c.focus, ...(t?.accounts ?? [])];
+    const { lanes, extra } = buildLanes(m, accounts, { from: c.from, to: c.to, answer: c.answer, evidence: c.evidence });
+    body = html`<p class="muted small">每個帳戶一條泳道，上面是流入、下面是流出，圓越大金額越大；同一筆行內轉帳的兩端用直線連起來，粗紅的是告警或案子的證據交易。快進快出會看到上下兩個圓幾乎疊在一起；金額相近、間隔短會看到一排大小一樣、間隔整齊的圓。${extra ? `還有 ${extra} 個往來帳戶沒有畫。` : ''}</p>
+${c.trace ? html`<p class="small">也畫出追錢經過的帳戶 · <a href="${c.base}${qs({ v: 'lanes' })}">只看這位客戶</a></p>` : ''}
+${legend}
+<div class="lanes-wrap">${raw(lanesSvg(m, lanes, { from: c.from, to: c.to, answer: c.answer, evidence: c.evidence }))}</div>`;
+  } else {
+    const g = buildGraph(m, { focus: c.focus, expanded: c.expanded, from: c.from, to: c.to, answer: c.answer, evidence: c.evidence, maxCounterparties: c.maxCounterparties });
+    body = html`<p class="muted small">${c.graphNote}${g.hidden ? `另有 ${g.hidden} 個小額對手併成「其他」。` : ''}</p>
+${legend}
+${c.expanded.length ? html`<p class="small">已展開 ${c.expanded.length} 個帳戶 · <a href="${c.base}${qs({ t: c.trace })}">收回</a></p>` : ''}
+${picker('graph')}
+<div class="flow-wrap" data-expand-base="${c.base}" data-expanded="${c.expanded.join(',')}">${raw(graphSvg(g))}</div>`;
+  }
+  return html`<section class="card flow-card"><h2>資金流向</h2>${nav}${body}</section>`;
 }
 
 export function caseView(m: Model, a: Alert, disp: Dispositions, opt: CaseOptions): Raw {
@@ -229,7 +314,6 @@ export function caseView(m: Model, a: Alert, disp: Dispositions, opt: CaseOption
   const to = startOfDay(a.last_hit_ts) + 15 * DAY - 1;
   const evidence = new Set(a.hit_ids.flatMap((id) => m.hitById.get(id)?.evidence_txn_ids ?? []));
   const txns = accounts.flatMap((id) => (m.txnsOf.get(id) ?? []).filter((t) => t.ts >= from && t.ts <= to)).sort((x, y) => x.ts - y.ts);
-  const g = buildGraph(m, { focus: accounts, expanded: opt.expanded, from, to, answer: opt.answer, evidence });
   const d = disp[a.alert_id];
   const reveal = d || opt.answer ? answerBox(truthOfAlert(m, a), d?.decision) : '';
   return html`
@@ -252,13 +336,19 @@ ${reveal}
   </section>
 </div>
 ${relationsCard(m, a.customer)}
-<section class="card">
-  <h2>資金流向圖</h2>
-  <p class="muted small">${twDate(from)} 到 ${twDate(to)}。圓形是個人帳戶、方形是公司或行外帳戶、菱形是境外、三角形是現金；線越粗金額越大，粗紅線是告警的證據交易。點一下行內帳戶可以再展開一層。${g.hidden ? `另有 ${g.hidden} 個小額對手併成「其他」。` : ''}</p>
-  <div class="legend"><span class="lg e-transfer">轉帳／匯款</span><span class="lg e-cash">現金</span><span class="lg e-cross">跨境</span>${opt.answer ? html`<span class="lg mark-laundering">涉案帳戶</span><span class="lg mark-decoy">干擾案例</span>` : ''}</div>
-  ${opt.expanded.length ? html`<p class="small">已展開 ${opt.expanded.length} 個帳戶 · <a href="#/case/${a.alert_id}">收回</a></p>` : ''}
-  <div class="flow-wrap" data-expand-base="#/case/${a.alert_id}" data-expanded="${opt.expanded.join(',')}">${raw(graphSvg(g))}</div>
-</section>
+${flowCard(m, {
+  base: `#/case/${a.alert_id}`,
+  focus: accounts,
+  from,
+  to,
+  answer: opt.answer,
+  evidence,
+  expanded: opt.expanded,
+  view: opt.view ?? 'graph',
+  trace: opt.trace,
+  defaultTrace: traceCandidates(m, accounts, from, to, evidence, 1)[0]?.txn_id,
+  graphNote: `${twDate(from)} 到 ${twDate(to)}。圓形是個人帳戶、方形是公司或行外帳戶、菱形是境外、三角形是現金；線越粗金額越大，粗紅線是告警的證據交易。點一下行內帳戶可以再展開一層。`,
+})}
 <section class="card">
   <h2>交易時間軸</h2>
   <p class="muted small">告警前後兩週，這位客戶所有帳戶的交易。淺紅底是規則引用的證據交易。</p>
@@ -299,11 +389,12 @@ function answerBox(t: Truthy, decision?: Decision): Raw {
 
 // ------------------------------------------------------------------ 單一洗錢實例（答案頁）
 
-export function instanceView(m: Model, inst: Instance, expanded: string[]): Raw {
+export function instanceView(m: Model, inst: Instance, expanded: string[], fv: { view: FlowView; trace?: string } = { view: 'graph' }): Raw {
   const from = startOfDay(Date.parse(inst.start)) - 3 * DAY;
   const to = startOfDay(Date.parse(inst.end)) + 4 * DAY - 1;
   const ids = new Set(inst.txn_ids);
-  const g = buildGraph(m, { focus: inst.core_accounts, expanded: [...new Set([...inst.accounts.filter((a) => !inst.core_accounts.includes(a)), ...expanded])], from, to, answer: true, evidence: ids, maxCounterparties: 30 });
+  const firstIn = inst.txn_ids.map((id) => m.txnById.get(id)).filter((t): t is Txn => !!t && t.direction === 'IN').sort((a, b) => a.ts - b.ts || b.amount - a.amount);
+  const defaultTrace = (firstIn.find((t) => inst.core_accounts.includes(t.account_id)) ?? firstIn[0])?.txn_id;
   const r = m.c.report.instances.find((x) => x.instance_id === inst.instance_id);
   const missed = m.c.report.missed.find((x) => x.instance_id === inst.instance_id);
   const txns = inst.txn_ids.map((id) => m.txnById.get(id)!).filter(Boolean);
@@ -317,11 +408,21 @@ export function instanceView(m: Model, inst: Instance, expanded: string[]): Raw 
   <h3>角色</h3>
   <ul class="roles">${Object.entries(inst.roles).map(([acc, role]) => html`<li><code>${acc}</code> ${ownerName(m, m.accounts.get(acc)?.owner_id ?? '')}：${role}</li>`)}</ul>
 </section>
-<section class="card">
-  <h2>資金流向圖</h2>
-  <p class="muted small">${inst.start.slice(0, 10)} 到 ${inst.end.slice(0, 10)} 前後幾天。紅框是涉案帳戶，粗紅線是注入的洗錢交易。</p>
-  <div class="flow-wrap" data-expand-base="#/instance/${inst.instance_id}" data-expanded="${expanded.join(',')}">${raw(graphSvg(g))}</div>
-</section>
+${flowCard(m, {
+  base: `#/instance/${inst.instance_id}`,
+  focus: inst.core_accounts,
+  from,
+  to,
+  answer: true,
+  evidence: ids,
+  expanded: [...new Set([...inst.accounts.filter((a) => !inst.core_accounts.includes(a)), ...expanded])],
+  view: fv.view,
+  trace: fv.trace,
+  defaultTrace,
+  maxCounterparties: 30,
+  wholeTxns: inst.txn_ids,
+  graphNote: `${inst.start.slice(0, 10)} 到 ${inst.end.slice(0, 10)} 前後幾天。紅框是涉案帳戶，粗紅線是注入的洗錢交易。`,
+})}
 <section class="card">
   <h2>注入的交易（${txns.length} 筆）</h2>
   ${timeline(m, txns, ids)}
@@ -363,6 +464,8 @@ export function reportView(m: Model, disp: Dispositions): Raw {
 <section class="card">
   <h2>漏掉的洗錢案（${r.missed.length}）</h2>
   ${r.missed.length ? html`<table class="mini"><thead><tr><th>案子</th><th>難度</th><th>期間內最高分</th><th>命中的規則</th></tr></thead><tbody>${r.missed.map((x) => html`<tr><td><a href="#/instance/${x.instance_id}">${x.instance_id} ${SCENARIO_NAMES[x.scenario] ?? ''}</a></td><td>${x.difficulty}</td><td>${x.best_score_in_window}</td><td>${x.rules_hit.join('、') || '無'}</td></tr>`)}</tbody></table>` : html`<p>全部抓到了。</p>`}
+  <details class="all-inst"><summary>看答案：全部 ${r.instances.length} 個注入的案子</summary>
+  <table class="mini"><thead><tr><th>案子</th><th>難度</th><th>結果</th><th class="num">涉案金額</th></tr></thead><tbody>${r.instances.map((x) => html`<tr><td><a href="#/instance/${x.instance_id}?v=sankey">${x.instance_id} ${SCENARIO_NAMES[x.scenario] ?? ''}</a></td><td>${x.difficulty}</td><td>${x.detected ? `抓到（${x.latency_days} 天）` : '沒抓到'}</td><td class="num">${wan(m.instanceById.get(x.instance_id)?.total_amount ?? 0)}</td></tr>`)}</tbody></table></details>
 </section>
 ${contrib ? html`<section class="card"><h2>規則貢獻度</h2><p class="muted small">「單獨」是只開這一條規則時的偵測率；「拿掉後」是其他規則都開、只關這一條時偵測率掉多少。</p>
 <table class="mini"><thead><tr><th>規則</th><th class="num">命中</th><th class="num">單獨</th><th class="num">拿掉後</th></tr></thead><tbody>${contrib.rules.map((x) => html`<tr><td>${x.rule_id} ${m.ruleNames.get(x.rule_id) ?? ''}</td><td class="num">${x.hits}</td><td class="num">${pct(x.alone_recall)}</td><td class="num">−${pct(x.ablation_drop)}</td></tr>`)}</tbody></table>
@@ -382,6 +485,8 @@ export function aboutView(): Raw {
   <p>多層路徑是從每筆大額入帳出發、時間只能往後走的深度優先搜尋；資金環是從大額轉出出發、在 30 天內走回起點的簡單環；名單比對用 Jaro–Winkler 字串相似度；自我偏離用中位數與 MAD 的穩健 z 分數。全部是看得懂的演算法和統計，沒有訓練任何模型。</p>
   <h2>分數</h2>
   <p>同一位客戶 7 天內的命中合併成一筆告警。每條規則的可疑貢獻是「權重 × 嚴重度」，多條規則用 noisy-OR 合併：越多條不同規則同時命中分數越高，但不會超過 100。≥ 80 紅（優先調查）、50–79 橙、30–49 黃（抽查）、30 以下灰（只記錄）。</p>
+  <h2>資金流向的三種圖</h2>
+  <p>案件頁可以切換網路圖、桑基圖和時間軸泳道圖。桑基圖是「追錢」：選一筆入帳，錢進到帳戶後 14 天內依時間先後轉出去的錢，先算成是這筆錢，一路往下游追，看錢分成幾股、每層停多久、最後是提現、匯到行外還是境外。這是簡化的算法，不管帳戶原本的餘額，只能當作調查的線索。泳道圖每個帳戶一條，流入在上、流出在下，快進快出和金額相近、間隔短的存款一眼就看得出來。</p>
   <h2>調校實驗室</h2>
   <p>每條規則的參數都有範圍，可以在調校實驗室裡拖動、開關規則或改權重和告警門檻，偵測率、精確度、告警量會在背景重算。只有改到的規則會重跑，其他規則的命中留在記憶體裡，small 世界改一個參數通常不到一秒。取捨曲線記下每一次試過的設定；參數掃描把一個參數從最小掃到最大。調好的設定可以存成版本（存在這個瀏覽器裡），或匯出成 YAML、JSON 規則檔，JSON 可以直接給命令列用。</p>
   <h2>界線</h2>

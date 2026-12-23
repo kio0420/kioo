@@ -7,7 +7,7 @@ import { changedRules, defaultTune, normalizeTune, snap, tunedRuleSet, toYaml, T
 import { buildModel, type Model } from './model.ts';
 import { clampParams, DEFAULT_PARAMS, parseRoute, worldKey, type Computed, type Decision, type Dispositions, type WorldParams } from './state.ts';
 import { fmtParam, tuneResultsView, tuneView, sweepView, type HistoryPoint, type SavedVersion, type TuneView } from './tune-view.ts';
-import { aboutView, alertsView, caseView, emptyView, instanceView, notFoundView, overviewView, reportView, shell, worldView } from './views.ts';
+import { aboutView, alertsView, caseView, emptyView, flowViewOf, instanceView, notFoundView, overviewView, reportView, shell, worldView } from './views.ts';
 
 const RULES = rulesJson as unknown as RuleSet;
 const RULE_NAMES = Object.fromEntries(RULES.rules.map((r) => [r.id, r.name]));
@@ -143,10 +143,10 @@ function render(): void {
   else if (route.page === 'tune') body = tuneView(tuneCtx());
   else if (route.page === 'case') {
     const a = route.id ? model.alertById.get(route.id) : undefined;
-    body = a ? caseView(model, a, disp, { expanded: expandedOf(route.query), answer }) : notFoundView('這筆告警');
+    body = a ? caseView(model, a, disp, { expanded: expandedOf(route.query), answer, ...flowViewOf(route.query) }) : notFoundView('這筆告警');
   } else {
     const inst = route.id ? model.instanceById.get(route.id) : undefined;
-    body = inst ? instanceView(model, inst, expandedOf(route.query)) : notFoundView('這個案子');
+    body = inst ? instanceView(model, inst, expandedOf(route.query), flowViewOf(route.query)) : notFoundView('這個案子');
   }
   app.innerHTML = shell(route, body, { answer, ready: !!model, busy });
   const key = `${route.page}/${route.id ?? ''}`;
@@ -380,7 +380,9 @@ function expand(el: Element): void {
   if (!wrap || !id) return;
   const cur = (wrap.dataset.expanded ?? '').split(',').filter(Boolean);
   if (!cur.includes(id)) cur.push(id);
-  location.hash = `${wrap.dataset.expandBase}?x=${cur.join(',')}`;
+  const q = parseRoute(location.hash).query;
+  const t = /^T\d{8}$/.test(q.t ?? '') ? `&t=${q.t}` : '';
+  location.hash = `${wrap.dataset.expandBase}?x=${cur.join(',')}${t}`;
 }
 
 app.addEventListener('click', (e) => {
