@@ -168,6 +168,7 @@ BETA_TESTING_NEW = {
     *("plan-view.js", "plan-view.test.mjs", "route-card.js", "route-card.test.mjs"),
     *("mrt-station.js", "mrt-station.test.mjs", "mrt-card.js"),
     "planner-rail-extra.test.mjs",  # light rail and the Airport MRT (2026-12-23)
+    *("bike.js", "planner-bike.test.mjs"),  # YouBike in the trip planner (2026-12-23)
 }
 BETA_TESTING_CHANGED = {
     "app.js",
@@ -305,20 +306,18 @@ BETA_REDESIGNED = {
     "stats.css",
     "analysis.html",
 }
-# Gamma-only testing (2026-12-18): YouBike in the trip planner. The beta gets it only when it
-# is moved over; the files below also hold parts the beta already has. The 表定和實際班距 /
-# 等車時間 sections, the light rail and the Airport MRT moved over on 2026-12-23.
+# Files the gamma has and the beta keeps nowhere or differently. Gamma-only testing started
+# 2026-12-18 with light rail, the Airport MRT and YouBike in the trip planner; those, the
+# 表定和實際班距 / 等車時間 sections and the rest moved over on 2026-12-23.
 GAMMA_TESTING = {
     "analysis.css",
-    "planner-ui.js",  # without YouBike in the beta
-    "bike.js",
     "rail-extra.json",  # the beta publishes web-gamma's copy (build_pages.GAMMA_DATA)
-    "youbike-stations.json",
-    "planner-transit-extra.test.mjs",
+    "youbike-stations.json",  # the same
+    "planner-transit-extra.test.mjs",  # the beta's: planner-rail-extra / planner-bike
     "mrt-station.test.mjs",  # the beta's reads web-gamma/rail-extra.json
     "mrt-stations.json",  # the beta publishes web-gamma's copy (build_pages.GAMMA_DATA)
 }
-GAMMA_TESTING_IDS = {"pl-bike"}
+GAMMA_TESTING_IDS: set[str] = set()
 
 
 def test_beta_pages_keep_the_ids_their_scripts_use() -> None:
