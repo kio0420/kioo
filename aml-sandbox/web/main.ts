@@ -242,15 +242,15 @@ function paintTune(withSweep = false): void {
     btn.disabled = sweepBusy || !tuneResult;
     btn.textContent = sweepBusy ? '掃描中…' : '掃描';
   }
-  for (const el of document.querySelectorAll<HTMLElement>('[data-hits]')) {
+  document.querySelectorAll<HTMLElement>('[data-hits]').forEach((el) => {
     const n = tuneResult?.hits_by_rule[el.dataset.hits!];
     el.textContent = n === undefined ? '' : `${n} 筆`;
-  }
+  });
   const changed = new Set(changedRules(RULES, tune));
-  for (const el of document.querySelectorAll<HTMLElement>('.rule-card')) {
+  document.querySelectorAll<HTMLElement>('.rule-card').forEach((el) => {
     el.classList.toggle('is-changed', changed.has(el.dataset.rule!));
     el.classList.toggle('is-off', !tune.rules[el.dataset.rule!]?.enabled);
-  }
+  });
 }
 
 function onTuneInput(el: HTMLInputElement): boolean {
