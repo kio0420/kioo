@@ -882,6 +882,8 @@ async function main() {
   check((await p.locator('#sweep-results table.mini tbody tr').count()) >= 5, 'aml-sandbox: the parameter sweep draws a curve');
   await p.click('[data-action="version-save"]');
   check((await p.locator('[data-action="version-load"]').count()) === 1, 'aml-sandbox: a rule-set version is saved');
+  const [amlDl] = await Promise.all([p.waitForEvent('download'), p.click('.tn-save [data-action="export"][data-format="yaml"]')]);
+  check(/^aml-rules-\d+\.yaml$/.test(amlDl.suggestedFilename()), `aml-sandbox: the rule set exports as YAML (${amlDl.suggestedFilename()})`);
   await amlShot('tune');
   // game mode: a blue-team level with a decision budget, then the red-team sandbox on that world
   await p.click('.nav a[href="#/game"]');
@@ -910,8 +912,6 @@ async function main() {
   await p.click('[data-action="red-save"]');
   check((await p.locator('[data-action="red-load"]').count()) === 1, 'aml-sandbox: a red-team plan is saved as a scenario template');
   await amlShot('red');
-  const [amlDl] = await Promise.all([p.waitForEvent('download'), p.click('.tn-save [data-action="export"][data-format="yaml"]')]);
-  check(/^aml-rules-\d+\.yaml$/.test(amlDl.suggestedFilename()), `aml-sandbox: the rule set exports as YAML (${amlDl.suggestedFilename()})`);
   clean(p, 'aml-sandbox');
 
   // ---- mod workbench: mini demo data, the 1949 example project, map colours and tools, zip export
