@@ -1,6 +1,7 @@
 import './style.css';
 import { h } from '../../src/ui/dom';
 import { countryTab } from './editors/country-tab';
+import { eventTab } from './editors/event-tab';
 import { openExport } from './editors/export';
 import { issuesPanel } from './editors/issues';
 import { focusState, mapTab } from './editors/map-tab';
@@ -17,7 +18,7 @@ let showIssues = true;
 
 const TABS: { id: Tab; label: string; soon?: string }[] = [
   { id: 'project', label: '專案' }, { id: 'map', label: '地圖' }, { id: 'country', label: '國家' },
-  { id: 'events', label: '事件', soon: 'M4' }, { id: 'focus', label: '國策', soon: 'M6' }, { id: 'text', label: '文字' },
+  { id: 'events', label: '事件' }, { id: 'focus', label: '國策', soon: 'M6' }, { id: 'text', label: '文字' },
 ];
 
 const statusBar = h('footer', { class: 'statusbar', role: 'status' });
@@ -56,7 +57,7 @@ function renderHeader(): void {
 
 function renderFull(): void {
   renderHeader();
-  const view = { project: projectTab, map: mapTab, country: countryTab, text: textTab, events: projectTab, focus: projectTab }[app.tab](app);
+  const view = { project: projectTab, map: mapTab, country: countryTab, text: textTab, events: eventTab, focus: projectTab }[app.tab](app);
   main.replaceChildren(view);
   main.className = `main tab-${app.tab}`;
   renderStatus();
@@ -66,7 +67,7 @@ app.renderers.full = renderFull;
 app.renderers.light = () => { renderStatus(); const p = header.querySelector('.proj'); if (p) p.textContent = app.project.meta.name || '（未命名）'; };
 
 root.replaceChildren(
-  h('div', { class: 'beta-banner', role: 'note' }, '開發中（Beta）：目前做到 M3，能新增國家、改州的歸屬並匯出。事件、國策還沒有。'),
+  h('div', { class: 'beta-banner', role: 'note' }, '開發中（Beta）：目前做到 M4，能新增國家、改州的歸屬、寫事件並匯出。國策樹還沒有。'),
   header,
   h('div', { class: 'body' }, main, issuesBox),
   statusBar);
@@ -83,8 +84,9 @@ document.addEventListener('keydown', (e) => {
 
 // ---- links: #state=7, #country=ROC ----
 function route(): void {
-  const m = /^#(state|country)=([A-Za-z0-9]+)$/.exec(location.hash);
+  const m = /^#(state|country|event)=([A-Za-z0-9_.]+)$/.exec(location.hash);
   if (!m) return;
+  if (m[1] === 'event') { app.tab = 'events'; app.selEvent = m[2]!; renderFull(); return; }
   if (m[1] === 'state') { app.tab = 'map'; app.selStates = new Set([Number(m[2])]); renderFull(); requestAnimationFrame(() => focusState(app, Number(m[2]))); }
   else { app.tab = 'country'; app.selCountry = m[2]!; renderFull(); }
 }

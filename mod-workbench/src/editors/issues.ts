@@ -17,7 +17,8 @@ export function goTo(app: App, i: Issue): void {
     if (id) requestAnimationFrame(() => focusState(app, id));
     return;
   }
-  if (t.kind === 'country') { app.tab = 'country'; app.selCountry = String(t.id); }
+  if (t.kind === 'event') { app.tab = 'events'; app.selEvent = String(t.id); app.eventView = t.field === 'source' ? 'source' : 'form'; }
+  else if (t.kind === 'country') { app.tab = 'country'; app.selCountry = String(t.id); }
   else if (t.kind === 'string') app.tab = 'text';
   else app.tab = 'project';
   app.renderers.full();

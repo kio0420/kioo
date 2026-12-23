@@ -68,6 +68,9 @@ export interface BaseIndex {
   buildings: Record<string, BuildingDef>;
   names: { en: Record<string, string>; zh: Record<string, string> };  // only state and country name keys
   maxStateId: number;
+  /** Event ids and GFX sprite names of the base game (only the names, for EVT-003/007/016). */
+  eventIds?: string[];
+  sprites?: string[];
   report: ImportReport;
 }
 

@@ -1,0 +1,491 @@
+{
+ "_note": "手動整理的常用條件。checked=true 表示 2026-12-23 對照官方維基 Trigger 頁的清單確認過名稱存在；false 是常見寫法、還沒在維基頁上核對（維基頁內容被截斷）。",
+ "entries": [
+  {
+   "key": "AND",
+   "zh": "而且（全部成立）",
+   "arg": "block",
+   "scope": "any",
+   "desc": "裡面的條件全部成立",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "OR",
+   "zh": "或者（任一成立）",
+   "arg": "block",
+   "scope": "any",
+   "desc": "裡面的條件有一個成立就好",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "NOT",
+   "zh": "不是",
+   "arg": "block",
+   "scope": "any",
+   "desc": "裡面的條件都不成立",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "always",
+   "zh": "永遠",
+   "arg": "bool",
+   "scope": "any",
+   "desc": "yes 永遠成立，no 永遠不成立",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "tag",
+   "zh": "國家是",
+   "arg": "country",
+   "scope": "country",
+   "desc": "目前的國家代碼等於這個",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "original_tag",
+   "zh": "原始國家是",
+   "arg": "country",
+   "scope": "country",
+   "desc": "原本的國家代碼（內戰分裂後也算）",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "exists",
+   "zh": "存在",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "這個國家目前存在",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "country_exists",
+   "zh": "某國存在",
+   "arg": "country",
+   "scope": "any",
+   "desc": "指定的國家目前存在",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "is_ai",
+   "zh": "由電腦控制",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "這個國家由 AI 控制",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "date",
+   "zh": "日期",
+   "arg": "date",
+   "scope": "any",
+   "desc": "比較遊戲日期，例如 date > 1937.1.1",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_start_date",
+   "zh": "開局日期",
+   "arg": "date",
+   "scope": "any",
+   "desc": "比較劇本的開局日期",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_dlc",
+   "zh": "有 DLC",
+   "arg": "text",
+   "scope": "any",
+   "desc": "玩家有這個 DLC（寫 DLC 的英文名稱）",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_global_flag",
+   "zh": "有全域旗標",
+   "arg": "flag",
+   "scope": "any",
+   "desc": "設過這個全域旗標",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_country_flag",
+   "zh": "有國家旗標",
+   "arg": "flag",
+   "scope": "country",
+   "desc": "這個國家設過這個旗標",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_variable",
+   "zh": "有變數",
+   "arg": "text",
+   "scope": "any",
+   "desc": "這個變數存在",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "check_variable",
+   "zh": "比較變數",
+   "arg": "block",
+   "scope": "any",
+   "desc": "例如 check_variable = { my_var > 3 }",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_government",
+   "zh": "政府類型是",
+   "arg": "ideology",
+   "scope": "country",
+   "desc": "執政意識形態大類",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_elections",
+   "zh": "有選舉",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "這個國家有選舉",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_stability",
+   "zh": "穩定度",
+   "arg": "compare",
+   "scope": "country",
+   "desc": "比較穩定度（0 到 1）",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_war_support",
+   "zh": "戰爭支持度",
+   "arg": "compare",
+   "scope": "country",
+   "desc": "比較戰爭支持度（0 到 1）",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_political_power",
+   "zh": "政治點數",
+   "arg": "compare",
+   "scope": "country",
+   "desc": "比較政治點數",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "command_power",
+   "zh": "指揮點數",
+   "arg": "compare",
+   "scope": "country",
+   "desc": "比較指揮點數",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "threat",
+   "zh": "世界緊張度",
+   "arg": "compare",
+   "scope": "any",
+   "desc": "比較世界緊張度（0 到 1）",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_completed_focus",
+   "zh": "完成國策",
+   "arg": "text",
+   "scope": "country",
+   "desc": "完成了這個國策（國策 ID）",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_decision",
+   "zh": "有決議",
+   "arg": "text",
+   "scope": "country",
+   "desc": "目前有這個決議",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_civil_war",
+   "zh": "內戰中",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "正在內戰",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_cosmetic_tag",
+   "zh": "有外觀代碼",
+   "arg": "text",
+   "scope": "country",
+   "desc": "設了這個外觀代碼",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_focus_tree",
+   "zh": "國策樹是",
+   "arg": "text",
+   "scope": "country",
+   "desc": "目前用這棵國策樹",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "any_country",
+   "zh": "任一國家",
+   "arg": "block",
+   "scope": "any",
+   "desc": "有任一國家符合裡面的條件",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "any_other_country",
+   "zh": "任一其他國家",
+   "arg": "block",
+   "scope": "country",
+   "desc": "有其他國家符合裡面的條件",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "any_neighbor_country",
+   "zh": "任一鄰國",
+   "arg": "block",
+   "scope": "country",
+   "desc": "有鄰國符合裡面的條件",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "any_allied_country",
+   "zh": "任一盟國",
+   "arg": "block",
+   "scope": "country",
+   "desc": "有盟國符合裡面的條件",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "any_enemy_country",
+   "zh": "任一敵國",
+   "arg": "block",
+   "scope": "country",
+   "desc": "有敵國符合裡面的條件",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "any_owned_state",
+   "zh": "任一擁有的州",
+   "arg": "block",
+   "scope": "country",
+   "desc": "擁有的州有一個符合",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "all_owned_state",
+   "zh": "所有擁有的州",
+   "arg": "block",
+   "scope": "country",
+   "desc": "擁有的州全部符合",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "any_state",
+   "zh": "任一州",
+   "arg": "block",
+   "scope": "any",
+   "desc": "有任一州符合",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_war",
+   "zh": "在戰爭中",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "正在打仗",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_war_with",
+   "zh": "和某國交戰",
+   "arg": "country",
+   "scope": "country",
+   "desc": "正在和這個國家打仗",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "is_in_faction",
+   "zh": "在陣營裡",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "加入了陣營",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "is_in_faction_with",
+   "zh": "和某國同陣營",
+   "arg": "country",
+   "scope": "country",
+   "desc": "和這個國家在同一個陣營",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "is_faction_leader",
+   "zh": "是陣營領袖",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "是陣營領袖",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "is_major",
+   "zh": "是強國",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "是強國",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "is_puppet",
+   "zh": "是傀儡",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "是別國的傀儡",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "is_subject_of",
+   "zh": "是某國的附庸",
+   "arg": "country",
+   "scope": "country",
+   "desc": "是這個國家的附庸",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_capitulated",
+   "zh": "已投降",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "已經投降",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "owns_state",
+   "zh": "擁有州",
+   "arg": "state",
+   "scope": "country",
+   "desc": "擁有這個州",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "controls_state",
+   "zh": "控制州",
+   "arg": "state",
+   "scope": "country",
+   "desc": "控制這個州",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "has_idea",
+   "zh": "有國家精神",
+   "arg": "text",
+   "scope": "country",
+   "desc": "有這個國家精神（idea）",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "num_of_factories",
+   "zh": "工廠數",
+   "arg": "compare",
+   "scope": "country",
+   "desc": "比較工廠總數",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "num_of_controlled_states",
+   "zh": "控制州數",
+   "arg": "compare",
+   "scope": "country",
+   "desc": "比較控制的州數",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "surrender_progress",
+   "zh": "投降進度",
+   "arg": "compare",
+   "scope": "country",
+   "desc": "比較投降進度（0 到 1）",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "is_owned_by",
+   "zh": "州的擁有者是",
+   "arg": "country",
+   "scope": "state",
+   "desc": "這個州的擁有者是",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "is_controlled_by",
+   "zh": "州的控制者是",
+   "arg": "country",
+   "scope": "state",
+   "desc": "這個州的控制者是",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  },
+  {
+   "key": "is_core_of",
+   "zh": "是某國的核心",
+   "arg": "country",
+   "scope": "state",
+   "desc": "這個州是某國的核心",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Trigger"
+  }
+ ]
+}

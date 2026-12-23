@@ -9,6 +9,7 @@ import { IDEOLOGIES } from '../../model/types';
 import type { BaseIndex } from './base';
 import { FLAG_SIZES, locValue } from './rules';
 import { buildWorld, type EffState } from './world';
+import { EVENT_KEYWORD, eventFileText } from './events';
 
 // Project + base index → every file of the mod, as bytes. Pure: the browser side only renders
 // flags into RGBA beforehand (canvas) and writes the result to disk or a zip.
@@ -110,6 +111,22 @@ export function exportMod(p: Project, base: BaseIndex | null, flags: FlagImages,
       txt('common/countries/colors.txt', head + '# ---- 以下由策略遊戲 Mod 工作台加入 ----\n' + entries);
       overwrites.push('common/countries/colors.txt');
     }
+  }
+
+  // ---- events, and on_startup for events that fire at game start ----
+  for (const f of p.events) {
+    if (!f.events.length) continue;
+    txt(`events/${F}_${f.namespace}.txt`, eventFileText(f, HEADER(base)));
+  }
+  const startup = p.events.flatMap((f) => f.events).filter((e) => e.startup);
+  if (startup.length) {
+    const byTag = new Map<string, Block>();
+    for (const e of startup) {
+      const fire = set(EVENT_KEYWORD[e.kind], blk([set('id', e.id), ...(e.startup!.days > 0 ? [set('days', e.startup!.days)] : [])]));
+      (byTag.get(e.startup!.tag) ?? byTag.set(e.startup!.tag, []).get(e.startup!.tag)!).push(fire);
+    }
+    const effect = [...byTag].sort(([a], [b]) => a.localeCompare(b)).map(([tag, fires]) => set(tag, blk(fires)));
+    txt(`common/on_actions/${F}_on_actions.txt`, HEADER(base) + print([set('on_actions', blk([set('on_startup', blk([set('effect', blk(effect))]))]))]));
   }
 
   // ---- localisation ----

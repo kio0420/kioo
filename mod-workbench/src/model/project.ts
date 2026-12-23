@@ -1,7 +1,7 @@
 import type { Country, Ideology, Project, RGB, StatePatch, Tag } from './types';
 import { IDEOLOGIES } from './types';
 
-export const WORKBENCH_VERSION = '0.3.0'; // M3
+export const WORKBENCH_VERSION = '0.4.0'; // M4
 
 export function newId(): string {
   const a = new Uint8Array(8);

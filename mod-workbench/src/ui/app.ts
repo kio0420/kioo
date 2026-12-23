@@ -20,6 +20,8 @@ export class App {
   selStates = new Set<number>();
   selProvince = 0;
   selCountry: string | null = null;
+  selEvent: string | null = null;
+  eventView: 'form' | 'source' | 'preview' | 'graph' = 'form';
   tool: Tool = 'select';
   viewMode: ViewMode = 'political';
   brushTag: string | null = null;
@@ -85,7 +87,7 @@ export class App {
   load(p: Project): void {
     this.project = p;
     this.undoStack = []; this.redoStack = [];
-    this.selStates.clear(); this.selCountry = null; this.brushTag = null;
+    this.selStates.clear(); this.selCountry = null; this.selEvent = null; this.brushTag = null;
     this.changed('full');
   }
 

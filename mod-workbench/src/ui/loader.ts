@@ -11,7 +11,7 @@ import { idbGet, idbSet } from './store';
 type Picker = { showDirectoryPicker?: (o?: { id?: string; mode?: 'read' | 'readwrite' }) => Promise<FileSystemDirectoryHandle> };
 export const hasFsa = () => typeof (window as unknown as Picker).showDirectoryPicker === 'function';
 
-const demoUrls = import.meta.glob('../../tests/fixtures/mini-mod/**/*.{txt,csv,yml,json,bmp}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
+const demoUrls = import.meta.glob('../../tests/fixtures/mini-mod/**/*.{txt,csv,yml,json,bmp,gfx}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 
 export function demoFiles(): Record<string, string> {
   const out: Record<string, string> = {};
@@ -78,10 +78,17 @@ export const savedFolder = () => idbGet<FileSystemDirectoryHandle>('meta', 'game
 export function pickFiles(app: App, status: HTMLElement): void {
   const inp = h('input', { type: 'file', webkitdirectory: true, multiple: true }) as HTMLInputElement;
   inp.addEventListener('change', () => {
-    const want = [...NEEDED_DIRS.map((d) => '/' + d.toLowerCase() + '/'), ...ROOT_FILES.map((f) => '/' + f)];
+    const dirs = NEEDED_DIRS.map((d) => d.toLowerCase() + '/');
+    const roots = ROOT_FILES.map((f) => f.toLowerCase());
+    // keep only the folders the importer reads, measured from the game root (the chosen folder,
+    // or one level below it); gfx/interface/ must not match interface/
+    const wanted = (rel: string) => dirs.some((d) => rel.startsWith(d)) || roots.includes(rel);
     const files = [...(inp.files ?? [])]
       .map((f) => ({ path: f.webkitRelativePath || f.name, file: f }))
-      .filter((e) => { const p = ('/' + e.path.toLowerCase()); return want.some((w) => p.includes(w) || p.endsWith(w)); });
+      .filter((e) => {
+        const parts = e.path.toLowerCase().split('/');
+        return wanted(parts.slice(1).join('/')) || wanted(parts.slice(2).join('/'));
+      });
     if (!files.length) { toast('選的資料夾裡沒有遊戲資料（找不到 map、history、common）', 'error'); return; }
     void run(app, { kind: 'files', files, useCache: true }, status, '遊戲資料');
   });
