@@ -2,9 +2,10 @@ import { dealCampaign, promiseCost } from './campaign';
 import { CONFIG } from './config';
 import { holdElection, isCampaign } from './election';
 import { averageSupport } from './game';
+import { afterEnacted, extraVotes, losesConfidence, prepareNextMonth, withMinister } from './politics';
 import { conditionHolds, schedulePolicy } from './schedule';
 import { AXES, GROUPS, STATS } from './types';
-import type { Change, GameState, GroupId, GroupState, MonthReport, Outcome, Policy, Stats, VoteResult } from './types';
+import type { Change, GameState, GroupId, GroupState, Incident, MonthReport, News, Outcome, Policy, Stats, VoteResult } from './types';
 import { alignment, vote } from './vote';
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -20,6 +21,7 @@ export function policyReaction(policy: Policy, group: GroupId, state: GroupState
 
 function checkPicks(state: GameState, picks: Policy[]): void {
   if (state.outcome) throw new Error('這一局已經結束');
+  if (state.politics && state.politics.events.length > 0) throw new Error('還有突發事件沒有處理');
   if (isCampaign(state) && picks.some((p) => p.tier !== 'measure')) throw new Error('競選期只能推行政措施');
   if (picks.length !== CONFIG.picksPerMonth) {
     throw new Error(`每月必須選 ${CONFIG.picksPerMonth} 項，收到 ${picks.length} 項`);
@@ -31,12 +33,13 @@ function checkPicks(state: GameState, picks: Policy[]): void {
   if (outside) throw new Error(`「${outside.title}」不在本月提案裡`);
 }
 
-/** 結算一個月。不修改傳入的狀態。 */
-export function settleMonth(previous: GameState, picks: Policy[]): { state: GameState; report: MonthReport } {
+/** 結算一個月。不修改傳入的狀態。incidents 是可能抽到的突發事件。 */
+export function settleMonth(previous: GameState, picks: Policy[], incidents: Incident[] = []): { state: GameState; report: MonthReport } {
   checkPicks(previous, picks);
   const state = structuredClone(previous);
   const { month, groups, stats } = state;
-  const changes: Change[] = [];
+  const changes: Change[] = state.politics?.changes ?? [];
+  const news: News[] = [];
 
   const addSupport = (key: GroupId, delta: number, source: string) => {
     if (delta === 0) return;
@@ -69,7 +72,9 @@ export function settleMonth(previous: GameState, picks: Policy[]): { state: Game
   // 2. 國會表決
   const votes: VoteResult[] = [];
   const enacted = picks.filter((policy) => {
-    const result = vote(policy, state.parties);
+    const result = state.politics?.deals[policy.id]?.includes('decree')
+      ? { policyId: policy.id, votes: CONFIG.threshold[policy.tier as 'law' | 'reform'], threshold: CONFIG.threshold[policy.tier as 'law' | 'reform'], passed: true }
+      : vote(policy, state.parties, extraVotes(state, policy));
     if (result) votes.push(result);
     return result?.passed ?? true;
   });
@@ -89,7 +94,7 @@ export function settleMonth(previous: GameState, picks: Policy[]): { state: Game
 
   // 5. 國家數值：本月生效的政策與到期的延遲後果。信任的變化留到第 7 步。
   for (const policy of enacted) {
-    state.scheduled.push(...schedulePolicy(policy, month));
+    state.scheduled.push(...schedulePolicy(withMinister(state, policy), month));
     if (policy.tier !== 'measure') state.passedLaws.push(policy.id);
   }
   const due = state.scheduled.filter((s) => s.due === month);
@@ -116,6 +121,8 @@ export function settleMonth(previous: GameState, picks: Policy[]): { state: Game
     if (outcome) apply(outcome, item.source);
   }
 
+  if (state.politics) afterEnacted(state, enacted, news);
+
   // 6. 稅收（用月初的經濟）與赤字
   addStat('treasury', previous.stats.economy / CONFIG.taxDivisor, 'tax');
   if (month >= CONFIG.decay.fromMonth) addStat('treasury', -CONFIG.upkeep, 'upkeep');
@@ -129,11 +136,18 @@ export function settleMonth(previous: GameState, picks: Policy[]): { state: Game
 
   state.debtMonths = stats.treasury < CONFIG.bankruptcy.limit ? (state.debtMonths ?? 0) + 1 : 0;
   state.eventModifiers = state.eventModifiers.filter((m) => m.until > month);
-  state.history.push({ month, picks: picks.map((p) => p.id), support: averageSupport(groups) });
-  const report: MonthReport = { month, votes, changes };
+  state.history.push({
+    month, picks: picks.map((p) => p.id), support: averageSupport(groups), stats: { ...stats },
+    rejected: votes.filter((v) => !v.passed).map((v) => v.policyId), decisions: state.politics?.decisions ?? [],
+  });
+  if (state.politics) state.politics.decisions = [];
+  const report: MonthReport = { month, votes, changes, ...(state.politics ? { news } : {}) };
 
   // 8. 破產、選舉與任期
-  if (state.debtMonths >= CONFIG.bankruptcy.months) state.outcome = 'bankrupt';
+  const { coup, revolution } = CONFIG.collapse;
+  if (state.politics && stats.stability < coup.stability && groups.public.support < coup.army) state.outcome = 'coup';
+  else if (state.politics && stats.trust < revolution.trust && stats.stability < revolution.stability) state.outcome = 'revolution';
+  else if (state.debtMonths >= CONFIG.bankruptcy.months) state.outcome = 'bankrupt';
   else if (month >= CONFIG.goalMonths) state.outcome = 'complete';
   else if (month === state.electionMonth) {
     const promised = promiseCost(state);
@@ -141,8 +155,13 @@ export function settleMonth(previous: GameState, picks: Policy[]): { state: Game
     if (report.election.won) addStat('treasury', -promised, 'promise');
   }
 
+  if (state.politics && !state.outcome) prepareNextMonth(state, incidents, news);
   state.month = month + 1;
   state.proposals = [];
+  if (!state.outcome && losesConfidence(state)) {
+    state.electionMonth = state.month + CONFIG.election.campaignMonths - 1;
+    news.push({ type: 'no-confidence' });
+  }
   // 任期最後兩個月自動進入競選期；執政圓滿的那次不必再選。
   const termEnd = state.lastElection + CONFIG.termMonths;
   if (!state.outcome && !isCampaign(state) && termEnd < CONFIG.goalMonths
@@ -150,5 +169,6 @@ export function settleMonth(previous: GameState, picks: Policy[]): { state: Game
     state.electionMonth = termEnd;
   }
   if (isCampaign(state)) dealCampaign(state);
+  if (state.politics) state.politics.changes = [];
   return { state, report };
 }

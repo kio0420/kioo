@@ -74,6 +74,9 @@ const LABELS: Record<CheatId, string> = {
   'support-down': `全體支持度 −${supportStep}`,
   parliament: `國會拿下 ${parliament.ruling + parliament.ally} 席`,
   snap: '解鎖提前大選',
+  capital: '政治資本加滿',
+  ministers: '部長全部換成優等生',
+  crisis: '危機立刻結束',
   funds: `競選資金 +${CONFIG.cheats.campaignFunds}`,
 };
 

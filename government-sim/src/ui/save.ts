@@ -1,5 +1,6 @@
-import { AXES, CONFIG, GROUPS, ISSUE_IDS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
+import { AXES, CONFIG, CRISIS_IDS, GROUPS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
 import type { GameState, MonthReport } from '../engine';
+import { INCIDENT_BY_ID } from './content';
 
 export type Phase = 'report' | 'choose';
 export interface Save { state: GameState; report: MonthReport | null; phase: Phase }
@@ -27,6 +28,34 @@ function isCampaign(v: unknown): boolean {
     && isDict(platform) && ISSUE_IDS.every((id) => Number.isInteger(platform[id]) && Math.abs(platform[id] as number) <= PLATFORM_LIMIT);
 }
 
+function isPolitics(v: unknown): boolean {
+  if (!isDict(v) || !isDict(v.cabinet) || !isDict(v.deals) || !isDict(v.dissent) || !isDict(v.shift) || !isDict(v.tally) || !isDict(v.quietUntil)) return false;
+  const { cabinet, crisis } = v;
+  const isMinister = (id: unknown) => MINISTERS.some((m) => m === id);
+  const isGroup = (id: unknown) => GROUPS.some((g) => g === id);
+  const isRegime = (x: unknown) => x === 'democracy' || x === 'flawed' || x === 'authoritarian';
+  return isNum(v.capital) && isNum(v.nextCrisis) && isRegime(v.regime) && isRegime(v.shift.to) && isNum(v.shift.months)
+    && MINISTERS.every((id) => { const m = cabinet[id]; return isDict(m) && isStr(m.name) && [m.face, m.ability, m.integrity, m.settledFrom].every(isNum); })
+    && Object.values(v.deals).every((x) => listOf(x, (id) => LOBBY_IDS.some((l) => l === id)))
+    && listOf(v.events, (x) => isDict(x) && ((x.kind === 'scandal' && isMinister(x.minister) && isStr(x.source) && typeof x.grave === 'boolean')
+      || (x.kind === 'protest' && isGroup(x.group)) || (x.kind === 'incident' && INCIDENT_BY_ID.has(String(x.id)))))
+    && Object.values(v.dissent).every(isNum) && listOf(v.decisions, isStr)
+    && listOf(v.changes, isChange)
+    && (crisis === null || (isDict(crisis) && CRISIS_IDS.some((c) => c === crisis.id) && isNum(crisis.until) && isNum(crisis.relief)))
+    && listOf(v.unrest, (x) => isDict(x) && isGroup(x.group) && isNum(x.until))
+    && listOf(v.probes, (x) => isDict(x) && isMinister(x.minister) && isStr(x.source) && isNum(x.due))
+    && listOf(v.seen, isStr) && Object.values(v.quietUntil).every(isNum) && Object.values(v.tally).every(isNum);
+}
+
+const isChange = (x: unknown) => isDict(x) && (x.kind === 'support' || x.kind === 'stat') && isStr(x.key) && isNum(x.delta) && isStr(x.source);
+
+function isNews(x: unknown): boolean {
+  if (!isDict(x)) return false;
+  if (x.type === 'bungle' || x.type === 'cleared') return MINISTERS.some((m) => m === x.minister);
+  if (x.type === 'regime') return x.to === 'democracy' || x.to === 'flawed' || x.to === 'authoritarian';
+  return x.type === 'no-confidence' || (['crisis-start', 'crisis-solved', 'crisis-faded'].includes(String(x.type)) && CRISIS_IDS.some((c) => c === x.id));
+}
+
 function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
   if (!isDict(v)) return false;
   const { groups, parties, stats } = v;
@@ -47,9 +76,11 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && listOf(v.eventModifiers, (x) => isDict(x) && isStr(x.tag) && isNum(x.multiplier) && isNum(x.until))
     && knownIds(v.passedLaws) && knownIds(v.proposals) && isDict(v.cooldown) && Object.values(v.cooldown).every(isNum)
     && isNum(v.lastElection) && (v.electionMonth === null || isNum(v.electionMonth)) && isNum(v.electionPenalty)
-    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'bankrupt' || v.outcome === 'complete')
-    && listOf(v.history, (x) => isDict(x) && isNum(x.month) && listOf(x.picks, isStr) && isNum(x.support))
+    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'bankrupt' || v.outcome === 'revolution' || v.outcome === 'coup' || v.outcome === 'complete')
+    && listOf(v.history, (x) => isDict(x) && isNum(x.month) && listOf(x.picks, isStr) && isNum(x.support)
+      && isDict(x.stats) && Object.values(x.stats).every(isNum) && listOf(x.rejected, isStr) && listOf(x.decisions, isStr))
     && listOf(v.stops, isStr) && (v.electionMonth === null ? v.campaign === null : isCampaign(v.campaign))
+    && (v.politics === null || isPolitics(v.politics))
     && (v.debtMonths === undefined || isNum(v.debtMonths)) && (v.cheated === undefined || typeof v.cheated === 'boolean');
 }
 
@@ -63,7 +94,7 @@ function isElection(v: unknown): boolean {
 function isReport(v: unknown): v is MonthReport {
   return isDict(v) && isNum(v.month)
     && listOf(v.votes, (x) => isDict(x) && isStr(x.policyId) && isNum(x.votes) && isNum(x.threshold) && typeof x.passed === 'boolean')
-    && listOf(v.changes, (x) => isDict(x) && (x.kind === 'support' || x.kind === 'stat') && isStr(x.key) && isNum(x.delta) && isStr(x.source))
+    && listOf(v.changes, isChange) && (v.news === undefined || listOf(v.news, isNews))
     && (v.election === undefined || isElection(v.election));
 }
 

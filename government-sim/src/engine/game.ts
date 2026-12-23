@@ -1,4 +1,5 @@
 import { CONFIG, DEFAULT_GROUPS, DEFAULT_PARTIES, DEFAULT_STATS } from './config';
+import { createPolitics } from './politics';
 import { GROUPS, PARTIES } from './types';
 import type { GameState, GroupId, PartyId } from './types';
 
@@ -8,6 +9,8 @@ export interface GameOptions {
   shares?: Record<GroupId, number>;
   /** 國會席次，省略時用預設值 */
   seats?: Record<PartyId, number>;
+  /** 開啟部長、事件、危機與遊說；省略時是只有政策的簡化模式 */
+  politics?: boolean;
 }
 
 /** 各群體支持度依人口占比的加權平均。 */
@@ -30,7 +33,7 @@ export function createGame(options: GameOptions): GameState {
   assertHundred(GROUPS.map((g) => groups[g].share), '人口占比');
   assertHundred(PARTIES.map((p) => parties[p].seats), '國會席次');
 
-  return {
+  const state: GameState = {
     version: CONFIG.saveVersion,
     seed: options.seed,
     rng: options.seed | 0,
@@ -50,5 +53,8 @@ export function createGame(options: GameOptions): GameState {
     stops: [],
     campaign: null,
     outcome: null,
+    politics: null,
   };
+  if (options.politics) state.politics = createPolitics(state);
+  return state;
 }

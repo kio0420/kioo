@@ -2,12 +2,13 @@ import './style.css';
 import { h } from '../../../src/ui/dom';
 import { downloadText } from '../../../src/ui/download';
 import { applyCheatMode, callElection, drawProposals, isCampaign, isOpportunistic, monthsUntilSnap, settleMonth } from '../engine';
-import type { Policy } from '../engine';
 import { cheatDialog, modeOn } from './cheats';
-import { POLICIES, POLICY_IDS } from './content';
-import { campaignPanel, snapDialog } from './election';
+import { INCIDENTS, POLICIES, POLICY_IDS } from './content';
+import { deskView, newView } from './desk';
+import type { DeskView } from './desk';
+import { snapDialog } from './election';
 import { monthText } from './labels';
-import { chooseView, endView, monthTitle, reportView, statusBand } from './month';
+import { endView, monthTitle, reportView, statusBand } from './month';
 import { loadSave, parseSave, serialize, storeSave } from './save';
 import type { Save } from './save';
 import { setupView } from './setup';
@@ -49,39 +50,38 @@ function showSetup(): void {
   }));
 }
 
-/** picked 只在同一個月重畫選卡畫面時傳入，保留已經選好的政策。 */
-function play(loaded: Save, picked = new Set<string>()): void {
+/** view 只在同一個月重畫選卡畫面時傳入，保留選好的政策與分頁。 */
+function play(loaded: Save, view?: DeskView): void {
   const save = { ...loaded, state: applyCheatMode(loaded.state, modeOn('cheat')) };
   const { state, report, phase } = save;
-  /** 競選期會隨著拜票更新，匯出時要用最新的狀態 */
-  let current = state;
   const stored = storeSave(save);
   const choose = (next: typeof state) => play({ state: drawProposals(next, POLICIES), report, phase: 'choose' });
+  /** 本月內的決定（事件、遊說、拜票）：重畫但留在原地。 */
+  const update = (next: typeof state) => {
+    const [top, focused] = [scrollY, document.activeElement?.id];
+    const events = state.politics?.events.length ?? 0;
+    play({ ...save, state: next.proposals.length > 0 ? next : drawProposals(next, POLICIES) }, desk);
+    if ((next.politics?.events.length ?? 0) === events) {
+      scrollTo(0, top);
+      if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
+    }
+  };
+  const desk = view ?? newView(state);
   const menu = h('details', { class: 'menu' }, h('summary', null, '選單'),
     h('div', null,
       !state.outcome && h('button', { type: 'button', class: 'snap', onclick: openSnap }, '提前大選'),
       !state.outcome && modeOn('menu') && h('button', { type: 'button', class: 'open-cheats', onclick: openCheats }, '作弊菜單'),
-      h('button', { type: 'button', onclick: () => downloadText(`政府模擬器-第${state.month}月.json`, serialize({ ...save, state: current }), 'application/json') }, '匯出存檔'),
+      h('button', { type: 'button', onclick: () => downloadText(`政府模擬器-第${state.month}月.json`, serialize(save), 'application/json') }, '匯出存檔'),
       h('button', { type: 'button', onclick: importFile }, '匯入存檔'),
       h('button', { type: 'button', onclick: showSetup }, '回到開局畫面')));
 
   if (phase === 'report' && report) {
-    show(statusBand(state, monthTitle(state, phase), menu), reportView(state, report, state.outcome
+    show(statusBand(state, monthTitle(state, phase), menu, report), reportView(state, report, state.outcome
       ? { label: '看執政總結', go: () => show(statusBand(state, '執政總結', menu), endView(state, showSetup)) }
       : { label: isCampaign(state) ? '進入選戰' : `看${monthText(state.month)}提案`, go: () => choose(state) }));
   } else {
-    // 拜票只更新選戰面板，已經選的政策和捲動位置都留著。
-    const slot = h('div', { class: 'slot' });
-    const drawCampaign = (district?: string) => slot.replaceChildren(campaignPanel(current, (next, selected) => {
-      const focused = document.activeElement?.id;
-      current = next;
-      storeSave({ ...save, state: current });
-      drawCampaign(selected);
-      if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
-    }, district));
-    if (isCampaign(state)) drawCampaign();
-    show(statusBand(state, monthTitle(state, phase), menu),
-      chooseView(state, isCampaign(state) ? slot : null, picked, (picks: Policy[]) => play({ ...settleMonth(current, picks), phase: 'report' })));
+    show(statusBand(state, monthTitle(state, phase), menu, report),
+      deskView({ state, view: desk, update, submit: (picks) => play({ ...settleMonth(state, picks, INCIDENTS), phase: 'report' }) }));
   }
   if (!stored && !warned) {
     warned = true;
@@ -90,14 +90,14 @@ function play(loaded: Save, picked = new Set<string>()): void {
 
   function openCheats(): void {
     menu.removeAttribute('open');
-    const dialog = cheatDialog(current, (next) => play({ ...save, state: next }, picked));
+    const dialog = cheatDialog(state, (next) => play({ ...save, state: next }, desk));
     document.body.append(dialog);
     dialog.showModal();
   }
 
   function openSnap(): void {
     menu.removeAttribute('open');
-    const dialog = snapDialog(state, monthsUntilSnap(state), isOpportunistic(state), () => choose(callElection(current)));
+    const dialog = snapDialog(state, monthsUntilSnap(state), isOpportunistic(state), () => choose(callElection(state)));
     document.body.append(dialog);
     dialog.showModal();
   }

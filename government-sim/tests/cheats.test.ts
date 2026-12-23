@@ -40,6 +40,16 @@ describe('作弊菜單', () => {
     expect(canCheat(ready, 'snap')).toBe(false);
   });
 
+  it('政治資本、內閣與危機的項目只在有政治系統時能用', () => {
+    for (const id of ['capital', 'ministers', 'crisis', 'funds'] as const) expect(canCheat(start, id)).toBe(false);
+    const state = createGame({ seed: 5, politics: true });
+    expect(applyCheat(state, 'capital').politics!.capital).toBe(CONFIG.capital.max);
+    expect(Object.values(applyCheat(state, 'ministers').politics!.cabinet).every((m) => m.ability === 95 && m.integrity === 95)).toBe(true);
+    expect(canCheat(state, 'crisis')).toBe(false);
+    state.politics!.crisis = { id: 'finance', until: 4, relief: 0 };
+    expect(applyCheat(state, 'crisis').politics!.crisis).toBeNull();
+  });
+
   it('作弊過的存檔可以讀回來', () => {
     const state = drawProposals(applyCheat(start, 'snap'), policies);
     const save = { state, report: null, phase: 'choose' as const };

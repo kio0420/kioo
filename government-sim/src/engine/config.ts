@@ -2,7 +2,7 @@ import type { GroupId, GroupState, PartyId, PartyState, Stats } from './types';
 
 /** 所有門檻、係數與開局數值。平衡調整只改這個檔案。 */
 export const CONFIG = {
-  saveVersion: 3,
+  saveVersion: 4,
   picksPerMonth: 5,
   termMonths: 48,
   /** 累計執政滿這麼多個月就是執政圓滿 */
@@ -51,7 +51,7 @@ export const CONFIG = {
    * 規格原為 50。題庫擴充到 120 張後，隨機亂選也必定連任，所以調低，
    * 讓執政久了自然流失民意。調整後用 tools/simulate.mjs 確認。
    */
-  decay: { neutral: 42, rate: 0.05, fromMonth: 2 },
+  decay: { neutral: 46, rate: 0.05, fromMonth: 2 },
   /**
    * 國家數值每月往 neutral 回落的比例，從第二個月起。規格沒有這條規則，
    * 但沒有它，經濟、穩定與制衡會一路漲到 100，選什麼都沒有差別。
@@ -62,7 +62,48 @@ export const CONFIG = {
     checks: { neutral: 50, rate: 0.04 },
   },
   /** 每月例行支出，從第二個月起。規格沒有這條規則，但沒有它，國庫永遠是滿的。 */
-  upkeep: 3,
+  upkeep: 2,
+  /** 政治資本：遊說與收拾殘局用 */
+  /**
+   * 臨陣倒戈：法案與改革每次進提案時，有 chance 的機率少掉 min～max 票；
+   * 政府信任低於 calmTrust 時，每低 perVote 點再多跑一票。沒有這條，預設國會的一般法案必過，遊說沒有用處。
+   */
+  dissent: { chance: 0.6, min: 3, max: 12, calmTrust: 50, perVote: 5 },
+  capital: { start: 8, monthly: 1, trustBonus: 55, max: 20 },
+  cabinet: {
+    ability: [40, 92] as const,
+    integrity: [40, 95] as const,
+    /** 能力每高出 50 這麼多，政策好處加倍 */
+    abilityScale: 125,
+    rookiePenalty: 15,
+    rookieMonths: 4,
+    /** 能力低於這個值才會執行不力；機率是差距百分比乘上 bungleRate */
+    bungleBelow: 65,
+    bungleRate: 0.4,
+    /** 每推動一項政策爆出弊案的基本機率 */
+    scandalRate: { measure: 0.07, law: 0.1, reform: 0.2 },
+    scandalGap: 5,
+    probeMonths: 3,
+    /** 清廉度減掉這個值，就是查無實據的機率（%） */
+    probeLuck: 30,
+  },
+  protest: {
+    certainBelow: 30,
+    riskBelow: 42,
+    risk: 0.12,
+    /** 自由與穩定都低於這個值時一定有人上街 */
+    boiling: 40,
+    gap: 6,
+    unrestMonths: 3,
+    radicalize: 10,
+    backlashAfter: 4,
+    /** 極化指數超過這個值，抗爭機率開始上升 */
+    calmPolarization: 35,
+  },
+  crisis: { firstMonth: [5, 9] as const, gap: [4, 9] as const, months: 4, reliefNeeded: 4, cards: 3, solvedCapital: 3 },
+  incidentRate: 0.45,
+  regime: { free: 60, closed: 35, months: 3, confidenceTrust: 30 },
+  collapse: { coup: { stability: 15, army: 30 }, revolution: { trust: 15, stability: 20 }, warnWithin: 15 },
   /** 國庫連續這麼多個月低於 limit 就破產 */
   bankruptcy: { limit: -30, months: 6 },
   /** 通過門檻（席）。規格原為改革 67 席，但預設國會永遠達不到，改為 57。 */

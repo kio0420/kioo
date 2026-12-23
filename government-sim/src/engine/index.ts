@@ -6,6 +6,7 @@ export * from './draw';
 export * from './election';
 export * from './game';
 export * from './nation';
+export * from './politics';
 export * from './rng';
 export * from './schedule';
 export * from './settle';

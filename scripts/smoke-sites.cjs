@@ -688,6 +688,21 @@ async function main() {
   check((await p.locator('.seat').count()) === 100, 'government-sim: 100 seats drawn');
   widest = Math.max(widest, await wide());
   await p.click('.bar .primary');
+  // 突發事件沒處理完不能送出；選戰期間提案在另一個分頁。
+  const tab = (id) => p.click(`#tab-${id}`);
+  const settleEvents = async () => {
+    while (await p.locator('#event').count()) await p.locator('#event .choices button').first().click();
+  };
+  await tab('society');
+  check(await p.locator('.radar').isVisible(), 'government-sim: polarization radar is drawn');
+  await tab('cabinet');
+  check((await p.locator('.ministers li').count()) === 6, 'government-sim: six ministers listed');
+  await tab('parliament');
+  const capital = () => p.innerText('.parliament .now-line strong').then(Number);
+  const start = await capital();
+  await p.click('#lobby-caucus');
+  check((await capital()) < start && /遊說 \+3 票/.test(await p.innerText('.parliament')), 'government-sim: lobbying buys votes with political capital');
+  await tab('bills');
   await p.locator('.card').first().click();
   await p.click('.menu summary');
   await p.click('.open-cheats');
@@ -696,7 +711,8 @@ async function main() {
   check((await p.locator('.card[aria-pressed="true"]').count()) === 1, 'government-sim: cheating keeps the chosen policies');
   await p.locator('.card').first().click();
   for (let m = 1; m <= 12; m++) {
-    await p.waitForSelector('.choose');
+    await p.waitForSelector('.desk');
+    await settleEvents();
     const cards = p.locator('.card');
     for (let i = 0; i < 5; i++) await cards.nth(((await cards.count()) - 1) - i).click();
     widest = Math.max(widest, await wide());
@@ -711,6 +727,7 @@ async function main() {
   await p.click('dialog .primary');
   for (let m = 1; m <= 2; m++) {
     await p.waitForSelector('.campaign');
+    await settleEvents();
     if (m === 1) {
       check((await p.locator('.area').count()) === 12, 'government-sim: campaign map has 12 districts');
       const before = parseFloat(await p.innerText('.big'));
@@ -719,6 +736,7 @@ async function main() {
       check(parseFloat(await p.innerText('.big')) > before, 'government-sim: a campaign stop raises the projection');
     }
     widest = Math.max(widest, await wide());
+    await tab('bills');
     for (let i = 0; i < 5; i++) await p.locator('.card').nth(i).click();
     await p.click('.bar .primary');
     if (m === 1) await p.click('.bar .primary');

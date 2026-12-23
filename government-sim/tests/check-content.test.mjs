@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { checkPolicies, loadPolicies } from '../tools/check-content.mjs';
+import { checkIncidents, checkPolicies, loadCrisisCards, loadIncidents, loadPolicies } from '../tools/check-content.mjs';
 import { SCENES } from '../src/ui/art';
 
 /** 複製標準範例並改壞指定的卡片。 */
@@ -19,11 +19,20 @@ it('題庫 120 張全部通過，張數與 manifest 相符', () => {
 });
 
 it('指定的插圖都存在，互斥關係是雙向的', () => {
-  const cards = loadPolicies();
+  const cards = [...loadPolicies(), ...loadCrisisCards()];
+  expect(checkPolicies(cards)).toEqual([]);
+  for (const x of loadIncidents()) expect(SCENES, x.id).toHaveProperty(x.scene);
   for (const c of cards) {
     expect(SCENES, c.id).toHaveProperty(c.scene ?? c.category);
     for (const id of c.excludes) expect(cards.find((x) => x.id === id).excludes).toContain(c.id);
   }
+});
+
+it('突發事件通過檢查，壞掉的會擋下', () => {
+  expect(checkIncidents(loadIncidents())).toEqual([]);
+  const [first] = structuredClone(loadIncidents());
+  first.choices[0].outcome = {};
+  expect(checkIncidents([first]).join()).toContain('沒有任何影響');
 });
 
 it.each([

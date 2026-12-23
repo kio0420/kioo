@@ -1,10 +1,11 @@
 import { CONFIG } from './config';
 import { isCampaign } from './election';
+import { rollDissent } from './politics';
 import { nextRandom } from './rng';
 import type { GameState, Policy, Tier } from './types';
 
 function eligible(policy: Policy, passed: string[]): boolean {
-  return !passed.includes(policy.id)
+  return !policy.crisis && !passed.includes(policy.id)
     && policy.requires.every((id) => passed.includes(id))
     && !policy.excludes.some((id) => passed.includes(id));
 }
@@ -28,10 +29,14 @@ export function drawProposals(previous: GameState, policies: Policy[]): GameStat
   const reforms = take('reform', quota.reform);
   const laws = take('law', quota.law);
   const missing = quota.reform + quota.law - reforms.length - laws.length;
-  const measures = take('measure', quota.measure + missing);
+  // 危機期間，應變措施會擠掉部分一般措施。
+  const crisis = state.politics?.crisis;
+  const urgent = crisis ? policies.filter((p) => p.crisis === crisis.id).slice(0, CONFIG.crisis.cards) : [];
+  const measures = [...urgent, ...take('measure', quota.measure + missing - urgent.length)];
 
   state.proposals = [...measures, ...laws, ...reforms].map((p) => p.id);
   if (state.proposals.length < CONFIG.picksPerMonth) throw new Error('題庫的卡片不足以提案');
-  for (const id of state.proposals) state.cooldown[id] = state.month + CONFIG.cooldownMonths;
+  for (const id of state.proposals) if (!urgent.some((p) => p.id === id)) state.cooldown[id] = state.month + CONFIG.cooldownMonths;
+  if (state.politics) state.politics.dissent = Object.fromEntries([...laws, ...reforms].map((p) => [p.id, rollDissent(state)]));
   return state;
 }

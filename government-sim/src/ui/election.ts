@@ -1,10 +1,10 @@
 import { h } from '../../../src/ui/dom';
 import {
-  averageSupport, campaignEffect, campaignIn, campSeats, canAffordStop, CONFIG, createNation, GROUPS, ISSUE_IDS, issueBoost, PARTIES,
+  averageSupport, campaignEffect, cancelElection, campaignIn, campSeats, canAffordStop, CONFIG, createNation, GROUPS, ISSUE_IDS, issueBoost, PARTIES,
   PLATFORM_LIMIT, playTactic, projectedShare, promiseCost, rallyBonus, RIVALS, setPlatform, sharesByDistrict, stopsLeft, tacticBlock, TACTICS,
 } from '../engine';
 import type { ElectionResult, GameState, GroupId, PartyId, Tactic, TacticId } from '../engine';
-import { groupPortrait, leaderPortrait, tacticScene } from './art';
+import { groupPortrait, leaderPortrait, scenePicture } from './art';
 import { hemicycle } from './hemicycle';
 import { GROUP_NAMES, ISSUE_TEXT, monthText, PARTY_NAMES, RIVAL_TEXT, SHORT_NAMES, signed, TACTIC_TEXT } from './labels';
 import { drawMap } from './map';
@@ -73,7 +73,7 @@ const legend = () => h('p', { class: 'legend' },
   [['safe', '執政領先'], ['close', '拉鋸'], ['lost', '在野領先']].map(([cls, text]) => h('span', { class: cls }, text)));
 
 /** 過去一年的支持度走勢，附勝選線。 */
-function trend(state: GameState): Element | null {
+export function trend(state: GameState): Element | null {
   const points = state.history.slice(-12);
   if (points.length < 2) return null;
   const values = [...points.map((p) => p.support), LINE];
@@ -189,12 +189,13 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
       h('p', { class: 'news' }, h('strong', null, '選戰快報'), RIVAL_TEXT[campaign.rivals[campaign.rivals.length - 1]],
         h('span', { class: 'down' }, boostText(RIVALS[campaign.rivals[campaign.rivals.length - 1]]).join('，'))),
       map.svg, legend(), detail,
-      h('p', { class: 'hint' }, `本月還能拜票 ${left} 站，每站花 ${CONFIG.campaign.stopCost}。同一區去越多次，效果越小。`)),
+      h('p', { class: 'hint' }, `本月還能拜票 ${left} 站，每站花 ${CONFIG.campaign.stopCost}。同一區去越多次，效果越小。`),
+      state.politics?.regime === 'authoritarian' && h('button', { type: 'button', class: 'plain danger', id: 'cancel-election', onclick: () => update(cancelElection(state)) }, '取消選舉（信任 −8，穩定 −10）')),
     h('section', { class: 'sheet hand' },
       h('h2', null, '競選手牌'), now(),
       h('p', { class: 'finding', role: 'status' }, note ?? `有資金就能一直打，下個月會換一批並撥款 ${CONFIG.campaign.monthlyFunds}。`),
       campaign.hand.length > 0
-        ? h('ul', { class: 'tactics' }, plays.map(({ id, button }) => h('li', null, tacticScene(TACTIC_TEXT[id].scene),
+        ? h('ul', { class: 'tactics' }, plays.map(({ id, button }) => h('li', null, scenePicture(TACTIC_TEXT[id].scene),
           h('div', null, h('h3', null, TACTIC_TEXT[id].name), h('p', null, TACTIC_TEXT[id].note),
             h('p', { class: 'effect' }, tacticText(id)), h('p', { class: 'price' }, TACTICS[id].cost === 0 ? '免費' : `花費 ${TACTICS[id].cost}`)), button)))
         : h('p', null, '這個月的手牌都打完了。')),

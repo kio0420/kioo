@@ -3,12 +3,12 @@ import {
   allocate, AXES, createGame, DEFAULT_GROUPS, DEFAULT_PARTIES, GROUPS, PARTIES, POPULATION_PRESETS, averageSupport,
 } from '../engine';
 import type { GameState, GroupId, PartyId } from '../engine';
-import { groupPortrait, ministerPortrait, nationScene } from './art';
+import { groupPortrait, nationScene } from './art';
 import { codeSection } from './cheats';
 import { compass } from './compass';
+import { cabinetList } from './desk';
 import { hemicycle } from './hemicycle';
-import { GROUP_CARES, GROUP_NAMES, leanText, MINISTER_NAMES, PARTY_NAMES } from './labels';
-import type { MinisterId } from './labels';
+import { GROUP_CARES, GROUP_NAMES, leanText, PARTY_NAMES } from './labels';
 
 /** 總和固定 100 的一組滑桿。拖動時就地更新，不重畫整頁。 */
 function sliders<K extends string>(
@@ -85,6 +85,12 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
   const map = h('div', { class: 'compass' });
   const nation = h('p', { class: 'finding', role: 'status' });
 
+  const newSeed = () => Math.floor(Math.random() * 2 ** 31);
+  /** 種子同時決定內閣人選、地圖與之後的運氣 */
+  let seed = newSeed();
+  const cabinet = h('div', null);
+  const drawCabinet = () => cabinet.replaceChildren(cabinetList(createGame({ seed, politics: true })));
+  drawCabinet();
   const drawSeats = () => {
     seatArt.replaceChildren(hemicycle(seats));
     parliament.textContent = `${governmentType(seats)}。`;
@@ -120,9 +126,9 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
       h('section', { class: 'sheet' }, h('h2', null, '國會 100 席'), seatArt, parliament, parties.el),
       h('section', { class: 'sheet' },
         h('h2', null, '你的內閣'),
-        h('p', { class: 'hint' }, '六位部長每個月會向你提案。'),
-        h('ul', { class: 'cabinet' }, (Object.keys(MINISTER_NAMES) as MinisterId[]).map((id) =>
-          h('li', null, ministerPortrait(id), h('span', null, MINISTER_NAMES[id])))))),
+        h('p', { class: 'hint' }, '能力影響政策效果，清廉影響弊案機率。'),
+        cabinet,
+        h('button', { type: 'button', class: 'plain', id: 'reshuffle', onclick: () => { seed = newSeed(); drawCabinet(); } }, '換一批人選'))),
   ];
   const tabs = ['1. 人民', '2. 國會與內閣'].map((label, i) => h('button', { type: 'button', class: 'tab', onclick: () => go(i) }, label));
   const bar = h('div', { class: 'bar' });
@@ -154,7 +160,7 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
     const button = h('button', {
       type: 'button', class: 'primary',
       onclick: () => {
-        if (armed) start(createGame({ seed: Math.floor(Math.random() * 2 ** 31), shares, seats }));
+        if (armed) start(createGame({ seed, shares, seats, politics: true }));
         else {
           armed = true;
           button.textContent = '再按一次，蓋掉目前進度';

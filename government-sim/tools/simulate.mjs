@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 // 自動玩很多局，看數值有沒有失衡。用法（在 repo 根目錄）：
-//   node government-sim/tools/simulate.mjs [局數=1000]
+//   node government-sim/tools/simulate.mjs [局數=300] [玩家名稱的開頭]
+// 只給一種玩家時可以同時開好幾個程式，比較快。
 
 import { createServer } from 'vite';
 
-const games = Number(process.argv[2] ?? 1000);
+const games = Number(process.argv[2] ?? 300);
+const only = process.argv[3] ?? '';
 const server = await createServer({ configFile: false, logLevel: 'error', server: { middlewareMode: true, watch: null, ws: false }, optimizeDeps: { noDiscovery: true } });
 try {
   const E = await server.ssrLoadModule('/government-sim/src/engine/index.ts');
-  const { POLICIES, POLICY_BY_ID } = await server.ssrLoadModule('/government-sim/src/ui/content.ts');
+  const { INCIDENTS, POLICIES, POLICY_BY_ID } = await server.ssrLoadModule('/government-sim/src/ui/content.ts');
   const appeal = (state, p) => E.GROUPS.reduce((sum, g) => sum + state.groups[g].share * E.policyReaction(p, g, state.groups[g]), 0);
-  const passes = (state, p) => E.vote(p, state.parties)?.passed ?? true;
+  const passes = (state, p) => E.vote(p, state.parties, E.extraVotes(state, p))?.passed ?? true;
   const popular = (state, cards) => [...cards].sort((a, b) => (passes(state, b) ? appeal(state, b) : 0) - (passes(state, a) ? appeal(state, a) : 0));
   const thrifty = (state, cards) => {
     const { treasury } = state.stats;
@@ -29,6 +31,20 @@ try {
       state = moves[Math.floor(random() * moves.length)]();
     }
   };
+  /** 突發事件一律隨機選。 */
+  const react = (state, random) => {
+    while (state.politics.events.length > 0) {
+      const choices = E.eventChoices(state, state.politics.events[0], INCIDENTS);
+      state = E.resolveEvent(state, 0, choices[Math.floor(random() * choices.length)].id, INCIDENTS);
+    }
+    return state;
+  };
+  /** 替最受歡迎、但票數不夠的法案遊說。 */
+  const persuade = (state) => {
+    const bill = state.proposals.map((id) => POLICY_BY_ID.get(id)).filter((p) => !passes(state, p) && appeal(state, p) > 0).sort((a, b) => appeal(state, b) - appeal(state, a))[0];
+    for (const id of ['caucus', 'rider', 'freeze', 'rally']) if (bill && !passes(state, bill) && !E.lobbyBlock(state, bill, id)) state = E.lobbyFor(state, bill, id);
+    return state;
+  };
   const never = () => false;
   const players = {
     隨機: { choose: (_state, cards, random) => cards.map((c) => [random(), c]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), snap: never },
@@ -36,22 +52,24 @@ try {
     兼顧民意與國庫: { choose: thrifty, snap: never },
     '兼顧兩者，民調過 53 就提前大選': { choose: thrifty, snap: (state) => E.averageSupport(state.groups) >= 53 },
   };
-  console.log(`題庫 ${POLICIES.length} 張，每種玩家 ${games} 局，每局最多 ${E.CONFIG.goalMonths} 個月`);
-  for (const [name, { choose, snap }] of Object.entries(players)) {
+  console.log(`政策卡 ${POLICIES.length} 張、突發事件 ${INCIDENTS.length} 則，每種玩家 ${games} 局，每局最多 ${E.CONFIG.goalMonths} 個月`);
+  for (const [name, { choose, snap }] of Object.entries(players).filter(([n]) => n.startsWith(only))) {
     const ends = [];
     let survived = 0;
-    const outcomes = { complete: 0, defeat: 0, bankrupt: 0 };
+    const outcomes = { complete: 0, defeat: 0, bankrupt: 0, coup: 0, revolution: 0 };
     for (let seed = 1; seed <= games; seed++) {
       let rng = seed ^ 0x5bd1e995;
       const random = () => { const r = E.nextRandom(rng); rng = r.state; return r.value; };
-      let state = E.createGame({ seed });
+      let state = E.createGame({ seed, politics: true });
       let first = null;
       while (!state.outcome) {
+        state = react(state, random);
         if (E.monthsUntilSnap(state) === 0 && snap(state)) state = E.callElection(state);
         if (state.campaign) state = fight(state, random);
         state = E.drawProposals(state, POLICIES);
+        if (choose !== players.隨機.choose) state = persuade(state);
         const cards = state.proposals.map((id) => POLICY_BY_ID.get(id));
-        const result = E.settleMonth(state, choose(state, cards, random).slice(0, E.CONFIG.picksPerMonth));
+        const result = E.settleMonth(state, choose(state, cards, random).slice(0, E.CONFIG.picksPerMonth), INCIDENTS);
         state = result.state;
         first ??= result.report.election ?? null;
       }
@@ -66,7 +84,7 @@ try {
       table[key] = { '最低 5%': at(0.05), 中位數: at(0.5), '最高 5%': at(0.95) };
     }
     const percent = (n) => `${((n / games) * 100).toFixed(1)}%`;
-    console.log(`\n${name}：贏得第一次選舉 ${percent(survived)}，結局：圓滿 ${percent(outcomes.complete)}、敗選 ${percent(outcomes.defeat)}、破產 ${percent(outcomes.bankrupt)}。結束時的數值：`);
+    console.log(`\n${name}：贏得第一次選舉 ${percent(survived)}，結局：圓滿 ${percent(outcomes.complete)}、敗選 ${percent(outcomes.defeat)}、破產 ${percent(outcomes.bankrupt)}、政變 ${percent(outcomes.coup)}、革命 ${percent(outcomes.revolution)}。結束時的數值：`);
     console.table(table);
   }
 } finally {

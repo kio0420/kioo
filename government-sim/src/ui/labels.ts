@@ -1,4 +1,4 @@
-import type { Axis, GroupId, IssueId, Lean, PartyId, RivalId, StatId, TacticId, Tier, Tone } from '../engine';
+import type { Axis, GroupId, IssueId, Lean, MinisterId, PartyId, Regime, RivalId, StatId, TacticId, Tier, Tone } from '../engine';
 
 export const GROUP_NAMES: Record<GroupId, string> = {
   labor: '勞工', middle: '中產階級', youth: '青年學生', rural: '農村居民', public: '軍公教', business: '企業主',
@@ -83,12 +83,8 @@ export function signed(value: number): string {
   return n > 0 ? `+${n}` : `−${Math.abs(n)}`;
 }
 
-export type MinisterId = 'finance' | 'interior' | 'defense' | 'welfare' | 'education' | 'justice';
 export const MINISTER_NAMES: Record<MinisterId, string> = {
   finance: '財政部長', interior: '內政部長', defense: '國防部長', welfare: '社福部長', education: '教育部長', justice: '司法部長',
 };
-/** 八類政策由哪位部長提案 */
-export const MINISTER_OF: Record<string, MinisterId> = {
-  economy: 'finance', labor: 'welfare', health: 'welfare', education: 'education',
-  security: 'interior', defense: 'defense', environment: 'interior', institution: 'justice',
-};
+
+export const REGIME_NAMES: Record<Regime, string> = { democracy: '自由民主', flawed: '受損的民主', authoritarian: '威權政體' };
