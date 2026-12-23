@@ -132,6 +132,19 @@ async function main() {
   // ---- 12axes
   p = await page();
   for (const pg of ['index', 'axes', 'method', 'credits']) await p.goto(base + pg + '.html');
+  // cream redesign (2026-12): home has the Taiwan card, three version cards and the four-area axis overview
+  await p.goto(base + 'axes.html');
+  check((await p.locator('.tw-promo a[href="taiwan.html"]').count()) === 1, '12axes: home links to the Taiwan edition card');
+  check((await p.locator('.mode-card').count()) === 3 && (await p.locator('.cat-card').count()) === 4, '12axes: home shows 3 version cards and 4 axis areas');
+  check((await p.locator('.cat-card li').count()) === 12, '12axes: axis overview lists 12 axes');
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), '12axes: home has no sideways scrolling');
+  if (process.env.SMOKE_SHOTS) {
+    fs.mkdirSync(process.env.SMOKE_SHOTS, { recursive: true });
+    for (const [pg, q] of [['axes', ''], ['taiwan', ''], ['quiz', '?mode=mini']]) {
+      await p.goto(base + pg + '.html' + q);
+      await p.screenshot({ path: path.join(process.env.SMOKE_SHOTS, `axes-${pg}.png`), fullPage: true });
+    }
+  }
   await p.goto(base + 'quiz.html?mode=mini');
   for (let i = 0; i < 60 && !p.url().includes('result.html'); i++) {
     await p.click('button.answer >> nth=2').catch(() => {});
