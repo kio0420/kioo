@@ -9,7 +9,8 @@ public/ancient-world/
 ├── atlas.js              地圖、圖例、簡介、分檔載入、時代色帶、此時戰爭、側欄收合（逐年版與逐月 beta 共用）
 ├── app.js                逐年的時間軸（逐月 beta 的在 ../ancient-world-beta/app.js）
 ├── app.css               樣式（與 china-map 同一套配色，支援深色模式）
-├── chrono.css            主頁（index.html）的深藍＋金色＋羊皮紙地圖版面，蓋在 app.css 上；whatif 與逐月 beta 不載入
+├── chrono.css            深藍＋金色＋羊皮紙地圖版面，蓋在 app.css 上；主頁、逐月 beta、what-if 推演頁都載入
+├── chrono.js             新版面的側欄功能（圖層開關、時代說明、當前視角），主頁與逐月 beta 共用
 └── data/
     ├── polities.json     政權與各時期疆域（到 1500 年）   ← 平常只改這兩個檔
     ├── polities-1501-1800.json, polities-1801-2000.json
@@ -24,7 +25,7 @@ scripts/
 └── ancient-world-split.py              把完整資料分成上面三個檔，或合回一個檔
 ```
 
-**改了資料或程式後**，把 `app.js` 與 `../ancient-world-beta/app.js` 開頭的 `VERSION`（資料檔都用它當 `?v=`） 和兩頁 `index.html` 裡 `atlas.js?v=`、`app.js?v=`、`app.css?v=`（主頁另有 `chrono.css?v=`）改成新的字串（例如當天日期，同一天第二次改就加字母，如 `20261215b`），瀏覽器才會重新下載，不會混用快取裡的舊檔（GitHub Pages 會讓瀏覽器快取檔案約 10 分鐘）。
+**改了資料或程式後**，把 `app.js` 與 `../ancient-world-beta/app.js` 開頭的 `VERSION`（資料檔都用它當 `?v=`） 和兩頁 `index.html` 裡 `atlas.js?v=`、`app.js?v=`、`app.css?v=`（另有 `chrono.css?v=`、`chrono.js?v=`）改成新的字串（例如當天日期，同一天第二次改就加字母，如 `20261215b`），瀏覽器才會重新下載，不會混用快取裡的舊檔（GitHub Pages 會讓瀏覽器快取檔案約 10 分鐘）。
 
 本機預覽：`python3 -m http.server -d public 8000`，開 <http://localhost:8000/ancient-world/?year=-334>。
 

@@ -36,3 +36,17 @@
   .timebar{grid-template-areas:"year year" "ename ename" "eras eras" "track track" "scale scale" "steps steps" "ctrl speed" "event event"}
 }
 @media (max-width:600px){.cartouche .y{font-size:14px}}
+
+/* 深藍版面（../ancient-world/chrono.css）裡的逐月差異 */
+.chrono .beta{border-color:var(--goldc);color:var(--gold2);font-size:12px;vertical-align:3px}
+.chrono #monthSel{padding:4px 6px;background:var(--nv0);border-color:#3a4c70;color:var(--ink);font-size:14px}
+.chrono .ymin{gap:4px}
+.chrono .cx-br{width:auto}
+@media (min-width:960px){.chrono .cx-br{width:min(380px,32vw)}}
+.chrono .steps.msteps{gap:3px}
+.chrono .steps.msteps button{font-size:11.5px;padding:1px 0;min-height:28px}
+.cx-sub{margin:0 0 6px;font-size:14px;font-weight:500;color:var(--gold2)}
+.chrono .eventbox .near{color:var(--muted)}
+.chrono .eventbox .ev.acc{border-left-color:#8fa0c4}
+.chrono .eventbox .ev.yonly{border-left-color:#4a5a7c}
+.chrono .eventbox:empty{display:block;min-height:0}

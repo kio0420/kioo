@@ -42,6 +42,9 @@
     onChunk: function (c) { buildChanges(); setPos(pos, { force: year >= c.from }); },
   });
 
+  // 深藍版面的側欄（圖層開關、時代說明、當前視角）在 ../ancient-world/chrono.js
+  var chrono = window.AWChrono ? AWChrono.setup(atlas, { year: function () { return year; }, label: function () { return fmtYM(year, month); } }) : null;
+
   // ---------- time controls (by month) ----------
   // pos counts months from January of MIN; there is no year 0
   var N = (MAX - MIN) * 12;
@@ -67,6 +70,7 @@
     atlas.updateChunkNote();
     if (changed || (opts && opts.force)) atlas.render();
     renderEvents();
+    if (chrono) chrono.update();
     if (changed || (opts && opts.force)) atlas.renderWars();
     prevBtn.disabled = !changes.some(function (c) { return c < pos; });
     nextBtn.disabled = !changes.some(function (c) { return c > pos; });
@@ -209,6 +213,7 @@
     if (pos >= N - 1) setPos(0);
     playBtn.setAttribute('aria-pressed', 'true');
     playBtn.textContent = '❚❚ 暫停';
+    playBtn.setAttribute('aria-label', '暫停');
     clearInterval(timer);
     timer = setInterval(function () {
       if (pos >= N - 1) { stop(); return; }
@@ -220,6 +225,7 @@
     timer = null;
     playBtn.setAttribute('aria-pressed', 'false');
     playBtn.textContent = '▶ 播放';
+    playBtn.setAttribute('aria-label', '播放');
   }
 
   slider.addEventListener('input', function () { setPos(Number(slider.value)); });
