@@ -1,19 +1,13 @@
-import type { Mode } from '../../engine';
 import { floralBandSvg, mascotTwSvg } from '../art';
 import { h } from '../dom';
 import { getLang, t } from '../i18n';
 import { betaSection } from '../beta';
 import { mountPage } from '../layout';
-import { scaleFromSearch, scaleQuery } from '../scale';
+import { scaleFromSearch } from '../scale';
+import { modeGrid } from '../modes';
 import { resumeSection } from '../resume';
 import { twBank } from '../tw-data';
 
-const MODES: { mode: Mode; n: number; mins: string }[] = [
-  { mode: 'full', n: 288, mins: '40–60' },
-  { mode: 'quick', n: 60, mins: '10' },
-  { mode: 'mini', n: 36, mins: '6' },
-];
-const cap = (m: Mode) => m.charAt(0).toUpperCase() + m.slice(1);
 
 /** English renderings of calibration.principles (same order as the JSON; Chinese is used if the list changes). */
 const PRINCIPLES_EN = [
@@ -58,22 +52,16 @@ export function render(): void {
       const resume = resumeSection(['tw']);
       if (resume) wrap.append(resume);
 
-      wrap.append(h('section', { 'aria-labelledby': 'tw-what-h' },
+      wrap.append(h('section', { class: 'card tw-what', 'aria-labelledby': 'tw-what-h' },
         h('h2', { id: 'tw-what-h' }, t('twWhatTitle')),
         h('p', null, t('twWhatLead')),
         h('ul', { class: 'tw-principles' }, principles().map((p) => h('li', null, p))),
         h('p', null, h('a', { href: 'method.html#taiwan' }, t('twWhatMore')))));
 
       wrap.append(h('section', { id: 'modes', 'aria-labelledby': 'tw-modes-h' },
-        h('h2', { id: 'tw-modes-h' }, t('twPickTitle')),
+        h('h2', { id: 'tw-modes-h', class: 'sec-title' }, t('twPickTitle')),
         h('p', null, t('twPickLead')),
-        h('div', { class: 'mode-grid' }, MODES.map((m) =>
-          h('a', { class: 'card mode-card', href: `quiz.html?mode=${m.mode}&ed=tw${scaleQuery(scale)}` },
-            h('h3', null, t('mode' + cap(m.mode))),
-            h('p', { class: 'mode-n' }, `${m.n} ${t('questions')}`),
-            h('p', { class: 'mode-t' }, `${t('approx')} ${m.mins} ${t('minutes')}`),
-            h('p', null, t('mode' + cap(m.mode) + 'Desc')),
-            h('span', { class: 'btn btn-primary', 'aria-hidden': 'true' }, t('start')))))));
+        modeGrid('tw', scale)));
 
       wrap.append(h('section', { class: 'card tw-friends', 'aria-labelledby': 'tw-fr-h' },
         h('h2', { id: 'tw-fr-h' }, t('twFriendsTitle')),
@@ -81,7 +69,7 @@ export function render(): void {
 
       wrap.append(betaSection('tw', scale));
 
-      wrap.append(h('section', { class: 'notice', id: 'limit', role: 'note' },
+      wrap.append(h('section', { class: 'notice disclaimer', id: 'limit', role: 'note' },
         h('h2', null, t('twLimitTitle')),
         h('p', null, t('twLimitBody')),
         h('p', null, h('a', { href: 'method.html#limits' }, t('limitMore')), ' · ',
