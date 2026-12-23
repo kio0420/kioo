@@ -2,15 +2,36 @@ import type { GroupId, GroupState, PartyId, PartyState, Stats } from './types';
 
 /** 所有門檻、係數與開局數值。平衡調整只改這個檔案。 */
 export const CONFIG = {
-  saveVersion: 1,
+  saveVersion: 2,
   picksPerMonth: 5,
   termMonths: 48,
+  /** 累計執政滿這麼多個月就是執政圓滿 */
+  goalMonths: 96,
+  election: {
+    /** 競選期長度，最後一個月月底投票 */
+    campaignMonths: 2,
+    campaignProposals: 10,
+    /** 競選期每個月可以拜票幾站；第一次到某一區增加的百分點，之後遞減 */
+    stopsPerMonth: 2,
+    stopPoints: 5,
+    /** 上次選舉滿幾個月才能提前大選 */
+    snapAfterMonths: 12,
+    /** 得票率隨機誤差（正負） */
+    swing: 2,
+    opportunismTrust: 60,
+    opportunismPenalty: -3,
+    /** 社會穩定低於這個值，或國庫為負，就算危機 */
+    crisisStability: 40,
+  },
   /** 每月提案張數 */
   proposals: { measure: 6, law: 3, reform: 1 },
   /** 出現過的卡隔幾個月才會再出現 */
   cooldownMonths: 12,
-  /** 熱度消退：支持度每月往 neutral 靠近的比例，從第二個月起 */
-  decay: { neutral: 50, rate: 0.05, fromMonth: 2 },
+  /**
+   * 熱度消退：支持度每月往 neutral 靠近的比例，從第二個月起。
+   * 規格原為 50，但模擬顯示這樣幾乎不可能贏得選舉，所以調高。
+   */
+  decay: { neutral: 54, rate: 0.05, fromMonth: 2 },
   /** 通過門檻（席）。規格原為改革 67 席，但預設國會永遠達不到，改為 57。 */
   threshold: { law: 51, reform: 57 },
   /** 政黨立場影響贊成率（百分點） */

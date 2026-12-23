@@ -3,6 +3,14 @@ import type { Axis, GroupId, Lean, PartyId, StatId, Tier, Tone } from '../engine
 export const GROUP_NAMES: Record<GroupId, string> = {
   labor: '勞工', middle: '中產階級', youth: '青年學生', rural: '農村居民', public: '軍公教', business: '企業主',
 };
+export const SHORT_NAMES: Record<GroupId, string> = {
+  labor: '勞工', middle: '中產', youth: '青年', rural: '農村', public: '軍公教', business: '企業',
+};
+/** 各群體最在意的事，來自規格 */
+export const GROUP_CARES: Record<GroupId, string> = {
+  labor: '薪資、就業、物價', middle: '稅負、房價、法治', youth: '自由、教育、未來機會',
+  rural: '補貼、醫療、地方建設', public: '待遇、秩序、國防', business: '稅率、管制、市場穩定',
+};
 export const PARTY_NAMES: Record<PartyId, string> = {
   ruling: '執政黨', ally: '執政盟友', opposition: '最大在野黨', minor: '在野小黨',
 };
@@ -44,3 +52,13 @@ export function signed(value: number): string {
   if (n === 0) return '±0';
   return n > 0 ? `+${n}` : `−${Math.abs(n)}`;
 }
+
+export type MinisterId = 'finance' | 'interior' | 'defense' | 'welfare' | 'education' | 'justice';
+export const MINISTER_NAMES: Record<MinisterId, string> = {
+  finance: '財政部長', interior: '內政部長', defense: '國防部長', welfare: '社福部長', education: '教育部長', justice: '司法部長',
+};
+/** 八類政策由哪位部長提案 */
+export const MINISTER_OF: Record<string, MinisterId> = {
+  economy: 'finance', labor: 'welfare', health: 'welfare', education: 'education',
+  security: 'interior', defense: 'defense', environment: 'interior', institution: 'justice',
+};

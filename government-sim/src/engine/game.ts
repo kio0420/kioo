@@ -44,5 +44,10 @@ export function createGame(options: GameOptions): GameState {
     proposals: [],
     cooldown: {},
     history: [],
+    lastElection: 0,
+    electionMonth: null,
+    electionPenalty: 0,
+    stops: [],
+    outcome: null,
   };
 }

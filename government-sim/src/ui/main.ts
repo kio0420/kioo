@@ -1,9 +1,10 @@
 import './style.css';
 import { h } from '../../../src/ui/dom';
 import { downloadText } from '../../../src/ui/download';
-import { CONFIG, drawProposals, settleMonth } from '../engine';
+import { callElection, campaignIn, drawProposals, isCampaign, isOpportunistic, monthsUntilSnap, settleMonth } from '../engine';
 import type { Policy } from '../engine';
 import { POLICIES, POLICY_IDS } from './content';
+import { campaignPanel, snapDialog } from './election';
 import { monthText } from './labels';
 import { chooseView, endView, monthTitle, reportView, statusBand } from './month';
 import { loadSave, parseSave, serialize, storeSave } from './save';
@@ -38,7 +39,8 @@ function notify(text: string): void {
 }
 
 function showSetup(): void {
-  const save = loadSave(POLICY_IDS);
+  const stored = loadSave(POLICY_IDS);
+  const save = stored?.state.outcome ? null : stored;
   show(setupView({
     resume: save && { label: `繼續，${monthText(save.phase === 'report' ? save.state.month - 1 : save.state.month)}`, go: () => play(save) },
     start: (state) => play({ state: drawProposals(state, POLICIES), report: null, phase: 'choose' }),
@@ -48,25 +50,43 @@ function showSetup(): void {
 
 function play(save: Save): void {
   const { state, report, phase } = save;
+  /** 競選期會隨著拜票更新，匯出時要用最新的狀態 */
+  let current = state;
   const stored = storeSave(save);
+  const choose = (next: typeof state) => play({ state: drawProposals(next, POLICIES), report, phase: 'choose' });
   const menu = h('details', { class: 'menu' }, h('summary', null, '選單'),
     h('div', null,
-      h('button', { type: 'button', onclick: () => downloadText(`政府模擬器-第${state.month}月.json`, serialize(save), 'application/json') }, '匯出存檔'),
+      !state.outcome && h('button', { type: 'button', class: 'snap', onclick: openSnap }, '提前大選'),
+      h('button', { type: 'button', onclick: () => downloadText(`政府模擬器-第${state.month}月.json`, serialize({ ...save, state: current }), 'application/json') }, '匯出存檔'),
       h('button', { type: 'button', onclick: importFile }, '匯入存檔'),
       h('button', { type: 'button', onclick: showSetup }, '回到開局畫面')));
-  const finished = state.month > CONFIG.termMonths;
-  const next = finished
-    ? { label: '結束任期', go: () => show(statusBand(state, '任期結束', menu), endView(state, showSetup)) }
-    : { label: `看${monthText(state.month)}提案`, go: () => play({ state: drawProposals(state, POLICIES), report, phase: 'choose' }) };
-  const view = phase === 'report' && report ? reportView(state, report, next) : chooseView(state, submit);
-  show(statusBand(state, monthTitle(state, phase), menu), view);
+
+  if (phase === 'report' && report) {
+    show(statusBand(state, monthTitle(state, phase), menu), reportView(state, report, state.outcome
+      ? { label: '看執政總結', go: () => show(statusBand(state, '執政總結', menu), endView(state, showSetup)) }
+      : { label: isCampaign(state) ? '進入選戰' : `看${monthText(state.month)}提案`, go: () => choose(state) }));
+  } else {
+    // 拜票只更新選戰面板，已經選的政策和捲動位置都留著。
+    const slot = h('div', { class: 'slot' });
+    const drawCampaign = (district?: string) => slot.replaceChildren(campaignPanel(current, (id) => {
+      current = campaignIn(current, id);
+      storeSave({ ...save, state: current });
+      drawCampaign(id);
+    }, district));
+    if (isCampaign(state)) drawCampaign();
+    show(statusBand(state, monthTitle(state, phase), menu),
+      chooseView(state, isCampaign(state) ? slot : null, (picks: Policy[]) => play({ ...settleMonth(current, picks), phase: 'report' })));
+  }
   if (!stored && !warned) {
     warned = true;
     notify('瀏覽器不允許儲存，關掉頁面就會失去進度。可以用選單匯出存檔。');
   }
 
-  function submit(picks: Policy[]): void {
-    play({ ...settleMonth(state, picks), phase: 'report' });
+  function openSnap(): void {
+    menu.removeAttribute('open');
+    const dialog = snapDialog(state, monthsUntilSnap(state), isOpportunistic(state), () => choose(callElection(current)));
+    document.body.append(dialog);
+    dialog.showModal();
   }
 }
 

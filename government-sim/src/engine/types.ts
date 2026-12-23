@@ -86,6 +86,9 @@ export interface EventModifier {
   source: string;
 }
 
+/** defeat 敗選下台；complete 執政圓滿 */
+export type GameOutcome = 'defeat' | 'complete';
+
 /** 可以直接 JSON 序列化的完整遊戲狀態。 */
 export interface GameState {
   version: number;
@@ -103,7 +106,17 @@ export interface GameState {
   proposals: string[];
   /** 政策 id → 冷卻結束、可以再次出現的月份 */
   cooldown: Record<string, number>;
-  history: { month: number; picks: string[] }[];
+  /** support 是月底的加權平均支持度，用來畫民調走勢 */
+  history: { month: number; picks: string[]; support: number }[];
+  /** 上次大選的月份；開局視為第 0 個月剛選完 */
+  lastElection: number;
+  /** 預定投票的月份；null 代表不在競選期 */
+  electionMonth: number | null;
+  /** 投機宣布大選的得票率懲罰 */
+  electionPenalty: number;
+  /** 這次競選已經拜票的選區 id，依先後排列 */
+  stops: string[];
+  outcome: GameOutcome | null;
 }
 
 export interface VoteResult {
@@ -122,8 +135,22 @@ export interface Change {
   source: string;
 }
 
+export interface ElectionResult {
+  support: number;
+  swing: number;
+  penalty: number;
+  rally: number;
+  /** 執政陣營得票率 = support + swing + penalty + rally */
+  share: number;
+  seats: Record<PartyId, number>;
+  /** 選區 id → 執政陣營在該區的得票率 */
+  districts: Record<string, number>;
+  won: boolean;
+}
+
 export interface MonthReport {
   month: number;
   votes: VoteResult[];
   changes: Change[];
+  election?: ElectionResult;
 }

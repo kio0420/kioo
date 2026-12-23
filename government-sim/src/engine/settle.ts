@@ -1,4 +1,5 @@
 import { CONFIG } from './config';
+import { holdElection, isCampaign } from './election';
 import { averageSupport } from './game';
 import { conditionHolds, schedulePolicy } from './schedule';
 import { AXES, GROUPS, STATS } from './types';
@@ -17,6 +18,8 @@ export function policyReaction(policy: Policy, group: GroupId, state: GroupState
 }
 
 function checkPicks(state: GameState, picks: Policy[]): void {
+  if (state.outcome) throw new Error('這一局已經結束');
+  if (isCampaign(state) && picks.some((p) => p.tier !== 'measure')) throw new Error('競選期只能推行政措施');
   if (picks.length !== CONFIG.picksPerMonth) {
     throw new Error(`每月必須選 ${CONFIG.picksPerMonth} 項，收到 ${picks.length} 項`);
   }
@@ -115,8 +118,20 @@ export function settleMonth(previous: GameState, picks: Policy[]): { state: Game
   clampAll();
 
   state.eventModifiers = state.eventModifiers.filter((m) => m.until > month);
-  state.history.push({ month, picks: picks.map((p) => p.id) });
+  state.history.push({ month, picks: picks.map((p) => p.id), support: averageSupport(groups) });
+  const report: MonthReport = { month, votes, changes };
+
+  // 8. 選舉與任期
+  if (month >= CONFIG.goalMonths) state.outcome = 'complete';
+  else if (month === state.electionMonth) report.election = holdElection(state);
+
   state.month = month + 1;
   state.proposals = [];
-  return { state, report: { month, votes, changes } };
+  // 任期最後兩個月自動進入競選期；執政圓滿的那次不必再選。
+  const termEnd = state.lastElection + CONFIG.termMonths;
+  if (!state.outcome && !isCampaign(state) && termEnd < CONFIG.goalMonths
+    && state.month > termEnd - CONFIG.election.campaignMonths) {
+    state.electionMonth = termEnd;
+  }
+  return { state, report };
 }

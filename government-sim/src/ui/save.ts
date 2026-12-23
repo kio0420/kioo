@@ -37,13 +37,24 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
       && (x.else === undefined || isOutcome(x.else)) && (x.if === undefined || isDict(x.if)))
     && listOf(v.eventModifiers, (x) => isDict(x) && isStr(x.tag) && isNum(x.multiplier) && isNum(x.until))
     && knownIds(v.passedLaws) && knownIds(v.proposals) && isDict(v.cooldown) && Object.values(v.cooldown).every(isNum)
-    && listOf(v.history, (x) => isDict(x) && isNum(x.month) && listOf(x.picks, isStr));
+    && isNum(v.lastElection) && (v.electionMonth === null || isNum(v.electionMonth)) && isNum(v.electionPenalty)
+    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'complete')
+    && listOf(v.history, (x) => isDict(x) && isNum(x.month) && listOf(x.picks, isStr) && isNum(x.support))
+    && listOf(v.stops, isStr);
+}
+
+function isElection(v: unknown): boolean {
+  if (!isDict(v) || typeof v.won !== 'boolean') return false;
+  const { seats } = v;
+  return [v.support, v.swing, v.penalty, v.rally, v.share].every(isNum) && isDict(seats) && PARTIES.every((p) => isNum(seats[p]))
+    && isDict(v.districts) && Object.values(v.districts).every(isNum);
 }
 
 function isReport(v: unknown): v is MonthReport {
   return isDict(v) && isNum(v.month)
     && listOf(v.votes, (x) => isDict(x) && isStr(x.policyId) && isNum(x.votes) && isNum(x.threshold) && typeof x.passed === 'boolean')
-    && listOf(v.changes, (x) => isDict(x) && (x.kind === 'support' || x.kind === 'stat') && isStr(x.key) && isNum(x.delta) && isStr(x.source));
+    && listOf(v.changes, (x) => isDict(x) && (x.kind === 'support' || x.kind === 'stat') && isStr(x.key) && isNum(x.delta) && isStr(x.source))
+    && (v.election === undefined || isElection(v.election));
 }
 
 export function serialize(save: Save): string {

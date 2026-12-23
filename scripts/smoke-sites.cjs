@@ -669,18 +669,20 @@ async function main() {
   await shot(q, 'dict-1280');
   await rm.close();
 
-  // ---- government simulator: a whole year on a 375 px phone, then resume from the browser save
+  // ---- government simulator: a whole year on a 375 px phone, a snap election, then resume from the browser save
   p = await page();
   await p.setViewportSize({ width: 375, height: 740 });
   const wide = () => p.evaluate(() => document.documentElement.scrollWidth);
   await p.goto(base + 'government-sim/');
   await p.waitForSelector('.hero');
-  check((await p.locator('.seat').count()) === 100, 'government-sim: 100 seats drawn');
-  await p.click('.presets button:nth-child(3)');
+  await p.click('.chip:nth-child(3)');
   const sum = await p.evaluate(() => [...document.querySelectorAll('[id^="share-"]')].reduce((t, i) => t + Number(i.value), 0));
   check(sum === 100, `government-sim: population adds up to 100 (${sum})`);
   let widest = await wide();
-  await p.click('.hero .primary');
+  await p.click('.bar .primary');
+  check((await p.locator('.seat').count()) === 100, 'government-sim: 100 seats drawn');
+  widest = Math.max(widest, await wide());
+  await p.click('.bar .primary');
   for (let m = 1; m <= 12; m++) {
     await p.waitForSelector('.choose');
     const cards = p.locator('.card');
@@ -692,10 +694,31 @@ async function main() {
     if (m < 12) await p.click('.bar .primary');
   }
   check(/第 1 年 12 月月報/.test(await p.innerText('h1')), 'government-sim: played 12 months');
+  await p.click('.menu summary');
+  await p.click('.snap');
+  await p.click('dialog .primary');
+  for (let m = 1; m <= 2; m++) {
+    await p.waitForSelector('.campaign');
+    if (m === 1) {
+      check((await p.locator('.area').count()) === 12, 'government-sim: campaign map has 12 districts');
+      const before = parseFloat(await p.innerText('.big'));
+      await p.locator('.area').first().click();
+      await p.click('.district .primary');
+      check(parseFloat(await p.innerText('.big')) > before, 'government-sim: a campaign stop raises the projection');
+    }
+    widest = Math.max(widest, await wide());
+    for (let i = 0; i < 5; i++) await p.locator('.card').nth(i).click();
+    await p.click('.bar .primary');
+    if (m === 1) await p.click('.bar .primary');
+  }
+  await p.click('.night > .plain');
+  const night = await p.innerText('.night .race');
+  check(/你贏了|你輸了/.test(night) && (await p.locator('.night .seat').count()) === 100, 'government-sim: election night shows a result');
+  widest = Math.max(widest, await wide());
   check(widest <= 375, `government-sim: no sideways scroll (${widest})`);
   await p.reload();
-  await p.click('.hero .primary');
-  check(/第 1 年 12 月月報/.test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
+  if (/你贏了/.test(night)) await p.click('.hero .primary');
+  check((/你贏了/.test(night) ? /第 2 年 2 月月報/ : /政府模擬器/).test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
   clean(p, 'government-sim');
 
   await browser.close();

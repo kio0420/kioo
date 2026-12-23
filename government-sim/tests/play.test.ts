@@ -51,7 +51,7 @@ describe('抽卡', () => {
     expect(drawProposals(state, cards).proposals.every((id) => id.startsWith('公開政府支出'))).toBe(true);
   });
 
-  it('只用十張標準範例可以玩滿一屆 48 個月', () => {
+  it('只用十張標準範例可以玩到第一次大選', () => {
     let state = createGame({ seed: 5 });
     for (let m = 1; m <= 48; m++) {
       state = drawProposals(state, policies);
