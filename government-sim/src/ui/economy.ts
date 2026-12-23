@@ -1,0 +1,77 @@
+import { h } from '../../../src/ui/dom';
+import { CONFIG, interestDue, isJunk, RATE_STANCES, RATINGS, setRate, STATS } from '../engine';
+import type { GameState, RateStance, Rating, StatId } from '../engine';
+import { isBlind, statText } from './blind';
+import { POLICY_BY_ID } from './content';
+import { sourceName } from './events-text';
+import { signed, STAT_NAMES } from './labels';
+
+const RATE_TEXT: Record<RateStance, { name: string; note: string }> = {
+  cut: { name: '降息', note: '刺激經濟，但物價往上，貧富差距也會拉大。' },
+  hold: { name: '不動', note: '物價慢慢回到 2%。' },
+  raise: { name: '升息', note: '壓住物價，但經濟變慢，中產與企業不滿。' },
+};
+const inflationWord = (n: number) => (n >= 7 ? '失控' : n >= CONFIG.market.painfulInflation ? '太高' : n < 0.3 ? '通貨緊縮' : '平穩');
+const gapWord = (n: number) => (n >= CONFIG.market.wideGap + 8 ? '嚴重懸殊' : n >= CONFIG.market.wideGap ? '懸殊' : n >= 30 ? '中等' : '平均');
+const ratingTone = (r: Rating) => (isJunk(r) ? 'no' : RATINGS.indexOf(r) <= 2 ? 'ok' : '');
+
+/** 財經面板：物價、貧富差距、信用評等與利率。 */
+export function economyPanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const { market } = state.politics!;
+  const due = interestDue(state);
+  const figure = (name: string, value: string, note: string, tone = '') => h('li', null, h('span', null, name), h('strong', { class: tone }, value), h('small', null, note));
+  return h('section', { class: 'sheet' }, h('h2', null, '財經'),
+    h('ul', { class: 'figures' },
+      figure('物價年增率', isBlind() ? inflationWord(market.inflation) : `${market.inflation.toFixed(1)}%`, isBlind() ? '' : inflationWord(market.inflation), market.inflation >= CONFIG.market.painfulInflation || market.inflation < 0.3 ? 'no' : 'ok'),
+      figure('貧富差距', isBlind() ? gapWord(market.gap) : market.gap.toFixed(0), isBlind() ? '' : gapWord(market.gap), market.gap >= CONFIG.market.wideGap ? 'no' : 'ok'),
+      figure('信用評等', market.rating, isJunk(market.rating) ? '垃圾級' : '投資級', ratingTone(market.rating))),
+    market.inflation >= CONFIG.market.painfulInflation && h('p', { class: 'no' }, '薪水追不上物價，勞工、中產與農村每月都在流失。'),
+    market.gap >= CONFIG.market.wideGap && h('p', { class: 'no' }, '貧富差距太大，勞工與青年越來越激進。'),
+    due > 0 && h('p', { class: 'no' }, isBlind() ? '國庫負債，每個月都要付利息。' : `國庫負債，這個月要付利息 ${signed(-due).slice(1)}。評等越差，利息越高。`),
+    h('h3', null, '利率方向'),
+    h('div', { class: 'seg', role: 'group', 'aria-label': '利率方向' }, RATE_STANCES.map((r) =>
+      h('button', { type: 'button', class: 'chip', id: `rate-${r}`, 'aria-pressed': String(market.rate === r), onclick: () => update(setRate(state, r)) }, RATE_TEXT[r].name))),
+    h('p', { class: 'finding' }, RATE_TEXT[market.rate].note),
+    h('p', { class: 'hint' }, `每次改變方向，權力制衡 −${CONFIG.market.meddling}，因為央行應該獨立。花費超過 ${CONFIG.market.calmSpending} 的月份會推高物價。`),
+    h('h3', null, '誰在影響國家數值'),
+    h('div', { class: 'chips three' }, STATS.map((s) => h('button', { type: 'button', class: 'chip', 'data-influence': s, onclick: () => { document.body.append(influenceDialog(state, s)); document.querySelector<HTMLDialogElement>('dialog.influence')?.showModal(); } }, STAT_NAMES[s]))));
+}
+
+/** 影響圖：左邊是來源，線越粗影響越大；還沒發生的後果只顯示問號。 */
+function influenceGraph(state: GameState, stat: StatId): SVGSVGElement {
+  const known = Object.entries(state.influence?.[stat] ?? {}).filter(([, n]) => Math.abs(n) >= 0.3).slice(0, 8);
+  const pending = [...new Set(state.scheduled.filter((s) => !s.main && s.due >= state.month && [s.then, s.else].some((o) => o?.effects?.[stat]) && POLICY_BY_ID.has(s.source)).map((s) => s.source))].slice(0, 4);
+  const rows = [...known.map(([source, n]) => ({ name: sourceName(source), n })), ...pending.map((source) => ({ name: sourceName(source), n: null }))];
+  const [width, row] = [360, 36];
+  const tall = Math.max(120, rows.length * row + 12);
+  const [tx, ty] = [300, tall / 2];
+  const top = Math.max(1, ...known.map(([, n]) => Math.abs(n)));
+  const NS = 'http://www.w3.org/2000/svg';
+  const node = (tag: string, attrs: Record<string, string | number>, text?: string) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+  const describe = (r: (typeof rows)[number]) => (r.n === null ? '？' : isBlind() ? (r.n > 0 ? '＋' : '－') : signed(r.n));
+  const svg = node('svg', { viewBox: `0 0 ${width} ${tall}`, role: 'img', class: 'web-graph', 'aria-label': `影響${STAT_NAMES[stat]}的來源：${rows.map((r) => `${r.name} ${describe(r)}`).join('，')}` }) as SVGSVGElement;
+  rows.forEach((r, i) => {
+    const y = 6 + row * (i + 0.5) + (tall - 12 - rows.length * row) / 2;
+    const cls = r.n === null ? 'unknown' : r.n > 0 ? 'plus' : 'minus';
+    svg.append(node('path', { d: `M168 ${y}C225 ${y} 225 ${ty} ${tx - 40} ${ty}`, class: cls, 'stroke-width': r.n === null || isBlind() ? 2 : 1.5 + (Math.abs(r.n) / top) * 8 }),
+      node('text', { x: 0, y: y + 4 }, r.name.length > 9 ? `${r.name.slice(0, 8)}…` : r.name), node('text', { x: 162, y: y + 4, 'text-anchor': 'end', class: cls }, describe(r)));
+  });
+  svg.append(node('circle', { cx: tx, cy: ty, r: 44 }), node('text', { x: tx, y: ty - 3, 'text-anchor': 'middle', class: 'core' }, STAT_NAMES[stat]),
+    node('text', { x: tx, y: ty + 18, 'text-anchor': 'middle', class: 'core' }, statText(state.stats[stat])));
+  return svg;
+}
+
+function influenceDialog(state: GameState, stat: StatId): HTMLDialogElement {
+  const empty = Object.keys(state.influence?.[stat] ?? {}).length === 0;
+  const dialog = h('dialog', { class: 'wide influence', 'aria-labelledby': 'influence-title' }, h('h2', { id: 'influence-title' }, `誰在影響${STAT_NAMES[stat]}`),
+    empty && h('p', null, '還沒有紀錄。結算第一個月之後就會出現。'), influenceGraph(state, stat),
+    h('p', { class: 'hint' }, '從就任累計到現在，線越粗影響越大。問號是已經推動、但後果還沒浮現的政策。'),
+    h('button', { type: 'button', class: 'primary', onclick: () => dialog.close() }, '關閉')) as HTMLDialogElement;
+  dialog.addEventListener('close', () => dialog.remove());
+  return dialog;
+}

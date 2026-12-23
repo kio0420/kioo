@@ -8,11 +8,10 @@ import { article, timeline } from './chronicle';
 import { POLICIES, POLICY_BY_ID, VOICE_LINES } from './content';
 import { meter } from './desk';
 import { electionNight } from './election';
-import { eventSource, newsText } from './events-text';
-import { GROUP_NAMES, monthText, REGIME_NAMES, signed, SOURCE_NAMES, STAT_NAMES, TONE_NAMES } from './labels';
+import { newsText, sourceName } from './events-text';
+import { GROUP_NAMES, monthText, REGIME_NAMES, signed, STAT_NAMES, TONE_NAMES } from './labels';
 
 const round = (n: number) => Math.round(n);
-const sourceName = (id: string) => SOURCE_NAMES[id] ?? POLICY_BY_ID.get(id)?.title ?? eventSource(id) ?? id;
 
 /** 每月固定在最上面的國家現況。 */
 export function statusBand(state: GameState, title: string, menu: HTMLElement, last: MonthReport | null = null): HTMLElement {

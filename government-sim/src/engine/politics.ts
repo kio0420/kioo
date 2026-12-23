@@ -2,6 +2,7 @@ import { campSeats, isCampaign } from './election';
 import { CONFIG } from './config';
 import { calmFactions, dissentOf, expel, revolting, updateFactions } from './factions';
 import { LEADERS } from './leaders';
+import { createMarket, updateMarket } from './market';
 import { nextRandom } from './rng';
 import { conditionHolds } from './schedule';
 import { policyReaction } from './settle';
@@ -41,7 +42,7 @@ export function createPolitics(state: GameState): Politics {
   return {
     capital: CONFIG.capital.start + (state.leader ? LEADERS[state.leader].capital : 0),
     cabinet: Object.fromEntries(MINISTERS.map((id) => [id, appoint(state)])) as Record<MinisterId, Minister>,
-    deals: {}, factions: calmFactions(), dissent: {}, soothed: [], events: [], decisions: [], changes: [], crisis: null, nextCrisis: between(state, CONFIG.crisis.firstMonth), unrest: [], probes: [],
+    deals: {}, factions: calmFactions(), dissent: {}, soothed: [], market: createMarket(state), events: [], decisions: [], changes: [], crisis: null, nextCrisis: between(state, CONFIG.crisis.firstMonth), unrest: [], probes: [],
     quietUntil: {}, seen: [], regime: 'democracy', shift: { to: 'democracy', months: 0 },
     tally: { scandals: 0, protests: 0, crises: 0, crisesSolved: 0, sacked: 0 },
   };
@@ -82,7 +83,7 @@ export function bungleRisk(state: GameState, policy: Policy): number {
 // ---- 套用結果 ----
 
 /** 立刻改變數值並記進本月的變化，月報才查得到來源。 */
-function apply(state: GameState, outcome: Outcome, source: string): void {
+export function apply(state: GameState, outcome: Outcome, source: string): void {
   const { changes } = state.politics!;
   const note = (kind: Change['kind'], key: Change['key'], delta: number) => { if (delta !== 0) changes.push({ kind, key, delta, source }); };
   for (const s of STATS) {
@@ -306,6 +307,7 @@ export function afterEnacted(state: GameState, enacted: Policy[], news: News[]):
   politics.unrest = politics.unrest.filter((u) => u.until > state.month);
   if (state.leader && LEADERS[state.leader].monthly) apply(state, LEADERS[state.leader].monthly!, `leader-${state.leader}`);
   updateFactions(state, enacted);
+  updateMarket(state, enacted, news);
 }
 
 function currentRegime({ stats }: GameState): Regime {

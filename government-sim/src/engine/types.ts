@@ -143,7 +143,19 @@ export type News =
   | { type: 'crisis-start' | 'crisis-solved' | 'crisis-faded'; id: CrisisId }
   | { type: 'regime'; to: Regime }
   | { type: 'goal'; done: boolean }
+  | { type: 'rating'; to: Rating; up: boolean }
   | { type: 'no-confidence' };
+
+export type RateStance = 'cut' | 'hold' | 'raise';
+export type Rating = 'AAA' | 'AA' | 'A' | 'BBB' | 'BB' | 'B' | 'D';
+export interface Market {
+  /** 物價年增率（%） */
+  inflation: number;
+  /** 貧富差距指數，越高越懸殊 */
+  gap: number;
+  rate: RateStance;
+  rating: Rating;
+}
 
 export interface Politics {
   /** 政治資本，用來遊說與收拾殘局 */
@@ -157,6 +169,7 @@ export interface Politics {
   dissent: Record<string, Partial<Record<FactionId, number>>>;
   /** 本月安撫過的派系 */
   soothed: FactionId[];
+  market: Market;
   events: PendingEvent[];
   /** 本月處理過的事件，結算時併入 history */
   decisions: string[];
@@ -239,6 +252,8 @@ export interface GameState {
   politics: Politics | null;
   /** 國庫已經連續幾個月低於破產界線 */
   debtMonths?: number;
+  /** 每個國家數值累計受哪些來源影響，用來畫影響圖；只留影響最大的幾項 */
+  influence?: Record<StatId, Record<string, number>>;
   leader?: LeaderId;
   /** done 在目標月份判定前是 null */
   scenario?: { id: ScenarioId; done: boolean | null };

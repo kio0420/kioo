@@ -1,4 +1,5 @@
 export * from './achievements';
+export * from './advice';
 export * from './allocate';
 export * from './campaign';
 export * from './cheats';
@@ -8,8 +9,10 @@ export * from './election';
 export * from './factions';
 export * from './game';
 export * from './leaders';
+export * from './market';
 export * from './nation';
 export * from './politics';
+export * from './polls';
 export * from './rng';
 export * from './scenarios';
 export * from './schedule';

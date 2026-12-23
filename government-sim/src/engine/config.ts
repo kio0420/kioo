@@ -2,7 +2,7 @@ import type { GroupId, GroupState, PartyId, PartyState, Stats } from './types';
 
 /** 所有門檻、係數與開局數值。平衡調整只改這個檔案。 */
 export const CONFIG = {
-  saveVersion: 5,
+  saveVersion: 6,
   picksPerMonth: 5,
   termMonths: 48,
   /** 累計執政滿這麼多個月就是執政圓滿 */
@@ -82,6 +82,31 @@ export const CONFIG = {
     revoltGap: 10,
     expelSeats: [5, 8],
   } as const,
+  /** 通膨是年增率（%）；差距是 0 到 100 的貧富差距指數 */
+  market: {
+    normalInflation: 2,
+    /** 每月往正常通膨靠近的比例 */
+    settle: 0.08,
+    /** 本月花費超過 calmSpending 的部分，每點推升多少通膨 */
+    calmSpending: 5,
+    perSpending: 0.05,
+    perHeat: 0.012,
+    rateEffect: { cut: 0.25, hold: 0, raise: -0.35 },
+    crisisInflation: 0.5,
+    painfulInflation: 4,
+    /** 改變利率方向時扣的權力制衡 */
+    meddling: 1,
+    startGap: 35,
+    /** 市場自然拉大差距，放著不管會往這裡走 */
+    driftGap: 42,
+    gapSettle: 0.03,
+    gapPerLean: 0.35,
+    wideGap: 42,
+    /** 對應 AAA、AA、A、BBB、BB、B 的分數下限，再低就是 D */
+    ratingCuts: [48, 34, 20, 6, -6, -18],
+    /** 各評等欠債時的每月利率 */
+    interest: [0.005, 0.008, 0.012, 0.02, 0.03, 0.045, 0.06],
+  },
   capital: { start: 8, monthly: 1, trustBonus: 55, max: 20 },
   cabinet: {
     ability: [40, 92] as const,

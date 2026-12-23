@@ -1,7 +1,7 @@
 import type { CrisisId, GameState, GroupId, LeaderId, LobbyId, MinisterId, News, Outcome, PendingEvent, Regime, StatId } from '../engine';
 import { FACTION_TEXT, LEADER_TEXT, SCENARIO_TEXT } from './story-text';
 import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
-import { MINISTER_NAMES, REGIME_NAMES, SHORT_NAMES, signed, STAT_NAMES } from './labels';
+import { MINISTER_NAMES, REGIME_NAMES, SHORT_NAMES, signed, SOURCE_NAMES, STAT_NAMES } from './labels';
 
 export const LOBBY_TEXT: Record<LobbyId, { name: string; note: string }> = {
   caucus: { name: '黨團協商', note: '和盟友關起門來談，換取一致投票。' },
@@ -103,6 +103,9 @@ export function newsText(item: News, state: GameState): { title: string; text: s
     case 'goal': return state.scenario && item.done
       ? { title: '達成劇本目標', good: true, scene: SCENARIO_TEXT[state.scenario.id].scene, text: `「${SCENARIO_TEXT[state.scenario.id].name}」：${SCENARIO_TEXT[state.scenario.id].goal}。你做到了，可以繼續執政。` }
       : { title: '沒有達成劇本目標', good: false, scene: 'institution', text: '時間到了，目標沒有完成。你還是總理，日子要過下去。' };
+    case 'rating': return item.up
+      ? { title: `信用評等升到 ${item.to}`, good: true, scene: 'economy', text: '國際機構看好財政，借錢的利息降低。' }
+      : { title: `信用評等降到 ${item.to}`, good: false, scene: 'crash', text: '國家債券淪為垃圾級，外資撤離，欠債的利息變貴。' };
     case 'no-confidence': return { title: '國會通過倒閣', good: false, scene: 'vote', text: '政府失去信任，國會多數也不在你這邊。兩個月後改選。' };
   }
 }
@@ -130,3 +133,6 @@ export function eventSource(source: string): string | null {
   if (kind === 'unrest') return `${SHORT_NAMES[id as GroupId]}持續抗議`;
   return kind === 'crisis' ? CRISIS_TEXT[id as CrisisId]?.name ?? null : null;
 }
+
+/** 任何變化來源的名稱：內建規則、政策或事件。 */
+export const sourceName = (id: string) => SOURCE_NAMES[id] ?? POLICY_BY_ID.get(id)?.title ?? eventSource(id) ?? id;

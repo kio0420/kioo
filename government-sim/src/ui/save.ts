@@ -1,4 +1,4 @@
-import { AXES, calmFactions, CONFIG, CRISIS_IDS, FACTION_IDS, GROUPS, LEADER_IDS, SCENARIO_IDS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
+import { AXES, calmFactions, CONFIG, createMarket, CRISIS_IDS, FACTION_IDS, GROUPS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
 import type { GameState, MonthReport } from '../engine';
 import { INCIDENT_BY_ID } from './content';
 
@@ -28,6 +28,8 @@ function isCampaign(v: unknown): boolean {
     && isDict(platform) && ISSUE_IDS.every((id) => Number.isInteger(platform[id]) && Math.abs(platform[id] as number) <= PLATFORM_LIMIT);
 }
 
+const isMarket = (v: unknown) => isDict(v) && isNum(v.inflation) && isNum(v.gap) && RATE_STANCES.some((r) => r === v.rate) && RATINGS.some((r) => r === v.rating);
+
 function isPolitics(v: unknown): boolean {
   if (!isDict(v) || !isDict(v.cabinet) || !isDict(v.deals) || !isDict(v.dissent) || !isDict(v.shift) || !isDict(v.tally) || !isDict(v.quietUntil)) return false;
   const { cabinet, crisis } = v;
@@ -40,7 +42,7 @@ function isPolitics(v: unknown): boolean {
     && Object.values(v.deals).every((x) => listOf(x, (id) => LOBBY_IDS.some((l) => l === id)))
     && listOf(v.events, (x) => isDict(x) && ((x.kind === 'scandal' && isMinister(x.minister) && isStr(x.source) && typeof x.grave === 'boolean')
       || (x.kind === 'revolt' && isFaction(x.faction)) || (x.kind === 'protest' && isGroup(x.group)) || (x.kind === 'incident' && INCIDENT_BY_ID.has(String(x.id)))))
-    && FACTION_IDS.every((id) => isDict(v.factions) && isNum(v.factions[id])) && listOf(v.soothed, isFaction)
+    && isMarket(v.market) && FACTION_IDS.every((id) => isDict(v.factions) && isNum(v.factions[id])) && listOf(v.soothed, isFaction)
     && Object.values(v.dissent).every((x) => isDict(x) && Object.values(x).every(isNum)) && listOf(v.decisions, isStr)
     && listOf(v.changes, isChange)
     && (crisis === null || (isDict(crisis) && CRISIS_IDS.some((c) => c === crisis.id) && isNum(crisis.until) && isNum(crisis.relief) && isNum(crisis.need)))
@@ -56,13 +58,22 @@ function isNews(x: unknown): boolean {
   if (x.type === 'bungle' || x.type === 'cleared') return MINISTERS.some((m) => m === x.minister);
   if (x.type === 'regime') return x.to === 'democracy' || x.to === 'flawed' || x.to === 'authoritarian';
   if (x.type === 'goal') return typeof x.done === 'boolean';
+  if (x.type === 'rating') return RATINGS.some((r) => r === x.to) && typeof x.up === 'boolean';
   return x.type === 'no-confidence' || (['crisis-start', 'crisis-solved', 'crisis-faded'].includes(String(x.type)) && CRISIS_IDS.some((c) => c === x.id));
 }
 
 const isScenario = (id: unknown) => SCENARIO_IDS.some((s) => s === id);
 
-/** 把第 4 版存檔補成第 5 版：派系從平常的不滿開始，過去的新聞無法補回。 */
+/** 把舊存檔逐版補到目前的格式。第 4 版沒有派系與新聞，第 5 版沒有財經數值，都從平常的狀態開始。 */
 function upgrade(v: unknown): unknown {
+  const old = upgradeTo5(v);
+  if (!isDict(old) || old.version !== 5) return old;
+  const state = { ...old, version: 6 } as unknown as GameState;
+  if (isDict(old.politics) && isDict(old.stats)) state.politics = { ...state.politics!, market: createMarket(state) };
+  return state;
+}
+
+function upgradeTo5(v: unknown): unknown {
   if (!isDict(v) || v.version !== 4 || !Array.isArray(v.history)) return v;
   return {
     ...v, version: 5, history: v.history.map((x) => (isDict(x) ? { ...x, news: [] } : x)),
@@ -96,6 +107,7 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
       && listOf(x.news, isNews) && (x.election === undefined || (isDict(x.election) && typeof x.election.won === 'boolean' && isNum(x.election.share))))
     && listOf(v.stops, isStr) && (v.electionMonth === null ? v.campaign === null : isCampaign(v.campaign))
     && (v.politics === null || isPolitics(v.politics))
+    && (v.influence === undefined || (isDict(v.influence) && STATS.every((s) => isDict((v.influence as Dict)[s]) && isNumbers((v.influence as Dict)[s]))))
     && (v.leader === undefined || LEADER_IDS.some((id) => id === v.leader)) && (v.blind === undefined || typeof v.blind === 'boolean')
     && (v.scenario === undefined || (isDict(v.scenario) && isScenario(v.scenario.id) && (v.scenario.done === null || typeof v.scenario.done === 'boolean')))
     && (v.debtMonths === undefined || isNum(v.debtMonths)) && (v.cheated === undefined || typeof v.cheated === 'boolean');
