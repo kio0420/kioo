@@ -21,7 +21,7 @@ const seats = (s: GameState) => Object.values(s.parties).reduce((sum, p) => sum 
 it('每個劇情選項都有文字與來源名稱，數量一致', () => {
   const state = calm();
   for (const id of STORY_IDS) {
-    const event: StoryEvent = { kind: 'story', id, group: 'labor', minister: 'finance', policy: POLICIES[0].id, place: 'd1' };
+    const event: StoryEvent = { kind: 'story', id, group: 'labor', minister: 'finance', policy: POLICIES[0].id, place: ['tradewar', 'meddling', 'backing'].includes(id) ? 'east' : 'd1' };
     const choices = storyChoices(state, event);
     const text = STORY_TEXT[id].of(state, event);
     expect(text.choices).toHaveLength(choices.length);

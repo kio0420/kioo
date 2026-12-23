@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   afterEnacted, bungleRisk, cancelElection, collapseRisk, CONFIG, countVotes, createGame, CRISIS_IDS, dealVotes, dissentOf, drawProposals, efficiency, eventChoices, extraVotes,
-  GROUPS, LOBBY_IDS, lobbyBlock, lobbyFor, losesConfidence, MINISTERS, nextRandom, polarization, resolveEvent, scandalRisk, settleMonth, withMinister, PRESS_ACTION_IDS, pressBlock, runTrolls, trollBlock, workPress,
+  GROUPS, LOBBY_IDS, lobbyBlock, lobbyFor, losesConfidence, MINISTERS, nextRandom, polarization, resolveEvent, scandalRisk, settleMonth, withMinister, PRESS_ACTION_IDS, pressBlock, runTrolls, trollBlock, workPress, diplomacyBlock, negotiate, POWERS,
 } from '../src/engine';
 import type { GameState, News, PendingEvent, Policy } from '../src/engine';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS } from '../src/ui/content';
@@ -19,6 +19,7 @@ function calm(seed = 1): GameState {
   const state = game(seed);
   for (const m of Object.values(state.politics!.cabinet)) Object.assign(m, { ability: 70, integrity: 100 });
   state.politics!.nextCrisis = 999;
+  state.politics!.quietUntil.disaster = 999;
   return state;
 }
 const withEvent = (event: PendingEvent, seed = 1) => { const state = calm(seed); state.politics!.events = [event]; return state; };
@@ -279,6 +280,9 @@ it('隨機玩完整局：每個事件、新聞與來源都有文字，每個月�
       const law = picks.find((p) => p.tier !== 'measure');
       const lobby = LOBBY_IDS[Math.floor(random() * LOBBY_IDS.length)];
       if (law && !lobbyBlock(state, law, lobby)) state = lobbyFor(state, law, lobby);
+      const power = POWERS[Math.floor(random() * 3)];
+      const deal = (['visit', 'deal', 'tariff', 'endTariff'] as const)[Math.floor(random() * 4)];
+      if (!diplomacyBlock(state, power, deal)) state = negotiate(state, power, deal);
       if (random() < 0.2 && !trollBlock(state)) state = runTrolls(state);
       const action = PRESS_ACTION_IDS[Math.floor(random() * 3)];
       if (random() < 0.3 && !pressBlock(state, 'web', action)) state = workPress(state, 'web', action);

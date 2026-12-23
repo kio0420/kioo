@@ -136,6 +136,8 @@ export interface CampaignEffect {
   tactics: number;
   platform: number;
   rival: number;
+  /** 地方民心與外國介入 */
+  local: number;
 }
 
 /** 選戰目前的所有加成。沒有選戰時全部是 0。 */
@@ -161,5 +163,13 @@ export function campaignEffect(state: GameState): CampaignEffect {
   }
   if (campaign) for (const id of ISSUE_IDS) platform += add(issueBoost(state, id, campaign.platform[id]));
   for (const id of campaign?.rivals ?? []) rival += add(RIVALS[id]);
-  return { groups, districts, rally: nationalRallyBonus(nation, state.stops), tactics, platform, rival };
+  let local = 0;
+  if (state.politics) {
+    local += state.politics.world.meddle;
+    for (const [id, mood] of Object.entries(state.politics.regions.mood)) {
+      districts[id] = (districts[id] ?? 0) + mood;
+      local += (mood * (nation.find((d) => d.id === id)?.weight ?? 0)) / 100;
+    }
+  }
+  return { groups, districts, local, rally: nationalRallyBonus(nation, state.stops), tactics, platform, rival };
 }

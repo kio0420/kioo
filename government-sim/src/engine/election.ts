@@ -37,8 +37,8 @@ export function callElection(previous: GameState): GameState {
 
 /** 目前預估的執政陣營得票率，不含隨機誤差。 */
 export function projectedShare(state: GameState): number {
-  const { rally, tactics, platform, rival } = campaignEffect(state);
-  return averageSupport(state.groups) + state.electionPenalty + rally + tactics + platform + rival;
+  const { rally, tactics, platform, rival, local } = campaignEffect(state);
+  return averageSupport(state.groups) + state.electionPenalty + rally + tactics + platform + rival + local;
 }
 
 /** 各選區目前的得票率，加權平均等於 share。 */
@@ -85,8 +85,8 @@ export function holdElection(state: GameState): ElectionResult {
   const swing = (roll.value * 2 - 1) * CONFIG.election.swing;
   const support = averageSupport(state.groups);
   const penalty = state.electionPenalty;
-  const { rally, tactics, platform, rival } = campaignEffect(state);
-  const share = support + swing + penalty + rally + tactics + platform + rival;
+  const { rally, tactics, platform, rival, local } = campaignEffect(state);
+  const share = support + swing + penalty + rally + tactics + platform + rival + local;
   const districts = sharesByDistrict(state, share);
   const seats = electSeats(state.parties, share);
   for (const id of Object.keys(seats) as PartyId[]) state.parties[id].seats = seats[id];
@@ -95,7 +95,8 @@ export function holdElection(state: GameState): ElectionResult {
   state.electionPenalty = 0;
   state.stops = [];
   state.campaign = null;
+  if (state.politics) state.politics.world.meddle = 0;
   state.lastElection = state.month;
   if (!won) state.outcome = 'defeat';
-  return { support, swing, penalty, rally, tactics, platform, rival, share, seats, districts, won };
+  return { support, swing, penalty, rally, tactics, platform, rival, local, share, seats, districts, won };
 }

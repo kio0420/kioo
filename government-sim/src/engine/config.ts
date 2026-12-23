@@ -115,6 +115,8 @@ export const CONFIG = {
     /** 每月曝光機率是痕跡除以這個值 */
     exposeScale: 160,
   },
+  world: { dealAt: 60, dealBreaks: 40, allyAt: 72, hostileAt: 30, drift: 0.05, visit: 9, jealous: 4 },
+  regions: { fade: 0.95, disaster: 0.07 },
   court: { base: 0.15, overrideCapital: 3, overrideVotes: 5, overrideFail: { trust: -3 } },
   newParty: { below: 38, months: 6, minShare: 10, seats: 3 },
   ambition: { fame: 60, trust: 50, chance: 0.3, gap: 14 },

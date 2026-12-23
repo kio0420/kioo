@@ -4,6 +4,7 @@ import { calmFactions, dissentOf, expel, revolting, updateFactions } from './fac
 import { LEADERS } from './leaders';
 import { createMarket, updateMarket } from './market';
 import { createPress, updatePress } from './press';
+import { allies, createWorld, hostile, updateWorld } from './world';
 import { storyChoices, tellStory } from './stories';
 import { nextRandom } from './rng';
 import { conditionHolds } from './schedule';
@@ -41,9 +42,9 @@ export function appoint(state: GameState): Minister {
 }
 
 /** 第 7 版起新增的欄位。存檔缺少時也用這份補上。 */
-export function politicsExtras(): Pick<Politics, 'press' | 'rejected' | 'overrides' | 'suit' | 'grievance' | 'party' | 'bulletins'> {
+export function politicsExtras(): Pick<Politics, 'press' | 'world' | 'regions' | 'rejected' | 'overrides' | 'suit' | 'grievance' | 'party' | 'bulletins'> {
   return {
-    press: createPress(), rejected: [], overrides: [], suit: null, party: null, bulletins: [],
+    press: createPress(), world: createWorld(), regions: { mood: {} }, rejected: [], overrides: [], suit: null, party: null, bulletins: [],
     grievance: Object.fromEntries(GROUPS.map((g) => [g, 0])) as Record<GroupId, number>,
   };
 }
@@ -322,6 +323,7 @@ export function afterEnacted(state: GameState, enacted: Policy[], news: News[]):
   updateFactions(state, enacted);
   updateMarket(state, enacted, news);
   updatePress(state, enacted);
+  updateWorld(state, enacted, news);
   for (const id of MINISTERS) {
     const m = politics.cabinet[id];
     const hits = enacted.filter((p) => MINISTER_OF[p.category] === id && publicAppeal(state, p) > 0).length;
@@ -391,8 +393,15 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   }
 
   if (!politics.crisis && next >= politics.nextCrisis) {
-    const id = CRISIS_IDS[Math.floor(random(state) * CRISIS_IDS.length)];
+    // 有強權敵視我國時，危機比較可能是軍事威脅。
+    const roll = random(state);
+    const id = hostile(state).length > 0 && random(state) < 0.35 ? 'threat' : CRISIS_IDS[Math.floor(roll * CRISIS_IDS.length)];
     startCrisis(state, id, next);
+    const helper = allies(state)[0];
+    if (helper) {
+      politics.crisis!.relief += 1;
+      news.push({ type: 'bulletin', id: 'aid', name: helper });
+    }
     apply(state, CRISES[id].start, `crisis-${id}`);
     news.push({ type: 'crisis-start', id });
   }
@@ -430,5 +439,6 @@ export function cancelElection(previous: GameState): GameState {
   const state = structuredClone(previous);
   apply(state, { effects: { trust: -8, checks: -5, stability: -10 }, reactions: { youth: -8, middle: -6 } }, 'cancel-election');
   Object.assign(state, { electionMonth: null, electionPenalty: 0, stops: [], campaign: null, lastElection: state.month, proposals: [] });
+  state.politics!.world.meddle = 0;
   return state;
 }
