@@ -790,6 +790,25 @@ async function main() {
   await p.reload();
   await p.waitForSelector('.barlist', { timeout: 30000 });
   check(/判對/.test(await p.innerText('main')), 'aml-sandbox: the same world and decisions come back after a reload');
+  // tuning lab: a slider recomputes in the worker, a sweep draws a curve, a version saves and exports
+  await p.click('.nav a[href="#/tune"]');
+  await p.waitForSelector('#tune-results .tiles');
+  check((await p.locator('.rule-card').count()) === 24, 'aml-sandbox: the tuning lab lists every rule');
+  check((await p.locator('table.heatmap td.hm').count()) > 0, 'aml-sandbox: the scenario × rule heat map has hits');
+  await p.locator('input[data-action="tune-threshold"]').evaluate((el) => {
+    el.value = '30';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await p.waitForFunction(() => document.querySelectorAll('svg.tradeoff .hist-pt').length >= 2, null, { timeout: 20000 });
+  check(/30 分/.test(await p.innerText('.tn-toolbar')), 'aml-sandbox: moving a slider recomputes and adds a point to the trade-off curve');
+  await p.selectOption('#sweep-target', 'R03:min_count');
+  await p.click('[data-action="sweep"]');
+  await p.waitForSelector('#sweep-results table.mini tbody tr', { timeout: 30000 });
+  check((await p.locator('#sweep-results table.mini tbody tr').count()) >= 5, 'aml-sandbox: the parameter sweep draws a curve');
+  await p.click('[data-action="version-save"]');
+  check((await p.locator('[data-action="version-load"]').count()) === 1, 'aml-sandbox: a rule-set version is saved');
+  const [amlDl] = await Promise.all([p.waitForEvent('download'), p.click('.tn-save [data-action="export"][data-format="yaml"]')]);
+  check(/^aml-rules-\d+\.yaml$/.test(amlDl.suggestedFilename()), `aml-sandbox: the rule set exports as YAML (${amlDl.suggestedFilename()})`);
   clean(p, 'aml-sandbox');
 
   await browser.close();

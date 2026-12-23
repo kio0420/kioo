@@ -1,4 +1,5 @@
-// 在背景執行緒產生世界、跑規則、算成績，畫面才不會卡住。
+// 在背景執行緒產生世界、跑規則、算成績，畫面才不會卡住。調校實驗室的重算也在這裡做，
+// 世界和規則的快取留在 worker 裡，主執行緒只傳參數過來、拿結果回去。
 
 import rulesJson from '../rules/default.json' with { type: 'json' };
 import { buildConfig } from '../core/config.ts';
@@ -6,7 +7,11 @@ import { generateWorld } from '../core/generate.ts';
 import { engineInput, runPipeline } from '../core/pipeline.ts';
 import type { RuleSet } from '../core/rules.ts';
 import { worldStats } from '../core/stats.ts';
+import { defaultTune, normalizeTune, TuningSession, type Sweep, type TuneMetrics, type TuneResult } from '../core/tuning.ts';
 import { clampParams, toConfig, type Computed, type WorldParams } from './state.ts';
+
+const RULES = rulesJson as unknown as RuleSet;
+let session: TuningSession | null = null;
 
 export function compute(raw: Partial<WorldParams>): Computed {
   const params = clampParams(raw);
@@ -14,8 +19,10 @@ export function compute(raw: Partial<WorldParams>): Computed {
   const t0 = performance.now();
   const { world, truth } = generateWorld(config);
   const t1 = performance.now();
-  const res = runPipeline(engineInput(world), truth, rulesJson as unknown as RuleSet, { contribution: true });
+  const input = engineInput(world);
+  const res = runPipeline(input, truth, RULES, { contribution: true });
   const t2 = performance.now();
+  session = new TuningSession(input, truth, RULES, res.hits);
   return {
     params,
     world,
@@ -30,16 +37,46 @@ export function compute(raw: Partial<WorldParams>): Computed {
   };
 }
 
-// 在 Worker 裡才掛上訊息處理（Node 測試直接呼叫 compute）。
+function current(): TuningSession {
+  if (!session) throw new Error('還沒有建立世界');
+  return session;
+}
+
+/** 用調過的設定重算（只重跑改到的規則）。 */
+export function tune(state: unknown): TuneResult {
+  return current().run(normalizeTune(RULES, state));
+}
+
+/** 預設規則的成績（給畫面算「和預設比」用）。 */
+export function baseline(): TuneMetrics {
+  return current().run(defaultTune(RULES)).metrics;
+}
+
+export function sweep(state: unknown, ruleId: string, param: string): Sweep {
+  return current().sweep(normalizeTune(RULES, state), ruleId, param);
+}
+
+type Msg =
+  | { type: 'run'; params: Partial<WorldParams>; tune: unknown; id: number }
+  | { type: 'tune'; state: unknown; id: number; world: number }
+  | { type: 'sweep'; state: unknown; rule: string; param: string; id: number; world: number };
+
+// 在 Worker 裡才掛上訊息處理（Node 測試直接呼叫上面的函式）。
 const scope = globalThis as unknown as { WorkerGlobalScope?: unknown; addEventListener?: (t: string, f: (e: MessageEvent) => void) => void; postMessage?: (m: unknown) => void };
 if (typeof scope.WorkerGlobalScope !== 'undefined' && scope.addEventListener && scope.postMessage) {
   scope.addEventListener('message', (e: MessageEvent) => {
-    const msg = e.data as { type: 'run'; params: Partial<WorldParams>; id: number };
-    if (msg?.type !== 'run') return;
+    const msg = e.data as Msg;
     try {
-      scope.postMessage!({ type: 'done', id: msg.id, computed: compute(msg.params) });
+      if (msg?.type === 'run') {
+        const computed = compute(msg.params);
+        scope.postMessage!({ type: 'done', id: msg.id, computed, tune: tune(msg.tune), baseline: baseline() });
+      } else if (msg?.type === 'tune') {
+        scope.postMessage!({ type: 'tuned', id: msg.id, world: msg.world, result: tune(msg.state) });
+      } else if (msg?.type === 'sweep') {
+        scope.postMessage!({ type: 'swept', id: msg.id, world: msg.world, sweep: sweep(msg.state, msg.rule, msg.param) });
+      }
     } catch (err) {
-      scope.postMessage!({ type: 'error', id: msg.id, message: (err as Error).message });
+      scope.postMessage!({ type: 'error', of: msg?.type, id: msg?.id, world: (msg as { world?: number })?.world, message: (err as Error).message });
     }
   });
 }
