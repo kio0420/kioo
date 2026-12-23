@@ -2,6 +2,7 @@
 // deploy copy steps). Serves the site directory locally, then checks with Chromium:
 //   - every page loads without page errors or Content-Security-Policy violations
 //   - the 12axes quiz can be completed
+//   - the tarot reading table (spread preview, altar controls, card codex, reset) at desktop and phone widths
 //   - regression tests: tarot journal import XSS (a02c042), tarot quiz-stats injection,
 //     prototype-key URL hashes (#constructor) on the maps
 //   - the ancient-world what-if page plays rounds against a mock OpenAI-compatible API (/mock-llm/v1)
@@ -213,6 +214,49 @@ async function main() {
   await p.click('#daily-card');
   check(await p.locator('.panel.daily.open .keywords').count() === 1, 'tarot: daily card opens in place');
   clean(p, 'tarot reading');
+
+  // ---- tarot: the reading table (preview before shuffling, altar controls, card codex, reset),
+  // no sideways scrolling with a finished Celtic Cross, and review screenshots (SMOKE_SHOTS)
+  const tarotShot = async (pg, name) => {
+    if (!process.env.SMOKE_SHOTS) return;
+    fs.mkdirSync(process.env.SMOKE_SHOTS, { recursive: true });
+    await pg.screenshot({ path: path.join(process.env.SMOKE_SHOTS, `tarot-${name}.png`), fullPage: true });
+  };
+  for (const [width, height] of [[1440, 900], [1100, 860], [375, 812]]) {
+    p = await page();
+    await p.setViewportSize({ width, height });
+    await p.emulateMedia({ reducedMotion: 'reduce' });
+    await p.goto(base + 'tarot/');
+    if (width === 1440) {
+      check((await p.locator('#board .slot').count()) === 1 && /單張牌/.test(await p.innerText('#table-title')), 'tarot: the table previews the suggested spread before shuffling');
+      check(await p.evaluate(() => ['#btn-skip', '#btn-auto', '#btn-reveal', '#btn-reset'].every((s) => document.querySelector(s).disabled)), 'tarot: altar controls wait until there is something to do');
+    }
+    await tarotShot(p, `${width}-start`);
+    await p.click('#btn-spread');
+    await p.click('.spread-btn[data-id="celtic"]');
+    check((await p.locator('#board .slot').count()) === 10 && (await p.locator('#codex-body .pos-list li').count()) === 10, `tarot: picking the Celtic Cross lays out its 10 positions (${width})`);
+    await p.click('#btn-draw');
+    await p.click('#btn-auto');
+    await p.click('#btn-reveal');
+    await p.waitForSelector('#result .summary');
+    check(/已抽 10 張/.test(await p.innerText('#deck-count')) && (await p.locator('#board .pos-card').count()) === 10, `tarot: the deck count and card names follow the reading (${width})`);
+    await p.click('#board .slot[data-index="9"]');
+    check(await p.isVisible('#callout') && /最終結果/.test(await p.innerText('#callout')) && /最終結果/.test(await p.innerText('#codex-body')), `tarot: a revealed card opens its note and fills the codex (${width})`);
+    await p.waitForFunction(() => [...document.querySelectorAll('#board img.card-art')].every((i) => i.complete));
+    const w = await p.evaluate(() => document.documentElement.scrollWidth);
+    check(w <= width, `tarot: no sideways scrolling with a finished Celtic Cross at ${width} (width ${w})`);
+    await tarotShot(p, `${width}-celtic`);
+    await p.click('#btn-reset');
+    check((await p.locator('#board .slot.empty').count()) === 10 && (await p.innerText('#result')) === '' && /洗牌，開始占卜/.test(await p.innerText('#btn-draw')), `tarot: reset clears the table back to the empty spread (${width})`);
+    clean(p, `tarot table ${width}`);
+  }
+  p = await page();
+  await p.setViewportSize({ width: 1440, height: 900 });
+  await p.goto(base + 'tarot/');
+  await p.fill('#global-search', '愚者');
+  await p.press('#global-search', 'Enter');
+  check(await p.isVisible('#view-library') && (await p.locator('#library-grid .lib-item').count()) === 1, 'tarot: the header search opens the codex with the matching card');
+  clean(p, 'tarot search');
 
   // ---- maps: normal load and prototype-key hashes
   for (const [name, url] of [
