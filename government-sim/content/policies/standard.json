@@ -1,0 +1,381 @@
+[
+  {
+    "id": "environment-measure-001",
+    "title": "農業補貼",
+    "category": "environment",
+    "tier": "measure",
+    "description": "發放肥料與農機補助，為期半年。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "rural": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "肥料錢總算有著落了。",
+      "oppose": "補助到期以後，農民又該怎麼辦？"
+    }
+  },
+  {
+    "id": "environment-measure-002",
+    "title": "青年租金補貼",
+    "category": "environment",
+    "tier": "measure",
+    "description": "補助青年租屋族每月部分房租。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "這個月終於不用在房租和吃飯之間二選一。",
+      "oppose": "錢最後還不是進了房東口袋。"
+    }
+  },
+  {
+    "id": "security-measure-001",
+    "title": "加強街頭巡邏",
+    "category": "security",
+    "tier": "measure",
+    "description": "增加夜間警力與街頭臨檢。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1,
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 0,
+        "then": {
+          "eventWeight": {
+            "abuse": 1.5
+          },
+          "forMonths": 12
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "晚上回家安心多了。",
+      "oppose": "我只是走在路上，為什麼要被攔下來？"
+    }
+  },
+  {
+    "id": "institution-measure-001",
+    "title": "公開政府支出",
+    "category": "institution",
+    "tier": "measure",
+    "description": "把各機關的支出明細放上網供人查詢。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [
+      {
+        "afterMonths": 0,
+        "then": {
+          "eventWeight": {
+            "exposure": 1.5
+          },
+          "forMonths": 12
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "納稅人本來就該知道錢花去哪。",
+      "oppose": "只公開看得懂的部分，算什麼透明？"
+    }
+  },
+  {
+    "id": "economy-measure-001",
+    "title": "發行短期公債",
+    "category": "economy",
+    "tier": "measure",
+    "description": "向市場借款周轉，之後半年分期償還。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 5
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 1,
+        "repeatMonths": 6,
+        "then": {
+          "effects": {
+            "treasury": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "市場需要穩定的投資標的。",
+      "oppose": "今天借的錢，明天還不是我們來還。"
+    }
+  },
+  {
+    "id": "labor-measure-001",
+    "title": "基層公務員加給",
+    "category": "labor",
+    "tier": "measure",
+    "description": "調高第一線公務人員的每月加給。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 2,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 3,
+        "then": {
+          "reactions": {
+            "labor": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "第一線的辛苦終於被看見。",
+      "oppose": "公家的人加薪，我們的薪水呢？"
+    }
+  },
+  {
+    "id": "labor-law-001",
+    "title": "調高基本工資",
+    "category": "labor",
+    "tier": "law",
+    "description": "提高法定最低工資，三個月後實施。",
+    "implementationMonths": 3,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 3,
+      "youth": 1,
+      "business": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "if": {
+          "stat": "economy",
+          "gte": 50
+        },
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        },
+        "else": {
+          "effects": {
+            "economy": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "薪水終於要漲了，希望物價別跟著漲。",
+      "oppose": "人事成本要上升，我們先暫停招募。"
+    }
+  },
+  {
+    "id": "economy-law-001",
+    "title": "企業減稅",
+    "category": "economy",
+    "tier": "law",
+    "description": "調降營利事業所得稅率。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -4,
+      "economy": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 3,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 3,
+      "labor": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "省下來的稅可以拿去擴廠。",
+      "oppose": "老闆減稅，我的薪水有變多嗎？"
+    }
+  },
+  {
+    "id": "institution-law-003",
+    "title": "假訊息管制法",
+    "category": "institution",
+    "tier": "law",
+    "description": "授權主管機關要求平台下架不實訊息。",
+    "implementationMonths": 3,
+    "effects": {
+      "liberty": -5,
+      "stability": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "youth": -3,
+      "middle": -1,
+      "public": 1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "checks": -3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "網路上總算有人管了。",
+      "oppose": "今天管假訊息，明天會不會管到我的貼文？"
+    }
+  },
+  {
+    "id": "health-reform-001",
+    "title": "全民醫療改革",
+    "category": "health",
+    "tier": "reform",
+    "description": "建立涵蓋全民的公共醫療保險。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -10,
+      "stability": 3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -4,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 3,
+      "labor": 2,
+      "middle": 1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "trust": 3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "以後生病不用先算錢夠不夠。",
+      "oppose": "這麼大的支出，最後要誰買單？"
+    }
+  }
+]

@@ -41,5 +41,5 @@ export default defineConfig({
     },
   ],
   build: { rolldownOptions: { input } },
-  test: { include: ['src/**/*.test.ts'] },
+  test: { include: ['src/**/*.test.ts', 'government-sim/tests/**/*.test.{ts,mjs}'] },
 });

@@ -1,0 +1,46 @@
+import type { GroupId, GroupState, PartyId, PartyState, Stats } from './types';
+
+/** 所有門檻、係數與開局數值。平衡調整只改這個檔案。 */
+export const CONFIG = {
+  saveVersion: 1,
+  picksPerMonth: 5,
+  /** 熱度消退：支持度每月往 neutral 靠近的比例，從第二個月起 */
+  decay: { neutral: 50, rate: 0.05, fromMonth: 2 },
+  /** 通過門檻（席）。規格原為改革 67 席，但預設國會永遠達不到，改為 57。 */
+  threshold: { law: 51, reform: 57 },
+  /** 政黨立場影響贊成率（百分點） */
+  partyStance: { minLean: 20, aligned: 10, opposed: -20 },
+  /** 群體立場加成（支持度） */
+  groupStance: { minLean: 30, aligned: 1, opposed: -1 },
+  /** 反應低到這個值時，群體往政策的反方向移動 */
+  backlash: { maxReaction: -2, factor: -0.5 },
+  leanLimit: 100,
+  trustRate: 0.1,
+  taxDivisor: 10,
+  deficitEconomyPenalty: -0.5,
+};
+
+export const DEFAULT_GROUPS: Record<GroupId, GroupState> = {
+  labor: { share: 30, support: 55, lean: { economy: -25, authority: 0 } },
+  middle: { share: 25, support: 60, lean: { economy: 5, authority: -25 } },
+  youth: { share: 15, support: 50, lean: { economy: -15, authority: -50 } },
+  rural: { share: 15, support: 55, lean: { economy: -10, authority: 20 } },
+  public: { share: 10, support: 60, lean: { economy: 0, authority: 20 } },
+  business: { share: 5, support: 60, lean: { economy: 50, authority: 0 } },
+};
+
+export const DEFAULT_PARTIES: Record<PartyId, PartyState> = {
+  ruling: { seats: 45, lean: { economy: -20, authority: -10 }, approval: 90 },
+  ally: { seats: 10, lean: { economy: -30, authority: -30 }, approval: 75 },
+  opposition: { seats: 35, lean: { economy: 25, authority: 15 }, approval: 25 },
+  minor: { seats: 10, lean: { economy: 0, authority: -40 }, approval: 25 },
+};
+
+/** 信任由開局支持度算出，不在這裡設定。 */
+export const DEFAULT_STATS: Omit<Stats, 'trust'> = {
+  economy: 50,
+  treasury: 60,
+  liberty: 75,
+  stability: 65,
+  checks: 75,
+};

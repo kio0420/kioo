@@ -25,6 +25,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Validate data
         run: node scripts/validate-data.mjs
+      - name: Validate government simulator policy cards
+        run: node government-sim/tools/check-content.mjs
       - name: Unit tests
         run: npm test
       - name: Build

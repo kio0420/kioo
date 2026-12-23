@@ -47,6 +47,7 @@ kioo/
 ├── council/              九合一地圖的「議員選區分析」分頁（資料處理腳本、前端、產生的資料；index.html 是舊網址的轉址頁）
 ├── china-map/tools/      中國行政區劃地圖的資料產生腳本
 ├── taipei-bus-pulse/     臺北公車脈動（獨立的 Python 專案，Pages 只發布 web/）
+├── government-sim/       政府模擬器（開發中，尚未發布；說明見 government-sim/README.md）
 ├── scripts/              十二向度資料腳本、網站組裝與瀏覽器冒煙測試
 └── .github/              CI、部署與 Dependabot 設定
 ```
