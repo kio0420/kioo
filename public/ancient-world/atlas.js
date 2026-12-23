@@ -518,6 +518,18 @@
         b.addEventListener('click', function () { cfg.stop(); cfg.go(e.start); });
         wrap.appendChild(b);
       });
+      // 主頁左側面板的直式時代清單（逐月 beta 版沒有這一塊）
+      var list = $('eraList');
+      if (list) ERAS.forEach(function (e) {
+        var b = el('button');
+        b.type = 'button';
+        b.dataset.start = String(e.start);
+        b.appendChild(el('span', 'en', e.name));
+        b.appendChild(el('span', 'er', fmtShort(e.start) + '～' + (e.end === MAX ? '今' : fmtShort(e.end))));
+        b.title = '跳到' + fmtYear(e.start);
+        b.addEventListener('click', function () { cfg.stop(); cfg.go(e.start); });
+        list.appendChild(b);
+      });
     }
     function renderEra() {
       var t = now();
@@ -526,9 +538,10 @@
       if ($('eraName')) $('eraName').textContent = name;
       if ($('cartYear')) $('cartYear').textContent = cfg.label(t);
       if ($('cartEra')) $('cartEra').textContent = name;
-      var wrap = $('eras');
-      if (wrap) Array.prototype.forEach.call(wrap.children, function (b) {
-        b.setAttribute('aria-current', String(!!e && Number(b.dataset.start) === e.start));
+      [$('eras'), $('eraList')].forEach(function (wrap) {
+        if (wrap) Array.prototype.forEach.call(wrap.children, function (b) {
+          b.setAttribute('aria-current', String(!!e && Number(b.dataset.start) === e.start));
+        });
       });
     }
     buildEras();
