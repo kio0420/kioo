@@ -1,10 +1,13 @@
+import type { RivalId, TacticId } from './campaign';
+
 export const GROUPS = ['labor', 'middle', 'youth', 'rural', 'public', 'business'] as const;
 export type GroupId = (typeof GROUPS)[number];
 
 export const PARTIES = ['ruling', 'ally', 'opposition', 'minor'] as const;
 export type PartyId = (typeof PARTIES)[number];
 
-export type Axis = 'economy' | 'authority';
+export const AXES = ['economy', 'authority'] as const;
+export type Axis = (typeof AXES)[number];
 export type Lean = Record<Axis, number>;
 
 export const STATS = ['trust', 'economy', 'treasury', 'liberty', 'stability', 'checks'] as const;
@@ -42,6 +45,11 @@ export interface Policy {
   id: string;
   title: string;
   category: string;
+  /** 只在這場危機期間出現的應變措施，以及它能緩解多少 */
+  crisis?: CrisisId;
+  relief?: number;
+  /** 插圖名稱，見 src/ui/art.ts 的 SCENES；省略時用類別的插圖 */
+  scene?: string;
   tier: Tier;
   description: string;
   implementationMonths: number;
@@ -72,6 +80,8 @@ export interface PartyState {
 export interface Scheduled {
   due: number;
   source: string;
+  /** 政策本體的效果；其餘是玩家事前看不到的後果 */
+  main?: true;
   if?: Condition;
   then: Outcome;
   else?: Outcome;
@@ -83,6 +93,117 @@ export interface EventModifier {
   /** 最後一個有效的月份 */
   until: number;
   source: string;
+}
+
+/** defeat 敗選下台；bankrupt 國家破產；revolution 人民革命；coup 軍事政變；complete 執政圓滿 */
+export type GameOutcome = 'defeat' | 'bankrupt' | 'revolution' | 'coup' | 'complete';
+
+export type MinisterId = 'finance' | 'interior' | 'defense' | 'welfare' | 'education' | 'justice';
+export interface Minister {
+  name: string;
+  /** 決定長相的亂數 */
+  face: number;
+  /** 0 到 100：影響政策效果與執行不力的機率 */
+  ability: number;
+  /** 0 到 100：影響弊案的機率 */
+  integrity: number;
+  /** 從這個月起不再是新手 */
+  settledFrom: number;
+}
+
+export type CrisisId = 'finance' | 'energy' | 'threat' | 'epidemic' | 'quake' | 'food' | 'refugees' | 'blackout';
+export type LobbyId = 'caucus' | 'rider' | 'freeze' | 'pork' | 'rally' | 'decree';
+/** 執政黨：改革派與務實派；最大在野黨：溫和派與基本教義派 */
+export type FactionId = 'reform' | 'pragmatic' | 'moderate' | 'hardline';
+export type LeaderId = 'technocrat' | 'activist' | 'general' | 'boss';
+export type ScenarioId = 'storm' | 'minority' | 'farmland' | 'divided' | 'frontier';
+export type Regime = 'democracy' | 'flawed' | 'authoritarian';
+
+/** 要玩家當場決定的事件。沒有處理完就不能結算。 */
+export type PendingEvent =
+  | { kind: 'scandal'; minister: MinisterId; source: string; grave: boolean }
+  | { kind: 'protest'; group: GroupId }
+  | { kind: 'revolt'; faction: FactionId }
+  | { kind: 'incident'; id: string };
+
+/** content/incidents.json 的一則突發事件。 */
+export interface Incident {
+  id: string;
+  title: string;
+  text: string;
+  scene: string;
+  if?: Condition;
+  choices: { label: string; capital?: number; outcome: Outcome }[];
+}
+
+/** 月報的新聞。 */
+export type News =
+  | { type: 'bungle'; minister: MinisterId; policy: string }
+  | { type: 'cleared'; minister: MinisterId }
+  | { type: 'crisis-start' | 'crisis-solved' | 'crisis-faded'; id: CrisisId }
+  | { type: 'regime'; to: Regime }
+  | { type: 'goal'; done: boolean }
+  | { type: 'no-confidence' };
+
+export interface Politics {
+  /** 政治資本，用來遊說與收拾殘局 */
+  capital: number;
+  cabinet: Record<MinisterId, Minister>;
+  /** 法案 id → 本月已經用過的遊說手段 */
+  deals: Record<string, LobbyId[]>;
+  /** 各派系的不滿，0 到 100 */
+  factions: Record<FactionId, number>;
+  /** 法案 id → 各派系本月的意外票數，抽提案時決定；負數是跑票 */
+  dissent: Record<string, Partial<Record<FactionId, number>>>;
+  /** 本月安撫過的派系 */
+  soothed: FactionId[];
+  events: PendingEvent[];
+  /** 本月處理過的事件，結算時併入 history */
+  decisions: string[];
+  /** 本月結算前就發生的變化，月報會一起列出 */
+  changes: Change[];
+  /** until 是最後一個受影響的月份 */
+  crisis: { id: CrisisId; until: number; relief: number; need: number } | null;
+  nextCrisis: number;
+  unrest: { group: GroupId; until: number }[];
+  /** 移交調查中的弊案，到期可能變成更大的弊案 */
+  probes: { minister: MinisterId; source: string; due: number; diverted?: true }[];
+  /** 群體或 scandal → 在這個月之前不會再發生 */
+  quietUntil: Record<string, number>;
+  seen: string[];
+  regime: Regime;
+  /** 目前數值指向的政體，以及已經連續幾個月 */
+  shift: { to: Regime; months: number };
+  tally: { scandals: number; protests: number; crises: number; crisesSolved: number; sacked: number };
+}
+
+export type IssueId = 'livelihood' | 'defense' | 'energy' | 'housing';
+
+/** 一次選戰的狀態。手牌與在野黨招數的內容在 campaign.ts。 */
+export interface Campaign {
+  funds: number;
+  hand: TacticId[];
+  /** all 是這次實際的全國加減，已經算進成敗；district 是指定的選區 */
+  played: { id: TacticId; all: number; district?: string }[];
+  platform: Record<IssueId, number>;
+  rivals: RivalId[];
+}
+
+/** 每月的紀錄。民調走勢只用 support，其餘留給年表與回顧，事後補不回來。 */
+export interface HistoryEntry {
+  month: number;
+  picks: string[];
+  /** 月底的加權平均支持度 */
+  support: number;
+  /** 月底的國家數值 */
+  stats: Stats;
+  /** 被國會否決的法案 id */
+  rejected: string[];
+  /** 處理過的突發事件，格式與 Change.source 相同 */
+  decisions: string[];
+  /** 這個月的新聞 */
+  news: News[];
+  election?: { won: boolean; share: number };
 }
 
 /** 可以直接 JSON 序列化的完整遊戲狀態。 */
@@ -98,7 +219,33 @@ export interface GameState {
   scheduled: Scheduled[];
   eventModifiers: EventModifier[];
   passedLaws: string[];
-  history: { month: number; picks: string[] }[];
+  /** 本月提案的政策 id；空陣列代表還沒抽卡 */
+  proposals: string[];
+  /** 政策 id → 冷卻結束、可以再次出現的月份 */
+  cooldown: Record<string, number>;
+  history: HistoryEntry[];
+  /** 上次大選的月份；開局視為第 0 個月剛選完 */
+  lastElection: number;
+  /** 預定投票的月份；null 代表不在競選期 */
+  electionMonth: number | null;
+  /** 投機宣布大選的得票率懲罰 */
+  electionPenalty: number;
+  /** 這次競選已經拜票的選區 id，依先後排列 */
+  stops: string[];
+  /** 不在競選期時是 null */
+  campaign: Campaign | null;
+  outcome: GameOutcome | null;
+  /** 部長、事件、危機與遊說。null 是只有政策的簡化模式 */
+  politics: Politics | null;
+  /** 國庫已經連續幾個月低於破產界線 */
+  debtMonths?: number;
+  leader?: LeaderId;
+  /** done 在目標月份判定前是 null */
+  scenario?: { id: ScenarioId; done: boolean | null };
+  /** 盲測模式：畫面不顯示精確數字 */
+  blind?: boolean;
+  /** 這一局用過作弊 */
+  cheated?: boolean;
 }
 
 export interface VoteResult {
@@ -117,8 +264,27 @@ export interface Change {
   source: string;
 }
 
+export interface ElectionResult {
+  support: number;
+  swing: number;
+  penalty: number;
+  rally: number;
+  /** 手牌、政見與在野黨攻勢的影響 */
+  tactics: number;
+  platform: number;
+  rival: number;
+  /** 執政陣營得票率 = 以上全部相加 */
+  share: number;
+  seats: Record<PartyId, number>;
+  /** 選區 id → 執政陣營在該區的得票率 */
+  districts: Record<string, number>;
+  won: boolean;
+}
+
 export interface MonthReport {
   month: number;
   votes: VoteResult[];
   changes: Change[];
+  news?: News[];
+  election?: ElectionResult;
 }

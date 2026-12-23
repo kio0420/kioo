@@ -1,0 +1,42 @@
+import type { AchievementId, FactionId, LeaderId, ScenarioId } from '../engine';
+
+export const FACTION_TEXT: Record<FactionId, { name: string; note: string; revolt: string }> = {
+  reform: { name: '改革派', note: '執政黨左翼，要重分配與更多自由。', revolt: '改革派議員集體退出黨團會議，說你忘了當初的承諾。' },
+  pragmatic: { name: '務實派', note: '執政黨右翼，重視市場與秩序。', revolt: '務實派大老召開記者會，要求你交出黨內人事權。' },
+  moderate: { name: '溫和派', note: '在野黨裡願意談的人，法案合意就會跨黨支持。', revolt: '' },
+  hardline: { name: '基本教義派', note: '在野黨的死硬派，不接受談判。', revolt: '' },
+};
+
+export const LEADER_TEXT: Record<LeaderId, { name: string; story: string; perk: string; scene: string }> = {
+  technocrat: { name: '財經官僚', story: '在財政部待了二十年，看得懂預算書，看不懂菜市場。', perk: '每月國庫 +0.5', scene: 'economy' },
+  activist: { name: '街頭社運', story: '從帳篷區走進總理府，老闆們至今不接你的電話。', perk: '與抗議者對話不花政治資本，效果更好', scene: 'protest' },
+  general: { name: '軍事將領', story: '脫下軍裝參選，學生總覺得你隨時會穿回去。', perk: '軍方不會政變，每月社會穩定 +0.5', scene: 'army' },
+  boss: { name: '地方派系大老', story: '每個鄉鎮都有你的樁腳，每個樁腳都有一筆帳。', perk: '每次遊說多 2 票，但部長比較不清廉', scene: 'environment' },
+};
+export const NEWCOMER = { name: '政壇新人', story: '沒有包袱，也沒有靠山。', perk: '沒有加成，也沒有敵人', scene: 'vote' };
+
+export const SCENARIO_TEXT: Record<ScenarioId, { name: string; story: string; goal: string; scene: string }> = {
+  storm: { name: '金融風暴', story: '上任第一天，股市崩盤，國庫只剩 20。', goal: '第 24 個月時，經濟 60 以上、國庫 40 以上', scene: 'crash' },
+  minority: { name: '三十席的總理', story: '執政黨只有 30 席，每張法案都要求人。', goal: '第 24 個月前，通過 8 張法案', scene: 'vote' },
+  farmland: { name: '破產邊緣的農業國', story: '欠債 20，近四成人口靠土地吃飯。', goal: '第 24 個月時，國庫 50 以上、農村支持度 50 以上', scene: 'environment' },
+  divided: { name: '撕裂的社會', story: '選舉剛結束，兩邊的人已經不坐同一張餐桌。', goal: '第 36 個月時，六個群體的支持度都有 45', scene: 'protest' },
+  frontier: { name: '兵臨城下', story: '鄰國集結部隊，國會有人要求戒嚴。', goal: '第 24 個月時，仍是自由民主，社會穩定 55 以上', scene: 'defense' },
+};
+
+export const ACHIEVEMENT_TEXT: Record<AchievementId, { name: string; note: string }> = {
+  reelected: { name: '再給我四年', note: '贏得一次選舉' },
+  complete: { name: '功成身退', note: '執政滿 96 個月' },
+  landslide: { name: '壓倒性勝利', note: '得票率 55% 以上連任' },
+  lawmaker: { name: '立法機器', note: '一局通過 15 張法案' },
+  surplus: { name: '國庫滿水位', note: '國庫達到 100' },
+  miracle: { name: '經濟奇蹟', note: '經濟達到 85' },
+  harmony: { name: '皆大歡喜', note: '第一年之後，六個群體支持度都有 50' },
+  firefighter: { name: '救火隊長', note: '一局提早化解 3 場危機' },
+  spotless: { name: '一塵不染', note: '兩年內沒有任何弊案' },
+  comeback: { name: '谷底翻身', note: '全國支持度跌破 40 後，回到 52 以上' },
+  tightrope: { name: '走鋼索', note: '國庫曾經負債，仍然執政圓滿' },
+  ironfist: { name: '鐵腕', note: '以威權政體執政圓滿' },
+  democrat: { name: '自由的守門人', note: '執政圓滿時，自由 80、制衡 70 以上' },
+  challenger: { name: '挑戰者', note: '達成任何一個劇本的目標' },
+  blindfold: { name: '蒙眼治國', note: '在盲測模式贏得一次選舉' },
+};

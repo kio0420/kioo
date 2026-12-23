@@ -58,11 +58,15 @@ export function checkPolicies(cards) {
     };
 
     for (const field of FIELDS) expect(field in card, `缺少欄位 ${field}`);
-    onlyKeys(card, FIELDS, '卡片');
+    onlyKeys(card, [...FIELDS, 'scene', 'crisis', 'relief'], '卡片');
+    if ('scene' in card) expect(isText(card.scene), 'scene 不能空白');
 
     expect(CATEGORIES.includes(card.category), `不認得的類別 ${card.category}`);
     expect(Object.hasOwn(MONTHS, card.tier), `不認得的層級 ${card.tier}`);
-    expect(new RegExp(`^${card.category}-${card.tier}-\\d{3}$`).test(card.id), 'id 必須是「類別-層級-三位數」');
+    if ('crisis' in card) {
+      expect(new RegExp(`^crisis-${card.crisis}-\\d$`).test(card.id), '應變卡的 id 必須是「crisis-危機-編號」');
+      expect(card.tier === 'measure' && isIntIn(card.relief, 1, 2), '應變卡必須是措施，relief 是 1 或 2');
+    } else expect(new RegExp(`^${card.category}-${card.tier}-\\d{3}$`).test(card.id), 'id 必須是「類別-層級-三位數」');
     expect(!ids.has(card.id), 'id 重複');
     ids.add(card.id);
     expect(isText(card.title), 'title 不能空白');
@@ -120,6 +124,34 @@ export function checkPolicies(cards) {
   return errors;
 }
 
+const content = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'content');
+const readList = (file) => JSON.parse(fs.readFileSync(path.join(content, file), 'utf8'));
+/** 危機應變卡，格式和政策卡相同。 */
+export const loadCrisisCards = () => readList('crises.json');
+export const loadIncidents = () => readList('incidents.json');
+
+/** 檢查突發事件。 */
+export function checkIncidents(incidents) {
+  const errors = [];
+  const ids = new Set();
+  for (const x of incidents) {
+    const expect = (ok, message) => { if (!ok) errors.push(`事件 ${x.id}：${message}`); };
+    expect(/^[a-z]+$/.test(x.id) && !ids.has(x.id), 'id 必須是不重複的小寫英文');
+    ids.add(x.id);
+    expect(isText(x.title) && isText(x.text) && isText(x.scene), '標題、內文與插圖不能空白');
+    expect(Array.isArray(x.choices) && x.choices.length >= 2, '至少要有兩個選項');
+    for (const c of x.choices ?? []) {
+      const { effects = {}, reactions = {} } = c.outcome ?? {};
+      expect(isText(c.label), '選項沒有文字');
+      expect(Object.keys(effects).length + Object.keys(reactions).length > 0, `「${c.label}」沒有任何影響`);
+      expect(Object.entries(effects).every(([k, n]) => STATS.includes(k) && isIntIn(n, -LIMITS.effect, LIMITS.effect))
+        && Object.entries(reactions).every(([k, n]) => GROUPS.includes(k) && isIntIn(n, -LIMITS.reaction, LIMITS.reaction)), `「${c.label}」的數值不正確`);
+      expect(c.capital === undefined || isIntIn(c.capital, 1, 5), `「${c.label}」的政治資本不正確`);
+    }
+  }
+  return errors;
+}
+
 export function loadPolicies() {
   const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'content', 'policies');
   return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().flatMap((f) => {
@@ -131,11 +163,13 @@ export function loadPolicies() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const cards = loadPolicies();
-  const errors = checkPolicies(cards);
+  const crises = loadCrisisCards();
+  const incidents = loadIncidents();
+  const errors = [...checkPolicies([...cards, ...crises]), ...checkIncidents(incidents)];
   if (errors.length > 0) {
     console.error(errors.join('\n'));
     process.exitCode = 1;
   } else {
-    console.log(`政策卡檢查通過：${cards.length} 張`);
+    console.log(`檢查通過：政策卡 ${cards.length} 張、危機應變卡 ${crises.length} 張、突發事件 ${incidents.length} 則`);
   }
 }

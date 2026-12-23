@@ -2,10 +2,125 @@ import type { GroupId, GroupState, PartyId, PartyState, Stats } from './types';
 
 /** 所有門檻、係數與開局數值。平衡調整只改這個檔案。 */
 export const CONFIG = {
-  saveVersion: 1,
+  saveVersion: 5,
   picksPerMonth: 5,
-  /** 熱度消退：支持度每月往 neutral 靠近的比例，從第二個月起 */
-  decay: { neutral: 50, rate: 0.05, fromMonth: 2 },
+  termMonths: 48,
+  /** 累計執政滿這麼多個月就是執政圓滿 */
+  goalMonths: 96,
+  election: {
+    /** 競選期長度，最後一個月月底投票 */
+    campaignMonths: 2,
+    campaignProposals: 10,
+    /** 競選期每個月可以拜票幾站；第一次到某一區增加的百分點，之後遞減 */
+    stopsPerMonth: 2,
+    stopPoints: 5,
+    /** 上次選舉滿幾個月才能提前大選 */
+    snapAfterMonths: 12,
+    /** 得票率隨機誤差（正負） */
+    swing: 2,
+    opportunismTrust: 60,
+    opportunismPenalty: -3,
+    /** 社會穩定低於這個值，或國庫為負，就算危機 */
+    crisisStability: 40,
+  },
+  campaign: {
+    startFunds: 12,
+    monthlyFunds: 8,
+    /** 拜票一站的花費 */
+    stopCost: 2,
+    handSize: 5,
+    /** 政見每格的平方乘上這個值，就是全體的懷疑（百分點） */
+    doubt: 0.1,
+    /** 勝選後，花錢的政見每格從國庫扣多少 */
+    promiseCost: 3,
+  },
+  /** 輸入碼解鎖的作弊。支持度下限要夠高，一個月的跌幅才不會輸掉選舉。 */
+  cheats: {
+    minSupport: 80,
+    minTreasury: 100,
+    supportStep: 10,
+    campaignFunds: 20,
+    parliament: { ruling: 60, ally: 10, opposition: 20, minor: 10 },
+  },
+  /** 每月提案張數 */
+  proposals: { measure: 6, law: 3, reform: 1 },
+  /** 出現過的卡隔幾個月才會再出現 */
+  cooldownMonths: 12,
+  /**
+   * 熱度消退：支持度每月往 neutral 靠近的比例，從第二個月起。
+   * 規格原為 50。題庫擴充到 120 張後，隨機亂選也必定連任，所以調低，
+   * 讓執政久了自然流失民意。調整後用 tools/simulate.mjs 確認。
+   */
+  decay: { neutral: 46, rate: 0.05, fromMonth: 2 },
+  /**
+   * 國家數值每月往 neutral 回落的比例，從第二個月起。規格沒有這條規則，
+   * 但沒有它，經濟、穩定與制衡會一路漲到 100，選什麼都沒有差別。
+   */
+  drift: {
+    economy: { neutral: 50, rate: 0.04 },
+    stability: { neutral: 50, rate: 0.04 },
+    checks: { neutral: 50, rate: 0.04 },
+  },
+  /** 每月例行支出，從第二個月起。規格沒有這條規則，但沒有它，國庫永遠是滿的。 */
+  upkeep: 2,
+  /** 政治資本：遊說與收拾殘局用 */
+  /**
+   * 黨內派系的不滿（0 到 100）。跑票機率 = base + 不滿 × perAnger + 立場（不合、中立、相合）+ 信任不足的部分。
+   * 沒有派系跑票，預設國會的一般法案必過，遊說沒有用處。
+   */
+  factions: {
+    startAnger: 35,
+    drift: 0.06,
+    weight: { measure: 1.5, law: 5, reform: 10 },
+    worryTrust: 40,
+    rebel: { base: 0.08, perAnger: 0.005, side: [0.25, 0.05, -0.05], calmTrust: 50, perTrust: 0.01, votes: [3, 9] },
+    crossBelow: 45,
+    crossChance: 0.3,
+    crossVotes: [2, 4],
+    soothe: { capital: 2, crossCapital: 3, crossVotes: 3, calm: 25, envy: 7 },
+    revoltAt: 85,
+    revoltGap: 10,
+    expelSeats: [5, 8],
+  } as const,
+  capital: { start: 8, monthly: 1, trustBonus: 55, max: 20 },
+  cabinet: {
+    ability: [40, 92] as const,
+    integrity: [40, 95] as const,
+    /** 能力每高出 50 這麼多，政策好處加倍 */
+    abilityScale: 125,
+    rookiePenalty: 15,
+    rookieMonths: 4,
+    /** 能力低於這個值才會執行不力；機率是差距百分比乘上 bungleRate */
+    bungleBelow: 65,
+    bungleRate: 0.4,
+    /** 每推動一項政策爆出弊案的基本機率 */
+    scandalRate: { measure: 0.07, law: 0.1, reform: 0.2 },
+    scandalGap: 5,
+    probeMonths: 3,
+    /** 清廉度減掉這個值，就是查無實據的機率（%） */
+    /** 轉移話題後，事情在 probeMonths 個月後又被翻出來的機率 */
+    divertBackfire: 0.35,
+    probeLuck: 30,
+  },
+  protest: {
+    certainBelow: 30,
+    riskBelow: 42,
+    risk: 0.12,
+    /** 自由與穩定都低於這個值時一定有人上街 */
+    boiling: 40,
+    gap: 6,
+    unrestMonths: 3,
+    radicalize: 10,
+    backlashAfter: 4,
+    /** 極化指數超過這個值，抗爭機率開始上升 */
+    calmPolarization: 35,
+  },
+  crisis: { firstMonth: [5, 9] as const, gap: [4, 9] as const, months: 4, reliefNeeded: 4, cards: 3, solvedCapital: 3 },
+  incidentRate: 0.45,
+  regime: { free: 60, closed: 35, months: 3, confidenceTrust: 30 },
+  collapse: { coup: { stability: 15, army: 30 }, revolution: { trust: 15, stability: 20 }, warnWithin: 15 },
+  /** 國庫連續這麼多個月低於 limit 就破產 */
+  bankruptcy: { limit: -30, months: 6 },
   /** 通過門檻（席）。規格原為改革 67 席，但預設國會永遠達不到，改為 57。 */
   threshold: { law: 51, reform: 57 },
   /** 政黨立場影響贊成率（百分點） */
@@ -44,3 +159,11 @@ export const DEFAULT_STATS: Omit<Stats, 'trust'> = {
   stability: 65,
   checks: 75,
 };
+
+/** 四種人口預設。順序與名稱來自規格，後三種的數字是暫定值。 */
+export const POPULATION_PRESETS: { name: string; shares: Record<GroupId, number> }[] = [
+  { name: '均衡社會', shares: { labor: 30, middle: 25, youth: 15, rural: 15, public: 10, business: 5 } },
+  { name: '工業國', shares: { labor: 40, middle: 22, youth: 13, rural: 8, public: 8, business: 9 } },
+  { name: '農業國', shares: { labor: 22, middle: 15, youth: 13, rural: 38, public: 8, business: 4 } },
+  { name: '高齡軍公教國', shares: { labor: 22, middle: 25, youth: 8, rural: 18, public: 22, business: 5 } },
+];
