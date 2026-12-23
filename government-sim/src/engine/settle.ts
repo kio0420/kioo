@@ -1,0 +1,120 @@
+import { CONFIG } from './config';
+import { averageSupport } from './game';
+import { conditionHolds, schedulePolicy } from './schedule';
+import { GROUPS, STATS } from './types';
+import type { Axis, Change, GameState, GroupId, GroupState, MonthReport, Outcome, Policy, Stats, VoteResult } from './types';
+import { alignment, vote } from './vote';
+
+const AXES: Axis[] = ['economy', 'authority'];
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+/** 群體對一項政策的實際反應：卡片數值加上法案與改革的立場加成。 */
+export function policyReaction(policy: Policy, group: GroupId, state: GroupState): number {
+  const base = policy.reactions[group] ?? 0;
+  if (policy.tier === 'measure') return base;
+  const { minLean, aligned, opposed } = CONFIG.groupStance;
+  const side = alignment(policy, state.lean, minLean);
+  return base + (side === 1 ? aligned : side === -1 ? opposed : 0);
+}
+
+function checkPicks(state: GameState, picks: Policy[]): void {
+  if (picks.length !== CONFIG.picksPerMonth) {
+    throw new Error(`每月必須選 ${CONFIG.picksPerMonth} 項，收到 ${picks.length} 項`);
+  }
+  if (new Set(picks.map((p) => p.id)).size !== picks.length) throw new Error('同一個月不能重複選同一項政策');
+  const repeated = picks.find((p) => state.passedLaws.includes(p.id));
+  if (repeated) throw new Error(`「${repeated.title}」已經通過，不能再選`);
+}
+
+/** 結算一個月。不修改傳入的狀態。 */
+export function settleMonth(previous: GameState, picks: Policy[]): { state: GameState; report: MonthReport } {
+  checkPicks(previous, picks);
+  const state = structuredClone(previous);
+  const { month, groups, stats } = state;
+  const changes: Change[] = [];
+
+  const addSupport = (key: GroupId, delta: number, source: string) => {
+    if (delta === 0) return;
+    groups[key].support += delta;
+    changes.push({ kind: 'support', key, delta, source });
+  };
+  const addStat = (key: keyof Stats, delta: number, source: string) => {
+    if (delta === 0) return;
+    stats[key] += delta;
+    changes.push({ kind: 'stat', key, delta, source });
+  };
+  const clampAll = () => {
+    for (const g of GROUPS) groups[g].support = clamp(groups[g].support, 0, 100);
+    for (const s of STATS) stats[s] = clamp(stats[s], s === 'treasury' ? -Infinity : 0, 100);
+  };
+
+  // 1. 熱度消退
+  if (month >= CONFIG.decay.fromMonth) {
+    for (const g of GROUPS) addSupport(g, (CONFIG.decay.neutral - groups[g].support) * CONFIG.decay.rate, 'decay');
+  }
+
+  // 2. 國會表決
+  const votes: VoteResult[] = [];
+  const enacted = picks.filter((policy) => {
+    const result = vote(policy, state.parties);
+    if (result) votes.push(result);
+    return result?.passed ?? true;
+  });
+
+  // 3、4. 群體反應與傾向移動。五項一起結算：立場一律用月初的傾向判斷，與選卡順序無關。
+  for (const g of GROUPS) {
+    const start = previous.groups[g];
+    for (const policy of enacted) {
+      const reaction = policyReaction(policy, g, start);
+      addSupport(g, reaction, policy.id);
+      const factor = reaction <= CONFIG.backlash.maxReaction ? CONFIG.backlash.factor : 1;
+      for (const axis of AXES) groups[g].lean[axis] += policy.lean[axis] * factor;
+    }
+    for (const axis of AXES) groups[g].lean[axis] = clamp(groups[g].lean[axis], -CONFIG.leanLimit, CONFIG.leanLimit);
+  }
+  clampAll();
+
+  // 5. 國家數值：本月生效的政策與到期的延遲後果。信任的變化留到第 7 步。
+  for (const policy of enacted) {
+    state.scheduled.push(...schedulePolicy(policy, month));
+    if (policy.tier !== 'measure') state.passedLaws.push(policy.id);
+  }
+  const due = state.scheduled.filter((s) => s.due === month);
+  state.scheduled = state.scheduled.filter((s) => s.due > month);
+  const trustChanges: { delta: number; source: string }[] = [];
+  const apply = (outcome: Outcome, source: string) => {
+    for (const s of STATS) {
+      const delta = outcome.effects?.[s] ?? 0;
+      if (s === 'trust') trustChanges.push({ delta, source });
+      else addStat(s, delta, source);
+    }
+    for (const g of GROUPS) addSupport(g, outcome.reactions?.[g] ?? 0, source);
+    for (const [tag, multiplier] of Object.entries(outcome.eventWeight ?? {})) {
+      state.eventModifiers.push({ tag, multiplier, until: month + (outcome.forMonths ?? 1) - 1, source });
+    }
+  };
+  for (const item of due) if (!item.if) apply(item.then, item.source);
+  clampAll();
+  // 有條件的後果最後判斷，而且都看同一份數值，結果才不受排程順序影響。
+  const snapshot = { ...stats };
+  for (const item of due) {
+    if (!item.if) continue;
+    const outcome = conditionHolds(item.if, snapshot) ? item.then : item.else;
+    if (outcome) apply(outcome, item.source);
+  }
+
+  // 6. 稅收（用月初的經濟）與赤字
+  addStat('treasury', previous.stats.economy / CONFIG.taxDivisor, 'tax');
+  if (stats.treasury < 0) addStat('economy', CONFIG.deficitEconomyPenalty, 'deficit');
+  clampAll();
+
+  // 7. 信任
+  addStat('trust', (averageSupport(groups) - stats.trust) * CONFIG.trustRate, 'public-opinion');
+  for (const t of trustChanges) addStat('trust', t.delta, t.source);
+  clampAll();
+
+  state.eventModifiers = state.eventModifiers.filter((m) => m.until > month);
+  state.history.push({ month, picks: picks.map((p) => p.id) });
+  state.month = month + 1;
+  return { state, report: { month, votes, changes } };
+}
