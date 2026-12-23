@@ -141,10 +141,10 @@ describe('生效與延遲後果', () => {
 });
 
 describe('每月結算', () => {
-  it('第二個月起支持度往 46 靠近 5%', () => {
+  it('第二個月起支持度往 44 靠近 8%', () => {
     const first = settleMonth(createGame({ seed: 1 }), BLANKS).state;
     expect(first.groups.middle.support).toBe(60);
-    expect(settleMonth(first, BLANKS).state.groups.middle.support).toBeCloseTo(59.3, 10);
+    expect(settleMonth(first, BLANKS).state.groups.middle.support).toBeCloseTo(58.72, 10);
   });
 
   it('立場加成只給法案，而且要立場夠鮮明', () => {

@@ -1,16 +1,1702 @@
 [
-  {"id": "institution-measure-002", "title": "首長下鄉座談", "category": "institution", "tier": "measure", "description": "部會首長輪流到各地聽取意見。", "implementationMonths": 0, "effects": {"treasury": -1, "trust": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -1}, "reactions": {"rural": 1, "labor": 1, "public": -1}, "delayed": [{"afterMonths": 5, "then": {"reactions": {"rural": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "部長坐在我家廟口，聽我講了十分鐘。", "oppose": "為了這十分鐘，我們準備了兩個星期。"}, "scene": "vote"},
-  {"id": "institution-measure-003", "title": "政令宣導廣告", "category": "institution", "tier": "measure", "description": "在電視與網路大量播放施政成果。", "implementationMonths": 0, "effects": {"treasury": -2, "trust": 2, "checks": -1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 1}, "reactions": {"public": 1, "middle": -1, "youth": -1}, "delayed": [{"afterMonths": 4, "then": {"effects": {"trust": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "做了事，本來就該讓人知道。", "oppose": "拿我們的稅金，替自己打廣告。"}, "scene": "media"},
-  {"id": "institution-measure-004", "title": "裁併政府機關", "category": "institution", "tier": "measure", "description": "合併業務重疊的單位並縮減編制。", "implementationMonths": 0, "effects": {"treasury": 3}, "mainAxis": "economy", "lean": {"economy": 1, "authority": 0}, "reactions": {"business": 1, "public": -2}, "delayed": [{"afterMonths": 6, "then": {"effects": {"stability": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "蓋一個章就好，不用跑五個地方。", "oppose": "合併之後，三個人的工作變成我一個人做。"}},
-  {"id": "institution-measure-005", "title": "行政命令速審", "category": "institution", "tier": "measure", "description": "重大投資案可跳過部分審查程序。", "implementationMonths": 0, "effects": {"economy": 1, "checks": -1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 1}, "reactions": {"business": 2, "youth": -1}, "delayed": [{"afterMonths": 0, "then": {"eventWeight": {"abuse": 1.5}, "forMonths": 12}}], "requires": [], "excludes": [], "quotes": {"support": "等了兩年的許可，兩週就下來。", "oppose": "跳過的那些程序，原本是用來保護誰的？"}},
-  {"id": "institution-measure-006", "title": "開放資料平台", "category": "institution", "tier": "measure", "description": "公開交通、氣象與預算資料供人使用。", "implementationMonths": 0, "effects": {"treasury": -1, "liberty": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -1}, "reactions": {"youth": 1, "business": 1, "public": -1}, "delayed": [{"afterMonths": 9, "then": {"effects": {"economy": 1}}}], "requires": [], "excludes": [], "quotes": {"support": "有資料，我們就能做出有用的工具。", "oppose": "整理資料的工作，又是臨時加給我們的。"}, "scene": "surveillance"},
-  {"id": "institution-measure-007", "title": "公開首長特支費", "category": "institution", "tier": "measure", "description": "逐筆公布政務首長的公務開銷。", "implementationMonths": 0, "effects": {"checks": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -1}, "reactions": {"middle": 1, "labor": 1, "public": -1}, "delayed": [{"afterMonths": 0, "then": {"eventWeight": {"exposure": 1.5}, "forMonths": 12}}], "requires": [], "excludes": [], "quotes": {"support": "一頓飯吃掉我半個月薪水，總算有人問了。", "oppose": "買一盒茶葉也要寫三頁說明。"}, "scene": "tax"},
-  {"id": "institution-measure-008", "title": "限制機關受訪", "category": "institution", "tier": "measure", "description": "公務員未經核准不得接受採訪。", "implementationMonths": 0, "effects": {"checks": -2, "stability": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 2}, "reactions": {"public": 1, "middle": -1, "youth": -1}, "delayed": [{"afterMonths": 6, "then": {"effects": {"trust": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "對外口徑一致，我們比較好做事。", "oppose": "問什麼都說不方便回答，到底在瞞什麼？"}, "scene": "media"},
-  {"id": "institution-measure-009", "title": "召開政黨協商", "category": "institution", "tier": "measure", "description": "邀請各黨黨魁定期商討重大議題。", "implementationMonths": 0, "effects": {"stability": 1, "checks": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -1}, "reactions": {"middle": 1, "business": 1, "youth": -1}, "delayed": [{"afterMonths": 6, "then": {"effects": {"trust": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "能坐下來談，市場就比較安心。", "oppose": "關起門來談好的事，還需要我們投票嗎？"}, "scene": "vote"},
-  {"id": "institution-law-001", "title": "投票年齡下修", "category": "institution", "tier": "law", "description": "投票年齡由二十歲降為十八歲。", "implementationMonths": 4, "effects": {"liberty": 2}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -3}, "reactions": {"youth": 3, "rural": -1, "public": -1}, "delayed": [{"afterMonths": 9, "then": {"effects": {"trust": 1}}}], "requires": [], "excludes": [], "quotes": {"support": "我們的未來，我們也有一票。", "oppose": "書都還沒念完，就要決定國家大事？"}, "scene": "vote"},
-  {"id": "institution-law-002", "title": "監察權強化法", "category": "institution", "tier": "law", "description": "監察機關可主動調查並傳喚官員。", "implementationMonths": 5, "effects": {"checks": 5}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -4}, "reactions": {"middle": 2, "youth": 1, "public": -2}, "delayed": [{"afterMonths": 9, "then": {"effects": {"economy": -1}}}], "requires": [], "excludes": ["institution-law-004"], "quotes": {"support": "當官的也會怕，這樣很好。", "oppose": "每簽一個字，都要先想會不會被約談。"}, "scene": "court"},
-  {"id": "institution-law-004", "title": "國會議事加速法", "category": "institution", "tier": "law", "description": "縮短審查時間，並限制在野黨發言。", "implementationMonths": 3, "effects": {"checks": -4, "economy": 1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 4}, "reactions": {"business": 2, "public": 1, "youth": -2, "middle": -1}, "delayed": [{"afterMonths": 6, "then": {"effects": {"checks": -1}}}], "requires": [], "excludes": ["institution-law-002"], "quotes": {"support": "法案不再卡三年，投資才有方向。", "oppose": "不讓人說話的國會，還算國會嗎？"}},
-  {"id": "institution-law-005", "title": "公民投票法", "category": "institution", "tier": "law", "description": "達到連署門檻，即可對法律與政策公投。", "implementationMonths": 5, "effects": {"liberty": 2, "checks": 2, "stability": -1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -4}, "reactions": {"youth": 2, "middle": 1, "business": -1}, "delayed": [{"afterMonths": 9, "then": {"effects": {"stability": -1}}}], "requires": [], "excludes": [], "quotes": {"support": "不用等四年，我們也能說話。", "oppose": "規則每年公投一次，誰敢長期投資？"}, "scene": "vote"},
-  {"id": "institution-reform-001", "title": "選舉制度改革", "category": "institution", "tier": "reform", "description": "依政黨得票比例分配國會席次。", "implementationMonths": 8, "effects": {"checks": 5, "liberty": 2, "stability": -1}, "mainAxis": "authority", "lean": {"economy": 0, "authority": -4}, "reactions": {"youth": 3, "middle": 2, "rural": -2}, "delayed": [{"afterMonths": 12, "then": {"effects": {"trust": 2}}}], "requires": [], "excludes": [], "quotes": {"support": "投給小黨，不再是浪費選票。", "oppose": "選區變大，還有誰會來我們村子？"}, "scene": "vote"},
-  {"id": "institution-reform-002", "title": "緊急權力擴張", "category": "institution", "tier": "reform", "description": "總理可宣布緊急狀態，並以命令代替法律。", "implementationMonths": 6, "effects": {"checks": -8, "liberty": -5, "stability": 6}, "mainAxis": "authority", "lean": {"economy": 0, "authority": 5}, "reactions": {"public": 3, "rural": 1, "youth": -3, "middle": -3}, "delayed": [{"afterMonths": 6, "then": {"effects": {"checks": -2}}}], "requires": [], "excludes": ["security-reform-001"], "quotes": {"support": "危機當前，總要有人能馬上決定。", "oppose": "緊急狀態什麼時候結束，由誰決定？"}, "scene": "army"}
+  {
+    "id": "institution-measure-002",
+    "title": "首長下鄉座談",
+    "category": "institution",
+    "tier": "measure",
+    "description": "部會首長輪流到各地聽取意見。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "rural": 1,
+      "labor": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "部長坐在我家廟口，聽我講了十分鐘。",
+      "oppose": "為了這十分鐘，我們準備了兩個星期。"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "institution-measure-003",
+    "title": "政令宣導廣告",
+    "category": "institution",
+    "tier": "measure",
+    "description": "在電視與網路大量播放施政成果。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "trust": 2,
+      "checks": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1,
+      "middle": -1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "做了事，本來就該讓人知道。",
+      "oppose": "拿我們的稅金，替自己打廣告。"
+    },
+    "scene": "media"
+  },
+  {
+    "id": "institution-measure-004",
+    "title": "裁併政府機關",
+    "category": "institution",
+    "tier": "measure",
+    "description": "合併業務重疊的單位並縮減編制。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "蓋一個章就好，不用跑五個地方。",
+      "oppose": "合併之後，三個人的工作變成我一個人做。"
+    }
+  },
+  {
+    "id": "institution-measure-005",
+    "title": "行政命令速審",
+    "category": "institution",
+    "tier": "measure",
+    "description": "重大投資案可跳過部分審查程序。",
+    "implementationMonths": 0,
+    "effects": {
+      "economy": 1,
+      "checks": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "business": 2,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 0,
+        "then": {
+          "eventWeight": {
+            "abuse": 1.5
+          },
+          "forMonths": 12
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "等了兩年的許可，兩週就下來。",
+      "oppose": "跳過的那些程序，原本是用來保護誰的？"
+    }
+  },
+  {
+    "id": "institution-measure-006",
+    "title": "開放資料平台",
+    "category": "institution",
+    "tier": "measure",
+    "description": "公開交通、氣象與預算資料供人使用。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "liberty": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "business": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有資料，我們就能做出有用的工具。",
+      "oppose": "整理資料的工作，又是臨時加給我們的。"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "institution-measure-007",
+    "title": "公開首長特支費",
+    "category": "institution",
+    "tier": "measure",
+    "description": "逐筆公布政務首長的公務開銷。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 0,
+        "then": {
+          "eventWeight": {
+            "exposure": 1.5
+          },
+          "forMonths": 12
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一頓飯吃掉我半個月薪水，總算有人問了。",
+      "oppose": "買一盒茶葉也要寫三頁說明。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "institution-measure-008",
+    "title": "限制機關受訪",
+    "category": "institution",
+    "tier": "measure",
+    "description": "公務員未經核准不得接受採訪。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": -2,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "middle": -1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "對外口徑一致，我們比較好做事。",
+      "oppose": "問什麼都說不方便回答，到底在瞞什麼？"
+    },
+    "scene": "media"
+  },
+  {
+    "id": "institution-measure-009",
+    "title": "召開政黨協商",
+    "category": "institution",
+    "tier": "measure",
+    "description": "邀請各黨黨魁定期商討重大議題。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1,
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "能坐下來談，市場就比較安心。",
+      "oppose": "關起門來談好的事，還需要我們投票嗎？"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "institution-law-001",
+    "title": "投票年齡下修",
+    "category": "institution",
+    "tier": "law",
+    "description": "投票年齡由二十歲降為十八歲。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 3,
+      "rural": -1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我們的未來，我們也有一票。",
+      "oppose": "書都還沒念完，就要決定國家大事？"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "institution-law-002",
+    "title": "監察權強化法",
+    "category": "institution",
+    "tier": "law",
+    "description": "監察機關可主動調查並傳喚官員。",
+    "implementationMonths": 5,
+    "effects": {
+      "checks": 5
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -4
+    },
+    "reactions": {
+      "middle": 2,
+      "youth": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "institution-law-004"
+    ],
+    "quotes": {
+      "support": "當官的也會怕，這樣很好。",
+      "oppose": "每簽一個字，都要先想會不會被約談。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "institution-law-004",
+    "title": "國會議事加速法",
+    "category": "institution",
+    "tier": "law",
+    "description": "縮短審查時間，並限制在野黨發言。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": -4,
+      "economy": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "business": 2,
+      "public": 1,
+      "youth": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "checks": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "institution-law-002"
+    ],
+    "quotes": {
+      "support": "法案不再卡三年，投資才有方向。",
+      "oppose": "不讓人說話的國會，還算國會嗎？"
+    }
+  },
+  {
+    "id": "institution-law-005",
+    "title": "公民投票法",
+    "category": "institution",
+    "tier": "law",
+    "description": "達到連署門檻，即可對法律與政策公投。",
+    "implementationMonths": 5,
+    "effects": {
+      "liberty": 2,
+      "checks": 2,
+      "stability": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -4
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不用等四年，我們也能說話。",
+      "oppose": "規則每年公投一次，誰敢長期投資？"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "institution-reform-001",
+    "title": "選舉制度改革",
+    "category": "institution",
+    "tier": "reform",
+    "description": "依政黨得票比例分配國會席次。",
+    "implementationMonths": 8,
+    "effects": {
+      "checks": 5,
+      "liberty": 2,
+      "stability": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -4
+    },
+    "reactions": {
+      "youth": 3,
+      "middle": 2,
+      "rural": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "trust": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "投給小黨，不再是浪費選票。",
+      "oppose": "選區變大，還有誰會來我們村子？"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "institution-reform-002",
+    "title": "緊急權力擴張",
+    "category": "institution",
+    "tier": "reform",
+    "description": "總理可宣布緊急狀態，並以命令代替法律。",
+    "implementationMonths": 6,
+    "effects": {
+      "checks": -8,
+      "liberty": -5,
+      "stability": 6
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 5
+    },
+    "reactions": {
+      "public": 3,
+      "rural": 1,
+      "youth": -3,
+      "middle": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "checks": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "security-reform-001",
+      "institution-law-012"
+    ],
+    "quotes": {
+      "support": "危機當前，總要有人能馬上決定。",
+      "oppose": "緊急狀態什麼時候結束，由誰決定？"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "institution-measure-010",
+    "title": "線上請願平台",
+    "category": "institution",
+    "tier": "measure",
+    "description": "連署滿五千人，機關必須回應。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 2,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我提的斑馬線，真的畫出來了。",
+      "oppose": "一半的請願，是要我們幫忙找貓。"
+    },
+    "scene": "media"
+  },
+  {
+    "id": "institution-measure-011",
+    "title": "部長下鄉辦公",
+    "category": "institution",
+    "tier": "measure",
+    "description": "每位部長每月到一個縣市辦公三天。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "部長的鞋子上，終於有泥巴。",
+      "oppose": "三十個人陪他吃一碗麵。"
+    },
+    "scene": "environment"
+  },
+  {
+    "id": "institution-measure-012",
+    "title": "政府文件白話化",
+    "category": "institution",
+    "tier": "measure",
+    "description": "公文必須讓國中生看得懂。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "第一次不用請鄰居念公文給我聽。",
+      "oppose": "寫了三十年的格式，全部重來。"
+    }
+  },
+  {
+    "id": "institution-measure-013",
+    "title": "精簡約聘人員",
+    "category": "institution",
+    "tier": "measure",
+    "description": "各機關約聘人力減少兩成。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 4
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "public": -1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "人少了，事情照樣辦得完。",
+      "oppose": "做正職的事，第一個走的是我。"
+    },
+    "scene": "labor"
+  },
+  {
+    "id": "institution-measure-014",
+    "title": "設立反貪專線",
+    "category": "institution",
+    "tier": "measure",
+    "description": "任何人都可以匿名檢舉公務員。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 2,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 0,
+        "then": {
+          "eventWeight": {
+            "exposure": 1.5
+          },
+          "forMonths": 5
+        }
+      },
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "checks": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "送紅包的習慣，一個月就沒了。",
+      "oppose": "有人因為我不讓他插隊，檢舉我收賄。"
+    },
+    "scene": "scandal"
+  },
+  {
+    "id": "institution-measure-015",
+    "title": "國旗飄揚計畫",
+    "category": "institution",
+    "tier": "measure",
+    "description": "各級道路與學校懸掛國旗。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2,
+      "rural": 1,
+      "youth": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "reactions": {
+            "public": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "清晨看到整條路的旗子，還是會起雞皮疙瘩。",
+      "oppose": "路燈壞了三個月，旗子一週就掛好了。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "institution-measure-016",
+    "title": "公布部長財產",
+    "category": "institution",
+    "tier": "measure",
+    "description": "部長與家屬財產每半年公布一次。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他名下十二間房，難怪說房價不貴。",
+      "oppose": "家人又沒有從政，憑什麼一起公開？"
+    },
+    "scene": "scandal"
+  },
+  {
+    "id": "institution-measure-017",
+    "title": "聘用民間專家",
+    "category": "institution",
+    "tier": "measure",
+    "description": "高薪聘請企業人才擔任政府顧問。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "public": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "申請流程從三十天變成三天。",
+      "oppose": "他一個月的顧問費，是我一年薪水。"
+    },
+    "scene": "economy"
+  },
+  {
+    "id": "institution-measure-018",
+    "title": "舉辦國慶煙火",
+    "category": "institution",
+    "tier": "measure",
+    "description": "擴大國慶活動，連續三天。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 2,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "爸爸把我扛在肩上那年，也是這種煙火。",
+      "oppose": "二十分鐘，燒掉一間圖書館。"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "institution-measure-019",
+    "title": "記者會每日直播",
+    "category": "institution",
+    "tier": "measure",
+    "description": "總理每天公開回答媒體提問。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1,
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "if": {
+          "stat": "trust",
+          "gte": 50
+        },
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        },
+        "else": {
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不管答得好不好，至少他站在那裡。",
+      "oppose": "每天講，講到大家都不想聽了。"
+    },
+    "scene": "media"
+  },
+  {
+    "id": "institution-measure-020",
+    "title": "限縮採訪區域",
+    "category": "institution",
+    "tier": "measure",
+    "description": "記者只能在指定區域採訪官員。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1,
+      "liberty": -2,
+      "checks": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "走廊清靜多了，總算能好好開會。",
+      "oppose": "玻璃牆後面的人，在對我們揮手。"
+    },
+    "scene": "media"
+  },
+  {
+    "id": "institution-measure-021",
+    "title": "青年諮詢會議",
+    "category": "institution",
+    "tier": "measure",
+    "description": "由二十五歲以下代表審閱重要政策。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 3,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他們真的把第三條改掉了。",
+      "oppose": "開三小時的會，拍五百張照片。"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "institution-measure-022",
+    "title": "雙首都試辦",
+    "category": "institution",
+    "tier": "measure",
+    "description": "把三個部會遷到中部辦公。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 3,
+      "public": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "早餐店第一次在平日客滿。",
+      "oppose": "每週一早上，在車上開了三小時的會。"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "institution-measure-023",
+    "title": "清查閒置館舍",
+    "category": "institution",
+    "tier": "measure",
+    "description": "把沒人用的公共建築出租或拆除。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "養蚊子的活動中心，變成了托兒所。",
+      "oppose": "那是我們鎮上唯一的禮堂。"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "institution-measure-024",
+    "title": "提高議員薪資",
+    "category": "institution",
+    "tier": "measure",
+    "description": "調高薪水，換取禁止兼職。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "checks": 1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 1,
+      "middle": -2,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "checks": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不用靠金主，才敢投自己的票。",
+      "oppose": "他們加薪，表決從來沒有人缺席。"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "institution-measure-025",
+    "title": "數位身分證",
+    "category": "institution",
+    "tier": "measure",
+    "description": "推出整合健保、駕照的晶片卡。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "treasury": 1
+          }
+        }
+      },
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "liberty": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一張卡辦完所有事，十分鐘回家。",
+      "oppose": "哪天系統當機，我就不存在了。"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "institution-measure-026",
+    "title": "志工假",
+    "category": "institution",
+    "tier": "measure",
+    "description": "公務員每年可以請五天志工假。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 2,
+      "business": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "整個科室去淨灘，回來感情變好了。",
+      "oppose": "櫃台今天只開一個窗口。"
+    },
+    "scene": "welfare"
+  },
+  {
+    "id": "institution-measure-027",
+    "title": "政府資訊審查",
+    "category": "institution",
+    "tier": "measure",
+    "description": "對外公布的資料要先經過總理府核准。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": -3,
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "business": 1,
+      "youth": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "trust": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "口徑一致，才不會天天在滅火。",
+      "oppose": "下雨會不會停班，也要先等他們核准。"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "institution-law-006",
+    "title": "政治獻金法",
+    "category": "institution",
+    "tier": "law",
+    "description": "限制企業捐款並即時公開。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 2,
+      "youth": 2,
+      "business": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "誰出錢、誰投票，對照一下就懂了。",
+      "oppose": "支持一個人，為什麼要被全國圍觀？"
+    },
+    "scene": "scandal"
+  },
+  {
+    "id": "institution-law-007",
+    "title": "罷免門檻法",
+    "category": "institution",
+    "tier": "law",
+    "description": "降低罷免民選官員的門檻。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 2,
+      "stability": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "public": -1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "四年太久了，有些人四個月就該走。",
+      "oppose": "剛選完又要選，社區群組又吵翻了。"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "institution-law-008",
+    "title": "資訊公開法",
+    "category": "institution",
+    "tier": "law",
+    "description": "除機密外，政府文件一律主動公開。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 3,
+      "liberty": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "institution-law-013"
+    ],
+    "quotes": {
+      "support": "找了八年的那份報告，網路上就有。",
+      "oppose": "開會不敢講真話，因為會變成新聞。"
+    }
+  },
+  {
+    "id": "institution-law-009",
+    "title": "公投綁大選法",
+    "category": "institution",
+    "tier": "law",
+    "description": "公民投票一律和全國選舉同日舉行。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": 1,
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一次投完，不用請兩次假。",
+      "oppose": "十張選票，排隊排了兩個小時。"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "institution-law-010",
+    "title": "公務員中立法",
+    "category": "institution",
+    "tier": "law",
+    "description": "禁止公務員參與任何政黨活動。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不用再幫長官的朋友站台。",
+      "oppose": "下班以後，我就不是公民了嗎？"
+    }
+  },
+  {
+    "id": "institution-law-011",
+    "title": "地方自治法",
+    "category": "institution",
+    "tier": "law",
+    "description": "擴大縣市的財政與人事權。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 2,
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "rural": 3,
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "水溝要不要修，不用再問首都。",
+      "oppose": "兩個縣的垃圾，沒有一個縣要收。"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "institution-law-012",
+    "title": "集會自由保障法",
+    "category": "institution",
+    "tier": "law",
+    "description": "集會改為報備制，警察不得任意驅散。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": 3,
+      "checks": 1,
+      "stability": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 3,
+      "middle": 1,
+      "public": -2,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "liberty": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "institution-reform-002"
+    ],
+    "quotes": {
+      "support": "這次他們站在旁邊，沒有舉盾牌。",
+      "oppose": "每個星期六，我的店門口都有人遊行。"
+    },
+    "scene": "protest"
+  },
+  {
+    "id": "institution-law-013",
+    "title": "國家機密法",
+    "category": "institution",
+    "tier": "law",
+    "description": "延長機密年限，洩密者加重刑責。",
+    "implementationMonths": 4,
+    "effects": {
+      "stability": 1,
+      "checks": -3,
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 2,
+      "business": 1,
+      "youth": -3,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "checks": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "institution-law-008"
+    ],
+    "quotes": {
+      "support": "有些事，不知道對大家都好。",
+      "oppose": "那年死了多少人，要再等五十年才能問。"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "institution-law-014",
+    "title": "性別平等法",
+    "category": "institution",
+    "tier": "law",
+    "description": "明定同性婚姻與職場平等。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": 3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -1,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 3,
+      "middle": 1,
+      "rural": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "二十三年，我們終於是法律上的家人。",
+      "oppose": "改得太快，我們村子還沒準備好。"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "institution-reform-003",
+    "title": "國會兩院制",
+    "category": "institution",
+    "tier": "reform",
+    "description": "增設代表地方的參議院，法案要經兩院審查。",
+    "implementationMonths": 9,
+    "effects": {
+      "checks": 5
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "rural": 3,
+      "middle": 1,
+      "public": -1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "then": {
+          "effects": {
+            "stability": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "終於有一個地方，每個縣說話一樣大聲。",
+      "oppose": "一張法案轉兩圈，熱的都變冷的。"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "institution-reform-004",
+    "title": "全民電子投票",
+    "category": "institution",
+    "tier": "reform",
+    "description": "重大法案由全民以手機直接表決。",
+    "implementationMonths": 9,
+    "effects": {
+      "checks": 2,
+      "liberty": 2,
+      "stability": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -4
+    },
+    "reactions": {
+      "youth": 3,
+      "middle": 1,
+      "rural": -2,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 11,
+        "if": {
+          "stat": "stability",
+          "gte": 55
+        },
+        "then": {
+          "effects": {
+            "trust": 3
+          }
+        },
+        "else": {
+          "effects": {
+            "stability": -3
+          }
+        }
+      }
+    ],
+    "requires": [
+      "institution-law-005"
+    ],
+    "excludes": [],
+    "quotes": {
+      "support": "早餐店排隊的時候，我決定了一條法律。",
+      "oppose": "會用手機的人，替不會用的人決定。"
+    },
+    "scene": "vote"
+  }
 ]

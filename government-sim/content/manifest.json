@@ -2,40 +2,40 @@
   "target": 360,
   "batches": [
     {
-      "file": "policies/standard.json",
-      "cards": 10
+      "file": "policies/defense.json",
+      "cards": 45
     },
     {
       "file": "policies/economy.json",
-      "cards": 14
-    },
-    {
-      "file": "policies/labor.json",
-      "cards": 13
-    },
-    {
-      "file": "policies/health.json",
-      "cards": 14
+      "cards": 43
     },
     {
       "file": "policies/education.json",
-      "cards": 14
-    },
-    {
-      "file": "policies/security.json",
-      "cards": 13
-    },
-    {
-      "file": "policies/defense.json",
-      "cards": 14
+      "cards": 45
     },
     {
       "file": "policies/environment.json",
-      "cards": 14
+      "cards": 43
+    },
+    {
+      "file": "policies/health.json",
+      "cards": 44
     },
     {
       "file": "policies/institution.json",
-      "cards": 14
+      "cards": 43
+    },
+    {
+      "file": "policies/labor.json",
+      "cards": 43
+    },
+    {
+      "file": "policies/security.json",
+      "cards": 44
+    },
+    {
+      "file": "policies/standard.json",
+      "cards": 10
     }
   ]
 }

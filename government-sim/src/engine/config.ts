@@ -48,10 +48,10 @@ export const CONFIG = {
   cooldownMonths: 12,
   /**
    * 熱度消退：支持度每月往 neutral 靠近的比例，從第二個月起。
-   * 規格原為 50。題庫擴充到 120 張後，隨機亂選也必定連任，所以調低，
+   * 規格原為 50。題庫擴充後，隨機亂選也必定連任，所以調低並加快，
    * 讓執政久了自然流失民意。調整後用 tools/simulate.mjs 確認。
    */
-  decay: { neutral: 46, rate: 0.05, fromMonth: 2 },
+  decay: { neutral: 44, rate: 0.08, fromMonth: 2 },
   /**
    * 國家數值每月往 neutral 回落的比例，從第二個月起。規格沒有這條規則，
    * 但沒有它，經濟、穩定與制衡會一路漲到 100，選什麼都沒有差別。
@@ -62,7 +62,7 @@ export const CONFIG = {
     checks: { neutral: 50, rate: 0.04 },
   },
   /** 每月例行支出，從第二個月起。規格沒有這條規則，但沒有它，國庫永遠是滿的。 */
-  upkeep: 2,
+  upkeep: 1.7,
   /** 政治資本：遊說與收拾殘局用 */
   /**
    * 黨內派系的不滿（0 到 100）。跑票機率 = base + 不滿 × perAnger + 立場（不合、中立、相合）+ 信任不足的部分。

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { checkIncidents, checkPolicies, loadCrisisCards, loadIncidents, loadPolicies } from '../tools/check-content.mjs';
+import { checkIncidents, checkPolicies, checkTotals, checkVoices, loadCrisisCards, loadIncidents, loadPolicies, loadVoices } from '../tools/check-content.mjs';
 import { SCENES } from '../src/ui/art';
 
 /** 複製標準範例並改壞指定的卡片。 */
@@ -10,10 +10,10 @@ function broken(id, change) {
   return checkPolicies(cards);
 }
 
-it('題庫 120 張全部通過，張數與 manifest 相符', () => {
+it('題庫 360 張全部通過，張數與 manifest 相符', () => {
   const read = (file) => JSON.parse(readFileSync(new URL(`../content/${file}`, import.meta.url), 'utf8'));
   const count = (tier) => loadPolicies().filter((c) => c.tier === tier).length;
-  expect(['measure', 'law', 'reform'].map(count)).toEqual([72, 36, 12]);
+  expect(['measure', 'law', 'reform'].map(count)).toEqual([216, 112, 32]);
   for (const { file, cards } of read('manifest.json').batches) expect(read(file)).toHaveLength(cards);
   expect(checkPolicies(loadPolicies())).toEqual([]);
 });
@@ -48,4 +48,14 @@ it.each([
   ['id 重複', (c, all) => { all.push(structuredClone(c)); }, 'id 重複'],
 ])('擋下：%s', (_name, change, message) => {
   expect(broken('labor-law-001', change).join('\n')).toContain(message);
+});
+
+it('每類 45 張、事件 80 則、民意 240 句，少一個就會被抓到', () => {
+  const [cards, incidents, voices] = [loadPolicies(), loadIncidents(), loadVoices()];
+  expect(checkTotals(cards, incidents)).toEqual([]);
+  expect(checkVoices(voices)).toEqual([]);
+  expect(checkTotals(cards.slice(1), incidents.slice(1))).toHaveLength(2);
+  const copy = structuredClone(voices);
+  copy.labor.support[1] = copy.labor.support[0];
+  expect(checkVoices(copy)).toHaveLength(1);
 });
