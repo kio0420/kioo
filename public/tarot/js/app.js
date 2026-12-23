@@ -183,13 +183,18 @@
   let topic = "general";
   let manualSpread = null; // 使用者自己選的牌陣 id；null 表示跟著推薦走
   let wantReversed = true; // 使用者對「包含逆位」的選擇（是非題會暫時鎖定為開啟）
+  let autoRunning = false; // 「替我抽完」進行中
+  let revealRunning = false; // 「翻開全部」進行中
+  let dealing = false; // 選完牌、牌組收起的短暫過場
+  let previewId = null; // 還沒洗牌時，牌桌上預覽的牌陣
 
   function initReading() {
     $("#spread-list").innerHTML = `
       <button type="button" class="spread-btn" data-id=""><strong>依問題推薦</strong><small>自動挑選</small></button>` +
       SPREADS.map((s) => `
       <button type="button" class="spread-btn" data-id="${s.id}" title="${s.desc}">
-        <strong>${s.name}</strong><small>${s.positions.length} 張</small>
+        ${spreadMapHtml(s)}
+        <strong>${s.name}</strong><small>${s.positions.length} 張・<span class="en">${s.nameEn}</span></small>
       </button>`).join("");
     $("#spread-list").addEventListener("click", (e) => {
       const btn = e.target.closest(".spread-btn");
@@ -221,9 +226,15 @@
     renderSetup();
 
     $("#btn-draw").addEventListener("click", startRitual);
+    $("#btn-reshuffle").addEventListener("click", startRitual);
     $("#btn-reveal").addEventListener("click", revealAll);
     $("#btn-auto").addEventListener("click", autoPick);
     $("#btn-skip").addEventListener("click", () => skipShuffle());
+    $("#btn-reset").addEventListener("click", resetTable);
+    $("#callout").addEventListener("click", (e) => { if (e.target.closest(".callout-close")) hideCallout(true); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#callout").hidden) hideCallout(true); });
+    // 浮動的說明框位置是算出來的，視窗大小一變就收起；放在牌桌下方的不用（手機捲動時也會觸發 resize）
+    window.addEventListener("resize", () => { if (!$("#callout").classList.contains("docked")) hideCallout(); });
     $("#fan").addEventListener("click", (e) => {
       if (phase === "shuffling") { skipShuffle(); return; }
       const btn = e.target.closest(".fan-card");
@@ -279,6 +290,59 @@
     rev.disabled = !!s.yesNo;
     rev.checked = s.yesNo ? true : wantReversed;
     $("#reversed-note").hidden = !s.yesNo;
+    const map = $("#spread-map");
+    if (map.dataset.id !== s.id) { map.innerHTML = spreadMapHtml(s); map.dataset.id = s.id; }
+    // 還沒洗牌時，牌桌先擺出這個牌陣的空位；洗牌後桌面就不再跟著表單變
+    if (phase === "idle" && previewId !== s.id) {
+      previewId = s.id;
+      currentSpread = s;
+      renderBoard();
+      $("#codex-body").innerHTML = codexPlaceholderHtml();
+    }
+    syncControls();
+  }
+
+  // 牌陣縮圖：依 spreads.js 的格線位置畫小方塊，橫置的牌轉 90 度
+  function spreadMapHtml(s) {
+    return `<span class="spread-map-grid" style="--mc:${s.cols};--mr:${s.rows}" aria-hidden="true">${s.positions.map((p) =>
+      `<i class="${p.cross ? "cross" : ""}" style="grid-column:${p.col};grid-row:${p.row}"></i>`).join("")}</span>`;
+  }
+
+  function setDrawLabel(text) {
+    $("#btn-draw-label").textContent = text;
+  }
+
+  // 控制台按鈕依目前階段啟用或停用，並更新牌組張數
+  function syncControls() {
+    $("#btn-skip").disabled = phase !== "shuffling" || reduceMotion();
+    $("#btn-auto").disabled = phase !== "picking" || autoRunning;
+    $("#btn-reveal").disabled = phase !== "dealt" || dealing || revealRunning || currentDraw.every((d) => d && d.revealed);
+    $("#btn-reset").disabled = phase === "idle";
+    const drawn = phase === "idle" ? 0 : currentDraw.filter(Boolean).length;
+    $("#deck-count").textContent = drawn ? `已抽 ${drawn} 張・牌組餘 ${CARDS.length - drawn} 張` : `牌組共 ${CARDS.length} 張`;
+  }
+
+  function renderBanner(s) {
+    $("#table-title").textContent = `${s.name}・${s.positions.length} 張`;
+    $("#table-sub").textContent = `${s.nameEn} · ${s.positions.length} ${s.positions.length > 1 ? "Cards" : "Card"}`;
+  }
+
+  // 回到還沒洗牌的狀態；已存進紀錄的占卜不受影響
+  function resetTable() {
+    ritualToken++;
+    phase = "idle";
+    currentDraw = [];
+    autoRunning = revealRunning = dealing = false;
+    previewId = null;
+    $(".ritual").hidden = true;
+    $("#fan").innerHTML = "";
+    $("#result").innerHTML = "";
+    $("#board-hint").hidden = true;
+    $("#board-swipe").hidden = true;
+    hideCallout();
+    setDrawLabel("洗牌，開始占卜");
+    renderSetup();
+    $("#btn-draw").focus();
   }
 
   function setGuide(html) {
@@ -304,6 +368,8 @@
         </div>`;
     }).join("");
     $("#board-swipe").textContent = `左右滑動，查看全部 ${s.positions.length} 個位置`;
+    board.classList.toggle("preview", phase === "idle");
+    renderBanner(s);
   }
 
   function slotEl(i) {
@@ -342,15 +408,17 @@
     phase = "shuffling";
     renderBoard();
     $("#result").innerHTML = "";
-    $("#btn-reveal").hidden = true;
     $("#board-hint").hidden = true;
     $("#board-swipe").hidden = true;
-    $("#btn-draw").textContent = "重新洗牌";
+    autoRunning = revealRunning = dealing = false;
+    previewId = null;
+    hideCallout();
+    setDrawLabel("重新洗牌");
+    $("#codex-body").innerHTML = codexPlaceholderHtml();
 
     const ritual = $(".ritual");
     ritual.hidden = false;
     ritual.dataset.phase = "shuffling";
-    $("#btn-auto").hidden = true;
     const q = currentMeta.question;
     setGuide(`<span class="guide-main">閉上眼睛，在心裡默念你的問題</span>
       ${q ? `<span class="guide-q">「${escapeHtml(q)}」</span>` : `<span class="guide-sub">沒有具體問題也沒關係，專注在此刻最在意的事</span>`}`);
@@ -359,11 +427,10 @@
 
     toggleSpreadList(false);
     const skip = $("#btn-skip");
-    skip.hidden = reduceMotion();
+    syncControls();
     await Promise.race([wait(1900), new Promise((r) => { skipShuffle = r; })]);
     if (token !== ritualToken) return;
     const hadFocus = document.activeElement === skip;
-    skip.hidden = true;
     renderFan();
     if (hadFocus) $(".fan-card").focus();
   }
@@ -377,7 +444,7 @@
         ${cardHtml(null)}
       </button>`).join("");
     $("#fan").style.setProperty("--n", FAN_SIZE);
-    $("#btn-auto").hidden = false;
+    syncControls();
     updatePickGuide();
     markNextSlot();
   }
@@ -404,6 +471,7 @@
     slot.classList.add("dealt");
     $(".placeholder", slot).outerHTML = cardHtml(card, { reversed: currentDraw[i].reversed });
     flyCard(btn, slot, currentSpread.positions[i].cross);
+    syncControls();
 
     if (nextEmpty() < 0) finishPicking();
     else {
@@ -452,20 +520,24 @@
 
   async function autoPick() {
     const token = ritualToken;
-    $("#btn-auto").disabled = true;
+    autoRunning = true;
+    syncControls();
     while (phase === "picking" && token === ritualToken) {
       const left = $$(".fan-card:not(:disabled)");
       if (!left.length) break;
       pickFromFan(left[randomInt(left.length)]);
       await wait(320);
     }
-    $("#btn-auto").disabled = false;
+    if (token !== ritualToken) return;
+    autoRunning = false;
+    syncControls();
   }
 
   async function finishPicking() {
     const token = ritualToken;
     phase = "dealt";
-    $("#btn-auto").hidden = true;
+    dealing = true;
+    syncControls();
     renderResultSkeleton();
     currentDraw.forEach((_, i) => {
       const slot = slotEl(i);
@@ -479,7 +551,8 @@
     if (token !== ritualToken) return;
     $(".ritual").dataset.phase = "dealt";
     $("#fan").innerHTML = "";
-    $("#btn-reveal").hidden = false;
+    dealing = false;
+    syncControls();
     $("#board-hint").hidden = false;
     $("#board-swipe").hidden = false;
     scrollToEl($("#board"), "start");
@@ -493,24 +566,120 @@
     const d = currentDraw[i];
     if (!d) return;
     if (!d.revealed) flipSlot(slot, i);
-    else {
-      const entry = $(`#result [data-index="${i}"]`);
-      scrollToEl(entry, "center");
-      if (entry) entry.focus({ preventScroll: true });
-    }
+    else selectSlot(i, true);
+  }
+
+  // 選定一張已翻開的牌：右側牌義面板顯示它，點牌時旁邊再浮出小說明框
+  function selectSlot(i, withCallout) {
+    $$("#board .slot").forEach((sl) => sl.classList.toggle("selected", Number(sl.dataset.index) === i));
+    $("#codex-body").innerHTML = codexHtml(i);
+    if (withCallout) showCallout(i);
+  }
+
+  function gotoEntry(i) {
+    const entry = $(`#result [data-index="${i}"]`);
+    if (!entry || entry.hidden) return;
+    scrollToEl(entry, "center");
+    entry.focus({ preventScroll: true });
+  }
+
+  function codexPlaceholderHtml() {
+    const s = currentSpread;
+    return `
+      <p class="codex-hint muted">翻開牌桌上的牌，點一下就會在這裡看到它的牌義與啟示。</p>
+      <h3 class="codex-sub">牌位說明<span class="en">Positions · ${escapeHtml(s.nameEn)}</span></h3>
+      <ol class="pos-list">${s.positions.map((p) => `<li><b>${p.name}</b><span>${p.meaning}</span></li>`).join("")}</ol>`;
+  }
+
+  function verdictHtml(card, reversed) {
+    if (!currentSpread.yesNo) return "";
+    const v = MAYBE.has(card.id) ? ["maybe", "時機未明"] : reversed ? ["no", "否"] : ["yes", "是"];
+    return `<p class="verdict ${v[0]}">答案傾向：${v[1]}</p>`;
+  }
+
+  function codexHtml(i) {
+    const p = currentSpread.positions[i];
+    const { card, reversed } = currentDraw[i];
+    const key = reversed ? "reversed" : "upright";
+    const meta = card.arcana === "major" ? `大阿爾克那 ${ROMAN[card.number]}` : `小阿爾克那・${SUITS[card.suit].name}`;
+    const topics = currentMeta.topic === "career" ? ["career", "love"] : ["love", "career"]; // 問的類型排前面
+    const done = phase === "done" && currentMeta.recordId;
+    return `
+      <p class="codex-now">當前選定：第 ${i + 1} 張・${p.name}<span class="en">${escapeHtml(card.nameEn)}</span></p>
+      <div class="codex-card">${cardHtml(card, { reversed, faceUp: true })}</div>
+      <p class="card-title">${card.name}　<span class="orient ${key}">${orientationText(reversed)}</span></p>
+      <p class="codex-meta">${meta}・元素：${card.element}</p>
+      ${verdictHtml(card, reversed)}
+      ${keywordChips(card.keywords[key])}
+      <h3 class="codex-sub">牌義<span class="en">${reversed ? "Reversed" : "Upright"} Meaning</span></h3>
+      <p>${card[key]}</p>
+      <h3 class="codex-sub">感情與事業<span class="en">Love &amp; Career</span></h3>
+      ${topics.map((t) => `<p class="topic"><b>${TOPIC_LABEL[t]}：</b>${card[t][key]}</p>`).join("")}
+      <h3 class="codex-sub">牌面象徵<span class="en">Symbolism</span></h3>
+      <p class="image-desc">${card.image}</p>
+      <div class="codex-actions">
+        <button class="btn small" data-open-card="${card.id}">查看完整牌義<span class="en">View Meaning</span></button>
+        <button class="btn small" data-goto-entry="${i}">這個位置的解讀<span class="en">Read Position</span></button>
+      </div>
+      ${done ? `
+      <div class="codex-actions done">
+        <button class="btn small" data-goto-result>解讀完整牌陣<span class="en">Interpret Entire Spread</span></button>
+        <button class="btn small" data-goto-record="${currentMeta.recordId}">在紀錄中寫筆記<span class="en">Save to Journal</span></button>
+      </div>` : ""}`;
+  }
+
+  // 浮動說明框：寬螢幕浮在牌旁邊；窄螢幕放在牌桌下方
+  function showCallout(i) {
+    const slot = slotEl(i);
+    const { card, reversed } = currentDraw[i];
+    const key = reversed ? "reversed" : "upright";
+    const box = $("#callout");
+    box.innerHTML = `
+      <button class="callout-close" type="button" aria-label="關閉說明框">×</button>
+      <p class="callout-pos">第 ${i + 1} 張・${currentSpread.positions[i].name}</p>
+      <p class="callout-name">${card.name}<span class="en">${escapeHtml(card.nameEn)}</span><span class="orient ${key}">${orientationText(reversed)}</span></p>
+      <p class="callout-kw">${card.keywords[key].join("、")}</p>
+      <div class="callout-actions">
+        <button class="link" data-card="${card.id}">查看完整牌義 →</button>
+        <button class="link" data-goto-entry="${i}">看這張的解讀 →</button>
+      </div>`;
+    box.hidden = false;
+    const velvet = box.parentElement;
+    const narrow = window.matchMedia("(max-width: 899px)").matches || velvet.clientWidth < 560;
+    box.classList.toggle("docked", narrow);
+    if (narrow) { box.style.left = box.style.top = ""; return; }
+    const v = velvet.getBoundingClientRect();
+    const r = $(".tcard", slot).getBoundingClientRect();
+    const w = box.offsetWidth;
+    let left = r.right - v.left + 14;
+    if (left + w > velvet.clientWidth - 8) left = r.left - v.left - w - 14;
+    left = Math.max(8, Math.min(left, velvet.clientWidth - w - 8));
+    const top = Math.max(8, Math.min(r.top - v.top, velvet.clientHeight - box.offsetHeight - 8));
+    box.style.left = left + "px";
+    box.style.top = top + "px";
+  }
+
+  function hideCallout(returnFocus) {
+    const box = $("#callout");
+    if (box.hidden) return;
+    box.hidden = true;
+    const sel = $("#board .slot.selected");
+    if (returnFocus && sel) sel.focus({ preventScroll: true });
   }
 
   async function revealAll() {
     const token = ritualToken;
-    $("#btn-reveal").disabled = true;
+    revealRunning = true;
+    syncControls();
     for (let i = 0; i < currentDraw.length; i++) {
-      if (token !== ritualToken) break;
+      if (token !== ritualToken) return;
       if (currentDraw[i] && !currentDraw[i].revealed) {
         flipSlot(slotEl(i), i);
         await wait(520);
       }
     }
-    $("#btn-reveal").disabled = false;
+    revealRunning = false;
+    syncControls();
   }
 
   function flipSlot(slot, i) {
@@ -518,7 +687,8 @@
     if (!d || d.revealed || phase !== "dealt") return;
     d.revealed = true;
     revealCard($(".tcard", slot), d.card);
-    slot.setAttribute("aria-label", `${posName(i)}：${d.card.name}（${orientationText(d.reversed)}），按下查看解讀`);
+    slot.setAttribute("aria-label", `${posName(i)}：${d.card.name}（${orientationText(d.reversed)}），按下查看牌義`);
+    $(".pos-label", slot).insertAdjacentHTML("afterend", `<span class="pos-card">${d.card.name}${d.reversed ? "（逆）" : ""}</span>`);
     const carousel = slot.parentElement;
     if (carousel.scrollWidth > carousel.clientWidth + 4) {
       carousel.scrollTo({ left: slot.offsetLeft - (carousel.clientWidth - slot.offsetWidth) / 2, behavior: reduceMotion() ? "auto" : "smooth" });
@@ -530,7 +700,6 @@
     $("#result .result-waiting").hidden = true;
     if (currentDraw.every((x) => x.revealed)) {
       phase = "done";
-      $("#btn-reveal").hidden = true;
       $("#board-hint").hidden = true;
       setGuide(`<span class="guide-main">牌面已全部揭示</span>
         <span class="guide-sub">往下閱讀每個位置的解讀，點牌面可以直接跳到那一段</span>`);
@@ -544,6 +713,8 @@
           <span class="muted">${saved ? "已自動存入「我的紀錄」" : "無法儲存紀錄"}</span>
         </div>`;
     }
+    selectSlot(i, false);
+    syncControls();
   }
 
   function buildRecord() {
@@ -566,8 +737,8 @@
   function renderResultSkeleton() {
     const q = currentMeta.question;
     $("#result").innerHTML = `
-      <div class="panel">
-        <h2>解讀</h2>
+      <div class="panel ornate">
+        <div class="panel-title"><h2>完整解讀</h2><span class="en">Full Reading</span></div>
         ${q ? `<p class="question">問題：「${escapeHtml(q)}」</p>` : ""}
         <p class="muted result-waiting">翻開牌後，解讀會依序出現在這裡。</p>
         <div class="entries">
@@ -587,11 +758,7 @@
     if (Object.prototype.hasOwnProperty.call(TOPIC_LABEL, topic)) {
       extra = `<p class="topic"><b>${TOPIC_LABEL[topic]}：</b>${card[topic][key]}</p>`;
     }
-    let verdict = "";
-    if (currentSpread.yesNo) {
-      const v = MAYBE.has(card.id) ? ["maybe", "時機未明"] : reversed ? ["no", "否"] : ["yes", "是"];
-      verdict = `<p class="verdict ${v[0]}">答案傾向：${v[1]}</p>`;
-    }
+    const verdict = verdictHtml(card, reversed);
     return `
       <h3>${i + 1}. ${p.name} <small class="muted">${p.meaning}</small></h3>
       <div class="entry-body">
@@ -760,8 +927,11 @@
     window.addEventListener("hashchange", routeFromHash);
     // 解讀區與每日一牌中的「查看完整牌義」
     document.addEventListener("click", (e) => {
-      const link = e.target.closest("button.link[data-card]");
-      if (link) openCard(link.dataset.card);
+      const link = e.target.closest("button.link[data-card], [data-open-card]");
+      if (link) openCard(link.dataset.card || link.dataset.openCard);
+      const entry = e.target.closest("[data-goto-entry]");
+      if (entry) gotoEntry(Number(entry.dataset.gotoEntry));
+      if (e.target.closest("[data-goto-result]")) scrollToEl($("#result"));
       const share = e.target.closest("[data-share-record]");
       if (share && window.TarotShare && window.TarotJournal) {
         const rec = window.TarotJournal.get(share.dataset.shareRecord);
@@ -776,6 +946,19 @@
         window.TarotJournal.show(goto.dataset.gotoRecord);
       }
     });
+  }
+
+  // ---------- 頁首搜尋：帶著關鍵字到牌義圖鑑 ----------
+  function initGlobalSearch() {
+    const g = $("#global-search");
+    const sync = () => { $("#search").value = g.value; renderLibrary(); };
+    g.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      sync();
+      showView("library");
+    });
+    g.addEventListener("input", () => { if ($("#view-library").classList.contains("active")) sync(); });
   }
 
   // ---------- 主題 ----------
@@ -811,6 +994,7 @@
   initReading();
   initDaily();
   initLibrary();
+  initGlobalSearch();
   initDialog();
   routeFromHash();
 })();
