@@ -1,0 +1,4 @@
+# 工作台測試用的迷你假原版：自己手寫的，不是鋼鐵雄心4 的遊戲檔案
+graphical_culture = asian_gfx
+graphical_culture_2d = asian_2d
+color = rgb { 115 160 103 }
