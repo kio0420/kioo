@@ -1,0 +1,11 @@
+0;0;0;0;land;false;unknown;0
+1;200;40;40;land;false;hills;3
+2;200;80;40;land;false;plains;3
+3;200;120;40;land;true;plains;3
+4;40;200;40;land;false;forest;3
+5;80;200;40;land;false;urban;3
+6;120;200;40;land;true;plains;3
+7;40;40;200;land;true;hills;3
+8;80;40;200;land;true;plains;3
+9;10;10;90;sea;false;ocean;0
+10;10;10;120;sea;false;ocean;0

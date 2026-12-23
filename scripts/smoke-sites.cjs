@@ -8,6 +8,7 @@
 //   - the ancient-world what-if page plays rounds against a mock OpenAI-compatible API (/mock-llm/v1)
 //   - 立法院觀測站: every page shows its data; vote page counts match the tally
 //   - the horoscope site works at 360 px, from the keyboard and offline, with no request for birth data
+//   - the mod workbench reads its demo data, draws and edits the map, edits events, and exports a zip
 //   - the bus map (main, beta and gamma copies) explains a missing map instead of hanging; the
 //     main, beta and gamma analysis pages draw their result files
 // External requests (fonts, map tiles, open data) are blocked so the test is offline.
@@ -21,7 +22,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(process.argv[2] || 'dist');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript',
+const TYPES = { '.bmp': 'image/bmp', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.webp': 'image/webp', '.csv': 'text/csv' };
 
@@ -97,8 +98,8 @@ async function main() {
   const browser = await chromium.launch();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'smoke-'));
 
-  async function page() {
-    const ctx = await browser.newContext();
+  async function page(b = browser) {
+    const ctx = await b.newContext();
     await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
     const p = await ctx.newPage();
     p.errors = []; p.violations = [];
@@ -813,6 +814,116 @@ async function main() {
   if (/你贏了/.test(night)) await p.click('.hero .primary');
   check((/你贏了/.test(night) ? /第 2 年 2 月月報/ : /政府模擬器/).test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
   clean(p, 'government-sim');
+
+  // ---- mod workbench: mini demo data, the 1949 example project, map colours and tools, zip export
+  // (its map is WebGL2; headless Chromium needs SwiftShader for that)
+  const glBrowser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  p = await page(glBrowser);
+  await p.setViewportSize({ width: 1400, height: 900 });
+  await p.goto(base + 'mod-workbench/');
+  await p.waitForSelector('[data-action="demo"]');
+  await p.click('[data-action="demo"]');
+  await p.waitForSelector('.report');
+  check(/州：3 個/.test(await p.innerText('.report')) && /解析成功/.test(await p.innerText('.report')), 'mod-workbench: reads the mini demo data');
+  await p.click('[data-action="sample"]');
+  await p.waitForSelector('.country-editor');
+  check(/中華民國（ROC）/.test(await p.innerText('.country-editor h2')), 'mod-workbench: example project opens the ROC country');
+  await p.click('[data-sub="flag"]');
+  await p.waitForSelector('.flag-preview img');
+  check((await p.locator('.flag-preview img').count()) === 4, 'mod-workbench: flag workshop previews three sizes');
+  const wbShot = async (name) => {
+    if (!process.env.SMOKE_SHOTS) return;
+    fs.mkdirSync(process.env.SMOKE_SHOTS, { recursive: true });
+    await p.screenshot({ path: path.join(process.env.SMOKE_SHOTS, `mod-workbench-${name}.png`) });
+  };
+  await wbShot('flag');
+  await p.click('#tab-map');
+  await p.waitForSelector('.map-canvas');
+  check((await p.locator('.map-tab .error').count()) === 0, 'mod-workbench: WebGL map starts');
+  await p.waitForTimeout(400);
+  // map pixel (x, y) of the 64×32 demo map → page position, and the colour drawn there
+  const at = async (x, y) => p.evaluate(([mx, my]) => {
+    const c = document.querySelector('.map-canvas');
+    const r = c.getBoundingClientRect();
+    const s = Math.min(r.width / 64, r.height / 32);
+    const px = (r.width - 64 * s) / 2 + (mx + 0.5) * s, py = (r.height - 32 * s) / 2 + (my + 0.5) * s;
+    const t = document.createElement('canvas');
+    t.width = c.width; t.height = c.height;
+    t.getContext('2d').drawImage(c, 0, 0);
+    const d = t.getContext('2d').getImageData(Math.floor(px * c.width / r.width), Math.floor(py * c.height / r.height), 1, 1).data;
+    return { x: r.left + px, y: r.top + py, rgb: [d[0], d[1], d[2]] };
+  }, [x, y]);
+  const near = (a, b) => a.every((v, i) => Math.abs(v - b[i]) <= 6);
+  let pt = await at(45, 12);
+  check(near(pt.rgb, [36, 64, 160]), `mod-workbench: Taiwan is drawn in ROC blue (${pt.rgb})`);
+  pt = await at(14, 24);
+  check(near(pt.rgb, [115, 160, 103]), `mod-workbench: Fujian is drawn in China's colour (${pt.rgb})`);
+  await p.mouse.click(pt.x, pt.y);
+  await p.waitForSelector('.state-panel');
+  check(/福建/.test(await p.innerText('.state-panel h2')), 'mod-workbench: clicking the map selects the state');
+  await p.selectOption('#brush', 'ROC');
+  await p.click('[data-tool="owner"]');
+  pt = await at(14, 24);
+  await p.mouse.click(pt.x, pt.y);
+  await p.waitForTimeout(200);
+  pt = await at(14, 24);
+  check(near(pt.rgb, [36, 64, 160].map((v) => Math.round(v * 0.55 + 115))) && /已修改 2 州/.test(await p.innerText('.statusbar')), `mod-workbench: owner bucket recolours the (still selected, so lighter) state at once (${pt.rgb})`);
+  await p.keyboard.press('Control+z');
+  await p.waitForTimeout(200);
+  check(/已修改 1 州/.test(await p.innerText('.statusbar')), 'mod-workbench: undo');
+  await p.keyboard.press('m');
+  pt = await at(22, 24);
+  await p.mouse.click(pt.x, pt.y);
+  pt = await at(22, 8);
+  await p.mouse.click(pt.x, pt.y);
+  await p.waitForTimeout(200);
+  check(/戰略區/.test(await p.innerText('.toasts')), 'mod-workbench: moving a province across strategic regions is refused');
+  await wbShot('map');
+  // events (M4): the example's five-event chain, its graph, preview and source mode
+  await p.click('#tab-events');
+  await p.waitForSelector('.event-tab [data-event="roc1949.1"]');
+  check((await p.locator('.event-tab .list [data-event]').count()) === 5, 'mod-workbench: example project has five events');
+  await p.click('[data-view="graph"]');
+  check((await p.locator('svg.chain .node').count()) === 5 && (await p.locator('svg.chain path[marker-end]').count()) === 5, 'mod-workbench: event chain graph draws five events and five links');
+  await wbShot('chain');
+  await p.click('svg.chain .node[data-event="roc1949.4"]');
+  await p.waitForSelector('.event-form');
+  check(/美援到來/.test(await p.innerText('.event-tab .center h2')), 'mod-workbench: clicking a graph node opens the event');
+  await p.click('[data-view="preview"]');
+  check(/美援到來/.test(await p.innerText('.ev-title')) && /政治點數 \+100/.test(await p.innerText('.ev-options')), 'mod-workbench: event preview shows title and effect summary');
+  await p.click('[data-view="source"]');
+  const src = await p.inputValue('textarea.source');
+  check(/add_political_power = 100/.test(src) && /country_event = \{/.test(src), 'mod-workbench: source mode shows the script');
+  await p.fill('textarea.source', src + '}');
+  await p.click('[data-action="apply-source"]');
+  await p.waitForTimeout(200);
+  check(/EVT-019/.test(await p.innerText('.issues-panel')), 'mod-workbench: a stray closing brace in source mode is reported');
+  await p.fill('textarea.source', src.replace('add_political_power = 100', 'add_political_power = 120'));
+  await p.click('[data-action="apply-source"]');
+  await p.waitForTimeout(200);
+  await p.click('[data-view="preview"]');
+  check(/政治點數 \+120/.test(await p.innerText('.ev-options')) && !/EVT-019/.test(await p.innerText('.issues-panel')), 'mod-workbench: fixed source is applied to the form');
+  await wbShot('event');
+  await p.click('#export');
+  await p.waitForSelector('dialog [data-action="zip"]');
+  const [wbDl] = await Promise.all([p.waitForEvent('download'), p.click('dialog [data-action="zip"]')]);
+  const zipPath = path.join(tmp, 'wb.zip');
+  await wbDl.saveAs(zipPath);
+  const zbuf = fs.readFileSync(zipPath);
+  const names = [];
+  for (let o = 0; o + 30 <= zbuf.length && zbuf.readUInt32LE(o) === 0x04034b50;) {
+    const size = zbuf.readUInt32LE(o + 18), nl = zbuf.readUInt16LE(o + 26), xl = zbuf.readUInt16LE(o + 28);
+    names.push(zbuf.subarray(o + 30, o + 30 + nl).toString('utf8'));
+    o += 30 + nl + xl + size;
+  }
+  for (const f of ['roc_1949_example.mod', 'roc_1949_example/descriptor.mod', 'roc_1949_example/history/states/3-Taiwan.txt',
+    'roc_1949_example/gfx/flags/small/ROC.tga', 'roc_1949_example/localisation/english/roc_1949_example_l_english.yml',
+    'roc_1949_example/events/roc_1949_example_roc1949.txt', 'roc_1949_example/common/on_actions/roc_1949_example_on_actions.txt', 'roc_1949_example/thumbnail.png', '安裝說明.txt']) {
+    check(names.includes(f), `mod-workbench: zip has ${f}`);
+  }
+  await wbShot('export');
+  clean(p, 'mod-workbench');
+  await glBrowser.close();
 
   await browser.close();
   server.close();

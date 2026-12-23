@@ -1,0 +1,8 @@
+# 工作台測試用的迷你假原版：自己手寫的，不是鋼鐵雄心4 的遊戲檔案
+strategic_region = {
+	id = 2
+	name = "STRATEGICREGION_2"
+	provinces = {
+		4 5 6
+	}
+}
