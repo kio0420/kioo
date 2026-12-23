@@ -3,6 +3,7 @@ import { CONFIG } from './config';
 import { averageSupport } from './game';
 import { createNation, districtShares } from './nation';
 import { nextRandom } from './rng';
+import { isDirect, systemOf, winLine } from './systems';
 import type { ElectionResult, GameState, PartyId } from './types';
 
 /** 執政陣營（執政黨加盟友）的席次。 */
@@ -13,7 +14,8 @@ export const isCampaign = (state: GameState) => state.electionMonth !== null;
 
 /** 還要幾個月才能宣布提前大選；0 代表現在就可以，null 代表這一任已經不能宣布。 */
 export function monthsUntilSnap(state: GameState): number | null {
-  if (state.outcome || isCampaign(state) || state.month + 1 >= CONFIG.goalMonths) return null;
+  // 總統制的國會與總統任期固定，不能解散。
+  if (state.outcome || isCampaign(state) || systemOf(state) === 'president' || state.month + 1 >= CONFIG.goalMonths) return null;
   return Math.max(0, state.lastElection + CONFIG.election.snapAfterMonths - (state.month - 1));
 }
 
@@ -88,9 +90,17 @@ export function holdElection(state: GameState): ElectionResult {
   const { rally, tactics, platform, rival, local } = campaignEffect(state);
   const share = support + swing + penalty + rally + tactics + platform + rival + local;
   const districts = sharesByDistrict(state, share);
-  const seats = electSeats(state.parties, share);
+  // 直選的總統和國會分開投票，國會可能落在別人手上。
+  let split = 0;
+  if (isDirect(state)) {
+    const second = nextRandom(state.rng);
+    state.rng = second.state;
+    const [lo, hi] = CONFIG.systems.split;
+    split = lo + second.value * (hi - lo);
+  }
+  const seats = electSeats(state.parties, share + split);
   for (const id of Object.keys(seats) as PartyId[]) state.parties[id].seats = seats[id];
-  const won = campSeats(state.parties) >= CONFIG.threshold.law;
+  const won = isDirect(state) ? share >= winLine(state) : campSeats(state.parties) >= CONFIG.threshold.law;
   state.electionMonth = null;
   state.electionPenalty = 0;
   state.stops = [];

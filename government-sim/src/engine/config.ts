@@ -124,6 +124,15 @@ export const CONFIG = {
     midterm: 24,
     redraw: { capital: 5, gain: 2.5, outcome: { effects: { checks: -7, trust: -2 }, reactions: { youth: -3, middle: -2 } } },
   },
+  systems: {
+    /** 改制需要的國會票數 */
+    votes: { cabinet: 57, semi: 57, president: 67 },
+    capital: 6, wait: 24, shock: { effects: { trust: -3 } },
+    presidentVotes: -4,
+    /** 直選時，國會得票相對總統得票的差距 */
+    split: [-7, 2] as const,
+    cohabitPenalty: 12,
+  },
   industry: { capital: 2, cost: 0.6, step: 0.5, pain: 0.3, floor: 6, ceiling: 55, layoffsAfter: 6 },
   committee: { against: 0.4, neutral: 0.15, votes: -7, bargain: 2, force: { effects: { checks: -3, stability: -1 } } },
   court: { base: 0.15, overrideCapital: 3, overrideVotes: 5, overrideFail: { trust: -3 } },

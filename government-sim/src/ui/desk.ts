@@ -1,6 +1,6 @@
 import { h } from '../../../src/ui/dom';
 import {
-  AXES, canSoothe, collapseRisk, CONFIG, countVotes, createGame, dealVotes, effectiveAbility, eventChoices, extraVotes, FACTION_IDS, FACTIONS, GROUPS, isCampaign, LOBBY, LOBBY_IDS, lobbyBlock, lobbyFor,
+  AXES, changeSystem, isCohabiting, reformVotes, systemBlock, systemOf, SYSTEMS, canSoothe, collapseRisk, CONFIG, countVotes, createGame, dealVotes, effectiveAbility, eventChoices, extraVotes, FACTION_IDS, FACTIONS, GROUPS, isCampaign, LOBBY, LOBBY_IDS, lobbyBlock, lobbyFor,
   lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, overrideBill, overrideBlock, unblock, unblockBlock, PARTIES, polarization, policyReaction, resolveEvent, scandalRisk, SCENARIOS, soothe, sootheBlock,
 } from '../engine';
 import type { GameState, GroupId, MinisterId, Policy, Tier } from '../engine';
@@ -12,13 +12,13 @@ import { INCIDENTS, POLICY_BY_ID } from './content';
 import { campaignPanel, trend } from './election';
 import { CRISIS_TEXT, eventText, LOBBY_TEXT, outcomeParts } from './events-text';
 import { hemicycle } from './hemicycle';
-import { directionText, GROUP_NAMES, leanText, MINISTER_NAMES, monthText, partyName, SHORT_NAMES, signed, STAT_NAMES, TIER_NAMES } from './labels';
+import { directionText, GROUP_NAMES, leanText, MINISTER_NAMES, monthText, partyName, SHORT_NAMES, signed, STAT_NAMES, SYSTEM_NAMES, TIER_NAMES } from './labels';
 import { pressPanel } from './press';
 import { polarizationRadar } from './radar';
 import { regionPanel } from './regions';
 import { worldPanel } from './world';
 import { STORY_TEXT } from './story-events';
-import { FACTION_TEXT, SCENARIO_TEXT } from './story-text';
+import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
 
 export type Tab = 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
 /** 選卡畫面的暫時狀態。重畫時傳回同一份，選好的政策、分頁與捲動位置都不會丟失。 */
@@ -167,12 +167,27 @@ function overrideList({ state, update }: Desk): HTMLElement | null {
     }));
 }
 
+/** 修憲：三種政體的差別與改制條件。 */
+function systemPart({ state, update }: Desk): HTMLElement | null {
+  if (!state.politics) return null;
+  const votes = reformVotes(state);
+  const { systemUntil } = state.politics;
+  return h('details', { class: 'more systems' }, h('summary', null, `政體：${SYSTEM_NAMES[systemOf(state)]}${isCohabiting(state) ? '（共治中）' : ''}，看修憲條件`),
+    h('p', { class: 'hint' }, `${isBlind() ? '' : `現在大約有 ${votes} 席願意支持修憲。`}信任越高，願意倒戈的在野黨議員越多。改制花政治資本 ${CONFIG.systems.capital}，信任 ${signed(CONFIG.systems.shock.effects.trust)}，兩年內不能再改。`),
+    h('ul', { class: 'choices' }, SYSTEMS.map((id) => {
+      const block = systemBlock(state, id);
+      const why = block && { same: '目前的政體', wait: `${monthText(systemUntil)}以後才能再改`, capital: '政治資本不足', votes: '票數不夠', unavailable: '現在不能修憲' }[block];
+      return h('li', null, h('button', { type: 'button', id: `system-${id}`, disabled: block !== null, onclick: () => update(changeSystem(state, id)) },
+        h('strong', null, SYSTEM_NAMES[id], h('span', { class: 'gain' }, `要 ${CONFIG.systems.votes[id]} 席`)), h('span', { class: 'note' }, SYSTEM_TEXT[id].note), why && h('span', { class: block === 'same' ? 'ok' : 'no' }, why)));
+    })));
+}
+
 function parliamentPanel(desk: Desk, redraw: () => void): HTMLElement {
   const { state, view, update } = desk;
   const bills = state.proposals.flatMap((id) => POLICY_BY_ID.get(id) ?? []).filter((p) => p.tier !== 'measure');
   const seats = Object.fromEntries(PARTIES.map((p) => [p, state.parties[p].seats])) as Record<(typeof PARTIES)[number], number>;
   const head = h('h2', null, '國會表決與遊說');
-  if (bills.length === 0) return h('section', { class: 'sheet' }, head, hemicycle(seats), overrideList(desk), h('p', { class: 'finding' }, isCampaign(state) ? '競選期間國會休會。' : '這個月沒有需要表決的法案。'));
+  if (bills.length === 0) return h('section', { class: 'sheet' }, head, hemicycle(seats), overrideList(desk), systemPart(desk), h('p', { class: 'finding' }, isCampaign(state) ? '競選期間國會休會。' : '這個月沒有需要表決的法案。'));
   const bill = bills.find((p) => p.id === view.bill) ?? bills.find((p) => view.picked.has(p.id)) ?? bills[0];
   const need = CONFIG.threshold[bill.tier as 'law' | 'reform'];
   const decree = state.politics?.deals[bill.id]?.includes('decree');
@@ -226,7 +241,7 @@ function parliamentPanel(desk: Desk, redraw: () => void): HTMLElement {
           effectList(outcomeParts(now ?? {}, capital)), onPass && h('span', { class: 'effects' }, '通過後：', effectList(outcomeParts(onPass)))));
       })),
       h('p', { class: 'hint' }, '遊說的代價立刻付出。記得回提案把這張法案選起來，才會送進表決。'),
-      overrideList(desk),
+      overrideList(desk), systemPart(desk),
     ]);
 }
 
@@ -315,7 +330,7 @@ function adviceList(state: GameState): HTMLElement | null {
 
 const cabinetPanel = ({ state }: Desk): HTMLElement => h('section', { class: 'sheet' }, h('h2', null, '內閣六部'), cabinetList(state),
   adviceList(state),
-  h('p', { class: 'hint' }, `能力高，政策的好處變大；低於 ${CONFIG.cabinet.bungleBelow} 可能執行不力。清廉低，推政策時容易爆發弊案。`));
+  h('p', { class: 'hint' }, `能力高，政策的好處變大；低於 ${CONFIG.cabinet.bungleBelow} 可能執行不力。清廉低，推政策時容易爆發弊案。${isCohabiting(state) ? `共治期間，所有部長的能力少 ${CONFIG.systems.cohabitPenalty}。` : ''}`));
 
 // ---- 整個畫面 ----
 

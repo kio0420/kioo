@@ -1,4 +1,4 @@
-import type { AchievementId, FactionId, LeaderId, ScenarioId } from '../engine';
+import type { AchievementId, FactionId, LeaderId, ScenarioId, SystemId } from '../engine';
 
 export const FACTION_TEXT: Record<FactionId, { name: string; note: string; revolt: string }> = {
   reform: { name: '改革派', note: '執政黨左翼，要重分配與更多自由。', revolt: '改革派議員集體退出黨團會議，說你忘了當初的承諾。' },
@@ -12,6 +12,11 @@ export const LEADER_TEXT: Record<LeaderId, { name: string; story: string; perk: 
   activist: { name: '街頭社運', story: '從帳篷區走進總理府，老闆們至今不接你的電話。', perk: '與抗議者對話不花政治資本，效果更好', scene: 'protest' },
   general: { name: '軍事將領', story: '脫下軍裝參選，學生總覺得你隨時會穿回去。', perk: '軍方不會政變，每月社會穩定 +0.5', scene: 'army' },
   boss: { name: '地方派系大老', story: '每個鄉鎮都有你的樁腳，每個樁腳都有一筆帳。', perk: '每次遊說多 2 票，但部長比較不清廉', scene: 'environment' },
+};
+export const SYSTEM_TEXT: Record<SystemId, { note: string; scene: string }> = {
+  cabinet: { note: '國會多數決定誰執政。失去信任又沒有多數，就會被倒閣。', scene: 'vote' },
+  semi: { note: '元首直選，不會被倒閣。失去國會多數時要和在野黨共治，部長能力打折。', scene: 'institution' },
+  president: { note: '總統直選，不會被倒閣，也不能提前大選。國會較常唱反調，每張法案少 4 票。', scene: 'media' },
 };
 export const NEWCOMER = { name: '政壇新人', story: '沒有包袱，也沒有靠山。', perk: '沒有加成，也沒有敵人', scene: 'vote' };
 

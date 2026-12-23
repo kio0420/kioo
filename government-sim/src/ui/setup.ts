@@ -1,8 +1,8 @@
 import { h } from '../../../src/ui/dom';
 import {
-  allocate, averageSupport, AXES, createGame, DEFAULT_GROUPS, DEFAULT_PARTIES, GROUPS, LEADERS, PARTIES, POPULATION_PRESETS, LEADER_IDS, SCENARIO_IDS,
+  allocate, averageSupport, AXES, createGame, DEFAULT_GROUPS, DEFAULT_PARTIES, GROUPS, LEADERS, PARTIES, POPULATION_PRESETS, LEADER_IDS, SCENARIO_IDS, SYSTEMS,
 } from '../engine';
-import type { GameState, GroupId, LeaderId, PartyId, ScenarioId } from '../engine';
+import type { GameState, GroupId, LeaderId, PartyId, ScenarioId, SystemId } from '../engine';
 import { groupPortrait, nationScene, scenePicture } from './art';
 import { awardList } from './awards';
 import { codeSection } from './cheats';
@@ -11,9 +11,9 @@ import { cabinetList } from './desk';
 import { customCards, customSection } from './custom';
 import { loadLegacy } from './heritage';
 import { hemicycle } from './hemicycle';
-import { GROUP_CARES, GROUP_NAMES, leanText, PARTY_NAMES } from './labels';
+import { GROUP_CARES, GROUP_NAMES, leanText, PARTY_NAMES, SYSTEM_NAMES } from './labels';
 import { outcomeParts } from './events-text';
-import { LEADER_TEXT, NEWCOMER, SCENARIO_TEXT } from './story-text';
+import { LEADER_TEXT, NEWCOMER, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
 
 /** 總和固定 100 的一組滑桿。拖動時就地更新，不重畫整頁。 */
 function sliders<K extends string>(
@@ -96,10 +96,11 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
   const cabinet = h('div', null);
   let leader: LeaderId | undefined;
   let scenario: ScenarioId | undefined;
+  let system: SystemId = 'cabinet';
   let blind = false;
   const past = loadLegacy();
   let inheriting = false;
-  const options = () => ({ shares, seats, ...(leader ? { leader } : {}), ...(scenario ? { scenario } : {}), ...(blind ? { blind } : {}), ...(inheriting && past && !scenario ? { legacy: past } : {}), ...(customCards().length > 0 ? { custom: customCards() } : {}) });
+  const options = () => ({ shares, seats, ...(leader ? { leader } : {}), ...(scenario ? { scenario } : {}), ...(blind ? { blind } : {}), ...(system !== 'cabinet' ? { system } : {}), ...(inheriting && past && !scenario ? { legacy: past } : {}), ...(customCards().length > 0 ? { custom: customCards() } : {}) });
   const drawCabinet = () => cabinet.replaceChildren(cabinetList(createGame({ seed, politics: true, ...options() })));
   drawCabinet();
   const drawSeats = () => {
@@ -158,6 +159,7 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
     { id: undefined, name: '自由開局', scene: 'institution', lines: ['人口與國會自己設定，沒有指定目標。'] },
     ...SCENARIO_IDS.map((id) => ({ id, name: SCENARIO_TEXT[id].name, scene: SCENARIO_TEXT[id].scene, lines: [SCENARIO_TEXT[id].story, h('b', null, `目標：${SCENARIO_TEXT[id].goal}`)] })),
   ], () => scenario, (id) => { scenario = id; });
+  const systems = picker<SystemId>('政體', SYSTEMS.map((id) => ({ id, name: SYSTEM_NAMES[id], scene: SYSTEM_TEXT[id].scene, lines: [SYSTEM_TEXT[id].note] })), () => system, (id) => { system = id; });
   const blindSwitch = h('button', {
     type: 'button', class: 'switch', role: 'switch', id: 'blind', 'aria-checked': 'false', 'aria-label': '盲測模式',
     onclick: () => { blind = !blind; blindSwitch.setAttribute('aria-checked', String(blind)); blindSwitch.textContent = blind ? '開啟' : '關閉'; },
@@ -182,6 +184,7 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
       h('section', { class: 'sheet' }, h('h2', null, '你的人民'), map, nation),
       h('section', { class: 'sheet' }, fixed[0], peopleField)),
     h('div', { class: 'step-page' },
+      h('section', { class: 'sheet' }, h('h2', null, '政體'), systems, h('p', { class: 'hint' }, '執政期間也可以修憲改制。')),
       h('section', { class: 'sheet' }, h('h2', null, '國會 100 席'), seatArt, parliament, fixed[1], seatField),
       h('section', { class: 'sheet' },
         h('h2', null, '你的內閣'),

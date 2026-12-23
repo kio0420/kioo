@@ -1,9 +1,9 @@
 import { createNation, duelOdds } from '../engine';
-import type { BulletinId, GameState, GroupId, PowerId, StoryEvent, StoryId } from '../engine';
+import type { BulletinId, GameState, GroupId, PowerId, StoryEvent, StoryId, SystemId } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import type { EventText } from './events-text';
-import { MINISTER_NAMES, POWER_NAMES, SHORT_NAMES } from './labels';
+import { MINISTER_NAMES, POWER_NAMES, SHORT_NAMES, SYSTEM_NAMES } from './labels';
 
 /** 不滿的群體自組政黨時的黨名。 */
 export const NEW_PARTY_NAMES: Record<GroupId, string> = {
@@ -118,5 +118,8 @@ export const BULLETIN_TEXT: Record<BulletinId, { title: string; good: boolean; s
   'midterm-lost': { title: '地方選舉失利', good: false, scene: 'vote', text: (n) => `執政陣營只剩 ${n} 個市長，黨內開始有人要你負責。` },
   'lines-drawn': { title: '新選區界線生效', good: true, scene: 'institution', text: () => '地圖上多了幾條彎彎曲曲的線，在野黨說那是一隻蜥蜴。' },
   'lines-struck': { title: '選區重劃遭推翻', good: false, scene: 'court', text: () => '法院認為新界線明顯偏袒執政黨，全部作廢。' },
+  'new-system': { title: '憲法修正案通過', good: true, scene: 'institution', text: (n) => `國家改採${SYSTEM_NAMES[n as SystemId]}。街頭有人放煙火，也有人說這是替你量身打造。` },
+  cohabit: { title: '進入左右共治', good: false, scene: 'vote', text: () => '國會多數在別人手上，在野黨的人坐進你的內閣，每次開會都像談判。' },
+  'cohabit-end': { title: '共治結束', good: true, scene: 'vote', text: () => '執政陣營拿回國會多數，內閣終於又聽同一個人說話。' },
   aid: { title: '盟友伸出援手', good: true, scene: 'trade', text: (n) => `${POWER_NAMES[n as PowerId]}派出專家與物資，危機應變進度先加 1 點。` },
 };

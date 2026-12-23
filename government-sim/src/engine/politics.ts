@@ -7,6 +7,7 @@ import { createIndustry, updateIndustry } from './industry';
 import { createRegions, updateRegions } from './regions';
 import { createPress, updatePress } from './press';
 import { allies, createWorld, hostile, updateWorld } from './world';
+import { isCohabiting, systemOf, systemVotes, updateSystem } from './systems';
 import { storyChoices, tellStory } from './stories';
 import { nextRandom } from './rng';
 import { conditionHolds } from './schedule';
@@ -44,9 +45,9 @@ export function appoint(state: GameState): Minister {
 }
 
 /** 第 7 版起新增的欄位。存檔缺少時也用這份補上。 */
-export function politicsExtras(state: GameState): Pick<Politics, 'industry' | 'boycott' | 'press' | 'world' | 'regions' | 'rejected' | 'overrides' | 'suit' | 'grievance' | 'party' | 'bulletins'> {
+export function politicsExtras(state: GameState): Pick<Politics, 'system' | 'systemUntil' | 'cohabiting' | 'industry' | 'boycott' | 'press' | 'world' | 'regions' | 'rejected' | 'overrides' | 'suit' | 'grievance' | 'party' | 'bulletins'> {
   return {
-    press: createPress(), world: createWorld(), regions: createRegions(state), industry: createIndustry(), boycott: null, rejected: [], overrides: [], suit: null, party: null, bulletins: [],
+    press: createPress(), world: createWorld(), regions: createRegions(state), system: 'cabinet', systemUntil: 0, cohabiting: false, industry: createIndustry(), boycott: null, rejected: [], overrides: [], suit: null, party: null, bulletins: [],
     grievance: Object.fromEntries(GROUPS.map((g) => [g, 0])) as Record<GroupId, number>,
   };
 }
@@ -68,7 +69,7 @@ export const effectiveAbility = (m: Minister, month: number) => m.ability - (mon
 /** 部長能力對政策正面效果的倍率，能力 50 時不增不減。 */
 export function efficiency(state: GameState, policy: Policy): number {
   const minister = state.politics?.cabinet[MINISTER_OF[policy.category]];
-  return minister ? 1 + (effectiveAbility(minister, state.month) - 50) / CONFIG.cabinet.abilityScale : 1;
+  return minister ? 1 + (effectiveAbility(minister, state.month) - (isCohabiting(state) ? CONFIG.systems.cohabitPenalty : 0) - 50) / CONFIG.cabinet.abilityScale : 1;
 }
 
 /** 依部長能力放大或縮小政策的好處；代價與國庫不受影響。 */
@@ -144,7 +145,7 @@ export const lobbyVotes = (state: GameState, policy: Policy, id: LobbyId) =>
   (id === 'rally' && publicAppeal(state, policy) <= 0 ? -LOBBY.rally.votes : LOBBY[id].votes + (id === 'decree' || !state.leader ? 0 : LEADERS[state.leader].lobbyVotes ?? 0));
 
 /** 遊說換來的票，加上各派系的意外票數，扣掉委員會杯葛流失的票。表決與預估都用這個數字。 */
-export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy) + (state.politics?.boycott === policy.id ? CONFIG.committee.votes : 0);
+export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy) + (state.politics?.boycott === policy.id ? CONFIG.committee.votes : 0) + systemVotes(state);
 
 export const dealVotes = (state: GameState, policy: Policy) =>
   (state.politics?.deals[policy.id] ?? []).reduce((sum, id) => sum + lobbyVotes(state, policy, id), 0) + (state.politics?.overrides.includes(policy.id) ? CONFIG.court.overrideVotes : 0);
@@ -328,6 +329,7 @@ export function afterEnacted(state: GameState, enacted: Policy[], news: News[]):
   updateWorld(state, enacted, news);
   updateIndustry(state);
   updateRegions(state, news);
+  updateSystem(state, news);
   for (const id of MINISTERS) {
     const m = politics.cabinet[id];
     const hits = enacted.filter((p) => MINISTER_OF[p.category] === id && publicAppeal(state, p) > 0).length;
@@ -435,7 +437,7 @@ export function collapseRisk(state: GameState): 'coup' | 'revolution' | null {
   return stability < revolution.stability + warnWithin && trust < revolution.trust + warnWithin ? 'revolution' : null;
 }
 
-export const losesConfidence = (state: GameState) => state.politics !== null && !isCampaign(state)
+export const losesConfidence = (state: GameState) => state.politics !== null && !isCampaign(state) && systemOf(state) === 'cabinet'
   && state.stats.trust < CONFIG.regime.confidenceTrust && campSeats(state.parties) < CONFIG.threshold.law;
 
 /** 威權政體可以直接取消選舉。 */

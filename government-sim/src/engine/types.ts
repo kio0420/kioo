@@ -132,7 +132,9 @@ export type PendingEvent =
 /** 劇情事件：由遊戲狀態引發，選項在 stories.ts。其餘欄位是事件的主角。 */
 export type StoryId = 'court' | 'newparty' | 'ambition' | 'trolls' | 'disaster' | 'refugees' | 'tradewar' | 'meddling' | 'backing' | 'mayor' | 'layoffs';
 export interface StoryEvent { kind: 'story'; id: StoryId; group?: GroupId; minister?: MinisterId; policy?: string; place?: string }
-export type BulletinId = 'duel-won' | 'duel-lost' | 'deal-broken' | 'aid' | 'midterm-won' | 'midterm-lost' | 'lines-drawn' | 'lines-struck';
+export type BulletinId = 'duel-won' | 'duel-lost' | 'deal-broken' | 'aid' | 'midterm-won' | 'midterm-lost' | 'lines-drawn' | 'lines-struck' | 'new-system' | 'cohabit' | 'cohabit-end';
+/** 內閣制、半總統制、總統制 */
+export type SystemId = 'cabinet' | 'semi' | 'president';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {
@@ -223,6 +225,10 @@ export interface Politics {
   press: Press;
   world: World;
   regions: Regions;
+  system: SystemId;
+  /** 這個月以前不能再改制 */
+  systemUntil: number;
+  cohabiting: boolean;
   industry: Industry;
   /** 本月被卡在委員會的法案 */
   boycott: string | null;

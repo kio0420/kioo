@@ -5,7 +5,7 @@ import { scenePicture } from './art';
 import { isBlind, statText, supportText } from './blind';
 import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
 import { eventSource, newsText } from './events-text';
-import { GROUP_NAMES, monthText, REGIME_NAMES, signed, STAT_NAMES } from './labels';
+import { GROUP_NAMES, monthText, REGIME_NAMES, signed, STAT_NAMES, SYSTEM_NAMES } from './labels';
 import { FACTION_TEXT, LEADER_TEXT, SCENARIO_TEXT } from './story-text';
 
 const title = (id: string) => POLICY_BY_ID.get(id)?.title ?? id;
@@ -151,7 +151,7 @@ export function article(state: GameState): HTMLElement {
   const section = (name: string, text: string) => text && [h('h3', null, name), h('p', null, text)];
   const facts: [string, string][] = [
     ['在位', `${months} 個月`], ['出身', from ?? '政壇新人'], ...(state.scenario ? [['劇本', `${SCENARIO_TEXT[state.scenario.id].name}，${state.scenario.done ? '達成目標' : '未達目標'}`] as [string, string]] : []),
-    ['通過法案', `${laws.length} 張`], ['卸任時政體', politics ? REGIME_NAMES[politics.regime] : '自由民主'], ['卸任時支持度', `${Math.round(averageSupport(state.groups))}`],
+    ['通過法案', `${laws.length} 張`], ['卸任時政體', politics ? `${SYSTEM_NAMES[politics.system]}，${REGIME_NAMES[politics.regime]}` : '自由民主'], ['卸任時支持度', `${Math.round(averageSupport(state.groups))}`],
   ];
   return h('article', { class: 'article' },
     h('aside', null, scenePicture(state.leader ? LEADER_TEXT[state.leader].scene : 'vote'), h('strong', null, epithet(state)),

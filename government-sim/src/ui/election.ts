@@ -1,6 +1,6 @@
 import { h } from '../../../src/ui/dom';
 import {
-  averageSupport, campaignEffect, cancelElection, campaignIn, campSeats, canAffordStop, CONFIG, createNation, GROUPS, ISSUE_IDS, issueBoost, PARTIES, polls, POLLSTERS,
+  averageSupport, isDirect, systemOf, winLine, campaignEffect, cancelElection, campaignIn, campSeats, canAffordStop, CONFIG, createNation, GROUPS, ISSUE_IDS, issueBoost, PARTIES, polls, POLLSTERS,
   PLATFORM_LIMIT, playTactic, projectedShare, promiseCost, rallyBonus, RIVALS, setPlatform, sharesByDistrict, stopsLeft, tacticBlock, TACTICS,
 } from '../engine';
 import type { ElectionResult, GameState, GroupId, PartyId, PollsterId, Tactic, TacticId } from '../engine';
@@ -190,7 +190,7 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
       h('div', { class: 'race' },
         h('h2', null, state.month === state.electionMonth ? '這個月底投票' : '下個月底投票'),
         h('p', { class: 'big' }, isBlind() ? standing(share).text : percent(share)),
-        h('p', { class: 'finding' }, `${isBlind() ? '地方幹部回報的選情。' : `三家民調平均，開票可能差 ±4。${standing(share).text}，`}拿到 ${CONFIG.threshold.law} 席才能續任。`),
+        h('p', { class: 'finding' }, `${isBlind() ? '地方幹部回報的選情。' : `三家民調平均，開票可能差 ±4。${standing(share).text}，`}${isDirect(state) ? '得票過半' : `拿到 ${CONFIG.threshold.law} 席`}才能續任。`),
         !isBlind() && pollRows(survey.each),
         !isBlind() && parts && h('p', { class: 'hint' }, `其中：${parts}。`)),
       h('p', { class: 'news' }, h('strong', null, '選戰快報'), RIVAL_TEXT[campaign.rivals[campaign.rivals.length - 1]],
@@ -271,7 +271,9 @@ export function electionNight(state: GameState, result: ElectionResult): HTMLEle
     if (finished) {
       clearInterval(timer);
       title.textContent = result.won ? '你贏了，續任四年' : '你輸了，政權交接';
-      note.textContent = `執政陣營拿下 ${seats} 席，${result.won ? '達到' : '沒有達到'} ${CONFIG.threshold.law} 席。`;
+      note.textContent = isDirect(state)
+        ? `得票率 ${percent(result.share)}，${result.won ? '過半' : '沒有過半'}。執政陣營在國會拿下 ${seats} 席${result.won && seats < CONFIG.threshold.law ? '，國會多數在別人手上' : ''}。`
+        : `執政陣營拿下 ${seats} 席，${result.won ? '達到' : '沒有達到'} ${CONFIG.threshold.law} 席。`;
       panel.classList.add(result.won ? 'won' : 'lost-race');
     } else note.textContent = `執政陣營得票率，已開 ${count} / ${order.length} 區。`;
   }
@@ -289,7 +291,7 @@ export function snapDialog(state: GameState, wait: number | null, opportunistic:
   const support = survey.average;
   const close = () => dialog.close();
   const body = wait === 0
-    ? [h('p', null, isBlind() ? `幕僚說現在的民意是「${standing(support).text}」。` : `三家民調平均 ${percent(support)}，過 ${LINE}% 才會贏。每家都有自己的立場，沒有一家完全準。`), !isBlind() && pollRows(survey.each),
+    ? [h('p', null, isBlind() ? `幕僚說現在的民意是「${standing(support).text}」。` : `三家民調平均 ${percent(support)}，過 ${winLine(state)}% 才會贏。每家都有自己的立場，沒有一家完全準。`), !isBlind() && pollRows(survey.each),
       h('ul', { class: 'rules' },
         h('li', null, `從這個月開始競選 ${CONFIG.election.campaignMonths} 個月，月底投票。`),
         h('li', null, '競選期間只能推行政措施，可以拜票、打手牌和調整政見。'),
@@ -299,7 +301,7 @@ export function snapDialog(state: GameState, wait: number | null, opportunistic:
         h('button', { type: 'button', class: 'primary', onclick: () => { close(); call(); } }, '解散國會，宣布大選'),
         h('button', { type: 'button', class: 'plain', onclick: close }, '先不要'))]
     : [h('p', null, wait === null
-      ? '這一任已經不能再宣布提前大選。'
+      ? systemOf(state) === 'president' ? '總統制的任期固定，不能提前大選。' : '這一任已經不能再宣布提前大選。'
       : `上次選舉滿 ${CONFIG.election.snapAfterMonths} 個月才能宣布，還要再等 ${wait} 個月。`),
     h('div', { class: 'actions' }, h('button', { type: 'button', class: 'primary', onclick: close }, '知道了'))];
   const dialog = h('dialog', { 'aria-labelledby': 'snap-title' }, h('h2', { id: 'snap-title' }, '提前大選'), body) as HTMLDialogElement;

@@ -1,4 +1,4 @@
-import type { Axis, GroupId, IssueId, Lean, MinisterId, PartyId, PowerId, Regime, RivalId, SectorId, StatId, TacticId, Tier, Tone } from '../engine';
+import type { Axis, GroupId, IssueId, Lean, MinisterId, PartyId, PowerId, Regime, RivalId, SectorId, StatId, SystemId, TacticId, Tier, Tone } from '../engine';
 
 export const GROUP_NAMES: Record<GroupId, string> = {
   labor: '勞工', middle: '中產階級', youth: '青年學生', rural: '農村居民', public: '軍公教', business: '企業主',
@@ -23,6 +23,7 @@ export const STAT_NAMES: Record<StatId, string> = {
 };
 export const POWER_NAMES: Record<PowerId, string> = { north: '北境聯邦', ocean: '大洋聯盟', east: '東陸帝國' };
 export const SECTOR_NAMES: Record<SectorId, string> = { farm: '農漁業', factory: '製造業', tech: '科技業', service: '服務業' };
+export const SYSTEM_NAMES: Record<SystemId, string> = { cabinet: '內閣制', semi: '半總統制', president: '總統制' };
 export const TIER_NAMES: Record<Tier, string> = { measure: '行政措施', law: '法案', reform: '重大改革' };
 export const TONE_NAMES: Record<Tone, string> = { support: '支持', wait: '觀望', unhappy: '不滿', angry: '憤怒' };
 
@@ -30,7 +31,7 @@ export const SOURCE_NAMES: Record<string, string> = {
   decay: '熱度消退', tax: '稅收', deficit: '國庫赤字', 'public-opinion': '民意影響',
   drift: '自然回落', upkeep: '例行支出', promise: '兌現政見',
   inflation: '物價上漲', deflation: '通貨緊縮', rates: '利率', 'rate-change': '干預央行', gap: '貧富差距', interest: '國債利息', downgrade: '信評降為垃圾級',
-  mayors: '地方市長', midterm: '地方選舉失利', redraw: '選區重劃', 'region-build': '地方建設', 'region-recruit': '拉攏市長',
+  'new-system': '改變政體', cohabit: '共治磨擦', mayors: '地方市長', midterm: '地方選舉失利', redraw: '選區重劃', 'region-build': '地方建設', 'region-recruit': '拉攏市長',
   industry: '產業結構', transition: '產業轉型', 'force-vote': '強行表決',
   press: '媒體風向', 'trade-deal': '貿易協定', tariff: '關稅', 'refugee-workers': '難民投入工作', 'press-interview': '獨家專訪', 'press-adverts': '置入預算', 'press-pressure': '約談媒體', trolls: '網軍', duel: '黨主席選舉', 'override-failed': '覆議失敗',
 };
