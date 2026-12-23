@@ -6,6 +6,7 @@ import {
 import type { GameState, News, PendingEvent, Policy } from '../src/engine';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS } from '../src/ui/content';
 import { eventSource, eventText, newsText, outcomeParts } from '../src/ui/events-text';
+import { SOURCE_NAMES } from '../src/ui/labels';
 import { parseSave, serialize } from '../src/ui/save';
 
 const game = (seed = 1) => createGame({ seed, politics: true });
@@ -287,8 +288,7 @@ it('隨機玩完整局：每個事件、新聞與來源都有文字，每個月�
     }
   }
   expect(kinds).toEqual(new Set(['scandal', 'protest', 'revolt', 'incident']));
-  const plain = new Set(['decay', 'drift', 'tax', 'upkeep', 'deficit', 'public-opinion', 'promise']);
-  for (const s of sources) expect(plain.has(s) || POLICY_BY_ID.has(s) || eventSource(s) !== null, s).toBe(true);
+  for (const s of sources) expect(s in SOURCE_NAMES || POLICY_BY_ID.has(s) || eventSource(s) !== null, s).toBe(true);
 });
 
 it('部長職位齊全，afterEnacted 不會動到沒有政策的月份', () => {
@@ -296,6 +296,7 @@ it('部長職位齊全，afterEnacted 不會動到沒有政策的月份', () => 
   expect(Object.keys(state.politics!.cabinet)).toEqual(MINISTERS);
   const before = structuredClone(state);
   afterEnacted(state, [], []);
+  before.politics!.market = state.politics!.market;
   expect(state).toEqual(before);
 });
 

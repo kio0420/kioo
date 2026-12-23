@@ -164,7 +164,7 @@ export function article(state: GameState): HTMLElement {
     section('危機與爭議', say(crises.length > 0 && `任內遇到 ${crises.length} 場重大危機，包括${crises.slice(0, 3).join('、')}${tally && tally.crisesSolved > 0 ? `，其中 ${tally.crisesSolved} 場提早化解` : ''}。`,
       tally && tally.scandals > 0 && `內閣爆出 ${tally.scandals} 起弊案，總理撤換了 ${tally.sacked} 位部長${byId('scandal-divert') > 0 ? `，並有 ${byId('scandal-divert')} 次用其他話題蓋過新聞` : ''}。`,
       tally && tally.protests > 0 && `街頭出現 ${tally.protests} 次大規模抗爭${byId('protest-crackdown') > 0 ? `，政府 ${byId('protest-crackdown')} 次強力驅散` : '，政府沒有動用強制驅散'}。`)),
-    section('國家的變化', `${word('economy')}，${word('treasury')}，${word('liberty')}，${word('stability')}。支持度在${monthText(peak.month)}達到最高的 ${Math.round(peak.support)}，${monthText(low.month)}跌到最低的 ${Math.round(low.support)}。`),
+    section('國家的變化', `${word('economy')}，${word('treasury')}，${word('liberty')}，${word('stability')}。${politics ? `卸任時物價年增率 ${politics.market.inflation.toFixed(1)}%，信用評等 ${politics.market.rating}。` : ''}支持度在${monthText(peak.month)}達到最高的 ${Math.round(peak.support)}，${monthText(low.month)}跌到最低的 ${Math.round(low.support)}。`),
     h('ul', { class: 'curves' }, LINES.filter((k) => k !== 'trust').map((k) => h('li', null, h('span', null, lineName(k)), curve(history.map((x) => lineValue(x, k)), history.length - 1, `${lineName(k)}走勢`)))),
     section('後世評價', `${GROUP_NAMES[fans[0]]}至今懷念這段日子，${GROUP_NAMES[fans[fans.length - 1]]}則多半不願意提起。${stats.treasury < 0 ? '繼任者上任的第一件事是還債。' : stats.checks < CONFIG.regime.closed ? '監督機關花了很多年才重新站穩。' : '留下的制度大致被後來的政府沿用。'}`),
     state.cheated && h('p', { class: 'hint' }, '史料顯示這一局用過作弊。'));

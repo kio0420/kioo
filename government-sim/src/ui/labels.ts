@@ -23,6 +23,7 @@ export const TONE_NAMES: Record<Tone, string> = { support: '支持', wait: '觀�
 export const SOURCE_NAMES: Record<string, string> = {
   decay: '熱度消退', tax: '稅收', deficit: '國庫赤字', 'public-opinion': '民意影響',
   drift: '自然回落', upkeep: '例行支出', promise: '兌現政見',
+  inflation: '物價上漲', deflation: '通貨緊縮', rates: '利率', 'rate-change': '干預央行', gap: '貧富差距', interest: '國債利息', downgrade: '信評降為垃圾級',
 };
 
 /** scene 是手牌用的插圖，名稱見 art.ts 的 SCENES */

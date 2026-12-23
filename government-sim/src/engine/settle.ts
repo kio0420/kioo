@@ -34,6 +34,18 @@ function checkPicks(state: GameState, picks: Policy[]): void {
   if (outside) throw new Error(`「${outside.title}」不在本月提案裡`);
 }
 
+/** 每個數值留下影響最大的這麼多個來源 */
+const INFLUENCES = 14;
+
+function recordInfluence(state: GameState, changes: Change[]): void {
+  const all = (state.influence ??= Object.fromEntries(STATS.map((s) => [s, {}])) as Record<keyof Stats, Record<string, number>>);
+  for (const c of changes) if (c.kind === 'stat') all[c.key as keyof Stats][c.source] = (all[c.key as keyof Stats][c.source] ?? 0) + c.delta;
+  for (const s of STATS) {
+    all[s] = Object.fromEntries(Object.entries(all[s]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, INFLUENCES)
+      .map(([source, n]) => [source, Math.round(n * 100) / 100]));
+  }
+}
+
 /** 結算一個月。不修改傳入的狀態。incidents 是可能抽到的突發事件。 */
 export function settleMonth(previous: GameState, picks: Policy[], incidents: Incident[] = []): { state: GameState; report: MonthReport } {
   checkPicks(previous, picks);
@@ -172,6 +184,9 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
     state.electionMonth = termEnd;
   }
   if (isCampaign(state)) dealCampaign(state);
-  if (state.politics) state.politics.changes = [];
+  if (state.politics) {
+    recordInfluence(state, changes);
+    state.politics.changes = [];
+  }
   return { state, report };
 }

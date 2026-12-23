@@ -1,11 +1,12 @@
 import { h } from '../../../src/ui/dom';
 import {
   AXES, canSoothe, collapseRisk, CONFIG, countVotes, createGame, dealVotes, effectiveAbility, eventChoices, extraVotes, FACTION_IDS, FACTIONS, GROUPS, isCampaign, LOBBY, LOBBY_IDS, lobbyBlock, lobbyFor,
-  lobbyVotes, MINISTER_OF, MINISTERS, PARTIES, polarization, policyReaction, resolveEvent, scandalRisk, SCENARIOS, soothe, sootheBlock,
+  lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, PARTIES, polarization, policyReaction, resolveEvent, scandalRisk, SCENARIOS, soothe, sootheBlock,
 } from '../engine';
-import type { GameState, GroupId, Policy, Tier } from '../engine';
+import type { GameState, GroupId, MinisterId, Policy, Tier } from '../engine';
 import { groupPortrait, ministerPortrait, policyScene, scenePicture } from './art';
 import { barValue, isBlind, statText, supportText } from './blind';
+import { economyPanel } from './economy';
 import { compass } from './compass';
 import { INCIDENTS, POLICY_BY_ID } from './content';
 import { campaignPanel, trend } from './election';
@@ -15,7 +16,7 @@ import { directionText, GROUP_NAMES, leanText, MINISTER_NAMES, monthText, PARTY_
 import { polarizationRadar } from './radar';
 import { FACTION_TEXT, SCENARIO_TEXT } from './story-text';
 
-export type Tab = 'war' | 'bills' | 'parliament' | 'society' | 'cabinet';
+export type Tab = 'war' | 'bills' | 'parliament' | 'economy' | 'society' | 'cabinet';
 /** 選卡畫面的暫時狀態。重畫時傳回同一份，選好的政策、分頁與捲動位置都不會丟失。 */
 export interface DeskView { picked: Set<string>; tab: Tab; bill?: string; district?: string }
 export const newView = (state: GameState): DeskView => ({ picked: new Set(), tab: isCampaign(state) ? 'war' : 'bills' });
@@ -265,7 +266,26 @@ export function cabinetList(state: GameState): HTMLElement {
   }));
 }
 
+const ADVICE_LINES: Record<MinisterId, [plea: string, warn: string]> = {
+  finance: ['帳面撐不了多久，先做', '這種花法我簽不下去：'], interior: ['街上不能再亂了，推', '這會讓治安更難看：'],
+  defense: ['部隊在看你怎麼做，支持', '官兵不會諒解'], welfare: ['底下的人快撐不住了，拜託先過', '這是在挖弱勢的牆角：'],
+  education: ['年輕人只剩一點耐心，做', '校園一定反彈'], justice: ['法治要有人守，請推', '這條線不能跨：'],
+};
+
+/** 部長會議：最急的三位部長各自推銷，意見常常互相衝突。 */
+function adviceList(state: GameState): HTMLElement | null {
+  const advice = monthlyAdvice(state, [...POLICY_BY_ID.values()]);
+  if (advice.length === 0) return null;
+  const name = (id: string) => `「${POLICY_BY_ID.get(id)!.title}」`;
+  return h('div', null, h('h3', null, '部長會議'), h('ul', { class: 'voices small' }, advice.map((a) => {
+    const [plea, warn] = ADVICE_LINES[a.minister];
+    return h('li', null, ministerPortrait(a.minister, state.politics!.cabinet[a.minister].face),
+      h('div', null, h('p', null, [a.for && `${plea}${name(a.for)}。`, a.against && `${warn}${name(a.against)}。`].filter(Boolean).join('')), h('span', null, `${MINISTER_NAMES[a.minister]}${state.politics!.cabinet[a.minister].name}`)));
+  })));
+}
+
 const cabinetPanel = ({ state }: Desk): HTMLElement => h('section', { class: 'sheet' }, h('h2', null, '內閣六部'), cabinetList(state),
+  adviceList(state),
   h('p', { class: 'hint' }, `能力高，政策的好處變大；低於 ${CONFIG.cabinet.bungleBelow} 可能執行不力。清廉低，推政策時容易爆發弊案。`));
 
 // ---- 整個畫面 ----
@@ -316,11 +336,11 @@ export function deskView(desk: Desk): HTMLElement {
   };
   drawParliament();
 
-  const names: Record<Tab, string> = { war: '選戰', bills: '提案', parliament: '國會', society: '社會', cabinet: '內閣' };
+  const names: Record<Tab, string> = { war: '選戰', bills: '提案', parliament: '國會', economy: '財經', society: '社會', cabinet: '內閣' };
   const panels: Partial<Record<Tab, HTMLElement>> = {
     ...(isCampaign(state) ? { war: h('div', null, campaignPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district)) } : {}),
     bills: billsPanel(desk, picked, toggle),
-    parliament, society: h('div', null, societyPanel(desk)),
+    parliament, ...(state.politics ? { economy: h('div', null, economyPanel(state, desk.update)) } : {}), society: h('div', null, societyPanel(desk)),
     ...(state.politics ? { cabinet: h('div', null, cabinetPanel(desk)) } : {}),
   };
   const keys = Object.keys(panels) as Tab[];
@@ -347,7 +367,7 @@ export function deskView(desk: Desk): HTMLElement {
   const goal = state.scenario?.done === null
     && h('p', { class: 'goal' }, h('strong', null, `${SCENARIO_TEXT[state.scenario.id].name}　`), `${SCENARIO_TEXT[state.scenario.id].goal}（還有 ${SCENARIOS[state.scenario.id].goal.by - state.month + 1} 個月）`);
   main.append(...[goal, alarm, debt].filter((x): x is HTMLElement => !!x), nav, ...(panels.war ? [panels.war] : []), h('div', { class: 'col' }, panels.bills), h('div', { class: 'col' }, parliament, panels.society),
-    h('div', { class: 'col' }, event, panels.cabinet), h('div', { class: 'bar' }, count, send));
+    h('div', { class: 'col' }, event, panels.cabinet, panels.economy), h('div', { class: 'bar' }, count, send));
   draw();
   return main;
 }

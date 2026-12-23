@@ -1,9 +1,9 @@
 import { h } from '../../../src/ui/dom';
 import {
-  averageSupport, campaignEffect, cancelElection, campaignIn, campSeats, canAffordStop, CONFIG, createNation, GROUPS, ISSUE_IDS, issueBoost, PARTIES,
+  averageSupport, campaignEffect, cancelElection, campaignIn, campSeats, canAffordStop, CONFIG, createNation, GROUPS, ISSUE_IDS, issueBoost, PARTIES, polls, POLLSTERS,
   PLATFORM_LIMIT, playTactic, projectedShare, promiseCost, rallyBonus, RIVALS, setPlatform, sharesByDistrict, stopsLeft, tacticBlock, TACTICS,
 } from '../engine';
-import type { ElectionResult, GameState, GroupId, PartyId, Tactic, TacticId } from '../engine';
+import type { ElectionResult, GameState, GroupId, PartyId, PollsterId, Tactic, TacticId } from '../engine';
 import { groupPortrait, leaderPortrait, scenePicture } from './art';
 import { changeText, isBlind, supportText } from './blind';
 import { hemicycle } from './hemicycle';
@@ -128,10 +128,15 @@ function lastPlay(state: GameState): string | null {
 
 const BLOCKS = { gone: '已打出', funds: '資金不足', district: '先選選區' };
 
+const POLL_NAMES: Record<PollsterId, string> = { friendly: '親政府電視台', neutral: '大學民調中心', hostile: '在野派報紙' };
+const pollRows = (each: Record<PollsterId, number>) => h('ul', { class: 'polls' }, POLLSTERS.map(({ id }) => h('li', null, h('span', null, POLL_NAMES[id]), h('strong', null, percent(each[id])))));
+
 /** 競選期的選戰面板。update 收到新的狀態與目前選定的選區，由呼叫端重畫。 */
 export function campaignPanel(state: GameState, update: (next: GameState, district?: string) => void, initial?: string): HTMLElement {
   const campaign = state.campaign!;
-  const share = projectedShare(state);
+  const survey = polls(state, projectedShare(state));
+  /** 玩家只看得到民調平均，看不到真實得票率 */
+  const share = survey.average;
   const effect = campaignEffect(state);
   const shares = sharesByDistrict(state, share);
   const left = stopsLeft(state);
@@ -185,7 +190,8 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
       h('div', { class: 'race' },
         h('h2', null, state.month === state.electionMonth ? '這個月底投票' : '下個月底投票'),
         h('p', { class: 'big' }, isBlind() ? standing(share).text : percent(share)),
-        h('p', { class: 'finding' }, `${isBlind() ? '地方幹部回報的選情。' : `執政陣營預估得票率，誤差 ±${CONFIG.election.swing}。${standing(share).text}，`}拿到 ${CONFIG.threshold.law} 席才能續任。`),
+        h('p', { class: 'finding' }, `${isBlind() ? '地方幹部回報的選情。' : `三家民調平均，開票可能差 ±4。${standing(share).text}，`}拿到 ${CONFIG.threshold.law} 席才能續任。`),
+        !isBlind() && pollRows(survey.each),
         !isBlind() && parts && h('p', { class: 'hint' }, `其中：${parts}。`)),
       h('p', { class: 'news' }, h('strong', null, '選戰快報'), RIVAL_TEXT[campaign.rivals[campaign.rivals.length - 1]],
         h('span', { class: 'down' }, boostText(RIVALS[campaign.rivals[campaign.rivals.length - 1]]).join('，'))),
@@ -279,10 +285,11 @@ export function electionNight(state: GameState, result: ElectionResult): HTMLEle
 
 /** 選單裡的提前大選說明與確認。 */
 export function snapDialog(state: GameState, wait: number | null, opportunistic: boolean, call: () => void): HTMLDialogElement {
-  const support = averageSupport(state.groups);
+  const survey = polls(state, averageSupport(state.groups));
+  const support = survey.average;
   const close = () => dialog.close();
   const body = wait === 0
-    ? [h('p', null, isBlind() ? `幕僚說現在的民意是「${standing(support).text}」。` : `現在的支持度是 ${percent(support)}，過 ${LINE}% 才會贏。`),
+    ? [h('p', null, isBlind() ? `幕僚說現在的民意是「${standing(support).text}」。` : `三家民調平均 ${percent(support)}，過 ${LINE}% 才會贏。每家都有自己的立場，沒有一家完全準。`), !isBlind() && pollRows(survey.each),
       h('ul', { class: 'rules' },
         h('li', null, `從這個月開始競選 ${CONFIG.election.campaignMonths} 個月，月底投票。`),
         h('li', null, '競選期間只能推行政措施，可以拜票、打手牌和調整政見。'),
