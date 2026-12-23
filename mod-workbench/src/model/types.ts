@@ -17,7 +17,7 @@ export interface Project {
   baseGame: { version: string; fingerprint: string } | null;
   countries: Record<Tag, Country>;
   states: Record<number, StatePatch>;
-  events: EventFile[];                // M4
+  events: EventFile[];
   focusTrees: unknown[];              // M6
   strings: StringTable;
   flags: Record<string, FlagAsset>;
@@ -80,7 +80,40 @@ export interface StatePatch {
   name?: StrKey;
 }
 
-export interface EventFile { namespace: string; fileName: string; events: unknown[] }
+export interface EventFile { namespace: string; fileName: string; events: GameEvent[] }
+
+/** Conditions and effects are Paradox syntax trees (see src/pdx/ast.ts), so anything the game accepts fits. */
+export type ScriptBlock = import('../pdx/ast').Block;
+
+export interface GameEvent {
+  id: string;                         // "namespace.number"
+  kind: 'country' | 'news' | 'state';
+  title: StrKey;
+  desc: StrKey;
+  picture?: string;                   // GFX_ sprite name
+  triggeredOnly: boolean;
+  fireOnlyOnce: boolean;
+  hidden: boolean;
+  major?: boolean;
+  /** Fired from on_actions → on_startup for this country (the form's "開局觸發"). */
+  startup?: { tag: Tag; days: number };
+  trigger: ScriptBlock;
+  mtth?: { days?: number; months?: number; years?: number; modifiers: ScriptBlock };
+  immediate?: ScriptBlock;
+  options: EventOption[];
+  timeoutDays?: number;
+  /** Statements the form does not know, written back as they are. */
+  raw?: ScriptBlock;
+  /** Source text that did not parse yet (kept so the problem shows until it is fixed). */
+  draft?: string;
+}
+
+export interface EventOption {
+  name: StrKey;
+  trigger?: ScriptBlock;
+  aiChance?: { base: number; modifiers: ScriptBlock };
+  effects: ScriptBlock;
+}
 
 export interface StringTable { [key: string]: { 'zh-Hant'?: string; en?: string } }
 

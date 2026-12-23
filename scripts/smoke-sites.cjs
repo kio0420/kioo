@@ -7,7 +7,7 @@
 //     prototype-key URL hashes (#constructor) on the maps
 //   - the ancient-world what-if page plays rounds against a mock OpenAI-compatible API (/mock-llm/v1)
 //   - the horoscope site works at 360 px, from the keyboard and offline, with no request for birth data
-//   - the mod workbench reads its demo data, draws and edits the map, and exports a zip
+//   - the mod workbench reads its demo data, draws and edits the map, edits events, and exports a zip
 //   - the bus map (main, beta and gamma copies) explains a missing map instead of hanging; the
 //     main, beta and gamma analysis pages draw their result files
 // External requests (fonts, map tiles, open data) are blocked so the test is offline.
@@ -825,6 +825,31 @@ async function main() {
   await p.waitForTimeout(200);
   check(/戰略區/.test(await p.innerText('.toasts')), 'mod-workbench: moving a province across strategic regions is refused');
   await wbShot('map');
+  // events (M4): the example's five-event chain, its graph, preview and source mode
+  await p.click('#tab-events');
+  await p.waitForSelector('.event-tab [data-event="roc1949.1"]');
+  check((await p.locator('.event-tab .list [data-event]').count()) === 5, 'mod-workbench: example project has five events');
+  await p.click('[data-view="graph"]');
+  check((await p.locator('svg.chain .node').count()) === 5 && (await p.locator('svg.chain path[marker-end]').count()) === 5, 'mod-workbench: event chain graph draws five events and five links');
+  await wbShot('chain');
+  await p.click('svg.chain .node[data-event="roc1949.4"]');
+  await p.waitForSelector('.event-form');
+  check(/美援到來/.test(await p.innerText('.event-tab .center h2')), 'mod-workbench: clicking a graph node opens the event');
+  await p.click('[data-view="preview"]');
+  check(/美援到來/.test(await p.innerText('.ev-title')) && /政治點數 \+100/.test(await p.innerText('.ev-options')), 'mod-workbench: event preview shows title and effect summary');
+  await p.click('[data-view="source"]');
+  const src = await p.inputValue('textarea.source');
+  check(/add_political_power = 100/.test(src) && /country_event = \{/.test(src), 'mod-workbench: source mode shows the script');
+  await p.fill('textarea.source', src + '}');
+  await p.click('[data-action="apply-source"]');
+  await p.waitForTimeout(200);
+  check(/EVT-019/.test(await p.innerText('.issues-panel')), 'mod-workbench: a stray closing brace in source mode is reported');
+  await p.fill('textarea.source', src.replace('add_political_power = 100', 'add_political_power = 120'));
+  await p.click('[data-action="apply-source"]');
+  await p.waitForTimeout(200);
+  await p.click('[data-view="preview"]');
+  check(/政治點數 \+120/.test(await p.innerText('.ev-options')) && !/EVT-019/.test(await p.innerText('.issues-panel')), 'mod-workbench: fixed source is applied to the form');
+  await wbShot('event');
   await p.click('#export');
   await p.waitForSelector('dialog [data-action="zip"]');
   const [wbDl] = await Promise.all([p.waitForEvent('download'), p.click('dialog [data-action="zip"]')]);
@@ -838,7 +863,8 @@ async function main() {
     o += 30 + nl + xl + size;
   }
   for (const f of ['roc_1949_example.mod', 'roc_1949_example/descriptor.mod', 'roc_1949_example/history/states/3-Taiwan.txt',
-    'roc_1949_example/gfx/flags/small/ROC.tga', 'roc_1949_example/localisation/english/roc_1949_example_l_english.yml', 'roc_1949_example/thumbnail.png', '安裝說明.txt']) {
+    'roc_1949_example/gfx/flags/small/ROC.tga', 'roc_1949_example/localisation/english/roc_1949_example_l_english.yml',
+    'roc_1949_example/events/roc_1949_example_roc1949.txt', 'roc_1949_example/common/on_actions/roc_1949_example_on_actions.txt', 'roc_1949_example/thumbnail.png', '安裝說明.txt']) {
     check(names.includes(f), `mod-workbench: zip has ${f}`);
   }
   await wbShot('export');

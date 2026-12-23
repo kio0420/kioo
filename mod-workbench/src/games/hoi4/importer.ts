@@ -236,6 +236,17 @@ export async function importBase(src: FileSource, progress: Progress = () => {})
     }
   }
 
+  // ---- event ids and sprite names (regex only: just the names are needed) ----
+  progress('讀取事件 ID 與圖片名稱', 0, 1);
+  const eventIds = new Set<string>();
+  for (const f of filesIn('events', '.txt')) {
+    for (const m of (await text(f)).matchAll(/^\s*id\s*=\s*([A-Za-z0-9_]+\.\d+)/gm)) eventIds.add(m[1]!);
+  }
+  const sprites = new Set<string>();
+  for (const f of filesIn('interface', '.gfx')) {
+    for (const m of (await text(f)).matchAll(/\bname\s*=\s*"?(GFX_[A-Za-z0-9_]+)"?/g)) sprites.add(m[1]!);
+  }
+
   const ids = Object.keys(states).map(Number);
   const out: BaseIndex = {
     version, fingerprint: await fingerprint(src, version), map, provinces, provinceCenter, provincePixels, adjacency,
@@ -243,7 +254,8 @@ export async function importBase(src: FileSource, progress: Progress = () => {})
     ideologies: Object.keys(ideologies).length ? ideologies : FALLBACK_IDEOLOGIES,
     graphicalCultures: gfx.size ? [...gfx].sort() : FALLBACK_GFX,
     graphicalCultures2d: gfx2d.size ? [...gfx2d].sort() : FALLBACK_GFX_2D,
-    stateCategories, buildings, names, maxStateId: ids.length ? Math.max(...ids) : 0, report,
+    stateCategories, buildings, names, maxStateId: ids.length ? Math.max(...ids) : 0,
+    eventIds: [...eventIds].sort(), sprites: [...sprites].sort(), report,
   };
   report.ms = Date.now() - t0;
   return out;

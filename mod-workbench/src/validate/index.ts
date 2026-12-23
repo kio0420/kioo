@@ -2,13 +2,14 @@ import type { BaseIndex } from '../games/hoi4/base';
 import { buildWorld, type World } from '../games/hoi4/world';
 import type { Project } from '../model/types';
 import * as country from './rules/country';
+import * as event from './rules/event';
 import * as loc from './rules/loc';
 import * as map from './rules/map';
 import * as mod from './rules/mod';
 import type { Issue, Rule } from './types';
 
 export const RULES: Record<string, Rule> = {
-  ...pick(mod), ...pick(map), ...pick(country), ...pick(loc),
+  ...pick(mod), ...pick(map), ...pick(country), ...pick(loc), ...pick(event),
 };
 
 function pick(m: Record<string, unknown>): Record<string, Rule> {

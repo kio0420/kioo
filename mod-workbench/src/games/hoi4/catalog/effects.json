@@ -1,0 +1,635 @@
+{
+ "_note": "手動整理的常用效果。checked=true 表示 2026-12-23 對照官方維基 Effect 頁的清單確認過名稱存在；false 是常見寫法、還沒在維基頁上核對（維基頁內容被截斷）。",
+ "entries": [
+  {
+   "key": "country_event",
+   "zh": "觸發國家事件",
+   "arg": "event",
+   "scope": "country",
+   "desc": "觸發一個國家事件，可加 days、random_days 延遲",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "news_event",
+   "zh": "觸發新聞事件",
+   "arg": "event",
+   "scope": "country",
+   "desc": "觸發一個新聞事件",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "set_country_flag",
+   "zh": "設國家旗標",
+   "arg": "flag",
+   "scope": "country",
+   "desc": "設一個國家旗標",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "clr_country_flag",
+   "zh": "清除國家旗標",
+   "arg": "flag",
+   "scope": "country",
+   "desc": "清除國家旗標",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "set_global_flag",
+   "zh": "設全域旗標",
+   "arg": "flag",
+   "scope": "any",
+   "desc": "設一個全域旗標",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "clr_global_flag",
+   "zh": "清除全域旗標",
+   "arg": "flag",
+   "scope": "any",
+   "desc": "清除全域旗標",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "set_variable",
+   "zh": "設變數",
+   "arg": "block",
+   "scope": "any",
+   "desc": "例如 set_variable = { var = x value = 1 }",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_to_variable",
+   "zh": "變數加值",
+   "arg": "block",
+   "scope": "any",
+   "desc": "例如 add_to_variable = { var = x value = 1 }",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "custom_effect_tooltip",
+   "zh": "自訂效果說明",
+   "arg": "text",
+   "scope": "any",
+   "desc": "只顯示說明文字（本地化代碼），沒有實際效果",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "effect_tooltip",
+   "zh": "只顯示效果",
+   "arg": "block",
+   "scope": "any",
+   "desc": "顯示裡面的效果說明，但不執行",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "every_owned_state",
+   "zh": "每個擁有的州",
+   "arg": "block",
+   "scope": "country",
+   "desc": "對每個擁有的州執行（可加 limit）",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "random_owned_state",
+   "zh": "隨機一個擁有的州",
+   "arg": "block",
+   "scope": "country",
+   "desc": "對隨機一個擁有的州執行",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "every_country",
+   "zh": "每個國家",
+   "arg": "block",
+   "scope": "any",
+   "desc": "對每個國家執行（可加 limit）",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "random_country",
+   "zh": "隨機一個國家",
+   "arg": "block",
+   "scope": "any",
+   "desc": "對隨機一個國家執行",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "every_other_country",
+   "zh": "每個其他國家",
+   "arg": "block",
+   "scope": "country",
+   "desc": "對其他每個國家執行",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "every_neighbor_country",
+   "zh": "每個鄰國",
+   "arg": "block",
+   "scope": "country",
+   "desc": "對每個鄰國執行",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "every_state",
+   "zh": "每個州",
+   "arg": "block",
+   "scope": "any",
+   "desc": "對每個州執行（可加 limit）",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "random_state",
+   "zh": "隨機一個州",
+   "arg": "block",
+   "scope": "any",
+   "desc": "對隨機一個州執行",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "save_event_target_as",
+   "zh": "存成事件目標",
+   "arg": "text",
+   "scope": "any",
+   "desc": "把目前的對象存成名稱，之後用 event_target:名稱",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "set_cosmetic_tag",
+   "zh": "設外觀代碼",
+   "arg": "text",
+   "scope": "country",
+   "desc": "換國名、國旗用的外觀代碼",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "drop_cosmetic_tag",
+   "zh": "取消外觀代碼",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "取消外觀代碼",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "set_rule",
+   "zh": "設國家規則",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 set_rule = { can_create_factions = yes }",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_political_power",
+   "zh": "政治點數",
+   "arg": "number",
+   "scope": "country",
+   "desc": "增加（負數是減少）政治點數",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_stability",
+   "zh": "穩定度",
+   "arg": "number",
+   "scope": "country",
+   "desc": "增加穩定度，0.05 是 5%",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_war_support",
+   "zh": "戰爭支持度",
+   "arg": "number",
+   "scope": "country",
+   "desc": "增加戰爭支持度，0.05 是 5%",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_manpower",
+   "zh": "人力",
+   "arg": "number",
+   "scope": "any",
+   "desc": "增加人力",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_command_power",
+   "zh": "指揮點數",
+   "arg": "number",
+   "scope": "country",
+   "desc": "增加指揮點數",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_threat",
+   "zh": "世界緊張度",
+   "arg": "number",
+   "scope": "any",
+   "desc": "增加世界緊張度",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_research_slot",
+   "zh": "研究格",
+   "arg": "number",
+   "scope": "country",
+   "desc": "增加研究格",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "set_politics",
+   "zh": "設定政治",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 set_politics = { ruling_party = democratic elections_allowed = yes }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_popularity",
+   "zh": "政黨支持度",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 add_popularity = { ideology = fascism popularity = 0.1 }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "set_party_name",
+   "zh": "政黨名稱",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 set_party_name = { ideology = neutrality long_name = X name = Y }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_ideas",
+   "zh": "加國家精神",
+   "arg": "text",
+   "scope": "country",
+   "desc": "加一個國家精神（idea）",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "remove_ideas",
+   "zh": "移除國家精神",
+   "arg": "text",
+   "scope": "country",
+   "desc": "移除國家精神",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_timed_idea",
+   "zh": "加限時國家精神",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 add_timed_idea = { idea = x days = 180 }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "transfer_state",
+   "zh": "轉讓州",
+   "arg": "state",
+   "scope": "country",
+   "desc": "把這個州交給目前的國家",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_state_core",
+   "zh": "加核心州",
+   "arg": "state",
+   "scope": "country",
+   "desc": "把州加為目前國家的核心",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "remove_state_core",
+   "zh": "移除核心州",
+   "arg": "state",
+   "scope": "country",
+   "desc": "移除核心",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_state_claim",
+   "zh": "加宣稱州",
+   "arg": "state",
+   "scope": "country",
+   "desc": "宣稱這個州",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "remove_state_claim",
+   "zh": "移除宣稱",
+   "arg": "state",
+   "scope": "country",
+   "desc": "移除宣稱",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "declare_war_on",
+   "zh": "宣戰",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 declare_war_on = { target = JAP type = annex_everything }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "white_peace",
+   "zh": "白色和平",
+   "arg": "country",
+   "scope": "country",
+   "desc": "和這個國家白色和平",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "create_wargoal",
+   "zh": "建立戰爭目標",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 create_wargoal = { type = annex_everything target = JAP }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "annex_country",
+   "zh": "併吞",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 annex_country = { target = XXX transfer_troops = yes }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "puppet",
+   "zh": "傀儡化",
+   "arg": "country",
+   "scope": "country",
+   "desc": "把這個國家變成傀儡",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "release",
+   "zh": "釋放國家",
+   "arg": "country",
+   "scope": "country",
+   "desc": "釋放這個國家",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "give_military_access",
+   "zh": "給予軍事通行",
+   "arg": "country",
+   "scope": "country",
+   "desc": "給這個國家軍事通行權",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_to_faction",
+   "zh": "拉入陣營",
+   "arg": "country",
+   "scope": "country",
+   "desc": "把這個國家拉進自己的陣營",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "create_faction",
+   "zh": "建立陣營",
+   "arg": "text",
+   "scope": "country",
+   "desc": "建立陣營（陣營名稱的本地化代碼）",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "leave_faction",
+   "zh": "退出陣營",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "退出陣營",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_opinion_modifier",
+   "zh": "加關係修正",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 add_opinion_modifier = { target = USA modifier = x }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "set_technology",
+   "zh": "設科技",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 set_technology = { infantry_weapons = 1 }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_tech_bonus",
+   "zh": "科技加速",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 add_tech_bonus = { name = x bonus = 0.5 uses = 1 category = industry }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_offsite_building",
+   "zh": "加境外建築",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 add_offsite_building = { type = arms_factory level = 1 }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_equipment_to_stockpile",
+   "zh": "加裝備庫存",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "load_oob",
+   "zh": "載入部隊配置",
+   "arg": "text",
+   "scope": "country",
+   "desc": "載入 history/units 的部隊配置",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "recruit_character",
+   "zh": "招募人物",
+   "arg": "text",
+   "scope": "country",
+   "desc": "招募 common/characters 的人物",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "kill_country_leader",
+   "zh": "國家領袖死亡",
+   "arg": "bool",
+   "scope": "country",
+   "desc": "目前的國家領袖死亡",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "set_autonomy",
+   "zh": "設定自治程度",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 set_autonomy = { target = XXX autonomous_state = autonomy_puppet }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "start_civil_war",
+   "zh": "爆發內戰",
+   "arg": "block",
+   "scope": "country",
+   "desc": "例如 start_civil_war = { ideology = communism size = 0.5 }",
+   "checked": true,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "hidden_effect",
+   "zh": "隱藏效果",
+   "arg": "block",
+   "scope": "any",
+   "desc": "裡面的效果不顯示說明",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "random_list",
+   "zh": "隨機擇一",
+   "arg": "block",
+   "scope": "any",
+   "desc": "依權重隨機執行一組效果，例如 random_list = { 50 = { ... } 50 = { ... } }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "if",
+   "zh": "如果",
+   "arg": "block",
+   "scope": "any",
+   "desc": "if = { limit = { 條件 } 效果 }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "else_if",
+   "zh": "否則如果",
+   "arg": "block",
+   "scope": "any",
+   "desc": "接在 if 後面",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "else",
+   "zh": "否則",
+   "arg": "block",
+   "scope": "any",
+   "desc": "接在 if 後面",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "random",
+   "zh": "機率執行",
+   "arg": "block",
+   "scope": "any",
+   "desc": "random = { chance = 50 效果 }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_building_construction",
+   "zh": "加建築",
+   "arg": "block",
+   "scope": "state",
+   "desc": "州範圍：add_building_construction = { type = industrial_complex level = 1 instant_build = yes }",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_extra_state_shared_building_slots",
+   "zh": "加建築格",
+   "arg": "number",
+   "scope": "state",
+   "desc": "州範圍：增加建築格",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "add_core_of",
+   "zh": "成為某國核心",
+   "arg": "country",
+   "scope": "state",
+   "desc": "州範圍：把這個州加為某國核心",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  },
+  {
+   "key": "set_state_flag",
+   "zh": "設州旗標",
+   "arg": "flag",
+   "scope": "state",
+   "desc": "州範圍：設州旗標",
+   "checked": false,
+   "source": "https://hoi4.paradoxwikis.com/Effect"
+  }
+ ]
+}

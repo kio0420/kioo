@@ -4,7 +4,7 @@ import type { Project } from '../model/types';
 
 export type Level = 'error' | 'warning' | 'info';
 
-export interface Target { kind: 'mod' | 'state' | 'country' | 'string' | 'province'; id: string | number; field?: string }
+export interface Target { kind: 'mod' | 'state' | 'country' | 'string' | 'province' | 'event'; id: string | number; field?: string }
 
 export interface QuickFix { label: string; apply: (p: Project) => void }
 

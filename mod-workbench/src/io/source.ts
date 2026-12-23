@@ -12,7 +12,7 @@ export interface FileSource {
 export const NEEDED_DIRS = [
   'map', 'history/states', 'history/countries', 'common/country_tags', 'common/countries',
   'common/state_category', 'common/buildings', 'common/ideologies',
-  'localisation/english', 'localisation/simp_chinese',
+  'localisation/english', 'localisation/simp_chinese', 'events', 'interface',
 ];
 export const ROOT_FILES = ['launcher-settings.json'];
 

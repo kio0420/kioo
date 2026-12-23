@@ -1,0 +1,12 @@
+# 工作台測試用的迷你假原版：自己手寫的，不是鋼鐵雄心4 的遊戲檔案
+add_namespace = fixture
+
+country_event = {
+	id = fixture.1
+	title = fixture.1.t
+	desc = fixture.1.d
+	is_triggered_only = yes
+	option = {
+		name = fixture.1.a
+	}
+}
