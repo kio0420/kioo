@@ -55,6 +55,10 @@ jobs:
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done
+      - name: Mod workbench demo map is reproducible from its script
+        run: |
+          node mod-workbench/tools/make-fixture.mjs
+          git diff --exit-code -- mod-workbench/tests/fixtures
       - name: Ancient world what-if unit tests
         run: node --test scripts/ancient-world-whatif.test.mjs
       - name: Horoscope astronomy acceptance values, copy library and scoring

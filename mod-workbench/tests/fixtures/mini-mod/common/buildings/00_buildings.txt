@@ -1,0 +1,10 @@
+# 工作台測試用的迷你假原版：自己手寫的，不是鋼鐵雄心4 的遊戲檔案
+buildings = {
+	infrastructure = { max_level = 5 }
+	industrial_complex = { max_level = 20 shares_slots = yes }
+	arms_factory = { max_level = 20 shares_slots = yes }
+	dockyard = { max_level = 20 shares_slots = yes }
+	air_base = { max_level = 10 }
+	naval_base = { max_level = 10 provincial = yes }
+	bunker = { max_level = 10 provincial = yes }
+}

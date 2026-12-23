@@ -1,0 +1,22 @@
+# 工作台測試用的迷你假原版：自己手寫的，不是鋼鐵雄心4 的遊戲檔案
+state={
+	id=2
+	name="STATE_2"
+	manpower = 2100000
+	state_category = city
+
+	history={
+		owner = CHI
+		victory_points = { 5 10 }
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 2
+			arms_factory = 1
+		}
+		add_core_of = CHI
+	}
+
+	provinces={
+		4 5 6
+	}
+}

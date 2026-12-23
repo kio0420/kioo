@@ -1,0 +1,34 @@
+# 工作台測試用的迷你假原版：自己手寫的，不是鋼鐵雄心4 的遊戲檔案
+state={
+	id=1
+	name="STATE_1" # Fujian
+	manpower = 1200000
+
+	state_category = town
+	resources={
+		tungsten=4
+	}
+
+	history={
+		owner = CHI
+		victory_points = {
+			2 5
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			3 = {
+				naval_base = 1
+			}
+		}
+		add_core_of = CHI
+		1939.1.1 = {
+			add_claim_by = JAP
+		}
+	}
+
+	provinces={
+		1 2 3
+	}
+	local_supplies=2.0
+}

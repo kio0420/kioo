@@ -26,6 +26,7 @@
 | 古典世界歷史地圖 | [/kioo/ancient-world/](https://kio0420.github.io/kioo/ancient-world/) | `public/ancient-world/`（轉換腳本 `scripts/ancient-world-basemaps.mjs`） | 純靜態 JS + Leaflet | [docs/ancient-world.md](docs/ancient-world.md) |
 | 政府模擬器（開發中） | [/kioo/government-sim/](https://kio0420.github.io/kioo/government-sim/) | `government-sim/` | Vite + TypeScript | [government-sim/README.md](government-sim/README.md) |
 | 洗錢偵測沙盒（開發中） | [/kioo/aml-sandbox/](https://kio0420.github.io/kioo/aml-sandbox/) | `aml-sandbox/` | Vite + TypeScript（命令列用 Node 直接執行） | [aml-sandbox/README.md](aml-sandbox/README.md) |
+| 策略遊戲 Mod 工作台（開發中） | [/kioo/mod-workbench/](https://kio0420.github.io/kioo/mod-workbench/) | `mod-workbench/` | Vite + TypeScript + WebGL2 | [mod-workbench/README.md](mod-workbench/README.md) |
 
 ## 目錄結構
 
@@ -51,6 +52,7 @@ kioo/
 ├── taipei-bus-pulse/     臺北公車脈動（獨立的 Python 專案，Pages 只發布 web/）
 ├── government-sim/       政府模擬器（Vite 入口 government-sim/index.html）
 ├── aml-sandbox/          洗錢偵測沙盒（Vite 入口 aml-sandbox/index.html；core/ 也給命令列用）
+├── mod-workbench/        策略遊戲 Mod 工作台（Vite 入口 mod-workbench/index.html）
 ├── scripts/              十二向度資料腳本、網站組裝與瀏覽器冒煙測試
 └── .github/              CI、部署與 Dependabot 設定
 ```
