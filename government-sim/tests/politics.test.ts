@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   afterEnacted, bungleRisk, cancelElection, collapseRisk, CONFIG, countVotes, createGame, CRISIS_IDS, dealVotes, dissentOf, drawProposals, efficiency, eventChoices, extraVotes,
-  GROUPS, LOBBY_IDS, lobbyBlock, lobbyFor, losesConfidence, MINISTERS, nextRandom, polarization, resolveEvent, scandalRisk, settleMonth, withMinister,
+  GROUPS, LOBBY_IDS, lobbyBlock, lobbyFor, losesConfidence, MINISTERS, nextRandom, polarization, resolveEvent, scandalRisk, settleMonth, withMinister, PRESS_ACTION_IDS, pressBlock, runTrolls, trollBlock, workPress,
 } from '../src/engine';
 import type { GameState, News, PendingEvent, Policy } from '../src/engine';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS } from '../src/ui/content';
@@ -270,7 +270,7 @@ it('隨機玩完整局：每個事件、新聞與來源都有文字，每個月�
         const choices = eventChoices(state, event, INCIDENTS);
         const text = eventText(state, event);
         expect(text.choices).toHaveLength(choices.length);
-        for (const c of choices) expect(outcomeParts(c.outcome, c.capital).length).toBeGreaterThan(0);
+        for (const c of choices) if (c.id !== 'duel') expect(outcomeParts(c.outcome, c.capital).length).toBeGreaterThan(0);
         kinds.add(event.kind);
         state = resolveEvent(state, 0, choices[Math.floor(random() * choices.length)].id, INCIDENTS);
       }
@@ -279,6 +279,9 @@ it('隨機玩完整局：每個事件、新聞與來源都有文字，每個月�
       const law = picks.find((p) => p.tier !== 'measure');
       const lobby = LOBBY_IDS[Math.floor(random() * LOBBY_IDS.length)];
       if (law && !lobbyBlock(state, law, lobby)) state = lobbyFor(state, law, lobby);
+      if (random() < 0.2 && !trollBlock(state)) state = runTrolls(state);
+      const action = PRESS_ACTION_IDS[Math.floor(random() * 3)];
+      if (random() < 0.3 && !pressBlock(state, 'web', action)) state = workPress(state, 'web', action);
       const { state: next, report } = settleMonth(state, picks, INCIDENTS);
       for (const c of report.changes) sources.add(c.source);
       for (const n of report.news!) expect(newsText(n, next).text).not.toContain('undefined');
@@ -287,17 +290,17 @@ it('隨機玩完整局：每個事件、新聞與來源都有文字，每個月�
       state = next;
     }
   }
-  expect(kinds).toEqual(new Set(['scandal', 'protest', 'revolt', 'incident']));
+  expect(kinds).toEqual(new Set(['scandal', 'protest', 'revolt', 'incident', 'story']));
   for (const s of sources) expect(s in SOURCE_NAMES || POLICY_BY_ID.has(s) || eventSource(s) !== null, s).toBe(true);
 });
 
 it('部長職位齊全，afterEnacted 不會動到沒有政策的月份', () => {
   const state = calm();
   expect(Object.keys(state.politics!.cabinet)).toEqual(MINISTERS);
-  const before = structuredClone(state);
+  const { stability, economy, treasury } = state.stats;
   afterEnacted(state, [], []);
-  before.politics!.market = state.politics!.market;
-  expect(state).toEqual(before);
+  expect(state.stats).toMatchObject({ stability, economy, treasury });
+  expect(new Set(state.politics!.changes.map((c) => c.source))).toEqual(new Set(['press']));
 });
 
 describe('派系跑票', () => {

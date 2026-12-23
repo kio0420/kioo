@@ -7,7 +7,7 @@ import type { ElectionResult, GameState, GroupId, PartyId, PollsterId, Tactic, T
 import { groupPortrait, leaderPortrait, scenePicture } from './art';
 import { changeText, isBlind, supportText } from './blind';
 import { hemicycle } from './hemicycle';
-import { GROUP_NAMES, ISSUE_TEXT, monthText, PARTY_NAMES, RIVAL_TEXT, SHORT_NAMES, signed, TACTIC_TEXT } from './labels';
+import { GROUP_NAMES, ISSUE_TEXT, monthText, partyName, RIVAL_TEXT, SHORT_NAMES, signed, TACTIC_TEXT } from './labels';
 import { drawMap } from './map';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -99,7 +99,7 @@ function partyRows(seats: Record<PartyId, number>, unit: string): HTMLElement {
     const fill = h('span', { class: 'fill' });
     fill.style.width = `${top > 0 ? (seats[p] / top) * 100 : 0}%`;
     return h('li', { class: `s-${p}` }, leaderPortrait(p, seats[p] === top),
-      h('span', { class: 'name' }, PARTY_NAMES[p]), h('strong', null, `${Math.round(seats[p])}${unit}`), h('span', { class: 'meter', 'aria-hidden': 'true' }, fill));
+      h('span', { class: 'name' }, partyName(p)), h('strong', null, `${Math.round(seats[p])}${unit}`), h('span', { class: 'meter', 'aria-hidden': 'true' }, fill));
   }));
 }
 

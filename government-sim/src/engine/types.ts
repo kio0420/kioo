@@ -109,6 +109,8 @@ export interface Minister {
   integrity: number;
   /** 從這個月起不再是新手 */
   settledFrom: number;
+  /** 個人聲望，太高又遇到總理失去信任時會挑戰黨主席 */
+  fame: number;
 }
 
 export type CrisisId = 'finance' | 'energy' | 'threat' | 'epidemic' | 'quake' | 'food' | 'refugees' | 'blackout';
@@ -124,7 +126,24 @@ export type PendingEvent =
   | { kind: 'scandal'; minister: MinisterId; source: string; grave: boolean }
   | { kind: 'protest'; group: GroupId }
   | { kind: 'revolt'; faction: FactionId }
+  | StoryEvent
   | { kind: 'incident'; id: string };
+
+/** 劇情事件：由遊戲狀態引發，選項在 stories.ts。其餘欄位是事件的主角。 */
+export type StoryId = 'court' | 'newparty' | 'ambition' | 'trolls';
+export interface StoryEvent { kind: 'story'; id: StoryId; group?: GroupId; minister?: MinisterId; policy?: string; place?: string }
+export type BulletinId = 'duel-won' | 'duel-lost';
+
+export type MediaId = 'public' | 'tycoon' | 'web';
+export interface Press {
+  /** 各媒體對政府的態度，0 到 100，50 是中立 */
+  camps: Record<MediaId, number>;
+  /** 本月已經經營過的媒體 */
+  worked: MediaId[];
+  /** 網軍留下的痕跡，越高越容易曝光 */
+  trollHeat: number;
+  trolled: boolean;
+}
 
 /** content/incidents.json 的一則突發事件。 */
 export interface Incident {
@@ -144,6 +163,7 @@ export type News =
   | { type: 'regime'; to: Regime }
   | { type: 'goal'; done: boolean }
   | { type: 'rating'; to: Rating; up: boolean }
+  | { type: 'bulletin'; id: BulletinId; name?: string }
   | { type: 'no-confidence' };
 
 export type RateStance = 'cut' | 'hold' | 'raise';
@@ -170,6 +190,19 @@ export interface Politics {
   /** 本月安撫過的派系 */
   soothed: FactionId[];
   market: Market;
+  press: Press;
+  /** 上個月被國會否決的法案，可以覆議 */
+  rejected: string[];
+  /** 本月已經送回覆議的法案 */
+  overrides: string[];
+  /** 正被聲請釋憲的法案 */
+  suit: string | null;
+  /** 各群體連續被冷落的月數 */
+  grievance: Record<GroupId, number>;
+  /** 由不滿的群體組成、取代在野小黨的新政黨 */
+  party: { group: GroupId; month: number } | null;
+  /** 本月內決定造成的消息，月報一起公布 */
+  bulletins: News[];
   events: PendingEvent[];
   /** 本月處理過的事件，結算時併入 history */
   decisions: string[];

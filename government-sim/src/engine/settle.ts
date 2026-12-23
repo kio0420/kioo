@@ -1,4 +1,5 @@
 import { dealCampaign, promiseCost } from './campaign';
+import { recordVotes } from './court';
 import { CONFIG } from './config';
 import { holdElection, isCampaign } from './election';
 import { averageSupport } from './game';
@@ -52,7 +53,7 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
   const state = structuredClone(previous);
   const { month, groups, stats } = state;
   const changes: Change[] = state.politics?.changes ?? [];
-  const news: News[] = [];
+  const news: News[] = state.politics?.bulletins ?? [];
 
   const addSupport = (key: GroupId, delta: number, source: string) => {
     if (delta === 0) return;
@@ -134,7 +135,11 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
     if (outcome) apply(outcome, item.source);
   }
 
-  if (state.politics) afterEnacted(state, enacted, news);
+  if (state.politics) {
+    for (const v of votes) if (!v.passed && state.politics.overrides.includes(v.policyId)) trustChanges.push({ delta: CONFIG.court.overrideFail.trust, source: 'override-failed' });
+    recordVotes(state, votes, enacted);
+    afterEnacted(state, enacted, news);
+  }
 
   // 6. 稅收（用月初的經濟）與赤字
   addStat('treasury', previous.stats.economy / CONFIG.taxDivisor, 'tax');
@@ -187,6 +192,7 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
   if (state.politics) {
     recordInfluence(state, changes);
     state.politics.changes = [];
+    state.politics.bulletins = [];
   }
   return { state, report };
 }

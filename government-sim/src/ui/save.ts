@@ -1,6 +1,7 @@
-import { AXES, calmFactions, CONFIG, createMarket, CRISIS_IDS, FACTION_IDS, GROUPS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
+import { AXES, calmFactions, CONFIG, createMarket, politicsExtras, MEDIA, STORY_IDS, CRISIS_IDS, FACTION_IDS, GROUPS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
 import type { GameState, MonthReport } from '../engine';
 import { INCIDENT_BY_ID } from './content';
+import { BULLETIN_TEXT } from './story-events';
 
 export type Phase = 'report' | 'choose';
 export interface Save { state: GameState; report: MonthReport | null; phase: Phase }
@@ -38,10 +39,14 @@ function isPolitics(v: unknown): boolean {
   const isGroup = (id: unknown) => GROUPS.some((g) => g === id);
   const isRegime = (x: unknown) => x === 'democracy' || x === 'flawed' || x === 'authoritarian';
   return isNum(v.capital) && isNum(v.nextCrisis) && isRegime(v.regime) && isRegime(v.shift.to) && isNum(v.shift.months)
-    && MINISTERS.every((id) => { const m = cabinet[id]; return isDict(m) && isStr(m.name) && [m.face, m.ability, m.integrity, m.settledFrom].every(isNum); })
+    && MINISTERS.every((id) => { const m = cabinet[id]; return isDict(m) && isStr(m.name) && [m.face, m.ability, m.integrity, m.settledFrom, m.fame].every(isNum); })
     && Object.values(v.deals).every((x) => listOf(x, (id) => LOBBY_IDS.some((l) => l === id)))
     && listOf(v.events, (x) => isDict(x) && ((x.kind === 'scandal' && isMinister(x.minister) && isStr(x.source) && typeof x.grave === 'boolean')
-      || (x.kind === 'revolt' && isFaction(x.faction)) || (x.kind === 'protest' && isGroup(x.group)) || (x.kind === 'incident' && INCIDENT_BY_ID.has(String(x.id)))))
+      || (x.kind === 'revolt' && isFaction(x.faction)) || (x.kind === 'protest' && isGroup(x.group)) || (x.kind === 'story' && STORY_IDS.some((s) => s === x.id) && (x.group === undefined || isGroup(x.group)) && (x.minister === undefined || isMinister(x.minister)) && (x.policy === undefined || isStr(x.policy)) && (x.place === undefined || isStr(x.place)))
+      || (x.kind === 'incident' && INCIDENT_BY_ID.has(String(x.id)))))
+    && isDict(v.press) && isDict(v.press.camps) && MEDIA.every((m) => isNum((v.press as { camps: Dict }).camps[m])) && listOf(v.press.worked, isStr) && isNum(v.press.trollHeat)
+    && listOf(v.rejected, isStr) && listOf(v.overrides, isStr) && (v.suit === null || isStr(v.suit)) && isDict(v.grievance) && GROUPS.every((g) => isNum((v.grievance as Dict)[g]))
+    && (v.party === null || (isDict(v.party) && isGroup(v.party.group))) && listOf(v.bulletins, isNews)
     && isMarket(v.market) && FACTION_IDS.every((id) => isDict(v.factions) && isNum(v.factions[id])) && listOf(v.soothed, isFaction)
     && Object.values(v.dissent).every((x) => isDict(x) && Object.values(x).every(isNum)) && listOf(v.decisions, isStr)
     && listOf(v.changes, isChange)
@@ -58,18 +63,22 @@ function isNews(x: unknown): boolean {
   if (x.type === 'bungle' || x.type === 'cleared') return MINISTERS.some((m) => m === x.minister);
   if (x.type === 'regime') return x.to === 'democracy' || x.to === 'flawed' || x.to === 'authoritarian';
   if (x.type === 'goal') return typeof x.done === 'boolean';
+  if (x.type === 'bulletin') return isStr(x.id) && x.id in BULLETIN_TEXT && (x.name === undefined || isStr(x.name));
   if (x.type === 'rating') return RATINGS.some((r) => r === x.to) && typeof x.up === 'boolean';
   return x.type === 'no-confidence' || (['crisis-start', 'crisis-solved', 'crisis-faded'].includes(String(x.type)) && CRISIS_IDS.some((c) => c === x.id));
 }
 
 const isScenario = (id: unknown) => SCENARIO_IDS.some((s) => s === id);
 
-/** 把舊存檔逐版補到目前的格式。第 4 版沒有派系與新聞，第 5 版沒有財經數值，都從平常的狀態開始。 */
+/** 把舊存檔逐版補到目前的格式。第 4 版沒有派系與新聞，第 5 版沒有財經數值，第 6 版以後新增的欄位缺了就補上預設值。 */
 function upgrade(v: unknown): unknown {
   const old = upgradeTo5(v);
-  if (!isDict(old) || old.version !== 5) return old;
-  const state = { ...old, version: 6 } as unknown as GameState;
-  if (isDict(old.politics) && isDict(old.stats)) state.politics = { ...state.politics!, market: createMarket(state) };
+  if (!isDict(old) || ![5, 6, CONFIG.saveVersion].some((n) => n === old.version)) return old;
+  const state = { ...old, version: CONFIG.saveVersion } as unknown as GameState;
+  if (isDict(old.politics) && isDict(old.stats) && isDict(old.politics.cabinet)) {
+    const cabinet = Object.fromEntries(Object.entries(old.politics.cabinet).map(([id, m]) => [id, isDict(m) ? { fame: 20, ...m } : m]));
+    state.politics = { market: createMarket(state), ...politicsExtras(), ...old.politics, cabinet } as unknown as GameState['politics'];
+  }
   return state;
 }
 

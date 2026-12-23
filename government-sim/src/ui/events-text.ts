@@ -1,6 +1,7 @@
 import type { CrisisId, GameState, GroupId, LeaderId, LobbyId, MinisterId, News, Outcome, PendingEvent, Regime, StatId } from '../engine';
 import { FACTION_TEXT, LEADER_TEXT, SCENARIO_TEXT } from './story-text';
 import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
+import { BULLETIN_TEXT, STORY_TEXT, storySource } from './story-events';
 import { MINISTER_NAMES, REGIME_NAMES, SHORT_NAMES, signed, SOURCE_NAMES, STAT_NAMES } from './labels';
 
 export const LOBBY_TEXT: Record<LobbyId, { name: string; note: string }> = {
@@ -46,6 +47,7 @@ export function eventText(state: GameState, event: PendingEvent): EventText {
       ],
     };
   }
+  if (event.kind === 'story') return STORY_TEXT[event.id].of(state, event);
   if (event.kind === 'revolt') {
     const { name, revolt } = FACTION_TEXT[event.faction];
     return {
@@ -106,6 +108,7 @@ export function newsText(item: News, state: GameState): { title: string; text: s
     case 'rating': return item.up
       ? { title: `信用評等升到 ${item.to}`, good: true, scene: 'economy', text: '國際機構看好財政，借錢的利息降低。' }
       : { title: `信用評等降到 ${item.to}`, good: false, scene: 'crash', text: '國家債券淪為垃圾級，外資撤離，欠債的利息變貴。' };
+    case 'bulletin': { const { text, ...rest } = BULLETIN_TEXT[item.id]; return { ...rest, text: text(item.name ?? '') }; }
     case 'no-confidence': return { title: '國會通過倒閣', good: false, scene: 'vote', text: '政府失去信任，國會多數也不在你這邊。兩個月後改選。' };
   }
 }
@@ -127,6 +130,7 @@ export function eventSource(source: string): string | null {
   if (EVENT_SOURCES[source]) return EVENT_SOURCES[source];
   const [kind, ...rest] = source.split('-');
   const id = rest.join('-');
+  if (kind === 'story') return storySource(source);
   if (kind === 'lobby') return LOBBY_TEXT[id as LobbyId]?.name ?? null;
   if (kind === 'incident') return INCIDENT_BY_ID.get(id)?.title ?? null;
   if (kind === 'leader') return LEADER_TEXT[id as LeaderId] ? `${LEADER_TEXT[id as LeaderId].name}的專長` : null;

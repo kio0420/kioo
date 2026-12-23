@@ -14,6 +14,10 @@ export const GROUP_CARES: Record<GroupId, string> = {
 export const PARTY_NAMES: Record<PartyId, string> = {
   ruling: '執政黨', ally: '執政盟友', opposition: '最大在野黨', minor: '在野小黨',
 };
+let minorName: string | null = null;
+/** 新政黨成立後，在野小黨改用新黨名。換局或讀檔時由 main.ts 更新。 */
+export const setMinorName = (name: string | null) => { minorName = name; };
+export const partyName = (id: PartyId) => (id === 'minor' && minorName) || PARTY_NAMES[id];
 export const STAT_NAMES: Record<StatId, string> = {
   trust: '政府信任', economy: '經濟', treasury: '國庫', liberty: '公民自由', stability: '社會穩定', checks: '權力制衡',
 };
@@ -24,6 +28,7 @@ export const SOURCE_NAMES: Record<string, string> = {
   decay: '熱度消退', tax: '稅收', deficit: '國庫赤字', 'public-opinion': '民意影響',
   drift: '自然回落', upkeep: '例行支出', promise: '兌現政見',
   inflation: '物價上漲', deflation: '通貨緊縮', rates: '利率', 'rate-change': '干預央行', gap: '貧富差距', interest: '國債利息', downgrade: '信評降為垃圾級',
+  press: '媒體風向', 'press-interview': '獨家專訪', 'press-adverts': '置入預算', 'press-pressure': '約談媒體', trolls: '網軍', duel: '黨主席選舉', 'override-failed': '覆議失敗',
 };
 
 /** scene 是手牌用的插圖，名稱見 art.ts 的 SCENES */
