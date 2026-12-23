@@ -74,18 +74,14 @@ ${l.endDate ? `<dt>離職</dt><dd class="num">${esc(l.endDate)}${l.leaveReason ?
 <h2>表決紀錄</h2><div id="votestats"><p class="muted">載入中…</p></div>`;
   renderVoteStats(l, all);
   try {
-    const bills = (await loadJson(`bills-${TERM}-index.json`)).bills.filter((b) => b.p === l.name);
-    $('props').innerHTML = bills.length
-      ? `<p class="count">擔任第一提案人的議案 ${bills.length} 件（<a href="../bills/?q=${encodeURIComponent(l.name)}">在法案頁搜尋</a>）</p><ul>${
-        bills.slice(0, 15).map((b) => `<li><a href="../bills/?id=${encodeURIComponent(b.i)}">${esc(b.n)}</a> <span class="muted num">${esc(b.d || '')}</span></li>`).join('')}</ul>`
-      : '<p class="muted">沒有擔任第一提案人的議案。</p>';
+    const p = (await loadJson(`bills-by-person-${TERM}.json`))[l.name];
+    $('props').innerHTML = p && (p.first || p.co)
+      ? `<p class="count">擔任第一提案人 ${p.first} 件、連署 ${p.co} 件（<a href="../bills/?q=${encodeURIComponent(l.name)}">在法案頁搜尋</a>）</p><ul>${
+        p.recent.map(([id, n, d]) => `<li><a href="../bills/?id=${encodeURIComponent(id)}">${esc(n)}</a> <span class="muted num">${esc(d || '')}</span></li>`).join('')}</ul>`
+      : '<p class="muted">沒有提案或連署紀錄。</p>';
   } catch (err) {
     missingData($('props'), err);
   }
-}
-
-function pct(x) {
-  return x === null || x === undefined ? '—' : `${(x * 100).toFixed(1)}%`;
 }
 
 async function renderVoteStats(l, all) {

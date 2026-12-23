@@ -6,6 +6,7 @@
 //   - regression tests: tarot journal import XSS (a02c042), tarot quiz-stats injection,
 //     prototype-key URL hashes (#constructor) on the maps
 //   - the ancient-world what-if page plays rounds against a mock OpenAI-compatible API (/mock-llm/v1)
+//   - 立法院觀測站: every page shows its data; vote page counts match the tally
 //   - the horoscope site works at 360 px, from the keyboard and offline, with no request for birth data
 //   - the bus map (main, beta and gamma copies) explains a missing map instead of hanging; the
 //     main, beta and gamma analysis pages draw their result files
@@ -309,6 +310,53 @@ async function main() {
     const text = await p.evaluate(() => document.body.innerText);
     check(!/function Object|is not a function|\[object Object\]/.test(text), `${name}: page renders`);
     check(p.errors.length === 0, `${name}: no page errors ${p.errors.length ? JSON.stringify(p.errors.slice(0, 2)) : ''}`);
+  }
+
+  // ---- 立法院觀測站: every page renders its data with no page errors or CSP violations; member,
+  // vote and bill detail pages; the vote counts on a vote page match its tally.
+  {
+    const dataDir = path.join(ROOT, 'legislative', 'data');
+    const read = (f) => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8'));
+    const legs = read('legislators-11.json').legislators;
+    const vidx = read('votes/index-11.json');
+    const votes = read(`votes/11-${vidx.sessions[vidx.sessions.length - 1]}.json`).votes;
+    const meta = read('meta.json');
+    const bill = read(`bills-index/11-${meta.bills.sessions.filter((x) => x !== 'x').pop()}.json`).bills[0];
+    const member = legs.find((l) => !l.endDate && l.seatType === '區域') || legs[0];
+    const vote = votes.find((v) => v.parseQuality === 'ok') || votes[0];
+    const pages = [
+      ['legislative home', 'legislative/', '#votes table'],
+      ['legislative members', 'legislative/members/', '#members .member'],
+      ['legislative member', `legislative/members/?id=${encodeURIComponent(member.id)}`, '#votestats .stat'],
+      ['legislative votes', 'legislative/votes/', '#votes tr'],
+      ['legislative vote', `legislative/votes/?id=${encodeURIComponent(vote.voteId)}`, '#detail .names a'],
+      ['legislative network', 'legislative/network/', '#plot circle'],
+      ['legislative bills', 'legislative/bills/', '#bills tr'],
+      ['legislative bill', `legislative/bills/?id=${encodeURIComponent(bill.i)}`, '#detail dl'],
+      ['legislative about', 'legislative/about/', 'main h1'],
+      ['legislative unknown member', 'legislative/members/?id=constructor', '#detail .notice'],
+    ];
+    for (const [name, url, sel] of pages) {
+      p = await page();
+      await p.goto(base + url);
+      const ok = await p.waitForSelector(sel, { timeout: 15000 }).then(() => true, () => false);
+      check(ok, `${name}: shows ${sel}`);
+      clean(p, name);
+    }
+    p = await page();
+    await p.goto(base + `legislative/votes/?id=${encodeURIComponent(vote.voteId)}`);
+    await p.waitForSelector('#detail .names a');
+    const counts = await p.evaluate(() => [...document.querySelectorAll('#detail h3')].map((h) => h.textContent));
+    const yes = (counts.find((t) => t.startsWith('贊成')) || '').match(/（(\d+)）/);
+    check(yes && Number(yes[1]) === vote.tally.yes, `legislative vote: yes list matches the tally (${counts})`);
+    clean(p, 'legislative vote counts');
+    p = await page();
+    await p.setViewportSize({ width: 360, height: 740 });
+    await p.goto(base + 'legislative/members/');
+    await p.waitForSelector('#members .member');
+    const wide = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    check(!wide, 'legislative members: no sideways scroll at 360 px');
+    clean(p, 'legislative members 360px');
   }
 
   // ---- ui-reference: on a phone-width screen the filter chips scroll inside their row, not the page

@@ -106,6 +106,24 @@ class VoteBlocks(unittest.TestCase):
         vote = parse_votes(text, roster_3110())[0]
         self.assertEqual(vote["parseQuality"], "count-mismatch")
 
+    def test_missing_category_headers_split_by_counts(self):
+        text = ("表決結果名單：\n會議名稱：立法院第11屆第6會期第7次會議\n"
+                "表決結果：出席人數：3　　贊成人數：2　　反對人數：1　　棄權人數：0\n"
+                "彭紹瑾　　陳振盛　　周清玉\n\n主席：散會。\n")
+        vote = parse_votes(text, roster_3110())[0]
+        self.assertEqual(vote["parseQuality"], "inferred-split")
+        self.assertEqual(vote["ballots"], {"彭紹瑾": "Y", "陳振盛": "Y", "周清玉": "N"})
+
+    def test_category_without_stated_count(self):
+        text = "表決結果名單：\n贊成：\n彭紹瑾　　陳振盛\n反對：\n周清玉\n棄權：\n\n主席：散會。\n"
+        vote = parse_votes(text, roster_3110())[0]
+        self.assertEqual(vote["tally"]["abstain"], 0)
+        self.assertEqual(vote["tally"]["yes"], 2)
+        self.assertEqual(vote["issues"].get("uncheckedCounts"), ["贊成", "反對"])
+
+    def test_mention_without_list_is_not_a_vote(self):
+        self.assertEqual(parse_votes("表決結果名單附後。\n主席：散會。\n", roster_3110()), [])
+
     def test_motion_types(self):
         self.assertEqual(classify_motion("贊成國民黨黨團再修正動議"), "re-amendment")
         self.assertEqual(classify_motion("贊成民進黨黨團修正動議"), "amendment")

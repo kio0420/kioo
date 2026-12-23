@@ -84,3 +84,21 @@ export function resultTag(r) {
   return '<span class="status">—</span>';
 }
 
+
+// ---- 議案 ----
+// 和 legislative/pipeline/build.py 的 bucket_of() 相同的雜湊
+export function billBucket(id) {
+  let h = 0;
+  for (const ch of String(id)) h = (h * 31 + ch.codePointAt(0)) % 1000003;
+  return String(h % 64).padStart(2, '0');
+}
+
+export async function billSessions() {
+  const meta = await loadJson('meta.json');
+  return (meta.bills?.sessions || []).filter((s) => s !== 'x').map(Number).sort((a, b) => a - b);
+}
+
+export async function loadBillIndex(session) {
+  const data = await loadJson(`bills-index/${TERM}-${session}.json`);
+  return data.bills.map((b) => ({ ...b, s: session }));
+}

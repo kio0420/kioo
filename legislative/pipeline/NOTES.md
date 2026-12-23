@@ -11,6 +11,8 @@ LYAPI 的 OpenAPI 文件存在 `probe/swagger.yaml`。下面是整理後的結�
   `supported_filter_fields`，部分端點還有 `output_fields`。**資料放在以端點命名的 list 欄位**
   （`legislators`、`bills`、`meets`、`gazettes`、`gazetteagendas`…）。`id_fields` 等也是 list，判斷資料欄位時要排除。
 - 分頁：`page`（從 1 開始）＋`limit`。`limit=200` 可一次拿完 123 位委員。
+- **只能翻到第 10,000 筆**：`/bills?屆=11&page=101&limit=100` 回 413「錯誤，請縮小查詢範圍或調整分頁參數後重試」。議案要依會期分開抓（每個會期都少於 1 萬筆）。
+- 帶 `output_fields`（含議案流程）時議案列表很慢，一頁 100 筆約 6 秒；全部重抓約 25 分鐘，所以每天只抓最近有進度的。
 - 篩選：只接受 `supported_filter_fields` 列出的欄位，不認得的參數會被**默默忽略**（例：`gazette_agendas` 給 `類別代碼=3` 沒有作用，`filter` 只剩 `屆`）。
 - `output_fields`：陣列參數（重複帶 `output_fields=欄位`），議案列表預設不含 `議案流程`、`連署人`，要用它指定。
 
@@ -36,7 +38,8 @@ LYAPI 的 OpenAPI 文件存在 `probe/swagger.yaml`。下面是整理後的結�
 - **9 位委員沒有 `歷屆立法委員編號`**（多半是遞補的不分區委員）。這些人的 id 暫用 `L11-姓名`，其他人用 `L11-{編號}`。
 - 名冊用的異體字照公報寫法（`謝衣鳯`、`陳秀寳`），兩邊一致，比對不需轉換。
 - 原住民委員名冊寫成 `伍麗華Saidhai‧Tahovecahe`，公報寫 `伍麗華Saidhai Tahovecahe`；解析時去掉羅馬拼音只比漢字。
-- 委員會紀錄的章節 `類別代碼` 是 3、`section` 是委員會名稱。院會紀錄的判斷規則在 `votes_build.py` 的 `is_plenary()`，各類別的實際分布在 `probe/agenda-sections-11.json`。
+- 章節的 `類別代碼`（第 11 屆共 3,747 個章節）：1 院會（1,103，`section` 多半是空的，少數是「院會紀錄」）、3 委員會（1,602）、4（274）、7（195，含勘誤）、5（116，含議事錄）、2（101，含國是論壇）、8 黨團協商（270）。`section` 大多是空的，不能只靠它判斷。分布存在 `probe/agenda-sections-11.json`。
+- 處理後文件裡也會出現只是「提到」表決結果名單、底下沒有名單的段落（第一次只靠案由判斷時撈到 103 個這種假表決），解析時要排除。
 - `處理後公報網址` 給 html、tikahtml、txt 等格式（`https://v2.ly.govapi.tw/gazette_agenda_doc/{編號}/txt`）。**文件編號和章節編號差一號**（章節 `1159303_00001` 的文件是 `…_00002`），一律用欄位給的網址，不自己組。
 
 ## 公報表決格式（第 11 屆）

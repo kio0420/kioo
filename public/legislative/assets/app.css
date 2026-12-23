@@ -98,3 +98,8 @@ footer.site{border-top:1px solid var(--rule);color:var(--muted);font-size:13px;p
 .names a{text-decoration:none;color:var(--ink);margin-right:10px;white-space:nowrap}
 h3{font-size:16px;margin:20px 0 8px}
 code{font-size:12px;word-break:break-all}
+#plot{width:100%;height:auto;display:block}
+#plot .axis{stroke:var(--rule2);stroke-width:1}
+#plot .axis-label{fill:var(--muted);font-size:12px}
+#plot .dot{fill:var(--pc,var(--other));fill-opacity:.8;stroke:var(--card);stroke-width:1.5}
+#plot a:hover .dot,#plot a:focus .dot{stroke:var(--ink);stroke-width:2}

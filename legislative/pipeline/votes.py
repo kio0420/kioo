@@ -91,6 +91,10 @@ def find_vote_blocks(text):
                     block["meta"]["表決議題"] = (block["meta"].get("表決議題", "") + " " + ln.strip()).strip()
                     j += 1
                     continue
+            if current is None and block["meta"].get("counts") and NAME_LINE.match(ln):
+                # 少數文件漏了「贊成：」等標題，名單直接接在人數後面（交給 parse_votes 依人數切）
+                current = "_unlabeled"
+                block["categories"][current] = {"count": None, "text": ""}
             if current and NAME_LINE.match(ln):
                 block["categories"][current]["text"] += ln + "\n"
                 j += 1
@@ -202,9 +206,29 @@ def parse_votes(text, roster: Roster):
         unknown = []
         ambiguous = []
         mismatch = []
+        unchecked = []
         tally = {}
-        for cat, data in block["categories"].items():
-            names, unk = split_names(data["text"], roster)
+        inferred = False
+        cats = dict(block["categories"])
+        if "_unlabeled" in cats:
+            # 沒有類別標題：照公報固定順序（贊成、反對、棄權）依各類人數切開，標成需人工檢查
+            names, unk = split_names(cats.pop("_unlabeled")["text"], roster)
+            counts = block["meta"].get("counts", {})
+            want = [counts.get("yes") or 0, counts.get("no") or 0, counts.get("abstain") or 0]
+            if not unk and sum(want) == len(names):
+                start = 0
+                for cat, k in zip(("贊成", "反對", "棄權"), want):
+                    cats[cat] = {"count": k, "names": names[start:start + k]}
+                    start += k
+                inferred = True
+            else:
+                unknown += unk
+                mismatch.append({"category": "無標題", "stated": sum(want), "parsed": len(names)})
+        for cat, data in cats.items():
+            if "names" in data:
+                names, unk = data["names"], []
+            else:
+                names, unk = split_names(data["text"], roster)
             names_by_cat[cat] = names
             unknown += unk
             code = VOTE_CODE[cat]
@@ -215,7 +239,9 @@ def parse_votes(text, roster: Roster):
                 else:
                     ambiguous.append(name)
             key = {"贊成": "yes", "反對": "no", "棄權": "abstain"}[cat]
-            tally[key] = data["count"]
+            tally[key] = data["count"] if data["count"] is not None else len(names)
+            if data["count"] is None and names:
+                unchecked.append(cat)  # 公報沒寫這類的人數，無法交叉驗證
             listed = len(names) + len(unk)
             if data["count"] is not None and data["count"] != len(names):
                 mismatch.append({"category": cat, "stated": data["count"], "parsed": len(names),
@@ -230,6 +256,8 @@ def parse_votes(text, roster: Roster):
         quality = "ok"
         if unknown or ambiguous:
             quality = "unknown-names"
+        if inferred:
+            quality = "inferred-split"
         if mismatch or block["countErrors"]:
             quality = "count-mismatch"
         motion = block["meta"].get("表決議題") or _motion_text(block["context"])
@@ -249,7 +277,8 @@ def parse_votes(text, roster: Roster):
             "issues": {k: v for k, v in {
                 "unknownNames": unknown, "ambiguousNames": ambiguous,
                 "countMismatch": mismatch, "duplicateNames": dup,
-                "unreadableCounts": block["countErrors"]}.items() if v},
+                "unreadableCounts": block["countErrors"], "uncheckedCounts": unchecked,
+                "noCategoryHeaders": inferred}.items() if v},
         })
     return out
 

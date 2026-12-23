@@ -1,4 +1,6 @@
-import { TERM, esc, loadJson, missingData, param, showUpdated } from './common.js';
+import {
+  TERM, billBucket, billSessions, esc, loadBillIndex, loadJson, missingData, param, showUpdated,
+} from './common.js';
 
 showUpdated(document.getElementById('updated'));
 
@@ -47,64 +49,93 @@ function filter(all) {
   renderPage();
 }
 
-async function renderDetail(index, id) {
+async function renderDetail(id) {
   $('list').hidden = true;
   const el = $('detail');
   el.hidden = false;
-  const entry = index.find((b) => b.i === id);
-  if (!entry) {
+  let bill;
+  try {
+    const shard = await loadJson(`bills/${TERM}-${billBucket(id)}.json`);
+    bill = shard.bills.find((b) => b.id === id);
+  } catch (err) {
+    missingData(el, err);
+    return;
+  }
+  if (!bill) {
     el.innerHTML = '<p class="notice">找不到這個議案。</p><p><a href="./">回議案列表</a></p>';
     return;
   }
-  let bill = entry;
-  try {
-    const shard = await loadJson(`bills/${TERM}-${entry.s ?? 'x'}.json`);
-    bill = shard.bills.find((b) => b.id === id) || entry;
-  } catch { /* 只顯示索引裡的欄位 */ }
-  document.title = `${bill.name || entry.n}｜立法院觀測站`;
+  document.title = `${bill.name}｜立法院觀測站`;
   const flow = (bill.flow || []).map((f) => `<li><span class="d num">${esc(f.date || '')}</span>${esc(f.status || '')}`
     + `${f.where ? ` <span class="muted">（${esc(f.where)}）</span>` : ''}</li>`).join('');
   const people = (list) => (list || []).map(esc).join('、') || '—';
   el.innerHTML = `<p><a href="./">← 議案列表</a></p>
-<h1>${esc(bill.name || entry.n)}</h1>
-<p class="lead">${statusTag(bill.status || entry.st)}</p>
+<h1>${esc(bill.name)}</h1>
+<p class="lead">${statusTag(bill.status)}</p>
 <div class="card"><dl class="kv">
 <dt>議案編號</dt><dd class="num">${esc(id)}</dd>
-<dt>會期</dt><dd>${esc(bill.session ?? entry.s ?? '—')}</dd>
-<dt>類別</dt><dd>${esc(bill.type || entry.t || '—')}</dd>
-<dt>來源</dt><dd>${esc(bill.source || entry.src || '—')}</dd>
-<dt>提案</dt><dd>${people(bill.proposer || (entry.p ? [entry.p] : []))}</dd>
+<dt>會期</dt><dd>${esc(bill.session ?? '—')}</dd>
+<dt>類別</dt><dd>${esc(bill.type || '—')}</dd>
+<dt>來源</dt><dd>${esc(bill.source || '—')}</dd>
+<dt>提案日期</dt><dd class="num">${esc(bill.proposedDate || '—')}</dd>
+<dt>提案</dt><dd>${people(bill.proposer)}</dd>
 <dt>連署</dt><dd>${people(bill.cosigners)}</dd>
 <dt>相關法律</dt><dd class="num">${people(bill.lawIds)}</dd>
 </dl></div>
 <h2>審議歷程</h2>
 ${flow ? `<ol class="timeline">${flow}</ol>` : '<p class="muted">沒有歷程資料</p>'}
-<h2>相關表決</h2><p class="notice">開發中：公報表決解析接上後，這裡會列出每條修正動議的結果與各黨票數。</p>`;
+<h2>相關表決</h2><p class="notice">開發中：表決和議案的對應還沒做，之後這裡會列出每條修正動議的結果與各黨票數。</p>`;
+}
+
+let all = [];
+const loaded = new Map();
+
+async function loadSessions(list) {
+  await Promise.all(list.filter((s) => !loaded.has(s)).map(async (s) => loaded.set(s, await loadBillIndex(s))));
+  all = list.flatMap((s) => loaded.get(s));
+  all.sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+  const statuses = [...new Set(all.map((b) => b.st).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+  const sources = [...new Set(all.map((b) => b.src).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+  for (const [sel, vals] of [[$('status'), statuses], [$('source'), sources]]) {
+    const keep = sel.value;
+    sel.length = 1;
+    fillSelect(sel, vals);
+    sel.value = vals.includes(keep) ? keep : '';
+  }
 }
 
 async function main() {
-  let data;
+  const id = param('id');
+  if (id) {
+    renderDetail(id);
+    return;
+  }
+  let sessions;
   try {
-    data = await loadJson(`bills-${TERM}-index.json`);
+    sessions = await billSessions();
   } catch (err) {
     missingData($('list'), err);
     return;
   }
-  const all = data.bills;
-  const id = param('id');
-  if (id) {
-    renderDetail(all, id);
-    return;
-  }
-  const uniq = (f) => [...new Set(all.map(f).filter((v) => v !== null && v !== undefined && v !== ''))];
-  fillSelect($('session'), uniq((b) => String(b.s)).sort((a, b) => a - b), (v) => `第 ${v} 會期`);
-  fillSelect($('status'), uniq((b) => b.st).sort((a, b) => a.localeCompare(b, 'zh-Hant')));
-  fillSelect($('source'), uniq((b) => b.src).sort((a, b) => a.localeCompare(b, 'zh-Hant')));
+  // 議案很多，預設只載入最新會期；選「全部」才載入所有會期
+  const sel = $('session');
+  sel.options[0].textContent = '全部會期';
+  fillSelect(sel, sessions.map(String), (v) => `第 ${v} 會期`);
+  sel.value = String(sessions[sessions.length - 1]);
   const q = param('q');
-  if (q) $('q').value = q;
-  for (const k of ['q', 'session', 'status', 'source']) $(k).addEventListener('input', () => filter(all));
+  if (q) {
+    $('q').value = q;
+    sel.value = '';
+  }
+  const refresh = async () => {
+    $('count').textContent = '載入中…';
+    await loadSessions(sel.value ? [Number(sel.value)] : sessions);
+    filter(all);
+  };
+  sel.addEventListener('input', refresh);
+  for (const k of ['q', 'status', 'source']) $(k).addEventListener('input', () => filter(all));
   $('prev').addEventListener('click', () => { pageNo -= 1; renderPage(); scrollTo(0, 0); });
   $('next').addEventListener('click', () => { pageNo += 1; renderPage(); scrollTo(0, 0); });
-  filter(all);
+  await refresh();
 }
 main();

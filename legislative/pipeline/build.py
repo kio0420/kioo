@@ -171,6 +171,26 @@ def normalize_bill(raw):
     }
 
 
+BUCKETS = 64
+
+
+def bucket_of(bill_id):
+    """議案編號的簡單字串雜湊，前端 assets/common.js 的 billBucket() 必須一樣。"""
+    h = 0
+    for ch in str(bill_id):
+        h = (h * 31 + ord(ch)) % 1000003
+    return h % BUCKETS
+
+
+def short_name(name):
+    """列表用的議案名稱：去掉外層引號和「，請審議案。」這類固定結尾。"""
+    s = (name or "").strip()
+    s = re.sub(r"[，,]?\s*請(?:審議|查照|公決|同意)[^，。]*[。]?$", "", s)
+    if s.startswith("「") and s.endswith("」"):
+        s = s[1:-1]
+    return s
+
+
 def write_json(path, data, compact=True):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
@@ -246,15 +266,25 @@ def load_bill_shards(out, term):
     return bills
 
 
-def build(term, out, max_bill_pages, full=False):
+def build(term, out, max_bill_pages, full=False, offline=False):
     c = Client()
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     meta = {"generatedAt": now, "term": term, "source": "LYAPI v2 (ly.govapi.tw)", "warnings": [],
             "sourceFields": {}}
 
-    raw_leg, leg_meta = c.list_all("/legislators", {"屆": term}, limit=100)
-    meta["sourceFields"]["legislators"] = field_names(raw_leg)
+    if offline:  # 只用現有資料重新產生輸出檔（開發用，連不上 API 時）
+        with open(os.path.join(out, "meta.json"), encoding="utf-8") as f:
+            meta = json.load(f)
+        meta["generatedAt"] = now
+        raw_leg, leg_meta = [], meta["legislators"]["api"]
+    else:
+        raw_leg, leg_meta = c.list_all("/legislators", {"屆": term}, limit=100)
+    if raw_leg:
+        meta["sourceFields"]["legislators"] = field_names(raw_leg)
     legs = [normalize_legislator(r, term) for r in raw_leg]
+    if offline:
+        with open(os.path.join(out, f"legislators-{term}.json"), encoding="utf-8") as f:
+            legs = json.load(f)["legislators"]
     aliases = load_aliases()
     for lg in legs:
         lg["aliases"] = aliases.get(lg["name"], [])
@@ -269,15 +299,18 @@ def build(term, out, max_bill_pages, full=False):
     meta["legislators"] = {"count": len(legs), "api": leg_meta}
 
     existing = {} if full else load_bill_shards(out, term)
-    if existing:
+    if offline:
+        raw_bills, bill_meta = [], meta["bills"]["fetch"]
+    elif existing:
         last = max((x.get("lastDate") or "") for x in existing.values())
         cutoff = (dt.date.fromisoformat(last[:10]) - dt.timedelta(days=7)).isoformat() if last else "0000"
         raw_bills, bill_meta = fetch_bills_recent(c, term, cutoff, meta)
     else:
         raw_bills, bill_meta = fetch_bills_full(c, term, max_bill_pages, meta)
-    meta["sourceFields"]["bills"] = field_names(raw_bills)
-    flows = [st for r in raw_bills for st in (r.get("議案流程") or [])[:1] if isinstance(st, dict)]
-    meta["sourceFields"]["billFlow"] = field_names(flows)
+    if raw_bills:
+        meta["sourceFields"]["bills"] = field_names(raw_bills)
+        flows = [st for r in raw_bills for st in (r.get("議案流程") or [])[:1] if isinstance(st, dict)]
+        meta["sourceFields"]["billFlow"] = field_names(flows)
     merged = dict(existing)
     for r in raw_bills:
         nb = normalize_bill(r)
@@ -285,15 +318,42 @@ def build(term, out, max_bill_pages, full=False):
             merged[nb["id"]] = nb
     bills = list(merged.values())
     bills.sort(key=lambda b: (b["lastDate"] or "", b["id"]), reverse=True)
-    # 列表頁用的精簡索引；完整歷程依會期拆檔，點開法案時才載入
-    index = [{"i": b["id"], "n": b["name"], "s": b["session"], "st": b["status"], "d": b["lastDate"],
-              "t": b["type"], "src": b["source"], "p": (b["proposer"] or [None])[0]} for b in bills]
-    write_json(os.path.join(out, f"bills-{term}-index.json"), {"term": term, "bills": index})
+    # 列表頁用的精簡索引依會期拆檔；完整資料（歷程、連署人）依議案編號雜湊分成 BUCKETS 份，
+    # 點開議案時只載入那一份（前端 bills.js 用同一個雜湊）
     by_session = {}
     for b in bills:
         by_session.setdefault(str(b["session"] or "x"), []).append(b)
+    idx_dir = os.path.join(out, "bills-index")
     for s, lst in by_session.items():
-        write_json(os.path.join(out, "bills", f"{term}-{s}.json"), {"term": term, "session": s, "bills": lst})
+        write_json(os.path.join(idx_dir, f"{term}-{s}.json"),
+                   {"term": term, "session": s, "bills": [
+                       {"i": x["id"], "n": short_name(x["name"]), "st": x["status"], "d": x["lastDate"],
+                        "src": x["source"], "p": (x["proposer"] or [None])[0]} for x in lst]})
+    buckets = {}
+    for b in bills:
+        buckets.setdefault(bucket_of(b["id"]), []).append({k: v for k, v in b.items() if k != "term"})
+    detail_dir = os.path.join(out, "bills")
+    for name in os.listdir(detail_dir) if os.path.isdir(detail_dir) else []:
+        os.remove(os.path.join(detail_dir, name))  # 舊的分檔方式
+    for k, lst in buckets.items():
+        lst.sort(key=lambda x: x["id"])
+        write_json(os.path.join(detail_dir, f"{term}-{k:02d}.json"), {"term": term, "bills": lst})
+    # 委員頁用：每位委員擔任第一提案人與連署的議案數、最近 15 件提案
+    proposals = {}
+    for b in bills:
+        for k, who in enumerate(b["proposer"] or []):
+            p = proposals.setdefault(who, {"first": 0, "co": 0, "recent": []})
+            if k == 0:
+                p["first"] += 1
+                p["recent"].append([b["id"], short_name(b["name"]), b["lastDate"]])
+        for who in b["cosigners"] or []:
+            proposals.setdefault(who, {"first": 0, "co": 0, "recent": []})["co"] += 1
+    for p in proposals.values():
+        p["recent"] = sorted(p["recent"], key=lambda r: r[2] or "", reverse=True)[:15]
+    write_json(os.path.join(out, f"bills-by-person-{term}.json"), proposals)
+    old_index = os.path.join(out, f"bills-{term}-index.json")
+    if os.path.exists(old_index):
+        os.remove(old_index)
     meta["bills"] = {"count": len(bills), "sessions": sorted(by_session), "fetch": bill_meta}
     write_json(os.path.join(out, "meta.json"), meta, compact=False)
     print(f"::notice::legislators {len(legs)}, bills {len(bills)} ({bill_meta}), requests {c.requests}")
@@ -305,9 +365,10 @@ def main():
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--max-bill-pages", type=int, default=100)
     ap.add_argument("--full", action="store_true", help="議案全部重抓（預設只抓最近有進度的）")
+    ap.add_argument("--offline", action="store_true", help="不連網，只用現有資料重新產生輸出檔")
     a = ap.parse_args()
     try:
-        build(a.term, a.out, a.max_bill_pages, a.full)
+        build(a.term, a.out, a.max_bill_pages, a.full, a.offline)
     except Exception as e:  # noqa: BLE001 - 讓錯誤出現在 Actions 的註記裡
         print(f"::error::build failed: {e!r}")
         raise
