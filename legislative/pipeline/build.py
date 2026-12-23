@@ -1,0 +1,255 @@
+"""M1：抓第 N 屆委員名冊與議案，整理成前端用的靜態 JSON。
+
+用法：python3 -I legislative/pipeline/build.py [--term 11] [--out public/legislative/data]
+
+LYAPI 的欄位名稱還沒全部實測確認，所以每個欄位都列出幾個候選名稱（pick()）；
+抓到的原始欄位清單寫進 meta.json 的 sourceFields，方便對照 NOTES.md 修正。
+"""
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from cnnum import cn_to_int  # noqa: E402
+from lyapi import Client  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+DEFAULT_OUT = os.path.join(ROOT, "public", "legislative", "data")
+OVERRIDES = os.path.join(ROOT, "legislative", "overrides")
+
+
+def pick(d, *keys, default=None):
+    for k in keys:
+        if isinstance(d, dict) and d.get(k) not in (None, "", []):
+            return d[k]
+    return default
+
+
+def as_list(v):
+    if v is None:
+        return []
+    if isinstance(v, list):
+        return v
+    if isinstance(v, str):
+        return [x for x in re.split(r"[;；,，、\s]+", v) if x]
+    return [v]
+
+
+def date_only(v):
+    if not v:
+        return None
+    s = str(v)
+    m = re.match(r"(\d{4})[-/](\d{1,2})[-/](\d{1,2})", s)
+    if m:
+        return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    m = re.match(r"(\d{2,3})[-/.](\d{1,2})[-/.](\d{1,2})", s)  # 民國年
+    if m:
+        return f"{int(m.group(1)) + 1911}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    return s
+
+
+# ---- 委員 ----
+
+DISTRICT = re.compile(r"^(?P<county>\S+?[市縣])第?(?P<no>[0-9０-９一二三四五六七八九十]+)?選(?:舉)?區$")
+
+
+def seat_and_district(district):
+    """選區名稱 → (席次類型, 縣市, 選區號碼, districtCode)。代碼對應九合一地圖的縣市名稱鍵。"""
+    d = (district or "").strip()
+    if not d:
+        return None, None, None, None
+    if "不分區" in d or "僑居" in d:
+        return "不分區", None, None, None
+    if "平地原住民" in d:
+        return "平地原住民", None, None, None
+    if "山地原住民" in d:
+        return "山地原住民", None, None, None
+    d = d.replace("台", "臺")
+    m = DISTRICT.match(d)
+    if not m:
+        return "區域", None, None, None
+    county = m.group("county")
+    no = m.group("no")
+    no = cn_to_int(no) if no else 1  # 只有一席的縣市（例：臺東縣選舉區）
+    return "區域", county, no, f"{county}-{no:02d}"
+
+
+def committees_of(raw):
+    """委員會欄位常見格式：「第11屆第1會期：內政委員會」。回傳 [{session, name}]。"""
+    out = []
+    for item in as_list(pick(raw, "委員會", "committees")):
+        s = item if isinstance(item, str) else json.dumps(item, ensure_ascii=False)
+        m = re.search(r"第\s*(\d+)\s*屆第\s*(\d+)\s*會期[：:]\s*(.+)", s)
+        if m:
+            out.append({"session": int(m.group(2)), "name": m.group(3).strip()})
+        else:
+            out.append({"session": None, "name": s})
+    return out
+
+
+def normalize_legislator(raw, term):
+    name = pick(raw, "委員姓名", "姓名", "name")
+    pid = pick(raw, "歷屆立法委員編號", "personId")
+    district = pick(raw, "選區名稱", "選區", "district")
+    seat, county, no, code = seat_and_district(district)
+    try:
+        pid_int = int(pid) if pid is not None else None
+    except (TypeError, ValueError):
+        pid_int = None
+    lid = f"L{term}-{pid_int:04d}" if pid_int is not None else f"L{term}-{name}"
+    leave = pick(raw, "離職日期", "離職日")
+    return {
+        "id": lid,
+        "personId": pid_int,
+        "term": term,
+        "name": name,
+        "englishName": pick(raw, "委員英文姓名", "英文姓名"),
+        "aliases": [],
+        "gender": pick(raw, "性別"),
+        "party": pick(raw, "黨籍", "party"),
+        "caucus": pick(raw, "黨團", "caucus"),
+        "seatType": seat,
+        "district": district,
+        "county": county,
+        "districtNo": no,
+        "districtCode": code,
+        "startDate": date_only(pick(raw, "到職日", "到職日期")),
+        "endDate": date_only(leave),
+        "leaveReason": pick(raw, "離職原因"),
+        "committees": committees_of(raw),
+        "photo": pick(raw, "照片位址", "照片", "picUrl"),
+    }
+
+
+def load_aliases():
+    """overrides/aliases.json：{"姓名": ["別名", ...]}，給表決解析對名字用。"""
+    path = os.path.join(OVERRIDES, "aliases.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+
+
+# ---- 議案 ----
+
+def normalize_bill(raw):
+    flow = []
+    for st in as_list(pick(raw, "議案流程", "流程", "progress")):
+        if not isinstance(st, dict):
+            flow.append({"status": str(st)})
+            continue
+        dates = pick(st, "日期", "date")
+        if isinstance(dates, list):
+            dates = dates[0] if dates else None
+        flow.append({
+            "date": date_only(dates),
+            "status": pick(st, "狀態", "status"),
+            "session": pick(st, "會期"),
+            "where": pick(st, "院會/委員會", "會議", "meet"),
+            "meetId": pick(st, "會議代碼"),
+        })
+    proposer = pick(raw, "提案人", "提案委員", "提案單位/提案委員", "提案單位")
+    return {
+        "id": str(pick(raw, "議案編號", "billNo", default="")),
+        "name": pick(raw, "議案名稱", "名稱", "title"),
+        "term": pick(raw, "屆"),
+        "session": pick(raw, "會期"),
+        "type": pick(raw, "議案類別", "類別"),
+        "source": pick(raw, "提案來源", "來源"),
+        "proposer": proposer if isinstance(proposer, list) else as_list(proposer),
+        "cosigners": as_list(pick(raw, "連署人", "連署委員")),
+        "status": pick(raw, "議案狀態", "狀態", "status"),
+        "lastDate": date_only(pick(raw, "最新進度日期", "最新進度", "日期")),
+        "proposedDate": date_only(pick(raw, "提案日期", "first_time")),
+        "lawIds": as_list(pick(raw, "法律編號", "lawIds")),
+        "flow": flow,
+    }
+
+
+def write_json(path, data, compact=True):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        if compact:
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        else:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def field_names(items):
+    keys = {}
+    for it in items:
+        if isinstance(it, dict):
+            for k in it:
+                keys[k] = keys.get(k, 0) + 1
+    return keys
+
+
+def build(term, out, max_bill_pages):
+    c = Client()
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    meta = {"generatedAt": now, "term": term, "source": "LYAPI v2 (ly.govapi.tw)", "warnings": [],
+            "sourceFields": {}}
+
+    raw_leg, leg_meta = c.list_all("/legislators", {"屆": term}, limit=100)
+    meta["sourceFields"]["legislators"] = field_names(raw_leg)
+    legs = [normalize_legislator(r, term) for r in raw_leg]
+    aliases = load_aliases()
+    for lg in legs:
+        lg["aliases"] = aliases.get(lg["name"], [])
+    legs.sort(key=lambda x: (x["seatType"] or "", x["county"] or "", x["districtNo"] or 0, x["name"] or ""))
+    ids = [lg["id"] for lg in legs]
+    if len(set(ids)) != len(ids):
+        meta["warnings"].append("duplicate legislator ids")
+    if not legs:
+        raise SystemExit("no legislators returned; see probe report")
+    write_json(os.path.join(out, f"legislators-{term}.json"),
+               {"term": term, "legislators": legs}, compact=False)
+    meta["legislators"] = {"count": len(legs), "api": leg_meta}
+
+    raw_bills, bill_meta = c.list_all("/bills", {"屆": term}, limit=100, max_pages=max_bill_pages)
+    meta["sourceFields"]["bills"] = field_names(raw_bills)
+    bills = [normalize_bill(r) for r in raw_bills]
+    bills = [b for b in bills if b["id"]]
+    seen = set()
+    uniq = []
+    for b in bills:
+        if b["id"] not in seen:
+            seen.add(b["id"])
+            uniq.append(b)
+    bills = uniq
+    bills.sort(key=lambda b: (b["lastDate"] or "", b["id"]), reverse=True)
+    # 列表頁用的精簡索引；完整歷程依會期拆檔，點開法案時才載入
+    index = [{"i": b["id"], "n": b["name"], "s": b["session"], "st": b["status"], "d": b["lastDate"],
+              "t": b["type"], "src": b["source"], "p": (b["proposer"] or [None])[0]} for b in bills]
+    write_json(os.path.join(out, f"bills-{term}-index.json"), {"term": term, "bills": index})
+    by_session = {}
+    for b in bills:
+        by_session.setdefault(str(b["session"] or "x"), []).append(b)
+    for s, lst in by_session.items():
+        write_json(os.path.join(out, "bills", f"{term}-{s}.json"), {"term": term, "session": s, "bills": lst})
+    meta["bills"] = {"count": len(bills), "sessions": sorted(by_session), "api": bill_meta,
+                     "truncated": bool(bill_meta.get("total") and len(raw_bills) < int(bill_meta["total"]))}
+    write_json(os.path.join(out, "meta.json"), meta, compact=False)
+    print(f"::notice::legislators {len(legs)}, bills {len(bills)} (api total {bill_meta.get('total')}), "
+          f"requests {c.requests}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--term", type=int, default=11)
+    ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--max-bill-pages", type=int, default=600)
+    a = ap.parse_args()
+    build(a.term, a.out, a.max_bill_pages)
+
+
+if __name__ == "__main__":
+    main()
