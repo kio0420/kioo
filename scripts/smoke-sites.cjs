@@ -663,6 +663,35 @@ async function main() {
   await shot(q, 'dict-1280');
   await rm.close();
 
+  // ---- government simulator: a whole year on a 375 px phone, then resume from the browser save
+  p = await page();
+  await p.setViewportSize({ width: 375, height: 740 });
+  const wide = () => p.evaluate(() => document.documentElement.scrollWidth);
+  await p.goto(base + 'government-sim/');
+  await p.waitForSelector('.hero');
+  check((await p.locator('.seat').count()) === 100, 'government-sim: 100 seats drawn');
+  await p.click('.presets button:nth-child(3)');
+  const sum = await p.evaluate(() => [...document.querySelectorAll('[id^="share-"]')].reduce((t, i) => t + Number(i.value), 0));
+  check(sum === 100, `government-sim: population adds up to 100 (${sum})`);
+  let widest = await wide();
+  await p.click('.hero .primary');
+  for (let m = 1; m <= 12; m++) {
+    await p.waitForSelector('.choose');
+    const cards = p.locator('.card');
+    for (let i = 0; i < 5; i++) await cards.nth(((await cards.count()) - 1) - i).click();
+    widest = Math.max(widest, await wide());
+    await p.click('.bar .primary');
+    await p.waitForSelector('.voices li');
+    widest = Math.max(widest, await wide());
+    if (m < 12) await p.click('.bar .primary');
+  }
+  check(/第 1 年 12 月月報/.test(await p.innerText('h1')), 'government-sim: played 12 months');
+  check(widest <= 375, `government-sim: no sideways scroll (${widest})`);
+  await p.reload();
+  await p.click('.hero .primary');
+  check(/第 1 年 12 月月報/.test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
+  clean(p, 'government-sim');
+
   await browser.close();
   server.close();
   if (failures.length) {

@@ -41,6 +41,8 @@ export function createGame(options: GameOptions): GameState {
     scheduled: [],
     eventModifiers: [],
     passedLaws: [],
+    proposals: [],
+    cooldown: {},
     history: [],
   };
 }

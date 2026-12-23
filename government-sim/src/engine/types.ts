@@ -4,7 +4,8 @@ export type GroupId = (typeof GROUPS)[number];
 export const PARTIES = ['ruling', 'ally', 'opposition', 'minor'] as const;
 export type PartyId = (typeof PARTIES)[number];
 
-export type Axis = 'economy' | 'authority';
+export const AXES = ['economy', 'authority'] as const;
+export type Axis = (typeof AXES)[number];
 export type Lean = Record<Axis, number>;
 
 export const STATS = ['trust', 'economy', 'treasury', 'liberty', 'stability', 'checks'] as const;
@@ -98,6 +99,10 @@ export interface GameState {
   scheduled: Scheduled[];
   eventModifiers: EventModifier[];
   passedLaws: string[];
+  /** 本月提案的政策 id；空陣列代表還沒抽卡 */
+  proposals: string[];
+  /** 政策 id → 冷卻結束、可以再次出現的月份 */
+  cooldown: Record<string, number>;
   history: { month: number; picks: string[] }[];
 }
 

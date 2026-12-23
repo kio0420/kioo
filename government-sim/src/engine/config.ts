@@ -4,6 +4,11 @@ import type { GroupId, GroupState, PartyId, PartyState, Stats } from './types';
 export const CONFIG = {
   saveVersion: 1,
   picksPerMonth: 5,
+  termMonths: 48,
+  /** 每月提案張數 */
+  proposals: { measure: 6, law: 3, reform: 1 },
+  /** 出現過的卡隔幾個月才會再出現 */
+  cooldownMonths: 12,
   /** 熱度消退：支持度每月往 neutral 靠近的比例，從第二個月起 */
   decay: { neutral: 50, rate: 0.05, fromMonth: 2 },
   /** 通過門檻（席）。規格原為改革 67 席，但預設國會永遠達不到，改為 57。 */
@@ -44,3 +49,11 @@ export const DEFAULT_STATS: Omit<Stats, 'trust'> = {
   stability: 65,
   checks: 75,
 };
+
+/** 四種人口預設。順序與名稱來自規格，後三種的數字是暫定值。 */
+export const POPULATION_PRESETS: { name: string; shares: Record<GroupId, number> }[] = [
+  { name: '均衡社會', shares: { labor: 30, middle: 25, youth: 15, rural: 15, public: 10, business: 5 } },
+  { name: '工業國', shares: { labor: 40, middle: 22, youth: 13, rural: 8, public: 8, business: 9 } },
+  { name: '農業國', shares: { labor: 22, middle: 15, youth: 13, rural: 38, public: 8, business: 4 } },
+  { name: '高齡軍公教國', shares: { labor: 22, middle: 25, youth: 8, rural: 18, public: 22, business: 5 } },
+];

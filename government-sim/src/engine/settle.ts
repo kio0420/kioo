@@ -1,11 +1,10 @@
 import { CONFIG } from './config';
 import { averageSupport } from './game';
 import { conditionHolds, schedulePolicy } from './schedule';
-import { GROUPS, STATS } from './types';
-import type { Axis, Change, GameState, GroupId, GroupState, MonthReport, Outcome, Policy, Stats, VoteResult } from './types';
+import { AXES, GROUPS, STATS } from './types';
+import type { Change, GameState, GroupId, GroupState, MonthReport, Outcome, Policy, Stats, VoteResult } from './types';
 import { alignment, vote } from './vote';
 
-const AXES: Axis[] = ['economy', 'authority'];
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 /** 群體對一項政策的實際反應：卡片數值加上法案與改革的立場加成。 */
@@ -24,6 +23,8 @@ function checkPicks(state: GameState, picks: Policy[]): void {
   if (new Set(picks.map((p) => p.id)).size !== picks.length) throw new Error('同一個月不能重複選同一項政策');
   const repeated = picks.find((p) => state.passedLaws.includes(p.id));
   if (repeated) throw new Error(`「${repeated.title}」已經通過，不能再選`);
+  const outside = picks.find((p) => state.proposals.length > 0 && !state.proposals.includes(p.id));
+  if (outside) throw new Error(`「${outside.title}」不在本月提案裡`);
 }
 
 /** 結算一個月。不修改傳入的狀態。 */
@@ -116,5 +117,6 @@ export function settleMonth(previous: GameState, picks: Policy[]): { state: Game
   state.eventModifiers = state.eventModifiers.filter((m) => m.until > month);
   state.history.push({ month, picks: picks.map((p) => p.id) });
   state.month = month + 1;
+  state.proposals = [];
   return { state, report: { month, votes, changes } };
 }

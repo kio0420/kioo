@@ -2,13 +2,16 @@
 
 單人回合制網頁遊戲：玩家每個月選五項政策，觀察人民、國會與國家如何改變。
 
-**目前進度：M1（規則引擎）。** 還沒有畫面，也不會出現在發布的網站上。
+**目前進度：M2（可玩版）。** 可以設定開局、每月選政策、看月報，並自動存檔。選舉、事件、政體變化與結局在 M3；題庫目前只有十張標準範例。
+
+網址：<https://kio0420.github.io/kioo/government-sim/>（站台總覽還沒有列出）
 
 | 資料夾 | 內容 |
 |---|---|
 | `src/engine/` | 遊戲規則，純函式，不含畫面程式 |
-| `content/policies/` | 政策卡（目前是十張標準範例） |
-| `tools/` | 題庫檢查 |
+| `src/ui/` | 開局設定、月報、選卡與存檔 |
+| `content/` | 政策卡與通用民意 |
+| `tools/` | 題庫檢查與自動模擬 |
 | `tests/` | 規則與檢查程式的測試 |
 
 ## 指令
@@ -18,7 +21,17 @@
 ```bash
 npx vitest run government-sim                  # 測試
 node government-sim/tools/check-content.mjs    # 檢查政策卡
+node government-sim/tools/simulate.mjs         # 自動玩很多局，看數值是否失衡
+npm run dev                                    # 開 /government-sim/ 試玩
 ```
+
+## 抽卡
+
+每月六張措施、三張法案、一張改革，出現過的卡冷卻 12 個月，通過的法案與改革不再出現。題庫不夠時先提早解除冷卻，法案與改革不足就用措施補滿，再不足就少給。
+
+## 存檔
+
+每次換頁自動存到瀏覽器的 `kioo.government-sim.save`，也能匯出成 JSON。`src/ui/save.ts` 會檢查內容，讀不懂的存檔一律拒絕。改變 `GameState` 的形狀時要調高 `CONFIG.saveVersion`。
 
 ## 每月結算順序
 

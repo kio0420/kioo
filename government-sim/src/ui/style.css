@@ -1,0 +1,121 @@
+/* 視覺來自公文：政策卡是卷宗，白色是措施、藍色是法案、紅色是重大改革；批准時蓋上「准」字章。 */
+:root {
+  color-scheme: light dark;
+  --bg: #e6ecec; --paper: #ffffff; --ink: #14252a; --muted: #4c5f64; --line: #c3cfd1;
+  --band: #123f49; --on-band: #ffffff; --band-muted: #b7d0d4;
+  --seal: #c22f1c; --law: #2b66a8; --up: #17694f; --down: #b02a18;
+  --ruling: #2f8c9a; --ally: #8ccbd1; --opposition: #e0a13a; --minor: #a678b8;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1a1d; --paper: #182a2e; --ink: #e8f0f0; --muted: #a3b7ba; --line: #35494e;
+    --band: #0a3039; --seal: #ff7a63; --law: #7fb2ec; --up: #6fd0ae; --down: #ff8f7c;
+  }
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2 { font-family: var(--serif); line-height: 1.25; text-wrap: balance; }
+h1:focus { outline: none; }
+h2 { font-size: 1.35rem; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--seal); outline-offset: 2px; }
+.hint, .finding { color: var(--muted); }
+.ok, .up { color: var(--up); } .no, .down { color: var(--down); }
+
+main { display: grid; gap: 20px; max-width: 760px; margin: 0 auto; padding: 20px 16px 120px; }
+.sheet { background: var(--paper); padding: 20px 16px; display: grid; gap: 12px; align-content: start; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.primary, .plain { min-height: 48px; padding: 8px 20px; border-radius: 4px; font-weight: 700; }
+.primary { background: var(--seal); border: 2px solid var(--seal); color: #fff; }
+.primary:disabled { background: transparent; color: var(--muted); border-color: var(--line); }
+.plain { background: transparent; border: 2px solid currentColor; }
+.notice { background: #ffd9a0; color: #2a1a00; padding: 12px 16px; }
+
+/* 開局 */
+.setup { padding-top: 0; }
+.hero { background: var(--band); color: var(--on-band); display: grid; gap: 14px; justify-items: center; text-align: center;
+  margin: 0 calc(50% - 50vw); padding: 36px 20px 32px; }
+.hero h1 { font-size: clamp(2.4rem, 11vw, 3.4rem); font-weight: 900; }
+.hero .actions { justify-content: center; }
+.seat-art { width: min(100%, 460px); }
+.seat-art svg { display: block; width: 100%; }
+.seat.s-ruling { fill: var(--ruling); } .seat.s-ally { fill: var(--ally); }
+.seat.s-opposition { fill: var(--opposition); } .seat.s-minor { fill: var(--minor); }
+.presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.presets .plain { padding: 8px; border-width: 1px; border-color: var(--line); font-weight: 400; }
+.slider { display: grid; grid-template-columns: 44px 1fr auto 44px; column-gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.slider label { grid-column: 1 / 3; font-weight: 700; }
+.slider label::before { content: ""; display: none; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+.s-ruling label::before, .s-ally label::before, .s-opposition label::before, .s-minor label::before { display: inline-block; }
+.s-ruling label::before { background: var(--ruling); } .s-ally label::before { background: var(--ally); }
+.s-opposition label::before { background: var(--opposition); } .s-minor label::before { background: var(--minor); }
+.slider output { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.slider input { grid-column: 2 / 4; width: 100%; height: 44px; margin: 0; accent-color: var(--ruling); }
+.lock, .step { min-height: 44px; border: 0; background: transparent; color: var(--muted); padding: 0; }
+.lock { font-size: .875rem; } .step { font-size: 1.3rem; }
+.lock[aria-pressed="true"] { color: var(--seal); font-weight: 700; }
+.step:disabled { opacity: .35; }
+
+/* 國家現況 */
+.status { background: var(--band); color: var(--on-band); padding: 14px max(16px, calc(50% - 364px)) 16px; display: grid; gap: 12px; }
+.status-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.status h1 { font-size: 1.5rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 16px; }
+.stats dt { color: var(--band-muted); font-size: .875rem; }
+.stats dd { font: 700 1.5rem/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+.stats .low dd { color: #ffb3a5; }
+.menu { position: relative; }
+.menu summary { min-height: 44px; display: flex; align-items: center; padding: 0 8px; cursor: pointer; }
+.menu > div { position: absolute; right: 0; z-index: 3; width: 168px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.menu button { display: block; width: 100%; min-height: 48px; padding: 0 16px; text-align: left; background: none; border: 0; }
+.menu button + button { border-top: 1px solid var(--line); }
+
+/* 月報 */
+.voices { display: grid; gap: 16px; }
+.voices p { font: 700 1.15rem/1.5 var(--serif); }
+.voices span { color: var(--muted); font-size: .9rem; }
+.tone-angry p { color: var(--down); }
+.results li { display: grid; padding: 8px 0; border-top: 1px solid var(--line); }
+.results li span:first-child { font-weight: 700; }
+.change { border-top: 1px solid var(--line); }
+.change summary { display: grid; grid-template-columns: 1fr auto 4em; gap: 4px 8px; padding: 10px 0; min-height: 44px; cursor: pointer; list-style: none; align-items: baseline; }
+.change summary::-webkit-details-marker { display: none; }
+.change .name { font-weight: 700; }
+.value, .delta, .change li { font-variant-numeric: tabular-nums; }
+.delta { text-align: right; }
+.meter { grid-column: 1 / -1; height: 6px; background: var(--line); }
+.fill { display: block; height: 100%; background: var(--ruling); }
+.change li { display: flex; justify-content: space-between; gap: 12px; }
+.change ul, .change > p { padding: 0 0 12px 12px; color: var(--muted); }
+
+/* 選卡 */
+.choose section { display: grid; gap: 6px; }
+.cards { display: grid; gap: 14px; margin-top: 8px; }
+.card { position: relative; display: grid; gap: 6px; align-content: start; text-align: left; padding: 16px 72px 16px 16px; background: var(--paper); border: 0; border-top: 8px solid var(--line); border-radius: 0; }
+.t-law { border-top-color: var(--law); } .t-reform { border-top-color: var(--seal); }
+.card .title { font: 700 1.2rem/1.3 var(--serif); }
+.card .desc { color: var(--muted); }
+.facts { display: flex; flex-wrap: wrap; gap: 2px 16px; font-weight: 700; }
+.who { font-size: .95rem; }
+.stamp { position: absolute; right: 14px; top: 14px; width: 46px; height: 46px; display: grid; place-items: center; border: 3px solid var(--line); color: var(--line); font: 900 1.6rem/1 var(--serif); }
+.card[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--seal); }
+.card[aria-pressed="true"] .stamp { color: #fff; background: #c22f1c; border-color: #c22f1c; transform: rotate(-8deg); }
+.full .card[aria-pressed="false"] > :not(.stamp) { opacity: .6; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--paper); border-top: 1px solid var(--line); padding: 10px max(16px, calc(50% - 364px)) calc(10px + env(safe-area-inset-bottom, 0px)); }
+.bar p { font-size: .9rem; }
+.bar .primary { flex: none; }
+.bar .primary:only-child { flex: 1; }
+@media (min-width: 700px) {
+  .cards { grid-template-columns: 1fr 1fr; } .stats { grid-template-columns: repeat(6, 1fr); } .presets { grid-template-columns: repeat(4, 1fr); }
+  .sheet { padding: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) { .stamp { transition: transform .12s ease-out; } }
+/* 深色模式的亮紅底改用深色字，對比才夠。 */
+@media (prefers-color-scheme: dark) { .primary:not(:disabled) { color: #2a0a04; } }
