@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-23T14:57:34+00:00",
+ "generatedAt": "2026-12-23T23:38:06+00:00",
  "base": "https://ly.govapi.tw/v2",
- "requests": 85,
+ "requests": 89,
  "results": [
   {
    "label": "root",
@@ -3041,7 +3041,7 @@
    "url": "https://ly.govapi.tw/v2/bills?%E5%B1%86=11&limit=5",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 7736,
+   "bytes": 9450,
    "topKeys": [
     "total",
     "total_page",
@@ -3894,7 +3894,7 @@
       ],
       "未開會日期": [],
       "開會日期依據": "AI逐字稿",
-      "更新時間": "2026-12-23T22:52:12+08:00"
+      "更新時間": "2026-12-24T07:32:08+08:00"
      },
      "會議資料": [
       {
@@ -4202,7 +4202,7 @@
    "url": "https://ly.govapi.tw/v2/meets?%E5%B1%86=11&limit=5",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 191980,
+   "bytes": 199572,
    "topKeys": [
     "total",
     "total_page",
@@ -4348,7 +4348,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-23T22:52:12+08:00"
+      "更新時間": "2026-12-24T07:32:08+08:00"
      },
      "會議資料": [
       {
@@ -4438,7 +4438,28 @@
       },
       "…(+1 items)"
      ],
-     "name": "第11屆第6會期交通委員會第12次全體委員會議"
+     "name": "第11屆第6會期交通委員會第12次全體委員會議",
+     "發言紀錄": [
+      {
+       "meetingRoom": "紅樓201會議室",
+       "meetingName": "立法院第11屆第6會期交通委員會第12次全體委員會議",
+       "legislatorNameList": [],
+       "smeetingDate": "2026-12-28",
+       "meetingTypeName": "交通委員會",
+       "meetingContent": "一、繼續審查116年度中央政府總預算案關於行政院公共工程委員會單位預算。二、繼續審查116年度中央政府總預算案關於數位發展部數位產業署單位預算。【本次會議進行處理】【12月28日、30日及31日三天一次會】",
+       "jointCommittee": "無"
+      },
+      {
+       "meetingRoom": "紅樓201會議室",
+       "meetingName": "立法院第11屆第6會期交通委員會第12次全體委員會議",
+       "legislatorNameList": [],
+       "smeetingDate": "2026-12-30",
+       "meetingTypeName": "交通委員會",
+       "meetingContent": "一、繼續審查116年度中央政府總預算案關於行政院公共工程委員會單位預算。二、繼續審查116年度中央政府總預算案關於數位發展部數位產業署單位預算。【本次會議進行處理】【12月28日、30日及31日三天一次會】",
+       "jointCommittee": "無"
+      },
+      "…(+1 items)"
+     ]
     },
     {
      "屆": 11,
@@ -4477,7 +4498,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-23T22:52:12+08:00"
+      "更新時間": "2026-12-24T07:32:08+08:00"
      },
      "會議資料": [
       {
@@ -4562,7 +4583,28 @@
       },
       "…(+1 items)"
      ],
-     "name": "第11屆第6會期外交及國防委員會第19次全體委員會議【含秘密會議】"
+     "name": "第11屆第6會期外交及國防委員會第19次全體委員會議【含秘密會議】",
+     "發言紀錄": [
+      {
+       "meetingRoom": "紅樓301會議室",
+       "meetingName": "立法院第11屆第6會期外交及國防委員會第19次全體委員會議【含秘密會議】",
+       "legislatorNameList": [],
+       "smeetingDate": "2026-12-28",
+       "meetingTypeName": "外交及國防委員會",
+       "meetingContent": "一、繼續審查116年度中央政府總預算案關於國家安全局收支公開及機密部分。（處理）二、繼續審查116年度中央政府總預算案關於國軍退除役官兵輔導委員會主管收支部分。（處理）三、繼續審查116年度中央政府總預算案附屬單位預算關於國軍退除役官兵輔導委員會主管非營業基金－作業基金：（處理） （一）國軍退除役官兵安置基金。（二）榮…(+29)",
+       "jointCommittee": "無"
+      },
+      {
+       "meetingRoom": "紅樓301會議室",
+       "meetingName": "立法院第11屆第6會期外交及國防委員會第19次全體委員會議【含秘密會議】",
+       "legislatorNameList": [],
+       "smeetingDate": "2026-12-30",
+       "meetingTypeName": "外交及國防委員會",
+       "meetingContent": "一、繼續審查116年度中央政府總預算案關於國家安全局收支公開及機密部分。（處理）二、繼續審查116年度中央政府總預算案關於國軍退除役官兵輔導委員會主管收支部分。（處理）三、繼續審查116年度中央政府總預算案附屬單位預算關於國軍退除役官兵輔導委員會主管非營業基金－作業基金：（處理） （一）國軍退除役官兵安置基金。（二）榮…(+29)",
+       "jointCommittee": "無"
+      },
+      "…(+1 items)"
+     ]
     }
    ]
   },
@@ -4730,7 +4772,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-23T22:52:12+08:00"
+      "更新時間": "2026-12-24T07:32:08+08:00"
      },
      "會議資料": [
       {
@@ -4882,7 +4924,7 @@
       ],
       "未開會日期": [],
       "開會日期依據": "AI逐字稿",
-      "更新時間": "2026-12-23T21:11:59+08:00"
+      "更新時間": "2026-12-24T06:11:14+08:00"
      },
      "會議資料": [
       {
@@ -5002,7 +5044,7 @@
    "url": "https://ly.govapi.tw/v2/meet/%E5%A7%94%E5%93%A1%E6%9C%83-11-6-23-12",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 7420,
+   "bytes": 9039,
    "topKeys": [
     "error",
     "id",
@@ -5023,7 +5065,7 @@
    "url": "https://ly.govapi.tw/v2/meets/%E5%A7%94%E5%93%A1%E6%9C%83-11-6-23-12",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 7420,
+   "bytes": 9039,
    "topKeys": [
     "error",
     "id",
@@ -5158,7 +5200,7 @@
    "url": "https://ly.govapi.tw/v2/gazette/1159303/agendas",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 6314,
+   "bytes": 6310,
    "topKeys": [
     "total",
     "total_page",
@@ -5216,7 +5258,7 @@
      "int"
     ],
     "會期": [
-     "NoneType"
+     "int"
     ],
     "會次": [
      "NoneType"
@@ -5246,7 +5288,7 @@
      "list"
     ],
     "屆別期別篩選條件": [
-     "NoneType"
+     "str"
     ],
     "公報編號": [
      "int"
@@ -5274,7 +5316,7 @@
      "期": 93,
      "冊別": 3,
      "屆": 11,
-     "會期": null,
+     "會期": 6,
      "會次": null,
      "臨時會會次": null,
      "目錄編號": 1,
@@ -5288,7 +5330,7 @@
      "doc檔案下載位置": [
       "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00002.doc"
      ],
-     "屆別期別篩選條件": null,
+     "屆別期別篩選條件": "1106",
      "公報編號": 1159303,
      "source": "ppg公報網頁",
      "section": "社會福利及衛生環境委員會",
@@ -5309,41 +5351,41 @@
      ]
     },
     {
-     "公報議程編號": "1159303_00003",
+     "公報議程編號": "1159303_00002",
      "卷": 115,
      "期": 93,
      "冊別": 3,
      "屆": 11,
-     "會期": null,
+     "會期": 6,
      "會次": null,
      "臨時會會次": null,
-     "目錄編號": 3,
+     "目錄編號": 2,
      "類別代碼": 3,
      "會議日期": [
-      "2026-11-30"
+      "2026-12-03"
      ],
-     "案由": "財政委員會第7次會議一、邀請金融監督管理委員會彭主任委員金隆就「金融資安韌性發展藍圖辦理情況」進行專題報告，並備質詢。二、審查中華民國116年度中央政府總預算案附屬單位預算營業部分，有關金融監督管理委員會主管中央存款保險股份有限公司（詢答）。三、審查中華民國116年度中央政府總預算案附屬單位預算非營業部分，有關金融監督…(+73)",
-     "起始頁碼": 447,
-     "結束頁碼": 498,
+     "案由": "修憲委員會公聽會（第7場）一、立法委員選制、席次與選區劃分應否調整？如何落實原住民族代表權保障？二、如何設計總統、行政與立法之憲法職權範圍與互動模式，以避免憲政僵局，並符合憲法權力分立原則",
+     "起始頁碼": 399,
+     "結束頁碼": 446,
      "doc檔案下載位置": [
-      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00004.doc"
+      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00003.doc"
      ],
-     "屆別期別篩選條件": null,
+     "屆別期別篩選條件": "1106",
      "公報編號": 1159303,
      "source": "ppg公報網頁",
-     "section": "財政委員會",
+     "section": "修憲委員會",
      "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/93/03/details",
      "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/93/LCIDC01_1159303.pdf",
      "處理後公報網址": [
       {
        "type": "html",
        "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00004/html"
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00003/html"
       },
       {
        "type": "tikahtml",
        "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00004/tikahtml"
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00003/tikahtml"
       },
       "…(+2 items)"
      ]
@@ -5355,7 +5397,7 @@
    "url": "https://ly.govapi.tw/v2/gazettes/1159303/agendas",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 6314,
+   "bytes": 6310,
    "topKeys": [
     "total",
     "total_page",
@@ -5413,7 +5455,7 @@
      "int"
     ],
     "會期": [
-     "NoneType"
+     "int"
     ],
     "會次": [
      "NoneType"
@@ -5443,7 +5485,7 @@
      "list"
     ],
     "屆別期別篩選條件": [
-     "NoneType"
+     "str"
     ],
     "公報編號": [
      "int"
@@ -5471,7 +5513,7 @@
      "期": 93,
      "冊別": 3,
      "屆": 11,
-     "會期": null,
+     "會期": 6,
      "會次": null,
      "臨時會會次": null,
      "目錄編號": 1,
@@ -5485,7 +5527,7 @@
      "doc檔案下載位置": [
       "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00002.doc"
      ],
-     "屆別期別篩選條件": null,
+     "屆別期別篩選條件": "1106",
      "公報編號": 1159303,
      "source": "ppg公報網頁",
      "section": "社會福利及衛生環境委員會",
@@ -5506,41 +5548,41 @@
      ]
     },
     {
-     "公報議程編號": "1159303_00003",
+     "公報議程編號": "1159303_00002",
      "卷": 115,
      "期": 93,
      "冊別": 3,
      "屆": 11,
-     "會期": null,
+     "會期": 6,
      "會次": null,
      "臨時會會次": null,
-     "目錄編號": 3,
+     "目錄編號": 2,
      "類別代碼": 3,
      "會議日期": [
-      "2026-11-30"
+      "2026-12-03"
      ],
-     "案由": "財政委員會第7次會議一、邀請金融監督管理委員會彭主任委員金隆就「金融資安韌性發展藍圖辦理情況」進行專題報告，並備質詢。二、審查中華民國116年度中央政府總預算案附屬單位預算營業部分，有關金融監督管理委員會主管中央存款保險股份有限公司（詢答）。三、審查中華民國116年度中央政府總預算案附屬單位預算非營業部分，有關金融監督…(+73)",
-     "起始頁碼": 447,
-     "結束頁碼": 498,
+     "案由": "修憲委員會公聽會（第7場）一、立法委員選制、席次與選區劃分應否調整？如何落實原住民族代表權保障？二、如何設計總統、行政與立法之憲法職權範圍與互動模式，以避免憲政僵局，並符合憲法權力分立原則",
+     "起始頁碼": 399,
+     "結束頁碼": 446,
      "doc檔案下載位置": [
-      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00004.doc"
+      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00003.doc"
      ],
-     "屆別期別篩選條件": null,
+     "屆別期別篩選條件": "1106",
      "公報編號": 1159303,
      "source": "ppg公報網頁",
-     "section": "財政委員會",
+     "section": "修憲委員會",
      "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/93/03/details",
      "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/93/LCIDC01_1159303.pdf",
      "處理後公報網址": [
       {
        "type": "html",
        "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00004/html"
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00003/html"
       },
       {
        "type": "tikahtml",
        "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00004/tikahtml"
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00003/tikahtml"
       },
       "…(+2 items)"
      ]
@@ -5552,7 +5594,7 @@
    "url": "https://ly.govapi.tw/v2/gazette_agendas?%E5%B1%86=11&limit=30",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 45027,
+   "bytes": 45159,
    "topKeys": [
     "total",
     "total_page",
@@ -5565,7 +5607,7 @@
     "supported_filter_fields"
    ],
    "meta": {
-    "total": 3747,
+    "total": 3748,
     "total_page": 125,
     "page": 1,
     "limit": 30,
@@ -5610,7 +5652,6 @@
      "int"
     ],
     "會期": [
-     "NoneType",
      "int"
     ],
     "會次": [
@@ -5642,7 +5683,6 @@
      "list"
     ],
     "屆別期別篩選條件": [
-     "NoneType",
      "str"
     ],
     "公報編號": [
@@ -5672,7 +5712,7 @@
      "期": 93,
      "冊別": 3,
      "屆": 11,
-     "會期": null,
+     "會期": 6,
      "會次": null,
      "臨時會會次": null,
      "目錄編號": 1,
@@ -5686,7 +5726,7 @@
      "doc檔案下載位置": [
       "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00002.doc"
      ],
-     "屆別期別篩選條件": null,
+     "屆別期別篩選條件": "1106",
      "公報編號": 1159303,
      "source": "ppg公報網頁",
      "section": "社會福利及衛生環境委員會",
@@ -5707,41 +5747,41 @@
      ]
     },
     {
-     "公報議程編號": "1159303_00003",
+     "公報議程編號": "1159303_00002",
      "卷": 115,
      "期": 93,
      "冊別": 3,
      "屆": 11,
-     "會期": null,
+     "會期": 6,
      "會次": null,
      "臨時會會次": null,
-     "目錄編號": 3,
+     "目錄編號": 2,
      "類別代碼": 3,
      "會議日期": [
-      "2026-11-30"
+      "2026-12-03"
      ],
-     "案由": "財政委員會第7次會議一、邀請金融監督管理委員會彭主任委員金隆就「金融資安韌性發展藍圖辦理情況」進行專題報告，並備質詢。二、審查中華民國116年度中央政府總預算案附屬單位預算營業部分，有關金融監督管理委員會主管中央存款保險股份有限公司（詢答）。三、審查中華民國116年度中央政府總預算案附屬單位預算非營業部分，有關金融監督…(+73)",
-     "起始頁碼": 447,
-     "結束頁碼": 498,
+     "案由": "修憲委員會公聽會（第7場）一、立法委員選制、席次與選區劃分應否調整？如何落實原住民族代表權保障？二、如何設計總統、行政與立法之憲法職權範圍與互動模式，以避免憲政僵局，並符合憲法權力分立原則",
+     "起始頁碼": 399,
+     "結束頁碼": 446,
      "doc檔案下載位置": [
-      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00004.doc"
+      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00003.doc"
      ],
-     "屆別期別篩選條件": null,
+     "屆別期別篩選條件": "1106",
      "公報編號": 1159303,
      "source": "ppg公報網頁",
-     "section": "財政委員會",
+     "section": "修憲委員會",
      "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/93/03/details",
      "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/93/LCIDC01_1159303.pdf",
      "處理後公報網址": [
       {
        "type": "html",
        "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00004/html"
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00003/html"
       },
       {
        "type": "tikahtml",
        "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00004/tikahtml"
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00003/tikahtml"
       },
       "…(+2 items)"
      ]
@@ -5753,7 +5793,7 @@
    "url": "https://ly.govapi.tw/v2/gazette_agenda/1159303_00001",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 1513,
+   "bytes": 1512,
    "topKeys": [
     "error",
     "id",
@@ -5774,7 +5814,7 @@
    "url": "https://ly.govapi.tw/v2/gazette_agendas/1159303_00001",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 1513,
+   "bytes": 1512,
    "topKeys": [
     "error",
     "id",
@@ -5823,6 +5863,22 @@
    "textStart": "\n\n\n繼續開會（14時30分）\n\n主席：報告院會，現在繼續開會。\n\n進行交通組之質詢。\n\n請許委員忠信質詢。\n\n許委員忠信：（14時31分）主席、各位同仁。有請卓榮泰卓院長。\n\n主席：請卓院長備詢。\n\n許委員忠信：院長好。\n\n卓院長榮泰：許委員好。\n\n許委員忠信：依慣例，我在立法院質詢都是調侃我自己，講我自己的笑話，把問題點凸顯出來，今天也一樣，我要講一個笑話。院長，你知道現在南部的學者要來開學術研討會，是我們臺南成大的學者花的時間比較多，還是屏東市屏東大學的學者花的時間比較多？\n\n卓院長榮泰：您說交通的時間嗎？\n\n許委員忠信：搭高鐵的話。\n\n卓院長榮泰：當然是屏東花的時間比較多。\n\n許委員忠"
   },
   {
+   "label": "agenda text 1159301_00006",
+   "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159301_00007/txt",
+   "status": 200,
+   "contentType": "text/plain;charset=UTF-8",
+   "bytes": 1288,
+   "textStart": "\n\n\t本期委員發言紀錄索引\n\n\t立法院第11屆第6會期第9次會議紀錄\n\n\t報告事項                                                                （頁次：１）\n\n\t發言者\n\t韓國瑜（主席）\n\n\n\t\n\t\n\n\t\n\t\n\n\t\n\t\n\n\t\n\t\n\n\t\n\t\n\n\t\n\t\n\n\t\n\t\n\n\t\n\t\n\n\t\n\t\n\n\t\n\t\n\n\t\n\t\n\n\t立法院第11屆第6會期第9次會議紀錄\n\n\t施政質詢\n對行政院院長施政報告繼續質詢─繼續質詢─                           （頁次：１－６８）\n\n\t發言者\n\t韓國瑜（主席）、許忠信、郭國文、邱議瑩、邱志偉、郭"
+  },
+  {
+   "label": "agenda text 1159301_00006",
+   "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159301_00008/txt",
+   "status": 200,
+   "contentType": "text/plain;charset=UTF-8",
+   "bytes": 1484,
+   "textStart": "\n\n\t立法院第11屆第6會期內政委員會第8次全體委員會議紀錄\n\n\t一、處理115年度中央政府總預算有關行政院預算凍結案計9案。二、處理115年度中央政府總預算有關客家委員會預算凍結書面報告案計3案。三、處理115年度中央政府總預算有關中央選舉委員會預算凍結書面報告案計3案。四、處理115年度中央政府總預算有關不當黨產處理委員會預算凍結書面報告案計2案。五、邀請客家委員會主任委員率同所屬及財團法人客家公共傳播基金會董事長列席報告業務概況，並備質詢。六、審查116年度中央政府總預算案關於客家委員會部分。七、審查116年度中央政府總預算案關於直轄市及縣市政府一般性補助款客家委員會部分。八、審查客家委"
+  },
+  {
    "label": "agenda text 1159101_00003",
    "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159101_00002/txt",
    "status": 200,
@@ -5832,7 +5888,7 @@
   },
   {
    "label": "vote text search",
-   "tried": 5,
+   "tried": 7,
    "found": {
     "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159101_00002/txt",
     "excerpt": "草案」，請審議案。\n\n\t19\n\t本院委員張雅琳等17人擬具「國家鐵道博物館設置條例草案」，請審議案。\n\n\t20\n\t本院委員張雅琳等20人擬具「公務人員任用法第二十二條條文修正草案」，請審議案。\n\n\t21\n\t本院委員張雅琳等16人擬具「法院組織法部分條文修正草案」，請審議案。\n\n\t22\n\t本院委員張雅琳等16人擬具「懲戒法院組織法部分條文修正草案」，請審議案。\n\n\t23\n\t本院委員張雅琳等16人擬具「智慧財產及商業法院組織法第十八條、第二十一條及第三十七條條文修正草案」，請審議案。\n\n\t24\n\t本院委員張雅琳等16人擬具「行政法院組織法部分條文修正草案」，請審議案。\n\n\t25\n\t本院委員張雅琳等16人擬具「少年及家事法院組織法部分條文修正草案」，請審議案。\n\n\n主席：報告院會，依照先後我們進行處理各黨團的提議。\n\n現在開始按鈴7分鐘，請議場人員分發表決卡。\n\n（按鈴）\n\n主席：報告院會，我們按鈴7分鐘時間已到，請問每位委員是否都有拿到表決卡？都有拿到表決卡。\n\n我們要開始進行表決。首先，我們要表決民進黨黨團的提議，我們要開始進行表決。\n\n民進黨黨團、台灣民眾黨黨團要求記名表決。\n\n我們開始進行記名表決，贊成民進黨黨團提議請按贊成，反對按反對，時間1分鐘，現在開始。\n\n（進行表決）\n\n主席：報告表決結果：在場出席委員97位，贊成39位，反對58位，贊成者少數，民進黨黨團提議不通過。\n\n表決結果名單：\n\n會議名稱：立法院第11屆第6會期第8次會議　　表決型態：記名表決\n\n表決時間：中華民國115年11月20日 下午1時40分41秒\n\n表決議題：議事日程草案報告事項\n\n　　　　　民進黨黨團提議\n\n表決結果：出席人數：97　　贊成人數：39　　反對人數：58　　棄權人數：0\n\n贊成：\n\n陳俊宇　　郭昱晴　　范　雲　　蔡其昌　　莊瑞雄　　伍麗華Saidhai Tahovecahe　　　　吳思瑤　　陳冠廷　　陳培瑜　　邱志偉　　黃秀芳　　李坤城　　王義川　　陳秀寳　　徐富癸　　王世堅　　羅美玲　　鍾佳濱　　郭國文　　吳沛憶　　張雅琳　　李柏毅　　黃　捷　　林岱樺　　賴惠員　　林淑芬　　王正旭　　林楚茵　　王定宇　　吳琪銘　　許智傑　　張宏陸　　吳秉叡　　李昆澤　　柯建銘　　邱議瑩　　林宜瑾　　楊　曜　　沈發惠\n\n反對：\n\n傅崐萁　　許宇甄　　洪孟楷　　謝龍介　　涂權吉　　馬文君　　許忠信　　蔡春綢　　劉書彬　　洪毓祥　　陳昭姿　　陳清龍　　王安祥　　邱慧洳　　高金素梅　邱若華　　鄭天財Sra Kacaw　　　鄭正鈐　　謝衣鳯　　林沛祥　　王鴻薇　　呂玉玲　　陳雪生　　黃建賓　　黃健豪　　葉元之　　陳永康　　賴士葆　　陳菁徽　　萬美玲　　廖偉翔　　蘇清泉　　黃　仁　　魯明哲　　李彥秀　　吳宗憲　　邱鎮軍　　徐欣瑩　　盧縣一　　廖先翔　　陳玉珍　　林德福　　楊瓊瓔　　丁學忠　　陳超明　　林倩綺　　顏寬恒　　羅明才　　翁曉玲　　葛如鈞　　張智倫　　羅廷瑋　　徐巧芯　　羅智強　　柯志恩　　牛煦庭　　王育敏　　游　顥\n\n棄權：\n\n主席：現在繼續處理台灣民眾黨黨團僅限列之提議，因為國民黨黨團之提議與該黨團提議相同，我們一併進行處理。\n\n現在針對台灣民眾黨黨團、國民黨黨團提議進行表決。\n\n現有民進黨黨團、台灣民眾黨黨團要求記名表決。\n\n贊成台灣民眾黨黨團、國民黨黨團提議請按贊成，反對按反對，時間1分鐘，現在開始。\n\n（進行表決）\n\n主席：報告表決結果：在場出席委員98位，贊成59位，反對39位，贊成者多數，台灣民眾黨黨團、國民黨黨團提議照案通過。\n\n表決結果名單：\n\n會議名稱：立法院第11屆第6會期第8次會議　　表決型態：記名表決\n\n表決時間：中華民國115年11月20日 下午1時42分32秒\n\n表決議題：議事日程草案報告事項\n\n　　　　　台灣民眾黨黨團、國民黨黨團提議\n\n表決結果：出席人數：98　　贊成人數：59　　反對人數：39　　棄權人數：0\n\n贊成：\n\n傅崐萁　　許宇甄　　洪孟楷　　謝龍介　　涂權吉　　馬文君　　許忠信　　蔡春綢　　劉書彬　　洪毓祥　　陳昭姿　　陳清龍　　王安祥　　邱慧洳　　高金素梅　邱若華　　鄭天財Sra Kacaw　　　鄭正鈐　　謝衣鳯　　張嘉郡　　林沛祥　　王鴻薇　　呂玉玲　　陳雪生　　黃建賓　　黃健豪　　葉元之　　陳永康　　賴士葆"
@@ -6369,7 +6425,7 @@
    "url": "https://data.ly.gov.tw/",
    "status": 200,
    "contentType": "text/html;charset=utf-8",
-   "bytes": 30975,
+   "bytes": 30793,
    "textStart": "\r\n\r\n\r\n\r\n\r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\r\n<html lang=\"zh-TW\" xmlns=\"http://www.w3.org/1999/xhtml \"\r\n\t\t\txmlns:fb='http://www.facebook.com/2008/fbml' \r\n\t\t\txmlns:og='http://ogp.me/ns#'>\r\n\t\t<head>\r\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n\t\t<meta property=\"og:site_name\" content=\"立法院開放資料服務平台\"/>\r\n\t\t<meta property"
   },
   {
