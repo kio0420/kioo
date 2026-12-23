@@ -15,10 +15,14 @@ recurring slow segments can be studied over months:
 - ``<date>/routes.parquet``: the same per route direction and window.
 - ``<date>/segments.parquet``: travel time per stop-to-stop segment and window (segments
   seen at least ``SEGMENT_MIN_N`` times), for finding the segments that are slow every day.
+- ``<date>/dwell.parquet``: how long buses stand at each stop, per route direction and window
+  (stops with at least ``DWELL_MIN_N`` timed stays). Added on 2026-12-23: days that had
+  already left the history by then do not have it.
 - ``index.json``: the days in the folder.
 
 Only aggregates are written; nothing here keeps raw data. Days that already have a
-``summary.json`` are left as they are (a day in the history never changes once it is there).
+``summary.json`` are left as they are (a day in the history never changes once it is there);
+only a missing ``dwell.parquet`` is added to them.
 Headways only count when both buses arrive in the same window of the same day, as on the
 analysis page (headway.json); a headway is "bunched" when it is shorter than
 max(60 s, a quarter of the posted headway, or of the day's median headway in that window
@@ -46,7 +50,10 @@ log = logging.getLogger(__name__)
 SCHEMA_VERSION = 1
 HORIZONS = gamma.HORIZONS
 SEGMENT_MIN_N = 2  # passes of a segment in a window before it is written
+DWELL_MIN_N = 2  # timed stays at a stop in a window before it is written
+DWELL_MAX_S = 600  # as derive: a departure is looked for within 10 minutes
 FILES = ("summary.json", "routes.parquet", "segments.parquet")
+DWELL = "dwell.parquet"  # not in FILES: a day without it is still complete
 
 COVERAGE_COLUMNS = ["city", "period", "arrivals", "buses", "route_dirs", "first", "last"]
 HEADWAY_COLUMNS = ["city", "period", "n", "mean_min", "wait_min", "bunched_pct",
@@ -226,6 +233,22 @@ def _segments_sql(day: date) -> str:
         ORDER BY city, route_id, go_back, from_seq_no, period"""
 
 
+def _dwell_sql(day: date) -> str:
+    # The first and last stop of a direction are included; there it is mostly layover.
+    d = f"DATE '{day.isoformat()}'"
+    return f"""
+        SELECT city, route_id, go_back, seq_no, stop_id, period_of(arrive_time) AS period,
+               count(*) AS n,
+               CAST(round(median(dwell_seconds)) AS INTEGER) AS dwell_p50_s,
+               CAST(round(quantile_cont(dwell_seconds, 0.9)) AS INTEGER) AS dwell_p90_s,
+               round(avg(dwell_seconds), 1) AS dwell_mean_s
+        FROM stop_arrivals
+        WHERE date = {d} AND route_id IS NOT NULL AND seq_no IS NOT NULL
+          AND dwell_seconds BETWEEN 0 AND {DWELL_MAX_S} AND period_of(arrive_time) <> 'other'
+        GROUP BY ALL HAVING count(*) >= {DWELL_MIN_N}
+        ORDER BY city, route_id, go_back, seq_no, period"""
+
+
 def done_days(out: Path) -> set[date]:
     """Days in `out` whose files are all there."""
     days: set[date] = set()
@@ -281,5 +304,11 @@ def summarize(
         shutil.rmtree(final, ignore_errors=True)
         tmp.rename(final)
         log.info("summarised %s", day)
+    for day in days:
+        target = out / day.isoformat() / DWELL
+        if not target.is_file():
+            part = target.with_suffix(".tmp")
+            _copy(con, _dwell_sql(day), part)
+            part.replace(target)
     write_index(out)
     return todo

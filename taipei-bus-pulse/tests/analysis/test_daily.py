@@ -11,7 +11,7 @@ import pytest
 from tbp.analysis import daily
 from tbp.config import Settings
 
-from .test_gamma import DAYS, HEADWAY_S, N_STOPS, OFFICIAL_ERR, ROUTE, build_lake
+from .test_gamma import DAYS, DWELL_S, HEADWAY_S, N_STOPS, OFFICIAL_ERR, ROUTE, build_lake
 
 
 def rows_of(block: list[list[Any]], cols: list[str]) -> list[dict[str, Any]]:
@@ -89,3 +89,26 @@ def test_days_already_kept_stay(settings: Settings, tmp_path: Path) -> None:
     # A day with a missing file is written again.
     (out / DAYS[1].isoformat() / "segments.parquet").unlink()
     assert daily.summarize(settings, out) == [DAYS[1]]
+
+
+def test_dwell_added_to_days_already_kept(settings: Settings, tmp_path: Path) -> None:
+    build_lake(settings)
+    out = tmp_path / "archive"
+    daily.summarize(settings, out)
+    day = out / DAYS[0].isoformat()
+    rows = parquet(day / daily.DWELL)
+    assert [r["seq_no"] for r in rows] == sorted(r["seq_no"] for r in rows)
+    assert {(r["route_id"], r["period"], r["n"]) for r in rows} == {(ROUTE, "am", 8)}
+    assert {r["dwell_p50_s"] for r in rows} == {DWELL_S}
+
+    # A day kept before this file existed gets it; its other files are not touched.
+    (day / daily.DWELL).unlink()
+    (day / "weather.json").write_text("{}", "utf-8")
+    before = (day / "summary.json").read_text("utf-8")
+    assert daily.summarize(settings, out) == []
+    assert parquet(day / daily.DWELL) == rows
+    assert (day / "summary.json").read_text("utf-8") == before
+    assert (day / "weather.json").is_file()
+    # Without it a day still counts as kept.
+    (day / daily.DWELL).unlink()
+    assert DAYS[0] in daily.done_days(out)
