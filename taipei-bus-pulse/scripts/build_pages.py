@@ -31,8 +31,10 @@ Moves between the copies (they differ only in their labels after each move):
   times (analysis/trip-range.json), the 白話摘要 slot and the daily recomputed analysis results.
   The beta now differs from the main copy in those files (tests/test_build_pages.py).
 - 2026-12-23 (second batch): the route option cards with their timeline, 路線健檢 and the
-  捷運站資訊卡 went into web-beta/ as well. Still gamma only: light rail, the Airport MRT and
-  YouBike in the trip planner, and the 表定和實際班距 / 等車時間 sections.
+  捷運站資訊卡 went into web-beta/ as well.
+- 2026-12-23 (third batch): the 表定和實際班距 / 實際平均等車時間 sections of the 資料分析 page
+  went into web-beta/ (same analysis/headway.json). Still gamma only: light rail, the Airport
+  MRT and YouBike in the trip planner.
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -106,8 +108,8 @@ MAIN_FILES = (*GAMMA_FILES, "nav.js")
 BETA_FILES = (*MAIN_FILES, *BETA_TESTING)
 ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; all copies share it
 GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
-# The planner's slow times (gamma 2026-12-18, beta 2026-12-23) and the headways behind 路線健檢
-# (beta 2026-12-23; the beta's page has no 表定和實際班距 section yet).
+# The planner's slow times (gamma 2026-12-18, beta 2026-12-23) and the headways behind 路線健檢,
+# 表定和實際班距 and 實際平均等車時間 (beta 2026-12-23).
 BETA_ANALYSIS = ("trip-range.json", "headway.json")
 GAMMA_ONLY_ANALYSIS: tuple[str, ...] = ()
 # The plain-language summary written by a local model (scripts/llm_summary.py), committed by

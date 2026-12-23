@@ -305,10 +305,9 @@ BETA_REDESIGNED = {
     "analysis.html",
 }
 # Gamma-only testing (2026-12-18): light rail, the Airport MRT and YouBike in the trip
-# planner, and the 表定和實際班距 / 等車時間 sections of the analysis page. The beta gets them
-# only when they are moved over; the files below also hold parts the beta already has.
+# planner. The beta gets them only when they are moved over; the files below also hold parts
+# the beta already has. The 表定和實際班距 / 等車時間 sections moved over on 2026-12-23.
 GAMMA_TESTING = {
-    "analysis.js",  # without the 表定和實際班距 / 等車時間 sections in the beta
     "analysis.css",
     "planner-ui.js",  # without YouBike and light rail in the beta
     "bike.js",
@@ -318,12 +317,7 @@ GAMMA_TESTING = {
     "mrt-station.test.mjs",  # the beta's reads web-gamma/rail-extra.json
     "mrt-stations.json",  # the beta publishes web-gamma's copy (build_pages.GAMMA_DATA)
 }
-GAMMA_TESTING_IDS = {
-    "pl-bike",
-    *("headway", "hw-rule", "hw-p", "hw-kpis", "hw-bins", "hw-groups", "hw-q", "hw-list"),
-    *("hw-route", "hw-worst", "hw-best"),
-    *("wait", "wt-rule", "wt-p", "wt-kpis", "wt-groups", "wt-worst"),
-}
+GAMMA_TESTING_IDS = {"pl-bike"}
 
 
 def test_beta_pages_keep_the_ids_their_scripts_use() -> None:
