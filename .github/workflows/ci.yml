@@ -51,7 +51,7 @@ jobs:
       - name: JavaScript syntax (tarot, council, bus map, China map, ancient world, scripts)
         run: |
           for f in public/tarot/js/*.js public/tarot/js/data/*.js council/web/*.js council/scripts/*.mjs \
-                   taipei-bus-pulse/web/*.js taipei-bus-pulse/web-beta/*.js taipei-bus-pulse/web-gamma/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js public/ancient-world-beta/*.js public/ui-reference/*.js public/ui-reference/kit/*.js public/horoscope/js/*.js public/horoscope/tests/*.js public/horoscope/tools/*.js china-map/tools/*.mjs \
+                   taipei-bus-pulse/web/*.js taipei-bus-pulse/web-beta/*.js taipei-bus-pulse/web-gamma/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js public/ancient-world-beta/*.js public/ui-reference/*.js public/ui-reference/kit/*.js public/horoscope/js/*.js public/horoscope/tests/*.js public/horoscope/tools/*.js china-map/tools/*.mjs public/legislative/assets/*.js \
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done
@@ -79,6 +79,10 @@ jobs:
         run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/planner-mrt.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs taipei-bus-pulse/web-gamma/planner-gamma.test.mjs taipei-bus-pulse/web-gamma/extras-core.test.mjs taipei-bus-pulse/web-gamma/planner-transit-extra.test.mjs taipei-bus-pulse/web-gamma/planner-range.test.mjs taipei-bus-pulse/web-gamma/plan-view.test.mjs taipei-bus-pulse/web-gamma/route-card.test.mjs taipei-bus-pulse/web-gamma/mrt-station.test.mjs taipei-bus-pulse/web-gamma/bus-schedule.test.mjs taipei-bus-pulse/scripts/build_access.test.mjs
       - name: Python syntax (council, president-map, election-map, china-map, ancient-world wars)
         run: python3 -m py_compile council/scripts/*.py president-map/*.py election-map/*.py election-map/tools/*.py china-map/tools/*.py scripts/ancient-world-wars/*.py
+      - name: 立法院觀測站 parser tests and Python syntax
+        run: |
+          python3 -m py_compile legislative/pipeline/*.py
+          python3 -I legislative/pipeline/tests/test_parser.py
       - name: US election map is reproducible from its sources
         run: |
           python3 -I election-map/independents.py

@@ -2,3 +2,4 @@ node_modules
 dist
 # 洗錢偵測沙盒產生的世界
 /out/
+__pycache__

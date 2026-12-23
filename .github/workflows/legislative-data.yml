@@ -1,0 +1,80 @@
+name: 立法院觀測站 data
+
+# 立法院觀測站（legislative/）的資料管線。開發用的雲端環境連不上 LYAPI 與立法院開放資料平台，
+# 所以抓資料都在這裡跑：
+#   - pull_request（同一個 repo 的分支）：跑測試、M0 探勘與 M1 建置，把結果 commit 回該 PR 分支，
+#     讓人在 PR 裡看到實際抓到的資料。
+#   - schedule / workflow_dispatch（main）：每天台灣時間 03:00 重新建置，資料有變才 commit 到 main，
+#     再觸發 deploy.yml 重新發布（GITHUB_TOKEN 的 push 不會自己觸發其他 workflow）。
+# 只會寫 legislative/pipeline/probe/、legislative/review/ 與 public/legislative/data/ 三個資料夾。
+on:
+  pull_request:
+    paths:
+      - legislative/**
+      - public/legislative/**
+      - .github/workflows/legislative-data.yml
+  schedule:
+    - cron: "0 19 * * *" # 03:00 Asia/Taipei
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: legislative-data-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # fork 來的 PR 拿不到寫入權限，也不該抓資料寫回去
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write
+      actions: write # 在 main 更新資料後觸發 deploy.yml
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+      - name: Parser unit tests
+        run: python3 -I legislative/pipeline/tests/test_parser.py -v
+      - name: M0 probe (LYAPI and data.ly.gov.tw)
+        if: github.event_name != 'schedule'
+        run: python3 -I legislative/pipeline/probe.py || echo "::warning::probe failed"
+      - name: M1 build (legislators and bills)
+        id: build
+        run: python3 -I legislative/pipeline/build.py --term 11
+        continue-on-error: true
+      - name: M2 roll-call votes from the gazette
+        id: votes
+        run: python3 -I legislative/pipeline/votes_build.py --term 11
+        continue-on-error: true
+      - name: M3/M4 statistics
+        id: stats
+        if: steps.votes.outcome == 'success'
+        run: python3 -I legislative/pipeline/compute.py --term 11
+        continue-on-error: true
+      - name: Commit changed data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A legislative/pipeline/probe legislative/review public/legislative/data
+          # 只有產生時間變了不算更新
+          if git diff --cached --quiet -I '"generatedAt"'; then
+            echo "no data change"; exit 0
+          fi
+          git commit -m "立法院觀測站：更新資料（${EVENT}）"
+          # 這段時間分支上若有新 commit，先接上再推（資料檔只有這個 workflow 會寫）
+          git pull --rebase origin "${BRANCH}"
+          git push origin "HEAD:${BRANCH}"
+          if [ "$EVENT" != "pull_request" ] && [ "$BRANCH" = "main" ]; then
+            gh workflow run deploy.yml --ref main
+          fi
+      - name: Fail if a build step failed
+        if: steps.build.outcome == 'failure' || steps.votes.outcome == 'failure' || steps.stats.outcome == 'failure'
+        run: exit 1
