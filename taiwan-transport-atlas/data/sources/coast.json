@@ -1,0 +1,72 @@
+[
+  {
+    "id": "S0201",
+    "title": "路線修築沿革（政府資料開放平臺資料集 77240）",
+    "publisher": "國營臺灣鐵路股份有限公司（臺鐵）",
+    "published": null,
+    "kind": "official",
+    "url": "https://data.gov.tw/dataset/77240",
+    "accessed": "2026-12-24",
+    "locator": "CSV 第14行：『竹南─彰化(海線),91.2,光復前臺灣鐵道部,1919,1922,』；第16行：『成功─追分,2.2,光復前臺灣鐵道部,1919,1922,民國71年拆除。』"
+  },
+  {
+    "id": "S0202",
+    "title": "郭婷玉，〈海線鐵路與區域發展〉，《臺灣學通訊》第106期",
+    "publisher": "國立臺灣圖書館",
+    "published": "2018",
+    "kind": "academic",
+    "url": "https://www.ntl.edu.tw/public/Attachment/87251530343.pdf",
+    "accessed": "2026-12-24",
+    "locator": "第20頁：『首段路線王田支線從臺中線王田站（今成功車站）至清水站，1920年12月15日通車。』；同段：『1919年決定在竹南與彰化間興建』、『海線全線於1922年竣工。』"
+  },
+  {
+    "id": "S0203",
+    "title": "海線通車百週年：縱貫線改良肇始與專列紀錄｜時光土場",
+    "publisher": "時光土場（方格子 vocus）",
+    "published": null,
+    "kind": "web",
+    "url": "https://vocus.cc/article/6625ffcdfd8978000153b10e",
+    "accessed": "2026-12-24",
+    "locator": "內文：『海岸線工程預算在1919年獲得日本國會通過』、『並於8月1日自臺中及竹南兩端分別展開。』、『1920年底王田到清水就先行開業營運』、『10月10日於通霄舉辦通車典禮，並自11日起正式商轉。』"
+  },
+  {
+    "id": "S0204",
+    "title": "臺灣海線鐵路通車100年紀事",
+    "publisher": "清水散步／建興創藝有限公司",
+    "published": "2025-04-10",
+    "kind": "web",
+    "url": "https://www.hsabc.com.tw/news_detail.php?i=71",
+    "accessed": "2026-12-24",
+    "locator": "內文：『全線於1922年10月10日通車』、『10月11日在通霄車站舉行海線鐵路通車典禮』、『自台中線王田驛（今成功車站）至清水』（1920年12月25日）、成追線段『通車於1920年12月25日』、『工程自大正八年（1919）8月開始進行』"
+  },
+  {
+    "id": "S0205",
+    "title": "海線鐵路開通典禮｜國家文化記憶庫",
+    "publisher": "文化部國家文化記憶庫（建檔單位：苗栗縣政府文化觀光局）",
+    "published": null,
+    "kind": "official",
+    "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Event&id=203161",
+    "accessed": "2026-12-24",
+    "locator": "內文：『在大正6（1917）年決定另外興築竹南到彰化間的鐵路。』、『同年的10月10日，台灣總督府鐵道部於照片中的通霄虎頭山附近舉行海岸線鐵道開通式』"
+  },
+  {
+    "id": "S0206",
+    "title": "交通新聞稿－海線通車百週年 DT668蒸汽火車風華再現",
+    "publisher": "中華民國交通部",
+    "published": "2022-10-11",
+    "kind": "official",
+    "url": "https://www.motc.gov.tw/ch/app/data/view?module=news&id=14&serno=202210110006",
+    "accessed": "2026-12-24",
+    "locator": "內文（發布日期111年10月11日）：『今天適逢海線通車一百週年』"
+  },
+  {
+    "id": "S0207",
+    "title": "日治時期鐵路分布圖",
+    "publisher": "中央研究院（臺灣歷史文化地圖系統 thcts.sinica.edu.tw）",
+    "published": null,
+    "kind": "academic",
+    "url": "https://thcts.sinica.edu.tw/themes/rd15-07030.php",
+    "accessed": "2026-12-24",
+    "locator": "內文：『臺中線所經山路造成運輸瓶頸，於1919年開始修建縱貫海岸線，1922年海岸線由竹南至彰化完工通車。』"
+  }
+]
