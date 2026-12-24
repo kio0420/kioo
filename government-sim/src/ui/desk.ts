@@ -21,6 +21,7 @@ import { netPanel } from './net';
 import type { NetView } from './net';
 import { STORY_TEXT } from './story-events';
 import { dlcKicker } from './dlc-text';
+import { officePanel } from './dlc-panels';
 import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
 
 export type Tab = 'net' | 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
@@ -336,9 +337,13 @@ function adviceList(state: GameState): HTMLElement | null {
   })));
 }
 
-export const cabinetPanel = ({ state }: Desk): HTMLElement => h('section', { class: 'sheet' }, h('h2', null, '內閣六部'), cabinetList(state),
-  adviceList(state),
-  h('p', { class: 'hint' }, `能力高，政策的好處變大；低於 ${CONFIG.cabinet.bungleBelow} 可能執行不力。清廉低，推政策時容易爆發弊案。${isCohabiting(state) ? `共治期間，所有部長的能力少 ${CONFIG.systems.cohabitPenalty}。` : ''}`));
+export const cabinetPanel = ({ state, update }: Desk): HTMLElement => {
+  const base = h('section', { class: 'sheet' }, h('h2', null, '內閣六部'), cabinetList(state),
+    adviceList(state),
+    h('p', { class: 'hint' }, `能力高，政策的好處變大；低於 ${CONFIG.cabinet.bungleBelow} 可能執行不力。清廉低，推政策時容易爆發弊案。${isCohabiting(state) ? `共治期間，所有部長的能力少 ${CONFIG.systems.cohabitPenalty}。` : ''}`));
+  // 開了秘書室時，內閣分頁下面多一張秘書室面板。
+  return state.ext?.office ? h('div', null, base, officePanel(state, update)) : base;
+};
 
 // ---- 整個畫面 ----
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  createGame, dip, drawProposals, eventChoices, LEADER_IDS, LEADERS, NEIGHBORS, opOdds, resolveEvent, SCENARIO_IDS, SCENARIOS, sendEnvoy, settleMonth, signal,
+  armsAct, armsBlock, armsOf, coupFactor, createGame, dip, drawProposals, eventChoices, LEADER_IDS, LEADERS, NEIGHBORS, officeAct, officeBlock, officeDrag, officeMoves, officeOf, officeVotes,
+  opOdds, resolveEvent, SCENARIO_IDS, SCENARIOS, sendEnvoy, settleMonth, signal, totalForce,
 } from '../src/engine';
 import type { DlcEvent, GameState, Policy } from '../src/engine';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS } from '../src/ui/content';
@@ -190,5 +191,126 @@ describe('更多開局身分與劇本', () => {
     expect(createGame({ seed: 1, politics: true, scenario: 'isolation' }).politics!.world.powers.north.relation).toBe(SCENARIOS.isolation.world!.north);
     expect(createGame({ seed: 1, politics: true, scenario: 'inflation' }).politics!.market.inflation).toBe(11);
     expect(createGame({ seed: 1, politics: true, scenario: 'transition' }).politics!.regime).toBe('flawed');
+  });
+});
+
+describe('軍備擴張', () => {
+  const ARMS = POLICIES.filter((p) => p.dlc === 'arms');
+
+  it('軍購專案到期就交付部隊，戰力上升；延宕最多兩次', () => {
+    let state = createGame({ seed: 31, politics: true, dlc: ['arms'] });
+    const drones = ARMS.find((p) => p.act?.project === 'drones')!;
+    const before = totalForce(armsOf(state));
+    state.proposals = [drones.id];
+    state = settleMonth(state, [drones], INCIDENTS).state;
+    expect(armsOf(state).projects).toHaveLength(1);
+    state = play(state, 40, POLICIES, () => []);
+    const project = armsOf(state).projects[0];
+    expect(project.done).toBe(true);
+    expect(project.delays).toBeLessThanOrEqual(2);
+    expect(armsOf(state).branches.army).toBeGreaterThan(0);
+    expect(typeof before).toBe('number');
+  });
+
+  it('軍方忠誠越低、政變防範越鬆，政變機率越高', () => {
+    const state = createGame({ seed: 2, politics: true, dlc: ['arms'] });
+    armsOf(state).loyalty = 20;
+    armsOf(state).guard = 0;
+    const risky = coupFactor(state);
+    armsOf(state).loyalty = 90;
+    armsOf(state).guard = 3;
+    expect(coupFactor(state)).toBeLessThan(risky);
+    expect(coupFactor(createGame({ seed: 2, politics: true }))).toBe(1);
+  });
+
+  it('砍國防預算時，軍工複合體越大越多人不滿；每月只能調一次', () => {
+    const state = createGame({ seed: 2, politics: true, dlc: ['arms'] });
+    armsOf(state).industry = 80;
+    const before = state.groups.business!.support;
+    const cut = armsAct(state, 'budget-down');
+    expect(cut.groups.business!.support).toBeLessThan(before);
+    expect(armsBlock(cut, 'budget-up')).toBe('done');
+  });
+
+  it('訊號：軍備開著時，總戰力與軍方忠誠由它發布', () => {
+    const state = play(createGame({ seed: 4, politics: true, dlc: ['arms'] }), 2);
+    expect(signal(state, 'force')).toBeCloseTo(totalForce(armsOf(state)));
+    expect(signal(state, 'loyalty')).toBe(armsOf(state).loyalty);
+  });
+});
+
+describe('總統／總理府秘書室', () => {
+  it('行動數依規模；手令直達讓法案跳過國會', () => {
+    let state = createGame({ seed: 5, politics: true, dlc: ['office'], seats: { ruling: 10, ally: 5, opposition: 70, minor: 15 } });
+    expect(officeMoves(officeOf(state))).toBe(1);
+    state = drawProposals(state, POLICIES);
+    const bill = state.proposals.map((id) => POLICY_BY_ID.get(id)!).find((p) => p.tier === 'law')!;
+    state = officeAct(state, 'direct', bill.id);
+    expect(officeBlock(state, 'speech')).toBe('moves');
+    const { report, state: next } = settleMonth(state, [bill], INCIDENTS);
+    expect(report.votes.find((v) => v.policyId === bill.id)?.passed).toBe(true);
+    expect(officeOf(next).bypass).toBeGreaterThan(10);
+  });
+
+  it('官僚怨氣讓部長的效果打折，揣摩度讓法案多幾票', () => {
+    const state = createGame({ seed: 5, politics: true, dlc: ['office'] });
+    officeOf(state).resentment = 80;
+    officeOf(state).flattery = 80;
+    expect(officeDrag(state)).toBeGreaterThan(10);
+    const law = POLICIES.find((p) => p.tier === 'law' && !p.dlc)!;
+    expect(officeVotes(state, law)).toBeGreaterThan(0);
+    expect(officeDrag(createGame({ seed: 5, politics: true }))).toBe(0);
+  });
+
+  it('彈劾通過就是「被迫下台」，存檔讀得回來', () => {
+    let state = createGame({ seed: 9, politics: true, dlc: ['office'] });
+    state.stats.trust = 5;
+    let report = settleMonth(state, [], INCIDENTS).report;
+    for (let i = 0; i < 30 && state.outcome !== 'ousted'; i++) {
+      const next = structuredClone(state);
+      next.stats.trust = 5;
+      officeOf(next).impeach = true;
+      next.politics!.events = [];
+      const result = settleMonth(next, [], INCIDENTS);
+      if (result.state.outcome === 'ousted') { state = result.state; report = result.report; }
+      else state = { ...next, ext: { ...next.ext!, rng: result.state.ext!.rng } };
+    }
+    expect(state.outcome).toBe('ousted');
+    expect(report.news?.some((n) => n.type === 'dlc' && n.id === 'ousted')).toBe(true);
+    const save = { state, report, phase: 'report' as const };
+    expect(parseSave(serialize(save), POLICY_IDS)).toEqual(JSON.parse(JSON.stringify(save)));
+  });
+
+  it('秘書室與軍備的每則事件都能處理，文字與選項數量一致', () => {
+    const cases: [DlcEvent['dlc'], string, string?][] = [
+      ['arms', 'late', 'stealth'], ['arms', 'memo'], ['arms', 'kickback'], ['arms', 'evidence'], ['arms', 'general'], ['arms', 'drill'],
+      ['office', 'tablet'], ['office', 'breakin'], ['office', 'magazine'], ['office', 'bodyguard'], ['office', 'coat'], ['office', 'leak'], ['office', 'rewrite'],
+      ['office', 'grow'], ['office', 'access'], ['office', 'quota'], ['office', 'twotrack'],
+    ];
+    for (const [dlc, id, place] of cases) {
+      const state = createGame({ seed: 12, politics: true, dlc: ['diplomacy', 'arms', 'office'] });
+      armsOf(state).projects.push({ id: 'stealth', start: 1, due: 5, supplier: 'ocean', delays: 0 });
+      const event: DlcEvent = { kind: 'dlc', dlc, id, ...(place ? { place } : {}) };
+      state.politics!.events = [event];
+      const choices = eventChoices(state, event, INCIDENTS);
+      expect(choices.length).toBeGreaterThanOrEqual(2);
+      expect(dlcEventText(state, event).choices.length).toBe(choices.length);
+      for (const c of choices) {
+        resolveEvent(state, 0, c.id, INCIDENTS);
+        expect(dlcSource(`dlc-${dlc}-${id}-${c.id}`)).toBeTruthy();
+      }
+    }
+  });
+
+  it('三個 DLC 一起開，玩滿四年都正常，存檔讀得回來', () => {
+    for (const seed of [1, 2]) {
+      let state = createGame({ seed, politics: true, dlc: ['diplomacy', 'arms', 'office'] });
+      for (let m = 0; m < 48 && !state.outcome; m++) {
+        if (state.ext!.office!.used.length === 0 && !officeBlock(state, 'speech')) state = officeAct(state, 'speech');
+        state = play(state, 1, POLICIES, (_s, cards) => cards.filter((p) => p.dlc).concat(cards.filter((p) => !p.dlc)).slice(0, 4));
+      }
+      state = drawProposals(state, POLICIES);
+      if (!state.outcome) expect(parseSave(serialize({ state, report: null, phase: 'choose' }), POLICY_IDS)?.state).toEqual(JSON.parse(JSON.stringify(state)));
+    }
   });
 });

@@ -489,6 +489,9 @@ function choicesOf(d: DiplomacyState, id: string, place?: string): DlcChoice[] {
   }
 }
 
+/** 外交部長請辭或被撤換時的新人，上任頭幾個月能力打折。 */
+export const newEnvoy = (state: GameState) => envoyOf(state, state.month + CONFIG.cabinet.rookieMonths);
+
 /** 外交面板的行動：外交部長每月可以另外出訪一次，效果看能力；也可以撤換外交部長。 */
 export const ENVOY = { capital: 0, base: 2, perAbility: 1 / 20, rival: 2 };
 export type EnvoyBlock = 'done' | 'capital' | 'unavailable';

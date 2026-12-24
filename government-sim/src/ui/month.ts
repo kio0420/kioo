@@ -108,6 +108,7 @@ export function endView(state: GameState, restart: () => void): HTMLElement {
   const [title, story] = {
     complete: ['執政圓滿', '你完成了兩屆任期'], defeat: ['敗選下台', '選民選擇了別人'], bankrupt: ['國家破產', '國庫付不出薪水，政府停擺'],
     revolution: ['人民革命', '群眾衝進總理府，你從後門離開'], coup: ['軍事政變', '戰車開上首都大道，電視台開始播放軍樂'],
+    ousted: ['被迫下台', '秘書室的醜聞一件一件被翻出來，國會通過彈劾'],
   }[state.outcome ?? 'complete'];
   const { grade, verdict } = legacy(state);
   const tally = state.politics?.tally;

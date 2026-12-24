@@ -121,7 +121,7 @@ try {
     const ends = [];
     let survived = 0;
     let goals = 0;
-    const outcomes = { complete: 0, defeat: 0, bankrupt: 0, coup: 0, revolution: 0 };
+    const outcomes = { complete: 0, defeat: 0, bankrupt: 0, coup: 0, revolution: 0, ousted: 0 };
     for (let seed = 1; seed <= games; seed++) {
       let rng = seed ^ 0x5bd1e995;
       const random = () => { const r = E.nextRandom(rng); rng = r.state; return r.value; };
@@ -151,7 +151,7 @@ try {
       table[key] = { '最低 5%': at(0.05), 中位數: at(0.5), '最高 5%': at(0.95) };
     }
     const percent = (n) => `${((n / games) * 100).toFixed(1)}%`;
-    console.log(`\n${name}：贏得第一次選舉 ${percent(survived)}，結局：圓滿 ${percent(outcomes.complete)}、敗選 ${percent(outcomes.defeat)}、破產 ${percent(outcomes.bankrupt)}、政變 ${percent(outcomes.coup)}、革命 ${percent(outcomes.revolution)}${options.scenario ? `、達成劇本目標 ${percent(goals)}` : ''}。結束時的數值：`);
+    console.log(`\n${name}：贏得第一次選舉 ${percent(survived)}，結局：圓滿 ${percent(outcomes.complete)}、敗選 ${percent(outcomes.defeat)}、破產 ${percent(outcomes.bankrupt)}、政變 ${percent(outcomes.coup)}、革命 ${percent(outcomes.revolution)}${outcomes.ousted ? `、被迫下台 ${percent(outcomes.ousted)}` : ''}${options.scenario ? `、達成劇本目標 ${percent(goals)}` : ''}。結束時的數值：`);
     console.table(table);
   }
 } finally {

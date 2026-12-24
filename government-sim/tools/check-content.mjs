@@ -26,15 +26,22 @@ const isIntIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 
 /** DLC 卡：類別與 id 規則不同，生效月數較短（干涉行動要快），多了 dlc 與 act 欄位。 */
 const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office'];
-const DLC_CATEGORIES = ['foreign'];
+const DLC_CATEGORIES = ['foreign', ...CATEGORIES];
 const DLC_MONTHS = { measure: [0, 0], law: [1, 6], reform: [2, 12] };
-const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'hatred', 'insurgency', 'embassy', 'lock', 'relation', 'rivalRelation', 'othersRelation', 'pact', 'prep', 'fleet', 'recognize', 'aid'];
+const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'hatred', 'insurgency', 'embassy', 'lock', 'relation', 'rivalRelation', 'othersRelation', 'pact', 'prep', 'fleet', 'recognize', 'aid',
+  'budget', 'boost', 'readiness', 'loyalty', 'guard', 'industry', 'scare', 'cap', 'size', 'bypass', 'resentment', 'flattery', 'officeExposure', 'authoritarian', 'ambition', 'ledger', 'capital', 'factions', 'stall'];
 const ACT_TEXT = {
   power: ['north', 'ocean', 'east', 'best'],
   flag: ['hallstein', 'estrada', 'restraint', 'climate', 'diversified', 'sanction', 'finland', 'broadcast'],
   unflag: ['hallstein', 'estrada', 'restraint', 'climate', 'diversified', 'sanction', 'finland', 'broadcast'],
   op: ['coup', 'landing', 'storm', 'invasion', 'nofly', 'invite'],
   needs: ['occupation', 'regime-changed', 'pact', 'no-pact', 'hallstein', 'puppet'],
+  project: ['sub', 'jet', 'shield', 'drones', 'cybercom', 'reserve', 'stealth', 'rivalair', 'coprod', 'g2g', 'fleet'],
+  supplier: ['north', 'ocean', 'east', 'best', 'rival'],
+  branch: ['army', 'navy', 'air', 'cyber', 'missile'],
+  armsFlag: ['conscript', 'volunteer', 'selective', 'audit', 'lobby', 'austerity', 'native', 'fund', 'offset'],
+  officeFlag: ['chief', 'nochief', 'personnel', 'directive', 'noBypass', 'squad', 'ghost', 'security', 'nsc', 'stamp', 'special', 'politburo', 'envoys', 'council', 'closed', 'hostage', 'offbooks', 'research'],
+  mark: ['chief', 'nochief', 'personnel', 'directive', 'noBypass', 'squad', 'ghost', 'security', 'nsc', 'stamp', 'special', 'politburo', 'envoys', 'council', 'closed', 'hostage', 'offbooks', 'research'],
 };
 
 /** 回傳錯誤訊息陣列；空陣列代表全部通過。dlc 為 true 時檢查 content/dlc/ 的 DLC 卡。 */

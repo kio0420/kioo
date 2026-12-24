@@ -1,6 +1,7 @@
 import { h } from '../../../src/ui/dom';
 import { canTarget, chooseTarget, CONFIG, DIPLOMACY, diplomacyBlock, envoyBlock, NEIGHBORS, negotiate, opOdds, POWERS, REPLACE_ENVOY, replaceEnvoy, RIVAL_OF, sendEnvoy, TIES } from '../engine';
 import type { DiplomacyFlag, DiplomacyId, GameState, PowerId } from '../engine';
+import { armsPanel } from './dlc-panels';
 import { FLAG_NAMES, FOCUS_NAMES, FOREIGN_REGIME_NAMES, NEIGHBOR_NAMES, OP_NAMES, PACT_NAMES } from './dlc-text';
 import { isBlind } from './blind';
 import { meter } from './desk';
@@ -15,7 +16,8 @@ const ACTIONS: { id: DiplomacyId; name: string }[] = [
 /** 外交面板：與三大強權的關係、貿易協定與關稅。開了外交強化時，下面多一張 DLC 面板。 */
 export function worldPanel(state: GameState, update: (next: GameState) => void): HTMLElement {
   const base = basePanel(state, update);
-  return state.ext?.diplomacy ? h('div', null, base, diplomacyPanel(state, update)) : base;
+  const extra = [state.ext?.diplomacy && diplomacyPanel(state, update), state.ext?.arms && armsPanel(state, update)].filter((x): x is HTMLElement => Boolean(x));
+  return extra.length > 0 ? h('div', null, base, extra) : base;
 }
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);

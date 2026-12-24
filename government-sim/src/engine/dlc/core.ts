@@ -6,7 +6,9 @@ import { polarization } from '../politics';
 import { nextRandom } from '../rng';
 import { allies, POWERS } from '../world';
 import type { DlcEvent, DlcId, DlcState, GameState, News, Outcome, PendingEvent, Policy, SignalId, Tier, VoteResult } from '../types';
+import { ARMS_DLC } from './arms';
 import { DIPLOMACY_DLC } from './diplomacy';
+import { OFFICE_DLC } from './office';
 
 /** 一個 DLC 事件的選項。run 在套用 outcome 之後執行。 */
 export interface DlcChoice { id: string; capital?: number; outcome: Outcome; run?: (state: GameState) => void }
@@ -36,7 +38,7 @@ export interface DlcModule {
 }
 
 /** 已經做好的 DLC。用函式回傳，避免模組互相載入時順序出錯。 */
-export const dlcModule = (id: DlcId): DlcModule | undefined => ({ diplomacy: DIPLOMACY_DLC } as Partial<Record<DlcId, DlcModule>>)[id];
+export const dlcModule = (id: DlcId): DlcModule | undefined => ({ diplomacy: DIPLOMACY_DLC, arms: ARMS_DLC, office: OFFICE_DLC } as Partial<Record<DlcId, DlcModule>>)[id];
 
 /** 這一局開著、而且做好的 DLC，依每月結算的順序。 */
 export const activeDlc = (state: GameState): DlcId[] => DLC_ORDER.filter((id) => dlcOn(state, id));

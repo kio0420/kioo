@@ -12,6 +12,8 @@ import { charterOf, majorityOf, scaleVotes, shiftSeats, totalSeats } from './par
 import { armySupport, reactionOf } from './people';
 import { storyChoices, tellStory } from './stories';
 import { dlcChoices } from './dlc/core';
+import { officeDrag, officeVotes } from './dlc/office';
+import { threatFactor } from './dlc/arms';
 import { nextRandom } from './rng';
 import { conditionHolds } from './schedule';
 import { collapseOdds } from './livelihood';
@@ -73,7 +75,7 @@ export const effectiveAbility = (m: Minister, month: number) => m.ability - (mon
 /** 部長能力對政策正面效果的倍率，能力 50 時不增不減。 */
 export function efficiency(state: GameState, policy: Policy): number {
   const minister = state.politics?.cabinet[MINISTER_OF[policy.category]];
-  return minister ? 1 + (effectiveAbility(minister, state.month) - (isCohabiting(state) ? CONFIG.systems.cohabitPenalty : 0) - 50) / CONFIG.cabinet.abilityScale : 1;
+  return minister ? 1 + (effectiveAbility(minister, state.month) - (isCohabiting(state) ? CONFIG.systems.cohabitPenalty : 0) - officeDrag(state) - 50) / CONFIG.cabinet.abilityScale : 1;
 }
 
 /** 依部長能力放大或縮小政策的好處；代價與國庫不受影響。 */
@@ -149,7 +151,7 @@ export const lobbyVotes = (state: GameState, policy: Policy, id: LobbyId) => sca
   id === 'rally' && publicAppeal(state, policy) <= 0 ? -LOBBY.rally.votes : LOBBY[id].votes + (id === 'decree' || !state.leader ? 0 : LEADERS[state.leader].lobbyVotes ?? 0));
 
 /** 遊說換來的票，加上各派系的意外票數，扣掉委員會杯葛流失的票。表決與預估都用這個數字。 */
-export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy)
+export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy) + officeVotes(state, policy)
   + (state.politics?.boycott === policy.id ? scaleVotes(state.parties, CONFIG.committee.votes) : 0) + systemVotes(state, policy.tier);
 
 export const dealVotes = (state: GameState, policy: Policy) =>
@@ -413,7 +415,7 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   if (!politics.crisis && next >= politics.nextCrisis) {
     // 有強權敵視我國時，危機比較可能是軍事威脅。
     const roll = random(state);
-    const id = hostile(state).length > 0 && random(state) < 0.35 ? 'threat' : CRISIS_IDS[Math.floor(roll * CRISIS_IDS.length)];
+    const id = hostile(state).length > 0 && random(state) < 0.35 * threatFactor(state) ? 'threat' : CRISIS_IDS[Math.floor(roll * CRISIS_IDS.length)];
     startCrisis(state, id, next);
     const helper = allies(state)[0];
     if (helper) {
