@@ -278,8 +278,11 @@ test('每回合的訊息：大事記、現在的時間、推進多久、繁體',
   const last = m[m.length - 1].content;
   assert.match(last, /大事記[\s\S]*開場（西元 1954 年 5 月）[\s\S]*開場摘要[\s\S]*第 1 回合（西元 1954 年 8 月），玩家決定「接觸胡志明」/);
   assert.match(last, /玩家目前的狀態|第 2 回合/);
-  assert.match(last, /現在是西元 1954 年 8 月[\s\S]*大約推進 3 個月，大約到西元 1954 年 11 月/);
-  assert.match(last, /不可以早於西元 1954 年 8 月/);
+  // 固定推進：由程式算出結束的年月
+  assert.match(last, /現在是西元 1954 年 8 月[\s\S]*固定推進到西元 1954 年 11 月，【時間】寫「西元 1954 年 11 月」/);
+  // 看決定：不固定，但要往前走
+  const auto = C.buildMessages({ ...game, setup: { ...game.setup, pace: 'auto' } }, '強化外交接觸', { keepFull: 3 });
+  assert.match(auto[auto.length - 1].content, /要比西元 1954 年 8 月晚，不要停在原地/);
   assert.match(last, /我的決定：強化外交接觸/);
   assert.match(last, /繁體中文/);
   // 開場用起始年月；系統提示詞不再要求每回合寫「目前的真實局勢」
@@ -287,4 +290,89 @@ test('每回合的訊息：大事記、現在的時間、推進多久、繁體',
   assert.ok(!sys.includes('目前的真實局勢'));
   assert.ok(sys.includes('【時間】'));
   assert.ok(sys.includes('時間只會往前走'));
+});
+
+test('真實歷史的時間線與每回合的事件範圍', () => {
+  const ev = [
+    { year: 1954, title_zh: '奠邊府戰役結束', note: '越盟攻下奠邊府' },
+    { year: 1955, title_zh: '萬隆會議' },
+    { year: 1956, title_zh: '蘇伊士運河危機' },
+  ];
+  const dates = [{ year: 1954, title_zh: '奠邊府戰役結束', month: 5 }, { year: 1956, title_zh: '蘇伊士運河危機', month: 10 }];
+  const wars = [{ name_zh: '阿爾及利亞戰爭', start: 1954, end: 1962, sides: ['法國', '民族解放陣線'],
+    battles: [{ name_zh: '菲利普維爾戰役', year: 1955, month: 8 }, { name_zh: 'Battle of X', year: 1955, month: 9 }] }];
+  const tl = C.historyTimeline(ev, dates, wars);
+  assert.equal(tl.find((e) => e.title === '奠邊府戰役結束').month, 5);
+  assert.ok(tl.some((e) => e.title === '阿爾及利亞戰爭爆發' && /法國 對 民族解放陣線/.test(e.note)));
+  assert.ok(!tl.some((e) => e.title === 'Battle of X'), '英文戰役名略過');
+  // 和大事記同一件事的戰爭只留大事記
+  const tl2 = C.historyTimeline(ev, dates, [{ name_zh: '蘇伊士運河危機（第二次以阿戰爭）', start: 1956, end: 1956 }]);
+  assert.equal(tl2.filter((e) => /蘇伊士/.test(e.title)).length, 1);
+  // 1954 年 4 月 → 7 月：只有奠邊府
+  assert.deepEqual(C.eventsInWindow(tl, { year: 1954, month: 4 }, { year: 1954, month: 7 }).map((e) => e.title), ['奠邊府戰役結束']);
+  // 1955 年 6 月 → 1955 年 9 月：菲利普維爾戰役；只有年份的萬隆會議同一年裡不重複給
+  assert.deepEqual(C.eventsInWindow(tl, { year: 1955, month: 6 }, { year: 1955, month: 9 }).map((e) => e.title), ['菲利普維爾戰役']);
+  // 跨進 1955 年：萬隆會議（只有年份）算進來
+  assert.ok(C.eventsInWindow(tl, { year: 1954, month: 11 }, { year: 1955, month: 2 }).some((e) => e.title === '萬隆會議'));
+  // 送給模型
+  const game = { system: 'S', setup: { year: 1954, month: 4, pace: 'season' }, rounds: [{ decision: null, text: 'x', parsed: C.parseResponse('【時間】1954 年 4 月\n【經過】背景') }] };
+  const win = C.turnWindow(game);
+  const msg = C.buildMessages(game, '接觸胡志明', { ctx: { history: C.eventsInWindow(tl, win.from, win.to), leaders: ['美國：總統 艾森豪'] } });
+  const last = msg[msg.length - 1].content;
+  assert.match(last, /真實歷史上這段時間發生的事[\s\S]*西元 1954 年 5 月 奠邊府戰役結束：越盟攻下奠邊府/);
+  assert.match(last, /元首與掌權者[\s\S]*美國：總統 艾森豪/);
+  // 只有年份的事標出月份不詳
+  const yOnly = C.buildMessages({ ...game, setup: { ...game.setup, pace: 'year' } }, 'x', { ctx: { history: [{ year: 1955, month: null, title: '萬隆會議', note: '' }] } });
+  assert.match(yOnly[yOnly.length - 1].content, /西元 1955 年（這一年內，月份不詳） 萬隆會議[\s\S]*只有年份的事不一定在這回合發生/);
+});
+
+test('時間推進：固定推進由程式決定、看決定時連續兩回合不動就抓出來', () => {
+  const at = (t) => ({ decision: 'd', text: '', parsed: C.parseResponse('【時間】' + t + '\n【經過】事情') });
+  const base = { system: 'S', setup: { year: 1954, month: 5, pace: 'month' }, rounds: [at('1954 年 5 月')] };
+  const win = C.turnWindow(base);
+  assert.deepEqual(win.to, { year: 1954, month: 6 });
+  assert.ok(win.fixed);
+  // 模型寫成 9 月：改成 6 月，並回傳模型原本寫的
+  const p = C.parseResponse('【時間】1954 年 9 月\n【經過】事情');
+  assert.deepEqual(C.applyTime(p, win), { year: 1954, month: 9 });
+  assert.equal(p.month, 6);
+  // 寫對了就不用改
+  assert.equal(C.applyTime(C.parseResponse('【時間】1954 年 6 月\n【經過】x'), win), null);
+  // 固定推進時不檢查時間（沒寫也由程式補）
+  assert.ok(!C.checkRound(base.rounds, C.parseResponse('【經過】x'), win.from, false, win).some((x) => x.code === 'time'));
+  // 年推進、沒有月份
+  assert.deepEqual(C.turnWindow({ setup: { year: -1, pace: 'year' }, rounds: [] }).to, { year: 1, month: null });
+  // 看決定：第一次停在原地不抓，連續第二次才抓
+  const prev = [at('1954 年 5 月'), at('1954 年 8 月')];
+  const now = { year: 1954, month: 8 };
+  assert.ok(!C.checkRound(prev, C.parseResponse('【時間】1954 年 8 月\n【經過】新的事'), now, false).some((x) => x.code === 'stall'));
+  const prev2 = [at('1954 年 5 月'), at('1954 年 8 月'), at('1954 年 8 月')];
+  assert.ok(C.checkRound(prev2, C.parseResponse('【時間】1954 年 8 月\n【經過】新的事'), now, false).some((x) => x.code === 'stall'));
+});
+
+test('程式保管的狀態與各方動向', () => {
+  const r = (status, reac) => ({ decision: 'd', text: '', parsed: C.parseResponse('【時間】1954 年 5 月\n【經過】x\n【各方反應】\n' + reac + '\n【狀態】\n' + status) });
+  const rounds = [
+    r('- 國內支持度：60%\n- 與法國關係：良好', '- 蘇聯領導人：觀望美越關係發展的動態\n- 法國：派代表抗議'),
+    r('- 國內支持度：55%', '- 蘇聯：觀察美越外交接觸的進展，準備隨時介入\n- 法國：觀望'),
+  ];
+  const st = C.trackState(rounds);
+  const k = (n) => st.status.find((x) => x.k === n);
+  assert.equal(k('國內支持度').v, '55%');
+  assert.equal(k('與法國關係').v, '良好');
+  assert.ok(k('與法國關係').stale, '這回合沒寫的項目沿用並標出');
+  const ussr = st.factions.find((f) => /蘇聯/.test(f.name));
+  assert.equal(ussr.idleRun, 2, '「蘇聯領導人」和「蘇聯」當成同一方');
+  assert.equal(st.factions.find((f) => f.name === '法國').idleRun, 1);
+  assert.ok(!C.isIdle('觀察局勢後，派特使前往日內瓦談判'), '有具體行動就不算觀望');
+  // 再觀望一次就要求重寫；有具體行動就不抓
+  const again = C.parseResponse('【時間】1954 年 8 月\n【經過】新的事\n【各方反應】\n- 蘇聯：繼續觀望');
+  assert.ok(C.checkRound(rounds, again, { year: 1954, month: 5 }, false).some((x) => x.code === 'idle'));
+  const acts = C.parseResponse('【時間】1954 年 8 月\n【經過】新的事\n【各方反應】\n- 蘇聯：派代表團到河內，承諾提供武器');
+  assert.ok(!C.checkRound(rounds, acts, { year: 1954, month: 5 }, false).some((x) => x.code === 'idle'));
+  // 送給模型的訊息帶著累積的狀態與動向
+  const m = C.buildMessages({ system: 'S', setup: { year: 1954, month: 5 }, rounds }, '下一步', {});
+  const last = m[m.length - 1].content;
+  assert.match(last, /與法國關係：良好（上回合沒寫，沿用之前的值）/);
+  assert.match(last, /各方最近的動向[\s\S]*只是在觀望/);
 });
