@@ -25,6 +25,7 @@ from lyapi import Client  # noqa: E402
 import compute  # noqa: E402
 
 CURRENT = 11
+EXTRA_PATH = os.path.join(HERE, "..", "overrides", "legislators-extra.json")
 
 
 def load(path, default=None):
@@ -40,9 +41,21 @@ def fetch_legislators(term, out):
         raise SystemExit(f"no legislators for term {term}")
     aliases = load_aliases()
     legs = [normalize_legislator(r, term) for r in raw]
+    have = {lg["name"] for lg in legs}
+    extra = (load(EXTRA_PATH) or {}).get(str(term), [])
+    for x in extra:
+        if x["name"] in have:
+            continue
+        lg = normalize_legislator({"委員姓名": x["name"], "黨籍": x.get("party"), "黨團": x.get("caucus"),
+                                   "選區名稱": x.get("district")}, term)
+        lg["note"] = x.get("source")
+        legs.append(lg)
     for lg in legs:
         lg["aliases"] = aliases.get(lg["name"], [])
         lg["photo"] = None  # 舊屆的照片網址常已失效，不顯示
+        # 舊屆名冊的「無黨團」寫成「0無」之類，統一成沒有黨團
+        if lg.get("caucus") and re.fullmatch(r"\d*\s*無(黨團)?", lg["caucus"]):
+            lg["caucus"] = None
     legs.sort(key=lambda x: (x["seatType"] or "", x["county"] or "", x["districtNo"] or 0, x["name"] or ""))
     write_json(os.path.join(out, f"legislators-{term}.json"), {"term": term, "legislators": legs}, compact=False)
     print(f"::notice::term {term}: {len(legs)} legislators")

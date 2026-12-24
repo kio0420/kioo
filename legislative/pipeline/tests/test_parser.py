@@ -211,5 +211,14 @@ class PaperBallots(unittest.TestCase):
         self.assertEqual(override["ballots"].get("王世堅"), "N")
 
 
+
+class OldRosterNames(unittest.TestCase):
+    def test_fullwidth_dot_romanization_and_truncated_names(self):
+        # 第 9 屆名冊用全形句點分隔族名拼音；公報把太長的名字截成「巴魕剌..」
+        r = Roster([("a", "廖國棟Sufin．Siluko"), ("b", "高潞．以用．巴魕剌Kawlo．Iyun．Pacidal"), ("c", "王定宇")])
+        names, unknown = split_names("王定宇　　廖國棟　　高潞‧以用‧巴魕剌..", r)
+        self.assertEqual(unknown, [])
+        self.assertEqual([r.lookup(n) for n in names], [["c"], ["a"], ["b"]])
+
 if __name__ == "__main__":
     unittest.main()
