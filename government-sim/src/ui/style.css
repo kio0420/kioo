@@ -412,3 +412,11 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 @keyframes cover-spin { from { transform: scaleX(1); } 50% { transform: scaleX(-1); } to { transform: scaleX(1); } }
 @keyframes cover-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
 @keyframes cover-dim { 0%, 85% { opacity: 1; } 86%, 92% { opacity: .2; } 93%, 100% { opacity: 1; } }
+
+/* DLC */
+.dlc-card strong small { margin-left: 8px; padding: 1px 8px; border-radius: 999px; font: 700 .75rem var(--sans); vertical-align: middle; }
+.dlc-card strong small.ready { background: var(--up); color: #fff; }
+.dlc-card strong small.soon { background: var(--raised); color: var(--muted); }
+.card .dlc-tag { justify-self: start; padding: 1px 8px; border-radius: 999px; background: #0e1a3b; color: var(--gold); font-size: .75rem; font-weight: 700; }
+.dlc-panel h3 { margin-top: 18px; }
+.dlc-panel li.chosen { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }

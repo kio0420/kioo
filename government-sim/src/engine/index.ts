@@ -8,6 +8,8 @@ export * from './config';
 export * from './court';
 export * from './custom';
 export * from './dlc';
+export * from './dlc/core';
+export * from './dlc/diplomacy';
 export * from './draw';
 export * from './election';
 export * from './factions';

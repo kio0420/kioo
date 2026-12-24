@@ -74,7 +74,130 @@ export interface Policy {
   requires: string[];
   excludes: string[];
   quotes: { support: string; oppose: string };
+  /** DLC 卡：只在這個 DLC 開啟時抽得到 */
+  dlc?: DlcId;
+  /** DLC 卡的額外效果，由 src/engine/dlc/ 的模組解讀 */
+  act?: DlcAct;
 }
+
+/**
+ * DLC 卡的額外效果。數字是加減，op 是要準備 prep 個月的行動（政變、入侵等），needs 是出現在提案裡的條件。
+ * 對象是外交面板選定的鄰國，或 power 指定的強權（best 是關係最好的強權）。
+ */
+export interface DlcAct {
+  prestige?: number;
+  exposure?: number;
+  /** 目標鄰國的親我反對派、軍隊畏懼、穩定、仇恨、叛亂 */
+  opposition?: number;
+  fear?: number;
+  unrest?: number;
+  hatred?: number;
+  insurgency?: number;
+  /** 爭取或鎖住邦交國：embassy 是多一個邦交國的機率（%），lock 是鎖住幾個月 */
+  embassy?: number;
+  lock?: number;
+  power?: PowerId | 'best';
+  relation?: number;
+  /** power 的宿敵關係加減 */
+  rivalRelation?: number;
+  /** 其他兩個強權的關係加減 */
+  othersRelation?: number;
+  /** 盟約強度：設成這一級；-1 是降一級 */
+  pact?: number;
+  /** 施行期間生效的旗標，法律廢止就失效 */
+  flag?: DiplomacyFlag;
+  /** 廢止帶來這個旗標的法律 */
+  unflag?: DiplomacyFlag;
+  op?: OpId;
+  prep?: number;
+  /** 外海艦隊待命：下一次行動成功率加成 */
+  fleet?: number;
+  /** 政權更迭後迅速承認新政府：新政權穩定上升 */
+  recognize?: number;
+  /** 用錢買邦交：外交部長清廉度低時可能爆出醜聞 */
+  aid?: number;
+  needs?: 'occupation' | 'regime-changed' | 'pact' | 'no-pact' | 'hallstein' | 'puppet';
+}
+export type DiplomacyFlag = 'hallstein' | 'estrada' | 'restraint' | 'climate' | 'diversified' | 'sanction' | 'finland' | 'broadcast';
+/** 干涉行動：宮廷政變、流亡者登陸、特種部隊奪宮、斬首入侵、多國授權禁航區、邀請函干預 */
+export type OpId = 'coup' | 'landing' | 'storm' | 'invasion' | 'nofly' | 'invite';
+export type NeighborId = 'bay' | 'ridge' | 'isle';
+export type ForeignRegime = 'democracy' | 'junta' | 'party';
+/** 外交強化 DLC 裡的鄰國。 */
+export interface Neighbor {
+  regime: ForeignRegime;
+  /** 依附哪個強權 */
+  patron: PowerId | null;
+  /** 0 到 100：對我國的關係 */
+  relation: number;
+  /** 0 到 100：親我國的反對派力量 */
+  opposition: number;
+  /** 0 到 100：軍隊對外國出兵的畏懼，越高越不願為政權作戰 */
+  fear: number;
+  stability: number;
+  /** 政權更迭留下的仇恨，滿了會爆發革命 */
+  hatred: number;
+  /** 我國扶植的政權 */
+  puppet: boolean;
+  /** 承認我國（邦交） */
+  recognizes: boolean;
+  /** 被我國佔領幾個月，0 是沒有佔領 */
+  occupied: number;
+  insurgency: number;
+  /** 下次選舉的月份（只有民主政體） */
+  vote: number;
+}
+export interface PowerLeader { name: string; focus: 'order' | 'liberty' | 'market'; until: number }
+/** 外交強化 DLC 的狀態。 */
+export interface DiplomacyState {
+  /** 國際聲望 0 到 100 */
+  prestige: number;
+  /** 邦交國數 */
+  embassies: number;
+  /** 斷交連鎖的壓力，一國斷交後升高，每月消退 */
+  bleed: number;
+  /** 邦交被鎖住到這個月 */
+  lockedUntil: number;
+  minister: Minister;
+  leaders: Record<PowerId, PowerLeader>;
+  /** 強權之間的關係：north-ocean、north-east、ocean-east */
+  ties: Record<string, number>;
+  pact: { power: PowerId; level: number } | null;
+  /** 旗標 → 帶來它的法律 id */
+  flags: Partial<Record<DiplomacyFlag, string>>;
+  /** 正在制裁我國的強權 */
+  sanctions: PowerId[];
+  /** 資源斷供持續到這個月，0 是沒有 */
+  embargo: number;
+  target: NeighborId;
+  neighbors: Record<NeighborId, Neighbor>;
+  /** 干涉行動累積的曝光值 */
+  exposure: number;
+  /** 外交部長說過謊，曝光時更嚴重 */
+  lied: boolean;
+  ops: { op: OpId; target: NeighborId; due: number; bonus: number; second?: true }[];
+  /** 迅速承認新政府的效果還在，下次政權更迭時新政權比較穩 */
+  recognize: boolean;
+  /** 外艦隊待命，下次政變成功率加成 */
+  fleet: boolean;
+  /** 本月外交部長已經出訪 */
+  envoy: boolean;
+  /** 用援助換到的邦交，與換到的月份 */
+  bought: number[];
+}
+/** 所有 DLC 共用的狀態：各 DLC 的亂數、訊號，以及各自的資料。 */
+export interface DlcState {
+  rng: Partial<Record<DlcId, number>>;
+  signals: Partial<Record<SignalId, number>>;
+  diplomacy?: DiplomacyState;
+}
+/**
+ * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
+ * force 總戰力、deterrence 嚇阻、loyalty 軍方忠誠、prestige 國際聲望、allySupport 盟友支援、cohesion 凝聚度、
+ * softPower 軟實力、transparency 情報透明度、dirt 黑資料、war 戰爭狀態、weariness 厭戰、attack 在野黨攻勢、
+ * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險。
+ */
+export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure';
 
 export interface GroupState {
   /** 人口占比（%），六個群體合計 100 */
@@ -146,8 +269,8 @@ export type CrisisId = 'finance' | 'energy' | 'threat' | 'epidemic' | 'quake' | 
 export type LobbyId = 'caucus' | 'rider' | 'freeze' | 'pork' | 'rally' | 'decree';
 /** 執政黨：改革派與務實派；最大在野黨：溫和派與基本教義派 */
 export type FactionId = 'reform' | 'pragmatic' | 'moderate' | 'hardline';
-export type LeaderId = 'technocrat' | 'activist' | 'general' | 'boss';
-export type ScenarioId = 'storm' | 'minority' | 'farmland' | 'divided' | 'frontier';
+export type LeaderId = 'technocrat' | 'activist' | 'general' | 'boss' | 'diplomat' | 'judge' | 'tycoon' | 'unionist' | 'heir' | 'scholar';
+export type ScenarioId = 'storm' | 'minority' | 'farmland' | 'divided' | 'frontier' | 'isolation' | 'transition' | 'inflation' | 'aftershock' | 'coalition';
 export type Regime = 'democracy' | 'flawed' | 'authoritarian';
 
 /** 要玩家當場決定的事件。沒有處理完就不能結算。 */
@@ -156,7 +279,10 @@ export type PendingEvent =
   | { kind: 'protest'; group: GroupId }
   | { kind: 'revolt'; faction: FactionId }
   | StoryEvent
+  | DlcEvent
   | { kind: 'incident'; id: string };
+/** DLC 的事件：選項由 src/engine/dlc/ 的模組決定，文字在 src/ui/dlc-text.ts。place 是事件牽涉的鄰國或強權。 */
+export interface DlcEvent { kind: 'dlc'; dlc: DlcId; id: string; place?: string }
 
 /** 劇情事件：由遊戲狀態引發，選項在 stories.ts。其餘欄位是事件的主角。 */
 export type StoryId = 'court' | 'newparty' | 'ambition' | 'trolls' | 'disaster' | 'refugees' | 'tradewar' | 'meddling' | 'backing' | 'mayor' | 'layoffs';
@@ -176,7 +302,7 @@ export interface Charter {
   /** 有公投與罷免制度 */
   direct: boolean;
 }
-/** 七個 DLC。現在只記錄開局勾選了哪些，玩法還沒做。 */
+/** 七個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
 export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office';
 
 export type PowerId = 'north' | 'ocean' | 'east';
@@ -240,7 +366,8 @@ export type News =
   | { type: 'rating'; to: Rating; up: boolean }
   | { type: 'bulletin'; id: BulletinId; name?: string }
   | { type: 'law'; policy: string; order: LawOrder }
-  | { type: 'no-confidence' };
+  | { type: 'no-confidence' }
+  | { type: 'dlc'; dlc: DlcId; id: string; name?: string };
 
 export type RateStance = 'cut' | 'hold' | 'raise';
 export type Rating = 'AAA' | 'AA' | 'A' | 'BBB' | 'BB' | 'B' | 'D';
@@ -408,6 +535,8 @@ export interface GameState {
   cheated?: boolean;
   /** 開局勾選的 DLC */
   dlc?: DlcId[];
+  /** 已經做好的 DLC 的狀態；沒有開任何可玩的 DLC 時不存在 */
+  ext?: DlcState;
 }
 
 export interface VoteResult {

@@ -12,7 +12,7 @@ import { INCIDENTS, POLICY_BY_ID } from './content';
 import { campaignPanel, trend } from './election';
 import { CRISIS_TEXT, eventText, LOBBY_TEXT, outcomeParts } from './events-text';
 import { hemicycle } from './hemicycle';
-import { blocName, directionText, GROUP_NAMES, leanText, MINISTER_NAMES, monthText, SHORT_NAMES, signed, STAT_NAMES, SYSTEM_NAMES, TIER_NAMES } from './labels';
+import { blocName, directionText, DLC_NAMES, GROUP_NAMES, leanText, MINISTER_NAMES, monthText, SHORT_NAMES, signed, STAT_NAMES, SYSTEM_NAMES, TIER_NAMES } from './labels';
 import { pressPanel } from './press';
 import { polarizationRadar } from './radar';
 import { regionPanel } from './regions';
@@ -20,6 +20,7 @@ import { worldPanel } from './world';
 import { netPanel } from './net';
 import type { NetView } from './net';
 import { STORY_TEXT } from './story-events';
+import { dlcKicker } from './dlc-text';
 import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
 
 export type Tab = 'net' | 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
@@ -49,7 +50,7 @@ export function eventPanel({ state, update }: Desk): HTMLElement | null {
   const capital = state.politics!.capital;
   return h('section', { class: `sheet event e-${event.kind}`, id: 'event', tabindex: -1 },
     scenePicture(scene),
-    h('p', { class: 'kicker' }, `${event.kind === 'story' ? STORY_TEXT[event.id].kicker : { scandal: '內閣弊案', protest: '社會抗爭', revolt: '黨內逼宮', incident: '突發事件' }[event.kind]}${events.length > 1 ? `，還有 ${events.length - 1} 件` : ''}`),
+    h('p', { class: 'kicker' }, `${event.kind === 'story' ? STORY_TEXT[event.id].kicker : event.kind === 'dlc' ? dlcKicker(event) : { scandal: '內閣弊案', protest: '社會抗爭', revolt: '黨內逼宮', incident: '突發事件' }[event.kind]}${events.length > 1 ? `，還有 ${events.length - 1} 件` : ''}`),
     h('h2', null, title), h('p', null, text),
     h('ul', { class: 'choices' }, options.map((o, i) => h('li', null,
       h('button', { type: 'button', id: `choice-${o.id}`, onclick: () => update(resolveEvent(state, 0, o.id, INCIDENTS)) },
@@ -85,7 +86,9 @@ export function policyCard(state: GameState, policy: Policy, chosen: boolean, to
   const likes = groupEntries(state.groups).filter(([g, x]) => policyReaction(policy, g, x) > 0).map(([g]) => g);
   const dislikes = groupEntries(state.groups).filter(([g, x]) => policyReaction(policy, g, x) < 0).map(([g]) => g);
   const office = MINISTER_OF[policy.category] ?? 'justice';
-  const minister = state.politics?.cabinet[office];
+  // 外交卡由外交強化 DLC 的外交部長提案。
+  const envoy = policy.category === 'foreign' ? state.ext?.diplomacy?.minister : undefined;
+  const minister = envoy ?? state.politics?.cabinet[office];
   const risky = scandalRisk(state, policy) >= 0.06;
   const votes = policy.tier === 'measure' ? null : { n: Math.floor(countVotes(policy, state.parties) + extraVotes(state, policy)), need: billLine(state.parties, policy.tier) };
   const card = h('button', {
@@ -93,7 +96,8 @@ export function policyCard(state: GameState, policy: Policy, chosen: boolean, to
     onclick: () => toggle(policy.id),
   },
     h('span', { class: 'picture' }, policyScene(policy), h('span', { class: 'stamp', 'aria-hidden': 'true' }, '准')),
-    h('span', { class: 'by' }, ministerPortrait(office, minister?.face), `${MINISTER_NAMES[office]}${minister ? minister.name : '提案'}`),
+    h('span', { class: 'by' }, ministerPortrait(office, minister?.face), `${envoy ? '外交部長' : MINISTER_NAMES[office]}${minister ? minister.name : '提案'}`),
+    policy.dlc && h('span', { class: 'dlc-tag' }, DLC_NAMES[policy.dlc]),
     h('span', { class: 'title' }, policy.title),
     h('span', { class: 'desc' }, policy.description),
     h('span', { class: 'facts' },

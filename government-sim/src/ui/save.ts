@@ -3,6 +3,7 @@ import type { GameState, Law, MonthReport } from '../engine';
 import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
 import { isCustomCard } from './custom';
 import { BULLETIN_TEXT } from './story-events';
+import { isDlcEvent, isDlcNews } from './dlc-text';
 
 export type Phase = 'report' | 'choose';
 export interface Save { state: GameState; report: MonthReport | null; phase: Phase }
@@ -49,6 +50,7 @@ function isPolitics(v: unknown): boolean {
     && Object.values(v.deals).every((x) => listOf(x, (id) => LOBBY_IDS.some((l) => l === id)))
     && listOf(v.events, (x) => isDict(x) && ((x.kind === 'scandal' && isMinister(x.minister) && isStr(x.source) && typeof x.grave === 'boolean')
       || (x.kind === 'revolt' && isFaction(x.faction)) || (x.kind === 'protest' && isGroup(x.group)) || (x.kind === 'story' && STORY_IDS.some((s) => s === x.id) && (x.group === undefined || isGroup(x.group)) && (x.minister === undefined || isMinister(x.minister)) && (x.policy === undefined || isStr(x.policy)) && (x.place === undefined || isStr(x.place)))
+      || (x.kind === 'dlc' && isStr(x.dlc) && isStr(x.id) && isDlcEvent(x.dlc, x.id) && (x.place === undefined || isStr(x.place)))
       || (x.kind === 'incident' && INCIDENT_BY_ID.has(String(x.id)))))
     && isDict(v.press) && isDict(v.press.camps) && MEDIA.every((m) => isNum((v.press as { camps: Dict }).camps[m])) && listOf(v.press.worked, isStr) && isNum(v.press.trollHeat)
     && isDict(v.world) && isNum(v.world.meddle) && isDict(v.world.powers) && POWERS.every((id) => { const x = ((v.world as Dict).powers as Dict)[id]; return isDict(x) && isNum(x.relation); })
@@ -90,6 +92,7 @@ function isNews(x: unknown): boolean {
   if (x.type === 'goal') return typeof x.done === 'boolean';
   if (x.type === 'bulletin') return isStr(x.id) && x.id in BULLETIN_TEXT && (x.name === undefined || isStr(x.name));
   if (x.type === 'rating') return RATINGS.some((r) => r === x.to) && typeof x.up === 'boolean';
+  if (x.type === 'dlc') return isStr(x.dlc) && isStr(x.id) && isDlcNews(x.dlc, x.id) && (x.name === undefined || isStr(x.name));
   return x.type === 'no-confidence' || (['crisis-start', 'crisis-solved', 'crisis-faded'].includes(String(x.type)) && CRISIS_IDS.some((c) => c === x.id));
 }
 
@@ -158,7 +161,22 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && (v.leader === undefined || LEADER_IDS.some((id) => id === v.leader)) && (v.blind === undefined || typeof v.blind === 'boolean')
     && (v.scenario === undefined || (isDict(v.scenario) && isScenario(v.scenario.id) && (v.scenario.done === null || typeof v.scenario.done === 'boolean')))
     && (v.legacy === undefined || (isDict(v.legacy) && isStr(v.legacy.outcome) && isNum(v.legacy.months))) && (v.custom === undefined || listOf(v.custom, isCustomCard))
-    && (v.debtMonths === undefined || isNum(v.debtMonths)) && (v.dlc === undefined || listOf(v.dlc, (id) => DLC_IDS.some((d) => d === id))) && (v.cheated === undefined || typeof v.cheated === 'boolean');
+    && (v.debtMonths === undefined || isNum(v.debtMonths)) && (v.dlc === undefined || listOf(v.dlc, (id) => DLC_IDS.some((d) => d === id))) && (v.cheated === undefined || typeof v.cheated === 'boolean')
+    && (v.ext === undefined || isExt(v.ext));
+}
+
+/** DLC 的狀態：亂數與訊號都是數字；外交強化的主要欄位要在。 */
+function isExt(v: unknown): boolean {
+  if (!isDict(v) || !isDict(v.rng) || !isNumbers(v.rng) || !isDict(v.signals) || !isNumbers(v.signals)) return false;
+  const d = v.diplomacy;
+  if (d === undefined) return true;
+  const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))
+    && typeof x.puppet === 'boolean' && typeof x.recognizes === 'boolean' && (x.patron === null || POWERS.some((p) => p === x.patron));
+  return isDict(d) && [d.prestige, d.embassies, d.bleed, d.lockedUntil, d.exposure, d.embargo].every(isNum) && isDict(d.minister) && isStr(d.minister.name)
+    && [d.minister.ability, d.minister.integrity, d.minister.settledFrom].every(isNum) && isDict(d.leaders) && POWERS.every((p) => isDict((d.leaders as Dict)[p]))
+    && isDict(d.ties) && isNumbers(d.ties) && isDict(d.flags) && listOf(d.sanctions, (p) => POWERS.some((x) => x === p)) && isDict(d.neighbors)
+    && ['bay', 'ridge', 'isle'].every((id) => isNeighbor((d.neighbors as Dict)[id])) && listOf(d.ops, (o) => isDict(o) && isStr(o.op) && isStr(o.target) && isNum(o.due) && isNum(o.bonus))
+    && (d.pact === null || (isDict(d.pact) && isNum(d.pact.level))) && listOf(d.bought, isNum);
 }
 
 function isElection(v: unknown): boolean {

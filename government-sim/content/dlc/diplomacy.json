@@ -1,0 +1,1163 @@
+[
+  {
+    "id": "dlc-diplomacy-measure-001",
+    "title": "秘密資助友好政黨",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "透過基金會把錢交給鄰國的友好政黨，帳面上看不出來源。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {},
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他們贏了，對我們只有好處。",
+      "oppose": "拿納稅人的錢去買別人的選舉？"
+    },
+    "scene": "vote",
+    "dlc": "diplomacy",
+    "act": {
+      "opposition": 12,
+      "exposure": 10
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-002",
+    "title": "援助附帶政治條件",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "公開表示：如果某黨勝選，援助就停止。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "援助本來就不是白給的。",
+      "oppose": "這是在勒索一個主權國家。"
+    },
+    "scene": "trade",
+    "dlc": "diplomacy",
+    "act": {
+      "opposition": 8,
+      "hatred": 8,
+      "power": "ocean",
+      "relation": -3
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-003",
+    "title": "千萬封警告信運動",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "鼓勵僑民寫信回鄉，提醒親友投票要想清楚。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "家人說的話最有用。",
+      "oppose": "外國政府動員信件，太難看了。"
+    },
+    "scene": "media",
+    "dlc": "diplomacy",
+    "act": {
+      "opposition": 5,
+      "prestige": -1
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-004",
+    "title": "偽裝電台心理戰",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "在邊境架設假裝是當地反抗軍的電台，散播軍隊即將倒戈的消息。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {},
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓他們的士兵自己放下槍。",
+      "oppose": "謊話說久了，有一天會被拆穿。"
+    },
+    "scene": "media",
+    "dlc": "diplomacy",
+    "act": {
+      "fear": 15,
+      "exposure": 15
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-005",
+    "title": "雙軌施壓",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "一邊在議會阻擋對方當選人就任，一邊暗中接觸對方軍官。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "兩手準備，總有一條路走得通。",
+      "oppose": "這已經不是外交，是陰謀。"
+    },
+    "scene": "surveillance",
+    "dlc": "diplomacy",
+    "act": {
+      "opposition": 6,
+      "fear": 8,
+      "exposure": 20
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-006",
+    "title": "外海艦隊待命",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "派艦隊到對方外海「例行演訓」，必要時可以支援行動。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓他們知道我們隨時都在。",
+      "oppose": "軍艦開過去，就收不回來了。"
+    },
+    "scene": "defense",
+    "dlc": "diplomacy",
+    "act": {
+      "fleet": 1,
+      "exposure": 5
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-007",
+    "title": "迅速承認新政府",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "預先準備好，一旦鄰國政權更迭就第一個承認新政府。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {},
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先承認的人，日後說話最有份量。",
+      "oppose": "承認政變政府，等於替政變背書。"
+    },
+    "scene": "court",
+    "dlc": "diplomacy",
+    "act": {
+      "recognize": 1,
+      "prestige": -1
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-008",
+    "title": "支援叛軍武器",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "透過第三國把武器送給鄰國的武裝反對派，一年內持續付款。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 1,
+        "repeatMonths": 5,
+        "then": {
+          "effects": {
+            "treasury": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓他們自己去打。",
+      "oppose": "武器送出去，最後會流到誰手上？"
+    },
+    "scene": "army",
+    "dlc": "diplomacy",
+    "act": {
+      "unrest": 15,
+      "opposition": 6,
+      "exposure": 10
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-009",
+    "title": "解散舊軍隊",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "佔領區的舊軍隊全部解編，軍官一律不得再任公職。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不能讓舊政權的槍桿子留下來。",
+      "oppose": "幾十萬人一夕失業，他們會拿起槍。"
+    },
+    "scene": "army",
+    "dlc": "diplomacy",
+    "act": {
+      "insurgency": 30,
+      "needs": "occupation"
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-010",
+    "title": "邦交競標援助包",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "開出比對手更好的援助條件，請一個小國改承認我國。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -4
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": -1,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "多一個朋友，國際上就多一張票。",
+      "oppose": "這是在花錢買朋友。"
+    },
+    "scene": "trade",
+    "dlc": "diplomacy",
+    "act": {
+      "embassy": 30,
+      "aid": 1
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-011",
+    "title": "金援外交",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "加碼援助現有邦交國，換它十二個月不和對手接觸。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "守住現有的朋友，比找新朋友便宜。",
+      "oppose": "錢給出去，他們照樣會走。"
+    },
+    "scene": "trade",
+    "dlc": "diplomacy",
+    "act": {
+      "lock": 12,
+      "aid": 1
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-012",
+    "title": "宮廷政變",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "聯絡鄰國的軍官與王室，兩個月後發動政變。約三成五的機會成功。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3,
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {},
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "換一個聽話的人上台，省掉很多麻煩。",
+      "oppose": "政變成功了，仇恨也種下了。"
+    },
+    "scene": "surveillance",
+    "dlc": "diplomacy",
+    "act": {
+      "op": "coup",
+      "prep": 2
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-013",
+    "title": "流亡者武裝登陸",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "訓練一千多名流亡者，三個月後在鄰國海岸登陸。約兩成機會成功。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -6
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他們想回家，我們只是幫忙。",
+      "oppose": "失敗的話，對方領袖會比現在更強。"
+    },
+    "scene": "army",
+    "dlc": "diplomacy",
+    "act": {
+      "op": "landing",
+      "prep": 3
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-014",
+    "title": "外交部長巡迴出訪",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "外交部長走訪關係最好的強權，談一連串合作備忘錄。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "見面三分情。",
+      "oppose": "照相握手，回國什麼都沒帶回來。"
+    },
+    "scene": "trade",
+    "dlc": "diplomacy",
+    "act": {
+      "power": "best",
+      "relation": 5,
+      "prestige": 2
+    }
+  },
+  {
+    "id": "dlc-diplomacy-measure-015",
+    "title": "派出人道救援隊",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "派醫療隊與物資到受災的國家，不附任何條件。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "這才是一個國家該有的樣子。",
+      "oppose": "自己的災民還沒照顧好。"
+    },
+    "scene": "care",
+    "dlc": "diplomacy",
+    "act": {
+      "prestige": 4
+    }
+  },
+  {
+    "id": "dlc-diplomacy-law-001",
+    "title": "自我約束協定",
+    "category": "foreign",
+    "tier": "law",
+    "description": "承諾媒體與政黨不批評北境聯邦，換取它不再施壓。",
+    "implementationMonths": 3,
+    "effects": {
+      "liberty": -3,
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "小國要懂得生存之道。",
+      "oppose": "自由是用來交換的嗎？"
+    },
+    "scene": "court",
+    "dlc": "diplomacy",
+    "act": {
+      "flag": "restraint",
+      "power": "north",
+      "relation": 10
+    }
+  },
+  {
+    "id": "dlc-diplomacy-law-002",
+    "title": "簽署多邊氣候協定",
+    "category": "foreign",
+    "tier": "law",
+    "description": "加入國際減碳協定，承諾十年內大幅減少排放。",
+    "implementationMonths": 4,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": -3,
+      "youth": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國際社會會記得我們站在哪一邊。",
+      "oppose": "工廠的成本誰來付？"
+    },
+    "scene": "environment",
+    "dlc": "diplomacy",
+    "act": {
+      "flag": "climate",
+      "power": "ocean",
+      "relation": 8,
+      "prestige": 4
+    }
+  },
+  {
+    "id": "dlc-diplomacy-law-003",
+    "title": "能源進口多元化",
+    "category": "foreign",
+    "tier": "law",
+    "description": "分散石油與天然氣的進口來源，即使更貴也不依賴單一國家。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不要讓別人掐住我們的脖子。",
+      "oppose": "每度電都變貴了。"
+    },
+    "scene": "energy",
+    "dlc": "diplomacy",
+    "act": {
+      "flag": "diversified"
+    }
+  },
+  {
+    "id": "dlc-diplomacy-law-004",
+    "title": "不承認原則",
+    "category": "foreign",
+    "tier": "law",
+    "description": "與承認敵對政府的國家斷絕往來，守住正統。",
+    "implementationMonths": 2,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "立場不能退讓。",
+      "oppose": "最後被孤立的會是我們自己。"
+    },
+    "scene": "court",
+    "dlc": "diplomacy",
+    "act": {
+      "flag": "hallstein"
+    }
+  },
+  {
+    "id": "dlc-diplomacy-law-005",
+    "title": "不表態承認原則",
+    "category": "foreign",
+    "tier": "law",
+    "description": "鄰國政權更替時不表示意見，只看誰實際控制國家。",
+    "implementationMonths": 2,
+    "effects": {},
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "別人的家務事，我們不插手。",
+      "oppose": "對政變保持沉默，就是默許。"
+    },
+    "scene": "court",
+    "dlc": "diplomacy",
+    "act": {
+      "flag": "estrada",
+      "power": "ocean",
+      "relation": -3
+    }
+  },
+  {
+    "id": "dlc-diplomacy-law-006",
+    "title": "全面經濟制裁法",
+    "category": "foreign",
+    "tier": "law",
+    "description": "禁止與選定的鄰國貿易與投資，直到它改革為止。",
+    "implementationMonths": 3,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "business": -3,
+      "labor": -1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不能和壓迫人民的政府做生意。",
+      "oppose": "制裁很少真的有用，受苦的是老百姓。"
+    },
+    "scene": "trade",
+    "dlc": "diplomacy",
+    "act": {
+      "flag": "sanction",
+      "power": "ocean",
+      "relation": 5
+    }
+  },
+  {
+    "id": "dlc-diplomacy-law-007",
+    "title": "清洗舊政權黨員",
+    "category": "foreign",
+    "tier": "law",
+    "description": "佔領區的舊執政黨員一律不得擔任公職。",
+    "implementationMonths": 1,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不清乾淨，舊政權會死灰復燃。",
+      "oppose": "老師和醫生也是黨員，誰來做事？"
+    },
+    "scene": "court",
+    "dlc": "diplomacy",
+    "act": {
+      "insurgency": 20,
+      "needs": "occupation"
+    }
+  },
+  {
+    "id": "dlc-diplomacy-law-008",
+    "title": "對外廣播與文化交流法",
+    "category": "foreign",
+    "tier": "law",
+    "description": "設立對外廣播電台，資助鄰國的青年交流與留學。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -1,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓他們聽到另一種聲音。",
+      "oppose": "花錢做宣傳，效果誰知道。"
+    },
+    "scene": "media",
+    "dlc": "diplomacy",
+    "act": {
+      "flag": "broadcast",
+      "opposition": 4
+    }
+  },
+  {
+    "id": "dlc-diplomacy-law-009",
+    "title": "安全諮商協定",
+    "category": "foreign",
+    "tier": "law",
+    "description": "與關係最好的強權建立定期的國防與外交諮商。",
+    "implementationMonths": 3,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有事的時候，至少有人接電話。",
+      "oppose": "一步一步被綁上別人的戰車。"
+    },
+    "scene": "defense",
+    "dlc": "diplomacy",
+    "act": {
+      "pact": 1,
+      "power": "best",
+      "relation": 6,
+      "rivalRelation": -4
+    }
+  },
+  {
+    "id": "dlc-diplomacy-law-010",
+    "title": "降低盟約層級",
+    "category": "foreign",
+    "tier": "law",
+    "description": "把同盟關係降一級，減少被捲入他國衝突的風險。",
+    "implementationMonths": 2,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我們不必替別人打仗。",
+      "oppose": "盟友會記得我們在關鍵時刻退縮。"
+    },
+    "scene": "defense",
+    "dlc": "diplomacy",
+    "act": {
+      "pact": -1,
+      "needs": "pact"
+    }
+  },
+  {
+    "id": "dlc-diplomacy-reform-001",
+    "title": "聯合公報",
+    "category": "foreign",
+    "tier": "reform",
+    "description": "與關係最好的強權發表聯合公報，正式升級雙邊關係。",
+    "implementationMonths": 6,
+    "effects": {},
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "這是幾十年來最大的外交突破。",
+      "oppose": "它的對手會讓我們付出代價。"
+    },
+    "scene": "trade",
+    "dlc": "diplomacy",
+    "act": {
+      "power": "best",
+      "relation": 20,
+      "rivalRelation": -15,
+      "prestige": 3
+    }
+  },
+  {
+    "id": "dlc-diplomacy-reform-002",
+    "title": "東方政策",
+    "category": "foreign",
+    "tier": "reform",
+    "description": "放棄不承認原則，與敵對陣營關係正常化。",
+    "implementationMonths": 6,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "public": -3,
+      "business": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "承認現實，才能改變現實。",
+      "oppose": "這是在出賣幾十年的堅持。"
+    },
+    "scene": "trade",
+    "dlc": "diplomacy",
+    "act": {
+      "power": "north",
+      "relation": 15,
+      "unflag": "hallstein",
+      "needs": "hallstein"
+    }
+  },
+  {
+    "id": "dlc-diplomacy-reform-003",
+    "title": "芬蘭化友好條約",
+    "category": "foreign",
+    "tier": "reform",
+    "description": "與北境聯邦簽訂友好互助條約，承諾不加入任何同盟。",
+    "implementationMonths": 6,
+    "effects": {
+      "stability": 5,
+      "liberty": -5
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [
+      "dlc-diplomacy-reform-004"
+    ],
+    "quotes": {
+      "support": "保住獨立，比什麼都重要。",
+      "oppose": "我們會變成一個不敢說話的國家。"
+    },
+    "scene": "court",
+    "dlc": "diplomacy",
+    "act": {
+      "flag": "finland",
+      "power": "north",
+      "relation": 25,
+      "othersRelation": -10
+    }
+  },
+  {
+    "id": "dlc-diplomacy-reform-004",
+    "title": "結束中立、加入同盟",
+    "category": "foreign",
+    "tier": "reform",
+    "description": "正式加入關係最好的強權領導的軍事同盟，承擔防衛義務。",
+    "implementationMonths": 8,
+    "effects": {
+      "treasury": -4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [
+      "dlc-diplomacy-reform-003"
+    ],
+    "quotes": {
+      "support": "終於有人會在我們身後。",
+      "oppose": "從此別人的戰爭就是我們的戰爭。"
+    },
+    "scene": "defense",
+    "dlc": "diplomacy",
+    "act": {
+      "pact": 3,
+      "power": "best",
+      "relation": 20,
+      "rivalRelation": -30
+    }
+  },
+  {
+    "id": "dlc-diplomacy-reform-005",
+    "title": "共同防禦條約",
+    "category": "foreign",
+    "tier": "reform",
+    "description": "與關係最好的強權簽訂共同防禦條約，一方受攻擊另一方要協防。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "嚇阻來自可信的承諾。",
+      "oppose": "條約寫得越清楚，越容易被拖下水。"
+    },
+    "scene": "defense",
+    "dlc": "diplomacy",
+    "act": {
+      "pact": 2,
+      "power": "best",
+      "relation": 10,
+      "rivalRelation": -10
+    }
+  },
+  {
+    "id": "dlc-diplomacy-reform-006",
+    "title": "特種部隊奪宮",
+    "category": "foreign",
+    "tier": "reform",
+    "description": "派特種部隊直接攻入鄰國的總統府，扶植新政府。約七成機會成功，接著進入佔領期。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -10
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一夜之間解決問題。",
+      "oppose": "全世界都會看到我們做了什麼。"
+    },
+    "scene": "army",
+    "dlc": "diplomacy",
+    "act": {
+      "op": "storm",
+      "prep": 2
+    }
+  },
+  {
+    "id": "dlc-diplomacy-reform-007",
+    "title": "斬首入侵",
+    "category": "foreign",
+    "tier": "reform",
+    "description": "全面出兵推翻鄰國政權。約七成五機會成功，國際組織會譴責。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -10
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -3,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 1,
+        "repeatMonths": 3,
+        "then": {
+          "effects": {
+            "treasury": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "這是為了區域的長期和平。",
+      "oppose": "打進去容易，出來很難。"
+    },
+    "scene": "army",
+    "dlc": "diplomacy",
+    "act": {
+      "op": "invasion",
+      "prep": 3
+    }
+  },
+  {
+    "id": "dlc-diplomacy-reform-008",
+    "title": "多國授權禁航區",
+    "category": "foreign",
+    "tier": "reform",
+    "description": "在國際組織提案，對鄰國設立禁航區。要國際聲望夠高才拿得到授權。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我們有國際社會的授權。",
+      "oppose": "授權變成政權更迭，下次沒有人會再投贊成票。"
+    },
+    "scene": "vote",
+    "dlc": "diplomacy",
+    "act": {
+      "op": "nofly",
+      "prep": 2
+    }
+  },
+  {
+    "id": "dlc-diplomacy-reform-009",
+    "title": "「邀請函」干預",
+    "category": "foreign",
+    "tier": "reform",
+    "description": "取得鄰國強硬派署名的邀請信，以「應邀協助」為由出兵。",
+    "implementationMonths": 2,
+    "effects": {
+      "liberty": -5
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "是他們自己請我們來的。",
+      "oppose": "那封信是誰寫的，大家心知肚明。"
+    },
+    "scene": "court",
+    "dlc": "diplomacy",
+    "act": {
+      "op": "invite",
+      "prep": 2,
+      "power": "ocean",
+      "relation": -10
+    }
+  },
+  {
+    "id": "dlc-diplomacy-reform-010",
+    "title": "邊境成立平行政府",
+    "category": "foreign",
+    "tier": "reform",
+    "description": "在邊境城市扶植一個「臨時政府」，替佔領取得合法性。",
+    "implementationMonths": 2,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有了當地人的政府，叛亂就失去理由。",
+      "oppose": "大家都知道這個政府是誰成立的。"
+    },
+    "scene": "institution",
+    "dlc": "diplomacy",
+    "act": {
+      "insurgency": -15,
+      "needs": "occupation"
+    }
+  }
+]

@@ -20,7 +20,7 @@ export const ownLaws = (state: GameState): string[] => state.passedLaws.filter((
 export function inheritLaws(previous: GameState, policies: Policy[]): GameState {
   if (!previous.politics || previous.month !== 1) return previous;
   const state = structuredClone(previous);
-  const categories = [...new Set(policies.filter((p) => p.tier === 'law').map((p) => p.category))].sort();
+  const categories = [...new Set(policies.filter((p) => p.tier === 'law' && !p.dlc).map((p) => p.category))].sort();
   for (const category of categories) {
     const pool = policies.filter((p) => p.category === category && p.tier === 'law' && !p.crisis && !state.custom?.some((c) => c.id === p.id)
       && p.requires.length === 0 && p.excludes.every((id) => !state.passedLaws.includes(id))
