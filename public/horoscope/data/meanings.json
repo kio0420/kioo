@@ -1,0 +1,424 @@
+{
+ "planet": {
+  "sun": {
+   "name": "太陽",
+   "glyph": "☉",
+   "meaning": "自我、活力、權威",
+   "modern": false,
+   "domicile": [
+    4
+   ],
+   "exaltation": [
+    0
+   ],
+   "detriment": [
+    10
+   ],
+   "fall": [
+    6
+   ],
+   "note": "古典七星之一。"
+  },
+  "moon": {
+   "name": "月亮",
+   "glyph": "☽",
+   "meaning": "情緒、習慣、安全感",
+   "modern": false,
+   "domicile": [
+    3
+   ],
+   "exaltation": [
+    1
+   ],
+   "detriment": [
+    9
+   ],
+   "fall": [
+    7
+   ],
+   "note": "古典七星之一。"
+  },
+  "mercury": {
+   "name": "水星",
+   "glyph": "☿",
+   "meaning": "思考、溝通、交易",
+   "modern": false,
+   "domicile": [
+    2,
+    5
+   ],
+   "exaltation": [
+    5
+   ],
+   "detriment": [
+    8,
+    11
+   ],
+   "fall": [
+    11
+   ],
+   "note": "古典七星之一。"
+  },
+  "venus": {
+   "name": "金星",
+   "glyph": "♀",
+   "meaning": "愛情、美感、享受",
+   "modern": false,
+   "domicile": [
+    1,
+    6
+   ],
+   "exaltation": [
+    11
+   ],
+   "detriment": [
+    7,
+    0
+   ],
+   "fall": [
+    5
+   ],
+   "note": "古典七星之一。"
+  },
+  "mars": {
+   "name": "火星",
+   "glyph": "♂",
+   "meaning": "行動、競爭、衝突",
+   "modern": false,
+   "domicile": [
+    0,
+    7
+   ],
+   "exaltation": [
+    9
+   ],
+   "detriment": [
+    6,
+    1
+   ],
+   "fall": [
+    3
+   ],
+   "note": "古典七星之一。"
+  },
+  "jupiter": {
+   "name": "木星",
+   "glyph": "♃",
+   "meaning": "擴張、機會、信念",
+   "modern": false,
+   "domicile": [
+    8,
+    11
+   ],
+   "exaltation": [
+    3
+   ],
+   "detriment": [
+    2,
+    5
+   ],
+   "fall": [
+    9
+   ],
+   "note": "古典七星之一。"
+  },
+  "saturn": {
+   "name": "土星",
+   "glyph": "♄",
+   "meaning": "責任、限制、時間",
+   "modern": false,
+   "domicile": [
+    9,
+    10
+   ],
+   "exaltation": [
+    6
+   ],
+   "detriment": [
+    3,
+    4
+   ],
+   "fall": [
+    0
+   ],
+   "note": "古典七星之一。"
+  },
+  "uranus": {
+   "name": "天王星",
+   "glyph": "♅",
+   "meaning": "突變、獨立、創新",
+   "modern": true,
+   "domicile": [
+    10
+   ],
+   "exaltation": [],
+   "detriment": [
+    4
+   ],
+   "fall": [],
+   "note": "望遠鏡時代後才發現，守護與落陷屬現代占星，擢升與失勢沒有共識。"
+  },
+  "neptune": {
+   "name": "海王星",
+   "glyph": "♆",
+   "meaning": "夢想、直覺、模糊",
+   "modern": true,
+   "domicile": [
+    11
+   ],
+   "exaltation": [],
+   "detriment": [
+    5
+   ],
+   "fall": [],
+   "note": "望遠鏡時代後才發現，守護與落陷屬現代占星，擢升與失勢沒有共識。"
+  },
+  "pluto": {
+   "name": "冥王星",
+   "glyph": "♇",
+   "meaning": "權力、執著、轉化",
+   "modern": true,
+   "domicile": [
+    7
+   ],
+   "exaltation": [],
+   "detriment": [
+    1
+   ],
+   "fall": [],
+   "note": "望遠鏡時代後才發現，守護與落陷屬現代占星，擢升與失勢沒有共識。"
+  }
+ },
+ "sign": {
+  "aries": {
+   "index": 0,
+   "name": "牡羊座",
+   "short": "牡羊",
+   "glyph": "♈",
+   "element": "火",
+   "modality": "開創",
+   "style": "直接、搶先、衝勁"
+  },
+  "taurus": {
+   "index": 1,
+   "name": "金牛座",
+   "short": "金牛",
+   "glyph": "♉",
+   "element": "土",
+   "modality": "固定",
+   "style": "穩定、務實、重感官"
+  },
+  "gemini": {
+   "index": 2,
+   "name": "雙子座",
+   "short": "雙子",
+   "glyph": "♊",
+   "element": "風",
+   "modality": "變動",
+   "style": "好奇、靈活、多線並行"
+  },
+  "cancer": {
+   "index": 3,
+   "name": "巨蟹座",
+   "short": "巨蟹",
+   "glyph": "♋",
+   "element": "水",
+   "modality": "開創",
+   "style": "保護、念舊、重歸屬"
+  },
+  "leo": {
+   "index": 4,
+   "name": "獅子座",
+   "short": "獅子",
+   "glyph": "♌",
+   "element": "火",
+   "modality": "固定",
+   "style": "自信、表現、慷慨"
+  },
+  "virgo": {
+   "index": 5,
+   "name": "處女座",
+   "short": "處女",
+   "glyph": "♍",
+   "element": "土",
+   "modality": "變動",
+   "style": "分析、改善、重細節"
+  },
+  "libra": {
+   "index": 6,
+   "name": "天秤座",
+   "short": "天秤",
+   "glyph": "♎",
+   "element": "風",
+   "modality": "開創",
+   "style": "協調、公平、重關係"
+  },
+  "scorpio": {
+   "index": 7,
+   "name": "天蠍座",
+   "short": "天蠍",
+   "glyph": "♏",
+   "element": "水",
+   "modality": "固定",
+   "style": "深入、專注、重信任"
+  },
+  "sagittarius": {
+   "index": 8,
+   "name": "射手座",
+   "short": "射手",
+   "glyph": "♐",
+   "element": "火",
+   "modality": "變動",
+   "style": "探索、坦率、重意義"
+  },
+  "capricorn": {
+   "index": 9,
+   "name": "摩羯座",
+   "short": "摩羯",
+   "glyph": "♑",
+   "element": "土",
+   "modality": "開創",
+   "style": "紀律、耐心、重成果"
+  },
+  "aquarius": {
+   "index": 10,
+   "name": "水瓶座",
+   "short": "水瓶",
+   "glyph": "♒",
+   "element": "風",
+   "modality": "固定",
+   "style": "獨立、理性、重群體"
+  },
+  "pisces": {
+   "index": 11,
+   "name": "雙魚座",
+   "short": "雙魚",
+   "glyph": "♓",
+   "element": "水",
+   "modality": "變動",
+   "style": "同理、想像、界線柔軟"
+  }
+ },
+ "house": {
+  "1": {
+   "name": "第 1 宮",
+   "domain": "自我、外表、生命力"
+  },
+  "2": {
+   "name": "第 2 宮",
+   "domain": "收入、財物、價值感"
+  },
+  "3": {
+   "name": "第 3 宮",
+   "domain": "溝通、學習、手足、短程移動"
+  },
+  "4": {
+   "name": "第 4 宮",
+   "domain": "家庭、住所、根源"
+  },
+  "5": {
+   "name": "第 5 宮",
+   "domain": "戀愛、創作、玩樂、子女"
+  },
+  "6": {
+   "name": "第 6 宮",
+   "domain": "日常工作、作息、照顧身體"
+  },
+  "7": {
+   "name": "第 7 宮",
+   "domain": "伴侶、合作、公開對手"
+  },
+  "8": {
+   "name": "第 8 宮",
+   "domain": "共享資源、債務、深層轉變"
+  },
+  "9": {
+   "name": "第 9 宮",
+   "domain": "遠行、高等教育、信念"
+  },
+  "10": {
+   "name": "第 10 宮",
+   "domain": "事業、名聲、社會角色"
+  },
+  "11": {
+   "name": "第 11 宮",
+   "domain": "朋友、社群、願望"
+  },
+  "12": {
+   "name": "第 12 宮",
+   "domain": "獨處、潛意識、隱藏的事"
+  }
+ },
+ "aspect": {
+  "conjunction": {
+   "name": "合相",
+   "angle": 0,
+   "meaning": "兩股力量融合、放大",
+   "tone": "聚焦"
+  },
+  "sextile": {
+   "name": "六分相",
+   "angle": 60,
+   "meaning": "有機會，但需要主動",
+   "tone": "鼓勵"
+  },
+  "square": {
+   "name": "四分相",
+   "angle": 90,
+   "meaning": "摩擦、壓力，迫使行動",
+   "tone": "提醒"
+  },
+  "trine": {
+   "name": "三分相",
+   "angle": 120,
+   "meaning": "流暢、自然的支持",
+   "tone": "順勢"
+  },
+  "opposition": {
+   "name": "對分相",
+   "angle": 180,
+   "meaning": "拉扯、對照，需要平衡",
+   "tone": "協調"
+  }
+ },
+ "tone": {
+  "conj": {
+   "name": "合相語氣",
+   "meaning": "合相：兩股力量融合、放大，文案語氣為「聚焦」。"
+  },
+  "flow": {
+   "name": "順",
+   "meaning": "六分相與三分相：支持與機會，文案語氣為「鼓勵、順勢」。"
+  },
+  "tense": {
+   "name": "緊張",
+   "meaning": "四分相與對分相：摩擦與拉扯，文案語氣為「提醒、協調」。"
+  }
+ },
+ "dignity": {
+  "domicile": {
+   "name": "守護",
+   "meaning": "古典占星的「尊貴」：行星在自己守護的星座，力量容易發揮。"
+  },
+  "exaltation": {
+   "name": "擢升",
+   "meaning": "古典占星的「尊貴」：行星在擢升的星座，力量受到提升。"
+  },
+  "detriment": {
+   "name": "落陷",
+   "meaning": "行星在守護星座的對面，力量較難發揮。"
+  },
+  "fall": {
+   "name": "失勢",
+   "meaning": "行星在擢升星座的對面，力量較難發揮。"
+  }
+ },
+ "retrograde": {
+  "name": "逆行",
+  "meaning": "從地球看，行星在黃道上暫時往回走。文案中表示「回顧、修正、放慢」，不代表必然倒楣。"
+ },
+ "method": {
+  "name": "本站計分",
+  "meaning": "權重與計分是本站的設計，不是占星傳統。"
+ }
+}

@@ -448,9 +448,12 @@
       "level": 8,
       "pole": "second",
       "pole_zh": "單一制",
-      "text_zh": "不需要地方或州政府。",
-      "text_en": "There is no need for local or state governments.",
-      "taiwan_calibrated": false
+      "text_zh": "不需要地方政府，所有事務都應該由中央直接管理。",
+      "text_en": "There is no need for local governments; the central government should run everything directly.",
+      "original_text_zh": "不需要地方或州政府。",
+      "original_text_en": "There is no need for local or state governments.",
+      "taiwan_calibrated": true,
+      "calibration_note": "「州」→ 地方政府"
     },
     {
       "id": "A00-L8-Q2",
@@ -2600,12 +2603,12 @@
       "level": 4,
       "pole": "first",
       "pole_zh": "同化主義",
-      "text_zh": "政府應該嚴格限制婚姻移民的人數。",
-      "text_en": "The government should strictly limit the number of marriage migrants.",
+      "text_zh": "政府應該更嚴格審查婚姻移民，以防止假結婚。",
+      "text_en": "The government should screen marriage migrants more strictly to prevent sham marriages.",
       "original_text_zh": "邊境防護是重要的。",
       "original_text_en": "Border protection is important.",
       "taiwan_calibrated": true,
-      "calibration_note": "「邊境防護重要」是共識題"
+      "calibration_note": "「邊境防護重要」是共識題 → 婚姻移民審查（溫和程度，符合第 4 級）"
     },
     {
       "id": "A08-L5-Q1",
@@ -3578,8 +3581,8 @@
     }
   ],
   "calibration": {
-    "changed": 78,
-    "unchanged": 210,
+    "changed": 79,
+    "unchanged": 209,
     "principles": [
       "美國中心題（州、持槍、黑奴賠償、BLM、15 美元時薪等）改為台灣對應議題",
       "在台灣近乎共識、無分辨力的題目改為真正有爭議的議題",

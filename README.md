@@ -1,6 +1,6 @@
 # kioo
 
-一個 repo 裡放了八個各自獨立的小網站，一起發布在 GitHub Pages：**https://kio0420.github.io/kioo/**
+一個 repo 裡放了幾個各自獨立的小網站，一起發布在 GitHub Pages：**https://kio0420.github.io/kioo/**
 
 - [網站一覽](#網站一覽)
 - [目錄結構](#目錄結構)
@@ -17,12 +17,17 @@
 | 站台總覽 | [/kioo/](https://kio0420.github.io/kioo/) | `index.html`、`src/pages/hub.ts` | Vite + TypeScript | — |
 | 十二向度：政治光譜自省 | [/kioo/axes.html](https://kio0420.github.io/kioo/axes.html) | `src/`、`data/` | Vite + TypeScript | [docs/axes.md](docs/axes.md) |
 | 星語塔羅 | [/kioo/tarot/](https://kio0420.github.io/kioo/tarot/) | `public/tarot/` | 純靜態 JS | [public/tarot/README.md](public/tarot/README.md) |
-| 2026 九合一選舉地圖 | [/kioo/election-map/](https://kio0420.github.io/kioo/election-map/) | `public/election-map/` | 純靜態（單一 HTML） | 本頁〈[選舉網站](#選舉網站)〉 |
-| 議員選舉分析 | [/kioo/council/](https://kio0420.github.io/kioo/council/) | `council/` | Python 資料處理 + 純靜態 JS | [council/README.md](council/README.md) |
+| 星象日報：每日星座運勢 | [/kioo/horoscope/](https://kio0420.github.io/kioo/horoscope/) | `public/horoscope/` | 純靜態 JS（astronomy-engine 算行星位置） | [public/horoscope/README.md](public/horoscope/README.md) |
+| 2026 九合一選舉地圖（含「議員選區分析」分頁：[/kioo/election-map/#議員/](https://kio0420.github.io/kioo/election-map/#%E8%AD%B0%E5%93%A1/)） | [/kioo/election-map/](https://kio0420.github.io/kioo/election-map/) | `public/election-map/`（議員分頁的程式與資料在 `council/`） | 純靜態 + Python 資料處理（議員分頁） | 本頁〈[選舉網站](#選舉網站)〉、[council/README.md](council/README.md) |
+| 總統大選地圖 1996–2024 | [/kioo/president-map/](https://kio0420.github.io/kioo/president-map/) | `public/president-map/`（資料由 `president-map/build.py` 產生） | 純靜態 + Python 資料處理 | [president-map/README.md](president-map/README.md) |
 | 2026 美國期中選舉地圖 | [/kioo/us-election-map/](https://kio0420.github.io/kioo/us-election-map/) | `election-map/`（發布檔在 `public/us-election-map/`） | Python 產生單一 HTML | [election-map/README.md](election-map/README.md) |
 | 臺北公車脈動 | [/kioo/taipei-bus-pulse/](https://kio0420.github.io/kioo/taipei-bus-pulse/) | `taipei-bus-pulse/` | Python（收集、分析、API）+ 地圖 | [taipei-bus-pulse/README.md](taipei-bus-pulse/README.md) |
 | 中國行政區劃地圖（Beta 測試版：[/kioo/china-map-beta/](https://kio0420.github.io/kioo/china-map-beta/)） | [/kioo/china-map/](https://kio0420.github.io/kioo/china-map/) | `public/china-map/`（資料產生腳本在 `china-map/tools/`） | 純靜態 JS + MapLibre（OpenFreeMap 底圖） | [china-map/README.md](china-map/README.md) |
 | 古典世界歷史地圖 | [/kioo/ancient-world/](https://kio0420.github.io/kioo/ancient-world/) | `public/ancient-world/`（轉換腳本 `scripts/ancient-world-basemaps.mjs`） | 純靜態 JS + Leaflet | [docs/ancient-world.md](docs/ancient-world.md) |
+| 政府模擬器（開發中） | [/kioo/government-sim/](https://kio0420.github.io/kioo/government-sim/) | `government-sim/` | Vite + TypeScript | [government-sim/README.md](government-sim/README.md) |
+| 洗錢偵測沙盒（開發中） | [/kioo/aml-sandbox/](https://kio0420.github.io/kioo/aml-sandbox/) | `aml-sandbox/` | Vite + TypeScript（命令列用 Node 直接執行） | [aml-sandbox/README.md](aml-sandbox/README.md) |
+| 策略遊戲 Mod 工作台（開發中） | [/kioo/mod-workbench/](https://kio0420.github.io/kioo/mod-workbench/) | `mod-workbench/` | Vite + TypeScript + WebGL2 | [mod-workbench/README.md](mod-workbench/README.md) |
+| 立法院觀測站（測試版） | [/kioo/legislative/](https://kio0420.github.io/kioo/legislative/) | `public/legislative/`（資料管線在 `legislative/`） | 純靜態 JS + Python 資料管線（GitHub Actions 每天跑） | [legislative/README.md](legislative/README.md) |
 
 ## 目錄結構
 
@@ -34,15 +39,22 @@ kioo/
 ├── docs/                 十二向度的開發說明與資料格式；古典世界歷史地圖說明
 ├── public/               建置時原封不動複製到 dist/
 │   ├── tarot/                星語塔羅
-│   ├── election-map/         九合一選舉地圖（臺灣）
+│   ├── horoscope/            星象日報：每日星座運勢（data/ 由 tools/build-data.js 產生）
+│   ├── election-map/         九合一選舉地圖（臺灣；議員分頁由 council/ 在組裝時加入）
+│   ├── president-map/        總統大選地圖 1996–2024（頁面與 data/ 開票資料）
 │   ├── china-map/            中國行政區劃地圖（頁面與產生好的資料）
 │   ├── china-map-beta/       中國行政區劃地圖的 Beta 測試版（共用 china-map/data/）
 │   ├── ancient-world/        古典世界歷史地圖（頁面與 data/ 資料）
 │   └── us-election-map/      美國期中選舉地圖的發布檔（由 election-map/ 產生，不要直接改）
 ├── election-map/         美國期中選舉地圖的原始碼、資料與產生腳本
-├── council/              議員選舉分析（資料處理腳本、前端、產生的資料）
+├── president-map/        總統大選地圖的資料產生腳本與驗證報告
+├── council/              九合一地圖的「議員選區分析」分頁（資料處理腳本、前端、產生的資料；index.html 是舊網址的轉址頁）
 ├── china-map/tools/      中國行政區劃地圖的資料產生腳本
 ├── taipei-bus-pulse/     臺北公車脈動（獨立的 Python 專案，Pages 只發布 web/）
+├── government-sim/       政府模擬器（Vite 入口 government-sim/index.html）
+├── aml-sandbox/          洗錢偵測沙盒（Vite 入口 aml-sandbox/index.html；core/ 也給命令列用）
+├── mod-workbench/        策略遊戲 Mod 工作台（Vite 入口 mod-workbench/index.html）
+├── legislative/          立法院觀測站的資料管線（發布檔在 public/legislative/）
 ├── scripts/              十二向度資料腳本、網站組裝與瀏覽器冒煙測試
 └── .github/              CI、部署與 Dependabot 設定
 ```
@@ -101,9 +113,13 @@ node scripts/smoke-sites.cjs dist
 
 ### 選舉網站
 
-- **2026 九合一選舉地圖**（`public/election-map/`）：115 年地方選舉與公投第 22 案的全台互動地圖，單一 HTML 檔加上 `data.json`、`geo.json`。
-- **議員選舉分析**（`council/`）：用中選會的投開票所明細，以 Python 產生各縣市、選區、村里的資料，前端是純靜態 JS。說明與重建方式見 [council/README.md](council/README.md)。
+- **2026 九合一選舉地圖**（`public/election-map/`）：115 年地方選舉與公投第 22 案的全台互動地圖，單一 HTML 檔加上 `data.json`、`geo.json`。頁面上方有兩個分頁：
+  - **全國地圖**（網址 `#縣市/鄉鎮`）：縣市長、鄉鎮市區長、議員最大黨、藍綠得票差、公投與投票率圖層。
+  - **議員選區分析**（網址 `#議員/縣市/選區/號次/分頁`）：原本的「議員選舉分析」網站併入成為這個分頁。程式在 `council/web/`，用中選會的投開票所明細以 Python 產生各縣市、選區、村里的資料（`council/data/`）；`scripts/assemble-site.sh` 把兩者複製到 `election-map/council/`，頁面在切到這個分頁時才載入。樣式放在 shadow DOM 裡，和地圖的樣式互不影響。說明與重建方式見 [council/README.md](council/README.md)。
+  - 舊網址 `/council/#縣市/選區/號次/分頁` 會轉到 `/election-map/#議員/縣市/選區/號次/分頁`（`council/index.html`）。
+  - **歷屆資料**：頁面上方的「年份」可切換 2026、2022、2018、2014、2009／2010。歷屆在網址的縣市前加年份（`#2022/臺北市`、`#議員/2018/臺北市/…`）；全國地圖讀 `public/election-map/history/{年份}.json`，議員分頁讀 `council/data/history/{年份}/`，都由 `council/scripts/build_history.py` 從中選會選舉資料庫的開票檔產生（重建方式見 [council/README.md](council/README.md#歷屆資料)）。
   - 注意：`config/districts.csv` 的應選席次目前全部空白，補齊前網站不會顯示當選結果。
+- **總統大選地圖 1996–2024**（`public/president-map/`）：8 屆總統副總統選舉，從全國、縣市、鄉鎮市區看到村里與每個投開票所（網址 `#年份/縣市/鄉鎮/村里`）。開票資料由 `president-map/build.py` 從中選會選舉資料庫的開票檔產生；村里地圖和九合一地圖共用 `council/data/geo/`（部署後在 `election-map/council/data/geo/`）。說明與重建方式見 [president-map/README.md](president-map/README.md)。
 - **2026 美國期中選舉地圖**（`election-map/`）：參眾兩院、州長的賽前預測與開票結果，以及 1960–2024 年歷屆結果。改完原始碼或資料後，執行 `python3 -I election-map/build.py` 與 `bash election-map/publish_site.sh` 更新發布檔。說明見 [election-map/README.md](election-map/README.md)。
 
 ### 中國行政區劃地圖
@@ -112,7 +128,7 @@ node scripts/smoke-sites.cjs dist
 
 ### 古典世界歷史地圖
 
-西元前 500 年～西元 500 年的世界歷史地圖，用時間軸看各政權疆域變化，網址可帶年份（`?year=-221`）。純靜態（`public/ancient-world/`），資料與程式分離：政權在 `data/polities.json`、事件在 `data/events.json`。疆域取自 historical-basemaps 快照（GPL-3.0）與 Seshat Cliopatria（CC BY 4.0），兩者都沒有的部分是手繪區塊。新增政權、事件與換成 historical-basemaps 資料的方法見 [docs/ancient-world.md](docs/ancient-world.md)。
+西元前 500 年～西元 2025 年的世界歷史地圖，用時間軸看各政權疆域變化，網址可帶年份（`?year=-221`）。純靜態（`public/ancient-world/`），資料與程式分離：政權在 `data/polities.json`（1500 年以後的在 `data/polities-*.json`，用到才載入）、事件在 `data/events.json`。疆域取自 historical-basemaps 快照（GPL-3.0）與 Seshat Cliopatria（CC BY 4.0），兩者都沒有的部分是手繪區塊。各政權的政體與歷任統治者在 `data/rulers.json`；逐月 beta 版在 `public/ancient-world-beta/`（[/kioo/ancient-world-beta/](https://kio0420.github.io/kioo/ancient-world-beta/)）。新增政權、事件與換成 historical-basemaps 資料的方法見 [docs/ancient-world.md](docs/ancient-world.md)。
 
 ### 臺北公車脈動
 
@@ -157,8 +173,8 @@ flowchart LR
 |---|---|---|
 | 十二向度 | 12axes 的題目與意識形態資料（MIT） | `LICENSE` 末段、`NOTICE`、網站「授權與來源」頁 |
 | 星語塔羅 | 1909 年萊德偉特牌面（公有領域）；哈伯星雲照片 NGC 6751（NASA/ESA，CC BY 4.0） | `public/tarot/img/cards/CREDITS.md`、`public/tarot/img/deco/CREDITS.md`、網站頁尾 |
-| 九合一選舉地圖 | 中選會開票資料；taiwan-atlas 鄉鎮市區界線（MIT，源自內政部國土測繪中心開放資料，政府資料開放授權條款第 1 版） | 網站頁尾 |
-| 議員選舉分析 | 中選會選舉資料庫；taiwan-atlas 村里界（MIT，源自內政部國土測繪中心開放資料，政府資料開放授權條款第 1 版） | 網站頁尾、`council/README.md` |
+| 星象日報 | astronomy-engine 2.1.19（MIT） | `public/horoscope/vendor/astronomy.browser.min.js` 檔案開頭 |
+| 九合一選舉地圖 | 中選會開票資料與選舉資料庫；taiwan-atlas 鄉鎮市區界線與村里界（MIT，源自內政部國土測繪中心開放資料，政府資料開放授權條款第 1 版） | 兩個分頁各自的頁尾、`council/README.md` |
 | 美國期中選舉地圖 | FiveThirtyEight、MIT Election Data + Science Lab 等歷屆結果；us-atlas 州界（ISC）；人口普查局 TIGER/Line 選區（公有領域）與 rgao/redistricting_tracker | 網站頁尾、`election-map/data/district-map-sources.json` |
 | 臺北公車脈動 | 臺北市公共運輸處公車動態資料（政府資料開放授權條款第 1 版）；OpenFreeMap 底圖與 OpenStreetMap 資料；MapLibre GL JS（BSD-3-Clause） | 網站頁尾、`taipei-bus-pulse/README.md` |
 | 中國行政區劃地圖 | OpenStreetMap 道路、鐵路、車站（ODbL）；OpenFreeMap 底圖；MapLibre GL JS（BSD-3-Clause）；echarts-china-counties 區縣邊界（MIT，邊界源自高德地圖，限非商業、公開免費使用）；cn-atlas 地級與省級輪廓（ISC，源自 shengshixian.com）；china-division 區劃代碼與鄉級名單（MIT，源自國家統計局）；opencc-js 繁簡轉換（建置時使用，Apache-2.0） | 網站頁尾、`china-map/README.md` |

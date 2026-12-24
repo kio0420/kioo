@@ -7,7 +7,12 @@ Usage: python3 tools/fetch_nbc_results.py [--dir DIR]
 Pages (plain requests only; if a page does not return its embedded __NEXT_DATA__ it is skipped, nothing is bypassed):
   https://www.nbcnews.com/politics/2026-elections/{senate,governor,house}-results
 Parsing is defensive: missing keys skip the race. A winner is set only when NBC marks one explicitly
-(mapData.<key>.winner / candidate.isWinner). A called race is never downgraded.
+(mapData.<key>.winner / candidate.isWinner). A called race is never downgraded, and a race
+that went to a runoff is never set back to "counting".
+Runoffs: status "runoff" when NBC flags one (a key or value containing "runoff" on the race or a
+candidate), or, in states that hold runoffs, when counting is complete with no winner and nobody
+above 50%. The runoff result itself is added by hand as a "runoff" object (see README).
+The leading candidate who is neither D nor R is kept as ind/indName/indPct (still counted in "other").
 """
 import json
 import re
@@ -20,7 +25,12 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 BASE = "https://www.nbcnews.com/politics/2026-elections/{}-results"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-FIELDS = ("status", "called", "calledBy", "dem", "rep", "other", "demPct", "repPct", "pctReporting", "note")
+FIELDS = ("status", "called", "calledBy", "dem", "rep", "other", "demPct", "repPct", "pctReporting", "note",
+          "ind", "indName", "indPct")
+# Kept from the existing record when NBC's page has nothing for them (filled in by hand).
+KEEP = ("runoff", "indName")
+# States whose rules can send a race with no majority to a later runoff.
+RUNOFF_STATES = {"LA", "GA"}
 LABEL = {"D": "民主黨", "R": "共和黨", "I": "獨立/其他"}
 
 
@@ -59,7 +69,27 @@ def num(v):
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
-def parse_entry(entry):
+def cand_name(c):
+    if not isinstance(c, dict):
+        return None
+    n = c.get("fullName") or c.get("name") or " ".join(x for x in (c.get("firstName"), c.get("lastName")) if x)
+    return n.strip() if isinstance(n, str) and n.strip() else None
+
+
+def mentions_runoff(*objs):
+    """True when any key or string value (one level deep) mentions a runoff."""
+    for o in objs:
+        if not isinstance(o, dict):
+            continue
+        for k, v in o.items():
+            if "runoff" in str(k).lower() and v not in (None, False, 0, "", [], {}):
+                return True
+            if isinstance(v, str) and "runoff" in v.lower():
+                return True
+    return False
+
+
+def parse_entry(entry, state=None):
     """One mapData entry -> record fields, or None when it holds no candidates."""
     tip = entry.get("tooltip") if isinstance(entry, dict) else None
     cands = tip.get("candidates") if isinstance(tip, dict) else None
@@ -87,16 +117,26 @@ def parse_entry(entry):
             if c.get("isWinner") is True:
                 called = side(c.get("party"))
     leader = max(cands, key=lambda c: num(c.get("votes", c.get("vote"))) or 0) if total else None
+    pin = num(tip.get("percentIn"))
+    lead_pct = num(leader.get("percentVote")) if leader else None
+    if lead_pct is None and leader and total:
+        lead_pct = (num(leader.get("votes", leader.get("vote"))) or 0) / total * 100
+    runoff = not called and (mentions_runoff(entry, tip, *cands) or (
+        state in RUNOFF_STATES and pin is not None and pin >= 100 and lead_pct is not None and lead_pct < 50))
+    ind = best.get("I")
     rec = {"called": called, "dem": dem, "rep": rep, "other": other, "demPct": pct("D"), "repPct": pct("R"),
-           "pctReporting": num(tip.get("percentIn")), "total": total,
+           "pctReporting": pin, "total": total,
            "leader": side(leader.get("party")) if leader else None,
-           "winnerName": (win or {}).get("name")}
+           "winnerName": (win or {}).get("name"), "runoff": bool(runoff),
+           "ind": votes("I"), "indName": cand_name(ind), "indPct": pct("I")}
     return rec
 
 
 def make_record(p):
     if p["called"]:
         status, note = "called", ("獨立/其他候選人當選：" + (p["winnerName"] or "") if p["called"] == "I" else "")
+    elif p["runoff"]:
+        status, note = "runoff", "無人過半，進入決選"
     elif p["total"]:
         status = "counting"
         note = "計票中" + (LABEL[p["leader"]] + "領先" if p["leader"] else "")
@@ -104,7 +144,8 @@ def make_record(p):
         status, note = "pending", ""
     return {"status": status, "called": p["called"], "calledBy": "NBC News" if p["called"] else None,
             "dem": p["dem"], "rep": p["rep"], "other": p["other"], "demPct": p["demPct"], "repPct": p["repPct"],
-            "pctReporting": p["pctReporting"], "note": note}
+            "pctReporting": p["pctReporting"], "note": note,
+            "ind": p["ind"], "indName": p["indName"], "indPct": p["indPct"]}
 
 
 def collect(office, pp):
@@ -114,10 +155,12 @@ def collect(office, pp):
     if not isinstance(md, dict):
         return out, unmapped
     for k, entry in md.items():
-        p = parse_entry(entry)
-        if p is None or "~" in str(k) or k == "US":
+        if not isinstance(entry, dict) or "~" in str(k) or k == "US":
             continue
         st = entry.get("stateCode") or k
+        p = parse_entry(entry, st if isinstance(st, str) else None)
+        if p is None:
+            continue
         if office == "house":
             if not (isinstance(k, str) and k.isdigit() and len(k) >= 3):
                 unmapped.append(k)
@@ -151,17 +194,23 @@ def main():
             old = races[key]
             if old.get("status") == "called" and new["status"] != "called":
                 continue  # never downgrade
-            if all(old.get(f) == new[f] for f in FIELDS):
+            if old.get("status") == "runoff" and new["status"] in ("counting", "pending"):
+                continue  # a runoff is decided later, not by more first-round counting
+            for f in KEEP:
+                if old.get(f) and not new.get(f):
+                    new[f] = old[f]
+            new = {f: v for f, v in new.items() if v is not None or f not in ("ind", "indName", "indPct", "runoff")}
+            if all(old.get(f) == new.get(f) for f in (*FIELDS, *KEEP)):
                 continue
             races[key] = {**new, "asOf": now}
             changed += 1
     if changed or "NBC" not in str(res.get("source", "")):
         res["updated"], res["asOf"], res["source"] = now, now, "NBC News results pages"
     tot = {c: {"D": 0, "R": 0, "I": 0, "called": 0} for c in ("senate", "house", "governor")}
-    cnt = {c: {"called": 0, "counting": 0, "pending": 0} for c in tot}
+    cnt = {c: {"called": 0, "counting": 0, "runoff": 0, "pending": 0} for c in tot}
     for key, r in races.items():
         c = {"senate": "senate", "gov": "governor", "house": "house"}[key.split("-")[0]]
-        cnt[c][r.get("status") if r.get("status") in ("called", "counting") else "pending"] += 1
+        cnt[c][r.get("status") if r.get("status") in ("called", "counting", "runoff") else "pending"] += 1
         if r.get("called") in ("D", "R", "I"):
             tot[c][r["called"]] += 1
             tot[c]["called"] += 1
@@ -175,7 +224,7 @@ def main():
     print(f"updated races: {changed}")
     for c in cnt:
         print(f"{c}: called {cnt[c]['called']} (D {tot[c]['D']} / R {tot[c]['R']} / I {tot[c]['I']}), "
-              f"counting {cnt[c]['counting']}, pending {cnt[c]['pending']}")
+              f"counting {cnt[c]['counting']}, runoff {cnt[c]['runoff']}, pending {cnt[c]['pending']}")
     print("unmapped NBC races:", unmapped_all or "none")
 
 

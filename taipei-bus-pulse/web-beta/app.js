@@ -1,8 +1,11 @@
 // 臺北公車脈動 – live map of Taipei City and New Taipei City buses. Plain ES module, no build step.
+import { carTypeName, clock, indexSemiTable, indexTimeTable, routeTimetable, summaryLine } from "./bus-schedule.js";
 import { API_BASE, DATA_MODE } from "./config.js";
 import { initPlanner } from "./planner-ui.js";
+import { initExtras } from "./extras.js";
+import { initMrtCard } from "./mrt-card.js";
 
-const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市" };
+const CITY_NAMES = { TPE: "臺北市", NTPC: "新北市", MRT: "捷運" };
 const routeKey = (r) => `${r.city}:${r.route_id}`;
 const POLL_MS = 20000;
 const MAX_BUS_AGE_S = 300;
@@ -203,6 +206,32 @@ function routePath(list, shapes) {
   return { coords, traced, pairs: Math.max(0, list.length - 1) };
 }
 
+// Gamma: first/last bus and headway fields of GetRoute, kept for the trip planner. A route
+// has one row per sub route x operator: take the earliest first bus, the latest last bus
+// (a last bus before 04:00 counts as after midnight) and the first headway given.
+const TIME_FIELDS = ["goFirstBusTime", "backFirstBusTime", "holidayGoFirstBusTime", "holidayBackFirstBusTime"];
+const LAST_FIELDS = ["goLastBusTime", "backLastBusTime", "holidayGoLastBusTime", "holidayBackLastBusTime"];
+const HEADWAY_FIELDS = ["peakHeadway", "offPeakHeadway", "holidayPeakHeadway", "holidayOffPeakHeadway"];
+function mergeTimes(t, row) {
+  const val = (f) => {
+    const v = String(row[f] ?? "").trim();
+    return /^\d{3,4}$/.test(v) ? v.padStart(4, "0") : null;
+  };
+  const late = (v) => (Number(v) < 400 ? Number(v) + 2400 : Number(v));
+  for (const f of TIME_FIELDS) {
+    const v = val(f);
+    if (v && (!t[f] || Number(v) < Number(t[f]))) t[f] = v;
+  }
+  for (const f of LAST_FIELDS) {
+    const v = val(f);
+    if (v && (!t[f] || late(v) > late(t[f]))) t[f] = v;
+  }
+  for (const f of HEADWAY_FIELDS) {
+    const v = String(row[f] ?? "").trim();
+    if (v && !t[f]) t[f] = v;
+  }
+}
+
 class DirectSource {
   constructor() {
     this.label = "直連開放資料";
@@ -241,12 +270,21 @@ class DirectSource {
         }
         const p = String(r.providerName ?? "").trim();
         if (p && !route.providers.includes(p)) route.providers.push(p);
+        // Gamma: the sub routes, for the timetable files (keyed by sub route).
+        if (sub !== null && !(route.subs ??= []).some((x) => x.id === sub)) {
+          route.subs.push({ id: sub, name: String(r.pathAttributeName ?? "").trim() || route.name_zh });
+        }
+        mergeTimes((route.times ??= {}), r);
       }
     });
   }
   async routes() {
     // One city failing must not hide the other city's routes.
     const results = await Promise.allSettled(this.cities.map((c) => this._loadCityRoutes(c)));
+    // Gamma: remember which cities are missing, so the trip planner can say so.
+    this.routeErrors = Object.fromEntries(
+      results.flatMap((r, i) => (r.status === "rejected" ? [[this.cities[i], r.reason?.message ?? String(r.reason)]] : [])),
+    );
     const failed = results.filter((r) => r.status === "rejected");
     if (failed.length === results.length) throw failed[0].reason;
     return [...this.routeByKey.values()];
@@ -294,6 +332,7 @@ class DirectSource {
             speed_kmh: toInt(b.Speed),
             azimuth: az !== null && az >= 0 && az <= 360 ? az : null,
             bus_status: toInt(b.BusStatus),
+            car_type: toInt(b.CarType),
             data_time: t.toISOString(),
             age_s: Math.max(0, age),
           },
@@ -359,12 +398,32 @@ class DirectSource {
     const byCity = {};
     const errors = [];
     const res = await Promise.allSettled(this.cities.map((c) => this._loadCityStops(c, onProgress)));
+    const failedCities = {};
+    const snapshots = {};
     res.forEach((r, i) => {
-      if (r.status === "fulfilled") byCity[this.cities[i]] = r.value.byRoute;
-      else errors.push(r.reason);
+      if (r.status === "fulfilled") {
+        byCity[this.cities[i]] = r.value.byRoute;
+        if (r.value.snapshot) snapshots[this.cities[i]] = r.value.snapshot;
+      } else {
+        errors.push(r.reason);
+        failedCities[this.cities[i]] = r.reason?.message ?? String(r.reason);
+      }
     });
     if (!Object.keys(byCity).length) throw errors[0];
-    return { byCity, failed: errors.map((e) => e.message) };
+    // Gamma: which cities failed (stops or routes) and which came from the published snapshot.
+    for (const [c, msg] of Object.entries(this.routeErrors ?? {})) failedCities[c] ??= msg;
+    return { byCity, failed: errors.map((e) => e.message), failedCities, snapshots };
+  }
+  // Gamma: the city's GetTimeTable and GetSemiTimeTable as indexes ({tt, semi}; a file that
+  // fails is null). Loaded once, on the first route with the box open.
+  timetables(city) {
+    return memo(this.loads, `timetables:${city}`, async () => {
+      const [tt, semi] = await Promise.allSettled([fetchFeed(city, "GetTimeTable"), fetchFeed(city, "GetSemiTimeTable")]);
+      return {
+        tt: tt.status === "fulfilled" ? indexTimeTable(tt.value.BusInfo) : null,
+        semi: semi.status === "fulfilled" ? indexSemiTable(semi.value.BusInfo) : null,
+      };
+    });
   }
   async eta(route) {
     const cached = this.etaCache.get(route.city);
@@ -527,31 +586,108 @@ const state = {
   eta: new Map(),
   timer: null,
   mapReady: false,
+  pendingGeo: null, // newest bus positions, drawn when the map is ready
   failures: 0,
   selectedBus: null, // "CITY:bus_id" of the clicked bus, drawn in red
   popup: null,
+  pickedStop: null, // gamma: index in the shown direction's stop list of the stop clicked on the map
+  stopPopup: null,
   shapes: null, // traced stop-to-stop paths of the selected route's city
   paths: { go: null, back: null }, // drawn polylines of the selected route
 };
 
 let planner = null;
-const map = new maplibregl.Map({
-  container: "map",
-  style: STYLE_URL,
-  center: [121.5, 25.03], // covers Taipei City and New Taipei City
-  zoom: 11,
-  attributionControl: { compact: true },
-});
-map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "bottom-right");
-map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), "bottom-right");
+let extras = null; // gamma: 常用站牌, 到站提醒, 異常警示 (extras.js)
+let mrtCard = null; // gamma: 捷運站資訊卡 (mrt-card.js)
+
+// Gamma: the map is optional. When MapLibre (unpkg), WebGL or the base map style is not
+// available, route search, stop lists and arrival estimates still work and a note says why.
+function webglSupported() {
+  try {
+    const c = document.createElement("canvas");
+    return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+// Stand-in for the map when it cannot be created: every method is a harmless no-op.
+function nullMap() {
+  const stub = new Proxy(function () {}, {
+    get: (_t, key) => (key === "then" ? undefined : () => stub),
+    set: () => true,
+    apply: () => stub,
+  });
+  return stub;
+}
+
+function showMapNote(msg) {
+  const el = $("map-note");
+  if (!el) return;
+  el.textContent = msg;
+  el.hidden = !msg;
+}
+
+// On phones the panel is a bottom sheet over the map: keep controls and fitted routes above it.
+// Gamma: set up before the map, so the legend sits above the sheet even if the map fails
+// (in the beta a map error stopped the script before this ran, and the legend covered the hint).
+const mobileQuery = window.matchMedia("(max-width: 720px)");
+function panelInset() {
+  return mobileQuery.matches ? $("panel").offsetHeight : 0;
+}
+function syncPanelInset() {
+  document.documentElement.style.setProperty("--panel-h", `${panelInset()}px`);
+}
+new ResizeObserver(syncPanelInset).observe($("panel"));
+mobileQuery.addEventListener("change", syncPanelInset);
+syncPanelInset();
+
+function createMap() {
+  if (typeof maplibregl === "undefined") throw new Error("地圖程式庫沒有載入（可能被網路或外掛封鎖）");
+  if (!webglSupported()) throw new Error("這個瀏覽器或裝置不支援 WebGL");
+  const m = new maplibregl.Map({
+    container: "map",
+    style: STYLE_URL,
+    center: [121.5, 25.03], // covers Taipei City and New Taipei City
+    zoom: 11,
+    attributionControl: { compact: true },
+  });
+  m.addControl(new maplibregl.NavigationControl({ showCompass: true }), "bottom-right");
+  m.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), "bottom-right");
+  return m;
+}
+
+let map;
+let mapFailed = false;
+try {
+  map = createMap();
+} catch (err) {
+  mapFailed = true;
+  map = nullMap();
+  $("legend").hidden = true;
+  showMapNote(`地圖無法顯示：${err.message}。仍可搜尋路線、查看站序與預估到站。`);
+}
 
 const mapLoaded = new Promise((resolve) => {
+  if (mapFailed) return; // never resolves: nothing waits on it for data (see refresh)
   map.on("load", () => {
     setupLayers(map);
     state.mapReady = true;
+    showMapNote("");
+    if (state.pendingGeo) motion.update(state.pendingGeo);
+    drawRoute();
     resolve();
   });
 });
+if (!mapFailed) {
+  map.on("error", (e) => {
+    if (state.mapReady) return; // a missing tile later on is not worth a note
+    showMapNote(`底圖載入失敗（${e?.error?.message ?? "未知原因"}）。仍可搜尋路線、查看站序與預估到站。`);
+  });
+  setTimeout(() => {
+    if (!state.mapReady) showMapNote("地圖載入較慢，仍可先搜尋路線、查看預估到站。");
+  }, 15000);
+}
 
 // ---------------------------------------------------- bus selection
 
@@ -562,6 +698,7 @@ function popupHtml(p) {
     `<div class="popup-title">${esc(p.route_name && p.route_name !== "null" ? p.route_name : "（未知路線）")}</div>` +
     `<div>${esc(p.city_zh ?? CITY_NAMES[p.city] ?? "")}｜車牌：${esc(p.bus_id)}</div>` +
     `<div>速度：${p.speed_kmh === null || p.speed_kmh === "null" ? "–" : esc(p.speed_kmh) + " km/h"}</div>` +
+    (carTypeName(p.car_type) ? `<div>車型：${esc(carTypeName(p.car_type))}</div>` : "") +
     `<div>資料時間：${esc(fmtTime(t))}（${ago} 秒前）</div>`
   );
 }
@@ -662,7 +799,15 @@ function renderResults() {
   const list = $("results");
   if (state.route) return;
   const found = searchRoutes(q);
-  list.innerHTML = found
+  // Gamma: metro and light-rail stations matching the text, above the bus routes.
+  const stations = mrtCard?.search(q) ?? [];
+  list.innerHTML = stations
+    .map(
+      (st) =>
+        `<li><button type="button" data-mrt="${esc(st.key)}"><span class="r-mrt">${mrtCard.lineChips(st)}<span class="r-name">${esc(st.name)}</span></span>` +
+        `<div class="r-od">${esc(st.lines.map((l) => l.name).join("、"))}・出口、首末班、人潮</div></button></li>`,
+    )
+    .join("") + found
     .map(
       (r) =>
         `<li><button type="button" data-key="${esc(routeKey(r))}">${cityTag(r.city)}<span class="r-name">${esc(r.name_zh)}</span>` +
@@ -672,8 +817,9 @@ function renderResults() {
   const hint = $("hint");
   if (!state.routes.length) hint.textContent = "路線資料載入中…";
   else if (!q.trim()) hint.textContent = "輸入路線名稱或起訖站搜尋。";
-  else if (!found.length) hint.textContent = "找不到符合的路線。";
-  hint.hidden = q.trim() !== "" && found.length > 0;
+  else if (!found.length && !stations.length) hint.textContent = "找不到符合的路線或捷運站。";
+  hint.hidden = q.trim() !== "" && found.length + stations.length > 0;
+  extras?.renderFavs();
 }
 
 // ---------------------------------------------------- route selection
@@ -693,9 +839,9 @@ function routeGeo(stops) {
       });
     }
     if (dir === state.dir) {
-      for (const s of list) {
-        points.push({ type: "Feature", properties: { dir, name: s.name_zh }, geometry: { type: "Point", coordinates: [s.lon, s.lat] } });
-      }
+      list.forEach((s, i) => {
+        points.push({ type: "Feature", properties: { dir, name: s.name_zh, i }, geometry: { type: "Point", coordinates: [s.lon, s.lat] } });
+      });
     }
   }
   return { lines: { type: "FeatureCollection", features: lines }, points: { type: "FeatureCollection", features: points } };
@@ -721,26 +867,147 @@ function renderStops() {
     return;
   }
   ul.innerHTML = list
-    .map((s) => {
+    .map((s, i) => {
       const e = state.eta.get(s.stop_id);
       let cls = "";
       if (e && e.eta_code === 0) cls = e.eta_seconds < 180 ? "soon" : "ok";
-      return `<li><span class="seq">${esc(s.seq_no)}</span><span class="name">${esc(s.name_zh)}</span><span class="eta ${cls}">${esc(e ? e.text : "–")}</span></li>`;
+      const acts = extras ? `<span class="x-acts">${extras.stopButtons(state.route, state.dir === "back" ? 1 : 0, s)}</span>` : "";
+      const picked = i === state.pickedStop ? ' class="picked"' : "";
+      return `<li data-i="${i}"${picked}><span class="seq">${esc(s.seq_no)}</span><span class="name">${esc(s.name_zh)}</span><span class="eta ${cls}">${esc(e ? e.text : "–")}</span>${acts}</li>`;
     })
     .join("");
+  updateStopPopup();
 }
 
+// ---------------------------------------------------- stop picked on the map
+
+function stopPopupHtml(s) {
+  const e = state.eta.get(s.stop_id);
+  const dirName = state.dir === "back" ? "返程" : "去程";
+  return (
+    `<div class="popup-title">${esc(s.seq_no)}. ${esc(s.name_zh)}</div>` +
+    `<div>${esc(state.route?.name_zh ?? "")}｜${dirName}</div>` +
+    `<div>預估到站：${esc(e ? e.text : "–")}</div>`
+  );
+}
+
+function updateStopPopup() {
+  const s = state.stops?.[state.dir]?.[state.pickedStop];
+  if (state.stopPopup && s) state.stopPopup.setHTML(stopPopupHtml(s));
+}
+
+function clearPickedStop() {
+  state.pickedStop = null;
+  const popup = state.stopPopup;
+  state.stopPopup = null;
+  popup?.remove();
+  $("stops").querySelector("li.picked")?.classList.remove("picked");
+}
+
+function pickStop(i) {
+  const s = state.stops?.[state.dir]?.[i];
+  if (!s) return;
+  clearPickedStop();
+  state.pickedStop = i;
+  const li = $("stops").querySelector(`li[data-i="${i}"]`);
+  if (li) {
+    li.classList.add("picked");
+    li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  if (!state.mapReady) return;
+  const popup = new maplibregl.Popup({ offset: 10 }).setLngLat([s.lon, s.lat]).setHTML(stopPopupHtml(s)).addTo(map);
+  popup.on("close", () => {
+    if (state.stopPopup !== popup) return; // replaced by another stop
+    clearPickedStop();
+  });
+  state.stopPopup = popup;
+}
+
+map.on("click", "route-stops", (e) => {
+  if (planner?.picking()) return; // the click picks a trip point instead
+  const f = e.features?.[0];
+  if (!f) return;
+  pickStop(Number(f.properties.i));
+});
+map.on("mouseenter", "route-stops", () => (map.getCanvas().style.cursor = "pointer"));
+map.on("mouseleave", "route-stops", () => (map.getCanvas().style.cursor = ""));
+
+// Gamma: 今天表定 box under the route name: GetRoute's first/last bus and headways for the
+// direction shown, and, when the route has them, today's fixed departures (GetTimeTable) or
+// headway bands (GetSemiTimeTable). The timetable files load when the box is opened.
+const schedBox = { route: null, files: null };
+function drawSchedule() {
+  const box = $("route-sched");
+  const r = state.route;
+  if (!r) {
+    box.hidden = true;
+    return;
+  }
+  const gb = state.dir === "back" ? 1 : 0;
+  const files = schedBox.route === r ? schedBox.files : null;
+  const t = routeTimetable(r, gb, new Date(), files?.tt ?? null, files?.semi ?? null);
+  const line = summaryLine(t);
+  box.querySelector("summary").textContent = `今天${t.holiday ? "（假日）" : ""}表定：${line || "點開看發車時刻"}`;
+  const body = box.querySelector(".rs-body");
+  const rows = [];
+  if (!files) rows.push(`<p class="rs-note">${box.open ? "載入時刻表中…" : ""}</p>`);
+  else {
+    for (const f of t.fixed) {
+      const next = f.next.length
+        ? f.next.map((d) => `<span class="rs-time${d.last ? " last" : ""}">${clock(d.min)}${d.last ? " 末班" : ""}</span>`).join("")
+        : `<span class="rs-none">今天已經沒有班次</span>`;
+      rows.push(`<div class="rs-row"><div class="rs-name">${esc(f.name)}（今天 ${f.count} 班）</div><div>${next}</div></div>`);
+    }
+    for (const b of t.bands) {
+      const list = b.bands
+        .map((x) => `<li${x === b.now ? ' class="now"' : ""}>${clock(x.start)}–${clock(x.end)} 每 ${x.lo === x.hi ? x.lo : `${x.lo}–${x.hi}`} 分</li>`)
+        .join("");
+      rows.push(`<div class="rs-row"><div class="rs-name">${esc(b.name)} 各時段班距</div><ul class="rs-bands">${list}</ul></div>`);
+    }
+    if (!t.fixed.length && !t.bands.length) {
+      rows.push(`<p class="rs-note">這條路線沒有公布固定發車時刻，只有上面的首末班和班距。</p>`);
+    } else {
+      rows.push(`<p class="rs-note">起點表定發車時間，不分去返程；實際到站看下面的預估。</p>`);
+    }
+    if (files.tt === null || files.semi === null) rows.push(`<p class="rs-note">部分時刻表檔案暫時載入失敗。</p>`);
+  }
+  body.innerHTML = rows.join("");
+  box.hidden = false;
+}
+async function loadSchedule() {
+  const r = state.route;
+  if (!r || schedBox.route === r || !state.source.timetables) return;
+  drawSchedule();
+  try {
+    const files = await state.source.timetables(r.city);
+    if (state.route !== r) return;
+    schedBox.route = r;
+    schedBox.files = files;
+  } catch {
+    if (state.route !== r) return;
+    schedBox.route = r;
+    schedBox.files = { tt: null, semi: null };
+  }
+  drawSchedule();
+}
+$("route-sched").addEventListener("toggle", () => $("route-sched").open && loadSchedule());
+
 function setDir(dir) {
+  if (dir !== state.dir) clearPickedStop();
   state.dir = dir;
   for (const b of document.querySelectorAll(".tabs .btn")) b.setAttribute("aria-selected", String(b.dataset.dir === dir));
   drawRoute();
   renderStops();
+  drawSchedule();
 }
 
 async function selectRoute(key, { fit = true } = {}) {
   const r = state.routes.find((x) => routeKey(x) === key);
   if (!r) return;
   state.route = r;
+  clearPickedStop();
+  $("route-alert").hidden = true;
+  extras?.renderFavs();
   state.stops = null;
   state.shapes = null;
   state.paths = { go: null, back: null };
@@ -758,7 +1025,11 @@ async function selectRoute(key, { fit = true } = {}) {
   $("route-head").hidden = false;
   $("route-name").innerHTML = `${cityTag(r.city)}${esc(r.name_zh)}`;
   $("route-od").textContent = [r.departure_zh, r.destination_zh].filter(Boolean).join(" – ");
+  // Gamma: this route's 路線健檢 card on the analysis page.
+  $("route-card").href = `./analysis.html#route=${key}`;
+  $("route-card").hidden = false;
   setDir("go");
+  if ($("route-sched").open) loadSchedule();
   try {
     state.stops = await state.source.stops(r, {
       onProgress: (pct) => {
@@ -780,11 +1051,14 @@ async function selectRoute(key, { fit = true } = {}) {
     if (fit) {
       const all = [...state.stops.go, ...state.stops.back];
       if (all.length) {
-        const b = new maplibregl.LngLatBounds();
-        for (const s of all) b.extend([s.lon, s.lat]);
-        await mapLoaded;
-        const inset = panelInset();
-        map.fitBounds(b, { padding: { top: 70, right: 50, left: 50, bottom: 50 + inset }, maxZoom: 15, duration: 600 });
+        // Gamma: fit once the map is ready without holding up the stop list and ETAs.
+        mapLoaded.then(() => {
+          if (state.route !== r) return;
+          const b = new maplibregl.LngLatBounds();
+          for (const s of all) b.extend([s.lon, s.lat]);
+          const inset = panelInset();
+          map.fitBounds(b, { padding: { top: 70, right: 50, left: 50, bottom: 50 + inset }, maxZoom: 15, duration: 600 });
+        });
       }
     }
   } catch (err) {
@@ -798,13 +1072,17 @@ async function selectRoute(key, { fit = true } = {}) {
 }
 
 function clearRoute() {
+  clearPickedStop();
   state.route = null;
+  drawSchedule();
   state.paths = { go: null, back: null };
   $("stops-note").hidden = true;
+  $("route-alert").hidden = true;
   state.stops = null;
   state.eta = new Map();
   history.replaceState(null, "", location.pathname + location.search);
   $("route-head").hidden = true;
+  $("route-card").hidden = true;
   $("stops").hidden = true;
   drawRoute();
   renderResults();
@@ -981,8 +1259,9 @@ async function refresh() {
   try {
     const geo = await src.buses(route);
     if (state.route === route) {
-      await mapLoaded;
-      motion.update(geo);
+      // Gamma: keep the newest positions for the map instead of waiting for it to load.
+      state.pendingGeo = geo;
+      if (state.mapReady) motion.update(geo);
       followSelectedBus(geo);
       setStatus({ count: geo.features.length, time: fmtTime(geo.update_time ? new Date(geo.update_time) : null) });
       if (geo.partial_error) errors.push(`部分城市：${geo.partial_error}`);
@@ -996,9 +1275,19 @@ async function refresh() {
       if (state.route === route) {
         state.eta = new Map(eta.stops.map((e) => [e.stop_id, e]));
         renderStops();
+        if (state.stops) extras?.onRouteEta(route, state.stops, state.eta);
+        drawSchedule(); // Gamma: the next departures move on with the clock
       }
     } catch (err) {
       errors.push(`預估到站：${err.message}`);
+    }
+  }
+  // Gamma: ETAs of the saved stops and of the stops with a reminder.
+  if (extras?.hasWork()) {
+    try {
+      await extras.poll(route ? routeKey(route) : null);
+    } catch {
+      /* shown as "–"; tried again on the next refresh */
     }
   }
   if (src instanceof ApiSource) {
@@ -1028,6 +1317,11 @@ $("search").addEventListener("keydown", (e) => {
   }
 });
 $("results").addEventListener("click", (e) => {
+  const st = e.target.closest("button[data-mrt]");
+  if (st) {
+    mrtCard?.show(st.dataset.mrt);
+    return;
+  }
   const btn = e.target.closest("button[data-key]");
   if (btn) selectRoute(btn.dataset.key);
 });
@@ -1041,25 +1335,16 @@ $("toggle").addEventListener("click", () => {
 });
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") refresh();
-  else clearTimeout(state.timer);
+  else if (!extras?.keepAwake()) clearTimeout(state.timer); // gamma: reminders keep polling
 });
 
-// On phones the panel is a bottom sheet over the map: keep controls and fitted routes above it.
-const mobileQuery = window.matchMedia("(max-width: 720px)");
-function panelInset() {
-  return mobileQuery.matches ? $("panel").offsetHeight : 0;
-}
-function syncPanelInset() {
-  document.documentElement.style.setProperty("--panel-h", `${panelInset()}px`);
-}
-new ResizeObserver(syncPanelInset).observe($("panel"));
-mobileQuery.addEventListener("change", syncPanelInset);
 
 // Trip planner: stop lists come from a DirectSource (also when the page itself uses the API).
 let plannerSource = null;
 planner = initPlanner({
   map,
   mapLoaded,
+  mapUsable: () => !mapFailed,
   $,
   esc,
   cityTag,
@@ -1073,6 +1358,40 @@ planner = initPlanner({
     plannerSource ??= new DirectSource();
     return plannerSource;
   },
+});
+
+// Gamma: 捷運站資訊卡. The station list loads in the background; the search shows stations
+// once it is there.
+mrtCard = initMrtCard({ getMap: () => (state.mapReady ? map : null) });
+mrtCard.ready.then(() => $("search").value.trim() && renderResults()).catch(() => {});
+
+// Gamma: 常用站牌, 到站提醒 and 異常警示.
+extras = initExtras({
+  $,
+  esc,
+  cityTag,
+  findRoute: (key) => state.routes.find((x) => routeKey(x) === key) ?? plannerSource?.routeByKey?.get(key) ?? null,
+  getSource: () => state.source,
+  getPlannerSource: async () => {
+    if (state.source instanceof DirectSource) return state.source;
+    plannerSource ??= new DirectSource();
+    return plannerSource;
+  },
+  selectRoute: (key) => selectRoute(key),
+  routeSelected: () => !!state.route,
+  planning: () => !!planner?.isOpen(),
+  rerenderStops: () => renderStops(),
+  flash: (msg) => {
+    $("rem-text").textContent = msg;
+    $("rem-banner").hidden = false;
+  },
+});
+$("stops").addEventListener("click", (e) => {
+  if (!state.route || !state.stops) return;
+  const gb = state.dir === "back" ? 1 : 0;
+  const list = state.stops[state.dir] ?? [];
+  const toward = list.at(-1)?.name_zh ?? (gb ? state.route.departure_zh : state.route.destination_zh) ?? "";
+  extras.onStopClick(e, state.route, gb, list, toward);
 });
 
 async function loadRoutes() {

@@ -1,0 +1,59 @@
+name: taipei-bus-pulse daily summaries
+
+# Keeps a small summary of every sampled day for the long term. The rolling history that
+# tbp-sample.yml keeps holds only the last 10 weekdays and 4 weekend days; after each sampling
+# run on main this workflow checks whether a newer history exists (only the evening publish
+# makes one) and, if so, adds its days to the archive (scripts/daily_archive.py) and uploads
+# the whole archive again as the artifact `tbp-daily`, which renews its 90-day retention.
+# Nothing is committed and the site is not changed. Read-only for the sampling: it never
+# changes or deletes tbp-sample.yml's artifacts. Runs on another branch only read main's
+# artifacts; what they upload is never used (scripts only take artifacts made on main).
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["taipei-bus-pulse daily sampling"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tbp-daily-${{ github.ref }}
+  cancel-in-progress: false # never drop a day
+
+defaults:
+  run:
+    working-directory: taipei-bus-pulse
+
+jobs:
+  keep:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read # read tbp-sample.yml's history and the previous archive
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          version: "0.11.33"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: taipei-bus-pulse/uv.lock
+      - run: uv sync --locked
+      - name: Add the new days to the archive
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # After a sampling run: only when it made a history that is not kept yet.
+          ONLY_IF_NEW: ${{ github.event_name == 'workflow_run' && '--only-if-new' || '' }}
+        run: uv run python scripts/daily_archive.py --out daily-archive $ONLY_IF_NEW
+      - if: steps.run.outputs.ran == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tbp-daily
+          path: taipei-bus-pulse/daily-archive
+          retention-days: 90
+          if-no-files-found: error

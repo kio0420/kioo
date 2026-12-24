@@ -50,6 +50,11 @@ a{color:inherit}
 @media (min-width:960px){.main{grid-template-columns:minmax(0,1fr) 360px;align-items:start}}
 .mapcard{position:relative;min-width:0;border:1px solid var(--rule);background:var(--sea);border-radius:3px;overflow:hidden}
 #map{display:block;width:100%;height:min(78vh,820px);min-height:380px}
+/* narrow screens: the panel is below the map, so leave room to see that it is there */
+@media (max-width:959px){#map{height:min(60vh,560px);min-height:320px}}
+.tojump{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;max-width:calc(100% - 140px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--ground);color:var(--ink);font:inherit;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.tojump[hidden],.mapcard.nomap .tojump{display:none}
+@media (min-width:960px){.tojump{display:none}}
 #map .maplibregl-canvas.pt{cursor:pointer}
 .home{position:absolute;right:10px;top:116px;z-index:2;width:29px;height:29px;border:0;border-radius:4px;background:#fff;color:#333;font-size:16px;line-height:1;box-shadow:0 0 0 2px rgba(0,0,0,.1)}
 .home:hover{background:#f2f2f2}
@@ -68,6 +73,9 @@ a{color:inherit}
 .maplibregl-ctrl-attrib{font-size:11px}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;background:var(--sea)}
 .loading[hidden]{display:none}
+/* no map (no WebGL, MapLibre not loaded): a short notice instead of an empty box */
+.mapcard.nomap #map{display:none}
+.mapcard.nomap .loading{position:static;padding:18px 16px;line-height:1.6;text-align:center}
 #tip{position:absolute;z-index:20;pointer-events:none;background:var(--ground);color:var(--ink);border:1px solid var(--ink);padding:5px 9px;font-size:13px;line-height:1.45;max-width:260px;border-radius:2px}
 #tip b{font-weight:700}
 #tip .s{display:block;color:var(--muted);font-size:12px}
@@ -125,7 +133,7 @@ a{color:inherit}
 .list .sw.dot.hsr{border-color:#c0267a}
 .list .sw.bar{height:4px;border:0;background:var(--ink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.tx-road{color:#ff9a3c;border-color:#ff9a3c}:root:not([data-theme="light"]) .badge.tx-hsr,:root:not([data-theme="light"]) .list .sw.dot.hsr{color:#ff6fb5;border-color:#ff6fb5}}
-@media (max-width:640px){.layers{top:10px;bottom:auto}}
+@media (max-width:959px){.layers{top:10px;bottom:auto}}
 .txbusy{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;padding:4px 10px;border-radius:999px;background:color-mix(in oklab,var(--ground) 90%,transparent);border:1px solid var(--rule);font-size:12px;color:var(--muted);pointer-events:none}
 .txbusy[hidden]{display:none}
 #results .lv.tx-road{border-color:#d9641a;color:#b4520f}

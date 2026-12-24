@@ -60,6 +60,13 @@ export function outcomes(votes, seats) {
     return atOrAbove <= seats ? 'elected' : above >= seats ? 'lost' : 'tie';
   });
 }
+/** 歷屆資料（d.official）用中選會公告的當選註記；2026 依名次推估。 */
+export function outcomesOf(d) {
+  if (d.official && Array.isArray(d.elected)) return d.elected.map((e) => (e ? 'elected' : 'lost'));
+  return outcomes(d.total.votes, d.seats);
+}
+export const OFFICIAL_NOTE = '當選結果依中選會公告；婦女保障名額當選者可能得票低於當選線。';
+export const outcomeNote = (d) => (d.official ? OFFICIAL_NOTE : OUTCOME_NOTE);
 export const OUTCOME_ZH = { elected: '當選', lost: '落選', tie: '同票待抽籤' };
 export const OUTCOME_NOTE = '依得票名次推估：未計婦女保障名額（應選 4 席以上的選區須有婦女當選）與同票抽籤，實際當選以中選會公告為準。';
 export function niceCeil(x) {
@@ -93,8 +100,10 @@ export function hueOf(hex) {
   return (h * 60 + 360) % 360;
 }
 export function complement(hex) { return hsl2hex((hueOf(hex) + 180) % 360, 55, 48); }
+let themeRoot = null; // 色彩變數所在的元素（議員分頁的 shadow host）
+export function setThemeRoot(e) { themeRoot = e; }
 export function theme() {
-  const cs = getComputedStyle(document.documentElement);
+  const cs = getComputedStyle(themeRoot || document.documentElement);
   const g = (n) => cs.getPropertyValue(n).trim();
   return { bg: g('--bg'), surface: g('--surface'), ink: g('--ink'), neutral: g('--neutral'), dark: g('--is-dark') === '1' };
 }

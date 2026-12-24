@@ -1,0 +1,1630 @@
+[
+  {
+    "id": "health-measure-001",
+    "title": "偏鄉巡迴醫療",
+    "category": "health",
+    "tier": "measure",
+    "description": "派醫療車定期到沒有診所的村落。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不用再坐兩小時的車去看診。",
+      "oppose": "花這麼多錢，一天看不到幾個病人。"
+    }
+  },
+  {
+    "id": "health-measure-002",
+    "title": "生育獎金",
+    "category": "health",
+    "tier": "measure",
+    "description": "每名新生兒發放一次性補助。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "then": {
+          "reactions": {
+            "middle": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "奶粉尿布的錢，總算有人幫忙出。",
+      "oppose": "買不起房子，發獎金也不敢生。"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "health-measure-003",
+    "title": "全面施打流感疫苗",
+    "category": "health",
+    "tier": "measure",
+    "description": "免費施打疫苗，並進入學校與機關接種。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1,
+      "rural": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "全單位一起打，冬天就不怕停擺。",
+      "oppose": "打不打應該由我自己決定。"
+    }
+  },
+  {
+    "id": "health-measure-004",
+    "title": "調高看診自付額",
+    "category": "health",
+    "tier": "measure",
+    "description": "提高門診與急診的自付金額。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "labor": -1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "小病少跑醫院，資源才不會浪費。",
+      "oppose": "生病還要先看錢包夠不夠。"
+    }
+  },
+  {
+    "id": "health-measure-005",
+    "title": "增設公共托嬰中心",
+    "category": "health",
+    "tier": "measure",
+    "description": "利用閒置公有空間設立平價托嬰。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 2,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "抽到名額，我才能回去上班。",
+      "oppose": "公家用低價搶客人，私人托嬰怎麼活？"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "health-measure-006",
+    "title": "長照喘息服務",
+    "category": "health",
+    "tier": "measure",
+    "description": "提供照顧者每月數日的替代照護。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "照顧媽媽三年，第一次能睡滿一晚。",
+      "oppose": "老人的預算年年加，年輕人呢？"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "health-measure-007",
+    "title": "延攬外籍專業人才",
+    "category": "health",
+    "tier": "measure",
+    "description": "簡化簽證，吸引工程師與研究人員。",
+    "implementationMonths": 0,
+    "effects": {
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "缺了半年的職位終於補上。",
+      "oppose": "起薪不漲，反而多了競爭對手。"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "health-measure-008",
+    "title": "食品安全稽查",
+    "category": "health",
+    "tier": "measure",
+    "description": "增加市場、工廠與餐廳的抽驗。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 2,
+      "business": -1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "孩子吃的東西，本來就該查清楚。",
+      "oppose": "抽驗一次等三天，菜都爛了。"
+    }
+  },
+  {
+    "id": "health-measure-009",
+    "title": "醫護人員津貼",
+    "category": "health",
+    "tier": "measure",
+    "description": "補助夜班與急診人員的津貼。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 1,
+      "labor": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "treasury": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "熬夜守急診，總算有人看見。",
+      "oppose": "津貼補下去，明年誰敢取消？"
+    }
+  },
+  {
+    "id": "health-law-001",
+    "title": "長照保險法",
+    "category": "health",
+    "tier": "law",
+    "description": "全民繳納保費，支應失能者的照護。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -4,
+      "stability": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 2,
+      "rural": 2,
+      "business": -2,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "treasury": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "爸媽老了，不用一家人輪流辭職。",
+      "oppose": "雇主又要分攤一筆，成本一直疊。"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "health-law-002",
+    "title": "移民開放法",
+    "category": "health",
+    "tier": "law",
+    "description": "放寬居留與歸化條件。",
+    "implementationMonths": 5,
+    "effects": {
+      "economy": 2,
+      "stability": -1,
+      "liberty": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 2,
+      "business": 2,
+      "rural": -2,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "想在這裡生活的人，就是我們的鄰居。",
+      "oppose": "外地人越來越多，工作還夠分嗎？"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "health-law-003",
+    "title": "強制隔離授權法",
+    "category": "health",
+    "tier": "law",
+    "description": "疫情期間可強制隔離並限制移動。",
+    "implementationMonths": 3,
+    "effects": {
+      "liberty": -4,
+      "stability": 3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -3,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "checks": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "疫情來的時候，猶豫一天就太晚。",
+      "oppose": "不用法院同意就能關人，這很可怕。"
+    }
+  },
+  {
+    "id": "health-law-004",
+    "title": "藥價管制法",
+    "category": "health",
+    "tier": "law",
+    "description": "由政府訂定處方藥的價格上限。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": 2,
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "labor": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "每個月的藥錢少了一半。",
+      "oppose": "價格壓成這樣，新藥不會再進來。"
+    }
+  },
+  {
+    "id": "health-reform-002",
+    "title": "延後退休年齡",
+    "category": "health",
+    "tier": "reform",
+    "description": "分階段把退休年齡提高到六十八歲。",
+    "implementationMonths": 9,
+    "effects": {
+      "treasury": 9,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 3,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "youth": 1,
+      "labor": -3,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "stability": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有經驗的人願意留下，是好事。",
+      "oppose": "搬了四十年的貨，還要再搬三年？"
+    },
+    "scene": "welfare"
+  },
+  {
+    "id": "health-measure-010",
+    "title": "心理諮商補助",
+    "category": "health",
+    "tier": "measure",
+    "description": "每人每年補助六次諮商費用。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "第一次有人聽我講完，沒有叫我想開一點。",
+      "oppose": "感冒都要排隊，錢先拿去聊天？"
+    }
+  },
+  {
+    "id": "health-measure-011",
+    "title": "急診分流宣導",
+    "category": "health",
+    "tier": "measure",
+    "description": "輕症先到診所，把急診留給重症。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 1,
+      "middle": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "救護車送來的病人，不用再躺走廊。",
+      "oppose": "最近的診所要開四十分鐘。"
+    }
+  },
+  {
+    "id": "health-measure-012",
+    "title": "補助假牙",
+    "category": "health",
+    "tier": "measure",
+    "description": "六十五歲以上長者補助裝假牙。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "labor": 1,
+      "youth": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我媽又可以啃玉米了。",
+      "oppose": "年輕人的牙就不是牙嗎？"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "health-measure-013",
+    "title": "銀髮共餐據點",
+    "category": "health",
+    "tier": "measure",
+    "description": "在社區設長者共餐與活動空間。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 1,
+      "labor": 1,
+      "business": -1,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "中午十二點有人等我，整天都有精神。",
+      "oppose": "活動中心原本是我們練舞的地方。"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "health-measure-014",
+    "title": "戒菸專案",
+    "category": "health",
+    "tier": "measure",
+    "description": "補助戒菸藥物，並擴大禁菸範圍。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "labor": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "treasury": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我爸戒了三次，這次第四個月了。",
+      "oppose": "下班抽一根也要走兩百公尺。"
+    }
+  },
+  {
+    "id": "health-measure-015",
+    "title": "醫材自費透明化",
+    "category": "health",
+    "tier": "measure",
+    "description": "醫院必須公布自費項目與價格。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "終於知道那根鋼釘要多少錢。",
+      "oppose": "每天花兩小時向病人解釋價目表。"
+    },
+    "scene": "institution"
+  },
+  {
+    "id": "health-measure-016",
+    "title": "補助不孕治療",
+    "category": "health",
+    "tier": "measure",
+    "description": "放寬補助年齡與次數。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "第五次，我們聽到了心跳。",
+      "oppose": "生得起養不起，問題不在這裡。"
+    }
+  },
+  {
+    "id": "health-measure-017",
+    "title": "視訊看診試辦",
+    "category": "health",
+    "tier": "measure",
+    "description": "慢性病人可以在家看診領藥。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "treasury": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不用為了拿藥，請一天假載阿嬤下山。",
+      "oppose": "網路斷三次，醫生只看到我的額頭。"
+    },
+    "scene": "media"
+  },
+  {
+    "id": "health-measure-018",
+    "title": "校園健康檢查",
+    "category": "health",
+    "tier": "measure",
+    "description": "國中小學生每年做一次完整檢查。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "老師發現他看不到黑板，才知道近視六百度。",
+      "oppose": "又多一堆表格要家長簽。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "health-measure-019",
+    "title": "減糖標示",
+    "category": "health",
+    "tier": "measure",
+    "description": "含糖飲料必須標示警語與方糖數。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1,
+      "business": -1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "treasury": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一杯十四顆方糖，看到就放回去了。",
+      "oppose": "我知道很甜，但我今天需要它。"
+    }
+  },
+  {
+    "id": "health-measure-020",
+    "title": "身障輔具補助",
+    "category": "health",
+    "tier": "measure",
+    "description": "輪椅、助聽器與義肢補助提高。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "換了新輪椅，我自己去買了早餐。",
+      "oppose": "申請要跑四個單位，每個都要正本。"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "health-measure-021",
+    "title": "捐血獎勵",
+    "category": "health",
+    "tier": "measure",
+    "description": "定期捐血可以折抵健保費。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 1,
+      "labor": 1,
+      "youth": -1,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "捐了八十次，第一次收到謝卡。",
+      "oppose": "血是送的，不是拿來換折扣的。"
+    }
+  },
+  {
+    "id": "health-measure-022",
+    "title": "調高健保費",
+    "category": "health",
+    "tier": "measure",
+    "description": "依所得調高保費，填補虧損。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 5
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": -1,
+      "middle": -2,
+      "business": -1,
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "醫院活下來，我們生病才有地方去。",
+      "oppose": "每次虧錢，就是上班族的錯。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "health-measure-023",
+    "title": "安寧居家服務",
+    "category": "health",
+    "tier": "measure",
+    "description": "補助末期病人在家接受照護。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "爸爸是在自己的床上走的。",
+      "oppose": "一個護理師要跑三個鄉鎮。"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "health-measure-024",
+    "title": "疫苗自由選擇",
+    "category": "health",
+    "tier": "measure",
+    "description": "取消部分公費疫苗的強制規定。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "business": 1,
+      "public": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "if": {
+          "stat": "stability",
+          "gte": 50
+        },
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        },
+        "else": {
+          "effects": {
+            "stability": -3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "孩子的身體，應該由我們決定。",
+      "oppose": "班上一個人發燒，整班都停課。"
+    },
+    "scene": "virus"
+  },
+  {
+    "id": "health-measure-025",
+    "title": "延長藥局夜間服務",
+    "category": "health",
+    "tier": "measure",
+    "description": "補助每個鄉鎮至少一家夜間藥局。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "labor": 1,
+      "business": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "半夜小孩發燒，走路就買得到藥。",
+      "oppose": "為了三個客人，我要守到兩點。"
+    }
+  },
+  {
+    "id": "health-measure-026",
+    "title": "裁撤小型醫院",
+    "category": "health",
+    "tier": "measure",
+    "description": "把病床不足的醫院併入大醫院。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 4
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      },
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "設備集中，手術排程快多了。",
+      "oppose": "最近的急診，變成一小時車程。"
+    }
+  },
+  {
+    "id": "health-measure-027",
+    "title": "運動場館月票",
+    "category": "health",
+    "tier": "measure",
+    "description": "公立運動中心推出低價月票。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "每天下班游一千公尺，腰不痛了。",
+      "oppose": "對面的健身房撐不下去，收了。"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "health-law-005",
+    "title": "牙科全面納保法",
+    "category": "health",
+    "tier": "law",
+    "description": "洗牙、補牙與矯正都納入健保。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -5
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "middle": 1,
+      "youth": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "終於不用等到痛得睡不著才去看。",
+      "oppose": "保費漲了，我一年也才洗一次牙。"
+    }
+  },
+  {
+    "id": "health-law-006",
+    "title": "病人自主法",
+    "category": "health",
+    "tier": "law",
+    "description": "病人可以預先決定是否接受維生治療。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 2,
+      "youth": 1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "這是我的最後一段路，讓我自己走。",
+      "oppose": "簽了字，家人就能不救了嗎？"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "health-law-007",
+    "title": "護病比法",
+    "category": "health",
+    "tier": "law",
+    "description": "每位護理師照顧的病人數有法定上限。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 2,
+      "labor": 1,
+      "business": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "if": {
+          "stat": "treasury",
+          "gte": 20
+        },
+        "then": {
+          "effects": {
+            "stability": 2
+          }
+        },
+        "else": {
+          "reactions": {
+            "rural": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "今天我有時間記住每個病人的名字。",
+      "oppose": "人不夠，只好關掉整層病房。"
+    }
+  },
+  {
+    "id": "health-law-008",
+    "title": "醫療事故補償法",
+    "category": "health",
+    "tier": "law",
+    "description": "手術意外由基金先行賠償，不必打官司。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "錢沒有把他帶回來，但我們不用再上法院。",
+      "oppose": "出事都賠錢了事，誰會改進？"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "health-law-009",
+    "title": "菸酒重稅法",
+    "category": "health",
+    "tier": "law",
+    "description": "菸酒價格三年內提高一倍。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": 5
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1,
+      "labor": -2,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "戒了，一個月省下四千。",
+      "oppose": "私菸一條三百，巷口就買得到。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "health-law-010",
+    "title": "器官捐贈預設法",
+    "category": "health",
+    "tier": "law",
+    "description": "除非本人反對，否則都視為同意捐贈。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "rural": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "等了六年，今天醫院打電話來了。",
+      "oppose": "我沒說不行，不代表我說可以。"
+    }
+  },
+  {
+    "id": "health-law-011",
+    "title": "幼兒照顧法",
+    "category": "health",
+    "tier": "law",
+    "description": "零到三歲由國家負擔七成托育費。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -6
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 3,
+      "labor": 1,
+      "youth": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我們決定生第二個了。",
+      "oppose": "稅單上又多了一行。"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "health-law-012",
+    "title": "傳染病防治法",
+    "category": "health",
+    "tier": "law",
+    "description": "疫情期間可以依法封鎖區域與徵用醫院。",
+    "implementationMonths": 4,
+    "effects": {
+      "stability": 2,
+      "liberty": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 2,
+      "middle": 1,
+      "youth": -2,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有法可依，下次就不會手忙腳亂。",
+      "oppose": "一紙公文就能把我關在家。"
+    },
+    "scene": "virus"
+  },
+  {
+    "id": "health-law-013",
+    "title": "私立醫院管制法",
+    "category": "health",
+    "tier": "law",
+    "description": "醫院盈餘必須投入醫療，不得轉投資。",
+    "implementationMonths": 4,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "middle": 1,
+      "public": 1,
+      "business": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "health-reform-003"
+    ],
+    "quotes": {
+      "support": "醫院不該是財團的提款機。",
+      "oppose": "不能賺錢，誰還要蓋醫院？"
+    }
+  },
+  {
+    "id": "health-law-014",
+    "title": "長者年金加發法",
+    "category": "health",
+    "tier": "law",
+    "description": "七十歲以上每月加發生活津貼。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -6
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 3,
+      "labor": 1,
+      "youth": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "repeatMonths": 3,
+        "then": {
+          "effects": {
+            "treasury": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "買藥以後，還剩錢給孫子買糖。",
+      "oppose": "發錢的是他們，還債的是我們。"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "health-reform-003",
+    "title": "公醫制度",
+    "category": "health",
+    "tier": "reform",
+    "description": "醫護成為公職，看病不再收費。",
+    "implementationMonths": 11,
+    "effects": {
+      "treasury": -9
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -4,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 3,
+      "rural": 2,
+      "middle": -1,
+      "business": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "stability": 3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "health-law-013"
+    ],
+    "quotes": {
+      "support": "我爸忍了十年的疝氣，上個月開刀了。",
+      "oppose": "名醫都出國了，剩下的要排半年。"
+    }
+  },
+  {
+    "id": "health-reform-004",
+    "title": "安樂死合法化",
+    "category": "health",
+    "tier": "reform",
+    "description": "在嚴格審查下，允許末期病人選擇死亡。",
+    "implementationMonths": 9,
+    "effects": {
+      "liberty": 4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "rural": -2,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "if": {
+          "stat": "checks",
+          "gte": 50
+        },
+        "then": {
+          "effects": {
+            "trust": 2
+          }
+        },
+        "else": {
+          "effects": {
+            "trust": -3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "她笑著跟每個人說再見。",
+      "oppose": "今天是可以選，哪天會變成應該選？"
+    },
+    "scene": "care"
+  }
+]

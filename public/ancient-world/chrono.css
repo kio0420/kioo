@@ -1,0 +1,231 @@
+/* 古典世界歷史地圖：「深藍＋金色＋羊皮紙地圖」版面（2026-12 改版）。
+   主頁、逐月 beta 版與 what-if 推演頁都載入這個檔案（body.chrono），蓋在 app.css 上面；
+   beta 的差異在 ../ancient-world-beta/beta.css，what-if 的在 whatif.css。
+   不分淺色／深色模式：外框一律深藍，地圖一律羊皮紙色。 */
+body.chrono{
+  --nv0:#0d1628; --nv1:#14203a; --nv2:#1c2b49; --nv3:#26385b;
+  --goldc:#d6aa4f; --gold2:#ecc976;
+  --ground:var(--nv0); --panel:var(--nv2); --card:var(--nv1); --ink:#ebe5d5; --muted:#a3abbc; --rule:#2c3d5f; --edge:#8c7440;
+  --focus:var(--gold2); --hi:var(--goldc); --gold:var(--gold2);
+  --era-1:#4d3f24; --era-2:#47302d; --era-3:#2b4438; --era-4:#2b3b58;
+  --sea:#c2c7b6; --land:#efe2c1; --coast:#977f52;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.3);
+  color-scheme:dark;
+  background:var(--nv0);
+}
+.chrono :focus-visible{outline-color:var(--gold2)}
+
+/* ---------- 頂部導覽列 ---------- */
+.cx-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:linear-gradient(#17243f,#111c33);border-bottom:1px solid #2a3a5a}
+.cx-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.cx-logo{width:40px;height:40px;flex:0 0 auto;color:var(--goldc)}
+.chrono .title h1{font-family:var(--serif);font-size:clamp(19px,2vw,25px);font-weight:700;letter-spacing:.05em;line-height:1.2;margin:0;color:#f3ecdc}
+.chrono .dek{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+.cx-home{flex:0 0 auto;font-size:13px;text-decoration:none;color:var(--ink);padding:5px 12px;border:1px solid #3a4c70;border-radius:6px}
+.cx-home:hover{border-color:var(--goldc);color:var(--gold2)}
+.cx-tabs{display:flex;justify-content:center;gap:4px;padding:0 12px;background:#111c33;border-bottom:1px solid #2a3a5a;overflow-x:auto;scrollbar-width:none}
+.cx-tabs::-webkit-scrollbar{display:none}
+.cx-tabs a{flex:0 0 auto;padding:9px 14px 8px;font-size:14px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.cx-tabs a:hover{color:var(--ink)}
+.cx-tabs a[aria-current="page"]{color:#f5eedd;font-weight:500;border-bottom-color:var(--goldc)}
+
+/* ---------- 三欄版面：左控制面板、中地圖、右詳情；時間軸在底部橫跨 ---------- */
+.cx-main{display:grid;gap:10px;padding:10px;max-width:1920px;margin:0 auto;grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "bar" "left" "right"}
+.cx-left{grid-area:left}
+.chrono .mapcard{grid-area:map}
+.cx-right{grid-area:right}
+.cx-bar{grid-area:bar}
+@media (min-width:960px){
+  .cx-main{grid-template-columns:minmax(0,1fr) 330px;grid-template-areas:"map right" "bar bar" "left left"}
+}
+@media (min-width:1200px){
+  .cx-main{grid-template-columns:270px minmax(0,1fr) 340px;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"left map right" "bar bar bar";height:calc(100vh - 104px);height:calc(100dvh - 104px);min-height:640px}
+  .cx-left,.chrono .cx-right{overflow-y:auto;min-height:0;overscroll-behavior:contain}
+}
+@media (min-width:1600px){.cx-main{grid-template-columns:300px minmax(0,1fr) 380px}}
+
+/* 面板共通：深藍底、細金邊 */
+.cx-left,.chrono .cx-right,.cx-bar{background:var(--nv1);border:1px solid #2b3c5e;border-radius:8px;box-shadow:var(--shadow)}
+.cx-left{padding:12px 14px}
+.chrono .panel.cx-right{position:static;max-height:none;margin:0;padding:12px 14px}
+@media (min-width:960px) and (max-width:1199px){.chrono .panel.cx-right{max-height:calc(62vh + 2px);overflow-y:auto;align-self:start}.chrono .mapcard{align-self:start}}
+.cx-h{margin:0 0 10px;padding-bottom:8px;font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.04em;color:#f4ecda;border-bottom:1px solid #33456a}
+.cx-sec{padding:2px 0 12px;border-bottom:1px solid #26365a;margin-bottom:10px}
+.cx-sec h3,.cx-chron h3{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:14px;font-weight:500;color:var(--gold2)}
+.cx-sec h3 svg{width:15px;height:15px;flex:0 0 auto}
+
+/* 時代清單（左） */
+.eralist{display:grid;gap:6px}
+@media (min-width:960px) and (max-width:1199px){.eralist{grid-template-columns:1fr 1fr}}
+@media (max-width:959px){.eralist{grid-template-columns:1fr 1fr}}
+.eralist button{display:flex;flex-direction:column;align-items:flex-start;gap:0;width:100%;padding:6px 10px;text-align:left;background:var(--nv2);border:1px solid #32466d;border-radius:5px;color:var(--ink)}
+.eralist button:hover{border-color:var(--goldc)}
+.eralist .en{font-size:14px}
+.eralist .er{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.eralist button[aria-current="true"]{background:linear-gradient(#4a3a1c,#3a2d15);border-color:var(--goldc);box-shadow:inset 0 0 0 1px rgba(236,201,118,.25)}
+.eralist button[aria-current="true"] .er{color:#e5cd94}
+
+/* 圖層開關（左）：原生核取方塊藏起來，畫成金色滑動開關 */
+@media (min-width:960px) and (max-width:1199px){
+  .cx-left{display:grid;grid-template-columns:1.3fr 1fr .8fr;column-gap:18px;align-items:start}
+  .cx-left .cx-h{grid-column:1/-1}
+  .cx-left .cx-sec{border-bottom:0;margin:0}
+  .cx-left .cx-now{grid-column:1/-1}
+}
+.lyr{position:relative;display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer}
+.lyr[hidden]{display:none}
+.lyr input{position:absolute;opacity:0;width:1px;height:1px}
+.lyr .lt{flex:1 1 auto;font-size:13.5px;line-height:1.35;min-width:0}
+.lyr .lt small{display:block;color:var(--muted);font-size:11.5px}
+.lyr .tg{position:relative;flex:0 0 auto;width:36px;height:20px;border-radius:999px;background:#3a4864;transition:background .15s}
+.lyr .tg::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#cfd4de;transition:transform .15s}
+.lyr input:checked~.tg{background:var(--goldc)}
+.lyr input:checked~.tg::after{transform:translateX(16px);background:#fffaf0}
+.lyr input:focus-visible~.tg{outline:2px solid var(--gold2);outline-offset:2px}
+.opac{display:grid;grid-template-columns:auto minmax(0,1fr) 3em;align-items:center;gap:8px;padding:0 0 6px 2px;font-size:12px;color:var(--muted)}
+.opac output{text-align:right;font-variant-numeric:tabular-nums}
+.opac input{width:100%;accent-color:var(--goldc)}
+.opac input:disabled{opacity:.4}
+@media (prefers-reduced-motion:reduce){.lyr .tg,.lyr .tg::after{transition:none}}
+.chrono .keys{margin:0;font-size:12.5px;color:var(--ink);flex-direction:column;gap:6px}
+.chrono .kx{border-color:var(--gold2);background:color-mix(in oklab,var(--gold2) 40%,transparent)}
+.chrono .kx.low{background:color-mix(in oklab,var(--gold2) 18%,transparent)}
+.chrono .kx.culture{background:repeating-linear-gradient(45deg,var(--gold2) 0 1.5px,transparent 1.5px 4.5px)}
+.cx-now{margin:4px 0 0;font-size:12px;color:#d9c592;line-height:1.5}
+
+/* ---------- 地圖：羊皮紙色海陸、古地圖色調、紙紋與羅盤 ---------- */
+.chrono .mapcard{margin:0;border:1px solid #6d5a33;outline:1px solid #2b3c5e;outline-offset:3px;border-radius:6px;min-height:0}
+.chrono .mapcard #map{height:58vh;height:58svh;min-height:320px;max-height:none}
+@media (min-width:960px){.chrono .mapcard #map{height:62vh;max-height:760px}}
+@media (min-width:1200px){.chrono .mapcard{height:100%}.chrono .mapcard #map{height:100%;min-height:0;max-height:none}}
+.chrono .leaflet-container{background:var(--sea)}
+.chrono path.land{stroke-width:.9}
+/* 政權色塊調成較沉的古地圖色（只調顯示，不改資料） */
+.chrono .leaflet-overlay-pane{filter:sepia(.22) saturate(.85)}
+.cx-paper{position:absolute;inset:0;z-index:420;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(92,64,24,.22) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;opacity:.55}
+.cx-rose{position:absolute;left:14px;bottom:30px;z-index:430;width:110px;height:110px;color:#6b5634;opacity:.6;pointer-events:none}
+.cx-rose text{font:700 11px var(--serif);fill:currentColor}
+@media (max-width:700px){.cx-rose{display:none}}
+/* 國名：深墨色字、紙色描邊（不跟外框的深藍） */
+.chrono .plabel span{color:#2a2016;text-shadow:0 0 2px #f2e7cc,0 0 3px #f2e7cc,0 0 5px #f2e7cc,1px 1px 0 #f2e7cc,-1px -1px 0 #f2e7cc,1px -1px 0 #f2e7cc,-1px 1px 0 #f2e7cc}
+.chrono .plabel.culture span{color:#6b5a43}
+/* 縮放鈕移到右上角（app.js），「回到全圖」接在下面；國名開關改在左側面板 */
+.chrono .labeltoggle{display:none}
+.chrono .home{left:auto;right:10px;top:84px;background:var(--nv1);color:var(--gold2);border-color:#3a4c70}
+.chrono .home:hover{background:var(--nv2)}
+.chrono .leaflet-bar,.chrono .leaflet-touch .leaflet-bar{border:1px solid #3a4c70}
+.chrono .leaflet-bar a,.chrono .leaflet-bar a:hover{background:var(--nv1);color:var(--gold2);border-bottom-color:#2c3d5f}
+.chrono .leaflet-bar a:hover{background:var(--nv2)}
+.chrono .leaflet-control-attribution.leaflet-control{background:rgba(20,32,58,.82);color:#b9c0cf}
+.chrono .leaflet-control-attribution a{color:#e7d4a3}
+.chrono .loading{background:var(--sea);color:#5b4a30}
+.chrono .warchip{left:12px}
+
+/* 目前年份的浮動標籤：地圖底部置中 */
+.chrono .cartouche{left:50%;right:auto;top:auto;bottom:16px;transform:translateX(-50%);min-width:170px;padding:5px 18px 6px;background:rgba(17,28,51,.94);border:1px solid var(--goldc);outline:1px solid rgba(214,170,79,.35);outline-offset:-5px;border-radius:6px;color:#f3ecdc}
+.chrono .cartouche .k{display:none}
+.chrono .cartouche .y{font-size:21px;color:var(--gold2);letter-spacing:.04em}
+.chrono .cartouche .e{color:#cdd3df;letter-spacing:.2em;font-size:11.5px}
+.chrono .chunknote{bottom:76px}
+@media (max-width:600px){
+  .chrono .cartouche{bottom:10px;min-width:0;padding:3px 12px 4px}
+  .chrono .cartouche .y{font-size:16px}
+  .chrono .warchip{bottom:auto;top:10px;max-width:calc(100% - 64px)}
+}
+
+/* 簡介彈出框與滑過提示：深藍底、金色細節 */
+.chrono .leaflet-popup-content-wrapper{border:1px solid #3a4c70;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.chrono .pop h3{color:#f6efdf}
+.chrono .pop dt{color:#c9b27a}
+.chrono .leaflet-container .pop a.wflink{background:var(--goldc);border-color:var(--goldc);color:#1b1407;font-weight:700}
+.chrono .leaflet-container .pop a.wflink:hover{background:var(--gold2)}
+.chrono .pop .pn{background:var(--nv2);border-left-color:var(--goldc)}
+.chrono .leaflet-tooltip.ptip{background:var(--nv1);color:var(--ink);border-color:#3a4c70}
+
+/* ---------- 右側詳情 ---------- */
+.cx-focus{padding:2px 0 10px}
+.cx-focus .ft{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.chrono .cx-focus .era{display:block;margin:0;font-family:var(--serif);font-size:18px;font-weight:700;color:#f4ecda;letter-spacing:.06em}
+.cx-focus .es{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cx-focus .ed{margin:6px 0 0;font-size:13px;line-height:1.65;color:#cfd3dc}
+.chrono .eventbox{margin:0 0 12px}
+.chrono .eventbox .ev{background:var(--nv2);border-left-color:var(--goldc)}
+.chrono .eventbox .ev b{color:var(--gold2)}
+.chrono .eventbox .ev span{color:#c3c9d4}
+.chrono:not(.beta-page) .eventbox .near{display:none}
+.cx-chron{padding-top:10px;border-top:1px solid #26365a}
+.chronlist{list-style:none;margin:0 0 4px;padding:0 0 0 2px;position:relative}
+.chronlist::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:#4a5a7c}
+.chronlist li{position:relative}
+.chronlist button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;width:100%;padding:4px 4px 4px 22px;text-align:left;background:none;border:0;border-radius:4px;color:var(--ink);font-size:13px;line-height:1.4}
+.chronlist button::before{content:"";position:absolute;left:3px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--nv1);border:2px solid var(--goldc)}
+.chronlist .now button::before{background:var(--goldc);box-shadow:0 0 0 3px rgba(214,170,79,.25)}
+.chronlist .past button{color:#aeb5c4}
+.chronlist button:hover{background:var(--nv2)}
+.chronlist .cy{color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chronlist .now .ct{font-weight:700}
+.chrono .fold h2{border-bottom:1px solid #33456a;color:#f4ecda;padding-bottom:2px}
+.chrono .fold .foldbtn:hover{background:var(--nv2)}
+.chrono .legendwrap h2,.chrono .warwrap h2{margin-top:14px}
+.chrono .lfilter input{background-color:var(--nv0);border-color:#33456a}
+.chrono .lfilter input:focus{border-color:var(--goldc)}
+.chrono .legend button:hover,.chrono .wars .wbtn:hover{background:var(--nv2)}
+.chrono .wars .sel .wbtn,.chrono .wars .wbtn[aria-pressed="true"]{background:var(--nv2)}
+.chrono .seg{border-color:#3a4c70}
+.chrono .seg button+button{border-left-color:#2c3d5f}
+.chrono .seg button[aria-pressed="true"]{background:var(--goldc);color:#1b1407}
+
+/* ---------- 底部時間軸 ---------- */
+.cx-bar{display:grid;gap:10px 18px;padding:12px 16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"r" "m" "l"}
+.cx-bl{grid-area:l}.cx-bm{grid-area:m;min-width:0}.cx-br{grid-area:r}
+@media (min-width:960px){
+  .cx-bar{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"l m r";align-items:center}
+  .cx-bl{width:min(290px,24vw)}
+  .cx-br{width:min(330px,30vw)}
+}
+.chrono .controls{display:grid;grid-template-columns:44px 1fr 44px;gap:6px}
+.chrono .btn{background:var(--nv2);border-color:#3a4c70;color:var(--ink);min-height:40px}
+.chrono .btn:hover{background:var(--nv3);border-color:var(--goldc)}
+.chrono .btn.ic{font-size:22px;line-height:1;padding:0}
+.chrono .btn.play{background:var(--goldc);border-color:var(--goldc);color:#1b1407;font-weight:700}
+.chrono .btn.play:hover{background:var(--gold2);opacity:1}
+.chrono .btn.play[aria-pressed="true"]{background:#f0e2bf;border-color:#f0e2bf;color:#1b1407}
+.chrono .speed{margin:8px 0 0}
+.chrono .speed .seg button{min-height:28px;padding:2px 4px;font-size:12px}
+.chrono .yearline{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+.chrono .yeartext{font-size:21px;color:var(--gold2);white-space:nowrap}
+.chrono #yearInput{width:5.6em;padding:4px 6px;background:var(--nv0);border-color:#3a4c70;color:var(--ink);font-size:14px}
+.chrono .sharebtn{background:var(--nv2);border-color:#3a4c70;color:var(--ink)}
+.chrono .sharebtn:hover{border-color:var(--goldc);background:var(--nv3)}
+.chrono .steps{margin:8px 0 0;grid-template-columns:repeat(3,1fr) 6px repeat(3,1fr)}
+.chrono .steps button{background:var(--nv2);border-color:#32466d;min-height:28px;font-size:12px;padding:1px 0}
+.chrono .steps button:hover:not(:disabled){background:var(--nv3);border-color:var(--goldc)}
+/* 時代色帶、滑桿、刻度：金色 */
+.chrono .eras{margin:0 12px}
+.chrono .eras button{border-color:#5a4c2e;color:#e8dfc8}
+.chrono .eras button:last-child{border-right-color:#5a4c2e}
+.chrono .eras button[aria-current="true"]{box-shadow:inset 0 -3px 0 var(--goldc);color:#fff6df}
+.chrono #slider::-webkit-slider-runnable-track{background:linear-gradient(90deg,#8a6d33,var(--goldc));height:4px}
+.chrono #slider::-moz-range-track{background:linear-gradient(90deg,#8a6d33,var(--goldc));height:4px}
+.chrono #slider::-webkit-slider-thumb{margin-top:-10px;background:var(--gold2);border-color:var(--nv0);box-shadow:0 0 0 2px var(--goldc),0 0 10px rgba(236,201,118,.55)}
+.chrono #slider::-moz-range-thumb{background:var(--gold2);border-color:var(--nv0);box-shadow:0 0 0 2px var(--goldc),0 0 10px rgba(236,201,118,.55)}
+.chrono .tick::after{background:#e07a5a;opacity:.5}
+.chrono .ticks[hidden]{display:none}
+.chrono .scale{color:#b4bccb;margin:0}
+
+/* ---------- 頁尾 ---------- */
+.chrono .foot{border-top:1px solid #2a3a5a;color:var(--muted);max-width:1920px}
+.chrono .sources summary{color:var(--ink)}
+
+@media (max-width:600px){
+  .cx-top{padding:8px 12px}
+  .cx-logo{width:32px;height:32px}
+  .chrono .dek{font-size:11.5px}
+  .cx-home{display:none}
+  .cx-tabs{justify-content:flex-start}
+  .cx-tabs a{padding:8px 10px 7px;font-size:13px}
+  .cx-main{padding:8px;gap:8px}
+}

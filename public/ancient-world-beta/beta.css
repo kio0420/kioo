@@ -1,0 +1,52 @@
+/* 逐月 beta 版：在 ../ancient-world/app.css 之上的少數差異 */
+.beta{display:inline-block;font-size:13px;font-weight:500;vertical-align:4px;padding:1px 7px;border:1.5px solid var(--hi);color:var(--hi);border-radius:3px;font-family:"Noto Sans TC",system-ui,sans-serif;letter-spacing:0}
+.ymin{display:inline-flex;align-items:center;gap:6px}
+#monthSel{padding:5px 6px;border:1px solid var(--edge);border-radius:4px;background:var(--ground);font:inherit;font-size:15px;color:inherit}
+.eventbox .ev.acc{border-left-color:var(--edge)}
+.eventbox .ev.acc span,.eventbox .ev.yonly span{display:block}
+.eventbox .ev.yonly{border-left-color:var(--rule)}
+
+/* 前後 100 年／10 年／1 年／1 月：8 個鈕，往前四個、往後四個 */
+.steps.msteps{grid-template-columns:repeat(4,1fr) 10px repeat(4,1fr)}
+.steps.msteps::before{grid-column:5}
+.steps.msteps button{grid-row:1}
+.steps.msteps button:nth-child(1){grid-column:1}.steps.msteps button:nth-child(2){grid-column:2}
+.steps.msteps button:nth-child(3){grid-column:3}.steps.msteps button:nth-child(4){grid-column:4}
+.steps.msteps button:nth-child(5){grid-column:6}.steps.msteps button:nth-child(6){grid-column:7}
+.steps.msteps button:nth-child(7){grid-column:8}.steps.msteps button:nth-child(8){grid-column:9}
+@media (max-width:600px){
+  /* 手機上排成兩行：上面往前、下面往後 */
+  .steps.msteps{grid-template-columns:repeat(4,1fr)}
+  .steps.msteps::before{display:none}
+  .steps.msteps button:nth-child(-n+4){grid-row:1}
+  .steps.msteps button:nth-child(n+5){grid-row:2}
+  .steps.msteps button:nth-child(1),.steps.msteps button:nth-child(5){grid-column:1}
+  .steps.msteps button:nth-child(2),.steps.msteps button:nth-child(6){grid-column:2}
+  .steps.msteps button:nth-child(3),.steps.msteps button:nth-child(7){grid-column:3}
+  .steps.msteps button:nth-child(4),.steps.msteps button:nth-child(8){grid-column:4}
+}
+
+/* 地圖下方的時間軸：步進鈕比逐年版多，獨佔一行；本月大事可能比較長，在框內捲動 */
+@media (min-width:1280px){
+  .timebar{grid-template-areas:"year year event" "ename ename event" "eras eras eras" "track track track" "scale scale scale" "steps steps steps" "ctrl ctrl speed"}
+  .timebar>.steps{margin:8px 0 0}
+  .timebar>.eventbox{max-height:9.5em;overflow-y:auto}
+}
+@media (min-width:960px) and (max-width:1279px){
+  .timebar{grid-template-areas:"year year" "ename ename" "eras eras" "track track" "scale scale" "steps steps" "ctrl speed" "event event"}
+}
+@media (max-width:600px){.cartouche .y{font-size:14px}}
+
+/* 深藍版面（../ancient-world/chrono.css）裡的逐月差異 */
+.chrono .beta{border-color:var(--goldc);color:var(--gold2);font-size:12px;vertical-align:3px}
+.chrono #monthSel{padding:4px 6px;background:var(--nv0);border-color:#3a4c70;color:var(--ink);font-size:14px}
+.chrono .ymin{gap:4px}
+.chrono .cx-br{width:auto}
+@media (min-width:960px){.chrono .cx-br{width:min(380px,32vw)}}
+.chrono .steps.msteps{gap:3px}
+.chrono .steps.msteps button{font-size:11.5px;padding:1px 0;min-height:28px}
+.cx-sub{margin:0 0 6px;font-size:14px;font-weight:500;color:var(--gold2)}
+.chrono .eventbox .near{color:var(--muted)}
+.chrono .eventbox .ev.acc{border-left-color:#8fa0c4}
+.chrono .eventbox .ev.yonly{border-left-color:#4a5a7c}
+.chrono .eventbox:empty{display:block;min-height:0}

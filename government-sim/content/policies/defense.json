@@ -1,0 +1,1763 @@
+[
+  {
+    "id": "defense-measure-001",
+    "title": "擴大軍事演習",
+    "category": "defense",
+    "tier": "measure",
+    "description": "增加實彈演練與後備動員。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "reactions": {
+            "business": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "平常流汗，戰時才不會流血。",
+      "oppose": "砲聲一整天，我們只想好好上課。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-measure-002",
+    "title": "翻修軍人宿舍",
+    "category": "defense",
+    "tier": "measure",
+    "description": "整修老舊營舍與眷屬住宅。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 2,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "reactions": {
+            "public": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "漏了十年的屋頂，終於不滴水了。",
+      "oppose": "我們的租屋也在漏水，怎麼沒人修？"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-measure-003",
+    "title": "友邦援助計畫",
+    "category": "defense",
+    "tier": "measure",
+    "description": "提供友好國家建設與醫療援助。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "business": 1,
+      "youth": 1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "多一個朋友，就多一條路。",
+      "oppose": "自己人的路都還沒修好。"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "defense-measure-004",
+    "title": "支付軍購頭期款",
+    "category": "defense",
+    "tier": "measure",
+    "description": "付清新型飛彈與雷達的第一期款項。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -4,
+      "stability": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2,
+      "middle": -1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "treasury": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有這套裝備，弟兄們安心多了。",
+      "oppose": "一枚飛彈，可以蓋幾間學校？"
+    }
+  },
+  {
+    "id": "defense-measure-005",
+    "title": "公開國防預算",
+    "category": "defense",
+    "tier": "measure",
+    "description": "公布軍事採購的金額與廠商。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 0,
+        "then": {
+          "eventWeight": {
+            "exposure": 1.5
+          },
+          "forMonths": 12
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "花了多少、買了什麼，總要說清楚。",
+      "oppose": "把底牌攤在桌上，對手最高興。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-measure-006",
+    "title": "強硬外交聲明",
+    "category": "defense",
+    "tier": "measure",
+    "description": "召回大使，公開譴責鄰國的挑釁。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1,
+      "economy": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1,
+      "rural": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "總算有人敢講重話。",
+      "oppose": "一句話痛快，我的訂單全沒了。"
+    },
+    "scene": "institution"
+  },
+  {
+    "id": "defense-measure-007",
+    "title": "邊境降溫談判",
+    "category": "defense",
+    "tier": "measure",
+    "description": "與鄰國協商減少軍事對峙。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "business": 1,
+      "youth": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "if": {
+          "stat": "stability",
+          "gte": 60
+        },
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        },
+        "else": {
+          "effects": {
+            "stability": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "能坐下來談，就不要開槍。",
+      "oppose": "我們一退，對方就會再進一步。"
+    },
+    "scene": "institution"
+  },
+  {
+    "id": "defense-measure-008",
+    "title": "刪減軍費",
+    "category": "defense",
+    "tier": "measure",
+    "description": "延後裝備更新，縮減操演次數。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 4,
+      "stability": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "labor": 1,
+      "public": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "少買幾輛戰車，日子會過得更好。",
+      "oppose": "裝備比我的年紀還大，還要再拖？"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-measure-009",
+    "title": "網路防護演練",
+    "category": "defense",
+    "tier": "measure",
+    "description": "模擬電網與銀行遭受駭客攻擊。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "business": 1,
+      "public": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "liberty": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "系統被癱瘓一天，我們就損失上億。",
+      "oppose": "說是防駭客，結果連我們的網站也看不到。"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "defense-law-001",
+    "title": "延長兵役法",
+    "category": "defense",
+    "tier": "law",
+    "description": "義務役延長為一年半。",
+    "implementationMonths": 4,
+    "effects": {
+      "stability": 3,
+      "economy": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "public": 2,
+      "rural": 1,
+      "youth": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "defense-law-002",
+      "defense-reform-002"
+    ],
+    "quotes": {
+      "support": "受訓時間夠，才算真正的部隊。",
+      "oppose": "最好的一年半，要用在站崗。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-law-002",
+    "title": "全募兵制法",
+    "category": "defense",
+    "tier": "law",
+    "description": "取消義務役，以薪資招募志願軍人。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -5,
+      "liberty": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 3,
+      "middle": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "defense-law-001",
+      "defense-law-010"
+    ],
+    "quotes": {
+      "support": "想當兵的人去當，這才合理。",
+      "oppose": "招不到人的缺額，誰來補？"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-law-003",
+    "title": "軍事同盟條約",
+    "category": "defense",
+    "tier": "law",
+    "description": "與盟國共同防衛，並開放基地使用。",
+    "implementationMonths": 5,
+    "effects": {
+      "stability": 4,
+      "checks": -1,
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 2,
+      "business": 1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "defense-reform-002",
+      "defense-law-011"
+    ],
+    "quotes": {
+      "support": "有盟友站在身後，投資也比較放心。",
+      "oppose": "別人的戰爭，會變成我們的戰爭。"
+    }
+  },
+  {
+    "id": "defense-law-004",
+    "title": "國防自主採購法",
+    "category": "defense",
+    "tier": "law",
+    "description": "武器與零件優先向國內廠商採購。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -3,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "public": 1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "船廠又開始招人了。",
+      "oppose": "國內做的貴一倍，差額誰出？"
+    }
+  },
+  {
+    "id": "defense-reform-001",
+    "title": "軍隊中立化改革",
+    "category": "defense",
+    "tier": "reform",
+    "description": "軍人不得參政，情治單位改由國會監督。",
+    "implementationMonths": 8,
+    "effects": {
+      "checks": 6,
+      "stability": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -5
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 2,
+      "public": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "stability": 3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "槍桿子應該聽憲法的，不是聽某個人的。",
+      "oppose": "外行人來管軍隊，遲早出事。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-measure-010",
+    "title": "提高戰鬥加給",
+    "category": "defense",
+    "tier": "measure",
+    "description": "第一線官兵每月多領三千元。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "同梯的說，那就再簽四年吧。",
+      "oppose": "一樣是夜班，工廠怎麼沒有？"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-measure-011",
+    "title": "國防工廠開放日",
+    "category": "defense",
+    "tier": "measure",
+    "description": "讓民眾參觀飛機與戰車生產線。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "兒子坐進駕駛艙，整路都在笑。",
+      "oppose": "花這麼多錢辦園遊會？"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-measure-012",
+    "title": "退役軍人就業",
+    "category": "defense",
+    "tier": "measure",
+    "description": "補助企業僱用退役軍人。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 2,
+      "business": 1,
+      "labor": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "管過一百人，管倉庫不難。",
+      "oppose": "同樣的職缺，他們先挑。"
+    },
+    "scene": "labor"
+  },
+  {
+    "id": "defense-measure-013",
+    "title": "海上救援演練",
+    "category": "defense",
+    "tier": "measure",
+    "description": "和鄰國聯合演練海難救助。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "rural": 1,
+      "public": 1,
+      "business": -1,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "那天的浪有六米，他們還是來了。",
+      "oppose": "船都開去演練，誰來抓越界捕魚？"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "defense-measure-014",
+    "title": "撤回駐外部隊",
+    "category": "defense",
+    "tier": "measure",
+    "description": "結束海外任務，把部隊帶回國。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "哥哥回來那天，全家去機場舉牌子。",
+      "oppose": "我們答應過人家的。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-measure-015",
+    "title": "民防避難演習",
+    "category": "defense",
+    "tier": "measure",
+    "description": "全國停下三十分鐘練習避難。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1,
+      "rural": 1,
+      "business": -1,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "第一次知道我家地下室可以待人。",
+      "oppose": "客人跑光，今天的菜全剩下。"
+    },
+    "scene": "quake"
+  },
+  {
+    "id": "defense-measure-016",
+    "title": "強化海岸巡防",
+    "category": "defense",
+    "tier": "measure",
+    "description": "添購巡邏艇並增加夜間巡邏。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "rural": 2,
+      "public": 1,
+      "youth": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "別人的漁船，終於不敢開進來了。",
+      "oppose": "我們自己的船也被攔下來三次。"
+    }
+  },
+  {
+    "id": "defense-measure-017",
+    "title": "推動文化外交",
+    "category": "defense",
+    "tier": "measure",
+    "description": "派藝術團與廚師到各國巡迴。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 2,
+      "business": 1,
+      "public": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "外國人排隊吃我媽教我的滷肉飯。",
+      "oppose": "外交不是辦桌。"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "defense-measure-018",
+    "title": "申請國際組織會籍",
+    "category": "defense",
+    "tier": "measure",
+    "description": "派代表遊說加入更多國際組織。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "會場上第一次有我們的名牌。",
+      "oppose": "繳了會費，連發言都只有兩分鐘。"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "defense-measure-019",
+    "title": "軍機噪音補償",
+    "category": "defense",
+    "tier": "measure",
+    "description": "補助基地周邊住戶裝隔音窗。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "public": -1,
+      "middle": 1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "孩子終於能睡完一整個午覺。",
+      "oppose": "飛行是為了保護你們，不是吵你們。"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "defense-measure-020",
+    "title": "查處軍中霸凌",
+    "category": "defense",
+    "tier": "measure",
+    "description": "設立獨立申訴專線並公布結果。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "public": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他打那通電話之前，已經三天沒睡。",
+      "oppose": "以後連大聲講話都要寫報告。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "defense-measure-021",
+    "title": "縮短教召天數",
+    "category": "defense",
+    "tier": "measure",
+    "description": "後備軍人召集從十四天減為七天。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "labor": 2,
+      "youth": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "少請七天假，老闆臉色好多了。",
+      "oppose": "七天連槍都還沒擦乾淨。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-measure-022",
+    "title": "僑民服務中心",
+    "category": "defense",
+    "tier": "measure",
+    "description": "在主要城市設立海外僑民據點。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "middle": 1,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "護照掉在國外，他們半夜幫我開門。",
+      "oppose": "住在國外的人，稅又不是繳在這裡。"
+    }
+  },
+  {
+    "id": "defense-measure-023",
+    "title": "開放軍港觀光",
+    "category": "defense",
+    "tier": "measure",
+    "description": "部分軍港假日開放民眾搭船。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "生意最好的一個月，烤魷魚賣到缺貨。",
+      "oppose": "戰艦旁邊在賣氣球，這像話嗎？"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "defense-measure-024",
+    "title": "軍糧採購小農",
+    "category": "defense",
+    "tier": "measure",
+    "description": "軍中伙食優先向本國農民購買。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "public": 1,
+      "business": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "reactions": {
+            "rural": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一整車的地瓜，部隊全收了。",
+      "oppose": "同樣的錢，以前可以吃到牛肉。"
+    },
+    "scene": "environment"
+  },
+  {
+    "id": "defense-measure-025",
+    "title": "贈送鄰國物資",
+    "category": "defense",
+    "tier": "measure",
+    "description": "鄰國歉收時，主動送米與藥品。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "rural": 1,
+      "labor": -1,
+      "public": -1,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他們在邊境揮手，不是揮旗子。",
+      "oppose": "我們自己還有人吃不飽。"
+    },
+    "scene": "tents"
+  },
+  {
+    "id": "defense-measure-026",
+    "title": "網路戰部隊",
+    "category": "defense",
+    "tier": "measure",
+    "description": "招募駭客，建立反制能力。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2,
+      "business": 1,
+      "youth": -1,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "攻擊來的時候，電網只閃了一下。",
+      "oppose": "以前在網咖抓的人，現在領國家薪水？"
+    },
+    "scene": "surveillance"
+  },
+  {
+    "id": "defense-measure-027",
+    "title": "召回駐外大使",
+    "category": "defense",
+    "tier": "measure",
+    "description": "以召回大使表達強烈抗議。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1,
+      "middle": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "總要讓他們知道，我們也會生氣。",
+      "oppose": "簽證停辦，我的貨卡在海關。"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "defense-law-005",
+    "title": "軍事審判改革法",
+    "category": "defense",
+    "tier": "law",
+    "description": "平時軍人犯罪改由一般法院審理。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": 1,
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "營區的門，終於擋不住真相。",
+      "oppose": "法官沒當過兵，怎麼懂命令？"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "defense-law-006",
+    "title": "國防特別預算法",
+    "category": "defense",
+    "tier": "law",
+    "description": "編列五年特別預算更新裝備。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -7,
+      "stability": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 3,
+      "business": 1,
+      "labor": -2,
+      "youth": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "repeatMonths": 2,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "defense-reform-002"
+    ],
+    "quotes": {
+      "support": "我爸開過的那架飛機，終於退役了。",
+      "oppose": "買飛彈有錢，補牙沒錢。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-law-007",
+    "title": "後備動員法",
+    "category": "defense",
+    "tier": "law",
+    "description": "全民列冊，戰時依專長徵召。",
+    "implementationMonths": 4,
+    "effects": {
+      "stability": 2,
+      "liberty": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 2,
+      "middle": -1,
+      "youth": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [
+      "defense-reform-002"
+    ],
+    "quotes": {
+      "support": "會修車、會包紮，都算戰力。",
+      "oppose": "我收到一張表格，叫我寫下我會什麼。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-law-008",
+    "title": "對外援助法",
+    "category": "defense",
+    "tier": "law",
+    "description": "國民所得的一定比例用於國際援助。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -4
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "labor": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      },
+      {
+        "afterMonths": 10,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "那口井上，刻著我們國家的名字。",
+      "oppose": "我家門口的路，三年沒有鋪了。"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "defense-law-009",
+    "title": "武器出口法",
+    "category": "defense",
+    "tier": "law",
+    "description": "允許國防工業向友邦出口武器。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": 4,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 1
+    },
+    "reactions": {
+      "business": 3,
+      "public": 1,
+      "youth": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "defense-law-011"
+    ],
+    "quotes": {
+      "support": "訂單排到後年，我們又開了一條線。",
+      "oppose": "新聞上那顆炸彈，是我們工廠做的。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-law-010",
+    "title": "女性服役法",
+    "category": "defense",
+    "tier": "law",
+    "description": "女性同樣負有服役義務。",
+    "implementationMonths": 4,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 2,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "defense-law-002"
+    ],
+    "quotes": {
+      "support": "保護國家，跟性別沒有關係。",
+      "oppose": "生小孩算不算服役？"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-law-011",
+    "title": "中立宣言法",
+    "category": "defense",
+    "tier": "law",
+    "description": "以法律宣布永久中立，不加入軍事同盟。",
+    "implementationMonths": 4,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 2,
+      "labor": 1,
+      "public": -3,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "if": {
+          "stat": "stability",
+          "gte": 55
+        },
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        },
+        "else": {
+          "effects": {
+            "stability": -3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "defense-law-003",
+      "defense-reform-003",
+      "defense-law-009"
+    ],
+    "quotes": {
+      "support": "別人的戰爭，不該變成我們的戰爭。",
+      "oppose": "狼來的時候，羊說自己中立。"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "defense-law-012",
+    "title": "軍購監督法",
+    "category": "defense",
+    "tier": "law",
+    "description": "重大採購必須由國會委員會逐案審查。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "treasury": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "螺絲一顆八百元，終於有人問為什麼。",
+      "oppose": "等他們審完，裝備都過時了。"
+    },
+    "scene": "institution"
+  },
+  {
+    "id": "defense-law-013",
+    "title": "海洋權益法",
+    "category": "defense",
+    "tier": "law",
+    "description": "明訂經濟海域，並授權驅離越界船隻。",
+    "implementationMonths": 4,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "rural": 3,
+      "public": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "reactions": {
+            "rural": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "今年的烏魚，留在我們自己的網裡。",
+      "oppose": "鄰國馬上扣了我們兩條船。"
+    }
+  },
+  {
+    "id": "defense-law-014",
+    "title": "難民庇護法",
+    "category": "defense",
+    "tier": "law",
+    "description": "建立正式的庇護申請與安置制度。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": 2,
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -1,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 3,
+      "rural": -2,
+      "labor": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "她在這裡生下孩子，取名叫平安。",
+      "oppose": "我申請社會住宅，已經等了五年。"
+    },
+    "scene": "tents"
+  },
+  {
+    "id": "defense-reform-002",
+    "title": "廢除常備軍",
+    "category": "defense",
+    "tier": "reform",
+    "description": "裁撤大部分常備部隊，改為民防體系。",
+    "implementationMonths": 11,
+    "effects": {
+      "treasury": 8,
+      "stability": -4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -1,
+      "authority": -4
+    },
+    "reactions": {
+      "youth": 3,
+      "middle": -1,
+      "public": -3,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "if": {
+          "stat": "stability",
+          "gte": 60
+        },
+        "then": {
+          "effects": {
+            "treasury": 4
+          }
+        },
+        "else": {
+          "effects": {
+            "stability": -6
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "defense-law-006",
+      "defense-law-001",
+      "defense-law-007",
+      "defense-reform-004",
+      "defense-law-003"
+    ],
+    "quotes": {
+      "support": "軍營變成公園，我在靶場上放風箏。",
+      "oppose": "鑰匙拔掉、門打開，然後祈禱沒有小偷。"
+    },
+    "scene": "army"
+  },
+  {
+    "id": "defense-reform-003",
+    "title": "區域安全聯盟",
+    "category": "defense",
+    "tier": "reform",
+    "description": "和鄰國組成共同防衛與經濟組織。",
+    "implementationMonths": 9,
+    "effects": {
+      "stability": 3,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 2,
+      "public": 1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        }
+      },
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "stability": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "defense-law-011"
+    ],
+    "quotes": {
+      "support": "開車過邊境，沒有人攔我。",
+      "oppose": "以後我們的兵，要聽別國將軍的？"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "defense-reform-004",
+    "title": "軍工產業國有化",
+    "category": "defense",
+    "tier": "reform",
+    "description": "把主要軍火與造船企業收歸國有。",
+    "implementationMonths": 11,
+    "effects": {
+      "treasury": -7,
+      "stability": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 3,
+      "labor": 2,
+      "business": -3,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "treasury": 3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "defense-reform-002"
+    ],
+    "quotes": {
+      "support": "工廠不會再說關就關。",
+      "oppose": "賠錢的船廠，換成全民一起賠。"
+    },
+    "scene": "army"
+  }
+]

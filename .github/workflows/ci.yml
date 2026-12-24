@@ -25,8 +25,16 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Validate data
         run: node scripts/validate-data.mjs
+      - name: Validate government simulator policy cards
+        run: node government-sim/tools/check-content.mjs
       - name: Unit tests
         run: npm test
+      - name: AML sandbox type check, tests and benchmark worlds
+        run: |
+          npx tsc -p aml-sandbox/tsconfig.json
+          node --test aml-sandbox/tests/*.test.ts
+          node aml-sandbox/cli/aml.ts bench --seeds 3 --check
+          node aml-sandbox/cli/aml.ts atlas --check
       - name: Build
         run: npm run build
 
@@ -44,14 +52,38 @@ jobs:
       - name: JavaScript syntax (tarot, council, bus map, China map, ancient world, scripts)
         run: |
           for f in public/tarot/js/*.js public/tarot/js/data/*.js council/web/*.js council/scripts/*.mjs \
-                   taipei-bus-pulse/web/*.js taipei-bus-pulse/web-beta/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js china-map/tools/*.mjs \
+                   taipei-bus-pulse/web/*.js taipei-bus-pulse/web-beta/*.js taipei-bus-pulse/web-gamma/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js public/ancient-world-beta/*.js public/ui-reference/*.js public/ui-reference/kit/*.js public/horoscope/js/*.js public/horoscope/tests/*.js public/horoscope/tools/*.js china-map/tools/*.mjs public/legislative/assets/*.js \
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done
-      - name: Bus map trip planner unit tests
-        run: node --test taipei-bus-pulse/web-beta/planner.test.mjs
-      - name: Python syntax (council, election-map, china-map)
-        run: python3 -m py_compile council/scripts/*.py election-map/*.py election-map/tools/*.py china-map/tools/*.py
+      - name: Mod workbench demo map is reproducible from its script
+        run: |
+          node mod-workbench/tools/make-fixture.mjs
+          git diff --exit-code -- mod-workbench/tests/fixtures
+      - name: Ancient world what-if unit tests
+        run: node --test scripts/ancient-world-whatif.test.mjs
+      - name: Horoscope astronomy acceptance values, copy library and scoring
+        run: cd public/horoscope && node tools/build-data.js >/dev/null && git diff --exit-code -- data && node --test tests/*.test.js
+      - name: Tarot spread recommendation rules
+        run: node --test scripts/tarot-recommend.test.mjs
+      - name: UI reference page data tests
+        run: node --test scripts/ui-reference.test.mjs
+      - name: Ancient world rulers data tests
+        run: node --test scripts/ancient-world-rulers.test.mjs
+      - name: Ancient world wars data tests
+        run: node --test scripts/ancient-world-wars.test.mjs
+      - name: Bus map unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
+        run: node --test taipei-bus-pulse/web/planner.test.mjs taipei-bus-pulse/web/planner-mrt.test.mjs taipei-bus-pulse/web/stats-clean.test.mjs taipei-bus-pulse/web/planner-gamma.test.mjs taipei-bus-pulse/web/extras-core.test.mjs taipei-bus-pulse/web/planner-range.test.mjs taipei-bus-pulse/web/plan-view.test.mjs taipei-bus-pulse/web/route-card.test.mjs taipei-bus-pulse/web/planner-rail-extra.test.mjs taipei-bus-pulse/web/planner-bike.test.mjs
+      - name: Bus map beta unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
+        run: node --test taipei-bus-pulse/web-beta/planner.test.mjs taipei-bus-pulse/web-beta/planner-mrt.test.mjs taipei-bus-pulse/web-beta/stats-clean.test.mjs taipei-bus-pulse/web-beta/planner-gamma.test.mjs taipei-bus-pulse/web-beta/extras-core.test.mjs taipei-bus-pulse/web-beta/planner-range.test.mjs taipei-bus-pulse/web-beta/bus-schedule.test.mjs taipei-bus-pulse/web-beta/plan-view.test.mjs taipei-bus-pulse/web-beta/route-card.test.mjs taipei-bus-pulse/web-beta/mrt-station.test.mjs taipei-bus-pulse/web-beta/planner-rail-extra.test.mjs taipei-bus-pulse/web-beta/planner-bike.test.mjs
+      - name: Bus map gamma unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
+        run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/planner-mrt.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs taipei-bus-pulse/web-gamma/planner-gamma.test.mjs taipei-bus-pulse/web-gamma/extras-core.test.mjs taipei-bus-pulse/web-gamma/planner-transit-extra.test.mjs taipei-bus-pulse/web-gamma/planner-range.test.mjs taipei-bus-pulse/web-gamma/plan-view.test.mjs taipei-bus-pulse/web-gamma/route-card.test.mjs taipei-bus-pulse/web-gamma/mrt-station.test.mjs taipei-bus-pulse/web-gamma/bus-schedule.test.mjs taipei-bus-pulse/scripts/build_access.test.mjs
+      - name: Python syntax (council, president-map, election-map, china-map, ancient-world wars)
+        run: python3 -m py_compile council/scripts/*.py president-map/*.py election-map/*.py election-map/tools/*.py china-map/tools/*.py scripts/ancient-world-wars/*.py
+      - name: 立法院觀測站 parser tests and Python syntax
+        run: |
+          python3 -m py_compile legislative/pipeline/*.py
+          python3 -I legislative/pipeline/tests/test_parser.py
       - name: US election map is reproducible from its sources
         run: |
           python3 -I election-map/independents.py
@@ -65,10 +97,42 @@ jobs:
             echo "::error::build_pages.py accepted an http:// API base"; exit 1
           fi
           grep -q 'integrity="sha384-' taipei-bus-pulse/web/index.html
-          grep -q 'Content-Security-Policy' taipei-bus-pulse/web/index.html
+          for f in index.html stats.html analysis.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web/$f"; done
+          test -f /tmp/bus-ok/stats.html
+          test -f /tmp/bus-ok/analysis.html
+          test -f /tmp/bus-ok/analysis/own-eta.json
+          test -f /tmp/bus-ok/planner.js
+          test -f /tmp/bus-ok/mrt-trtc.json
+          test -f /tmp/bus-ok/rail-extra.json
+          test -f /tmp/bus-ok/youbike-stations.json
+          test -f /tmp/bus-ok/bike.js
+          test -f /tmp/bus-ok/plan-view.js
+          test -f /tmp/bus-ok/route-card.js
+          test -f /tmp/bus-ok/analysis/headway.json
+          test -f /tmp/bus-ok/analysis/trip-range.json
+          test ! -f /tmp/bus-ok/mrt-card.js
+          test -f /tmp/bus-ok/stats-data/stats.json
           python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-beta --beta
           test -f /tmp/bus-beta/stats.html
-          for f in index.html stats.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-beta/$f"; done
+          test -f /tmp/bus-beta/stats-clean.js
+          test -f /tmp/bus-beta/mrt-trtc.json
+          test -f /tmp/bus-beta/rail-extra.json
+          test -f /tmp/bus-beta/youbike-stations.json
+          test -f /tmp/bus-beta/bike.js
+          test -f /tmp/bus-beta/analysis.html
+          test -f /tmp/bus-beta/analysis/own-eta.json
+          for f in index.html stats.html analysis.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-beta/$f"; done
+          python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-gamma --gamma
+          test -f /tmp/bus-gamma/stats-clean.js
+          test -f /tmp/bus-gamma/mrt-trtc.json
+          test -f /tmp/bus-gamma/analysis.html
+          test -f /tmp/bus-gamma/analysis/own-eta.json
+          python3 -I taipei-bus-pulse/scripts/build_mrt.py --check
+          python3 -I taipei-bus-pulse/scripts/build_mrt_station.py --check
+          test -f /tmp/bus-gamma/rail-extra.json
+          test -f /tmp/bus-gamma/youbike-stations.json
+          python3 -I taipei-bus-pulse/scripts/build_transit_extra.py --check
+          for f in index.html stats.html analysis.html; do grep -q 'Content-Security-Policy' "taipei-bus-pulse/web-gamma/$f"; done
       - name: Council config completeness (warning only)
         run: |
           pip install --quiet xlrd==2.0.1 openpyxl==3.1.5
@@ -94,3 +158,13 @@ jobs:
           npm install --no-save --ignore-scripts playwright@1.63.0
           npx --no-install playwright install --with-deps chromium
       - run: node scripts/smoke-sites.cjs dist
+        env:
+          SMOKE_SHOTS: ${{ runner.temp }}/smoke-shots
+      - name: Review screenshots (horoscope site, president map)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: smoke-screenshots
+          path: ${{ runner.temp }}/smoke-shots
+          retention-days: 7
+          if-no-files-found: ignore

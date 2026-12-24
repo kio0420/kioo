@@ -40,7 +40,30 @@ export interface Ideology {
   link?: string;
   desc_en?: string;
   desc_zh?: string;
-  coords: Record<string, number>;
+  coords: Record<string, number | null | undefined>;
+  /** Basis for each non-null coordinate (only the project's own additions carry these). */
+  sources?: Record<string, string>;
+}
+
+/** A country (in a stated period) or a party (as of a stated year) from data/countries.json / parties.json. */
+export interface Polity {
+  id: string;
+  name_en: string;
+  name_zh: string;
+  country: string;
+  /** English name of the country, for the English pages. */
+  country_en?: string;
+  /** Countries only: 'current' or 'historical' (drives the two tabs). */
+  era?: 'current' | 'historical';
+  /** Free-text period, e.g. 「法國第五共和・戴高樂時期（1958–1969）」 or 「2024年版黨綱／政見」. */
+  period: string;
+  /** English version of period. */
+  period_en?: string;
+  /** Parties only: the year the platform is dated. */
+  asof?: number;
+  lean?: string;
+  coords: Record<string, number | null | undefined>;
+  sources?: Record<string, string>;
 }
 
 export interface Figure {
@@ -48,7 +71,11 @@ export interface Figure {
   name_en: string;
   name_zh: string;
   country?: string;
+  /** English name of the country, for the English pages. */
+  country_en?: string;
   lean?: string;
+  /** File name of a freely licensed portrait on Wikimedia Commons (no "File:" prefix). */
+  photo?: string;
   coords: Record<string, number | null | undefined>;
   sources?: Record<string, string>;
 }

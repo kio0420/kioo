@@ -1,0 +1,207 @@
+#!/usr/bin/env node
+// 檢查 content/policies/ 的所有政策卡。有任何錯誤就以非零狀態結束。
+// 用法（在 repo 根目錄）：node government-sim/tools/check-content.mjs
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const GROUPS = ['labor', 'middle', 'youth', 'rural', 'public', 'business'];
+const STATS = ['trust', 'economy', 'treasury', 'liberty', 'stability', 'checks'];
+const TONES = ['support', 'wait', 'unhappy', 'angry'];
+const LINES_PER_TONE = 10;
+const QUOTA = { measure: 27, law: 14, reform: 4 };
+const MIN_INCIDENTS = 80;
+const AXES = ['economy', 'authority'];
+const CATEGORIES = ['economy', 'labor', 'health', 'education', 'security', 'defense', 'environment', 'institution'];
+/** 各層級允許的生效月數 */
+const MONTHS = { measure: [0, 0], law: [3, 6], reform: [6, 12] };
+const LIMITS = { effect: 10, lean: 5, reaction: 3, months: 24 };
+const FIELDS = ['id', 'title', 'category', 'tier', 'description', 'implementationMonths', 'effects', 'mainAxis',
+  'lean', 'reactions', 'delayed', 'requires', 'excludes', 'quotes'];
+
+const isObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isText = (v) => typeof v === 'string' && v.trim() !== '';
+const isIntIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+
+/** 回傳錯誤訊息陣列；空陣列代表全部通過。 */
+export function checkPolicies(cards) {
+  if (!Array.isArray(cards)) return ['政策檔必須是陣列'];
+  const errors = [];
+  const ids = new Set();
+  const titles = new Set();
+
+  cards.forEach((card, index) => {
+    if (!isObject(card)) { errors.push(`第 ${index + 1} 張：不是物件`); return; }
+    const where = isText(card.id) ? card.id : `第 ${index + 1} 張`;
+    const expect = (ok, message) => { if (!ok) errors.push(`${where}：${message}`); };
+
+    const onlyKeys = (value, allowed, label) => {
+      if (!isObject(value)) { expect(false, `${label} 必須是物件`); return false; }
+      for (const key of Object.keys(value)) expect(allowed.includes(key), `${label} 有不認得的欄位 ${key}`);
+      return true;
+    };
+    const numbers = (value, allowed, limit, label) => {
+      if (!onlyKeys(value, allowed, label)) return;
+      for (const [key, n] of Object.entries(value)) {
+        expect(isIntIn(n, -limit, limit), `${label}.${key} 必須是 -${limit} 到 ${limit} 的整數`);
+      }
+    };
+    const outcome = (value, label) => {
+      if (!onlyKeys(value, ['effects', 'reactions', 'eventWeight', 'forMonths'], label)) return;
+      expect('effects' in value || 'reactions' in value || 'eventWeight' in value, `${label} 沒有任何效果`);
+      if ('effects' in value) numbers(value.effects, STATS, LIMITS.effect, `${label}.effects`);
+      if ('reactions' in value) numbers(value.reactions, GROUPS, LIMITS.reaction, `${label}.reactions`);
+      if ('eventWeight' in value) {
+        const weights = isObject(value.eventWeight) ? Object.values(value.eventWeight) : [];
+        expect(weights.length > 0 && weights.every((w) => typeof w === 'number' && w > 0 && w <= 5),
+          `${label}.eventWeight 必須是大於 0、不超過 5 的倍數`);
+      }
+      expect(('eventWeight' in value) === ('forMonths' in value), `${label} 的 eventWeight 與 forMonths 必須同時出現`);
+      if ('forMonths' in value) expect(isIntIn(value.forMonths, 1, LIMITS.months), `${label}.forMonths 超出範圍`);
+    };
+
+    for (const field of FIELDS) expect(field in card, `缺少欄位 ${field}`);
+    onlyKeys(card, [...FIELDS, 'scene', 'crisis', 'relief'], '卡片');
+    if ('scene' in card) expect(isText(card.scene), 'scene 不能空白');
+
+    expect(CATEGORIES.includes(card.category), `不認得的類別 ${card.category}`);
+    expect(Object.hasOwn(MONTHS, card.tier), `不認得的層級 ${card.tier}`);
+    if ('crisis' in card) {
+      expect(new RegExp(`^crisis-${card.crisis}-\\d$`).test(card.id), '應變卡的 id 必須是「crisis-危機-編號」');
+      expect(card.tier === 'measure' && isIntIn(card.relief, 1, 2), '應變卡必須是措施，relief 是 1 或 2');
+    } else expect(new RegExp(`^${card.category}-${card.tier}-\\d{3}$`).test(card.id), 'id 必須是「類別-層級-三位數」');
+    expect(!ids.has(card.id), 'id 重複');
+    ids.add(card.id);
+    expect(isText(card.title), 'title 不能空白');
+    expect(!titles.has(card.title), `標題重複：${card.title}`);
+    titles.add(card.title);
+    expect(isText(card.description), 'description 不能空白');
+
+    if (Object.hasOwn(MONTHS, card.tier)) {
+      const [lo, hi] = MONTHS[card.tier];
+      expect(isIntIn(card.implementationMonths, lo, hi), `implementationMonths 必須在 ${lo} 到 ${hi} 之間`);
+    }
+    numbers(card.effects, STATS, LIMITS.effect, 'effects');
+    numbers(card.reactions, GROUPS, LIMITS.reaction, 'reactions');
+    numbers(card.lean, AXES, LIMITS.lean, 'lean');
+    if (isObject(card.lean)) {
+      for (const axis of AXES) expect(axis in card.lean, `lean 缺少 ${axis}`);
+      const moves = AXES.some((axis) => card.lean[axis] !== 0);
+      if (card.mainAxis === null) expect(!moves, '有傾向變化時必須指定 mainAxis');
+      else expect(AXES.includes(card.mainAxis) && card.lean[card.mainAxis] !== 0, 'mainAxis 必須指向有變化的傾向軸');
+    }
+
+    if (Array.isArray(card.delayed)) {
+      card.delayed.forEach((d, i) => {
+        const label = `delayed[${i}]`;
+        if (!onlyKeys(d, ['afterMonths', 'repeatMonths', 'if', 'then', 'else'], label)) return;
+        expect(isIntIn(d.afterMonths, 0, LIMITS.months), `${label}.afterMonths 超出範圍`);
+        if ('repeatMonths' in d) expect(isIntIn(d.repeatMonths, 1, LIMITS.months), `${label}.repeatMonths 超出範圍`);
+        outcome(d.then, `${label}.then`);
+        if ('else' in d) {
+          expect('if' in d, `${label} 有 else 卻沒有 if`);
+          outcome(d.else, `${label}.else`);
+        }
+        if ('if' in d && onlyKeys(d.if, ['stat', 'gte', 'lt'], `${label}.if`)) {
+          expect(STATS.includes(d.if.stat), `${label}.if.stat 不認得`);
+          const bounds = ['gte', 'lt'].filter((k) => k in d.if);
+          expect(bounds.length > 0 && bounds.every((k) => Number.isFinite(d.if[k])), `${label}.if 需要數字 gte 或 lt`);
+        }
+      });
+    } else expect(false, 'delayed 必須是陣列');
+
+    if (onlyKeys(card.quotes, ['support', 'oppose'], 'quotes')) {
+      expect(isText(card.quotes.support) && isText(card.quotes.oppose), 'quotes 需要支持與反對各一句');
+    }
+  });
+
+  // 引用其他卡片的欄位，等全部 id 收齊才檢查。
+  for (const card of cards.filter(isObject)) {
+    for (const field of ['requires', 'excludes']) {
+      if (!Array.isArray(card[field])) { errors.push(`${card.id}：${field} 必須是陣列`); continue; }
+      for (const ref of card[field]) {
+        if (!ids.has(ref) || ref === card.id) errors.push(`${card.id}：${field} 指向無效的 ${ref}`);
+      }
+    }
+  }
+  return errors;
+}
+
+const content = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'content');
+const readList = (file) => JSON.parse(fs.readFileSync(path.join(content, file), 'utf8'));
+/** 危機應變卡，格式和政策卡相同。 */
+export const loadCrisisCards = () => readList('crises.json');
+export const loadIncidents = () => readList('incidents.json');
+
+/** 檢查突發事件。 */
+export function checkIncidents(incidents) {
+  const errors = [];
+  const ids = new Set();
+  for (const x of incidents) {
+    const expect = (ok, message) => { if (!ok) errors.push(`事件 ${x.id}：${message}`); };
+    expect(/^[a-z]+$/.test(x.id) && !ids.has(x.id), 'id 必須是不重複的小寫英文');
+    ids.add(x.id);
+    expect(isText(x.title) && isText(x.text) && isText(x.scene), '標題、內文與插圖不能空白');
+    expect(Array.isArray(x.choices) && x.choices.length >= 2, '至少要有兩個選項');
+    for (const c of x.choices ?? []) {
+      const { effects = {}, reactions = {} } = c.outcome ?? {};
+      expect(isText(c.label), '選項沒有文字');
+      expect(Object.keys(effects).length + Object.keys(reactions).length > 0, `「${c.label}」沒有任何影響`);
+      expect(Object.entries(effects).every(([k, n]) => STATS.includes(k) && isIntIn(n, -LIMITS.effect, LIMITS.effect))
+        && Object.entries(reactions).every(([k, n]) => GROUPS.includes(k) && isIntIn(n, -LIMITS.reaction, LIMITS.reaction)), `「${c.label}」的數值不正確`);
+      expect(c.capital === undefined || isIntIn(c.capital, 1, 5), `「${c.label}」的政治資本不正確`);
+    }
+  }
+  return errors;
+}
+
+export const loadVoices = () => readList('voices/standard.json');
+
+/** 通用民意：六個群體、四種語氣，各 LINES_PER_TONE 句，全部不重複。 */
+export function checkVoices(voices) {
+  const errors = [];
+  const seen = new Set();
+  for (const group of GROUPS) for (const tone of TONES) {
+    const lines = voices[group]?.[tone];
+    if (!Array.isArray(lines) || lines.length !== LINES_PER_TONE) errors.push(`民意 ${group}.${tone}：必須有 ${LINES_PER_TONE} 句`);
+    for (const line of Array.isArray(lines) ? lines : []) {
+      if (!isText(line) || seen.has(line)) errors.push(`民意 ${group}.${tone}：空白或重複：${line}`);
+      seen.add(line);
+    }
+  }
+  return errors;
+}
+
+/** 題庫完成後的規模：八類各 45 張，27 項措施、14 張法案、4 項改革。 */
+export function checkTotals(cards, incidents) {
+  const errors = [];
+  for (const category of CATEGORIES) for (const [tier, need] of Object.entries(QUOTA)) {
+    const count = cards.filter((c) => c.category === category && c.tier === tier).length;
+    if (count !== need) errors.push(`${category} 的 ${tier} 有 ${count} 張，應該是 ${need} 張`);
+  }
+  if (incidents.length < MIN_INCIDENTS) errors.push(`突發事件只有 ${incidents.length} 則，至少要 ${MIN_INCIDENTS} 則`);
+  return errors;
+}
+
+export function loadPolicies() {
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'content', 'policies');
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().flatMap((f) => {
+    const cards = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    if (!Array.isArray(cards)) throw new Error(`${f} 必須是陣列`);
+    return cards;
+  });
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const cards = loadPolicies();
+  const crises = loadCrisisCards();
+  const incidents = loadIncidents();
+  const errors = [...checkPolicies([...cards, ...crises]), ...checkIncidents(incidents), ...checkVoices(loadVoices()), ...checkTotals(cards, incidents)];
+  if (errors.length > 0) {
+    console.error(errors.join('\n'));
+    process.exitCode = 1;
+  } else {
+    console.log(`檢查通過：政策卡 ${cards.length} 張、危機應變卡 ${crises.length} 張、突發事件 ${incidents.length} 則、通用民意 ${GROUPS.length * TONES.length * LINES_PER_TONE} 句`);
+  }
+}

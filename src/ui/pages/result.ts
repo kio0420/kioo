@@ -1,10 +1,10 @@
 import {
   MODE_CONFIG, answerStyle, buildQuiz, decodeResult, encodeResult, definingViews, getLabel, matchFigures,
-  matchIdeologies, resultSentence, styleSummary, typeName,
+  matchEntities, matchIdeologies, resultSentence, styleSummary, typeName,
   type AnswerStyle, type Axis, type Mode, type Question, type Scale, type Scores, type StyleSummary,
 } from '../../engine';
 import {
-  axes, CATEGORIES, figName, qText, questionsFor, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
+  axes, CATEGORIES, countries, countryDisclaimer, figName, countryName, parties, partyDisclaimer, polityName, qText, questionsFor, figureDisclaimer, figures, ideoDesc, ideoName, ideologies, poleName,
 } from '../data';
 import { mascotSvg, mascotTwSvg } from '../art';
 import { edFromSearch, edQuery, type Edition } from '../edition';
@@ -14,6 +14,10 @@ import { mountPage } from '../layout';
 import { downloadText } from '../download';
 import { exportFilename, toCsv, toJson, type ExportInput } from '../export';
 import { clearAnswerRecords, loadAnswerRecord } from '../storage';
+import { figurePhoto } from '../photo';
+import { bindPrint, cardSection, categorySection, compareSection, countrySection, partySection, POLITY_MIN_SHARED, uniquenessSection } from '../result-sections';
+import { flagFile } from '../flags';
+import { posterQuadrant, type ShareCardData } from '../share-card';
 
 const cap = (m: Mode) => m.charAt(0).toUpperCase() + m.slice(1);
 const pct = (n: number) => `${Math.round(n)}%`;
@@ -23,6 +27,7 @@ function axisRow(a: Axis, s: number, defining: boolean, s7?: number): HTMLElemen
   const p1 = Math.round(s), p2 = 100 - p1;
   const n1 = poleName(a.first), n2 = poleName(a.second);
   const lbl = getLabel(a, s, lang);
+  const sep = lang === 'zh' ? '，' : ', ';
   const seg = (cls: string, w: number) =>
     h('span', { class: `seg ${cls}`, style: `width:${w}%` },
       w >= 14 ? h('span', { class: 'seg-label' }, `${w}%`) : null);
@@ -32,13 +37,13 @@ function axisRow(a: Axis, s: number, defining: boolean, s7?: number): HTMLElemen
       h('span', { class: 'end e2' }, `${p2}% `, h('b', null, n2))),
     h('div', {
       class: 'bar', role: 'img',
-      'aria-label': `${n1} ${p1}%，${n2} ${p2}%${lbl ? '，' + lbl : ''}`,
+      'aria-label': [`${n1} ${p1}%`, `${n2} ${p2}%`, lbl].filter(Boolean).join(sep),
     }, seg('s1', p1), seg('s2', p2)),
     s7 === undefined ? null : h('div', { class: 'axis-s7' },
       h('span', { class: 'axis-s7-name' }, t('scale7Eq')),
       h('div', {
         class: 'bar-thin', role: 'img',
-        'aria-label': `${t('scale7Eq')}：${n1} ${Math.round(s7)}%，${n2} ${100 - Math.round(s7)}%`,
+        'aria-label': `${t('scale7Eq')}${lang === 'zh' ? '：' : ': '}${n1} ${Math.round(s7)}%${sep}${n2} ${100 - Math.round(s7)}%`,
       }, h('span', { class: 'bar-thin-fill', style: `width:${Math.round(s7)}%` })),
       h('span', { class: 'axis-s7-val' }, `${Math.round(s7)}%`)),
     h('div', { class: 'axis-label' },
@@ -238,6 +243,9 @@ export function render(): void {
       }
       wrap.append(axSec);
 
+      const uniq = uniquenessSection(scores, ideologies, axes);
+      if (uniq) wrap.append(uniq);
+
       const ideo = matchIdeologies(scores, ideologies, 3);
       wrap.append(h('section', { 'aria-labelledby': 'id-h' },
         h('h2', { id: 'id-h' }, t('topIdeologies')),
@@ -251,7 +259,15 @@ export function render(): void {
                 h('span', { class: 'sim' }, `${t('similarity')} ${pct(similarity)}`)),
               h('p', null, desc),
               link ? h('p', null, h('a', { href: link, target: '_blank', rel: 'noopener noreferrer' }, t('wiki'))) : null));
-        }))));
+        })),
+        ideo.length ? h('p', { class: 'muted small', id: 'ideo-axes' }, t('matchedOn', {
+          n: (() => {
+            const ns = ideo.map((m) => m.sharedAxes);
+            const lo = Math.min(...ns), hi = Math.max(...ns);
+            return lo === hi ? String(lo) : `${lo}–${hi}`;
+          })(),
+        })) : null,
+        h('p', { class: 'small' }, h('a', { href: 'ideologies.html' }, t('allIdeo', { n: ideologies.length })))));
 
       const figs = matchFigures(scores, figures, 3, axes);
       const dis = figureDisclaimer();
@@ -260,11 +276,21 @@ export function render(): void {
         h('ol', { class: 'match-list', id: 'fig-list' }, figs.map(({ figure, similarity }) =>
           h('li', { class: 'card match' },
             h('div', { class: 'match-row' },
-              h('span', { class: 'match-name' }, figName(figure),
-                figure.country ? h('span', { class: 'muted small' }, ` · ${figure.country}`) : null),
+              h('span', { class: 'match-who' },
+                figure.photo ? figurePhoto(figure.photo, figName(figure)) : null,
+                h('span', { class: 'match-name' }, figName(figure),
+                  figure.country ? h('span', { class: 'muted small' }, ` · ${countryName(figure)}`) : null)),
               h('span', { class: 'sim' }, `${t('similarity')} ${pct(similarity)}`))))),
         h('p', { class: 'notice small', role: 'note' },
-          h('strong', null, t('figNote')), ' ', pick(dis.zh, dis.en))));
+          h('strong', null, t('figNote')), ' ', pick(dis.zh, dis.en)),
+        figs.some(({ figure }) => figure.photo) ? h('p', { class: 'muted small', id: 'fig-photo-note' }, t('figPhotoNote')) : null,
+        h('p', { class: 'small' }, h('a', { href: 'figures.html' }, t('allFig', { n: figures.length }))),
+        categorySection(scores, figures, axes)));
+
+      const cty = countrySection(scores, countries, axes, countryDisclaimer());
+      if (cty) wrap.append(cty);
+      const pty = partySection(scores, parties, axes, partyDisclaimer());
+      if (pty) wrap.append(pty);
 
       if (sc === 9) {
         const ss = styleSection(res, ed);
@@ -276,6 +302,63 @@ export function render(): void {
       // Share a canonical URL rebuilt from the decoded result, never location.href: extra
       // query parameters or a fragment on the current URL must not be passed along.
       const shareUrl = new URL(`result.html?${encodeResult(res)}${edQuery(ed)}`, location.href).href;
+
+      bindPrint();
+      wrap.append(cardSection((): ShareCardData => {
+        const site = (location.host + location.pathname.replace(/[^/]*$/, '')).replace(/\/$/, '');
+        const axisOf = (id: string) => axes.find((a) => a.id === id);
+        const eqAxis = axisOf('equality-markets'), secAxis = axisOf('security-freedom');
+        const cx = 100 - (scores['equality-markets'] ?? 50), cy = scores['security-freedom'] ?? 50;
+        const firstSentence = (s: string) => (s.match(/^.*?(?:。|\. |$)/)?.[0] ?? s).trim();
+        const ctys = matchEntities(scores, countries.filter((c) => c.era === 'current'), {
+          axes: axes.map((a) => a.id), minShared: POLITY_MIN_SHARED, k: 3,
+        });
+        return {
+          siteName: t('siteShort'),
+          resultLabel: t('cardResult'),
+          twLabel: ed === 'tw' ? t('cardTw') : '',
+          quadrantLabel: t('cardQuad_' + posterQuadrant(cx, cy)),
+          typeName: typeName(scores, axes, lang),
+          sentence: resultSentence(scores, axes, lang).text,
+          ideoTitle: t('cardIdeo'),
+          simLabel: t('similarity'),
+          bestLabel: t('cardBest'),
+          ideologies: ideo.map((m) => ({ name: ideoName(m.ideology), sim: m.similarity })),
+          ideoDesc: ideo[0] ? firstSentence(ideoDesc(ideo[0].ideology)) : '',
+          axesTitle: t('cardAxes'),
+          axes: axes.map((a) => {
+            const s = scores[a.id] ?? 50;
+            const first = s >= 50;
+            return {
+              name: poleName(first ? a.first : a.second),
+              pct: first ? s : 100 - s,
+              cat: (CATEGORIES as readonly string[]).indexOf(a.category),
+            };
+          }),
+          figTitle: t('cardFig'),
+          figures: figs.map((m) => ({
+            name: figName(m.figure), sim: m.similarity, pic: m.figure.photo,
+            desc: m.figure.country ? countryName(m.figure) : undefined,
+          })),
+          ctyTitle: t('cardCty'),
+          countries: ctys.map((m) => ({ name: polityName(m.entity), sim: m.similarity, pic: flagFile(m.entity.id) })),
+          compassTitle: t('cardCompass'),
+          compass: {
+            x: cx, y: cy,
+            top: secAxis ? poleName(secAxis.first) : '',
+            bottom: secAxis ? poleName(secAxis.second) : '',
+            left: eqAxis ? poleName(eqAxis.first) : '',
+            right: eqAxis ? poleName(eqAxis.second) : '',
+          },
+          footerLead: t('cardLead'),
+          url: site,
+          qrText: shareUrl,
+          disclaimer: t('cardDisclaimer'),
+        };
+      }));
+
+      wrap.append(compareSection(res, axes));
+
       const urlInput = h('input', {
         type: 'text', readonly: true, class: 'url', value: shareUrl, 'aria-label': t('share'),
       }) as HTMLInputElement;

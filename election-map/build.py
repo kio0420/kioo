@@ -17,7 +17,11 @@ def load(name):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
-ACTUAL_FIELDS = ("status", "called", "calledBy", "dem", "rep", "other", "demPct", "repPct", "pctReporting", "note", "asOf")
+# ind/indName/indPct: the leading candidate who is neither D nor R (also counted in "other").
+# runoff: {"date", "dem", "rep", "demPct", "repPct", "source"} when the race went to a runoff.
+ACTUAL_FIELDS = ("status", "called", "calledBy", "dem", "rep", "other", "demPct", "repPct", "pctReporting", "note", "asOf",
+                 "ind", "indName", "indPct", "runoff")
+STATUSES = ("pending", "counting", "runoff", "called")
 
 
 def load_results():
@@ -34,7 +38,9 @@ def actual_of(results, key):
     raw = results["races"].get(key)
     raw = raw if isinstance(raw, dict) else {}
     a = {f: raw.get(f) for f in ACTUAL_FIELDS}
-    if a["status"] not in ("pending", "counting", "called"):
+    if not isinstance(a["runoff"], dict):
+        a["runoff"] = None
+    if a["status"] not in STATUSES:
         a["status"] = "called" if a["called"] in ("D", "R", "I") else "pending"
     if a["called"] not in ("D", "R", "I"):
         a["called"] = None

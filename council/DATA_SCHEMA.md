@@ -100,6 +100,16 @@ valid=A有效票數、invalid=B無效票數、cast=C投票數、electors=G選舉
 - 上色方式：對每個圖資村里 key，若在 `unitOf` 中則取其單元碼，否則用自身 key，再到 villages 資料以 `行政區|village`（單元名）查值；同單元的所有成員多邊形套同一個值（不另產合併路徑）。選舉資料個別村里（拆開後）圖資沒有者，與圖資有、選舉無者，列於 `data/unmatched.csv`（`縣市,行政區,村里,來源,投開票所數,備註`；備註如「合併投開票所的一部分」「疑似缺字」），摘要見 `reports/unmatched_summary.md`。
 - 圖資為 2021 年版本，與 115 年村里有出入（併/分里、更名），故仍有少量未吻合；依規定不做其他名稱對照。
 
+## data/history/{年份}/（歷屆，由 scripts/build_history.py 產生）
+
+年份為 `2022`、`2018`、`2014`、`2009-2010`。檔案格式與上面相同，差異：
+
+- `index.json` 多 `round`、`label`、`note`；各縣市多 `geoMatch`（村里對到圖資的比例）。
+- 選區檔多 `official: true` 與 `elected`（與 `cands` 同順序的布林陣列，中選會公告的當選註記）；`seats` 為當選人數。
+- `_county.json` 沒有 `referendum`（歷屆沒有公投）。
+- 村里圖資共用 `data/geo/`；各年份的 `noData`、`unitOf` 放在 `geomap/{縣市}.json`，前端載入時覆蓋圖資檔裡的同名欄位。
+- `unmatched.csv` 格式同 `data/unmatched.csv`。
+
 ## 報告
 
 - `reports/validation.md`：加總驗證、原住民推斷、站碼對接涵蓋、圖資比對、測試案例。

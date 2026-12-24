@@ -5,92 +5,160 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>星語塔羅</title>
   <!-- CSP: the sha256 is the theme script below; recompute it if that script changes. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-K/c+nhEM1Zox/Yp5Ljb7GrCc48S1Bik6Q4UQLykpLIA='; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WqAcE7ISPyLlaZJUtNkY0gNgPTyDR/Xx8xOjOq+gzsM='; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>
     // 在樣式載入前套用主題，避免閃爍
     try {
       var t = JSON.parse(localStorage.getItem("tarot.theme"));
-      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      if (t === "light" || t === "system") document.documentElement.setAttribute("data-theme", t);
     } catch (e) {}
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/quiz.css">
   <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/altar.css">
 </head>
 <body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-divine" viewBox="0 0 32 32"><circle cx="16" cy="13" r="9"/><path d="M11.5 10.5a5 5 0 0 1 4-3"/><path d="M9 26h14M11 22.5l-2 3.5M21 22.5l2 3.5M10.5 22h11"/><path d="M16 9.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" class="ifill"/></symbol>
+    <symbol id="i-codex" viewBox="0 0 32 32"><rect x="6" y="7" width="12" height="19" rx="1.6" transform="rotate(-10 12 16.5)"/><rect x="14" y="6" width="12" height="19" rx="1.6" transform="rotate(8 20 15.5)"/><path d="M20 12.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" class="ifill"/></symbol>
+    <symbol id="i-study" viewBox="0 0 32 32"><path d="M16 9c-3-2-7-2.5-11-2v17c4-.5 8 0 11 2 3-2 7-2.5 11-2V7c-4-.5-8 0-11 2z"/><path d="M16 9v17"/><path d="M8.5 12c2-.2 3.8 0 5 .6M8.5 16c2-.2 3.8 0 5 .6M18.5 12.6c1.2-.6 3-.8 5-.6M18.5 16.6c1.2-.6 3-.8 5-.6"/></symbol>
+    <symbol id="i-journal" viewBox="0 0 32 32"><path d="M9 6h13a3 3 0 0 1 3 3v17H12a3 3 0 0 1-3-3z"/><path d="M9 23a3 3 0 0 0 3 3M13 11h8M13 15h8M13 19h5"/><path d="M27 4l-8 11-1.5 3.5L21 17l8-11z" class="ifill-soft"/></symbol>
+    <symbol id="i-astro" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="7" stroke-dasharray="1.5 2"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.8 2.8M22.2 22.2L25 25M25 7l-2.8 2.8M9.8 22.2L7 25"/><path d="M19 13.5a4 4 0 1 0 0 5 3.2 3.2 0 1 1 0-5z" class="ifill"/></symbol>
+    <symbol id="i-search" viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 32 32"><path d="M4 10h5c6 0 8 12 14 12h5M4 22h5c2.5 0 4.2-2 5.6-4.3M18 10.5c1.4-.4 3-.5 5-.5h5"/><path d="M24 6l4 4-4 4M24 18l4 4-4 4"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 32 32"><path d="M16 4l2.4 6.8L25 13l-6.6 2.2L16 22l-2.4-6.8L7 13l6.6-2.2z"/><path d="M25 21l1 2.6 2.6 1-2.6 1L25 28l-1-2.4-2.6-1 2.6-1zM7 21l.8 2 2 .8-2 .8L7 26.6l-.8-2-2-.8 2-.8z" class="ifill"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 32 32"><path d="M6 9l9 7-9 7zM16 9l9 7-9 7z"/><path d="M27 9v14"/></symbol>
+    <symbol id="i-reveal" viewBox="0 0 32 32"><rect x="5" y="7" width="11" height="18" rx="1.6"/><path d="M19 7.5h6.4A1.6 1.6 0 0 1 27 9.1v14.8a1.6 1.6 0 0 1-1.6 1.6H19"/><path d="M10.5 12.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" class="ifill"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 32 32"><path d="M7 16a9 9 0 1 0 2.6-6.4"/><path d="M8 4v6h6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 32 32"><path d="M20 5a11 11 0 1 0 7.5 17.5A9 9 0 0 1 20 5z"/></symbol>
+  </svg>
   <div class="deco-nebula" aria-hidden="true"></div>
   <header class="site-header">
-    <h1 class="logo">✦ 星語塔羅</h1>
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-view="reading" role="tab">塔羅占卜</button>
-      <button class="tab" data-view="library" role="tab">牌義圖鑑</button>
-      <button class="tab" data-view="quiz" role="tab">學習測驗</button>
-      <button class="tab" data-view="journal" role="tab">我的紀錄</button>
+    <div class="brand">
+      <span class="brand-emblem" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1 class="logo">星語塔羅</h1>
+        <p class="brand-sub">Star Whisper Tarot<span class="brand-sub-zh">｜塔羅占卜與牌義圖鑑</span></p>
+      </div>
+    </div>
+    <div class="header-search" role="search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="global-search" type="search" autocomplete="off" aria-label="搜尋牌名或關鍵字，按 Enter 到牌義圖鑑" placeholder="搜尋牌卡、關鍵字…（Search cards, keywords…）">
+    </div>
+    <nav class="tabs" role="tablist" aria-label="主要分頁">
+      <button class="tab active" data-view="reading" role="tab" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-divine"/></svg><span class="tab-zh">塔羅占卜</span><span class="en">Divination</span></button>
+      <button class="tab" data-view="library" role="tab" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-codex"/></svg><span class="tab-zh">牌義圖鑑</span><span class="en">Tarot Codex</span></button>
+      <button class="tab" data-view="quiz" role="tab" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-study"/></svg><span class="tab-zh">學習測驗</span><span class="en">Study</span></button>
+      <button class="tab" data-view="journal" role="tab" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#i-journal"/></svg><span class="tab-zh">我的紀錄</span><span class="en">Journal</span></button>
     </nav>
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換深色／淺色主題"></button>
+    <a class="nav-link" href="../horoscope/" title="姊妹站：星象日報｜每日星座運勢"><svg class="icon" aria-hidden="true"><use href="#i-astro"/></svg><span class="tab-zh">星象日報</span><span class="en">Horoscope</span></a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換主題（深色、淺色、跟隨系統）"></button>
   </header>
 
   <main>
-    <!-- 占卜 -->
+    <!-- 占卜：左側儀式面板、中央牌桌、右側牌義面板（窄螢幕依序上下堆疊） -->
     <section id="view-reading" class="view active">
-      <div class="deco-hero" aria-hidden="true"></div>
-      <div class="panel daily">
-        <div id="daily-card" class="daily-card" role="button" tabindex="0" aria-label="翻開今日的牌"></div>
-        <div class="daily-info">
-          <h2>每日一牌</h2>
-          <p id="daily-date" class="date"></p>
-          <div id="daily-text"><p class="muted">點擊牌面，翻開今天給你的提醒。</p></div>
+      <div class="altar">
+        <aside class="altar-left">
+          <div class="panel setup ornate">
+            <div class="panel-title"><h2>占卜儀式</h2><span class="en">Tarot Ritual</span></div>
+
+            <h3 id="ask-title" class="field-title">你想問什麼？<span class="en">Your Question</span></h3>
+            <div id="topic" class="segmented" role="group" aria-label="問題類型">
+              <button type="button" data-topic="love" aria-pressed="false">感情<span class="en">Love</span></button>
+              <button type="button" data-topic="career" aria-pressed="false">事業<span class="en">Career</span></button>
+              <button type="button" data-topic="general" aria-pressed="true">綜合<span class="en">General</span></button>
+            </div>
+            <input id="question" type="text" maxlength="100" autocomplete="off" aria-labelledby="ask-title" placeholder="寫下問題，也可以留白">
+            <div id="examples" class="examples" role="group" aria-label="範例問題，點一下就會填入"></div>
+
+            <h3 class="field-title">當前牌陣<span class="en">Selected Spread</span></h3>
+            <div class="recommend">
+              <div id="spread-map" class="spread-map big" aria-hidden="true"></div>
+              <p id="spread-pick" class="recommend-text" aria-live="polite"></p>
+              <button id="btn-spread" class="btn small" type="button" aria-expanded="false" aria-controls="spread-list">更換牌陣</button>
+            </div>
+            <div id="spread-list" class="spread-list" role="group" aria-label="全部牌陣" hidden></div>
+
+            <div class="settings">
+              <label class="check switch"><input id="allow-reversed" class="switch-input" type="checkbox" checked><span>包含逆位<span class="en">Reversed Cards</span><small id="reversed-note" class="muted" hidden>（是非題需要逆位）</small></span></label>
+            </div>
+
+            <div class="actions">
+              <button id="btn-draw" class="btn primary big" type="button"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span id="btn-draw-label">洗牌，開始占卜</span><span class="en">Shuffle &amp; Begin</span></button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="altar-center">
+          <section class="altar-table" aria-labelledby="table-title">
+            <div class="table-banner">
+              <h2 id="table-title"></h2>
+              <p id="table-sub" class="en"></p>
+            </div>
+            <div class="velvet">
+              <!-- 抽牌儀式：洗牌 → 扇形選牌（js/app.js 控制） -->
+              <div class="ritual" hidden>
+                <p id="ritual-guide" class="ritual-guide" aria-live="polite"></p>
+                <div id="fan" class="fan"></div>
+              </div>
+              <p id="board-swipe" class="board-swipe muted center" hidden></p>
+              <div id="board" class="board"></div>
+              <p id="board-hint" class="board-hint muted" hidden>點牌面翻開，或用 Tab 選到牌再按 Enter；翻開後點牌可在旁邊看牌義</p>
+              <div id="callout" class="callout" role="region" aria-label="選定的牌" hidden></div>
+            </div>
+            <div class="altar-controls">
+              <p class="controls-title">儀式控制台<span class="en">Altar Controls</span></p>
+              <div class="controls-row">
+                <button id="btn-reshuffle" class="ctrl" type="button"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span>洗牌<span class="en">Shuffle</span></span></button>
+                <button id="btn-skip" class="ctrl" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-skip"/></svg><span>跳過洗牌<span class="en">Skip</span></span></button>
+                <button id="btn-auto" class="ctrl" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-auto"/></svg><span>替我抽完<span class="en">Draw for Me</span></span></button>
+                <button id="btn-reveal" class="ctrl" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-reveal"/></svg><span>翻開全部<span class="en">Reveal All</span></span></button>
+                <button id="btn-reset" class="ctrl" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span>重置牌陣<span class="en">Reset</span></span></button>
+              </div>
+              <div class="deck-status">
+                <span class="deck-stack" aria-hidden="true"></span>
+                <p><strong>萊德偉特 1909 原版牌組</strong><span class="en">Rider–Waite 1909 · 78 Cards</span><span id="deck-count" class="deck-count" aria-live="polite">牌組共 78 張</span></p>
+              </div>
+            </div>
+          </section>
+          <div id="result" class="result"></div>
         </div>
+
+        <aside class="altar-right">
+          <div class="panel codex ornate">
+            <div class="panel-title"><h2>牌義與啟示</h2><span class="en">Card Codex</span></div>
+            <div id="codex-body" class="codex-body"></div>
+          </div>
+
+          <div class="panel daily ornate">
+            <div id="daily-card" class="daily-card" role="button" tabindex="0" aria-label="翻開今日的牌"></div>
+            <div class="daily-info">
+              <h2>每日一牌<span class="en">Card of the Day</span></h2>
+              <p id="daily-date" class="date"></p>
+              <div id="daily-text"><p class="muted">點一下牌面，翻開今天給你的提醒。</p></div>
+            </div>
+          </div>
+        </aside>
       </div>
-
-      <div class="panel setup">
-        <h2>選擇牌陣</h2>
-        <div id="spread-list" class="spread-list"></div>
-        <p id="spread-desc" class="muted"></p>
-
-        <label class="field">
-          <span>你的問題（可留白）</span>
-          <input id="question" type="text" maxlength="100" placeholder="例如：這份工作適合我嗎？">
-        </label>
-
-        <div class="options">
-          <label class="field inline">
-            <span>問題類型</span>
-            <select id="topic">
-              <option value="general">綜合</option>
-              <option value="love">感情</option>
-              <option value="career">事業</option>
-            </select>
-          </label>
-          <label class="check"><input id="allow-reversed" type="checkbox" checked> 包含逆位</label>
-        </div>
-
-        <div class="actions">
-          <button id="btn-draw" class="btn primary">洗牌並抽牌</button>
-          <button id="btn-reveal" class="btn" hidden>全部翻開</button>
-        </div>
-      </div>
-
-      <div id="board" class="board" aria-live="polite"></div>
-      <p id="board-hint" class="muted center" hidden>點擊牌面即可翻牌</p>
-      <div id="result" class="result"></div>
     </section>
 
     <!-- 牌義圖鑑 -->
     <section id="view-library" class="view">
-      <div class="panel">
-        <h2>牌義圖鑑</h2>
+      <div class="panel ornate">
+        <div class="panel-title"><h2>牌義圖鑑</h2><span class="en">Tarot Codex · 78 Cards</span></div>
         <div class="filters">
           <input id="search" type="search" placeholder="搜尋牌名或關鍵字">
           <div id="suit-filter" class="chips">
-            <button class="chip active" data-suit="all">全部</button>
-            <button class="chip" data-suit="major">大阿爾克那</button>
-            <button class="chip" data-suit="wands">權杖</button>
-            <button class="chip" data-suit="cups">聖杯</button>
-            <button class="chip" data-suit="swords">寶劍</button>
-            <button class="chip" data-suit="pentacles">錢幣</button>
+            <button class="chip active" data-suit="all">全部 <span class="en">All</span></button>
+            <button class="chip" data-suit="major">大阿爾克那 <span class="en">Major</span></button>
+            <button class="chip" data-suit="wands">權杖 <span class="en">Wands</span></button>
+            <button class="chip" data-suit="cups">聖杯 <span class="en">Cups</span></button>
+            <button class="chip" data-suit="swords">寶劍 <span class="en">Swords</span></button>
+            <button class="chip" data-suit="pentacles">錢幣 <span class="en">Pentacles</span></button>
           </div>
         </div>
         <div id="library-grid" class="library-grid"></div>
@@ -104,9 +172,9 @@
 
     <!-- 我的紀錄 -->
     <section id="view-journal" class="view">
-      <div class="panel">
+      <div class="panel ornate">
         <div class="journal-head">
-          <h2>我的紀錄</h2>
+          <h2>我的紀錄<span class="en">Journal</span></h2>
           <div class="actions">
             <button id="btn-export" class="btn small">匯出 JSON</button>
             <label class="btn small">匯入 JSON<input id="import-file" type="file" accept="application/json,.json" hidden></label>
@@ -126,6 +194,7 @@
 
   <div class="deco-divider" aria-hidden="true"></div>
   <footer class="site-footer">塔羅僅供參考與自我探索，重要決定請以自身判斷為主。
+    <p class="sister-site">也看看今天的星空：<a href="../horoscope/">星象日報｜每日星座運勢</a></p>
     <small class="site-credits">牌面：1909 年 Pamela Colman Smith 繪製之萊德偉特原版（公有領域）。深色主題星雲：NGC 6751，<a href="https://esahubble.org/images/opo0012a/" target="_blank" rel="noopener">NASA/ESA and The Hubble Heritage Team (STScI/AURA)</a>，<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY 4.0</a>，經縮放、模糊與格式轉換。詳見 <a href="img/cards/CREDITS.md">牌面</a>、<a href="img/deco/CREDITS.md">裝飾圖</a> 來源說明。</small>
   </footer>
 
@@ -134,6 +203,7 @@
   <script src="js/data/minor-wands-cups.js"></script>
   <script src="js/data/minor-swords-pentacles.js"></script>
   <script src="js/spreads.js"></script>
+  <script src="js/recommend.js"></script>
   <script src="js/app.js"></script>
   <script src="js/journal.js"></script>
   <script src="js/share.js"></script>

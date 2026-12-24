@@ -1,0 +1,49 @@
+{
+ "_note": "作用域與區塊裡的特殊關鍵字；三個字的國家代碼和州 ID 數字也是作用域。",
+ "entries": [
+  {
+   "key": "ROOT",
+   "zh": "事件的接收者"
+  },
+  {
+   "key": "FROM",
+   "zh": "觸發這個事件的國家"
+  },
+  {
+   "key": "PREV",
+   "zh": "上一層對象"
+  },
+  {
+   "key": "THIS",
+   "zh": "目前對象"
+  },
+  {
+   "key": "capital_scope",
+   "zh": "首都州"
+  },
+  {
+   "key": "owner",
+   "zh": "州的擁有者"
+  },
+  {
+   "key": "controller",
+   "zh": "州的控制者"
+  },
+  {
+   "key": "overlord",
+   "zh": "宗主國"
+  },
+  {
+   "key": "faction_leader",
+   "zh": "陣營領袖"
+  },
+  {
+   "key": "limit",
+   "zh": "限制條件（在效果區塊裡）"
+  },
+  {
+   "key": "modifier",
+   "zh": "修正（在權重裡）"
+  }
+ ]
+}

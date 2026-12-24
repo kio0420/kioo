@@ -44,8 +44,8 @@ export async function renderC(ctx, root) {
   }
   const mayor = new Map(), mc = cj.mayor.cands, MV = cj.mayor.villages;
   MV.town.forEach((t, i) => { const k = unitKeyOf(geo, MV, i), o = get(mayor, k, t, k.split('|')[1], MV.members[i]); o.valid += MV.valid[i]; mc.forEach((c, j) => o.by.set(c.party, (o.by.get(c.party) || 0) + MV.votes[i][j])); });
-  const ref = new Map(), RV = cj.referendum.villages;
-  RV.town.forEach((t, i) => { const k = unitKeyOf(geo, RV, i), o = get(ref, k, t, k.split('|')[1], RV.members[i]); o.valid += RV.valid[i]; o.agree = (o.agree || 0) + RV.agree[i]; o.dis = (o.dis || 0) + RV.disagree[i]; });
+  const ref = new Map(), RV = cj.referendum ? cj.referendum.villages : null; // 歷屆資料沒有公投
+  if (RV) RV.town.forEach((t, i) => { const k = unitKeyOf(geo, RV, i), o = get(ref, k, t, k.split('|')[1], RV.members[i]); o.valid += RV.valid[i]; o.agree = (o.agree || 0) + RV.agree[i]; o.dis = (o.dis || 0) + RV.disagree[i]; });
 
   // ---- 選區層級 ----
   root.append(sectionTitle('選區層級', `${party} 占各選區議員有效票`));
@@ -141,6 +141,7 @@ export async function renderC(ctx, root) {
   }
 
   // ---- 散佈圖 ----
+  if (!RV) return;
   root.append(sectionTitle('公投同意率 vs 政黨議員得票率', '全國性公民投票第22案；每點為一個村里（單元）'));
   const pts = [];
   for (const r of vrows) { const o = ref.get(r.key); if (!o || !(o.valid > 0)) continue; pts.push({ i: pts.length, x: o.agree / o.valid, y: r.r, label: r.key.replace('|', ' ') }); }

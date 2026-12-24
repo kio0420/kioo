@@ -1,0 +1,81 @@
+name: taipei-bus-pulse gamma analyses
+
+# Runs the analyses of the analysis page (analysis.html of the beta and gamma copies) on the
+# rolling history that tbp-sample.yml keeps as a workflow artifact. Raw data is only read inside
+# the runner and is never committed.
+# Every day: after each sampling run on main it checks whether a newer history exists (only the
+# evening publish makes one); if so it recomputes, uploads the results as an artifact and
+# redeploys the site, whose gamma copy then publishes them (deploy.yml fetches the newest
+# results). Changes to main itself still go through a pull request, so nothing is committed there.
+# On another branch (push or a manual run) it commits the small result files
+# (web-gamma/analysis/*.json) to that branch.
+# Read-only for the sampling: it never changes or deletes tbp-sample.yml's artifacts.
+on:
+  push:
+    branches: ["claude/gamma-analyses"]
+    paths:
+      - ".github/workflows/tbp-analysis.yml"
+      - "taipei-bus-pulse/scripts/gamma_analysis.py"
+      - "taipei-bus-pulse/src/tbp/analysis/gamma.py"
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["taipei-bus-pulse daily sampling"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tbp-analysis-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }} # never drop a daily recompute
+
+defaults:
+  run:
+    working-directory: taipei-bus-pulse
+
+jobs:
+  analyse:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write # commit the result files to this (non-main) branch
+      actions: write # read tbp-sample.yml's history artifact; start deploy.yml on main
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          version: "0.11.33"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: taipei-bus-pulse/uv.lock
+      - run: uv sync --locked
+      - name: Analyse the newest history
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # After a sampling run: only when it made a history that is not analysed yet.
+          ONLY_IF_NEW: ${{ github.event_name == 'workflow_run' && '--only-if-new' || '' }}
+        run: uv run python scripts/gamma_analysis.py --out web-gamma/analysis $ONLY_IF_NEW
+      - if: steps.run.outputs.ran == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tbp-gamma-analysis
+          path: taipei-bus-pulse/web-gamma/analysis
+          retention-days: 90
+          if-no-files-found: error
+      - name: Publish the new results (gamma copy)
+        if: steps.run.outputs.ran == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" -f ref=main
+      - name: Commit the results to this branch
+        if: steps.run.outputs.ran == 'true' && github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add web-gamma/analysis
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "臺北公車脈動伽瑪版：更新分析結果（$(date -u +%F)）"
+          git push origin "HEAD:${GITHUB_REF#refs/heads/}"

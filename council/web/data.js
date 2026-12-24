@@ -1,26 +1,52 @@
 // 資料載入與索引
 const cache = new Map();
-async function getJSON(path) {
-  if (!cache.has(path)) {
-    const p = fetch('data/' + path.split('/').map(encodeURIComponent).join('/')).then((r) => {
-      if (!r.ok) throw new Error(`讀取 data/${path} 失敗（HTTP ${r.status}）`);
+// data/ 與 web/ 並排（網站上在 election-map/council/ 底下），以模組位置為準，不受頁面網址影響
+const DATA = new URL('../data/', import.meta.url).href;
+// 屆次：2026 用 data/，歷屆用 data/history/{屆次}/；村里圖資（data/geo/）共用，各屆的對應表另放 geomap/
+export const CURRENT = '2026';
+export const ROUNDS = [
+  { k: '2026', label: '2026' }, { k: '2022', label: '2022' }, { k: '2018', label: '2018' },
+  { k: '2014', label: '2014' }, { k: '2009-2010', label: '2009／2010' }];
+export const roundLabel = (k) => (ROUNDS.find((r) => r.k === k) || ROUNDS[0]).label;
+let ROUND = CURRENT;
+export const setRound = (k) => { ROUND = k || CURRENT; };
+export const getRound = () => ROUND;
+const base = () => (ROUND === CURRENT ? DATA : `${DATA}history/${encodeURIComponent(ROUND)}/`);
+function fetchJSON(url, label) {
+  if (!cache.has(url)) {
+    const p = fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`讀取 ${label} 失敗（HTTP ${r.status}）`);
       return r.json();
     });
-    cache.set(path, p);
-    p.catch(() => cache.delete(path));
+    cache.set(url, p);
+    p.catch(() => cache.delete(url));
   }
-  return cache.get(path);
+  return cache.get(url);
 }
+const enc = (path) => path.split('/').map(encodeURIComponent).join('/');
+const getJSON = (path) => fetchJSON(base() + enc(path), (ROUND === CURRENT ? 'data/' : `data/history/${ROUND}/`) + path);
 export const loadIndex = () => getJSON('index.json');
 export const loadCounty = (c) => getJSON(`${c}/_county.json`);
 export async function loadDistrict(c, id) { const d = await getJSON(`${c}/${id}.json`); return indexDistrict(d); }
 export const loadAllDistricts = (cinfo) => Promise.all(cinfo.districts.map((d) => loadDistrict(cinfo.name, d.id)));
-export async function loadGeo(c) { const g = await getJSON(`geo/${c}.json`); return prepGeo(g); }
-let unmatchedP;
+const geoCache = new Map();
+export function loadGeo(c) {
+  const key = ROUND + '|' + c;
+  if (!geoCache.has(key)) {
+    const g0 = fetchJSON(DATA + enc(`geo/${c}.json`), `data/geo/${c}.json`);
+    const p = ROUND === CURRENT ? g0.then((g) => prepGeo({ ...g }))
+      : Promise.all([g0, getJSON(`geomap/${c}.json`)]).then(([g, m]) => prepGeo({ ...g, noData: m.noData, unitOf: m.unitOf }));
+    geoCache.set(key, p);
+    p.catch(() => geoCache.delete(key));
+  }
+  return geoCache.get(key);
+}
+const unmatchedP = new Map();
 export async function unmatchedCount(county) {
-  if (!unmatchedP) unmatchedP = fetch('data/unmatched.csv').then((r) => (r.ok ? r.text() : '')).catch(() => '');
-  const t = await unmatchedP; let n = 0;
-  for (const line of t.split('\n')) if (line.replace(/^﻿/, '').startsWith(county + ',')) n++;
+  const url = base() + 'unmatched.csv';
+  if (!unmatchedP.has(url)) unmatchedP.set(url, fetch(url).then((r) => (r.ok ? r.text() : '')).catch(() => ''));
+  const t = await unmatchedP.get(url); let n = 0;
+  for (const line of t.split('\n')) if (line.replace(/^\uFEFF/, '').startsWith(county + ',')) n++;
   return n;
 }
 

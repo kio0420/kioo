@@ -1,0 +1,1680 @@
+[
+  {
+    "id": "economy-measure-002",
+    "title": "加強查稅",
+    "category": "economy",
+    "tier": "measure",
+    "description": "增派人力查核逃漏稅與假發票。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": -2,
+      "labor": 1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "早就該查那些從不開發票的店。",
+      "oppose": "三天兩頭來查帳，我們還要不要做生意？"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "economy-measure-003",
+    "title": "外銷拓展團",
+    "category": "economy",
+    "tier": "measure",
+    "description": "補助廠商出國參展，尋找新訂單。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有政府帶路，國外客戶才願意坐下來談。",
+      "oppose": "又是老闆出國考察，我們有得到什麼嗎？"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "economy-measure-004",
+    "title": "出售閒置國有地",
+    "category": "economy",
+    "tier": "measure",
+    "description": "標售長期未使用的公有土地，充實國庫。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 6
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "middle": -1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "reactions": {
+            "middle": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "土地放著長草，不如拿來開發。",
+      "oppose": "地只能賣一次，賣完以後怎麼辦？"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "economy-measure-005",
+    "title": "暫降燃料稅",
+    "category": "economy",
+    "tier": "measure",
+    "description": "調降汽柴油稅半年，減輕通勤與運輸負擔。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "rural": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "labor": -1,
+            "rural": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "加滿一箱油總算不用皺眉頭。",
+      "oppose": "鼓勵大家多燒油，這算哪門子政策？"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "economy-measure-006",
+    "title": "發放消費券",
+    "category": "economy",
+    "tier": "measure",
+    "description": "每人發放限期使用的消費券，刺激買氣。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -4,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "middle": 1,
+      "business": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 3,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "拿到就去買菜，店家和我都開心。",
+      "oppose": "發完就沒了，加班處理的還不是我們。"
+    }
+  },
+  {
+    "id": "economy-measure-007",
+    "title": "提高菸酒稅",
+    "category": "economy",
+    "tier": "measure",
+    "description": "調高香菸與酒類的稅額。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 3
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": -1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "少一點人抽菸，醫療支出也會少一點。",
+      "oppose": "下工喝一杯也要被多抽一筆。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "economy-measure-008",
+    "title": "國際觀光促銷",
+    "category": "economy",
+    "tier": "measure",
+    "description": "到海外宣傳，吸引旅客來玩。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "rural": 1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "遊覽車又開進來，民宿總算有客人。",
+      "oppose": "假日出門到處塞車，物價也跟著漲。"
+    },
+    "scene": "environment"
+  },
+  {
+    "id": "economy-measure-009",
+    "title": "新創貸款保證",
+    "category": "economy",
+    "tier": "measure",
+    "description": "由政府替新創公司的銀行貸款作保。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "business": 1,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "if": {
+          "stat": "economy",
+          "gte": 50
+        },
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        },
+        "else": {
+          "effects": {
+            "treasury": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有點子沒資金的人，終於有機會試試看。",
+      "oppose": "公司倒了是政府賠，工廠倒了誰理我們？"
+    }
+  },
+  {
+    "id": "economy-law-002",
+    "title": "高額所得稅法",
+    "category": "economy",
+    "tier": "law",
+    "description": "對最高所得級距加徵新稅率。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": 5,
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -4,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "youth": 1,
+      "business": -3,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "economy-law-001"
+    ],
+    "quotes": {
+      "support": "賺得多的人多出一點，很公平。",
+      "oppose": "努力賺錢變成懲罰，資金只會往外跑。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "economy-law-003",
+    "title": "調升營業稅",
+    "category": "economy",
+    "tier": "law",
+    "description": "所有商品與服務的營業稅提高一個百分點。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": 6,
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 1,
+      "labor": -2,
+      "rural": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國庫有錢，該發的薪水才發得出來。",
+      "oppose": "買一包米也要多繳稅，苦的是我們。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "economy-law-004",
+    "title": "自由貿易協定",
+    "category": "economy",
+    "tier": "law",
+    "description": "與主要貿易夥伴互相取消關稅。",
+    "implementationMonths": 5,
+    "effects": {
+      "economy": 3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 3,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 3,
+      "middle": 1,
+      "rural": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "關稅沒了，我們的產品終於能公平競爭。",
+      "oppose": "進口蔬果一來，我們的田只能放著。"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "economy-law-005",
+    "title": "反壟斷法",
+    "category": "economy",
+    "tier": "law",
+    "description": "限制大型企業聯合定價與惡意併購。",
+    "implementationMonths": 4,
+    "effects": {
+      "economy": -1,
+      "checks": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "只有一家可以選，就不叫市場。",
+      "oppose": "公司做大也有罪，誰還想擴張？"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "economy-reform-001",
+    "title": "稅制全面改革",
+    "category": "economy",
+    "tier": "reform",
+    "description": "取消多數減免，依所得與財產重新訂定稅率。",
+    "implementationMonths": 8,
+    "effects": {
+      "treasury": 8,
+      "economy": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -4,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "middle": 1,
+      "business": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "economy-law-001"
+    ],
+    "quotes": {
+      "support": "規則變簡單，有錢人也躲不掉了。",
+      "oppose": "幾十年的規劃，一夜之間全部重算。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "economy-reform-002",
+    "title": "國營事業民營化",
+    "category": "economy",
+    "tier": "reform",
+    "description": "分批釋出電信、運輸與金融事業的股份。",
+    "implementationMonths": 7,
+    "effects": {
+      "treasury": 10,
+      "checks": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 5,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 3,
+      "labor": -2,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 2,
+            "stability": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "早就該讓市場來經營。",
+      "oppose": "賺錢的賣掉，虧錢的留給全民。"
+    }
+  },
+  {
+    "id": "economy-measure-010",
+    "title": "中小企業紓困金",
+    "category": "economy",
+    "tier": "measure",
+    "description": "撥款協助小店家付租金與薪水。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "labor": 1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "少了這筆錢，我的店上個月就收了。",
+      "oppose": "為什麼不紓困我的房貸？"
+    },
+    "scene": "welfare"
+  },
+  {
+    "id": "economy-measure-011",
+    "title": "統一發票加碼",
+    "category": "economy",
+    "tier": "measure",
+    "description": "提高發票獎金，鼓勵店家開發票。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "treasury": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "中過兩百元，現在買什麼都要發票。",
+      "oppose": "結帳慢一倍，還要多請一個人打發票。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "economy-measure-012",
+    "title": "奢侈品稅上調",
+    "category": "economy",
+    "tier": "measure",
+    "description": "對名車、珠寶與遊艇加徵特別稅。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "youth": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "買得起遊艇，就繳得起稅。",
+      "oppose": "客人都去國外買了，稅也收不到。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "economy-measure-013",
+    "title": "獎勵企業加薪",
+    "category": "economy",
+    "tier": "measure",
+    "description": "替員工加薪的公司可以抵稅。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "老闆終於有理由幫我們加薪了。",
+      "oppose": "公司報加薪，實際只加了三百元。"
+    }
+  },
+  {
+    "id": "economy-measure-014",
+    "title": "夜市振興計畫",
+    "category": "economy",
+    "tier": "measure",
+    "description": "整修攤位與排水，補助攤商裝行動支付。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 1,
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 3,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "地板不再油油的，生意好了三成。",
+      "oppose": "整修三個月，這三個月我們吃什麼？"
+    },
+    "scene": "culture"
+  },
+  {
+    "id": "economy-measure-015",
+    "title": "各部會減支",
+    "category": "economy",
+    "tier": "measure",
+    "description": "各部會一律砍一成經費。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 5,
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "public": -2,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "家裡沒錢就省，國家也一樣。",
+      "oppose": "連影印紙都要自己帶了。"
+    },
+    "scene": "institution"
+  },
+  {
+    "id": "economy-measure-016",
+    "title": "鼓勵老屋開民宿",
+    "category": "economy",
+    "tier": "measure",
+    "description": "簡化申請，讓鄉下老屋可以接待旅客。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "阿公的老房子終於有人住了。",
+      "oppose": "隔壁每天都是拖行李箱的聲音。"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "economy-measure-017",
+    "title": "召回海外資金",
+    "category": "economy",
+    "tier": "measure",
+    "description": "匯回資金可以享有兩年低稅率。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "labor": -1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "終於可以光明正大把錢帶回來。",
+      "oppose": "我們乖乖繳稅，他們繳得比較少？"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "economy-measure-018",
+    "title": "公開標案資訊",
+    "category": "economy",
+    "tier": "measure",
+    "description": "所有政府採購的底價與得標者全部上網。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "treasury": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "誰拿了多少標案，一查就知道。",
+      "oppose": "競爭對手把我們的報價抄走了。"
+    },
+    "scene": "institution"
+  },
+  {
+    "id": "economy-measure-019",
+    "title": "提高汽車牌照稅",
+    "category": "economy",
+    "tier": "measure",
+    "description": "排氣量越大的車，稅金越高。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": -2,
+      "youth": 1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "開大車的人本來就該多付一點。",
+      "oppose": "我開車是為了送貨，不是炫耀。"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "economy-measure-020",
+    "title": "設立觀光夜航線",
+    "category": "economy",
+    "tier": "measure",
+    "description": "補助渡輪與夜間巴士，延長旅客停留時間。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "youth": 1,
+      "rural": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "晚上十點還有船，民宿終於滿房。",
+      "oppose": "觀光客半夜在我家門口唱歌。"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "economy-measure-021",
+    "title": "獎勵外商設廠",
+    "category": "economy",
+    "tier": "measure",
+    "description": "提供土地與水電優惠，吸引大廠進駐。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "labor": 1,
+      "rural": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        }
+      },
+      {
+        "afterMonths": 9,
+        "then": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "工業區開出三千個職缺。",
+      "oppose": "他們的水電比我家還便宜。"
+    }
+  },
+  {
+    "id": "economy-measure-022",
+    "title": "平抑物價專案",
+    "category": "economy",
+    "tier": "measure",
+    "description": "稽查囤貨，並釋出公糧與庫存。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 2,
+      "middle": 1,
+      "business": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "蛋終於不用搶了。",
+      "oppose": "我只是倉庫大一點，就說我囤貨。"
+    }
+  },
+  {
+    "id": "economy-measure-023",
+    "title": "電商課稅",
+    "category": "economy",
+    "tier": "measure",
+    "description": "境外網站與平台賣家一律繳稅。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "treasury": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我們實體店面的稅，他們也該繳。",
+      "oppose": "買個手機殼也要被課稅。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "economy-measure-024",
+    "title": "存款保險加倍",
+    "category": "economy",
+    "tier": "measure",
+    "description": "銀行倒閉時，國家保障的存款上限提高一倍。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "把退休金放銀行，晚上睡得著了。",
+      "oppose": "出事的銀行，為什麼要大家一起賠？"
+    }
+  },
+  {
+    "id": "economy-measure-025",
+    "title": "發行愛國公債",
+    "category": "economy",
+    "tier": "measure",
+    "description": "向民眾借錢，利息比定存高一點。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 6
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1,
+      "middle": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "then": {
+          "effects": {
+            "treasury": -7
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "利息不錯，又幫到國家。",
+      "oppose": "以後還錢的是我們這一代。"
+    }
+  },
+  {
+    "id": "economy-measure-026",
+    "title": "補助自動化設備",
+    "category": "economy",
+    "tier": "measure",
+    "description": "工廠買機器手臂，政府出三成。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "labor": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "良率提高，訂單又回來了。",
+      "oppose": "機器來了，我們這條線只剩兩個人。"
+    },
+    "scene": "labor"
+  },
+  {
+    "id": "economy-measure-027",
+    "title": "假日市集專區",
+    "category": "economy",
+    "tier": "measure",
+    "description": "開放公園與停車場給小農、手作攤販。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "rural": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "星期天賣完三籃番茄才回家。",
+      "oppose": "垃圾都是我們星期一在掃。"
+    },
+    "scene": "environment"
+  },
+  {
+    "id": "economy-law-006",
+    "title": "遺產稅改革法",
+    "category": "economy",
+    "tier": "law",
+    "description": "遺產超過三千萬的部分，稅率提高到四成。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": 5
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "youth": 1,
+      "business": -3,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有些人一出生就贏了，至少讓他們多繳一點。",
+      "oppose": "爸爸留給我的公司，只好賣掉繳稅。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "economy-law-007",
+    "title": "最低稅負法",
+    "category": "economy",
+    "tier": "law",
+    "description": "再怎麼節稅，大企業都要繳滿最低稅率。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": 5
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "middle": 1,
+      "business": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "賺幾百億的公司，不能再繳得比我少。",
+      "oppose": "規則說變就變，誰還敢投資？"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "economy-law-008",
+    "title": "金融開放法",
+    "category": "economy",
+    "tier": "law",
+    "description": "放寬銀行業務，允許外資全資持有。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": 2,
+      "economy": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 3,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 3,
+      "labor": -1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "if": {
+          "stat": "economy",
+          "gte": 50
+        },
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        },
+        "else": {
+          "effects": {
+            "economy": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "資金進來，貸款利率也降了。",
+      "oppose": "銀行變成賭場，出事又要我們賠。"
+    }
+  },
+  {
+    "id": "economy-law-009",
+    "title": "創新園區法",
+    "category": "economy",
+    "tier": "law",
+    "description": "劃設園區，十年內免稅並放寬法規。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -4
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "youth": 1,
+      "rural": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "repeatMonths": 3,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "大學同學都回來創業了。",
+      "oppose": "園區的圍牆，剛好蓋在我的田上。"
+    }
+  },
+  {
+    "id": "economy-law-010",
+    "title": "公平交易強化法",
+    "category": "economy",
+    "tier": "law",
+    "description": "提高價格壟斷的罰金，並獎勵內部檢舉。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": 1,
+      "checks": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 2,
+      "labor": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "三家牛奶一起漲價，這次終於有人管。",
+      "oppose": "同業吃個飯都怕被當成聯合壟斷。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "economy-law-011",
+    "title": "觀光立國法",
+    "category": "economy",
+    "tier": "law",
+    "description": "成立觀光發展基金，大幅放寬簽證。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -3,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "rural": 1,
+      "public": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "repeatMonths": 3,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      },
+      {
+        "afterMonths": 8,
+        "then": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "空了十年的旅館又亮燈了。",
+      "oppose": "山上擠滿人，連我們自己都進不去。"
+    },
+    "scene": "trade"
+  },
+  {
+    "id": "economy-law-012",
+    "title": "財政紀律法",
+    "category": "economy",
+    "tier": "law",
+    "description": "歲出不得超過歲入，超支要經國會同意。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": 4,
+      "checks": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1,
+      "labor": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "reactions": {
+            "labor": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "總算有人把信用卡剪掉。",
+      "oppose": "學校漏水，竟然說今年額度用完了。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "economy-law-013",
+    "title": "消費者保護法",
+    "category": "economy",
+    "tier": "law",
+    "description": "退貨、詐騙與瑕疵商品，都由賣方負責舉證。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "這次不用我自己證明冰箱是壞的。",
+      "oppose": "穿過的衣服也來退，還要我證明。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "economy-law-014",
+    "title": "博弈特區法",
+    "category": "economy",
+    "tier": "law",
+    "description": "在離島開放賭場，稅收專款專用。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": 6
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "rural": -1,
+      "middle": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "stability": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "島上年輕人不用再坐船出去找工作。",
+      "oppose": "我兒子把薪水全輸在那裡了。"
+    }
+  },
+  {
+    "id": "economy-reform-003",
+    "title": "國家主權基金",
+    "category": "economy",
+    "tier": "reform",
+    "description": "把部分外匯與國企獲利拿去全球投資。",
+    "implementationMonths": 9,
+    "effects": {
+      "treasury": -6,
+      "checks": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 2,
+      "labor": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 14,
+        "if": {
+          "stat": "checks",
+          "gte": 50
+        },
+        "then": {
+          "effects": {
+            "treasury": 10
+          }
+        },
+        "else": {
+          "effects": {
+            "treasury": -6
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "幾十年後，孩子靠這筆錢退休。",
+      "oppose": "拿我們的錢去賭，賠了算誰的？"
+    },
+    "scene": "crash"
+  },
+  {
+    "id": "economy-reform-004",
+    "title": "全民分紅制度",
+    "category": "economy",
+    "tier": "reform",
+    "description": "大型企業必須把一成利潤分給員工與地方。",
+    "implementationMonths": 9,
+    "effects": {
+      "economy": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -4,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 3,
+      "rural": 2,
+      "business": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "stability": 2
+          }
+        }
+      },
+      {
+        "afterMonths": 14,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [
+      "labor-law-012"
+    ],
+    "excludes": [],
+    "quotes": {
+      "support": "第一次覺得公司賺錢跟我有關。",
+      "oppose": "乾脆把公司也一起拿走算了。"
+    },
+    "scene": "labor"
+  }
+]

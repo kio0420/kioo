@@ -2,12 +2,15 @@ import { defineConfig } from 'vitest/config';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const pages = ['index', 'axes', 'quiz', 'result', 'method', 'credits', 'taiwan'];
+const pages = ['index', 'axes', 'quiz', 'result', 'method', 'credits', 'taiwan', 'ideologies', 'figures'];
 const input: Record<string, string> = {};
 for (const p of pages) {
   const f = resolve(import.meta.dirname, `${p}.html`);
   if (existsSync(f)) input[p] = f;
 }
+input['government-sim'] = resolve(import.meta.dirname, 'government-sim/index.html');
+input['aml-sandbox'] = resolve(import.meta.dirname, 'aml-sandbox/index.html');
+input['mod-workbench'] = resolve(import.meta.dirname, 'mod-workbench/index.html');
 
 // Content-Security-Policy for the built pages (GitHub Pages cannot send headers, so it is a
 // meta tag). The pages share an origin with the other sites on kio0420.github.io, so a CSP
@@ -19,7 +22,9 @@ const CSP = [
   "style-src 'self' https://fonts.googleapis.com",
   "style-src-attr 'unsafe-inline'",
   "font-src https://fonts.gstatic.com",
-  "img-src 'self' data:",
+  // Figure photos load from Wikimedia Commons. Special:FilePath redirects to another Wikimedia host
+  // (upload. or thumb.wikimedia.org), so every https Wikimedia subdomain is allowed for images.
+  "img-src 'self' data: https://*.wikimedia.org",
   "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'none'",
@@ -39,5 +44,5 @@ export default defineConfig({
     },
   ],
   build: { rolldownOptions: { input } },
-  test: { include: ['src/**/*.test.ts'] },
+  test: { include: ['src/**/*.test.ts', 'government-sim/tests/**/*.test.{ts,mjs}', 'mod-workbench/tests/**/*.test.ts'] },
 });

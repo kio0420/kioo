@@ -1,0 +1,13 @@
+{
+  "name": "xingxiang-daily",
+  "private": true,
+  "type": "commonjs",
+  "description": "星象日報：每日星座運勢（純靜態網站）",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build-data": "node tools/build-data.js"
+  },
+  "devDependencies": {
+    "astronomy-engine": "2.1.19"
+  }
+}

@@ -1,8 +1,9 @@
-// 牌陣定義：col / row 為版面格線位置（從 1 開始），cross 表示橫放壓在前一張上
+// 牌陣定義：col / row 為版面格線位置（從 1 開始），cross 表示橫放壓在前一張上；nameEn 是介面上的英文副標
 window.TAROT_SPREADS = [
   {
     id: "single",
     name: "單張牌",
+    nameEn: "Single Card",
     desc: "針對一個問題抽一張牌，快速得到核心指引。",
     cols: 1, rows: 1,
     positions: [
@@ -12,6 +13,7 @@ window.TAROT_SPREADS = [
   {
     id: "yesno",
     name: "是非題",
+    nameEn: "Yes or No",
     desc: "適合「是或否」的問題。正位傾向「是」，逆位傾向「否」，部分牌代表時機未明。",
     cols: 1, rows: 1,
     yesNo: true,
@@ -22,6 +24,7 @@ window.TAROT_SPREADS = [
   {
     id: "three",
     name: "時間之流",
+    nameEn: "Past · Present · Future",
     desc: "經典三張牌：過去、現在、未來，看清事情的來龍去脈。",
     cols: 3, rows: 1,
     positions: [
@@ -33,6 +36,7 @@ window.TAROT_SPREADS = [
   {
     id: "mind",
     name: "身心靈",
+    nameEn: "Body · Mind · Spirit",
     desc: "三張牌檢視自己的身體、心理與靈性狀態。",
     cols: 3, rows: 1,
     positions: [
@@ -44,6 +48,7 @@ window.TAROT_SPREADS = [
   {
     id: "choice",
     name: "二選一",
+    nameEn: "Two Paths",
     desc: "在兩個選項之間猶豫時，比較兩條路的發展。",
     cols: 3, rows: 3,
     positions: [
@@ -57,6 +62,7 @@ window.TAROT_SPREADS = [
   {
     id: "cross",
     name: "五張十字",
+    nameEn: "Five-Card Cross",
     desc: "以十字展開，看見問題的阻礙、根源與最終走向。",
     cols: 3, rows: 3,
     positions: [
@@ -70,6 +76,7 @@ window.TAROT_SPREADS = [
   {
     id: "relationship",
     name: "關係牌陣",
+    nameEn: "Relationship Spread",
     desc: "探索你與對方的心意、關係現況與未來發展。",
     cols: 3, rows: 2,
     positions: [
@@ -84,6 +91,7 @@ window.TAROT_SPREADS = [
   {
     id: "celtic",
     name: "凱爾特十字",
+    nameEn: "Celtic Cross",
     desc: "最經典的十張牌陣，全面分析一個複雜的問題。",
     cols: 5, rows: 4,
     positions: [

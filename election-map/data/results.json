@@ -1,4 +1,4 @@
-{"updated":"2026-11-29T07:45:19Z","source":"NBC News results pages","asOf":"2026-11-29T07:45:19Z","races":{
+{"updated":"2026-12-15T12:00:00Z","source":"NBC News 開票頁；MN-1、LA-5、LA-6 依 12 月新聞補上","asOf":"2026-12-15T12:00:00Z","races":{
  "senate-AK":{"status":"called","called":"D","calledBy":"NBC News","dem":144583,"rep":132022,"other":11760,"demPct":50.1,"repPct":45.8,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "senate-AL":{"status":"called","called":"R","calledBy":"NBC News","dem":759018,"rep":918207,"other":2042,"demPct":45.2,"repPct":54.7,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "senate-AR":{"status":"called","called":"R","calledBy":"NBC News","dem":377108,"rep":481495,"other":29539,"demPct":42.5,"repPct":54.2,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
@@ -7,7 +7,7 @@
  "senate-FL":{"status":"called","called":"R","calledBy":"NBC News","dem":3975375,"rep":4211733,"other":94681,"demPct":48,"repPct":50.9,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "senate-GA":{"status":"called","called":"D","calledBy":"NBC News","dem":2469059,"rep":1713673,"other":631,"demPct":59,"repPct":41,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "senate-IA":{"status":"called","called":"D","calledBy":"NBC News","dem":688613,"rep":631276,"other":43482,"demPct":50.5,"repPct":46.3,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
- "senate-ID":{"status":"called","called":"R","calledBy":"NBC News","dem":null,"rep":402983,"other":310298,"demPct":null,"repPct":56.5,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
+ "senate-ID":{"status":"called","called":"R","calledBy":"NBC News","dem":null,"rep":402983,"other":310298,"demPct":null,"repPct":56.5,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z","indName":"Todd Achilles"},
  "senate-IL":{"status":"called","called":"D","calledBy":"NBC News","dem":2620547,"rep":1534262,"other":67375,"demPct":62.1,"repPct":36.3,"pctReporting":98.8,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "senate-KS":{"status":"called","called":"D","calledBy":"NBC News","dem":571573,"rep":511360,"other":33848,"demPct":51.2,"repPct":45.8,"pctReporting":99,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "senate-KY":{"status":"called","called":"R","calledBy":"NBC News","dem":612357,"rep":784869,"other":29892,"demPct":42.9,"repPct":55,"pctReporting":99,"note":"","asOf":"2026-11-07T14:06:37Z"},
@@ -17,9 +17,9 @@
  "senate-MI":{"status":"called","called":"D","calledBy":"NBC News","dem":2520895,"rep":2181111,"other":96083,"demPct":52.5,"repPct":45.5,"pctReporting":99,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "senate-MN":{"status":"called","called":"D","calledBy":"NBC News","dem":1520871,"rep":1233467,"other":77448,"demPct":53.7,"repPct":43.6,"pctReporting":98.9,"note":"","asOf":"2026-11-07T14:06:37Z"},
  "senate-MS":{"status":"called","called":"D","calledBy":"NBC News","dem":480153,"rep":472122,"other":20469,"demPct":49.4,"repPct":48.5,"pctReporting":99,"note":"","asOf":"2026-11-29T07:45:19Z"},
- "senate-MT":{"status":"called","called":"R","calledBy":"NBC News","dem":59950,"rep":235549,"other":193564,"demPct":12.3,"repPct":48.2,"pctReporting":99,"note":"","asOf":"2026-11-16T05:48:42Z"},
+ "senate-MT":{"status":"called","called":"R","calledBy":"NBC News","dem":59950,"rep":235549,"other":193564,"demPct":12.3,"repPct":48.2,"pctReporting":99,"note":"","asOf":"2026-11-16T05:48:42Z","indName":"Seth Bodnar"},
  "senate-NC":{"status":"called","called":"D","calledBy":"NBC News","dem":2480637,"rep":1648859,"other":92795,"demPct":58.8,"repPct":39.1,"pctReporting":99,"note":"","asOf":"2026-11-29T07:45:19Z"},
- "senate-NE":{"status":"called","called":"R","calledBy":"NBC News","dem":null,"rep":382171,"other":384530,"demPct":null,"repPct":49.8,"pctReporting":99,"note":"","asOf":"2026-11-29T07:45:19Z"},
+ "senate-NE":{"status":"called","called":"R","calledBy":"NBC News","dem":null,"rep":382171,"other":384530,"demPct":null,"repPct":49.8,"pctReporting":99,"note":"","asOf":"2026-11-29T07:45:19Z","indName":"Dan Osborn"},
  "senate-NH":{"status":"called","called":"D","calledBy":"NBC News","dem":356425,"rep":268712,"other":12081,"demPct":55.9,"repPct":42.2,"pctReporting":99,"note":"","asOf":"2026-11-16T05:48:42Z"},
  "senate-NJ":{"status":"called","called":"D","calledBy":"NBC News","dem":1873468,"rep":1038585,"other":78669,"demPct":62.6,"repPct":34.7,"pctReporting":99,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "senate-NM":{"status":"called","called":"D","calledBy":"NBC News","dem":459052,"rep":266524,"other":0,"demPct":63.3,"repPct":36.7,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
@@ -28,7 +28,7 @@
  "senate-OR":{"status":"called","called":"D","calledBy":"NBC News","dem":1098047,"rep":733039,"other":62067,"demPct":58,"repPct":38.7,"pctReporting":94,"note":"","asOf":"2026-11-16T05:48:42Z"},
  "senate-RI":{"status":"called","called":"D","calledBy":"NBC News","dem":240707,"rep":105459,"other":14258,"demPct":66.8,"repPct":29.3,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "senate-SC":{"status":"called","called":"D","calledBy":"NBC News","dem":1044001,"rep":952191,"other":45295,"demPct":51.1,"repPct":46.6,"pctReporting":100,"note":"","asOf":"2026-11-16T05:48:42Z"},
- "senate-SD":{"status":"called","called":"R","calledBy":"NBC News","dem":null,"rep":184590,"other":120513,"demPct":null,"repPct":60.5,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
+ "senate-SD":{"status":"called","called":"R","calledBy":"NBC News","dem":null,"rep":184590,"other":120513,"demPct":null,"repPct":60.5,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z","indName":"Brian Bengs"},
  "senate-TN":{"status":"called","called":"R","calledBy":"NBC News","dem":886974,"rep":1138457,"other":41459,"demPct":42.9,"repPct":55.1,"pctReporting":99,"note":"","asOf":"2026-11-07T14:06:37Z"},
  "senate-TX":{"status":"called","called":"D","calledBy":"NBC News","dem":5447080,"rep":4250704,"other":190325,"demPct":55.1,"repPct":43,"pctReporting":99,"note":"","asOf":"2026-11-16T05:48:42Z"},
  "senate-VA":{"status":"called","called":"D","calledBy":"NBC News","dem":2234930,"rep":1391025,"other":9716,"demPct":61.5,"repPct":38.3,"pctReporting":99,"note":"","asOf":"2026-11-16T05:48:42Z"},
@@ -247,8 +247,8 @@
  "house-LA-2":{"status":"called","called":"D","calledBy":"NBC News","dem":192286,"rep":36369,"other":11961,"demPct":79.9,"repPct":15.1,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "house-LA-3":{"status":"called","called":"R","calledBy":"NBC News","dem":49163,"rep":129203,"other":56629,"demPct":20.9,"repPct":55,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "house-LA-4":{"status":"called","called":"R","calledBy":"NBC News","dem":52899,"rep":134750,"other":42710,"demPct":23,"repPct":58.5,"pctReporting":100,"note":"","asOf":"2026-11-29T07:45:19Z"},
- "house-LA-5":{"status":"counting","called":null,"calledBy":null,"dem":40786,"rep":39126,"other":148011,"demPct":17.9,"repPct":17.2,"pctReporting":100,"note":"計票中民主黨領先","asOf":"2026-11-29T07:45:19Z"},
- "house-LA-6":{"status":"counting","called":null,"calledBy":null,"dem":51004,"rep":50376,"other":161332,"demPct":19.4,"repPct":19.2,"pctReporting":100,"note":"計票中民主黨領先","asOf":"2026-11-29T07:45:19Z"},
+ "house-LA-5":{"status":"called","called":"R","calledBy":"決選結果","dem":40786,"rep":39126,"other":148011,"demPct":17.9,"repPct":17.2,"pctReporting":100,"note":"11/3 首輪無人過半，12/12 決選由共和黨勝出。","asOf":"2026-12-15T12:00:00Z","runoff":{"date":"2026-12-12","dem":"Pat Moore","rep":"Gabe Firment","demPct":42,"repPct":58,"source":"Louisiana Illuminator 報導（非官方）"}},
+ "house-LA-6":{"status":"called","called":"R","calledBy":"決選結果","dem":51004,"rep":50376,"other":161332,"demPct":19.4,"repPct":19.2,"pctReporting":100,"note":"11/3 首輪無人過半，12/12 決選由共和黨勝出。","asOf":"2026-12-15T12:00:00Z","runoff":{"date":"2026-12-12","dem":"Chauna Banks","rep":"Blake Miguez","demPct":44,"repPct":56,"source":"Louisiana Illuminator 報導（非官方）"}},
  "house-ME-1":{"status":"called","called":"D","calledBy":"NBC News","dem":250452,"rep":129617,"other":0,"demPct":65.9,"repPct":34.1,"pctReporting":99,"note":"","asOf":"2026-11-16T05:48:42Z"},
  "house-ME-2":{"status":"called","called":"R","calledBy":"NBC News","dem":165432,"rep":170890,"other":0,"demPct":49.2,"repPct":50.8,"pctReporting":99,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "house-MD-1":{"status":"called","called":"R","calledBy":"NBC News","dem":151285,"rep":165256,"other":0,"demPct":47.8,"repPct":52.2,"pctReporting":99,"note":"","asOf":"2026-11-29T07:45:19Z"},
@@ -281,7 +281,7 @@
  "house-MI-11":{"status":"called","called":"D","calledBy":"NBC News","dem":238750,"rep":144529,"other":9022,"demPct":60.9,"repPct":36.8,"pctReporting":99,"note":"","asOf":"2026-11-04T11:08:58Z"},
  "house-MI-12":{"status":"called","called":"D","calledBy":"NBC News","dem":247185,"rep":68960,"other":9177,"demPct":76,"repPct":21.2,"pctReporting":99,"note":"","asOf":"2026-11-29T07:45:19Z"},
  "house-MI-13":{"status":"called","called":"D","calledBy":"NBC News","dem":209882,"rep":54484,"other":9958,"demPct":76.5,"repPct":19.9,"pctReporting":99,"note":"","asOf":"2026-11-29T07:45:19Z"},
- "house-MN-1":{"status":"counting","called":null,"calledBy":null,"dem":163054,"rep":162733,"other":391,"demPct":50,"repPct":49.9,"pctReporting":98.8,"note":"計票中民主黨領先","asOf":"2026-11-07T14:06:37Z"},
+ "house-MN-1":{"status":"called","called":"D","calledBy":"AP","dem":163154,"rep":162837,"other":391,"demPct":50.0,"repPct":49.9,"pctReporting":100,"note":"重新計票後 Johnson 以 317 票勝出（州政府重新計票的非官方總數，12/3）","asOf":"2026-12-15T12:00:00Z"},
  "house-MN-2":{"status":"called","called":"D","calledBy":"NBC News","dem":214254,"rep":160636,"other":335,"demPct":57.1,"repPct":42.8,"pctReporting":98.9,"note":"","asOf":"2026-11-07T14:06:37Z"},
  "house-MN-3":{"status":"called","called":"D","calledBy":"NBC News","dem":242079,"rep":135505,"other":413,"demPct":64,"repPct":35.8,"pctReporting":98.7,"note":"","asOf":"2026-11-04T11:08:58Z"},
  "house-MN-4":{"status":"called","called":"D","calledBy":"NBC News","dem":245699,"rep":90067,"other":477,"demPct":73.1,"repPct":26.8,"pctReporting":98.6,"note":"","asOf":"2026-11-07T14:06:37Z"},
@@ -505,4 +505,4 @@
  "house-WI-7":{"status":"called","called":"R","calledBy":"NBC News","dem":148172,"rep":191822,"other":0,"demPct":43.6,"repPct":56.4,"pctReporting":99,"note":"","asOf":"2026-11-07T14:06:37Z"},
  "house-WI-8":{"status":"called","called":"R","calledBy":"NBC News","dem":151471,"rep":177258,"other":0,"demPct":46.1,"repPct":53.9,"pctReporting":99,"note":"","asOf":"2026-11-04T11:08:58Z"},
  "house-WY-1":{"status":"called","called":"R","calledBy":"NBC News","dem":61689,"rep":99906,"other":22659,"demPct":33.5,"repPct":54.2,"pctReporting":100,"note":"","asOf":"2026-11-16T05:48:42Z"}
-},"totals":{"senate":{"D":22,"R":13,"I":0,"called":35},"house":{"D":259,"R":173,"I":0,"called":432},"governor":{"D":24,"R":12,"I":0,"called":36}}}
+},"totals":{"senate":{"D":22,"R":13,"I":0,"called":35},"house":{"D":260,"R":175,"I":0,"called":435},"governor":{"D":24,"R":12,"I":0,"called":36}}}

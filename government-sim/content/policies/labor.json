@@ -1,0 +1,1620 @@
+[
+  {
+    "id": "labor-measure-002",
+    "title": "加發失業補助",
+    "category": "labor",
+    "tier": "measure",
+    "description": "延長失業給付，並提高每月金額。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "找工作的這幾個月，至少有飯吃。",
+      "oppose": "領補助比上班輕鬆，我們更請不到人。"
+    },
+    "scene": "welfare"
+  },
+  {
+    "id": "labor-measure-003",
+    "title": "加強勞動檢查",
+    "category": "labor",
+    "tier": "measure",
+    "description": "增加工廠與工地的無預警檢查。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "checks": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "安全網終於有人來看是不是真的有掛。",
+      "oppose": "停工一天的損失，檢查員會賠嗎？"
+    }
+  },
+  {
+    "id": "labor-measure-004",
+    "title": "職業訓練補助",
+    "category": "labor",
+    "tier": "measure",
+    "description": "補助轉職與在職進修課程。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "youth": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "學會新機台，就不怕被取代。",
+      "oppose": "訓練好的人馬上跳槽，錢算誰的？"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "labor-measure-005",
+    "title": "凍漲水電費率",
+    "category": "labor",
+    "tier": "measure",
+    "description": "公用事業暫停調價，差額由國庫補足。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "middle": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "treasury": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "至少這張帳單沒有變貴。",
+      "oppose": "今天不漲，以後一次漲在我們這一代。"
+    },
+    "scene": "energy"
+  },
+  {
+    "id": "labor-measure-006",
+    "title": "放寬移工名額",
+    "category": "labor",
+    "tier": "measure",
+    "description": "允許缺工產業聘用更多外籍移工。",
+    "implementationMonths": 0,
+    "effects": {
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "labor": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "labor": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "產線總算可以全開。",
+      "oppose": "薪水不漲，反而找更便宜的人來。"
+    }
+  },
+  {
+    "id": "labor-measure-007",
+    "title": "凍結公職薪資",
+    "category": "labor",
+    "tier": "measure",
+    "description": "本年度公務薪資不調整，遇缺不補。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "public": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "reactions": {
+            "public": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "民間都在縮編，政府也該省一點。",
+      "oppose": "事情變多，人變少，薪水還不動。"
+    },
+    "scene": "institution"
+  },
+  {
+    "id": "labor-measure-008",
+    "title": "彈性工時試辦",
+    "category": "labor",
+    "tier": "measure",
+    "description": "讓企業依淡旺季調整每日工時。",
+    "implementationMonths": 0,
+    "effects": {
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "labor": -1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "reactions": {
+            "labor": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "旺季忙得過來，淡季也不用硬撐。",
+      "oppose": "彈性都是老闆的，加班都是我的。"
+    }
+  },
+  {
+    "id": "labor-measure-009",
+    "title": "街友安置計畫",
+    "category": "labor",
+    "tier": "measure",
+    "description": "提供短期住宿、盥洗與就業媒合。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "冬天的車站，不該是誰的家。",
+      "oppose": "為什麼安置中心要設在我家旁邊？"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "labor-law-002",
+    "title": "縮短法定工時",
+    "category": "labor",
+    "tier": "law",
+    "description": "每週法定工時減少四小時，薪資不變。",
+    "implementationMonths": 4,
+    "effects": {
+      "economy": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 3,
+      "youth": 1,
+      "business": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "if": {
+          "stat": "economy",
+          "gte": 50
+        },
+        "then": {
+          "effects": {
+            "economy": 1,
+            "stability": 1
+          }
+        },
+        "else": {
+          "effects": {
+            "economy": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "終於可以在天黑前回家。",
+      "oppose": "少做四小時，訂單誰來趕？"
+    }
+  },
+  {
+    "id": "labor-law-003",
+    "title": "年金削減法",
+    "category": "labor",
+    "tier": "law",
+    "description": "降低退休給付，延長請領前的提撥年數。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": 6
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "business": 1,
+      "public": -3,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "制度撐得住，我們以後才領得到。",
+      "oppose": "當初答應的條件，怎麼可以說改就改？"
+    },
+    "scene": "welfare"
+  },
+  {
+    "id": "labor-law-004",
+    "title": "工會保障法",
+    "category": "labor",
+    "tier": "law",
+    "description": "保障組織工會與集體協商的權利。",
+    "implementationMonths": 3,
+    "effects": {
+      "stability": -1,
+      "checks": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 3,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "reactions": {
+            "labor": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "labor-law-005"
+    ],
+    "quotes": {
+      "support": "一個人說話沒人聽，一群人就不同了。",
+      "oppose": "動不動就罷工，工廠要怎麼排班？"
+    },
+    "scene": "protest"
+  },
+  {
+    "id": "labor-law-005",
+    "title": "解僱鬆綁法",
+    "category": "labor",
+    "tier": "law",
+    "description": "放寬資遣條件，降低企業人事成本。",
+    "implementationMonths": 3,
+    "effects": {
+      "economy": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 3,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 3,
+      "labor": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "labor-law-004",
+      "labor-law-009"
+    ],
+    "quotes": {
+      "support": "用人有彈性，我們才敢多請人。",
+      "oppose": "今天上班，明天可能就沒工作。"
+    }
+  },
+  {
+    "id": "labor-reform-001",
+    "title": "基本收入制度",
+    "category": "labor",
+    "tier": "reform",
+    "description": "每位成年人每月領取固定金額。",
+    "implementationMonths": 10,
+    "effects": {
+      "treasury": -10,
+      "stability": 3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -5,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 3,
+      "labor": 2,
+      "business": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不用為了房租，接受任何爛工作。",
+      "oppose": "我們繳稅，讓別人在家領錢？"
+    },
+    "scene": "welfare"
+  },
+  {
+    "id": "labor-measure-010",
+    "title": "高溫停工規定",
+    "category": "labor",
+    "tier": "measure",
+    "description": "氣溫超過三十八度，戶外工作一律暫停。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "去年暑假，隔壁工地的人是被抬走的。",
+      "oppose": "工期一延再延，違約金誰付？"
+    },
+    "scene": "environment"
+  },
+  {
+    "id": "labor-measure-011",
+    "title": "外送員保險補助",
+    "category": "labor",
+    "tier": "measure",
+    "description": "政府補貼外送平台的意外險。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "labor": 1,
+      "business": -1,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "至少摔車那天，我不用自己付醫藥費。",
+      "oppose": "成本加上去，外送費又要漲。"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "labor-measure-012",
+    "title": "企業托兒補助",
+    "category": "labor",
+    "tier": "measure",
+    "description": "公司設托兒所，政府補助一半開辦費。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "中午可以下樓看女兒吃飯。",
+      "oppose": "我沒有小孩，加班的卻都是我。"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "labor-measure-013",
+    "title": "就業博覽會",
+    "category": "labor",
+    "tier": "measure",
+    "description": "在各縣市辦大型徵才活動。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "labor": 1,
+      "rural": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "投了三十封履歷，這次當場錄取。",
+      "oppose": "來的公司都只要做一年的人。"
+    }
+  },
+  {
+    "id": "labor-measure-014",
+    "title": "打擊假承攬",
+    "category": "labor",
+    "tier": "measure",
+    "description": "稽查把員工當外包的公司。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 2,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "reactions": {
+            "youth": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "做了五年，今天才算是員工。",
+      "oppose": "接案的彈性沒了，案子也沒了。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "labor-measure-015",
+    "title": "失聯移工專案",
+    "category": "labor",
+    "tier": "measure",
+    "description": "放寬自首條件，也加強查緝。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "工地終於不用擔心突然少一半人。",
+      "oppose": "採收季只剩我和我爸兩個人。"
+    },
+    "scene": "security"
+  },
+  {
+    "id": "labor-measure-016",
+    "title": "職災重建中心",
+    "category": "labor",
+    "tier": "measure",
+    "description": "替受傷工人安排復健與轉職。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "斷了兩根手指，我還是回去上班了。",
+      "oppose": "保險費又多一筆。"
+    },
+    "scene": "health"
+  },
+  {
+    "id": "labor-measure-017",
+    "title": "公務員彈性上班",
+    "category": "labor",
+    "tier": "measure",
+    "description": "機關可以選擇早到早退或在家上班。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "public": 2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "trust": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "接完小孩再處理公文，效率反而更好。",
+      "oppose": "打三次電話，三次都說承辦在家。"
+    },
+    "scene": "institution"
+  },
+  {
+    "id": "labor-measure-018",
+    "title": "補助青年租屋就業",
+    "category": "labor",
+    "tier": "measure",
+    "description": "到外地工作的年輕人，每月補貼房租。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "rural": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "薪水剩下的，終於不只夠吃泡麵。",
+      "oppose": "補助一來，村裡最後幾個年輕人也走了。"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "labor-measure-019",
+    "title": "夜班津貼補助",
+    "category": "labor",
+    "tier": "measure",
+    "description": "補助醫院、工廠與便利商店的大夜班。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "public": 1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "treasury": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "熬夜傷身，至少口袋有感。",
+      "oppose": "白天上班的人就不辛苦嗎？"
+    }
+  },
+  {
+    "id": "labor-measure-020",
+    "title": "協調罷工談判",
+    "category": "labor",
+    "tier": "measure",
+    "description": "派調解委員介入勞資爭議。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "business": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "坐下來談，總比在門口吹哨子好。",
+      "oppose": "調解到最後，還是叫我們先復工。"
+    }
+  },
+  {
+    "id": "labor-measure-021",
+    "title": "員工餐廳開放",
+    "category": "labor",
+    "tier": "measure",
+    "description": "補助工業區共用食堂，附近居民也能吃。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "rural": 1,
+      "business": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 3,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "五十元吃到熱湯，真的有差。",
+      "oppose": "旁邊的便當店這個月少了一半客人。"
+    },
+    "scene": "welfare"
+  },
+  {
+    "id": "labor-measure-022",
+    "title": "暫緩調漲勞保費",
+    "category": "labor",
+    "tier": "measure",
+    "description": "今年先不調整保費，差額由國庫補。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "business": 1,
+      "youth": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "treasury": -3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "每個月少扣四百，剛好繳電話費。",
+      "oppose": "洞越補越大，輪到我們還有得領嗎？"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "labor-measure-023",
+    "title": "女性二度就業",
+    "category": "labor",
+    "tier": "measure",
+    "description": "補助離開職場多年的媽媽受訓與實習。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 2,
+      "labor": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "十二年沒打履歷，手還是會抖。",
+      "oppose": "公司只想拿補助，三個月就請我走。"
+    },
+    "scene": "classroom"
+  },
+  {
+    "id": "labor-measure-024",
+    "title": "開放假日工讀",
+    "category": "labor",
+    "tier": "measure",
+    "description": "放寬學生假日打工時數。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "youth": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "連假總算排得出班表。",
+      "oppose": "老師說我上課都在睡覺。"
+    }
+  },
+  {
+    "id": "labor-measure-025",
+    "title": "取締血汗工廠",
+    "category": "labor",
+    "tier": "measure",
+    "description": "專案檢查工時超標的工廠並公布名單。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 2,
+      "youth": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "名單一公布，隔天就準時下班了。",
+      "oppose": "訂單趕不出來，客戶直接換人。"
+    }
+  },
+  {
+    "id": "labor-measure-026",
+    "title": "補助農忙人力",
+    "category": "labor",
+    "tier": "measure",
+    "description": "採收季由政府媒合短期工人。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "labor": -1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 4,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "芒果不用再掛到爛在樹上。",
+      "oppose": "同樣的工，在工廠可以領更多。"
+    },
+    "scene": "environment"
+  },
+  {
+    "id": "labor-measure-027",
+    "title": "資深員工留任獎金",
+    "category": "labor",
+    "tier": "measure",
+    "description": "留用六十歲以上員工，公司可領補助。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "public": 1,
+      "youth": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "老師傅肯留下來，機器聲音不對他一聽就知道。",
+      "oppose": "位子都坐滿了，我們要等到什麼時候？"
+    }
+  },
+  {
+    "id": "labor-law-006",
+    "title": "同工同酬法",
+    "category": "labor",
+    "tier": "law",
+    "description": "派遣與約聘的薪資不得低於正職。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 3,
+      "youth": 1,
+      "business": -3,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "做一樣的事，這個月終於領一樣的錢。",
+      "oppose": "公司乾脆不請派遣，直接關掉一條線。"
+    }
+  },
+  {
+    "id": "labor-law-007",
+    "title": "育嬰假延長法",
+    "category": "labor",
+    "tier": "law",
+    "description": "父母各可以請一年有薪育嬰假。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -4
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 2,
+      "youth": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "女兒會走路的那天，我在家。",
+      "oppose": "一個部門三個人請假，誰來做事？"
+    },
+    "scene": "care"
+  },
+  {
+    "id": "labor-law-008",
+    "title": "移工權益法",
+    "category": "labor",
+    "tier": "law",
+    "description": "移工可以自由轉換雇主，也能組工會。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -1,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 2,
+      "labor": -1,
+      "rural": -1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他們幫忙照顧我媽，本來就該被好好對待。",
+      "oppose": "辛苦教會的人，下個月就跑去別家。"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "labor-law-009",
+    "title": "派遣禁止法",
+    "category": "labor",
+    "tier": "law",
+    "description": "三年內全面淘汰勞動派遣。",
+    "implementationMonths": 4,
+    "effects": {
+      "economy": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "youth": 1,
+      "business": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [
+      "labor-law-005"
+    ],
+    "quotes": {
+      "support": "不用再每三個月擔心一次續約。",
+      "oppose": "旺季請人淡季養人，這要怎麼活？"
+    }
+  },
+  {
+    "id": "labor-law-010",
+    "title": "工時銀行法",
+    "category": "labor",
+    "tier": "law",
+    "description": "加班可以存成休假，由勞資約定使用。",
+    "implementationMonths": 4,
+    "effects": {
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "middle": 1,
+      "labor": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "reactions": {
+            "labor": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "labor-reform-002"
+    ],
+    "quotes": {
+      "support": "暑假可以一次休三個星期。",
+      "oppose": "存了兩百小時，老闆說現在不能休。"
+    }
+  },
+  {
+    "id": "labor-law-011",
+    "title": "強制仲裁法",
+    "category": "labor",
+    "tier": "law",
+    "description": "關鍵產業的罷工必須先經過仲裁。",
+    "implementationMonths": 4,
+    "effects": {
+      "stability": 2,
+      "liberty": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 1,
+      "authority": 2
+    },
+    "reactions": {
+      "business": 2,
+      "middle": 1,
+      "labor": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "至少過年那幾天，車子還會開。",
+      "oppose": "不能罷工，我們手上還剩什麼？"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "labor-law-012",
+    "title": "勞工董事法",
+    "category": "labor",
+    "tier": "law",
+    "description": "大型企業的董事會要有勞工代表。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 3,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "第一次有人在董事會上問我們累不累。",
+      "oppose": "商業機密隔天就在工廠傳開。"
+    },
+    "scene": "vote"
+  },
+  {
+    "id": "labor-law-013",
+    "title": "職業安全法",
+    "category": "labor",
+    "tier": "law",
+    "description": "工安事故由公司負責人負刑責。",
+    "implementationMonths": 4,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 3,
+      "middle": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "老闆現在會自己來看鷹架了。",
+      "oppose": "誰還敢當負責人？都找人頭掛名了。"
+    },
+    "scene": "court"
+  },
+  {
+    "id": "labor-law-014",
+    "title": "失業保險擴大法",
+    "category": "labor",
+    "tier": "law",
+    "description": "自由工作者也納入失業保險。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -4,
+      "stability": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "labor": 1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "案子斷掉的三個月，我沒有搬回老家。",
+      "oppose": "我們的保費，養別人的空窗期。"
+    },
+    "scene": "welfare"
+  },
+  {
+    "id": "labor-reform-002",
+    "title": "週休三日制度",
+    "category": "labor",
+    "tier": "reform",
+    "description": "分三年把每週工作日減為四天。",
+    "implementationMonths": 9,
+    "effects": {
+      "economy": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -4,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 3,
+      "youth": 3,
+      "business": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "if": {
+          "stat": "economy",
+          "gte": 55
+        },
+        "then": {
+          "effects": {
+            "economy": 3
+          }
+        },
+        "else": {
+          "effects": {
+            "economy": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "labor-law-010"
+    ],
+    "quotes": {
+      "support": "星期五早上，我在陪爸爸散步。",
+      "oppose": "四天做不完，第五天在家偷偷做。"
+    }
+  },
+  {
+    "id": "labor-reform-003",
+    "title": "全國職級薪資公開",
+    "category": "labor",
+    "tier": "reform",
+    "description": "所有企業依職級公開薪資範圍。",
+    "implementationMonths": 9,
+    "effects": {
+      "liberty": -1,
+      "checks": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "youth": 2,
+      "business": -3,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "then": {
+          "reactions": {
+            "labor": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "原來我一直少領八千。",
+      "oppose": "辦公室現在每個人都在互相比較。"
+    }
+  },
+  {
+    "id": "labor-reform-004",
+    "title": "退休制度整合",
+    "category": "labor",
+    "tier": "reform",
+    "description": "軍公教、勞工與農民併入同一套年金。",
+    "implementationMonths": 9,
+    "effects": {
+      "treasury": 4
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "youth": 2,
+      "public": -3,
+      "rural": 1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "treasury": 4
+          }
+        }
+      },
+      {
+        "afterMonths": 12,
+        "then": {
+          "reactions": {
+            "public": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "同樣工作三十年，退休不該差三倍。",
+      "oppose": "當初說好的條件，一句改革就不算了。"
+    },
+    "scene": "care"
+  }
+]

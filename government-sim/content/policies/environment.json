@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "environment-measure-003",
+    "title": "整修鄉間道路",
+    "category": "environment",
+    "tier": "measure",
+    "description": "補平坑洞並增設路燈。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "晚上騎車終於看得到路。",
+      "oppose": "那條路一天才幾台車經過？"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "environment-measure-004",
+    "title": "大眾運輸月票",
+    "category": "environment",
+    "tier": "measure",
+    "description": "補助公車與捷運的吃到飽月票。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "youth": 1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "treasury": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "每個月省下的車錢，夠買一雙鞋。",
+      "oppose": "我們這裡一天兩班公車，買月票做什麼？"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "environment-measure-005",
+    "title": "工業用電補貼",
+    "category": "environment",
+    "tier": "measure",
+    "description": "補助製造業的夏季尖峰電費。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "labor": 1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "電費穩住，產線就不用停。",
+      "oppose": "污染最多的人，領最多補助。"
+    },
+    "scene": "energy"
+  },
+  {
+    "id": "environment-measure-006",
+    "title": "取締工業污染",
+    "category": "environment",
+    "tier": "measure",
+    "description": "對偷排廢水與廢氣的工廠重罰。",
+    "implementationMonths": 0,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "rural": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "河裡的魚，好像又回來了。",
+      "oppose": "設備還沒換好，罰單先來了。"
+    },
+    "scene": "labor"
+  },
+  {
+    "id": "environment-measure-007",
+    "title": "開放林道觀光",
+    "category": "environment",
+    "tier": "measure",
+    "description": "在保護區周邊開放步道與營地。",
+    "implementationMonths": 0,
+    "effects": {
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "rural": 1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "reactions": {
+            "rural": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "週末的小店總算有生意。",
+      "oppose": "垃圾留在山上，錢帶下山。"
+    }
+  },
+  {
+    "id": "environment-measure-008",
+    "title": "增設防洪抽水站",
+    "category": "environment",
+    "tier": "measure",
+    "description": "在低窪地區加裝抽水設備。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "stability": 1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 1,
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "下大雨的晚上，總算敢睡了。",
+      "oppose": "施工半年，我的店門口都是圍籬。"
+    },
+    "scene": "energy"
+  },
+  {
+    "id": "environment-measure-009",
+    "title": "放寬都更容積",
+    "category": "environment",
+    "tier": "measure",
+    "description": "提高老舊社區改建的樓層上限。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "middle": 1,
+      "youth": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "老公寓終於等到電梯。",
+      "oppose": "房子變高了，價格也跟著變高。"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "environment-law-001",
+    "title": "碳費法",
+    "category": "environment",
+    "tier": "law",
+    "description": "依排放量向大型企業收費。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": 4,
+      "economy": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 3,
+      "business": -3,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "污染的人付錢，本來就該這樣。",
+      "oppose": "鄰國不收只有我們收，訂單會跑掉。"
+    },
+    "scene": "energy"
+  },
+  {
+    "id": "environment-law-002",
+    "title": "社會住宅法",
+    "category": "environment",
+    "tier": "law",
+    "description": "由政府興建只租不賣的平價住宅。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -5,
+      "stability": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 3,
+      "labor": 1,
+      "business": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不用再搬家了，至少這十年不用。",
+      "oppose": "旁邊蓋社宅，我家房價怎麼辦？"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "environment-law-003",
+    "title": "房屋持有稅法",
+    "category": "environment",
+    "tier": "law",
+    "description": "對第二戶以上的房屋提高稅率。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": 4
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "labor": 1,
+      "middle": -2,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "reactions": {
+            "youth": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "囤房子的人，也該繳點代價。",
+      "oppose": "存了一輩子才有第二間，也算炒房？"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "environment-law-004",
+    "title": "農地開發鬆綁法",
+    "category": "environment",
+    "tier": "law",
+    "description": "放寬農地變更為工業與住宅用途。",
+    "implementationMonths": 4,
+    "effects": {
+      "economy": 2,
+      "treasury": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 3,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 3,
+      "rural": -2,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "廠房用地找了三年，終於有解。",
+      "oppose": "田一旦蓋了廠，就再也種不回來。"
+    }
+  },
+  {
+    "id": "environment-law-005",
+    "title": "再生能源法",
+    "category": "environment",
+    "tier": "law",
+    "description": "補助風電與太陽能，並強制電網收購。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "rural": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我們的電，不必再靠燒煤。",
+      "oppose": "風機的聲音整晚沒停過。"
+    },
+    "scene": "energy"
+  },
+  {
+    "id": "environment-reform-001",
+    "title": "能源轉型計畫",
+    "category": "environment",
+    "tier": "reform",
+    "description": "關閉老舊電廠，全面更新電網。",
+    "implementationMonths": 9,
+    "effects": {
+      "treasury": -9
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 3,
+      "middle": 1,
+      "business": -2,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 3,
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "這是留給下一代最好的東西。",
+      "oppose": "電價一漲，工廠就得裁員。"
+    },
+    "scene": "energy"
+  },
+  {
+    "id": "environment-reform-002",
+    "title": "高速鐵路計畫",
+    "category": "environment",
+    "tier": "reform",
+    "description": "興建連接南北與偏鄉的高速鐵路。",
+    "implementationMonths": 10,
+    "effects": {
+      "treasury": -10,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "labor": 1,
+      "business": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "economy": 4
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "回家的路，從六小時變成兩小時。",
+      "oppose": "債要還三十年，剛好是我們的三十年。"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "environment-measure-010",
+    "title": "限塑政策",
+    "category": "environment",
+    "tier": "measure",
+    "description": "餐飲店不再提供塑膠吸管與袋子。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": 2,
+      "business": -1,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "海邊撿到的吸管，今年少了一半。",
+      "oppose": "紙吸管泡三分鐘就爛了。"
+    }
+  },
+  {
+    "id": "environment-measure-011",
+    "title": "行道樹計畫",
+    "category": "environment",
+    "tier": "measure",
+    "description": "在主要道路補種十萬棵樹。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "走在樹蔭下，差了五度。",
+      "oppose": "樹根把我家門口的地磚頂起來了。"
+    }
+  },
+  {
+    "id": "environment-measure-012",
+    "title": "自行車道網",
+    "category": "environment",
+    "tier": "measure",
+    "description": "把市區自行車道連成一線。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "騎車上班十五分鐘，不用找車位。",
+      "oppose": "送貨的車完全停不下來。"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "environment-measure-013",
+    "title": "垃圾隨袋徵收",
+    "category": "environment",
+    "tier": "measure",
+    "description": "丟越多垃圾，付越多錢。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": -1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "開始分類以後，一週只剩一小袋。",
+      "oppose": "山溝裡多了好多沒人認的垃圾袋。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "environment-measure-014",
+    "title": "補助換購電動車",
+    "category": "environment",
+    "tier": "measure",
+    "description": "汰換老舊機車，補助購買電動車。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1,
+      "business": 1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一個月省一千二油錢。",
+      "oppose": "最近的充電站，在山的另一邊。"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "environment-measure-015",
+    "title": "開放河川採砂",
+    "category": "environment",
+    "tier": "measure",
+    "description": "放寬砂石開採，支應營建需求。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "rural": -2,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "stability": -2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "砂石便宜一成，案子才動得起來。",
+      "oppose": "河床低了三米，我的井乾了。"
+    },
+    "scene": "economy"
+  },
+  {
+    "id": "environment-measure-016",
+    "title": "老舊水管更新",
+    "category": "environment",
+    "tier": "measure",
+    "description": "汰換漏水嚴重的自來水管。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "treasury": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "水不再是黃的了。",
+      "oppose": "整條街挖了四個月，封了又挖。"
+    }
+  },
+  {
+    "id": "environment-measure-017",
+    "title": "危老重建補助",
+    "category": "environment",
+    "tier": "measure",
+    "description": "補助老舊公寓重建與裝電梯。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "媽媽住五樓，她有三年沒下來了。",
+      "oppose": "房子新了，房租也漲了，我們得搬。"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "environment-measure-018",
+    "title": "空屋稅試辦",
+    "category": "environment",
+    "tier": "measure",
+    "description": "對閒置住宅加徵稅金。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "labor": 1,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "reactions": {
+            "youth": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "整棟樓亮燈了，以前晚上都是黑的。",
+      "oppose": "我只是還沒找到好房客。"
+    },
+    "scene": "tax"
+  },
+  {
+    "id": "environment-measure-019",
+    "title": "野生動物保育",
+    "category": "environment",
+    "tier": "measure",
+    "description": "擴大保護區並補償農損。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "相機拍到石虎，還帶著兩隻小的。",
+      "oppose": "雞舍被咬了三次，補償等了半年。"
+    }
+  },
+  {
+    "id": "environment-measure-020",
+    "title": "建築工地減噪",
+    "category": "environment",
+    "tier": "measure",
+    "description": "晚上七點後與假日禁止施工。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 2,
+      "business": -1,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "星期天早上，第一次聽到鳥叫。",
+      "oppose": "工期多四個月，房價又有理由漲了。"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "environment-measure-021",
+    "title": "觀光鐵道復駛",
+    "category": "environment",
+    "tier": "measure",
+    "description": "修復停駛的山區鐵路。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "middle": 1,
+      "labor": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "汽笛響的時候，整條老街的人都跑出來。",
+      "oppose": "一天三班車，載的都是拍照的人。"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "environment-measure-022",
+    "title": "限制高污染車輛",
+    "category": "environment",
+    "tier": "measure",
+    "description": "老舊柴油車不得進入市區。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "labor": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "晾在陽台的衣服，不再是灰的。",
+      "oppose": "這台車還有八年貸款。"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "environment-measure-023",
+    "title": "屋頂太陽能補助",
+    "category": "environment",
+    "tier": "measure",
+    "description": "住宅與校舍裝設太陽能板享補助。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1,
+      "youth": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "treasury": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "這個月的電費單是負的。",
+      "oppose": "頂樓只有住頂樓的人賺到。"
+    },
+    "scene": "energy"
+  },
+  {
+    "id": "environment-measure-024",
+    "title": "天然氣降價",
+    "category": "environment",
+    "tier": "measure",
+    "description": "國營事業吸收成本，調降瓦斯價格。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "middle": 1,
+      "youth": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "treasury": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "冬天洗澡，終於不用趕時間。",
+      "oppose": "便宜的瓦斯，以後會用貴的方式還。"
+    },
+    "scene": "energy"
+  },
+  {
+    "id": "environment-measure-025",
+    "title": "打通偏鄉網路",
+    "category": "environment",
+    "tier": "measure",
+    "description": "補助業者到偏遠地區架設基地台。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 3,
+      "business": 1,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "在田裡就能跟女兒視訊。",
+      "oppose": "整座山為了二十戶人家蓋一座塔。"
+    },
+    "scene": "media"
+  },
+  {
+    "id": "environment-measure-026",
+    "title": "獎勵企業減碳",
+    "category": "environment",
+    "tier": "measure",
+    "description": "減碳達標的工廠可以領獎金。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "youth": 1,
+      "labor": -1,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "換掉鍋爐，省下的錢比獎金還多。",
+      "oppose": "污染的人領錢，聞臭味的人領什麼？"
+    },
+    "scene": "energy"
+  },
+  {
+    "id": "environment-measure-027",
+    "title": "廢除登山管制",
+    "category": "environment",
+    "tier": "measure",
+    "description": "取消入山申請，山友自行負責。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 2,
+      "rural": -1,
+      "public": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 5,
+        "then": {
+          "effects": {
+            "stability": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "山本來就在那裡，不需要誰批准。",
+      "oppose": "昨天又背了一個下來，他穿拖鞋。"
+    }
+  },
+  {
+    "id": "environment-law-006",
+    "title": "都市更新法",
+    "category": "environment",
+    "tier": "law",
+    "description": "八成住戶同意即可拆除重建。",
+    "implementationMonths": 4,
+    "effects": {
+      "economy": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 1
+    },
+    "reactions": {
+      "business": 3,
+      "middle": 1,
+      "labor": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "reactions": {
+            "youth": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "environment-reform-004"
+    ],
+    "quotes": {
+      "support": "等了二十年，終於有電梯和消防梯。",
+      "oppose": "不同意的那兩成，半夜還是被拆了。"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "environment-law-007",
+    "title": "租金管制法",
+    "category": "environment",
+    "tier": "law",
+    "description": "房租漲幅不得超過物價。",
+    "implementationMonths": 4,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 3,
+      "labor": 2,
+      "business": -3,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 9,
+        "then": {
+          "effects": {
+            "economy": -1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "第三年了，房東第一次沒有漲價。",
+      "oppose": "修水管的錢都賺不回來，不租了。"
+    },
+    "scene": "housing"
+  },
+  {
+    "id": "environment-law-008",
+    "title": "水資源管理法",
+    "category": "environment",
+    "tier": "law",
+    "description": "用水大戶加徵水費，並設定用水上限。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "rural": 1,
+      "middle": 1,
+      "business": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "今年沒有分區停水。",
+      "oppose": "休耕補償，買不回我的一季稻子。"
+    }
+  },
+  {
+    "id": "environment-law-009",
+    "title": "核能延役法",
+    "category": "environment",
+    "tier": "law",
+    "description": "讓現有核電廠延長使用二十年。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": 3,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 1
+    },
+    "reactions": {
+      "business": 3,
+      "middle": 1,
+      "youth": -3,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "environment-reform-003"
+    ],
+    "quotes": {
+      "support": "電價沒漲，工廠也沒停過電。",
+      "oppose": "廢料還放在我們村子後面。"
+    },
+    "scene": "energy"
+  },
+  {
+    "id": "environment-law-010",
+    "title": "生態廊道法",
+    "category": "environment",
+    "tier": "law",
+    "description": "開發案必須保留動物通行的綠帶。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "business": -2,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "今年路上沒有再壓死山羌。",
+      "oppose": "我的地切成兩半，中間給山羊走。"
+    }
+  },
+  {
+    "id": "environment-law-011",
+    "title": "離岸風電法",
+    "category": "environment",
+    "tier": "law",
+    "description": "開放外商投資大型海上風場。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -2,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "business": 2,
+      "rural": -2,
+      "middle": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "repeatMonths": 2,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "站在海邊看，每一支都在發電。",
+      "oppose": "魚場沒了，補償只夠修一次船。"
+    },
+    "scene": "energy"
+  },
+  {
+    "id": "environment-law-012",
+    "title": "土石開採管制法",
+    "category": "environment",
+    "tier": "law",
+    "description": "停發新的採礦與採石執照。",
+    "implementationMonths": 4,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "youth": 2,
+      "business": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 7,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "山不再每天少一塊。",
+      "oppose": "水泥漲三成，最後還是你們付。"
+    }
+  },
+  {
+    "id": "environment-law-013",
+    "title": "公共運輸免費法",
+    "category": "environment",
+    "tier": "law",
+    "description": "市區公車與捷運全面免費。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -6
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "labor": 2,
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 8,
+        "then": {
+          "effects": {
+            "stability": 1
+          }
+        }
+      },
+      {
+        "afterMonths": 10,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一家四口，每個月多了三千元。",
+      "oppose": "住鄉下的人，連一班公車都沒有。"
+    },
+    "scene": "transport"
+  },
+  {
+    "id": "environment-law-014",
+    "title": "國土計畫法",
+    "category": "environment",
+    "tier": "law",
+    "description": "依環境條件限制各地可以開發的範圍。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "rural": -2,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 10,
+        "then": {
+          "effects": {
+            "stability": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "淹水的地方，本來就不該蓋房子。",
+      "oppose": "爺爺留的地，一夜之間只能種草。"
+    }
+  },
+  {
+    "id": "environment-reform-003",
+    "title": "零碳國家",
+    "category": "environment",
+    "tier": "reform",
+    "description": "三十年內淘汰化石燃料，全面改寫產業規則。",
+    "implementationMonths": 9,
+    "effects": {
+      "treasury": -6,
+      "economy": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 3,
+      "middle": 1,
+      "labor": -2,
+      "business": -2
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "repeatMonths": 3,
+        "then": {
+          "effects": {
+            "economy": 1
+          }
+        }
+      },
+      {
+        "afterMonths": 12,
+        "then": {
+          "effects": {
+            "stability": 2
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "environment-law-009"
+    ],
+    "quotes": {
+      "support": "女兒問我當年做了什麼，我可以回答了。",
+      "oppose": "煤礦關了，整個鎮也關了。"
+    },
+    "scene": "energy"
+  },
+  {
+    "id": "environment-reform-004",
+    "title": "土地公有化",
+    "category": "environment",
+    "tier": "reform",
+    "description": "都市土地收歸國有，人民改為長期租用。",
+    "implementationMonths": 9,
+    "effects": {
+      "treasury": -3,
+      "economy": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -5,
+      "authority": 2
+    },
+    "reactions": {
+      "youth": 2,
+      "labor": 2,
+      "middle": -3,
+      "business": -3
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "if": {
+          "stat": "checks",
+          "gte": 50
+        },
+        "then": {
+          "effects": {
+            "stability": 2
+          }
+        },
+        "else": {
+          "effects": {
+            "checks": -3
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [
+      "environment-law-006"
+    ],
+    "quotes": {
+      "support": "買不起房的惡夢，終於醒了。",
+      "oppose": "三十年貸款，換來一張租約。"
+    },
+    "scene": "housing"
+  }
+]

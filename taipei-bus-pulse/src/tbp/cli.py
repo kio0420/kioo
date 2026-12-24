@@ -225,6 +225,41 @@ def export_stats(
         typer.echo(f"{f} ({f.stat().st_size:,} bytes)")
 
 
+@app.command("analyze-gamma")
+def analyze_gamma(
+    out: Annotated[Path, typer.Option(help="Output directory")] = Path("web-gamma/analysis"),
+    note: Annotated[str, typer.Option(help="Shown on the analysis page")] = "",
+) -> None:
+    """Write the gamma analysis page's JSON files (web-gamma/analysis.html) from the lake."""
+    from tbp.analysis.gamma import analyze
+
+    try:
+        files = analyze(get_settings(), out, note=note)
+    except ValueError as e:
+        typer.echo(f"{e}；請先執行 collect 與 derive。", err=True)
+        raise typer.Exit(2) from e
+    for f in files:
+        typer.echo(f"{f} ({f.stat().st_size:,} bytes)")
+
+
+@app.command("daily-summary")
+def daily_summary(
+    out: Annotated[Path, typer.Option(help="Archive folder (one folder per day)")] = Path(
+        "daily-archive"
+    ),
+    note: Annotated[str, typer.Option(help="Where the data came from")] = "",
+) -> None:
+    """Add a small summary of each day in the lake that the archive folder lacks."""
+    from tbp.analysis.daily import summarize
+
+    try:
+        days = summarize(get_settings(), out, note=note)
+    except ValueError as e:
+        typer.echo(f"{e}；請先執行 collect 與 derive。", err=True)
+        raise typer.Exit(2) from e
+    typer.echo(f"新增 {len(days)} 天：{', '.join(d.isoformat() for d in days) or '（無）'}")
+
+
 @app.command()
 def serve(
     city: CityOption = None,

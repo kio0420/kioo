@@ -1,0 +1,450 @@
+/* 星語塔羅・秘法殿堂版面：深色底、金色花紋邊框、紫絨牌桌、三欄配置與中英雙語標籤。
+   載入順序在 style.css 之後，只覆寫版面與外觀；牌、扇形選牌、解讀等元件沿用 style.css。
+   裝飾圖（img/deco/corner-*.svg、star-wheel.svg、brand-seal.svg）皆為原創，用 background-image 載入（file:// 也能顯示）。 */
+
+:root {
+  --gold-line: rgba(216, 182, 110, .55);
+  --gold-faint: rgba(216, 182, 110, .22);
+  --ornate-bg: linear-gradient(180deg, rgba(32, 24, 46, .94), rgba(15, 11, 25, .96));
+  --ornate-edge: rgba(10, 7, 18, .7);
+  --header-grad: linear-gradient(180deg, rgba(18, 13, 28, .94), rgba(10, 8, 20, .9));
+  --en-font: "Cinzel", "Noto Serif TC", serif;
+}
+:root[data-theme="light"] {
+  --gold-line: rgba(134, 96, 28, .5);
+  --gold-faint: rgba(134, 96, 28, .2);
+  --ornate-bg: linear-gradient(180deg, rgba(253, 249, 240, .95), rgba(243, 235, 218, .95));
+  --ornate-edge: rgba(255, 252, 244, .9);
+  --header-grad: linear-gradient(180deg, rgba(250, 246, 236, .95), rgba(240, 236, 226, .9));
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    --gold-line: rgba(134, 96, 28, .5);
+    --gold-faint: rgba(134, 96, 28, .2);
+    --ornate-bg: linear-gradient(180deg, rgba(253, 249, 240, .95), rgba(243, 235, 218, .95));
+    --ornate-edge: rgba(255, 252, 244, .9);
+    --header-grad: linear-gradient(180deg, rgba(250, 246, 236, .95), rgba(240, 236, 226, .9));
+  }
+}
+
+/* 牌桌、控制台一律是深色絨布與木頭，淺色主題也一樣，所以在這裡固定深色用色 */
+.altar-table, .callout {
+  --text: #ece8f7; --muted: #c2b9d8; --gold: #dcc387; --gold-2: #f5e6b8;
+  --border: rgba(222, 196, 132, .3); --bg-2: #1b1430;
+  --up: #7fd9ae; --down: #f59a9a; --maybe: #ecc872;
+  color-scheme: dark;
+  color: var(--text);
+}
+
+/* ---------- 共用：英文副標、圖示 ---------- */
+.en {
+  font-family: var(--en-font); font-weight: 500; font-size: .74em; letter-spacing: .04em;
+  color: var(--muted); margin-left: .45em; line-height: 1.3;
+}
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  width: 1.25em; height: 1.25em; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.ifill { fill: currentColor; stroke: none; }
+.ifill-soft { fill: currentColor; fill-opacity: .25; }
+
+/* ---------- 頁首：徽章站名、搜尋、大圖示雙語分頁 ---------- */
+.site-header {
+  display: grid; grid-template-columns: auto minmax(180px, 1fr) auto auto auto;
+  align-items: center; gap: 8px 16px; padding: 8px 24px;
+  background: var(--header-grad);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+.site-header::after { opacity: .8; height: 2px; background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-2) 50%, var(--gold) 80%, transparent); }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-emblem {
+  width: 58px; height: 58px; flex: none;
+  background: url("../img/deco/brand-seal.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 10px rgba(216, 182, 110, .35));
+}
+.brand-text { min-width: 0; }
+.logo { font-size: 1.75rem; letter-spacing: .26em; line-height: 1.2; font-family: "Noto Serif TC", var(--serif); }
+.brand-sub { margin: 0; font-family: var(--en-font); font-size: .8rem; letter-spacing: .1em; color: var(--muted); white-space: nowrap; }
+.brand-sub-zh { font-family: var(--serif); letter-spacing: .04em; }
+
+.header-search {
+  position: relative; justify-self: center; width: min(100%, 440px);
+  display: flex; align-items: center; gap: 10px; padding: 0 14px;
+  border: 1px solid var(--gold-line); border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  box-shadow: inset 0 0 0 3px var(--ornate-edge), inset 0 0 0 4px var(--gold-faint);
+  color: var(--gold);
+}
+.header-search::before, .header-search::after {
+  content: "◆"; position: absolute; top: 50%; translate: 0 -50%; font-size: .6rem; color: var(--gold);
+}
+.header-search::before { left: -6px; }
+.header-search::after { right: -6px; }
+.header-search input {
+  flex: 1; min-width: 0; min-height: 44px; border: none; background: none; padding: 0; font-size: .92rem;
+}
+.header-search input:focus { outline: none; }
+.header-search:focus-within { border-color: var(--gold); box-shadow: inset 0 0 0 3px var(--ornate-edge), inset 0 0 0 4px var(--gold-faint), 0 0 14px color-mix(in srgb, var(--gold) 35%, transparent); }
+
+.tabs { gap: 2px; }
+.tab, .nav-link {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-width: 88px; min-height: 64px; padding: 6px 10px; border-radius: 6px;
+  border: 1px solid transparent; color: var(--muted); text-decoration: none; line-height: 1.25; letter-spacing: .06em;
+}
+.tab .icon, .nav-link .icon { width: 28px; height: 28px; margin-bottom: 2px; color: var(--gold); }
+.tab-zh { font-family: var(--serif); font-size: .95rem; }
+.tab .en, .nav-link .en { margin: 0; font-size: .68rem; }
+.tab:hover, .nav-link:hover { color: var(--text); border-color: var(--gold-faint); background: color-mix(in srgb, var(--gold) 6%, transparent); }
+.tab.active {
+  color: var(--gold-2); font-weight: 600;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 24%, transparent), color-mix(in srgb, var(--gold) 4%, transparent));
+  border-color: var(--gold-line);
+  box-shadow: inset 0 -2px 0 var(--gold), 0 0 18px color-mix(in srgb, var(--gold) 20%, transparent);
+}
+.tab.active .en { color: var(--gold); }
+.nav-link { border-left: 1px solid var(--gold-faint); border-radius: 0 6px 6px 0; }
+.theme-toggle { min-height: 40px; border-radius: 6px; border-color: var(--gold-line); white-space: nowrap; }
+
+/* ---------- 版面：三欄 → 兩欄 → 上下堆疊 ---------- */
+main { max-width: 1640px; padding: 22px 20px 56px; }
+.altar {
+  display: grid; gap: 20px; align-items: start;
+  grid-template-columns: minmax(280px, 310px) minmax(0, 1fr) minmax(300px, 340px);
+  grid-template-areas: "left center right";
+}
+.altar-left { grid-area: left; min-width: 0; }
+.altar-center { grid-area: center; min-width: 0; container: center / inline-size; }
+.altar-right { grid-area: right; min-width: 0; }
+.altar .panel { margin-bottom: 20px; }
+
+/* ---------- 金框面板 ---------- */
+.panel.ornate {
+  border: 1px solid var(--gold-line); border-radius: 6px; padding: 22px;
+  background:
+    url("../img/deco/corner-tl.svg") left 5px top 5px / 44px no-repeat,
+    url("../img/deco/corner-tr.svg") right 5px top 5px / 44px no-repeat,
+    url("../img/deco/corner-bl.svg") left 5px bottom 5px / 44px no-repeat,
+    url("../img/deco/corner-br.svg") right 5px bottom 5px / 44px no-repeat,
+    var(--ornate-bg);
+  box-shadow: inset 0 0 0 4px var(--ornate-edge), inset 0 0 0 5px var(--gold-faint), var(--shadow);
+}
+.panel.ornate::before { display: none; }
+.panel-title {
+  text-align: center; margin: -6px 0 14px; padding: 0 30px 10px;
+  border-bottom: 1px solid var(--gold-faint);
+  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent) bottom / 60% 1px no-repeat;
+}
+.panel-title h2 { margin: 0; font-size: 1.3rem; letter-spacing: .2em; font-family: "Noto Serif TC", var(--serif); }
+.panel > .panel-title h2::before { content: none; }
+.panel-title .en { display: block; margin: 0; font-size: .82rem; }
+.panel > h2 .en, .journal-head h2 .en, .daily-info h2 .en { font-size: .62em; }
+
+/* ---------- 左側：占卜儀式 ---------- */
+.field-title { font-size: 1rem; color: var(--gold-2); letter-spacing: .1em; margin: 16px 0 8px; font-family: "Noto Serif TC", var(--serif); }
+.field-title:first-of-type { margin-top: 0; }
+.segmented { max-width: none; border-radius: 8px; border-color: var(--gold-line); }
+.segmented button { border-radius: 6px; line-height: 1.25; padding: 4px; font-family: var(--serif); }
+.segmented button .en { display: block; margin: 0; font-size: .68rem; color: inherit; opacity: .8; }
+#question { margin: 10px 0 8px; border-color: var(--gold-line); border-radius: 6px; }
+.examples button { border-radius: 6px; }
+.altar-left .examples { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.altar-left .examples button { min-height: 40px; font-size: .9rem; padding: 6px 12px; }
+
+.recommend {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto;
+  gap: 6px 12px; align-items: center; margin: 0 0 10px; padding: 10px 12px;
+  border-radius: 8px; border: 1px solid var(--gold-line);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 18%, transparent), color-mix(in srgb, var(--gold) 4%, transparent));
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--gold) 12%, transparent), 0 0 14px color-mix(in srgb, var(--gold) 12%, transparent);
+}
+.recommend .spread-map { grid-row: 1 / 3; }
+.recommend .btn { justify-self: start; min-height: 40px; padding: 4px 14px; font-size: .85rem; border-radius: 6px; }
+.recommend-text strong { font-family: "Noto Serif TC", var(--serif); letter-spacing: .06em; }
+
+/* 牌陣縮圖（依 spreads.js 的格線位置畫成小方塊） */
+.spread-map-grid {
+  --mw: 5px; --mh: 8px;
+  display: grid; grid-template-columns: repeat(var(--mc), var(--mw)); grid-template-rows: repeat(var(--mr), var(--mh));
+  gap: 2px; justify-content: center; align-content: center;
+}
+.spread-map-grid i { display: block; background: var(--gold); border-radius: 1px; opacity: .85; }
+.spread-map-grid i.cross { transform: rotate(90deg); opacity: .6; }
+.spread-map.big {
+  display: grid; place-items: center; width: 62px; height: 70px; border-radius: 6px;
+  border: 1px solid var(--gold-line);
+  background: radial-gradient(ellipse at 50% 40%, #4b2672, #2b1446 60%, #190b2b);
+  box-shadow: inset 0 0 0 2px #1a0c2c, inset 0 0 0 3px rgba(216, 182, 110, .35);
+}
+.spread-map.big .spread-map-grid { --mw: 7px; --mh: 11px; }
+.spread-map.big .spread-map-grid i { background: #e6cf93; }
+
+.spread-list { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.altar-left .spread-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.spread-btn {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 8px; align-items: center;
+  border-radius: 6px; padding: 8px; line-height: 1.35;
+}
+.spread-btn > strong, .spread-btn > small { grid-column: 2; }
+.spread-btn > .spread-map-grid { grid-row: 1 / 3; grid-column: 1; }
+.spread-btn strong { font-family: var(--serif); font-size: .92rem; }
+.spread-btn small { font-size: .76rem; }
+.spread-btn small .en { margin: 0; font-size: .95em; }
+
+.settings { margin: 4px 0 12px; padding: 4px 12px; border-radius: 8px; border: 1px solid var(--gold-faint); background: color-mix(in srgb, var(--bg) 35%, transparent); }
+.switch { gap: 12px; min-height: 44px; line-height: 1.3; }
+.switch .en { font-size: .7rem; }
+.switch-input {
+  appearance: none; -webkit-appearance: none; flex: none; position: relative; margin: 0; cursor: pointer;
+  width: 42px !important; height: 24px !important; border-radius: 999px;
+  border: 1px solid var(--gold-line); background: color-mix(in srgb, var(--bg) 80%, #000);
+  transition: background .25s, border-color .25s;
+}
+.switch-input::before {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--muted); transition: transform .25s, background .25s;
+}
+.switch-input:checked { background: color-mix(in srgb, var(--gold) 45%, transparent); border-color: var(--gold); }
+.switch-input:checked::before { transform: translateX(18px); background: var(--gold-2); box-shadow: 0 0 8px var(--gold); }
+.switch-input:disabled { opacity: .6; cursor: not-allowed; }
+
+.setup .actions { display: block; }
+.btn.big {
+  display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 12px;
+  width: 100%; min-height: 60px; padding: 8px 16px; border-radius: 8px; line-height: 1.25;
+  font-family: "Noto Serif TC", var(--serif); font-size: 1.1rem; letter-spacing: .14em;
+  box-shadow: inset 0 0 0 2px rgba(255, 244, 210, .45), inset 0 0 0 3px rgba(120, 84, 30, .5), 0 6px 20px rgba(184, 149, 74, .35);
+}
+.btn.big .icon { grid-row: 1 / 3; width: 30px; height: 30px; }
+.btn.big .en { display: block; margin: 0; font-size: .72rem; color: inherit; opacity: .78; letter-spacing: .08em; }
+
+/* ---------- 中央：木桌、紫絨桌布、星盤 ---------- */
+.altar-table {
+  position: relative; padding: 16px; border-radius: 10px; overflow: hidden;
+  border: 1px solid rgba(216, 182, 110, .3);
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(120, 70, 30, .35), transparent 70%),
+    repeating-linear-gradient(92deg, rgba(255, 220, 170, .025) 0 3px, transparent 3px 11px),
+    linear-gradient(160deg, #2a1a10, #140c08 70%);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, .75), 0 14px 34px rgba(0, 0, 0, .5);
+}
+/* 燭光：牌桌兩角暖色光暈，緩慢明滅 */
+.altar-table::before, .altar-table::after {
+  content: ""; position: absolute; z-index: 0; width: 260px; height: 260px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 178, 92, .26), rgba(255, 150, 60, .08) 40%, transparent 68%);
+  animation: candle 3.4s ease-in-out infinite alternate;
+}
+.altar-table::before { left: -90px; top: -70px; }
+.altar-table::after { right: -100px; bottom: 30%; animation-delay: -1.6s; }
+.altar-table > * { position: relative; z-index: 1; }
+
+.table-banner {
+  width: fit-content; max-width: 94%; margin: 0 auto -20px; padding: 8px 46px 9px; text-align: center; z-index: 3;
+  border: 1px solid #d8b66e; border-radius: 4px;
+  background: linear-gradient(180deg, #2c1e34, #160f1e);
+  box-shadow: inset 0 0 0 3px #160f1e, inset 0 0 0 4px rgba(216, 182, 110, .4), 0 8px 18px rgba(0, 0, 0, .55);
+}
+.table-banner::before, .table-banner::after {
+  content: "❖"; position: absolute; top: 50%; translate: 0 -50%; color: #d8b66e; font-size: .9rem; opacity: .85;
+}
+.table-banner::before { left: 16px; }
+.table-banner::after { right: 16px; }
+.table-banner h2 { margin: 0; font-size: 1.3rem; letter-spacing: .16em; font-family: "Noto Serif TC", var(--serif); color: #f5e6b8; }
+.table-banner .en { display: block; margin: 0; font-size: .85rem; color: #cdbf9c; }
+
+.velvet {
+  position: relative; min-height: 440px; padding: 48px 20px 24px; border-radius: 8px;
+  container: velvet / inline-size;
+  background:
+    url("../img/deco/star-wheel.svg") center 56% / min(94%, 600px) no-repeat,
+    radial-gradient(ellipse 65% 55% at 50% 48%, rgba(140, 86, 196, .3), transparent 72%),
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 6px),
+    radial-gradient(ellipse at 50% 40%, #4b2672, #2b1446 58%, #190b2b);
+  box-shadow:
+    inset 0 0 0 7px #1a0c2c, inset 0 0 0 8px rgba(216, 182, 110, .75),
+    inset 0 0 0 12px #1a0c2c, inset 0 0 0 13px rgba(216, 182, 110, .3),
+    inset 0 0 90px rgba(8, 2, 18, .85), 0 10px 26px rgba(0, 0, 0, .6);
+}
+.velvet::after {
+  content: ""; position: absolute; inset: 20px; border: 1px dashed rgba(216, 182, 110, .22); border-radius: 4px; pointer-events: none;
+}
+.velvet > * { position: relative; z-index: 1; }
+
+.velvet .ritual { background: radial-gradient(ellipse 48% 40% at 50% 58%, rgba(220, 195, 135, .14), transparent); }
+.velvet .board { --cw: clamp(78px, 17cqi, 124px); margin-top: 18px; }
+.velvet .board.spread-celtic { --cw: clamp(62px, 15cqi, 112px); row-gap: 20px; }
+.velvet .board.spread-relationship, .velvet .board.spread-choice, .velvet .board.spread-cross { --cw: clamp(70px, 16cqi, 116px); }
+.board.preview .placeholder { opacity: .8; background: rgba(20, 8, 34, .45); }
+.placeholder { border-color: rgba(216, 182, 110, .7); }
+.ph-num { font-family: var(--en-font); color: #e6cf93; }
+.pos-label { color: #e6d8b8; font-family: var(--serif); font-size: .82rem; letter-spacing: .04em; text-shadow: 0 1px 3px rgba(0, 0, 0, .8); }
+.pos-card { font-size: .76rem; line-height: 1.2; color: #cdbf9c; font-family: var(--serif); margin-top: -4px; text-align: center; }
+.slot.cross .pos-card { display: none; }
+.slot.selected .tcard { filter: drop-shadow(0 0 12px rgba(245, 226, 170, .85)); }
+.board-hint { text-align: center; margin: 12px 0 0; font-size: .88rem; }
+
+/* 浮動說明框 */
+.callout {
+  position: absolute; z-index: 5; width: 260px; padding: 14px 16px 12px;
+  border: 1px solid #d8b66e; border-radius: 6px;
+  background: linear-gradient(180deg, rgba(38, 27, 50, .97), rgba(20, 14, 30, .98));
+  box-shadow: inset 0 0 0 3px #150e1e, inset 0 0 0 4px rgba(216, 182, 110, .35), 0 14px 30px rgba(0, 0, 0, .6);
+  animation: fade .3s ease;
+}
+.callout.docked { position: relative; width: auto; max-width: 440px; margin: 16px auto 0; }
+.callout-close {
+  position: absolute; top: 2px; right: 4px; min-width: 36px; min-height: 36px;
+  background: none; border: none; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.callout-close:hover { color: var(--gold-2); }
+.callout-pos { margin: 0 0 2px; color: var(--gold); font-size: .85rem; letter-spacing: .06em; }
+.callout-name { margin: 0 0 4px; padding-right: 20px; font-family: "Noto Serif TC", var(--serif); font-size: 1.12rem; color: var(--gold-2); line-height: 1.4; }
+.callout-name .en { display: block; margin: 0; }
+.callout-name .orient { font-size: .72rem; margin-left: 0; }
+.callout-kw { margin: 4px 0 6px; font-size: .9rem; }
+.callout-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.callout-actions .link { min-height: 32px; text-align: left; }
+
+/* 儀式控制台 */
+.altar-controls {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 18px; align-items: center;
+  margin-top: 14px; padding: 12px 16px; border-radius: 8px;
+  border: 1px solid rgba(216, 182, 110, .5);
+  background: linear-gradient(180deg, rgba(36, 24, 18, .96), rgba(18, 12, 10, .96));
+  box-shadow: inset 0 0 0 3px #140d09, inset 0 0 0 4px rgba(216, 182, 110, .2);
+}
+.controls-title { grid-column: 1 / -1; margin: 0; color: var(--gold-2); font-family: "Noto Serif TC", var(--serif); letter-spacing: .14em; }
+.controls-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ctrl {
+  display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 6px 12px;
+  border-radius: 6px; border: 1px solid rgba(216, 182, 110, .5);
+  background: linear-gradient(180deg, rgba(64, 44, 30, .85), rgba(30, 20, 14, .92));
+  color: #f5e6b8; font: inherit; font-size: .92rem; line-height: 1.2; text-align: left; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 230, 180, .12);
+  transition: border-color .25s, box-shadow .25s, opacity .25s;
+}
+.ctrl .icon { width: 22px; height: 22px; color: #e6cf93; }
+.ctrl .en { display: block; margin: 0; font-size: .68rem; color: #bfb08f; }
+.ctrl:hover:not(:disabled) { border-color: #f0dba0; box-shadow: 0 0 14px rgba(216, 182, 110, .4); }
+.ctrl:disabled { opacity: .4; cursor: default; }
+.deck-status { display: flex; align-items: center; gap: 14px; }
+.deck-stack {
+  width: 38px; height: 54px; flex: none; margin: 6px 6px 0 0; border-radius: 4px; rotate: -6deg;
+  border: 1px solid #d8b66e;
+  background: radial-gradient(circle, rgba(245, 226, 170, .35), transparent 40%), linear-gradient(165deg, #33265e, #181331);
+  box-shadow: 3px -3px 0 -1px #241a44, 3px -3px 0 0 rgba(216, 182, 110, .55), 6px -6px 0 -1px #241a44, 6px -6px 0 0 rgba(216, 182, 110, .35);
+}
+.deck-status p { margin: 0; line-height: 1.4; font-size: .88rem; }
+.deck-status strong { color: var(--gold-2); font-family: "Noto Serif TC", var(--serif); font-weight: 600; letter-spacing: .06em; }
+.deck-status .en { display: block; margin: 0; }
+.deck-count { display: block; color: var(--gold); }
+
+@container center (max-width: 760px) {
+  .altar-controls { grid-template-columns: minmax(0, 1fr); }
+  .ctrl { flex: 1 1 calc(33% - 8px); justify-content: center; }
+}
+
+/* 完整解讀 */
+.result .panel { margin-top: 20px; }
+.result .entry { background: color-mix(in srgb, var(--bg) 45%, transparent); border-radius: 6px; }
+
+/* ---------- 右側：牌義與啟示 ---------- */
+.codex-hint { margin-bottom: .6em; }
+.codex-now { margin: 0 0 8px; text-align: center; color: var(--gold-2); font-family: "Noto Serif TC", var(--serif); letter-spacing: .06em; }
+.codex-now .en { display: block; margin: 0; }
+.codex-card { display: flex; justify-content: center; margin: 4px 0 12px; }
+.codex-card .tcard { --cw: 150px; }
+.codex-body .card-title { text-align: center; margin-bottom: .1em; }
+.codex-meta { text-align: center; color: var(--muted); font-size: .85rem; margin-bottom: .5em; }
+.codex-body .keywords, .codex-body .verdict { justify-content: center; text-align: center; }
+.codex-sub {
+  margin: 14px 0 6px; padding-top: 10px; font-size: .98rem; color: var(--gold-2); letter-spacing: .08em;
+  border-top: 1px solid var(--gold-faint); font-family: "Noto Serif TC", var(--serif);
+}
+.codex-sub .en { font-size: .72em; }
+.codex-body .topic { margin-bottom: .5em; }
+.codex-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 14px; }
+.codex-actions.done { margin-top: 8px; }
+.codex-actions .btn { border-radius: 6px; padding: 8px 6px; line-height: 1.3; letter-spacing: .04em; }
+.codex-actions .btn .en { display: block; margin: 0; font-size: .68rem; }
+.pos-list { margin: 0; padding-left: 1.7em; display: grid; gap: 6px; }
+.pos-list li::marker { color: var(--gold); font-family: var(--en-font); }
+.pos-list b { color: var(--gold-2); font-weight: 600; margin-right: .5em; font-family: var(--serif); }
+.pos-list span { color: var(--muted); font-size: .9rem; }
+
+/* 每日一牌在右欄：翻開後改成上下排列 */
+.altar-right .panel.daily.open { flex-direction: column; align-items: center; text-align: center; }
+.altar-right .panel.daily.open #daily-text .keywords { justify-content: center; }
+.panel.daily.ornate { padding: 18px 20px; }
+
+/* 圖鑑、紀錄、測驗頁沿用新面板 */
+#view-library .panel, #view-journal .panel { max-width: 1180px; margin-left: auto; margin-right: auto; }
+.chip .en { margin-left: .2em; color: inherit; opacity: .75; font-size: .75em; }
+.chip { border-radius: 6px; }
+
+@keyframes candle { from { opacity: .65; scale: 1; } to { opacity: 1; scale: 1.06; } }
+
+/* ---------- 寬度調整 ---------- */
+@media (max-width: 1279px) {
+  .altar { grid-template-columns: minmax(280px, 320px) minmax(0, 1fr); grid-template-areas: "left center" "right center"; }
+  .header-search { display: none; }
+  .site-header { grid-template-columns: auto 1fr auto auto; }
+  .tabs { justify-self: end; }
+}
+@media (max-width: 1099px) {
+  .tab, .nav-link { min-width: 70px; padding: 6px; }
+  .tab .en, .nav-link .en, .brand-sub-zh { display: none; }
+  .logo { font-size: 1.5rem; letter-spacing: .18em; }
+  .brand-emblem { width: 48px; height: 48px; }
+}
+@media (max-width: 899px) {
+  .altar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "left" "center" "right"; }
+  .altar-left .examples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .altar-left .spread-list { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .site-header { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px 2px; padding: 6px 10px 4px; }
+  .brand { grid-column: 1 / 5; }
+  .theme-toggle { grid-column: 5; justify-self: end; font-size: .78rem; padding: 4px 8px; }
+  .tabs { grid-column: 1 / 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-self: stretch; }
+  .nav-link { grid-column: 5; border-left: none; border-radius: 6px; }
+  .tab, .nav-link { min-width: 0; min-height: 54px; padding: 4px 2px; }
+  .tab .icon, .nav-link .icon { width: 22px; height: 22px; margin: 0; }
+  .tab-zh { font-size: .8rem; letter-spacing: 0; white-space: nowrap; }
+  .brand-emblem { width: 36px; height: 36px; }
+  .logo { font-size: 1.25rem; }
+  .brand-sub { font-size: .7rem; }
+  .altar-right .panel.daily.open { flex-direction: row; align-items: flex-start; text-align: left; }
+  .altar-right .panel.daily.open #daily-text .keywords { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  main { padding: 12px 12px 48px; }
+  .site-header { justify-content: stretch; }
+  .panel.ornate { padding: 16px 14px; background-size: 30px, 30px, 30px, 30px, auto; }
+  .panel-title { margin: -4px 0 10px; padding-bottom: 6px; }
+  .panel-title h2 { font-size: 1.12rem; display: inline; }
+  .panel-title .en { display: inline; margin-left: .5em; }
+  .setup .field-title { margin: 10px 0 6px; font-size: .95rem; }
+  .setup #ask-title { margin-top: 0; }
+  /* 範例改成一列左右滑，讓「洗牌，開始占卜」留在第一個畫面 */
+  .altar-left .examples { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: thin; }
+  .altar-left .examples button { flex: none; white-space: nowrap; }
+  .spread-map.big { width: 48px; height: 56px; }
+  .spread-map.big .spread-map-grid { --mw: 5px; --mh: 8px; }
+  .settings { margin-bottom: 10px; }
+  .btn.big { min-height: 54px; }
+  .altar-table { padding: 10px; }
+  .table-banner { padding: 6px 30px 7px; }
+  .table-banner::before { left: 9px; }
+  .table-banner::after { right: 9px; }
+  .table-banner h2 { font-size: 1.08rem; }
+  .velvet { padding: 42px 12px 18px; min-height: 360px; }
+  .velvet::after { inset: 16px; }
+  .velvet .board.spread-celtic { --cw: 124px; margin: 12px -12px 8px; }
+  .altar-controls { padding: 10px; }
+  .ctrl { padding: 6px 8px; gap: 6px; font-size: .85rem; }
+  .ctrl .en { display: none; }
+  .codex-actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .theme-toggle { font-size: .72rem; padding: 4px 6px; }
+}
