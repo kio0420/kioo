@@ -1,6 +1,6 @@
 import { h } from '../../../src/ui/dom';
 import {
-  averageSupport, isDirect, systemOf, winLine, campaignEffect, cancelElection, campaignIn, campSeats, canAffordStop, CONFIG, createNation, groupEntries, ISSUE_IDS, issueBoost, BLOCS, majorityOf, totalSeats, polls, POLLSTERS,
+  averageSupport, isDirect, systemOf, winLine, campaignEffect, cancelElection, campaignIn, campSeats, canAffordStop, CONFIG, createNation, groupEntries, nationOf, ISSUE_IDS, issueBoost, BLOCS, majorityOf, totalSeats, polls, POLLSTERS,
   PLATFORM_LIMIT, playTactic, projectedShare, promiseCost, rallyBonus, RIVALS, setPlatform, sharesByDistrict, stopsLeft, tacticBlock, TACTICS,
 } from '../engine';
 import type { ElectionResult, GameState, GroupId, PartyId, PollsterId, Tactic, TacticId } from '../engine';
@@ -32,14 +32,33 @@ const standing = (share: number) => {
 const percent = (n: number) => `${n.toFixed(1)}%`;
 
 /** 選區地圖。shares 沒有的選區顯示為尚未開票。 */
-export function districtMap(seed: number, onPick?: (id: string) => void) {
-  const nation = createNation(seed);
-  const { viewBox, districts } = drawMap(seed, nation.length);
+export function districtMap(state: GameState, onPick?: (id: string) => void) {
+  const nation = nationOf(state);
+  const base = createNation(state.seed);
+  const war = state.ext?.war;
+  const gained = war?.gained ?? [];
+  const { viewBox, districts } = drawMap(state.seed, base.length, gained.length);
+  const cellOf = (id: string) => {
+    const i = base.findIndex((d) => d.id === id);
+    return districts[i >= 0 ? i : base.length + gained.findIndex((t) => t.id === id)];
+  };
   const svg = node('svg', { viewBox, class: 'map', role: 'group', 'aria-label': '選區地圖' });
   // 文字放在最上層，才不會被隔壁選區蓋住。
   const labels = node('g', { class: 'labels', 'aria-hidden': 'true' });
-  const areas = new Map(nation.map((d, i) => {
-    const { path, center } = districts[i];
+  // 戰爭割讓的選區畫成灰色，留在地圖上提醒失去的土地。
+  for (const id of war?.lost ?? []) {
+    const d = base.find((x) => x.id === id);
+    if (!d) continue;
+    const { path, center } = cellOf(id);
+    const area = node('g', { class: 'area ceded', 'aria-label': `${d.name}，已割讓` });
+    area.append(node('path', { d: path }));
+    svg.append(area);
+    const label = node('g', { class: 'ceded' });
+    label.append(node('text', { x: center[0], y: center[1] - 1, class: 'map-name' }, d.name), node('text', { x: center[0], y: center[1] + 13, class: 'map-value' }, '已割讓'));
+    labels.append(label);
+  }
+  const areas = new Map(nation.map((d) => {
+    const { path, center } = cellOf(d.id);
     const value = node('text', { x: center[0], y: center[1] + 13, class: 'map-value' });
     const area = node('g', { class: 'area' });
     const label = node('g', {});
@@ -158,7 +177,7 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
   const left = stopsLeft(state);
   let selected = initial;
   const detail = h('div', { class: 'district', role: 'status' });
-  const map = districtMap(state.seed, pick);
+  const map = districtMap(state, pick);
   const visitLabel = left === 0 ? '行程已滿' : canAffordStop(state) ? `花 ${CONFIG.campaign.stopCost} 去拜票` : '資金不足';
   const plays = campaign.hand.map((id) => {
     const button = h('button', { type: 'button', class: 'primary', onclick: () => update(playTactic(state, id, selected), selected) });
@@ -262,7 +281,7 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
 
 /** 開票：各區依序亮起，最後公布席次。 */
 export function electionNight(state: GameState, result: ElectionResult): HTMLElement {
-  const map = districtMap(state.seed);
+  const map = districtMap(state);
   const order = [...map.nation].sort((a, b) => a.weight - b.weight);
   const total = h('p', { class: 'big' });
   const note = h('p', { class: 'finding', role: 'status' });

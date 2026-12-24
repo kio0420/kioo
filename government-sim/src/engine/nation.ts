@@ -2,9 +2,7 @@ import { CONFIG } from './config';
 import { nextRandom } from './rng';
 import { mixOf } from './people';
 import { groupEntries } from './types';
-import type { BaseGroupId, GameState, GroupId } from './types';
-
-type DistrictKind = 'capital' | 'industry' | 'farm' | 'campus' | 'port' | 'suburb';
+import type { BaseGroupId, DistrictKind, GameState, GroupId } from './types';
 
 export interface District {
   id: string;
@@ -19,7 +17,7 @@ export interface District {
 }
 
 const even: Record<BaseGroupId, number> = { labor: 1, middle: 1, youth: 1, rural: 1, public: 1, business: 1 };
-const MIX: Record<DistrictKind, Record<BaseGroupId, number>> = {
+export const MIX: Record<DistrictKind, Record<BaseGroupId, number>> = {
   capital: { ...even, middle: 1.5, public: 2, rural: 0.1 },
   industry: { ...even, labor: 1.8, rural: 0.4 },
   farm: { ...even, rural: 3.5, middle: 0.6, business: 0.4 },
@@ -44,6 +42,21 @@ export function createNation(seed: number): District[] {
   return DISTRICTS.map(({ name, kind }, i) => ({
     id: `d${i}`, name, kind, weight: (raw[i] / total) * 100, mix: MIX[kind], bias: (random() * 2 - 1) * MAX_BIAS,
   }));
+}
+
+/**
+ * 這一局目前的選區：對外戰爭失去的選區拿掉，得到的領土變成新選區，選票比例重新算到合計 100。
+ * 沒有領土變動時和 createNation 完全一樣。
+ */
+export function nationOf(state: GameState): District[] {
+  const base = createNation(state.seed);
+  const war = state.ext?.war;
+  if (!war || (war.lost.length === 0 && war.gained.length === 0)) return base;
+  const kept = base.filter((d) => !war.lost.includes(d.id));
+  const added: District[] = war.gained.map((t) => ({ id: t.id, name: t.name, kind: t.kind, weight: t.weight, mix: MIX[t.kind], bias: t.bias }));
+  const all = [...kept, ...added];
+  const total = all.reduce((sum, d) => sum + d.weight, 0);
+  return all.map((d) => ({ ...d, weight: (d.weight / total) * 100 }));
 }
 
 /** 第 n 次到同一區拜票增加的百分點，逐次遞減。 */

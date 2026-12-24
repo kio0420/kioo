@@ -151,7 +151,7 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && listOf(v.eventModifiers, (x) => isDict(x) && isStr(x.tag) && isNum(x.multiplier) && isNum(x.until))
     && knownIds(v.passedLaws) && knownIds(v.proposals) && isDict(v.cooldown) && Object.values(v.cooldown).every(isNum)
     && isNum(v.lastElection) && (v.electionMonth === null || isNum(v.electionMonth)) && isNum(v.electionPenalty)
-    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'bankrupt' || v.outcome === 'revolution' || v.outcome === 'coup' || v.outcome === 'complete' || v.outcome === 'ousted')
+    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'bankrupt' || v.outcome === 'revolution' || v.outcome === 'coup' || v.outcome === 'complete' || v.outcome === 'ousted' || v.outcome === 'surrender')
     && listOf(v.history, (x) => isDict(x) && isNum(x.month) && listOf(x.picks, isStr) && isNum(x.support)
       && isDict(x.stats) && Object.values(x.stats).every(isNum) && listOf(x.rejected, isStr) && listOf(x.decisions, isStr)
       && listOf(x.news, isNews) && (x.election === undefined || (isDict(x.election) && typeof x.election.won === 'boolean' && isNum(x.election.share))))
@@ -175,6 +175,13 @@ function isExt(v: unknown): boolean {
   if (office !== undefined && !(isDict(office) && [office.size, office.cap, office.bypass, office.resentment, office.flattery, office.exposure, office.ledger].every(isNum)
     && typeof office.impeach === 'boolean' && isDict(office.flags) && listOf(office.used, isStr)
     && listOf(office.aides, (a) => isDict(a) && isStr(a.name) && isStr(a.role) && [a.loyalty, a.ambition, a.integrity].every(isNum)))) return false;
+  const w = v.war;
+  const KINDS = ['capital', 'industry', 'farm', 'campus', 'port', 'suburb'];
+  if (w !== undefined && !(isDict(w) && [w.tension, w.weariness, w.casualties, w.revanch, w.refugees, w.demob, w.glow, w.truces, w.wars, w.ended].every(isNum)
+    && isDict(w.flags) && listOf(w.lost, isStr) && (w.delay === null || (isDict(w.delay) && isNum(w.delay.term) && isNum(w.delay.months)))
+    && listOf(w.gained, (t) => isDict(t) && isStr(t.id) && isStr(t.name) && KINDS.includes(t.kind as string) && [t.weight, t.bias, t.resistance, t.since].every(isNum))
+    && (w.war === null || (isDict(w.war) && isStr(w.war.enemy) && ['status', 'claim', 'concede', 'regime'].includes(w.war.goal as string)
+      && [w.war.rung, w.war.front, w.war.foe, w.war.pride, w.war.start, w.war.casualties, w.war.shrunk, w.war.talks, w.war.holding].every(isNum) && typeof w.war.moved === 'boolean')))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))

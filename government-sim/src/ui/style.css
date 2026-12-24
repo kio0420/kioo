@@ -177,6 +177,7 @@ dialog::backdrop { background: rgb(4 9 24 / .75); }
 .map text { text-anchor: middle; pointer-events: none; fill: #0b1530; font-weight: 700; }
 .map-name { font-size: 13px; } .map-value { font-size: 14px; }
 .pending text, .safe text { fill: #fff; }
+.ceded { --fill: #4a4f5c; } .ceded path { fill: #4a4f5c; opacity: .75; stroke-dasharray: 5 3; } .ceded text { fill: #c9ccd6; }
 .legend { display: flex; justify-content: center; gap: 18px; font-size: .9rem; color: var(--muted); }
 .legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--fill); margin-right: 6px; vertical-align: -2px; }
 .district { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--raised); border-radius: 10px; padding: 12px 14px; min-height: 76px; }

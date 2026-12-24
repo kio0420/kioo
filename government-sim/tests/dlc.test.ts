@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   armsAct, armsBlock, armsOf, coupFactor, createGame, dip, drawProposals, eventChoices, LEADER_IDS, LEADERS, NEIGHBORS, officeAct, officeBlock, officeDrag, officeMoves, officeOf, officeVotes,
   opOdds, resolveEvent, SCENARIO_IDS, SCENARIOS, sendEnvoy, settleMonth, signal, totalForce,
+  campaignEffect, createNation, electionDelay, endWar, foeEstimate, nationOf, startWar, talksOdds, warAct, warBlock, warCoupFactor, warOf,
 } from '../src/engine';
-import type { DlcEvent, GameState, Policy } from '../src/engine';
+import type { DlcEvent, GameState, News, Policy } from '../src/engine';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS } from '../src/ui/content';
 import { dlcEventText, dlcNewsText, dlcSource } from '../src/ui/dlc-text';
 import { eventText, newsText } from '../src/ui/events-text';
@@ -27,7 +28,7 @@ function play(state: GameState, months: number, policies: Policy[] = POLICIES, p
 describe('DLC 骨架', () => {
   it('沒開 DLC、或只開還沒做好的 DLC，不建立 DLC 狀態，也抽不到 DLC 卡', () => {
     expect(createGame({ seed: 3, politics: true }).ext).toBeUndefined();
-    expect(createGame({ seed: 3, politics: true, dlc: ['war', 'culture'] }).ext).toBeUndefined();
+    expect(createGame({ seed: 3, politics: true, dlc: ['culture', 'rivalry'] }).ext).toBeUndefined();
     expect(createGame({ seed: 3, dlc: ['diplomacy'] }).ext).toBeUndefined();
     const state = drawProposals(createGame({ seed: 3, politics: true }), POLICIES);
     expect(state.proposals.some((id) => POLICY_BY_ID.get(id)!.dlc)).toBe(false);
@@ -309,6 +310,141 @@ describe('總統／總理府秘書室', () => {
         if (state.ext!.office!.used.length === 0 && !officeBlock(state, 'speech')) state = officeAct(state, 'speech');
         state = play(state, 1, POLICIES, (_s, cards) => cards.filter((p) => p.dlc).concat(cards.filter((p) => !p.dlc)).slice(0, 4));
       }
+      state = drawProposals(state, POLICIES);
+      if (!state.outcome) expect(parseSave(serialize({ state, report: null, phase: 'choose' }), POLICY_IDS)?.state).toEqual(JSON.parse(JSON.stringify(state)));
+    }
+  });
+});
+
+describe('對外戰爭', () => {
+  const game = (dlc: DlcEvent['dlc'][] = ['war'], seed = 21) => createGame({ seed, politics: true, dlc });
+  const news = (): News[] => [];
+
+  it('邊境不夠緊張時不能開戰；開戰從外交施壓開始，花政治資本，團結效應讓信任上升', () => {
+    const state = game();
+    warOf(state).tension = 10;
+    expect(warBlock(state, 'declare-claim')).toBe('tension');
+    warOf(state).tension = 50;
+    state.politics!.capital = 10;
+    const next = warAct(state, 'declare-claim');
+    const war = warOf(next).war!;
+    expect([war.rung, war.goal, war.front]).toEqual([1, 'claim', 0]);
+    expect(next.politics!.capital).toBe(7);
+    expect(warBlock(next, 'declare-status')).toBe('unavailable');
+    expect(warBlock(next, 'escalate')).toBe('done');
+  });
+
+  it('升級後戰線會動、有傷亡、厭戰上升；每月只能升降一次', () => {
+    let state = game();
+    startWar(state, 'status', 4, news());
+    const before = warOf(state).war!.front;
+    state = play(state, 3);
+    const w = warOf(state);
+    if (w.war) {
+      expect(w.war.front).not.toBe(before);
+      expect(w.war.casualties).toBeGreaterThan(0);
+    }
+    expect(w.casualties).toBeGreaterThan(0);
+    expect(w.weariness).toBeGreaterThan(0);
+  });
+
+  it('敵方戰力只看得到估計區間；情報透明度越高區間越窄', () => {
+    const state = game();
+    startWar(state, 'regime', 3, news());
+    const [lo, hi] = foeEstimate(state);
+    expect(hi - lo).toBeGreaterThan(40);
+    expect(talksOdds(state)).toBeGreaterThanOrEqual(0.05);
+    expect(talksOdds(state)).toBeLessThanOrEqual(0.9);
+  });
+
+  it('打輸割地：選區變少、市長跟著消失、難民與收復失土運動出現；選票比例仍合計 100', () => {
+    const state = game();
+    startWar(state, 'status', 3, news());
+    endWar(state, 'defeat', news());
+    const w = warOf(state);
+    expect(w.lost).toHaveLength(1);
+    expect(w.war).toBeNull();
+    const nation = nationOf(state);
+    expect(nation).toHaveLength(11);
+    expect(nation.some((d) => d.id === w.lost[0])).toBe(false);
+    expect(state.politics!.regions.mayors[w.lost[0]]).toBeUndefined();
+    expect(nation.reduce((sum, d) => sum + d.weight, 0)).toBeCloseTo(100, 8);
+    expect(w.refugees).toBeGreaterThan(0);
+    expect(w.revanch).toBeGreaterThan(0);
+    // 再打贏一場以收復為目標的戰爭，失土回來。
+    startWar(state, 'claim', 3, news());
+    endWar(state, 'victory', news());
+    expect(warOf(state).lost).toHaveLength(0);
+    expect(nationOf(state)).toEqual(createNation(state.seed));
+  });
+
+  it('打贏奪回爭議地：多一個傾向在野的新選區，拉低全國得票率', () => {
+    const state = game();
+    const before = campaignEffect(state).local;
+    startWar(state, 'claim', 3, news());
+    endWar(state, 'victory', news());
+    const w = warOf(state);
+    expect(w.gained).toHaveLength(1);
+    expect(nationOf(state)).toHaveLength(13);
+    expect(state.politics!.regions.mayors[w.gained[0].id]).toBe('rival');
+    expect(campaignEffect(state).local).toBeLessThan(before);
+    expect(w.glow).toBeGreaterThan(0);
+  });
+
+  it('全面戰爭被打到底，就是「戰敗投降」，存檔讀得回來', () => {
+    let state = game();
+    startWar(state, 'status', 4, news());
+    warOf(state).war!.front = -99;
+    warOf(state).war!.foe = 200;
+    state = play(state, 1);
+    expect(state.outcome).toBe('surrender');
+    const report = { month: state.month - 1, votes: [], changes: [], news: [{ type: 'dlc' as const, dlc: 'war' as const, id: 'surrender', name: 'rival' }] };
+    expect(parseSave(serialize({ state, report, phase: 'report' }), POLICY_IDS)?.state.outcome).toBe('surrender');
+  });
+
+  it('打敗仗時政變機率變高；戰時延後大選只延這一屆', () => {
+    const state = game();
+    expect(warCoupFactor(state)).toBe(1);
+    startWar(state, 'status', 3, news());
+    warOf(state).war!.front = -70;
+    expect(warCoupFactor(state)).toBeGreaterThan(2);
+    warOf(state).delay = { term: state.lastElection, months: 6 };
+    expect(electionDelay(state)).toBe(6);
+    state.lastElection = 30;
+    expect(electionDelay(state)).toBe(0);
+  });
+
+  it('戰爭的每則事件都能處理，文字與選項數量一致', () => {
+    const ids = ['incident', 'casualties', 'pow', 'allystop', 'riot', 'defy', 'victory', 'terms', 'peace', 'mediate', 'occupy', 'surge', 'handwrit'];
+    for (const id of ids) {
+      const state = game(['diplomacy', 'war', 'arms', 'office']);
+      if (id !== 'incident') startWar(state, 'regime', 3, news());
+      if (id === 'riot') { endWar(state, 'victory', news(), true); state.politics!.events = []; }
+      const place = id === 'riot' ? warOf(state).gained[0]?.id : id === 'mediate' ? 'ocean' : warOf(state).war?.enemy ?? 'bay';
+      const event: DlcEvent = { kind: 'dlc', dlc: 'war', id, ...(place ? { place } : {}) };
+      state.politics!.events = [event];
+      const choices = eventChoices(state, event, INCIDENTS);
+      expect(choices.length).toBeGreaterThanOrEqual(2);
+      expect(dlcEventText(state, event).choices.length).toBe(choices.length);
+      for (const c of choices) {
+        resolveEvent(state, 0, c.id, INCIDENTS);
+        expect(dlcSource(`dlc-war-${id}-${c.id}`)).toBeTruthy();
+      }
+    }
+    for (const id of ['started', 'answered', 'backdown', 'talks-failed', 'victory', 'treaty', 'truce', 'defeat', 'surrender', 'gained', 'lost', 'recovered', 'returned']) {
+      expect(dlcNewsText('war', id, 'bay').title).not.toBe('對外戰爭');
+    }
+  });
+
+  it('四個 DLC 一起開、一開始就打仗，玩滿四年都正常，存檔讀得回來', () => {
+    for (const seed of [3, 4]) {
+      let state = game(['diplomacy', 'war', 'arms', 'office'], seed);
+      startWar(state, 'claim', 3, news());
+      for (let m = 0; m < 48 && !state.outcome; m++) {
+        if (warOf(state).war && !warBlock(state, 'talks') && m % 6 === 5) state = warAct(state, 'talks');
+        state = play(state, 1, POLICIES, (_s, cards) => cards.filter((p) => p.dlc).concat(cards.filter((p) => !p.dlc)).slice(0, 4));
+      }
+      for (const s of Object.values(state.stats)) expect(Number.isFinite(s)).toBe(true);
       state = drawProposals(state, POLICIES);
       if (!state.outcome) expect(parseSave(serialize({ state, report: null, phase: 'choose' }), POLICY_IDS)?.state).toEqual(JSON.parse(JSON.stringify(state)));
     }

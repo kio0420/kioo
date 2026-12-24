@@ -1,5 +1,5 @@
 import { dip } from '../engine';
-import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal } from '../engine';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
 
@@ -192,6 +192,132 @@ const ARMS_NEWS: Record<string, NewsDef> = {
   exaggerated: { title: '威脅評估被證實誇大', good: false, scene: 'surveillance', text: () => '一年前的最壞情境評估被證實誇大，在野黨說政府嚇唬人民來要預算。' },
 };
 
+export const WAR_GOAL_NAMES: Record<WarGoal, string> = { status: '恢復現狀', claim: '奪回爭議地', concede: '迫使對方讓步', regime: '推翻對方政權' };
+export const RUNG_NAMES = ['和平', '外交施壓', '封鎖', '有限衝突', '全面戰爭'];
+export const WAR_FLAG_NAMES: Record<WarFlag, string> = {
+  bonds: '戰爭債券', mobilize: '全民動員', censor: '戰時新聞管制', autonomy: '占領區自治', pension: '退伍軍人撫卹', inquiry: '戰爭罪行調查', rationing: '戰時配給',
+  martial: '戒嚴', reconstruct: '戰後重建', memorial: '國殤紀念日', refuge: '難民安置', volunteers: '國際志願軍', coalition: '戰時聯合內閣', wall: '邊境防禦工事', delay: '延後大選',
+};
+/** 敵國的名字：外交強化開著時是那個鄰國，否則是一個叫赤嶺的鄰國。 */
+export const enemyName = (id: WarEnemy | string | undefined) => (id && id in NEIGHBOR_NAMES ? NEIGHBOR_NAMES[id as NeighborId] : '赤嶺共和國');
+const enemy = enemyName;
+const territory = (s: GameState, id: string | undefined) => s.ext?.war?.gained.find((t) => t.id === id)?.name ?? '新領土';
+const WAR_EVENTS: Record<string, EventDef> = {
+  incident: {
+    kicker: '邊境衝突', sources: ['軍事報復', '海上封鎖', '外交抗議'],
+    of: () => ({
+      title: '邊境哨所遭到砲擊', scene: 'defense', text: `鄰國的砲彈落在我國的邊境哨所，兩名士兵受傷。對方說是我們先開火。`,
+      choices: [{ label: '軍事報復', note: '直接進入有限衝突。團結效應會讓信任先升，但戰爭就此開始。' }, { label: '海上封鎖', note: '從封鎖開始，經濟兩邊都受傷。' }, { label: '外交抗議', note: '邊境緊張下降，強硬派說你軟弱。' }],
+    }),
+  },
+  casualties: {
+    kicker: '前線傷亡', sources: ['公開悼念陣亡將士', '壓下傷亡數字', '誓言報復'],
+    of: (s, e) => ({
+      title: '前線一個營幾乎全滅', scene: 'army', text: `${enemy(e.place)}的反攻打穿了我軍的防線，陣亡名單一夜之間傳遍社群網站。目前累積傷亡 ${(s.ext?.war?.war?.casualties ?? 0).toLocaleString()} 人。`,
+      choices: [{ label: '公開悼念', note: '花一點錢照顧遺族，厭戰小降。' }, { label: '壓下傷亡數字', note: '厭戰降得多，但自由與制衡下降。' }, { label: '誓言報復', note: '升一級，對方也可能跟著升。' }],
+    }),
+  },
+  pow: {
+    kicker: '戰俘醜聞', sources: ['調查虐待戰俘', '掩蓋虐待戰俘', '從輕處分'],
+    of: () => ({
+      title: '虐待戰俘的照片曝光', scene: 'scandal', text: '一位士兵把戰俘營裡的照片傳給記者，國際媒體頭版刊出。',
+      choices: [{ label: '獨立調查', note: '制衡上升，將領不高興。' }, { label: '掩蓋', note: '信任下降。' }, { label: '從輕處分', note: '軍公教滿意，信任小降。' }],
+    }),
+  },
+  allystop: {
+    kicker: '盟友施壓', sources: ['聽盟友的話降級', '拒絕盟友', '拖延盟友'],
+    of: () => ({
+      title: '盟友要我們停火', scene: 'trade', text: '最重要的盟友公開表示「衝突已經失控」，要求我國把軍事行動降到封鎖以下。',
+      choices: [{ label: '照辦，降到封鎖', note: '信任小降，盟友關係保住。' }, { label: '拒絕', note: '盟友關係大跌。' }, { label: '口頭答應，實際拖延', note: '盟友不太高興，制衡小降。' }],
+    }),
+  },
+  riot: {
+    kicker: '占領區暴動', sources: ['鎮壓占領區', '對占領區讓步', '撤出占領區'],
+    of: (s, e) => ({
+      title: `${territory(s, e.place)}爆發暴動`, scene: 'protest', text: `${territory(s, e.place)}的居民包圍了新設的行政中心，要求「回到原本的國家」。`,
+      choices: [{ label: '鎮壓', note: '反抗下降，自由與國際聲望下降。' }, { label: '讓步', note: '反抗下降一些，軍公教不滿。' }, { label: '撤出', note: `放棄${territory(s, e.place)}，這個選區從地圖上消失。` }],
+    }),
+  },
+  defy: {
+    kicker: '將領抗命', sources: ['撤換抗命將領', '容忍抗命將領', '和將領妥協'],
+    of: () => ({
+      title: '前線司令拒絕撤退', scene: 'army', text: '前線司令接到撤退命令後公開回應：「我不會把士兵用命換來的土地交出去。」',
+      choices: [{ label: '撤換', note: '戰線後退一些，軍方忠誠下降。' }, { label: '容忍', note: '戰線往前推，制衡下降。' }, { label: '妥協', note: '花一點政治資本，軍方忠誠上升。' }],
+    }),
+  },
+  victory: {
+    kicker: '勝利在望', sources: ['提出嚴苛的和約', '提出寬大的和約'],
+    of: (s, e) => {
+      const goal = s.ext?.war?.war?.goal ?? 'status';
+      return {
+        title: `${enemy(e.place)}請求停戰`, scene: 'defense', text: `我軍守住了「${WAR_GOAL_NAMES[goal]}」的目標線，${enemy(e.place)}派出代表團，問我們要什麼條件。`,
+        choices: [{ label: '嚴苛的和約', note: '多拿賠款與土地，邊境之後仍然緊張。' }, { label: '寬大的和約', note: '國際聲望上升，邊境比較容易平靜下來。' }],
+      };
+    },
+  },
+  terms: {
+    kicker: '敵方開條件', sources: ['接受敵方條件', '拒絕敵方條件'],
+    of: (_s, e) => ({
+      title: `${enemy(e.place)}開出停戰條件`, scene: 'defense', text: `戰線被壓了三個月，${enemy(e.place)}要求割讓一個邊境選區並支付賠款，才願意停火。`,
+      choices: [{ label: '接受', note: '失去一個選區，國庫付賠款，難民湧入，收復失土的運動開始。' }, { label: '拒絕，繼續打', note: '信任下降。全面戰爭被打到底，就只能投降。' }],
+    }),
+  },
+  peace: {
+    kicker: '和談', sources: ['簽訂和約', '停戰不簽約', '繼續作戰'],
+    of: (s, e) => {
+      const front = s.ext?.war?.war?.front ?? 0;
+      const border = front >= 40 ? '依現在的戰線劃界，我國可以多一塊領土。' : front <= -40 ? '依現在的戰線劃界，我國要割讓一塊領土。' : '國界大致不變。';
+      return {
+        title: `和${enemy(e.place)}的和談有了結果`, scene: 'trade', text: `雙方代表在第三國談了幾個星期，終於擬出一份草案。${border}`,
+        choices: [{ label: '簽訂和約', note: border }, { label: '停戰但不簽約', note: '國界不變，但邊境會長期緊張，軍事威脅更常出現。' }, { label: '繼續作戰', note: '信任小降。' }],
+      };
+    },
+  },
+  mediate: {
+    kicker: '強權調停', sources: ['接受強權調停', '拒絕強權調停'],
+    of: (_s, e) => ({
+      title: `${power(e.place)}提議調停`, scene: 'trade', text: `${power(e.place)}的特使說，他們可以讓雙方坐下來談，「條件由兩國自己決定」。`,
+      choices: [{ label: '接受調停', note: '這個月就和談，對方的高估下降，成功機率高很多。' }, { label: '拒絕', note: `${power(e.place)}不太高興。` }],
+    }),
+  },
+  occupy: {
+    kicker: '占領地的去留', sources: ['併入占領地', '扶植新政府'],
+    of: (_s, e) => ({
+      title: `${enemy(e.place)}的舊政權垮了`, scene: 'institution', text: `我軍進入${enemy(e.place)}的首都。接下來要把這裡併入我國，還是扶植一個聽話的新政府？`,
+      choices: [{ label: '併入', note: '多一個選區，但居民不歡迎，反抗會持續好幾年。' }, { label: '扶植新政府', note: '它變成我國扶植的政權，當地的仇恨會累積。' }],
+    }),
+  },
+  surge: {
+    kicker: '戰時緊急採購', sources: ['戰時緊急採購', '不追加軍購'],
+    of: () => ({
+      title: '國防部要求追加預算', scene: 'defense', text: '前線的彈藥和裝備消耗比預期快，國防部要求一筆緊急採購，讓進行中的軍購提前交貨。',
+      choices: [{ label: '追加', note: '國庫 −5，進行中的軍購提前半年，陸軍與整備回升。' }, { label: '不追加', note: '穩定小降。' }],
+    }),
+  },
+  handwrit: {
+    kicker: '手令指揮前線', sources: ['用手令指揮前線', '交給將領指揮'],
+    of: () => ({
+      title: '秘書室想直接指揮前線', scene: 'institution', text: '秘書室的幕僚說，總理的手令可以直接下到師部，比走國防部快兩天。',
+      choices: [{ label: '用手令指揮', note: '戰線往前推，但將領的自主性與忠誠下降，秘書室更繞道。' }, { label: '交給將領', note: '軍方忠誠小升。' }],
+    }),
+  },
+};
+const WAR_NEWS: Record<string, NewsDef> = {
+  started: { title: '戰爭開始', good: false, scene: 'defense', text: (n) => `我國和${enemy(n)}正式進入對峙。團結效應讓信任暫時上升，但傷亡會慢慢把它吃掉。` },
+  answered: { title: '對方升級', good: false, scene: 'defense', text: (n) => `${enemy(n)}跟著升級，衝突又往上一階。` },
+  backdown: { title: '對方退讓', good: true, scene: 'trade', text: (n) => `${enemy(n)}判斷打不過，撤回了邊境的部隊，一切恢復原狀。` },
+  'talks-failed': { title: '和談破裂', good: false, scene: 'trade', text: (n) => `${enemy(n)}的代表在第一天就離席。他們還以為自己能贏。` },
+  victory: { title: '戰爭勝利', good: true, scene: 'defense', text: (n) => `${enemy(n)}接受我方的條件。勝利光環會讓信任上升幾個月，之後選民還是看經濟。` },
+  treaty: { title: '簽訂和約', good: true, scene: 'trade', text: (n) => `我國和${enemy(n)}簽下和約，戰爭結束。` },
+  truce: { title: '停戰但不簽約', good: false, scene: 'defense', text: (n) => `槍聲停了，但我國和${enemy(n)}沒有簽約，邊境的部隊都還在。` },
+  defeat: { title: '戰敗', good: false, scene: 'defense', text: (n) => `我國接受${enemy(n)}的條件：割地、賠款。` },
+  surrender: { title: '戰敗投降', good: false, scene: 'defense', text: (n) => `前線全面崩潰，${enemy(n)}的部隊兵臨城下，政府簽下降書。` },
+  gained: { title: '新領土', good: true, scene: 'institution', text: (n) => `${n}併入我國，成為新的選區。當地居民大多不支持我們，反抗會持續一段時間。` },
+  lost: { title: '失去領土', good: false, scene: 'protest', text: (n) => `${n}割讓給對方，這個選區從地圖上消失。難民湧入，收復失土的運動開始了。` },
+  recovered: { title: '收復失土', good: true, scene: 'defense', text: (n) => `${n}回到我國，市長與地方重新選邊。` },
+  returned: { title: '歸還占領地', good: false, scene: 'trade', text: (n) => `依照和約，${n}歸還給對方。` },
+};
+
 export const OFFICE_FLAG_NAMES: Record<OfficeFlag, string> = {
   chief: '幕僚長', nochief: '不設幕僚長', personnel: '人事一元化', directive: '手令治國', noBypass: '不得越級呈報', squad: '秘密任務小組', ghost: '私人文膽',
   security: '府內安全小組', nsc: '國安幕僚', stamp: '簽名章', special: '特別部', politburo: '內政局', envoys: '特使護照', council: '三人協調委員會',
@@ -296,8 +422,8 @@ const OFFICE_NEWS: Record<string, NewsDef> = {
   'impeach-failed': { title: '彈劾案沒有通過', good: true, scene: 'vote', text: () => '國會的彈劾案差幾票沒有過，你保住了位子，但秘書室的事還沒結束。' },
 };
 
-const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS };
-const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS };
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS };
 
 /** 事件的小標。 */
 export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
@@ -317,6 +443,10 @@ export const isDlcEvent = (dlc: string, id: string) => Boolean(EVENTS[dlc as Dlc
 const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
   diplomacy: { sanctions: '遭到經濟制裁', 'our-sanctions': '我國的經濟制裁', embargo: '資源斷供', occupation: '佔領鄰國', 'op-failed': '干涉行動失敗' },
   arms: { budget: '國防預算與軍購', volunteer: '募兵制', draft: '兵役', drones: '無人機產線轉產', cybercom: '網路作戰司令部', cut: '刪減軍費', exaggerated: '威脅評估被證實誇大' },
+  war: {
+    rally: '開戰的團結效應', cost: '戰費與傷亡', lost: '失去領土', recovered: '收復失土', victory: '戰爭勝利', reparations: '戰敗賠款', glow: '勝利光環', demob: '戰後復員',
+    weariness: '厭戰', refugees: '難民潮', revanch: '收復失土運動', occupation: '占領區的反抗', deescalate: '降級', shrink: '縮小戰爭目標',
+  },
   office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
 };
 /** 每個事件的選項 id，順序和 src/engine/dlc/ 的模組相同，用來找來源的名稱。 */
@@ -329,6 +459,11 @@ const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
   arms: {
     late: ['wait', 'switch', 'native'], memo: ['yield', 'refuse', 'purge'], kickback: ['sack', 'defend', 'prosecutor'], evidence: ['publish', 'secret'],
     general: ['sack', 'tolerate', 'meet'], drill: ['apologize', 'blame', 'cover'],
+  },
+  war: {
+    incident: ['strike', 'blockade', 'protest'], casualties: ['honor', 'hide', 'avenge'], pow: ['inquiry', 'cover', 'light'], allystop: ['comply', 'refuse', 'stall'],
+    riot: ['crush', 'concede', 'withdraw'], defy: ['sack', 'tolerate', 'compromise'], victory: ['harsh', 'mild'], terms: ['accept', 'fight'],
+    peace: ['treaty', 'truce', 'continue'], mediate: ['accept', 'refuse'], occupy: ['annex', 'puppet'], surge: ['buy', 'decline'], handwrit: ['direct', 'generals'],
   },
   office: {
     tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],
