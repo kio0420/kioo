@@ -3,7 +3,7 @@
 
 import { DAY, HOUR, parseDate, twDate } from './calendar.ts';
 import type { Candidate, EngineIndex, RuleDef } from './rules.ts';
-import { conditionOk, duration, makeFilter } from './rules.ts';
+import { cmpOk, conditionOk, duration, makeFilter } from './rules.ts';
 import { jaroWinkler, normalizeName } from './strings.ts';
 import type { Txn } from './types.ts';
 
@@ -14,10 +14,27 @@ function push(out: Out, account: string, c: Candidate): void {
   out.get(account)!.push(c);
 }
 
-function allTxns(index: EngineIndex, until?: number): Txn[] {
-  const out: Txn[] = [];
-  for (const list of index.byAccount.values()) for (const t of list) if (until === undefined || t.ts < until) out.push(t);
-  return out.sort((a, b) => a.ts - b.ts || (a.txn_id < b.txn_id ? -1 : 1));
+const sortedCache = new WeakMap<EngineIndex, Txn[]>();
+
+/** 全部交易依時間排好（同一個索引只排一次；回傳的陣列不要改）。 */
+function allTxns(index: EngineIndex, until?: number): readonly Txn[] {
+  let all = sortedCache.get(index);
+  if (!all) {
+    all = [];
+    for (const list of index.byAccount.values()) for (const t of list) all.push(t);
+    all.sort((a, b) => a.ts - b.ts || (a.txn_id < b.txn_id ? -1 : 1));
+    sortedCache.set(index, all);
+  }
+  if (until === undefined) return all;
+  // 排好了，用二分搜尋切到 until 之前
+  let lo = 0;
+  let hi = all.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (all[mid].ts < until) lo = mid + 1;
+    else hi = mid;
+  }
+  return all.slice(0, lo);
 }
 
 const p = (params: Record<string, number>, k: string, d: number) => params[k] ?? d;
@@ -335,6 +352,7 @@ function deviationOp(rule: RuleDef, params: Record<string, number>, index: Engin
   const res: Out = new Map();
   const weeks = p(params, 'weeks', 8);
   const W = 7 * DAY;
+  const curCond = rule.condition.current;
   for (const [id, all] of index.byAccount) {
     const list = until === undefined ? all : all.filter((t) => t.ts < until);
     if (list.length < 10) continue;
@@ -357,6 +375,8 @@ function deviationOp(rule: RuleDef, params: Record<string, number>, index: Engin
       const t = list[i];
       if (t.ts - (weeks + 1) * W < index.start) continue;
       const cur = sumIn(t.ts - W, t.ts);
+      // 這 7 天的量本身就不夠，不用算歷史
+      if (curCond && !rule.condition_any && !cmpOk(cur, curCond, params)) continue;
       const hist = Array.from({ length: weeks }, (_, k) => sumIn(t.ts - (k + 2) * W, t.ts - (k + 1) * W)).sort((a, b) => a - b);
       const med = hist[hist.length >> 1];
       const mad = hist.map((x) => Math.abs(x - med)).sort((a, b) => a - b)[hist.length >> 1];
@@ -373,7 +393,13 @@ function peerOp(rule: RuleDef, params: Record<string, number>, index: EngineInde
   const res: Out = new Map();
   const pct = p(params, 'percentile', 99.5);
   const minGroup = p(params, 'min_group', 30);
-  const monthOf = (ms: number) => twDate(ms).slice(0, 7);
+  const monthCache = new Map<number, string>();
+  const monthOf = (ms: number) => {
+    const d = Math.floor((ms + 8 * 3_600_000) / 86_400_000);
+    let mo = monthCache.get(d);
+    if (mo === undefined) monthCache.set(d, (mo = twDate(ms).slice(0, 7)));
+    return mo;
+  };
   const inflow = new Map<string, Map<string, number>>(); // month → customer → 流入
   const txns = allTxns(index, until).filter((t) => t.direction === 'IN' && index.accounts.get(t.account_id)?.loan_balance === undefined);
   for (const t of txns) {

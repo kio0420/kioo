@@ -912,6 +912,13 @@ async function main() {
   await p.click('[data-action="red-save"]');
   check((await p.locator('[data-action="red-load"]').count()) === 1, 'aml-sandbox: a red-team plan is saved as a scenario template');
   await amlShot('red');
+  await p.click('.nav a[href="#/atlas"]');
+  await p.waitForSelector('.atlas-card');
+  check((await p.locator('.atlas-card').count()) === 25 && (await p.locator('.atlas-card svg.atlas-svg').count()) === 25, 'aml-sandbox: the scenario atlas lists 16 methods and 9 decoys with diagrams');
+  await p.locator('.atlas-card a[href="#/atlas/S06"]').click();
+  await p.waitForSelector('.atlas-big svg');
+  check(/範本附錄/.test(await p.innerText('main')) && /在目前的世界裡/.test(await p.innerText('main')), 'aml-sandbox: an atlas page shows the typology references and examples from the current world');
+  await amlShot('atlas');
   clean(p, 'aml-sandbox');
 
   // ---- mod workbench: mini demo data, the 1949 example project, map colours and tools, zip export

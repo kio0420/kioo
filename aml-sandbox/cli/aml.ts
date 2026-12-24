@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 洗錢偵測沙盒命令列。用法見 aml-sandbox/README.md，或執行 `node aml-sandbox/cli/aml.ts help`。
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildConfig, type PartialConfig, type PresetName } from '../core/config.ts';
@@ -14,6 +14,7 @@ import { alertFromJson, alertToJson, buildAlerts, DEFAULT_SCORING } from '../cor
 import { evaluate, ruleContribution } from '../core/eval.ts';
 import { renderStats, worldStats } from '../core/stats.ts';
 import { applyWeights, tallyRules } from '../core/calibrate.ts';
+import { atlas, atlasMarkdown, diagramSvg, rulesMarkdown } from '../core/atlas.ts';
 import { dirHash, readEngineInput, readRules, readTruth, writeJson, writeWorld } from './io.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -274,6 +275,28 @@ function cmdCheckRules(a: Args): void {
   } else console.log(`${path}：${rs.rules.length} 條規則，格式正確`);
 }
 
+/** 由 core/atlas.ts 和規則檔產生 docs/：情境圖鑑、規則與態樣對照、示意圖。--check 只檢查是不是最新的。 */
+function cmdAtlas(a: Args): void {
+  const rs = readRules(String(a.rules ?? join(ROOT, 'rules', 'default.json')));
+  const dir = String(a.out ?? join(ROOT, 'docs'));
+  const files = new Map<string, string>([
+    ['scenarios.md', atlasMarkdown(rs)],
+    ['rules.md', rulesMarkdown(rs)],
+    ...atlas().map((e) => [`img/${e.id}.svg`, diagramSvg(e.diagram, `${e.id} ${e.name}`, true) + '\n'] as [string, string]),
+  ]);
+  if (a.check) {
+    const stale = [...files].filter(([f, text]) => !existsSync(join(dir, f)) || readFileSync(join(dir, f), 'utf8') !== text).map(([f]) => f);
+    if (stale.length) {
+      console.log(`docs/ 不是最新的（${stale.length} 個檔案）：${stale.slice(0, 5).join('、')}${stale.length > 5 ? '…' : ''}\n請執行 node aml-sandbox/cli/aml.ts atlas`);
+      process.exitCode = 1;
+    } else console.log(`docs/ 是最新的（${files.size} 個檔案）`);
+    return;
+  }
+  mkdirSync(join(dir, 'img'), { recursive: true });
+  for (const [f, text] of files) writeFileSync(join(dir, f), text);
+  console.log(`已寫入 ${dir}：${files.size} 個檔案`);
+}
+
 const HELP = `洗錢偵測沙盒命令列（全部是合成資料）
 
   gen    --preset tiny|small|medium|large --seed 42 [--out out/demo] [--config world.json] [--months 3] [--instances 40]
@@ -283,6 +306,7 @@ const HELP = `洗錢偵測沙盒命令列（全部是合成資料）
   bench  [--rules rules/my.json] [--seeds 3] [--only bench-easy] [--check] [--update-expected]
   calibrate [--seeds 101..110] [--rules rules/my.json] [--out rules/calibrated.json]   權重 = 平滑後的命中精確度
   check-rules [--rules rules/my.json]
+  atlas  [--out docs] [--check]                        產生情境圖鑑、規則與態樣對照（docs/）
 
 例：
   node aml-sandbox/cli/aml.ts gen --preset small --seed 42 --out out/demo
@@ -300,6 +324,7 @@ function main(): void {
     case 'bench': return cmdBench(a);
     case 'check-rules': return cmdCheckRules(a);
     case 'calibrate': return cmdCalibrate(a);
+    case 'atlas': return cmdAtlas(a);
     default:
       console.log(HELP);
       if (cmd && cmd !== 'help') process.exitCode = 1;

@@ -10,6 +10,7 @@ import type { Alert } from '../core/scoring.ts';
 import type { Report } from '../core/eval.ts';
 import { decidedCount, gameBar, gameView, levelScore, migrateDispositions, redView, type LevelRecord, type RedCtx } from './game.ts';
 import { levelById } from './levels.ts';
+import { atlasEntryView, atlasView } from './atlas-view.ts';
 import { buildModel, type Model } from './model.ts';
 import { clampParams, DEFAULT_PARAMS, parseRoute, worldKey, type Computed, type Decision, type Dispositions, type WorldParams } from './state.ts';
 import { fmtParam, tuneResultsView, tuneView, sweepView, type HistoryPoint, type SavedVersion, type TuneView } from './tune-view.ts';
@@ -201,6 +202,7 @@ function render(): void {
   if (route.page === 'world') body = worldView(params, model, busy, error);
   else if (route.page === 'game') body = gameView({ current: levelById(params.level), finished, model, disp, records, tuned: applied, busy });
   else if (route.page === 'about') body = aboutView();
+  else if (route.page === 'atlas') body = route.id ? (atlasEntryView(RULES, model, route.id) ?? notFoundView('這個情境')) : atlasView(RULES, model);
   else if (!model) body = busy ? worldView(params, null, busy, error) : emptyView();
   else if (route.page === 'overview') body = overviewView(model);
   else if (route.page === 'alerts') body = alertsView(model, route.query, disp, showAnswer());

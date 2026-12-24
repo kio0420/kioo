@@ -19,13 +19,14 @@ export const NAV: Array<[Route['page'], string]> = [
   ['game', '藍隊關卡'],
   ['red', '紅隊沙盒'],
   ['report', '成績單'],
+  ['atlas', '情境圖鑑'],
   ['about', '說明'],
 ];
 
 export function shell(route: Route, body: Raw | string, opts: { answer: boolean; ready: boolean; busy: boolean; answerLocked?: boolean; bar?: Raw | string }): string {
   const nav = NAV.map(([page, label]) => {
     const active = route.page === page || (page === 'alerts' && route.page === 'case') || (page === 'report' && route.page === 'instance');
-    const disabled = !opts.ready && page !== 'world' && page !== 'about' && page !== 'game';
+    const disabled = !opts.ready && page !== 'world' && page !== 'about' && page !== 'game' && page !== 'atlas';
     return disabled
       ? html`<span class="nav-item is-disabled" aria-disabled="true">${label}</span>`
       : html`<a class="nav-item${active ? ' is-active' : ''}" href="#/${page}"${raw(active ? ' aria-current="page"' : '')}>${label}</a>`;
@@ -490,6 +491,8 @@ export function aboutView(): Raw {
   <p>同一位客戶 7 天內的命中合併成一筆告警。每條規則的可疑貢獻是「權重 × 嚴重度」，多條規則用 noisy-OR 合併：越多條不同規則同時命中分數越高，但不會超過 100。≥ 80 紅（優先調查）、50–79 橙、30–49 黃（抽查）、30 以下灰（只記錄）。</p>
   <h2>資金流向的三種圖</h2>
   <p>案件頁可以切換網路圖、桑基圖和時間軸泳道圖。桑基圖是「追錢」：選一筆入帳，錢進到帳戶後 14 天內依時間先後轉出去的錢，先算成是這筆錢，一路往下游追，看錢分成幾股、每層停多久、最後是提現、匯到行外還是境外。這是簡化的算法，不管帳戶原本的餘額，只能當作調查的線索。泳道圖每個帳戶一條，流入在上、流出在下，快進快出和金額相近、間隔短的存款一眼就看得出來。</p>
+  <h2>情境圖鑑</h2>
+  <p>每一種洗錢手法和干擾案例都有一頁說明：看得到的跡象、示意圖、對應的態樣條文和主要規則，以及目前世界裡的實際例子。<a href="#/atlas">打開情境圖鑑</a>。</p>
   <h2>遊戲模式</h2>
   <p>藍隊關卡：每一關是一座固定的虛構銀行，只放某幾種手法和干擾案例，判定次數有上限，結束後揭曉答案算分。紅隊沙盒：反過來排一套金流，系統把它放進目前的世界，用目前的規則跑偵測；沒被抓到就是規則的漏洞，可以存成情境模板，調規則後重跑。紅隊只用沙盒裡的虛構帳戶和規則，目的是讓自己寫的規則變強。</p>
   <h2>調校實驗室</h2>

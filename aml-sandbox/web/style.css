@@ -283,3 +283,27 @@ td.hm-hi { color: #fff; }
 .error-list { color: var(--red); margin: .4rem 0; padding-left: 1.2rem; }
 .red-result.r-bad { border-left: 4px solid var(--red); }
 .red-result.r-ok { border-left: 4px solid var(--green); }
+
+/* ---- M10：情境圖鑑 ---- */
+.atlas-h { margin: 1.2rem 0 .5rem; }
+.atlas-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .8rem; }
+.atlas-card a { display: block; height: 100%; box-sizing: border-box; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: .7rem .9rem; color: var(--text); text-decoration: none; }
+.atlas-card a:hover, .atlas-card a:focus-visible { border-color: var(--accent); }
+.atlas-card.k-decoy a { border-style: dashed; }
+.atlas-card p { margin: .35rem 0 0; font-size: .9rem; }
+.atlas-fig { background: var(--card-2); border-radius: 6px; padding: .3rem; margin-bottom: .4rem; }
+.atlas-fig .atlas-svg { width: 100%; height: 90px; display: block; }
+.atlas-big { background: var(--card-2); border-radius: 8px; padding: .5rem; overflow-x: auto; }
+.atlas-big .atlas-svg { width: 100%; max-width: 900px; min-width: 520px; height: auto; display: block; }
+.atlas-svg .at-edge { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.atlas-svg .at-head { fill: var(--muted); }
+.atlas-svg .at-elabel { fill: var(--muted); font-size: 11px; paint-order: stroke; stroke: var(--card-2); stroke-width: 3px; }
+.atlas-svg .at-label { fill: var(--text); font-size: 12px; }
+.atlas-svg .at-box rect { stroke-width: 1.5; }
+.atlas-svg .k-none rect { fill: var(--card); stroke: var(--accent); }
+.atlas-svg .k-bad rect { fill: var(--red-soft); stroke: var(--red); }
+.atlas-svg .k-mule rect { fill: var(--orange-soft); stroke: var(--orange); }
+.atlas-svg .k-cash rect { fill: var(--yellow-soft); stroke: var(--yellow); }
+.atlas-svg .k-ext rect { fill: var(--gray-soft); stroke: var(--gray); }
+.atlas-svg .k-ok rect { fill: var(--green-soft); stroke: var(--green); }
+.atlas-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }

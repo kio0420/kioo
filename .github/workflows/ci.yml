@@ -34,6 +34,7 @@ jobs:
           npx tsc -p aml-sandbox/tsconfig.json
           node --test aml-sandbox/tests/*.test.ts
           node aml-sandbox/cli/aml.ts bench --seeds 3 --check
+          node aml-sandbox/cli/aml.ts atlas --check
       - name: Build
         run: npm run build
 

@@ -99,7 +99,7 @@ export function worldKey(p: WorldParams): string {
 
 /** 從網址 hash 解析路由：#/alerts、#/case/AL000001、#/instance/S01-0001。 */
 export interface Route {
-  page: 'world' | 'overview' | 'alerts' | 'case' | 'instance' | 'tune' | 'game' | 'red' | 'report' | 'about';
+  page: 'world' | 'overview' | 'alerts' | 'case' | 'instance' | 'tune' | 'game' | 'red' | 'report' | 'atlas' | 'about';
   id?: string;
   query: Record<string, string>;
 }
@@ -118,7 +118,7 @@ export function parseRoute(hash: string): Route {
     }
   }
   const page = parts[0] ?? 'world';
-  const pages: Route['page'][] = ['world', 'overview', 'alerts', 'case', 'instance', 'tune', 'game', 'red', 'report', 'about'];
+  const pages: Route['page'][] = ['world', 'overview', 'alerts', 'case', 'instance', 'tune', 'game', 'red', 'report', 'atlas', 'about'];
   if (!pages.includes(page as Route['page'])) return { page: 'world', query };
   const id = parts[1] && /^[A-Za-z0-9-]{1,20}$/.test(parts[1]) ? parts[1] : undefined;
   return { page: page as Route['page'], id, query };
