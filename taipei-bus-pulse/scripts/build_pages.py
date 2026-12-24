@@ -140,6 +140,8 @@ OPTIONAL_ANALYSIS = ("summary.json",)
 STATS_DIR = "stats-data"
 SAMPLE_DIR = "stats-data-sample"
 WEEKEND_DIR = "stats-data-weekend"
+# A committed full-day export (24 h sampling on a home PC), published as its own set.
+FULLDAY_DIR = "stats-data-fullday"
 MAX_STATS_FILE = 15_000_000
 MAX_ANALYSIS_FILE = 5_000_000
 STATS_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
@@ -371,6 +373,9 @@ def build(
     # stats-data/ gets the newer export (e.g. from tbp-sample.yml) when there is a valid one,
     # otherwise the committed sample as well.
     copy_stats_data(sample, out, SAMPLE_DIR)
+    fullday = WEB_BETA / FULLDAY_DIR  # 24 h sampling on a home PC, committed by hand
+    if fullday.is_dir():
+        copy_stats_data(fullday, out, FULLDAY_DIR)
     weekday = weekend = None
     if stats_src and stats_src.is_dir():
         split = (stats_src / "weekday").is_dir() or (stats_src / "weekend").is_dir()

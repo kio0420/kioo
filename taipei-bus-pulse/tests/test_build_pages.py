@@ -441,3 +441,12 @@ def test_main_pages_have_the_ids_of_the_beta_planner_and_analysis_page() -> None
             for d in ("web", "web-beta")
         )
         assert main == beta - MAP_PAGE_TESTING_IDS, (page, sorted(main ^ beta))
+
+
+def test_every_copy_publishes_the_committed_full_day_export(bp: ModuleType, tmp_path: Path) -> None:
+    committed = sorted(p.name for p in (bp.WEB_BETA / bp.FULLDAY_DIR).glob("*.json"))
+    assert "stats.json" in committed
+    for kind in ("main", "beta", "gamma"):
+        bp.build("", tmp_path / kind, beta=kind == "beta", gamma=kind == "gamma")
+        got = sorted(p.name for p in (tmp_path / kind / bp.FULLDAY_DIR).iterdir())
+        assert got == committed, kind

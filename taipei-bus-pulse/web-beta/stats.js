@@ -9,6 +9,7 @@ const DATASETS = [
   { key: "", dir: "./stats-data/", label: "平日取樣" },
   { key: "weekend", dir: "./stats-data-weekend/", label: "假日取樣" },
   { key: "sample", dir: "./stats-data-sample/", label: "手動樣本" },
+  { key: "fullday", dir: "./stats-data-fullday/", label: "全天取樣" },
 ];
 const wanted = new URLSearchParams(location.search).get("data") ?? "";
 const PICK = DATASETS.find((d) => d.key === wanted) ?? DATASETS[0];
