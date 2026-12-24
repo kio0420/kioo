@@ -1,5 +1,5 @@
 import { dip } from '../engine';
-import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork } from '../engine';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
 
@@ -553,6 +553,87 @@ const RIVALRY_NEWS: Record<string, NewsDef> = {
   toppled: { title: '不信任案通過', good: false, scene: 'vote', text: () => '執政陣營掉到過半以下，政府要提前改選。' },
 };
 
+export const WORK_NAMES: Record<CultureWork, string> = { curriculum: '課綱修訂', museum: '國家歷史博物館', film: '國際影視補助', truth: '真相調查委員會', media: '公共媒體重整' };
+export const CULTURE_FLAG_NAMES: Record<CultureFlag, string> = {
+  language: '國家語言發展法', harshlanguage: '國語強制推行', bookban: '禁書目錄', censor: '出版審查', narrative: '統一歷史口徑', heritage: '文化資產保存', festival: '傳統節慶',
+  pluralism: '多元文化基本法', defenseed: '全民國防教育', archives: '政治檔案開放',
+};
+const CULTURE_EVENTS: Record<string, EventDef> = {
+  textbook: {
+    kicker: '課綱之爭', sources: ['堅持新課綱', '放慢新課綱', '找家長團體協商'],
+    of: () => ({
+      title: '家長團體包圍教育部', scene: 'classroom', text: '新課綱的草案外流，家長團體說「孩子不是實驗品」，在教育部外面靜坐。',
+      choices: [{ label: '堅持', note: '信任小降，文化議題更熱。' }, { label: '放慢腳步', note: '政府的文化立場往回拉一點，議題降溫。' }, { label: '找家長協商', note: '花政治資本，反彈下降。' }],
+    }),
+  },
+  exhibit: {
+    kicker: '展覽爭議', sources: ['捍衛策展', '修改展覽'],
+    of: () => ({
+      title: '博物館的展覽引發爭議', scene: 'culture', text: '還沒開館的國家歷史博物館公開了一個展區的設計，兩派人馬在網路上吵翻天。',
+      choices: [{ label: '捍衛策展人', note: '制衡小升，議題更熱。' }, { label: '修改展覽', note: '信任小降，議題降溫。' }],
+    }),
+  },
+  statue: {
+    kicker: '銅像去留', sources: ['遷走銅像', '保留銅像', '移到紀念公園'],
+    of: () => ({
+      title: '廣場上的銅像怎麼辦', scene: 'protest', text: '一座威權時期的領袖銅像被潑漆，兩邊的支持者每天在廣場對峙。',
+      choices: [{ label: '遷走', note: '年輕人支持，軍公教不滿，穩定下降，也算一次強推。' }, { label: '保留', note: '年輕人失望，軍公教滿意。' }, { label: '移到紀念公園', note: '花一點政治資本與國庫，議題降溫。' }],
+    }),
+  },
+  kulturkampf: {
+    kicker: '文化鬥爭', sources: ['暫停文化政策', '繼續強推文化政策'],
+    of: () => ({
+      title: '被打壓的一方團結起來了', scene: 'protest', text: '政府這一年推得太快，反對的那一方反而更團結，還有人宣布要組新黨。',
+      choices: [{ label: '暫停', note: '信任小降，反彈大幅下降。' }, { label: '繼續推', note: '穩定與自由下降，反彈更高，執政黨有人出走。' }],
+    }),
+  },
+  reckoning: {
+    kicker: '清算', sources: ['廢除審查與禁書', '保留審查與禁書'],
+    of: () => ({
+      title: '新政府要清算舊的文化管制', scene: 'court', text: '政體回到民主，國會要求廢除禁書目錄、出版審查和統一的歷史口徑。',
+      choices: [{ label: '全部廢除', note: '自由與信任上升，靠強硬路線換來的凝聚度消失。' }, { label: '保留', note: '信任與制衡下降。' }],
+    }),
+  },
+  football: {
+    kicker: '球賽暴動', sources: ['呼籲冷靜', '煽動民族情緒'],
+    of: () => ({
+      title: '足球賽後兩國球迷互毆', scene: 'protest', text: '一場資格賽後，兩國球迷在街頭打成一團，國內的電視台整晚重播。底下其實是土地和移民的老問題。',
+      choices: [{ label: '呼籲冷靜', note: '信任小降，議題降溫。' }, { label: '煽動民族情緒', note: '軍公教與農村滿意，邊境更緊張。' }],
+    }),
+  },
+  cyberstatue: {
+    kicker: '網路攻擊', sources: ['公開指認攻擊者', '低調修復'],
+    of: () => ({
+      title: '遷銅像之後，國會網站全部停擺', scene: 'surveillance', text: '銅像遷移的隔天，國會、銀行和媒體的網站一起當機。很難確定是誰下的手。',
+      choices: [{ label: '公開指認', note: '國際聲望上升，情報局的曝光風險上升，穩定小降。' }, { label: '低調修復', note: '經濟與信任小降。' }],
+    }),
+  },
+  defenseed: {
+    kicker: '全民國防教育', sources: ['推動全民國防教育', '不推全民國防教育'],
+    of: () => ({
+      title: '國防部想進校園', scene: 'classroom', text: '國防部提議在高中加國防課，辦軍事博物館和退伍軍人節。',
+      choices: [{ label: '推動', note: '花一點國庫，整備小升，凝聚度小升，年輕人小降。' }, { label: '不推', note: '沒有變化。' }],
+    }),
+  },
+  textbookwar: {
+    kicker: '課綱變成選戰主軸', sources: ['捍衛課綱', '凍結課綱'],
+    of: () => ({
+      title: '在野黨把課綱當選戰主軸', scene: 'vote', text: '在野黨的競選廣告只有一句話：「把孩子的課本還給家長。」',
+      choices: [{ label: '捍衛', note: '年輕人支持，農村反對，議題更熱。' }, { label: '凍結課綱修訂', note: '信任小降，課綱工程停止，議題降溫。' }],
+    }),
+  },
+  festival: {
+    kicker: '文化慶典', sources: ['補助國際文化節', '不補助文化節'],
+    of: () => ({
+      title: '國際文化節來申請補助', scene: 'culture', text: '一個每年辦在港口的國際文化節，今年想擴大舉辦，來申請補助。',
+      choices: [{ label: '補助', note: '花一點國庫，信任與軟實力上升。' }, { label: '不補助', note: '沒有變化。' }],
+    }),
+  },
+};
+const CULTURE_NEWS: Record<string, NewsDef> = {
+  done: { title: '文化工程完成', good: true, scene: 'culture', text: (n) => `${WORK_NAMES[n as CultureWork] ?? '文化工程'}完成了，效果要慢慢才看得到。` },
+};
+
 export const OFFICE_FLAG_NAMES: Record<OfficeFlag, string> = {
   chief: '幕僚長', nochief: '不設幕僚長', personnel: '人事一元化', directive: '手令治國', noBypass: '不得越級呈報', squad: '秘密任務小組', ghost: '私人文膽',
   security: '府內安全小組', nsc: '國安幕僚', stamp: '簽名章', special: '特別部', politburo: '內政局', envoys: '特使護照', council: '三人協調委員會',
@@ -657,8 +738,8 @@ const OFFICE_NEWS: Record<string, NewsDef> = {
   'impeach-failed': { title: '彈劾案沒有通過', good: true, scene: 'vote', text: () => '國會的彈劾案差幾票沒有過，你保住了位子，但秘書室的事還沒結束。' },
 };
 
-const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS };
-const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS };
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS };
 
 /** 事件的小標。 */
 export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
@@ -687,6 +768,7 @@ const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
     'attack-economy': '在野黨打經濟', 'attack-scandal': '在野黨揭弊', 'attack-antiwar': '在野黨反戰', 'attack-culture': '在野黨打文化戰', 'attack-target': '在野黨鎖定你的支持者',
     'attack-issue': '在野黨拉高它的議題', underground: '在野黨轉入地下', fundraise: '黨庫募款', hearing: '國會質詢',
   },
+  culture: { identity: '文化認同', works: '文化工程經費', truth: '真相調查', museum: '國家歷史博物館', film: '國際影視補助', media: '公共媒體重整', language: '語言政策' },
   office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
 };
 /** 每個事件的選項 id，順序和 src/engine/dlc/ 的模組相同，用來找來源的名稱。 */
@@ -714,6 +796,10 @@ const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
     ultimatum: ['meet', 'cabinet', 'refuse'], defect: ['buy', 'let'], dossier: ['rebut', 'apologize', 'counter'], primary: ['incumbent', 'open', 'star'], chair: ['welcome', 'poach'],
     donation: ['return', 'keep'], split: ['woo', 'watch'], faction: ['deal', 'let'], newparty: ['adopt', 'ignore'], unity: ['accept', 'refuse'], eastcard: ['play', 'restrain'],
     procurement: ['open', 'defend'], plumbers: ['disband', 'deny'],
+  },
+  culture: {
+    textbook: ['hold', 'soften', 'consult'], exhibit: ['defend', 'revise'], statue: ['move', 'keep', 'park'], kulturkampf: ['pause', 'press'], reckoning: ['repeal', 'keep'],
+    football: ['calm', 'stoke'], cyberstatue: ['attribute', 'quiet'], defenseed: ['adopt', 'decline'], textbookwar: ['defend', 'freeze'], festival: ['fund', 'skip'],
   },
   office: {
     tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],

@@ -184,6 +184,40 @@ export interface DlcAct {
   rivalryFlag?: RivalryFlag;
   /** 在野黨分裂，幾席轉給其他在野與觀望 */
   split?: number;
+  /** 文化工程：政府文化立場往多元（正）或傳統（負）移動；強制程度；議題顯著度、凝聚度、軟實力的加減；開始一項文化工程；施行期間的旗標 */
+  culture?: number;
+  force?: number;
+  salience?: number;
+  cohesion?: number;
+  softPower?: number;
+  works?: CultureWork;
+  cultureFlag?: CultureFlag;
+}
+export type CultureWork = 'curriculum' | 'museum' | 'film' | 'truth' | 'media';
+export type CultureFlag = 'language' | 'harshlanguage' | 'bookban' | 'censor' | 'narrative' | 'heritage' | 'festival' | 'pluralism' | 'defenseed' | 'archives';
+/** 一個群體在「傳統 ↔ 多元」軸上的位置，-100 是傳統、100 是多元；年長與年輕兩個世代分開算。 */
+export interface CultureLean { old: number; young: number }
+/** 國內文化設計工程 DLC 的狀態。 */
+export interface CultureState {
+  /** 政府的文化立場 -100 到 100 */
+  stance: number;
+  groups: Partial<Record<GroupId, CultureLean>>;
+  /** 議題顯著度 0 到 100：高時群體改用文化軸投票 */
+  salience: number;
+  /** 反彈係數 0 到 100：一年內同方向推得越多、越強制，越高 */
+  backlash: number;
+  /** 最近推動的方向與月份，用來算反彈 */
+  pushes: { month: number; dir: number; force: number }[];
+  /** 軟實力 0 到 100 */
+  softPower: number;
+  /** 長期累積的凝聚度加成（博物館、真相調查） */
+  legacy: number;
+  works: { id: CultureWork; start: number; due: number; done?: boolean }[];
+  flags: Partial<Record<CultureFlag, string>>;
+  /** 本月已經調整過議題熱度 */
+  tuned: boolean;
+  /** 上個月的政體 */
+  regime: string;
 }
 export type RivalAttack = 'economy' | 'scandal' | 'antiwar' | 'culture' | 'target' | 'issue';
 export type RivalryAction = 'fundraise' | 'organize' | 'hearing' | 'court' | 'expose';
@@ -454,6 +488,7 @@ export interface DlcState {
   war?: WarState;
   intel?: IntelState;
   rivalry?: RivalryState;
+  culture?: CultureState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。

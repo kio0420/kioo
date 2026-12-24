@@ -21,7 +21,7 @@ import { netPanel } from './net';
 import type { NetView } from './net';
 import { STORY_TEXT } from './story-events';
 import { dlcKicker } from './dlc-text';
-import { intelPanel, officePanel, rivalryPanel } from './dlc-panels';
+import { culturePanel, intelPanel, officePanel, rivalryPanel } from './dlc-panels';
 import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
 
 export type Tab = 'net' | 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
@@ -428,7 +428,7 @@ export function deskView(desk: Desk): HTMLElement {
     bills: billsPanel(desk, picked, toggle),
     parliament, ...(state.politics ? { economy: h('div', null, economyPanel(state, desk.update)), world: h('div', null, worldPanel(state, desk.update)),
       // 競選期已經有選戰地圖，不再放第二張。
-      ...(isCampaign(state) ? {} : { regions: h('div', null, regionPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district)) }) } : {}), society: h('div', null, societyPanel(desk)),
+      ...(isCampaign(state) ? {} : { regions: h('div', null, regionPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district)) }) } : {}), society: h('div', null, societyPanel(desk), state.ext?.culture && culturePanel(state, desk.update)),
     ...(state.politics ? { cabinet: h('div', null, cabinetPanel(desk)) } : {}),
   };
   const keys = Object.keys(panels) as Tab[];

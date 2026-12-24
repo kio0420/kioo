@@ -249,7 +249,7 @@ function monthly(state: GameState, { news }: DlcMonth): void {
     war.casualties += dead;
     w.casualties += dead;
     // 厭戰：跟著累積傷亡的對數上升，前期升最快；新聞管制與戒嚴壓得住一點。
-    const muffle = (w.flags.censor ? 0.7 : 1) * (w.flags.martial ? 0.85 : 1) * (w.flags.coalition ? 0.85 : 1) * (w.flags.pension ? 0.9 : 1);
+    const muffle = (w.flags.censor ? 0.7 : 1) * (w.flags.martial ? 0.85 : 1) * (w.flags.coalition ? 0.85 : 1) * (w.flags.pension ? 0.9 : 1) * (state.dlc?.includes('culture') && state.ext?.culture ? 1.2 - signal(state, 'cohesion') / 250 : 1);
     w.weariness = clamp(w.weariness + (12 * (Math.log1p(w.casualties / 100) - Math.log1p(before / 100)) + (war.rung >= 2 ? 0.4 : 0.1)) * muffle);
     const volunteer = Boolean(state.ext?.arms?.flags.volunteer);
     const draft = volunteer ? 0.4 : 1;

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   armsAct, armsBlock, armsOf, coupFactor, createGame, dip, drawProposals, eventChoices, LEADER_IDS, LEADERS, NEIGHBORS, officeAct, officeBlock, officeDrag, officeMoves, officeOf, officeVotes,
   opOdds, resolveEvent, SCENARIO_IDS, SCENARIOS, sendEnvoy, settleMonth, signal, totalForce,
-  attackStrength, campSeats, rivalryAct, rivalryBlock, rivalryCampaign, rivalryOf, rivalryRevolution, campaignEffect, createNation, electionDelay, forecasting, intelAct, intelBlock, intelCoupFactor, intelOf, oversightBlock, replaceChief, rewriteBrief, setOversight, transparency, endWar, foeEstimate, nationOf, startWar, talksOdds, warAct, warBlock, warCoupFactor, warOf,
+  cohesion, cultureOf, distance, protestFactor, salienceBlock, tuneSalience, attackStrength, campSeats, rivalryAct, rivalryBlock, rivalryCampaign, rivalryOf, rivalryRevolution, campaignEffect, createNation, electionDelay, forecasting, intelAct, intelBlock, intelCoupFactor, intelOf, oversightBlock, replaceChief, rewriteBrief, setOversight, transparency, endWar, foeEstimate, nationOf, startWar, talksOdds, warAct, warBlock, warCoupFactor, warOf,
 } from '../src/engine';
 import type { DlcEvent, GameState, News, Policy } from '../src/engine';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS } from '../src/ui/content';
@@ -26,9 +26,8 @@ function play(state: GameState, months: number, policies: Policy[] = POLICIES, p
 }
 
 describe('DLC 骨架', () => {
-  it('沒開 DLC、或只開還沒做好的 DLC，不建立 DLC 狀態，也抽不到 DLC 卡', () => {
+  it('沒開 DLC、或不是政治模式，不建立 DLC 狀態，也抽不到 DLC 卡', () => {
     expect(createGame({ seed: 3, politics: true }).ext).toBeUndefined();
-    expect(createGame({ seed: 3, politics: true, dlc: ['culture'] }).ext).toBeUndefined();
     expect(createGame({ seed: 3, dlc: ['diplomacy'] }).ext).toBeUndefined();
     const state = drawProposals(createGame({ seed: 3, politics: true }), POLICIES);
     expect(state.proposals.some((id) => POLICY_BY_ID.get(id)!.dlc)).toBe(false);
@@ -635,6 +634,90 @@ describe('政黨對決', () => {
       for (let m = 0; m < 96 && !state.outcome; m++) {
         const action = (['fundraise', 'organize', 'court'] as const)[m % 3];
         if (!rivalryBlock(state, action)) state = rivalryAct(state, action);
+        state = play(state, 1, POLICIES, (_s, cards) => cards.filter((p) => p.dlc).concat(cards.filter((p) => !p.dlc)).slice(0, 4));
+      }
+      for (const s of Object.values(state.stats)) expect(Number.isFinite(s)).toBe(true);
+      state = drawProposals(state, POLICIES);
+      if (!state.outcome) expect(parseSave(serialize({ state, report: null, phase: 'choose' }), POLICY_IDS)?.state).toEqual(JSON.parse(JSON.stringify(state)));
+    }
+  });
+});
+
+describe('國內文化設計工程', () => {
+  const game = (dlc: DlcEvent['dlc'][] = ['culture'], seed = 51) => createGame({ seed, politics: true, dlc });
+  const card = (title: string) => POLICIES.find((p) => p.dlc === 'culture' && p.title === title)!;
+  const enactNow = (state: GameState, policy: Policy) => {
+    state.politics!.events = [];
+    const ready = drawProposals(state, POLICIES);
+    ready.proposals = [...ready.proposals.filter((id) => id !== policy.id).slice(0, 9), policy.id];
+    return settleMonth(ready, [policy], INCIDENTS).state;
+  };
+
+  it('每個群體有兩個世代；年輕世代比年長世代多元', () => {
+    const state = game();
+    const c = cultureOf(state);
+    for (const [g] of Object.entries(state.groups)) expect(c.groups[g as keyof typeof c.groups]!.young).toBeGreaterThan(c.groups[g as keyof typeof c.groups]!.old);
+    expect(cohesion(state)).toBeGreaterThan(0);
+  });
+
+  it('文化政策主要移動年輕世代；年長世代要靠世代更替', () => {
+    let state = game();
+    const before = structuredClone(cultureOf(state).groups.rural!);
+    state = enactNow(state, card('街道更名'));
+    const after = cultureOf(state).groups.rural!;
+    expect(after.young - before.young).toBeGreaterThan(after.old - before.old);
+    expect(cultureOf(state).stance).toBeGreaterThan(0);
+  });
+
+  it('一年內同方向推太多，反彈上升、凝聚度下降', () => {
+    let state = game();
+    const unity = cohesion(state);
+    for (const title of ['街道更名', '移除威權銅像', '多元家庭宣導', '國家紀念日']) state = enactNow(state, card(title));
+    expect(cultureOf(state).backlash).toBeGreaterThan(0);
+    expect(cohesion(state)).toBeLessThan(unity);
+  });
+
+  it('議題熱度每月調一次；凝聚度高時抗議比較少', () => {
+    let state = game();
+    state = tuneSalience(state, true);
+    expect(salienceBlock(state)).toBe('done');
+    expect(cultureOf(state).salience).toBe(30);
+    cultureOf(state).legacy = 25;
+    expect(protestFactor(state)).toBeLessThan(1.3);
+    expect(distance(state, 'youth')).toBeGreaterThanOrEqual(0);
+  });
+
+  it('文化工程到期生效：博物館留下長期的凝聚度', () => {
+    let state = game();
+    cultureOf(state).works.push({ id: 'museum', start: 0, due: state.month });
+    const legacy = cultureOf(state).legacy;
+    state = play(state, 1, POLICIES, () => []);
+    expect(cultureOf(state).legacy).toBeGreaterThan(legacy);
+    expect(cultureOf(state).works[0].done).toBe(true);
+  });
+
+  it('文化工程的每則事件都能處理，文字與選項數量一致', () => {
+    const ids = ['textbook', 'exhibit', 'statue', 'kulturkampf', 'reckoning', 'football', 'cyberstatue', 'defenseed', 'textbookwar', 'festival'];
+    for (const id of ids) {
+      const state = game(['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office']);
+      const event: DlcEvent = { kind: 'dlc', dlc: 'culture', id };
+      state.politics!.events = [event];
+      const choices = eventChoices(state, event, INCIDENTS);
+      expect(choices.length).toBeGreaterThanOrEqual(2);
+      expect(dlcEventText(state, event).choices.length).toBe(choices.length);
+      for (const c of choices) {
+        resolveEvent(state, 0, c.id, INCIDENTS);
+        expect(dlcSource(`dlc-culture-${id}-${c.id}`)).toBeTruthy();
+      }
+    }
+    expect(dlcNewsText('culture', 'done', 'museum').title).not.toBe('國內文化設計工程');
+  });
+
+  it('七個 DLC 全開，玩滿八年都正常，存檔讀得回來', () => {
+    for (const seed of [9, 10]) {
+      let state = game(['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office'], seed);
+      for (let m = 0; m < 96 && !state.outcome; m++) {
+        if (!salienceBlock(state) && m % 4 === 0) state = tuneSalience(state, m % 8 === 0);
         state = play(state, 1, POLICIES, (_s, cards) => cards.filter((p) => p.dlc).concat(cards.filter((p) => !p.dlc)).slice(0, 4));
       }
       for (const s of Object.values(state.stats)) expect(Number.isFinite(s)).toBe(true);
