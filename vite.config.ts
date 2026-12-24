@@ -9,6 +9,7 @@ for (const p of pages) {
   if (existsSync(f)) input[p] = f;
 }
 input['government-sim'] = resolve(import.meta.dirname, 'government-sim/index.html');
+input['aml-sandbox'] = resolve(import.meta.dirname, 'aml-sandbox/index.html');
 input['mod-workbench'] = resolve(import.meta.dirname, 'mod-workbench/index.html');
 
 // Content-Security-Policy for the built pages (GitHub Pages cannot send headers, so it is a

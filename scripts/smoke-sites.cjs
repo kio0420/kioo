@@ -816,6 +816,112 @@ async function main() {
   check((/你贏了/.test(night) ? /第 2 年 2 月月報/ : /政府模擬器/).test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
   clean(p, 'government-sim');
 
+  // ---- AML sandbox: build a tiny world in the worker, open the top alert, its flow graph, decide, report
+  p = await page();
+  await p.goto(base + 'aml-sandbox/');
+  await p.waitForSelector('.world-form');
+  await p.selectOption('select[name="preset"]', 'tiny');
+  await p.fill('input[name="months"]', '1');
+  await p.fill('input[name="instances"]', '6');
+  await p.click('.world-form .primary');
+  await p.waitForSelector('.tiles .tile-v', { timeout: 30000 });
+  check(/藏進去的洗錢案/.test(await p.innerText('main')), 'aml-sandbox: the world is built in the worker');
+  await p.click('.nav a[href="#/alerts"]');
+  await p.waitForSelector('table.alerts tbody tr');
+  check((await p.locator('table.alerts tbody tr').count()) > 0, 'aml-sandbox: the alert queue lists alerts');
+  await p.locator('table.alerts tbody a').first().click();
+  await p.waitForSelector('svg.flow');
+  check((await p.locator('svg.flow g.node').count()) > 1, 'aml-sandbox: the case page draws the flow graph');
+  const nodesBefore = await p.locator('svg.flow g.node').count();
+  if (await p.locator('svg.flow g.node.clickable').count()) {
+    await p.locator('svg.flow g.node.clickable').first().click();
+    await p.waitForFunction(() => location.hash.includes('?x='));
+    check((await p.locator('svg.flow g.node').count()) >= nodesBefore, 'aml-sandbox: a node expands one more hop');
+  }
+  const amlShot = async (name) => {
+    if (!process.env.SMOKE_SHOTS) return;
+    fs.mkdirSync(process.env.SMOKE_SHOTS, { recursive: true });
+    await p.screenshot({ path: path.join(process.env.SMOKE_SHOTS, `aml-sandbox-${name}.png`), fullPage: true });
+  };
+  await p.click('.flow-tabs a:nth-child(2)');
+  await p.waitForSelector('svg.sankey');
+  check((await p.locator('svg.sankey .sk-link').count()) > 0, 'aml-sandbox: the case page traces money into a Sankey diagram');
+  await amlShot('case-sankey');
+  await p.click('.flow-tabs a:nth-child(3)');
+  await p.waitForSelector('svg.lanes');
+  check((await p.locator('svg.lanes circle.tx').count()) > 0, 'aml-sandbox: the swimlane timeline draws the transactions');
+  await amlShot('case-lanes');
+  await p.click('.decide button[data-decision="申報"]');
+  check(await p.locator('.reveal').isVisible(), 'aml-sandbox: deciding reveals the answer');
+  await p.click('.nav a[href="#/report"]');
+  await p.waitForSelector('.barlist');
+  check(/判對/.test(await p.innerText('main')), 'aml-sandbox: the report counts the decision');
+  await p.click('.all-inst summary');
+  await p.locator('.all-inst a').first().click();
+  await p.waitForSelector('svg.sankey');
+  check(/整個案子的注入交易/.test(await p.innerText('main')) && (await p.locator('svg.sankey .sk-node').count()) > 1, 'aml-sandbox: an injected case is drawn as a whole-case Sankey diagram');
+  await amlShot('instance-sankey');
+  await p.click('.nav a[href="#/report"]');
+  await p.waitForSelector('.barlist');
+  await p.reload();
+  await p.waitForSelector('.barlist', { timeout: 30000 });
+  check(/判對/.test(await p.innerText('main')), 'aml-sandbox: the same world and decisions come back after a reload');
+  // tuning lab: a slider recomputes in the worker, a sweep draws a curve, a version saves and exports
+  await p.click('.nav a[href="#/tune"]');
+  await p.waitForSelector('#tune-results .tiles');
+  check((await p.locator('.rule-card').count()) === 24, 'aml-sandbox: the tuning lab lists every rule');
+  check((await p.locator('table.heatmap td.hm').count()) > 0, 'aml-sandbox: the scenario × rule heat map has hits');
+  await p.locator('input[data-action="tune-threshold"]').evaluate((el) => {
+    el.value = '30';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await p.waitForFunction(() => document.querySelectorAll('svg.tradeoff .hist-pt').length >= 2, null, { timeout: 20000 });
+  check(/30 分/.test(await p.innerText('.tn-toolbar')), 'aml-sandbox: moving a slider recomputes and adds a point to the trade-off curve');
+  await p.selectOption('#sweep-target', 'R03:min_count');
+  await p.click('[data-action="sweep"]');
+  await p.waitForSelector('#sweep-results table.mini tbody tr', { timeout: 30000 });
+  check((await p.locator('#sweep-results table.mini tbody tr').count()) >= 5, 'aml-sandbox: the parameter sweep draws a curve');
+  await p.click('[data-action="version-save"]');
+  check((await p.locator('[data-action="version-load"]').count()) === 1, 'aml-sandbox: a rule-set version is saved');
+  const [amlDl] = await Promise.all([p.waitForEvent('download'), p.click('.tn-save [data-action="export"][data-format="yaml"]')]);
+  check(/^aml-rules-\d+\.yaml$/.test(amlDl.suggestedFilename()), `aml-sandbox: the rule set exports as YAML (${amlDl.suggestedFilename()})`);
+  await amlShot('tune');
+  // game mode: a blue-team level with a decision budget, then the red-team sandbox on that world
+  await p.click('.nav a[href="#/game"]');
+  await p.waitForSelector('.level-card');
+  check((await p.locator('.level-card').count()) >= 5, 'aml-sandbox: the game lists at least five blue-team levels');
+  await p.click('[data-action="level-start"][data-level="L3"]');
+  await p.waitForSelector('.game-live', { timeout: 30000 });
+  check(await p.locator('input[data-action="answer"]').isDisabled(), 'aml-sandbox: answer mode is locked during a level');
+  await p.click('.game-live a.button');
+  await p.waitForSelector('table.alerts tbody tr');
+  await p.locator('table.alerts tbody a').first().click();
+  await p.waitForSelector('.decide');
+  await p.click('.decide button[data-decision="申報"]');
+  check(/已判定 1 \/ 20/.test(await p.innerText('.game-bar')), 'aml-sandbox: the level counts decisions against its budget');
+  await p.click('.nav a[href="#/game"]');
+  await p.click('[data-action="level-end"]');
+  await p.waitForSelector('.game-result');
+  check(/抓到的洗錢案/.test(await p.innerText('.game-result')) && !(await p.locator('input[data-action="answer"]').isDisabled()), 'aml-sandbox: ending a level reveals the score and unlocks answer mode');
+  await amlShot('game-result');
+  await p.click('.nav a[href="#/red"]');
+  await p.waitForSelector('.red-steps');
+  await p.click('[data-action="red-example"]');
+  await p.click('[data-action="red-run"]');
+  await p.waitForSelector('.red-result', { timeout: 30000 });
+  check(/被抓到了/.test(await p.innerText('.red-result')), 'aml-sandbox: the red-team example plan runs against the rules and is caught');
+  await p.click('[data-action="red-save"]');
+  check((await p.locator('[data-action="red-load"]').count()) === 1, 'aml-sandbox: a red-team plan is saved as a scenario template');
+  await amlShot('red');
+  await p.click('.nav a[href="#/atlas"]');
+  await p.waitForSelector('.atlas-card');
+  check((await p.locator('.atlas-card').count()) === 25 && (await p.locator('.atlas-card svg.atlas-svg').count()) === 25, 'aml-sandbox: the scenario atlas lists 16 methods and 9 decoys with diagrams');
+  await p.locator('.atlas-card a[href="#/atlas/S06"]').click();
+  await p.waitForSelector('.atlas-big svg');
+  check(/範本附錄/.test(await p.innerText('main')) && /在目前的世界裡/.test(await p.innerText('main')), 'aml-sandbox: an atlas page shows the typology references and examples from the current world');
+  await amlShot('atlas');
+  clean(p, 'aml-sandbox');
+
   // ---- mod workbench: mini demo data, the 1949 example project, map colours and tools, zip export
   // (its map is WebGL2; headless Chromium needs SwiftShader for that)
   const glBrowser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
