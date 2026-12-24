@@ -45,6 +45,8 @@ BETA_FILES = (*FILES, "planner.js", "planner-ui.js", "stats.html", "stats.js", "
 STATS_DIR = "stats-data"
 SAMPLE_DIR = "stats-data-sample"
 WEEKEND_DIR = "stats-data-weekend"
+# A committed full-day export (24 h sampling on a home PC), published as its own set.
+FULLDAY_DIR = "stats-data-fullday"
 MAX_STATS_FILE = 15_000_000
 STATS_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
 CONNECT_SRC = "connect-src 'self' "
@@ -235,6 +237,8 @@ def build(api_base: str, out: Path, *, beta: bool = False, stats_src: Path | Non
         # it); stats-data/ gets the newer export (e.g. from tbp-sample.yml) when there is a
         # valid one, otherwise the committed sample as well.
         copy_stats_data(web / STATS_DIR, out, SAMPLE_DIR)
+        if (web / FULLDAY_DIR).is_dir():
+            copy_stats_data(web / FULLDAY_DIR, out, FULLDAY_DIR)
         weekday = weekend = None
         if stats_src and stats_src.is_dir():
             split = (stats_src / "weekday").is_dir() or (stats_src / "weekend").is_dir()

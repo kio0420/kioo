@@ -224,3 +224,11 @@ def test_weekend_only_export_keeps_the_sample_as_default(bp: ModuleType, tmp_pat
     sample = (bp.WEB_BETA / "stats-data" / "stats.json").read_text()
     assert (tmp_path / "beta" / "stats-data" / "stats.json").read_text() == sample
     assert (tmp_path / "beta" / "stats-data-weekend" / "stats.json").exists()
+
+
+def test_beta_build_publishes_the_committed_full_day_export(bp: ModuleType, tmp_path: Path) -> None:
+    bp.build("", tmp_path / "beta", beta=True)
+    committed = sorted(p.name for p in (bp.WEB_BETA / bp.FULLDAY_DIR).glob("*.json"))
+    assert "stats.json" in committed
+    got = sorted(p.name for p in (tmp_path / "beta" / bp.FULLDAY_DIR).iterdir())
+    assert got == committed

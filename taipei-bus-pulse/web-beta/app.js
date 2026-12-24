@@ -175,7 +175,7 @@ function loadShapes(city) {
       city,
       // The committed sample and the automatic exports, merged (later ones win).
       Promise.all(
-        ["stats-data-sample", "stats-data-weekend", "stats-data"].map((dir) =>
+        ["stats-data-sample", "stats-data-weekend", "stats-data-fullday", "stats-data"].map((dir) =>
           fetch(`./${dir}/shapes-${city}.json`, { cache: "no-cache" })
             .then((r) => (r.ok ? r.json() : null))
             .then((o) => (o && typeof o.shapes === "object" ? o.shapes : {}))
