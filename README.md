@@ -27,6 +27,7 @@
 | 政府模擬器（開發中） | [/kioo/government-sim/](https://kio0420.github.io/kioo/government-sim/) | `government-sim/` | Vite + TypeScript | [government-sim/README.md](government-sim/README.md) |
 | 洗錢偵測沙盒（開發中） | [/kioo/aml-sandbox/](https://kio0420.github.io/kioo/aml-sandbox/) | `aml-sandbox/` | Vite + TypeScript（命令列用 Node 直接執行） | [aml-sandbox/README.md](aml-sandbox/README.md) |
 | 策略遊戲 Mod 工作台（開發中） | [/kioo/mod-workbench/](https://kio0420.github.io/kioo/mod-workbench/) | `mod-workbench/` | Vite + TypeScript + WebGL2 | [mod-workbench/README.md](mod-workbench/README.md) |
+| 台灣交通百年互動地圖（開發中） | [/kioo/taiwan-transport-atlas/](https://kio0420.github.io/kioo/taiwan-transport-atlas/) | `taiwan-transport-atlas/` | Vite + TypeScript | [taiwan-transport-atlas/SPEC.md](taiwan-transport-atlas/SPEC.md) |
 | 立法院觀測站（測試版） | [/kioo/legislative/](https://kio0420.github.io/kioo/legislative/) | `public/legislative/`（資料管線在 `legislative/`） | 純靜態 JS + Python 資料管線（GitHub Actions 每天跑） | [legislative/README.md](legislative/README.md) |
 
 ## 目錄結構
@@ -55,6 +56,7 @@ kioo/
 ├── aml-sandbox/          洗錢偵測沙盒（Vite 入口 aml-sandbox/index.html；core/ 也給命令列用）
 ├── mod-workbench/        策略遊戲 Mod 工作台（Vite 入口 mod-workbench/index.html）
 ├── legislative/          立法院觀測站的資料管線（發布檔在 public/legislative/）
+├── taiwan-transport-atlas/  台灣交通百年互動地圖（Vite 入口 taiwan-transport-atlas/index.html；開發中）
 ├── scripts/              十二向度資料腳本、網站組裝與瀏覽器冒煙測試
 └── .github/              CI、部署與 Dependabot 設定
 ```
