@@ -184,9 +184,9 @@ export function parseSave(text: string, knownIds: ReadonlySet<string>): Save | n
 }
 
 /** 瀏覽器不允許儲存時（例如無痕模式）回傳 false，遊戲仍可繼續。 */
-export function storeSave(save: Save): boolean {
-  try { localStorage.setItem(KEY, serialize(save)); return true; } catch { return false; }
+export function storeSave(save: Save, key = KEY): boolean {
+  try { localStorage.setItem(key, serialize(save)); return true; } catch { return false; }
 }
-export function loadSave(knownIds: ReadonlySet<string>): Save | null {
-  try { return parseSave(localStorage.getItem(KEY) ?? '', knownIds); } catch { return null; }
+export function loadSave(knownIds: ReadonlySet<string>, key = KEY): Save | null {
+  try { return parseSave(localStorage.getItem(key) ?? '', knownIds); } catch { return null; }
 }

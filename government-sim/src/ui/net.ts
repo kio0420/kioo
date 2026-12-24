@@ -11,26 +11,26 @@ import { GROUP_NAMES, monthText, SHORT_NAMES, signed, STAT_NAMES, TIER_NAMES } f
 export type Focus = { kind: 'law' | 'card'; id: string } | { kind: 'stat'; id: StatId } | { kind: 'group'; id: GroupId };
 export interface NetView { focus?: Focus; law?: string }
 
-const ZONES: [category: string, name: string][] = [
+export const ZONES: [category: string, name: string][] = [
   ['labor', '勞動'], ['economy', '財經'], ['health', '健康'], ['education', '教育'],
   ['security', '治安'], ['defense', '國防'], ['environment', '環境建設'], ['institution', '體制'],
 ];
-const LEVEL_NAMES = ['縮減', '標準', '加碼'];
+export const LEVEL_NAMES = ['縮減', '標準', '加碼'];
 export const LAYOUT_WIDE = '(min-width: 1000px)';
 
 const titleOf = (id: string) => POLICY_BY_ID.get(id)?.title ?? id;
-const waiting = (state: GameState, law: Law) => state.month <= law.since;
-const amount = (n: number) => (isBlind() ? (n > 0 ? '＋' : '－') : signed(Math.round(n * 10) / 10));
+export const waiting = (state: GameState, law: Law) => state.month <= law.since;
+export const amount = (n: number) => (isBlind() ? (n > 0 ? '＋' : '－') : signed(Math.round(n * 10) / 10));
 
 /** 法律對各項國家數值的影響：施行中的是每年合計，還沒生效的是生效當下。 */
-function impact(state: GameState, law: Law, strength: number): Partial<Record<StatId, number>> {
+export function impact(state: GameState, law: Law, strength: number): Partial<Record<StatId, number>> {
   const now = waiting(state, law) ? law.effects : Object.fromEntries(Object.entries(monthlyEffects(state, law, law.level, strength)).map(([s, n]) => [s, n * 12]));
   return Object.fromEntries(Object.entries(now).filter(([, n]) => n !== 0));
 }
 
 const weight = (law: Law) => Object.values(law.effects).reduce((sum, n) => sum + Math.abs(n), 0);
 
-function statusLine(state: GameState, law: Law): string {
+export function statusLine(state: GameState, law: Law): string {
   if (law.inherited) return '前任留下的法律';
   return waiting(state, law) ? `${monthText(law.since)}底生效` : `${monthText(law.since)}起施行`;
 }
@@ -38,7 +38,7 @@ function statusLine(state: GameState, law: Law): string {
 const BLOCK_TEXT = { unavailable: '現在不能調整。', campaign: '競選期間國會休會，不能調整法律。', waiting: '', recent: '', same: '', capital: '' };
 
 /** 一項法律的內容、力度與廢止。 */
-function lawDetail(state: GameState, id: string, change: (next: GameState) => void): HTMLElement {
+export function lawDetail(state: GameState, id: string, change: (next: GameState) => void): HTMLElement {
   const law = state.politics!.laws[id];
   const policy = POLICY_BY_ID.get(id);
   const order = state.politics!.orders[id];
