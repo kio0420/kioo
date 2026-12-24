@@ -413,41 +413,96 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 @keyframes cover-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
 @keyframes cover-dim { 0%, 85% { opacity: 1; } 86%, 92% { opacity: .2; } 93%, 100% { opacity: 1; } }
 
-/* ---- 輸入碼：種類標籤與特效（src/ui/cheats.ts） ---- */
+/* ---- 輸入碼：種類標籤與特效（src/ui/cheats.ts 的 EFFECTS） ---- */
 .modes .kind { display: inline-block; margin-right: 8px; padding: 0 7px; border-radius: 6px; font-style: normal; font-size: .8rem; font-weight: 700; vertical-align: 1px; }
 .kind-cheat { background: var(--gold); color: var(--on-gold); }
 .kind-challenge { background: var(--seal); color: #fff; }
 .kind-effect { background: var(--law); color: #fff; }
 .fx-layer { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; }
 .fx-layer:empty { display: none; }
+.fx-tint { position: absolute; inset: 0; display: block; }
+.fx-bit { position: absolute; top: -8vh; left: var(--x); display: block; }
+
+/* 配色：整套換掉的特效 */
 :root.fx-retro {
   --bg: #020a04; --panel: #06160a; --raised: #0b2412; --line: #1d5a2b; --ink: #7dff9c; --muted: #4fbf6a;
   --gold: #7dff9c; --on-gold: #021006; --up: #b6ffc8; --down: #ffd36b; --law: #3fd46a; --seal: #c7ff4d;
   --serif: "Courier New", ui-monospace, monospace; --sans: "Courier New", ui-monospace, monospace;
 }
 :root.fx-retro svg { filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(3.5) brightness(.9); }
-:root.fx-retro body::after, :root.fx-sepia body::after {
-  content: ""; position: fixed; inset: 0; z-index: 8999; pointer-events: none;
+.fx-retro-tint { background: repeating-linear-gradient(to bottom, rgb(0 0 0 / .22) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 120px rgb(0 0 0 / .8); }
+.fx-sepia-tint { backdrop-filter: sepia(.85) contrast(1.05) brightness(.95); background: radial-gradient(circle, transparent 55%, rgb(60 35 10 / .35)); }
+:root.fx-neon { --ink: #fdf6ff; --gold: #ff4fd8; --on-gold: #1a0016; --law: #3ff0ff; --line: #7a3cff; }
+:root.fx-neon :is(h1, h2, h3, strong, .primary) { text-shadow: 0 0 6px #ff4fd8, 0 0 16px #ff4fd8; }
+:root.fx-neon :is(.sheet, .card, button, .panel) { box-shadow: 0 0 0 1px #3ff0ff, 0 0 12px rgb(63 240 255 / .45); }
+:root.fx-vapor { --bg: #2a0d45; --panel: #3b1460; --raised: #4f1d7a; --line: #ff71ce; --gold: #01cdfe; --on-gold: #12002a; --law: #b967ff; --seal: #ff71ce; }
+.fx-vapor-tint {
+  background: linear-gradient(to top, rgb(255 113 206 / .28), transparent 38%),
+    repeating-linear-gradient(to right, rgb(1 205 254 / .25) 0 1px, transparent 1px 60px) bottom / 100% 30% no-repeat;
+  mix-blend-mode: screen;
 }
-:root.fx-retro body::after { background: repeating-linear-gradient(to bottom, rgb(0 0 0 / .22) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 120px rgb(0 0 0 / .8); }
-:root.fx-sepia body::after { backdrop-filter: sepia(.85) contrast(1.05) brightness(.95); background: radial-gradient(circle, transparent 55%, rgb(60 35 10 / .35)); }
-.fx-snow-bit, .fx-sakura-bit, .fx-fireworks-bit { position: absolute; top: -6vh; left: var(--x); display: block; }
+.fx-vapor-tint::after { content: ""; position: absolute; left: 50%; bottom: 18%; width: 34vmin; height: 17vmin; translate: -50% 0; border-radius: 34vmin 34vmin 0 0; background: repeating-linear-gradient(to bottom, #ffd36b 0 8%, #ff71ce 8% 11%); opacity: .35; }
+.fx-stars-tint { background: radial-gradient(ellipse at top, rgb(30 40 110 / .35), transparent 70%); }
+.fx-stars-bit { top: var(--y); width: calc(3px * var(--s)); height: calc(3px * var(--s)); border-radius: 50%; background: #fff; opacity: .7; }
+.fx-stars-bit:nth-child(23n + 2) { width: 120px; height: 2px; border-radius: 2px; background: linear-gradient(to right, transparent, #fff); opacity: 0; }
+
+/* 作弊與挑戰模式的畫面 */
+.fx-calm-tint { background: linear-gradient(to bottom, rgb(140 200 255 / .16), transparent 60%); }
+.fx-capital-tint { box-shadow: inset 0 0 90px rgb(232 192 99 / .55); }
+.fx-hard-tint { box-shadow: inset 0 0 110px rgb(210 40 30 / .6); }
+.fx-minority-tint { background: linear-gradient(to bottom, rgb(20 25 40 / .45), transparent 55%); }
+.fx-broke-tint { backdrop-filter: grayscale(.85); }
+.fx-chaos-tint { opacity: 0; background: linear-gradient(transparent 40%, rgb(255 0 80 / .25) 40% 43%, transparent 43% 70%, rgb(0 255 220 / .2) 70% 72%, transparent 72%); }
+.fx-populism-tint { inset: 0 -6vw; background: linear-gradient(to right, rgb(230 50 50 / .22), transparent 35% 65%, rgb(50 100 240 / .22)); }
+
+/* 飄落與飄起的小圖 */
 .fx-snow-bit { width: calc(8px * var(--s)); height: calc(8px * var(--s)); border-radius: 50%; background: #fff; opacity: .85; box-shadow: 0 0 6px #fff; }
 .fx-sakura-bit { width: calc(14px * var(--s)); height: calc(10px * var(--s)); border-radius: 80% 0 80% 0; background: #ffb7cf; opacity: .9; }
+.fx-leaves-bit { width: calc(16px * var(--s)); height: calc(12px * var(--s)); border-radius: 0 80% 0 80%; background: hsl(calc(10 + var(--h) / 8) 85% 50%); opacity: .9; }
+.fx-rain-bit { width: 2px; height: calc(26px * var(--s)); background: linear-gradient(to bottom, transparent, rgb(170 200 255 / .8)); rotate: 12deg; }
+.fx-money-bit { width: calc(16px * var(--s)); height: calc(16px * var(--s)); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3b0, #e8c063 45%, #a87a1e); box-shadow: 0 0 4px rgb(0 0 0 / .4); }
+.fx-money-bit:nth-child(3n) { width: calc(30px * var(--s)); height: calc(15px * var(--s)); border-radius: 2px; background: linear-gradient(90deg, #4c9a5b, #8fd19a 50%, #4c9a5b); }
+.fx-loyal-bit { top: auto; bottom: -8vh; width: calc(22px * var(--s)); height: calc(28px * var(--s)); border-radius: 2px; background: radial-gradient(circle, var(--seal) 0 30%, transparent 32%) center / 70% 55% no-repeat #f4f1e8; opacity: .8; }
+.fx-clean-bit { top: var(--y); width: 14px; height: 14px; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); opacity: 0; }
+.fx-calm-bit { top: calc(var(--y) / 2); left: -10vw; width: 26px; height: 14px; background: #fff; clip-path: polygon(0 60%, 45% 40%, 30% 0, 60% 38%, 100% 30%, 62% 62%, 45% 100%); opacity: .85; }
+.fx-hard-bit { top: auto; bottom: -4vh; width: calc(5px * var(--s)); height: calc(5px * var(--s)); border-radius: 50%; background: #ffb14a; box-shadow: 0 0 8px #ff5a1a; }
+.fx-minority-bit { width: 1px; height: calc(24px * var(--s)); background: rgb(190 200 230 / .55); rotate: 8deg; }
+.fx-broke-bit { width: calc(20px * var(--s)); height: calc(26px * var(--s)); background: repeating-linear-gradient(to bottom, transparent 0 5px, #b9b2a3 5px 6px) #e9e4d8; clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 60% 85%, 40% 100%, 20% 85%, 0 100%); opacity: .75; }
 /* 煙火只在看月報時出現 */
 .fx-fireworks-bit { width: calc(9px * var(--s)); height: calc(14px * var(--s)); background: hsl(var(--h) 90% 62%); display: none; }
 :root.fx-fireworks body:has(.voices, .shell.report) .fx-fireworks-bit { display: block; }
 :root.fx-fireworks body:has(.voices, .shell.report) .fx-layer::before {
-  content: ""; position: absolute; left: 50%; top: 22%; width: 6px; height: 6px; border-radius: 50%; color: var(--gold);
+  content: ""; position: absolute; left: 50%; top: 22%; width: 6px; height: 6px; border-radius: 50%;
   box-shadow: 0 -60px #ffd36b, 42px -42px #ff7a7a, 60px 0 #7ad8ff, 42px 42px #b48cff, 0 60px #7dffb0, -42px 42px #ff9ee0, -60px 0 #ffe27a, -42px -42px #8cf0ff;
 }
+
 @media (prefers-reduced-motion: no-preference) {
-  .fx-snow-bit { animation: fx-fall var(--t) linear var(--d) infinite; }
-  .fx-sakura-bit { animation: fx-fall var(--t) linear var(--d) infinite, fx-spin calc(var(--t) / 3) ease-in-out var(--d) infinite alternate; }
+  .fx-snow-bit, .fx-minority-bit { animation: fx-fall var(--t) linear var(--d) infinite; }
+  .fx-rain-bit { animation: fx-fall calc(var(--t) / 6) linear var(--d) infinite; }
+  .fx-sakura-bit, .fx-leaves-bit, .fx-broke-bit, .fx-money-bit { animation: fx-fall var(--t) linear var(--d) infinite, fx-spin calc(var(--t) / 3) ease-in-out var(--d) infinite alternate; }
+  .fx-money-bit { animation-duration: calc(var(--t) / 1.5), calc(var(--t) / 4); }
   .fx-fireworks-bit { animation: fx-fall calc(var(--t) / 1.6) linear var(--d) infinite, fx-spin .9s linear infinite; }
+  .fx-loyal-bit, .fx-hard-bit { animation: fx-rise var(--t) linear var(--d) infinite; }
+  .fx-hard-bit { animation-duration: calc(var(--t) / 2); }
+  .fx-clean-bit { animation: fx-twinkle calc(var(--t) / 3) ease-in-out var(--d) infinite; }
+  .fx-stars-bit { animation: fx-twinkle calc(var(--t) / 2) ease-in-out var(--d) infinite alternate; }
+  .fx-stars-bit:nth-child(23n + 2) { animation: fx-meteor var(--t) ease-in var(--d) infinite; }
+  .fx-calm-bit { animation: fx-fly calc(var(--t) * 1.5) linear var(--d) infinite; }
+  .fx-hard-tint, .fx-capital-tint { animation: fx-pulse 2.4s ease-in-out infinite alternate; }
+  .fx-minority-tint { animation: fx-thunder 9s linear infinite; }
+  .fx-chaos-tint { animation: fx-glitch 5s steps(1) infinite; }
+  .fx-populism-tint { animation: fx-push 6s ease-in-out infinite alternate; }
   :root.fx-fireworks body:has(.voices, .shell.report) .fx-layer::before { animation: fx-burst 1.6s ease-out infinite; }
 }
-@media (prefers-reduced-motion: reduce) { .fx-layer { display: none; } }
-@keyframes fx-fall { from { transform: translate(0, 0); } to { transform: translate(calc(40px * var(--s)), 112vh); } }
+@media (prefers-reduced-motion: reduce) { .fx-bit, .fx-layer::before { display: none !important; } }
+@keyframes fx-fall { from { transform: translate(0, 0); } to { transform: translate(calc(40px * var(--s)), 116vh); } }
+@keyframes fx-rise { from { transform: translate(0, 0); opacity: .9; } to { transform: translate(calc(-30px * var(--s)), -116vh); opacity: 0; } }
+@keyframes fx-fly { from { transform: translate(0, 0); } to { transform: translate(125vw, -12vh); } }
 @keyframes fx-spin { from { rotate: -35deg; } to { rotate: 220deg; } }
+@keyframes fx-twinkle { 0%, 100% { opacity: 0; scale: .4; } 50% { opacity: 1; scale: 1.2; } }
+@keyframes fx-meteor { 0%, 88% { opacity: 0; transform: translate(0, 0) rotate(-25deg); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(-40vw, 22vh) rotate(-25deg); } }
+@keyframes fx-pulse { from { opacity: .55; } to { opacity: 1; } }
+@keyframes fx-thunder { 0%, 91%, 93%, 95%, 100% { background-color: transparent; } 92%, 94% { background-color: rgb(220 230 255 / .35); } }
+@keyframes fx-glitch { 0%, 100% { opacity: 0; transform: none; } 12% { opacity: 1; transform: translate(-6px, 2px); } 14% { opacity: 0; } 61% { opacity: 1; transform: translate(5px, -3px) scaleY(1.4); } 63% { opacity: 0; } }
+@keyframes fx-push { from { transform: translateX(-4vw); } to { transform: translateX(4vw); } }
 @keyframes fx-burst { 0% { scale: .1; opacity: 1; } 80% { opacity: 1; } 100% { scale: 2.6; opacity: 0; } }

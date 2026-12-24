@@ -16,27 +16,34 @@ const CODES = new Map<string, Mode>([
   ['CHAOS', 'chaos'], ['亂世', 'chaos'], ['POPULISM', 'populism'], ['民粹', 'populism'],
   ['RETRO', 'retro'], ['復古', 'retro'], ['SNOW', 'snow'], ['XMAS', 'snow'], ['下雪', 'snow'], ['SAKURA', 'sakura'], ['櫻花', 'sakura'],
   ['FIREWORKS', 'fireworks'], ['煙火', 'fireworks'], ['SEPIA', 'sepia'], ['老照片', 'sepia'],
+  ['RAIN', 'rain'], ['下雨', 'rain'], ['NEON', 'neon'], ['霓虹', 'neon'], ['AUTUMN', 'leaves'], ['LEAVES', 'leaves'], ['落葉', 'leaves'],
+  ['STARS', 'stars'], ['星空', 'stars'], ['VAPOR', 'vapor'], ['蒸氣波', 'vapor'],
 ]);
 
 const { minSupport, minTreasury, supportStep, parliament, money, calm, clean, hard, minority, broke, populism } = CONFIG.cheats;
 const MODES: Record<Mode, { name: string; note: string }> = {
   cheat: { name: '作弊模式', note: `支持度每月至少回到 ${minSupport}，國庫至少回到 ${minTreasury}，所有政黨都願意投贊成票。` },
   menu: { name: '菜單模式', note: '遊戲右上角的選單會多出「作弊菜單」，可以隨時改數值。' },
-  money: { name: '印鈔機', note: `每月月底國庫 +${money.treasury}，但物價年增率每月多 ${money.inflation}%。` },
-  loyal: { name: '鐵票部隊', note: '執政黨和友黨的議員一律投贊成票，在野黨照舊。' },
-  clean: { name: '廉政之光', note: `部長的清廉一律至少 ${clean.minIntegrity}，幾乎不會爆出弊案。` },
-  calm: { name: '天下太平', note: `重大危機和街頭抗爭立刻結束，穩定至少 ${calm.minStability}。` },
-  capital: { name: '無限政治資本', note: '政治資本隨時補滿，遊說、安撫派系、調整法律都不用省。' },
-  hard: { name: '地獄難度', note: `每個群體的支持度最高只有 ${hard.maxSupport}，要靠各群體平均拉票才選得贏。` },
-  minority: { name: '少數政府', note: `開新局時執政陣營只有約 ${minority.ruling + minority.ally}% 席次，每一票都要談。` },
-  broke: { name: '國庫見底', note: `開新局時國庫歸零、經濟少 ${-broke.economy}，信用評等降兩級。` },
-  chaos: { name: '亂世', note: '每月月底隨機一個群體的支持度和一項國家數值大起大落。' },
-  populism: { name: '民粹時代', note: `每月月底各群體離中間越遠就被拉得更遠（差距的 ${Math.round(populism.pull * 100)}%），社會越來越兩極。` },
+  money: { name: '印鈔機', note: `每月月底國庫 +${money.treasury}，但物價年增率每月多 ${money.inflation}%。畫面下起金幣和鈔票雨。` },
+  loyal: { name: '鐵票部隊', note: '執政黨和友黨的議員一律投贊成票，在野黨照舊。畫面不斷飄上蓋了贊成章的選票。' },
+  clean: { name: '廉政之光', note: `部長的清廉一律至少 ${clean.minIntegrity}，幾乎不會爆出弊案。畫面四處閃著白光。` },
+  calm: { name: '天下太平', note: `重大危機和街頭抗爭立刻結束，穩定至少 ${calm.minStability}。畫面染上晴空藍，白鴿飛過。` },
+  capital: { name: '無限政治資本', note: '政治資本隨時補滿，遊說、安撫派系、調整法律都不用省。畫面四周泛著金光。' },
+  hard: { name: '地獄難度', note: `每個群體的支持度最高只有 ${hard.maxSupport}，要靠各群體平均拉票才選得贏。畫面邊緣紅光脈動，火星往上竄。` },
+  minority: { name: '少數政府', note: `開新局時執政陣營只有約 ${minority.ruling + minority.ally}% 席次，每一票都要談。畫面烏雲密布，偶爾打雷。` },
+  broke: { name: '國庫見底', note: `開新局時國庫歸零、經濟少 ${-broke.economy}，信用評等降兩級。畫面褪成灰色，飄著撕碎的帳單。` },
+  chaos: { name: '亂世', note: '每月月底隨機一個群體的支持度和一項國家數值大起大落。畫面不時像訊號干擾一樣跳動。' },
+  populism: { name: '民粹時代', note: `每月月底各群體離中間越遠就被拉得更遠（差距的 ${Math.round(populism.pull * 100)}%），社會越來越兩極。畫面左紅右藍，兩邊互相推擠。` },
   retro: { name: '復古螢幕', note: '整個畫面變成綠色映像管螢幕，帶掃描線。' },
   snow: { name: '下雪', note: '畫面飄雪，首都過一個白色聖誕。' },
   sakura: { name: '櫻花季', note: '畫面飄落櫻花花瓣。' },
   fireworks: { name: '煙火', note: '每次看月報都放一輪彩帶和煙火。' },
   sepia: { name: '老照片', note: '畫面變成泛黃的老新聞照片。' },
+  rain: { name: '下雨', note: '畫面下著斜斜的雨。' },
+  neon: { name: '霓虹', note: '文字和邊框發出霓虹燈光。' },
+  leaves: { name: '落葉', note: '畫面飄落楓葉和銀杏葉。' },
+  stars: { name: '星空', note: '背景變成閃爍的星空，偶爾有流星劃過。' },
+  vapor: { name: '蒸氣波', note: '粉紫色的復古未來風，地平線上有網格夕陽。' },
 };
 const KIND_NAMES: Record<ModeKind, string> = { cheat: '作弊', challenge: '挑戰', effect: '特效' };
 
@@ -58,27 +65,39 @@ function setMode(mode: Mode, on: boolean): void {
   drawEffects();
 }
 
-const PARTICLES: Partial<Record<Mode, number>> = { snow: 48, sakura: 30, fireworks: 60 };
+/** 每個模式在畫面上加的東西：飄落或飄起的小圖（bits）與蓋住整個畫面的一層色調（tint）。 */
+const EFFECTS: Partial<Record<Mode, { bits?: number; tint?: boolean }>> = {
+  money: { bits: 36 }, loyal: { bits: 18 }, clean: { bits: 26 }, calm: { bits: 6, tint: true }, capital: { tint: true },
+  hard: { bits: 30, tint: true }, minority: { bits: 50, tint: true }, broke: { bits: 20, tint: true }, chaos: { tint: true }, populism: { tint: true },
+  retro: { tint: true }, snow: { bits: 48 }, sakura: { bits: 30 }, fireworks: { bits: 60 }, sepia: { tint: true },
+  rain: { bits: 70 }, leaves: { bits: 26 }, stars: { bits: 70, tint: true }, vapor: { tint: true },
+};
 /**
- * 特效畫在 <html> 的 class 與一層蓋在最上面、不擋點擊的圖層。
- * 想減少動態效果的使用者看不到飄落與彩帶，只保留顏色。
+ * 特效畫在 <html> 的 class（fx-模式名，用來換配色）與一層蓋在最上面、不擋點擊的圖層。
+ * 想減少動態效果的使用者看不到飄落與閃動，只保留色調。
  */
 function drawEffects(): void {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
-  for (const mode of MODE_IDS) if (MODE_KIND[mode] === 'effect') root.classList.toggle(`fx-${mode}`, modeOn(mode));
+  for (const mode of MODE_IDS) root.classList.toggle(`fx-${mode}`, modeOn(mode) && Boolean(EFFECTS[mode] ?? MODE_KIND[mode] === 'effect'));
   let layer = document.querySelector<HTMLElement>('.fx-layer');
-  const falling = (Object.keys(PARTICLES) as Mode[]).filter(modeOn);
   if (!layer) {
     layer = h('div', { class: 'fx-layer', 'aria-hidden': 'true' });
     document.body.append(layer);
   }
-  layer.replaceChildren(...falling.flatMap((mode) => Array.from({ length: PARTICLES[mode]! }, (_, i) => {
-    const r = (k: number) => ((Math.sin((i + 1) * k) + 1) / 2);
-    const bit = h('i', { class: `fx-${mode}-bit` });
-    bit.style.cssText = `--x:${(r(12.9898) * 100).toFixed(1)}vw;--d:${(-r(78.233) * 12).toFixed(2)}s;--t:${(6 + r(37.719) * 8).toFixed(2)}s;--s:${(0.6 + r(4.1414) * 0.9).toFixed(2)};--h:${Math.floor(r(9.73) * 360)}`;
-    return bit;
-  })));
+  const on = MODE_IDS.filter((mode) => modeOn(mode) && EFFECTS[mode]);
+  layer.replaceChildren(...on.flatMap((mode) => {
+    const { bits = 0, tint } = EFFECTS[mode]!;
+    return [
+      ...(tint ? [h('b', { class: `fx-tint fx-${mode}-tint` })] : []),
+      ...Array.from({ length: bits }, (_, i) => {
+        const r = (k: number) => ((Math.sin((i + 1) * k) + 1) / 2);
+        const bit = h('i', { class: `fx-bit fx-${mode}-bit` });
+        bit.style.cssText = `--x:${(r(12.9898) * 100).toFixed(1)}vw;--y:${(r(3.7) * 100).toFixed(1)}vh;--d:${(-r(78.233) * 12).toFixed(2)}s;--t:${(6 + r(37.719) * 8).toFixed(2)}s;--s:${(0.6 + r(4.1414) * 0.9).toFixed(2)};--h:${Math.floor(r(9.73) * 360)}`;
+        return bit;
+      }),
+    ];
+  }));
 }
 drawEffects();
 

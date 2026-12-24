@@ -801,7 +801,7 @@ async function main() {
   check((await p.locator('.codes .switch[aria-checked="true"]').count()) === 1, 'government-sim: a code unlocks the cheat menu');
   await enterCode('下雪');
   check(await p.evaluate(() => document.documentElement.classList.contains('fx-snow') && document.querySelectorAll('.fx-layer i').length > 0), 'government-sim: a Chinese code turns on the snow effect');
-  check(/特效/.test(await p.innerText('.modes')), 'government-sim: unlocked codes show their kind');
+  check(/特效/.test(await p.innerText('.codes .modes')), 'government-sim: unlocked codes show their kind');
   await p.click('.codes .switch[data-mode="snow"]');
   check(await p.evaluate(() => !document.documentElement.classList.contains('fx-snow') && document.querySelectorAll('.fx-layer i').length === 0), 'government-sim: an effect can be switched off');
   await p.click('[data-option="activist"]');

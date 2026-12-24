@@ -47,12 +47,12 @@ export const applyCheatMode = (previous: GameState, on: boolean) => applyModes(p
  * 輸入碼解鎖的模式。cheat 與 menu 是最早的兩組，其餘依種類分：
  * - 作弊（cheat）：用過的局會記成 cheated，不算成就。
  * - 挑戰（challenge）：讓遊戲更難或更亂，不算作弊。
- * - 特效（effect）：只改畫面，規則完全不變，效果在 src/ui/cheats.ts 與 style.css。
+ * - 特效（effect）：只改畫面，規則完全不變。作弊與挑戰開著時畫面也各有特效，都在 src/ui/cheats.ts 與 style.css。
  */
 export const MODES = [
   'cheat', 'menu', 'money', 'loyal', 'clean', 'calm', 'capital',
   'hard', 'minority', 'broke', 'chaos', 'populism',
-  'retro', 'snow', 'sakura', 'fireworks', 'sepia',
+  'retro', 'snow', 'sakura', 'fireworks', 'sepia', 'rain', 'neon', 'leaves', 'stars', 'vapor',
 ] as const;
 export type ModeId = (typeof MODES)[number];
 export type ModeKind = 'cheat' | 'challenge' | 'effect';
@@ -60,6 +60,7 @@ export const MODE_KIND: Record<ModeId, ModeKind> = {
   cheat: 'cheat', menu: 'cheat', money: 'cheat', loyal: 'cheat', clean: 'cheat', calm: 'cheat', capital: 'cheat',
   hard: 'challenge', minority: 'challenge', broke: 'challenge', chaos: 'challenge', populism: 'challenge',
   retro: 'effect', snow: 'effect', sakura: 'effect', fireworks: 'effect', sepia: 'effect',
+  rain: 'effect', neon: 'effect', leaves: 'effect', stars: 'effect', vapor: 'effect',
 };
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
