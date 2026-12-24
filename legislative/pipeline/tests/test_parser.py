@@ -220,5 +220,16 @@ class OldRosterNames(unittest.TestCase):
         self.assertEqual(unknown, [])
         self.assertEqual([r.lookup(n) for n in names], [["c"], ["a"], ["b"]])
 
+    def test_name_written_only_in_romanization(self):
+        # 第 9 屆公報有時只寫「Kolas Yotaka」；有漢字又有拼音的寫法也不能算兩次
+        r = Roster([("k", "谷辣斯．尤達卡Kolas Yotaka"), ("s", "鄭天財Sra Kacaw"), ("c", "王定宇")])
+        for text, want in [("王定宇　　Kolas Yotaka", [["c"], ["k"]]),
+                           ("谷辣斯‧尤達卡Kolas Yotaka　王定宇", [["k"], ["c"]]),
+                           ("鄭天財Sra Kacaw　王定宇", [["s"], ["c"]]),
+                           ("鄭天財　王定宇", [["s"], ["c"]])]:
+            names, unknown = split_names(text, r)
+            self.assertEqual(unknown, [], text)
+            self.assertEqual([r.lookup(n) for n in names], want, text)
+
 if __name__ == "__main__":
     unittest.main()
