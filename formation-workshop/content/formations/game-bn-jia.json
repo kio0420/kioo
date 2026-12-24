@@ -1,0 +1,82 @@
+{
+  "id": "game-bn-jia",
+  "name": "甲營（什麼都帶一點）",
+  "echelon": "battalion",
+  "basis": "game",
+  "status": "standing",
+  "year": 2026,
+  "confidence": "high",
+  "manning": {
+    "min": 1,
+    "max": 1
+  },
+  "components": [
+    {
+      "component_id": "g-bn-hq",
+      "count": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "component_id": "g-mech-coy",
+      "count": {
+        "min": 2,
+        "max": 2
+      }
+    },
+    {
+      "component_id": "g-tank-coy",
+      "count": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "component_id": "g-fires-coy",
+      "count": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "component_id": "g-at-plt",
+      "count": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "component_id": "g-ad-plt",
+      "count": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "component_id": "g-rec-plt",
+      "count": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "component_id": "g-eng-plt",
+      "count": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "component_id": "g-log-coy",
+      "count": {
+        "min": 1,
+        "max": 1
+      }
+    }
+  ],
+  "design_intent": "T01 紙上推演用：每種能力都帶一點。",
+  "design_cost": null,
+  "supersedes": null,
+  "source_ids": []
+}

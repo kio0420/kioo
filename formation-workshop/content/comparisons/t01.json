@@ -1,0 +1,10 @@
+[
+  {
+    "id": "t01-city-jia-yi",
+    "scenario_id": "city-hold",
+    "formation_ids": [
+      "game-bn-jia",
+      "game-bn-yi"
+    ]
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "id": "g-lt-coy",
+  "name": "輕步兵連",
+  "basis": "game",
+  "is_infantry": true,
+  "personnel": {
+    "min": 130,
+    "max": 130
+  },
+  "crew": {
+    "driver": {
+      "min": 8,
+      "max": 8
+    },
+    "commander": {
+      "min": 0,
+      "max": 0
+    },
+    "gunner": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "self_defense_only": false,
+  "no_dedicated_equipment": [
+    "assault"
+  ],
+  "role_breakdown": [
+    {
+      "label": "卡車駕駛",
+      "count": {
+        "min": 8,
+        "max": 8
+      },
+      "primary": [],
+      "secondary": []
+    },
+    {
+      "label": "連部指揮與通信",
+      "count": {
+        "min": 5,
+        "max": 5
+      },
+      "primary": [
+        "command"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "連部補給與醫護",
+      "count": {
+        "min": 5,
+        "max": 5
+      },
+      "primary": [
+        "sustain"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "步兵（構工班）",
+      "count": {
+        "min": 9,
+        "max": 9
+      },
+      "primary": [
+        "hold",
+        "assault"
+      ],
+      "secondary": [
+        "engineer"
+      ]
+    },
+    {
+      "label": "步兵（無人機）",
+      "count": {
+        "min": 3,
+        "max": 3
+      },
+      "primary": [
+        "hold",
+        "assault"
+      ],
+      "secondary": [
+        "recon"
+      ]
+    },
+    {
+      "label": "步兵（排長、班長）",
+      "count": {
+        "min": 12,
+        "max": 12
+      },
+      "primary": [
+        "hold",
+        "assault"
+      ],
+      "secondary": [
+        "command"
+      ]
+    },
+    {
+      "label": "步兵",
+      "count": {
+        "min": 72,
+        "max": 72
+      },
+      "primary": [
+        "hold",
+        "assault"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "反裝甲組",
+      "count": {
+        "min": 8,
+        "max": 8
+      },
+      "primary": [
+        "anti_armor"
+      ],
+      "secondary": [
+        "hold"
+      ]
+    },
+    {
+      "label": "迫砲班",
+      "count": {
+        "min": 8,
+        "max": 8
+      },
+      "primary": [
+        "indirect"
+      ],
+      "secondary": [
+        "hold"
+      ]
+    }
+  ],
+  "capabilities": {
+    "hold": 5,
+    "assault": 3,
+    "indirect": 1,
+    "anti_armor": 1,
+    "air_def": 0,
+    "recon": 1,
+    "engineer": 1,
+    "sustain": 1,
+    "command": 1
+  },
+  "consumption": {
+    "fuel": 1,
+    "ammo": 3,
+    "maintenance": 1
+  },
+  "command_load": 1,
+  "exposure": 1.0,
+  "carry_hours": 24,
+  "carry_extra": null,
+  "source_ids": []
+}
