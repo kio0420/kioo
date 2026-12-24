@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "政策檔案",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "decision",
+    "official_reasons",
+    "other_motives",
+    "opposition",
+    "costs",
+    "aftermath"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^D[0-9]{3}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": [
+        "array"
+      ],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "source_ids"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^S[0-9]{4}$"
+            },
+            "minItems": 1
+          },
+          "attributed_to": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "一句一筆；空陣列表示查無資料，畫面須明寫"
+    },
+    "official_reasons": {
+      "type": [
+        "array"
+      ],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "source_ids"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^S[0-9]{4}$"
+            },
+            "minItems": 1
+          },
+          "attributed_to": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "一句一筆；空陣列表示查無資料，畫面須明寫"
+    },
+    "other_motives": {
+      "type": [
+        "array"
+      ],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "source_ids",
+          "attributed_to"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^S[0-9]{4}$"
+            },
+            "minItems": 1
+          },
+          "attributed_to": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "一句一筆；空陣列表示查無資料，畫面須明寫；attributed_to 寫明是誰的說法"
+    },
+    "opposition": {
+      "type": [
+        "array"
+      ],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "source_ids"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^S[0-9]{4}$"
+            },
+            "minItems": 1
+          },
+          "attributed_to": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "一句一筆；空陣列表示查無資料，畫面須明寫"
+    },
+    "costs": {
+      "type": [
+        "array"
+      ],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "source_ids"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^S[0-9]{4}$"
+            },
+            "minItems": 1
+          },
+          "attributed_to": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "一句一筆；空陣列表示查無資料，畫面須明寫"
+    },
+    "aftermath": {
+      "type": [
+        "array"
+      ],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "source_ids"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^S[0-9]{4}$"
+            },
+            "minItems": 1
+          },
+          "attributed_to": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "一句一筆；空陣列表示查無資料，畫面須明寫"
+    }
+  }
+}

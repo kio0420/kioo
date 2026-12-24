@@ -1,0 +1,152 @@
+[
+  {
+    "id": "coast-zhunan-qingshui",
+    "mode": "rail",
+    "line_id": "coast",
+    "names": [
+      {"from": "1919", "to": null, "name": "海岸線", "source_ids": ["S0113", "S0202"]}
+    ],
+    "geometry_ref": "traced/coast-zhunan-qingshui.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "竹南南側依五萬分一地形圖（1924，1:50,000）描繪；其餘與官方現代路線（經建版地形圖 1:25,000）重合，直接沿用。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "planned",
+        "date": "1919",
+        "precision": "year",
+        "source_ids": ["S0202"],
+        "claims": [
+          {"date": "1917", "precision": "year", "source_ids": ["S0205"], "as_stated": "大正6（1917）年決定另外興築竹南到彰化間的鐵路"},
+          {"date": "1919", "precision": "year", "source_ids": ["S0202"], "as_stated": "1919年決定在竹南與彰化間興建"}
+        ],
+        "note": "指決定興建竹南至彰化海線。S0202 另記 1918-12-21 臺中市民大會已在討論海線建設。"
+      },
+      {"type": "approved", "date": "1919", "precision": "year", "source_ids": ["S0203"], "note": "S0203：海岸線工程預算在1919年獲得日本國會通過。"},
+      {"type": "construction_start", "date": "1919-08-01", "precision": "day", "source_ids": ["S0203", "S0204", "S0004", "S0202"], "note": "海線整體工程開工日，自臺中及竹南兩端展開；S0204 只寫到1919年8月，S0004、S0202 只寫年份。"},
+      {
+        "type": "opened",
+        "date": "1922-10-11",
+        "precision": "day",
+        "source_ids": ["S0203", "S0206", "S0004", "S0202", "S0113"],
+        "claims": [
+          {"date": "1922-10-10", "precision": "day", "source_ids": ["S0204"], "as_stated": "全線於1922年10月10日通車"},
+          {"date": "1922-10-11", "precision": "day", "source_ids": ["S0203", "S0206", "S0004", "S0202", "S0113"], "as_stated": "自11日起正式商轉"}
+        ],
+        "related_dates": [
+          {"label": "全線通車典禮（通霄開通式）", "date": "1922-10-10", "precision": "day", "source_ids": ["S0203", "S0205"]},
+          {"label": "全線通車典禮（通霄，另一說）", "date": "1922-10-11", "precision": "day", "source_ids": ["S0204"]}
+        ],
+        "note": "1922年海岸線全線通車。S0004、S0202、S0113 只寫年份。"
+      }
+    ],
+    "dossier_id": "D003"
+  },
+  {
+    "id": "coast-qingshui-zhuifen",
+    "mode": "rail",
+    "line_id": "coast",
+    "names": [
+      {"from": "1920", "to": "1922", "name": "王田支線", "source_ids": ["S0202"]},
+      {"from": "1922", "to": null, "name": "海岸線", "source_ids": ["S0113", "S0202"]}
+    ],
+    "geometry_ref": "ogdl/coast-qingshui-zhuifen.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "planned",
+        "date": "1919",
+        "precision": "year",
+        "source_ids": ["S0202"],
+        "claims": [
+          {"date": "1917", "precision": "year", "source_ids": ["S0205"], "as_stated": "大正6（1917）年決定另外興築竹南到彰化間的鐵路"},
+          {"date": "1919", "precision": "year", "source_ids": ["S0202"], "as_stated": "1919年決定在竹南與彰化間興建"}
+        ]
+      },
+      {"type": "approved", "date": "1919", "precision": "year", "source_ids": ["S0203"]},
+      {"type": "construction_start", "date": "1919-08-01", "precision": "day", "source_ids": ["S0203", "S0204", "S0004", "S0202"], "note": "海線整體工程開工日，自臺中及竹南兩端展開。"},
+      {
+        "type": "opened",
+        "date": "1920-12-25",
+        "precision": "day",
+        "source_ids": ["S0204", "S0203"],
+        "claims": [
+          {"date": "1920-12-15", "precision": "day", "source_ids": ["S0202"], "as_stated": "1920年12月15日通車"},
+          {"date": "1920-12-25", "precision": "day", "source_ids": ["S0204", "S0203"], "as_stated": "1920年12月25日通車"}
+        ],
+        "note": "來源記的是王田（今成功）至清水先行通車；本段為其中追分至清水部分。S0203 只寫「1920年底」。"
+      }
+    ],
+    "dossier_id": "D003"
+  },
+  {
+    "id": "coast-zhuifen-changhua",
+    "mode": "rail",
+    "line_id": "coast",
+    "names": [
+      {"from": "1919", "to": null, "name": "海岸線", "source_ids": ["S0113", "S0202"]}
+    ],
+    "geometry_ref": "ogdl/coast-zhuifen-changhua.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "planned",
+        "date": "1919",
+        "precision": "year",
+        "source_ids": ["S0202"],
+        "claims": [
+          {"date": "1917", "precision": "year", "source_ids": ["S0205"], "as_stated": "大正6（1917）年決定另外興築竹南到彰化間的鐵路"},
+          {"date": "1919", "precision": "year", "source_ids": ["S0202"], "as_stated": "1919年決定在竹南與彰化間興建"}
+        ]
+      },
+      {"type": "approved", "date": "1919", "precision": "year", "source_ids": ["S0203"]},
+      {"type": "construction_start", "date": "1919-08-01", "precision": "day", "source_ids": ["S0203", "S0204", "S0004", "S0202"], "note": "海線整體工程開工日，自臺中及竹南兩端展開。"},
+      {
+        "type": "opened",
+        "date": "1922-10-11",
+        "precision": "day",
+        "source_ids": ["S0203", "S0206", "S0004", "S0202", "S0113"],
+        "claims": [
+          {"date": "1922-10-10", "precision": "day", "source_ids": ["S0204"], "as_stated": "全線於1922年10月10日通車"},
+          {"date": "1922-10-11", "precision": "day", "source_ids": ["S0203", "S0206", "S0004", "S0202", "S0113"], "as_stated": "自11日起正式商轉"}
+        ],
+        "note": "來源未單獨記載追分至彰化的通車日；依全線（竹南至彰化）通車日，且先行通車段僅王田至清水。"
+      }
+    ],
+    "dossier_id": "D003"
+  },
+  {
+    "id": "coast-chenggong-zhuifen",
+    "mode": "rail",
+    "line_id": "chengzhui",
+    "names": [
+      {"from": "1920", "to": "1922", "name": "王田支線", "source_ids": ["S0202"]},
+      {"from": null, "to": null, "name": "成追線", "source_ids": ["S0204"]}
+    ],
+    "geometry_ref": "ogdl/coast-chenggong-zhuifen.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1919", "precision": "year", "source_ids": ["S0004"]},
+      {
+        "type": "opened",
+        "date": "1920-12-25",
+        "precision": "day",
+        "source_ids": ["S0204"],
+        "date_basis": "S0204 與 S0202 都明確記載王田至清水段在 1920 年 12 月通車，該段必經本線段；S0004 的 1919–1922 與同表整條海線的起訖年相同，應為整體工程的年份。1920 年的兩個日期之間採較晚者。",
+        "claims": [
+          {"date": "1920-12-15", "precision": "day", "source_ids": ["S0202"], "as_stated": "王田支線……1920年12月15日通車"},
+          {"date": "1920-12-25", "precision": "day", "source_ids": ["S0204"], "as_stated": "通車於1920年12月25日"},
+          {"date": "1922", "precision": "year", "source_ids": ["S0004"], "as_stated": "通車年份 1922"}
+        ],
+        "note": "成功站舊名王田。由總負責於 2026-12-24 裁定。"
+      }
+    ],
+    "dossier_id": "D003"
+  }
+]

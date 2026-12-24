@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "來源",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "publisher",
+    "published",
+    "kind",
+    "url",
+    "accessed",
+    "locator"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^S[0-9]{4}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publisher": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "published": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "archive",
+        "gazette",
+        "statistics",
+        "official",
+        "academic",
+        "newspaper",
+        "map",
+        "web"
+      ]
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^https?://"
+    },
+    "accessed": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "locator": {
+      "type": "string",
+      "minLength": 1,
+      "description": "原文位置：頁碼、段落或圖號"
+    }
+  },
+  "if": {
+    "properties": {
+      "url": {
+        "type": "string"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "accessed": {
+        "type": "string"
+      }
+    }
+  }
+}

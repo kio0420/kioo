@@ -15,5 +15,5 @@
     "noEmit": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "government-sim", "mod-workbench", "vite.config.ts"]
+  "include": ["src", "government-sim", "mod-workbench", "taiwan-transport-atlas/web", "taiwan-transport-atlas/tests", "vite.config.ts"]
 }

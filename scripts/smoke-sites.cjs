@@ -1067,6 +1067,13 @@ async function main() {
   await amlShot('atlas');
   clean(p, 'aml-sandbox');
 
+  // ---- 台灣交通百年地圖 (placeholder page): heading shows
+  p = await page();
+  await p.goto(base + 'taiwan-transport-atlas/');
+  await p.waitForSelector('#app h1');
+  check((await p.innerText('#app h1')) === '台灣交通百年互動地圖', 'taiwan-transport-atlas: heading shows the title');
+  clean(p, 'taiwan-transport-atlas');
+
   // ---- mod workbench: mini demo data, the 1949 example project, map colours and tools, zip export
   // (its map is WebGL2; headless Chromium needs SwiftShader for that)
   const glBrowser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });

@@ -1,0 +1,91 @@
+"""線段幾何（T05）：檔案、等級與依據齊全，相鄰線段相接，長度與文獻相符。只用標準函式庫。"""
+import json
+import math
+from pathlib import Path
+
+import pytest
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+SEGMENTS = [s for p in sorted((DATA / "events").glob("*.json")) for s in json.loads(p.read_text(encoding="utf-8"))]
+QING = ["keelung-badu", "badu-shuifanjiao", "shuifanjiao-xikou", "xikou-dadaocheng", "dadaocheng-daleikeng",
+        "daleikeng-taoyuan", "taoyuan-zhongli", "zhongli-yangmei", "yangmei-hsinchu"]
+CHAINS = {
+    "清代": [f"trunk-qing-{s}" for s in QING],
+    "1908 縱貫線": [
+        "trunk-north-keelung-badu", "trunk-north-badu-xizhi", "trunk-north-xizhi-taipei", "trunk-north-taipei-taoyuan",
+        "trunk-qing-taoyuan-zhongli", "trunk-qing-zhongli-yangmei", "trunk-north-yangmei-hsinchu",
+        "trunk-south-hsinchu-zhonggang", "trunk-south-zhonggang-miaoli", "trunk-south-miaoli-sanchahe",
+        "trunk-south-sanchahe-huludun", "-trunk-south-changhua-huludun", "-trunk-south-douliu-changhua",
+        "-trunk-south-chiayi-douliu", "-trunk-south-shinei-chiayi", "-trunk-south-tainan-shinei", "-trunk-south-takao-tainan"],
+    "海線": ["coast-zhunan-qingshui", "coast-qingshui-zhuifen", "coast-zhuifen-changhua"],
+    "成追線": ["coast-chenggong-zhuifen", "coast-zhuifen-changhua"],
+}
+
+
+def km(a, b):
+    return math.hypot((a[0] - b[0]) * 111.32 * math.cos(math.radians((a[1] + b[1]) / 2)), (a[1] - b[1]) * 110.8)
+
+
+def length(line):
+    return sum(km(a, b) for a, b in zip(line, line[1:]))
+
+
+def feature(seg):
+    fc = json.loads((DATA / seg["geometry_ref"]).read_text(encoding="utf-8"))
+    assert len(fc["features"]) == 1
+    return fc["features"][0]
+
+
+LINES = {s["id"]: feature(s)["geometry"]["coordinates"] for s in SEGMENTS if s["geometry_ref"]}
+
+
+def test_every_segment_has_geometry_grade_and_basis():
+    assert set(LINES) == {s["id"] for s in SEGMENTS}
+    for s in SEGMENTS:
+        assert s["geometry_grade"] and s["geometry_basis"], s["id"]
+        assert Path(s["geometry_ref"]).stem == s["id"] == feature(s)["properties"]["id"]
+
+
+def test_traced_files_name_their_maps_and_are_all_used():
+    used = {s["geometry_ref"] for s in SEGMENTS}
+    assert {f"traced/{p.name}" for p in (DATA / "traced").glob("*.geojson")} == {u for u in used if u.startswith("traced/")}
+    for s in SEGMENTS:
+        if s["geometry_ref"].startswith("traced/"):
+            maps = feature(s)["properties"]["maps"]
+            assert maps and all(m["title"] and m["year"] and m["scale"] for m in maps), s["id"]
+
+
+@pytest.mark.parametrize("seg", LINES)
+def test_line_is_plausible(seg):
+    line = LINES[seg]
+    assert len(line) >= 2
+    assert all(120 < x < 122.1 and 22.5 < y < 25.3 for x, y in line)
+    assert all(0 < km(a, b) < 2.5 for a, b in zip(line, line[1:]))
+    # 沒有折返尖角（描點順序錯誤）
+    for a, b, c in zip(line, line[1:], line[2:]):
+        if km(a, b) > 0.05 and km(b, c) > 0.05:
+            assert km(a, c) > 0.75 * max(km(a, b), km(b, c)), (seg, b)
+
+
+@pytest.mark.parametrize("name", CHAINS)
+def test_neighbours_meet(name):
+    lines = [LINES[s.lstrip("-")][:: -1 if s.startswith("-") else 1] for s in CHAINS[name]]
+    for a, b, s in zip(lines, lines[1:], CHAINS[name][1:]):
+        assert km(a[-1], b[0]) < 0.05, s
+
+
+def test_qing_length_matches_source():
+    """S0001：清代鐵路全長 96 公里。"""
+    assert length(sum((LINES[f"trunk-qing-{s}"] for s in QING), [])) == pytest.approx(96, abs=3)
+
+
+def test_grade_a_vertices_come_from_the_official_file():
+    official = set()
+    for f in json.loads((DATA / "ogdl/tra-lines.geojson").read_text(encoding="utf-8"))["features"]:
+        g = f["geometry"]
+        for line in [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]:
+            official |= {tuple(p) for p in line}
+    grade_a = [s["id"] for s in SEGMENTS if s["geometry_grade"] == "A"]
+    assert len(grade_a) == 7
+    for seg in grade_a:
+        assert all(tuple(p) in official for p in LINES[seg]), seg

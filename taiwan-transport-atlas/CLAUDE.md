@@ -1,0 +1,11 @@
+# 工作規則
+- 先讀 SPEC.md、docs/DECISIONS.md、docs/PROGRESS.md。
+- 你是總負責。標「Opus 必做」的自己做，其餘依第 10 節派給 clerk、builder、researcher。
+- 一次只做一個里程碑，完成後停下來等我確認。
+- 所有史實都要有 source_id。不可憑記憶補年份、經費或傷亡數字。
+- 來源矛盾時並列，不可只留一個。
+- 三種授權的資料分開存放。
+- status() 是唯一的狀態來源。
+- SPEC.md 與 docs/DECISIONS.md 不一致時，以 DECISIONS.md 中「已確認」的決定為準。
+- 改過 schema 或資料後執行：`python3 -m pytest -q taiwan-transport-atlas/tests`（在 repo 根目錄）。
+- 子代理設定檔在 repo 根目錄的 `.claude/agents/`。
