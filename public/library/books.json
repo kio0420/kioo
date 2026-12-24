@@ -63,5 +63,83 @@
     "milestones": 4,
     "on": "#ffffff",
     "cover": ["全球咽喉", "航道推演"]
+  },
+  {
+    "id": "double-standard-checker",
+    "title": "雙標檢查器",
+    "genre": "互動測驗",
+    "line": "同一件事換個國家、換個政黨，看你的標準會不會跟著換。",
+    "style": "top",
+    "tone": "#f4a9a0",
+    "text": "#2b1f33",
+    "tasks": 13,
+    "milestones": 2,
+    "on": "#2b1f33",
+    "cover": ["雙標", "檢查器"]
+  },
+  {
+    "id": "fly-the-hump",
+    "title": "飛越駝峰",
+    "genre": "模擬遊戲",
+    "line": "從阿薩姆飛到昆明，算出真正送達的物資，也看 B-52 能不能幫忙。",
+    "style": "top",
+    "tone": "#27466e",
+    "text": "#f6f1e6",
+    "tasks": 17,
+    "milestones": 3,
+    "on": "#ffffff",
+    "cover": ["飛越", "駝峰"]
+  },
+  {
+    "id": "formation-workshop",
+    "title": "編制工坊",
+    "genre": "編制模擬",
+    "line": "人數固定，自己拼一個營，看它先缺步兵、油料還是參謀。",
+    "style": "top",
+    "tone": "#5d784b",
+    "text": "#fff6dc",
+    "tasks": 16,
+    "milestones": 3,
+    "on": "#ffffff",
+    "cover": ["編制", "工坊"]
+  },
+  {
+    "id": "weimar-last-reichstag",
+    "title": "威瑪最後的國會",
+    "genre": "策略遊戲",
+    "line": "1930 年接任德國總理，沒有多數，要撐過 34 個月還保住民主。",
+    "style": "top",
+    "tone": "#c9b88f",
+    "text": "#2a1d14",
+    "tasks": 15,
+    "milestones": 3,
+    "on": "#2a1d14",
+    "cover": ["威瑪最後", "的國會"]
+  },
+  {
+    "id": "genro-gunbu-cabinet",
+    "title": "元老、軍部、內閣",
+    "genre": "派系卡牌",
+    "line": "大正到二二六，每派都想救國，也都在拆台。",
+    "style": "side",
+    "tone": "#7c1f2b",
+    "text": "#f3d79a",
+    "tasks": 18,
+    "milestones": 4,
+    "on": "#ffffff",
+    "cover": ["元老、軍部、內閣"]
+  },
+  {
+    "id": "project-control-room",
+    "title": "專案總控台",
+    "genre": "個人工具",
+    "line": "一頁看完所有專案的進度、資料日期和壞掉的連結。",
+    "style": "top",
+    "tone": "#1d2b3a",
+    "text": "#f4efe2",
+    "tasks": 13,
+    "milestones": 3,
+    "on": "#ffffff",
+    "cover": ["專案", "總控台"]
   }
 ]
