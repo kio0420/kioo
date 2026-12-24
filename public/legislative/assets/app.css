@@ -111,3 +111,25 @@ code{font-size:12px;word-break:break-all}
 #net a:hover .dot,#net a:focus .dot{stroke:var(--ink);stroke-width:2}
 .net-phone{display:none}
 @media (max-width:640px){.net-wrap{display:none}.net-phone{display:block}}
+
+/* 選區地圖 */
+.map-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start;margin:12px 0}
+@media (max-width:760px){.map-grid{grid-template-columns:1fr}}
+.map-wrap svg{width:100%;height:auto;display:block}
+#map .district{stroke:var(--card);stroke-width:.6;cursor:pointer}
+#map .district:hover,#map .district:focus-visible{stroke:var(--ink);stroke-width:1.6;outline:none}
+#map .district.selected{stroke:var(--accent);stroke-width:2.4}
+#map .county-lines path{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.55;pointer-events:none}
+#map .insets rect{fill:none;stroke:var(--rule2);stroke-dasharray:4 3}
+#map .insets text{font-size:14px;fill:var(--muted)}
+.f-kmt{fill:var(--kmt)} .f-dpp{fill:var(--dpp)} .f-tpp{fill:var(--tpp)} .f-ind{fill:var(--ind)} .f-other{fill:var(--other)}
+.q0{fill:#e9e1cf} .q1{fill:#c4b48e} .q2{fill:#9a8a6a} .q3{fill:#5f6f8e} .q4{fill:#17325c}
+.nodata{fill:transparent;stroke-dasharray:3 2}
+@media (prefers-color-scheme:dark){.q0{fill:#2a2f38} .q1{fill:#4b4f57} .q2{fill:#7a6f58} .q3{fill:#6f8fc2} .q4{fill:#a9c4f0}}
+ul.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;font-size:13px}
+ul.legend li{display:flex;align-items:center;gap:6px}
+ul.legend svg{width:14px;height:14px}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
+dl.facts dt{color:var(--muted)} dl.facts dd{margin:0}
+button.linkish{font:inherit;color:var(--navy);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-align:left}
+#detail hr{border:0;border-top:1px solid var(--rule);margin:14px 0}
