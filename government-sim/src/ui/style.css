@@ -257,7 +257,7 @@ dialog::backdrop { background: rgb(4 9 24 / .75); }
 .tally-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; } .tally-list li { background: var(--raised); border-radius: 8px; padding: 8px; } .tally-list strong { display: block; font: 700 1.5rem/1.2 var(--serif); } .tally-list span { font-size: .88rem; color: var(--muted); }
 .danger { border-color: var(--down); color: var(--down); }
 /* 開局選項、派系、成就 */
-.setup .tabs { grid-template-columns: repeat(3, 1fr); } .setup .tab { padding-inline: 4px; }
+.setup .tabs { grid-template-columns: repeat(4, 1fr); } .setup .tab { padding-inline: 4px; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 14px; } fieldset:disabled { opacity: .6; }
 .options { display: grid; gap: 10px; }
 .option { display: grid; grid-template-columns: 88px 1fr; gap: 12px; text-align: left; padding: 0; min-height: 88px; overflow: hidden; background: var(--raised); border: 2px solid var(--line); border-radius: 10px; }
@@ -354,3 +354,61 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
   .cabinet { grid-template-columns: repeat(6, 1fr); } .sheet { padding: 24px; } .parties { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) { .stamp { transition: transform .12s ease-out; } }
+
+/* 開局：人群、政黨、制度與 DLC */
+.who-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.who-chip { display: grid; grid-template-columns: 40px 1fr; gap: 8px; align-items: center; text-align: left; padding: 6px 10px 6px 6px; }
+.who-chip .portrait { width: 40px; height: 40px; }
+.who-chip small { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; }
+.who-chip:disabled { opacity: .45; }
+.chips.five { grid-template-columns: repeat(3, 1fr); }
+.seat-total { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; }
+.seat-total input, .party-row input[type="number"], .party-row input[type="text"] { min-height: 44px; padding: 0 10px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--muted); border-radius: 8px; }
+.seat-total input { width: 110px; text-align: right; }
+.party-editor { display: grid; gap: 10px; }
+.party-row { display: grid; gap: 6px; background: var(--raised); border-radius: 10px; padding: 10px 12px; }
+.party-head { display: grid; grid-template-columns: 44px 1fr auto; gap: 8px; align-items: center; }
+.party-head input[type="color"] { width: 44px; height: 44px; padding: 2px; border: 1px solid var(--muted); border-radius: 8px; background: var(--bg); }
+.party-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: .92rem; }
+.party-meta input[type="number"] { width: 88px; text-align: right; }
+.party-meta .mine { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+.party-meta .mine input { width: 22px; height: 22px; accent-color: var(--gold); }
+.bloc-tag { border-left: 4px solid var(--c); padding: 2px 8px; color: var(--muted); }
+.lean-row { display: grid; grid-template-columns: 40px 1fr 92px; gap: 8px; align-items: center; font-size: .92rem; }
+.lean-row input { width: 100%; height: 36px; margin: 0; accent-color: var(--gold); }
+.lean-row output { color: var(--muted); text-align: right; }
+.plain.small { min-height: 44px; padding: 4px 12px; border-width: 1px; font-size: .9rem; }
+.members { display: grid; gap: 6px; }
+.members li { display: grid; grid-template-columns: 18px 1fr auto auto; gap: 10px; align-items: center; background: var(--raised); border-radius: 8px; padding: 8px 12px; }
+.members li small { display: block; color: var(--muted); font-size: .8rem; }
+.members .dot { width: 14px; height: 14px; }
+.cover-box .scene { width: 100%; height: auto; aspect-ratio: 390 / 212; border-radius: 10px; }
+.dlc-list .dlc-card { grid-template-columns: 52px 1fr; }
+.dlc-no { display: grid; place-items: center; font: 900 1.6rem var(--serif); color: var(--gold); background: #0e1a3b; }
+.dlc-card .pair { font-size: .84rem; }
+@media (min-width: 700px) {
+  .who-chips { grid-template-columns: repeat(4, 1fr); }
+  .chips.five { grid-template-columns: repeat(5, 1fr); }
+  .party-editor { grid-template-columns: 1fr 1fr; }
+}
+
+/* 封面圖層：每個 DLC 一樣會動的東西。系統設定減少動畫時全部停住。 */
+.cover-board { fill: var(--ruling); }
+@media (prefers-reduced-motion: no-preference) {
+  .cover-flag { animation: cover-wave 1.6s ease-in-out infinite alternate; }
+  .cover-beam { animation: cover-sweep 7s ease-in-out infinite alternate; }
+  .cover-jets { animation: cover-fly 9s linear infinite; }
+  .cover-firework { opacity: 0; animation: cover-burst 3.6s ease-out infinite; }
+  .cover-board { animation: cover-colors 8s steps(1) infinite; }
+  .cover-radar { animation: cover-spin 4s linear infinite; }
+  .cover-blink { animation: cover-blink 1.4s steps(1) infinite; }
+  .cover-window { animation: cover-dim 6s steps(1) infinite; }
+}
+@keyframes cover-wave { from { transform: skewY(-8deg) scaleX(.92); } to { transform: skewY(6deg) scaleX(1); } }
+@keyframes cover-sweep { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes cover-fly { 0% { transform: translateX(-60px); } 45%, 100% { transform: translateX(460px); } }
+@keyframes cover-burst { 0% { opacity: 0; transform: scale(.2); } 15% { opacity: 1; } 45% { opacity: 0; transform: scale(1.2); } 100% { opacity: 0; } }
+@keyframes cover-colors { 0% { fill: var(--ruling); } 25% { fill: var(--ally); } 50% { fill: var(--opposition); } 75% { fill: var(--minor); } }
+@keyframes cover-spin { from { transform: scaleX(1); } 50% { transform: scaleX(-1); } to { transform: scaleX(1); } }
+@keyframes cover-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
+@keyframes cover-dim { 0%, 85% { opacity: 1; } 86%, 92% { opacity: .2; } 93%, 100% { opacity: 1; } }
