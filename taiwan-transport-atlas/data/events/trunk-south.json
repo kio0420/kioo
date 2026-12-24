@@ -7,9 +7,9 @@
       {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0002"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-south-takao-tainan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "打狗端與岡山（阿公店）附近依臺灣堡圖（明治版，1904，1:20,000）描繪；其餘與官方現代路線（經建版地形圖 1:25,000）重合，直接沿用。起點是當時的打狗停車場，不是今高雄車站。",
     "gauge_mm": 1067,
     "events": [
       {"type": "construction_start", "date": "1899", "precision": "year", "source_ids": ["S0002", "S0003", "S0106", "S0107"], "note": "由打狗往北動工。月份寫法：S0107 作 8 月，S0002 作「明治32（1899）年底」。"},
@@ -34,9 +34,9 @@
       {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0002"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/trunk-south-tainan-shinei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣堡圖（明治版，1904，1:20,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": 1067,
     "events": [
       {"type": "opened", "date": "1901", "precision": "year", "source_ids": ["S0006", "S0103"], "note": "臺南—新營庄（今新營）。S0006 作「台南-新營庄」，S0103 的表作「臺南到新豐」（照抄原表，未自行更正）。"}
@@ -51,9 +51,9 @@
       {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0002"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-south-shinei-chiayi.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "八掌溪橋附近依臺灣堡圖（明治版，1904，1:20,000）描繪；其餘與官方現代路線（經建版地形圖 1:25,000）重合，直接沿用。",
     "gauge_mm": 1067,
     "events": [
       {"type": "opened", "date": "1902-04-20", "precision": "day", "source_ids": ["S0109", "S0006", "S0103"]}
@@ -68,9 +68,9 @@
       {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0002"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-south-chiayi-douliu.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "斗六西側依臺灣堡圖（明治版，1904，1:20,000）描繪；其餘與官方現代路線（經建版地形圖 1:25,000）重合，直接沿用。",
     "gauge_mm": 1067,
     "events": [
       {"type": "opened", "date": "1903", "precision": "year", "source_ids": ["S0103", "S0006"]}
@@ -85,9 +85,9 @@
       {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0002"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/trunk-south-douliu-changhua.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -113,9 +113,9 @@
       {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0002"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/trunk-south-changhua-huludun.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": 1067,
     "events": [
       {"type": "opened", "date": "1905", "precision": "year", "source_ids": ["S0103", "S0006", "S0111"], "note": "葫蘆墩即今豐原。S0111 記第一代臺中車站建立於 1905 年 5 月（車站，非區間通車日）。"}
@@ -130,9 +130,9 @@
       {"from": null, "to": "1908", "name": "北部線", "source_ids": ["S0002"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-south-hsinchu-zhonggang.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "香山以南至中港依臺灣堡圖（明治版，1904，1:20,000）描繪，走內陸；五萬分一地形圖（1924，1:50,000）仍是這條路線。今線改走崎頂海邊。其餘與官方現代路線（經建版地形圖 1:25,000）重合，直接沿用。",
     "gauge_mm": 1067,
     "events": [
       {"type": "construction_start", "date": "1899", "precision": "year", "source_ids": ["S0004"], "note": "S0004「新竹─竹南」建築年份；中港即今竹南。"},
@@ -148,9 +148,9 @@
       {"from": null, "to": "1908", "name": "北部線", "source_ids": ["S0002"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/trunk-south-zhonggang-miaoli.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣堡圖（明治版，1904，1:20,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": 1067,
     "events": [
       {"type": "opened", "date": "1903", "precision": "year", "source_ids": ["S0103", "S0006"], "note": "來源表格作「中港到三叉河」1903 年；苗栗以南另有 S0002 的獨立日期，故分段。"}
@@ -165,9 +165,9 @@
       {"from": null, "to": "1908", "name": "北部線", "source_ids": ["S0002"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-south-miaoli-sanchahe.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "苗栗南側與銅鑼以南依臺灣堡圖（明治版，1904，1:20,000）描繪；其餘與官方現代路線（經建版地形圖 1:25,000）重合，直接沿用。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -192,9 +192,9 @@
     "names": [
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-south-sanchahe-huludun.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "舊山線取自官方圖資；后里至豐原的大甲溪段依五萬分一地形圖（1924，1:50,000）描繪，與現代路線不同。",
     "gauge_mm": 1067,
     "events": [
       {

@@ -6,9 +6,9 @@
     "names": [
       {"from": "1919", "to": null, "name": "海岸線", "source_ids": ["S0113", "S0202"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/coast-zhunan-qingshui.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "竹南南側依五萬分一地形圖（1924，1:50,000）描繪；其餘與官方現代路線（經建版地形圖 1:25,000）重合，直接沿用。",
     "gauge_mm": null,
     "events": [
       {
@@ -50,9 +50,9 @@
       {"from": "1920", "to": "1922", "name": "王田支線", "source_ids": ["S0202"]},
       {"from": "1922", "to": null, "name": "海岸線", "source_ids": ["S0113", "S0202"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/coast-qingshui-zhuifen.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -88,9 +88,9 @@
     "names": [
       {"from": "1919", "to": null, "name": "海岸線", "source_ids": ["S0113", "S0202"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/coast-zhuifen-changhua.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -127,9 +127,9 @@
       {"from": "1920", "to": "1922", "name": "王田支線", "source_ids": ["S0202"]},
       {"from": null, "to": null, "name": "成追線", "source_ids": ["S0204"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/coast-chenggong-zhuifen.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {"type": "construction_start", "date": "1919", "precision": "year", "source_ids": ["S0004"]},

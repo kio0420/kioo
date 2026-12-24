@@ -6,9 +6,9 @@
     "names": [
       {"from": null, "to": null, "name": "清代鐵路（基隆—臺北段）", "source_ids": ["S0001", "S0002"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-qing-keelung-badu.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）描繪：獅球嶺隧道與兩側舊路基當時已是道路。走向與 S0001 逐段描述（崇德路、獅球嶺隧道、八德路、大華橋）一致。八堵票房採 S0001 的位置（舊七堵前站），不是今八堵站。基隆港邊起點為推估。",
     "gauge_mm": 1067,
     "events": [
       {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"], "note": "劉銘傳上奏後清廷准行。S0013 寫「隔年4月28日清廷允准建置」（前句為1886年奏議），未註明曆法，故只記年。S0002 寫上奏日為「光緒13（1887）年3月20日」，與 S0013 的奏議年份（1886）不同。"},
@@ -25,9 +25,9 @@
     "names": [
       {"from": null, "to": null, "name": "清代鐵路（基隆—臺北段）", "source_ids": ["S0001", "S0002"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-qing-badu-shuifanjiao.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "五堵以東沿臺灣堡圖（明治版，1904，1:20,000）的鐵路。五堵至水返腳採同圖上翻越山口、經保長坑的道路，屬推估：S0005 說改線廢掉 1/20 陡坡與半徑 70 公尺的彎道，S0001 說清代以平均 1/21 爬坡，都與這條路相符；但假製二十萬分一圖（1897，1:200,000）把鐵路畫在較北、接近新線的位置。兩者矛盾，待確認。",
     "gauge_mm": 1067,
     "events": [
       {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
@@ -44,9 +44,9 @@
     "names": [
       {"from": null, "to": null, "name": "清代鐵路（基隆—臺北段）", "source_ids": ["S0001", "S0002"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-qing-shuifanjiao-xikou.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "以臺灣堡圖（明治版，1904，1:20,000）上改良後的鐵路代替，走向與假製二十萬分一圖（1897，1:200,000）大致相同。S0005 說錫口附近曾廢掉彎曲的舊線，舊線確實位置查不到。",
     "gauge_mm": 1067,
     "events": [
       {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
@@ -63,9 +63,9 @@
     "names": [
       {"from": null, "to": null, "name": "清代鐵路（基隆—臺北段）", "source_ids": ["S0001", "S0002"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-qing-xikou-dadaocheng.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "以臺灣堡圖（明治版，1904，1:20,000）上改良後的鐵路代替，西端接往大稻埕的支線；假製二十萬分一圖（1897，1:200,000）畫的位置相近。大稻埕票房採 S0001 的位置（今臺北中興醫院一帶）。",
     "gauge_mm": 1067,
     "events": [
       {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
@@ -82,9 +82,9 @@
     "names": [
       {"from": null, "to": null, "name": "清代鐵路（臺北—新竹段）", "source_ids": ["S0001", "S0002"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-qing-dadaocheng-daleikeng.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "過河後依臺灣堡圖（明治版，1904，1:20,000）上的縱貫道路描繪；S0001 說清代路線廢線後大部分路基改為縱貫道路。大稻埕票房至淡水河邊約 2.8 公里是推估：依同圖街邊弧形小路與假製二十萬分一圖（1897，1:200,000）的走向。",
     "gauge_mm": 1067,
     "events": [
       {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
@@ -111,9 +111,9 @@
     "names": [
       {"from": null, "to": null, "name": "清代鐵路（臺北—新竹段）", "source_ids": ["S0001", "S0002"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-qing-daleikeng-taoyuan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）上翻越龜崙嶺的縱貫道路描繪，走向與 S0001（塔寮坑溪、龜崙嶺頂、新路坑、大樹林）及假製二十萬分一圖（1897，1:200,000）一致。",
     "gauge_mm": 1067,
     "events": [
       {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
@@ -140,9 +140,9 @@
     "names": [
       {"from": null, "to": null, "name": "清代鐵路（臺北—新竹段）", "source_ids": ["S0001", "S0002"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-qing-taoyuan-zhongli.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "以臺灣堡圖（明治版，1904，1:20,000）上的鐵路代替。假製二十萬分一圖（1897，1:200,000）的鐵路走向相同，沒有看到大幅改線；是否有小改線，來源說法不一（S0001、S0005）。",
     "gauge_mm": 1067,
     "events": [
       {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
@@ -168,9 +168,9 @@
     "names": [
       {"from": null, "to": null, "name": "清代鐵路（臺北—新竹段）", "source_ids": ["S0001", "S0002"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-qing-zhongli-yangmei.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "以臺灣堡圖（明治版，1904，1:20,000）上的鐵路代替。假製二十萬分一圖（1897，1:200,000）的鐵路走向相同，沒有看到大幅改線；是否有小改線，來源說法不一（S0001、S0005）。",
     "gauge_mm": 1067,
     "events": [
       {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
@@ -207,9 +207,9 @@
     "names": [
       {"from": null, "to": null, "name": "清代鐵路（臺北—新竹段）", "source_ids": ["S0001", "S0002"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-qing-yangmei-hsinchu.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "楊梅至大湖口以臺灣堡圖（明治版，1904，1:20,000）的鐵路代替；大湖口至鳳山溪採同圖上直下鳳山崎的道路，與假製二十萬分一圖（1897，1:200,000）的鐵路及 S0001 相符；鳳山溪以南採緊鄰鐵路東側的小路，屬推估。",
     "gauge_mm": 1067,
     "events": [
       {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
@@ -248,9 +248,9 @@
       {"from": null, "to": "1908", "name": "北部改良線", "source_ids": ["S0005"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-north-keelung-badu.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）的鐵路描繪（竹仔寮隧道）。為了與清代線段相接，終點畫到清代八堵票房（舊七堵前站），超過今八堵站約 2 公里。",
     "gauge_mm": 1067,
     "events": [
       {"type": "construction_start", "date": "1896", "precision": "year", "source_ids": ["S0007"], "note": "竹仔寮隧道，1896年5月開工。"},
@@ -268,9 +268,9 @@
       {"from": null, "to": "1908", "name": "北部改良線", "source_ids": ["S0005"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-north-badu-xizhi.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）的鐵路描繪（五堵隧道）。起點為清代八堵票房（舊七堵前站）。",
     "gauge_mm": 1067,
     "events": [
       {"type": "construction_start", "date": "1899-05-20", "precision": "day", "source_ids": ["S0002"], "note": "五堵隧道開工日。"},
@@ -297,9 +297,9 @@
       {"from": null, "to": "1908", "name": "北部改良線", "source_ids": ["S0005"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-north-xizhi-taipei.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）的鐵路描繪。",
     "gauge_mm": 1067,
     "events": [
       {"type": "opened", "date": "1902", "precision": "approx", "source_ids": ["S0006"], "note": "基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。S0013 另記南港隧道1896年6月竣工。"},
@@ -316,9 +316,9 @@
       {"from": null, "to": "1908", "name": "北部改良線", "source_ids": ["S0005"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-north-taipei-taoyuan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）的鐵路描繪。鶯歌至桃園與現代路線不同。",
     "gauge_mm": 1067,
     "events": [
       {"type": "opened", "date": "1901-08-25", "precision": "day", "source_ids": ["S0013", "S0008", "S0009"], "note": "S0009 只寫1901年。經艋舺、枋橋、樹林、山仔腳、鶯歌石至桃仔園。"},
@@ -334,9 +334,9 @@
       {"from": null, "to": "1908", "name": "北部改良線", "source_ids": ["S0005"]},
       {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/trunk-north-yangmei-hsinchu.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）的鐵路描繪（經大湖口）。與現代路線不同，最遠相距約 4.8 公里。",
     "gauge_mm": 1067,
     "events": [
       {"type": "opened", "date": "1902", "precision": "approx", "source_ids": ["S0006"], "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。"},
