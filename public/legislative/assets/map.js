@@ -140,7 +140,7 @@ async function main() {
   }
   for (const i of geo.insets || []) {
     gInset.append(s('rect', { x: i.x, y: i.y, width: i.w, height: i.h }));
-    const t = s('text', { x: i.x + 6, y: i.y + i.h - 8 });
+    const t = s('text', { x: i.x + 6, y: i.y + 18 }); // 放在框的左上角，避開島嶼
     t.textContent = `${i.label}（示意）`;
     gInset.append(t);
   }

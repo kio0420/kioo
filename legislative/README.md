@@ -23,6 +23,7 @@ legislative/
 ├── overrides/aliases.json  委員姓名的其他寫法
 ├── overrides/votes.json    表決的人工修正（以 voteId 為鍵）
 ├── overrides/districts-11.json  第 11 屆區域選區由哪些鄉鎮市區組成（選區地圖用）
+├── tools/og_image.py       產生分享圖 public/legislative/og.png（需要 Pillow，改版時手動跑）
 └── review/queue-11.json    人數或姓名對不上、需人工檢查的表決（含一小段原文）
 public/legislative/
 ├── index.html, members/, votes/, network/, bills/, map/, about/   前端（原生 JS 模組）
