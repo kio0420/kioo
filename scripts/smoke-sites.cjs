@@ -825,6 +825,33 @@ async function main() {
   check((/你贏了/.test(night) ? /第 2 年 2 月月報/ : /政府模擬器/).test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
   clean(p, 'government-sim');
 
+  // ---- government simulator beta (desktop only): keyboard, windows, a vote and the monthly report at 1440 × 900
+  p = await page();
+  await p.setViewportSize({ width: 1440, height: 900 });
+  await p.goto(base + 'government-sim/beta/');
+  for (let i = 0; i < 6 && !(await p.locator('.shell').count()); i++) await p.locator('button.primary:visible').last().click();
+  check((await p.locator('.stage .rule').count()) === 8 && (await p.locator('.deck .play').count()) === 10, 'government-sim beta: eight laws on the web, ten proposals in hand');
+  for (const key of ['q', 'u', '1', '2']) await p.keyboard.press(key);
+  check((await p.locator('.play[aria-pressed="true"]').count()) === 2 && (await p.locator('.stage .draft').count()) === 2, 'government-sim beta: keys pick proposals onto the web');
+  check((await p.locator('.win').count()) === 2, 'government-sim beta: two windows open side by side');
+  await p.keyboard.press('Escape');
+  await p.keyboard.press('Escape');
+  await p.locator('.stage .rule:not(.draft)').first().click();
+  await p.click('#law-level-2');
+  check((await p.locator('.side .ordered').count()) === 1, 'government-sim beta: a law can be strengthened');
+  await p.keyboard.press('Control+z');
+  check((await p.locator('.side .ordered').count()) === 0, 'government-sim beta: the last decision can be undone');
+  await p.keyboard.press('n');
+  await p.waitForSelector('.vote-show');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('.shell.report .voices li');
+  await p.keyboard.press('n');
+  check(/第 1 年 2 月/.test(await p.innerText('.top h1')), 'government-sim beta: played a month from the keyboard');
+  await p.reload();
+  await p.locator('button.primary', { hasText: '繼續' }).click();
+  check(/第 1 年 2 月/.test(await p.innerText('.top h1')), 'government-sim beta: resumes from its own save');
+  clean(p, 'government-sim beta');
+
   // ---- AML sandbox: build a tiny world in the worker, open the top alert, its flow graph, decide, report
   p = await page();
   await p.goto(base + 'aml-sandbox/');
