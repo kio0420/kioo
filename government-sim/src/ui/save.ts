@@ -193,6 +193,11 @@ function isExt(v: unknown): boolean {
     && [r.strength, r.seenElection, r.donors, r.dossier, r.heat].every(isNum) && listOf(r.lastWin, isStr)
     && isDict(r.ally) && isNum(r.ally.mood) && isNum(r.ally.since) && (r.ally.demand === null || isStr(r.ally.demand))
     && typeof r.underground === 'boolean' && typeof r.funded === 'boolean' && isDict(r.flags) && listOf(r.used, isStr))) return false;
+  const c = v.culture;
+  if (c !== undefined && !(isDict(c) && [c.stance, c.salience, c.backlash, c.softPower, c.legacy].every(isNum) && isStr(c.regime) && typeof c.tuned === 'boolean'
+    && isDict(c.groups) && Object.values(c.groups).every((x) => isDict(x) && isNum(x.old) && isNum(x.young)) && isDict(c.flags)
+    && listOf(c.pushes, (p) => isDict(p) && isNum(p.month) && isNum(p.dir) && isNum(p.force))
+    && listOf(c.works, (w) => isDict(w) && isStr(w.id) && isNum(w.start) && isNum(w.due)))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))

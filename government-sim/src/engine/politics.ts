@@ -15,6 +15,7 @@ import { dlcChoices } from './dlc/core';
 import { officeDrag, officeVotes } from './dlc/office';
 import { threatFactor } from './dlc/arms';
 import { warThreatFactor } from './dlc/war';
+import { protestFactor } from './dlc/culture';
 import { nextRandom } from './rng';
 import { conditionHolds } from './schedule';
 import { collapseOdds } from './livelihood';
@@ -392,7 +393,7 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   }
   politics.probes = politics.probes.filter((p) => p.due > next);
 
-  const heat = 1 + Math.max(0, polarization(state) - CONFIG.protest.calmPolarization) / 40;
+  const heat = (1 + Math.max(0, polarization(state) - CONFIG.protest.calmPolarization) / 40) * protestFactor(state);
   const calm = state.leader ? LEADERS[state.leader].calm : undefined;
   const angry = groupsIn(state.groups).filter((g) => g !== calm && state.groups[g]!.share > 0 && next >= (politics.quietUntil[g] ?? 0)).filter((g) => {
     const { support } = state.groups[g]!;

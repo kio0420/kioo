@@ -1,13 +1,13 @@
 import { h } from '../../../src/ui/dom';
 import {
-  armsAct, armsBlock, attackStrength, BRANCHES, DECLARE, RIVALRY_ACTIONS, rivalryAct, rivalryBlock, INTEL_OPS, intelAct, intelBlock, intelMoves, OVERSIGHT, oversightBlock, REPLACE_CHIEF, replaceBlock, replaceChief, rewriteBlock, rewriteBrief, setOversight, transparency, deterrence, foeEstimate, GOAL_LINE, GOALS, GUARD_CAPITAL, OFFICE_ACTIONS, officeAct, officeBlock, officeMoves, ourForce, PROJECTS, RESIZE,
+  armsAct, armsBlock, attackStrength, BRANCHES, cohesion, distance, leanOf, salienceBlock, SALIENCE, tuneSalience, WORKS, DECLARE, RIVALRY_ACTIONS, rivalryAct, rivalryBlock, INTEL_OPS, intelAct, intelBlock, intelMoves, OVERSIGHT, oversightBlock, REPLACE_CHIEF, replaceBlock, replaceChief, rewriteBlock, rewriteBrief, setOversight, transparency, deterrence, foeEstimate, GOAL_LINE, GOALS, GUARD_CAPITAL, OFFICE_ACTIONS, officeAct, officeBlock, officeMoves, ourForce, PROJECTS, RESIZE,
   resizeOffice, setModern, TALKS, talksOdds, totalForce, warAct, warBlock,
 } from '../engine';
-import type { ArmsAction, ArmsFlag, GameState, IntelFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
+import type { ArmsAction, ArmsFlag, CultureFlag, GameState, GroupId, IntelFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import { meter } from './desk';
-import { ARMS_FLAG_NAMES, ATTACK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
+import { ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
 import { GROUP_NAMES, POWER_NAMES } from './labels';
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);
@@ -213,5 +213,34 @@ export function rivalryPanel(state: GameState, update: (next: GameState) => void
       return h('button', { type: 'button', class: 'chip', id: `rivalry-${action}`, disabled: block !== null, onclick: () => update(rivalryAct(state, action)) },
         RIVALRY_ACTION_TEXT[action].name, h('small', null, block ? NOTES[block] : RIVALRY_ACTION_TEXT[action].note));
     })),
+    flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
+}
+
+const cultureWord = (n: number) => (n <= -50 ? '很傳統' : n <= -15 ? '偏傳統' : n < 15 ? '中間' : n < 50 ? '偏多元' : '很多元');
+/** 國內文化設計工程：政府文化立場、各群體兩個世代的文化傾向、議題熱度、反彈、凝聚度、軟實力與文化工程。放在社會分頁。 */
+export function culturePanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const c = state.ext!.culture!;
+  const flags = (Object.keys(c.flags) as CultureFlag[]).map((f) => CULTURE_FLAG_NAMES[f]);
+  const unity = cohesion(state);
+  const block = salienceBlock(state);
+  const tune = (up: boolean, label: string) => h('button', { type: 'button', class: 'chip', id: `culture-${up ? 'heat' : 'cool'}`, disabled: block !== null, onclick: () => update(tuneSalience(state, up)) },
+    label, h('small', null, block === 'done' ? '這個月調過了' : block === 'capital' ? '政治資本不足' : `資本 −${SALIENCE.capital}`));
+  const rows = (Object.entries(c.groups) as [GroupId, { old: number; young: number }][]).filter(([g]) => state.groups[g]);
+  const active = c.works.filter((w) => !w.done);
+  return h('section', { class: 'sheet dlc-panel', id: 'culture-panel' }, h('h2', null, '國內文化設計工程'),
+    h('p', { class: 'hint' }, `政府的文化立場：${cultureWord(c.stance)}${num(c.stance)}。文化政策主要改變年輕世代，年長者慢慢被取代，效果要兩三屆才看得清楚；推得太快，反對的一方反而更團結。`),
+    h('ul', { class: 'media' },
+      h('li', null, line('凝聚度', `${level(unity)}${num(unity)}`, unity < 40 ? 'no' : ''), meter(unity, tone(unity, 40, 55)), h('p', { class: 'hint' }, '高時抗議少、戰時厭戰升得慢；低時在野黨會打文化戰。')),
+      h('li', null, line('議題熱度', `${level(c.salience)}${num(c.salience)}`, c.salience > 50 ? 'no' : ''), meter(c.salience, c.salience > 50 ? 'bad' : c.salience > 30 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, '熱度高時，群體改用文化軸投票：離政府立場越遠的群體，支持掉得越多。')),
+      h('li', null, line('反彈', `${level(c.backlash)}${num(c.backlash)}`, c.backlash > 40 ? 'no' : ''), meter(c.backlash, c.backlash > 50 ? 'bad' : c.backlash > 25 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, '一年內同方向推得越多、手段越強制，越高。')),
+      h('li', null, line('軟實力', `${level(c.softPower)}${num(c.softPower)}`), h('p', { class: 'hint' }, '開著外交強化時，每月加國際聲望。'))),
+    h('h3', null, '各群體的文化傾向'),
+    h('ul', { class: 'media' }, rows.map(([g, x]) => h('li', null, line(GROUP_NAMES[g], `${cultureWord(leanOf(g, x))}${isBlind() ? '' : `，離政府 ${Math.round(distance(state, g))}`}`, distance(state, g) > 60 ? 'no' : ''),
+      h('p', { class: 'hint' }, `年長世代${cultureWord(x.old)}，年輕世代${cultureWord(x.young)}。`)))),
+    active.length > 0 && [h('h3', null, '進行中的文化工程'), h('ul', { class: 'media' }, active.map((w) => h('li', null, line(WORK_NAMES[w.id], `第 ${w.due} 個月完成`), h('p', { class: 'hint' }, `每月國庫 −${WORKS[w.id].monthly}。`))))],
+    h('h3', null, '議題熱度'),
+    h('div', { class: 'seg' }, tune(true, '炒熱文化議題'), tune(false, '替文化議題降溫')),
     flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
 }

@@ -6,7 +6,7 @@ import type { DlcId } from './types';
  */
 export const DLC_IDS: DlcId[] = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office'];
 /** 已經可以玩的 DLC。 */
-export const PLAYABLE_DLC: DlcId[] = ['diplomacy', 'war', 'arms', 'rivalry', 'intel', 'office'];
+export const PLAYABLE_DLC: DlcId[] = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office'];
 /** 每月結算的順序：情報最先，因為它決定其他 DLC 看得到多少；政黨最後，因為它要讀所有變化來出招。 */
 export const DLC_ORDER: DlcId[] = ['office', 'intel', 'diplomacy', 'arms', 'war', 'culture', 'rivalry'];
 
