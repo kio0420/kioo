@@ -1,5 +1,5 @@
 import { h } from '../../../src/ui/dom';
-import { averageSupport, CONFIG, createGame, GROUPS, STATS } from '../engine';
+import { averageSupport, CONFIG, createGame, GROUPS, ownLaws, STATS } from '../engine';
 import type { GameState, HistoryEntry, StatId } from '../engine';
 import { scenePicture } from './art';
 import { isBlind, statText, supportText } from './blind';
@@ -99,7 +99,7 @@ export function timelineDialog(state: GameState): HTMLDialogElement {
 
 /** 後世給的稱號，由上往下第一個符合的。 */
 export function epithet(state: GameState): string {
-  const { stats, outcome, passedLaws, politics } = state;
+  const { stats, outcome, politics } = state;
   const support = averageSupport(state.groups);
   const tally = politics?.tally ?? { scandals: 0, protests: 0, crises: 0, crisesSolved: 0, sacked: 0 };
   const rules: [boolean, string][] = [
@@ -115,7 +115,7 @@ export function epithet(state: GameState): string {
     [tally.scandals >= 6, '醜聞年代的總理'],
     [tally.crisesSolved >= 4, '救火隊長'],
     [tally.protests >= 7, '與街頭共處的總理'],
-    [passedLaws.length >= 25, '立法機器'],
+    [ownLaws(state).length >= 25, '立法機器'],
     [stats.treasury >= 90, '鎖緊國庫的管家'],
     [outcome === 'complete', '穩健的掌舵者'],
     [support >= 48, '只差一步的總理'],

@@ -1,6 +1,6 @@
-import { AXES, calmFactions, CONFIG, createMarket, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, GROUPS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
-import type { GameState, MonthReport } from '../engine';
-import { INCIDENT_BY_ID } from './content';
+import { AXES, calmFactions, CONFIG, createMarket, enactLaw, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, GROUPS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
+import type { GameState, Law, MonthReport } from '../engine';
+import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
 import { isCustomCard } from './custom';
 import { BULLETIN_TEXT } from './story-events';
 
@@ -14,6 +14,7 @@ const KEY = 'kioo.government-sim.save';
 type Dict = Record<string, unknown>;
 const isDict = (v: unknown): v is Dict => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const isLevel = (v: unknown) => v === 0 || v === 1 || v === 2;
 const isStr = (v: unknown): v is string => typeof v === 'string';
 const listOf = (v: unknown, ok: (x: unknown) => boolean) => Array.isArray(v) && v.every(ok);
 const isLean = (v: unknown) => isDict(v) && AXES.every((a) => isNum(v[a]));
@@ -41,7 +42,9 @@ function isPolitics(v: unknown): boolean {
   const isFaction = (id: unknown) => FACTION_IDS.some((f) => f === id);
   const isGroup = (id: unknown) => GROUPS.some((g) => g === id);
   const isRegime = (x: unknown) => x === 'democracy' || x === 'flawed' || x === 'authoritarian';
-  return isNum(v.capital) && isNum(v.nextCrisis) && isRegime(v.regime) && isRegime(v.shift.to) && isNum(v.shift.months)
+  return isDict(v.laws) && Object.values(v.laws).every((x) => isDict(x) && isLevel(x.level) && isNum(x.since) && isNum(x.changed) && (x.tier === 'law' || x.tier === 'reform') && isDict(x.effects) && isNumbers(x.effects) && isDict(x.reactions) && isNumbers(x.reactions))
+    && isDict(v.orders) && Object.entries(v.orders).every(([id, x]) => id in (v.laws as Dict) && (x === 'repeal' || isLevel(x)))
+    && isNum(v.capital) && isNum(v.nextCrisis) && isRegime(v.regime) && isRegime(v.shift.to) && isNum(v.shift.months)
     && MINISTERS.every((id) => { const m = cabinet[id]; return isDict(m) && isStr(m.name) && [m.face, m.ability, m.integrity, m.settledFrom, m.fame].every(isNum); })
     && Object.values(v.deals).every((x) => listOf(x, (id) => LOBBY_IDS.some((l) => l === id)))
     && listOf(v.events, (x) => isDict(x) && ((x.kind === 'scandal' && isMinister(x.minister) && isStr(x.source) && typeof x.grave === 'boolean')
@@ -68,6 +71,7 @@ function isNews(x: unknown): boolean {
   if (!isDict(x)) return false;
   if (x.type === 'bungle' || x.type === 'cleared') return MINISTERS.some((m) => m === x.minister);
   if (x.type === 'regime') return x.to === 'democracy' || x.to === 'flawed' || x.to === 'authoritarian';
+  if (x.type === 'law') return isStr(x.policy) && (x.order === 'repeal' || isLevel(x.order));
   if (x.type === 'goal') return typeof x.done === 'boolean';
   if (x.type === 'bulletin') return isStr(x.id) && x.id in BULLETIN_TEXT && (x.name === undefined || isStr(x.name));
   if (x.type === 'rating') return RATINGS.some((r) => r === x.to) && typeof x.up === 'boolean';
@@ -87,9 +91,20 @@ function upgrade(v: unknown): unknown {
       const saved = (old.politics as Dict)[key];
       return [key, isDict(value) && isDict(saved) ? { ...value, ...saved } : saved === undefined ? value : saved];
     }));
+    if (!isDict(old.politics.laws)) extras.laws = lawsOf(state);
     state.politics = { market: createMarket(state), ...old.politics, ...extras, cabinet } as unknown as GameState['politics'];
   }
   return state;
+}
+
+/** 舊存檔只記了通過哪些法案：從題庫補出施行中的法律，已經通過的一律當成標準力度。 */
+function lawsOf(state: GameState): Record<string, Law> {
+  const cards = new Map([...POLICY_BY_ID, ...(state.custom ?? []).map((c) => [c.id, c] as const)]);
+  return Object.fromEntries(state.passedLaws.flatMap((id) => {
+    const policy = cards.get(id);
+    const due = state.scheduled.find((s) => s.source === id && s.main)?.due;
+    return policy ? [[id, { ...enactLaw(policy, 0), since: due ?? 0 }]] : [];
+  }));
 }
 
 function upgradeTo5(v: unknown): unknown {

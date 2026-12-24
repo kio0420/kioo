@@ -207,7 +207,7 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
       nationScene(createGame({ seed: 0 }), '首都全景，國會大廈前聚集著揮旗的群眾'),
       h('div', { class: 'hero-text' },
         h('h1', { tabindex: -1 }, '政府模擬器'),
-        h('p', null, '你剛贏得大選。每個月批准五項政策，然後承擔後果。'),
+        h('p', null, '你剛贏得大選。每個月最多批准五項政策，然後承擔後果。'),
         h('div', { class: 'actions' },
           resume && h('button', { type: 'button', class: 'primary', onclick: resume.go }, resume.label),
           h('button', { type: 'button', class: 'plain', onclick: importFile }, '匯入存檔')))),

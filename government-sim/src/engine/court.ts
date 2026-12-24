@@ -1,5 +1,6 @@
 import { CONFIG } from './config';
 import { rollDissent } from './factions';
+import { removeLaw } from './laws';
 import { random } from './politics';
 import type { GameState, Policy, VoteResult } from './types';
 
@@ -16,12 +17,13 @@ export function recordVotes(state: GameState, votes: VoteResult[], enacted: Poli
 
 /** 釋憲結果為違憲：法案失效，還沒發生的效果全部取消。 */
 export function strikeDown(state: GameState, id: string): void {
-  state.scheduled = state.scheduled.filter((s) => s.source !== id);
-  state.passedLaws = state.passedLaws.filter((x) => x !== id);
+  removeLaw(state, id);
 }
 
 /** 修法後合憲：對自由與制衡的傷害減半。 */
 export function amend(state: GameState, id: string): void {
+  const law = state.politics?.laws[id];
+  if (law) for (const key of ['liberty', 'checks'] as const) if ((law.effects[key] ?? 0) < 0) law.effects[key]! /= 2;
   for (const s of state.scheduled) {
     if (s.source !== id || !s.then.effects) continue;
     for (const key of ['liberty', 'checks'] as const) if ((s.then.effects[key] ?? 0) < 0) s.then.effects[key]! /= 2;

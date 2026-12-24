@@ -179,7 +179,8 @@ describe('每月結算', () => {
 
   it('擋下不合規則的選擇', () => {
     const start = createGame({ seed: 1 });
-    expect(() => settleMonth(start, BLANKS.slice(1))).toThrow('必須選 5 項');
+    expect(settleMonth(start, []).state.month).toBe(2);
+    expect(() => settleMonth(start, [...BLANKS, blank(98)])).toThrow('最多選 5 項');
     expect(() => settleMonth(start, [...BLANKS.slice(1), blank(2)])).toThrow('重複');
     const passed = settleMonth(start, FIRST_MONTH).state;
     expect(() => settleMonth(passed, FIRST_MONTH)).toThrow('已經通過');

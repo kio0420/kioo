@@ -105,6 +105,13 @@ export function newsText(item: News, state: GameState): { title: string; text: s
     case 'goal': return state.scenario && item.done
       ? { title: '達成劇本目標', good: true, scene: SCENARIO_TEXT[state.scenario.id].scene, text: `「${SCENARIO_TEXT[state.scenario.id].name}」：${SCENARIO_TEXT[state.scenario.id].goal}。你做到了，可以繼續執政。` }
       : { title: '沒有達成劇本目標', good: false, scene: 'institution', text: '時間到了，目標沒有完成。你還是總理，日子要過下去。' };
+    case 'law': {
+      const policy = POLICY_BY_ID.get(item.policy);
+      const name = `「${policy?.title ?? '法律'}」`;
+      const scene = policy ? policy.scene ?? policy.category : 'institution';
+      if (item.order === 'repeal') return { title: `廢止${name}`, good: true, scene, text: '這項法律不再施行，還沒發生的後果也一併取消。喜歡它的人不會忘記。' };
+      return { title: `${name}${['縮減', '恢復標準', '加碼'][item.order]}`, good: true, scene, text: ['經費與執行範圍砍半，反對的人鬆了一口氣。', '執行力度回到原本的規定。', '政府投入更多資源，好處與代價一起放大。'][item.order] };
+    }
     case 'rating': return item.up
       ? { title: `信用評等升到 ${item.to}`, good: true, scene: 'economy', text: '國際機構看好財政，借錢的利息降低。' }
       : { title: `信用評等降到 ${item.to}`, good: false, scene: 'crash', text: '國家債券淪為垃圾級，外資撤離，欠債的利息變貴。' };
@@ -130,6 +137,7 @@ export function eventSource(source: string): string | null {
   if (EVENT_SOURCES[source]) return EVENT_SOURCES[source];
   const [kind, ...rest] = source.split('-');
   const id = rest.join('-');
+  if (kind === 'order') return `調整「${POLICY_BY_ID.get(id)?.title ?? '法律'}」`;
   if (kind === 'story') return storySource(source);
   if (kind === 'lobby') return LOBBY_TEXT[id as LobbyId]?.name ?? null;
   if (kind === 'incident') return INCIDENT_BY_ID.get(id)?.title ?? null;

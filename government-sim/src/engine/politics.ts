@@ -45,9 +45,9 @@ export function appoint(state: GameState): Minister {
 }
 
 /** 第 7 版起新增的欄位。存檔缺少時也用這份補上。 */
-export function politicsExtras(state: GameState): Pick<Politics, 'system' | 'systemUntil' | 'cohabiting' | 'industry' | 'boycott' | 'press' | 'world' | 'regions' | 'rejected' | 'overrides' | 'suit' | 'grievance' | 'party' | 'bulletins'> {
+export function politicsExtras(state: GameState): Pick<Politics, 'laws' | 'orders' | 'system' | 'systemUntil' | 'cohabiting' | 'industry' | 'boycott' | 'press' | 'world' | 'regions' | 'rejected' | 'overrides' | 'suit' | 'grievance' | 'party' | 'bulletins'> {
   return {
-    press: createPress(), world: createWorld(), regions: createRegions(state), system: 'cabinet', systemUntil: 0, cohabiting: false, industry: createIndustry(), boycott: null, rejected: [], overrides: [], suit: null, party: null, bulletins: [],
+    laws: {}, orders: {}, press: createPress(), world: createWorld(), regions: createRegions(state), system: 'cabinet', systemUntil: 0, cohabiting: false, industry: createIndustry(), boycott: null, rejected: [], overrides: [], suit: null, party: null, bulletins: [],
     grievance: Object.fromEntries(GROUPS.map((g) => [g, 0])) as Record<GroupId, number>,
   };
 }

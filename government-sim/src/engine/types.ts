@@ -196,6 +196,7 @@ export type News =
   | { type: 'goal'; done: boolean }
   | { type: 'rating'; to: Rating; up: boolean }
   | { type: 'bulletin'; id: BulletinId; name?: string }
+  | { type: 'law'; policy: string; order: LawOrder }
   | { type: 'no-confidence' };
 
 export type RateStance = 'cut' | 'hold' | 'raise';
@@ -209,7 +210,28 @@ export interface Market {
   rating: Rating;
 }
 
+/** 施行力度：縮減、標準、加碼 */
+export type LawLevel = 0 | 1 | 2;
+export type LawOrder = LawLevel | 'repeal';
+/** 施行中的法律 */
+export interface Law {
+  level: LawLevel;
+  /** 生效的月份；下個月起每月持續有影響 */
+  since: number;
+  /** 上次調整的月份，0 代表沒調整過 */
+  changed: number;
+  tier: 'law' | 'reform';
+  effects: Partial<Stats>;
+  reactions: Partial<Record<GroupId, number>>;
+  /** 前任留下的法律，不算進玩家的政績 */
+  inherited?: true;
+}
+
 export interface Politics {
+  /** 法案 id → 施行中的法律 */
+  laws: Record<string, Law>;
+  /** 本月排定要調整或廢止的法律，月底生效 */
+  orders: Record<string, LawOrder>;
   /** 政治資本，用來遊說與收拾殘局 */
   capital: number;
   cabinet: Record<MinisterId, Minister>;

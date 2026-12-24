@@ -1,5 +1,5 @@
 import { h } from '../../../src/ui/dom';
-import { averageSupport, campSeats, CONFIG, GROUPS, isCampaign, monthVoices, STATS } from '../engine';
+import { averageSupport, campSeats, CONFIG, GROUPS, isCampaign, monthVoices, ownLaws, STATS } from '../engine';
 import type { AchievementId, Change, GameState, GroupId, MonthReport, StatId } from '../engine';
 import { groupPortrait, nationScene, policyScene, scenePicture, statIcon } from './art';
 import { freshAwards } from './awards';
@@ -115,7 +115,7 @@ export function endView(state: GameState, restart: () => void): HTMLElement {
     h('h2', null, title),
     h('div', { class: 'grade' }, h('strong', null, grade), h('p', null, h('b', null, '歷史評價'), verdict)),
     h('p', null, `${story}，總共執政 ${months} 個月。最後的政府信任是 ${round(state.stats.trust)}。`),
-    tally && h('ul', { class: 'tally-list' }, ([['弊案', tally.scandals], ['撤換部長', tally.sacked], ['抗爭', tally.protests], ['重大危機', tally.crises], ['成功化解', tally.crisesSolved], ['通過法案', state.passedLaws.length]] as const)
+    tally && h('ul', { class: 'tally-list' }, ([['弊案', tally.scandals], ['撤換部長', tally.sacked], ['抗爭', tally.protests], ['重大危機', tally.crises], ['成功化解', tally.crisesSolved], ['通過法案', ownLaws(state).length]] as const)
       .map(([name, n]) => h('li', null, h('strong', null, n), h('span', null, name)))),
     state.blind && h('p', { class: 'finding' }, '盲測結束，以下公布真實數字。'),
     h('ul', { class: 'cabinet' }, GROUPS.map((g) => h('li', null, groupPortrait(g, state.groups[g].support),

@@ -3,10 +3,24 @@ import type { GroupId, GroupState, PartyId, PartyState, Stats } from './types';
 /** 所有門檻、係數與開局數值。平衡調整只改這個檔案。 */
 export const CONFIG = {
   saveVersion: 7,
+  /** 每月最多選幾項，可以少選 */
   picksPerMonth: 5,
   termMonths: 48,
   /** 累計執政滿這麼多個月就是執政圓滿 */
   goalMonths: 96,
+  /**
+   * 施行中的法律。scale 是縮減、標準、加碼的倍率；monthly 是每月持續發生的比例；
+   * 超過 capacity 項以後，執行力由所有法律平分；
+   * recover 是縮減或廢止時，傷害能挽回多少。
+   */
+  laws: {
+    scale: [0.5, 1, 1.5] as const, monthly: 0.03, capacity: 12, recover: 0.5,
+    adjust: 2, repeal: { law: 4, reform: 6 }, wait: 6,
+    /** 廢止後隔幾個月才會再被提案 */
+    returnMonths: 24,
+    /** 每少選幾項換 1 點政治資本 */
+    slotsPerCapital: 2,
+  },
   election: {
     /** 競選期長度，最後一個月月底投票 */
     campaignMonths: 2,

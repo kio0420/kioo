@@ -1,3 +1,4 @@
+import { ownLaws } from './laws';
 import { AXES, GROUPS } from './types';
 import type { CrisisId, GameState, GroupId, PartyId, ScenarioId, Stats } from './types';
 
@@ -22,7 +23,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
   },
   minority: {
     seats: { ruling: 30, ally: 8, opposition: 42, minor: 20 },
-    goal: { by: 24, met: (s) => s.passedLaws.length >= 8 },
+    goal: { by: 24, met: (s) => ownLaws(s).length >= 8 },
   },
   farmland: {
     shares: { labor: 22, middle: 15, youth: 13, rural: 38, public: 8, business: 4 }, stats: { economy: 40, treasury: -20 },
