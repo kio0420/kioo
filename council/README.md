@@ -60,6 +60,11 @@ python3 -I council/scripts/build_history.py <voteData 目錄或 votedata.zip> [-
 - `類型`：`一般`、`平地原住民`、`山地原住民`、`原住民(待確認平地/山地)`。build 只依「與一般選區共用投開票所」推斷是否為原住民選區，無法分辨平地／山地，請人工改成 `平地原住民` 或 `山地原住民`。
 - 重跑 build 不會覆蓋已編輯的列。
 
+## 得票更正 config/corrections.csv
+
+原始 Excel 與中選會選舉資料庫網站不同時，縣市長的得票在這裡逐筆更正並附依據，重跑 build 會自動套用；原得票對不上原始檔時會停止。
+目前只有臺北市第 929 投開票所：4 號與 5 號的 353 票互換。`public/election-map/data.json` 不由 `build.py` 產生，須另外同步修改。
+
 ## 檔案結構
 
 ```

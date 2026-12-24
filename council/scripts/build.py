@@ -103,6 +103,11 @@ def load_districts_cfg(path):
     return cfg
 
 
+def load_corrections():
+    with open(os.path.join(ROOT, 'config', 'corrections.csv'), encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
 def sync_districts_csv(path, counties, inferred):
     """只補缺列，不覆蓋既有（使用者編輯過的）列。回傳最終 cfg。"""
     cfg = load_districts_cfg(path)
@@ -562,6 +567,7 @@ def main():
         sys.exit(USAGE)
     ext = extract(args[0])
     counties, notes = load_counties(ext)
+    apply_corrections({c['name']: c['mayor'] for c in counties}, load_corrections())
     # 原住民推斷
     inferred = {}
     for c in counties:
