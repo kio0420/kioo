@@ -177,6 +177,27 @@ def check_sheet(sh):
     return mism
 
 
+def apply_corrections(sheets, rows):
+    """套用縣市長得票更正（config/corrections.csv）。投開票所與行政區合計一起改。
+
+    sheets：{縣市: parse_sheet 的結果}。原得票與檔案不同，或更正後加總不等於有效票時停止。
+    """
+    touched = {}
+    for r in rows:
+        sh = sheets[r['縣市']]
+        i = next(k for k, c in enumerate(sh['cands']) if c['no'] == int(r['號次']))
+        s = next(s for s in sh['stations'] if (s['town'], s['st']) == (r['行政區'], r['所號']))
+        old, new = int(r['原得票']), int(r['更正得票'])
+        if s['votes'][i] != old:
+            raise ValueError(f"更正與原始檔不符：{r}，原始檔為 {s['votes'][i]}")
+        s['votes'][i] = new
+        sh['towns'][r['行政區']][i] += new - old
+        touched[(r['縣市'], s['town'], s['st'])] = s
+    for k, s in touched.items():
+        if sum(s['votes']) != s['valid']:
+            raise ValueError(f'更正後得票加總不等於有效票：{k}')
+
+
 def town_agg(sh):
     """行政區合計列 → columnar。"""
     n = sh['n']
