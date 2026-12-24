@@ -31,7 +31,8 @@ const TYPES = { '.bmp': 'image/bmp', '.html': 'text/html; charset=utf-8', '.js':
 const llmRequests = [];
 function mockRound(year, decision) {
   return `<think>先想想局勢</think>【年份】${year}\n【經過】${decision ? '你決定：' + decision + '。' : '漢軍前鋒抵達平城。'}<img src=x onerror="window.__xss=true">\n\n第二段。\n` +
-    '【各方反應】\n- 冒頓單于：圍困白登山\n- 陳平：建議送禮給閼氏\n- 韓王信：觀望\n' +
+    // 決定的回合裡韓王信有具體行動；連續兩回合都只是觀望會被當成問題而請模型重寫
+    '【各方反應】\n- 冒頓單于：圍困白登山\n- 陳平：建議送禮給閼氏\n- 韓王信：' + (decision ? '率部南下劫掠代郡' : '觀望') + '\n' +
     '【局勢】糧草將盡。\n【狀態】\n- 兵力：三十萬\n- 糧草：七日\n- 士氣：低落\n' +
     '【選項】\n1. 派陳平去見閼氏\n2. 集中精兵突圍\n3. 死守待援\n【摘要】劉邦被圍。';
 }

@@ -24,6 +24,9 @@
   ];
 
   var polities = [], events = [], byId = Object.create(null), coverage = null;
+  // 真實歷史的時間線（events.json＋event-dates.json 的月份＋wars.json），每回合挑出那段時間的事給模型
+  var timeline = [], timelineExtra = { dates: [], wars: [] };
+  function rebuildTimeline() { timeline = C.historyTimeline(events, timelineExtra.dates, timelineExtra.wars); }
   var settings = loadJSON(SETTINGS_KEY);
   var firstVisit = !settings;
   settings = Object.assign({}, DEFAULTS, settings || {});
@@ -161,6 +164,28 @@
     if (R.powerAt) out.power = R.powerAt(id, year, month || undefined).map(function (r) { return { name: r.name, title: r.title, party: r.party, reign: R.reign(r) }; });
     return out;
   }
+  // 這回合結束時（t）玩家的國家和附近、同時期大國的掌權者，給模型參考；沒有統治者資料的國家略過
+  function leaderLines(setup, t) {
+    if (!t || !window.AWRulers) return [];
+    var ids = [];
+    if (setup.polityId) ids.push(setup.polityId);
+    if (setup.polityId) {
+      var ref = C.buildReference(polities, [], { polityId: setup.polityId, year: t.year });
+      ref.near.slice(0, 4).concat(ref.powers.slice(0, 3)).forEach(function (a) { if (ids.indexOf(a.p.id) < 0) ids.push(a.p.id); });
+    }
+    var out = [];
+    ids.forEach(function (id) {
+      var p = byId[id];
+      if (!p) return;
+      var ld = leaderOf(id, t.year, t.month);
+      var who = ld.leaders.map(function (r) { return r.name; }).slice(-2);
+      var power = (ld.power || []).map(function (r) { return (r.title ? r.title + ' ' : '') + r.name; }).slice(0, 2);
+      if (!who.length && !power.length) return;
+      out.push(p.name_zh + '：' + (who.length ? (ld.title || '元首') + ' ' + who.join('、') : '') + (power.length ? (who.length ? '；' : '') + power.join('、') : ''));
+    });
+    return out.slice(0, 6);
+  }
+
   function defaultRole(ld) {
     if (!ld.leaders.length) return '君主';
     var who = ld.leaders[ld.leaders.length - 1].name;
@@ -485,6 +510,10 @@
       you.appendChild(document.createTextNode(r.decision));
       li.appendChild(you);
     }
+    if (r.wrote) {
+      li.appendChild(el('p', 'note', '依「每回合推進多久」的設定，這回合結束在' + C.fmtTime(p) +
+        (r.wrote.year != null ? '（模型寫的是' + C.fmtTime(r.wrote) + '）' : '（模型沒有寫時間）') + '。'));
+    }
     if (r.truncated) li.appendChild(el('p', 'warn', '這回合的回覆被截斷了（達到每回合上限）。可以調高上限後按「重新產生上一回合」。'));
     if (r.issues && r.issues.length) {
       li.appendChild(el('p', 'warn', (r.fixed ? '模型重寫過一次，仍然' : '這回合的回覆') + '可能有問題：' +
@@ -534,11 +563,15 @@
       box.appendChild(b);
     });
     // 處境
-    var st = (lp && lp.status) || [];
+    // 處境：程式把每回合的【狀態】累積起來，這回合模型漏寫的項目沿用之前的值
+    var st = C.trackState(game.rounds).status;
     $('statusBox').hidden = !st.length;
     var dl = $('status');
     dl.textContent = '';
-    st.forEach(function (x) { dl.appendChild(el('dt', null, clean(x.k) || '・')); dl.appendChild(el('dd', null, clean(x.v))); });
+    st.forEach(function (x) {
+      dl.appendChild(el('dt', null, clean(x.k) || '・'));
+      dl.appendChild(el('dd', x.stale ? 'stale' : null, clean(x.v) + (x.stale ? '（沿用）' : '')));
+    });
     // 按鈕
     var idle = !busy;
     $('decide').hidden = !game.rounds.length;
@@ -553,10 +586,13 @@
     if (busy) return;
     var g = game;   // 送出中按了「開新的一局」時，舊的回覆就丟掉
     setMsg('gameMsg', '');
-    var msgs = C.buildMessages(game, decision, { keepFull: settings.keepFull, noThink: settings.noThink });
-    var prev = game.rounds.slice();
-    var now = decision == null ? null : C.currentTime(game);
     var opening = decision == null;
+    // 這回合的時間範圍：固定推進時由程式決定【時間】；並挑出這段時間真實歷史上的事與掌權者給模型
+    var win = opening ? null : C.turnWindow(game);
+    var ctx = win ? { history: C.eventsInWindow(timeline, win.from, win.to), leaders: leaderLines(game.setup, win.to) } : null;
+    var msgs = C.buildMessages(game, decision, { keepFull: settings.keepFull, noThink: settings.noThink, ctx: ctx });
+    var prev = game.rounds.slice();
+    var now = opening ? null : C.currentTime(game);
     $('live').hidden = false;
     var label = opening ? '正在準備開場' : '正在推演你的決定';
     var started = Date.now();
@@ -577,7 +613,8 @@
         }
       }).then(function (res) {
         var parsed = C.parseResponse(res.content);
-        return { content: res.content, truncated: res.truncated, parsed: parsed, issues: C.checkRound(prev, parsed, now, opening) };
+        var wrote = C.applyTime(parsed, win);
+        return { content: res.content, truncated: res.truncated, parsed: parsed, wrote: wrote, issues: C.checkRound(prev, parsed, now, opening, win) };
       });
     }
     // 回覆原地打轉、時間倒退、有簡體字或沒照格式時，自動請模型重寫一次（被截斷的就不重寫，重寫也一樣會被截斷）
@@ -603,7 +640,10 @@
     if (decision != null) $('decision').value = '';
     call.then(function (res) {
       if (game !== g) return;
-      game.rounds.push({ decision: decision, text: res.content, parsed: res.parsed, truncated: res.truncated, issues: res.issues, fixed: !!res.fixed });
+      var round = { decision: decision, text: res.content, parsed: res.parsed, truncated: res.truncated, issues: res.issues, fixed: !!res.fixed };
+      if (res.wrote) round.wrote = res.wrote;
+      if (ctx && ctx.history.length) round.history = ctx.history.map(function (e) { return C.fmtTime(e) + ' ' + e.title; });
+      game.rounds.push(round);
       saveJSON(GAME_KEY, game);
     }).catch(function (err) {
       if (game !== g) return;
@@ -752,6 +792,13 @@
       polities = (Array.isArray(res[0]) ? res[0] : []).filter(okPolity);
       polities.forEach(function (p) { byId[p.id] = p; });
       events = Array.isArray(res[1]) ? res[1] : [];
+      rebuildTimeline();
+      // 月份與戰爭資料另外載入，失敗也不影響推演（只是每回合的真實事件少一些）
+      Promise.all([getJSON('data/event-dates.json').catch(function () { return []; }), getJSON('data/wars.json').catch(function () { return []; })])
+        .then(function (r) {
+          timelineExtra = { dates: Array.isArray(r[0]) ? r[0] : [], wars: Array.isArray(r[1]) ? r[1] : [] };
+          rebuildTimeline();
+        });
       if (res[2]) addLand(res[2]);
       showCoverage();
       var later = loadLater();

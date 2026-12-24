@@ -191,6 +191,54 @@
     };
   }
 
+  // ---------- 真實歷史的時間線（每回合給模型「這段時間發生了什麼」） ----------
+  // events：data/events.json；dates：data/event-dates.json（同年同標題的月份）；wars：data/wars.json（開戰、結束與戰役）
+  // 回傳依時間排序的 [{ year, month, title, note, kind }]，kind 是 event／war／battle
+  function historyTimeline(events, dates, wars) {
+    var monthOf = Object.create(null);
+    (dates || []).forEach(function (d) {
+      if (d && typeof d.year === 'number' && d.month >= 1 && d.month <= 12) monthOf[d.year + '|' + d.title_zh] = d.month;
+    });
+    var out = [];
+    (events || []).forEach(function (e) {
+      if (!e || typeof e.year !== 'number' || typeof e.title_zh !== 'string') return;
+      out.push({ year: e.year, month: monthOf[e.year + '|' + e.title_zh] || null, title: e.title_zh, note: e.note || '', kind: 'event' });
+    });
+    // 戰爭和大事記是同一件事時（例如「蘇伊士運河危機」與「蘇伊士運河危機（第二次以阿戰爭）」）只留大事記
+    var dup = function (y, name) {
+      return out.some(function (e) { return e.kind === 'event' && Math.abs(e.year - y) <= 1 && (name.indexOf(e.title) >= 0 || e.title.indexOf(name) >= 0); });
+    };
+    (wars || []).forEach(function (w) {
+      if (!w || typeof w.name_zh !== 'string') return;
+      var sides = Array.isArray(w.sides) && w.sides.length ? '（' + w.sides.slice(0, 4).join(' 對 ') + '）' : '';
+      var base = w.name_zh.replace(/（[^）]*）/g, '');
+      if (typeof w.start === 'number' && !dup(w.start, base)) out.push({ year: w.start, month: null, title: w.name_zh + '爆發', note: sides, kind: 'war' });
+      if (typeof w.end === 'number' && w.end !== w.start) out.push({ year: w.end, month: null, title: w.name_zh + '結束', note: '', kind: 'war' });
+      (w.battles || []).forEach(function (b) {
+        // 英文名稱的戰役（中文資料沒有）對中文推演幫助不大，略過
+        if (!b || typeof b.year !== 'number' || !/[\u4e00-\u9fff]/.test(b.name_zh || '')) return;
+        out.push({ year: b.year, month: b.month >= 1 && b.month <= 12 ? b.month : null, title: b.name_zh, note: w.name_zh, kind: 'battle' });
+      });
+    });
+    out.sort(function (a, b) { return a.year - b.year || (a.month || 0) - (b.month || 0); });
+    return out;
+  }
+
+  // 落在 from（不含）到 to（含）之間的事。只有年份的事，在時間跨進那一年時才算（避免同一年裡每回合重複）
+  // 數量上限：大事 8、戰爭 6、戰役 4
+  function eventsInWindow(list, from, to) {
+    if (!from || !to) return [];
+    var cap = { event: 8, war: 6, battle: 4 }, n = { event: 0, war: 0, battle: 0 };
+    return (list || []).filter(function (e) {
+      var inside;
+      if (e.month && from.month && to.month) inside = monthIndex(e) > monthIndex(from) && monthIndex(e) <= monthIndex(to);
+      else inside = e.year > from.year && e.year <= to.year;
+      if (!inside || n[e.kind] >= cap[e.kind]) return false;
+      n[e.kind]++;
+      return true;
+    });
+  }
+
   function clip(s, n) {
     s = String(s || '').replace(/\s+/g, ' ').trim();
     return s.length > n ? s.slice(0, n) + '…' : s;
@@ -329,9 +377,77 @@
     return s.year != null ? { year: s.year, month: s.month || null } : null;
   }
 
-  // 每回合送出決定的訊息：大事記（累積到目前為止的狀態）＋現在的時間＋這回合要推進多久＋決定
-  function turnMessage(game, decision) {
+  function nextYear(y) { return y + 1 === 0 ? 1 : y + 1; }
+
+  // 這回合的時間範圍。設定了固定的推進（約 1 個月／3 個月／1 年）而且算得出結束的年月時 fixed 為 true，
+  // 由程式決定【時間】；「看決定」時 to 只是用來挑真實事件的參考範圍（往後半年，沒有月份時到下一年）
+  function turnWindow(game) {
+    var now = currentTime(game);
+    if (!now) return null;
+    var pace = PACE[(game.setup || {}).pace] || PACE.auto;
+    if (pace.months && now.month) return { from: now, to: addMonths(now, pace.months), fixed: true };
+    if (pace.months >= 12) return { from: now, to: { year: nextYear(now.year), month: null }, fixed: true };
+    return { from: now, to: now.month ? addMonths(now, 6) : { year: nextYear(now.year), month: null }, fixed: false };
+  }
+
+  // 固定推進時，【時間】以程式算的為準。回傳模型原本寫的時間（和程式的不同時），沒有改就回傳 null
+  function applyTime(parsed, win) {
+    if (!parsed || !win || !win.fixed) return null;
+    var wrote = parsed.year != null ? { year: parsed.year, month: parsed.month } : null;
+    var same = wrote && wrote.year === win.to.year && (wrote.month || null) === (win.to.month || null);
+    parsed.year = win.to.year;
+    parsed.month = win.to.month || null;
+    return same ? null : (wrote || { year: null, month: null });
+  }
+
+  // ---------- 程式保管的狀態：把每回合的【狀態】和【各方反應】累積起來 ----------
+  // 只有觀望、沒有具體行動的反應（例如「觀察局勢發展，準備隨時介入」）
+  var IDLE = /觀望|观望|觀察|观察|靜觀|静观|關注|关注|留意|注視|注视|按兵不動|按兵不动|準備.{0,4}介入|准备.{0,4}介入|伺機|伺机|評估|评估|研判|保持沉默|未表態|未表态|沒有表態|没有表态|暫不|暂不/;
+  var ACTION = /派|出兵|進攻|进攻|攻擊|攻击|部署|增兵|撤|封鎖|封锁|簽|签|援助|運送|运送|提供|貸款|贷款|出售|宣布|發表|发表|聲明|声明|召回|召開|召开|談判|谈判|會談|会谈|會晤|会晤|提出|通過|通过|下令|抗議|抗议|譴責|谴责|承認|承认|斷交|断交|制裁|成立|逮捕|處決|处决|鎮壓|镇压|資助|资助|訓練|训练|游說|游说|施壓|施压|拒絕|拒绝|威脅|威胁|警告|轉向|转向|結盟|结盟|收買|收买|策反|滲透|渗透/;
+  function isIdle(v) { v = String(v || ''); return IDLE.test(v) && !ACTION.test(v); }
+
+  function normKey(k) { return String(k || '').replace(/[（(][^）)]*[）)]/g, '').replace(/[\s*_：:]/g, ''); }
+  function sameFaction(a, b) { return a === b || (a.length >= 2 && b.length >= 2 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0)); }
+
+  // rounds：game.rounds（含開場）。回傳
+  //   status：[{ k, v, round, stale }]：每一項最後一次寫的值；這回合沒寫到的項目 stale 為 true，沿用舊值
+  //   factions：[{ name, last, round, idleRun }]：每個勢力最後一次的反應，idleRun 是連續只在觀望的回合數
+  function trackState(rounds) {
+    var status = [], factions = [];
+    (rounds || []).forEach(function (r, i) {
+      var p = r && r.parsed;
+      if (!p) return;
+      var st = (p.status || []).filter(function (x) { return x.k; });
+      if (st.length) {
+        status.forEach(function (x) { x.stale = true; });
+        st.forEach(function (x) {
+          var key = normKey(x.k), cur = null;
+          status.forEach(function (y) { if (normKey(y.k) === key) cur = y; });
+          if (cur) { cur.v = x.v; cur.round = i; cur.stale = false; }
+          else status.push({ k: x.k, v: x.v, round: i, stale: false });
+        });
+        // 連續 3 回合沒再寫到的項目（多半是模型換了說法）就不再帶著
+        status = status.filter(function (x) { return i - x.round < 3; });
+      }
+      (p.reactions || []).forEach(function (x) {
+        if (!x.k) return;
+        var key = normKey(x.k), f = null;
+        factions.forEach(function (y) { if (!f && sameFaction(normKey(y.name), key)) f = y; });
+        if (!f) { f = { name: x.k, last: '', round: i, idleRun: 0 }; factions.push(f); }
+        f.idleRun = isIdle(x.v) ? (f.round < i || !f.last ? f.idleRun + 1 : f.idleRun) : 0;
+        f.last = x.v;
+        f.round = i;
+      });
+    });
+    return { status: status.slice(0, 10), factions: factions };
+  }
+
+  // 每回合送出決定的訊息：大事記＋程式保管的狀態與各方動向＋現在的時間與這回合推進到哪裡＋
+  // 這段時間真實歷史上的事與掌權者（ctx，由頁面算好）＋決定
+  // ctx：{ history: eventsInWindow 的結果, leaders: ['國名：元首…'] }
+  function turnMessage(game, decision, ctx) {
     var rounds = game.rounds || [], setup = game.setup || {};
+    ctx = ctx || {};
     var L = [];
     if (rounds.length) {
       L.push('## 大事記（到目前為止已經發生、不會改變的事）');
@@ -340,24 +456,53 @@
         var head = (i === 0 ? '開場' : '第 ' + i + ' 回合') + (t ? '（' + fmtTime(t) + '）' : '');
         L.push('- ' + head + (r.decision ? '，玩家決定「' + clip(r.decision, 80) + '」' : '') + '：' + summaryOf(r, 80));
       });
-      var last = rounds[rounds.length - 1];
-      var st = last.parsed && last.parsed.status;
-      if (st && st.length) {
+      var state = trackState(rounds);
+      if (state.status.length) {
         L.push('');
-        L.push('## 玩家目前的狀態');
-        st.slice(0, 8).forEach(function (x) { L.push('- ' + (x.k ? x.k + '：' : '') + clip(x.v, 60)); });
+        L.push('## 玩家目前的狀態（【狀態】要逐項寫出這回合結束時的值，沒有變化就照寫，不要刪掉項目）');
+        state.status.slice(0, 8).forEach(function (x) { L.push('- ' + x.k + '：' + clip(x.v, 60) + (x.stale ? '（上回合沒寫，沿用之前的值）' : '')); });
+      }
+      var fs = state.factions.slice(-8);
+      if (fs.length) {
+        L.push('');
+        L.push('## 各方最近的動向');
+        fs.forEach(function (f) { L.push('- ' + f.name + '（' + (f.round === 0 ? '開場' : '第 ' + f.round + ' 回合') + '）：' + clip(f.last, 50)); });
+        var idle = fs.filter(function (f) { return f.idleRun >= 1; }).map(function (f) { return f.name; });
+        if (idle.length) {
+          L.push('上回合' + idle.join('、') + '只是在觀望。這回合他們要依自己的利益採取具體行動（外交、軍事、經濟、宣傳、情報或國內政治），' +
+            '真的不動也要寫出原因，以及他們私下做了什麼準備。');
+        }
       }
       L.push('');
     }
-    var now = currentTime(game);
+    var win = turnWindow(game);
     var pace = PACE[setup.pace] || PACE.auto;
     var n = rounds.length;
     L.push('## 第 ' + n + ' 回合');
-    if (now) {
-      var timeLine = '現在是' + fmtTime(now) + '（上一回合結束時）。這回合從這裡接著往後推演，' + pace.text;
-      if (pace.months && now.month) timeLine += '，大約到' + fmtTime(addMonths(now, pace.months));
-      else if (pace.months >= 12) timeLine += '，大約到' + fmtYear(now.year + 1 === 0 ? 1 : now.year + 1);
-      L.push(timeLine + '；玩家指定要跳過多久就照玩家的。【時間】寫這回合結束的年月，不可以早於' + fmtTime(now) + '。');
+    if (win) {
+      if (win.fixed) {
+        L.push('現在是' + fmtTime(win.from) + '（上一回合結束時）。這回合固定推進到' + fmtTime(win.to) + '，【時間】寫「' + fmtTime(win.to) + '」；' +
+          '玩家的決定需要比較久才有結果時，寫到那時為止的進展。');
+      } else {
+        L.push('現在是' + fmtTime(win.from) + '（上一回合結束時）。這回合從這裡接著往後推演，' + pace.text +
+          '；玩家指定要跳過多久就照玩家的。【時間】寫這回合結束的年月，要比' + fmtTime(win.from) + '晚，不要停在原地。');
+      }
+    }
+    var hist = ctx.history || [];
+    if (hist.length) {
+      L.push('');
+      L.push('## 真實歷史上這段時間' + (win && win.fixed ? '' : '前後') + '發生的事（玩家不知道，不要直接說出來）');
+      L.push('玩家沒有介入的地方，這些事照常發生，也要寫進【經過】或【各方反應】；玩家的決定改變了條件的地方，可以不發生或換個樣子發生。');
+      hist.forEach(function (e) {
+        L.push('- ' + fmtTime(e) + (e.month ? '' : '（這一年內，月份不詳）') + ' ' + e.title + (e.note ? '：' + clip(e.note, 60) : ''));
+      });
+      if (hist.some(function (e) { return !e.month; })) L.push('只有年份的事不一定在這回合發生，請依你所知的史實判斷時間，還沒到就先不要寫。');
+    }
+    var leaders = ctx.leaders || [];
+    if (leaders.length) {
+      L.push('');
+      L.push('## 真實歷史上這回合結束時各國的元首與掌權者（元首不一定是實際掌權的人，請依史實判斷；玩家的決定改變了政局時以推演為準）');
+      leaders.forEach(function (s) { L.push('- ' + clip(s, 120)); });
     }
     L.push('');
     L.push(decisionMessage(decision));
@@ -369,6 +514,7 @@
   // decision：這次要送出的決定；null 表示要（重新）產生開場
   // opts.keepFull：最後幾回合保留全文，更早的只留【摘要】
   // opts.noThink：在玩家訊息後加 /no_think（Qwen3 系列可關掉思考）
+  // opts.ctx：這回合的真實事件與掌權者（見 turnMessage）
   function buildMessages(game, decision, opts) {
     opts = opts || {};
     var keep = Math.max(1, opts.keepFull || 3);
@@ -398,7 +544,7 @@
       if (j > first) msgs.push({ role: 'user', content: decisionMessage(rounds[j].decision) });
       msgs.push({ role: 'assistant', content: rounds[j].text });
     }
-    msgs.push({ role: 'user', content: turnMessage(game, decision) + suffix });
+    msgs.push({ role: 'user', content: turnMessage(game, decision, opts.ctx) + suffix });
     return msgs;
   }
 
@@ -501,16 +647,34 @@
   var STALE_OPENER = /^\s*(?:目前的?(?:真實)?局[勢势]|目前的?真[實实]情[況况])/;
 
   // 檢查新的一回合。prev：之前的回合（含開場）；now：送出前的時間（{year, month} 或 null）
+  // win：turnWindow 的結果；固定推進時【時間】由程式決定（applyTime），不檢查
   // 回傳問題清單 [{ code, text }]，沒問題回傳空陣列
-  function checkRound(prev, parsed, now, isOpening) {
+  function checkRound(prev, parsed, now, isOpening, win) {
     var out = [];
     var sec = (parsed && parsed.sections) || {};
     if (!parsed || !parsed.ok) out.push({ code: 'format', text: '沒有照回覆格式寫' });
     if (!isOpening) {
-      if (!parsed || parsed.year == null) out.push({ code: 'time', text: '沒有寫【時間】（這回合結束的年月）' });
+      if (win && win.fixed) { /* 時間由程式決定 */ }
+      else if (!parsed || parsed.year == null) out.push({ code: 'time', text: '沒有寫【時間】（這回合結束的年月）' });
       else if (now && compareTime({ year: parsed.year, month: parsed.month }, now) < 0) {
         out.push({ code: 'time', text: '【時間】寫成' + fmtTime(parsed) + '，比上一回合的' + fmtTime(now) + '還早，時間不能倒退' });
+      } else if (now && now.month && parsed.month && compareTime(parsed, now) === 0) {
+        // 連續兩回合時間都沒有往前走
+        var t1 = prev && prev.length ? roundTime(prev[prev.length - 1]) : null;
+        var t0 = prev && prev.length > 1 ? roundTime(prev[prev.length - 2]) : null;
+        if (t1 && t0 && t1.month && t0.month && compareTime(t1, t0) === 0) {
+          out.push({ code: 'stall', text: '【時間】連續兩回合都停在' + fmtTime(now) + '，時間沒有往前推進' });
+        }
       }
+      // 上回合就只是在觀望的勢力，這回合又只是觀望
+      var before = trackState(prev).factions;
+      var idle = [];
+      ((parsed && parsed.reactions) || []).forEach(function (x) {
+        if (!x.k || !isIdle(x.v)) return;
+        var key = normKey(x.k);
+        before.forEach(function (f) { if (f.idleRun >= 1 && sameFaction(normKey(f.name), key) && idle.indexOf(x.k) < 0) idle.push(x.k); });
+      });
+      if (idle.length) out.push({ code: 'idle', text: idle.join('、') + '連續兩回合都只是觀望，沒有具體行動' });
       if (STALE_OPENER.test(sec['經過'] || '')) out.push({ code: 'repeat', text: '【經過】又從「目前的局勢」開始重述背景，沒有寫這回合新發生的事' });
       var worst = { v: 0, what: '' };
       (prev || []).forEach(function (r) {
@@ -534,6 +698,7 @@
     L.push('');
     L.push('請重寫這一回合的完整回覆，七個標題都要有。' +
       (now ? '【時間】要從' + fmtTime(now) + '往後，' : '') +
+      (problems.some(function (p) { return p.code === 'idle'; }) ? '只在觀望的勢力要寫出具體行動，' : '') +
       '只寫這段時間裡新發生的事和決定的後果，局勢要和前面不同，不要照抄前面的句子。' + LANG);
     return L.join('\n');
   }
@@ -612,7 +777,8 @@
   return {
     SECTIONS: SECTIONS, REALISM: REALISM, PACE: PACE,
     fmtYear: fmtYear, parseYear: parseYear, parseTime: parseTime, fmtTime: fmtTime, addMonths: addMonths, compareTime: compareTime,
-    currentTime: currentTime, checkRound: checkRound, fixMessage: fixMessage, simplifiedCount: simplifiedCount, overlap: overlap,
+    currentTime: currentTime, turnWindow: turnWindow, applyTime: applyTime, trackState: trackState, isIdle: isIdle,
+    historyTimeline: historyTimeline, eventsInWindow: eventsInWindow, checkRound: checkRound, fixMessage: fixMessage, simplifiedCount: simplifiedCount, overlap: overlap,
     periodAt: periodAt, activeAt: activeAt, mergePolities: mergePolities, POLITY_CHUNKS: POLITY_CHUNKS, dataRange: dataRange, coverageRange: coverageRange, bbox: bbox, neighbors: neighbors, eventsAround: eventsAround,
     buildReference: buildReference, buildSystemPrompt: buildSystemPrompt, buildMessages: buildMessages,
     splitThinking: splitThinking, parseResponse: parseResponse,
