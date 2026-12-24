@@ -799,6 +799,11 @@ async function main() {
   check((await p.locator('.codes .switch').count()) === 0, 'government-sim: a wrong code unlocks nothing');
   await enterCode(' menu ');
   check((await p.locator('.codes .switch[aria-checked="true"]').count()) === 1, 'government-sim: a code unlocks the cheat menu');
+  await enterCode('下雪');
+  check(await p.evaluate(() => document.documentElement.classList.contains('fx-snow') && document.querySelectorAll('.fx-layer i').length > 0), 'government-sim: a Chinese code turns on the snow effect');
+  check(/特效/.test(await p.innerText('.modes')), 'government-sim: unlocked codes show their kind');
+  await p.click('.codes .switch[data-mode="snow"]');
+  check(await p.evaluate(() => !document.documentElement.classList.contains('fx-snow') && document.querySelectorAll('.fx-layer i').length === 0), 'government-sim: an effect can be switched off');
   await p.click('[data-option="activist"]');
   let widest = await wide();
   await p.click('.bar .primary');

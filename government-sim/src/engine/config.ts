@@ -59,6 +59,16 @@ export const CONFIG = {
     supportStep: 10,
     campaignFunds: 20,
     parliament: { ruling: 60, ally: 10, opposition: 20, minor: 10 },
+    /** 以下是其他輸入碼的數值，說明在 src/ui/cheats.ts */
+    money: { treasury: 20, inflation: 1.5 },
+    calm: { minStability: 60 },
+    clean: { minIntegrity: 95 },
+    hard: { maxSupport: 62 },
+    /** 少數政府的開局席次，照 100 席設計 */
+    minority: { ruling: 30, ally: 8, opposition: 46, minor: 16 },
+    broke: { treasury: 0, economy: -10, ratingDrop: 2 },
+    chaos: { support: [8, 16], stat: [5, 10] },
+    populism: { pull: 0.15 },
   },
   /** 每月提案張數 */
   proposals: { measure: 6, law: 3, reform: 1 },

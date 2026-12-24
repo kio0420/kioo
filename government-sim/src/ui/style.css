@@ -412,3 +412,42 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 @keyframes cover-spin { from { transform: scaleX(1); } 50% { transform: scaleX(-1); } to { transform: scaleX(1); } }
 @keyframes cover-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
 @keyframes cover-dim { 0%, 85% { opacity: 1; } 86%, 92% { opacity: .2; } 93%, 100% { opacity: 1; } }
+
+/* ---- 輸入碼：種類標籤與特效（src/ui/cheats.ts） ---- */
+.modes .kind { display: inline-block; margin-right: 8px; padding: 0 7px; border-radius: 6px; font-style: normal; font-size: .8rem; font-weight: 700; vertical-align: 1px; }
+.kind-cheat { background: var(--gold); color: var(--on-gold); }
+.kind-challenge { background: var(--seal); color: #fff; }
+.kind-effect { background: var(--law); color: #fff; }
+.fx-layer { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; }
+.fx-layer:empty { display: none; }
+:root.fx-retro {
+  --bg: #020a04; --panel: #06160a; --raised: #0b2412; --line: #1d5a2b; --ink: #7dff9c; --muted: #4fbf6a;
+  --gold: #7dff9c; --on-gold: #021006; --up: #b6ffc8; --down: #ffd36b; --law: #3fd46a; --seal: #c7ff4d;
+  --serif: "Courier New", ui-monospace, monospace; --sans: "Courier New", ui-monospace, monospace;
+}
+:root.fx-retro svg { filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(3.5) brightness(.9); }
+:root.fx-retro body::after, :root.fx-sepia body::after {
+  content: ""; position: fixed; inset: 0; z-index: 8999; pointer-events: none;
+}
+:root.fx-retro body::after { background: repeating-linear-gradient(to bottom, rgb(0 0 0 / .22) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 120px rgb(0 0 0 / .8); }
+:root.fx-sepia body::after { backdrop-filter: sepia(.85) contrast(1.05) brightness(.95); background: radial-gradient(circle, transparent 55%, rgb(60 35 10 / .35)); }
+.fx-snow-bit, .fx-sakura-bit, .fx-fireworks-bit { position: absolute; top: -6vh; left: var(--x); display: block; }
+.fx-snow-bit { width: calc(8px * var(--s)); height: calc(8px * var(--s)); border-radius: 50%; background: #fff; opacity: .85; box-shadow: 0 0 6px #fff; }
+.fx-sakura-bit { width: calc(14px * var(--s)); height: calc(10px * var(--s)); border-radius: 80% 0 80% 0; background: #ffb7cf; opacity: .9; }
+/* 煙火只在看月報時出現 */
+.fx-fireworks-bit { width: calc(9px * var(--s)); height: calc(14px * var(--s)); background: hsl(var(--h) 90% 62%); display: none; }
+:root.fx-fireworks body:has(.voices, .shell.report) .fx-fireworks-bit { display: block; }
+:root.fx-fireworks body:has(.voices, .shell.report) .fx-layer::before {
+  content: ""; position: absolute; left: 50%; top: 22%; width: 6px; height: 6px; border-radius: 50%; color: var(--gold);
+  box-shadow: 0 -60px #ffd36b, 42px -42px #ff7a7a, 60px 0 #7ad8ff, 42px 42px #b48cff, 0 60px #7dffb0, -42px 42px #ff9ee0, -60px 0 #ffe27a, -42px -42px #8cf0ff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fx-snow-bit { animation: fx-fall var(--t) linear var(--d) infinite; }
+  .fx-sakura-bit { animation: fx-fall var(--t) linear var(--d) infinite, fx-spin calc(var(--t) / 3) ease-in-out var(--d) infinite alternate; }
+  .fx-fireworks-bit { animation: fx-fall calc(var(--t) / 1.6) linear var(--d) infinite, fx-spin .9s linear infinite; }
+  :root.fx-fireworks body:has(.voices, .shell.report) .fx-layer::before { animation: fx-burst 1.6s ease-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .fx-layer { display: none; } }
+@keyframes fx-fall { from { transform: translate(0, 0); } to { transform: translate(calc(40px * var(--s)), 112vh); } }
+@keyframes fx-spin { from { rotate: -35deg; } to { rotate: 220deg; } }
+@keyframes fx-burst { 0% { scale: .1; opacity: 1; } 80% { opacity: 1; } 100% { scale: 2.6; opacity: 0; } }

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import standard from '../content/policies/standard.json';
 import {
-  applyCheat, applyCheatMode, averageSupport, campSeats, canCheat, CONFIG, countVotes, createGame, DEFAULT_PARTIES, drawProposals,
-  GROUPS, monthsUntilSnap, PARTIES, settleMonth,
+  applyCheat, applyCheatMode, applyModes, averageSupport, campSeats, canCheat, CONFIG, countVotes, createGame, DEFAULT_PARTIES, drawProposals,
+  GROUPS, MODE_KIND, MODES, monthModes, monthsUntilSnap, PARTIES, RATINGS, settleMonth, startModes,
 } from '../src/engine';
+import type { GameState, ModeId } from '../src/engine';
 import type { Policy } from '../src/engine';
 import { parseSave, serialize } from '../src/ui/save';
 
@@ -81,5 +82,105 @@ describe('作弊模式', () => {
   it('沒開過作弊的局完全不受影響', () => {
     const state = createGame({ seed: 1 });
     expect(applyCheatMode(state, false)).toBe(state);
+  });
+});
+
+/** 每月挑提案前三張，照 UI 的順序套用模式，玩到結束或 months 個月。 */
+function playWith(seed: number, on: ModeId[], months = 200): GameState {
+  let state = applyModes(startModes(createGame({ seed, politics: true }), on), on);
+  for (let m = 0; m < months && !state.outcome; m++) {
+    state = drawProposals(state, policies);
+    state.politics!.events = [];
+    const picks = state.proposals.flatMap((id) => byId.get(id) ?? []).filter((p) => p.tier === 'measure').slice(0, 3);
+    state = applyModes(monthModes(settleMonth(state, picks), on).state, on);
+  }
+  return state;
+}
+
+describe('更多輸入碼', () => {
+  const base = createGame({ seed: 7, politics: true });
+
+  it('每個模式都有種類', () => {
+    expect(MODES.every((id) => ['cheat', 'challenge', 'effect'].includes(MODE_KIND[id]))).toBe(true);
+  });
+
+  it('只開特效或什麼都不開，規則完全不變', () => {
+    const effects = MODES.filter((id) => MODE_KIND[id] === 'effect');
+    expect(applyModes(base, effects)).toBe(base);
+    expect(startModes(base, effects)).toBe(base);
+    const result = settleMonth(drawProposals(base, policies), []);
+    expect(monthModes(result, effects)).toBe(result);
+    expect(monthModes(result, [])).toBe(result);
+  });
+
+  it('重複套用結果不變，也不修改傳入的狀態', () => {
+    const on: ModeId[] = ['loyal', 'clean', 'calm', 'capital', 'hard'];
+    const before = structuredClone(base);
+    const once = applyModes(base, on);
+    expect(applyModes(once, on)).toEqual(once);
+    expect(base).toEqual(before);
+  });
+
+  it('鐵票部隊只讓執政黨與友黨贊成，關掉後恢復', () => {
+    const on = applyModes(base, ['loyal']);
+    expect([on.parties.ruling.approval, on.parties.ally.approval]).toEqual([100, 100]);
+    expect(on.parties.opposition.approval).toBe(DEFAULT_PARTIES.opposition.approval);
+    expect(on.cheated).toBe(true);
+    expect(applyModes(on, []).parties.ruling.approval).toBe(DEFAULT_PARTIES.ruling.approval);
+  });
+
+  it('廉政之光、天下太平與無限政治資本', () => {
+    const messy = structuredClone(base);
+    messy.politics!.crisis = { id: 'finance', until: 4, relief: 0, need: 4 };
+    messy.politics!.unrest = [{ group: 'labor', until: 3 }];
+    messy.stats.stability = 20;
+    messy.politics!.capital = 0;
+    const s = applyModes(messy, ['clean', 'calm', 'capital']);
+    expect(Object.values(s.politics!.cabinet).every((m) => m.integrity >= CONFIG.cheats.clean.minIntegrity)).toBe(true);
+    expect(s.politics!.crisis).toBeNull();
+    expect(s.politics!.unrest).toEqual([]);
+    expect(s.stats.stability).toBe(CONFIG.cheats.calm.minStability);
+    expect(s.politics!.capital).toBe(CONFIG.capital.max);
+  });
+
+  it('地獄難度壓住支持度上限，不算作弊；和作弊模式一起開時作弊優先', () => {
+    const high = structuredClone(base);
+    for (const g of GROUPS) high.groups[g]!.support = 90;
+    const hard = applyModes(high, ['hard']);
+    expect(GROUPS.every((g) => hard.groups[g]!.support === CONFIG.cheats.hard.maxSupport)).toBe(true);
+    expect(hard.cheated).toBeUndefined();
+    const both = applyModes(high, ['hard', 'cheat']);
+    expect(GROUPS.every((g) => both.groups[g]!.support >= CONFIG.cheats.minSupport)).toBe(true);
+  });
+
+  it('少數政府與國庫見底只在開局套用', () => {
+    const s = startModes(base, ['minority', 'broke']);
+    expect(campSeats(s.parties)).toBeLessThan(campSeats(base.parties));
+    expect(PARTIES.reduce((sum, p) => sum + s.parties[p].seats, 0)).toBe(PARTIES.reduce((sum, p) => sum + base.parties[p].seats, 0));
+    expect(s.stats.treasury).toBe(CONFIG.cheats.broke.treasury);
+    expect(RATINGS.indexOf(s.politics!.market.rating)).toBe(Math.min(RATINGS.indexOf(base.politics!.market.rating) + 2, RATINGS.length - 2));
+    expect(s.cheated).toBeUndefined();
+  });
+
+  it('印鈔機、亂世與民粹時代的月底變化會列進月報，並寫進當月紀錄', () => {
+    const result = settleMonth(drawProposals(base, policies), []);
+    const on: ModeId[] = ['money', 'chaos', 'populism'];
+    const after = monthModes(result, on);
+    const sources = new Set(after.report.changes.map((c) => c.source));
+    for (const id of on) expect(sources.has(`code-${id}`)).toBe(true);
+    expect(after.state.stats.treasury).toBeCloseTo(result.state.stats.treasury + CONFIG.cheats.money.treasury);
+    expect(after.state.politics!.market.inflation).toBeCloseTo(result.state.politics!.market.inflation + CONFIG.cheats.money.inflation);
+    expect(after.state.history.at(-1)!.stats).toEqual(after.state.stats);
+    expect(after.state.rng).toBe(result.state.rng);
+    expect(after.state.cheated).toBe(true);
+    expect(monthModes(result, ['chaos'])).toEqual(monthModes(result, ['chaos']));
+  });
+
+  it('挑戰模式玩得完，存檔讀得回來', () => {
+    for (const on of [['hard'], ['minority', 'broke'], ['chaos'], ['populism']] as ModeId[][]) {
+      const state = playWith(3, on, 30);
+      const save = { state: drawProposals(state, policies), report: null, phase: 'choose' as const };
+      if (!state.outcome) expect(parseSave(serialize(save), new Set(byId.keys()))).toEqual(save);
+    }
   });
 });
