@@ -116,6 +116,37 @@ export interface DlcAct {
   recognize?: number;
   /** 用錢買邦交：外交部長清廉度低時可能爆出醜聞 */
   aid?: number;
+  /** 軍備擴張：開始一項軍購專案；budget 調整國防預算；branch 加某個兵種；readiness、loyalty、guard、industry 加減 */
+  project?: ProjectId;
+  supplier?: PowerId | 'best' | 'rival';
+  budget?: number;
+  branch?: BranchId;
+  boost?: number;
+  readiness?: number;
+  loyalty?: number;
+  guard?: number;
+  industry?: number;
+  scare?: number;
+  armsFlag?: ArmsFlag;
+  /** 秘書室：規模上限加減、繞道、怨氣、揣摩、曝險加減，與施行期間的旗標 */
+  cap?: number;
+  size?: number;
+  bypass?: number;
+  resentment?: number;
+  flattery?: number;
+  officeExposure?: number;
+  officeFlag?: OfficeFlag;
+  /** 只在威權政體出現 */
+  authoritarian?: number;
+  /** 秘書室：用過一次就一直留著的紀錄（例如私人文膽），醜聞時會被翻出來 */
+  mark?: OfficeFlag;
+  ambition?: number;
+  ledger?: number;
+  /** 政治資本與執政黨派系不滿的加減 */
+  capital?: number;
+  factions?: number;
+  /** 進行中的軍購專案延後幾個月（整備優先） */
+  stall?: number;
   needs?: 'occupation' | 'regime-changed' | 'pact' | 'no-pact' | 'hallstein' | 'puppet';
 }
 export type DiplomacyFlag = 'hallstein' | 'estrada' | 'restraint' | 'climate' | 'diversified' | 'sanction' | 'finland' | 'broadcast';
@@ -185,11 +216,70 @@ export interface DiplomacyState {
   /** 用援助換到的邦交，與換到的月份 */
   bought: number[];
 }
+export type BranchId = 'army' | 'navy' | 'air' | 'cyber' | 'missile';
+export type ProjectId = 'sub' | 'jet' | 'shield' | 'drones' | 'cybercom' | 'reserve' | 'stealth' | 'rivalair' | 'coprod' | 'g2g' | 'fleet';
+/** 軍購專案：國造或向強權外購。 */
+export interface Project { id: ProjectId; start: number; due: number; supplier: PowerId | null; delays: number; done?: true }
+export type ArmsFlag = 'conscript' | 'volunteer' | 'selective' | 'audit' | 'lobby' | 'austerity' | 'native' | 'fund' | 'offset';
+/** 軍備擴張 DLC 的狀態。 */
+export interface ArmsState {
+  /** 國防預算，1 到 6 級，每級每月花一點國庫 */
+  budget: number;
+  /** 預算多少比例拿去買新裝備（其餘是訓練、彈藥、維修），0 到 100 */
+  modern: number;
+  branches: Record<BranchId, number>;
+  /** 整備度 0 到 100：只買不練，帳面戰力打很大的折 */
+  readiness: number;
+  /** 軍方忠誠 0 到 100 */
+  loyalty: number;
+  /** 政變防範 0 到 3：輪調將領、憲兵擴編、文人部長；越高越不會政變，但戰力打折 */
+  guard: number;
+  /** 軍工複合體 0 到 100：越大，砍軍費的政治代價越高 */
+  industry: number;
+  projects: Project[];
+  /** 鄰國的戰力：你加多少，它也跟著加（安全困境） */
+  rival: number;
+  /** 上個月的總戰力 */
+  lastForce: number;
+  /** 旗標 → 帶來它的法律 id */
+  flags: Partial<Record<ArmsFlag, string>>;
+  /** 用過最壞情境評估，事後可能被證實誇大 */
+  scare: number;
+  /** 等著幾年後才爆發的軍購弊案：爆發的月份 */
+  kickbacks: number[];
+  /** 本月已經調過預算 */
+  adjusted: boolean;
+}
+export type OfficeFlag = 'chief' | 'nochief' | 'personnel' | 'directive' | 'noBypass' | 'squad' | 'ghost' | 'security' | 'nsc' | 'stamp' | 'special' | 'politburo' | 'envoys' | 'council' | 'closed' | 'hostage' | 'offbooks' | 'research';
+export type OfficeAction = 'direct' | 'purge' | 'fund' | 'squad' | 'speech' | 'envoy' | 'watch' | 'party' | 'cut';
+/** 秘書室的核心幕僚。 */
+export interface Aide { name: string; role: 'chief' | 'secretary' | 'adviser'; loyalty: number; ambition: number; integrity: number }
+/** 總統／總理府秘書室 DLC 的狀態。 */
+export interface OfficeState {
+  /** 秘書室規模 1 到 5，與上限 */
+  size: number;
+  cap: number;
+  /** 繞道程度、官僚怨氣、揣摩度、醜聞曝險，都是 0 到 100 */
+  bypass: number;
+  resentment: number;
+  flattery: number;
+  exposure: number;
+  aides: Aide[];
+  /** 本月用過的行動 */
+  used: OfficeAction[];
+  flags: Partial<Record<OfficeFlag, string>>;
+  /** 秘書室辦過的事，國會一調查就整批曝光 */
+  ledger: number;
+  /** 醜聞走到底：彈劾案已經提出 */
+  impeach: boolean;
+}
 /** 所有 DLC 共用的狀態：各 DLC 的亂數、訊號，以及各自的資料。 */
 export interface DlcState {
   rng: Partial<Record<DlcId, number>>;
   signals: Partial<Record<SignalId, number>>;
   diplomacy?: DiplomacyState;
+  arms?: ArmsState;
+  office?: OfficeState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
@@ -247,8 +337,8 @@ export interface EventModifier {
   source: string;
 }
 
-/** defeat 敗選下台；bankrupt 國家破產；revolution 人民革命；coup 軍事政變；complete 執政圓滿 */
-export type GameOutcome = 'defeat' | 'bankrupt' | 'revolution' | 'coup' | 'complete';
+/** defeat 敗選下台；bankrupt 國家破產；revolution 人民革命；coup 軍事政變；complete 執政圓滿；ousted 醜聞被迫下台（秘書室 DLC） */
+export type GameOutcome = 'defeat' | 'bankrupt' | 'revolution' | 'coup' | 'complete' | 'ousted';
 
 export type MinisterId = 'finance' | 'interior' | 'defense' | 'welfare' | 'education' | 'justice';
 export interface Minister {

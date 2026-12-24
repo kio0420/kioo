@@ -10,6 +10,8 @@ export * from './custom';
 export * from './dlc';
 export * from './dlc/core';
 export * from './dlc/diplomacy';
+export * from './dlc/arms';
+export * from './dlc/office';
 export * from './draw';
 export * from './election';
 export * from './factions';

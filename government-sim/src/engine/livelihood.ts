@@ -1,5 +1,6 @@
 import { CONFIG } from './config';
 import { LEADERS } from './leaders';
+import { coupFactor } from './dlc/arms';
 import { SYSTEM_RULES } from './systems';
 import { armySupport, sensitivityOf } from './people';
 import { AXES, groupsIn } from './types';
@@ -76,7 +77,7 @@ export function collapseOdds(state: GameState): { coup: number; revolution: numb
     const disorder = below(stats.stability, c.coupRisk.stability);
     const excuse = 1 + (stats.economy < c.coupRisk.slump ? c.coupRisk.slumpBoost : 0) + (politics.crisis?.id === 'threat' ? c.coupRisk.threatBoost : 0);
     const guard = 1 - clamp01((stats.checks - c.coupRisk.guardFrom) / (100 - c.coupRisk.guardFrom)) * c.coupRisk.guard;
-    coup = Math.min(c.coupRisk.max, c.coupRisk.base * army * disorder * excuse * regimeFactor * guard * SYSTEM_RULES[politics.system].coup);
+    coup = Math.min(c.coupRisk.max, c.coupRisk.base * army * disorder * excuse * regimeFactor * guard * SYSTEM_RULES[politics.system].coup * coupFactor(state));
   }
 
   const months = [...state.history.slice(-(c.revolutionRisk.memory - 1)).map((h) => h.stats.trust), stats.trust];

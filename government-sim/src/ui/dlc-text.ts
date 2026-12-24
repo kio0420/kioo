@@ -1,5 +1,5 @@
 import { dip } from '../engine';
-import type { DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OpId, PowerId, PowerLeader } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId } from '../engine';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
 
@@ -17,7 +17,9 @@ const power = (id: string | undefined) => POWER_NAMES[(id ?? 'ocean') as PowerId
 const neighbor = (id: string | undefined) => NEIGHBOR_NAMES[(id ?? 'bay') as NeighborId] ?? '鄰國';
 
 /** DLC 事件的標題、內文與選項，順序和 dlc/ 模組的 choices 相同。 */
-const DIPLOMACY_EVENTS: Record<string, { kicker: string; sources: string[]; of: (state: GameState, event: DlcEvent) => EventText }> = {
+type EventDef = { kicker: string; sources: string[]; of: (state: GameState, event: DlcEvent) => EventText };
+type NewsDef = { title: string; good: boolean; scene: string; text: (name: string) => string };
+const DIPLOMACY_EVENTS: Record<string, EventDef> = {
   summit: {
     kicker: '兩強高峰會', sources: ['公開抗議高峰會', '低調接受高峰會', '轉向第三個強權'],
     of: (_s, e) => {
@@ -111,7 +113,7 @@ const DIPLOMACY_EVENTS: Record<string, { kicker: string; sources: string[]; of: 
   },
 };
 
-const NEWS: Record<string, { title: string; good: boolean; scene: string; text: (name: string) => string }> = {
+const DIPLOMACY_NEWS: Record<string, NewsDef> = {
   leader: { title: '強權換領導人', good: true, scene: 'vote', text: (n) => { const [p, f] = n.split('|'); return `${power(p)}換了新的領導人，最看重的是${FOCUS_NAMES[f as PowerLeader['focus']] ?? '新的方向'}。對我國的態度可能跟著改變。`; } },
   poached: { title: '邦交國斷交', good: false, scene: 'trade', text: (n) => `又一個小國宣布改承認對手，據說${power(n)}在背後開了更好的條件。同陣營的其他邦交國開始動搖。` },
   gained: { title: '新增一個邦交國', good: true, scene: 'trade', text: () => '一個小國宣布和我國建交，外交部長親自到機場迎接。' },
@@ -128,41 +130,220 @@ const NEWS: Record<string, { title: string; good: boolean; scene: string; text: 
   handover: { title: '佔領結束', good: true, scene: 'vote', text: (n) => `${neighbor(n)}的叛亂平息，我國部隊把治安交給當地政府，佔領結束。` },
 };
 
+export const PROJECT_NAMES: Record<ProjectId, string> = {
+  sub: '國造潛艦', jet: '自研戰機', stealth: '隱形戰機', shield: '飛彈防禦網', drones: '無人機產線', cybercom: '網路作戰司令部', reserve: '後備動員系統',
+  rivalair: '對立陣營的防空飛彈', coprod: '合作生產的防空系統', g2g: '政府間採購的戰機', fleet: '新軍艦',
+};
+export const BRANCH_NAMES: Record<BranchId, string> = { army: '陸軍', navy: '海軍', air: '空軍', cyber: '網路', missile: '飛彈防禦' };
+export const ARMS_FLAG_NAMES: Record<ArmsFlag, string> = {
+  conscript: '徵兵制', volunteer: '募兵制', selective: '選擇性徵兵', audit: '軍購稽核', lobby: '軍工遊說管制', austerity: '國防緊縮', native: '國防自主工業', fund: '國防特別基金', offset: '抵銷投資',
+};
+export const GUARD_NAMES = ['不設防範', '輪調將領', '加上憲兵擴編', '加上文人部長'];
+const project = (id: string | undefined) => PROJECT_NAMES[(id ?? 'sub') as ProjectId] ?? '軍購';
+
+const ARMS_EVENTS: Record<string, EventDef> = {
+  late: {
+    kicker: '軍購延宕', sources: ['等待外購交貨', '改買替代系統', '改成國造'],
+    of: (_s, e) => ({
+      title: `${project(e.place)}交貨延後`, scene: 'defense', text: `供應國的產線被它自己的戰事占滿，${project(e.place)}至少要再等半年。`,
+      choices: [{ label: '繼續等', note: '整備出現缺口。' }, { label: '改買替代系統', note: '多花一筆錢，馬上到貨，但只有一半的效果。' }, { label: '改成國造', note: '再多等一年，但錢留在國內。' }],
+    }),
+  },
+  memo: {
+    kicker: '軍方備忘錄', sources: ['接受軍方要求', '拒絕軍方要求', '撤換將領'],
+    of: () => ({
+      title: '參謀總長遞來一份備忘錄', scene: 'army', text: '將領們說社會失序，要求政府「恢復秩序」，否則軍方將「依憲法履行職責」。',
+      choices: [{ label: '接受要求', note: '軍方安靜了，自由與制衡讓了一步。' }, { label: '拒絕', note: '守住文人統治，但軍方更不滿。' }, { label: '撤換將領', note: '加強政變防範，戰力與忠誠一起下降。' }],
+    }),
+  },
+  kickback: {
+    kicker: '軍購弊案', sources: ['撤換國防部長', '力挺國防部長', '交給特別檢察官'],
+    of: (s) => ({
+      title: '軍購佣金案爆發', scene: 'scandal', text: `幾年前的軍購合約，佣金流進了海外帳戶。媒體要國防部長${s.politics!.cabinet.defense.name}說清楚。`,
+      choices: [{ label: '撤換國防部長', note: '新部長上任頭幾個月還在摸索。' }, { label: '政治力挺', note: '部長留下，信任和制衡一起下降。' }, { label: '交給特別檢察官', note: '制衡上升，軍工業和將領不高興。' }],
+    }),
+  },
+  evidence: {
+    kicker: '情報兩難', sources: ['公開偵察證據', '保密偵察證據'],
+    of: () => ({
+      title: '偵察照片該不該公開', scene: 'surveillance', text: '偵察照片顯示威脅沒有報告寫的那麼大，但公開它會暴露情報來源。',
+      choices: [{ label: '公開', note: '民眾比較安心，敵視的強權知道我們看得到它。' }, { label: '保密', note: '被批評誇大威脅、浪費預算。' }],
+    }),
+  },
+  general: {
+    kicker: '軍中不滿', sources: ['撤換批評的將領', '容忍將領批評', '和將領懇談'],
+    of: () => ({
+      title: '將領公開批評政府', scene: 'army', text: '一位現役將領在退伍軍人聚會上說，政府「不懂國防，也不尊重軍人」。',
+      choices: [{ label: '撤換他', note: '樹立文人統治，軍方更不滿。' }, { label: '容忍', note: '信任受影響，軍方覺得被尊重。' }, { label: '找將領們懇談', note: '花一點政治資本與預算，忠誠上升。' }],
+    }),
+  },
+  drill: {
+    kicker: '演習意外', sources: ['為演習意外道歉', '推給部隊', '壓下演習意外'],
+    of: () => ({
+      title: '演習出了意外', scene: 'army', text: '一場演習中，訓練彈誤擊民宅，所幸沒有人傷亡。',
+      choices: [{ label: '公開道歉並賠償', note: '花一點錢，信任小降。' }, { label: '說是部隊疏失', note: '軍方覺得被出賣。' }, { label: '壓下來', note: '制衡下降。' }],
+    }),
+  },
+};
+const ARMS_NEWS: Record<string, NewsDef> = {
+  delay: { title: '軍購專案延宕', good: false, scene: 'defense', text: (n) => `${project(n)}進度落後，交期往後延，預算也追加了。` },
+  delivered: { title: '軍購專案完成', good: true, scene: 'defense', text: (n) => `${project(n)}正式交付部隊，戰力上升。對手也看在眼裡。` },
+  deterred: { title: '嚇阻奏效', good: true, scene: 'defense', text: () => '我國的戰力讓對手不敢輕舉妄動，軍事威脅提早緩和一步。' },
+  exaggerated: { title: '威脅評估被證實誇大', good: false, scene: 'surveillance', text: () => '一年前的最壞情境評估被證實誇大，在野黨說政府嚇唬人民來要預算。' },
+};
+
+export const OFFICE_FLAG_NAMES: Record<OfficeFlag, string> = {
+  chief: '幕僚長', nochief: '不設幕僚長', personnel: '人事一元化', directive: '手令治國', noBypass: '不得越級呈報', squad: '秘密任務小組', ghost: '私人文膽',
+  security: '府內安全小組', nsc: '國安幕僚', stamp: '簽名章', special: '特別部', politburo: '內政局', envoys: '特使護照', council: '三人協調委員會',
+  closed: '內閣會議停開', hostage: '軍售換人質', offbooks: '預算外援助', research: '參事研究室',
+};
+export const OFFICE_ACTION_TEXT: Record<OfficeAction, { name: string; note: string }> = {
+  direct: { name: '手令直達', note: '選一張本月的法案或改革，跳過國會直接施行。繞道與怨氣上升，制衡 −2。' },
+  speech: { name: '文膽潤稿', note: '信任 +3、中產 +2。用了私人文膽時曝險上升。' },
+  fund: { name: '機密特別預算', note: '國庫 −5，社會穩定 +4，曝險上升。' },
+  envoy: { name: '密使外交', note: '不經外交部，直接拉近關係最好的強權。外交部長會不高興。' },
+  purge: { name: '一條鞭人事', note: '撤換一名次長，揣摩度上升，軍公教 −3。' },
+  watch: { name: '監控部長', note: '查最不清廉的部長，查到就變成弊案。怨氣上升。' },
+  party: { name: '政黨與地方操盤', note: '把一個在野黨市長拉過來。自由與制衡各 −4。' },
+  squad: { name: '秘密任務小組', note: '揪出洩密的人，三個月不會爆弊案。自由 −3，曝險大增。' },
+  cut: { name: '切割止損', note: '曝險 −30，幕僚忠誠下降，信任 −3。' },
+};
+const OFFICE_EVENTS: Record<string, EventDef> = {
+  tablet: {
+    kicker: '親信干政', sources: ['道歉並撤換幕僚', '否認親信干政', '交給特別檢察官'],
+    of: () => ({
+      title: '被遺棄的平板', scene: 'media', text: '電視台拿到一台被丟在辦公室的平板，裡面是總理的講稿，修改的人沒有任何官職。',
+      choices: [{ label: '道歉並撤換', note: '信任大跌，但曝險降下來。' }, { label: '全盤否認', note: '如果信任太低，國會可能提出彈劾。' }, { label: '交給特別檢察官', note: '制衡上升，秘書室的帳一筆勾銷。' }],
+    }),
+  },
+  breakin: {
+    kicker: '闖入者被捕', sources: ['掩蓋闖入案', '認罪並犧牲幕僚長'],
+    of: () => ({
+      title: '五名闖入者在對手的辦公室被捕', scene: 'scandal', text: '其中一人的筆記本上，有總理府秘書室的電話。',
+      choices: [{ label: '掩蓋', note: '曝險大增，信任太低時可能走向彈劾。' }, { label: '認罪並犧牲幕僚長', note: '信任下降，換一位新的幕僚長。' }],
+    }),
+  },
+  magazine: {
+    kicker: '外國雜誌爆料', sources: ['銷毀文件', '自行公布'],
+    of: () => ({
+      title: '外國雜誌揭露秘密交易', scene: 'media', text: '一本外國雜誌刊出秘書室秘密出售武器、把款項轉給外國武裝團體的細節。',
+      choices: [{ label: '銷毀文件', note: '曝險再升，萬一被查到更嚴重。' }, { label: '自行公布並成立調查', note: '信任下降，制衡上升。' }],
+    }),
+  },
+  bodyguard: {
+    kicker: '府內安全小組', sources: ['輕罰安全人員', '開除安全人員'],
+    of: () => ({
+      title: '抗議現場的保鑣', scene: 'protest', text: '影片拍到秘書室的安全人員戴著警察臂章，在抗議現場毆打民眾。',
+      choices: [{ label: '輕罰', note: '國會會追下去。' }, { label: '開除並解散小組', note: '安全小組不再運作，曝險下降。' }],
+    }),
+  },
+  coat: {
+    kicker: '幕僚長收禮', sources: ['留任幕僚長', '幕僚長請辭'],
+    of: (s) => ({
+      title: '守門人的大衣', scene: 'scandal', text: `幕僚長${s.ext?.office?.aides.find((a) => a.role === 'chief')?.name ?? ''}收了企業家一件昂貴的大衣，還替對方打過電話。`,
+      choices: [{ label: '留任', note: '信任下降。' }, { label: '請辭', note: '秘書室縮編一級，換一位新幕僚長。' }],
+    }),
+  },
+  leak: {
+    kicker: '官僚反撲', sources: ['追查洩密的官僚', '恢復正常程序'],
+    of: () => ({
+      title: '部會開始洩密', scene: 'institution', text: '被繞過的部會把秘書室的公文一份份送給媒體，局長們說「只是依法辦事」。',
+      choices: [{ label: '追查洩密者', note: '怨氣更深，自由下降。' }, { label: '恢復正常程序', note: '繞道與怨氣一起下降。' }],
+    }),
+  },
+  rewrite: {
+    kicker: '揣摩上意', sources: ['追究改寫公文', '護短'],
+    of: () => ({
+      title: '改寫的公文', scene: 'court', text: '官員為了配合總理府的說法，改寫了十幾份已經存檔的公文。',
+      choices: [{ label: '追究官僚', note: '揣摩度降下來，軍公教不滿。' }, { label: '護短', note: '制衡與信任一起下降。' }],
+    }),
+  },
+  grow: {
+    kicker: '幕僚坐大', sources: ['清洗坐大的幕僚', '分權給幕僚', '縮編秘書室'],
+    of: (s) => {
+      const o = s.ext?.office;
+      const rival = o ? [...o.aides].sort((a, b) => (b.ambition - b.loyalty) - (a.ambition - a.loyalty))[0] : undefined;
+      return {
+        title: `${rival?.name ?? '幕僚'}的權力太大了`, scene: 'institution', text: `${rival?.name ?? '這位幕僚'}掌握所有公文與行程，部長要見總理都得先找他。`,
+        choices: [{ label: '清洗', note: '換掉他，其他幕僚的忠誠也下降。' }, { label: '分權給他', note: '換取他的忠誠，制衡下降。' }, { label: '縮編秘書室', note: '幕僚的野心降下來。' }],
+      };
+    },
+  },
+  access: {
+    kicker: '誰能見領袖', sources: ['在幕僚之爭中挑一邊', '放任幕僚之爭'],
+    of: () => ({
+      title: '兩名幕僚爭寵', scene: 'institution', text: '秘書長和國安顧問互相封鎖對方的公文，誰都不讓對方先見總理。',
+      choices: [{ label: '挑一邊', note: '失勢的一方被換掉。' }, { label: '放任', note: '官僚怨氣上升。' }],
+    }),
+  },
+  quota: {
+    kicker: '武器配額', sources: ['調查武器配額', '不理會武器配額', '把配額制度化'],
+    of: () => ({
+      title: '地方部隊向秘書室行賄', scene: 'army', text: '秘書室負責分配新武器，幾個地方部隊的指揮官私下送錢給幕僚，想多拿一點。',
+      choices: [{ label: '調查', note: '制衡上升，將領不高興。' }, { label: '不理會', note: '國防部長更不清廉，整備下降。' }, { label: '把配額制度化', note: '花一點資本，繞道下降。' }],
+    }),
+  },
+  twotrack: {
+    kicker: '雙軌外交', sources: ['支持外交部長', '支持秘書室的密使', '劃分外交權責'],
+    of: () => ({
+      title: '外交部長威脅請辭', scene: 'trade', text: '外交部長發現秘書室的密使私下和強權談判，他說：「那我在這裡做什麼？」',
+      choices: [{ label: '支持外交部長', note: '秘書室的繞道下降。' }, { label: '支持密使', note: '外交部長請辭，換新人。' }, { label: '劃分權責', note: '花一點政治資本，兩邊都接受。' }],
+    }),
+  },
+};
+const OFFICE_NEWS: Record<string, NewsDef> = {
+  ousted: { title: '國會通過彈劾', good: false, scene: 'vote', text: () => '秘書室的醜聞一件件被翻出來，國會通過彈劾案，你被迫下台。' },
+  'impeach-failed': { title: '彈劾案沒有通過', good: true, scene: 'vote', text: () => '國會的彈劾案差幾票沒有過，你保住了位子，但秘書室的事還沒結束。' },
+};
+
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS };
+
 /** 事件的小標。 */
-export const dlcKicker = (event: DlcEvent) => (event.dlc === 'diplomacy' ? DIPLOMACY_EVENTS[event.id]?.kicker : undefined) ?? DLC_NAMES[event.dlc];
+export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
 
 export function dlcEventText(state: GameState, event: DlcEvent): EventText {
-  const text = event.dlc === 'diplomacy' ? DIPLOMACY_EVENTS[event.id] : undefined;
+  const text = EVENTS[event.dlc]?.[event.id];
   return text ? text.of(state, event) : { title: DLC_NAMES[event.dlc], text: '', scene: 'institution', choices: [] };
 }
 
 export function dlcNewsText(dlc: DlcId, id: string, name: string): { title: string; text: string; scene: string; good: boolean } {
-  const item = dlc === 'diplomacy' ? NEWS[id] : undefined;
+  const item = NEWS[dlc]?.[id];
   return item ? { title: item.title, good: item.good, scene: item.scene, text: item.text(name) } : { title: DLC_NAMES[dlc], good: true, scene: 'institution', text: '' };
 }
-export const isDlcNews = (dlc: string, id: string) => dlc === 'diplomacy' && id in NEWS;
-export const isDlcEvent = (dlc: string, id: string) => dlc === 'diplomacy' && id in DIPLOMACY_EVENTS;
+export const isDlcNews = (dlc: string, id: string) => Boolean(NEWS[dlc as DlcId] && id in NEWS[dlc as DlcId]!);
+export const isDlcEvent = (dlc: string, id: string) => Boolean(EVENTS[dlc as DlcId] && id in EVENTS[dlc as DlcId]!);
 
-const SOURCES: Record<string, string> = {
-  sanctions: '遭到經濟制裁', 'our-sanctions': '我國的經濟制裁', embargo: '資源斷供', occupation: '佔領鄰國', 'op-failed': '干涉行動失敗',
+const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
+  diplomacy: { sanctions: '遭到經濟制裁', 'our-sanctions': '我國的經濟制裁', embargo: '資源斷供', occupation: '佔領鄰國', 'op-failed': '干涉行動失敗' },
+  arms: { budget: '國防預算與軍購', volunteer: '募兵制', draft: '兵役', drones: '無人機產線轉產', cybercom: '網路作戰司令部', cut: '刪減軍費', exaggerated: '威脅評估被證實誇大' },
+  office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
+};
+/** 每個事件的選項 id，順序和 src/engine/dlc/ 的模組相同，用來找來源的名稱。 */
+const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
+  diplomacy: {
+    summit: ['protest', 'accept', 'turn'], entrap: ['send', 'token', 'refuse'], aidscandal: ['sack', 'back', 'audit'], lie: ['admit', 'deny', 'blame'],
+    leak: ['inquiry', 'stonewall'], secondtry: ['again', 'withdraw'], puppet: ['press', 'tolerate'], quagmire: ['surge', 'withdraw', 'proxy'],
+    riot: ['aid', 'evacuate'], march: ['repress', 'concede', 'ignore'], cable: ['apologize', 'defend', 'sack'],
+  },
+  arms: {
+    late: ['wait', 'switch', 'native'], memo: ['yield', 'refuse', 'purge'], kickback: ['sack', 'defend', 'prosecutor'], evidence: ['publish', 'secret'],
+    general: ['sack', 'tolerate', 'meet'], drill: ['apologize', 'blame', 'cover'],
+  },
+  office: {
+    tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],
+    leak: ['hunt', 'restore'], rewrite: ['punish', 'protect'], grow: ['purge', 'share', 'shrink'], access: ['pick', 'let'], quota: ['investigate', 'ignore', 'formalize'],
+    twotrack: ['minister', 'office', 'split'],
+  },
 };
 
-/** dlc-diplomacy-… 這類變化來源的名稱。 */
+/** dlc-… 這類變化來源的名稱。 */
 export function dlcSource(source: string): string | null {
-  const [, dlc, id, choice] = source.split('-');
-  if (dlc !== 'diplomacy') return null;
+  const [, dlc, id, choice] = source.split('-') as [string, DlcId, string, string | undefined];
   const rest = source.split('-').slice(2).join('-');
-  if (SOURCES[rest]) return SOURCES[rest];
-  if (choice !== undefined) {
-    const event = DIPLOMACY_EVENTS[id];
-    const index = event ? choiceIds[id]?.indexOf(choice) ?? -1 : -1;
-    return index >= 0 ? event.sources[index] : null;
-  }
-  return null;
+  const fixed = SOURCES[dlc]?.[rest];
+  if (fixed) return fixed;
+  if (choice === undefined) return null;
+  const index = CHOICE_IDS[dlc]?.[id]?.indexOf(choice) ?? -1;
+  return index >= 0 ? EVENTS[dlc]?.[id]?.sources[index] ?? null : null;
 }
-/** 每個事件的選項 id，順序和 dlc/diplomacy.ts 相同，用來找來源的名稱。 */
-const choiceIds: Record<string, string[]> = {
-  summit: ['protest', 'accept', 'turn'], entrap: ['send', 'token', 'refuse'], aidscandal: ['sack', 'back', 'audit'], lie: ['admit', 'deny', 'blame'],
-  leak: ['inquiry', 'stonewall'], secondtry: ['again', 'withdraw'], puppet: ['press', 'tolerate'], quagmire: ['surge', 'withdraw', 'proxy'],
-  riot: ['aid', 'evacuate'], march: ['repress', 'concede', 'ignore'], cable: ['apologize', 'defend', 'sack'],
-};

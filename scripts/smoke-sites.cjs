@@ -902,7 +902,7 @@ async function main() {
   check((/你贏了/.test(night) ? /第 2 年 2 月月報/ : /政府模擬器/).test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
   clean(p, 'government-sim');
 
-  // ---- government simulator: the diplomacy DLC and the new leaders and scenarios, on the same 375 px phone
+  // ---- government simulator: the diplomacy, arms and office DLCs and the new leaders and scenarios, on the same 375 px phone
   p = await page();
   await p.setViewportSize({ width: 375, height: 740 });
   await p.goto(base + 'government-sim/');
@@ -912,6 +912,8 @@ async function main() {
   for (let i = 0; i < 3; i++) await p.click('.bar .primary');
   check(/可以玩/.test(await p.innerText('#dlc-diplomacy')) && /製作中/.test(await p.innerText('#dlc-war')), 'government-sim: the diplomacy DLC is marked playable, the rest as in progress');
   await p.click('#dlc-diplomacy');
+  await p.click('#dlc-arms');
+  await p.click('#dlc-office');
   await p.click('#start-game');
   if (await p.locator('#start-game').count()) await p.click('#start-game');
   while (await p.locator('#event').count()) await p.locator('#event .choices button').first().click();
@@ -919,7 +921,15 @@ async function main() {
   check(await p.locator('#diplomacy-panel').isVisible() && (await p.locator('#diplomacy-panel [id^="target-"]').count()) === 2, 'government-sim: the diplomacy panel lists the neighbours');
   await p.click('#envoy-east');
   check(await p.locator('#envoy-east').isDisabled(), 'government-sim: the foreign minister travels once a month');
-  check((await wide()) <= 375, 'government-sim: the diplomacy panel fits a phone');
+  check(await p.locator('#arms-panel').isVisible() && (await p.locator('#arms-panel .media li').count()) >= 10, 'government-sim: the arms panel shows force, branches and loyalty');
+  await p.click('#arms-budget-up');
+  check(await p.locator('#arms-budget-down').isDisabled(), 'government-sim: the defense budget changes once a month');
+  check((await wide()) <= 375, 'government-sim: the diplomacy and arms panels fit a phone');
+  await p.click('#tab-cabinet');
+  check(await p.locator('#office-panel').isVisible(), 'government-sim: the office panel sits under the cabinet');
+  await p.click('#office-speech');
+  check(await p.locator('#office-fund').isDisabled(), 'government-sim: a one-level office has one move a month');
+  check((await wide()) <= 375, 'government-sim: the office panel fits a phone');
   await p.click('#tab-bills');
   check((await p.locator('.card .dlc-tag').count()) > 0, 'government-sim: diplomacy cards show up among the proposals');
   clean(p, 'government-sim diplomacy');

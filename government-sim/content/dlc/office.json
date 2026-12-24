@@ -1,0 +1,768 @@
+[
+  {
+    "id": "dlc-office-reform-001",
+    "title": "行政管理辦公室法",
+    "category": "institution",
+    "tier": "reform",
+    "description": "依法設立總統府行政辦公室，秘書室可以再擴編一級。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -2,
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "領袖需要自己的幕僚。",
+      "oppose": "又多一個不受國會監督的機關。"
+    },
+    "scene": "institution",
+    "dlc": "office",
+    "act": {
+      "cap": 1
+    }
+  },
+  {
+    "id": "dlc-office-law-001",
+    "title": "幕僚長制度化",
+    "category": "institution",
+    "tier": "law",
+    "description": "正式設立幕僚長，統一管理誰能見領袖、什麼公文能送上來。",
+    "implementationMonths": 2,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "沒有守門人，總理每天被雜事淹沒。",
+      "oppose": "幕僚長權力太大，部長們見不到總理。"
+    },
+    "scene": "institution",
+    "dlc": "office",
+    "act": {
+      "officeFlag": "chief",
+      "resentment": -10
+    }
+  },
+  {
+    "id": "dlc-office-measure-001",
+    "title": "不設幕僚長承諾",
+    "category": "institution",
+    "tier": "measure",
+    "description": "公開承諾不設幕僚長，所有部長都能直接見總理。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 3,
+      "trust": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "開放的政府從這裡開始。",
+      "oppose": "沒有人管行程，很快就會一團亂。"
+    },
+    "scene": "vote",
+    "dlc": "office",
+    "act": {
+      "cap": -1,
+      "resentment": -5
+    }
+  },
+  {
+    "id": "dlc-office-reform-002",
+    "title": "高階文官人事一元化",
+    "category": "institution",
+    "tier": "reform",
+    "description": "由總理府統一任命約六百名高階文官，部會的人事權收回中央。",
+    "implementationMonths": 6,
+    "effects": {
+      "checks": -4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": -3,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "政策要貫徹，人事要一致。",
+      "oppose": "官僚以後只會揣摩上意。"
+    },
+    "scene": "institution",
+    "dlc": "office",
+    "act": {
+      "officeFlag": "personnel",
+      "flattery": 15
+    }
+  },
+  {
+    "id": "dlc-office-measure-002",
+    "title": "戰略性人事配置",
+    "category": "institution",
+    "tier": "measure",
+    "description": "撤換三名不配合的局長，換上總理府推薦的人選。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "要做事，就要用對的人。",
+      "oppose": "專業不如忠誠，這是危險的訊號。"
+    },
+    "scene": "institution",
+    "dlc": "office",
+    "act": {
+      "flattery": 8,
+      "resentment": 4
+    }
+  },
+  {
+    "id": "dlc-office-law-002",
+    "title": "參事研究室設置條例",
+    "category": "institution",
+    "tier": "law",
+    "description": "在總理府設立參事研究室，獨立研究政策，不經過部會。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "總理需要不同的聲音。",
+      "oppose": "又多一個疊床架屋的單位。"
+    },
+    "scene": "classroom",
+    "dlc": "office",
+    "act": {
+      "officeFlag": "research"
+    }
+  },
+  {
+    "id": "dlc-office-reform-003",
+    "title": "手令治國",
+    "category": "institution",
+    "tier": "reform",
+    "description": "總理可以用手令直接指揮各部會，不必經過內閣會議。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": -6
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "危機時刻需要快速決策。",
+      "oppose": "內閣變成擺設，國會也不知道發生了什麼事。"
+    },
+    "scene": "institution",
+    "dlc": "office",
+    "act": {
+      "officeFlag": "directive",
+      "bypass": 15,
+      "resentment": 10
+    }
+  },
+  {
+    "id": "dlc-office-law-003",
+    "title": "部會不得越級呈報",
+    "category": "institution",
+    "tier": "law",
+    "description": "規定所有公文都要經過行政院，總理府不得直接指揮部會。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "回到正常的行政程序。",
+      "oppose": "總理被綁住手腳。"
+    },
+    "scene": "court",
+    "dlc": "office",
+    "act": {
+      "officeFlag": "noBypass",
+      "bypass": -10,
+      "resentment": -8
+    }
+  },
+  {
+    "id": "dlc-office-measure-003",
+    "title": "洩密調查專案",
+    "category": "institution",
+    "tier": "measure",
+    "description": "在總理府成立專案小組，追查是誰把會議內容洩漏給媒體。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": -4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "政府內部不能有內鬼。",
+      "oppose": "下一步是不是要查記者？"
+    },
+    "scene": "surveillance",
+    "dlc": "office",
+    "act": {
+      "officeExposure": 15,
+      "resentment": -5,
+      "ledger": 1
+    }
+  },
+  {
+    "id": "dlc-office-reform-004",
+    "title": "國安幕僚作業化",
+    "category": "institution",
+    "tier": "reform",
+    "description": "讓總理府的國安幕僚直接規劃對外行動，不必經過外交部與國防部。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國安要有一個說了算的地方。",
+      "oppose": "幕僚私下做的事，最後要總理負責。"
+    },
+    "scene": "defense",
+    "dlc": "office",
+    "act": {
+      "officeFlag": "nsc",
+      "bypass": 8
+    }
+  },
+  {
+    "id": "dlc-office-measure-004",
+    "title": "軍售換人質",
+    "category": "institution",
+    "tier": "measure",
+    "description": "透過中間人秘密出售武器，換取被扣押的國民獲釋。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "人救回來最重要。",
+      "oppose": "和綁匪做生意，以後只會有更多人質。"
+    },
+    "scene": "defense",
+    "dlc": "office",
+    "act": {
+      "mark": "hostage",
+      "officeExposure": 25,
+      "ledger": 2
+    }
+  },
+  {
+    "id": "dlc-office-measure-005",
+    "title": "預算外援助",
+    "category": "institution",
+    "tier": "measure",
+    "description": "繞過國會的禁令，用其他經費資助外國的武裝團體。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": -5
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國會不懂國際局勢。",
+      "oppose": "這是在違法。"
+    },
+    "scene": "defense",
+    "dlc": "office",
+    "act": {
+      "mark": "offbooks",
+      "officeExposure": 20,
+      "ledger": 2,
+      "opposition": 10
+    }
+  },
+  {
+    "id": "dlc-office-reform-005",
+    "title": "特別部",
+    "category": "institution",
+    "tier": "reform",
+    "description": "在總理府設立特別部，直接接收情報機關的報告，監控部長不必再花力氣。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": -8,
+      "checks": -10
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "youth": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "總理要知道每一件事。",
+      "oppose": "這是警察國家的開始。"
+    },
+    "scene": "surveillance",
+    "dlc": "office",
+    "act": {
+      "officeFlag": "special",
+      "authoritarian": 1
+    }
+  },
+  {
+    "id": "dlc-office-measure-006",
+    "title": "領袖簽名章",
+    "category": "institution",
+    "tier": "measure",
+    "description": "刻一枚總理簽名章交給秘書長，公文不必等總理親簽。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {},
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "總理一天只有二十四小時。",
+      "oppose": "誰拿著章，誰就是總理。"
+    },
+    "scene": "institution",
+    "dlc": "office",
+    "act": {
+      "mark": "stamp",
+      "ambition": 10
+    }
+  },
+  {
+    "id": "dlc-office-reform-006",
+    "title": "內政局",
+    "category": "institution",
+    "tier": "reform",
+    "description": "在總理府設立內政局，負責操盤政黨與地方首長的提名。",
+    "implementationMonths": 6,
+    "effects": {
+      "stability": 4,
+      "liberty": -6
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "rural": 1,
+      "youth": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "地方要有人整合。",
+      "oppose": "選舉還沒開始，結果已經被安排好了。"
+    },
+    "scene": "vote",
+    "dlc": "office",
+    "act": {
+      "officeFlag": "politburo",
+      "bypass": 5
+    }
+  },
+  {
+    "id": "dlc-office-law-004",
+    "title": "地方全權代表",
+    "category": "institution",
+    "tier": "law",
+    "description": "在各區派駐總理府全權代表，監督地方首長執行中央政策。",
+    "implementationMonths": 3,
+    "effects": {
+      "stability": 3,
+      "checks": -4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "rural": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "中央的政策要有人落實。",
+      "oppose": "地方自治變成一句空話。"
+    },
+    "scene": "institution",
+    "dlc": "office",
+    "act": {
+      "bypass": 5
+    }
+  },
+  {
+    "id": "dlc-office-measure-007",
+    "title": "擁護型公民團體",
+    "category": "institution",
+    "tier": "measure",
+    "description": "由總理府出資成立幾個「民間」團體，在街頭與網路上替政府說話。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "政府也需要有人替它說話。",
+      "oppose": "花錢買來的民意。"
+    },
+    "scene": "media",
+    "dlc": "office",
+    "act": {
+      "officeExposure": 10,
+      "ledger": 1
+    }
+  },
+  {
+    "id": "dlc-office-measure-008",
+    "title": "私人文膽",
+    "category": "institution",
+    "tier": "measure",
+    "description": "請總理的老朋友私下潤飾演講稿，他沒有任何官職。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 3
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "她最懂總理想說什麼。",
+      "oppose": "一個沒有官職的人在改國家的講稿。"
+    },
+    "scene": "media",
+    "dlc": "office",
+    "act": {
+      "mark": "ghost",
+      "officeExposure": 10
+    }
+  },
+  {
+    "id": "dlc-office-measure-009",
+    "title": "府方勸募基金會",
+    "category": "institution",
+    "tier": "measure",
+    "description": "由總理府出面，請大企業捐款成立兩個公益基金會。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 1,
+      "authority": 1
+    },
+    "reactions": {
+      "business": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "企業回饋社會，天經地義。",
+      "oppose": "這叫勸募，還是勒索？"
+    },
+    "scene": "economy",
+    "dlc": "office",
+    "act": {
+      "capital": 3,
+      "officeExposure": 20,
+      "ledger": 1
+    }
+  },
+  {
+    "id": "dlc-office-measure-010",
+    "title": "文化黑名單",
+    "category": "institution",
+    "tier": "measure",
+    "description": "整理一份批評政府的藝文人士名單，不再給他們補助。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": -6
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "youth": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "公帑不該補助反政府的人。",
+      "oppose": "這是在懲罰言論。"
+    },
+    "scene": "culture",
+    "dlc": "office",
+    "act": {
+      "officeExposure": 5,
+      "ledger": 1
+    }
+  },
+  {
+    "id": "dlc-office-measure-011",
+    "title": "府內安全小組",
+    "category": "institution",
+    "tier": "measure",
+    "description": "在總理府成立自己的安全小組，不經過警政署指揮。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "總理的安全不能假手他人。",
+      "oppose": "和警察權責重疊，出事誰負責？"
+    },
+    "scene": "security",
+    "dlc": "office",
+    "act": {
+      "mark": "security"
+    }
+  },
+  {
+    "id": "dlc-office-measure-012",
+    "title": "特使外交護照",
+    "category": "institution",
+    "tier": "measure",
+    "description": "發給總理府的特使外交護照，讓他們可以直接和外國接觸。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {},
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有些話不方便由外交部說。",
+      "oppose": "外交部被架空了。"
+    },
+    "scene": "trade",
+    "dlc": "office",
+    "act": {
+      "mark": "envoys",
+      "officeExposure": 10
+    }
+  },
+  {
+    "id": "dlc-office-reform-007",
+    "title": "三人協調委員會",
+    "category": "institution",
+    "tier": "reform",
+    "description": "由幕僚長、秘書長與國安顧問組成協調委員會，統籌跨部會政策。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "跨部會的事情終於有人管。",
+      "oppose": "三個沒有選票的人在管國家。"
+    },
+    "scene": "institution",
+    "dlc": "office",
+    "act": {
+      "officeFlag": "council",
+      "resentment": -10,
+      "factions": 15
+    }
+  },
+  {
+    "id": "dlc-office-reform-008",
+    "title": "內閣會議停開",
+    "category": "institution",
+    "tier": "reform",
+    "description": "不再召開內閣會議，所有決策由總理府直接下達。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": -10
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "public": -3,
+      "middle": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "開會只是浪費時間。",
+      "oppose": "政府只剩下一個人。"
+    },
+    "scene": "institution",
+    "dlc": "office",
+    "act": {
+      "officeFlag": "closed",
+      "authoritarian": 1
+    }
+  }
+]

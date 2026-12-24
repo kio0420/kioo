@@ -22,7 +22,7 @@ export function inheritLaws(previous: GameState, policies: Policy[]): GameState 
   const state = structuredClone(previous);
   const categories = [...new Set(policies.filter((p) => p.tier === 'law' && !p.dlc).map((p) => p.category))].sort();
   for (const category of categories) {
-    const pool = policies.filter((p) => p.category === category && p.tier === 'law' && !p.crisis && !state.custom?.some((c) => c.id === p.id)
+    const pool = policies.filter((p) => p.category === category && p.tier === 'law' && !p.crisis && !p.dlc && !state.custom?.some((c) => c.id === p.id)
       && p.requires.length === 0 && p.excludes.every((id) => !state.passedLaws.includes(id))
       && !state.passedLaws.some((id) => policies.find((x) => x.id === id)?.excludes.includes(p.id)));
     if (pool.length === 0) continue;

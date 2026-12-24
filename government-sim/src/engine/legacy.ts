@@ -12,7 +12,7 @@ export function leaveLegacy(state: GameState): Legacy {
 
 /** 前任下台的方式留下的陰影 */
 const SCARS: Record<GameOutcome, Partial<Record<StatId, number>>> = {
-  complete: {}, defeat: {}, bankrupt: { economy: -6, stability: -6 }, coup: { liberty: -12, checks: -12, stability: -5 }, revolution: { stability: -15, liberty: 6, economy: -6 },
+  complete: {}, defeat: {}, bankrupt: { economy: -6, stability: -6 }, coup: { liberty: -12, checks: -12, stability: -5 }, revolution: { stability: -15, liberty: 6, economy: -6 }, ousted: { checks: 4, stability: -4 },
 };
 
 /** 接手前任的國家：國家數值與各群體立場取預設與前任的中間值。信任重新開始。 */

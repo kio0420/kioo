@@ -151,7 +151,7 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && listOf(v.eventModifiers, (x) => isDict(x) && isStr(x.tag) && isNum(x.multiplier) && isNum(x.until))
     && knownIds(v.passedLaws) && knownIds(v.proposals) && isDict(v.cooldown) && Object.values(v.cooldown).every(isNum)
     && isNum(v.lastElection) && (v.electionMonth === null || isNum(v.electionMonth)) && isNum(v.electionPenalty)
-    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'bankrupt' || v.outcome === 'revolution' || v.outcome === 'coup' || v.outcome === 'complete')
+    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'bankrupt' || v.outcome === 'revolution' || v.outcome === 'coup' || v.outcome === 'complete' || v.outcome === 'ousted')
     && listOf(v.history, (x) => isDict(x) && isNum(x.month) && listOf(x.picks, isStr) && isNum(x.support)
       && isDict(x.stats) && Object.values(x.stats).every(isNum) && listOf(x.rejected, isStr) && listOf(x.decisions, isStr)
       && listOf(x.news, isNews) && (x.election === undefined || (isDict(x.election) && typeof x.election.won === 'boolean' && isNum(x.election.share))))
@@ -168,6 +168,13 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
 /** DLC 的狀態：亂數與訊號都是數字；外交強化的主要欄位要在。 */
 function isExt(v: unknown): boolean {
   if (!isDict(v) || !isDict(v.rng) || !isNumbers(v.rng) || !isDict(v.signals) || !isNumbers(v.signals)) return false;
+  const { arms, office } = v;
+  if (arms !== undefined && !(isDict(arms) && [arms.budget, arms.modern, arms.readiness, arms.loyalty, arms.guard, arms.industry, arms.rival, arms.lastForce, arms.scare].every(isNum)
+    && isDict(arms.branches) && isNumbers(arms.branches) && isDict(arms.flags) && listOf(arms.kickbacks, isNum)
+    && listOf(arms.projects, (p) => isDict(p) && isStr(p.id) && isNum(p.start) && isNum(p.due) && isNum(p.delays) && (p.supplier === null || POWERS.some((x) => x === p.supplier))))) return false;
+  if (office !== undefined && !(isDict(office) && [office.size, office.cap, office.bypass, office.resentment, office.flattery, office.exposure, office.ledger].every(isNum)
+    && typeof office.impeach === 'boolean' && isDict(office.flags) && listOf(office.used, isStr)
+    && listOf(office.aides, (a) => isDict(a) && isStr(a.name) && isStr(a.role) && [a.loyalty, a.ambition, a.integrity].every(isNum)))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))
