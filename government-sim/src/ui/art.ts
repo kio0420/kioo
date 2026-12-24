@@ -190,7 +190,7 @@ const COVER: Record<DlcId, string> = {
 export const coverLayers = (dlc: readonly DlcId[]) =>
   (Object.keys(COVER) as DlcId[]).filter((id) => dlc.includes(id)).map((id) => `<g class="cover cover-${id}">${COVER[id]}</g>`).join('');
 
-/** 首都全景：天氣反映信任，窗戶燈光反映經濟，群眾與煙霧反映民心和穩定。dlc 是封面要疊上的 DLC 圖層。 */
+/** 首都全景：天氣反映信任，窗戶燈光反映經濟，群眾與煙霧反映民心和穩定。dlc 是要疊上的 DLC 圖層，畫在最上層，不被大樓和群眾擋住。 */
 export function nationScene(state: GameState, label: string, dlc: readonly DlcId[] = []): SVGSVGElement {
   const { trust, economy, stability, liberty } = state.stats;
   const sky = trust >= 55 ? ['#1f4d8f', '#e9a860'] : trust >= 40 ? ['#1c335f', '#7f7fa6'] : ['#141a2c', '#5a3a48'];
@@ -225,7 +225,7 @@ export function nationScene(state: GameState, label: string, dlc: readonly DlcId
 <path d="M197 42v-28" stroke="#f3ead6" stroke-width="2.5"/><path d="M198 14q11-5 24 0v13q-12-5-24 0Z" fill="#e8c063"/>
 <path d="M163 88c0-30 15-44 34-44s34 14 34 44Z" fill="#6fa3a0"/><path d="M197 44c19 0 34 14 34 44h-22c0-24-4-38-12-44Z" fill="#4f827f"/>
 <rect x="158" y="86" width="78" height="14" fill="#e6dabf"/><path d="M134 114l63-20 63 20Z" fill="#fff6e2"/><rect x="138" y="112" width="118" height="40" fill="#cbbd9d"/>${columns}
-<path d="M130 150h134v5H130ZM122 155h150v6H122Z" fill="#fff6e2"/><path d="M0 160h390v52H0Z" fill="#17264a"/><path d="M172 161h50l44 51H128Z" fill="#2c3f6c"/>${rain}${coverLayers(dlc)}${crowd}`, 'scene', label);
+<path d="M130 150h134v5H130ZM122 155h150v6H122Z" fill="#fff6e2"/><path d="M0 160h390v52H0Z" fill="#17264a"/><path d="M172 161h50l44 51H128Z" fill="#2c3f6c"/>${rain}${crowd}${coverLayers(dlc)}`, 'scene', label);
 }
 
 // ---- 政策插圖 ----
