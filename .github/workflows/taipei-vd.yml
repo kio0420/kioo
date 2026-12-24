@@ -1,0 +1,50 @@
+name: Taipei vehicle detectors
+
+# Keeps the traffic counts of Taipei's vehicle detectors, which the city overwrites every five
+# minutes, for the calibration of parallel-taipei. It starts together with each bus sampling run
+# (tbp-sample.yml) and uses the same windows: 07:00-09:30, 12:00-13:00, 17:00-19:30 Taipei time.
+# It neither changes nor waits for the bus sampling. A start outside the windows ends at once.
+# Files are kept unchanged as artifacts, about 1 MB per window; nothing is committed.
+on:
+  workflow_run:
+    workflows: ["taipei-bus-pulse daily sampling"]
+    types: [requested]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "minutes to collect (empty = until the current window ends)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: taipei-vd
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: taipei-bus-pulse
+
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - id: vd
+        env:
+          MINUTES: ${{ github.event_name == 'workflow_dispatch' && inputs.minutes || '' }}
+        run: python3 -I scripts/vd_collect.py --out "$RUNNER_TEMP/vd" --minutes "$MINUTES"
+      - if: steps.vd.outputs.files != '' && steps.vd.outputs.files != '0'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: taipei-vd-${{ steps.vd.outputs.day }}-${{ steps.vd.outputs.slot }}
+          path: ${{ runner.temp }}/vd
+          retention-days: 90
+          if-no-files-found: error
