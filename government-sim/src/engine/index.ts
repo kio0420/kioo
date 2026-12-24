@@ -14,6 +14,7 @@ export * from './dlc/arms';
 export * from './dlc/office';
 export * from './dlc/war';
 export * from './dlc/intel';
+export * from './dlc/rivalry';
 export * from './draw';
 export * from './election';
 export * from './factions';

@@ -1,5 +1,5 @@
 import { dip } from '../engine';
-import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag } from '../engine';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
 
@@ -434,6 +434,125 @@ const INTEL_NEWS: Record<string, NewsDef> = {
   exposed: { title: '情報局曝光風險很高', good: false, scene: 'surveillance', text: () => '媒體開始追問情報局最近的行動，再這樣下去很可能出事。' },
 };
 
+export const ISSUE_NAMES: Record<string, string> = {
+  economy: '經濟', labor: '勞工', health: '醫療社福', education: '教育', security: '治安', defense: '國防', environment: '環境', institution: '制度改革', foreign: '外交',
+};
+export const ATTACK_NAMES: Record<RivalAttack, string> = {
+  economy: '打經濟：「問題在經濟」', scandal: '揭弊', antiwar: '反戰', culture: '打文化戰', target: '鎖定你上次靠的群體', issue: '把選戰拉到它擁有的議題',
+};
+export const RIVALRY_ACTION_TEXT: Record<RivalryAction, { name: string; note: string }> = {
+  fundraise: { name: '募款', note: '黨庫 +12，企業捐款更集中，企業主小升、勞工小降。' },
+  organize: { name: '組織動員', note: '黨庫 −10，組織力 +6，地方選舉與大選都有幫助。' },
+  hearing: { name: '國會質詢', note: '政治資本 −2，在野黨主席聲望 −8，制衡 −1。' },
+  court: { name: '拉攏友黨', note: '政治資本 −2、黨庫 −5，友黨心情 +12。' },
+  expose: { name: '丟出黑資料', note: '用情報局的黑資料打擊在野黨主席。情報局的曝光風險大增。' },
+};
+export const RIVALRY_FLAG_NAMES: Record<RivalryFlag, string> = {
+  publicfund: '政黨補助金', donorcap: '政治獻金上限', primary: '初選制度化', whip: '黨鞭制度', quota: '保障名額', banned: '在野黨已被解散', jailed: '在野黨主席入獄',
+  debate: '電視辯論', transparency: '政黨財務公開', membership: '黨員招募',
+};
+const chairName = (s: GameState) => s.ext?.rivalry?.chair.name ?? '在野黨主席';
+const RIVALRY_EVENTS: Record<string, EventDef> = {
+  ultimatum: {
+    kicker: '友黨最後通牒', sources: ['答應友黨的要求', '讓友黨入閣', '拒絕友黨'],
+    of: (s) => {
+      const demand = s.ext?.rivalry?.ally.demand;
+      return {
+        title: '友黨要我們表態', scene: 'vote', text: `友黨的黨主席召開記者會：「${demand ? `${ISSUE_NAMES[demand] ?? '我們的'}政策` : '我們的要求'}再沒有進展，我們就重新考慮合作關係。」`,
+        choices: [{ label: '答應要求', note: '花政治資本與國庫，友黨的心情大幅回升。' }, { label: '讓友黨多一個部長', note: '友黨滿意，執政黨內的務實派不滿。' }, { label: '拒絕', note: '友黨的心情再降，可能倒戈。' }],
+      };
+    },
+  },
+  defect: {
+    kicker: '友黨倒戈', sources: ['用利益留住友黨', '讓友黨離開'],
+    of: (s) => ({
+      title: '友黨準備投向在野黨', scene: 'vote', text: `友黨和${chairName(s)}秘密會面，準備一起提出不信任案。友黨的 ${s.parties.ally.seats} 席會決定政府的去留。`,
+      choices: [{ label: '開出更好的條件', note: '花政治資本與國庫，友黨留下。' }, { label: '讓它走', note: '友黨的席次轉給在野黨；掉到過半以下，政府就要提前改選。' }],
+    }),
+  },
+  dossier: {
+    kicker: '選前爆料', sources: ['逐條反駁爆料', '道歉止血', '反過來爆對手的料'],
+    of: (s) => ({
+      title: `${chairName(s)}在選前丟出黑資料`, scene: 'scandal', text: `${chairName(s)}召開記者會，一口氣公開政府的十幾份內部文件，說「這只是開始」。`,
+      choices: [{ label: '逐條反駁', note: '花一點國庫和競選資金，黑資料的殺傷力下降。' }, { label: '道歉止血', note: '信任下降，但這批黑資料就此作廢。' }, { label: '反過來爆對手的料', note: '對方主席的聲望下降，醜聞熱度上升。' }],
+    }),
+  },
+  primary: {
+    kicker: '黨內初選', sources: ['提名資深黨員', '開放初選', '徵召明星候選人'],
+    of: () => ({
+      title: '大選前的黨內提名', scene: 'vote', text: '大選快到了，黨內各派系都想推自己的人，派系之間吵得不可開交。',
+      choices: [{ label: '提名資深黨員', note: '穩，但改革派不滿。' }, { label: '開放黨員初選', note: '信任上升，組織力上升，黨庫要花錢辦初選。' }, { label: '徵召明星候選人', note: '年輕人和中產喜歡，強硬派不滿。' }],
+    }),
+  },
+  chair: {
+    kicker: '在野黨換主席', sources: ['祝賀新主席', '拉攏落選的派系'],
+    of: () => ({
+      title: '在野黨換了黨主席', scene: 'vote', text: '在野黨輸了選舉，黨主席辭職。新主席上任的第一句話是：「我們會更強硬。」',
+      choices: [{ label: '公開祝賀', note: '信任小升。' }, { label: '拉攏落選的派系', note: '花政治資本，新主席的聲望較低，在野黨的組織力下降。' }],
+    }),
+  },
+  donation: {
+    kicker: '政治獻金醜聞', sources: ['退回政治獻金', '保留政治獻金'],
+    of: () => ({
+      title: '企業獻金換政策？', scene: 'scandal', text: '媒體整理出一份名單：捐最多錢給執政黨的企業，剛好都拿到了政府的標案。',
+      choices: [{ label: '全數退回', note: '黨庫大減，捐款集中度下降。' }, { label: '保留', note: '信任下降，醜聞熱度大升。' }],
+    }),
+  },
+  split: {
+    kicker: '在野黨分裂', sources: ['拉攏出走的議員', '靜觀其變'],
+    of: () => ({
+      title: '在野黨內鬨', scene: 'vote', text: '在野黨主席的聲望太低，一群議員宣布出走，準備另組新黨。',
+      choices: [{ label: '拉攏他們加入友黨', note: '執政陣營多幾席，制衡小降。' }, { label: '靜觀其變', note: '他們成為其他在野與觀望的政黨。' }],
+    }),
+  },
+  faction: {
+    kicker: '地方派系', sources: ['和地方派系談條件', '讓地方派系倒戈'],
+    of: () => ({
+      title: '地方派系要價', scene: 'protest', text: '一個地方派系的大老說，下次選舉要不要幫忙，看中央給不給建設。',
+      choices: [{ label: '談條件', note: '花一點政治資本與國庫，組織力上升。' }, { label: '讓它倒戈', note: '一位自己人市長轉向在野黨，組織力下降。' }],
+    }),
+  },
+  newparty: {
+    kicker: '新興政黨', sources: ['吸收新興政黨的訴求', '不理新興政黨'],
+    of: () => ({
+      title: '一個新政黨在網路上爆紅', scene: 'media', text: '一群對兩大黨都失望的年輕人成立新黨，民調一個月就衝到兩位數。',
+      choices: [{ label: '吸收它的訴求', note: '年輕人和中產小升，黨內改革派不滿。' }, { label: '不理它', note: '它從兩大黨各挖走一些席次。' }],
+    }),
+  },
+  unity: {
+    kicker: '戰時聯合內閣', sources: ['接受戰時聯合內閣', '拒絕戰時聯合內閣'],
+    of: (s) => ({
+      title: `${chairName(s)}提議組戰時聯合內閣`, scene: 'vote', text: '戰爭拖了半年，在野黨主席說：「國難當前，我們願意入閣。」',
+      choices: [{ label: '接受', note: '信任與穩定上升，在野黨暫停攻擊，強硬派不滿。' }, { label: '拒絕', note: '在野黨主席的聲望上升。' }],
+    }),
+  },
+  eastcard: {
+    kicker: '東方牌', sources: ['用強鄰不悅壓制在野黨', '不打東方牌'],
+    of: () => ({
+      title: '強鄰對在野黨的言論不滿', scene: 'trade', text: '和我國簽了友好條約的強權私下表示，在野黨的言論「不利兩國關係」。',
+      choices: [{ label: '公開轉述，壓制在野黨', note: '在野黨主席的聲望大降，自由與制衡下降。' }, { label: '不打這張牌', note: '信任小升。' }],
+    }),
+  },
+  procurement: {
+    kicker: '軍購案攻防', sources: ['公開軍購細節', '捍衛軍購案'],
+    of: () => ({
+      title: '在野黨杯葛軍購預算', scene: 'defense', text: '在野黨說軍購案的價格比別國貴三成，要求公開合約。',
+      choices: [{ label: '公開細節', note: '制衡與信任上升，軍工複合體小降。' }, { label: '捍衛軍購案', note: '信任下降，對手的黑資料增加。' }],
+    }),
+  },
+  plumbers: {
+    kicker: '水電工小組', sources: ['解散秘密小組', '否認秘密小組'],
+    of: () => ({
+      title: '情報局的「水電工小組」曝光', scene: 'surveillance', text: '在野黨公開證據：情報局有一個專門跟蹤在野黨與記者的小組。',
+      choices: [{ label: '解散小組並道歉', note: '信任下降，黑資料作廢，情報局的曝光風險下降。' }, { label: '否認', note: '對手的黑資料與醜聞熱度大增。' }],
+    }),
+  },
+};
+const RIVALRY_NEWS: Record<string, NewsDef> = {
+  defected: { title: '友黨倒戈', good: false, scene: 'vote', text: (n) => `友黨的 ${n} 席投向在野黨。` },
+  toppled: { title: '不信任案通過', good: false, scene: 'vote', text: () => '執政陣營掉到過半以下，政府要提前改選。' },
+};
+
 export const OFFICE_FLAG_NAMES: Record<OfficeFlag, string> = {
   chief: '幕僚長', nochief: '不設幕僚長', personnel: '人事一元化', directive: '手令治國', noBypass: '不得越級呈報', squad: '秘密任務小組', ghost: '私人文膽',
   security: '府內安全小組', nsc: '國安幕僚', stamp: '簽名章', special: '特別部', politburo: '內政局', envoys: '特使護照', council: '三人協調委員會',
@@ -538,8 +657,8 @@ const OFFICE_NEWS: Record<string, NewsDef> = {
   'impeach-failed': { title: '彈劾案沒有通過', good: true, scene: 'vote', text: () => '國會的彈劾案差幾票沒有過，你保住了位子，但秘書室的事還沒結束。' },
 };
 
-const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS };
-const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS };
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS };
 
 /** 事件的小標。 */
 export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
@@ -564,6 +683,10 @@ const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
     weariness: '厭戰', refugees: '難民潮', revanch: '收復失土運動', occupation: '占領區的反抗', deescalate: '降級', shrink: '縮小戰爭目標',
   },
   intel: { budget: '情報局經費', graft: '情報局反貪調查', domestic: '國內監控', tighten: '加強情報監督', loosen: '放寬情報監督', rewrite: '改寫情報報告' },
+  rivalry: {
+    'attack-economy': '在野黨打經濟', 'attack-scandal': '在野黨揭弊', 'attack-antiwar': '在野黨反戰', 'attack-culture': '在野黨打文化戰', 'attack-target': '在野黨鎖定你的支持者',
+    'attack-issue': '在野黨拉高它的議題', underground: '在野黨轉入地下', fundraise: '黨庫募款', hearing: '國會質詢',
+  },
   office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
 };
 /** 每個事件的選項 id，順序和 src/engine/dlc/ 的模組相同，用來找來源的名稱。 */
@@ -586,6 +709,11 @@ const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
     whistle: ['protect', 'prosecute', 'deny'], blunder: ['apologize', 'blame', 'deny'], files: ['raid', 'deal', 'expose'], double: ['turn', 'arrest'],
     deepstate: ['purge', 'oversee', 'accept'], bugged: ['confess', 'cover', 'scapegoat'], expel: ['mass', 'quiet'], tapping: ['apologize', 'deny'],
     concept: ['inquiry', 'deflect'], ultra: ['use', 'protect'], plot: ['arrest', 'warn'], shooter: ['office', 'intel', 'both'], archives: ['open', 'seal'],
+  },
+  rivalry: {
+    ultimatum: ['meet', 'cabinet', 'refuse'], defect: ['buy', 'let'], dossier: ['rebut', 'apologize', 'counter'], primary: ['incumbent', 'open', 'star'], chair: ['welcome', 'poach'],
+    donation: ['return', 'keep'], split: ['woo', 'watch'], faction: ['deal', 'let'], newparty: ['adopt', 'ignore'], unity: ['accept', 'refuse'], eastcard: ['play', 'restrain'],
+    procurement: ['open', 'defend'], plumbers: ['disband', 'deny'],
   },
   office: {
     tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],

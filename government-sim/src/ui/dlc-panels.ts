@@ -1,14 +1,14 @@
 import { h } from '../../../src/ui/dom';
 import {
-  armsAct, armsBlock, BRANCHES, DECLARE, INTEL_OPS, intelAct, intelBlock, intelMoves, OVERSIGHT, oversightBlock, REPLACE_CHIEF, replaceBlock, replaceChief, rewriteBlock, rewriteBrief, setOversight, transparency, deterrence, foeEstimate, GOAL_LINE, GOALS, GUARD_CAPITAL, OFFICE_ACTIONS, officeAct, officeBlock, officeMoves, ourForce, PROJECTS, RESIZE,
+  armsAct, armsBlock, attackStrength, BRANCHES, DECLARE, RIVALRY_ACTIONS, rivalryAct, rivalryBlock, INTEL_OPS, intelAct, intelBlock, intelMoves, OVERSIGHT, oversightBlock, REPLACE_CHIEF, replaceBlock, replaceChief, rewriteBlock, rewriteBrief, setOversight, transparency, deterrence, foeEstimate, GOAL_LINE, GOALS, GUARD_CAPITAL, OFFICE_ACTIONS, officeAct, officeBlock, officeMoves, ourForce, PROJECTS, RESIZE,
   resizeOffice, setModern, TALKS, talksOdds, totalForce, warAct, warBlock,
 } from '../engine';
-import type { ArmsAction, ArmsFlag, GameState, IntelFlag, OfficeFlag, WarAction, WarFlag } from '../engine';
+import type { ArmsAction, ArmsFlag, GameState, IntelFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import { meter } from './desk';
-import { ARMS_FLAG_NAMES, BRANCH_NAMES, enemyName, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
-import { POWER_NAMES } from './labels';
+import { ARMS_FLAG_NAMES, ATTACK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
+import { GROUP_NAMES, POWER_NAMES } from './labels';
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);
 const level = (n: number) => (n >= 70 ? '很高' : n >= 50 ? '中等' : n >= 30 ? '偏低' : '很低');
@@ -183,5 +183,35 @@ export function intelPanel(state: GameState, update: (next: GameState) => void):
     h('div', { class: 'seg' }, tune(1, '加強監督'), tune(-1, '放寬監督'),
       h('button', { type: 'button', class: 'chip', id: 'intel-replace', disabled: replace !== null, onclick: () => update(replaceChief(state)) },
         '撤換首長', h('small', null, replace === 'capital' ? '政治資本不足' : `資本 −${REPLACE_CHIEF.capital}，檔案多時他可能不肯交`))),
+    flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
+}
+
+/** 政黨對決：黨庫、組織力、議題所有權、在野黨的攻勢與黨主席、友黨的心情，以及每月一項黨務。放在國會分頁。 */
+export function rivalryPanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const r = state.ext!.rivalry!;
+  const flags = (Object.keys(r.flags) as RivalryFlag[]).map((f) => RIVALRY_FLAG_NAMES[f]);
+  const NOTES: Record<string, string> = { used: '這個月已經做過黨務', capital: '政治資本不足', funds: '黨庫不夠', ally: '現在沒有友黨', dirt: '情報局沒有黑資料', unavailable: '現在不行' };
+  const owned = Object.entries(r.own).filter(([, n]) => Math.abs(n) >= 5).sort((a, b) => b[1] - a[1]);
+  const pair = (name: string, a: number, b: number) => h('li', null, line(name, isBlind() ? (a >= b ? '我方領先' : '在野黨領先') : `我方 ${Math.round(a)}，在野黨 ${Math.round(b)}`, a < b ? 'no' : 'ok'),
+    meter(a, a < b ? 'warn' : 'good'));
+  const target = r.attack === 'target' || r.attack === 'issue' ? r.lastWin.map((g) => GROUP_NAMES[g]).join('、') : '';
+  return h('section', { class: 'sheet dlc-panel', id: 'rivalry-panel' }, h('h2', null, '政黨對決'),
+    r.underground
+      ? h('p', { class: 'warning' }, '在野黨已經轉入地下。它不能公開出招，但民怨會走上街頭，革命的風險大幅上升。')
+      : h('p', { class: 'hint' }, `在野黨主席${r.chair.name}的聲望${level(r.chair.fame)}${num(r.chair.fame)}。這個月的攻勢：${ATTACK_NAMES[r.attack]}${target ? `（${target}）` : ''}，強度${level(attackStrength(state) * 50)}。它記得你上次靠誰贏。`),
+    h('ul', { class: 'media' },
+      pair('黨庫', r.funds.ruling, r.funds.opposition),
+      pair('組織力', r.org.ruling, r.org.opposition),
+      h('li', null, line('企業捐款集中度', `${level(r.donors)}${num(r.donors)}`, r.donors > 60 ? 'no' : ''), h('p', { class: 'hint' }, '越集中，推企業不喜歡的政策時黨庫掉得越多，也越容易爆獻金醜聞。')),
+      h('li', null, line('對手的黑資料', `${level(r.dossier)}${num(r.dossier)}`, r.dossier > 40 ? 'no' : ''), h('p', { class: 'hint' }, '在野黨會留到選前才丟出來。')),
+      state.parties.ally.seats > 0 && h('li', null, line('友黨的心情', `${level(r.ally.mood)}${num(r.ally.mood)}`, r.ally.mood < 30 ? 'no' : ''), meter(r.ally.mood, tone(r.ally.mood, 25, 45)),
+        h('p', { class: 'hint' }, `${r.ally.demand ? `友黨要你推${ISSUE_NAMES[r.ally.demand] ?? ''}政策。` : ''}心情太低，友黨會倒戈；執政陣營掉到過半以下就要提前改選。`))),
+    owned.length > 0 && [h('h3', null, '議題所有權'), h('p', { class: 'hint' }, `${owned.map(([k, n]) => `${ISSUE_NAMES[k] ?? k}${n > 0 ? '是你的強項' : '是在野黨的強項'}`).join('，')}。議題被炒熱時，擁有它的政黨占上風。${r.hot ? `這個月最熱的是${ISSUE_NAMES[r.hot] ?? r.hot}。` : ''}`)],
+    h('h3', null, '黨務（每月一項）'),
+    h('div', { class: 'seg two' }, RIVALRY_ACTIONS.map((action) => {
+      const block = rivalryBlock(state, action);
+      return h('button', { type: 'button', class: 'chip', id: `rivalry-${action}`, disabled: block !== null, onclick: () => update(rivalryAct(state, action)) },
+        RIVALRY_ACTION_TEXT[action].name, h('small', null, block ? NOTES[block] : RIVALRY_ACTION_TEXT[action].note));
+    })),
     flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
 }

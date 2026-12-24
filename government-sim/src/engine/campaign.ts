@@ -1,5 +1,6 @@
 import { territoryLean } from './dlc/war';
 import { dirtBonus } from './dlc/intel';
+import { rivalryCampaign } from './dlc/rivalry';
 import { CONFIG } from './config';
 import { nationalRallyBonus, nationOf } from './nation';
 import { nextRandom } from './rng';
@@ -168,7 +169,7 @@ export function campaignEffect(state: GameState): CampaignEffect {
   for (const id of campaign?.rivals ?? []) rival += add(RIVALS[id]);
   let local = 0;
   if (state.politics) {
-    local += state.politics.world.meddle + state.politics.regions.lines + territoryLean(state) + dirtBonus(state);
+    local += state.politics.world.meddle + state.politics.regions.lines + territoryLean(state) + dirtBonus(state) + rivalryCampaign(state);
     for (const [id, mood] of Object.entries(state.politics.regions.mood)) {
       districts[id] = (districts[id] ?? 0) + mood;
       local += (mood * (nation.find((d) => d.id === id)?.weight ?? 0)) / 100;

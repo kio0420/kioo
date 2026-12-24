@@ -31,7 +31,8 @@ const DLC_MONTHS = { measure: [0, 0], law: [1, 6], reform: [2, 12] };
 const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'hatred', 'insurgency', 'embassy', 'lock', 'relation', 'rivalRelation', 'othersRelation', 'pact', 'prep', 'fleet', 'recognize', 'aid',
   'budget', 'boost', 'readiness', 'loyalty', 'guard', 'industry', 'scare', 'cap', 'size', 'bypass', 'resentment', 'flattery', 'officeExposure', 'authoritarian', 'ambition', 'ledger', 'capital', 'factions', 'stall',
   'tension', 'weariness', 'resistance', 'revanch', 'front', 'foe', 'pride',
-  'intelCapacity', 'accuracy', 'intelExposure', 'autonomy', 'politicized', 'files', 'dirt', 'oversight', 'newChief'];
+  'intelCapacity', 'accuracy', 'intelExposure', 'autonomy', 'politicized', 'files', 'dirt', 'oversight', 'newChief',
+  'partyFunds', 'org', 'donors', 'fame', 'dossier', 'allyMood', 'own', 'split'];
 const ACT_TEXT = {
   power: ['north', 'ocean', 'east', 'best'],
   flag: ['hallstein', 'estrada', 'restraint', 'climate', 'diversified', 'sanction', 'finland', 'broadcast'],
@@ -45,6 +46,8 @@ const ACT_TEXT = {
   officeFlag: ['chief', 'nochief', 'personnel', 'directive', 'noBypass', 'squad', 'ghost', 'security', 'nsc', 'stamp', 'special', 'politburo', 'envoys', 'council', 'closed', 'hostage', 'offbooks', 'research'],
   warFlag: ['bonds', 'mobilize', 'censor', 'autonomy', 'pension', 'inquiry', 'rationing', 'martial', 'reconstruct', 'memorial', 'refuge', 'volunteers', 'coalition', 'wall', 'delay'],
   warNeed: ['war', 'peace', 'gained', 'lost'],
+  rivalryFlag: ['publicfund', 'donorcap', 'primary', 'whip', 'quota', 'banned', 'jailed', 'debate', 'transparency', 'membership'],
+  issue: ['economy', 'labor', 'health', 'education', 'security', 'defense', 'environment', 'institution', 'foreign'],
   intelFlag: ['expand', 'wiretap', 'realname', 'declassify', 'whistle', 'infra', 'term', 'antiinfil', 'pro', 'split', 'redteam', 'digital', 'informants', 'secret', 'hearing'],
   declare: ['status', 'claim', 'concede', 'regime'],
   mark: ['chief', 'nochief', 'personnel', 'directive', 'noBypass', 'squad', 'ghost', 'security', 'nsc', 'stamp', 'special', 'politburo', 'envoys', 'council', 'closed', 'hostage', 'offbooks', 'research'],

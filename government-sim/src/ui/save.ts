@@ -186,6 +186,13 @@ function isExt(v: unknown): boolean {
   if (i !== undefined && !(isDict(i) && [i.capacity, i.accuracy, i.exposure, i.autonomy, i.oversight, i.politicized, i.files, i.dirt, i.sight, i.watch, i.forecast, i.bugged, i.tuned].every(isNum)
     && isStr(i.regime) && isDict(i.flags) && listOf(i.used, isStr) && isDict(i.chief) && isStr(i.chief.name) && [i.chief.ability, i.chief.loyalty, i.chief.ambition, i.chief.since].every(isNum)
     && (i.brief === null || (isDict(i.brief) && [i.brief.month, i.brief.support, i.brief.coup, i.brief.threat].every(isNum))))) return false;
+  const r = v.rivalry;
+  const both = (x: unknown) => isDict(x) && isNum(x.ruling) && isNum(x.opposition);
+  if (r !== undefined && !(isDict(r) && both(r.funds) && both(r.org) && isDict(r.own) && isNumbers(r.own) && (r.hot === null || isStr(r.hot))
+    && isDict(r.chair) && isStr(r.chair.name) && isNum(r.chair.fame) && isNum(r.chair.since) && isStr(r.attack) && (r.target === null || isStr(r.target))
+    && [r.strength, r.seenElection, r.donors, r.dossier, r.heat].every(isNum) && listOf(r.lastWin, isStr)
+    && isDict(r.ally) && isNum(r.ally.mood) && isNum(r.ally.since) && (r.ally.demand === null || isStr(r.ally.demand))
+    && typeof r.underground === 'boolean' && typeof r.funded === 'boolean' && isDict(r.flags) && listOf(r.used, isStr))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))
