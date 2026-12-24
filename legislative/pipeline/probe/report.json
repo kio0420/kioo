@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-24T13:40:59+00:00",
+ "generatedAt": "2026-12-24T14:30:58+00:00",
  "base": "https://ly.govapi.tw/v2",
- "requests": 104,
+ "requests": 102,
  "results": [
   {
    "label": "root",
@@ -3055,8 +3055,8 @@
     "supported_filter_fields"
    ],
    "meta": {
-    "total": 25816,
-    "total_page": 5164,
+    "total": 25821,
+    "total_page": 5165,
     "page": 1,
     "limit": 5,
     "filter": {
@@ -3499,7 +3499,7 @@
    "url": "https://ly.govapi.tw/v2/bills/203110256280000/related_bills",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 72518,
+   "bytes": 70909,
    "topKeys": [
     "error",
     "bills"
@@ -3856,7 +3856,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T21:37:03+08:00"
+      "更新時間": "2026-12-24T22:27:02+08:00"
      },
      "會議資料": [
       {
@@ -4123,7 +4123,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T21:37:03+08:00"
+      "更新時間": "2026-12-24T22:27:02+08:00"
      },
      "會議資料": [
       {
@@ -4273,7 +4273,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T21:37:03+08:00"
+      "更新時間": "2026-12-24T22:27:02+08:00"
      },
      "會議資料": [
       {
@@ -4547,7 +4547,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T21:37:03+08:00"
+      "更新時間": "2026-12-24T22:27:02+08:00"
      },
      "會議資料": [
       {
@@ -4819,7 +4819,7 @@
    "url": "https://ly.govapi.tw/v2/meet/%E5%A7%94%E5%93%A1%E6%9C%83-11-6-23-12",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 9039,
+   "bytes": 9068,
    "topKeys": [
     "error",
     "id",
@@ -4840,7 +4840,7 @@
    "url": "https://ly.govapi.tw/v2/meets/%E5%A7%94%E5%93%A1%E6%9C%83-11-6-23-12",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 9039,
+   "bytes": 9068,
    "topKeys": [
     "error",
     "id",

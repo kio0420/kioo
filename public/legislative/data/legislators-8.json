@@ -5660,7 +5660,7 @@
    "aliases": [],
    "gender": "男",
    "party": "無黨團結聯盟",
-   "caucus": "0無",
+   "caucus": null,
    "seatType": "區域",
    "district": "台中市第2選舉區",
    "county": "臺中市",
