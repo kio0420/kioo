@@ -1,9 +1,9 @@
 import { ownLaws } from './laws';
-import { AXES, GROUPS } from './types';
-import type { CrisisId, GameState, GroupId, PartyId, ScenarioId, Stats } from './types';
+import { AXES, groupEntries } from './types';
+import type { BaseGroupId, CrisisId, GameState, PartyId, ScenarioId, Stats } from './types';
 
 export interface Scenario {
-  shares?: Record<GroupId, number>;
+  shares?: Record<BaseGroupId, number>;
   seats?: Record<PartyId, number>;
   stats?: Partial<Stats>;
   /** 全體支持度的加減 */
@@ -27,11 +27,11 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
   },
   farmland: {
     shares: { labor: 22, middle: 15, youth: 13, rural: 38, public: 8, business: 4 }, stats: { economy: 40, treasury: -20 },
-    goal: { by: 24, met: (s) => s.stats.treasury >= 50 && s.groups.rural.support >= 50 },
+    goal: { by: 24, met: (s) => s.stats.treasury >= 50 && s.groups.rural!.support >= 50 },
   },
   divided: {
     leanScale: 1.7, support: -12, stats: { stability: 45 },
-    goal: { by: 36, met: (s) => GROUPS.every((g) => s.groups[g].support >= 45) },
+    goal: { by: 36, met: (s) => groupEntries(s.groups).every(([, x]) => x.support >= 45) },
   },
   frontier: {
     stats: { stability: 35, liberty: 65, checks: 65 }, crisis: 'threat',
@@ -43,9 +43,9 @@ export const SCENARIO_IDS = Object.keys(SCENARIOS) as ScenarioId[];
 /** 把劇本的開局條件套到剛建立的遊戲。人口與席次在建立時就已經處理。 */
 export function applyScenario(state: GameState, id: ScenarioId): void {
   const { stats, support, leanScale } = SCENARIOS[id];
-  for (const g of GROUPS) {
-    state.groups[g].support += support ?? 0;
-    for (const axis of AXES) state.groups[g].lean[axis] *= leanScale ?? 1;
+  for (const [, x] of groupEntries(state.groups)) {
+    x.support += support ?? 0;
+    for (const axis of AXES) x.lean[axis] *= leanScale ?? 1;
   }
   Object.assign(state.stats, stats);
   state.scenario = { id, done: null };

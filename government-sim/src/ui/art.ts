@@ -1,6 +1,6 @@
 // 所有插圖都是這裡寫死的 SVG，不含使用者資料，所以可以用 innerHTML 產生。
 import { toneOf } from '../engine';
-import type { GameState, GroupId, MinisterId, PartyId, Policy, StatId, Tone } from '../engine';
+import type { DlcId, GameState, GroupId, MinisterId, PartyId, Policy, StatId, Tone } from '../engine';
 
 function svg(width: number, height: number, body: string, cls: string, label?: string): SVGSVGElement {
   const box = document.createElement('div');
@@ -79,6 +79,50 @@ const GROUP_LOOKS: Record<GroupId, Look> = {
     body: `${torso('#1d2236')}<path d="M40 71l10 18 10-18-10 5Z" fill="#f3e9dc"/><path d="M40 71l-5 9 15 20 15-20-5-9" fill="none" stroke="#e8c063" stroke-width="1.5"/><path d="M41 68q9 9 18 0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="0 4.2" stroke-linecap="round"/>`,
     over: '<circle cx="31" cy="54" r="2.5" fill="#e8c063"/><circle cx="69" cy="54" r="2.5" fill="#e8c063"/>',
   },
+  military: {
+    bg: '#4f6440', skin: '#cf9468', shade: '#ab724a', hair: '#1d1714', style: 'short',
+    body: `${torso('#556b3a')}<path d="M30 80l6 20M70 80l-6 20" stroke="#3e5029" stroke-width="5"/><path d="M60 82h12v4H60ZM60 88h12v4H60Z" fill="#e0b64d"/>`,
+    over: '<path d="M26 34q24-22 48 0v6H26Z" fill="#556b3a"/><path d="M24 38h52v5H24Z" fill="#3e5029"/><circle cx="50" cy="27" r="4" fill="#e0b64d"/>',
+  },
+  civil: { bg: '#4b6b8f', skin: '#f0c19c', shade: '#cf9a73', hair: '#3a2a22', style: 'bob', body: suit('#2e3f57', '#9ec3e6'), over: GLASSES },
+  elderly: {
+    bg: '#8a6f9c', skin: '#e9b892', shade: '#c9936b', hair: '#e3e0da', style: 'swept',
+    body: `${torso('#a3584c')}<path d="M44 72v28M56 72v28" stroke="#e8d7c0" stroke-width="3"/><circle cx="50" cy="82" r="2" fill="#e8d7c0"/><circle cx="50" cy="92" r="2" fill="#e8d7c0"/>`,
+    over: GLASSES,
+  },
+  migrant: {
+    bg: '#c0703a', skin: '#b97b52', shade: '#9a6038', hair: '#1a1412', style: 'updo',
+    body: `${torso('#2f7f8c')}<path d="M30 76q20 14 40 0v8q-20 14-40 0Z" fill="#f2c14e"/>`,
+    over: '<path d="M30 30q20-16 40 0" fill="none" stroke="#f2c14e" stroke-width="4"/>',
+  },
+  indigenous: {
+    bg: '#2f6f5e', skin: '#c08458', shade: '#9e6a42', hair: '#16110f', style: 'bob',
+    body: `${torso('#1b2a3a')}<path d="M22 84h56M22 92h56" stroke="#d9473b" stroke-width="4"/><path d="M26 88l6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4" fill="none" stroke="#f2d36b" stroke-width="2"/>`,
+    over: '<path d="M30 28h40" stroke="#d9473b" stroke-width="5"/><path d="M34 28l4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4" fill="none" stroke="#f2d36b" stroke-width="2"/>',
+  },
+  faith: {
+    bg: '#6d5b8f', skin: '#efc4a0', shade: '#d09d78', hair: '#2a2220', style: 'bald',
+    body: `${torso('#c9a24a')}<path d="M36 72l14 28 14-28" fill="#8e3a3a"/><circle cx="50" cy="86" r="3" fill="#fff3d6"/>`,
+    over: '<circle cx="50" cy="30" r="22" fill="none" stroke="#ffe7a3" stroke-width="2" opacity=".6"/>',
+  },
+  smallbiz: {
+    bg: '#9c6a3a', skin: '#f0c09a', shade: '#d39a72', hair: '#4a3022', style: 'short',
+    body: `${torso('#efe6d2')}<path d="M34 76h32v24H34Z" fill="#c9463d"/><path d="M38 76l-4-6M62 76l4-6" stroke="#c9463d" stroke-width="3"/><path d="M42 86h16" stroke="#fff" stroke-width="2"/>`,
+  },
+  tech: {
+    bg: '#2b3a67', skin: '#f3c8a6', shade: '#d6a07c', hair: '#2b2438', style: 'swept',
+    body: `${torso('#3d4a5c')}<path d="M36 72q14 10 28 0" fill="none" stroke="#2b3442" stroke-width="5"/><rect x="30" y="86" width="40" height="14" rx="2" fill="#c9d1df"/><circle cx="50" cy="93" r="2.5" fill="#6fb3ff"/>`,
+    over: GLASSES,
+  },
+  medical: {
+    bg: '#3d8f9c', skin: '#f2c6a2', shade: '#d49f79', hair: '#2a1b1a', style: 'updo',
+    body: `${torso('#e9f4f6')}<path d="M40 70q-6 16 4 22M60 70q6 16-4 22" fill="none" stroke="#33414f" stroke-width="2.5"/><circle cx="44" cy="93" r="3" fill="#33414f"/><path d="M60 84h8v-4h4v4h4v4h-4v4h-4v-4h-8Z" fill="#d8483a" transform="translate(-4 0)"/>`,
+  },
+  fisher: {
+    bg: '#2d6f9a', skin: '#c98d62', shade: '#a86f47', hair: '#3a2a22', style: 'short',
+    body: `${torso('#f2b632')}<path d="M40 72v28M60 72v28" stroke="#c98d1c" stroke-width="4"/>`,
+    over: '<path d="M22 38q28-30 56 0l-6 2q-22-18-44 0Z" fill="#f2b632"/><path d="M28 38h44" stroke="#c98d1c" stroke-width="3"/>',
+  },
 };
 
 const MINISTER_LOOKS: Record<MinisterId, Look> = {
@@ -117,8 +161,37 @@ export const groupFigure = (group: GroupId) => person(GROUP_LOOKS[group], 'wait'
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
-/** 首都全景：天氣反映信任，窗戶燈光反映經濟，群眾與煙霧反映民心和穩定。 */
-export function nationScene(state: GameState, label: string): SVGSVGElement {
+/**
+ * 封面圖層：開局第四步每勾選一個 DLC，首都全景就多一樣東西。動態都是 CSS 動畫（style.css 的 .cover-*），
+ * 系統設定減少動畫時全部停住。內容是寫死的 SVG。
+ */
+const COVER: Record<DlcId, string> = {
+  // 1 外交強化：國會前一排各國國旗，隨風飄
+  diplomacy: ['#d9473b', '#3c6cc0', '#f2c14e', '#2f927c', '#f4f1ea', '#8e3a9a'].map((c, i) => {
+    const x = 128 + i * 27;
+    return `<path d="M${x} 158v-30" stroke="#d9d2c0" stroke-width="1.6"/><path class="cover-flag" style="animation-delay:-${i * 0.3}s;transform-origin:${x}px 129px" d="M${x} 129h13v8h-13Z" fill="${c}"/>`;
+  }).join(''),
+  // 2 對外戰爭：遠方天空的探照燈光束，慢慢左右掃
+  war: '<g class="cover-beam" style="transform-origin:40px 160px"><path d="M37 160L10 0h40Z" fill="#fff6cf" opacity=".16"/></g><g class="cover-beam" style="transform-origin:352px 160px;animation-delay:-3s"><path d="M349 160L330 0h44Z" fill="#fff6cf" opacity=".14"/></g>',
+  // 3 軍備擴張：天上飛過的戰機編隊，每幾秒飛過一次
+  arms: `<g class="cover-jets">${[[0, 0], [-18, -8], [-18, 8]].map(([dx, dy]) => `<path transform="translate(${dx} ${36 + dy})" d="M0 0l-12-3-3-6h-3l2 7-9 1-3-3h-2l1 4-1 4h2l3-3 9 1-2 7h3l3-6 12-3Z" fill="#c9d1df"/>`).join('')}</g>`,
+  // 4 國內文化設計工程：煙火與紀念碑，間歇綻放
+  culture: `<path d="M84 160l4-56 4 56Z" fill="#e6dabf"/><path d="M82 160h12v-4H82Z" fill="#cbbd9d"/>${[[110, 40, '#ff8fb1', 0], [292, 30, '#9fe3ff', 1.3], [250, 62, '#ffe27a', 2.4]].map(([x, y, c, d]) =>
+    `<g class="cover-firework" style="animation-delay:${d}s;transform-origin:${x}px ${y}px">${range(10).map((k) => { const a = (k / 10) * Math.PI * 2; return `<path d="M${x} ${y}l${(Math.cos(a) * 16).toFixed(1)} ${(Math.sin(a) * 16).toFixed(1)}" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`; }).join('')}</g>`).join('')}`,
+  // 5 政黨對決：大樓頂的競選看板，輪流換政黨顏色
+  rivalry: '<path d="M281 56v6M299 56v6" stroke="#9aa3b8" stroke-width="2"/><rect class="cover-board" x="271" y="37" width="38" height="20" rx="2"/><path d="M277 47h26" stroke="#fff" stroke-width="3" opacity=".8"/>',
+  // 6 情報及調查局：屋頂雷達與天線，雷達轉動、天線閃燈
+  intel: '<path d="M82 54v-22M82 32l-6 10M82 32l6 10" stroke="#9aa3b8" stroke-width="2"/><circle class="cover-blink" cx="82" cy="30" r="2.6" fill="#ff5647"/><path d="M28 70v-6h4v6Z" fill="#9aa3b8"/><g class="cover-radar" style="transform-origin:30px 62px"><path d="M18 62q12-14 24 0Z" fill="#cbd3e6"/><path d="M30 62v-8" stroke="#cbd3e6" stroke-width="2"/></g>',
+  // 7 總統／總理府秘書室：國會前的黑色車隊與一扇亮著的辦公室窗，窗燈偶爾暗一下
+  office: `${[0, 1, 2].map((i) => `<g transform="translate(${226 + i * 30} 168)"><path d="M0 8v-6l6-6h14l6 6v6Z" fill="#0b0f19"/><circle cx="6" cy="9" r="3" fill="#2a2f3b"/><circle cx="20" cy="9" r="3" fill="#2a2f3b"/></g>`).join('')}<rect class="cover-window" x="335" y="82" width="9" height="10" fill="#fff1b8"/>`,
+};
+
+/** 依勾選的 DLC 疊上封面圖層，順序固定。 */
+export const coverLayers = (dlc: readonly DlcId[]) =>
+  (Object.keys(COVER) as DlcId[]).filter((id) => dlc.includes(id)).map((id) => `<g class="cover cover-${id}">${COVER[id]}</g>`).join('');
+
+/** 首都全景：天氣反映信任，窗戶燈光反映經濟，群眾與煙霧反映民心和穩定。dlc 是封面要疊上的 DLC 圖層。 */
+export function nationScene(state: GameState, label: string, dlc: readonly DlcId[] = []): SVGSVGElement {
   const { trust, economy, stability, liberty } = state.stats;
   const sky = trust >= 55 ? ['#1f4d8f', '#e9a860'] : trust >= 40 ? ['#1c335f', '#7f7fa6'] : ['#141a2c', '#5a3a48'];
   const heights = [62, 88, 50, 104, 74, 58, 0, 0, 0, 0, 66, 96, 54, 112, 80, 60];
@@ -152,7 +225,7 @@ export function nationScene(state: GameState, label: string): SVGSVGElement {
 <path d="M197 42v-28" stroke="#f3ead6" stroke-width="2.5"/><path d="M198 14q11-5 24 0v13q-12-5-24 0Z" fill="#e8c063"/>
 <path d="M163 88c0-30 15-44 34-44s34 14 34 44Z" fill="#6fa3a0"/><path d="M197 44c19 0 34 14 34 44h-22c0-24-4-38-12-44Z" fill="#4f827f"/>
 <rect x="158" y="86" width="78" height="14" fill="#e6dabf"/><path d="M134 114l63-20 63 20Z" fill="#fff6e2"/><rect x="138" y="112" width="118" height="40" fill="#cbbd9d"/>${columns}
-<path d="M130 150h134v5H130ZM122 155h150v6H122Z" fill="#fff6e2"/><path d="M0 160h390v52H0Z" fill="#17264a"/><path d="M172 161h50l44 51H128Z" fill="#2c3f6c"/>${rain}${crowd}`, 'scene', label);
+<path d="M130 150h134v5H130ZM122 155h150v6H122Z" fill="#fff6e2"/><path d="M0 160h390v52H0Z" fill="#17264a"/><path d="M172 161h50l44 51H128Z" fill="#2c3f6c"/>${rain}${coverLayers(dlc)}${crowd}`, 'scene', label);
 }
 
 // ---- 政策插圖 ----

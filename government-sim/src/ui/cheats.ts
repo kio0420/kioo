@@ -72,7 +72,7 @@ const LABELS: Record<CheatId, string> = {
   stats: '其他數值全滿',
   'support-up': `全體支持度 +${supportStep}`,
   'support-down': `全體支持度 −${supportStep}`,
-  parliament: `國會拿下 ${parliament.ruling + parliament.ally} 席`,
+  parliament: `執政陣營拿下 ${parliament.ruling + parliament.ally}% 席次`,
   snap: '解鎖提前大選',
   capital: '政治資本加滿',
   ministers: '部長全部換成優等生',

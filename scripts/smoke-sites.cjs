@@ -802,12 +802,20 @@ async function main() {
   await p.click('[data-option="activist"]');
   let widest = await wide();
   await p.click('.bar .primary');
-  await p.click('.chip:nth-child(3)');
+  await p.click('#group-elderly');
+  check((await p.locator('[id^="share-"]').count()) === 7, 'government-sim: a seventh group can be added');
+  await p.click('[aria-label="人口預設"] .chip:nth-child(3)');
   const sum = await p.evaluate(() => [...document.querySelectorAll('[id^="share-"]')].reduce((t, i) => t + Number(i.value), 0));
   check(sum === 100, `government-sim: population adds up to 100 (${sum})`);
   widest = Math.max(widest, await wide());
   await p.click('.bar .primary');
-  check((await p.locator('.seat').count()) === 100, 'government-sim: 100 seats drawn');
+  check((await p.locator('.seat-art .seat').count()) === 113, 'government-sim: 113 seats drawn by default');
+  await p.click('#parties-polarized');
+  check((await p.locator('.party-row').count()) === 7 && (await p.locator('.seat-art .seat').count()) === 113, 'government-sim: a seven-party system keeps 113 seats');
+  widest = Math.max(widest, await wide());
+  await p.click('.bar .primary');
+  await p.click('#dlc-war');
+  check((await p.locator('.hero .cover-war').count()) === 1, 'government-sim: picking a DLC adds to the cover');
   widest = Math.max(widest, await wide());
   await p.click('.bar .primary');
   // 突發事件沒處理完不能送出；選戰期間提案在另一個分頁。
@@ -879,7 +887,7 @@ async function main() {
   }
   await p.click('.night > .plain');
   const night = await p.innerText('.night .race');
-  check(/你贏了|你輸了/.test(night) && (await p.locator('.night .seat').count()) === 100, 'government-sim: election night shows a result');
+  check(/你贏了|你輸了/.test(night) && (await p.locator('.night .seat').count()) === 113, 'government-sim: election night shows a result');
   widest = Math.max(widest, await wide());
   check(widest <= 375, `government-sim: no sideways scroll (${widest})`);
   await p.reload();

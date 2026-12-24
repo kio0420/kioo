@@ -29,8 +29,8 @@ describe('作弊菜單', () => {
   it('支持度不會超出 0 到 100', () => {
     let [up, down] = [start, start];
     for (let i = 0; i < 12; i++) [up, down] = [applyCheat(up, 'support-up'), applyCheat(down, 'support-down')];
-    expect(GROUPS.map((g) => up.groups[g].support)).toEqual(GROUPS.map(() => 100));
-    expect(GROUPS.map((g) => down.groups[g].support)).toEqual(GROUPS.map(() => 0));
+    expect(GROUPS.map((g) => up.groups[g]!.support)).toEqual(GROUPS.map(() => 100));
+    expect(GROUPS.map((g) => down.groups[g]!.support)).toEqual(GROUPS.map(() => 0));
   });
 
   it('可以立刻解除提前大選的等待，不需要等待時不能用', () => {
@@ -63,7 +63,7 @@ describe('作弊模式', () => {
       let state = applyCheatMode(createGame({ seed }), true);
       while (!state.outcome) {
         state = drawProposals(state, policies);
-        const total = (p: Policy) => GROUPS.reduce((sum, g) => sum + state.groups[g].share * (p.reactions[g] ?? 0), 0);
+        const total = (p: Policy) => GROUPS.reduce((sum, g) => sum + state.groups[g]!.share * (p.reactions[g] ?? 0), 0);
         const worst = state.proposals.map((id) => byId.get(id)!).sort((a, b) => total(a) - total(b)).slice(0, CONFIG.picksPerMonth);
         state = applyCheatMode(settleMonth(state, worst).state, true);
       }

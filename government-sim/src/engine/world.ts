@@ -75,7 +75,7 @@ export function updateWorld(state: GameState, enacted: Policy[], news: News[]): 
   const target: Record<PowerId, number> = {
     north: 45 + (65 - stats.liberty) * 0.6 + tilt('authority'),
     ocean: 55 + (stats.liberty + stats.checks - 130) * 0.35 - tilt('authority'),
-    east: 50 + (groups.business.support - 52) * 0.6 + tilt('economy'),
+    east: 50 + (groups.business!.support - 52) * 0.6 + tilt('economy'),
   };
   const deals = POWERS.filter((id) => powers[id].deal).length;
   const tariffs = POWERS.filter((id) => powers[id].tariff).length;

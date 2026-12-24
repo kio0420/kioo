@@ -1,4 +1,5 @@
 import { CONFIG } from './config';
+import { scaleVotes, seatScale, shiftSeats } from './parliament';
 import { random } from './politics';
 import type { FactionId, GameState, Lean, PartyId, Policy } from './types';
 import { alignment } from './vote';
@@ -41,7 +42,8 @@ export function rollDissent(state: GameState, policy: Policy): Partial<Record<Fa
     const side = alignment(policy, lean, 10);
     // 每個派系固定用掉兩個亂數，條件不同也不會打亂之後的運氣。
     const [chance, size] = [random(state), random(state)];
-    const pick = ([lo, hi]: readonly [number, number]) => Math.round(lo + size * (hi - lo));
+    // 票數照 100 席設計，國會大小不同時依比例縮放。
+    const pick = ([lo, hi]: readonly [number, number]) => Math.round((lo + size * (hi - lo)) * seatScale(state.parties));
     if (party === 'ruling') {
       const p = c.rebel.base + anger[id] * c.rebel.perAnger + c.rebel.side[side + 1] + Math.max(0, c.rebel.calmTrust - state.stats.trust) * c.rebel.perTrust;
       const votes = Math.min(Math.round(members / 2), Math.round(pick(c.rebel.votes) * (0.7 + anger[id] / 100)));
@@ -112,7 +114,5 @@ export function revolting(state: GameState): FactionId | null {
 
 /** 開除逼宮的派系：執政黨少掉幾席，由在野小黨接收。 */
 export function expel(state: GameState): void {
-  const seats = Math.min(state.parties.ruling.seats, roll(state, CONFIG.factions.expelSeats));
-  state.parties.ruling.seats -= seats;
-  state.parties.minor.seats += seats;
+  shiftSeats(state, 'ruling', 'minor', scaleVotes(state.parties, roll(state, CONFIG.factions.expelSeats)));
 }

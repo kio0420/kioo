@@ -1,7 +1,7 @@
 import { CONFIG } from './config';
 import { apply } from './politics';
 import type { GameState, MediaId, Policy, Press } from './types';
-import { GROUPS } from './types';
+import { groupEntries } from './types';
 
 export const MEDIA: MediaId[] = ['public', 'tycoon', 'web'];
 /** 各媒體對政府信任的影響力 */
@@ -60,9 +60,8 @@ export function runTrolls(previous: GameState): GameState {
   state.politics!.capital -= trollCapital;
   press.trolled = true;
   press.trollHeat = limit(press.trollHeat + trollHeat);
-  apply(state, { effects: { treasury: -trollCost }, reactions: Object.fromEntries(GROUPS.map((g) => [g, trollGain])) }, 'trolls');
-  for (const g of GROUPS) {
-    const { lean } = state.groups[g];
+  apply(state, { effects: { treasury: -trollCost }, reactions: Object.fromEntries(groupEntries(state.groups).map(([g]) => [g, trollGain])) }, 'trolls');
+  for (const [, { lean }] of groupEntries(state.groups)) {
     lean.authority = Math.max(-CONFIG.leanLimit, Math.min(CONFIG.leanLimit, lean.authority + (lean.authority >= 0 ? trollPush : -trollPush)));
   }
   return state;
@@ -75,8 +74,8 @@ export function updatePress(state: GameState, enacted: Policy[]): void {
   const market = enacted.reduce((sum, p) => sum + p.lean.economy, 0);
   const target: Record<MediaId, number> = {
     public: 40 + (stats.liberty + stats.checks - 110) / 4,
-    tycoon: groups.business.support + market * 1.5,
-    web: groups.youth.support + (stats.liberty - 65) / 4,
+    tycoon: groups.business!.support + market * 1.5,
+    web: groups.youth!.support + (stats.liberty - 65) / 4,
   };
   for (const id of MEDIA) press.camps[id] = limit(press.camps[id] + (target[id] - press.camps[id]) * CONFIG.press.drift);
   apply(state, { effects: { trust: Math.round(pressMood(state) * CONFIG.press.trust * 100) / 100 } }, 'press');

@@ -1,20 +1,27 @@
 import { h } from '../../../src/ui/dom';
-import { countVotes, PARTIES } from '../engine';
+import { BLOCS, countVotes, totalSeats } from '../engine';
 import type { GameState, MonthReport, PartyId } from '../engine';
 import { isBlind } from '../ui/blind';
 import { POLICY_BY_ID } from '../ui/content';
 import { hemicycle } from '../ui/hemicycle';
 import { TIER_NAMES } from '../ui/labels';
 
-/** 一百席裡誰投贊成：先照各黨票數，再用遊說與跑票補到總票數。 */
-export function yesSeats(state: GameState, policyId: string, votes: number): boolean[] {
+/**
+ * 半圓圖上每個座位投贊成還是反對：先照各陣營的票數比例，再用遊說與跑票補到總票數。
+ * owners 是每個座位屬於哪個陣營（席次多時一個座位代表好幾席）。
+ */
+export function yesSeats(state: GameState, policyId: string, votes: number, owners: PartyId[]): boolean[] {
   const policy = POLICY_BY_ID.get(policyId);
-  const seats = PARTIES.flatMap((p) => {
-    const { seats: n } = state.parties[p];
-    const yes = policy ? Math.round(countVotes(policy, state.parties, [p])) : 0;
-    return Array.from({ length: n }, (_, i) => i < yes);
+  const count = (p: PartyId) => owners.filter((o) => o === p).length;
+  const done = new Map<PartyId, number>();
+  const seats = owners.map((p) => {
+    const share = policy && state.parties[p].seats > 0 ? countVotes(policy, state.parties, [p]) / state.parties[p].seats : 0;
+    const n = done.get(p) ?? 0;
+    done.set(p, n + 1);
+    return n < Math.round(count(p) * share);
   });
-  let missing = Math.min(100, Math.floor(votes)) - seats.filter(Boolean).length;
+  const target = Math.round((Math.min(totalSeats(state.parties), Math.floor(votes)) / Math.max(1, totalSeats(state.parties))) * owners.length);
+  let missing = target - seats.filter(Boolean).length;
   for (let i = 0; missing > 0 && i < seats.length; i++) if (!seats[i]) { seats[i] = true; missing--; }
   for (let i = seats.length - 1; missing < 0 && i >= 0; i--) if (seats[i]) { seats[i] = false; missing++; }
   return seats;
@@ -23,7 +30,6 @@ export function yesSeats(state: GameState, policyId: string, votes: number): boo
 /** 逐案開票。點畫面或按 N 看下一案，按 Esc 全部略過。 */
 export function voteShow(before: GameState, report: MonthReport, done: () => void): { el: HTMLElement; next: () => void; skip: () => void } {
   const el = h('div', { class: 'vote-show', role: 'status', onclick: () => next() });
-  const seats = Object.fromEntries(PARTIES.map((p) => [p, before.parties[p].seats])) as Record<PartyId, number>;
   let at = -1;
   let timer = 0;
   let over = false;
@@ -40,9 +46,11 @@ export function voteShow(before: GameState, report: MonthReport, done: () => voi
     const vote = report.votes[at];
     if (!vote) { skip(); return; }
     const policy = POLICY_BY_ID.get(vote.policyId);
-    const chamber = hemicycle(seats);
-    const yes = yesSeats(before, vote.policyId, vote.votes);
-    if (!isBlind()) chamber.querySelectorAll<SVGElement>('.seat').forEach((seat, i) => {
+    const chamber = hemicycle(before.parties);
+    const dots = [...chamber.querySelectorAll<SVGElement>('.seat')];
+    const owners = dots.map((dot) => BLOCS.find((p) => dot.classList.contains(`s-${p}`)) ?? 'minor');
+    const yes = yesSeats(before, vote.policyId, vote.votes, owners);
+    if (!isBlind()) dots.forEach((seat, i) => {
       seat.classList.add(yes[i] ? 'aye' : 'nay');
       seat.style.setProperty('--wait', `${i * 9}ms`);
     });

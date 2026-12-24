@@ -2,8 +2,9 @@ import { CONFIG } from './config';
 import { amend, strikeDown } from './court';
 import { appoint, MINISTERS, random } from './politics';
 import { createNation } from './nation';
-import type { GameState, GroupId, MinisterId, Outcome, PowerId, StoryEvent, StoryId } from './types';
-import { GROUPS } from './types';
+import type { GameState, GroupId, MinisterId, Outcome, PartyId, PowerId, StoryEvent, StoryId } from './types';
+import { groupsIn } from './types';
+import { fitMembers, scaleVotes, shiftSeats, syncBloc, totalSeats } from './parliament';
 import { WORKERS } from './industry';
 import { changeMood, friendlyMayors } from './regions';
 import { hostile, POWERS, shiftRelation } from './world';
@@ -12,11 +13,9 @@ export interface StoryChoice { id: string; capital?: number; outcome: Outcome; r
 
 const limit = (n: number) => Math.min(100, Math.max(0, n));
 
-/** 把席次從一黨移到另一黨，不會變成負數。 */
-export function moveSeats(state: GameState, from: keyof GameState['parties'], to: keyof GameState['parties'], count: number): void {
-  const n = Math.min(count, state.parties[from].seats);
-  state.parties[from].seats -= n;
-  state.parties[to].seats += n;
+/** 把席次從一個陣營移到另一個陣營，不會變成負數。count 是 100 席時的席次，會依國會大小縮放。 */
+export function moveSeats(state: GameState, from: PartyId, to: PartyId, count: number): void {
+  shiftSeats(state, from, to, scaleVotes(state.parties, count));
 }
 
 /** 換掉一位部長。 */
@@ -124,19 +123,38 @@ export const storyChoices = (state: GameState, event: StoryEvent) => STORIES[eve
 /** 長期被冷落的群體自組新政黨，取代原本的在野小黨。 */
 function foundParty(state: GameState, group: GroupId): void {
   const politics = state.politics!;
-  const { lean } = state.groups[group];
+  const { lean } = state.groups[group]!;
   politics.party = { group, month: state.month + 1 };
   const keep = (n: number) => Math.max(-60, Math.min(60, Math.round(n)));
-  state.parties.minor.lean = { economy: keep(lean.economy), authority: keep(lean.authority) };
-  moveSeats(state, 'ruling', 'minor', CONFIG.newParty.seats);
-  moveSeats(state, 'opposition', 'minor', CONFIG.newParty.seats);
+  const born = { economy: keep(lean.economy), authority: keep(lean.authority) };
+  const { minor } = state.parties;
+  if (minor.members) {
+    // 新政黨取代觀望陣營裡最大的政黨；陣營是空的就新成立一個。
+    const old = [...minor.members].sort((a, b) => b.seats - a.seats)[0];
+    const party = { name: '', color: '#b0569a', lean: born, seats: old?.seats ?? 0, poll: old?.poll ?? 0, founder: group };
+    minor.members = [...minor.members.filter((m) => m !== old), party];
+    const n = scaleVotes(state.parties, CONFIG.newParty.seats);
+    const total = totalSeats(state.parties);
+    for (const from of ['ruling', 'opposition'] as const) {
+      const take = Math.min(n, state.parties[from].seats);
+      state.parties[from].seats -= take;
+      fitMembers(state.parties[from]);
+      party.seats += take;
+      party.poll += (take / total) * 100;
+    }
+    syncBloc(minor);
+  } else {
+    minor.lean = born;
+    moveSeats(state, 'ruling', 'minor', CONFIG.newParty.seats);
+    moveSeats(state, 'opposition', 'minor', CONFIG.newParty.seats);
+  }
 }
 
 /** 月底更新怨氣與部長聲望，並在沒有其他事件時排進一則劇情。month 還是剛結算完的月份。 */
 export function tellStory(state: GameState): void {
   const politics = state.politics!;
   const next = state.month + 1;
-  for (const g of GROUPS) politics.grievance[g] = state.groups[g].support < CONFIG.newParty.below ? politics.grievance[g] + 1 : Math.max(0, politics.grievance[g] - 1);
+  for (const g of groupsIn(state.groups)) politics.grievance[g] = state.groups[g]!.support < CONFIG.newParty.below ? (politics.grievance[g] ?? 0) + 1 : Math.max(0, (politics.grievance[g] ?? 0) - 1);
   if (politics.events.length > 0) return;
   const quiet = (key: string) => next >= (politics.quietUntil[key] ?? 0);
   const push = (event: Omit<StoryEvent, 'kind'>, key: string, gap: number) => {
@@ -160,8 +178,8 @@ export function tellStory(state: GameState): void {
     politics.suit = null;
     return;
   }
-  const angry = GROUPS.filter((g) => state.groups[g].share >= CONFIG.newParty.minShare && politics.grievance[g] >= CONFIG.newParty.months)
-    .sort((a, b) => politics.grievance[b] - politics.grievance[a])[0];
+  const angry = groupsIn(state.groups).filter((g) => state.groups[g]!.share >= CONFIG.newParty.minShare && (politics.grievance[g] ?? 0) >= CONFIG.newParty.months)
+    .sort((a, b) => (politics.grievance[b] ?? 0) - (politics.grievance[a] ?? 0))[0];
   if (angry && !politics.party) {
     foundParty(state, angry);
     push({ id: 'newparty', group: angry }, 'newparty', 0);

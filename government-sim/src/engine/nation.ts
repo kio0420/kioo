@@ -1,7 +1,8 @@
 import { CONFIG } from './config';
 import { nextRandom } from './rng';
-import { GROUPS } from './types';
-import type { GameState, GroupId } from './types';
+import { mixOf } from './people';
+import { groupEntries } from './types';
+import type { BaseGroupId, GameState, GroupId } from './types';
 
 type DistrictKind = 'capital' | 'industry' | 'farm' | 'campus' | 'port' | 'suburb';
 
@@ -10,14 +11,15 @@ export interface District {
   name: string;
   /** 占全國選票的比例（%），全部合計 100 */
   weight: number;
-  /** 各群體在這一區的人口相對全國的倍數 */
-  mix: Record<GroupId, number>;
+  /** 六個基本群體在這一區的人口相對全國的倍數；其他群體見 people.ts */
+  mix: Record<BaseGroupId, number>;
+  kind: DistrictKind;
   /** 固定的地方政治傾向（百分點，正值偏執政陣營） */
   bias: number;
 }
 
-const even: Record<GroupId, number> = { labor: 1, middle: 1, youth: 1, rural: 1, public: 1, business: 1 };
-const MIX: Record<DistrictKind, Record<GroupId, number>> = {
+const even: Record<BaseGroupId, number> = { labor: 1, middle: 1, youth: 1, rural: 1, public: 1, business: 1 };
+const MIX: Record<DistrictKind, Record<BaseGroupId, number>> = {
   capital: { ...even, middle: 1.5, public: 2, rural: 0.1 },
   industry: { ...even, labor: 1.8, rural: 0.4 },
   farm: { ...even, rural: 3.5, middle: 0.6, business: 0.4 },
@@ -40,7 +42,7 @@ export function createNation(seed: number): District[] {
   const raw = DISTRICTS.map(({ kind }) => (kind === 'farm' ? 4 : 7) + random() * 6);
   const total = raw.reduce((a, b) => a + b, 0);
   return DISTRICTS.map(({ name, kind }, i) => ({
-    id: `d${i}`, name, weight: (raw[i] / total) * 100, mix: MIX[kind], bias: (random() * 2 - 1) * MAX_BIAS,
+    id: `d${i}`, name, kind, weight: (raw[i] / total) * 100, mix: MIX[kind], bias: (random() * 2 - 1) * MAX_BIAS,
   }));
 }
 
@@ -66,8 +68,9 @@ export function nationalRallyBonus(nation: District[], stops: string[]): number 
 export function districtShares(nation: District[], groups: GameState['groups'], stops: string[], share: number,
   boost: Partial<Record<GroupId, number>> = {}, extra: Record<string, number> = {}): Record<string, number> {
   const local = nation.map((d) => {
-    const size = GROUPS.reduce((sum, g) => sum + groups[g].share * d.mix[g], 0);
-    const support = size > 0 ? GROUPS.reduce((sum, g) => sum + groups[g].share * d.mix[g] * (groups[g].support + (boost[g] ?? 0)), 0) / size : 0;
+    const mix = (g: GroupId) => mixOf(g, d.kind) ?? d.mix[g as BaseGroupId];
+    const size = groupEntries(groups).reduce((sum, [g, x]) => sum + x.share * mix(g), 0);
+    const support = size > 0 ? groupEntries(groups).reduce((sum, [g, x]) => sum + x.share * mix(g) * (x.support + (boost[g] ?? 0)), 0) / size : 0;
     return support + d.bias + rallyBonus(stops, d.id) + (extra[d.id] ?? 0);
   });
   const mean = nation.reduce((sum, d, i) => sum + (d.weight * local[i]) / 100, 0);

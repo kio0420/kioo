@@ -1,5 +1,5 @@
 import { h } from '../../../src/ui/dom';
-import { averageSupport, CONFIG, createGame, GROUPS, ownLaws, STATS } from '../engine';
+import { averageSupport, CONFIG, createGame, groupsIn, ownLaws, STATS } from '../engine';
 import type { GameState, HistoryEntry, StatId } from '../engine';
 import { scenePicture } from './art';
 import { isBlind, statText, supportText } from './blind';
@@ -145,7 +145,7 @@ export function article(state: GameState): HTMLElement {
   const crises = history.flatMap((x) => x.news.filter((n) => n.type === 'crisis-start').map((n) => `${monthText(x.month + 1)}的${newsText(n, state).title}`));
   const peak = history.reduce((a, b) => (b.support > a.support ? b : a));
   const low = history.reduce((a, b) => (b.support < a.support ? b : a));
-  const fans = [...GROUPS].sort((a, b) => state.groups[b].support - state.groups[a].support);
+  const fans = groupsIn(state.groups).sort((a, b) => state.groups[b]!.support - state.groups[a]!.support);
   const revolts = history.flatMap((x) => x.decisions).filter((d) => d.startsWith('revolt-')).length;
   const say = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join('');
   const section = (name: string, text: string) => text && [h('h3', null, name), h('p', null, text)];

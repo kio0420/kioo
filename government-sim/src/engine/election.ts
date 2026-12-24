@@ -3,7 +3,8 @@ import { CONFIG } from './config';
 import { averageSupport } from './game';
 import { createNation, districtShares } from './nation';
 import { nextRandom } from './rng';
-import { isDirect, systemOf, winLine } from './systems';
+import { charterOf, electMembers, majorityOf, totalSeats } from './parliament';
+import { isDirect, ruleOf, winLine } from './systems';
 import type { ElectionResult, GameState, PartyId } from './types';
 
 /** 執政陣營（執政黨加盟友）的席次。 */
@@ -14,8 +15,8 @@ export const isCampaign = (state: GameState) => state.electionMonth !== null;
 
 /** 還要幾個月才能宣布提前大選；0 代表現在就可以，null 代表這一任已經不能宣布。 */
 export function monthsUntilSnap(state: GameState): number | null {
-  // 總統制的國會與總統任期固定，不能解散。
-  if (state.outcome || isCampaign(state) || systemOf(state) === 'president' || state.month + 1 >= CONFIG.goalMonths) return null;
+  // 總統制與委員制的任期固定，不能解散國會。
+  if (state.outcome || isCampaign(state) || !ruleOf(state).dissolve || state.month + 1 >= CONFIG.goalMonths) return null;
   return Math.max(0, state.lastElection + CONFIG.election.snapAfterMonths - (state.month - 1));
 }
 
@@ -71,13 +72,14 @@ export function campaignIn(previous: GameState, district: string): GameState {
   return state;
 }
 
-/** 依得票率重新分配席次。陣營內部維持原本的比例。 */
+/** 舊存檔（陣營裡沒有政黨名單）：依得票率重新分配席次，陣營內部維持原本的比例。 */
 export function electSeats(parties: GameState['parties'], share: number): Record<PartyId, number> {
-  const camp = Math.min(100, Math.max(0, Math.round(share)));
-  const split = (total: number, a: number, b: number) => (a + b === 0 ? total : Math.round((total * a) / (a + b)));
+  const total = totalSeats(parties);
+  const camp = Math.min(total, Math.max(0, Math.round((share * total) / 100)));
+  const split = (seats: number, a: number, b: number) => (a + b === 0 ? seats : Math.round((seats * a) / (a + b)));
   const ruling = split(camp, parties.ruling.seats, parties.ally.seats);
-  const opposition = split(100 - camp, parties.opposition.seats, parties.minor.seats);
-  return { ruling, ally: camp - ruling, opposition, minor: 100 - camp - opposition };
+  const opposition = split(total - camp, parties.opposition.seats, parties.minor.seats);
+  return { ruling, ally: camp - ruling, opposition, minor: total - camp - opposition };
 }
 
 /** 投票。直接更新傳入的狀態，由 settleMonth 在月底呼叫。 */
@@ -95,12 +97,15 @@ export function holdElection(state: GameState): ElectionResult {
   if (isDirect(state)) {
     const second = nextRandom(state.rng);
     state.rng = second.state;
-    const [lo, hi] = CONFIG.systems.split;
+    const [lo, hi] = ruleOf(state).split;
     split = lo + second.value * (hi - lo);
   }
-  const seats = electSeats(state.parties, share + split);
+  // 有政黨名單時，依選舉制度把票換成席次；單一選區會放大大黨、壓縮小黨。
+  const seats = state.parties.ruling.members
+    ? electMembers(state.parties, share + split, charterOf(state).electoral)
+    : electSeats(state.parties, share + split);
   for (const id of Object.keys(seats) as PartyId[]) state.parties[id].seats = seats[id];
-  const won = isDirect(state) ? share >= winLine(state) : campSeats(state.parties) >= CONFIG.threshold.law;
+  const won = isDirect(state) ? share >= winLine(state) : campSeats(state.parties) >= majorityOf(totalSeats(state.parties));
   state.electionMonth = null;
   state.electionPenalty = 0;
   state.stops = [];

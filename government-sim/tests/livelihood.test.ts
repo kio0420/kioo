@@ -37,20 +37,20 @@ describe('民生投票', () => {
   it('經濟差，各群體都扣分；企業主與勞工最有感，軍公教最不在意景氣', () => {
     const r = livelihoodReactions(lived({ economy: 25, stability: CONFIG.livelihood.neutral.stability }));
     for (const g of GROUPS) expect(r[g]).toBeLessThan(0);
-    expect(r.business).toBeLessThan(r.labor);
-    expect(r.labor).toBeLessThan(r.public);
+    expect(r.business!).toBeLessThan(r.labor!);
+    expect(r.labor!).toBeLessThan(r.public!);
   });
 
   it('社會不穩時，軍公教與農村比青年更不滿', () => {
     const r = livelihoodReactions(lived({ stability: 25, economy: CONFIG.livelihood.neutral.economy }));
-    expect(r.public).toBeLessThan(r.youth);
-    expect(r.rural).toBeLessThan(r.youth);
+    expect(r.public!).toBeLessThan(r.youth!);
+    expect(r.rural!).toBeLessThan(r.youth!);
   });
 
   it('壞消息比好消息更有感', () => {
     const { neutral } = CONFIG.livelihood;
-    const good = livelihoodReactions(lived({ economy: neutral.economy + 20, stability: neutral.stability })).labor;
-    const bad = livelihoodReactions(lived({ economy: neutral.economy - 20, stability: neutral.stability })).labor;
+    const good = livelihoodReactions(lived({ economy: neutral.economy + 20, stability: neutral.stability })).labor!;
+    const bad = livelihoodReactions(lived({ economy: neutral.economy - 20, stability: neutral.stability })).labor!;
     expect(good).toBeGreaterThan(0);
     expect(-bad).toBeGreaterThan(good * 1.5);
   });
@@ -89,14 +89,14 @@ describe('政變與革命的機率', () => {
   it('軍公教離心又失序時才有政變風險；成熟民主比威權低', () => {
     const state = calm();
     Object.assign(state.stats, { stability: 25, economy: 25 });
-    state.groups.public.support = 25;
+    state.groups.public!.support = 25;
     state.politics!.regime = 'democracy';
     const democracy = collapseOdds(state).coup;
     state.politics!.regime = 'authoritarian';
     const closed = collapseOdds(state).coup;
     expect(democracy).toBeGreaterThan(0);
     expect(closed).toBeGreaterThan(democracy);
-    state.groups.public.support = 80;
+    state.groups.public!.support = 80;
     expect(collapseOdds(state).coup).toBe(0);
   });
 
@@ -121,7 +121,7 @@ describe('政變與革命的機率', () => {
   it('風險高時先警告，最後會真的發生', () => {
     const state = calm();
     Object.assign(state.stats, { stability: 22, economy: 20, checks: 20, liberty: 20 });
-    state.groups.public.support = 20;
+    state.groups.public!.support = 20;
     state.politics!.regime = 'authoritarian';
     expect(collapseRisk(state)).toBe('coup');
     let fell = false;

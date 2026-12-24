@@ -1,5 +1,5 @@
 import { h } from '../../../src/ui/dom';
-import { CONFIG, enforcement, GROUPS, LAW_LEVELS, monthlyEffects, orderBlock, orderCost, orderLaw, orderOutcome, policyReaction, STATS } from '../engine';
+import { CONFIG, enforcement, groupEntries, groupsIn, reactionOf, LAW_LEVELS, monthlyEffects, orderBlock, orderCost, orderLaw, orderOutcome, policyReaction, STATS } from '../engine';
 import type { GameState, GroupId, Law, LawOrder, Policy, StatId } from '../engine';
 import { groupPortrait, policyScene, statIcon } from './art';
 import { barValue, isBlind, statText, supportText } from './blind';
@@ -44,7 +44,7 @@ export function lawDetail(state: GameState, id: string, change: (next: GameState
   const order = state.politics!.orders[id];
   const effects = Object.entries(impact(state, law, enforcement(state))) as [StatId, number][];
   const later = state.scheduled.filter((s) => s.source === id && !s.main).length;
-  const fans = (sign: number) => GROUPS.filter((g) => (law.reactions[g] ?? 0) * sign > 0);
+  const fans = (sign: number) => groupsIn(state.groups).filter((g) => reactionOf(law.reactions, g) * sign > 0);
   const people = (label: string, tone: string, groups: GroupId[]) => groups.length > 0 && h('div', { class: `faces ${tone}` }, h('span', { class: 'mark' }, label),
     groups.map((g) => h('span', { class: 'face' }, groupPortrait(g, tone === 'up' ? 100 : 0), h('small', null, SHORT_NAMES[g]))));
   const give = (next: LawOrder) => {
@@ -137,9 +137,8 @@ export function netPanel(
     statButtons.set(s, button);
     return button;
   }));
-  const people = h('section', { class: 'net-people', 'aria-label': '人民' }, GROUPS.map((g) => {
+  const people = h('section', { class: 'net-people', 'aria-label': '人民' }, groupEntries(state.groups).map(([g, { support }]) => {
     const mark = badge();
-    const { support } = state.groups[g];
     const fill = h('span', { class: `fill ${support < CONFIG.protest.certainBelow ? 'bad' : support < 45 ? 'warn' : 'good'}` });
     fill.style.width = `${barValue(support)}%`;
     groupBadges.set(g, mark);
@@ -184,7 +183,7 @@ export function netPanel(
     shown = focus;
     const card = focus.kind === 'card' ? POLICY_BY_ID.get(focus.id) : undefined;
     const statOf = (s: StatId) => (focus.kind === 'law' ? effects.get(focus.id)?.[s] ?? 0 : card && s === 'treasury' ? card.effects.treasury ?? 0 : 0);
-    const feeling = (g: GroupId) => (focus.kind === 'law' ? laws[focus.id]?.reactions[g] ?? 0 : card ? policyReaction(card, g, state.groups[g]) : 0);
+    const feeling = (g: GroupId) => (focus.kind === 'law' ? reactionOf(laws[focus.id]?.reactions, g) : card ? policyReaction(card, g, state.groups[g]!) : 0);
     const mark = (el: HTMLElement, n: number, text: string) => { el.textContent = n === 0 ? '' : text; el.className = `badge ${n > 0 ? 'up' : 'down'}`; };
     for (const s of STATS) {
       const n = statOf(s);
@@ -192,12 +191,12 @@ export function netPanel(
       statButtons.get(s)!.classList.toggle('lit', focus.kind === 'stat' && focus.id === s);
       statButtons.get(s)!.setAttribute('aria-pressed', String(view.focus!.kind === 'stat' && view.focus!.id === s));
     }
-    for (const g of GROUPS) {
+    for (const g of groupsIn(state.groups)) {
       const n = feeling(g);
       mark(groupBadges.get(g)!, n, n > 0 ? '喜歡' : '反對');
       groupBadges.get(g)!.closest('button')!.classList.toggle('lit', focus.kind === 'group' && focus.id === g);
     }
-    const pull = (id: string) => (focus.kind === 'stat' ? effects.get(id)![focus.id] ?? 0 : focus.kind === 'group' ? laws[id].reactions[focus.id] ?? 0 : 0);
+    const pull = (id: string) => (focus.kind === 'stat' ? effects.get(id)![focus.id] ?? 0 : focus.kind === 'group' ? reactionOf(laws[id].reactions, focus.id) : 0);
     const any = ids.some((id) => pull(id) !== 0);
     for (const [id, node] of nodes) {
       const n = pull(id);

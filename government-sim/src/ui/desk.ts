@@ -1,7 +1,7 @@
 import { h } from '../../../src/ui/dom';
 import {
-  AXES, changeSystem, isCohabiting, reformVotes, systemBlock, systemOf, SYSTEMS, canSoothe, collapseOdds, collapseRisk, CONFIG, countVotes, createGame, dealVotes, effectiveAbility, eventChoices, extraVotes, FACTION_IDS, FACTIONS, GROUPS, isCampaign, LOBBY, LOBBY_IDS, lobbyBlock, lobbyFor,
-  lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, overrideBill, overrideBlock, unblock, unblockBlock, PARTIES, polarization, policyReaction, resolveEvent, restraint, scandalRisk, SCENARIOS, soothe, sootheBlock,
+  AXES, changeSystem, isCohabiting, reformVotes, systemBlock, systemOf, SYSTEMS, canSoothe, collapseOdds, collapseRisk, CONFIG, countVotes, createGame, dealVotes, effectiveAbility, eventChoices, extraVotes, FACTION_IDS, FACTIONS, groupEntries, groupsIn, billLine, changeVotes, peopleOptions, totalSeats, BLOCS, isCampaign, LOBBY, LOBBY_IDS, lobbyBlock, lobbyFor,
+  lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, overrideBill, overrideBlock, unblock, unblockBlock, polarization, policyReaction, resolveEvent, restraint, scandalRisk, SCENARIOS, soothe, sootheBlock,
 } from '../engine';
 import type { GameState, GroupId, MinisterId, Policy, Tier } from '../engine';
 import { groupPortrait, ministerPortrait, policyScene, scenePicture } from './art';
@@ -12,7 +12,7 @@ import { INCIDENTS, POLICY_BY_ID } from './content';
 import { campaignPanel, trend } from './election';
 import { CRISIS_TEXT, eventText, LOBBY_TEXT, outcomeParts } from './events-text';
 import { hemicycle } from './hemicycle';
-import { directionText, GROUP_NAMES, leanText, MINISTER_NAMES, monthText, partyName, SHORT_NAMES, signed, STAT_NAMES, SYSTEM_NAMES, TIER_NAMES } from './labels';
+import { blocName, directionText, GROUP_NAMES, leanText, MINISTER_NAMES, monthText, SHORT_NAMES, signed, STAT_NAMES, SYSTEM_NAMES, TIER_NAMES } from './labels';
 import { pressPanel } from './press';
 import { polarizationRadar } from './radar';
 import { regionPanel } from './regions';
@@ -82,12 +82,12 @@ function faces(groups: GroupId[], like: boolean): HTMLElement | false {
 
 export function policyCard(state: GameState, policy: Policy, chosen: boolean, toggle: (id: string) => boolean): HTMLElement {
   const treasury = policy.effects.treasury ?? 0;
-  const likes = GROUPS.filter((g) => policyReaction(policy, g, state.groups[g]) > 0);
-  const dislikes = GROUPS.filter((g) => policyReaction(policy, g, state.groups[g]) < 0);
+  const likes = groupEntries(state.groups).filter(([g, x]) => policyReaction(policy, g, x) > 0).map(([g]) => g);
+  const dislikes = groupEntries(state.groups).filter(([g, x]) => policyReaction(policy, g, x) < 0).map(([g]) => g);
   const office = MINISTER_OF[policy.category] ?? 'justice';
   const minister = state.politics?.cabinet[office];
   const risky = scandalRisk(state, policy) >= 0.06;
-  const votes = policy.tier === 'measure' ? null : { n: Math.floor(countVotes(policy, state.parties) + extraVotes(state, policy)), need: CONFIG.threshold[policy.tier] };
+  const votes = policy.tier === 'measure' ? null : { n: Math.floor(countVotes(policy, state.parties) + extraVotes(state, policy)), need: billLine(state.parties, policy.tier) };
   const card = h('button', {
     type: 'button', class: `card t-${policy.crisis ? 'urgent' : policy.tier}`, 'aria-pressed': String(chosen), 'data-id': policy.id,
     onclick: () => toggle(policy.id),
@@ -180,55 +180,58 @@ function systemPart({ state, update }: Desk): HTMLElement | null {
       const block = systemBlock(state, id);
       const why = block && { same: '目前的政體', wait: `${monthText(systemUntil)}以後才能再改`, capital: '政治資本不足', votes: '票數不夠', unavailable: '現在不能修憲' }[block];
       return h('li', null, h('button', { type: 'button', id: `system-${id}`, disabled: block !== null, onclick: () => update(changeSystem(state, id)) },
-        h('strong', null, SYSTEM_NAMES[id], h('span', { class: 'gain' }, `要 ${CONFIG.systems.votes[id]} 席`)), h('span', { class: 'note' }, SYSTEM_TEXT[id].note), why && h('span', { class: block === 'same' ? 'ok' : 'no' }, why)));
+        h('strong', null, SYSTEM_NAMES[id], h('span', { class: 'gain' }, `要 ${changeVotes(state, id)} 席`)), h('span', { class: 'note' }, SYSTEM_TEXT[id].note), why && h('span', { class: block === 'same' ? 'ok' : 'no' }, why)));
     })));
 }
 
 export function parliamentPanel(desk: Desk, redraw: () => void): HTMLElement {
   const { state, view, update } = desk;
   const bills = state.proposals.flatMap((id) => POLICY_BY_ID.get(id) ?? []).filter((p) => p.tier !== 'measure');
-  const seats = Object.fromEntries(PARTIES.map((p) => [p, state.parties[p].seats])) as Record<(typeof PARTIES)[number], number>;
+  const seats = state.parties;
   const head = h('h2', null, '國會表決與遊說');
   if (bills.length === 0) return h('section', { class: 'sheet' }, head, hemicycle(seats), overrideList(desk), systemPart(desk), h('p', { class: 'finding' }, isCampaign(state) ? '競選期間國會休會。' : '這個月沒有需要表決的法案。'));
+  const seatTotal = totalSeats(state.parties);
+  /** 票數換成國會寬度的百分比 */
+  const pct = (n: number) => `${(n / seatTotal) * 100}%`;
   const bill = bills.find((p) => p.id === view.bill) ?? bills.find((p) => view.picked.has(p.id)) ?? bills[0];
-  const need = CONFIG.threshold[bill.tier as 'law' | 'reform'];
+  const need = billLine(state.parties, bill.tier as 'law' | 'reform');
   const decree = state.politics?.deals[bill.id]?.includes('decree');
-  const total = (p: Policy) => Math.min(100, Math.max(0, countVotes(p, state.parties) + extraVotes(state, p)));
+  const total = (p: Policy) => Math.min(seatTotal, Math.max(0, countVotes(p, state.parties) + extraVotes(state, p)));
   const votes = total(bill);
   const passes = decree || votes >= need;
   const extra = extraVotes(state, bill);
   const dealt = dealVotes(state, bill);
   const forecast = decree ? '以命令通過' : isBlind() ? guess(Math.floor(votes) - need) : passes ? `預估 ${Math.floor(votes)} 票，會通過` : `預估 ${Math.floor(votes)} 票，還差 ${Math.ceil(need - votes)} 票`;
   const bar = h('div', { class: 'vote-bar', role: 'img', 'aria-label': `預估 ${Math.floor(votes)} 票，門檻 ${need} 票` });
-  for (const p of PARTIES) {
+  for (const p of BLOCS) {
     const part = h('span', { class: `s-${p}` });
-    part.style.width = `${countVotes(bill, state.parties, [p])}%`;
+    part.style.width = pct(countVotes(bill, state.parties, [p]));
     bar.append(part);
   }
   if (extra > 0) {
     const part = h('span', { class: 'lobbied' });
-    part.style.width = `${extra}%`;
+    part.style.width = pct(extra);
     bar.append(part);
   } else if (extra < 0) {
     const part = h('span', { class: 'lost' });
-    part.style.left = `${votes}%`;
-    part.style.width = `${-extra}%`;
+    part.style.left = pct(votes);
+    part.style.width = pct(-extra);
     bar.append(part);
   }
   const line = h('i', null);
-  line.style.left = `${need}%`;
+  line.style.left = pct(need);
   bar.append(line);
   const lobbies = LOBBY_IDS.filter((id) => !['regime', 'unavailable'].includes(lobbyBlock(state, bill, id) ?? ''));
   return h('section', { class: 'sheet parliament' }, head,
     h('div', { class: 'bill-tabs', role: 'group', 'aria-label': '選擇要遊說的法案' }, bills.map((p) => {
       const n = Math.floor(total(p));
-      const ok = n >= CONFIG.threshold[p.tier as 'law' | 'reform'];
+      const ok = n >= billLine(state.parties, p.tier as 'law' | 'reform');
       return h('button', { type: 'button', class: 'chip', id: `bill-${p.id}`, 'aria-pressed': String(p === bill), onclick: () => { view.bill = p.id; redraw(); } },
-        p.title, h('small', { class: ok ? 'ok' : 'no' }, isBlind() ? guess(n - CONFIG.threshold[p.tier as 'law' | 'reform']) : `${n} 票`), view.picked.has(p.id) && h('small', null, '已選'));
+        p.title, h('small', { class: ok ? 'ok' : 'no' }, isBlind() ? guess(n - billLine(state.parties, p.tier as 'law' | 'reform')) : `${n} 票`), view.picked.has(p.id) && h('small', null, '已選'));
     })),
     h('div', { class: 'tally' }, h('span', null, `門檻 ${need} 票`), h('strong', { class: passes ? 'ok' : 'no' }, forecast)),
     !isBlind() && bar,
-    !isBlind() && h('ul', { class: 'party-votes' }, PARTIES.map((p) => h('li', { class: `s-${p}` }, h('span', null, partyName(p)),
+    !isBlind() && h('ul', { class: 'party-votes' }, BLOCS.filter((p) => state.parties[p].seats > 0).map((p) => h('li', { class: `s-${p}` }, h('span', null, blocName(state.parties, p)),
       h('strong', null, `${Math.round(countVotes(bill, state.parties, [p]))} / ${state.parties[p].seats}`)))),
     boycottNote(desk, bill),
     state.politics && factionList(desk, bill),
@@ -268,10 +271,10 @@ function upcoming(state: GameState): HTMLElement {
 }
 
 export function societyPanel({ state, update }: Desk): HTMLElement[] {
-  const start = createGame({ seed: 0, shares: Object.fromEntries(GROUPS.map((g) => [g, state.groups[g].share])) as Record<GroupId, number> });
+  const start = createGame({ seed: 0, ...peopleOptions(state.groups) });
   const [now, then] = [polarization(state), polarization(start)];
-  const [x, y] = AXES.map((axis) => GROUPS.reduce((sum, g) => sum + state.groups[g].share * state.groups[g].lean[axis], 0) / 100);
-  const angry = GROUPS.filter((g) => state.groups[g].support < CONFIG.protest.riskBelow);
+  const [x, y] = AXES.map((axis) => groupEntries(state.groups).reduce((sum, [, g]) => sum + g.share * g.lean[axis], 0) / 100);
+  const angry = groupsIn(state.groups).filter((g) => state.groups[g]!.support < CONFIG.protest.riskBelow);
   const unrest = state.politics?.unrest ?? [];
   const line = trend(state);
   return [
@@ -279,8 +282,7 @@ export function societyPanel({ state, update }: Desk): HTMLElement[] {
       unrest.map((u) => h('p', { class: 'warning' }, `${GROUP_NAMES[u.group]}還在街頭，信任與穩定每月各 −1，到${monthText(u.until)}為止。`)),
       h('p', { class: angry.length > 0 ? 'no' : 'finding' }, angry.length > 0
         ? `${angry.map((g) => GROUP_NAMES[g]).join('、')}的支持度太低，隨時可能上街。` : '目前沒有群體瀕臨抗爭。'),
-      h('ul', { class: 'thermo' }, GROUPS.map((g) => {
-        const { support } = state.groups[g];
+      h('ul', { class: 'thermo' }, groupEntries(state.groups).map(([g, { support }]) => {
         return h('li', null, groupPortrait(g, support), h('span', { class: 'name' }, GROUP_NAMES[g]), h('strong', null, supportText(support)),
           meter(support, support < CONFIG.protest.certainBelow ? 'bad' : support < 45 ? 'warn' : 'good'));
       })),

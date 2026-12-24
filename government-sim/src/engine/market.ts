@@ -62,7 +62,7 @@ export function updateMarket(state: GameState, enacted: Policy[], news: News[]):
     apply(state, { reactions: { labor: -anger, youth: -anger } }, 'gap');
     // 差距大時，兩邊的立場加速遠離。
     for (const [g, push] of [['labor', -1], ['youth', -1], ['business', 1]] as const) {
-      const { lean: l } = state.groups[g];
+      const { lean: l } = state.groups[g]!;
       l.economy = Math.min(CONFIG.leanLimit, Math.max(-CONFIG.leanLimit, l.economy + push * anger));
     }
   }

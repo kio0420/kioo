@@ -1,5 +1,5 @@
 import { h } from '../../../src/ui/dom';
-import { CONFIG, enforcement, GROUPS, policyReaction } from '../engine';
+import { CONFIG, enforcement, groupsIn, policyReaction, reactionOf } from '../engine';
 import type { GameState, GroupId, StatId } from '../engine';
 import { groupPortrait, policyScene, statIcon } from '../ui/art';
 import { isBlind, statText, supportText } from '../ui/blind';
@@ -48,10 +48,11 @@ function statPart(state: GameState, stat: StatId, { select }: InspectorHooks): H
 }
 
 function groupPart(state: GameState, g: GroupId, { select }: InspectorHooks): HTMLElement[] {
-  const { support, share, lean } = state.groups[g];
-  const laws = Object.entries(state.politics!.laws).filter(([, law]) => law.reactions[g]);
-  const list = (sign: number) => bars(laws.filter(([, law]) => law.reactions[g]! * sign > 0).map(([id, law]) => ({ name: sourceName(id), n: law.reactions[g]!, art: art(id), go: () => select({ kind: 'law', id }) })), '沒有。');
-  const cards = state.proposals.flatMap((id) => POLICY_BY_ID.get(id) ?? []).map((p) => ({ p, n: policyReaction(p, g, state.groups[g]) })).filter(({ n }) => n !== 0);
+  const group = state.groups[g]!;
+  const { support, share, lean } = group;
+  const laws = Object.entries(state.politics!.laws).filter(([, law]) => reactionOf(law.reactions, g));
+  const list = (sign: number) => bars(laws.filter(([, law]) => reactionOf(law.reactions, g) * sign > 0).map(([id, law]) => ({ name: sourceName(id), n: reactionOf(law.reactions, g), art: art(id), go: () => select({ kind: 'law', id }) })), '沒有。');
+  const cards = state.proposals.flatMap((id) => POLICY_BY_ID.get(id) ?? []).map((p) => ({ p, n: policyReaction(p, g, group) })).filter(({ n }) => n !== 0);
   return [h('div', { class: 'who' }, groupPortrait(g, support), h('div', null, h('h2', null, GROUP_NAMES[g]), h('strong', { class: 'huge' }, supportText(support)))),
     meter(support, support < CONFIG.protest.certainBelow ? 'bad' : support < 45 ? 'warn' : 'good'),
     ...(support < CONFIG.protest.riskBelow ? [h('p', { class: 'no' }, support < CONFIG.protest.certainBelow ? '下個月一定會上街。' : '隨時可能上街。')] : []),
@@ -64,11 +65,11 @@ function groupPart(state: GameState, g: GroupId, { select }: InspectorHooks): HT
 function overview(state: GameState): HTMLElement[] {
   const laws = Object.keys(state.politics!.laws).length;
   const strength = enforcement(state);
-  const worst = [...GROUPS].sort((a, b) => state.groups[a].support - state.groups[b].support)[0];
+  const worst = groupsIn(state.groups).sort((a, b) => state.groups[a]!.support - state.groups[b]!.support)[0];
   const orders = Object.keys(state.politics!.orders);
   return [h('h2', null, '全國概況'),
     h('p', null, `施行中的法律 ${laws} 項${strength < 1 ? `，超過 ${CONFIG.laws.capacity} 項，每項只剩 ${Math.round(strength * 100)}% 的影響` : ''}。`),
-    h('p', null, `${GROUP_NAMES[worst]}對你最不滿${isBlind() ? '' : `，支持度 ${Math.round(state.groups[worst].support)}`}。`),
+    h('p', null, `${GROUP_NAMES[worst]}對你最不滿${isBlind() ? '' : `，支持度 ${Math.round(state.groups[worst]!.support)}`}。`),
     ...(orders.length > 0 ? [h('p', { class: 'ok' }, `月底會調整：${orders.map(sourceName).join('、')}。`)] : []),
     h('h3', null, '操作'),
     h('ul', { class: 'tips' }, [

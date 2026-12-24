@@ -7,13 +7,15 @@ import { createIndustry, updateIndustry } from './industry';
 import { createRegions, updateRegions } from './regions';
 import { createPress, updatePress } from './press';
 import { allies, createWorld, hostile, updateWorld } from './world';
-import { isCohabiting, systemOf, systemVotes, updateSystem } from './systems';
+import { isCohabiting, ruleOf, systemVotes, updateSystem } from './systems';
+import { charterOf, majorityOf, scaleVotes, shiftSeats, totalSeats } from './parliament';
+import { armySupport, reactionOf } from './people';
 import { storyChoices, tellStory } from './stories';
 import { nextRandom } from './rng';
 import { conditionHolds } from './schedule';
 import { collapseOdds } from './livelihood';
 import { policyReaction } from './settle';
-import { GROUPS, STATS } from './types';
+import { groupEntries, groupsIn, STATS } from './types';
 import type {
   Change, CrisisId, GameState, GroupId, Incident, LobbyId, Minister, MinisterId, News, Outcome, PendingEvent, Policy, Politics, Regime,
 } from './types';
@@ -49,7 +51,7 @@ export function appoint(state: GameState): Minister {
 export function politicsExtras(state: GameState): Pick<Politics, 'laws' | 'orders' | 'system' | 'systemUntil' | 'cohabiting' | 'industry' | 'boycott' | 'press' | 'world' | 'regions' | 'rejected' | 'overrides' | 'suit' | 'grievance' | 'party' | 'bulletins'> {
   return {
     laws: {}, orders: {}, press: createPress(), world: createWorld(), regions: createRegions(state), system: 'cabinet', systemUntil: 0, cohabiting: false, industry: createIndustry(), boycott: null, rejected: [], overrides: [], suit: null, party: null, bulletins: [],
-    grievance: Object.fromEntries(GROUPS.map((g) => [g, 0])) as Record<GroupId, number>,
+    grievance: Object.fromEntries(groupsIn(state.groups).map((g) => [g, 0])),
   };
 }
 
@@ -107,9 +109,9 @@ export function apply(state: GameState, outcome: Outcome, source: string): void 
     state.stats[s] = Math.min(100, Math.max(s === 'treasury' ? -Infinity : 0, state.stats[s] + delta));
     note('stat', s, delta);
   }
-  for (const g of GROUPS) {
-    const delta = outcome.reactions?.[g] ?? 0;
-    state.groups[g].support = Math.min(100, Math.max(0, state.groups[g].support + delta));
+  for (const [g, x] of groupEntries(state.groups)) {
+    const delta = reactionOf(outcome.reactions, g);
+    x.support = Math.min(100, Math.max(0, x.support + delta));
     note('support', g, delta);
   }
   for (const [tag, multiplier] of Object.entries(outcome.eventWeight ?? {})) {
@@ -139,17 +141,18 @@ export const LOBBY_IDS = Object.keys(LOBBY) as LobbyId[];
 
 /** 全國對一張政策卡的加權反應。 */
 export const publicAppeal = (state: GameState, policy: Policy) =>
-  GROUPS.reduce((sum, g) => sum + (state.groups[g].share * policyReaction(policy, g, state.groups[g])) / 100, 0);
+  groupEntries(state.groups).reduce((sum, [g, x]) => sum + (x.share * policyReaction(policy, g, x)) / 100, 0);
 
 /** 動員民意只有在多數人支持這張法案時才有用，否則會幫倒忙。 */
-export const lobbyVotes = (state: GameState, policy: Policy, id: LobbyId) =>
-  (id === 'rally' && publicAppeal(state, policy) <= 0 ? -LOBBY.rally.votes : LOBBY[id].votes + (id === 'decree' || !state.leader ? 0 : LEADERS[state.leader].lobbyVotes ?? 0));
+export const lobbyVotes = (state: GameState, policy: Policy, id: LobbyId) => scaleVotes(state.parties,
+  id === 'rally' && publicAppeal(state, policy) <= 0 ? -LOBBY.rally.votes : LOBBY[id].votes + (id === 'decree' || !state.leader ? 0 : LEADERS[state.leader].lobbyVotes ?? 0));
 
 /** 遊說換來的票，加上各派系的意外票數，扣掉委員會杯葛流失的票。表決與預估都用這個數字。 */
-export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy) + (state.politics?.boycott === policy.id ? CONFIG.committee.votes : 0) + systemVotes(state);
+export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy)
+  + (state.politics?.boycott === policy.id ? scaleVotes(state.parties, CONFIG.committee.votes) : 0) + systemVotes(state, policy.tier);
 
 export const dealVotes = (state: GameState, policy: Policy) =>
-  (state.politics?.deals[policy.id] ?? []).reduce((sum, id) => sum + lobbyVotes(state, policy, id), 0) + (state.politics?.overrides.includes(policy.id) ? CONFIG.court.overrideVotes : 0);
+  (state.politics?.deals[policy.id] ?? []).reduce((sum, id) => sum + lobbyVotes(state, policy, id), 0) + (state.politics?.overrides.includes(policy.id) ? scaleVotes(state.parties, CONFIG.court.overrideVotes) : 0);
 
 export function lobbyBlock(state: GameState, policy: Policy, id: LobbyId): 'done' | 'capital' | 'regime' | 'unavailable' | null {
   const { politics } = state;
@@ -177,6 +180,8 @@ export interface EventChoice { id: string; capital?: number; outcome: Outcome; e
 
 const PROTEST_COST: Record<GroupId, Outcome['effects']> = {
   labor: { economy: -2 }, middle: { trust: -1 }, youth: { stability: -2 }, rural: { stability: -1 }, public: { stability: -2 }, business: { economy: -3 },
+  military: { stability: -3 }, civil: { stability: -1, economy: -1 }, elderly: { trust: -1 }, migrant: { economy: -1, stability: -1 },
+  indigenous: { stability: -1, trust: -1 }, faith: { stability: -2 }, smallbiz: { economy: -2 }, tech: { economy: -2 }, medical: { stability: -2 }, fisher: { economy: -1, stability: -1 },
 };
 
 /** 一個事件有哪些選擇。 */
@@ -203,7 +208,7 @@ export function eventChoices(state: GameState, event: PendingEvent, incidents: I
   if (event.kind === 'story') return storyChoices(state, event).map(({ id, capital, outcome }) => ({ id, outcome, ...(capital ? { capital } : {}) }));
   const { group } = event;
   const bonus = state.leader ? LEADERS[state.leader].talkBonus ?? 0 : 0;
-  const others = GROUPS.filter((g) => g !== group && state.groups[g].support >= 45);
+  const others = groupsIn(state.groups).filter((g) => g !== group && state.groups[g]!.support >= 45);
   return [
     { id: 'talk', ...(bonus > 0 ? {} : { capital: 1 }), outcome: { effects: { treasury: -4 }, reactions: { [group]: 7 + bonus, ...(others.length > 0 ? { [others[0]]: -1 } : {}) } } },
     { id: 'ignore', effect: 'unrest', outcome: { effects: { ...PROTEST_COST[group], trust: -2 } } },
@@ -243,7 +248,7 @@ export function resolveEvent(previous: GameState, index: number, choiceId: strin
     if (choice.effect === 'unrest') politics.unrest.push({ group: event.group, until: state.month + CONFIG.protest.unrestMonths });
     if (choice.effect === 'crackdown') {
       // 鎮壓讓這個群體的立場更極端，幾個月後反撲。
-      const { lean } = state.groups[event.group];
+      const { lean } = state.groups[event.group]!;
       const push = CONFIG.protest.radicalize;
       lean.economy = Math.max(-100, Math.min(100, lean.economy + (lean.economy >= 0 ? push : -push)));
       lean.authority = Math.max(-100, lean.authority - push);
@@ -258,16 +263,16 @@ export function resolveEvent(previous: GameState, index: number, choiceId: strin
 // ---- 極化 ----
 
 /** 各群體離全國平均立場多遠（0 到約 140）。 */
-export function groupDistance(state: GameState): Record<GroupId, number> {
-  const mean = (axis: 'economy' | 'authority') => GROUPS.reduce((sum, g) => sum + state.groups[g].share * state.groups[g].lean[axis], 0) / 100;
+export function groupDistance(state: GameState): Partial<Record<GroupId, number>> {
+  const mean = (axis: 'economy' | 'authority') => groupEntries(state.groups).reduce((sum, [, g]) => sum + g.share * g.lean[axis], 0) / 100;
   const [x, y] = [mean('economy'), mean('authority')];
-  return Object.fromEntries(GROUPS.map((g) => [g, Math.hypot(state.groups[g].lean.economy - x, state.groups[g].lean.authority - y)])) as Record<GroupId, number>;
+  return Object.fromEntries(groupEntries(state.groups).map(([id, g]) => [id, Math.hypot(g.lean.economy - x, g.lean.authority - y)]));
 }
 
 /** 社會極化指數：依人口加權的平均距離。 */
 export function polarization(state: GameState): number {
   const distance = groupDistance(state);
-  return GROUPS.reduce((sum, g) => sum + state.groups[g].share * distance[g], 0) / 100;
+  return groupEntries(state.groups).reduce((sum, [g, x]) => sum + x.share * (distance[g] ?? 0), 0) / 100;
 }
 
 // ---- 危機 ----
@@ -294,7 +299,7 @@ export function afterEnacted(state: GameState, enacted: Policy[], news: News[]):
     const minister = MINISTER_OF[policy.category];
     for (const id of politics.deals[policy.id] ?? []) if (LOBBY[id].onPass) apply(state, LOBBY[id].onPass!, `lobby-${id}`);
     if (random(state) < bungleRisk(state, policy)) {
-      const fans = GROUPS.filter((g) => (policy.reactions[g] ?? 0) > 0);
+      const fans = groupsIn(state.groups).filter((g) => reactionOf(policy.reactions, g) > 0);
       apply(state, { effects: { treasury: -1, trust: -1 }, reactions: Object.fromEntries(fans.map((g) => [g, -1])) }, 'bungle');
       news.push({ type: 'bungle', minister, policy: policy.id });
     }
@@ -381,11 +386,11 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   politics.probes = politics.probes.filter((p) => p.due > next);
 
   const heat = 1 + Math.max(0, polarization(state) - CONFIG.protest.calmPolarization) / 40;
-  const angry = GROUPS.filter((g) => state.groups[g].share > 0 && next >= (politics.quietUntil[g] ?? 0)).filter((g) => {
-    const { support } = state.groups[g];
+  const angry = groupsIn(state.groups).filter((g) => state.groups[g]!.share > 0 && next >= (politics.quietUntil[g] ?? 0)).filter((g) => {
+    const { support } = state.groups[g]!;
     const chance = support < CONFIG.protest.certainBelow ? 1 : support < CONFIG.protest.riskBelow ? CONFIG.protest.risk * heat : 0;
     return random(state) < chance;
-  }).sort((a, b) => state.groups[a].support - state.groups[b].support);
+  }).sort((a, b) => state.groups[a]!.support - state.groups[b]!.support);
   // 自由與穩定同時低落時，學生會先上街。
   const boiling = state.stats.liberty < CONFIG.protest.boiling && state.stats.stability < CONFIG.protest.boiling && next >= (politics.quietUntil.youth ?? 0);
   const group = angry[0] ?? (boiling ? 'youth' : null);
@@ -414,6 +419,7 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
     news.push({ type: 'crisis-start', id });
   }
 
+  recall(state);
   tellStory(state);
 
   const free = incidents.filter((x) => !politics.seen.includes(x.id) && (!x.if || conditionHolds(x.if, state.stats)));
@@ -434,15 +440,25 @@ export function collapseRisk(state: GameState): 'coup' | 'revolution' | null {
   const { coup, revolution, warnWithin } = CONFIG.collapse;
   if (!state.politics) return null;
   const { stability, trust } = state.stats;
-  if (!loyalArmy(state) && stability < coup.stability + warnWithin && state.groups.public.support < coup.army + warnWithin) return 'coup';
+  if (!loyalArmy(state) && stability < coup.stability + warnWithin && armySupport(state.groups) < coup.army + warnWithin) return 'coup';
   if (stability < revolution.stability + warnWithin && trust < revolution.trust + warnWithin) return 'revolution';
   const odds = collapseOdds(state);
   const top = Math.max(odds.coup, odds.revolution);
   return top < CONFIG.collapse.warnAt ? null : odds.coup >= odds.revolution ? 'coup' : 'revolution';
 }
 
-export const losesConfidence = (state: GameState) => state.politics !== null && !isCampaign(state) && systemOf(state) === 'cabinet'
-  && state.stats.trust < CONFIG.regime.confidenceTrust && campSeats(state.parties) < CONFIG.threshold.law;
+export const losesConfidence = (state: GameState) => state.politics !== null && !isCampaign(state) && ruleOf(state).confidence
+  && state.stats.trust < CONFIG.regime.confidenceTrust && campSeats(state.parties) < majorityOf(totalSeats(state.parties));
+
+/** 有罷免制度時，民怨高漲的選區會罷免執政黨議員，席次轉給最大在野黨。 */
+function recall(state: GameState): void {
+  const politics = state.politics!;
+  if (!charterOf(state).direct || state.stats.trust >= CONFIG.charter.recall.trust || state.parties.ruling.seats === 0) return;
+  if (random(state) >= CONFIG.charter.recall.chance) return;
+  const before = state.parties.ruling.seats;
+  shiftSeats(state, 'ruling', 'opposition', scaleVotes(state.parties, CONFIG.charter.recall.seats));
+  politics.bulletins.push({ type: 'bulletin', id: 'recall', name: String(before - state.parties.ruling.seats) });
+}
 
 /** 威權政體可以直接取消選舉。 */
 export function cancelElection(previous: GameState): GameState {

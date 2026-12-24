@@ -1,11 +1,12 @@
 import { CONFIG } from './config';
+import { seatScale } from './parliament';
 import { apply, random } from './politics';
 import type { GameState, Policy } from './types';
 import { alignment } from './vote';
 
 /** 委員會杯葛：在野黨席次越多、越不合立場，越可能把一張法案卡在委員會。 */
 export function rollBoycott(state: GameState, bills: Policy[]): string | null {
-  const foes = state.parties.opposition.seats + state.parties.minor.seats;
+  const foes = (state.parties.opposition.seats + state.parties.minor.seats) / seatScale(state.parties);
   let target: string | null = null;
   for (const bill of bills) {
     const against = alignment(bill, state.parties.opposition.lean, 10) < 0;
