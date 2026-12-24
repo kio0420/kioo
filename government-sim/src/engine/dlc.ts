@@ -1,10 +1,17 @@
 import type { DlcId } from './types';
 
 /**
- * 七個 DLC（設計見「政府模擬器 六大 DLC 設計初稿」）。目前只在開局第四步勾選、記進存檔、改變封面，
- * 玩法還沒做；之後每個 DLC 會在 src/engine/dlc/ 各有一個檔案。
+ * 七個 DLC（設計見「政府模擬器 六大 DLC 設計初稿」）。開局第四步勾選，每個 DLC 在 src/engine/dlc/ 有一個檔案。
+ * 還沒做好的 DLC 只記進存檔、改變封面。
  */
 export const DLC_IDS: DlcId[] = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office'];
+/** 已經可以玩的 DLC。 */
+export const PLAYABLE_DLC: DlcId[] = ['diplomacy'];
+/** 每月結算的順序：情報最先，因為它決定其他 DLC 看得到多少；政黨最後，因為它要讀所有變化來出招。 */
+export const DLC_ORDER: DlcId[] = ['office', 'intel', 'diplomacy', 'arms', 'war', 'culture', 'rivalry'];
+
+/** 這一局有沒有開這個 DLC。只有政治模式、而且已經做好的 DLC 才算。 */
+export const dlcOn = (state: { politics: unknown; dlc?: DlcId[] }, id: DlcId) => state.politics !== null && Boolean(state.dlc?.includes(id)) && PLAYABLE_DLC.includes(id);
 
 /** 開局畫面的三個預設組合。 */
 export const DLC_PRESETS: Record<'all' | 'world' | 'home', DlcId[]> = {

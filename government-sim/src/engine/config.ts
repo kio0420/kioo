@@ -144,6 +144,43 @@ export const CONFIG = {
     exposeScale: 160,
   },
   world: { dealAt: 60, dealBreaks: 40, allyAt: 72, hostileAt: 30, drift: 0.05, visit: 9, jealous: 4 },
+  /** 各 DLC 的數值，見 src/engine/dlc/。 */
+  dlc: {
+    /** 每月 10 張提案裡，DLC 卡最多幾張：措施、法案、改革各自的上限 */
+    cards: { total: 3, measure: 2, law: 1, reform: 1 },
+    diplomacy: {
+      startPrestige: 50, startEmbassies: 18,
+      /** 每月斷交的基本機率、每個敵視強權加多少、聲望低於 lowPrestige 時每差一點加多少 */
+      poach: { base: 0.008, perHostile: 0.006, lowPrestige: 45, perPoint: 0.001, cascade: 0.03, fade: 0.85, lockHalves: 0.5, hallstein: 0.7 },
+      /** 聲望高於 gainAbove 時每多一點，每月多一國建交的機率 */
+      gain: { above: 60, per: 1 / 1500 },
+      prestigeSettle: 0.04,
+      /** 強權換領導人：任期月數下限與隨機加長的範圍 */
+      leaderTerm: [36, 24] as const,
+      /** 新領導人和原本看重同一件事的機率 */
+      leaderKeep: 0.5,
+      /** 新領導人看重的事和強權本性不同時，關係往新目標移動的比例 */
+      focusPull: 0.03,
+      tieSettle: 0.02, tieNoise: 6, summitTie: 70, summitChance: 0.04,
+      sanction: { chance: 0.06, endAt: 45, effects: { economy: -0.35, treasury: -0.4 }, reactions: { business: -0.25, labor: -0.1 } },
+      embargo: { chance: 0.025, months: 6, inflation: 0.35, economy: -0.3, diversified: 0.45 },
+      /** 盟約每一級：每月與盟主關係、危機時援助機率、被拖下水的機率 */
+      pact: { relation: 0.2, rival: 0.1, aid: 0.3, entrap: 0.012 },
+      exposure: { fade: 2, lieAt: 60, lieChance: 0.08, leakAt: 85, leakChance: 0.1 },
+      /** 干涉行動的基本成功率（O'Rourke：隱蔽約四成、公開約六成七） */
+      ops: { coup: 0.35, landing: 0.2, storm: 0.7, invasion: 0.75, nofly: 0.55, invite: 0.6 } as Record<string, number>,
+      /** 禁航區要國際聲望夠高才拿得到授權 */
+      noflyPrestige: 55,
+      hatredPerMonth: 1.5, puppetDrift: 0.15,
+      occupation: { treasury: -0.8, stability: -0.4, settle: 0.05, rest: 30, quagmireMonths: 24, quagmireAt: 50, handoverBelow: 15 },
+      /** 援助換來的邦交，幾個月後受援國可能暴動 */
+      riot: { after: 24, gap: 45, chance: 0.05 },
+      cableChance: 0.006,
+      aidScandal: 0.3,
+      neighborVote: 36,
+      friendlyWin: 55,
+    },
+  },
   regions: {
     fade: 0.95, disaster: 0.07,
     /** 每月可以經營幾個選區 */

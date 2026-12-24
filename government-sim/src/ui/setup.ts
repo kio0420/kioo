@@ -2,7 +2,7 @@ import { h } from '../../../src/ui/dom';
 import {
   allocate, assignBlocs, averageSupport, AXES, buildParties, createGame, DEFAULT_CHARTER, DEFAULT_GROUPS, DLC_IDS, DLC_PAIRS, DLC_PRESETS, ELECTORAL_IDS, fitHundred,
   groupEntries, LEADERS, majorityOf, MAX_GROUPS, OPTIONAL_GROUPS, PARTY_RANGE, PARTY_SYSTEMS, peopleOf, POPULATION_PRESETS, LEADER_IDS, SCENARIO_IDS,
-  scaledSystem, SEAT_RANGE, startingGroup, SYSTEMS,
+  PLAYABLE_DLC, scaledSystem, SEAT_RANGE, startingGroup, SYSTEMS,
 } from '../engine';
 import type { Charter, DlcId, GameState, GroupId, LeaderId, PartyDraft, PartyId, PartySystemId, ScenarioId, SystemId } from '../engine';
 import { groupPortrait, nationScene, scenePicture } from './art';
@@ -331,7 +331,8 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
     type: 'button', class: 'option dlc-card', 'aria-pressed': 'false', id: `dlc-${id}`,
     onclick: () => { dlc = DLC_IDS.filter((x) => (x === id ? !dlc.includes(id) : dlc.includes(x))); drawDlc(); },
   }, h('span', { class: 'dlc-no', 'aria-hidden': 'true' }, String(i + 1)),
-  h('span', null, h('strong', null, DLC_NAMES[id]), h('span', null, DLC_LINES[id]), h('span', { class: 'pair' }, `建議搭配：${DLC_PAIRS[id].map((x) => DLC_NAMES[x]).join('、')}`))));
+  h('span', null, h('strong', null, DLC_NAMES[id], h('small', { class: PLAYABLE_DLC.includes(id) ? 'ready' : 'soon' }, PLAYABLE_DLC.includes(id) ? '可以玩' : '製作中')),
+    h('span', null, DLC_LINES[id]), h('span', { class: 'pair' }, `建議搭配：${DLC_PAIRS[id].map((x) => DLC_NAMES[x]).join('、')}`))));
   const dlcPresets: [string, DlcId[]][] = [['全部開啟', DLC_PRESETS.all], ['只開國際', DLC_PRESETS.world], ['只開國內', DLC_PRESETS.home], ['全部關閉', []]];
   const dlcPresetButtons = dlcPresets.map(([name, ids]) => h('button', { type: 'button', class: 'chip', onclick: () => { dlc = [...ids]; drawDlc(); } }, name));
   function drawDlc() {
@@ -432,7 +433,7 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
         h('button', { type: 'button', class: 'plain', id: 'reshuffle', onclick: () => { seed = newSeed(); drawCabinet(); } }, '換一批人選'))),
     h('div', { class: 'step-page' },
       h('section', { class: 'sheet' }, h('h2', null, '選 DLC'),
-        h('p', { class: 'hint' }, '每個 DLC 都能單獨開關，每多選一個，封面就多一樣東西。DLC 的玩法還在製作：現在勾選會記進存檔、改變封面，遊戲內容還不會變。'),
+        h('p', { class: 'hint' }, `每個 DLC 都能單獨開關，每多選一個，封面就多一樣東西。現在可以玩的是${PLAYABLE_DLC.map((x) => `「${DLC_NAMES[x]}」`).join('、')}，其他的還在製作：勾選會記進存檔、改變封面，遊戲內容還不會變。`),
         cover, h('div', { class: 'chips', role: 'group', 'aria-label': 'DLC 組合' }, dlcPresetButtons), dlcHint,
         h('div', { class: 'options dlc-list', role: 'group', 'aria-label': 'DLC' }, dlcButtons))),
   ];

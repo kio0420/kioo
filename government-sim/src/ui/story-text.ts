@@ -12,6 +12,12 @@ export const LEADER_TEXT: Record<LeaderId, { name: string; story: string; perk: 
   activist: { name: '街頭社運', story: '從帳篷區走進總理府，老闆們至今不接你的電話。', perk: '與抗議者對話不花政治資本，效果更好', scene: 'protest' },
   general: { name: '軍事將領', story: '脫下軍裝參選，學生總覺得你隨時會穿回去。', perk: '軍方不會政變，每月社會穩定 +0.5', scene: 'army' },
   boss: { name: '地方派系大老', story: '每個鄉鎮都有你的樁腳，每個樁腳都有一筆帳。', perk: '每次遊說多 2 票，但部長比較不清廉', scene: 'environment' },
+  diplomat: { name: '資深外交官', story: '駐外二十年，在三大強權的首都都有老朋友，在自己國家的菜市場沒有。', perk: '出訪效果多一半，三大強權開局關係 +6', scene: 'trade' },
+  judge: { name: '退休大法官', story: '寫過最有名的不同意見書，現在要自己被別人審查。', perk: '部長比較清廉', scene: 'court' },
+  tycoon: { name: '科技業董事長', story: '把車庫裡的公司做到上市，第一次發現國會不能用股份表決。', perk: '每月經濟 +0.3，但部長比較不清廉', scene: 'economy' },
+  unionist: { name: '工會領袖', story: '帶過全國最大的罷工，老闆們記得你，工人也記得你。', perk: '勞工不會上街抗議', scene: 'labor' },
+  heir: { name: '政治世家第三代', story: '祖父當過總理，父親當過議長，你從小在競選總部長大。', perk: '開局政治資本 +3，每次遊說多 1 票', scene: 'vote' },
+  scholar: { name: '大學教授', story: '在講台上教了三十年公共政策，現在要親手寫一次。', perk: '找來的部長能力比較高', scene: 'classroom' },
 };
 export const SYSTEM_TEXT: Record<SystemId, { note: string; scene: string }> = {
   cabinet: { note: '國會多數決定誰執政。失去信任又沒有多數，就會被倒閣。英國、日本。', scene: 'vote' },
@@ -31,6 +37,11 @@ export const SCENARIO_TEXT: Record<ScenarioId, { name: string; story: string; go
   farmland: { name: '破產邊緣的農業國', story: '欠債 20，近四成人口靠土地吃飯。', goal: '第 24 個月時，國庫 50 以上、農村支持度 50 以上', scene: 'environment' },
   divided: { name: '撕裂的社會', story: '選舉剛結束，兩邊的人已經不坐同一張餐桌。', goal: '第 36 個月時，六個群體的支持度都有 45', scene: 'protest' },
   frontier: { name: '兵臨城下', story: '鄰國集結部隊，國會有人要求戒嚴。', goal: '第 24 個月時，仍是自由民主，社會穩定 55 以上', scene: 'defense' },
+  isolation: { name: '斷交風暴', story: '兩個邦交國同一週改承認對手，三大強權都不接你的電話。', goal: '第 24 個月時，至少和兩個強權友好（關係 60 以上）', scene: 'trade' },
+  transition: { name: '解嚴之後', story: '戒嚴令剛解除，警總的檔案還鎖在地下室，報禁才開放一個月。', goal: '第 36 個月時，成為自由民主，信任 50 以上', scene: 'court' },
+  inflation: { name: '物價脫韁', story: '物價一年漲了 11%，薪水追不上便當的價格。', goal: '第 24 個月時，物價年增率 4% 以下，經濟 55 以上', scene: 'crash' },
+  aftershock: { name: '震後重建', story: '大地震才過三天，餘震不斷，半個國家還沒有電。', goal: '第 24 個月時，社會穩定 60 以上，經濟 55 以上', scene: 'quake' },
+  coalition: { name: '七拼八湊的聯合政府', story: '執政黨和友黨一樣大，友黨主席每天都在想要不要倒戈。', goal: '第 24 個月前，不提前改選，通過 6 張法案', scene: 'vote' },
 };
 
 export const ACHIEVEMENT_TEXT: Record<AchievementId, { name: string; note: string }> = {

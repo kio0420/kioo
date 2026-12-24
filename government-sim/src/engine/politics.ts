@@ -11,6 +11,7 @@ import { isCohabiting, ruleOf, systemVotes, updateSystem } from './systems';
 import { charterOf, majorityOf, scaleVotes, shiftSeats, totalSeats } from './parliament';
 import { armySupport, reactionOf } from './people';
 import { storyChoices, tellStory } from './stories';
+import { dlcChoices } from './dlc/core';
 import { nextRandom } from './rng';
 import { conditionHolds } from './schedule';
 import { collapseOdds } from './livelihood';
@@ -42,7 +43,7 @@ export function appoint(state: GameState): Minister {
   const pick = (list: string[]) => list[Math.floor(random(state) * list.length)];
   return {
     name: pick(SURNAMES) + pick(GIVEN), face: Math.floor(random(state) * 1000),
-    ability: between(state, CONFIG.cabinet.ability), settledFrom: 0, fame: 20,
+    ability: Math.min(100, between(state, CONFIG.cabinet.ability) + (state.leader ? LEADERS[state.leader].ability ?? 0 : 0)), settledFrom: 0, fame: 20,
     integrity: Math.max(0, between(state, CONFIG.cabinet.integrity) + (state.leader ? LEADERS[state.leader].integrity ?? 0 : 0)),
   };
 }
@@ -206,6 +207,7 @@ export function eventChoices(state: GameState, event: PendingEvent, incidents: I
     ];
   }
   if (event.kind === 'story') return storyChoices(state, event).map(({ id, capital, outcome }) => ({ id, outcome, ...(capital ? { capital } : {}) }));
+  if (event.kind === 'dlc') return dlcChoices(state, event).map(({ id, capital, outcome }) => ({ id, outcome, ...(capital ? { capital } : {}) }));
   const { group } = event;
   const bonus = state.leader ? LEADERS[state.leader].talkBonus ?? 0 : 0;
   const others = groupsIn(state.groups).filter((g) => g !== group && state.groups[g]!.support >= 45);
@@ -223,7 +225,8 @@ export function resolveEvent(previous: GameState, index: number, choiceId: strin
   const event = politics?.events[index];
   const choice = event && eventChoices(previous, event, incidents).find((c) => c.id === choiceId);
   if (!politics || !event || !choice) throw new Error('沒有這個事件或選項');
-  const source = event.kind === 'incident' ? `incident-${event.id}` : event.kind === 'story' ? `story-${event.id}-${choice.id}` : `${event.kind}-${choice.id}`;
+  const source = event.kind === 'incident' ? `incident-${event.id}` : event.kind === 'story' ? `story-${event.id}-${choice.id}`
+    : event.kind === 'dlc' ? `dlc-${event.dlc}-${event.id}-${choice.id}` : `${event.kind}-${choice.id}`;
   apply(state, choice.outcome, source);
   const owed = Math.max(0, (choice.capital ?? 0) - politics.capital);
   politics.capital = Math.max(0, politics.capital - (choice.capital ?? 0));
@@ -240,6 +243,7 @@ export function resolveEvent(previous: GameState, index: number, choiceId: strin
     politics.probes.push({ minister: event.minister, source: event.source, due: state.month + CONFIG.cabinet.probeMonths, diverted: true });
   }
   if (event.kind === 'story') storyChoices(previous, event).find((c) => c.id === choiceId)?.run?.(state);
+  if (event.kind === 'dlc') dlcChoices(previous, event).find((c) => c.id === choiceId)?.run?.(state);
   if (event.kind === 'revolt') {
     politics.factions[event.faction] = choice.effect === 'defy' ? 70 : CONFIG.factions.startAnger;
     if (choice.effect === 'expel') expel(state);
@@ -386,7 +390,8 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   politics.probes = politics.probes.filter((p) => p.due > next);
 
   const heat = 1 + Math.max(0, polarization(state) - CONFIG.protest.calmPolarization) / 40;
-  const angry = groupsIn(state.groups).filter((g) => state.groups[g]!.share > 0 && next >= (politics.quietUntil[g] ?? 0)).filter((g) => {
+  const calm = state.leader ? LEADERS[state.leader].calm : undefined;
+  const angry = groupsIn(state.groups).filter((g) => g !== calm && state.groups[g]!.share > 0 && next >= (politics.quietUntil[g] ?? 0)).filter((g) => {
     const { support } = state.groups[g]!;
     const chance = support < CONFIG.protest.certainBelow ? 1 : support < CONFIG.protest.riskBelow ? CONFIG.protest.risk * heat : 0;
     return random(state) < chance;

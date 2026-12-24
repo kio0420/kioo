@@ -5,7 +5,9 @@ import { makeGroups, peopleOf, reactionOf } from './people';
 import { inherit } from './legacy';
 import { LEADERS } from './leaders';
 import { createPolitics, startCrisis } from './politics';
-import { applyScenario, SCENARIOS } from './scenarios';
+import { applyScenario, applyScenarioPolitics, SCENARIOS } from './scenarios';
+import { createExt } from './dlc/core';
+import { POWERS, shiftRelation } from './world';
 import { groupEntries, groupsIn, STATS } from './types';
 import type { Charter, DlcId, GameState, GroupId, LeaderId, Legacy, PartyId, Policy, ScenarioId, SystemId } from './types';
 
@@ -25,7 +27,7 @@ export interface GameOptions {
   ruling?: number;
   /** 國會院數、選舉制度、公投與罷免 */
   charter?: Partial<Charter>;
-  /** 開局勾選的 DLC，玩法還沒做，只記在存檔裡 */
+  /** 開局勾選的 DLC；還沒做好的只記在存檔裡 */
   dlc?: DlcId[];
   /** 開啟部長、事件、危機與遊說；省略時是只有政策的簡化模式 */
   politics?: boolean;
@@ -111,6 +113,10 @@ export function createGame(options: GameOptions): GameState {
     if (options.charter && !scenario) state.politics.charter = { ...DEFAULT_CHARTER, ...options.charter };
     if (state.legacy) state.politics.market.gap = Math.round((state.politics.market.gap + options.legacy!.gap) / 2);
     if (scenario?.crisis) startCrisis(state, scenario.crisis, 1, 2);
+    if (options.scenario) applyScenarioPolitics(state, options.scenario);
+    const relations = options.leader ? LEADERS[options.leader].relations ?? 0 : 0;
+    for (const id of POWERS) shiftRelation(state, id, relations);
+    createExt(state);
   }
   return state;
 }

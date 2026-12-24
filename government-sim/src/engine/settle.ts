@@ -7,6 +7,7 @@ import { afterEnacted, extraVotes, losesConfidence, loyalArmy, prepareNextMonth,
 import { enactLaw, lawBurden, orderOutcome, removeLaw, restraint, standingEffects } from './laws';
 import { collapseOdds, livelihoodReactions, mixedSignals } from './livelihood';
 import { judgeScenario } from './scenarios';
+import { runDlc } from './dlc/core';
 import { conditionHolds, schedulePolicy } from './schedule';
 import { billLine, charterOf, totalSeats } from './parliament';
 import { armySupport, reactionOf } from './people';
@@ -214,6 +215,7 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
     for (const v of votes) if (!v.passed && state.politics.overrides.includes(v.policyId)) trustChanges.push({ delta: CONFIG.court.overrideFail.trust, source: 'override-failed' });
     recordVotes(state, votes, enacted);
     afterEnacted(state, enacted, news);
+    runDlc(state, { enacted, votes, picks, news });
   }
 
   // 6. 稅收（用月初的經濟）與赤字

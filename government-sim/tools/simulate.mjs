@@ -3,7 +3,8 @@
 //   node government-sim/tools/simulate.mjs [局數=300] [玩家名稱的開頭] [開局設定]
 // 開局設定可以是領導人或劇本的 id，也可以用逗號串起下列項目，例如 semi,parallel,seats-113,polarized,people-6,split,two-chambers,direct：
 //   政體 id（cabinet、semi、presparl…）、選舉制度 id（fptp、pr、parallel、mmp、sntv）、seats-席次、
-//   政黨體系 id（two、moderate、polarized、dominant）、people-加選幾種人群、split（拆分軍公教）、two-chambers、direct（公投與罷免）。
+//   政黨體系 id（two、moderate、polarized、dominant）、people-加選幾種人群、split（拆分軍公教）、two-chambers、direct（公投與罷免）、
+//   dlc-DLC id（例如 dlc-diplomacy，可以重複）、領導人或劇本的 id。只給 DLC 時，其餘用預設開局。
 // 只給一種玩家時可以同時開好幾個程式，比較快。
 
 import { createServer } from 'vite';
@@ -89,6 +90,11 @@ try {
     if (E.LEADER_IDS.includes(text)) return { leader: text };
     if (E.SCENARIO_IDS.includes(text)) return { scenario: text };
     const tokens = text.split(',');
+    const dlc = tokens.filter((t) => t.startsWith('dlc-')).map((t) => t.slice(4));
+    const leader = tokens.find((t) => E.LEADER_IDS.includes(t));
+    const scenario = tokens.find((t) => E.SCENARIO_IDS.includes(t));
+    const extras = { ...(dlc.length ? { dlc } : {}), ...(leader ? { leader } : {}), ...(scenario ? { scenario } : {}) };
+    if (tokens.every((t) => t.startsWith('dlc-') || t === leader || t === scenario)) return extras;
     const seats = Number(tokens.find((t) => t.startsWith('seats-'))?.slice(6) ?? 100);
     const parties = tokens.find((t) => t in E.PARTY_SYSTEMS) ?? 'moderate';
     const extra = Number(tokens.find((t) => t.startsWith('people-'))?.slice(7) ?? 0);
@@ -97,6 +103,7 @@ try {
       people: E.OPTIONAL_GROUPS.slice(0, extra), split: tokens.includes('split'),
       charter: { chambers: tokens.includes('two-chambers') ? 2 : 1, electoral: tokens.find((t) => E.ELECTORAL_IDS.includes(t)) ?? 'pr', direct: tokens.includes('direct') },
       ...(tokens.find((t) => E.SYSTEMS.includes(t)) ? { system: tokens.find((t) => E.SYSTEMS.includes(t)) } : {}),
+      ...extras,
     };
   };
   const options = parse(setup);
