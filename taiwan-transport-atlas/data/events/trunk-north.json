@@ -16,7 +16,7 @@
       {"type": "opened", "date": "1891", "precision": "year", "source_ids": ["S0001", "S0002"], "note": "S0001 作1891年10月（大稻埕至基隆全線竣工通車）。臺鐵表（S0004）基隆─臺北列建築1887、通車1891。"},
       {"type": "replaced", "date": "1898-02-13", "precision": "day", "source_ids": ["S0007", "S0002", "S0013"], "by": ["trunk-north-keelung-badu"], "note": "獅球嶺舊隧道段改走竹仔寮隧道。分段界點八堵為本資料的切分，來源僅指明隧道段。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D001"
   },
   {
     "id": "trunk-qing-badu-shuifanjiao",
@@ -35,7 +35,7 @@
       {"type": "opened", "date": "1891", "precision": "year", "source_ids": ["S0001", "S0002"], "note": "S0001 作1891年10月全線竣工通車。"},
       {"type": "replaced", "date": "1900", "precision": "year", "source_ids": ["S0002", "S0005"], "by": ["trunk-north-badu-xizhi"], "note": "來源指明改線處在五堵一帶；以八堵、水返腳為界是本資料的切分。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D001"
   },
   {
     "id": "trunk-qing-shuifanjiao-xikou",
@@ -54,7 +54,7 @@
       {"type": "opened", "date": "1889", "precision": "year", "source_ids": ["S0002"], "note": "S0002：1889年4月底營業至水返腳。S0001 只寫1889年東築至水返腳。"},
       {"type": "replaced", "date": "1902", "precision": "approx", "source_ids": ["S0005", "S0006"], "by": ["trunk-north-xizhi-taipei"], "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別切換日查無資料。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D001"
   },
   {
     "id": "trunk-qing-xikou-dadaocheng",
@@ -73,7 +73,7 @@
       {"type": "opened", "date": "1888", "precision": "year", "source_ids": ["S0002"], "note": "S0002 註1作光緒14年（1888）秋至錫口。S0001 只寫1888年完成大稻埕至錫口間路線。"},
       {"type": "replaced", "date": "1902", "precision": "approx", "source_ids": ["S0005", "S0006"], "by": ["trunk-north-xizhi-taipei"], "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別切換日查無資料。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D001"
   },
   {
     "id": "trunk-qing-dadaocheng-daleikeng",
@@ -102,7 +102,7 @@
       {"type": "opened", "date": "1889", "precision": "year", "source_ids": ["S0001", "S0013"], "note": "1889年底大稻埕至打類坑通車。S0001 與 S0013 文句近同，非獨立來源。"},
       {"type": "replaced", "date": "1901-08-25", "precision": "day", "source_ids": ["S0013", "S0008"], "by": ["trunk-north-taipei-taoyuan"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D001"
   },
   {
     "id": "trunk-qing-daleikeng-taoyuan",
@@ -131,7 +131,7 @@
       {"type": "opened", "date": "1891", "precision": "year", "source_ids": ["S0001", "S0013"], "note": "1891年經龜崙嶺至桃仔園。"},
       {"type": "replaced", "date": "1901-08-25", "precision": "day", "source_ids": ["S0013", "S0008"], "by": ["trunk-north-taipei-taoyuan"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D001"
   },
   {
     "id": "trunk-qing-taoyuan-zhongli",
@@ -159,7 +159,7 @@
       },
       {"type": "opened", "date": "1892", "precision": "year", "source_ids": ["S0001", "S0013"], "note": "S0001：「隔年再通至中壢」（承前句1891年）。本段是否改線來源不一：S0001 稱大致沿用清代路線，S0005 表1稱桃仔園、新車間亦採新線；本資料未設 replaced。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D001"
   },
   {
     "id": "trunk-qing-zhongli-yangmei",
@@ -198,7 +198,7 @@
         "date_basis": "1893 年有多個來源，包含三篇學術著作與臺鐵公司的沿革表；1894 年只見於一篇報紙專題（S0010），未說明依據。由總負責於 2026-12-24 裁定。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D001"
   },
   {
     "id": "trunk-qing-yangmei-hsinchu",
@@ -238,7 +238,7 @@
       },
       {"type": "replaced", "date": "1902", "precision": "approx", "source_ids": ["S0006", "S0001", "S0005"], "by": ["trunk-north-yangmei-hsinchu"], "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D001"
   },
   {
     "id": "trunk-north-keelung-badu",
@@ -258,7 +258,7 @@
       {"type": "rerouted", "date": "1898-02-13", "precision": "day", "source_ids": ["S0007", "S0002", "S0013"], "replaces": ["trunk-qing-keelung-badu"]},
       {"type": "double_tracked", "date": "1919", "precision": "approx", "source_ids": ["S0004"], "note": "臺鐵表的基隆—臺北全段雙線完成年（建築1912、通車1919），非本分段個別啟用日。S0007 稱竹仔寮第2代雙線隧道1923年另建，本段雙線完成年可能晚於1919。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-north-badu-xizhi",
@@ -287,7 +287,7 @@
       {"type": "rerouted", "date": "1900", "precision": "year", "source_ids": ["S0002", "S0005"], "replaces": ["trunk-qing-badu-shuifanjiao"]},
       {"type": "double_tracked", "date": "1919", "precision": "approx", "source_ids": ["S0004"], "note": "臺鐵表的基隆—臺北全段雙線完成年，非本分段個別啟用日。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-north-xizhi-taipei",
@@ -306,7 +306,7 @@
       {"type": "rerouted", "date": "1902", "precision": "approx", "source_ids": ["S0005", "S0006"], "replaces": ["trunk-qing-shuifanjiao-xikou", "trunk-qing-xikou-dadaocheng"]},
       {"type": "double_tracked", "date": "1919", "precision": "approx", "source_ids": ["S0004"], "note": "臺鐵表的基隆—臺北全段雙線完成年，非本分段個別啟用日。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-north-taipei-taoyuan",
@@ -324,7 +324,7 @@
       {"type": "opened", "date": "1901-08-25", "precision": "day", "source_ids": ["S0013", "S0008", "S0009"], "note": "S0009 只寫1901年。經艋舺、枋橋、樹林、山仔腳、鶯歌石至桃仔園。"},
       {"type": "rerouted", "date": "1901-08-25", "precision": "day", "source_ids": ["S0013", "S0008", "S0003", "S0001"], "replaces": ["trunk-qing-dadaocheng-daleikeng", "trunk-qing-daleikeng-taoyuan"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-north-yangmei-hsinchu",
@@ -342,6 +342,6 @@
       {"type": "opened", "date": "1902", "precision": "approx", "source_ids": ["S0006"], "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。"},
       {"type": "rerouted", "date": "1902", "precision": "approx", "source_ids": ["S0006", "S0001", "S0005"], "replaces": ["trunk-qing-yangmei-hsinchu"], "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   }
 ]

@@ -29,3 +29,9 @@ def test_every_source_is_used():
 def test_same_document_has_one_source_id():
     urls = [s["url"] for s in load("sources") if s["url"]]
     assert sorted(urls) == sorted(set(urls))
+
+
+def test_every_segment_has_a_dossier_and_every_dossier_is_used():
+    used = {s["dossier_id"] for s in load("events")}
+    assert None not in used
+    assert used == {d["id"] for d in load("dossiers")}

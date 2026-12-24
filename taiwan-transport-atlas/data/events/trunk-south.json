@@ -24,7 +24,7 @@
         "note": "起點為當時的打狗停車場。S0106 記 1908 年打狗驛南移（車站遷移，來源未說舊線路廢止，不建改線）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-south-tainan-shinei",
@@ -41,7 +41,7 @@
     "events": [
       {"type": "opened", "date": "1901", "precision": "year", "source_ids": ["S0006", "S0103"], "note": "臺南—新營庄（今新營）。S0006 作「台南-新營庄」，S0103 的表作「臺南到新豐」（照抄原表，未自行更正）。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-south-shinei-chiayi",
@@ -58,7 +58,7 @@
     "events": [
       {"type": "opened", "date": "1902-04-20", "precision": "day", "source_ids": ["S0109", "S0006", "S0103"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-south-chiayi-douliu",
@@ -75,7 +75,7 @@
     "events": [
       {"type": "opened", "date": "1903", "precision": "year", "source_ids": ["S0103", "S0006"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-south-douliu-changhua",
@@ -103,7 +103,7 @@
         "date_basis": "S0103（取自《臺灣總督府統計書》）、S0006、S0003 均記 1904 年通達彰化；S0110 說的是彰化驛站落成啟用，不是區間通車。由總負責於 2026-12-24 裁定。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-south-changhua-huludun",
@@ -120,7 +120,7 @@
     "events": [
       {"type": "opened", "date": "1905", "precision": "year", "source_ids": ["S0103", "S0006", "S0111"], "note": "葫蘆墩即今豐原。S0111 記第一代臺中車站建立於 1905 年 5 月（車站，非區間通車日）。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-south-hsinchu-zhonggang",
@@ -138,7 +138,7 @@
       {"type": "construction_start", "date": "1899", "precision": "year", "source_ids": ["S0004"], "note": "S0004「新竹─竹南」建築年份；中港即今竹南。"},
       {"type": "opened", "date": "1902", "precision": "year", "source_ids": ["S0103", "S0006"], "note": "S0004 同列的通車年份 1908 為整段完成年，非本區間分段通車。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-south-zhonggang-miaoli",
@@ -155,7 +155,7 @@
     "events": [
       {"type": "opened", "date": "1903", "precision": "year", "source_ids": ["S0103", "S0006"], "note": "來源表格作「中港到三叉河」1903 年；苗栗以南另有 S0002 的獨立日期，故分段。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-south-miaoli-sanchahe",
@@ -183,7 +183,7 @@
         "date_basis": "S0002 有明確通車日，S0103（取自《臺灣總督府統計書》）與 S0006 的年份相符；S0003 為概述文章，用語是「進抵」而非通車。由總負責於 2026-12-24 裁定。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   },
   {
     "id": "trunk-south-sanchahe-huludun",
@@ -212,6 +212,6 @@
         "note": "縱貫鐵路最後接通區間。S0006 表中三叉河—後里庄完工於 1907、後里庄—葫蘆墩 1908（完工年，非通車日），故不拆段。 S0114、S0115 只寫到 1908 年 4 月。S0112 為大甲溪鐵橋的說明文字。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D002"
   }
 ]

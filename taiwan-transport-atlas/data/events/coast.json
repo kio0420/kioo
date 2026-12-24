@@ -40,7 +40,7 @@
         "note": "1922年海岸線全線通車。S0004、S0202、S0113 只寫年份。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D003"
   },
   {
     "id": "coast-qingshui-zhuifen",
@@ -79,7 +79,7 @@
         "note": "來源記的是王田（今成功）至清水先行通車；本段為其中追分至清水部分。S0203 只寫「1920年底」。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D003"
   },
   {
     "id": "coast-zhuifen-changhua",
@@ -117,7 +117,7 @@
         "note": "來源未單獨記載追分至彰化的通車日；依全線（竹南至彰化）通車日，且先行通車段僅王田至清水。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D003"
   },
   {
     "id": "coast-chenggong-zhuifen",
@@ -147,6 +147,6 @@
         "note": "成功站舊名王田。由總負責於 2026-12-24 裁定。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D003"
   }
 ]
