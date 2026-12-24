@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-24T01:02:05+00:00",
+ "generatedAt": "2026-12-24T01:21:05+00:00",
  "base": "https://ly.govapi.tw/v2",
- "requests": 96,
+ "requests": 89,
  "results": [
   {
    "label": "root",
@@ -3894,7 +3894,7 @@
       ],
       "未開會日期": [],
       "開會日期依據": "AI逐字稿",
-      "更新時間": "2026-12-24T08:56:49+08:00"
+      "更新時間": "2026-12-24T09:16:51+08:00"
      },
      "會議資料": [
       {
@@ -4202,7 +4202,7 @@
    "url": "https://ly.govapi.tw/v2/meets?%E5%B1%86=11&limit=5",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 199572,
+   "bytes": 41580,
    "topKeys": [
     "total",
     "total_page",
@@ -4215,8 +4215,8 @@
     "supported_filter_fields"
    ],
    "meta": {
-    "total": 2659,
-    "total_page": 532,
+    "total": 2661,
+    "total_page": 533,
     "page": 1,
     "limit": 5,
     "filter": {
@@ -4265,7 +4265,6 @@
      "str"
     ],
     "委員會代號": [
-     "NoneType",
      "list"
     ],
     "委員會代號:str": [
@@ -4348,7 +4347,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T08:56:49+08:00"
+      "更新時間": "2026-12-24T09:16:51+08:00"
      },
      "會議資料": [
       {
@@ -4498,7 +4497,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T08:56:49+08:00"
+      "更新時間": "2026-12-24T09:16:51+08:00"
      },
      "會議資料": [
       {
@@ -4772,7 +4771,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T08:56:49+08:00"
+      "更新時間": "2026-12-24T09:16:51+08:00"
      },
      "會議資料": [
       {
@@ -4924,7 +4923,7 @@
       ],
       "未開會日期": [],
       "開會日期依據": "AI逐字稿",
-      "更新時間": "2026-12-24T06:11:14+08:00"
+      "更新時間": "2026-12-24T09:13:05+08:00"
      },
      "會議資料": [
       {
@@ -6311,7 +6310,7 @@
      "結束時間": "2026-12-24T08:37:55+08:00",
      "影片長度": 0,
      "支援功能": [],
-     "video_url": "https://h264media01.ly.gov.tw:443/vod_1/_definst_/mp4:1M/16eb79f0bb3b77dbe1c147f34f54aafd0e25690222df4dfae74f4732e04ebd2447e2204c77130dbe5ea18f28b6918d91.mp4/pl…(+11)",
+     "video_url": "https://h264media01.ly.gov.tw:443/vod_1/_definst_/mp4:1M/16eb79f0bb3b77dbe1c147f34f54aafd0e25690222df4dfae74f4732e04ebd2475957ed0bfa9a1355ea18f28b6918d91.mp4/pl…(+11)",
      "會議時間": "2026-12-24T09:00:00+08:00",
      "會議名稱": "立法院第11屆第6會期經濟委員會第12次全體委員會議（事由：繼續審查：\n一、\t116年度中央政府總預算案關於公平交易委員會單位預算及附屬單位預算非營業部分關於公平交易委員會主管：反托拉斯基金。\n二、\t116年度中央政府總預算案關於經濟部及所屬單位預算部分。\n三、\t116年度中央政府總預算案直轄市及縣市政府一般性補助款—…(+15)",
      "委員名稱": "完整會議",
@@ -6342,7 +6341,7 @@
      "結束時間": "2026-12-24T08:34:17+08:00",
      "影片長度": 0,
      "支援功能": [],
-     "video_url": "https://h264media01.ly.gov.tw:443/vod_1/_definst_/mp4:1M/8d241381c4f8c7fce1c147f34f54aafd0b6f8c019e799a56e74f4732e04ebd2447e2204c77130dbe5ea18f28b6918d91.mp4/pl…(+11)",
+     "video_url": "https://h264media01.ly.gov.tw:443/vod_1/_definst_/mp4:1M/8d241381c4f8c7fce1c147f34f54aafd0b6f8c019e799a56e74f4732e04ebd241700e5dbe0a2bfe75ea18f28b6918d91.mp4/pl…(+11)",
      "會議時間": "2026-12-24T09:00:00+08:00",
      "會議名稱": "立法院第11屆第6會期司法及法制委員會第11次全體委員會議（事由：一、繼續審查116年度中央政府總預算案關於司法院及所屬主管收支部分。\n二、繼續審查司法院函送財團法人法律扶助基金會116年度預算書案。\n【12月21日、23日及24日三天一次會】）",
      "委員名稱": "完整會議",
@@ -6421,7 +6420,7 @@
    "url": "https://data.ly.gov.tw/",
    "status": 200,
    "contentType": "text/html;charset=utf-8",
-   "bytes": 30770,
+   "bytes": 30780,
    "textStart": "\r\n\r\n\r\n\r\n\r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\r\n<html lang=\"zh-TW\" xmlns=\"http://www.w3.org/1999/xhtml \"\r\n\t\t\txmlns:fb='http://www.facebook.com/2008/fbml' \r\n\t\t\txmlns:og='http://ogp.me/ns#'>\r\n\t\t<head>\r\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n\t\t<meta property=\"og:site_name\" content=\"立法院開放資料服務平台\"/>\r\n\t\t<meta property"
   },
   {
