@@ -1,6 +1,6 @@
 import { h } from '../../../src/ui/dom';
 import {
-  AXES, changeSystem, isCohabiting, reformVotes, systemBlock, systemOf, SYSTEMS, canSoothe, collapseRisk, CONFIG, countVotes, createGame, dealVotes, effectiveAbility, eventChoices, extraVotes, FACTION_IDS, FACTIONS, GROUPS, isCampaign, LOBBY, LOBBY_IDS, lobbyBlock, lobbyFor,
+  AXES, changeSystem, isCohabiting, reformVotes, systemBlock, systemOf, SYSTEMS, canSoothe, collapseOdds, collapseRisk, CONFIG, countVotes, createGame, dealVotes, effectiveAbility, eventChoices, extraVotes, FACTION_IDS, FACTIONS, GROUPS, isCampaign, LOBBY, LOBBY_IDS, lobbyBlock, lobbyFor,
   lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, overrideBill, overrideBlock, unblock, unblockBlock, PARTIES, polarization, policyReaction, resolveEvent, restraint, scandalRisk, SCENARIOS, soothe, sootheBlock,
 } from '../engine';
 import type { GameState, GroupId, MinisterId, Policy, Tier } from '../engine';
@@ -339,9 +339,11 @@ export const cabinetPanel = ({ state }: Desk): HTMLElement => h('section', { cla
 /** 劇本目標、政變或革命的前兆、破產倒數。 */
 export function alerts(state: GameState): HTMLElement[] {
   const risk = collapseRisk(state);
+  const odds = collapseOdds(state);
+  const chance = (n: number) => (n >= 0.005 ? `，這個月約有 ${Math.max(1, Math.round(n * 100))}% 機率出事` : '');
   const alarm = risk && h('p', { class: 'warning alarm', role: 'status' }, risk === 'coup'
-    ? `軍中傳出不滿。社會穩定低於 ${CONFIG.collapse.coup.stability}、軍公教支持度低於 ${CONFIG.collapse.coup.army} 時會發生政變。`
-    : `街頭隨時會失控。政府信任低於 ${CONFIG.collapse.revolution.trust}、社會穩定低於 ${CONFIG.collapse.revolution.stability} 時會爆發革命。`);
+    ? `軍中傳出不滿${chance(odds.coup)}。社會失序、軍公教離心、經濟崩潰都會讓軍方想出手；社會穩定低於 ${CONFIG.collapse.coup.stability}、軍公教支持度低於 ${CONFIG.collapse.coup.army} 時一定發生政變。`
+    : `街頭隨時會失控${chance(odds.revolution)}。長期失去信任、社會動盪、物價與貧富差距都會火上加油；政府信任低於 ${CONFIG.collapse.revolution.trust}、社會穩定低於 ${CONFIG.collapse.revolution.stability} 時一定爆發革命。`);
   const debt = (state.debtMonths ?? 0) > 0
     && h('p', { class: 'warning alarm', role: 'status' }, `國庫已經連續 ${state.debtMonths} 個月低於 ${CONFIG.bankruptcy.limit}，滿 ${CONFIG.bankruptcy.months} 個月就會破產。`);
   const goal = state.scenario?.done === null

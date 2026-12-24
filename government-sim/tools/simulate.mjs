@@ -34,6 +34,25 @@ try {
     const value = (p) => (passes(state, p) ? appeal(state, p) + (p.effects.treasury ?? 0) * care + p.lean.authority * order + p.lean.economy * growth : 0);
     return cards.filter((p) => value(p) > 0).sort((a, b) => value(b) - value(a));
   };
+  /**
+   * 用心治理：除了民意與國庫，也顧經濟與穩定。卡片上看不到這兩項，但影響圖與月報會顯示每張卡造成的變化，
+   * 玩過幾局的人大致知道哪些卡傷經濟、哪些卡傷穩定。數值越差越重視。
+   */
+  const careful = (state, cards) => {
+    const { treasury, economy, stability } = state.stats;
+    const care = treasury < 30 ? 25 : treasury < 60 ? 10 : 2;
+    const growth = economy < 40 ? 12 : economy < 55 ? 6 : 2;
+    const calm = stability < 40 ? 12 : stability < 55 ? 6 : 2;
+    const value = (p) => (passes(state, p)
+      ? appeal(state, p) + (p.effects.treasury ?? 0) * care + (p.effects.economy ?? 0) * growth * 10 + (p.effects.stability ?? 0) * calm * 10
+      : 0);
+    return cards.filter((p) => value(p) > 0).sort((a, b) => value(b) - value(a));
+  };
+  /** 刻意亂政：專挑傷害穩定、經濟與信任的卡，用來確認政變與革命真的會發生。這是測試用的玩家，真人看不到卡片數值。 */
+  const reckless = (state, cards) => {
+    const harm = (p) => (passes(state, p) ? -((p.effects.stability ?? 0) * 3 + (p.effects.economy ?? 0) * 2 + (p.effects.trust ?? 0) * 2) : -Infinity);
+    return [...cards].sort((a, b) => harm(b) - harm(a));
+  };
   /** 選戰一律亂打：隨機定政見，再隨機打牌與拜票到資金用完。 */
   const fight = (state, random) => {
     for (const id of E.ISSUE_IDS) state = E.setPlatform(state, id, Math.floor(random() * 5) - 2);
@@ -68,6 +87,8 @@ try {
     只顧民意: { choose: popular, snap: never },
     兼顧民意與國庫: { choose: thrifty, snap: never, tidy },
     '兼顧兩者，民調過 53 就提前大選': { choose: thrifty, tidy, snap: (state) => E.averageSupport(state.groups) >= 53 },
+    用心治理: { choose: careful, snap: never, tidy },
+    刻意亂政: { choose: reckless, snap: never },
   };
   console.log(`政策卡 ${POLICIES.length} 張、突發事件 ${INCIDENTS.length} 則，每種玩家 ${games} 局，每局最多 ${E.CONFIG.goalMonths} 個月`);
   for (const [name, { choose, snap, tidy: clear }] of Object.entries(players).filter(([n]) => n.startsWith(only))) {

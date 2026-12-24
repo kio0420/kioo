@@ -35,10 +35,20 @@ export function inheritLaws(previous: GameState, policies: Policy[]): GameState 
   return state;
 }
 
-/** 政府能落實多少：法律超過 capacity 項以後，每一項分到的執行力越來越少。 */
+/** 已經生效的法律項數。 */
+export const activeLaws = (state: GameState) => Object.values(state.politics?.laws ?? {}).filter((law) => state.month > law.since).length;
+
+/** 政府能落實多少：法律超過 capacity 項以後，每一項分到的執行力越來越少，但不是平分。 */
 export function enforcement(state: GameState): number {
-  const active = Object.values(state.politics?.laws ?? {}).filter((law) => state.month > law.since).length;
-  return CONFIG.laws.capacity / Math.max(CONFIG.laws.capacity, active);
+  return (CONFIG.laws.capacity / Math.max(CONFIG.laws.capacity, activeLaws(state))) ** CONFIG.laws.dilution;
+}
+
+/** 法規太多的行政成本：每一項超出 capacity 的法律每月花一點國庫，也拖累一點經濟。 */
+export function lawBurden(state: GameState): NonNullable<Outcome['effects']> {
+  const extra = Math.max(0, activeLaws(state) - CONFIG.laws.capacity);
+  if (extra === 0) return {};
+  const { treasury, economy } = CONFIG.laws.burden;
+  return { treasury: extra * treasury, economy: extra * economy };
 }
 
 /** 一項施行中的法律每個月持續帶來的影響。生效當月已經算過一次性的效果，下個月起才算。 */

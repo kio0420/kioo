@@ -11,6 +11,7 @@ import { isCohabiting, systemOf, systemVotes, updateSystem } from './systems';
 import { storyChoices, tellStory } from './stories';
 import { nextRandom } from './rng';
 import { conditionHolds } from './schedule';
+import { collapseOdds } from './livelihood';
 import { policyReaction } from './settle';
 import { GROUPS, STATS } from './types';
 import type {
@@ -434,7 +435,10 @@ export function collapseRisk(state: GameState): 'coup' | 'revolution' | null {
   if (!state.politics) return null;
   const { stability, trust } = state.stats;
   if (!loyalArmy(state) && stability < coup.stability + warnWithin && state.groups.public.support < coup.army + warnWithin) return 'coup';
-  return stability < revolution.stability + warnWithin && trust < revolution.trust + warnWithin ? 'revolution' : null;
+  if (stability < revolution.stability + warnWithin && trust < revolution.trust + warnWithin) return 'revolution';
+  const odds = collapseOdds(state);
+  const top = Math.max(odds.coup, odds.revolution);
+  return top < CONFIG.collapse.warnAt ? null : odds.coup >= odds.revolution ? 'coup' : 'revolution';
 }
 
 export const losesConfidence = (state: GameState) => state.politics !== null && !isCampaign(state) && systemOf(state) === 'cabinet'
