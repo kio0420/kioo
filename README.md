@@ -29,6 +29,7 @@
 | 策略遊戲 Mod 工作台（開發中） | [/kioo/mod-workbench/](https://kio0420.github.io/kioo/mod-workbench/) | `mod-workbench/` | Vite + TypeScript + WebGL2 | [mod-workbench/README.md](mod-workbench/README.md) |
 | 台灣交通百年互動地圖（開發中） | [/kioo/taiwan-transport-atlas/](https://kio0420.github.io/kioo/taiwan-transport-atlas/) | `taiwan-transport-atlas/` | Vite + TypeScript | [taiwan-transport-atlas/SPEC.md](taiwan-transport-atlas/SPEC.md) |
 | 立法院觀測站（測試版） | [/kioo/legislative/](https://kio0420.github.io/kioo/legislative/) | `public/legislative/`（資料管線在 `legislative/`） | 純靜態 JS + Python 資料管線（GitHub Actions 每天跑） | [legislative/README.md](legislative/README.md) |
+| 燃燒書庫：等著開工的專案設計書 | [/kioo/library/](https://kio0420.github.io/kioo/library/) | `public/library/` | 純靜態 JS | [public/library/README.md](public/library/README.md) |
 
 ## 目錄結構
 
@@ -45,6 +46,7 @@ kioo/
 │   ├── president-map/        總統大選地圖 1996–2024（頁面與 data/ 開票資料）
 │   ├── china-map/            中國行政區劃地圖（頁面與產生好的資料）
 │   ├── china-map-beta/       中國行政區劃地圖的 Beta 測試版（共用 china-map/data/）
+│   ├── library/              燃燒書庫（書單 books.json、設計書全文 books/、封面 covers/）
 │   ├── ancient-world/        古典世界歷史地圖（頁面與 data/ 資料）
 │   └── us-election-map/      美國期中選舉地圖的發布檔（由 election-map/ 產生，不要直接改）
 ├── election-map/         美國期中選舉地圖的原始碼、資料與產生腳本

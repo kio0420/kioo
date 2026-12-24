@@ -1,7 +1,8 @@
 import { CONFIG } from './config';
 import { createNation, nationalRallyBonus } from './nation';
 import { nextRandom } from './rng';
-import { GROUPS } from './types';
+import { reactionOf } from './people';
+import { groupEntries } from './types';
 import type { Axis, GameState, GroupId, IssueId } from './types';
 
 type Boost = Partial<Record<GroupId, number>>;
@@ -115,11 +116,11 @@ export function setPlatform(previous: GameState, issue: IssueId, value: number):
 }
 
 /** 某項政見在這個位置時，各群體的反應。喊得越極端，全體越懷疑能不能兌現。 */
-export function issueBoost(state: GameState, issue: IssueId, value: number): Record<GroupId, number> {
+export function issueBoost(state: GameState, issue: IssueId, value: number): Partial<Record<GroupId, number>> {
   const { axis, groups }: { axis?: Axis; groups?: Boost } = ISSUES[issue];
   const doubt = CONFIG.campaign.doubt * value * value;
-  return Object.fromEntries(GROUPS.map((g) =>
-    [g, value * (axis ? state.groups[g].lean[axis] / LEAN_PER_POINT : groups?.[g] ?? 0) - doubt])) as Record<GroupId, number>;
+  return Object.fromEntries(groupEntries(state.groups).map(([g, x]) =>
+    [g, value * (axis ? x.lean[axis] / LEAN_PER_POINT : reactionOf(groups, g)) - doubt]));
 }
 
 /** 勝選後兌現政見要花的國庫。 */
@@ -128,7 +129,7 @@ export const promiseCost = (state: GameState): number => !state.campaign ? 0 : I
 
 export interface CampaignEffect {
   /** 各群體在這次投票的加減 */
-  groups: Record<GroupId, number>;
+  groups: Partial<Record<GroupId, number>>;
   /** 手牌對特定選區的加成 */
   districts: Record<string, number>;
   /** 各來源對全國得票率的影響 */
@@ -143,14 +144,14 @@ export interface CampaignEffect {
 /** 選戰目前的所有加成。沒有選戰時全部是 0。 */
 export function campaignEffect(state: GameState): CampaignEffect {
   const { campaign } = state;
-  const groups = Object.fromEntries(GROUPS.map((g) => [g, 0])) as Record<GroupId, number>;
+  const groups: Partial<Record<GroupId, number>> = Object.fromEntries(groupEntries(state.groups).map(([g]) => [g, 0]));
   const districts: Record<string, number> = {};
   const nation = createNation(state.seed);
   /** 加上各群體的變化，回傳對全國的影響 */
-  const add = (boost: Boost, all = 0) => GROUPS.reduce((sum, g) => {
-    const points = (boost[g] ?? 0) + all;
-    groups[g] += points;
-    return sum + (state.groups[g].share * points) / 100;
+  const add = (boost: Boost, all = 0) => groupEntries(state.groups).reduce((sum, [g, x]) => {
+    const points = reactionOf(boost, g) + all;
+    groups[g] = (groups[g] ?? 0) + points;
+    return sum + (x.share * points) / 100;
   }, 0);
   let [tactics, platform, rival] = [0, 0, 0];
   for (const play of campaign?.played ?? []) {

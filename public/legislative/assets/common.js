@@ -3,6 +3,27 @@ const BASE = new URL('../', import.meta.url); // public/legislative/
 
 export const TERM = 11;
 
+// 色弱友善配色：每頁的 common.js 一載入就套用，頁尾按鈕切換
+const CB_KEY = 'legislative-colorblind';
+function readCb() {
+  try { return localStorage.getItem(CB_KEY) === '1'; } catch { return false; }
+}
+function applyCb(on) {
+  document.documentElement.classList.toggle('cb', on);
+  const btn = document.getElementById('cb-toggle');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? '色弱友善配色：開' : '色弱友善配色';
+  }
+}
+applyCb(readCb());
+document.addEventListener('click', (e) => {
+  if (!(e.target instanceof Element) || !e.target.closest('#cb-toggle')) return;
+  const on = !document.documentElement.classList.contains('cb');
+  try { localStorage.setItem(CB_KEY, on ? '1' : '0'); } catch { /* 無痕模式等存不了就只套用這次 */ }
+  applyCb(on);
+});
+
 export function dataUrl(path) {
   return new URL('data/' + path, BASE).href;
 }

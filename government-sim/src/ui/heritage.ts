@@ -1,4 +1,4 @@
-import { leaveLegacy, GROUPS, STATS } from '../engine';
+import { leaveLegacy, STATS } from '../engine';
 import type { GameState, Legacy } from '../engine';
 
 const KEY = 'kioo.government-sim.legacy';
@@ -14,6 +14,6 @@ export function loadLegacy(): Legacy | null {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Legacy | null;
     const num = (n: unknown) => typeof n === 'number' && Number.isFinite(n);
-    return v && OUTCOMES.includes(v.outcome) && num(v.months) && num(v.gap) && STATS.every((s) => num(v.stats[s])) && GROUPS.every((g) => num(v.leans[g].economy) && num(v.leans[g].authority)) ? v : null;
+    return v && OUTCOMES.includes(v.outcome) && num(v.months) && num(v.gap) && STATS.every((s) => num(v.stats[s])) && typeof v.leans === 'object' && v.leans !== null && Object.values(v.leans).every((l) => l && num(l.economy) && num(l.authority)) ? v : null;
   } catch { return null; }
 }

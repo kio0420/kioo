@@ -1,7 +1,20 @@
 import type { RivalId, TacticId } from './campaign';
 
-export const GROUPS = ['labor', 'middle', 'youth', 'rural', 'public', 'business'] as const;
-export type GroupId = (typeof GROUPS)[number];
+/** 每一局都有的六個群體。軍公教可以在開局拆成軍人、教師與公務員。 */
+export const BASE_GROUPS = ['labor', 'middle', 'youth', 'rural', 'public', 'business'] as const;
+/** 開局可以多選的群體；military 與 civil 只在拆分軍公教時出現。 */
+export const EXTRA_GROUPS = ['military', 'civil', 'elderly', 'migrant', 'indigenous', 'faith', 'smallbiz', 'tech', 'medical', 'fisher'] as const;
+export const ALL_GROUPS = [...BASE_GROUPS, ...EXTRA_GROUPS] as const;
+/** 六個基本群體。要列出一局的群體請用 groupsIn，因為一局可以多選群體，軍公教也可以拆分。 */
+export const GROUPS = BASE_GROUPS;
+export type BaseGroupId = (typeof BASE_GROUPS)[number];
+export type GroupId = (typeof ALL_GROUPS)[number];
+/** 一局的群體。只有開局選到的群體才在裡面。 */
+export type Groups = Partial<Record<GroupId, GroupState>>;
+/** 這一局有哪些群體，依固定順序。 */
+export const groupsIn = (groups: Groups): GroupId[] => ALL_GROUPS.filter((g) => groups[g] !== undefined);
+/** 群體與它的狀態，依固定順序。 */
+export const groupEntries = (groups: Groups): [GroupId, GroupState][] => groupsIn(groups).map((g) => [g, groups[g]!]);
 
 export const PARTIES = ['ruling', 'ally', 'opposition', 'minor'] as const;
 export type PartyId = (typeof PARTIES)[number];
@@ -61,7 +74,130 @@ export interface Policy {
   requires: string[];
   excludes: string[];
   quotes: { support: string; oppose: string };
+  /** DLC 卡：只在這個 DLC 開啟時抽得到 */
+  dlc?: DlcId;
+  /** DLC 卡的額外效果，由 src/engine/dlc/ 的模組解讀 */
+  act?: DlcAct;
 }
+
+/**
+ * DLC 卡的額外效果。數字是加減，op 是要準備 prep 個月的行動（政變、入侵等），needs 是出現在提案裡的條件。
+ * 對象是外交面板選定的鄰國，或 power 指定的強權（best 是關係最好的強權）。
+ */
+export interface DlcAct {
+  prestige?: number;
+  exposure?: number;
+  /** 目標鄰國的親我反對派、軍隊畏懼、穩定、仇恨、叛亂 */
+  opposition?: number;
+  fear?: number;
+  unrest?: number;
+  hatred?: number;
+  insurgency?: number;
+  /** 爭取或鎖住邦交國：embassy 是多一個邦交國的機率（%），lock 是鎖住幾個月 */
+  embassy?: number;
+  lock?: number;
+  power?: PowerId | 'best';
+  relation?: number;
+  /** power 的宿敵關係加減 */
+  rivalRelation?: number;
+  /** 其他兩個強權的關係加減 */
+  othersRelation?: number;
+  /** 盟約強度：設成這一級；-1 是降一級 */
+  pact?: number;
+  /** 施行期間生效的旗標，法律廢止就失效 */
+  flag?: DiplomacyFlag;
+  /** 廢止帶來這個旗標的法律 */
+  unflag?: DiplomacyFlag;
+  op?: OpId;
+  prep?: number;
+  /** 外海艦隊待命：下一次行動成功率加成 */
+  fleet?: number;
+  /** 政權更迭後迅速承認新政府：新政權穩定上升 */
+  recognize?: number;
+  /** 用錢買邦交：外交部長清廉度低時可能爆出醜聞 */
+  aid?: number;
+  needs?: 'occupation' | 'regime-changed' | 'pact' | 'no-pact' | 'hallstein' | 'puppet';
+}
+export type DiplomacyFlag = 'hallstein' | 'estrada' | 'restraint' | 'climate' | 'diversified' | 'sanction' | 'finland' | 'broadcast';
+/** 干涉行動：宮廷政變、流亡者登陸、特種部隊奪宮、斬首入侵、多國授權禁航區、邀請函干預 */
+export type OpId = 'coup' | 'landing' | 'storm' | 'invasion' | 'nofly' | 'invite';
+export type NeighborId = 'bay' | 'ridge' | 'isle';
+export type ForeignRegime = 'democracy' | 'junta' | 'party';
+/** 外交強化 DLC 裡的鄰國。 */
+export interface Neighbor {
+  regime: ForeignRegime;
+  /** 依附哪個強權 */
+  patron: PowerId | null;
+  /** 0 到 100：對我國的關係 */
+  relation: number;
+  /** 0 到 100：親我國的反對派力量 */
+  opposition: number;
+  /** 0 到 100：軍隊對外國出兵的畏懼，越高越不願為政權作戰 */
+  fear: number;
+  stability: number;
+  /** 政權更迭留下的仇恨，滿了會爆發革命 */
+  hatred: number;
+  /** 我國扶植的政權 */
+  puppet: boolean;
+  /** 承認我國（邦交） */
+  recognizes: boolean;
+  /** 被我國佔領幾個月，0 是沒有佔領 */
+  occupied: number;
+  insurgency: number;
+  /** 下次選舉的月份（只有民主政體） */
+  vote: number;
+}
+export interface PowerLeader { name: string; focus: 'order' | 'liberty' | 'market'; until: number }
+/** 外交強化 DLC 的狀態。 */
+export interface DiplomacyState {
+  /** 國際聲望 0 到 100 */
+  prestige: number;
+  /** 邦交國數 */
+  embassies: number;
+  /** 斷交連鎖的壓力，一國斷交後升高，每月消退 */
+  bleed: number;
+  /** 邦交被鎖住到這個月 */
+  lockedUntil: number;
+  minister: Minister;
+  leaders: Record<PowerId, PowerLeader>;
+  /** 強權之間的關係：north-ocean、north-east、ocean-east */
+  ties: Record<string, number>;
+  pact: { power: PowerId; level: number } | null;
+  /** 旗標 → 帶來它的法律 id */
+  flags: Partial<Record<DiplomacyFlag, string>>;
+  /** 正在制裁我國的強權 */
+  sanctions: PowerId[];
+  /** 資源斷供持續到這個月，0 是沒有 */
+  embargo: number;
+  target: NeighborId;
+  neighbors: Record<NeighborId, Neighbor>;
+  /** 干涉行動累積的曝光值 */
+  exposure: number;
+  /** 外交部長說過謊，曝光時更嚴重 */
+  lied: boolean;
+  ops: { op: OpId; target: NeighborId; due: number; bonus: number; second?: true }[];
+  /** 迅速承認新政府的效果還在，下次政權更迭時新政權比較穩 */
+  recognize: boolean;
+  /** 外艦隊待命，下次政變成功率加成 */
+  fleet: boolean;
+  /** 本月外交部長已經出訪 */
+  envoy: boolean;
+  /** 用援助換到的邦交，與換到的月份 */
+  bought: number[];
+}
+/** 所有 DLC 共用的狀態：各 DLC 的亂數、訊號，以及各自的資料。 */
+export interface DlcState {
+  rng: Partial<Record<DlcId, number>>;
+  signals: Partial<Record<SignalId, number>>;
+  diplomacy?: DiplomacyState;
+}
+/**
+ * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
+ * force 總戰力、deterrence 嚇阻、loyalty 軍方忠誠、prestige 國際聲望、allySupport 盟友支援、cohesion 凝聚度、
+ * softPower 軟實力、transparency 情報透明度、dirt 黑資料、war 戰爭狀態、weariness 厭戰、attack 在野黨攻勢、
+ * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險。
+ */
+export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure';
 
 export interface GroupState {
   /** 人口占比（%），六個群體合計 100 */
@@ -70,11 +206,27 @@ export interface GroupState {
   lean: Lean;
 }
 
+/** 一個政黨。開局可以自訂 2 到 8 個，各自歸入四個陣營之一。 */
+export interface Member {
+  name: string;
+  /** #rrggbb */
+  color: string;
+  lean: Lean;
+  seats: number;
+  /** 上次選舉的得票率（%），決定下次選舉同陣營內怎麼分票 */
+  poll: number;
+  /** 由不滿的群體組成的新政黨 */
+  founder?: GroupId;
+}
+
+/** 四個陣營之一：執政黨、友黨、最大在野黨、其他在野與觀望的政黨。 */
 export interface PartyState {
   seats: number;
   lean: Lean;
   /** 基礎贊成率（%） */
   approval: number;
+  /** 陣營裡的政黨；省略時陣營本身就是一個政黨（舊存檔與簡化模式） */
+  members?: Member[];
 }
 
 export interface Scheduled {
@@ -117,8 +269,8 @@ export type CrisisId = 'finance' | 'energy' | 'threat' | 'epidemic' | 'quake' | 
 export type LobbyId = 'caucus' | 'rider' | 'freeze' | 'pork' | 'rally' | 'decree';
 /** 執政黨：改革派與務實派；最大在野黨：溫和派與基本教義派 */
 export type FactionId = 'reform' | 'pragmatic' | 'moderate' | 'hardline';
-export type LeaderId = 'technocrat' | 'activist' | 'general' | 'boss';
-export type ScenarioId = 'storm' | 'minority' | 'farmland' | 'divided' | 'frontier';
+export type LeaderId = 'technocrat' | 'activist' | 'general' | 'boss' | 'diplomat' | 'judge' | 'tycoon' | 'unionist' | 'heir' | 'scholar';
+export type ScenarioId = 'storm' | 'minority' | 'farmland' | 'divided' | 'frontier' | 'isolation' | 'transition' | 'inflation' | 'aftershock' | 'coalition';
 export type Regime = 'democracy' | 'flawed' | 'authoritarian';
 
 /** 要玩家當場決定的事件。沒有處理完就不能結算。 */
@@ -127,14 +279,31 @@ export type PendingEvent =
   | { kind: 'protest'; group: GroupId }
   | { kind: 'revolt'; faction: FactionId }
   | StoryEvent
+  | DlcEvent
   | { kind: 'incident'; id: string };
+/** DLC 的事件：選項由 src/engine/dlc/ 的模組決定，文字在 src/ui/dlc-text.ts。place 是事件牽涉的鄰國或強權。 */
+export interface DlcEvent { kind: 'dlc'; dlc: DlcId; id: string; place?: string }
 
 /** 劇情事件：由遊戲狀態引發，選項在 stories.ts。其餘欄位是事件的主角。 */
 export type StoryId = 'court' | 'newparty' | 'ambition' | 'trolls' | 'disaster' | 'refugees' | 'tradewar' | 'meddling' | 'backing' | 'mayor' | 'layoffs';
 export interface StoryEvent { kind: 'story'; id: StoryId; group?: GroupId; minister?: MinisterId; policy?: string; place?: string }
-export type BulletinId = 'duel-won' | 'duel-lost' | 'deal-broken' | 'aid' | 'midterm-won' | 'midterm-lost' | 'lines-drawn' | 'lines-struck' | 'new-system' | 'cohabit' | 'cohabit-end';
-/** 內閣制、半總統制、總統制 */
-export type SystemId = 'cabinet' | 'semi' | 'president';
+export type BulletinId = 'recall' | 'referendum-failed' | 'referendum-passed' | 'upper-delay' | 'consensus-veto' | 'duel-won' | 'duel-lost' | 'deal-broken' | 'aid' | 'midterm-won' | 'midterm-lost' | 'lines-drawn' | 'lines-struck' | 'new-system' | 'cohabit' | 'cohabit-end';
+/**
+ * 內閣制、半總統制（總理總統制）、半總統制（總統議會制）、總統制、君主立憲內閣制、委員制、協和式民主、直選總理制。
+ */
+export type SystemId = 'cabinet' | 'semi' | 'presparl' | 'president' | 'monarchy' | 'council' | 'consensus' | 'pmdirect';
+/** 單一選區、比例代表、並立制、聯立制、單記非讓渡 */
+export type ElectoralId = 'fptp' | 'pr' | 'parallel' | 'mmp' | 'sntv';
+/** 開局的制度開關 */
+export interface Charter {
+  /** 國會一院或兩院；兩院時上院可以擱置法案 */
+  chambers: 1 | 2;
+  electoral: ElectoralId;
+  /** 有公投與罷免制度 */
+  direct: boolean;
+}
+/** 七個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
+export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {
@@ -164,7 +333,7 @@ export interface Industry {
   months: number;
 }
 /** 上一局留下的國家 */
-export interface Legacy { outcome: GameOutcome; months: number; stats: Stats; gap: number; leans: Record<GroupId, Lean> }
+export interface Legacy { outcome: GameOutcome; months: number; stats: Stats; gap: number; leans: Partial<Record<GroupId, Lean>> }
 
 export type MediaId = 'public' | 'tycoon' | 'web';
 export interface Press {
@@ -196,7 +365,9 @@ export type News =
   | { type: 'goal'; done: boolean }
   | { type: 'rating'; to: Rating; up: boolean }
   | { type: 'bulletin'; id: BulletinId; name?: string }
-  | { type: 'no-confidence' };
+  | { type: 'law'; policy: string; order: LawOrder }
+  | { type: 'no-confidence' }
+  | { type: 'dlc'; dlc: DlcId; id: string; name?: string };
 
 export type RateStance = 'cut' | 'hold' | 'raise';
 export type Rating = 'AAA' | 'AA' | 'A' | 'BBB' | 'BB' | 'B' | 'D';
@@ -209,7 +380,28 @@ export interface Market {
   rating: Rating;
 }
 
+/** 施行力度：縮減、標準、加碼 */
+export type LawLevel = 0 | 1 | 2;
+export type LawOrder = LawLevel | 'repeal';
+/** 施行中的法律 */
+export interface Law {
+  level: LawLevel;
+  /** 生效的月份；下個月起每月持續有影響 */
+  since: number;
+  /** 上次調整的月份，0 代表沒調整過 */
+  changed: number;
+  tier: 'law' | 'reform';
+  effects: Partial<Stats>;
+  reactions: Partial<Record<GroupId, number>>;
+  /** 前任留下的法律，不算進玩家的政績 */
+  inherited?: true;
+}
+
 export interface Politics {
+  /** 法案 id → 施行中的法律 */
+  laws: Record<string, Law>;
+  /** 本月排定要調整或廢止的法律，月底生效 */
+  orders: Record<string, LawOrder>;
   /** 政治資本，用來遊說與收拾殘局 */
   capital: number;
   cabinet: Record<MinisterId, Minister>;
@@ -239,7 +431,9 @@ export interface Politics {
   /** 正被聲請釋憲的法案 */
   suit: string | null;
   /** 各群體連續被冷落的月數 */
-  grievance: Record<GroupId, number>;
+  grievance: Partial<Record<GroupId, number>>;
+  /** 國會院數、選舉制度、公投與罷免。舊存檔沒有，視為一院、比例代表、沒有公投與罷免 */
+  charter?: Charter;
   /** 由不滿的群體組成、取代在野小黨的新政黨 */
   party: { group: GroupId; month: number } | null;
   /** 本月內決定造成的消息，月報一起公布 */
@@ -300,7 +494,7 @@ export interface GameState {
   rng: number;
   /** 即將結算的月份，從 1 開始 */
   month: number;
-  groups: Record<GroupId, GroupState>;
+  groups: Groups;
   parties: Record<PartyId, PartyState>;
   stats: Stats;
   scheduled: Scheduled[];
@@ -339,6 +533,10 @@ export interface GameState {
   blind?: boolean;
   /** 這一局用過作弊 */
   cheated?: boolean;
+  /** 開局勾選的 DLC */
+  dlc?: DlcId[];
+  /** 已經做好的 DLC 的狀態；沒有開任何可玩的 DLC 時不存在 */
+  ext?: DlcState;
 }
 
 export interface VoteResult {

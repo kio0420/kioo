@@ -45,7 +45,7 @@ describe('第一個月範例', () => {
   });
 
   it('六個群體的支持度', () => {
-    expect(Object.fromEntries(GROUPS.map((g) => [g, state.groups[g].support]))).toEqual({
+    expect(Object.fromEntries(GROUPS.map((g) => [g, state.groups[g]!.support]))).toEqual({
       labor: 58, middle: 57, youth: 49, rural: 57, public: 61, business: 56,
     });
   });
@@ -94,7 +94,7 @@ describe('表決', () => {
     const seats = { ruling: 30, ally: 0, opposition: 60, minor: 10 };
     const { state, report } = settleMonth(createGame({ seed: 1, seats }), withBlanks(card('調高基本工資')));
     expect(report.votes.at(0)?.passed).toBe(false);
-    expect(state.groups.labor).toEqual(createGame({ seed: 1 }).groups.labor);
+    expect(state.groups.labor!).toEqual(createGame({ seed: 1 }).groups.labor!);
     expect(state.passedLaws).toEqual([]);
     expect(state.scheduled).toEqual([]);
   });
@@ -143,22 +143,22 @@ describe('生效與延遲後果', () => {
 describe('每月結算', () => {
   it('第二個月起支持度往 44 靠近 8%', () => {
     const first = settleMonth(createGame({ seed: 1 }), BLANKS).state;
-    expect(first.groups.middle.support).toBe(60);
-    expect(settleMonth(first, BLANKS).state.groups.middle.support).toBeCloseTo(58.72, 10);
+    expect(first.groups.middle!.support).toBe(60);
+    expect(settleMonth(first, BLANKS).state.groups.middle!.support).toBeCloseTo(58.72, 10);
   });
 
   it('立場加成只給法案，而且要立場夠鮮明', () => {
     const { groups } = createGame({ seed: 1 });
-    expect(policyReaction(card('調高基本工資'), 'business', groups.business)).toBe(-4);
-    expect(policyReaction(card('企業減稅'), 'business', groups.business)).toBe(4);
-    expect(policyReaction(card('調高基本工資'), 'labor', groups.labor)).toBe(3);
-    expect(policyReaction(card('農業補貼'), 'business', groups.business)).toBe(-1);
+    expect(policyReaction(card('調高基本工資'), 'business', groups.business!)).toBe(-4);
+    expect(policyReaction(card('企業減稅'), 'business', groups.business!)).toBe(4);
+    expect(policyReaction(card('調高基本工資'), 'labor', groups.labor!)).toBe(3);
+    expect(policyReaction(card('農業補貼'), 'business', groups.business!)).toBe(-1);
   });
 
   it('強烈反對的群體往反方向移動一半', () => {
     const { state } = settleMonth(createGame({ seed: 1 }), withBlanks(card('假訊息管制法')));
-    expect(state.groups.youth.lean.authority).toBe(-52);
-    expect(state.groups.middle.lean.authority).toBe(-21);
+    expect(state.groups.youth!.lean.authority).toBe(-52);
+    expect(state.groups.middle!.lean.authority).toBe(-21);
   });
 
   it('國庫低於 0 時經濟每月 -0.5，國庫沒有下限', () => {
@@ -170,16 +170,17 @@ describe('每月結算', () => {
 
   it('支持度與國庫不超過 100', () => {
     const start = createGame({ seed: 1 });
-    start.groups.rural.support = 99.5;
+    start.groups.rural!.support = 99.5;
     start.stats.treasury = 98;
     const { state } = settleMonth(start, withBlanks(card('農業補貼')));
-    expect(state.groups.rural.support).toBe(100);
+    expect(state.groups.rural!.support).toBe(100);
     expect(state.stats.treasury).toBe(100);
   });
 
   it('擋下不合規則的選擇', () => {
     const start = createGame({ seed: 1 });
-    expect(() => settleMonth(start, BLANKS.slice(1))).toThrow('必須選 5 項');
+    expect(settleMonth(start, []).state.month).toBe(2);
+    expect(() => settleMonth(start, [...BLANKS, blank(98)])).toThrow('最多選 5 項');
     expect(() => settleMonth(start, [...BLANKS.slice(1), blank(2)])).toThrow('重複');
     const passed = settleMonth(start, FIRST_MONTH).state;
     expect(() => settleMonth(passed, FIRST_MONTH)).toThrow('已經通過');

@@ -1,4 +1,5 @@
 import { CONFIG } from './config';
+import { LEADERS } from './leaders';
 import { apply } from './politics';
 import type { GameState, News, Policy, PowerId, World } from './types';
 
@@ -51,7 +52,7 @@ export function negotiate(previous: GameState, id: PowerId, action: DiplomacyId)
   state.politics!.capital -= DIPLOMACY[action].capital;
   world.met = true;
   if (action === 'visit') {
-    shiftRelation(state, id, CONFIG.world.visit);
+    shiftRelation(state, id, CONFIG.world.visit * (state.leader ? LEADERS[state.leader].visitBonus ?? 1 : 1));
     shiftRelation(state, RIVAL_OF[id], -CONFIG.world.jealous);
   }
   if (action === 'deal') { power.deal = true; shiftRelation(state, id, 5); apply(state, { reactions: { business: 2, rural: -2 } }, 'trade-deal'); }
@@ -75,7 +76,7 @@ export function updateWorld(state: GameState, enacted: Policy[], news: News[]): 
   const target: Record<PowerId, number> = {
     north: 45 + (65 - stats.liberty) * 0.6 + tilt('authority'),
     ocean: 55 + (stats.liberty + stats.checks - 130) * 0.35 - tilt('authority'),
-    east: 50 + (groups.business.support - 52) * 0.6 + tilt('economy'),
+    east: 50 + (groups.business!.support - 52) * 0.6 + tilt('economy'),
   };
   const deals = POWERS.filter((id) => powers[id].deal).length;
   const tariffs = POWERS.filter((id) => powers[id].tariff).length;

@@ -1,5 +1,6 @@
 import { MINISTERS } from './politics';
 import { policyReaction } from './settle';
+import { armyOf } from './people';
 import type { GameState, MinisterId, Policy } from './types';
 
 /** 部長的一則建議。for 是推薦的提案，against 是反對的提案。 */
@@ -13,14 +14,14 @@ const VIEWS: Record<MinisterId, { urgency: (s: GameState) => number; score: (p: 
   },
   interior: { urgency: (s) => 70 - s.stats.stability, score: (p) => (p.effects.stability ?? 0) * 2 + p.lean.authority * 0.5 },
   defense: {
-    urgency: (s) => 60 - s.groups.public.support + (s.politics?.crisis?.id === 'threat' ? 40 : 0),
-    score: (p, s) => policyReaction(p, 'public', s.groups.public) + (p.category === 'defense' ? p.lean.authority * 0.6 : 0),
+    urgency: (s) => 60 - s.groups[armyOf(s.groups)]!.support + (s.politics?.crisis?.id === 'threat' ? 40 : 0),
+    score: (p, s) => policyReaction(p, armyOf(s.groups), s.groups[armyOf(s.groups)]!) + (p.category === 'defense' ? p.lean.authority * 0.6 : 0),
   },
   welfare: {
-    urgency: (s) => 60 - Math.min(s.groups.labor.support, s.groups.rural.support) + 5,
-    score: (p, s) => policyReaction(p, 'labor', s.groups.labor) + policyReaction(p, 'rural', s.groups.rural) - p.lean.economy * 0.5,
+    urgency: (s) => 60 - Math.min(s.groups.labor!.support, s.groups.rural!.support) + 5,
+    score: (p, s) => policyReaction(p, 'labor', s.groups.labor!) + policyReaction(p, 'rural', s.groups.rural!) - p.lean.economy * 0.5,
   },
-  education: { urgency: (s) => 60 - s.groups.youth.support, score: (p, s) => policyReaction(p, 'youth', s.groups.youth) * 1.5 + (p.category === 'education' ? 1 : 0) },
+  education: { urgency: (s) => 60 - s.groups.youth!.support, score: (p, s) => policyReaction(p, 'youth', s.groups.youth!) * 1.5 + (p.category === 'education' ? 1 : 0) },
   justice: {
     urgency: (s) => 75 - Math.min(s.stats.liberty, s.stats.checks),
     score: (p) => (p.effects.liberty ?? 0) + (p.effects.checks ?? 0) - p.lean.authority * 0.7,

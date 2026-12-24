@@ -4,9 +4,10 @@ import type { Incident, Policy, VoiceLines } from '../engine';
 import voices from '../../content/voices/standard.json';
 
 const files = import.meta.glob<Policy[]>('../../content/policies/*.json', { eager: true, import: 'default' });
+const dlcFiles = import.meta.glob<Policy[]>('../../content/dlc/*.json', { eager: true, import: 'default' });
 
-/** 內建題庫，含危機應變卡；抽卡時只有危機期間才會出現。 */
-export const BASE_POLICIES: readonly Policy[] = [...Object.values(files).flat(), ...(crises as unknown as Policy[])];
+/** 內建題庫，含危機應變卡與 DLC 卡；應變卡只在危機期間出現，DLC 卡只在開了那個 DLC 時出現。 */
+export const BASE_POLICIES: readonly Policy[] = [...Object.values(files).flat(), ...(crises as unknown as Policy[]), ...Object.values(dlcFiles).flat()];
 /** 這一局的題庫：內建題庫加上這一局的自製卡，由 useCustom 更新。 */
 export const POLICIES: Policy[] = [...BASE_POLICIES];
 export const INCIDENTS = incidents as unknown as Incident[];

@@ -1,0 +1,194 @@
+import { describe, expect, it } from 'vitest';
+import {
+  createGame, dip, drawProposals, eventChoices, LEADER_IDS, LEADERS, NEIGHBORS, opOdds, resolveEvent, SCENARIO_IDS, SCENARIOS, sendEnvoy, settleMonth, signal,
+} from '../src/engine';
+import type { DlcEvent, GameState, Policy } from '../src/engine';
+import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS } from '../src/ui/content';
+import { dlcEventText, dlcNewsText, dlcSource } from '../src/ui/dlc-text';
+import { eventText, newsText } from '../src/ui/events-text';
+import { parseSave, serialize } from '../src/ui/save';
+import { LEADER_TEXT, SCENARIO_TEXT } from '../src/ui/story-text';
+
+const BASE = POLICIES.filter((p) => !p.dlc);
+const DLC_CARDS = POLICIES.filter((p) => p.dlc === 'diplomacy');
+
+/** 每月照提案順序選前幾張，事件一律選第一個選項。 */
+function play(state: GameState, months: number, policies: Policy[] = POLICIES, pick = (_s: GameState, cards: Policy[]) => cards.slice(0, 3)): GameState {
+  for (let i = 0; i < months && !state.outcome; i++) {
+    while (state.politics!.events.length > 0) state = resolveEvent(state, 0, eventChoices(state, state.politics!.events[0], INCIDENTS)[0].id, INCIDENTS);
+    state = drawProposals(state, policies);
+    const cards = state.proposals.map((id) => POLICY_BY_ID.get(id)!);
+    state = settleMonth(state, pick(state, cards), INCIDENTS).state;
+  }
+  return state;
+}
+
+describe('DLC 骨架', () => {
+  it('沒開 DLC、或只開還沒做好的 DLC，不建立 DLC 狀態，也抽不到 DLC 卡', () => {
+    expect(createGame({ seed: 3, politics: true }).ext).toBeUndefined();
+    expect(createGame({ seed: 3, politics: true, dlc: ['war', 'culture'] }).ext).toBeUndefined();
+    expect(createGame({ seed: 3, dlc: ['diplomacy'] }).ext).toBeUndefined();
+    const state = drawProposals(createGame({ seed: 3, politics: true }), POLICIES);
+    expect(state.proposals.some((id) => POLICY_BY_ID.get(id)!.dlc)).toBe(false);
+  });
+
+  it('沒開 DLC 時，題庫裡多了 DLC 卡，一局的結果也完全一樣', () => {
+    const a = play(createGame({ seed: 11, politics: true }), 30, BASE);
+    const b = play(createGame({ seed: 11, politics: true }), 30, POLICIES);
+    expect(b).toEqual(a);
+  });
+
+  it('開了外交強化：每月最多 3 張 DLC 卡，提案總數不變', () => {
+    let state = createGame({ seed: 5, politics: true, dlc: ['diplomacy'] });
+    expect(state.ext?.diplomacy).toBeDefined();
+    let seen = 0;
+    for (let i = 0; i < 12; i++) {
+      state = drawProposals(state, POLICIES);
+      const dlc = state.proposals.filter((id) => POLICY_BY_ID.get(id)!.dlc);
+      expect(dlc.length).toBeLessThanOrEqual(3);
+      expect(state.proposals.length).toBe(10);
+      seen += dlc.length;
+      state = settleMonth(state, [], INCIDENTS).state;
+      while (state.politics!.events.length > 0) state = resolveEvent(state, 0, eventChoices(state, state.politics!.events[0], INCIDENTS)[0].id, INCIDENTS);
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('訊號：發布的 DLC 開著時讀它的值，沒開時用本體的替代值', () => {
+    const on = createGame({ seed: 2, politics: true, dlc: ['diplomacy'] });
+    dip(on).prestige = 88;
+    on.ext!.signals.prestige = 88;
+    expect(signal(on, 'prestige')).toBe(88);
+    const off = createGame({ seed: 2, politics: true });
+    const powers = off.politics!.world.powers;
+    expect(signal(off, 'prestige')).toBeCloseTo((powers.north.relation + powers.ocean.relation + powers.east.relation) / 3);
+    expect(signal(off, 'deterrence')).toBe(30);
+  });
+
+  it('外交強化的存檔讀得回來，DLC 事件與新聞也通過檢查', () => {
+    let state = play(createGame({ seed: 8, politics: true, dlc: ['diplomacy'] }), 6);
+    state.politics!.events = [{ kind: 'dlc', dlc: 'diplomacy', id: 'summit', place: 'ocean|north' }];
+    state.history[0].news.push({ type: 'dlc', dlc: 'diplomacy', id: 'poached', name: 'north' });
+    state = drawProposals(state, POLICIES);
+    const save = { state, report: null, phase: 'choose' as const };
+    expect(parseSave(serialize(save), POLICY_IDS)).toEqual(save);
+  });
+});
+
+describe('外交強化', () => {
+  const coup = DLC_CARDS.find((p) => p.act?.op === 'coup')!;
+
+  it('宮廷政變準備兩個月後發動，成功就換上親我國的政府，失敗就進入「再試一次」的事件', () => {
+    let state = createGame({ seed: 21, politics: true, dlc: ['diplomacy'] });
+    state.proposals = [coup.id];
+    state = settleMonth(state, [coup], INCIDENTS).state;
+    expect(dip(state).ops).toEqual([{ op: 'coup', target: 'bay', due: 3, bonus: 0 }]);
+    state = play(state, 2, POLICIES, () => []);
+    const bay = dip(state).neighbors.bay;
+    const asked = state.politics!.events.some((e) => e.kind === 'dlc' && e.id === 'secondtry');
+    expect(bay.puppet || asked || state.history.some((h) => h.news.some((n) => n.type === 'dlc' && n.id === 'op-failed'))).toBe(true);
+    expect(dip(state).ops).toEqual([]);
+  });
+
+  it('成功率隨目標的軍隊畏懼上升、隨穩定下降，限制在 5% 到 95%', () => {
+    const state = createGame({ seed: 4, politics: true, dlc: ['diplomacy'] });
+    const base = opOdds(state, 'coup', 'bay');
+    dip(state).neighbors.bay.fear = 90;
+    expect(opOdds(state, 'coup', 'bay')).toBeGreaterThan(base);
+    dip(state).neighbors.bay.stability = 100;
+    dip(state).neighbors.bay.fear = 0;
+    expect(opOdds(state, 'landing', 'bay')).toBeGreaterThanOrEqual(0.05);
+    expect(opOdds(state, 'invasion', 'bay', 1)).toBeLessThanOrEqual(0.95);
+  });
+
+  it('條約被國會否決要付觀眾成本', () => {
+    const state = createGame({ seed: 6, politics: true, dlc: ['diplomacy'], seats: { ruling: 10, ally: 5, opposition: 70, minor: 15 } });
+    const pact = DLC_CARDS.find((p) => p.title === '聯合公報')!;
+    const before = dip(state).prestige;
+    state.proposals = [pact.id];
+    const { state: next, report } = settleMonth(state, [pact], INCIDENTS);
+    expect(report.votes.find((v) => v.policyId === pact.id)?.passed).toBe(false);
+    expect(dip(next).prestige).toBeLessThan(before);
+  });
+
+  it('外交部長每月可以出訪一次', () => {
+    const state = createGame({ seed: 9, politics: true, dlc: ['diplomacy'] });
+    const before = state.politics!.world.powers.east.relation;
+    const after = sendEnvoy(state, 'east');
+    expect(after.politics!.world.powers.east.relation).toBeGreaterThan(before);
+    expect(() => sendEnvoy(after, 'east')).toThrow();
+  });
+
+  it('每則 DLC 事件的選項都能處理，文字與選項數量一致', () => {
+    const ids = ['summit', 'entrap', 'aidscandal', 'lie', 'leak', 'secondtry', 'puppet', 'quagmire', 'riot', 'march', 'cable'];
+    for (const id of ids) {
+      const state = createGame({ seed: 12, politics: true, dlc: ['diplomacy'] });
+      dip(state).pact = { power: 'ocean', level: 2 };
+      dip(state).neighbors.bay.puppet = true;
+      dip(state).neighbors.bay.occupied = 30;
+      const event: DlcEvent = { kind: 'dlc', dlc: 'diplomacy', id, place: id === 'summit' ? 'ocean|north' : id === 'entrap' || id === 'cable' ? 'ocean' : 'bay' };
+      state.politics!.events = [event];
+      const choices = eventChoices(state, event, INCIDENTS);
+      expect(choices.length).toBeGreaterThanOrEqual(2);
+      expect(dlcEventText(state, event).choices.length).toBe(choices.length);
+      expect(eventText(state, event).title).not.toBe('');
+      for (const c of choices) {
+        const next = resolveEvent(state, 0, c.id, INCIDENTS);
+        expect(next.politics!.events).toHaveLength(0);
+        expect(dlcSource(`dlc-diplomacy-${id}-${c.id}`)).toBeTruthy();
+      }
+    }
+  });
+
+  it('玩滿四年：數值都在範圍內，鄰國狀態合理', () => {
+    for (const seed of [1, 2, 3]) {
+      const state = play(createGame({ seed, politics: true, dlc: ['diplomacy'] }), 48, POLICIES, (_s, cards) => {
+        const dlc = cards.filter((p) => p.dlc);
+        return [...dlc, ...cards.filter((p) => !p.dlc)].slice(0, 4);
+      });
+      const d = dip(state);
+      for (const n of [d.prestige, d.exposure]) expect(n).toBeGreaterThanOrEqual(0);
+      expect(d.embassies).toBeGreaterThanOrEqual(0);
+      for (const id of NEIGHBORS) {
+        const n = d.neighbors[id];
+        for (const v of [n.relation, n.opposition, n.fear, n.stability, n.hatred, n.insurgency]) expect(v).toBeGreaterThanOrEqual(0);
+      }
+      for (const h of state.history) for (const n of h.news) if (n.type === 'dlc') expect(newsText(n, state).title).toBe(dlcNewsText(n.dlc, n.id, n.name ?? '').title);
+    }
+  });
+});
+
+describe('更多開局身分與劇本', () => {
+  it('每種出身與劇本都有文字，也都能開局玩一年', () => {
+    for (const id of LEADER_IDS) {
+      expect(LEADER_TEXT[id].name).not.toBe('');
+      play(createGame({ seed: 7, politics: true, leader: id }), 12);
+    }
+    for (const id of SCENARIO_IDS) {
+      expect(SCENARIO_TEXT[id].goal).not.toBe('');
+      play(createGame({ seed: 7, politics: true, scenario: id }), 12);
+    }
+    expect(LEADER_IDS.length).toBe(10);
+    expect(SCENARIO_IDS.length).toBe(10);
+  });
+
+  it('外交官出訪效果多一半，開局和強權關係較好', () => {
+    const plain = createGame({ seed: 4, politics: true });
+    const envoy = createGame({ seed: 4, politics: true, leader: 'diplomat' });
+    expect(envoy.politics!.world.powers.north.relation - plain.politics!.world.powers.north.relation).toBe(LEADERS.diplomat.relations);
+  });
+
+  it('工會領袖執政時，勞工不會上街', () => {
+    let state = createGame({ seed: 4, politics: true, leader: 'unionist' });
+    state.groups.labor!.support = 5;
+    state = play(state, 6, POLICIES, () => []);
+    expect(state.history.length).toBeGreaterThan(0);
+    expect(state.politics!.events.some((e) => e.kind === 'protest' && e.group === 'labor')).toBe(false);
+  });
+
+  it('劇本的外交、物價與政體套在開局', () => {
+    expect(createGame({ seed: 1, politics: true, scenario: 'isolation' }).politics!.world.powers.north.relation).toBe(SCENARIOS.isolation.world!.north);
+    expect(createGame({ seed: 1, politics: true, scenario: 'inflation' }).politics!.market.inflation).toBe(11);
+    expect(createGame({ seed: 1, politics: true, scenario: 'transition' }).politics!.regime).toBe('flawed');
+  });
+});

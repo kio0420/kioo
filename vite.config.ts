@@ -9,6 +9,7 @@ for (const p of pages) {
   if (existsSync(f)) input[p] = f;
 }
 input['government-sim'] = resolve(import.meta.dirname, 'government-sim/index.html');
+input['government-sim-beta'] = resolve(import.meta.dirname, 'government-sim/beta/index.html');
 input['aml-sandbox'] = resolve(import.meta.dirname, 'aml-sandbox/index.html');
 input['mod-workbench'] = resolve(import.meta.dirname, 'mod-workbench/index.html');
 input['taiwan-transport-atlas'] = resolve(import.meta.dirname, 'taiwan-transport-atlas/index.html');

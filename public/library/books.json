@@ -1,0 +1,67 @@
+[
+  {
+    "id": "taiwan-transport-atlas",
+    "title": "台灣交通百年互動地圖",
+    "genre": "互動地圖",
+    "line": "拖動時間軸，看鐵路與公路從 1887 年長到今天。",
+    "style": "side",
+    "tone": "#a9d3c9",
+    "text": "#17413a",
+    "tasks": 23,
+    "milestones": 4,
+    "on": "#17302b",
+    "cover": ["台灣交通百年互動地圖"]
+  },
+  {
+    "id": "route-politics-sim",
+    "title": "路線政治模擬器",
+    "genre": "模擬遊戲",
+    "line": "一筆預算、一張地圖、四年後的選舉。車站要設在哪裡？",
+    "style": "top",
+    "tone": "#f3b24a",
+    "text": "#4a1f05",
+    "tasks": 19,
+    "milestones": 3,
+    "on": "#3a1a05",
+    "cover": ["路線政治", "模擬器"]
+  },
+  {
+    "id": "rails-of-empire",
+    "title": "鐵路與帝國",
+    "genre": "策略遊戲",
+    "line": "1896 至 1914 年，用軌距、借款和路權爭奪滿洲。",
+    "style": "side",
+    "tone": "#e0d0ae",
+    "text": "#1d1b1e",
+    "tasks": 21,
+    "milestones": 4,
+    "on": "#2a1c1a",
+    "cover": ["鐵路與帝國"]
+  },
+  {
+    "id": "transport-pledge-tracker",
+    "title": "交通政見追蹤平台",
+    "genre": "公共資料",
+    "line": "把候選人開過的交通支票列出來，附上證據看兌現了沒。",
+    "style": "top",
+    "tone": "#1c3fb4",
+    "text": "#ffffff",
+    "tasks": 21,
+    "milestones": 4,
+    "on": "#ffffff",
+    "cover": ["交通政見", "追蹤平台"]
+  },
+  {
+    "id": "chokepoint-lab",
+    "title": "全球咽喉航道推演",
+    "genre": "經濟模型",
+    "line": "關掉一條海峽，看船往哪繞、油價怎麼動、誰先撐不住。",
+    "style": "top",
+    "tone": "#0d5562",
+    "text": "#ffffff",
+    "tasks": 21,
+    "milestones": 4,
+    "on": "#ffffff",
+    "cover": ["全球咽喉", "航道推演"]
+  }
+]

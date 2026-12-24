@@ -334,6 +334,8 @@ async function main() {
     const vote = votes.find((v) => v.parseQuality === 'ok') || votes[0];
     const pages = [
       ['legislative home', 'legislative/', '#votes table'],
+      ['legislative home highlights', 'legislative/', '#highlights .card'],
+      ['legislative home recent bills', 'legislative/', '#recent table'],
       ['legislative members', 'legislative/members/', '#members .member'],
       ['legislative member', `legislative/members/?id=${encodeURIComponent(member.id)}`, '#votestats .stat'],
       ['legislative votes', 'legislative/votes/', '#votes tr'],
@@ -379,6 +381,25 @@ async function main() {
     check(mapInfo.rows === 73, `legislative map: 73 districts listed (${mapInfo.rows})`);
     check(mapInfo.unpainted === 0, `legislative map: every district shape has a colour (${mapInfo.unpainted} without)`);
     clean(p, 'legislative map');
+    // 色弱友善配色：按頁尾按鈕會切換，換頁後仍保留
+    p = await page();
+    await p.goto(base + 'legislative/');
+    await p.click('#cb-toggle');
+    check(await p.evaluate(() => document.documentElement.classList.contains('cb')), 'legislative: colour-blind palette turns on');
+    await p.goto(base + 'legislative/map/');
+    await p.waitForSelector('#map path.district');
+    check(await p.evaluate(() => document.documentElement.classList.contains('cb')), 'legislative: colour-blind palette is kept on the next page');
+    clean(p, 'legislative colour-blind toggle');
+    for (const pg of ['legislative/', 'legislative/map/', 'legislative/bills/', 'legislative/votes/', 'legislative/network/']) {
+      p = await page();
+      await p.setViewportSize({ width: 360, height: 740 });
+      await p.goto(base + pg);
+      await p.waitForLoadState('networkidle');
+      const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(over <= 1, `${pg}: no sideways scroll at 360 px (${over}px over)`);
+      clean(p, `${pg} 360px`);
+    }
+    check(fs.existsSync(path.join(ROOT, 'legislative', 'og.png')), 'legislative: share image exists');
   }
 
   // ---- ui-reference: on a phone-width screen the filter chips scroll inside their row, not the page
@@ -652,6 +673,34 @@ async function main() {
     clean(p, `${name} analysis`);
   }
 
+  // ---- library (燃燒書庫): pick books, read one, download one file or a ZIP of several
+  p = await page();
+  await p.setViewportSize({ width: 360, height: 740 });
+  await p.goto(base + 'library/');
+  await p.waitForSelector('[data-id] .cover');
+  const nBooks = await p.locator('[data-id]').count();
+  check(nBooks >= 5 && await p.isHidden('#tray'), `library: books on the shelf, nothing picked (${nBooks})`);
+  check(await p.evaluate(() => document.documentElement.scrollWidth) <= 360, 'library: no sideways scroll at 360 px');
+  await p.click('[data-id="rails-of-empire"] .pick');
+  const [libOne] = await Promise.all([p.waitForEvent('download'), p.click('#get')]);
+  check(libOne.suggestedFilename() === 'rails-of-empire-SPEC.md' &&
+    fs.readFileSync(await libOne.path()).equals(fs.readFileSync(path.join(ROOT, 'library/books/rails-of-empire.md'))), 'library: one book downloads as its .md file');
+  await p.click('#all');
+  const [libZip] = await Promise.all([p.waitForEvent('download'), p.click('#get')]);
+  const lz = path.join(tmp, 'library.zip');
+  await libZip.saveAs(lz);
+  // Python's zipfile checks the directory and every CRC
+  const lzNames = JSON.parse(require('child_process').execFileSync('python3', ['-I', '-c',
+    'import sys,json,zipfile;z=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None;print(json.dumps(z.namelist()))', lz], { encoding: 'utf8' }));
+  check(lzNames.length === nBooks && lzNames.includes('chokepoint-lab/SPEC.md'), `library: ZIP holds every picked book (${lzNames.length})`);
+  await p.click('[data-id="taiwan-transport-atlas"] .cover');
+  await p.waitForSelector('#r-text h2');
+  check(p.url().endsWith('#taiwan-transport-atlas') && (await p.locator('#r-text table').count()) > 5 && await p.isVisible('#r-copy'), 'library: a book opens with its text, tables and first prompt');
+  check(await p.evaluate(() => document.querySelector('.book-open').scrollWidth) <= 360, 'library: open book has no sideways scroll at 360 px');
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(() => !document.querySelector('#reader').open && !location.hash);
+  clean(p, 'library');
+
   // ---- horoscope (星象日報): 360 px without sideways scroll, keyboard, reduced motion,
   // birth chart computed offline with no network request, same results after a reload
   p = await page();
@@ -750,15 +799,29 @@ async function main() {
   check((await p.locator('.codes .switch').count()) === 0, 'government-sim: a wrong code unlocks nothing');
   await enterCode(' menu ');
   check((await p.locator('.codes .switch[aria-checked="true"]').count()) === 1, 'government-sim: a code unlocks the cheat menu');
+  await enterCode('下雪');
+  check(await p.evaluate(() => document.documentElement.classList.contains('fx-snow') && document.querySelectorAll('.fx-layer i').length > 0), 'government-sim: a Chinese code turns on the snow effect');
+  check(/特效/.test(await p.innerText('.codes .modes')), 'government-sim: unlocked codes show their kind');
+  await p.click('.codes .switch[data-mode="snow"]');
+  check(await p.evaluate(() => !document.documentElement.classList.contains('fx-snow') && document.querySelectorAll('.fx-layer i').length === 0), 'government-sim: an effect can be switched off');
   await p.click('[data-option="activist"]');
   let widest = await wide();
   await p.click('.bar .primary');
-  await p.click('.chip:nth-child(3)');
+  await p.click('#group-elderly');
+  check((await p.locator('[id^="share-"]').count()) === 7, 'government-sim: a seventh group can be added');
+  await p.click('[aria-label="人口預設"] .chip:nth-child(3)');
   const sum = await p.evaluate(() => [...document.querySelectorAll('[id^="share-"]')].reduce((t, i) => t + Number(i.value), 0));
   check(sum === 100, `government-sim: population adds up to 100 (${sum})`);
   widest = Math.max(widest, await wide());
   await p.click('.bar .primary');
-  check((await p.locator('.seat').count()) === 100, 'government-sim: 100 seats drawn');
+  check((await p.locator('.seat-art .seat').count()) === 113, 'government-sim: 113 seats drawn by default');
+  await p.click('#parties-polarized');
+  check((await p.locator('.party-row').count()) === 7 && (await p.locator('.seat-art .seat').count()) === 113, 'government-sim: a seven-party system keeps 113 seats');
+  widest = Math.max(widest, await wide());
+  await p.click('.bar .primary');
+  await p.click('#dlc-war');
+  check((await p.locator('.hero .cover-war').count()) === 1, 'government-sim: picking a DLC adds to the cover');
+  check(await p.locator('.hero .scene > :last-child').evaluate((el) => el.classList.contains('cover')), 'government-sim: DLC effects sit on the top layer');
   widest = Math.max(widest, await wide());
   await p.click('.bar .primary');
   // 突發事件沒處理完不能送出；選戰期間提案在另一個分頁。
@@ -766,6 +829,14 @@ async function main() {
   const settleEvents = async () => {
     while (await p.locator('#event').count()) await p.locator('#event .choices button').first().click();
   };
+  check((await p.locator('.status .cover-war').count()) === 1, 'government-sim: picked DLCs show in the game header');
+  check(await p.locator('#tab-net[aria-current]').count() === 1 && (await p.locator('.net-list li').count()) === 8, 'government-sim: the policy web opens first with eight inherited laws');
+  await p.locator('.net-list li button').first().click();
+  await p.click('.law-dialog #law-level-2');
+  await p.locator('.net-list li button').first().click();
+  check(await p.locator('.law-dialog .ordered').isVisible(), 'government-sim: a law can be strengthened');
+  await p.click('.law-dialog #law-level-1');
+  check((await p.locator('dialog[open]').count()) === 0 && !/月底改成/.test(await p.innerText('.net-list')), 'government-sim: the order can be cancelled');
   await tab('society');
   check(await p.locator('.radar').isVisible(), 'government-sim: polarization radar is drawn');
   await tab('cabinet');
@@ -786,6 +857,7 @@ async function main() {
   for (let m = 1; m <= 12; m++) {
     await p.waitForSelector('.desk');
     await settleEvents();
+    if (await p.locator('#tab-bills').count()) await tab('bills');
     const cards = p.locator('.card');
     for (let i = 0; i < 5; i++) await cards.nth(((await cards.count()) - 1) - i).click();
     widest = Math.max(widest, await wide());
@@ -822,13 +894,62 @@ async function main() {
   }
   await p.click('.night > .plain');
   const night = await p.innerText('.night .race');
-  check(/你贏了|你輸了/.test(night) && (await p.locator('.night .seat').count()) === 100, 'government-sim: election night shows a result');
+  check(/你贏了|你輸了/.test(night) && (await p.locator('.night .seat').count()) === 113, 'government-sim: election night shows a result');
   widest = Math.max(widest, await wide());
   check(widest <= 375, `government-sim: no sideways scroll (${widest})`);
   await p.reload();
   if (/你贏了/.test(night)) await p.click('.hero .primary');
   check((/你贏了/.test(night) ? /第 2 年 2 月月報/ : /政府模擬器/).test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
   clean(p, 'government-sim');
+
+  // ---- government simulator: the diplomacy DLC and the new leaders and scenarios, on the same 375 px phone
+  p = await page();
+  await p.setViewportSize({ width: 375, height: 740 });
+  await p.goto(base + 'government-sim/');
+  await p.waitForSelector('.hero');
+  check((await p.locator('[data-option="diplomat"]').count()) === 1 && (await p.locator('[data-option="isolation"]').count()) === 1, 'government-sim: new leaders and scenarios on the first step');
+  await p.click('[data-option="diplomat"]');
+  for (let i = 0; i < 3; i++) await p.click('.bar .primary');
+  check(/可以玩/.test(await p.innerText('#dlc-diplomacy')) && /製作中/.test(await p.innerText('#dlc-war')), 'government-sim: the diplomacy DLC is marked playable, the rest as in progress');
+  await p.click('#dlc-diplomacy');
+  await p.click('#start-game');
+  if (await p.locator('#start-game').count()) await p.click('#start-game');
+  while (await p.locator('#event').count()) await p.locator('#event .choices button').first().click();
+  await p.click('#tab-world');
+  check(await p.locator('#diplomacy-panel').isVisible() && (await p.locator('#diplomacy-panel [id^="target-"]').count()) === 2, 'government-sim: the diplomacy panel lists the neighbours');
+  await p.click('#envoy-east');
+  check(await p.locator('#envoy-east').isDisabled(), 'government-sim: the foreign minister travels once a month');
+  check((await wide()) <= 375, 'government-sim: the diplomacy panel fits a phone');
+  await p.click('#tab-bills');
+  check((await p.locator('.card .dlc-tag').count()) > 0, 'government-sim: diplomacy cards show up among the proposals');
+  clean(p, 'government-sim diplomacy');
+
+  // ---- government simulator beta (desktop only): keyboard, windows, a vote and the monthly report at 1440 × 900
+  p = await page();
+  await p.setViewportSize({ width: 1440, height: 900 });
+  await p.goto(base + 'government-sim/beta/');
+  for (let i = 0; i < 6 && !(await p.locator('.shell').count()); i++) await p.locator('button.primary:visible').last().click();
+  check((await p.locator('.stage .rule').count()) === 8 && (await p.locator('.deck .play').count()) === 10, 'government-sim beta: eight laws on the web, ten proposals in hand');
+  for (const key of ['q', 'u', '1', '2']) await p.keyboard.press(key);
+  check((await p.locator('.play[aria-pressed="true"]').count()) === 2 && (await p.locator('.stage .draft').count()) === 2, 'government-sim beta: keys pick proposals onto the web');
+  check((await p.locator('.win').count()) === 2, 'government-sim beta: two windows open side by side');
+  await p.keyboard.press('Escape');
+  await p.keyboard.press('Escape');
+  await p.locator('.stage .rule:not(.draft)').first().click();
+  await p.click('#law-level-2');
+  check((await p.locator('.side .ordered').count()) === 1, 'government-sim beta: a law can be strengthened');
+  await p.keyboard.press('Control+z');
+  check((await p.locator('.side .ordered').count()) === 0, 'government-sim beta: the last decision can be undone');
+  await p.keyboard.press('n');
+  await p.waitForSelector('.vote-show');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('.shell.report .voices li');
+  await p.keyboard.press('n');
+  check(/第 1 年 2 月/.test(await p.innerText('.top h1')), 'government-sim beta: played a month from the keyboard');
+  await p.reload();
+  await p.locator('button.primary', { hasText: '繼續' }).click();
+  check(/第 1 年 2 月/.test(await p.innerText('.top h1')), 'government-sim beta: resumes from its own save');
+  clean(p, 'government-sim beta');
 
   // ---- AML sandbox: build a tiny world in the worker, open the top alert, its flow graph, decide, report
   p = await page();

@@ -1,10 +1,10 @@
 import './style.css';
 import { h } from '../../../src/ui/dom';
 import { downloadText } from '../../../src/ui/download';
-import { applyCheatMode, callElection, drawProposals, isCampaign, isOpportunistic, monthsUntilSnap, settleMonth } from '../engine';
+import { applyModes, callElection, drawProposals, inheritLaws, isCampaign, isOpportunistic, monthModes, monthsUntilSnap, settleMonth, startModes } from '../engine';
 import { award } from './awards';
 import { setBlind } from './blind';
-import { cheatDialog, modeOn } from './cheats';
+import { activeModes, cheatDialog, modeOn } from './cheats';
 import { timelineDialog } from './chronicle';
 import { INCIDENTS, POLICIES, POLICY_IDS, useCustom } from './content';
 import { deskView, newView } from './desk';
@@ -51,14 +51,14 @@ function showSetup(): void {
   const save = stored?.state.outcome ? null : stored;
   show(setupView({
     resume: save && { label: `繼續，${monthText(save.phase === 'report' ? save.state.month - 1 : save.state.month)}`, go: () => play(save) },
-    start: (state) => { useCustom(state.custom); play({ state: drawProposals(state, POLICIES), report: null, phase: 'choose' }); },
+    start: (state) => { useCustom(state.custom); play({ state: drawProposals(inheritLaws(startModes(state, activeModes()), POLICIES), POLICIES), report: null, phase: 'choose' }); },
     importFile,
   }));
 }
 
 /** view 只在同一個月重畫選卡畫面時傳入，保留選好的政策與分頁。 */
 function play(loaded: Save, view?: DeskView): void {
-  const save = { ...loaded, state: applyCheatMode(loaded.state, modeOn('cheat')) };
+  const save = { ...loaded, state: applyModes(loaded.state, activeModes()) };
   const { state, report, phase } = save;
   useCustom(state.custom);
   keepLegacy(state);
@@ -92,7 +92,7 @@ function play(loaded: Save, view?: DeskView): void {
       : { label: isCampaign(state) ? '進入選戰' : `看${monthText(state.month)}提案`, go: () => choose(state) }, award(state)));
   } else {
     show(statusBand(state, monthTitle(state, phase), menu, report),
-      deskView({ state, view: desk, update, submit: (picks) => play({ ...settleMonth(state, picks, INCIDENTS), phase: 'report' }) }));
+      deskView({ state, view: desk, update, submit: (picks) => play({ ...monthModes(settleMonth(state, picks, INCIDENTS), activeModes()), phase: 'report' }) }));
   }
   if (!stored && !warned) {
     warned = true;

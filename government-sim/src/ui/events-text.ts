@@ -2,6 +2,7 @@ import type { CrisisId, GameState, GroupId, LeaderId, LobbyId, MinisterId, News,
 import { FACTION_TEXT, LEADER_TEXT, SCENARIO_TEXT } from './story-text';
 import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
 import { BULLETIN_TEXT, STORY_TEXT, storySource } from './story-events';
+import { dlcEventText, dlcNewsText, dlcSource } from './dlc-text';
 import { MINISTER_NAMES, REGIME_NAMES, SHORT_NAMES, signed, SOURCE_NAMES, STAT_NAMES } from './labels';
 
 export const LOBBY_TEXT: Record<LobbyId, { name: string; note: string }> = {
@@ -20,6 +21,16 @@ const GROUP_PROTEST: Record<GroupId, { title: string; text: string }> = {
   rural: { title: '農民開車進城', text: '上千輛曳引機堵住首都外環，路上撒滿賣不出去的菜。' },
   public: { title: '軍公教集體請假', text: '各機關只剩值班人員，退休將領也在遊行隊伍最前面。' },
   business: { title: '企業出走潮', text: '三家大廠同一週宣布遷廠，商會說沒有信心留下來。' },
+  military: { title: '退伍將領帶頭陳情', text: '上萬名官兵眷屬包圍國防部，現役軍官私下說基層士氣很差。' },
+  civil: { title: '公務員與教師罷教罷工', text: '學校停課、戶政事務所只開半天，工會要求年金不得再砍。' },
+  elderly: { title: '銀髮族圍坐國會', text: '數千名長者帶著板凳坐滿國會前的馬路，說年金和長照再拖就來不及了。' },
+  migrant: { title: '新移民大遊行', text: '各國語言的標語塞滿車站廣場，他們要求和本地人一樣的工作權。' },
+  indigenous: { title: '部落封路抗議', text: '族人在山路上築起路障，說沒有諮詢同意就不讓工程車進來。' },
+  faith: { title: '宗教團體百萬人祈福大會', text: '各大宮廟與教會同時動員，台上的牧師和住持都在批評政府。' },
+  smallbiz: { title: '商家集體拉下鐵門', text: '整條商店街貼出「撐不下去」的紅紙，公會說成本已經壓垮小店。' },
+  tech: { title: '工程師連署出走', text: '上萬名工程師在網路連署，說再不改革就把公司和人才搬到國外。' },
+  medical: { title: '醫護集體請辭', text: '急診室只剩一半人手，護理師在醫院門口靜坐，說過勞已經到極限。' },
+  fisher: { title: '漁船封港', text: '數百艘漁船把港口塞滿，船長們說油價和漁權再不處理就不出海。' },
 };
 const SCANDALS: Record<MinisterId, { title: string; text: string }> = {
   finance: { title: '內線交易疑雲', text: '部長的親戚在消息公布前大量買進股票。' },
@@ -48,6 +59,7 @@ export function eventText(state: GameState, event: PendingEvent): EventText {
     };
   }
   if (event.kind === 'story') return STORY_TEXT[event.id].of(state, event);
+  if (event.kind === 'dlc') return dlcEventText(state, event);
   if (event.kind === 'revolt') {
     const { name, revolt } = FACTION_TEXT[event.faction];
     return {
@@ -105,11 +117,19 @@ export function newsText(item: News, state: GameState): { title: string; text: s
     case 'goal': return state.scenario && item.done
       ? { title: '達成劇本目標', good: true, scene: SCENARIO_TEXT[state.scenario.id].scene, text: `「${SCENARIO_TEXT[state.scenario.id].name}」：${SCENARIO_TEXT[state.scenario.id].goal}。你做到了，可以繼續執政。` }
       : { title: '沒有達成劇本目標', good: false, scene: 'institution', text: '時間到了，目標沒有完成。你還是總理，日子要過下去。' };
+    case 'law': {
+      const policy = POLICY_BY_ID.get(item.policy);
+      const name = `「${policy?.title ?? '法律'}」`;
+      const scene = policy ? policy.scene ?? policy.category : 'institution';
+      if (item.order === 'repeal') return { title: `廢止${name}`, good: true, scene, text: '這項法律不再施行，還沒發生的後果也一併取消。喜歡它的人不會忘記。' };
+      return { title: `${name}${['縮減', '恢復標準', '加碼'][item.order]}`, good: true, scene, text: ['經費與執行範圍砍半，反對的人鬆了一口氣。', '執行力度回到原本的規定。', '政府投入更多資源，好處與代價一起放大。'][item.order] };
+    }
     case 'rating': return item.up
       ? { title: `信用評等升到 ${item.to}`, good: true, scene: 'economy', text: '國際機構看好財政，借錢的利息降低。' }
       : { title: `信用評等降到 ${item.to}`, good: false, scene: 'crash', text: '國家債券淪為垃圾級，外資撤離，欠債的利息變貴。' };
     case 'bulletin': { const { text, ...rest } = BULLETIN_TEXT[item.id]; return { ...rest, text: text(item.name ?? '') }; }
     case 'no-confidence': return { title: '國會通過倒閣', good: false, scene: 'vote', text: '政府失去信任，國會多數也不在你這邊。兩個月後改選。' };
+    case 'dlc': return dlcNewsText(item.dlc, item.id, item.name ?? '');
   }
 }
 const REGIME_NEWS: Record<Regime, string> = {
@@ -130,7 +150,9 @@ export function eventSource(source: string): string | null {
   if (EVENT_SOURCES[source]) return EVENT_SOURCES[source];
   const [kind, ...rest] = source.split('-');
   const id = rest.join('-');
+  if (kind === 'order') return `調整「${POLICY_BY_ID.get(id)?.title ?? '法律'}」`;
   if (kind === 'story') return storySource(source);
+  if (kind === 'dlc') return dlcSource(source);
   if (kind === 'lobby') return LOBBY_TEXT[id as LobbyId]?.name ?? null;
   if (kind === 'incident') return INCIDENT_BY_ID.get(id)?.title ?? null;
   if (kind === 'leader') return LEADER_TEXT[id as LeaderId] ? `${LEADER_TEXT[id as LeaderId].name}的專長` : null;

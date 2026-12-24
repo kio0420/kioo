@@ -1,5 +1,6 @@
 import { averageSupport } from './game';
-import { GROUPS } from './types';
+import { ownLaws } from './laws';
+import { groupEntries } from './types';
 import type { GameState } from './types';
 
 const won = (s: GameState) => s.history.filter((x) => x.election?.won).length;
@@ -10,10 +11,10 @@ const TESTS = {
   reelected: (s) => won(s) >= 1,
   complete: (s) => s.outcome === 'complete',
   landslide: (s) => s.history.some((x) => x.election?.won && x.election.share >= 55),
-  lawmaker: (s) => s.passedLaws.length >= 15,
+  lawmaker: (s) => ownLaws(s).length >= 15,
   surplus: (s) => s.stats.treasury >= 100,
   miracle: (s) => s.stats.economy >= 85,
-  harmony: (s) => s.month > 12 && GROUPS.every((g) => s.groups[g].support >= 50),
+  harmony: (s) => s.month > 12 && groupEntries(s.groups).every(([, x]) => x.support >= 50),
   firefighter: solvedMany,
   spotless: (s) => s.month > 24 && (s.politics?.tally.scandals ?? 1) === 0,
   comeback: (s) => s.history.some((x) => x.support < 40) && averageSupport(s.groups) >= 52,

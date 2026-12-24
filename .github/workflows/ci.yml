@@ -52,7 +52,7 @@ jobs:
       - name: JavaScript syntax (tarot, council, bus map, China map, ancient world, scripts)
         run: |
           for f in public/tarot/js/*.js public/tarot/js/data/*.js council/web/*.js council/scripts/*.mjs \
-                   taipei-bus-pulse/web/*.js taipei-bus-pulse/web-beta/*.js taipei-bus-pulse/web-gamma/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js public/ancient-world-beta/*.js public/ui-reference/*.js public/ui-reference/kit/*.js public/horoscope/js/*.js public/horoscope/tests/*.js public/horoscope/tools/*.js china-map/tools/*.mjs public/legislative/assets/*.js \
+                   taipei-bus-pulse/web/*.js taipei-bus-pulse/web-beta/*.js taipei-bus-pulse/web-gamma/*.js election-map/tools/*.mjs public/china-map/*.js public/china-map-beta/*.js public/ancient-world/*.js public/ancient-world-beta/*.js public/ui-reference/*.js public/ui-reference/kit/*.js public/library/*.js public/horoscope/js/*.js public/horoscope/tests/*.js public/horoscope/tools/*.js china-map/tools/*.mjs public/legislative/assets/*.js \
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done
@@ -66,6 +66,8 @@ jobs:
         run: cd public/horoscope && node tools/build-data.js >/dev/null && git diff --exit-code -- data && node --test tests/*.test.js
       - name: Tarot spread recommendation rules
         run: node --test scripts/tarot-recommend.test.mjs
+      - name: Library book list matches the design documents
+        run: node --test scripts/library.test.mjs
       - name: UI reference page data tests
         run: node --test scripts/ui-reference.test.mjs
       - name: Ancient world rulers data tests

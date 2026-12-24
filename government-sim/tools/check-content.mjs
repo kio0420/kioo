@@ -24,8 +24,21 @@ const isObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v)
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const isIntIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 
-/** 回傳錯誤訊息陣列；空陣列代表全部通過。 */
-export function checkPolicies(cards) {
+/** DLC 卡：類別與 id 規則不同，生效月數較短（干涉行動要快），多了 dlc 與 act 欄位。 */
+const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office'];
+const DLC_CATEGORIES = ['foreign'];
+const DLC_MONTHS = { measure: [0, 0], law: [1, 6], reform: [2, 12] };
+const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'hatred', 'insurgency', 'embassy', 'lock', 'relation', 'rivalRelation', 'othersRelation', 'pact', 'prep', 'fleet', 'recognize', 'aid'];
+const ACT_TEXT = {
+  power: ['north', 'ocean', 'east', 'best'],
+  flag: ['hallstein', 'estrada', 'restraint', 'climate', 'diversified', 'sanction', 'finland', 'broadcast'],
+  unflag: ['hallstein', 'estrada', 'restraint', 'climate', 'diversified', 'sanction', 'finland', 'broadcast'],
+  op: ['coup', 'landing', 'storm', 'invasion', 'nofly', 'invite'],
+  needs: ['occupation', 'regime-changed', 'pact', 'no-pact', 'hallstein', 'puppet'],
+};
+
+/** 回傳錯誤訊息陣列；空陣列代表全部通過。dlc 為 true 時檢查 content/dlc/ 的 DLC 卡。 */
+export function checkPolicies(cards, { dlc = false } = {}) {
   if (!Array.isArray(cards)) return ['政策檔必須是陣列'];
   const errors = [];
   const ids = new Set();
@@ -62,12 +75,20 @@ export function checkPolicies(cards) {
     };
 
     for (const field of FIELDS) expect(field in card, `缺少欄位 ${field}`);
-    onlyKeys(card, [...FIELDS, 'scene', 'crisis', 'relief'], '卡片');
+    onlyKeys(card, [...FIELDS, 'scene', 'crisis', 'relief', ...(dlc ? ['dlc', 'act'] : [])], '卡片');
+    if (dlc) {
+      expect(DLC_IDS.includes(card.dlc), `不認得的 DLC ${card.dlc}`);
+      if (onlyKeys(card.act, [...ACT_NUMBERS, ...Object.keys(ACT_TEXT)], 'act')) {
+        for (const key of ACT_NUMBERS) if (key in card.act) expect(Number.isInteger(card.act[key]) && Math.abs(card.act[key]) <= 40, `act.${key} 必須是 -40 到 40 的整數`);
+        for (const [key, allowed] of Object.entries(ACT_TEXT)) if (key in card.act) expect(allowed.includes(card.act[key]), `act.${key} 不認得：${card.act[key]}`);
+      }
+    }
     if ('scene' in card) expect(isText(card.scene), 'scene 不能空白');
 
-    expect(CATEGORIES.includes(card.category), `不認得的類別 ${card.category}`);
+    expect((dlc ? DLC_CATEGORIES : CATEGORIES).includes(card.category), `不認得的類別 ${card.category}`);
     expect(Object.hasOwn(MONTHS, card.tier), `不認得的層級 ${card.tier}`);
-    if ('crisis' in card) {
+    if (dlc) expect(new RegExp(`^dlc-${card.dlc}-${card.tier}-\\d{3}$`).test(card.id), 'DLC 卡的 id 必須是「dlc-DLC-層級-三位數」');
+    else if ('crisis' in card) {
       expect(new RegExp(`^crisis-${card.crisis}-\\d$`).test(card.id), '應變卡的 id 必須是「crisis-危機-編號」');
       expect(card.tier === 'measure' && isIntIn(card.relief, 1, 2), '應變卡必須是措施，relief 是 1 或 2');
     } else expect(new RegExp(`^${card.category}-${card.tier}-\\d{3}$`).test(card.id), 'id 必須是「類別-層級-三位數」');
@@ -79,7 +100,7 @@ export function checkPolicies(cards) {
     expect(isText(card.description), 'description 不能空白');
 
     if (Object.hasOwn(MONTHS, card.tier)) {
-      const [lo, hi] = MONTHS[card.tier];
+      const [lo, hi] = (dlc ? DLC_MONTHS : MONTHS)[card.tier];
       expect(isIntIn(card.implementationMonths, lo, hi), `implementationMonths 必須在 ${lo} 到 ${hi} 之間`);
     }
     numbers(card.effects, STATS, LIMITS.effect, 'effects');
@@ -184,6 +205,13 @@ export function checkTotals(cards, incidents) {
   return errors;
 }
 
+/** content/dlc/ 的 DLC 卡。 */
+export function loadDlcPolicies() {
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'content', 'dlc');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+}
+
 export function loadPolicies() {
   const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'content', 'policies');
   return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().flatMap((f) => {
@@ -197,11 +225,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const cards = loadPolicies();
   const crises = loadCrisisCards();
   const incidents = loadIncidents();
-  const errors = [...checkPolicies([...cards, ...crises]), ...checkIncidents(incidents), ...checkVoices(loadVoices()), ...checkTotals(cards, incidents)];
+  const dlcCards = loadDlcPolicies();
+  const errors = [...checkPolicies([...cards, ...crises]), ...checkPolicies(dlcCards, { dlc: true }), ...checkIncidents(incidents), ...checkVoices(loadVoices()), ...checkTotals(cards, incidents)];
   if (errors.length > 0) {
     console.error(errors.join('\n'));
     process.exitCode = 1;
   } else {
-    console.log(`檢查通過：政策卡 ${cards.length} 張、危機應變卡 ${crises.length} 張、突發事件 ${incidents.length} 則、通用民意 ${GROUPS.length * TONES.length * LINES_PER_TONE} 句`);
+    console.log(`檢查通過：政策卡 ${cards.length} 張、危機應變卡 ${crises.length} 張、DLC 卡 ${dlcCards.length} 張、突發事件 ${incidents.length} 則、通用民意 ${GROUPS.length * TONES.length * LINES_PER_TONE} 句`);
   }
 }

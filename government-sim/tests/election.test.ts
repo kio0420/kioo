@@ -12,7 +12,7 @@ const blanks = Array.from({ length: 5 }, (_, i): Policy => ({
 
 function withSupport(state: GameState, support: number): GameState {
   const next = structuredClone(state);
-  for (const g of GROUPS) next.groups[g].support = support;
+  for (const g of GROUPS) next.groups[g]!.support = support;
   return next;
 }
 function advance(state: GameState, untilMonth: number): { state: GameState; report: MonthReport | null } {
@@ -79,6 +79,7 @@ describe('投票結果', () => {
     const { parties } = createGame({ seed: 1 });
     expect(electSeats(parties, 55)).toEqual({ ruling: 45, ally: 10, opposition: 35, minor: 10 });
     expect(electSeats(parties, 66)).toEqual({ ruling: 54, ally: 12, opposition: 26, minor: 8 });
+    parties.ruling.seats = 55;
     parties.ally.seats = 0;
     expect(electSeats(parties, 60)).toMatchObject({ ruling: 60, ally: 0 });
   });

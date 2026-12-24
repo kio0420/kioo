@@ -245,6 +245,23 @@ def compute(term, out):
                     "makeup": {g: dict(m) for g, m in makeup.items()}, "members": communities})
         print(f"::notice::communities: {len(sizes)} groups, ARI vs caucus {ari}")
 
+    # 首頁亮點：最接近的表決、最常跟黨團多數不同調的委員、跨黨團投得最像的一組（共同表決至少 100 次）
+    def margin_key(v):
+        t = v["tally"]
+        return (abs(t["yes"] - t["no"]), "".join(chr(0x10FFFF - ord(c)) for c in (v.get("date") or "")))
+    close = sorted((v for v in votes if (v.get("tally") or {}).get("yes") and (v.get("tally") or {}).get("no")),
+                   key=margin_key)[:3]
+    breakers = sorted((k for k in range(n) if breaks[k]), key=lambda k: (-len(breaks[k]), roster[k]))[:5]
+    cross = sorted((x for x in sim if caucus[x[0]] != caucus[x[1]] and x[3] >= 100), key=lambda x: (-x[2], -x[3], x[0], x[1]))[:3]
+    write_json(os.path.join(out, "stats", f"highlights-{term}.json"), {
+        "term": term,
+        "closest": [{"voteId": v["voteId"], "motion": v.get("motion"), "date": v.get("date"),
+                     "yes": v["tally"]["yes"], "no": v["tally"]["no"], "result": v.get("result")} for v in close],
+        "breakers": [[roster[k], len(breaks[k])] for k in breakers],
+        "crossPairs": [[roster[i], roster[j], r, sh] for i, j, r, sh in cross],
+        "ari": communities and ari or None,
+    })
+
     # 逐會期的投票座標：每個會期分開做 SVD
     by_session = collections.defaultdict(list)
     for v in votes:

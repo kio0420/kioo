@@ -33,7 +33,7 @@ describe('財經', () => {
     state.politics!.market.gap = 60;
     const { state: next, report } = settleMonth(state, blanks());
     expect(report.changes.filter((c) => c.source === 'inflation' && c.delta < 0).length).toBeGreaterThan(2);
-    expect(next.groups.youth.lean.economy).toBeLessThan(state.groups.youth.lean.economy);
+    expect(next.groups.youth!.lean.economy).toBeLessThan(state.groups.youth!.lean.economy);
     expect(after(calm(), blanks({ lean: { economy: 3, authority: 0 }, mainAxis: 'economy' })).gap).toBeGreaterThan(after(calm(), blanks({ lean: { economy: -3, authority: 0 }, mainAxis: 'economy' })).gap);
   });
 

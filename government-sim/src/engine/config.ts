@@ -1,12 +1,30 @@
-import type { GroupId, GroupState, PartyId, PartyState, Stats } from './types';
+import type { BaseGroupId, GroupState, PartyId, PartyState, Stats } from './types';
 
 /** 所有門檻、係數與開局數值。平衡調整只改這個檔案。 */
 export const CONFIG = {
-  saveVersion: 7,
+  saveVersion: 8,
+  /** 每月最多選幾項，可以少選 */
   picksPerMonth: 5,
   termMonths: 48,
   /** 累計執政滿這麼多個月就是執政圓滿 */
   goalMonths: 96,
+  /**
+   * 施行中的法律。scale 是縮減、標準、加碼的倍率；monthly 是每月持續發生的比例；
+   * 超過 capacity 項以後執行力開始分散：每一項的力道是 (capacity ÷ 項數) 的 dilution 次方。
+   * 原本是平分（次方為 1），法律一多，每加一項都幾乎沒差；改成 0.5 次方後，多一項還是有感，
+   * 但每一項超出 capacity 的法律都要行政成本（burden），法規疊床架屋也會拖累經濟，
+   * 所以該廢的法律要廢。recover 是縮減或廢止時，傷害能挽回多少。
+   */
+  laws: {
+    scale: [0.5, 1, 1.5] as const, monthly: 0.022, capacity: 12, recover: 0.5,
+    dilution: 0.6,
+    burden: { treasury: -0.006, economy: -0.003 },
+    adjust: 2, repeal: { law: 4, reform: 6 }, wait: 6,
+    /** 廢止後隔幾個月才會再被提案 */
+    returnMonths: 24,
+    /** 每少選幾項換 1 點政治資本 */
+    slotsPerCapital: 2,
+  },
   election: {
     /** 競選期長度，最後一個月月底投票 */
     campaignMonths: 2,
@@ -41,6 +59,16 @@ export const CONFIG = {
     supportStep: 10,
     campaignFunds: 20,
     parliament: { ruling: 60, ally: 10, opposition: 20, minor: 10 },
+    /** 以下是其他輸入碼的數值，說明在 src/ui/cheats.ts */
+    money: { treasury: 20, inflation: 1.5 },
+    calm: { minStability: 60 },
+    clean: { minIntegrity: 95 },
+    hard: { maxSupport: 62 },
+    /** 少數政府的開局席次，照 100 席設計 */
+    minority: { ruling: 30, ally: 8, opposition: 46, minor: 16 },
+    broke: { treasury: 0, economy: -10, ratingDrop: 2 },
+    chaos: { support: [8, 16], stat: [5, 10] },
+    populism: { pull: 0.15 },
   },
   /** 每月提案張數 */
   proposals: { measure: 6, law: 3, reform: 1 },
@@ -116,6 +144,43 @@ export const CONFIG = {
     exposeScale: 160,
   },
   world: { dealAt: 60, dealBreaks: 40, allyAt: 72, hostileAt: 30, drift: 0.05, visit: 9, jealous: 4 },
+  /** 各 DLC 的數值，見 src/engine/dlc/。 */
+  dlc: {
+    /** 每月 10 張提案裡，DLC 卡最多幾張：措施、法案、改革各自的上限 */
+    cards: { total: 3, measure: 2, law: 1, reform: 1 },
+    diplomacy: {
+      startPrestige: 50, startEmbassies: 18,
+      /** 每月斷交的基本機率、每個敵視強權加多少、聲望低於 lowPrestige 時每差一點加多少 */
+      poach: { base: 0.008, perHostile: 0.006, lowPrestige: 45, perPoint: 0.001, cascade: 0.03, fade: 0.85, lockHalves: 0.5, hallstein: 0.7 },
+      /** 聲望高於 gainAbove 時每多一點，每月多一國建交的機率 */
+      gain: { above: 60, per: 1 / 1500 },
+      prestigeSettle: 0.04,
+      /** 強權換領導人：任期月數下限與隨機加長的範圍 */
+      leaderTerm: [36, 24] as const,
+      /** 新領導人和原本看重同一件事的機率 */
+      leaderKeep: 0.5,
+      /** 新領導人看重的事和強權本性不同時，關係往新目標移動的比例 */
+      focusPull: 0.03,
+      tieSettle: 0.02, tieNoise: 6, summitTie: 70, summitChance: 0.04,
+      sanction: { chance: 0.06, endAt: 45, effects: { economy: -0.35, treasury: -0.4 }, reactions: { business: -0.25, labor: -0.1 } },
+      embargo: { chance: 0.025, months: 6, inflation: 0.35, economy: -0.3, diversified: 0.45 },
+      /** 盟約每一級：每月與盟主關係、危機時援助機率、被拖下水的機率 */
+      pact: { relation: 0.2, rival: 0.1, aid: 0.3, entrap: 0.012 },
+      exposure: { fade: 2, lieAt: 60, lieChance: 0.08, leakAt: 85, leakChance: 0.1 },
+      /** 干涉行動的基本成功率（O'Rourke：隱蔽約四成、公開約六成七） */
+      ops: { coup: 0.35, landing: 0.2, storm: 0.7, invasion: 0.75, nofly: 0.55, invite: 0.6 } as Record<string, number>,
+      /** 禁航區要國際聲望夠高才拿得到授權 */
+      noflyPrestige: 55,
+      hatredPerMonth: 1.5, puppetDrift: 0.15,
+      occupation: { treasury: -0.8, stability: -0.4, settle: 0.05, rest: 30, quagmireMonths: 24, quagmireAt: 50, handoverBelow: 15 },
+      /** 援助換來的邦交，幾個月後受援國可能暴動 */
+      riot: { after: 24, gap: 45, chance: 0.05 },
+      cableChance: 0.006,
+      aidScandal: 0.3,
+      neighborVote: 36,
+      friendlyWin: 55,
+    },
+  },
   regions: {
     fade: 0.95, disaster: 0.07,
     /** 每月可以經營幾個選區 */
@@ -132,6 +197,19 @@ export const CONFIG = {
     /** 直選時，國會得票相對總統得票的差距 */
     split: [-7, 2] as const,
     cohabitPenalty: 12,
+  },
+  /**
+   * 開局的制度開關。
+   * - upper：兩院制時，上院會把險過的法案（贊成票只比門檻多 margin 比例的席次）擱置 delay 個月。
+   * - referendum：有公投時，重大改革要人民複決，全國加權支持度（含這張改革的反應 × reaction）過 pass 才生效。
+   * - recall：有罷免時，信任低於 trust 的每個月有 chance 機率罷免掉幾席執政黨議員（照 100 席）。
+   * - veto：協和式民主裡，人口占比至少 share 且支持度低於 support 的群體，會否決對它不利的重大改革。
+   */
+  charter: {
+    upper: { margin: 0.05, delay: 2 },
+    referendum: { pass: 50, reaction: 4 },
+    recall: { trust: 32, chance: 0.12, seats: 2 },
+    veto: { share: 12, support: 40 },
   },
   industry: { capital: 2, cost: 0.6, step: 0.5, pain: 0.3, floor: 6, ceiling: 55, layoffsAfter: 6 },
   committee: { against: 0.4, neutral: 0.15, votes: -7, bargain: 2, force: { effects: { checks: -3, stability: -1 } } },
@@ -174,10 +252,29 @@ export const CONFIG = {
   crisis: { firstMonth: [5, 9] as const, gap: [4, 9] as const, months: 4, reliefNeeded: 4, cards: 3, solvedCapital: 3 },
   incidentRate: 0.45,
   regime: { free: 60, closed: 35, months: 3, confidenceTrust: 30 },
-  collapse: { coup: { stability: 15, army: 30 }, revolution: { trust: 15, stability: 20 }, warnWithin: 15 },
+  /**
+   * 政變與革命。低於 coup、revolution 的門檻一定發生；門檻之上則每個月依機率判斷（livelihood.ts 的 collapseOdds）。
+   * 原本只有門檻，數值自然回落到 50，1,200 局模擬一次都沒發生。
+   */
+  collapse: {
+    coup: { stability: 15, army: 30 }, revolution: { trust: 15, stability: 20 }, warnWithin: 15,
+    /** 機率超過這個值就在畫面上警告 */
+    warnAt: 0.01,
+    /** 政體對政變機率的倍數：成熟民主很難發動，半威權與威權容易一再發生 */
+    regimeFactor: { democracy: 0.35, flawed: 1, authoritarian: 1.6 },
+    /** 政體對革命機率的倍數：民主國家的人民用選票換政府，越封閉越只能上街 */
+    uprisingFactor: { democracy: 0.3, flawed: 0.8, authoritarian: 1.3 },
+    /** 軍公教支持度低於 army、穩定低於 stability 才有風險；經濟低於 slump 或有外敵威脅時加成；制衡高於 guardFrom 開始降低風險 */
+    coupRisk: { base: 0.5, army: 45, stability: 35, slump: 30, slumpBoost: 0.5, threatBoost: 0.5, guardFrom: 60, guard: 0.6, max: 0.25 },
+    /** 最近 memory 個月的信任都低於 trust、穩定低於 stability 才有風險；自由越低越壓得住，信任低於 despair 後鎮壓反而火上加油 */
+    revolutionRisk: { base: 0.8, memory: 6, trust: 28, stability: 40, slump: 30, repression: 0.5, despair: 22, max: 0.3 },
+  },
   /** 國庫連續這麼多個月低於 limit 就破產 */
   bankruptcy: { limit: -30, months: 6 },
-  /** 通過門檻（席）。規格原為改革 67 席，但預設國會永遠達不到，改為 57。 */
+  /**
+   * 通過門檻（100 席時的席次）。規格原為改革 67 席，但預設國會永遠達不到，改為 57。
+   * 席次可以自訂以後，法案是過半（一半加一），重大改革是 57%，見 parliament.ts 的 billLine。
+   */
   threshold: { law: 51, reform: 57 },
   /** 政黨立場影響贊成率（百分點） */
   partyStance: { minLean: 20, aligned: 10, opposed: -20 },
@@ -185,13 +282,33 @@ export const CONFIG = {
   groupStance: { minLean: 30, aligned: 1, opposed: -1 },
   /** 反應低到這個值時，群體往政策的反方向移動 */
   backlash: { maxReaction: -2, factor: -0.5 },
+  /**
+   * 民生投票（livelihood.ts）：各群體每月依最近 memory 個月平均的經濟與穩定調整支持度。
+   * 原本經濟與穩定只影響稅收，經濟爛掉照樣連任。好的一面只算 gainFactor 倍（負面偏誤）。
+   */
+  livelihood: {
+    memory: 6,
+    /** 同月法案方向互相抵觸超過 free 點，每點扣全體 perPoint 支持度 */
+    mixed: { free: 1.5, perPoint: 0.4, measureWeight: 0.8 },
+    neutral: { economy: 55, stability: 55 },
+    perPoint: 0.025,
+    gainFactor: 0.4,
+    sensitivity: {
+      labor: { economy: 1.2, stability: 0.5 },
+      middle: { economy: 1, stability: 0.8 },
+      youth: { economy: 1.1, stability: 0.3 },
+      rural: { economy: 0.8, stability: 0.9 },
+      public: { economy: 0.4, stability: 1.2 },
+      business: { economy: 1.6, stability: 0.8 },
+    } as Record<BaseGroupId, { economy: number; stability: number }>,
+  },
   leanLimit: 100,
   trustRate: 0.1,
   taxDivisor: 10,
   deficitEconomyPenalty: -0.5,
 };
 
-export const DEFAULT_GROUPS: Record<GroupId, GroupState> = {
+export const DEFAULT_GROUPS: Record<BaseGroupId, GroupState> = {
   labor: { share: 30, support: 55, lean: { economy: -25, authority: 0 } },
   middle: { share: 25, support: 60, lean: { economy: 5, authority: -25 } },
   youth: { share: 15, support: 50, lean: { economy: -15, authority: -50 } },
@@ -217,7 +334,7 @@ export const DEFAULT_STATS: Omit<Stats, 'trust'> = {
 };
 
 /** 四種人口預設。順序與名稱來自規格，後三種的數字是暫定值。 */
-export const POPULATION_PRESETS: { name: string; shares: Record<GroupId, number> }[] = [
+export const POPULATION_PRESETS: { name: string; shares: Record<BaseGroupId, number> }[] = [
   { name: '均衡社會', shares: { labor: 30, middle: 25, youth: 15, rural: 15, public: 10, business: 5 } },
   { name: '工業國', shares: { labor: 40, middle: 22, youth: 13, rural: 8, public: 8, business: 9 } },
   { name: '農業國', shares: { labor: 22, middle: 15, youth: 13, rural: 38, public: 8, business: 4 } },
