@@ -1,5 +1,22 @@
 [
  {
+  "voteId": "1146801_00010_03",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "countMismatch": [
+    {
+     "category": "反對",
+     "stated": 59,
+     "parsed": 0,
+     "unknownPieces": 0,
+     "listed": 0
+    }
+   ]
+  },
+  "snippet": null,
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/114/68/01/details"
+ },
+ {
   "voteId": "1158601_00002_01",
   "parseQuality": "inferred-split",
   "issues": {

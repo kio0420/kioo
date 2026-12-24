@@ -339,6 +339,7 @@ async function main() {
       ['legislative votes', 'legislative/votes/', '#votes tr'],
       ['legislative vote', `legislative/votes/?id=${encodeURIComponent(vote.voteId)}`, '#detail .names a'],
       ['legislative network', 'legislative/network/', '#plot circle'],
+      ['legislative network graph', 'legislative/network/', '#net circle'],
       ['legislative bills', 'legislative/bills/', '#bills tr'],
       ['legislative bill', `legislative/bills/?id=${encodeURIComponent(bill.i)}`, '#detail dl'],
       ['legislative about', 'legislative/about/', 'main h1'],

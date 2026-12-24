@@ -38,7 +38,7 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref }}
       - name: Parser unit tests
-        run: python3 -I legislative/pipeline/tests/test_parser.py -v
+        run: python3 -I legislative/pipeline/tests/test_parser.py -v && python3 -I legislative/pipeline/tests/test_compute.py -v
       - name: M0 probe (LYAPI and data.ly.gov.tw)
         if: github.event_name != 'schedule'
         run: python3 -I legislative/pipeline/probe.py || echo "::warning::probe failed"
@@ -55,6 +55,9 @@ jobs:
         if: steps.votes.outcome == 'success'
         run: python3 -I legislative/pipeline/compute.py --term 11
         continue-on-error: true
+      - name: Vote coverage check (which plenary meetings have no parsed votes)
+        if: github.event_name != 'schedule' && steps.votes.outcome == 'success'
+        run: python3 -I legislative/pipeline/coverage.py --term 11 || echo "::warning::coverage check failed"
       - name: Commit changed data
         env:
           GH_TOKEN: ${{ github.token }}

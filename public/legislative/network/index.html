@@ -21,9 +21,20 @@
 <main><div class="wrap">
 <h1>投票空間</h1>
 <p class="lead">把第 11 屆有爭議的記名表決（有人贊成也有人反對）排成一個大表，用奇異值分解（SVD）找出最能區分委員投票的兩個方向。投得越像的委員，點靠得越近。</p>
+<div class="filters"><label>時間<select id="session"><option value="">整屆</option></select></label>
+<button type="button" id="play" class="btn">逐會期播放</button></div>
 <div class="card"><svg id="plot" viewBox="0 0 640 440" role="img" aria-label="委員投票座標散布圖"></svg>
 <p class="count" id="legend"></p></div>
 <p class="muted">座標是統計結果，不是價值判斷。第一維通常對應主要政黨的對立；第二維看有沒有另一條分界。方向只為了每天畫得一致而固定（國民黨黨團平均在右邊與上方）。投票少於 20 次的委員不畫。</p>
+<h2>相似度網路</h2>
+<p class="lead">兩位委員的投票相同比例高於門檻就連一條線，投得像的委員會被拉在一起。</p>
+<div class="filters"><label>門檻 <span id="thv" class="num"></span><input type="range" id="threshold" min="0.5" max="0.99" step="0.01" value="0.95"></label>
+<label>顏色<select id="colorby"><option value="caucus">黨團</option><option value="community">投票分群</option></select></label></div>
+<div class="card net-wrap"><svg id="net" viewBox="0 0 640 520" role="img" aria-label="委員投票相似度網路圖"></svg>
+<p class="count" id="netinfo"></p></div>
+<p class="muted net-phone">手機上網路圖不好操作，可以看下面的排行榜。</p>
+<h2>投票分群</h2>
+<div id="communities"></div>
 <h2>跨黨團投票最像的委員</h2>
 <p class="lead">不同黨團的兩位委員中，在有爭議的表決上投法最常相同的組合。</p>
 <table class="list"><thead><tr><th>委員</th><th>委員</th><th>相同比例</th><th class="hide-sm">共同表決</th></tr></thead><tbody id="pairs"></tbody></table>

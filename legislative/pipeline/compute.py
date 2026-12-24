@@ -78,6 +78,75 @@ def ideal_points(matrix, dims=2, iters=200):
     return comps
 
 
+def louvain(n, edges, resolution=1.0):
+    """Louvain 社群偵測（純 Python、固定順序，結果可重現）。edges: [(i, j, w)]。回傳每個節點的社群編號。"""
+    adj = [dict() for _ in range(n)]
+    for i, j, w in edges:
+        adj[i][j] = adj[i].get(j, 0) + w
+        adj[j][i] = adj[j].get(i, 0) + w
+    node_of = list(range(n))  # 原始節點 → 目前層的節點
+    while True:
+        m2 = sum(sum(a.values()) for a in adj)  # 2m
+        if m2 == 0:
+            break
+        k = [sum(a.values()) + a.get(idx, 0) for idx, a in enumerate(adj)]
+        comm = list(range(len(adj)))
+        tot = k[:]
+        moved = True
+        improved = False
+        while moved:
+            moved = False
+            for v in range(len(adj)):
+                cv = comm[v]
+                links = {}
+                for u, w in adj[v].items():
+                    if u != v:
+                        links[comm[u]] = links.get(comm[u], 0) + w
+                tot[cv] -= k[v]
+                best, best_gain = cv, links.get(cv, 0) - resolution * tot[cv] * k[v] / m2
+                for cc in sorted(links):
+                    gain = links[cc] - resolution * tot[cc] * k[v] / m2
+                    if gain > best_gain + 1e-12:
+                        best, best_gain = cc, gain
+                tot[best] += k[v]
+                if best != cv:
+                    comm[v] = best
+                    moved = improved = True
+        if not improved:
+            break
+        labels = {c: x for x, c in enumerate(sorted(set(comm)))}
+        comm = [labels[c] for c in comm]
+        node_of = [comm[x] for x in node_of]
+        new_adj = [dict() for _ in labels]
+        for v, a in enumerate(adj):
+            for u, w in a.items():
+                cu, cv = comm[u], comm[v]
+                new_adj[cv][cu] = new_adj[cv].get(cu, 0) + w
+        # 自迴圈在上面被算了兩次（v→u 和 u→v 都加進同一格），除以 2 保持 2m 不變
+        for x, a in enumerate(new_adj):
+            if x in a:
+                a[x] /= 2
+        adj = new_adj
+    labels = {c: x for x, c in enumerate(sorted(set(node_of), key=lambda c: node_of.index(c)))}
+    return [labels[c] for c in node_of]
+
+
+def adjusted_rand(a, b):
+    """Adjusted Rand Index：兩種分法一樣是 1，跟隨機分差不多是 0。"""
+    from math import comb
+    n = len(a)
+    pairs = collections.Counter(zip(a, b))
+    sa = collections.Counter(a)
+    sb = collections.Counter(b)
+    idx = sum(comb(v, 2) for v in pairs.values())
+    ea = sum(comb(v, 2) for v in sa.values())
+    eb = sum(comb(v, 2) for v in sb.values())
+    total = comb(n, 2)
+    expected = ea * eb / total if total else 0
+    maximum = (ea + eb) / 2
+    return round((idx - expected) / (maximum - expected), 4) if maximum != expected else 1.0
+
+
 def compute(term, out):
     legs = load(os.path.join(out, f"legislators-{term}.json"))["legislators"]
     votes, roster = load_votes(out, term)
@@ -155,6 +224,47 @@ def compute(term, out):
             if shared >= MIN_SHARED:
                 sim.append([i, j, round(same / shared, 4), shared])
 
+    # 社群偵測：一致率高於所有配對中位數的邊，權重是高出的部分
+    communities = {}
+    if sim:
+        rates = sorted(r for _, _, r, _ in sim)
+        median = rates[len(rates) // 2]
+        edges = [(i, j, r - median) for i, j, r, _ in sim if r > median]
+        nodes = sorted({x for i, j, _ in edges for x in (i, j)})
+        local = {k: x for x, k in enumerate(nodes)}
+        labels = louvain(len(nodes), [(local[i], local[j], w) for i, j, w in edges])
+        communities = {roster[k]: labels[local[k]] for k in nodes}
+        groups = [caucus[k] for k in nodes]
+        ari = adjusted_rand([labels[local[k]] for k in nodes], groups)
+        sizes = collections.Counter(labels)
+        makeup = {}
+        for k in nodes:
+            makeup.setdefault(str(labels[local[k]]), collections.Counter())[caucus[k]] += 1
+        write_json(os.path.join(out, "stats", f"communities-{term}.json"),
+                   {"term": term, "threshold": median, "ari": ari, "sizes": dict(sizes),
+                    "makeup": {g: dict(m) for g, m in makeup.items()}, "members": communities})
+        print(f"::notice::communities: {len(sizes)} groups, ARI vs caucus {ari}")
+
+    # 逐會期的投票座標：每個會期分開做 SVD
+    by_session = collections.defaultdict(list)
+    for v in votes:
+        t = v.get("tally") or {}
+        if len(v["b"]) == n and (t.get("yes") or 0) > 0 and (t.get("no") or 0) > 0:
+            by_session[v.get("session")].append(v["b"])
+    session_points = {}
+    for s, bs in sorted((k, x) for k, x in by_session.items() if k is not None):
+        act = [k for k in range(n) if sum(1 for b in bs if b[k] in "YNA") >= min(MIN_SHARED, max(5, len(bs) // 3))]
+        if len(bs) < 10 or len(act) < 3:
+            continue
+        comps_s = ideal_points([[code_val.get(b[k], 0) for b in bs] for k in act])
+        for axis, comp in enumerate(comps_s):
+            kmt = [comp[r] for r, k in enumerate(act) if "國民黨" in caucus[k]]
+            if kmt and sum(kmt) < 0:
+                comps_s[axis] = [-x for x in comp]
+        session_points[str(s)] = {"votes": len(bs), "points": {
+            roster[k]: [round(comps_s[0][r], 4), round(comps_s[1][r], 4) if len(comps_s) > 1 else 0]
+            for r, k in enumerate(act)}}
+
     def rate(a, b):
         return round(a / b, 4) if b else None
 
@@ -181,7 +291,7 @@ def compute(term, out):
     write_json(os.path.join(out, "stats", f"legislators-{term}.json"),
                {"term": term, "votes": len(votes), "contested": len(contested), "legislators": stats})
     write_json(os.path.join(out, "stats", f"ideal-points-{term}.json"),
-               {"term": term, "contested": len(contested), "points": points})
+               {"term": term, "contested": len(contested), "points": points, "sessions": session_points})
     write_json(os.path.join(out, "stats", f"similarity-{term}.json"),
                {"term": term, "roster": roster, "minShared": MIN_SHARED, "contested": len(contested),
                 "pairs": sim})
