@@ -4,13 +4,13 @@ import { h } from '../../../src/ui/dom';
 import type { Child } from '../../../src/ui/dom';
 import { downloadText } from '../../../src/ui/download';
 import {
-  applyCheatMode, callElection, campSeats, CONFIG, countVotes, drawProposals, extraVotes, inheritLaws, isCampaign, isOpportunistic, LAW_LEVELS, monthsUntilSnap, orderBlock, orderCost, orderLaw, restraint, settleMonth, STATS,
+  applyModes, callElection, campSeats, CONFIG, countVotes, drawProposals, extraVotes, inheritLaws, isCampaign, isOpportunistic, LAW_LEVELS, monthModes, monthsUntilSnap, orderBlock, orderCost, orderLaw, restraint, settleMonth, startModes, STATS,
 } from '../engine';
 import type { GameState, Policy } from '../engine';
 import { policyScene, statIcon } from '../ui/art';
 import { award } from '../ui/awards';
 import { changeText, isBlind, setBlind, statText } from '../ui/blind';
-import { cheatDialog, modeOn } from '../ui/cheats';
+import { activeModes, cheatDialog, modeOn } from '../ui/cheats';
 import { timeline } from '../ui/chronicle';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS, useCustom } from '../ui/content';
 import { alerts, billsPanel, cabinetPanel, crisisBanner, eventPanel, newView, parliamentPanel, societyPanel } from '../ui/desk';
@@ -82,7 +82,7 @@ function showSetup(): void {
   const save = own ?? usable(loadSave(POLICY_IDS));
   showPage(setupView({
     resume: save && { label: `${own ? '繼續' : '接續正式版的進度'}，${monthText(save.phase === 'report' ? save.state.month - 1 : save.state.month)}`, go: () => open(save) },
-    start: (state) => { useCustom(state.custom); open({ state: drawProposals(inheritLaws(state, POLICIES), POLICIES), report: null, phase: 'choose' }); },
+    start: (state) => { useCustom(state.custom); open({ state: drawProposals(inheritLaws(startModes(state, activeModes()), POLICIES), POLICIES), report: null, phase: 'choose' }); },
     importFile,
   }));
 }
@@ -126,7 +126,7 @@ function open(loaded: Save): void {
   const windows = createWindows(area, specs, () => drawDock());
 
   function play(next: Save): void {
-    save = { ...next, state: applyCheatMode(next.state, modeOn('cheat')) };
+    save = { ...next, state: applyModes(next.state, activeModes()) };
     const { state } = save;
     useCustom(state.custom);
     keepLegacy(state);
@@ -184,7 +184,7 @@ function open(loaded: Save): void {
     }
     const before = save.state;
     const picks = before.proposals.flatMap((id) => (view.picked.has(id) ? POLICY_BY_ID.get(id) ?? [] : []));
-    const result = settleMonth(before, picks, INCIDENTS);
+    const result = monthModes(settleMonth(before, picks, INCIDENTS), activeModes());
     const finish = () => {
       show?.el.remove();
       show = null;

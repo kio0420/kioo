@@ -69,6 +69,7 @@ export const SOURCE_NAMES: Record<string, string> = {
   'new-system': '改變政體', system: '政體特性', cohabit: '共治磨擦', mayors: '地方市長', midterm: '地方選舉失利', redraw: '選區重劃', 'region-build': '地方建設', 'region-recruit': '拉攏市長',
   industry: '產業結構', transition: '產業轉型', 'force-vote': '強行表決',
   press: '媒體風向', 'trade-deal': '貿易協定', tariff: '關稅', 'refugee-workers': '難民投入工作', 'press-interview': '獨家專訪', 'press-adverts': '置入預算', 'press-pressure': '約談媒體', trolls: '網軍', duel: '黨主席選舉', 'override-failed': '覆議失敗',
+  'code-money': '印鈔機', 'code-chaos': '亂世', 'code-populism': '民粹時代',
 };
 
 /** scene 是手牌用的插圖，名稱見 art.ts 的 SCENES */
