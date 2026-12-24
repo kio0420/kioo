@@ -21,7 +21,7 @@ import { netPanel } from './net';
 import type { NetView } from './net';
 import { STORY_TEXT } from './story-events';
 import { dlcKicker } from './dlc-text';
-import { intelPanel, officePanel } from './dlc-panels';
+import { intelPanel, officePanel, rivalryPanel } from './dlc-panels';
 import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
 
 export type Tab = 'net' | 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
@@ -416,7 +416,7 @@ export function deskView(desk: Desk): HTMLElement {
   const parliament = h('div', null);
   const drawParliament = () => {
     const focused = parliament.contains(document.activeElement) ? document.activeElement?.id : null;
-    parliament.replaceChildren(parliamentPanel(desk, drawParliament));
+    parliament.replaceChildren(parliamentPanel(desk, drawParliament), ...(state.ext?.rivalry ? [rivalryPanel(state, desk.update)] : []));
     if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
   };
   drawParliament();

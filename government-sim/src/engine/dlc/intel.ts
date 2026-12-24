@@ -353,8 +353,8 @@ export const intelCoupFactor = (state: GameState) => {
   if (!i || !state.dlc?.includes('intel')) return 1;
   return (i.watch >= state.month ? 0.6 : 1) * chiefCoup(state);
 };
-/** 黑資料在選戰裡的用處（百分點）。 */
-export const dirtBonus = (state: GameState) => (state.ext?.intel && state.dlc?.includes('intel') ? state.ext.intel.dirt / 40 : 0);
+/** 黑資料在選戰裡的用處（百分點）。開了政黨對決時，改由黨務的「丟出黑資料」使用。 */
+export const dirtBonus = (state: GameState) => (state.ext?.intel && state.dlc?.includes('intel') && !state.dlc.includes('rivalry') ? state.ext.intel.dirt / 40 : 0);
 /** 政策預估：這個月看得到提案的隱藏效果。 */
 export const forecasting = (state: GameState) => {
   const i = state.ext?.intel;

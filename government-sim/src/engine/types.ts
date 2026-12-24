@@ -172,6 +172,55 @@ export interface DlcAct {
   intelFlag?: IntelFlag;
   /** 換一位情報首長 */
   newChief?: number;
+  /** 政黨對決：黨庫、組織力、企業捐款集中度、在野黨主席聲望、在野黨黑資料、友黨心情的加減；某類議題的所有權加減；施行期間的旗標 */
+  partyFunds?: number;
+  org?: number;
+  donors?: number;
+  fame?: number;
+  dossier?: number;
+  allyMood?: number;
+  issue?: string;
+  own?: number;
+  rivalryFlag?: RivalryFlag;
+  /** 在野黨分裂，幾席轉給其他在野與觀望 */
+  split?: number;
+}
+export type RivalAttack = 'economy' | 'scandal' | 'antiwar' | 'culture' | 'target' | 'issue';
+export type RivalryAction = 'fundraise' | 'organize' | 'hearing' | 'court' | 'expose';
+export type RivalryFlag = 'publicfund' | 'donorcap' | 'primary' | 'whip' | 'quota' | 'banned' | 'jailed' | 'debate' | 'transparency' | 'membership';
+/** 政黨對決 DLC 的狀態。 */
+export interface RivalryState {
+  /** 黨庫 0 到 100 */
+  funds: { ruling: number; opposition: number };
+  /** 組織力 0 到 100 */
+  org: { ruling: number; opposition: number };
+  /** 議題所有權：正值是執政黨擁有，負值是在野黨，-50 到 50 */
+  own: Record<string, number>;
+  /** 本月被炒熱的議題類別 */
+  hot: string | null;
+  /** 最大在野黨的黨主席 */
+  chair: { name: string; fame: number; since: number };
+  attack: RivalAttack;
+  target: GroupId | null;
+  /** 本月攻勢的強度 */
+  strength: number;
+  /** 上次選舉你靠哪些群體贏，在野黨會打它們 */
+  lastWin: GroupId[];
+  seenElection: number;
+  /** 友黨的心情 0 到 100、要求的議題類別 */
+  ally: { mood: number; demand: string | null; since: number };
+  /** 企業捐款集中度 0 到 100 */
+  donors: number;
+  /** 在野黨握有的黑資料 0 到 100，選前才丟出來 */
+  dossier: number;
+  /** 醜聞熱度 0 到 100，每月消退 */
+  heat: number;
+  /** 在野黨被解散，轉入地下 */
+  underground: boolean;
+  flags: Partial<Record<RivalryFlag, string>>;
+  used: RivalryAction[];
+  /** 這次選戰已經撥過黨庫 */
+  funded: boolean;
 }
 export type IntelOp = 'counter' | 'foreign' | 'forecast' | 'graft' | 'domestic' | 'opposition';
 export type IntelFlag = 'expand' | 'wiretap' | 'realname' | 'declassify' | 'whistle' | 'infra' | 'term' | 'antiinfil' | 'pro' | 'split' | 'redteam' | 'digital' | 'informants' | 'secret' | 'hearing';
@@ -404,6 +453,7 @@ export interface DlcState {
   office?: OfficeState;
   war?: WarState;
   intel?: IntelState;
+  rivalry?: RivalryState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。

@@ -3,6 +3,7 @@ import { LEADERS } from './leaders';
 import { coupFactor } from './dlc/arms';
 import { warCoupFactor } from './dlc/war';
 import { intelCoupFactor } from './dlc/intel';
+import { rivalryRevolution } from './dlc/rivalry';
 import { SYSTEM_RULES } from './systems';
 import { armySupport, sensitivityOf } from './people';
 import { AXES, groupsIn } from './types';
@@ -91,7 +92,7 @@ export function collapseOdds(state: GameState): { coup: number; revolution: numb
   // 鎮壓：自由越低，短期越壓得住；但信任低於 despair 時反而火上加油。
   const repressed = 1 - below(stats.liberty, 100) * c.revolutionRisk.repression;
   const crackdown = stats.trust < c.revolutionRisk.despair ? 2 - repressed : repressed;
-  const revolution = Math.min(c.revolutionRisk.max, c.revolutionRisk.base * anger * unrest * misery * crackdown * c.uprisingFactor[politics.regime]);
+  const revolution = Math.min(c.revolutionRisk.max, c.revolutionRisk.base * anger * unrest * misery * crackdown * c.uprisingFactor[politics.regime] * rivalryRevolution(state));
 
   return { coup, revolution };
 }
