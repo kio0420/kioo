@@ -53,9 +53,9 @@ async function recentBills() {
   const el = $('recent');
   try {
     const { bills } = await loadJson(`bills-recent-${TERM}.json`);
-    const rows = bills.slice(0, 10).map((b) => `<tr><td><a href="bills/?id=${encodeURIComponent(b.i)}">${esc(b.n)}</a></td>`
-      + `<td><span class="status">${esc(b.st || '—')}</span></td><td class="d num">${esc(b.d || '')}</td></tr>`).join('');
-    el.innerHTML = `<table class="list"><thead><tr><th>議案</th><th>狀態</th><th>日期</th></tr></thead><tbody>${rows}</tbody></table>`
+    const rows = bills.slice(0, 10).map((b) => `<tr><td><a class="clamp2" href="bills/?id=${encodeURIComponent(b.i)}" title="${esc(b.n)}">${esc(b.n)}</a></td>`
+      + `<td><span class="status">${esc(b.st || '—')}</span></td><td class="d num hide-sm">${esc(b.d || '')}</td></tr>`).join('');
+    el.innerHTML = `<table class="list"><thead><tr><th>議案</th><th>狀態</th><th class="hide-sm">日期</th></tr></thead><tbody>${rows}</tbody></table>`
       + '<p><a href="bills/">看全部議案</a></p>';
   } catch {
     el.innerHTML = '<p class="muted">議案資料還沒產生。</p>';

@@ -390,7 +390,7 @@ async function main() {
     await p.waitForSelector('#map path.district');
     check(await p.evaluate(() => document.documentElement.classList.contains('cb')), 'legislative: colour-blind palette is kept on the next page');
     clean(p, 'legislative colour-blind toggle');
-    for (const pg of ['legislative/', 'legislative/map/']) {
+    for (const pg of ['legislative/', 'legislative/map/', 'legislative/bills/', 'legislative/votes/', 'legislative/network/']) {
       p = await page();
       await p.setViewportSize({ width: 360, height: 740 });
       await p.goto(base + pg);
