@@ -27,7 +27,7 @@ from lyapi import ApiError, Client  # noqa: E402
 from names import Roster  # noqa: E402
 from votes import meeting_id, parse_votes  # noqa: E402
 
-PARSER_VERSION = 7  # 7：議事錄的記名投票（覆議、同意權、彈劾）； 6：也解析議事錄、記錄每份文件的名單數； 5：西元年的表決時間； 2：以處理後文件為單位；3：沒寫人數的類別、漏了類別標題的名單；4：預算案類型
+PARSER_VERSION = 8  # 8：名單後的「討論事項」等段落標題不當名字； 7：議事錄的記名投票（覆議、同意權、彈劾）； 6：也解析議事錄、記錄每份文件的名單數； 5：西元年的表決時間； 2：以處理後文件為單位；3：沒寫人數的類別、漏了類別標題的名單；4：預算案類型
 REVIEW_DIR = os.path.join(ROOT, "legislative", "review")
 PROBE_DIR = os.path.join(HERE, "probe")
 

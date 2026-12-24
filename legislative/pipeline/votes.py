@@ -16,6 +16,8 @@ CATEGORY = re.compile(r"^\s*(?:[一二三四]、)?\s*(贊成|反對|棄權)(?:�
 # 「同意者：50人」「不同意者：60人」「無效票者：1人」「贊成彈劾案者：56人」
 # 「贊成維持本院原決議，即反對覆議案者：61人」。以開頭的字決定代碼：同意／贊成＝Y，不同意／反對＝N，無效＝A
 BALLOT_CATEGORY = re.compile(r"^\s*((?:不同意|同意|贊成|反對|無效票|棄權)[^：:\n]{0,40}?)者\s*[：:]\s*([0-9０-９]+)\s*人\s*$")
+# 議事錄裡緊接在名單後的段落標題（「討論事項」「其他事項」），全是漢字，不能當成名字
+SECTION_HEADING = re.compile(r"^\s*\S{2,10}事項\s*(?:[（(].*)?$")
 NOMINEE = re.compile(r"被提名人\s*\S+$")
 # 名單內容：漢字、間隔號、空白，以及原住民族名的羅馬拼音
 NAME_LINE = re.compile(r"^[\u3400-\u9fff\uf900-\ufaffA-Za-z'’\-‧・·．\s\u3000]+$")
@@ -129,7 +131,7 @@ def find_vote_blocks(text):
                 # 少數文件漏了「贊成：」等標題，名單直接接在人數後面（交給 parse_votes 依人數切）
                 current = "_unlabeled"
                 block["categories"][current] = {"count": None, "text": ""}
-            if current and NAME_LINE.match(ln):
+            if current and NAME_LINE.match(ln) and not SECTION_HEADING.match(ln):
                 block["categories"][current]["text"] += ln + "\n"
                 j += 1
                 continue

@@ -128,6 +128,12 @@ class VoteBlocks(unittest.TestCase):
         self.assertEqual(vote["tally"]["yes"], 2)
         self.assertEqual(vote["issues"].get("uncheckedCounts"), ["贊成", "反對"])
 
+    def test_section_heading_after_list_is_not_a_name(self):
+        text = "表決結果名單：\n同意者：2人\n彈紹瑾　　陳振盛\n討論事項\n一、本院委員某某等提案。\n"
+        text = text.replace("彈紹瑾", "彭紹瑾")
+        vote = parse_votes(text, roster_3110())[0]
+        self.assertEqual(vote["parseQuality"], "ok", vote["issues"])
+
     def test_mention_without_list_is_not_a_vote(self):
         self.assertEqual(parse_votes("表決結果名單附後。\n主席：散會。\n", roster_3110()), [])
 
