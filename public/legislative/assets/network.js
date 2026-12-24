@@ -1,6 +1,9 @@
-import { TERM, esc, loadJson, missingData, partyBadge, partyClass, showUpdated } from './common.js';
+import {
+  TERM, esc, loadJson, missingData, partyBadge, partyClass, showUpdated, termSwitcher,
+} from './common.js';
 
 showUpdated(document.getElementById('updated'));
+termSwitcher();
 
 const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';

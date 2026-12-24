@@ -346,6 +346,7 @@ async function main() {
       ['legislative bill', `legislative/bills/?id=${encodeURIComponent(bill.i)}`, '#detail dl'],
       ['legislative about', 'legislative/about/', 'main h1'],
       ['legislative map', 'legislative/map/', '#map path.district'],
+      ['legislative history', 'legislative/history/', '#terms table'],
       ['legislative map district', 'legislative/map/?d=%E8%87%BA%E5%8C%97%E5%B8%82-06', '#detail dl.facts'],
       ['legislative unknown member', 'legislative/members/?id=constructor', '#detail .notice'],
     ];
@@ -390,7 +391,7 @@ async function main() {
     await p.waitForSelector('#map path.district');
     check(await p.evaluate(() => document.documentElement.classList.contains('cb')), 'legislative: colour-blind palette is kept on the next page');
     clean(p, 'legislative colour-blind toggle');
-    for (const pg of ['legislative/', 'legislative/map/', 'legislative/bills/', 'legislative/votes/', 'legislative/network/']) {
+    for (const pg of ['legislative/', 'legislative/map/', 'legislative/bills/', 'legislative/votes/', 'legislative/network/', 'legislative/history/']) {
       p = await page();
       await p.setViewportSize({ width: 360, height: 740 });
       await p.goto(base + pg);

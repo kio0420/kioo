@@ -18,6 +18,7 @@ legislative/
 │   ├── votes.py          從公報文字抽出記名表決、驗證人數
 │   ├── votes_build.py    M2：解析第 11 屆院會紀錄 → public/legislative/data/votes/
 │   ├── compute.py        M3/M4：參與率、黨團一致率、相似度、SVD 座標 → data/stats/
+│   ├── history.py        M7：第 8–10 屆名冊與表決、跨屆彙整 → data/history.json
 │   ├── NOTES.md          M0 實測紀錄
 │   └── tests/            單元測試與公報樣本
 ├── overrides/aliases.json  委員姓名的其他寫法
@@ -26,7 +27,7 @@ legislative/
 ├── tools/og_image.py       產生分享圖 public/legislative/og.png（需要 Pillow，改版時手動跑）
 └── review/queue-11.json    人數或姓名對不上、需人工檢查的表決（含一小段原文）
 public/legislative/
-├── index.html, members/, votes/, network/, bills/, map/, about/   前端（原生 JS 模組）
+├── index.html, members/, votes/, network/, bills/, map/, history/, about/   前端（原生 JS 模組）
 ├── assets/                                 樣式與程式
 └── data/                                   管線產生的 JSON（不要手改）
 ```
@@ -48,6 +49,7 @@ python3 -I legislative/pipeline/probe.py               # M0 探勘
 python3 -I legislative/pipeline/build.py --term 11     # M1 建置（加 --full 重抓全部議案）
 python3 -I legislative/pipeline/votes_build.py --term 11  # M2 表決（加 --full 全部重新解析）
 python3 -I legislative/pipeline/compute.py --term 11   # M3/M4 統計
+python3 -I legislative/pipeline/history.py --terms 8 9 10  # M7 歷屆（已有的屆次加 --if-missing 跳過）
 ```
 
 ## 里程碑

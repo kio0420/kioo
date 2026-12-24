@@ -1,7 +1,40 @@
 // 立法院觀測站：各頁共用的小工具（資料載入、政黨顏色、跳脫）。
 const BASE = new URL('../', import.meta.url); // public/legislative/
 
-export const TERM = 11;
+// 屆次：預設第 11 屆。委員、表決、投票空間三頁可以用 ?term= 看歷屆（第 8–10 屆）；
+// 委員編號本身帶屆次（L10-…），所以委員頁也能從 id 看出是哪一屆。
+export const CURRENT_TERM = 11;
+export const TERMS = [8, 9, 10, 11];
+function pickTerm() {
+  const q = new URLSearchParams(location.search);
+  const t = Number(q.get('term'));
+  if (TERMS.includes(t)) return t;
+  const m = /^L(\d+)-/.exec(q.get('id') || '');
+  return m && TERMS.includes(Number(m[1])) ? Number(m[1]) : CURRENT_TERM;
+}
+export const TERM = pickTerm();
+/** 接在「?id=…」後面，非本屆時帶上屆次 */
+export const termAmp = TERM === CURRENT_TERM ? '' : `&term=${TERM}`;
+/** 列表頁的查詢字串，非本屆時是「?term=N」 */
+export const termQs = TERM === CURRENT_TERM ? '' : `?term=${TERM}`;
+for (const el of document.querySelectorAll('.term-no')) el.textContent = String(TERM);
+
+/** 在 #term-switch 放一個屆次選單（只列出已經有資料的屆次） */
+export async function termSwitcher() {
+  const box = document.getElementById('term-switch');
+  if (!box) return;
+  let terms = [CURRENT_TERM];
+  try {
+    const h = await loadJson('history.json');
+    terms = h.terms.filter((t) => t.votes > 0).map((t) => t.term).sort((a, b) => b - a);
+  } catch { /* 還沒有歷屆資料 */ }
+  if (terms.length < 2) return;
+  box.innerHTML = `<label>屆次<select id="term-select">${terms.map((t) => `<option value="${t}"${t === TERM ? ' selected' : ''}>第 ${t} 屆</option>`).join('')}</select></label>${TERM !== CURRENT_TERM ? `<span class="notice inline">你正在看第 ${TERM} 屆的歷史資料。</span>` : ''}`;
+  box.querySelector('select').addEventListener('change', (e) => {
+    const t = Number(e.target.value);
+    location.href = location.pathname + (t === CURRENT_TERM ? '' : `?term=${t}`);
+  });
+}
 
 // 色弱友善配色：每頁的 common.js 一載入就套用，頁尾按鈕切換
 const CB_KEY = 'legislative-colorblind';
