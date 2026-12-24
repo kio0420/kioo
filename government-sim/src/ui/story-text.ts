@@ -14,9 +14,14 @@ export const LEADER_TEXT: Record<LeaderId, { name: string; story: string; perk: 
   boss: { name: '地方派系大老', story: '每個鄉鎮都有你的樁腳，每個樁腳都有一筆帳。', perk: '每次遊說多 2 票，但部長比較不清廉', scene: 'environment' },
 };
 export const SYSTEM_TEXT: Record<SystemId, { note: string; scene: string }> = {
-  cabinet: { note: '國會多數決定誰執政。失去信任又沒有多數，就會被倒閣。', scene: 'vote' },
-  semi: { note: '元首直選，不會被倒閣。失去國會多數時要和在野黨共治，部長能力打折。', scene: 'institution' },
-  president: { note: '總統直選，不會被倒閣，也不能提前大選。國會較常唱反調，每張法案少 4 票。', scene: 'media' },
+  cabinet: { note: '國會多數決定誰執政。失去信任又沒有多數，就會被倒閣。英國、日本。', scene: 'vote' },
+  semi: { note: '總統直選，總理只對國會負責，不會被倒閣。失去國會多數時要和在野黨共治，部長能力打折。法國第五共和。', scene: 'institution' },
+  presparl: { note: '總統直選，總理同時對總統和國會負責，還是會被倒閣。共治時政局更亂，政變風險略高。威瑪共和、俄羅斯。', scene: 'protest' },
+  president: { note: '總統直選，不會被倒閣，也不能提前大選。國會較常唱反調，每張法案少 4 票。美國。', scene: 'media' },
+  monarchy: { note: '像內閣制，另有一位虛位君主：每月穩定略升，政變較難發生。英國、西班牙、泰國。', scene: 'court' },
+  council: { note: '數名閣員集體領導，不會倒閣也不能提前大選；重大改革要閣員多數同意，少 3 票。瑞士。', scene: 'classroom' },
+  consensus: { note: '依群體比例分配權力：穩定高、改革慢。法案少 2 票，人口多又不滿的群體能否決對它不利的重大改革。比利時、黎巴嫩。', scene: 'tents' },
+  pmdirect: { note: '總理由人民直選，卻仍會被國會倒閣；國會往往比總理的得票更分散。以色列 1996 到 2001 年。', scene: 'tax' },
 };
 export const NEWCOMER = { name: '政壇新人', story: '沒有包袱，也沒有靠山。', perk: '沒有加成，也沒有敵人', scene: 'vote' };
 

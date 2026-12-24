@@ -1,8 +1,8 @@
-import type { GroupId, GroupState, PartyId, PartyState, Stats } from './types';
+import type { BaseGroupId, GroupState, PartyId, PartyState, Stats } from './types';
 
 /** 所有門檻、係數與開局數值。平衡調整只改這個檔案。 */
 export const CONFIG = {
-  saveVersion: 7,
+  saveVersion: 8,
   /** 每月最多選幾項，可以少選 */
   picksPerMonth: 5,
   termMonths: 48,
@@ -151,6 +151,19 @@ export const CONFIG = {
     split: [-7, 2] as const,
     cohabitPenalty: 12,
   },
+  /**
+   * 開局的制度開關。
+   * - upper：兩院制時，上院會把險過的法案（贊成票只比門檻多 margin 比例的席次）擱置 delay 個月。
+   * - referendum：有公投時，重大改革要人民複決，全國加權支持度（含這張改革的反應 × reaction）過 pass 才生效。
+   * - recall：有罷免時，信任低於 trust 的每個月有 chance 機率罷免掉幾席執政黨議員（照 100 席）。
+   * - veto：協和式民主裡，人口占比至少 share 且支持度低於 support 的群體，會否決對它不利的重大改革。
+   */
+  charter: {
+    upper: { margin: 0.05, delay: 2 },
+    referendum: { pass: 50, reaction: 4 },
+    recall: { trust: 32, chance: 0.12, seats: 2 },
+    veto: { share: 12, support: 40 },
+  },
   industry: { capital: 2, cost: 0.6, step: 0.5, pain: 0.3, floor: 6, ceiling: 55, layoffsAfter: 6 },
   committee: { against: 0.4, neutral: 0.15, votes: -7, bargain: 2, force: { effects: { checks: -3, stability: -1 } } },
   court: { base: 0.15, overrideCapital: 3, overrideVotes: 5, overrideFail: { trust: -3 } },
@@ -211,7 +224,10 @@ export const CONFIG = {
   },
   /** 國庫連續這麼多個月低於 limit 就破產 */
   bankruptcy: { limit: -30, months: 6 },
-  /** 通過門檻（席）。規格原為改革 67 席，但預設國會永遠達不到，改為 57。 */
+  /**
+   * 通過門檻（100 席時的席次）。規格原為改革 67 席，但預設國會永遠達不到，改為 57。
+   * 席次可以自訂以後，法案是過半（一半加一），重大改革是 57%，見 parliament.ts 的 billLine。
+   */
   threshold: { law: 51, reform: 57 },
   /** 政黨立場影響贊成率（百分點） */
   partyStance: { minLean: 20, aligned: 10, opposed: -20 },
@@ -237,7 +253,7 @@ export const CONFIG = {
       rural: { economy: 0.8, stability: 0.9 },
       public: { economy: 0.4, stability: 1.2 },
       business: { economy: 1.6, stability: 0.8 },
-    } as Record<GroupId, { economy: number; stability: number }>,
+    } as Record<BaseGroupId, { economy: number; stability: number }>,
   },
   leanLimit: 100,
   trustRate: 0.1,
@@ -245,7 +261,7 @@ export const CONFIG = {
   deficitEconomyPenalty: -0.5,
 };
 
-export const DEFAULT_GROUPS: Record<GroupId, GroupState> = {
+export const DEFAULT_GROUPS: Record<BaseGroupId, GroupState> = {
   labor: { share: 30, support: 55, lean: { economy: -25, authority: 0 } },
   middle: { share: 25, support: 60, lean: { economy: 5, authority: -25 } },
   youth: { share: 15, support: 50, lean: { economy: -15, authority: -50 } },
@@ -271,7 +287,7 @@ export const DEFAULT_STATS: Omit<Stats, 'trust'> = {
 };
 
 /** 四種人口預設。順序與名稱來自規格，後三種的數字是暫定值。 */
-export const POPULATION_PRESETS: { name: string; shares: Record<GroupId, number> }[] = [
+export const POPULATION_PRESETS: { name: string; shares: Record<BaseGroupId, number> }[] = [
   { name: '均衡社會', shares: { labor: 30, middle: 25, youth: 15, rural: 15, public: 10, business: 5 } },
   { name: '工業國', shares: { labor: 40, middle: 22, youth: 13, rural: 8, public: 8, business: 9 } },
   { name: '農業國', shares: { labor: 22, middle: 15, youth: 13, rural: 38, public: 8, business: 4 } },

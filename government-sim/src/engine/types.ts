@@ -1,7 +1,20 @@
 import type { RivalId, TacticId } from './campaign';
 
-export const GROUPS = ['labor', 'middle', 'youth', 'rural', 'public', 'business'] as const;
-export type GroupId = (typeof GROUPS)[number];
+/** 每一局都有的六個群體。軍公教可以在開局拆成軍人、教師與公務員。 */
+export const BASE_GROUPS = ['labor', 'middle', 'youth', 'rural', 'public', 'business'] as const;
+/** 開局可以多選的群體；military 與 civil 只在拆分軍公教時出現。 */
+export const EXTRA_GROUPS = ['military', 'civil', 'elderly', 'migrant', 'indigenous', 'faith', 'smallbiz', 'tech', 'medical', 'fisher'] as const;
+export const ALL_GROUPS = [...BASE_GROUPS, ...EXTRA_GROUPS] as const;
+/** 六個基本群體。要列出一局的群體請用 groupsIn，因為一局可以多選群體，軍公教也可以拆分。 */
+export const GROUPS = BASE_GROUPS;
+export type BaseGroupId = (typeof BASE_GROUPS)[number];
+export type GroupId = (typeof ALL_GROUPS)[number];
+/** 一局的群體。只有開局選到的群體才在裡面。 */
+export type Groups = Partial<Record<GroupId, GroupState>>;
+/** 這一局有哪些群體，依固定順序。 */
+export const groupsIn = (groups: Groups): GroupId[] => ALL_GROUPS.filter((g) => groups[g] !== undefined);
+/** 群體與它的狀態，依固定順序。 */
+export const groupEntries = (groups: Groups): [GroupId, GroupState][] => groupsIn(groups).map((g) => [g, groups[g]!]);
 
 export const PARTIES = ['ruling', 'ally', 'opposition', 'minor'] as const;
 export type PartyId = (typeof PARTIES)[number];
@@ -70,11 +83,27 @@ export interface GroupState {
   lean: Lean;
 }
 
+/** 一個政黨。開局可以自訂 2 到 8 個，各自歸入四個陣營之一。 */
+export interface Member {
+  name: string;
+  /** #rrggbb */
+  color: string;
+  lean: Lean;
+  seats: number;
+  /** 上次選舉的得票率（%），決定下次選舉同陣營內怎麼分票 */
+  poll: number;
+  /** 由不滿的群體組成的新政黨 */
+  founder?: GroupId;
+}
+
+/** 四個陣營之一：執政黨、友黨、最大在野黨、其他在野與觀望的政黨。 */
 export interface PartyState {
   seats: number;
   lean: Lean;
   /** 基礎贊成率（%） */
   approval: number;
+  /** 陣營裡的政黨；省略時陣營本身就是一個政黨（舊存檔與簡化模式） */
+  members?: Member[];
 }
 
 export interface Scheduled {
@@ -132,9 +161,23 @@ export type PendingEvent =
 /** 劇情事件：由遊戲狀態引發，選項在 stories.ts。其餘欄位是事件的主角。 */
 export type StoryId = 'court' | 'newparty' | 'ambition' | 'trolls' | 'disaster' | 'refugees' | 'tradewar' | 'meddling' | 'backing' | 'mayor' | 'layoffs';
 export interface StoryEvent { kind: 'story'; id: StoryId; group?: GroupId; minister?: MinisterId; policy?: string; place?: string }
-export type BulletinId = 'duel-won' | 'duel-lost' | 'deal-broken' | 'aid' | 'midterm-won' | 'midterm-lost' | 'lines-drawn' | 'lines-struck' | 'new-system' | 'cohabit' | 'cohabit-end';
-/** 內閣制、半總統制、總統制 */
-export type SystemId = 'cabinet' | 'semi' | 'president';
+export type BulletinId = 'recall' | 'referendum-failed' | 'referendum-passed' | 'upper-delay' | 'consensus-veto' | 'duel-won' | 'duel-lost' | 'deal-broken' | 'aid' | 'midterm-won' | 'midterm-lost' | 'lines-drawn' | 'lines-struck' | 'new-system' | 'cohabit' | 'cohabit-end';
+/**
+ * 內閣制、半總統制（總理總統制）、半總統制（總統議會制）、總統制、君主立憲內閣制、委員制、協和式民主、直選總理制。
+ */
+export type SystemId = 'cabinet' | 'semi' | 'presparl' | 'president' | 'monarchy' | 'council' | 'consensus' | 'pmdirect';
+/** 單一選區、比例代表、並立制、聯立制、單記非讓渡 */
+export type ElectoralId = 'fptp' | 'pr' | 'parallel' | 'mmp' | 'sntv';
+/** 開局的制度開關 */
+export interface Charter {
+  /** 國會一院或兩院；兩院時上院可以擱置法案 */
+  chambers: 1 | 2;
+  electoral: ElectoralId;
+  /** 有公投與罷免制度 */
+  direct: boolean;
+}
+/** 七個 DLC。現在只記錄開局勾選了哪些，玩法還沒做。 */
+export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {
@@ -164,7 +207,7 @@ export interface Industry {
   months: number;
 }
 /** 上一局留下的國家 */
-export interface Legacy { outcome: GameOutcome; months: number; stats: Stats; gap: number; leans: Record<GroupId, Lean> }
+export interface Legacy { outcome: GameOutcome; months: number; stats: Stats; gap: number; leans: Partial<Record<GroupId, Lean>> }
 
 export type MediaId = 'public' | 'tycoon' | 'web';
 export interface Press {
@@ -261,7 +304,9 @@ export interface Politics {
   /** 正被聲請釋憲的法案 */
   suit: string | null;
   /** 各群體連續被冷落的月數 */
-  grievance: Record<GroupId, number>;
+  grievance: Partial<Record<GroupId, number>>;
+  /** 國會院數、選舉制度、公投與罷免。舊存檔沒有，視為一院、比例代表、沒有公投與罷免 */
+  charter?: Charter;
   /** 由不滿的群體組成、取代在野小黨的新政黨 */
   party: { group: GroupId; month: number } | null;
   /** 本月內決定造成的消息，月報一起公布 */
@@ -322,7 +367,7 @@ export interface GameState {
   rng: number;
   /** 即將結算的月份，從 1 開始 */
   month: number;
-  groups: Record<GroupId, GroupState>;
+  groups: Groups;
   parties: Record<PartyId, PartyState>;
   stats: Stats;
   scheduled: Scheduled[];
@@ -361,6 +406,8 @@ export interface GameState {
   blind?: boolean;
   /** 這一局用過作弊 */
   cheated?: boolean;
+  /** 開局勾選的 DLC */
+  dlc?: DlcId[];
 }
 
 export interface VoteResult {

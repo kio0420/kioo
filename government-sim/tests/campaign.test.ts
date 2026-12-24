@@ -43,7 +43,7 @@ describe('競選資金與手牌', () => {
       expect(next.campaign!.hand).toEqual([]);
       const { all } = next.campaign!.played[0];
       expect([tactic.all ?? 0, tactic.risk?.all]).toContain(all);
-      const groups = GROUPS.reduce((sum, g) => sum + (state.groups[g].share * ((tactic.groups?.[g] ?? 0) + all)) / 100, 0);
+      const groups = GROUPS.reduce((sum, g) => sum + (state.groups[g]!.share * ((tactic.groups?.[g] ?? 0) + all)) / 100, 0);
       const local = ((tactic.district ?? 0) * createNation(state.seed)[0].weight) / 100;
       expect(projectedShare(next) - projectedShare(state)).toBeCloseTo(groups + local, 8);
     }
@@ -90,7 +90,7 @@ describe('政見', () => {
       let state = setPlatform(setPlatform(campaigning(), 'livelihood', -2), 'defense', -1);
       expect(promiseCost(state)).toBe(2 * CONFIG.campaign.promiseCost);
       state.electionMonth = state.month;
-      for (const g of GROUPS) state.groups[g].support = support;
+      for (const g of GROUPS) state.groups[g]!.support = support;
       state = drawProposals(state, policies);
       const picks = state.proposals.slice(0, 5).map((id) => policies.find((p) => p.id === id)!);
       const { report } = settleMonth(state, picks);

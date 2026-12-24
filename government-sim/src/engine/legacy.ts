@@ -1,12 +1,12 @@
 import { CONFIG } from './config';
-import type { GameOutcome, GameState, GroupId, Legacy, Lean, StatId } from './types';
-import { AXES, GROUPS, STATS } from './types';
+import type { GameOutcome, GameState, Legacy, StatId } from './types';
+import { AXES, groupEntries, STATS } from './types';
 
 /** 一局結束後留給下一任的國家。 */
 export function leaveLegacy(state: GameState): Legacy {
   return {
     outcome: state.outcome ?? 'complete', months: state.month - 1, stats: { ...state.stats }, gap: state.politics?.market.gap ?? CONFIG.market.startGap,
-    leans: Object.fromEntries(GROUPS.map((g) => [g, { ...state.groups[g].lean }])) as Record<GroupId, Lean>,
+    leans: Object.fromEntries(groupEntries(state.groups).map(([g, x]) => [g, { ...x.lean }])),
   };
 }
 
@@ -22,6 +22,10 @@ export function inherit(state: GameState, legacy: Legacy): void {
     const mixed = (state.stats[s] + legacy.stats[s]) / 2 + (SCARS[legacy.outcome][s] ?? 0);
     state.stats[s] = Math.round(Math.min(85, Math.max(s === 'treasury' ? -10 : 20, mixed)));
   }
-  for (const g of GROUPS) for (const a of AXES) state.groups[g].lean[a] = Math.round((state.groups[g].lean[a] + legacy.leans[g][a]) / 2);
+  // 前任沒有的群體（開局新選的）維持預設立場。
+  for (const [g, x] of groupEntries(state.groups)) {
+    const old = legacy.leans[g];
+    if (old) for (const a of AXES) x.lean[a] = Math.round((x.lean[a] + old[a]) / 2);
+  }
   state.legacy = { outcome: legacy.outcome, months: legacy.months };
 }

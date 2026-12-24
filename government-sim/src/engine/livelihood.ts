@@ -1,6 +1,8 @@
 import { CONFIG } from './config';
 import { LEADERS } from './leaders';
-import { AXES, GROUPS } from './types';
+import { SYSTEM_RULES } from './systems';
+import { armySupport, sensitivityOf } from './people';
+import { AXES, groupsIn } from './types';
 import type { GameState, GroupId, Policy } from './types';
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
@@ -21,8 +23,8 @@ export function feltConditions(state: GameState): { economy: number; stability: 
  * 壞消息比好消息更有感（負面偏誤），所以經濟好只能慢慢加分，經濟差會很快扣分。
  * 每個群體在意的不一樣：企業主與勞工最看景氣，軍公教與農村最看治安和秩序。
  */
-export function livelihoodReactions(state: GameState): Record<GroupId, number> {
-  const { neutral, perPoint, gainFactor, sensitivity } = CONFIG.livelihood;
+export function livelihoodReactions(state: GameState): Partial<Record<GroupId, number>> {
+  const { neutral, perPoint, gainFactor } = CONFIG.livelihood;
   const felt = feltConditions(state);
   const feel = (value: number, center: number) => {
     const gap = value - center;
@@ -30,10 +32,10 @@ export function livelihoodReactions(state: GameState): Record<GroupId, number> {
   };
   const economy = feel(felt.economy, neutral.economy);
   const stability = feel(felt.stability, neutral.stability);
-  return Object.fromEntries(GROUPS.map((g) => {
-    const s = sensitivity[g];
+  return Object.fromEntries(groupsIn(state.groups).map((g) => {
+    const s = sensitivityOf(g);
     return [g, Math.round((economy * s.economy + stability * s.stability) * 100) / 100];
-  })) as Record<GroupId, number>;
+  }));
 }
 
 /**
@@ -70,11 +72,11 @@ export function collapseOdds(state: GameState): { coup: number; revolution: numb
 
   let coup = 0;
   if (!loyal) {
-    const army = below(state.groups.public.support, c.coupRisk.army);
+    const army = below(armySupport(state.groups), c.coupRisk.army);
     const disorder = below(stats.stability, c.coupRisk.stability);
     const excuse = 1 + (stats.economy < c.coupRisk.slump ? c.coupRisk.slumpBoost : 0) + (politics.crisis?.id === 'threat' ? c.coupRisk.threatBoost : 0);
     const guard = 1 - clamp01((stats.checks - c.coupRisk.guardFrom) / (100 - c.coupRisk.guardFrom)) * c.coupRisk.guard;
-    coup = Math.min(c.coupRisk.max, c.coupRisk.base * army * disorder * excuse * regimeFactor * guard);
+    coup = Math.min(c.coupRisk.max, c.coupRisk.base * army * disorder * excuse * regimeFactor * guard * SYSTEM_RULES[politics.system].coup);
   }
 
   const months = [...state.history.slice(-(c.revolutionRisk.memory - 1)).map((h) => h.stats.trust), stats.trust];

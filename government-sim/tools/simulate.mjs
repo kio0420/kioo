@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // 自動玩很多局，看數值有沒有失衡。用法（在 repo 根目錄）：
-//   node government-sim/tools/simulate.mjs [局數=300] [玩家名稱的開頭] [領導人或劇本的 id]
+//   node government-sim/tools/simulate.mjs [局數=300] [玩家名稱的開頭] [開局設定]
+// 開局設定可以是領導人或劇本的 id，也可以用逗號串起下列項目，例如 semi,parallel,seats-113,polarized,people-6,split,two-chambers,direct：
+//   政體 id（cabinet、semi、presparl…）、選舉制度 id（fptp、pr、parallel、mmp、sntv）、seats-席次、
+//   政黨體系 id（two、moderate、polarized、dominant）、people-加選幾種人群、split（拆分軍公教）、two-chambers、direct（公投與罷免）。
 // 只給一種玩家時可以同時開好幾個程式，比較快。
 
 import { createServer } from 'vite';
@@ -12,7 +15,7 @@ const server = await createServer({ configFile: false, logLevel: 'error', server
 try {
   const E = await server.ssrLoadModule('/government-sim/src/engine/index.ts');
   const { INCIDENTS, POLICIES, POLICY_BY_ID } = await server.ssrLoadModule('/government-sim/src/ui/content.ts');
-  const appeal = (state, p) => E.GROUPS.reduce((sum, g) => sum + state.groups[g].share * E.policyReaction(p, g, state.groups[g]), 0);
+  const appeal = (state, p) => E.groupEntries(state.groups).reduce((sum, [g, x]) => sum + x.share * E.policyReaction(p, g, x), 0);
   const passes = (state, p) => E.vote(p, state.parties, E.extraVotes(state, p))?.passed ?? true;
   const total = (effects) => Object.values(effects).reduce((a, b) => a + b, 0);
   /** 國庫吃緊時廢止最燒錢的法律；不缺錢而資本充足時，廢止每月害處最大的。 */
@@ -80,7 +83,23 @@ try {
     for (const id of ['caucus', 'rider', 'freeze', 'rally']) if (bill && !passes(state, bill) && !E.lobbyBlock(state, bill, id)) state = E.lobbyFor(state, bill, id);
     return state;
   };
-  const options = E.LEADER_IDS.includes(setup) ? { leader: setup } : E.SCENARIO_IDS.includes(setup) ? { scenario: setup } : {};
+  /** 把開局設定的字串換成 createGame 的選項。 */
+  const parse = (text) => {
+    if (!text) return {};
+    if (E.LEADER_IDS.includes(text)) return { leader: text };
+    if (E.SCENARIO_IDS.includes(text)) return { scenario: text };
+    const tokens = text.split(',');
+    const seats = Number(tokens.find((t) => t.startsWith('seats-'))?.slice(6) ?? 100);
+    const parties = tokens.find((t) => t in E.PARTY_SYSTEMS) ?? 'moderate';
+    const extra = Number(tokens.find((t) => t.startsWith('people-'))?.slice(7) ?? 0);
+    return {
+      parties: E.scaledSystem(parties, seats),
+      people: E.OPTIONAL_GROUPS.slice(0, extra), split: tokens.includes('split'),
+      charter: { chambers: tokens.includes('two-chambers') ? 2 : 1, electoral: tokens.find((t) => E.ELECTORAL_IDS.includes(t)) ?? 'pr', direct: tokens.includes('direct') },
+      ...(tokens.find((t) => E.SYSTEMS.includes(t)) ? { system: tokens.find((t) => E.SYSTEMS.includes(t)) } : {}),
+    };
+  };
+  const options = parse(setup);
   const never = () => false;
   const players = {
     隨機: { choose: (_state, cards, random) => cards.map((c) => [random(), c]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), snap: never },

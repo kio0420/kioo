@@ -78,7 +78,7 @@ describe('釋憲與覆議', () => {
 it('群體連續半年被冷落就自組政黨，取代在野小黨', () => {
   let state = calm();
   for (let i = 0; i < 6; i++) {
-    state.groups.youth.support = 33;
+    state.groups.youth!.support = 33;
     state.politics!.quietUntil.youth = 99;
     state.politics!.events = [];
     tellStory(state);
@@ -117,10 +117,10 @@ describe('媒體與網軍', () => {
   });
   it('網軍讓支持度上升，但一直用遲早曝光', () => {
     let state = calm();
-    const before = state.groups.youth;
+    const before = state.groups.youth!;
     state = runTrolls(state);
-    expect(state.groups.youth.support).toBeGreaterThan(before.support);
-    expect(state.groups.youth.lean.authority).toBeLessThan(before.lean.authority);
+    expect(state.groups.youth!.support).toBeGreaterThan(before.support);
+    expect(state.groups.youth!.lean.authority).toBeLessThan(before.lean.authority);
     expect(trollBlock(state)).toBe('done');
     state.politics!.press.trollHeat = 100;
     for (let i = 0; i < 40 && state.politics!.events.length === 0; i++) tellStory(state);

@@ -78,12 +78,12 @@ it('接手上一局的國家會留下一半影響', () => {
   const past = calm();
   Object.assign(past, { outcome: 'coup', month: 30 });
   Object.assign(past.stats, { economy: 30, treasury: -40, liberty: 35 });
-  past.groups.labor.lean.economy = -65;
+  past.groups.labor!.lean.economy = -65;
   const heir = createGame({ seed: 2, politics: true, legacy: leaveLegacy(past) });
   expect(heir.stats.economy).toBe(40);
   expect(heir.stats.treasury).toBe(10);
   expect(heir.stats.liberty).toBe(43);
-  expect(heir.groups.labor.lean.economy).toBe(-45);
+  expect(heir.groups.labor!.lean.economy).toBe(-45);
   expect(heir.legacy).toEqual({ outcome: 'coup', months: 29 });
   expect(createGame({ seed: 2, scenario: 'storm', legacy: leaveLegacy(past) }).legacy).toBeUndefined();
 });

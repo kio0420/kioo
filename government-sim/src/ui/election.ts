@@ -1,13 +1,13 @@
 import { h } from '../../../src/ui/dom';
 import {
-  averageSupport, isDirect, systemOf, winLine, campaignEffect, cancelElection, campaignIn, campSeats, canAffordStop, CONFIG, createNation, GROUPS, ISSUE_IDS, issueBoost, PARTIES, polls, POLLSTERS,
+  averageSupport, isDirect, systemOf, winLine, campaignEffect, cancelElection, campaignIn, campSeats, canAffordStop, CONFIG, createNation, groupEntries, ISSUE_IDS, issueBoost, BLOCS, majorityOf, totalSeats, polls, POLLSTERS,
   PLATFORM_LIMIT, playTactic, projectedShare, promiseCost, rallyBonus, RIVALS, setPlatform, sharesByDistrict, stopsLeft, tacticBlock, TACTICS,
 } from '../engine';
 import type { ElectionResult, GameState, GroupId, PartyId, PollsterId, Tactic, TacticId } from '../engine';
 import { groupPortrait, leaderPortrait, scenePicture } from './art';
 import { changeText, isBlind, supportText } from './blind';
 import { hemicycle } from './hemicycle';
-import { GROUP_NAMES, ISSUE_TEXT, monthText, partyName, RIVAL_TEXT, SHORT_NAMES, signed, TACTIC_TEXT } from './labels';
+import { blocName, GROUP_NAMES, ISSUE_TEXT, memberName, monthText, PARTY_NAMES, RIVAL_TEXT, SHORT_NAMES, signed, TACTIC_TEXT } from './labels';
 import { drawMap } from './map';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -18,8 +18,11 @@ const node = (tag: string, attrs: Record<string, string | number>, text?: string
   return el;
 };
 
-/** 勝負分界是 50.5%（四捨五入後 51 席），差距 2 個百分點以內算拉鋸。 */
-const LINE = CONFIG.threshold.law - 0.5;
+/**
+ * 勝負分界：議會制是剛好過半席次的得票率（100 席時 50.5%），直選是 50%。差距 2 個百分點以內算拉鋸。
+ * 每次畫選戰或開票畫面時依這一局的國會更新。
+ */
+let LINE = 50.5;
 const standing = (share: number) => {
   const lead = share - LINE;
   if (Math.abs(lead) < 2) return { cls: 'close', text: '拉鋸' };
@@ -93,18 +96,30 @@ export function trend(state: GameState): Element | null {
   return svg;
 }
 
-function partyRows(seats: Record<PartyId, number>, unit: string): HTMLElement {
-  const top = Math.max(...PARTIES.map((p) => seats[p]));
-  return h('ul', { class: 'parties' }, PARTIES.map((p) => {
+function partyRows(state: GameState, seats: Record<PartyId, number>, unit: string): HTMLElement {
+  const shown = BLOCS.filter((p) => seats[p] > 0 || p === 'ruling' || p === 'opposition');
+  const top = Math.max(...shown.map((p) => seats[p]));
+  return h('ul', { class: 'parties' }, shown.map((p) => {
     const fill = h('span', { class: 'fill' });
     fill.style.width = `${top > 0 ? (seats[p] / top) * 100 : 0}%`;
     return h('li', { class: `s-${p}` }, leaderPortrait(p, seats[p] === top),
-      h('span', { class: 'name' }, partyName(p)), h('strong', null, `${Math.round(seats[p])}${unit}`), h('span', { class: 'meter', 'aria-hidden': 'true' }, fill));
+      h('span', { class: 'name' }, blocName(state.parties, p)), h('strong', null, `${Math.round(seats[p])}${unit}`), h('span', { class: 'meter', 'aria-hidden': 'true' }, fill));
+  }));
+}
+
+/** 選後各政黨的席次，依席次由多到少。 */
+function memberRows(state: GameState): HTMLElement | null {
+  const rows = BLOCS.flatMap((b) => (state.parties[b].members ?? []).map((m) => ({ m, b }))).sort((a, b) => b.m.seats - a.m.seats);
+  if (rows.length === 0) return null;
+  return h('ul', { class: 'members' }, rows.map(({ m, b }) => {
+    const dot = h('span', { class: 'dot' });
+    dot.style.background = m.color;
+    return h('li', null, dot, h('span', null, memberName(m), h('small', null, PARTY_NAMES[b])), h('strong', null, `${m.seats} 席`), h('small', null, `得票 ${percent(m.poll)}`));
   }));
 }
 
 const boostText = (groups: Partial<Record<GroupId, number>>) =>
-  GROUPS.filter((g) => groups[g]).map((g) => `${SHORT_NAMES[g]} ${signed(groups[g]!)}`);
+  (Object.keys(GROUP_NAMES) as GroupId[]).filter((g) => groups[g]).map((g) => `${SHORT_NAMES[g]} ${signed(groups[g]!)}`);
 
 function tacticText(id: TacticId): string {
   const t: Tactic = TACTICS[id];
@@ -133,6 +148,7 @@ const pollRows = (each: Record<PollsterId, number>) => h('ul', { class: 'polls' 
 
 /** 競選期的選戰面板。update 收到新的狀態與目前選定的選區，由呼叫端重畫。 */
 export function campaignPanel(state: GameState, update: (next: GameState, district?: string) => void, initial?: string): HTMLElement {
+  LINE = winLine(state);
   const campaign = state.campaign!;
   const survey = polls(state, projectedShare(state));
   /** 玩家只看得到民調平均，看不到真實得票率 */
@@ -172,7 +188,7 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
   else { detail.append(h('p', null, '點一個選區，看選情並安排拜票。')); drawPlays(); }
 
   const camp = state.parties.ruling.seats + state.parties.ally.seats;
-  const rest = 100 - camp;
+  const rest = totalSeats(state.parties) - camp;
   const part = (p: PartyId, total: number, of: number) => (of > 0 ? (state.parties[p].seats / of) * total : 0);
   const projection: Record<PartyId, number> = {
     ruling: camp > 0 ? part('ruling', share, camp) : share, ally: part('ally', share, camp),
@@ -190,7 +206,7 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
       h('div', { class: 'race' },
         h('h2', null, state.month === state.electionMonth ? '這個月底投票' : '下個月底投票'),
         h('p', { class: 'big' }, isBlind() ? standing(share).text : percent(share)),
-        h('p', { class: 'finding' }, `${isBlind() ? '地方幹部回報的選情。' : `三家民調平均，開票可能差 ±4。${standing(share).text}，`}${isDirect(state) ? '得票過半' : `拿到 ${CONFIG.threshold.law} 席`}才能續任。`),
+        h('p', { class: 'finding' }, `${isBlind() ? '地方幹部回報的選情。' : `三家民調平均，開票可能差 ±4。${standing(share).text}，`}${isDirect(state) ? '得票過半' : `拿到 ${majorityOf(totalSeats(state.parties))} 席`}才能續任。`),
         !isBlind() && pollRows(survey.each),
         !isBlind() && parts && h('p', { class: 'hint' }, `其中：${parts}。`)),
       h('p', { class: 'news' }, h('strong', null, '選戰快報'), RIVAL_TEXT[campaign.rivals[campaign.rivals.length - 1]],
@@ -214,8 +230,8 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
         const describe = (v: number) => (v === 0 ? '中間' : `${Math.abs(v) === 1 ? '偏向' : '主打'}${ends[v < 0 ? 0 : 1]}`);
         const effects = (v: number) => {
           const boost = issueBoost(state, id, v);
-          const total = GROUPS.reduce((sum, g) => sum + (state.groups[g].share * boost[g]) / 100, 0);
-          return v === 0 ? '不表態，沒有影響。' : isBlind() ? `幕僚認為${total > 0.2 ? '有幫助' : total < -0.2 ? '會扣分' : '影響不大'}。` : `全國 ${signed(total)}。${GROUPS.filter((g) => Math.abs(boost[g]) >= 0.5).map((g) => `${SHORT_NAMES[g]} ${signed(boost[g])}`).join('，')}`;
+          const total = groupEntries(state.groups).reduce((sum, [g, x]) => sum + (x.share * (boost[g] ?? 0)) / 100, 0);
+          return v === 0 ? '不表態，沒有影響。' : isBlind() ? `幕僚認為${total > 0.2 ? '有幫助' : total < -0.2 ? '會扣分' : '影響不大'}。` : `全國 ${signed(total)}。${groupEntries(state.groups).filter(([g]) => Math.abs(boost[g] ?? 0) >= 0.5).map(([g]) => `${SHORT_NAMES[g]} ${signed(boost[g]!)}`).join('，')}`;
         };
         const output = h('output', { for: `issue-${id}` }, describe(value));
         const result = h('p', { class: 'hint' }, effects(value));
@@ -232,12 +248,15 @@ export function campaignPanel(state: GameState, update: (next: GameState, distri
       }),
       h('p', { class: cost > 0 ? 'no' : 'hint' }, cost > 0 ? `勝選後要從國庫拿出 ${cost} 兌現。` : '擴大福利、強化國防、加速綠能、抑制房價，勝選後都要花國庫兌現。')),
     h('section', { class: 'sheet outlook' },
-      !isBlind() && [h('h2', null, '各黨預估得票'), partyRows(projection, '%')],
+      !isBlind() && [h('h2', null, '各陣營預估得票'), partyRows(state, projection, '%')],
       h('h3', null, '選民結構'),
-      h('ul', { class: 'voters' }, GROUPS.map((g) => h('li', null, groupPortrait(g, state.groups[g].support + effect.groups[g]),
-        h('span', null, h('strong', null, GROUP_NAMES[g]), h('small', null, `占 ${state.groups[g].share}%`)),
-        h('span', null, h('strong', null, supportText(state.groups[g].support + effect.groups[g])),
-          h('small', { class: effect.groups[g] >= 0.05 ? 'up' : effect.groups[g] <= -0.05 ? 'down' : '' }, `選戰 ${changeText(effect.groups[g])}`))))),
+      h('ul', { class: 'voters' }, groupEntries(state.groups).map(([g, x]) => {
+        const boost = effect.groups[g] ?? 0;
+        return h('li', null, groupPortrait(g, x.support + boost),
+          h('span', null, h('strong', null, GROUP_NAMES[g]), h('small', null, `占 ${x.share}%`)),
+          h('span', null, h('strong', null, supportText(x.support + boost)),
+            h('small', { class: boost >= 0.05 ? 'up' : boost <= -0.05 ? 'down' : '' }, `選戰 ${changeText(boost)}`)));
+      })),
       !isBlind() && line && [h('h3', null, '支持度走勢'), line]));
 }
 
@@ -248,11 +267,13 @@ export function electionNight(state: GameState, result: ElectionResult): HTMLEle
   const total = h('p', { class: 'big' });
   const note = h('p', { class: 'finding', role: 'status' });
   const skip = h('button', { type: 'button', class: 'plain', onclick: () => reveal(order.length) }, '直接看結果');
+  LINE = winLine(state);
   const seats = campSeats(state.parties);
+  const majority = majorityOf(totalSeats(state.parties));
   const parts = [`支持度 ${percent(result.support)}`, ...([['拜票', result.rally], ['手牌', result.tactics], ['政見', result.platform],
     ['對手攻勢', result.rival], ['地方與外國', result.local ?? 0], ['投機觀感', result.penalty], ['選情波動', result.swing]] as const)
     .filter(([, n]) => Math.abs(n) >= 0.05).map(([name, n]) => `${name} ${signed(n)}`)].join('，');
-  const final = h('div', { class: 'final' }, hemicycle(result.seats), partyRows(result.seats, ' 席'), h('p', { class: 'hint' }, `${parts}。`));
+  const final = h('div', { class: 'final' }, hemicycle(state.parties), memberRows(state) ?? partyRows(state, result.seats, ' 席'), h('p', { class: 'hint' }, `${parts}。`));
   const title = h('h2', null, '開票中');
   const panel = h('section', { class: 'sheet campaign night' },
     h('div', { class: 'race' }, title, total, note), map.svg, legend(), skip, final);
@@ -272,8 +293,8 @@ export function electionNight(state: GameState, result: ElectionResult): HTMLEle
       clearInterval(timer);
       title.textContent = result.won ? '你贏了，續任四年' : '你輸了，政權交接';
       note.textContent = isDirect(state)
-        ? `得票率 ${percent(result.share)}，${result.won ? '過半' : '沒有過半'}。執政陣營在國會拿下 ${seats} 席${result.won && seats < CONFIG.threshold.law ? '，國會多數在別人手上' : ''}。`
-        : `執政陣營拿下 ${seats} 席，${result.won ? '達到' : '沒有達到'} ${CONFIG.threshold.law} 席。`;
+        ? `得票率 ${percent(result.share)}，${result.won ? '過半' : '沒有過半'}。執政陣營在國會拿下 ${seats} 席${result.won && seats < majority ? '，國會多數在別人手上' : ''}。`
+        : `執政陣營拿下 ${seats} 席，${result.won ? '達到' : '沒有達到'} ${majority} 席。`;
       panel.classList.add(result.won ? 'won' : 'lost-race');
     } else note.textContent = `執政陣營得票率，已開 ${count} / ${order.length} 區。`;
   }

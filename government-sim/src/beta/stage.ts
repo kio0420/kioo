@@ -1,5 +1,5 @@
 import { h } from '../../../src/ui/dom';
-import { CONFIG, enforcement, GROUPS, MINISTER_OF, policyReaction, STATS } from '../engine';
+import { CONFIG, enforcement, groupEntries, MINISTER_OF, policyReaction, STATS } from '../engine';
 import type { Change, GameState, GroupId, StatId } from '../engine';
 import { groupPortrait, ministerPortrait, policyScene, statIcon } from '../ui/art';
 import { barValue, changeText, isBlind, statText, supportText } from '../ui/blind';
@@ -175,10 +175,11 @@ export function createStage(hooks: StageHooks): Stage {
       layer.append(label);
     });
 
-    GROUPS.forEach((g, i) => {
-      const { support } = state.groups[g];
+    const people = groupEntries(state.groups);
+    people.forEach(([g, { support }], i) => {
       const tone = support < CONFIG.protest.certainBelow ? 'bad' : support < 45 ? 'warn' : 'good';
-      place(`group:${g}`, at(i * 60 - 90 + 30, 108), h('button', { type: 'button', class: 'orb person', id: `s-group-${g}`, ...live({ kind: 'group', id: g }) },
+      // 六個群體時每 60 度一個；群體多時平均分布在圓周上。
+      place(`group:${g}`, at(i * (360 / people.length) - 60, 108), h('button', { type: 'button', class: 'orb person', id: `s-group-${g}`, ...live({ kind: 'group', id: g }) },
         h('span', { class: 'face-disc' }, ring(support, tone), groupPortrait(g, support)), h('span', { class: 'orb-text' }, SHORT_NAMES[g], h('strong', null, supportText(support))), h('b', { class: 'tag' }), changed('support', g)));
     });
     STATS.forEach((s, i) => {
@@ -223,8 +224,8 @@ export function createStage(hooks: StageHooks): Stage {
         place(`card:${id}`, slot(zone, mine.length + i, count), h('button', { type: 'button', class: 'orb rule draft', id: `s-card-${id}`, ...live({ kind: 'card', id }) },
           h('span', { class: 'disc' }, policyScene(policy)), h('span', { class: 'orb-name' }, policy.title), h('small', null, '本月提案'), h('b', { class: 'tag' })));
         if (policy.effects.treasury) wire(`card:${id}`, 'stat:treasury', policy.effects.treasury, false, ' later');
-        for (const g of GROUPS) {
-          const n = policyReaction(policy, g, state.groups[g]);
+        for (const [g, x] of groupEntries(state.groups)) {
+          const n = policyReaction(policy, g, x);
           if (n) wire(`card:${id}`, `group:${g}`, n, true, ' later');
         }
       });
@@ -253,7 +254,7 @@ export function createStage(hooks: StageHooks): Stage {
       if (focus?.kind === 'card' && !nodes.has(key!)) {
         const policy = POLICY_BY_ID.get(focus.id);
         const group = id.startsWith('group:') ? (id.slice(6) as GroupId) : null;
-        n = !policy ? 0 : group ? policyReaction(policy, group, latest.groups[group]) : id === 'stat:treasury' ? policy.effects.treasury ?? 0 : 0;
+        n = !policy ? 0 : group && latest.groups[group] ? policyReaction(policy, group, latest.groups[group]!) : id === 'stat:treasury' ? policy.effects.treasury ?? 0 : 0;
         like = group !== null;
       }
       node.classList.toggle('near', n !== 0);

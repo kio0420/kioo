@@ -1,6 +1,6 @@
 import { CONFIG } from './config';
 import { nextRandom } from './rng';
-import { GROUPS, STATS } from './types';
+import { ALL_GROUPS, STATS } from './types';
 import type { GameState, Law, LawLevel, LawOrder, Outcome, Policy } from './types';
 
 /** 縮減、標準、加碼 */
@@ -79,7 +79,7 @@ export function orderOutcome(law: Law, order: LawOrder, month: number): Outcome 
   const reactions: NonNullable<Outcome['reactions']> = {};
   // 還沒生效的法律沒有東西可以挽回，只有群體會有感覺。
   if (month > law.since) for (const s of STATS) if (law.effects[s] && !(s === 'treasury' && change < 0)) effects[s] = shift(law.effects[s]!);
-  for (const g of GROUPS) if (law.reactions[g]) reactions[g] = shift(law.reactions[g]!);
+  for (const g of ALL_GROUPS) if (law.reactions[g]) reactions[g] = shift(law.reactions[g]!);
   return { effects, reactions };
 }
 

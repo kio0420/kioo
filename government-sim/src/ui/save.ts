@@ -1,4 +1,4 @@
-import { AXES, calmFactions, CONFIG, createMarket, enactLaw, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, GROUPS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PARTIES, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
+import { AXES, calmFactions, CONFIG, createMarket, enactLaw, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, ALL_GROUPS, BLOCS, ELECTORAL_IDS, DLC_IDS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
 import type { GameState, Law, MonthReport } from '../engine';
 import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
 import { isCustomCard } from './custom';
@@ -40,7 +40,7 @@ function isPolitics(v: unknown): boolean {
   const { cabinet, crisis } = v;
   const isMinister = (id: unknown) => MINISTERS.some((m) => m === id);
   const isFaction = (id: unknown) => FACTION_IDS.some((f) => f === id);
-  const isGroup = (id: unknown) => GROUPS.some((g) => g === id);
+  const isGroup = (id: unknown) => ALL_GROUPS.some((g) => g === id);
   const isRegime = (x: unknown) => x === 'democracy' || x === 'flawed' || x === 'authoritarian';
   return isDict(v.laws) && Object.values(v.laws).every((x) => isDict(x) && isLevel(x.level) && isNum(x.since) && isNum(x.changed) && (x.tier === 'law' || x.tier === 'reform') && isDict(x.effects) && isNumbers(x.effects) && isDict(x.reactions) && isNumbers(x.reactions))
     && isDict(v.orders) && Object.entries(v.orders).every(([id, x]) => id in (v.laws as Dict) && (x === 'repeal' || isLevel(x)))
@@ -54,7 +54,8 @@ function isPolitics(v: unknown): boolean {
     && isDict(v.world) && isNum(v.world.meddle) && isDict(v.world.powers) && POWERS.every((id) => { const x = ((v.world as Dict).powers as Dict)[id]; return isDict(x) && isNum(x.relation); })
     && isDict(v.regions) && isDict(v.regions.mood) && isNumbers(v.regions.mood) && isNum(v.regions.lines) && listOf(v.regions.worked, isStr) && isDict(v.regions.mayors) && Object.values(v.regions.mayors).every((m) => m === 'camp' || m === 'rival')
     && SYSTEMS.some((s) => s === v.system) && isNum(v.systemUntil) && typeof v.cohabiting === 'boolean' && isIndustry(v.industry) && (v.boycott === null || isStr(v.boycott))
-    && listOf(v.rejected, isStr) && listOf(v.overrides, isStr) && (v.suit === null || isStr(v.suit)) && isDict(v.grievance) && GROUPS.every((g) => isNum((v.grievance as Dict)[g]))
+    && listOf(v.rejected, isStr) && listOf(v.overrides, isStr) && (v.suit === null || isStr(v.suit)) && isDict(v.grievance) && Object.entries(v.grievance).every(([g, n]) => isGroup(g) && isNum(n))
+    && (v.charter === undefined || isCharter(v.charter))
     && (v.party === null || (isDict(v.party) && isGroup(v.party.group))) && listOf(v.bulletins, isNews)
     && isMarket(v.market) && FACTION_IDS.every((id) => isDict(v.factions) && isNum(v.factions[id])) && listOf(v.soothed, isFaction)
     && Object.values(v.dissent).every((x) => isDict(x) && Object.values(x).every(isNum)) && listOf(v.decisions, isStr)
@@ -63,6 +64,20 @@ function isPolitics(v: unknown): boolean {
     && listOf(v.unrest, (x) => isDict(x) && isGroup(x.group) && isNum(x.until))
     && listOf(v.probes, (x) => isDict(x) && isMinister(x.minister) && isStr(x.source) && isNum(x.due))
     && listOf(v.seen, isStr) && Object.values(v.quietUntil).every(isNum) && Object.values(v.tally).every(isNum);
+}
+
+const isCharter = (v: unknown) => isDict(v) && (v.chambers === 1 || v.chambers === 2) && ELECTORAL_IDS.some((e) => e === v.electoral) && typeof v.direct === 'boolean';
+const isColor = (v: unknown) => isStr(v) && /^#[0-9a-f]{6}$/i.test(v);
+const isMember = (v: unknown) => isDict(v) && isStr(v.name) && v.name.length <= 40 && isColor(v.color) && isLean(v.lean) && Number.isInteger(v.seats) && (v.seats as number) >= 0
+  && isNum(v.poll) && (v.founder === undefined || ALL_GROUPS.some((g) => g === v.founder));
+/** 一局的群體：至少有五個基本群體，加上軍公教或拆開的軍人與公教，最多 12 個。 */
+function isGroups(v: unknown): boolean {
+  if (!isDict(v)) return false;
+  const ids = Object.keys(v);
+  const has = (g: string) => ids.includes(g);
+  return ids.length <= 12 && ids.every((g) => ALL_GROUPS.some((x) => x === g)) && ['labor', 'middle', 'youth', 'rural', 'business'].every(has)
+    && (has('public') || (has('military') && has('civil')))
+    && Object.values(v).every((x) => isDict(x) && isNum(x.share) && isNum(x.support) && isLean(x.lean));
 }
 
 const isChange = (x: unknown) => isDict(x) && (x.kind === 'support' || x.kind === 'stat') && isStr(x.key) && isNum(x.delta) && isStr(x.source);
@@ -83,7 +98,7 @@ const isScenario = (id: unknown) => SCENARIO_IDS.some((s) => s === id);
 /** 把舊存檔逐版補到目前的格式。第 4 版沒有派系與新聞，第 5 版沒有財經數值，第 6 版以後新增的欄位缺了就補上預設值。 */
 function upgrade(v: unknown): unknown {
   const old = upgradeTo5(v);
-  if (!isDict(old) || ![5, 6, CONFIG.saveVersion].some((n) => n === old.version)) return old;
+  if (!isDict(old) || ![5, 6, 7, CONFIG.saveVersion].some((n) => n === old.version)) return old;
   const state = { ...old, version: CONFIG.saveVersion } as unknown as GameState;
   if (isDict(old.politics) && isDict(old.stats) && isDict(old.politics.cabinet)) {
     const cabinet = Object.fromEntries(Object.entries(old.politics.cabinet).map(([id, m]) => [id, isDict(m) ? { fame: 20, ...m } : m]));
@@ -121,13 +136,11 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
   const knownIds = (x: unknown) => listOf(x, (id) => isStr(id) && known.has(id));
   return v.version === CONFIG.saveVersion && isNum(v.seed) && isNum(v.rng)
     && isNum(v.month) && Number.isInteger(v.month) && v.month >= 1
-    && isDict(groups) && GROUPS.every((g) => {
-      const x = groups[g];
-      return isDict(x) && isNum(x.share) && isNum(x.support) && isLean(x.lean);
-    })
-    && isDict(parties) && PARTIES.every((p) => {
+    && isGroups(groups)
+    && isDict(parties) && BLOCS.every((p) => {
       const x = parties[p];
-      return isDict(x) && isNum(x.seats) && isNum(x.approval) && isLean(x.lean);
+      return isDict(x) && isNum(x.seats) && isNum(x.approval) && isLean(x.lean)
+        && (x.members === undefined || (listOf(x.members, isMember) && (x.members as { seats: number }[]).reduce((sum, m) => sum + m.seats, 0) === x.seats));
     })
     && isDict(stats) && STATS.every((s) => isNum(stats[s]))
     && listOf(v.scheduled, (x) => isDict(x) && isNum(x.due) && isStr(x.source) && isOutcome(x.then)
@@ -145,13 +158,13 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && (v.leader === undefined || LEADER_IDS.some((id) => id === v.leader)) && (v.blind === undefined || typeof v.blind === 'boolean')
     && (v.scenario === undefined || (isDict(v.scenario) && isScenario(v.scenario.id) && (v.scenario.done === null || typeof v.scenario.done === 'boolean')))
     && (v.legacy === undefined || (isDict(v.legacy) && isStr(v.legacy.outcome) && isNum(v.legacy.months))) && (v.custom === undefined || listOf(v.custom, isCustomCard))
-    && (v.debtMonths === undefined || isNum(v.debtMonths)) && (v.cheated === undefined || typeof v.cheated === 'boolean');
+    && (v.debtMonths === undefined || isNum(v.debtMonths)) && (v.dlc === undefined || listOf(v.dlc, (id) => DLC_IDS.some((d) => d === id))) && (v.cheated === undefined || typeof v.cheated === 'boolean');
 }
 
 function isElection(v: unknown): boolean {
   if (!isDict(v) || typeof v.won !== 'boolean') return false;
   const { seats } = v;
-  return [v.support, v.swing, v.penalty, v.rally, v.tactics, v.platform, v.rival, v.share].every(isNum) && (v.local === undefined || isNum(v.local)) && isDict(seats) && PARTIES.every((p) => isNum(seats[p]))
+  return [v.support, v.swing, v.penalty, v.rally, v.tactics, v.platform, v.rival, v.share].every(isNum) && (v.local === undefined || isNum(v.local)) && isDict(seats) && BLOCS.every((p) => isNum(seats[p]))
     && isDict(v.districts) && Object.values(v.districts).every(isNum);
 }
 

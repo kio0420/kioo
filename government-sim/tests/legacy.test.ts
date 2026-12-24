@@ -93,7 +93,7 @@ describe('領導人出身', () => {
     const falling = (leader?: 'general') => {
       const state = calm({ seed: 1, ...(leader ? { leader } : {}) });
       state.stats.stability = 5;
-      state.groups.public.support = 10;
+      state.groups.public!.support = 10;
       return settleMonth(state, blanks).state.outcome;
     };
     expect([falling(), falling('general')]).toEqual(['coup', null]);
@@ -121,7 +121,7 @@ describe('劇本', () => {
     expect(done.scenario!.done).toBe(true);
     expect(report.news).toContainEqual({ type: 'goal', done: true });
     state.stats.stability = 1;
-    state.groups.public.support = 1;
+    state.groups.public!.support = 1;
     expect(settleMonth(state, blanks).state).toMatchObject({ outcome: 'coup', scenario: { done: false } });
   });
 });

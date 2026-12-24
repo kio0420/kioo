@@ -1,14 +1,16 @@
-import { createNation, duelOdds } from '../engine';
+import { createNation, duelOdds, scaleVotes } from '../engine';
 import type { BulletinId, GameState, GroupId, PowerId, StoryEvent, StoryId, SystemId } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import type { EventText } from './events-text';
-import { MINISTER_NAMES, POWER_NAMES, SHORT_NAMES, SYSTEM_NAMES } from './labels';
+import { GROUP_NAMES, MINISTER_NAMES, POWER_NAMES, SHORT_NAMES, SYSTEM_NAMES } from './labels';
 
-/** 不滿的群體自組政黨時的黨名。 */
-export const NEW_PARTY_NAMES: Record<GroupId, string> = {
-  labor: '勞動陣線', middle: '公民聯盟', youth: '新世代黨', rural: '鄉土黨', public: '秩序同盟', business: '自由經濟黨',
-};
+/** 公告的 name 可以是「數字|政策 id」或政策 id，取出政策名稱。 */
+const policyTitle = (n: string) => `「${POLICY_BY_ID.get(n.split('|').pop()!)?.title ?? '這項改革'}」`;
+
+import { NEW_PARTY_NAMES } from './labels';
+
+export { NEW_PARTY_NAMES };
 
 const minister = (state: GameState, { minister: id }: StoryEvent) => `${MINISTER_NAMES[id!]}${state.politics!.cabinet[id!].name}`;
 const oddsText = (p: number) => (isBlind() ? (p >= 0.6 ? '勝算不小' : p >= 0.4 ? '五五波' : '勝算不大') : `勝算約 ${Math.round(p * 100)}%`);
@@ -24,8 +26,8 @@ export const STORY_TEXT: Record<StoryId, { kicker: string; sources: string[]; of
   },
   newparty: {
     kicker: '新政黨成立', sources: ['拉攏新政黨', '放任新政黨', '抹黑新政黨'],
-    of: (_s, e) => ({
-      title: `「${NEW_PARTY_NAMES[e.group!]}」成立`, scene: 'vote', text: `${SHORT_NAMES[e.group!]}覺得沒有一個政黨替他們說話，乾脆自己組黨。兩大黨各有 3 名議員跳槽，在野小黨從此換了招牌。`,
+    of: (s, e) => ({
+      title: `「${NEW_PARTY_NAMES[e.group!]}」成立`, scene: 'vote', text: `${SHORT_NAMES[e.group!]}覺得沒有一個政黨替他們說話，乾脆自己組黨。兩大黨各有 ${scaleVotes(s.parties, 3)} 名議員跳槽，在野小黨從此換了招牌。`,
       choices: [{ label: '邀請入閣', note: '最多 6 席加入執政盟友，要給預算。' }, { label: '不當一回事', note: '他們再挖走執政黨 2 席。' }, { label: '翻他們的舊帳', note: '3 席倒向最大在野黨，這個群體更恨你。' }],
     }),
   },
@@ -121,5 +123,10 @@ export const BULLETIN_TEXT: Record<BulletinId, { title: string; good: boolean; s
   'new-system': { title: '憲法修正案通過', good: true, scene: 'institution', text: (n) => `國家改採${SYSTEM_NAMES[n as SystemId]}。街頭有人放煙火，也有人說這是替你量身打造。` },
   cohabit: { title: '進入左右共治', good: false, scene: 'vote', text: () => '國會多數在別人手上，在野黨的人坐進你的內閣，每次開會都像談判。' },
   'cohabit-end': { title: '共治結束', good: true, scene: 'vote', text: () => '執政陣營拿回國會多數，內閣終於又聽同一個人說話。' },
+  recall: { title: '執政黨議員被罷免', good: false, scene: 'vote', text: (n) => `民怨高漲的選區發動罷免，執政黨 ${n} 名議員下台，補選由在野黨拿下。` },
+  'referendum-passed': { title: '公投通過重大改革', good: true, scene: 'vote', text: (n) => `${policyTitle(n)}交付公投，${n.split('|')[0]}% 同意，正式生效。` },
+  'referendum-failed': { title: '公投否決重大改革', good: false, scene: 'vote', text: (n) => `${policyTitle(n)}交付公投，只有 ${n.split('|')[0]}% 同意，國會通過也不算數。` },
+  'upper-delay': { title: '上院擱置法案', good: false, scene: 'institution', text: (n) => `${policyTitle(n)}在下院險過，上院退回重審，延後 2 個月生效。` },
+  'consensus-veto': { title: '少數否決', good: false, scene: 'tents', text: (n) => `${GROUP_NAMES[n.split('|')[0] as GroupId] ?? '一個群體'}的代表動用否決權，${policyTitle(n)}不生效。` },
   aid: { title: '盟友伸出援手', good: true, scene: 'trade', text: (n) => `${POWER_NAMES[n as PowerId]}派出專家與物資，危機應變進度先加 1 點。` },
 };

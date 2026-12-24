@@ -66,7 +66,7 @@ describe('弊案抉擇', () => {
     const state = withEvent(scandal);
     const next = resolveEvent(state, 0, 'back');
     expect(next.stats.trust).toBe(state.stats.trust - 3);
-    expect(next.groups.middle.support).toBe(state.groups.middle.support - 3);
+    expect(next.groups.middle!.support).toBe(state.groups.middle!.support - 3);
     expect(next.politics!.cabinet).toEqual(state.politics!.cabinet);
     expect(next.politics!.events).toEqual([]);
   });
@@ -172,7 +172,7 @@ describe('國會遊說', () => {
 describe('抗爭與極化', () => {
   it('支持度低於 30 一定上街，處理後有冷卻期', () => {
     const state = calm();
-    state.groups.labor.support = 20;
+    state.groups.labor!.support = 20;
     const { state: next } = settleMonth(state, blanks);
     expect(next.politics!.events).toContainEqual({ kind: 'protest', group: 'labor' });
     const calmer = settleMonth(resolveEvent(next, 0, 'ignore'), blanks).state;
@@ -189,7 +189,7 @@ describe('抗爭與極化', () => {
     expect(crushed.stats.liberty).toBe(start.stats.liberty - 5);
     expect(polarization(crushed)).toBeGreaterThan(polarization(start));
     expect(crushed.scheduled).toContainEqual({ due: 1 + CONFIG.protest.backlashAfter, source: 'protest-crackdown', then: { effects: { stability: -7 } } });
-    expect(resolveEvent(start, 0, 'talk').groups.labor.support).toBe(start.groups.labor.support + 7);
+    expect(resolveEvent(start, 0, 'talk').groups.labor!.support).toBe(start.groups.labor!.support + 7);
   });
 });
 
@@ -238,16 +238,16 @@ describe('政體與結局', () => {
 
   it('軍事政變與人民革命', () => {
     const coup = extreme({ stability: 5 });
-    coup.groups.public.support = 10;
+    coup.groups.public!.support = 10;
     expect(settleMonth(coup, blanks).state.outcome).toBe('coup');
     const revolution = extreme({ stability: 5, trust: 2 });
-    for (const g of GROUPS) revolution.groups[g].support = g === 'public' ? 60 : 5;
+    for (const g of GROUPS) revolution.groups[g]!.support = g === 'public' ? 60 : 5;
     expect(settleMonth(revolution, blanks).state.outcome).toBe('revolution');
   });
 
   it('信任太低又沒有國會多數會被倒閣，兩個月後改選', () => {
     const state = extreme({ trust: 15 });
-    for (const g of GROUPS) state.groups[g].support = 31;
+    for (const g of GROUPS) state.groups[g]!.support = 31;
     Object.assign(state.parties.ruling, { seats: 35 });
     Object.assign(state.parties.opposition, { seats: 45 });
     expect(losesConfidence(state)).toBe(true);
@@ -363,6 +363,6 @@ it('接近政變或革命時先警告', () => {
   expect(collapseRisk(state)).toBeNull();
   Object.assign(state.stats, { stability: 25, trust: 25 });
   expect(collapseRisk(state)).toBe('revolution');
-  state.groups.public.support = 40;
+  state.groups.public!.support = 40;
   expect(collapseRisk(state)).toBe('coup');
 });
