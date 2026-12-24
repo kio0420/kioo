@@ -27,7 +27,7 @@ from lyapi import ApiError, Client  # noqa: E402
 from names import Roster  # noqa: E402
 from votes import meeting_id, parse_votes  # noqa: E402
 
-PARSER_VERSION = 6  # 6：也解析議事錄、記錄每份文件的名單數； 5：西元年的表決時間； 2：以處理後文件為單位；3：沒寫人數的類別、漏了類別標題的名單；4：預算案類型
+PARSER_VERSION = 7  # 7：議事錄的記名投票（覆議、同意權、彈劾）； 6：也解析議事錄、記錄每份文件的名單數； 5：西元年的表決時間； 2：以處理後文件為單位；3：沒寫人數的類別、漏了類別標題的名單；4：預算案類型
 REVIEW_DIR = os.path.join(ROOT, "legislative", "review")
 PROBE_DIR = os.path.join(HERE, "probe")
 
@@ -91,6 +91,15 @@ def main():
     roster = Roster((lg["id"], [lg["name"]] + (lg.get("aliases") or [])) for lg in legs)
 
     agendas, _ = c.list_all("/gazette_agendas", {"屆": term}, limit=100)
+    # 院會日期 → 會議代碼：議事錄的記名投票沒有「會議名稱」行，用日期對回是哪一次院會
+    meet_by_date = {}
+    try:
+        meets, _ = c.list_all("/meets", {"屆": term, "會議種類": "院會"}, limit=100)
+        for mt in meets:
+            for d in mt.get("日期") or []:
+                meet_by_date.setdefault(d, mt.get("會議代碼"))
+    except ApiError as e:
+        print(f"::warning::meets list failed: {e}")
     sections = collections.Counter((ag.get("類別代碼"), ag.get("section")) for ag in agendas)
     write_json(os.path.join(PROBE_DIR, f"agenda-sections-{term}.json"),
                [{"類別代碼": k[0], "section": k[1], "count": v} for k, v in sections.most_common()], compact=False)
@@ -151,7 +160,7 @@ def main():
             for lid, code in (ov.get("ballots") or {}).items():
                 if lid in pos and code in "YNA-.":
                     codes[pos[lid]] = code
-            mid = meeting_id(v["meeting"])
+            mid = meeting_id(v["meeting"]) or meet_by_date.get(vdate)
             session = mid.split("-")[2] if mid else str(ag.get("會期") or "x")
             new_votes.append((session, {
                 "voteId": vid,
@@ -185,18 +194,25 @@ def main():
     for s, v in new_votes:
         sessions.setdefault(s, []).append(v)
 
-    # 同一次表決可能同時出現在院會紀錄和議事錄：以（會議、表決時間到秒）判斷，保留院會紀錄的版本
+    # 同一次表決可能同時出現在院會紀錄和議事錄：以（會議、表決時間到秒）或（日期、每位委員的票）判斷，
+    # 保留院會紀錄的版本
     dropped = 0
     for s in sessions:
         keep, seen = [], set()
         ordered = sorted(sessions[s], key=lambda x: 0 if x["source"].get("kind", "院會紀錄") == "院會紀錄" else 1)
         for vote in ordered:
-            key = (vote.get("meetId"), vote.get("time")) if vote.get("meetId") and vote.get("time") else None
-            if key and key in seen:
+            record = vote["source"].get("kind", "院會紀錄") == "院會紀錄"
+            # 院會紀錄的表決有時間，用時間去重；議事錄的只在「同一天、每位委員的票完全一樣」的院會紀錄表決
+            # 已經存在時才算重複（同一天連續幾次同樣投法的表決很常見，院會紀錄之間不能用票來去重）
+            tkey = ("t", vote.get("meetId"), vote.get("time")) if vote.get("meetId") and vote.get("time") else None
+            bkey = ("b", vote.get("date"), vote["b"])
+            mkey = ("m", vote.get("date"), vote["b"], vote.get("motion"))
+            if (tkey and tkey in seen) or (not record and (bkey in seen or mkey in seen)):
                 dropped += 1
                 continue
-            if key:
-                seen.add(key)
+            if tkey:
+                seen.add(tkey)
+            seen.add(bkey if record else mkey)
             keep.append(vote)
         sessions[s] = keep
     print(f"duplicates dropped (same meeting and second in both documents): {dropped}")

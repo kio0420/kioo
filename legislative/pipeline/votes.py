@@ -12,6 +12,11 @@ from names import Roster, normalize, split_names
 HEADER = "表決結果名單"
 # 「一、贊成者：七十五人」（舊格式）或「贊成：」（第 11 屆的電子表決格式，人數另列）
 CATEGORY = re.compile(r"^\s*(?:[一二三四]、)?\s*(贊成|反對|棄權)(?:者)?\s*[：:]\s*(?:([0-9０-９零〇○一二兩三四五六七八九十百千]+)\s*[人位]\s*)?")
+# 記名投票（人事同意權、覆議、彈劾、不信任案，紙本投票）的類別：
+# 「同意者：50人」「不同意者：60人」「無效票者：1人」「贊成彈劾案者：56人」
+# 「贊成維持本院原決議，即反對覆議案者：61人」。以開頭的字決定代碼：同意／贊成＝Y，不同意／反對＝N，無效＝A
+BALLOT_CATEGORY = re.compile(r"^\s*((?:不同意|同意|贊成|反對|無效票|棄權)[^：:\n]{0,40}?)者\s*[：:]\s*([0-9０-９]+)\s*人\s*$")
+NOMINEE = re.compile(r"被提名人\s*\S+$")
 # 名單內容：漢字、間隔號、空白，以及原住民族名的羅馬拼音
 NAME_LINE = re.compile(r"^[\u3400-\u9fff\uf900-\ufaffA-Za-z'’\-‧・·．\s\u3000]+$")
 # 第 11 屆格式在名單前有幾行表決資訊
@@ -40,23 +45,52 @@ def _parse_meta(block, key, value):
     meta[key] = value.strip()
 
 
+def _ballot_category(label):
+    for prefix, cat in (("不同意", "反對"), ("同意", "贊成"), ("贊成", "贊成"), ("反對", "反對"),
+                        ("無效", "棄權"), ("棄權", "棄權")):
+        if label.startswith(prefix):
+            return cat
+    return None
+
+
 def find_vote_blocks(text):
     """回傳原始表決區塊清單：{offset, line, meta, categories: {贊成: {count, text}}, context}。"""
     lines = list(_lines_with_offsets(text))
     blocks = []
     prev_end = 0  # 上一個名單結束的位置；「在場委員」只往回找到這裡，免得拿到上一次表決的數字
     i = 0
+    nominee_starts = set()  # 同一份名單裡的下一位被提名人，當成新的一次投票
     while i < len(lines):
         off, line = lines[i]
-        if HEADER not in line:
+        if HEADER not in line and i not in nominee_starts:
             i += 1
             continue
-        block = {"offset": off, "line": i + 1, "meta": {}, "categories": {}, "countErrors": []}
+        block = {"offset": off, "line": i + 1, "meta": {}, "categories": {}, "countErrors": [],
+                 "ballot": "記名投票" in line}
+        if i in nominee_starts:
+            block["meta"]["表決議題"] = line.strip()
+            block["ballot"] = True
         j = i + 1
         current = None
         last_meta = None
         while j < len(lines):
             _, ln = lines[j]
+            bm = BALLOT_CATEGORY.match(ln)
+            if bm and _ballot_category(bm.group(1)):
+                current = _ballot_category(bm.group(1))
+                block["categories"][current] = {"count": cn_to_int(bm.group(2)), "text": "",
+                                                "label": bm.group(1).strip()}
+                block["ballot"] = True
+                j += 1
+                continue
+            if NOMINEE.search(ln.strip()):
+                if current is None:
+                    block["meta"]["表決議題"] = ln.strip()
+                    block["ballot"] = True
+                    j += 1
+                    continue
+                nominee_starts.add(j)
+                break
             m = CATEGORY.match(ln)
             if m:
                 current = m.group(1)
@@ -159,6 +193,40 @@ def result_of(context, tally):
     return None
 
 
+def _ballot_subject(context):
+    """記名投票的議題：表決前最後一個「一、本院……案」或「(二)……案」段落的開頭。"""
+    found = re.findall(r"(?m)^\s*(?:[一二三四五六七八九十]+、|[（(][一二三四五六七八九十]+[)）])\s*(.+)$", context)
+    found = [f for f in found if "案" in f and not f.startswith(("決議", "決定"))]
+    if not found:
+        return None
+    s = re.sub(r"\s+", "", found[-1])
+    s = re.sub(r"，?贊成維持本院原決議者.*$", "", s).rstrip("。")
+    return s if len(s) <= 120 else s[:118] + "…"
+
+
+def ballot_result(context, motion):
+    """記名投票的結果看「決議：」的文字（門檻是全體委員過半或三分之二，不能只比票數）。"""
+    i = context.rfind("決議：")
+    if i < 0:
+        return None
+    decision = context[i: context.find("投票表決結果", i) if context.find("投票表決結果", i) > 0 else len(context)]
+    m = re.search(r"被提名人\s*(\S+)$", motion or "")
+    if m:
+        name = m.group(1)
+        for sentence in re.split(r"[。；]", decision):
+            if name in sentence:
+                if "未獲得" in sentence or "不同意" in sentence:
+                    return "fail"
+                if "獲得" in sentence or "同意" in sentence:
+                    return "pass"
+        return None
+    if re.search(r"未達|不通過|未獲得|不予維持", decision):
+        return "fail"
+    if re.search(r"予以維持|通過|獲得", decision):
+        return "pass"
+    return None
+
+
 def _present_count(context):
     found = PRESENT.findall(context)
     if not found:
@@ -202,6 +270,7 @@ def parse_votes(text, roster: Roster):
     """解析整段文字中的所有記名表決。roster 對到的是委員 id。"""
     out = []
     blocks = [b for b in find_vote_blocks(text) if b["categories"] or b["meta"]]
+    last_ballot_context = ""
     # 沒有任何名單或表決資訊的「表決結果名單」只是內文提到（例：目錄、附件說明），不算一次表決
     for n, block in enumerate(blocks, start=1):
         ballots = {}
@@ -267,7 +336,11 @@ def parse_votes(text, roster: Roster):
             quality = "inferred-split"
         if mismatch or block["countErrors"]:
             quality = "count-mismatch"
+        if block.get("ballot") and "決議：" in block["context"]:
+            last_ballot_context = block["context"]
         motion = block["meta"].get("表決議題") or _motion_text(block["context"])
+        if not motion and block.get("ballot"):
+            motion = _ballot_subject(block["context"])
         out.append({
             "seq": n,
             "line": block["line"],
@@ -275,8 +348,9 @@ def parse_votes(text, roster: Roster):
             "meeting": block["meta"].get("會議名稱"),
             "time": parse_vote_time(block["meta"].get("表決時間")),
             "motion": motion,
-            "motionType": classify_motion(motion),
-            "result": result_of(block["context"], tally),
+            "motionType": "ballot" if block.get("ballot") else classify_motion(motion),
+            "result": (ballot_result(block["context"] if "決議：" in block["context"] else last_ballot_context, motion)
+                       if block.get("ballot") else None) or result_of(block["context"], tally),
             "tally": tally,
             "ballots": ballots,
             "names": names_by_cat,

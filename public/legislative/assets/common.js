@@ -65,7 +65,7 @@ export function photoUrl(url) {
 // ---- 表決（表決頁、委員頁共用） ----
 export const TYPE_LABEL = {
   full: '全案表決', amendment: '修正動議', 're-amendment': '再修正動議', 'direct-second-reading': '逕付二讀',
-  reconsider: '復議', budget: '預算案', agenda: '議事程序', other: '其他',
+  reconsider: '復議', budget: '預算案', agenda: '議事程序', ballot: '記名投票（同意權、覆議、彈劾）', other: '其他',
 };
 
 // 載入全部表決，並把每次表決的票字串展開成 {委員 id: 代碼}

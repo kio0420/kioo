@@ -172,5 +172,38 @@ class ElectronicVoteFormat(unittest.TestCase):
         self.assertEqual(meeting_id("立法院第11屆第3會期第1次臨時會第2次會議"), "臨時會-11-3-1-2")
 
 
+class PaperBallots(unittest.TestCase):
+    """議事錄裡的記名投票（覆議、人事同意權、彈劾）：「同意者：50人」這類類別，同一份名單有多位被提名人。"""
+
+    def setUp(self):
+        r = Roster((n, n) for n in json.loads(fixture("roster_11.json")))
+        self.votes = parse_votes(fixture("minutes_ballots.txt"), r)
+
+    def test_counts_and_types(self):
+        got = [(v["tally"]["yes"], v["tally"]["no"], v["tally"]["abstain"], v["motionType"], v["parseQuality"])
+               for v in self.votes]
+        self.assertGreaterEqual(len(got), 4)
+        self.assertEqual(got[0], (61, 51, 0, "ballot", "ok"))  # 總預算覆議：贊成維持原決議 61
+        self.assertIn((50, 60, 1, "ballot", "ok"), got)       # 中選會副主委同意權：沈淑妃
+        self.assertIn((56, 50, 0, "ballot", "ok"), got)       # 總統彈劾案
+
+    def test_results_follow_the_resolution_not_the_tally(self):
+        by_subject = {v["motion"]: v["result"] for v in self.votes}
+        self.assertEqual(by_subject["中央選舉委員會委員並為副主任委員被提名人沈淑妃"], "fail")
+        impeach = [r for s, r in by_subject.items() if "彈劾" in s]
+        self.assertEqual(impeach, ["fail"])  # 56 票對 50 票，但未達三分之二
+        self.assertEqual(self.votes[0]["result"], "pass")  # 原決議予以維持
+
+    def test_nominee_is_the_subject(self):
+        subjects = [v["motion"] for v in self.votes]
+        self.assertTrue(any("被提名人沈淑妃" in (s or "") for s in subjects), subjects)
+        self.assertTrue(any("被提名人蔡維哲" in (s or "") for s in subjects), subjects)
+
+    def test_yes_means_keep_original_resolution(self):
+        override = self.votes[0]
+        self.assertEqual(override["ballots"].get("丁學忠"), "Y")
+        self.assertEqual(override["ballots"].get("王世堅"), "N")
+
+
 if __name__ == "__main__":
     unittest.main()
