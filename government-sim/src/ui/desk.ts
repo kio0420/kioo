@@ -1,7 +1,7 @@
 import { h } from '../../../src/ui/dom';
 import {
   AXES, changeSystem, isCohabiting, reformVotes, systemBlock, systemOf, SYSTEMS, canSoothe, collapseOdds, collapseRisk, CONFIG, countVotes, createGame, dealVotes, effectiveAbility, eventChoices, extraVotes, FACTION_IDS, FACTIONS, groupEntries, groupsIn, billLine, changeVotes, peopleOptions, totalSeats, BLOCS, isCampaign, LOBBY, LOBBY_IDS, lobbyBlock, lobbyFor,
-  lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, overrideBill, overrideBlock, unblock, unblockBlock, polarization, policyReaction, resolveEvent, restraint, scandalRisk, SCENARIOS, soothe, sootheBlock,
+  forecasting, lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, overrideBill, overrideBlock, unblock, unblockBlock, polarization, policyReaction, resolveEvent, restraint, scandalRisk, SCENARIOS, soothe, sootheBlock,
 } from '../engine';
 import type { GameState, GroupId, MinisterId, Policy, Tier } from '../engine';
 import { groupPortrait, ministerPortrait, policyScene, scenePicture } from './art';
@@ -21,7 +21,7 @@ import { netPanel } from './net';
 import type { NetView } from './net';
 import { STORY_TEXT } from './story-events';
 import { dlcKicker } from './dlc-text';
-import { officePanel } from './dlc-panels';
+import { intelPanel, officePanel } from './dlc-panels';
 import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
 
 export type Tab = 'net' | 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
@@ -82,6 +82,15 @@ function faces(groups: GroupId[], like: boolean): HTMLElement | false {
     groups.map((g) => h('span', { class: 'face' }, groupPortrait(g, like ? 100 : 0), h('small', null, SHORT_NAMES[g]))));
 }
 
+/** 情報局的政策預估：準確度高時給數字，低時只說方向；盲選模式只說方向。 */
+function forecastText(state: GameState, policy: Policy): string {
+  const exact = !isBlind() && (state.ext?.intel?.accuracy ?? 0) >= 50;
+  const parts = (['economy', 'stability', 'trust', 'liberty', 'checks'] as const).filter((k) => policy.effects[k])
+    .map((k) => `${STAT_NAMES[k]}${exact ? ` ${signed(policy.effects[k]!)}` : policy.effects[k]! > 0 ? '上升' : '下降'}`);
+  const later = policy.delayed.length > 0 ? `，之後還有 ${policy.delayed.length} 項後續影響` : '';
+  return `情報預估：${parts.length > 0 ? parts.join('、') : '沒有明顯影響'}${later}`;
+}
+
 export function policyCard(state: GameState, policy: Policy, chosen: boolean, toggle: (id: string) => boolean): HTMLElement {
   const treasury = policy.effects.treasury ?? 0;
   const likes = groupEntries(state.groups).filter(([g, x]) => policyReaction(policy, g, x) > 0).map(([g]) => g);
@@ -106,7 +115,8 @@ export function policyCard(state: GameState, policy: Policy, chosen: boolean, to
       h('span', null, treasury === 0 ? '不影響國庫' : `國庫 ${signed(treasury)}${policy.implementationMonths > 0 ? `（${policy.implementationMonths} 個月後）` : ''}`),
       h('span', null, directionText(policy.lean)),
       votes && h('span', { class: votes.n >= votes.need ? 'ok' : 'no' }, isBlind() ? guess(votes.n - votes.need) : `預估 ${votes.n} 票，需要 ${votes.need}`),
-      risky && h('span', { class: 'no' }, '弊案風險高')),
+      risky && h('span', { class: 'no' }, '弊案風險高'),
+      forecasting(state) && h('span', { class: 'intel-note' }, forecastText(state, policy))),
     h('span', { class: 'crowd' }, faces(likes, true), faces(dislikes, false)));
   return card;
 }
@@ -342,7 +352,8 @@ export const cabinetPanel = ({ state, update }: Desk): HTMLElement => {
     adviceList(state),
     h('p', { class: 'hint' }, `能力高，政策的好處變大；低於 ${CONFIG.cabinet.bungleBelow} 可能執行不力。清廉低，推政策時容易爆發弊案。${isCohabiting(state) ? `共治期間，所有部長的能力少 ${CONFIG.systems.cohabitPenalty}。` : ''}`));
   // 開了秘書室時，內閣分頁下面多一張秘書室面板。
-  return state.ext?.office ? h('div', null, base, officePanel(state, update)) : base;
+  const extra = [state.ext?.office && officePanel(state, update), state.ext?.intel && intelPanel(state, update)].filter((x): x is HTMLElement => Boolean(x));
+  return extra.length > 0 ? h('div', null, base, ...extra) : base;
 };
 
 // ---- 整個畫面 ----

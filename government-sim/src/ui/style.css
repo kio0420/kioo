@@ -419,6 +419,7 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 .dlc-card strong small.ready { background: var(--up); color: #fff; }
 .dlc-card strong small.soon { background: var(--raised); color: var(--muted); }
 .card .dlc-tag { justify-self: start; padding: 1px 8px; border-radius: 999px; background: #0e1a3b; color: var(--gold); font-size: .75rem; font-weight: 700; }
+.card .intel-note { color: var(--gold); font-size: .85rem; }
 .dlc-panel h3 { margin-top: 18px; }
 .dlc-panel li.chosen { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
 

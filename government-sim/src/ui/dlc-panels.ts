@@ -1,13 +1,13 @@
 import { h } from '../../../src/ui/dom';
 import {
-  armsAct, armsBlock, BRANCHES, DECLARE, deterrence, foeEstimate, GOAL_LINE, GOALS, GUARD_CAPITAL, OFFICE_ACTIONS, officeAct, officeBlock, officeMoves, ourForce, PROJECTS, RESIZE,
+  armsAct, armsBlock, BRANCHES, DECLARE, INTEL_OPS, intelAct, intelBlock, intelMoves, OVERSIGHT, oversightBlock, REPLACE_CHIEF, replaceBlock, replaceChief, rewriteBlock, rewriteBrief, setOversight, transparency, deterrence, foeEstimate, GOAL_LINE, GOALS, GUARD_CAPITAL, OFFICE_ACTIONS, officeAct, officeBlock, officeMoves, ourForce, PROJECTS, RESIZE,
   resizeOffice, setModern, TALKS, talksOdds, totalForce, warAct, warBlock,
 } from '../engine';
-import type { ArmsAction, ArmsFlag, GameState, OfficeFlag, WarAction, WarFlag } from '../engine';
+import type { ArmsAction, ArmsFlag, GameState, IntelFlag, OfficeFlag, WarAction, WarFlag } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import { meter } from './desk';
-import { ARMS_FLAG_NAMES, BRANCH_NAMES, enemyName, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
+import { ARMS_FLAG_NAMES, BRANCH_NAMES, enemyName, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
 import { POWER_NAMES } from './labels';
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);
@@ -137,4 +137,51 @@ export function warPanel(state: GameState, update: (next: GameState) => void): H
   return h('section', { class: 'sheet dlc-panel', id: 'war-panel' }, h('h2', null, '對外戰爭'), ...head,
     flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`),
     land.length > 0 && [h('h3', null, '領土'), h('ul', { class: 'media' }, land)]);
+}
+
+/** 情報及調查局：能力、準確度、曝光、自主、首長、監督、每月簡報與行動。放在內閣分頁。 */
+export function intelPanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const i = state.ext!.intel!;
+  const left = Math.max(0, intelMoves(i) - i.used.length);
+  const flags = (Object.keys(i.flags) as IntelFlag[]).map((f) => INTEL_FLAG_NAMES[f]);
+  const NOTES: Record<string, string> = { used: '這個月做過了', moves: '行動用完了', oversight: '監督太嚴，做不了', unavailable: '現在不行' };
+  const brief = i.brief;
+  const tenure = state.month - i.chief.since;
+  const tune = (delta: 1 | -1, label: string) => {
+    const block = oversightBlock(state, delta);
+    return h('button', { type: 'button', class: 'chip', id: `intel-oversight-${delta > 0 ? 'up' : 'down'}`, disabled: block !== null, onclick: () => update(setOversight(state, delta)) },
+      label, h('small', null, block === 'limit' ? '已到上下限' : block === 'wait' ? `每 ${OVERSIGHT.gap} 個月調一次` : block === 'capital' ? '政治資本不足' : `資本 −${OVERSIGHT.capital}`));
+  };
+  const rewrite = rewriteBlock(state);
+  const replace = replaceBlock(state);
+  return h('section', { class: 'sheet dlc-panel', id: 'intel-panel' }, h('h2', null, '情報及調查局'),
+    h('p', { class: 'hint' }, `監督：${OVERSIGHT_NAMES[i.oversight]}。本月還能做 ${left} 項行動。看得越清楚，越要小心它變成你控制不了的權力。`),
+    h('ul', { class: 'media' },
+      h('li', null, line('情報能力', `${level(i.capacity)}${num(i.capacity)}`), meter(i.capacity, tone(i.capacity))),
+      h('li', null, line('報告準確度', `${level(i.accuracy)}${num(i.accuracy)}`, i.accuracy < 45 ? 'no' : ''), meter(i.accuracy, tone(i.accuracy, 45, 60)),
+        h('p', { class: 'hint' }, '改寫或退回不喜歡的報告，之後的報告會越來越不準。')),
+      h('li', null, line('看得多清楚', `${level(transparency(state))}${num(transparency(state))}`), h('p', { class: 'hint' }, '戰爭的敵情估計與和談都會用到。')),
+      h('li', null, line('曝光風險', `${level(i.exposure)}${num(i.exposure)}`, i.exposure > 50 ? 'no' : ''), meter(i.exposure, i.exposure > 50 ? 'bad' : i.exposure > 30 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, '每次行動都會加，每月消退；太高會有吹哨者。')),
+      h('li', null, line('自主程度', `${level(i.autonomy)}${num(i.autonomy)}`, i.autonomy > 70 ? 'no' : ''), meter(i.autonomy, i.autonomy > 70 ? 'bad' : i.autonomy > 50 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, '超過 70，情報局會自己出手，包括對付你。')),
+      h('li', null, line(`首長${i.chief.name}`, `任期 ${tenure} 個月`),
+        h('p', { class: 'hint' }, isBlind() ? `能力${level(i.chief.ability)}，忠誠${level(i.chief.loyalty)}，野心${level(i.chief.ambition)}。` : `能力 ${i.chief.ability}，忠誠 ${Math.round(i.chief.loyalty)}，野心 ${Math.round(i.chief.ambition)}。任期越長，檔案越多。`))),
+    brief && [h('h3', null, '本月簡報'),
+      h('p', { class: 'finding' }, isBlind()
+        ? `情報局說：民意${brief.support >= 50 ? '還撐得住' : '偏弱'}，政變${brief.coup > 0.02 ? '有跡象' : '沒有跡象'}，外部威脅${level(brief.threat)}。`
+        : `情報局估計支持度 ${brief.support.toFixed(1)}%，政變機率約 ${(brief.coup * 100).toFixed(1)}%，外部威脅${level(brief.threat)}。準確度越低，離真相越遠。`),
+      h('button', { type: 'button', class: 'plain', id: 'intel-rewrite', disabled: rewrite !== null, onclick: () => update(rewriteBrief(state)) },
+        rewrite === 'done' ? '這份報告已經改過了' : '退回報告，要他們改寫（信任 +1，之後的報告更不準）')],
+    h('h3', null, '行動'),
+    h('div', { class: 'seg two' }, INTEL_OPS.map((op) => {
+      const block = intelBlock(state, op);
+      return h('button', { type: 'button', class: 'chip', id: `intel-${op}`, disabled: block !== null, onclick: () => update(intelAct(state, op)) },
+        INTEL_OP_TEXT[op].name, h('small', null, block ? NOTES[block] : INTEL_OP_TEXT[op].note));
+    })),
+    h('h3', null, '監督與人事'),
+    h('div', { class: 'seg' }, tune(1, '加強監督'), tune(-1, '放寬監督'),
+      h('button', { type: 'button', class: 'chip', id: 'intel-replace', disabled: replace !== null, onclick: () => update(replaceChief(state)) },
+        '撤換首長', h('small', null, replace === 'capital' ? '政治資本不足' : `資本 −${REPLACE_CHIEF.capital}，檔案多時他可能不肯交`))),
+    flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
 }

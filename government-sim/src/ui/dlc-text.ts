@@ -1,5 +1,5 @@
 import { dip } from '../engine';
-import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp } from '../engine';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
 
@@ -318,6 +318,122 @@ const WAR_NEWS: Record<string, NewsDef> = {
   returned: { title: '歸還占領地', good: false, scene: 'trade', text: (n) => `依照和約，${n}歸還給對方。` },
 };
 
+export const INTEL_OP_TEXT: Record<IntelOp, { name: string; note: string }> = {
+  counter: { name: '反間諜', note: '降低外國介入選舉。抓到間諜時可能變成外交事件。' },
+  foreign: { name: '境外情蒐', note: '三個月內看得比較清楚，戰爭的敵情區間變窄。' },
+  forecast: { name: '政策預估', note: '這個月的提案卡會顯示隱藏的效果。' },
+  graft: { name: '反貪調查', note: '查最不清廉的部長，查到就移送調查。' },
+  domestic: { name: '國內監控', note: '三個月內提早發現政變密謀，平息一次抗議。自由 −2、制衡 −1，曝光大增。' },
+  opposition: { name: '調查在野黨', note: '拿到對方的黑資料，選戰多幾個百分點。被發現是最重的醜聞之一。' },
+};
+export const OVERSIGHT_NAMES = ['無監督', '內部稽核', '國會情報委員會', '國會委員會加法院令狀'];
+export const INTEL_FLAG_NAMES: Record<IntelFlag, string> = {
+  expand: '情報局擴編', wiretap: '放寬監聽', realname: '網路實名制', declassify: '解密檔案法', whistle: '檢舉人保護', infra: '關鍵基礎設施防護', term: '首長任期限制',
+  antiinfil: '反滲透法', pro: '情報專業化', split: '分析與行動分家', redteam: '紅隊評估', digital: '數位監控中心', informants: '線民獎金', secret: '預算保密', hearing: '首長國會聽證',
+};
+const chief = (s: GameState) => s.ext?.intel?.chief.name ?? '情報首長';
+const INTEL_EVENTS: Record<string, EventDef> = {
+  whistle: {
+    kicker: '內部吹哨者', sources: ['保護吹哨者', '起訴吹哨者', '否認吹哨者的說法'],
+    of: () => ({
+      title: '情報局的分析員爆料', scene: 'surveillance', text: '一位情報局分析員把監控國內記者的內部文件交給媒體，自己也公開露面。',
+      choices: [{ label: '保護他，承認問題', note: '信任小降，制衡上升，曝光風險大降。' }, { label: '依洩密罪起訴', note: '自由與信任下降。' }, { label: '否認', note: '曝光風險再升。' }],
+    }),
+  },
+  blunder: {
+    kicker: '情報失誤', sources: ['為情報失誤道歉', '推給情報局', '否認情報失誤'],
+    of: () => ({
+      title: '錯誤情報引發外交風波', scene: 'trade', text: '情報局說某國大使館在策劃抗議，政府公開譴責，結果是一場誤會。',
+      choices: [{ label: '公開道歉', note: '信任小降，強權關係回升一點。' }, { label: '推給情報局', note: '情報首長的忠誠下降。' }, { label: '否認', note: '敵視的強權更不滿。' }],
+    }),
+  },
+  files: {
+    kicker: '首長拒交檔案', sources: ['搜索情報局', '和前首長談條件', '公開前首長的檔案'],
+    of: (_s, e) => ({
+      title: `前首長${e.place ?? ''}不肯交出檔案`, scene: 'institution', text: `被撤換的${e.place ?? '情報首長'}把一批檔案帶回家，暗示裡面有不少政界人物的秘密。`,
+      choices: [{ label: '派人搜索', note: '自由與穩定下降，情報局的自主程度下降。' }, { label: '談條件', note: '花政治資本，制衡下降。' }, { label: '把檔案公開', note: '信任大降，制衡上升，舊檔案歸零。' }],
+    }),
+  },
+  double: {
+    kicker: '雙面間諜', sources: ['反過來利用雙面間諜', '逮捕雙面間諜'],
+    of: () => ({
+      title: '情報局裡有雙面間諜', scene: 'surveillance', text: '反情報單位發現一位資深幹員多年來把名單交給外國。',
+      choices: [{ label: '反過來利用他', note: '能力上升，曝光風險也上升。' }, { label: '逮捕', note: '信任小升，能力受損。' }],
+    }),
+  },
+  deepstate: {
+    kicker: '深層政府', sources: ['清洗情報局', '加強監督', '默許情報局'],
+    of: (s) => ({
+      title: '情報局開始自己做主', scene: 'surveillance', text: `${chief(s)}沒有知會總理，就對一位部長展開調查。總理府的電話也被發現有異常的線路。`,
+      choices: [{ label: '清洗', note: '花政治資本，自主程度大降，能力也受損。' }, { label: '加強監督', note: '監督升一級，自主程度下降。' }, { label: '默許', note: '制衡與自由下降，首長的野心更大。' }],
+    }),
+  },
+  bugged: {
+    kicker: '監聽在野黨曝光', sources: ['承認監聽在野黨', '掩蓋監聽在野黨', '讓情報首長負責'],
+    of: () => ({
+      title: '在野黨總部發現竊聽器', scene: 'scandal', text: '在野黨在總部的天花板裡找到竊聽器，序號查得到情報局的採購紀錄。',
+      choices: [{ label: '承認並道歉', note: '信任大跌，黑資料作廢。' }, { label: '掩蓋', note: '曝光風險再升，秘書室也被拖下水。' }, { label: '讓情報首長負責', note: '信任大降，換一位首長，黑資料作廢。' }],
+    }),
+  },
+  expel: {
+    kicker: '驅逐外交官', sources: ['聯合盟國集體驅逐', '低調處理間諜案'],
+    of: (_s, e) => ({
+      title: `抓到${power(e.place)}的間諜`, scene: 'trade', text: `反間諜行動查到${power(e.place)}大使館的三名外交官在收買選舉公關公司。`,
+      choices: [{ label: '聯合盟國集體驅逐', note: `國際聲望上升，${power(e.place)}會報復。` }, { label: '低調處理', note: '把人放回去換情報，能力小升。' }],
+    }),
+  },
+  tapping: {
+    kicker: '監聽盟國外洩', sources: ['為監聽盟國道歉', '否認監聽盟國'],
+    of: () => ({
+      title: '我們監聽了盟國元首', scene: 'media', text: '外國報紙刊出文件，顯示我國情報局多年來監聽一位盟國元首的手機。',
+      choices: [{ label: '道歉', note: '信任小降，國際聲望小降。' }, { label: '否認', note: '國際聲望大降。' }],
+    }),
+  },
+  concept: {
+    kicker: '情報失靈', sources: ['成立調查委員會', '把責任推給前線'],
+    of: () => ({
+      title: '敵軍突襲，情報局沒有預警', scene: 'defense', text: '情報局上週才報告「對方不會在今年開戰」。今天清晨，敵軍越過邊境。',
+      choices: [{ label: '成立調查委員會', note: '戰爭開始。信任下降，換一位情報首長，制衡上升。' }, { label: '推給前線指揮官', note: '戰爭開始，信任大跌。' }],
+    }),
+  },
+  ultra: {
+    kicker: '破譯敵方密碼', sources: ['使用破譯的情報', '保護破譯的來源'],
+    of: () => ({
+      title: '我們破解了敵軍的密碼', scene: 'surveillance', text: '情報局破解了敵軍的通訊。但如果照著攻擊，對方很快就會發現密碼已經被破。',
+      choices: [{ label: '馬上使用', note: '戰線往前推，但來源曝光，能力下降。' }, { label: '保護來源', note: '這次不用，接下來半年看得更清楚。' }],
+    }),
+  },
+  plot: {
+    kicker: '政變密謀', sources: ['逮捕密謀的軍官', '私下警告密謀的軍官'],
+    of: () => ({
+      title: '監聽到軍官密謀政變', scene: 'army', text: '國內監控錄到幾位上校在討論「如果政府撐不下去」的計畫。',
+      choices: [{ label: '逮捕', note: '軍方忠誠回升，整備下降，自由與穩定下降。' }, { label: '私下警告並加薪', note: '國庫 −3，軍方忠誠回升一些。' }],
+    }),
+  },
+  shooter: {
+    kicker: '誰替總理開槍', sources: ['支持秘書室', '支持情報局', '兩邊各打五十大板'],
+    of: (s) => ({
+      title: '秘書室和情報局爭安全大權', scene: 'institution', text: `${chief(s)}和秘書室的安全主管互不相讓，都說只有自己能保護總理。`,
+      choices: [{ label: '支持秘書室', note: '情報首長不服，忠誠下降、野心上升。' }, { label: '支持情報局', note: '秘書室的繞道下降，情報局更自主。' }, { label: '兩邊各打五十大板', note: '花政治資本，首長的野心下降。' }],
+    }),
+  },
+  archives: {
+    kicker: '舊政權的檔案', sources: ['開放監控檔案', '封存監控檔案'],
+    of: () => ({
+      title: '民眾要求開放監控檔案', scene: 'protest', text: '政體回到民主後，民眾聚集在情報局門口，要看自己當年有沒有被監控。',
+      choices: [{ label: '開放', note: '信任上升，社會短期動盪，軍公教不滿。' }, { label: '封存', note: '制衡與信任下降。' }],
+    }),
+  },
+};
+const INTEL_NEWS: Record<string, NewsDef> = {
+  'counter-hit': { title: '反間諜行動奏效', good: true, scene: 'surveillance', text: () => '情報局切斷了一條外國資金流向國內公關公司的管道。' },
+  'counter-miss': { title: '反間諜行動撲空', good: false, scene: 'surveillance', text: () => '情報局盯了三個月，只抓到幾個小角色。' },
+  foreign: { title: '境外情蒐', good: true, scene: 'surveillance', text: () => '情報局在海外的線人陸續回報，接下來幾個月看得比較清楚。' },
+  'graft-hit': { title: '反貪調查有收穫', good: true, scene: 'court', text: () => '情報局查到一位部長的不明資金，案子移送調查。' },
+  'graft-miss': { title: '反貪調查沒有結果', good: true, scene: 'court', text: () => '情報局查了一輪，部長們的帳目都說得過去。' },
+  exposed: { title: '情報局曝光風險很高', good: false, scene: 'surveillance', text: () => '媒體開始追問情報局最近的行動，再這樣下去很可能出事。' },
+};
+
 export const OFFICE_FLAG_NAMES: Record<OfficeFlag, string> = {
   chief: '幕僚長', nochief: '不設幕僚長', personnel: '人事一元化', directive: '手令治國', noBypass: '不得越級呈報', squad: '秘密任務小組', ghost: '私人文膽',
   security: '府內安全小組', nsc: '國安幕僚', stamp: '簽名章', special: '特別部', politburo: '內政局', envoys: '特使護照', council: '三人協調委員會',
@@ -422,8 +538,8 @@ const OFFICE_NEWS: Record<string, NewsDef> = {
   'impeach-failed': { title: '彈劾案沒有通過', good: true, scene: 'vote', text: () => '國會的彈劾案差幾票沒有過，你保住了位子，但秘書室的事還沒結束。' },
 };
 
-const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS };
-const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS };
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS };
 
 /** 事件的小標。 */
 export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
@@ -447,6 +563,7 @@ const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
     rally: '開戰的團結效應', cost: '戰費與傷亡', lost: '失去領土', recovered: '收復失土', victory: '戰爭勝利', reparations: '戰敗賠款', glow: '勝利光環', demob: '戰後復員',
     weariness: '厭戰', refugees: '難民潮', revanch: '收復失土運動', occupation: '占領區的反抗', deescalate: '降級', shrink: '縮小戰爭目標',
   },
+  intel: { budget: '情報局經費', graft: '情報局反貪調查', domestic: '國內監控', tighten: '加強情報監督', loosen: '放寬情報監督', rewrite: '改寫情報報告' },
   office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
 };
 /** 每個事件的選項 id，順序和 src/engine/dlc/ 的模組相同，用來找來源的名稱。 */
@@ -464,6 +581,11 @@ const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
     incident: ['strike', 'blockade', 'protest'], casualties: ['honor', 'hide', 'avenge'], pow: ['inquiry', 'cover', 'light'], allystop: ['comply', 'refuse', 'stall'],
     riot: ['crush', 'concede', 'withdraw'], defy: ['sack', 'tolerate', 'compromise'], victory: ['harsh', 'mild'], terms: ['accept', 'fight'],
     peace: ['treaty', 'truce', 'continue'], mediate: ['accept', 'refuse'], occupy: ['annex', 'puppet'], surge: ['buy', 'decline'], handwrit: ['direct', 'generals'],
+  },
+  intel: {
+    whistle: ['protect', 'prosecute', 'deny'], blunder: ['apologize', 'blame', 'deny'], files: ['raid', 'deal', 'expose'], double: ['turn', 'arrest'],
+    deepstate: ['purge', 'oversee', 'accept'], bugged: ['confess', 'cover', 'scapegoat'], expel: ['mass', 'quiet'], tapping: ['apologize', 'deny'],
+    concept: ['inquiry', 'deflect'], ultra: ['use', 'protect'], plot: ['arrest', 'warn'], shooter: ['office', 'intel', 'both'], archives: ['open', 'seal'],
   },
   office: {
     tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],

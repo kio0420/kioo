@@ -160,6 +160,59 @@ export interface DlcAct {
   pride?: number;
   /** 開戰，目標是這一個 */
   declare?: WarGoal;
+  /** 情報及調查局：能力、準確度、曝光、自主、政治化、檔案、黑資料的加減；監督設成這一級；施行期間的旗標 */
+  intelCapacity?: number;
+  accuracy?: number;
+  intelExposure?: number;
+  autonomy?: number;
+  politicized?: number;
+  files?: number;
+  dirt?: number;
+  oversight?: number;
+  intelFlag?: IntelFlag;
+  /** 換一位情報首長 */
+  newChief?: number;
+}
+export type IntelOp = 'counter' | 'foreign' | 'forecast' | 'graft' | 'domestic' | 'opposition';
+export type IntelFlag = 'expand' | 'wiretap' | 'realname' | 'declassify' | 'whistle' | 'infra' | 'term' | 'antiinfil' | 'pro' | 'split' | 'redteam' | 'digital' | 'informants' | 'secret' | 'hearing';
+export interface IntelChief { name: string; ability: number; loyalty: number; ambition: number; since: number }
+/** 每月的情報簡報：數字依報告準確度偏離真實值。 */
+export interface IntelBrief { month: number; support: number; coup: number; threat: number }
+/** 情報及調查局 DLC 的狀態。 */
+export interface IntelState {
+  /** 情報能力 0 到 100，決定行動成功率 */
+  capacity: number;
+  /** 報告準確度 0 到 100 */
+  accuracy: number;
+  /** 曝光風險 0 到 100 */
+  exposure: number;
+  /** 自主程度 0 到 100，超過 70 情報局會自己出手 */
+  autonomy: number;
+  /** 監督：0 無監督、1 內部稽核、2 國會情報委員會、3 國會委員會加法院令狀 */
+  oversight: number;
+  chief: IntelChief;
+  /** 退回或改寫報告的次數，會拉低之後的準確度 */
+  politicized: number;
+  /** 首長掌握的檔案 */
+  files: number;
+  /** 在野黨的黑資料 */
+  dirt: number;
+  /** 本月做過的行動 */
+  used: IntelOp[];
+  /** 境外情蒐的效果持續到這個月 */
+  sight: number;
+  /** 國內監控的效果持續到這個月（提早發現政變密謀） */
+  watch: number;
+  /** 政策預估的月份 */
+  forecast: number;
+  /** 調查在野黨被發現的倒數，0 是沒有 */
+  bugged: number;
+  brief: IntelBrief | null;
+  flags: Partial<Record<IntelFlag, string>>;
+  /** 上次調整監督的月份 */
+  tuned: number;
+  /** 上個月的政體，用來發現從威權回到民主 */
+  regime: string;
 }
 export type DistrictKind = 'capital' | 'industry' | 'farm' | 'campus' | 'port' | 'suburb';
 /** 戰爭目標：恢復現狀、奪回爭議地、迫使對方讓步、推翻對方政權 */
@@ -350,6 +403,7 @@ export interface DlcState {
   arms?: ArmsState;
   office?: OfficeState;
   war?: WarState;
+  intel?: IntelState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
