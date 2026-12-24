@@ -266,6 +266,22 @@ def load_bill_shards(out, term):
     return bills
 
 
+
+def write_districts(term, out, legs, meta):
+    """overrides/districts-{term}.json（選區由哪些鄉鎮市區組成）複製到輸出，順便檢查和名冊對得上。"""
+    path = os.path.join(OVERRIDES, f"districts-{term}.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        table = json.load(f)
+    codes = set(table["districts"])
+    seen = {lg["districtCode"] for lg in legs if lg.get("districtCode")}
+    for code in sorted(seen - codes):
+        meta["warnings"].append(f"district {code} not in districts-{term}.json")
+    for code in sorted(codes - seen):
+        meta["warnings"].append(f"district {code} has no legislator in the roster")
+    write_json(os.path.join(out, f"districts-{term}.json"), table)
+
 def build(term, out, max_bill_pages, full=False, offline=False):
     c = Client()
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -297,6 +313,7 @@ def build(term, out, max_bill_pages, full=False, offline=False):
     write_json(os.path.join(out, f"legislators-{term}.json"),
                {"term": term, "legislators": legs}, compact=False)
     meta["legislators"] = {"count": len(legs), "api": leg_meta}
+    write_districts(term, out, legs, meta)
 
     existing = {} if full else load_bill_shards(out, term)
     if offline:
