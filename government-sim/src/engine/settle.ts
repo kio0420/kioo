@@ -8,6 +8,7 @@ import { enactLaw, lawBurden, orderOutcome, removeLaw, restraint, standingEffect
 import { collapseOdds, livelihoodReactions, mixedSignals } from './livelihood';
 import { judgeScenario } from './scenarios';
 import { runDlc } from './dlc/core';
+import { electionDelay } from './dlc/war';
 import { conditionHolds, schedulePolicy } from './schedule';
 import { billLine, charterOf, totalSeats } from './parliament';
 import { armySupport, reactionOf } from './people';
@@ -264,7 +265,7 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
     news.push({ type: 'no-confidence' });
   }
   // 任期最後兩個月自動進入競選期；執政圓滿的那次不必再選。
-  const termEnd = state.lastElection + CONFIG.termMonths;
+  const termEnd = state.lastElection + CONFIG.termMonths + electionDelay(state);
   if (!state.outcome && !isCampaign(state) && termEnd < CONFIG.goalMonths
     && state.month > termEnd - CONFIG.election.campaignMonths) {
     state.electionMonth = termEnd;

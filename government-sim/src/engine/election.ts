@@ -1,7 +1,7 @@
 import { campaignEffect, dealCampaign } from './campaign';
 import { CONFIG } from './config';
 import { averageSupport } from './game';
-import { createNation, districtShares } from './nation';
+import { districtShares, nationOf } from './nation';
 import { nextRandom } from './rng';
 import { charterOf, electMembers, majorityOf, totalSeats } from './parliament';
 import { isDirect, ruleOf, winLine } from './systems';
@@ -47,7 +47,7 @@ export function projectedShare(state: GameState): number {
 /** 各選區目前的得票率，加權平均等於 share。 */
 export function sharesByDistrict(state: GameState, share: number): Record<string, number> {
   const { groups, districts } = campaignEffect(state);
-  return districtShares(createNation(state.seed), state.groups, state.stops, share, groups, districts);
+  return districtShares(nationOf(state), state.groups, state.stops, share, groups, districts);
 }
 
 /** 本月還能拜票幾站。沒用完的可以留到下個月。 */
@@ -64,7 +64,7 @@ export const canAffordStop = (state: GameState) => (state.campaign?.funds ?? 0) 
 /** 到一個選區拜票。 */
 export function campaignIn(previous: GameState, district: string): GameState {
   if (stopsLeft(previous) === 0) throw new Error('本月的拜票行程已經排滿');
-  if (!createNation(previous.seed).some((d) => d.id === district)) throw new Error('沒有這個選區');
+  if (!nationOf(previous).some((d) => d.id === district)) throw new Error('沒有這個選區');
   if (!canAffordStop(previous)) throw new Error('競選資金不夠');
   const state = structuredClone(previous);
   state.stops.push(district);

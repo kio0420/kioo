@@ -29,7 +29,8 @@ const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'off
 const DLC_CATEGORIES = ['foreign', ...CATEGORIES];
 const DLC_MONTHS = { measure: [0, 0], law: [1, 6], reform: [2, 12] };
 const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'hatred', 'insurgency', 'embassy', 'lock', 'relation', 'rivalRelation', 'othersRelation', 'pact', 'prep', 'fleet', 'recognize', 'aid',
-  'budget', 'boost', 'readiness', 'loyalty', 'guard', 'industry', 'scare', 'cap', 'size', 'bypass', 'resentment', 'flattery', 'officeExposure', 'authoritarian', 'ambition', 'ledger', 'capital', 'factions', 'stall'];
+  'budget', 'boost', 'readiness', 'loyalty', 'guard', 'industry', 'scare', 'cap', 'size', 'bypass', 'resentment', 'flattery', 'officeExposure', 'authoritarian', 'ambition', 'ledger', 'capital', 'factions', 'stall',
+  'tension', 'weariness', 'resistance', 'revanch', 'front', 'foe', 'pride'];
 const ACT_TEXT = {
   power: ['north', 'ocean', 'east', 'best'],
   flag: ['hallstein', 'estrada', 'restraint', 'climate', 'diversified', 'sanction', 'finland', 'broadcast'],
@@ -41,6 +42,9 @@ const ACT_TEXT = {
   branch: ['army', 'navy', 'air', 'cyber', 'missile'],
   armsFlag: ['conscript', 'volunteer', 'selective', 'audit', 'lobby', 'austerity', 'native', 'fund', 'offset'],
   officeFlag: ['chief', 'nochief', 'personnel', 'directive', 'noBypass', 'squad', 'ghost', 'security', 'nsc', 'stamp', 'special', 'politburo', 'envoys', 'council', 'closed', 'hostage', 'offbooks', 'research'],
+  warFlag: ['bonds', 'mobilize', 'censor', 'autonomy', 'pension', 'inquiry', 'rationing', 'martial', 'reconstruct', 'memorial', 'refuge', 'volunteers', 'coalition', 'wall', 'delay'],
+  warNeed: ['war', 'peace', 'gained', 'lost'],
+  declare: ['status', 'claim', 'concede', 'regime'],
   mark: ['chief', 'nochief', 'personnel', 'directive', 'noBypass', 'squad', 'ghost', 'security', 'nsc', 'stamp', 'special', 'politburo', 'envoys', 'council', 'closed', 'hostage', 'offbooks', 'research'],
 };
 

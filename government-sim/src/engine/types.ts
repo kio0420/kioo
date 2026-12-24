@@ -148,6 +148,75 @@ export interface DlcAct {
   /** 進行中的軍購專案延後幾個月（整備優先） */
   stall?: number;
   needs?: 'occupation' | 'regime-changed' | 'pact' | 'no-pact' | 'hallstein' | 'puppet';
+  /** 對外戰爭：施行期間的旗標；只在打仗、和平、有新領土或失過土時出現；邊境緊張、厭戰、占領區反抗、收復失土運動、戰線、敵方戰力與敵方高估的加減 */
+  warFlag?: WarFlag;
+  warNeed?: 'war' | 'peace' | 'gained' | 'lost';
+  tension?: number;
+  weariness?: number;
+  resistance?: number;
+  revanch?: number;
+  front?: number;
+  foe?: number;
+  pride?: number;
+  /** 開戰，目標是這一個 */
+  declare?: WarGoal;
+}
+export type DistrictKind = 'capital' | 'industry' | 'farm' | 'campus' | 'port' | 'suburb';
+/** 戰爭目標：恢復現狀、奪回爭議地、迫使對方讓步、推翻對方政權 */
+export type WarGoal = 'status' | 'claim' | 'concede' | 'regime';
+export type WarEnemy = NeighborId | 'rival';
+export type WarFlag = 'bonds' | 'mobilize' | 'censor' | 'autonomy' | 'pension' | 'inquiry' | 'rationing' | 'martial' | 'reconstruct' | 'memorial' | 'refuge' | 'volunteers' | 'coalition' | 'wall' | 'delay';
+export interface War {
+  enemy: WarEnemy;
+  goal: WarGoal;
+  /** 升級階梯：1 外交施壓、2 封鎖、3 有限衝突、4 全面戰爭 */
+  rung: number;
+  /** -100 到 100，正值是我方推進 */
+  front: number;
+  /** 敵方真實戰力，平常看不到 */
+  foe: number;
+  /** 敵方高估自己多少（戰力點）；差距越大越難和談 */
+  pride: number;
+  start: number;
+  casualties: number;
+  /** 這個月已經升降過級 */
+  moved: boolean;
+  /** 縮小過幾次目標 */
+  shrunk: number;
+  /** 上次和談失敗的月份 */
+  talks: number;
+  /** 戰線連續幾個月守在目標線以上 */
+  holding: number;
+}
+/** 戰爭得到的領土，變成新選區。 */
+export interface Territory { id: string; name: string; kind: DistrictKind; weight: number; bias: number; resistance: number; since: number }
+/** 對外戰爭 DLC 的狀態。 */
+export interface WarState {
+  war: War | null;
+  /** 邊境緊張 0 到 100，高了會出事 */
+  tension: number;
+  /** 厭戰 0 到 100 */
+  weariness: number;
+  /** 歷來累積傷亡（人） */
+  casualties: number;
+  gained: Territory[];
+  /** 失去的選區 id */
+  lost: string[];
+  /** 收復失土運動 0 到 100 */
+  revanch: number;
+  /** 難民潮還剩幾個月 */
+  refugees: number;
+  /** 戰後復員失業還剩幾個月 */
+  demob: number;
+  /** 勝利光環：每月加的信任，逐月遞減 */
+  glow: number;
+  /** 停戰不簽約的次數，次數越多邊境越不安 */
+  truces: number;
+  flags: Partial<Record<WarFlag, string>>;
+  /** 戰時延後選舉：只對 term 這一屆有效 */
+  delay: { term: number; months: number } | null;
+  wars: number;
+  ended: number;
 }
 export type DiplomacyFlag = 'hallstein' | 'estrada' | 'restraint' | 'climate' | 'diversified' | 'sanction' | 'finland' | 'broadcast';
 /** 干涉行動：宮廷政變、流亡者登陸、特種部隊奪宮、斬首入侵、多國授權禁航區、邀請函干預 */
@@ -280,6 +349,7 @@ export interface DlcState {
   diplomacy?: DiplomacyState;
   arms?: ArmsState;
   office?: OfficeState;
+  war?: WarState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
@@ -338,7 +408,7 @@ export interface EventModifier {
 }
 
 /** defeat 敗選下台；bankrupt 國家破產；revolution 人民革命；coup 軍事政變；complete 執政圓滿；ousted 醜聞被迫下台（秘書室 DLC） */
-export type GameOutcome = 'defeat' | 'bankrupt' | 'revolution' | 'coup' | 'complete' | 'ousted';
+export type GameOutcome = 'defeat' | 'bankrupt' | 'revolution' | 'coup' | 'complete' | 'ousted' | 'surrender';
 
 export type MinisterId = 'finance' | 'interior' | 'defense' | 'welfare' | 'education' | 'justice';
 export interface Minister {

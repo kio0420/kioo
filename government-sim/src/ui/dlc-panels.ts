@@ -1,12 +1,13 @@
 import { h } from '../../../src/ui/dom';
 import {
-  armsAct, armsBlock, BRANCHES, deterrence, GUARD_CAPITAL, OFFICE_ACTIONS, officeAct, officeBlock, officeMoves, PROJECTS, RESIZE, resizeOffice, setModern, totalForce,
+  armsAct, armsBlock, BRANCHES, DECLARE, deterrence, foeEstimate, GOAL_LINE, GOALS, GUARD_CAPITAL, OFFICE_ACTIONS, officeAct, officeBlock, officeMoves, ourForce, PROJECTS, RESIZE,
+  resizeOffice, setModern, TALKS, talksOdds, totalForce, warAct, warBlock,
 } from '../engine';
-import type { ArmsAction, ArmsFlag, GameState, OfficeFlag } from '../engine';
+import type { ArmsAction, ArmsFlag, GameState, OfficeFlag, WarAction, WarFlag } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import { meter } from './desk';
-import { ARMS_FLAG_NAMES, BRANCH_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES } from './dlc-text';
+import { ARMS_FLAG_NAMES, BRANCH_NAMES, enemyName, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
 import { POWER_NAMES } from './labels';
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);
@@ -92,4 +93,48 @@ export function officePanel(state: GameState, update: (next: GameState) => void)
     h('div', { class: 'seg' },
       h('button', { type: 'button', class: 'chip', id: 'office-grow', disabled: o.size >= o.cap || state.politics!.capital < RESIZE.capital, onclick: () => update(resizeOffice(state, 1)) }, '擴編秘書室', h('small', null, `資本 −${RESIZE.capital}，每級每月國庫 −0.5`)),
       h('button', { type: 'button', class: 'chip', id: 'office-shrink', disabled: o.size <= 1 || state.politics!.capital < RESIZE.capital, onclick: () => update(resizeOffice(state, -1)) }, '縮編秘書室', h('small', null, `資本 −${RESIZE.capital}`))));
+}
+
+/** 對外戰爭：邊境緊張、開戰、升降級、戰爭目標、和談，以及戰爭得失的領土。放在外交分頁。 */
+export function warPanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const w = state.ext!.war!;
+  const war = w.war;
+  const flags = (Object.keys(w.flags) as WarFlag[]).map((f) => WAR_FLAG_NAMES[f]);
+  const NOTES: Record<string, string> = { done: '這個月調過了', limit: '已到上下限', capital: '政治資本不足', tension: '邊境還沒那麼緊張', wait: `每 ${TALKS.gap} 個月一次`, unavailable: '現在不行' };
+  const button = (action: WarAction, label: string, note: string) => {
+    const block = warBlock(state, action);
+    return h('button', { type: 'button', class: 'chip', id: `war-${action}`, disabled: block !== null, onclick: () => update(warAct(state, action)) }, label, h('small', null, block ? NOTES[block] : note));
+  };
+  const land = [
+    ...w.gained.map((t) => h('li', null, line(t.name, `新領土，反抗${level(t.resistance)}${num(t.resistance)}`, t.resistance > 60 ? 'no' : ''), meter(t.resistance, t.resistance > 60 ? 'bad' : t.resistance > 35 ? 'warn' : 'good'),
+      h('p', { class: 'hint' }, '居民大多傾向在野。反抗每月花國庫和穩定。'))),
+    ...(w.lost.length > 0 ? [h('li', null, line('失去的選區', `${w.lost.length} 個`, 'no'), h('p', { class: 'hint' }, `收復失土的運動${level(w.revanch)}${num(w.revanch)}，軍公教每月不滿。`))] : []),
+  ];
+  const head = war
+    ? [
+      h('p', { class: 'hint' }, `正在和${enemyName(war.enemy)}作戰，目標是「${WAR_GOAL_NAMES[war.goal]}」：戰線推到 ${GOAL_LINE[war.goal]} 並守住三個月就算贏。被壓到 −55 以下三個月，對方會開條件；全面戰爭被打到 −85，只能投降。`),
+      h('ul', { class: 'media' },
+        h('li', null, line('階段', RUNG_NAMES[war.rung], war.rung >= 3 ? 'no' : ''), h('p', { class: 'hint' }, '外交施壓、封鎖、有限衝突、全面戰爭。升得越高，推得越快，戰費與傷亡也越重。')),
+        h('li', null, line('戰線', `${war.front >= 0 ? '我方推進' : '我方後退'}${isBlind() ? '' : ` ${Math.round(Math.abs(war.front))}`}`, war.front < 0 ? 'no' : 'ok'), meter((war.front + 100) / 2, war.front < -30 ? 'bad' : war.front < 10 ? 'warn' : 'good'),
+          h('p', { class: 'hint' }, '推得越深，補給線越長，戰力打折越多。')),
+        h('li', null, line('雙方戰力', isBlind() ? `我方${level(ourForce(state))}` : `我方 ${Math.round(ourForce(state))}，敵方估計 ${foeEstimate(state).join(' 到 ')}`),
+          h('p', { class: 'hint' }, '敵方的真實戰力看不到，只有估計區間。雙方都容易高估自己。')),
+        h('li', null, line('傷亡', `${war.casualties.toLocaleString()} 人`), line('厭戰', `${level(w.weariness)}${num(w.weariness)}`, w.weariness > 40 ? 'no' : ''), meter(w.weariness, w.weariness > 50 ? 'bad' : w.weariness > 30 ? 'warn' : 'good'),
+          h('p', { class: 'hint' }, '厭戰跟著傷亡上升，前期升最快，會拖垮信任與穩定。'))),
+      h('div', { class: 'seg' }, button('escalate', '升級', '對方可能跟著升'), button('deescalate', '降級', '每月調一次')),
+      h('div', { class: 'seg' }, button('goal-up', '放大目標', '敵人更拚命'), button('goal-down', '縮小目標', '信任 −3，被罵辜負犧牲者'),
+        button('talks', '提議和談', isBlind() ? `資本 −${TALKS.capital}` : `成功約 ${Math.round(talksOdds(state) * 100)}%，資本 −${TALKS.capital}`)),
+    ]
+    : [
+      h('ul', { class: 'media' },
+        h('li', null, line('邊境緊張', `${level(w.tension)}${num(w.tension)}`, w.tension > 60 ? 'no' : ''), meter(w.tension, w.tension > 60 ? 'bad' : w.tension > 40 ? 'warn' : 'good'),
+          h('p', { class: 'hint' }, `敵視的強權、停戰不簽約和收復失土的運動會讓邊境越來越緊張；嚇阻壓得住。太緊張時，邊境會出事。${w.truces ? `目前有 ${w.truces} 次停戰沒有簽約。` : ''}`)),
+        h('li', null, line('厭戰', `${level(w.weariness)}${num(w.weariness)}`), h('p', { class: 'hint' }, `歷來傷亡 ${w.casualties.toLocaleString()} 人。`))),
+      h('h3', null, '開戰'),
+      h('p', { class: 'hint' }, `邊境緊張到 ${DECLARE.tension} 以上，或有軍事威脅的危機時才能開戰，從外交施壓開始。目標越大，需要的戰力越多。`),
+      h('div', { class: 'seg' }, GOALS.map((goal) => button(`declare-${goal}`, WAR_GOAL_NAMES[goal], `目標線 ${GOAL_LINE[goal]}，資本 −${DECLARE.capital}`))),
+    ];
+  return h('section', { class: 'sheet dlc-panel', id: 'war-panel' }, h('h2', null, '對外戰爭'), ...head,
+    flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`),
+    land.length > 0 && [h('h3', null, '領土'), h('ul', { class: 'media' }, land)]);
 }

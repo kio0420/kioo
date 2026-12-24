@@ -1,4 +1,4 @@
-import { createNation, duelOdds, scaleVotes } from '../engine';
+import { duelOdds, nationOf, scaleVotes } from '../engine';
 import type { BulletinId, GameState, GroupId, PowerId, StoryEvent, StoryId, SystemId } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
@@ -48,7 +48,7 @@ export const STORY_TEXT: Record<StoryId, { kicker: string; sources: string[]; of
   disaster: {
     kicker: '地方災情', sources: ['全力救災', '照程序救災', '怪罪地方政府'],
     of: (s, e) => {
-      const nation = createNation(s.seed);
+      const nation = nationOf(s);
       const index = Math.max(0, nation.findIndex((d) => d.id === e.place));
       const [title, text, scene] = DISASTERS[index % DISASTERS.length];
       return { title: `${nation[index].name}${title}`, scene, text, choices: [
@@ -79,7 +79,7 @@ export const STORY_TEXT: Record<StoryId, { kicker: string; sources: string[]; of
   mayor: {
     kicker: '地方抗命', sources: ['向市長讓步', '與市長打官司', '刪減地方補助'],
     of: (s, e) => {
-      const name = createNation(s.seed).find((d) => d.id === e.place)?.name ?? '';
+      const name = nationOf(s).find((d) => d.id === e.place)?.name ?? '';
       return { title: `${name}市長公開抗命`, scene: 'protest', text: `${name}市長拒絕執行中央的新規定，還在直播裡說：「這是我們自己的城市。」`,
         choices: [{ label: '給預算換合作', note: `${name}的民心上升。` }, { label: '交給法院', note: '依法處理，拖得有點久。' }, { label: '刪減補助', note: `國庫省了一筆，${name}的民心大跌。` }] };
     },
@@ -116,7 +116,7 @@ export const BULLETIN_TEXT: Record<BulletinId, { title: string; good: boolean; s
   'duel-won': { title: '總理保住黨主席', good: true, scene: 'vote', text: (n) => `黨員投票結果出爐，${n}在台上和你握手。黨內暫時沒有第二個聲音。` },
   'duel-lost': { title: '總理輸掉黨主席選舉', good: false, scene: 'vote', text: (n) => `${n}當選黨主席。你還是總理，但 4 名議員退黨，政治資本少了一半。` },
   'deal-broken': { title: '貿易協定破裂', good: false, scene: 'trade', text: (n) => `關係持續惡化，${POWER_NAMES[n as PowerId]}宣布退出貿易協定。` },
-  'midterm-won': { title: '地方選舉過關', good: true, scene: 'vote', text: (n) => `執政陣營拿下 12 個市長中的 ${n} 個，市長們會配合你施政。` },
+  'midterm-won': { title: '地方選舉過關', good: true, scene: 'vote', text: (n) => `執政陣營拿下 ${n} 個市長，市長們會配合你施政。` },
   'midterm-lost': { title: '地方選舉失利', good: false, scene: 'vote', text: (n) => `執政陣營只剩 ${n} 個市長，黨內開始有人要你負責。` },
   'lines-drawn': { title: '新選區界線生效', good: true, scene: 'institution', text: () => '地圖上多了幾條彎彎曲曲的線，在野黨說那是一隻蜥蜴。' },
   'lines-struck': { title: '選區重劃遭推翻', good: false, scene: 'court', text: () => '法院認為新界線明顯偏袒執政黨，全部作廢。' },

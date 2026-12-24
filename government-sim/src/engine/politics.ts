@@ -14,6 +14,7 @@ import { storyChoices, tellStory } from './stories';
 import { dlcChoices } from './dlc/core';
 import { officeDrag, officeVotes } from './dlc/office';
 import { threatFactor } from './dlc/arms';
+import { warThreatFactor } from './dlc/war';
 import { nextRandom } from './rng';
 import { conditionHolds } from './schedule';
 import { collapseOdds } from './livelihood';
@@ -415,7 +416,7 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   if (!politics.crisis && next >= politics.nextCrisis) {
     // 有強權敵視我國時，危機比較可能是軍事威脅。
     const roll = random(state);
-    const id = hostile(state).length > 0 && random(state) < 0.35 * threatFactor(state) ? 'threat' : CRISIS_IDS[Math.floor(roll * CRISIS_IDS.length)];
+    const id = hostile(state).length > 0 && random(state) < 0.35 * threatFactor(state) * warThreatFactor(state) ? 'threat' : CRISIS_IDS[Math.floor(roll * CRISIS_IDS.length)];
     startCrisis(state, id, next);
     const helper = allies(state)[0];
     if (helper) {
