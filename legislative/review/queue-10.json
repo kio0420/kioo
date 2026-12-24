@@ -1,0 +1,125 @@
+[
+ {
+  "voteId": "1100602_00003_86",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "countMismatch": [
+    {
+     "category": "贊成",
+     "stated": 44,
+     "parsed": 45,
+     "unknownPieces": 0,
+     "listed": 45
+    }
+   ]
+  },
+  "snippet": "表決結果名單：\n\n會議名稱：立法院第10屆第2會期第9次會議　　表決型態：記名表決\n\n表決時間：中華民國109年12月24日下午9時17分51秒\n\n表決議題：討論事項第十一案附帶決議\n\n　　　　　審查會保留(20)\n表決結果：出席人數：104　　贊成人數：44　　反對人數：58　　棄權人數：2\n\n贊成：\n\n王婉諭　　陳椒華　　邱顯智　　林為洲　　林奕華　　鄭麗文　　江啟臣　　李貴敏　　吳怡玎　　萬美玲　　呂玉玲　　蔡壁如　　邱臣遠　　高虹安　　張其祿　　賴香伶　　林思銘　　陳雪生　　葉毓蘭　　楊瓊瓔　　曾銘宗　　張育美　　陳玉珍　　孔文吉　　賴士葆　　吳斯懷　　費鴻泰　　廖婉汝　　魯明哲　　李",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/110/06/02/details"
+ },
+ {
+  "voteId": "1090201_00009_05",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "countMismatch": [
+    {
+     "category": "反對",
+     "stated": 63,
+     "parsed": 0,
+     "unknownPieces": 0,
+     "listed": 0
+    }
+   ]
+  },
+  "snippet": "表決結果名單：\n\n會議名稱：立法院第10屆第1會期第1次會議　　表決型態：記名表決\n\n表決時間：中華民國109年2月25日上午11時50分17秒\n\n表決議題：國民黨黨團提案第三條\n表決結果：出席人數：104　　贊成人數：41　　反對人數：63　　棄權人數：0\n\n贊成：\n\n林為洲　　蔣萬安　　林奕華　　江啟臣　　李貴敏　　萬美玲　　呂玉玲　　蔡壁如　　邱臣遠　　高虹安　　張其祿　　賴香伶　　傅崐萁　　林思銘　　陳雪生　　葉毓蘭　　楊瓊瓔　　曾銘宗　　張育美　　陳玉珍　　孔文吉　　賴士葆　　吳斯懷　　陳超明　　費鴻泰　　廖婉汝　　魯明哲　　李德維　　鄭正鈐　　洪孟楷　　林文瑞　　馬文君　　吳怡玎　",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/109/02/01/details"
+ },
+ {
+  "voteId": "1090201_00009_10",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "countMismatch": [
+    {
+     "category": "反對",
+     "stated": 61,
+     "parsed": 0,
+     "unknownPieces": 0,
+     "listed": 0
+    },
+    {
+     "category": "棄權",
+     "stated": 37,
+     "parsed": 0,
+     "unknownPieces": 0,
+     "listed": 0
+    }
+   ]
+  },
+  "snippet": "表決結果名單：\n\n會議名稱：立法院第10屆第1會期第1次會議　　表決型態：記名表決\n\n表決時間：中華民國109年2月25日下午1時03分46秒\n\n表決議題：行政院提案第三條\n　　　　　時代力量黨團修正動議\n表決結果：出席人數：102　　贊成人數：4　　反對人數：61　　棄權人數：37\n\n贊成：\n\n王婉諭　　陳椒華　　邱顯智　　林昶佐\n\n反對：\n\n黃秀芳　　邱泰源　　鍾佳濱　　柯建銘　　鄭運鵬　　陳歐珀　　黃國書　　李昆澤　　郭國文　　何志偉　　何欣純　　林宜瑾　　管碧玲　　趙天麟　　王美惠　　劉櫂豪　　張宏陸　　洪申翰　　余　天　　劉建國　　湯蕙禎　　蔡適應　　林岱樺　　楊　曜　　林楚茵　　吳",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/109/02/01/details"
+ },
+ {
+  "voteId": "1090201_00009_11",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "countMismatch": [
+    {
+     "category": "贊成",
+     "stated": 63,
+     "parsed": 0,
+     "unknownPieces": 0,
+     "listed": 0
+    },
+    {
+     "category": "反對",
+     "stated": 36,
+     "parsed": 0,
+     "unknownPieces": 0,
+     "listed": 0
+    }
+   ]
+  },
+  "snippet": "表決結果名單：\n\n會議名稱：立法院第10屆第1會期第1次會議　　表決型態：記名表決\n\n表決時間：中華民國109年2月25日下午1時05分33秒\n\n表決議題：行政院提案第三條\n　　　　　民進黨黨團修正動議\n表決結果：出席人數：99　　贊成人數：63　　反對人數：36　　棄權人數：0\n\n贊成：\n\n黃秀芳　　邱泰源　　鍾佳濱　　柯建銘　　鄭運鵬　　陳柏惟　　陳歐珀　　黃國書　　李昆澤　　郭國文　　何志偉　　何欣純　　林宜瑾　　管碧玲　　趙天麟　　王美惠　　劉櫂豪　　張宏陸　　洪申翰　　余　天　　劉建國　　湯蕙禎　　蔡適應　　林岱樺　　楊　曜　　林楚茵　　吳玉琴　　許智傑　　賴品妤　　黃世杰　　陳　瑩",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/109/02/01/details"
+ },
+ {
+  "voteId": "1090401_00002_01",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "countMismatch": [
+    {
+     "category": "反對",
+     "stated": 58,
+     "parsed": 0,
+     "unknownPieces": 0,
+     "listed": 0
+    },
+    {
+     "category": "棄權",
+     "stated": 1,
+     "parsed": 0,
+     "unknownPieces": 0,
+     "listed": 0
+    }
+   ]
+  },
+  "snippet": "表決結果名單：\n\n會議名稱：立法院第10屆第1會期第4次會議　　表決型態：記名表決\n\n表決時間：中華民國109年3月13日上午10時27分47秒\n\n表決議題：報告事項第56案\n　　　　　國民黨、民眾黨、時力黨團提議退回\n表決結果：出席人數：100　　贊成人數：41　　反對人數：58　　棄權人數：1\n\n贊成：\n\n王婉諭　　陳椒華　　邱顯智　　林為洲　　蔣萬安　　林奕華　　江啟臣　　李貴敏　　吳怡玎　　萬美玲　　呂玉玲　　蔡壁如　　邱臣遠　　高虹安　　張其祿　　賴香伶　　林思銘　　陳雪生　　葉毓蘭　　楊瓊瓔　　曾銘宗　　孔文吉　　賴士葆　　吳斯懷　　廖國棟　　陳超明　　費鴻泰　　魯明哲　　李德維　",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/109/04/01/details"
+ },
+ {
+  "voteId": "1093701_00003_03",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "countMismatch": [
+    {
+     "category": "棄權",
+     "stated": 36,
+     "parsed": 0,
+     "unknownPieces": 0,
+     "listed": 0
+    }
+   ]
+  },
+  "snippet": "表決結果名單：\n\n會議名稱：立法院第10屆第1會期第12次會議　　表決型態：記名表決\n\n表決時間：中華民國109年5月8日下午12時34分48秒\n\n表決議題：協商保留部分-21\n　　　　　時代力量黨團版本\n表決結果：出席人數：102　　贊成人數：8　　反對人數：58　　棄權人數：36\n\n贊成：\n\n王婉諭　　陳椒華　　邱顯智　　蔡壁如　　邱臣遠　　高虹安　　張其祿　　賴香伶\n\n反對：\n\n黃秀芳　　邱泰源　　鍾佳濱　　柯建銘　　鄭運鵬　　陳柏惟　　陳歐珀　　黃國書　　李昆澤　　郭國文　　何志偉　　何欣純　　管碧玲　　王美惠　　劉櫂豪　　張宏陸　　洪申翰　　余　天　　劉建國　　湯蕙禎　　蔡適應　　林",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/109/37/01/details"
+ }
+]

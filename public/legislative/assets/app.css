@@ -153,3 +153,15 @@ footer.site button.linkish{color:inherit;font-size:inherit}
 /* 窄螢幕：狀態標籤可以換行，長議案名只顯示兩行 */
 @media (max-width:640px){table.list .status{white-space:normal}}
 .clamp2{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 歷屆：同一委員的跨屆曲線。點的顏色是那一屆的黨團，線的樣式區分兩個指標 */
+.chart-wrap svg{width:100%;height:auto;display:block}
+.history-chart .grid-line{stroke:var(--rule);stroke-width:1}
+.history-chart .axis-label{font-size:12px;fill:var(--muted)}
+.history-chart .series{fill:none;stroke-width:2.5}
+.history-chart .series.line-a{stroke:var(--navy)}
+.history-chart .series.line-b{stroke:var(--accent);stroke-dasharray:6 4}
+.history-chart .dot{fill:var(--pc,var(--other));stroke:var(--card);stroke-width:2}
+.line-a-fill{fill:var(--navy)} .line-b-fill{fill:var(--accent)}
+.notice.inline{display:inline-block;margin:0 0 0 12px;padding:6px 10px;font-size:13px}
+tr.current td{background:var(--ground)}

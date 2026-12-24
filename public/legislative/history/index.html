@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>歷屆｜立法院觀測站</title>
+<meta name="description" content="第 8 到 11 屆立法院記名表決的跨屆比較：各屆摘要，以及同一位委員在不同屆的投票參與率與黨團一致率。">
+<meta property="og:title" content="歷屆｜立法院觀測站">
+<meta property="og:description" content="第 8 到 11 屆立法院記名表決的跨屆比較：各屆摘要，以及同一位委員在不同屆的投票參與率與黨團一致率。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kio0420.github.io/kioo/legislative/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../"><b>立法院觀測站</b><small>法案走到哪了・委員怎麼投</small></a>
+<nav class="main" aria-label="主選單"><a href="../">首頁</a><a href="../members/">委員</a><a href="../votes/">表決</a><a href="../network/">投票空間</a><a href="../bills/">法案</a><a href="../map/">選區地圖</a><a href="../history/" aria-current="page">歷屆</a><a href="../about/">資料與方法</a></nav>
+</div></header>
+<div class="beta"><div class="wrap">第 11 屆的委員、議案與記名表決每天自動更新。表決名單是從公報文字解析的，少數可能有誤，一切以立法院公告為準。</div></div>
+<main><div class="wrap">
+<h1>歷屆比較</h1>
+<p class="lead">第 8 屆（2012 年）起的院會記名表決，用同一套方法解析和計算，可以比較各屆，也可以看同一位委員在不同屆的投票情形。歷屆的委員頁、表決和投票空間，在那幾頁上方的「屆次」選單切換。</p>
+<h2>各屆摘要</h2>
+<div id="terms"></div>
+<h2>同一位委員的跨屆紀錄</h2>
+<div class="filters"><label>委員<input id="who" list="people" placeholder="輸入姓名" autocomplete="off"></label></div>
+<datalist id="people"></datalist>
+<div id="person"><p class="muted">輸入姓名，或從下面選一位做過好幾屆的委員。</p></div>
+<h2>做過最多屆的委員</h2>
+<div id="veterans"></div>
+<p class="muted">跨屆配對用立法院的「歷屆立法委員編號」。投票參與率與黨團一致率的算法在每一屆都一樣，見<a href="../about/">資料與方法</a>。各屆的投票空間座標是分開計算的，方向不能直接比較，所以這裡不畫。</p>
+</div></main>
+<footer class="site"><div class="wrap">資料來源：立法院（經 <a href="https://ly.govapi.tw/" rel="noopener">LYAPI</a> 整理）・<span id="updated">資料更新時間載入中</span>・<button type="button" class="linkish" id="cb-toggle" aria-pressed="false">色弱友善配色</button>・<a href="../../">回網站合集</a></div></footer>
+<script type="module" src="../assets/history.js"></script>
+</body>
+</html>

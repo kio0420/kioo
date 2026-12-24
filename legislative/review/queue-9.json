@@ -1,0 +1,107 @@
+[
+ {
+  "voteId": "1083801_00002_13",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "countMismatch": [
+    {
+     "category": "棄權",
+     "stated": 1,
+     "parsed": 0,
+     "unknownPieces": 0,
+     "listed": 0
+    }
+   ]
+  },
+  "snippet": "表決結果名單：\n\n會議名稱：立法院第9屆第7會期第10次會議　　表決型態：記名表決\n\n表決時間：中華民國108年4月19日上午11時46分56秒\n\n表決議題：變更議程\n　　　　　時代力量黨團提案(4)\n表決結果：出席人數：82　　贊成人數：4　　反對人數：77　　棄權人數：1\n\n贊成：\n\n林昶佐　　洪慈庸　　黃國昌　　徐永明\n\n反對：\n\n黃國書　　鄭寶清　　張廖萬堅　江永昌　　鄭運鵬　　柯建銘　　管碧玲　　江啟臣　　吳志揚　　陳宜民　　林為洲　　孔文吉　　林麗蟬　　呂玉玲　　林奕華　　劉建國　　尤美女　　王定宇　　陳素月　　劉櫂豪　　周春米　　李麗芬　　沈智慧　　許淑華　　童惠珍　　施義芳　　",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/108/38/01/details"
+ },
+ {
+  "voteId": "1066901_00002_17",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "countMismatch": [
+    {
+     "category": "贊成",
+     "stated": 86,
+     "parsed": 62,
+     "unknownPieces": 0,
+     "listed": 62
+    }
+   ]
+  },
+  "snippet": "表決結果名單：\n\n一、贊成者：86人\n\n黃國書　　鄭寶清　　劉櫂豪　　蘇巧慧　　鄭運鵬　　李俊俋　　柯建銘　　葉宜津　　劉建國　　尤美女　　王定宇　　鍾孔炤　　陳素月　　李麗芬　　何欣純　　莊瑞雄　　施義芳　　呂孫綾　　吳秉叡　　吳琪銘　　周春米　　許智傑　　林俊憲　　邱議瑩　　蕭美琴　　羅致政　　蔡培慧　　趙天麟　　陳亭妃　　黃秀芳　　陳明文　　林靜儀　　蔡易餘　　吳玉琴　　林淑芬　　蘇震清　　余宛如　　劉世芳　　吳焜裕　　高志鵬　　邱泰源　　邱志偉　　蔡適應　　陳　瑩　　管碧玲　　陳賴素美　賴瑞隆　　陳歐珀　　Kolas Yotaka　　　　　洪宗熠　　江永昌　　段宜康　　黃偉哲　　林岱樺",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/106/69/01/details"
+ },
+ {
+  "voteId": "1058701_00002_26",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "countMismatch": [
+    {
+     "category": "贊成",
+     "stated": 68,
+     "parsed": 21,
+     "unknownPieces": 0,
+     "listed": 21
+    }
+   ]
+  },
+  "snippet": "表決結果名單：\n\n一、贊成者：68人\n\n何欣純　　鄭寶清　　劉櫂豪　　黃國書　　許智傑　　劉世芳　　柯建銘　　吳秉叡　　尤美女　　王定宇　　林昶佐　　高潞‧以用‧巴魕剌Kawlo．Iyun．Pacidal　　洪慈庸　　黃國昌　　徐永明　　鍾孔炤　　陳素月　　李麗芬　　莊瑞雄　　黃偉哲　　施義芳　　\n\n\n",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/105/87/01/details"
+ },
+ {
+  "voteId": "1059601_00003_03",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "countMismatch": [
+    {
+     "category": "贊成",
+     "stated": 67,
+     "parsed": 66,
+     "unknownPieces": 0,
+     "listed": 66
+    }
+   ]
+  },
+  "snippet": "表決結果名單：\n\n一、贊成者：67人\n\n何欣純　　鄭寶清　　劉櫂豪　　黃國書　　許智傑　　劉世芳　　柯建銘　　吳秉叡　　劉建國　　尤美女　　王定宇　　林昶佐　　高潞‧以用‧巴魕剌Kawlo．Iyun．Pacidal　洪慈庸　　黃國昌　　徐永明　　鍾孔炤　　陳素月　　李麗芬　　莊瑞雄　　黃偉哲　　施義芳　　呂孫綾　　葉宜津　　吳琪銘　　周春米　　鄭運鵬　　林俊憲　　邱議瑩　　蕭美琴　　羅致政　　趙天麟　　陳亭妃　　陳其邁　　黃秀芳　　陳明文　　蔡易餘　　吳玉琴　　蘇震清　　楊　曜　　余宛如　　江永昌　　吳焜裕　　高志鵬　　邱泰源　　\n\n邱志偉　　蔡適應　　陳　瑩　　管碧玲　　陳賴素美　賴瑞隆　　",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/105/96/01/details"
+ },
+ {
+  "voteId": "10510001_00002_06",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "countMismatch": [
+    {
+     "category": "反對",
+     "stated": 54,
+     "parsed": 53,
+     "unknownPieces": 0,
+     "listed": 53
+    }
+   ]
+  },
+  "snippet": "表決結果名單：\n\n一、贊成者：32人\n\n廖國棟　　王育敏　　曾銘宗　　孔文吉　　林麗蟬　　呂玉玲　　張麗善　　林昶佐　　高潞‧以用‧巴魕剌Kawlo．Iyun．Pacidal　 洪慈庸　　黃國昌　　徐永明　　陳怡潔　　羅明才　　楊鎮浯　　費鴻泰　　賴士葆　　簡東明　　徐志榮　　陳宜民　　李彥秀　　蔣乃辛　　盧秀燕　　吳志揚　　蔣萬安　　柯志恩　　陳雪生　　林為洲　　黃昭順　　顏寬恒　　陳學聖　　王惠美　　\n\n二、反對者：54人\n\n何欣純　　鄭寶清　　劉櫂豪　　黃國書　　許智傑　　劉世芳　　柯建銘　　吳秉叡　　劉建國　　尤美女　　鍾孔炤　　陳素月　　李麗芬　　莊瑞雄　　施義芳　　呂孫綾　　葉宜津",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/105/100/01/details"
+ },
+ {
+  "voteId": "1053301_00002_01",
+  "parseQuality": "count-mismatch",
+  "issues": {
+   "unknownNames": [
+    "高潞‧以用"
+   ],
+   "countMismatch": [
+    {
+     "category": "贊成",
+     "stated": 67,
+     "parsed": 66,
+     "unknownPieces": 1,
+     "listed": 67
+    }
+   ]
+  },
+  "snippet": "表決結果名單：\n\n一、贊成者：67人\n\n何欣純　　鄭寶清　　劉櫂豪　　莊瑞雄　　許智傑　　陳亭妃　　柯建銘　　吳秉叡　　劉建國　　王定宇　　林昶佐　　高潞‧以用　　　　　洪慈庸　　黃國昌　　徐永明　　鍾孔炤　　陳素月　　鄭麗君　　黃國書　　黃偉哲　　呂孫綾　　李應元　　葉宜津　　吳琪銘　　周春米　　鄭運鵬　　林俊憲　　邱議瑩　　蕭美琴　　羅致政　　蔡培慧　　鍾佳濱　　劉世芳　　陳其邁　　黃秀芳　　林靜儀　　蔡易餘　　吳玉琴　　林淑芬　　蘇震清　　楊　曜　　余宛如　　江永昌　　高志鵬　　趙正宇　　徐國勇　　邱志偉　　蔡適應　　管碧玲　　陳賴素美　賴瑞隆　　陳歐珀　　Kolas Yotaka　　　",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/105/33/01/details"
+ }
+]

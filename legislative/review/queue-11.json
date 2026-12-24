@@ -1,5 +1,14 @@
 [
  {
+  "voteId": "1158601_00002_01",
+  "parseQuality": "inferred-split",
+  "issues": {
+   "noCategoryHeaders": true
+  },
+  "snippet": "表決結果名單：\n\n會議名稱：立法院第11屆第6會期第7次會議　　表決型態：記名表決\n\n表決時間：中華民國115年11月13日上午11時47分23秒\n\n表決議題：議事日程草案報告事項\n\n　　　　　台灣民眾黨黨團提議\n\n表決結果：出席人數：94　　贊成人數：54　　反對人數：40　　棄權人數：0\n\n傅崐萁　　許宇甄　　洪孟楷　　謝龍介　　涂權吉　　馬文君　　許忠信　　蔡春綢　　劉書彬　　洪毓祥　　陳昭姿　　陳清龍　　王安祥　　邱慧洳　　高金素梅　邱若華　　鄭天財Sra Kacaw　　　鄭正鈐　　謝衣鳯　　林沛祥　　王鴻薇　　呂玉玲　　陳雪生　　黃建賓　　黃健豪　　葉元之　　陳永康　　賴士葆　　陳菁",
+  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/86/01/details"
+ },
+ {
   "voteId": "1146801_00010_03",
   "parseQuality": "count-mismatch",
   "issues": {
@@ -13,16 +22,7 @@
     }
    ]
   },
-  "snippet": null,
+  "snippet": "司法院大法官被提名人蕭文生\n\n同意者：51人\n\n王世堅　　王正旭　　王定宇　　王美惠　　王義川　　伍麗華Saidhai Tahovecahe\n何欣純　　吳沛憶　　吳秉叡　　吳思瑤　　吳琪銘　　李坤城　　李昆澤　　李柏毅　　沈伯洋　　沈發惠　　林月琴　　林宜瑾　　林岱樺　　林俊憲　　林淑芬　　林楚茵　　邱志偉　　邱議瑩　　柯建銘　　范　雲　　徐富癸　　張宏陸　　張雅琳　　莊瑞雄　　許智傑　　郭昱晴　　郭國文　　陳秀寳　　陳亭妃　　陳俊宇　　陳冠廷　　陳素月　　陳培瑜　　陳　瑩　　黃秀芳　　黃　捷　　楊　曜　　劉建國　　蔡其昌　　蔡易餘　　賴惠員　　賴瑞隆　　鍾佳濱　　羅美玲　　蘇巧慧　　\n\n不同",
   "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/114/68/01/details"
- },
- {
-  "voteId": "1158601_00002_01",
-  "parseQuality": "inferred-split",
-  "issues": {
-   "noCategoryHeaders": true
-  },
-  "snippet": null,
-  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/86/01/details"
  }
 ]
