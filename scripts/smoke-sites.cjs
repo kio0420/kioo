@@ -759,7 +759,7 @@ async function main() {
   await p.locator('.net-list li button').first().click();
   check(await p.locator('.law-dialog .ordered').isVisible(), 'government-sim: a law can be strengthened');
   await p.click('.law-dialog #law-level-1');
-  check((await p.locator('.law-dialog').count()) === 0, 'government-sim: the order can be cancelled');
+  check((await p.locator('dialog[open]').count()) === 0 && !/月底改成/.test(await p.innerText('.net-list')), 'government-sim: the order can be cancelled');
   await tab('society');
   check(await p.locator('.radar').isVisible(), 'government-sim: polarization radar is drawn');
   await tab('cabinet');
