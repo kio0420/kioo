@@ -29,7 +29,7 @@ export const TONE_NAMES: Record<Tone, string> = { support: '支持', wait: '觀�
 
 export const SOURCE_NAMES: Record<string, string> = {
   decay: '熱度消退', tax: '稅收', deficit: '國庫赤字', 'public-opinion': '民意影響',
-  drift: '自然回落', upkeep: '例行支出', promise: '兌現政見',
+  drift: '自然回落', 'standing-laws': '施行中的法律', upkeep: '例行支出', promise: '兌現政見',
   inflation: '物價上漲', deflation: '通貨緊縮', rates: '利率', 'rate-change': '干預央行', gap: '貧富差距', interest: '國債利息', downgrade: '信評降為垃圾級',
   'new-system': '改變政體', cohabit: '共治磨擦', mayors: '地方市長', midterm: '地方選舉失利', redraw: '選區重劃', 'region-build': '地方建設', 'region-recruit': '拉攏市長',
   industry: '產業結構', transition: '產業轉型', 'force-vote': '強行表決',

@@ -12,6 +12,7 @@ export * from './election';
 export * from './factions';
 export * from './game';
 export * from './industry';
+export * from './laws';
 export * from './leaders';
 export * from './legacy';
 export * from './market';

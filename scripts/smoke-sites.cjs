@@ -753,6 +753,13 @@ async function main() {
   const settleEvents = async () => {
     while (await p.locator('#event').count()) await p.locator('#event .choices button').first().click();
   };
+  check(await p.locator('#tab-net[aria-current]').count() === 1 && (await p.locator('.net-list li').count()) === 8, 'government-sim: the policy web opens first with eight inherited laws');
+  await p.locator('.net-list li button').first().click();
+  await p.click('.law-dialog #law-level-2');
+  await p.locator('.net-list li button').first().click();
+  check(await p.locator('.law-dialog .ordered').isVisible(), 'government-sim: a law can be strengthened');
+  await p.click('.law-dialog #law-level-1');
+  check((await p.locator('.law-dialog').count()) === 0, 'government-sim: the order can be cancelled');
   await tab('society');
   check(await p.locator('.radar').isVisible(), 'government-sim: polarization radar is drawn');
   await tab('cabinet');
@@ -773,6 +780,7 @@ async function main() {
   for (let m = 1; m <= 12; m++) {
     await p.waitForSelector('.desk');
     await settleEvents();
+    if (await p.locator('#tab-bills').count()) await tab('bills');
     const cards = p.locator('.card');
     for (let i = 0; i < 5; i++) await cards.nth(((await cards.count()) - 1) - i).click();
     widest = Math.max(widest, await wide());

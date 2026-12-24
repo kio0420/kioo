@@ -1,7 +1,7 @@
 import './style.css';
 import { h } from '../../../src/ui/dom';
 import { downloadText } from '../../../src/ui/download';
-import { applyCheatMode, callElection, drawProposals, isCampaign, isOpportunistic, monthsUntilSnap, settleMonth } from '../engine';
+import { applyCheatMode, callElection, drawProposals, inheritLaws, isCampaign, isOpportunistic, monthsUntilSnap, settleMonth } from '../engine';
 import { award } from './awards';
 import { setBlind } from './blind';
 import { cheatDialog, modeOn } from './cheats';
@@ -51,7 +51,7 @@ function showSetup(): void {
   const save = stored?.state.outcome ? null : stored;
   show(setupView({
     resume: save && { label: `繼續，${monthText(save.phase === 'report' ? save.state.month - 1 : save.state.month)}`, go: () => play(save) },
-    start: (state) => { useCustom(state.custom); play({ state: drawProposals(state, POLICIES), report: null, phase: 'choose' }); },
+    start: (state) => { useCustom(state.custom); play({ state: drawProposals(inheritLaws(state, POLICIES), POLICIES), report: null, phase: 'choose' }); },
     importFile,
   }));
 }

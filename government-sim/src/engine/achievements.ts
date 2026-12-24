@@ -1,4 +1,5 @@
 import { averageSupport } from './game';
+import { ownLaws } from './laws';
 import { GROUPS } from './types';
 import type { GameState } from './types';
 
@@ -10,7 +11,7 @@ const TESTS = {
   reelected: (s) => won(s) >= 1,
   complete: (s) => s.outcome === 'complete',
   landslide: (s) => s.history.some((x) => x.election?.won && x.election.share >= 55),
-  lawmaker: (s) => s.passedLaws.length >= 15,
+  lawmaker: (s) => ownLaws(s).length >= 15,
   surplus: (s) => s.stats.treasury >= 100,
   miracle: (s) => s.stats.economy >= 85,
   harmony: (s) => s.month > 12 && GROUPS.every((g) => s.groups[g].support >= 50),

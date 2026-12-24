@@ -4,6 +4,7 @@ import { CONFIG } from './config';
 import { holdElection, isCampaign } from './election';
 import { averageSupport } from './game';
 import { afterEnacted, extraVotes, losesConfidence, loyalArmy, prepareNextMonth, withMinister } from './politics';
+import { enactLaw, orderOutcome, removeLaw, restraint, standingEffects } from './laws';
 import { judgeScenario } from './scenarios';
 import { conditionHolds, schedulePolicy } from './schedule';
 import { AXES, GROUPS, STATS } from './types';
@@ -25,8 +26,8 @@ function checkPicks(state: GameState, picks: Policy[]): void {
   if (state.outcome) throw new Error('這一局已經結束');
   if (state.politics && state.politics.events.length > 0) throw new Error('還有突發事件沒有處理');
   if (isCampaign(state) && picks.some((p) => p.tier !== 'measure')) throw new Error('競選期只能推行政措施');
-  if (picks.length !== CONFIG.picksPerMonth) {
-    throw new Error(`每月必須選 ${CONFIG.picksPerMonth} 項，收到 ${picks.length} 項`);
+  if (picks.length > CONFIG.picksPerMonth) {
+    throw new Error(`每月最多選 ${CONFIG.picksPerMonth} 項，收到 ${picks.length} 項`);
   }
   if (new Set(picks.map((p) => p.id)).size !== picks.length) throw new Error('同一個月不能重複選同一項政策');
   const repeated = picks.find((p) => state.passedLaws.includes(p.id));
@@ -83,6 +84,25 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
     }
   }
 
+  // 施行中的法律：先算這個月的持續影響，再執行本月排定的調整與廢止。
+  if (state.politics) {
+    const { laws, orders } = state.politics;
+    for (const [s, n] of Object.entries(standingEffects(state)) as [keyof Stats, number][]) addStat(s, n, 'standing-laws');
+    for (const [id, order] of Object.entries(orders)) {
+      const { effects, reactions } = orderOutcome(laws[id], order, month);
+      for (const s of STATS) addStat(s, effects?.[s] ?? 0, `order-${id}`);
+      for (const g of GROUPS) addSupport(g, reactions?.[g] ?? 0, `order-${id}`);
+      if (order === 'repeal') {
+        removeLaw(state, id);
+        state.cooldown[id] = month + CONFIG.laws.returnMonths;
+      } else Object.assign(laws[id], { level: order, changed: month });
+      news.push({ type: 'law', policy: id, order });
+    }
+    state.politics.orders = {};
+    state.politics.capital = Math.min(CONFIG.capital.max, state.politics.capital + restraint(picks.length));
+    clampAll();
+  }
+
   // 2. 國會表決
   const votes: VoteResult[] = [];
   const enacted = picks.filter((policy) => {
@@ -109,7 +129,10 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
   // 5. 國家數值：本月生效的政策與到期的延遲後果。信任的變化留到第 7 步。
   for (const policy of enacted) {
     state.scheduled.push(...schedulePolicy(withMinister(state, policy), month));
-    if (policy.tier !== 'measure') state.passedLaws.push(policy.id);
+    if (policy.tier !== 'measure') {
+      state.passedLaws.push(policy.id);
+      if (state.politics) state.politics.laws[policy.id] = enactLaw(withMinister(state, policy), month);
+    }
   }
   const due = state.scheduled.filter((s) => s.due === month);
   state.scheduled = state.scheduled.filter((s) => s.due > month);

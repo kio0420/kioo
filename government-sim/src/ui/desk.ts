@@ -1,7 +1,7 @@
 import { h } from '../../../src/ui/dom';
 import {
   AXES, changeSystem, isCohabiting, reformVotes, systemBlock, systemOf, SYSTEMS, canSoothe, collapseRisk, CONFIG, countVotes, createGame, dealVotes, effectiveAbility, eventChoices, extraVotes, FACTION_IDS, FACTIONS, GROUPS, isCampaign, LOBBY, LOBBY_IDS, lobbyBlock, lobbyFor,
-  lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, overrideBill, overrideBlock, unblock, unblockBlock, PARTIES, polarization, policyReaction, resolveEvent, scandalRisk, SCENARIOS, soothe, sootheBlock,
+  lobbyVotes, MINISTER_OF, MINISTERS, monthlyAdvice, overrideBill, overrideBlock, unblock, unblockBlock, PARTIES, polarization, policyReaction, resolveEvent, restraint, scandalRisk, SCENARIOS, soothe, sootheBlock,
 } from '../engine';
 import type { GameState, GroupId, MinisterId, Policy, Tier } from '../engine';
 import { groupPortrait, ministerPortrait, policyScene, scenePicture } from './art';
@@ -17,13 +17,15 @@ import { pressPanel } from './press';
 import { polarizationRadar } from './radar';
 import { regionPanel } from './regions';
 import { worldPanel } from './world';
+import { netPanel } from './net';
+import type { NetView } from './net';
 import { STORY_TEXT } from './story-events';
 import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
 
-export type Tab = 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
+export type Tab = 'net' | 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
 /** 選卡畫面的暫時狀態。重畫時傳回同一份，選好的政策、分頁與捲動位置都不會丟失。 */
-export interface DeskView { picked: Set<string>; tab: Tab; bill?: string; district?: string }
-export const newView = (state: GameState): DeskView => ({ picked: new Set(), tab: isCampaign(state) ? 'war' : 'bills' });
+export interface DeskView extends NetView { picked: Set<string>; tab: Tab; bill?: string; district?: string }
+export const newView = (state: GameState): DeskView => ({ picked: new Set(), tab: isCampaign(state) ? 'war' : state.politics ? 'net' : 'bills' });
 
 interface Desk { state: GameState; view: DeskView; update: (next: GameState) => void; submit: (picks: Policy[]) => void }
 
@@ -88,7 +90,7 @@ function policyCard(state: GameState, policy: Policy, chosen: boolean, toggle: (
   const votes = policy.tier === 'measure' ? null : { n: Math.floor(countVotes(policy, state.parties) + extraVotes(state, policy)), need: CONFIG.threshold[policy.tier] };
   const card = h('button', {
     type: 'button', class: `card t-${policy.crisis ? 'urgent' : policy.tier}`, 'aria-pressed': String(chosen), 'data-id': policy.id,
-    onclick: () => card.setAttribute('aria-pressed', String(toggle(policy.id))),
+    onclick: () => toggle(policy.id),
   },
     h('span', { class: 'picture' }, policyScene(policy), h('span', { class: 'stamp', 'aria-hidden': 'true' }, '准')),
     h('span', { class: 'by' }, ministerPortrait(office, minister?.face), `${MINISTER_NAMES[office]}${minister ? minister.name : '提案'}`),
@@ -355,10 +357,10 @@ export function deskView(desk: Desk): HTMLElement {
     const missing = CONFIG.picksPerMonth - picked.size;
     const cost = proposals.filter((p) => picked.has(p.id) && p.implementationMonths === 0).reduce((sum, p) => sum + (p.effects.treasury ?? 0), 0);
     const income = state.stats.economy / CONFIG.taxDivisor - (state.month >= CONFIG.decay.fromMonth ? CONFIG.upkeep : 0);
-    count.replaceChildren(`已選 ${picked.size} / ${CONFIG.picksPerMonth}`, h('br', null), isBlind() ? `國庫${statText(state.stats.treasury)}` : `國庫 ${Math.round(state.stats.treasury)}，本月 ${signed(cost + income)}`);
+    count.replaceChildren(h('span', null, `已選 ${picked.size} / ${CONFIG.picksPerMonth}`), h('span', null, isBlind() ? `國庫${statText(state.stats.treasury)}` : `國庫 ${Math.round(state.stats.treasury)}，本月 ${signed(cost + income)}`),
+      ...(state.politics && restraint(picked.size) > 0 ? [h('span', null, `少選 ${missing} 項，政治資本 +${restraint(picked.size)}`)] : []));
     main.classList.toggle('full', missing === 0);
-    send.toggleAttribute('disabled', pending === 0 && missing > 0);
-    send.textContent = pending > 0 ? '先處理突發事件' : missing > 0 ? `還差 ${missing} 項` : isCampaign(state) ? '送出本月政策' : '送交表決';
+    send.textContent = pending > 0 ? '先處理突發事件' : isCampaign(state) ? '送出本月政策' : '結束本月';
   };
   const toggle = (id: string) => {
     if (picked.has(id)) picked.delete(id);
@@ -367,8 +369,10 @@ export function deskView(desk: Desk): HTMLElement {
       count.textContent = '已經選滿五項，先取消一項再換。';
       return false;
     }
+    // 國政網與提案分頁各有一份同一張卡，一起更新。
+    for (const el of main.querySelectorAll<HTMLElement>('[data-id]')) if (el.dataset.id === id) el.setAttribute('aria-pressed', String(picked.has(id)));
     draw();
-    // 桌面同時看得到國會，選法案時跟著切換。
+    // 國會分頁跟著切到剛選的法案。
     if (picked.has(id) && POLICY_BY_ID.get(id)?.tier !== 'measure') { view.bill = id; drawParliament(); }
     return picked.has(id);
   };
@@ -380,9 +384,10 @@ export function deskView(desk: Desk): HTMLElement {
   };
   drawParliament();
 
-  const names: Record<Tab, string> = { war: '選戰', bills: '提案', parliament: '國會', economy: '財經', world: '外交', regions: '地方', society: '社會', cabinet: '內閣' };
+  const names: Record<Tab, string> = { net: '國政網', war: '選戰', bills: '提案', parliament: '國會', economy: '財經', world: '外交', regions: '地方', society: '社會', cabinet: '內閣' };
   const panels: Partial<Record<Tab, HTMLElement>> = {
     ...(isCampaign(state) ? { war: h('div', null, campaignPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district)) } : {}),
+    ...(state.politics ? { net: h('div', null, netPanel(state, view, picked, desk.update, toggle)) } : {}),
     bills: billsPanel(desk, picked, toggle),
     parliament, ...(state.politics ? { economy: h('div', null, economyPanel(state, desk.update)), world: h('div', null, worldPanel(state, desk.update)),
       // 競選期已經有選戰地圖，不再放第二張。
@@ -395,6 +400,7 @@ export function deskView(desk: Desk): HTMLElement {
   const nav = h('nav', { class: 'tabs desk-tabs', 'aria-label': '本月事務' }, tabs);
   const go = (tab: Tab) => {
     view.tab = tab;
+    main.classList.toggle('on-net', tab === 'net');
     keys.forEach((key, i) => {
       panels[key]!.classList.toggle('off', key !== tab);
       if (key === tab) tabs[i].setAttribute('aria-current', 'true'); else tabs[i].removeAttribute('aria-current');
@@ -403,7 +409,6 @@ export function deskView(desk: Desk): HTMLElement {
   for (const key of keys) panels[key]!.classList.add('panel', `p-${key}`);
   go(view.tab);
   const event = eventPanel(desk);
-  // 手機把三欄攤平，由分頁決定顯示哪一塊；桌面三欄同時看得到。
   const risk = collapseRisk(state);
   const alarm = risk && h('p', { class: 'warning alarm', role: 'status' }, risk === 'coup'
     ? `軍中傳出不滿。社會穩定低於 ${CONFIG.collapse.coup.stability}、軍公教支持度低於 ${CONFIG.collapse.coup.army} 時會發生政變。`
@@ -412,8 +417,7 @@ export function deskView(desk: Desk): HTMLElement {
     && h('p', { class: 'warning alarm', role: 'status' }, `國庫已經連續 ${state.debtMonths} 個月低於 ${CONFIG.bankruptcy.limit}，滿 ${CONFIG.bankruptcy.months} 個月就會破產。`);
   const goal = state.scenario?.done === null
     && h('p', { class: 'goal' }, h('strong', null, `${SCENARIO_TEXT[state.scenario.id].name}　`), `${SCENARIO_TEXT[state.scenario.id].goal}（還有 ${SCENARIOS[state.scenario.id].goal.by - state.month + 1} 個月）`);
-  main.append(...[goal, alarm, debt].filter((x): x is HTMLElement => !!x), nav, ...(panels.war ? [panels.war] : []), h('div', { class: 'col' }, panels.bills), h('div', { class: 'col' }, parliament, panels.regions, panels.society),
-    h('div', { class: 'col' }, event, panels.cabinet, panels.economy, panels.world), h('div', { class: 'bar' }, count, send));
+  main.append(...[goal, alarm, debt, nav, event].filter((x): x is HTMLElement => !!x), ...keys.map((key) => panels[key]!), h('div', { class: 'bar' }, count, send));
   draw();
   return main;
 }
