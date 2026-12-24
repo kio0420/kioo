@@ -80,6 +80,20 @@ def main():
         [[doc, x.get("headers"), x.get("votes"), x.get("kind")] for doc, x in idx.get("agendas", {}).items()
          if x.get("headers") is not None and x["headers"] > x.get("votes", 0)],
         key=lambda r: r[1] - r[2], reverse=True)
+    # 解析不出名單的文件：抓幾份，留下「表決結果名單」前後的原文，看是什麼格式
+    samples = []
+    for doc, headers, nvotes, kind in report["underParsed"][:8]:
+        url = f"https://v2.ly.govapi.tw/gazette_agenda_doc/{doc}/txt"
+        try:
+            status, _, body = c.get_raw(url, accept="text/plain")
+        except ApiError as e:
+            samples.append({"doc": doc, "error": str(e)})
+            continue
+        text = body.decode("utf-8", "replace") if status == 200 else ""
+        cuts = [m.start() for m in re.finditer("表決結果名單", text)][:2]
+        samples.append({"doc": doc, "kind": kind, "status": status,
+                        "contexts": [text[max(0, p - 300): p + 900] for p in cuts]})
+    report["underParsedSamples"] = samples
     write_json(os.path.join(HERE, "probe", f"coverage-{term}.json"), report, compact=False)
     print(f"::notice::coverage: {report['withVotes']}/{len(meets)} plenary meetings have votes; "
           f"{len(report['missing'])} without; {len(found)} unselected documents mention vote lists; "
