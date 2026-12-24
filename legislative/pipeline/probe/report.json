@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-24T00:18:28+00:00",
+ "generatedAt": "2026-12-24T00:36:12+00:00",
  "base": "https://ly.govapi.tw/v2",
- "requests": 98,
+ "requests": 90,
  "results": [
   {
    "label": "root",
@@ -3894,7 +3894,7 @@
       ],
       "未開會日期": [],
       "開會日期依據": "AI逐字稿",
-      "更新時間": "2026-12-24T08:12:03+08:00"
+      "更新時間": "2026-12-24T08:32:02+08:00"
      },
      "會議資料": [
       {
@@ -4348,7 +4348,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T08:12:03+08:00"
+      "更新時間": "2026-12-24T08:32:02+08:00"
      },
      "會議資料": [
       {
@@ -4498,7 +4498,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T08:12:03+08:00"
+      "更新時間": "2026-12-24T08:32:02+08:00"
      },
      "會議資料": [
       {
@@ -4772,7 +4772,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T08:12:03+08:00"
+      "更新時間": "2026-12-24T08:32:02+08:00"
      },
      "會議資料": [
       {
@@ -6425,7 +6425,7 @@
    "url": "https://data.ly.gov.tw/",
    "status": 200,
    "contentType": "text/html;charset=utf-8",
-   "bytes": 30793,
+   "bytes": 30784,
    "textStart": "\r\n\r\n\r\n\r\n\r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\r\n<html lang=\"zh-TW\" xmlns=\"http://www.w3.org/1999/xhtml \"\r\n\t\t\txmlns:fb='http://www.facebook.com/2008/fbml' \r\n\t\t\txmlns:og='http://ogp.me/ns#'>\r\n\t\t<head>\r\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n\t\t<meta property=\"og:site_name\" content=\"立法院開放資料服務平台\"/>\r\n\t\t<meta property"
   },
   {
