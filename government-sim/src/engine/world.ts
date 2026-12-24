@@ -1,4 +1,5 @@
 import { CONFIG } from './config';
+import { LEADERS } from './leaders';
 import { apply } from './politics';
 import type { GameState, News, Policy, PowerId, World } from './types';
 
@@ -51,7 +52,7 @@ export function negotiate(previous: GameState, id: PowerId, action: DiplomacyId)
   state.politics!.capital -= DIPLOMACY[action].capital;
   world.met = true;
   if (action === 'visit') {
-    shiftRelation(state, id, CONFIG.world.visit);
+    shiftRelation(state, id, CONFIG.world.visit * (state.leader ? LEADERS[state.leader].visitBonus ?? 1 : 1));
     shiftRelation(state, RIVAL_OF[id], -CONFIG.world.jealous);
   }
   if (action === 'deal') { power.deal = true; shiftRelation(state, id, 5); apply(state, { reactions: { business: 2, rural: -2 } }, 'trade-deal'); }
