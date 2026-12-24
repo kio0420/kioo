@@ -816,6 +816,7 @@ async function main() {
   await p.click('.bar .primary');
   await p.click('#dlc-war');
   check((await p.locator('.hero .cover-war').count()) === 1, 'government-sim: picking a DLC adds to the cover');
+  check(await p.locator('.hero .scene > :last-child').evaluate((el) => el.classList.contains('cover')), 'government-sim: DLC effects sit on the top layer');
   widest = Math.max(widest, await wide());
   await p.click('.bar .primary');
   // 突發事件沒處理完不能送出；選戰期間提案在另一個分頁。
@@ -823,6 +824,7 @@ async function main() {
   const settleEvents = async () => {
     while (await p.locator('#event').count()) await p.locator('#event .choices button').first().click();
   };
+  check((await p.locator('.status .cover-war').count()) === 1, 'government-sim: picked DLCs show in the game header');
   check(await p.locator('#tab-net[aria-current]').count() === 1 && (await p.locator('.net-list li').count()) === 8, 'government-sim: the policy web opens first with eight inherited laws');
   await p.locator('.net-list li button').first().click();
   await p.click('.law-dialog #law-level-2');

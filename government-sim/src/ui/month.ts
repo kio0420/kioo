@@ -26,7 +26,7 @@ export function statusBand(state: GameState, title: string, menu: HTMLElement, l
   const facts = state.outcome ? [] : [`任期第 ${term} / ${CONFIG.termMonths} 個月`, `執政陣營 ${campSeats(state.parties)} 席`,
     ...(state.politics ? [...(state.politics.system === 'cabinet' ? [] : [`${SYSTEM_NAMES[state.politics.system]}${state.politics.cohabiting ? '，共治中' : ''}`]), REGIME_NAMES[state.politics.regime], `政治資本 ${state.politics.capital}`] : [])];
   return h('header', { class: 'status' },
-    h('div', { class: 'view' }, nationScene(state, scene), h('div', { class: 'status-top' }, h('h1', { tabindex: -1 }, title), menu)),
+    h('div', { class: 'view' }, nationScene(state, `${scene}${state.dlc?.length ? `，已開 ${state.dlc.length} 個 DLC` : ''}`, state.dlc ?? []), h('div', { class: 'status-top' }, h('h1', { tabindex: -1 }, title), menu)),
     facts.length > 0 && h('p', { class: 'term' }, facts.map((f) => h('span', null, f))),
     h('dl', { class: 'stats' }, STATS.map((s) =>
       h('div', { class: state.stats[s] < (s === 'treasury' ? 0 : 35) ? 'low' : '' },
