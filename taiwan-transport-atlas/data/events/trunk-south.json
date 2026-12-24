@@ -4,20 +4,20 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0102"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0102", "S0113"]}
+      {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0002"]},
+      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1899", "precision": "year", "source_ids": ["S0102", "S0105", "S0106", "S0107"], "note": "由打狗往北動工。月份寫法：S0107 作 8 月，S0102 作「明治32（1899）年底」。"},
+      {"type": "construction_start", "date": "1899", "precision": "year", "source_ids": ["S0002", "S0003", "S0106", "S0107"], "note": "由打狗往北動工。月份寫法：S0107 作 8 月，S0002 作「明治32（1899）年底」。"},
       {
         "type": "opened",
         "date": "1900-11-29",
         "precision": "day",
-        "source_ids": ["S0107", "S0103", "S0104", "S0106"],
+        "source_ids": ["S0107", "S0103", "S0006", "S0106"],
         "related_dates": [
           {"label": "打狗站通車儀式", "date": "1900-11-28", "precision": "day", "source_ids": ["S0107"]}
         ],
@@ -31,15 +31,15 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0102"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0102", "S0113"]}
+      {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0002"]},
+      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "opened", "date": "1901", "precision": "year", "source_ids": ["S0104", "S0103"], "note": "臺南—新營庄（今新營）。S0104 作「台南-新營庄」，S0103 的表作「臺南到新豐」（照抄原表，未自行更正）。"}
+      {"type": "opened", "date": "1901", "precision": "year", "source_ids": ["S0006", "S0103"], "note": "臺南—新營庄（今新營）。S0006 作「台南-新營庄」，S0103 的表作「臺南到新豐」（照抄原表，未自行更正）。"}
     ],
     "dossier_id": null
   },
@@ -48,15 +48,15 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0102"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0102", "S0113"]}
+      {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0002"]},
+      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "opened", "date": "1902-04-20", "precision": "day", "source_ids": ["S0109", "S0104", "S0103"]}
+      {"type": "opened", "date": "1902-04-20", "precision": "day", "source_ids": ["S0109", "S0006", "S0103"]}
     ],
     "dossier_id": null
   },
@@ -65,15 +65,15 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0102"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0102", "S0113"]}
+      {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0002"]},
+      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "opened", "date": "1903", "precision": "year", "source_ids": ["S0103", "S0104"]}
+      {"type": "opened", "date": "1903", "precision": "year", "source_ids": ["S0103", "S0006"]}
     ],
     "dossier_id": null
   },
@@ -82,8 +82,8 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0102"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0102", "S0113"]}
+      {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0002"]},
+      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
     "geometry_ref": null,
     "geometry_grade": null,
@@ -94,13 +94,13 @@
         "type": "opened",
         "date": "1904",
         "precision": "year",
-        "source_ids": ["S0103", "S0104", "S0105"],
+        "source_ids": ["S0103", "S0006", "S0003"],
         "claims": [
-          {"date": "1904", "precision": "year", "source_ids": ["S0103", "S0104", "S0105"]},
+          {"date": "1904", "precision": "year", "source_ids": ["S0103", "S0006", "S0003"]},
           {"date": "1905-03-26", "precision": "day", "source_ids": ["S0110"], "as_stated": "1905年(明治38年）3月26日"}
         ],
-        "note": "S0110 只說彰化驛 3 月 26 日落成啟用通車，沒有寫通車區間起點；S0103、S0104、S0105 記 1904 年已到彰化。",
-        "date_basis": "S0103（取自《臺灣總督府統計書》）、S0104、S0105 均記 1904 年通達彰化；S0110 說的是彰化驛站落成啟用，不是區間通車。由總負責於 2026-12-24 裁定。"
+        "note": "S0110 只說彰化驛 3 月 26 日落成啟用通車，沒有寫通車區間起點；S0103、S0006、S0003 記 1904 年已到彰化。",
+        "date_basis": "S0103（取自《臺灣總督府統計書》）、S0006、S0003 均記 1904 年通達彰化；S0110 說的是彰化驛站落成啟用，不是區間通車。由總負責於 2026-12-24 裁定。"
       }
     ],
     "dossier_id": null
@@ -110,15 +110,15 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0102"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0102", "S0113"]}
+      {"from": null, "to": "1908", "name": "南部線", "source_ids": ["S0002"]},
+      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "opened", "date": "1905", "precision": "year", "source_ids": ["S0103", "S0104", "S0111"], "note": "葫蘆墩即今豐原。S0111 記第一代臺中車站建立於 1905 年 5 月（車站，非區間通車日）。"}
+      {"type": "opened", "date": "1905", "precision": "year", "source_ids": ["S0103", "S0006", "S0111"], "note": "葫蘆墩即今豐原。S0111 記第一代臺中車站建立於 1905 年 5 月（車站，非區間通車日）。"}
     ],
     "dossier_id": null
   },
@@ -127,16 +127,16 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "北部線", "source_ids": ["S0102"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0102", "S0113"]}
+      {"from": null, "to": "1908", "name": "北部線", "source_ids": ["S0002"]},
+      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1899", "precision": "year", "source_ids": ["S0101"], "note": "S0101「新竹─竹南」建築年份；中港即今竹南。"},
-      {"type": "opened", "date": "1902", "precision": "year", "source_ids": ["S0103", "S0104"], "note": "S0101 同列的通車年份 1908 為整段完成年，非本區間分段通車。"}
+      {"type": "construction_start", "date": "1899", "precision": "year", "source_ids": ["S0004"], "note": "S0004「新竹─竹南」建築年份；中港即今竹南。"},
+      {"type": "opened", "date": "1902", "precision": "year", "source_ids": ["S0103", "S0006"], "note": "S0004 同列的通車年份 1908 為整段完成年，非本區間分段通車。"}
     ],
     "dossier_id": null
   },
@@ -145,15 +145,15 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "北部線", "source_ids": ["S0102"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0102", "S0113"]}
+      {"from": null, "to": "1908", "name": "北部線", "source_ids": ["S0002"]},
+      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "opened", "date": "1903", "precision": "year", "source_ids": ["S0103", "S0104"], "note": "來源表格作「中港到三叉河」1903 年；苗栗以南另有 S0102 的獨立日期，故分段。"}
+      {"type": "opened", "date": "1903", "precision": "year", "source_ids": ["S0103", "S0006"], "note": "來源表格作「中港到三叉河」1903 年；苗栗以南另有 S0002 的獨立日期，故分段。"}
     ],
     "dossier_id": null
   },
@@ -162,8 +162,8 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "北部線", "source_ids": ["S0102"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0102", "S0113"]}
+      {"from": null, "to": "1908", "name": "北部線", "source_ids": ["S0002"]},
+      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
     "geometry_ref": null,
     "geometry_grade": null,
@@ -174,13 +174,13 @@
         "type": "opened",
         "date": "1903-10-17",
         "precision": "day",
-        "source_ids": ["S0102", "S0103", "S0104"],
+        "source_ids": ["S0002", "S0103", "S0006"],
         "claims": [
-          {"date": "1903-10-17", "precision": "day", "source_ids": ["S0102", "S0103", "S0104"], "as_stated": "明治36（1903）年10月17日"},
-          {"date": "1904", "precision": "year", "source_ids": ["S0105"], "as_stated": "1904年進抵苗栗三叉河"}
+          {"date": "1903-10-17", "precision": "day", "source_ids": ["S0002", "S0103", "S0006"], "as_stated": "明治36（1903）年10月17日"},
+          {"date": "1904", "precision": "year", "source_ids": ["S0003"], "as_stated": "1904年進抵苗栗三叉河"}
         ],
-        "note": "三叉河即今三義。S0103、S0104 只記 1903 年；S0105 的用語是「進抵」。",
-        "date_basis": "S0102 有明確通車日，S0103（取自《臺灣總督府統計書》）與 S0104 的年份相符；S0105 為概述文章，用語是「進抵」而非通車。由總負責於 2026-12-24 裁定。"
+        "note": "三叉河即今三義。S0103、S0006 只記 1903 年；S0003 的用語是「進抵」。",
+        "date_basis": "S0002 有明確通車日，S0103（取自《臺灣總督府統計書》）與 S0006 的年份相符；S0003 為概述文章，用語是「進抵」而非通車。由總負責於 2026-12-24 裁定。"
       }
     ],
     "dossier_id": null
@@ -190,7 +190,7 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0102", "S0113"]}
+      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
     ],
     "geometry_ref": null,
     "geometry_grade": null,
@@ -201,15 +201,15 @@
         "type": "opened",
         "date": "1908-04-20",
         "precision": "day",
-        "source_ids": ["S0102", "S0108", "S0113", "S0114", "S0115"],
+        "source_ids": ["S0002", "S0108", "S0113", "S0114", "S0115"],
         "claims": [
           {"date": "1908-04-10", "precision": "day", "source_ids": ["S0112"], "as_stated": "1908年（明治41年）4月10日"},
-          {"date": "1908-04-20", "precision": "day", "source_ids": ["S0102", "S0108", "S0113", "S0114", "S0115"], "as_stated": "明治41（1908）年4月20日"}
+          {"date": "1908-04-20", "precision": "day", "source_ids": ["S0002", "S0108", "S0113", "S0114", "S0115"], "as_stated": "明治41（1908）年4月20日"}
         ],
         "related_dates": [
-          {"label": "臺中公園縱貫鐵道全通式", "date": "1908-10-24", "precision": "day", "source_ids": ["S0102", "S0105", "S0108", "S0111"]}
+          {"label": "臺中公園縱貫鐵道全通式", "date": "1908-10-24", "precision": "day", "source_ids": ["S0002", "S0003", "S0108", "S0111"]}
         ],
-        "note": "縱貫鐵路最後接通區間。S0104 表中三叉河—後里庄完工於 1907、後里庄—葫蘆墩 1908（完工年，非通車日），故不拆段。 S0114、S0115 只寫到 1908 年 4 月。S0112 為大甲溪鐵橋的說明文字。"
+        "note": "縱貫鐵路最後接通區間。S0006 表中三叉河—後里庄完工於 1907、後里庄—葫蘆墩 1908（完工年，非通車日），故不拆段。 S0114、S0115 只寫到 1908 年 4 月。S0112 為大甲溪鐵橋的說明文字。"
       }
     ],
     "dossier_id": null

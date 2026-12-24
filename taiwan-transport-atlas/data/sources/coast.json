@@ -1,15 +1,5 @@
 [
   {
-    "id": "S0201",
-    "title": "路線修築沿革（政府資料開放平臺資料集 77240）",
-    "publisher": "國營臺灣鐵路股份有限公司（臺鐵）",
-    "published": null,
-    "kind": "official",
-    "url": "https://data.gov.tw/dataset/77240",
-    "accessed": "2026-12-24",
-    "locator": "CSV 第14行：『竹南─彰化(海線),91.2,光復前臺灣鐵道部,1919,1922,』；第16行：『成功─追分,2.2,光復前臺灣鐵道部,1919,1922,民國71年拆除。』"
-  },
-  {
     "id": "S0202",
     "title": "郭婷玉，〈海線鐵路與區域發展〉，《臺灣學通訊》第106期",
     "publisher": "國立臺灣圖書館",
@@ -58,15 +48,5 @@
     "url": "https://www.motc.gov.tw/ch/app/data/view?module=news&id=14&serno=202210110006",
     "accessed": "2026-12-24",
     "locator": "內文（發布日期111年10月11日）：『今天適逢海線通車一百週年』"
-  },
-  {
-    "id": "S0207",
-    "title": "日治時期鐵路分布圖",
-    "publisher": "中央研究院（臺灣歷史文化地圖系統 thcts.sinica.edu.tw）",
-    "published": null,
-    "kind": "academic",
-    "url": "https://thcts.sinica.edu.tw/themes/rd15-07030.php",
-    "accessed": "2026-12-24",
-    "locator": "內文：『臺中線所經山路造成運輸瓶頸，於1919年開始修建縱貫海岸線，1922年海岸線由竹南至彰化完工通車。』"
   }
 ]

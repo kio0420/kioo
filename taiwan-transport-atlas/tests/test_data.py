@@ -24,3 +24,8 @@ def test_data_is_valid():
 def test_every_source_is_used():
     text = json.dumps([load("events"), load("dossiers")])
     assert [s["id"] for s in load("sources") if s["id"] not in text] == []
+
+
+def test_same_document_has_one_source_id():
+    urls = [s["url"] for s in load("sources") if s["url"]]
+    assert sorted(urls) == sorted(set(urls))
