@@ -346,6 +346,9 @@ def build(term, out, max_bill_pages, full=False, offline=False):
                    {"term": term, "session": s, "bills": [
                        {"i": x["id"], "n": short_name(x["name"]), "st": x["status"], "d": x["lastDate"],
                         "src": x["source"], "p": (x["proposer"] or [None])[0]} for x in lst]})
+    # 首頁用：最近有進度的 20 件（bills 已依日期由新到舊排好）
+    write_json(os.path.join(out, f"bills-recent-{term}.json"), {"term": term, "bills": [
+        {"i": x["id"], "n": short_name(x["name"]), "st": x["status"], "d": x["lastDate"]} for x in bills[:20]]})
     buckets = {}
     for b in bills:
         buckets.setdefault(bucket_of(b["id"]), []).append({k: v for k, v in b.items() if k != "term"})

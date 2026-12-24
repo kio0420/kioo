@@ -334,6 +334,8 @@ async function main() {
     const vote = votes.find((v) => v.parseQuality === 'ok') || votes[0];
     const pages = [
       ['legislative home', 'legislative/', '#votes table'],
+      ['legislative home highlights', 'legislative/', '#highlights .card'],
+      ['legislative home recent bills', 'legislative/', '#recent table'],
       ['legislative members', 'legislative/members/', '#members .member'],
       ['legislative member', `legislative/members/?id=${encodeURIComponent(member.id)}`, '#votestats .stat'],
       ['legislative votes', 'legislative/votes/', '#votes tr'],
@@ -379,6 +381,25 @@ async function main() {
     check(mapInfo.rows === 73, `legislative map: 73 districts listed (${mapInfo.rows})`);
     check(mapInfo.unpainted === 0, `legislative map: every district shape has a colour (${mapInfo.unpainted} without)`);
     clean(p, 'legislative map');
+    // 色弱友善配色：按頁尾按鈕會切換，換頁後仍保留
+    p = await page();
+    await p.goto(base + 'legislative/');
+    await p.click('#cb-toggle');
+    check(await p.evaluate(() => document.documentElement.classList.contains('cb')), 'legislative: colour-blind palette turns on');
+    await p.goto(base + 'legislative/map/');
+    await p.waitForSelector('#map path.district');
+    check(await p.evaluate(() => document.documentElement.classList.contains('cb')), 'legislative: colour-blind palette is kept on the next page');
+    clean(p, 'legislative colour-blind toggle');
+    for (const pg of ['legislative/', 'legislative/map/', 'legislative/bills/', 'legislative/votes/', 'legislative/network/']) {
+      p = await page();
+      await p.setViewportSize({ width: 360, height: 740 });
+      await p.goto(base + pg);
+      await p.waitForLoadState('networkidle');
+      const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(over <= 1, `${pg}: no sideways scroll at 360 px (${over}px over)`);
+      clean(p, `${pg} 360px`);
+    }
+    check(fs.existsSync(path.join(ROOT, 'legislative', 'og.png')), 'legislative: share image exists');
   }
 
   // ---- ui-reference: on a phone-width screen the filter chips scroll inside their row, not the page

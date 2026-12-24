@@ -22,6 +22,7 @@ export const SITES: Site[] = [
   { href: 'election-map/', key: 'Map', cat: 'elections', img: 'election' },
   { href: 'president-map/', key: 'President', cat: 'elections', img: 'president' },
   { href: 'us-election-map/', key: 'UsMap', cat: 'elections', img: 'us' },
+  { href: 'legislative/', key: 'Legislative', cat: 'elections', img: 'legislative' },
   { href: 'axes.html', key: 'Axes', cat: 'quiz', img: 'axes' },
   { href: 'tarot/', key: 'Tarot', cat: 'quiz', img: 'tarot' },
   { href: 'horoscope/', key: 'Horoscope', cat: 'quiz', img: 'horoscope' },
