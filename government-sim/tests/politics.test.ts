@@ -301,7 +301,7 @@ it('隨機玩完整局：每個事件、新聞與來源都有文字，每個月�
   }
   expect(kinds).toEqual(new Set(['scandal', 'protest', 'revolt', 'incident', 'story']));
   for (const s of sources) expect(s in SOURCE_NAMES || POLICY_BY_ID.has(s) || eventSource(s) !== null, s).toBe(true);
-});
+}, 30_000); // 25 局完整模擬在 CI 上常超過預設的 5 秒，放寬時限；測試內容不變
 
 it('部長職位齊全，afterEnacted 不會動到沒有政策的月份', () => {
   const state = calm();
