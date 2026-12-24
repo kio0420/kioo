@@ -2557,8 +2557,8 @@
    "districtNo": 1,
    "districtCode": "嘉義市-01",
    "startDate": "2024-02-01",
-   "endDate": null,
-   "leaveReason": null,
+   "endDate": "2026-12-25",
+   "leaveReason": "辭職",
    "committees": [
     {
      "session": 1,
@@ -5581,8 +5581,8 @@
    "districtNo": 1,
    "districtCode": "金門縣-01",
    "startDate": "2024-02-01",
-   "endDate": null,
-   "leaveReason": null,
+   "endDate": "2026-12-25",
+   "leaveReason": "辭職",
    "committees": [
     {
      "session": 1,
@@ -5685,8 +5685,8 @@
    "districtNo": 2,
    "districtCode": "雲林縣-02",
    "startDate": "2024-02-01",
-   "endDate": null,
-   "leaveReason": null,
+   "endDate": "2026-12-25",
+   "leaveReason": "辭職",
    "committees": [
     {
      "session": 1,
