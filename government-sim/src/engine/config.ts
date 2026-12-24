@@ -10,11 +10,15 @@ export const CONFIG = {
   goalMonths: 96,
   /**
    * 施行中的法律。scale 是縮減、標準、加碼的倍率；monthly 是每月持續發生的比例；
-   * 超過 capacity 項以後，執行力由所有法律平分；
-   * recover 是縮減或廢止時，傷害能挽回多少。
+   * 超過 capacity 項以後執行力開始分散：每一項的力道是 (capacity ÷ 項數) 的 dilution 次方。
+   * 原本是平分（次方為 1），法律一多，每加一項都幾乎沒差；改成 0.5 次方後，多一項還是有感，
+   * 但每一項超出 capacity 的法律都要行政成本（burden），法規疊床架屋也會拖累經濟，
+   * 所以該廢的法律要廢。recover 是縮減或廢止時，傷害能挽回多少。
    */
   laws: {
-    scale: [0.5, 1, 1.5] as const, monthly: 0.03, capacity: 12, recover: 0.5,
+    scale: [0.5, 1, 1.5] as const, monthly: 0.022, capacity: 12, recover: 0.5,
+    dilution: 0.6,
+    burden: { treasury: -0.006, economy: -0.003 },
     adjust: 2, repeal: { law: 4, reform: 6 }, wait: 6,
     /** 廢止後隔幾個月才會再被提案 */
     returnMonths: 24,
@@ -188,7 +192,23 @@ export const CONFIG = {
   crisis: { firstMonth: [5, 9] as const, gap: [4, 9] as const, months: 4, reliefNeeded: 4, cards: 3, solvedCapital: 3 },
   incidentRate: 0.45,
   regime: { free: 60, closed: 35, months: 3, confidenceTrust: 30 },
-  collapse: { coup: { stability: 15, army: 30 }, revolution: { trust: 15, stability: 20 }, warnWithin: 15 },
+  /**
+   * 政變與革命。低於 coup、revolution 的門檻一定發生；門檻之上則每個月依機率判斷（livelihood.ts 的 collapseOdds）。
+   * 原本只有門檻，數值自然回落到 50，1,200 局模擬一次都沒發生。
+   */
+  collapse: {
+    coup: { stability: 15, army: 30 }, revolution: { trust: 15, stability: 20 }, warnWithin: 15,
+    /** 機率超過這個值就在畫面上警告 */
+    warnAt: 0.01,
+    /** 政體對政變機率的倍數：成熟民主很難發動，半威權與威權容易一再發生 */
+    regimeFactor: { democracy: 0.35, flawed: 1, authoritarian: 1.6 },
+    /** 政體對革命機率的倍數：民主國家的人民用選票換政府，越封閉越只能上街 */
+    uprisingFactor: { democracy: 0.3, flawed: 0.8, authoritarian: 1.3 },
+    /** 軍公教支持度低於 army、穩定低於 stability 才有風險；經濟低於 slump 或有外敵威脅時加成；制衡高於 guardFrom 開始降低風險 */
+    coupRisk: { base: 0.5, army: 45, stability: 35, slump: 30, slumpBoost: 0.5, threatBoost: 0.5, guardFrom: 60, guard: 0.6, max: 0.25 },
+    /** 最近 memory 個月的信任都低於 trust、穩定低於 stability 才有風險；自由越低越壓得住，信任低於 despair 後鎮壓反而火上加油 */
+    revolutionRisk: { base: 0.8, memory: 6, trust: 28, stability: 40, slump: 30, repression: 0.5, despair: 22, max: 0.3 },
+  },
   /** 國庫連續這麼多個月低於 limit 就破產 */
   bankruptcy: { limit: -30, months: 6 },
   /** 通過門檻（席）。規格原為改革 67 席，但預設國會永遠達不到，改為 57。 */
@@ -199,6 +219,26 @@ export const CONFIG = {
   groupStance: { minLean: 30, aligned: 1, opposed: -1 },
   /** 反應低到這個值時，群體往政策的反方向移動 */
   backlash: { maxReaction: -2, factor: -0.5 },
+  /**
+   * 民生投票（livelihood.ts）：各群體每月依最近 memory 個月平均的經濟與穩定調整支持度。
+   * 原本經濟與穩定只影響稅收，經濟爛掉照樣連任。好的一面只算 gainFactor 倍（負面偏誤）。
+   */
+  livelihood: {
+    memory: 6,
+    /** 同月法案方向互相抵觸超過 free 點，每點扣全體 perPoint 支持度 */
+    mixed: { free: 1.5, perPoint: 0.4, measureWeight: 0.8 },
+    neutral: { economy: 55, stability: 55 },
+    perPoint: 0.025,
+    gainFactor: 0.4,
+    sensitivity: {
+      labor: { economy: 1.2, stability: 0.5 },
+      middle: { economy: 1, stability: 0.8 },
+      youth: { economy: 1.1, stability: 0.3 },
+      rural: { economy: 0.8, stability: 0.9 },
+      public: { economy: 0.4, stability: 1.2 },
+      business: { economy: 1.6, stability: 0.8 },
+    } as Record<GroupId, { economy: number; stability: number }>,
+  },
   leanLimit: 100,
   trustRate: 0.1,
   taxDivisor: 10,

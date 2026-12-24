@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  callElection, CONFIG, createGame, drawProposals, enactLaw, enforcement, inheritLaws, orderBlock, orderLaw, orderOutcome, ownLaws, restraint, settleMonth, standingEffects,
+  callElection, CONFIG, createGame, drawProposals, enactLaw, enforcement, inheritLaws, lawBurden, orderBlock, orderLaw, orderOutcome, ownLaws, restraint, settleMonth, standingEffects,
 } from '../src/engine';
 import type { GameState, Law, Policy } from '../src/engine';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS } from '../src/ui/content';
@@ -33,11 +33,21 @@ describe('施行中的法律', () => {
     expect(fromSource(ruled(), 'standing-laws').find((c) => c.key === 'economy')?.delta).toBeCloseTo(share);
   });
 
-  it('法律太多時執行力分散，總影響不會無限增加', () => {
+  // 原本執行力由所有法律平分，法律一多總影響就固定不變，多一項幾乎沒差。
+  // 現在力道是 (capacity ÷ 項數) 的 dilution 次方：會分散，但多一項仍有影響；超出的部分另有行政成本。
+  it('法律太多時執行力分散，但多一項仍然有影響，超出的部分要行政成本', () => {
     const state = ruled();
     for (let i = 1; i < CONFIG.laws.capacity * 2; i++) state.politics!.laws[`x${i}`] = structuredClone(LAW);
-    expect(enforcement(state)).toBe(0.5);
-    expect(standingEffects(state).economy).toBeCloseTo(CONFIG.laws.capacity * 10 * CONFIG.laws.monthly);
+    const strength = 0.5 ** CONFIG.laws.dilution;
+    expect(enforcement(state)).toBeCloseTo(strength);
+    expect(standingEffects(state).economy).toBeCloseTo(CONFIG.laws.capacity * 2 * 10 * CONFIG.laws.monthly * strength);
+    const fewer = ruled();
+    for (let i = 1; i < CONFIG.laws.capacity * 2 - 1; i++) fewer.politics!.laws[`x${i}`] = structuredClone(LAW);
+    expect(standingEffects(state).economy).toBeGreaterThan(standingEffects(fewer).economy! + 0.01);
+    const burden = lawBurden(state);
+    expect(burden.treasury).toBeCloseTo(CONFIG.laws.capacity * CONFIG.laws.burden.treasury);
+    expect(burden.economy).toBeCloseTo(CONFIG.laws.capacity * CONFIG.laws.burden.economy);
+    expect(lawBurden(ruled())).toEqual({});
   });
 
   it('通過的法案留下紀錄；措施不會', () => {

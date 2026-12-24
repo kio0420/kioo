@@ -3,8 +3,9 @@ import { recordVotes } from './court';
 import { CONFIG } from './config';
 import { holdElection, isCampaign } from './election';
 import { averageSupport } from './game';
-import { afterEnacted, extraVotes, losesConfidence, loyalArmy, prepareNextMonth, withMinister } from './politics';
-import { enactLaw, orderOutcome, removeLaw, restraint, standingEffects } from './laws';
+import { afterEnacted, extraVotes, losesConfidence, loyalArmy, prepareNextMonth, random, withMinister } from './politics';
+import { enactLaw, lawBurden, orderOutcome, removeLaw, restraint, standingEffects } from './laws';
+import { collapseOdds, livelihoodReactions, mixedSignals } from './livelihood';
 import { judgeScenario } from './scenarios';
 import { conditionHolds, schedulePolicy } from './schedule';
 import { AXES, GROUPS, STATS } from './types';
@@ -76,6 +77,11 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
     for (const g of GROUPS) addSupport(g, (CONFIG.decay.neutral - groups[g].support) * CONFIG.decay.rate, 'decay');
   }
 
+  // 民生投票：只在政治模式。人民看的是最近幾個月的日子，不是卡片。
+  if (state.politics && month >= CONFIG.decay.fromMonth) {
+    for (const [g, n] of Object.entries(livelihoodReactions(previous)) as [GroupId, number][]) addSupport(g, n, 'livelihood');
+  }
+
   // 國家數值回落，與熱度消退同時開始
   if (month >= CONFIG.decay.fromMonth) {
     for (const key of ['economy', 'stability', 'checks'] as const) {
@@ -88,6 +94,7 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
   if (state.politics) {
     const { laws, orders } = state.politics;
     for (const [s, n] of Object.entries(standingEffects(state)) as [keyof Stats, number][]) addStat(s, n, 'standing-laws');
+    for (const [s, n] of Object.entries(lawBurden(state)) as [keyof Stats, number][]) addStat(s, n, 'law-burden');
     for (const [id, order] of Object.entries(orders)) {
       const { effects, reactions } = orderOutcome(laws[id], order, month);
       for (const s of STATS) addStat(s, effects?.[s] ?? 0, `order-${id}`);
@@ -124,6 +131,8 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
     }
     for (const axis of AXES) groups[g].lean[axis] = clamp(groups[g].lean[axis], -CONFIG.leanLimit, CONFIG.leanLimit);
   }
+  const mixed = state.politics ? mixedSignals(enacted) : 0;
+  for (const g of GROUPS) addSupport(g, mixed, 'mixed-signals');
   clampAll();
 
   // 5. 國家數值：本月生效的政策與到期的延遲後果。信任的變化留到第 7 步。
@@ -186,8 +195,11 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
 
   // 8. 破產、選舉與任期
   const { coup, revolution } = CONFIG.collapse;
+  const odds = collapseOdds(state);
   if (state.politics && !loyalArmy(state) && stats.stability < coup.stability && groups.public.support < coup.army) state.outcome = 'coup';
   else if (state.politics && stats.trust < revolution.trust && stats.stability < revolution.stability) state.outcome = 'revolution';
+  else if (odds.coup > 0 && random(state) < odds.coup) state.outcome = 'coup';
+  else if (odds.revolution > 0 && random(state) < odds.revolution) state.outcome = 'revolution';
   else if (state.debtMonths >= CONFIG.bankruptcy.months) state.outcome = 'bankrupt';
   else if (month >= CONFIG.goalMonths) state.outcome = 'complete';
   else if (month === state.electionMonth) {

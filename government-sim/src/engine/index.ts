@@ -15,6 +15,7 @@ export * from './industry';
 export * from './laws';
 export * from './leaders';
 export * from './legacy';
+export * from './livelihood';
 export * from './market';
 export * from './nation';
 export * from './politics';
