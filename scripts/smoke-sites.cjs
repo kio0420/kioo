@@ -347,6 +347,10 @@ async function main() {
       ['legislative about', 'legislative/about/', 'main h1'],
       ['legislative map', 'legislative/map/', '#map path.district'],
       ['legislative history', 'legislative/history/', '#terms table'],
+      ['legislative history person', 'legislative/history/?p=1008', '#person .history-chart circle'],
+      ['legislative past-term votes', 'legislative/votes/?term=9', '#votes tr'],
+      ['legislative past-term member', 'legislative/members/?id=L9-1008', '#history table'],
+      ['legislative past-term network', 'legislative/network/?term=10', '#plot circle'],
       ['legislative map district', 'legislative/map/?d=%E8%87%BA%E5%8C%97%E5%B8%82-06', '#detail dl.facts'],
       ['legislative unknown member', 'legislative/members/?id=constructor', '#detail .notice'],
     ];
