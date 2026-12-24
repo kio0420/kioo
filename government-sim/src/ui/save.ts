@@ -182,6 +182,10 @@ function isExt(v: unknown): boolean {
     && listOf(w.gained, (t) => isDict(t) && isStr(t.id) && isStr(t.name) && KINDS.includes(t.kind as string) && [t.weight, t.bias, t.resistance, t.since].every(isNum))
     && (w.war === null || (isDict(w.war) && isStr(w.war.enemy) && ['status', 'claim', 'concede', 'regime'].includes(w.war.goal as string)
       && [w.war.rung, w.war.front, w.war.foe, w.war.pride, w.war.start, w.war.casualties, w.war.shrunk, w.war.talks, w.war.holding].every(isNum) && typeof w.war.moved === 'boolean')))) return false;
+  const i = v.intel;
+  if (i !== undefined && !(isDict(i) && [i.capacity, i.accuracy, i.exposure, i.autonomy, i.oversight, i.politicized, i.files, i.dirt, i.sight, i.watch, i.forecast, i.bugged, i.tuned].every(isNum)
+    && isStr(i.regime) && isDict(i.flags) && listOf(i.used, isStr) && isDict(i.chief) && isStr(i.chief.name) && [i.chief.ability, i.chief.loyalty, i.chief.ambition, i.chief.since].every(isNum)
+    && (i.brief === null || (isDict(i.brief) && [i.brief.month, i.brief.support, i.brief.coup, i.brief.threat].every(isNum))))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))

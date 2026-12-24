@@ -1,0 +1,817 @@
+[
+  {
+    "id": "dlc-intel-law-001",
+    "title": "情報局擴編",
+    "category": "security",
+    "tier": "law",
+    "description": "增加情報局的預算與員額，能力慢慢提高，每月多花一點國庫。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "看得清楚，才不會被突襲。",
+      "oppose": "錢給了情報局，就再也看不到去哪了。"
+    },
+    "scene": "surveillance",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "expand",
+      "intelCapacity": 5
+    }
+  },
+  {
+    "id": "dlc-intel-reform-001",
+    "title": "通訊監察法修法",
+    "category": "security",
+    "tier": "reform",
+    "description": "放寬監聽的門檻，情報局不必每次都向法院聲請。能力上升，監督降一級。",
+    "implementationMonths": 3,
+    "effects": {
+      "liberty": -4,
+      "checks": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "youth": -2,
+      "middle": -1,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "詐騙和間諜都在用手機。",
+      "oppose": "今天聽間諜，明天聽記者。"
+    },
+    "scene": "surveillance",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "wiretap",
+      "intelCapacity": 6,
+      "oversight": 0
+    }
+  },
+  {
+    "id": "dlc-intel-law-002",
+    "title": "網路實名制",
+    "category": "security",
+    "tier": "law",
+    "description": "社群帳號必須綁定身分證。國內監控更容易，網路上的言論變少。",
+    "implementationMonths": 2,
+    "effects": {
+      "liberty": -5,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "youth": -3,
+      "middle": -1,
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "匿名帳號就是假訊息的溫床。",
+      "oppose": "沒有匿名，就沒有吹哨者。"
+    },
+    "scene": "media",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "realname",
+      "intelCapacity": 3,
+      "intelExposure": 5
+    }
+  },
+  {
+    "id": "dlc-intel-reform-002",
+    "title": "解密檔案法",
+    "category": "institution",
+    "tier": "reform",
+    "description": "情報檔案滿三十年自動解密。首長手上的檔案越來越少，曝光風險下降，舊案可能被翻出來。",
+    "implementationMonths": 3,
+    "effects": {
+      "trust": 3,
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "public": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "歷史屬於人民。",
+      "oppose": "解密的不只是檔案，還有傷口。"
+    },
+    "scene": "court",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "declassify",
+      "files": -15,
+      "intelExposure": -10
+    }
+  },
+  {
+    "id": "dlc-intel-law-003",
+    "title": "檢舉人保護法",
+    "category": "institution",
+    "tier": "law",
+    "description": "保護揭露機關違法的公務員。吹哨者更敢站出來，情報局的自主程度下降。",
+    "implementationMonths": 2,
+    "effects": {
+      "checks": 3,
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "說真話的人不該被關。",
+      "oppose": "情報機關需要保密，不需要內鬼。"
+    },
+    "scene": "court",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "whistle",
+      "autonomy": -8
+    }
+  },
+  {
+    "id": "dlc-intel-law-004",
+    "title": "關鍵基礎設施防護法",
+    "category": "security",
+    "tier": "law",
+    "description": "電網、水庫與通訊業者要通報資安事件，情報局協助防護。能力與穩定上升。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -2,
+      "stability": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "business": -1,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "斷電一天，損失比預算多十倍。",
+      "oppose": "企業又多一份報表要填。"
+    },
+    "scene": "energy",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "infra",
+      "intelCapacity": 3
+    }
+  },
+  {
+    "id": "dlc-intel-law-005",
+    "title": "情報首長任期限制",
+    "category": "institution",
+    "tier": "law",
+    "description": "情報首長一任四年、不得連任。自主程度升得比較慢，檔案不會一直累積在同一個人手上。",
+    "implementationMonths": 1,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "權力不能放在同一個人手上太久。",
+      "oppose": "剛熟悉業務就要換人。"
+    },
+    "scene": "institution",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "term",
+      "autonomy": -5
+    }
+  },
+  {
+    "id": "dlc-intel-reform-003",
+    "title": "國會情報委員會",
+    "category": "institution",
+    "tier": "reform",
+    "description": "國會設立常設的情報委員會，情報局的預算與行動要定期報告。監督升到第二級。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 5,
+      "trust": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "middle": 2,
+      "youth": 1,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "秘密不代表不受監督。",
+      "oppose": "委員會的人會把機密洩給媒體。"
+    },
+    "scene": "vote",
+    "dlc": "intel",
+    "act": {
+      "oversight": 2,
+      "autonomy": -10,
+      "intelExposure": -10
+    }
+  },
+  {
+    "id": "dlc-intel-reform-004",
+    "title": "法院令狀制度",
+    "category": "institution",
+    "tier": "reform",
+    "description": "所有國內監控都要事先取得法院令狀。監督升到最高的第三級，國內監控幾乎做不了。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 6,
+      "liberty": 3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -4
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 2,
+      "public": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "沒有令狀，誰都不能被監聽。",
+      "oppose": "等法官簽完，犯人早就跑了。"
+    },
+    "scene": "court",
+    "dlc": "intel",
+    "act": {
+      "oversight": 3,
+      "autonomy": -15,
+      "intelExposure": -15
+    }
+  },
+  {
+    "id": "dlc-intel-law-006",
+    "title": "情報預算保密",
+    "category": "security",
+    "tier": "law",
+    "description": "情報局的預算改成機密，國會只能看總數。曝光風險降低，監督降一級。",
+    "implementationMonths": 1,
+    "effects": {
+      "checks": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "公開預算，就是公開我們的能力。",
+      "oppose": "看不到的預算，最容易被濫用。"
+    },
+    "scene": "surveillance",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "secret",
+      "oversight": 0,
+      "autonomy": 5
+    }
+  },
+  {
+    "id": "dlc-intel-law-007",
+    "title": "反滲透法",
+    "category": "security",
+    "tier": "law",
+    "description": "禁止接受境外敵對勢力的指示或資助從事政治活動。外國介入下降，自由也下降。",
+    "implementationMonths": 2,
+    "effects": {
+      "liberty": -3,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -2,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "民主不能被外國人買走。",
+      "oppose": "定義模糊的法律，最後用來抓誰？"
+    },
+    "scene": "vote",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "antiinfil",
+      "intelCapacity": 2
+    }
+  },
+  {
+    "id": "dlc-intel-law-008",
+    "title": "情報人員專業化",
+    "category": "education",
+    "tier": "law",
+    "description": "分析人員改用公開考試與專業訓練，不再靠人情進用。報告準確度上升。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "情報是專業，不是酬庸。",
+      "oppose": "老情報員的經驗學校教不來。"
+    },
+    "scene": "classroom",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "pro",
+      "accuracy": 5
+    }
+  },
+  {
+    "id": "dlc-intel-reform-005",
+    "title": "分析與行動分家",
+    "category": "institution",
+    "tier": "reform",
+    "description": "把情報分析和秘密行動拆成兩個單位，分析的人不必替行動背書。準確度上升，能力小降。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "球員不能兼裁判。",
+      "oppose": "拆成兩半，誰都做不好。"
+    },
+    "scene": "institution",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "split",
+      "accuracy": 6,
+      "intelCapacity": -4
+    }
+  },
+  {
+    "id": "dlc-intel-law-009",
+    "title": "紅隊評估制度",
+    "category": "institution",
+    "tier": "law",
+    "description": "重大評估都要有一組人專門唱反調。改寫報告留下的偏差消得比較快。",
+    "implementationMonths": 1,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有人唱反調，才不會集體犯錯。",
+      "oppose": "開會開到天荒地老。"
+    },
+    "scene": "institution",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "redteam",
+      "politicized": -1
+    }
+  },
+  {
+    "id": "dlc-intel-reform-006",
+    "title": "數位監控中心",
+    "category": "security",
+    "tier": "reform",
+    "description": "整合路口監視器、電信與金流資料。能力大增，但檔案累積得更快，曝光風險也更高。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -4,
+      "liberty": -4,
+      "stability": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "youth": -3,
+      "middle": -1,
+      "public": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "犯罪無所遁形。",
+      "oppose": "老大哥在看著你。"
+    },
+    "scene": "surveillance",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "digital",
+      "intelCapacity": 8,
+      "intelExposure": 8
+    }
+  },
+  {
+    "id": "dlc-intel-law-010",
+    "title": "線民獎金制度",
+    "category": "security",
+    "tier": "law",
+    "description": "提供檢舉與線報的獎金。能力上升，鄰里之間開始互相懷疑。",
+    "implementationMonths": 1,
+    "effects": {
+      "treasury": -1,
+      "trust": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "人民是最好的眼睛。",
+      "oppose": "這是在鼓勵告密。"
+    },
+    "scene": "surveillance",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "informants",
+      "intelCapacity": 4,
+      "intelExposure": 4
+    }
+  },
+  {
+    "id": "dlc-intel-law-011",
+    "title": "情報首長國會聽證",
+    "category": "institution",
+    "tier": "law",
+    "description": "情報首長每年要到國會公開聽證。自主程度下降，首長的忠誠也受考驗。",
+    "implementationMonths": 1,
+    "effects": {
+      "checks": 3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓人民知道情報局在做什麼。",
+      "oppose": "公開聽證就是把機密講給敵人聽。"
+    },
+    "scene": "vote",
+    "dlc": "intel",
+    "act": {
+      "intelFlag": "hearing",
+      "autonomy": -6,
+      "loyalty": -5
+    }
+  },
+  {
+    "id": "dlc-intel-measure-001",
+    "title": "撤換情報首長",
+    "category": "institution",
+    "tier": "measure",
+    "description": "請現任情報首長退休，換一位新人。新首長要時間建立人脈，檔案歸零。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "換個人，換個風氣。",
+      "oppose": "他知道的事情，會跟著他一起走嗎？"
+    },
+    "scene": "institution",
+    "dlc": "intel",
+    "act": {
+      "newChief": 1,
+      "autonomy": -10
+    }
+  },
+  {
+    "id": "dlc-intel-measure-002",
+    "title": "年度威脅評估公開版",
+    "category": "security",
+    "tier": "measure",
+    "description": "每年公開一份去除機密的威脅評估。準確度上升，因為分析的人知道會被檢驗。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "公開評估，大家一起判斷。",
+      "oppose": "敵人也會讀。"
+    },
+    "scene": "surveillance",
+    "dlc": "intel",
+    "act": {
+      "accuracy": 3,
+      "politicized": -1
+    }
+  },
+  {
+    "id": "dlc-intel-measure-003",
+    "title": "刪除舊監控檔案",
+    "category": "security",
+    "tier": "measure",
+    "description": "銷毀多年前的監控紀錄。曝光風險下降，但被說是在湮滅證據。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": -2,
+      "trust": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "舊檔案只會傷害無辜的人。",
+      "oppose": "燒掉的是證據。"
+    },
+    "scene": "surveillance",
+    "dlc": "intel",
+    "act": {
+      "files": -20,
+      "intelExposure": -15
+    }
+  },
+  {
+    "id": "dlc-intel-measure-004",
+    "title": "退休情報人員保密協議",
+    "category": "security",
+    "tier": "measure",
+    "description": "要求退休的情報人員簽署終身保密協議，出書前要送審。曝光風險下降。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國家機密沒有退休的一天。",
+      "oppose": "回憶錄也要審查？"
+    },
+    "scene": "court",
+    "dlc": "intel",
+    "act": {
+      "intelExposure": -8
+    }
+  },
+  {
+    "id": "dlc-intel-measure-005",
+    "title": "情報局對外招募",
+    "category": "security",
+    "tier": "measure",
+    "description": "在大學與科技業公開招募分析人才。能力小幅上升。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "最好的人才不該只去科技業。",
+      "oppose": "年輕人進去就出不來了。"
+    },
+    "scene": "classroom",
+    "dlc": "intel",
+    "act": {
+      "intelCapacity": 3
+    }
+  },
+  {
+    "id": "dlc-intel-law-012",
+    "title": "情報首長忠誠考核",
+    "category": "security",
+    "tier": "law",
+    "description": "每年由總理府考核情報首長。首長比較聽話，但報告也比較會迎合上意。",
+    "implementationMonths": 1,
+    "effects": {
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "情報首長要對民選政府負責。",
+      "oppose": "考核的是忠誠，不是專業。"
+    },
+    "scene": "institution",
+    "dlc": "intel",
+    "act": {
+      "loyalty": 10,
+      "politicized": 1,
+      "ambition": -5
+    }
+  },
+  {
+    "id": "dlc-intel-reform-007",
+    "title": "情報機關轉型正義",
+    "category": "institution",
+    "tier": "reform",
+    "description": "公開威權時期情報機關的監控名單，向受害者道歉與賠償。自主程度大降，檔案歸檔公開。",
+    "implementationMonths": 4,
+    "effects": {
+      "trust": 4,
+      "stability": -2,
+      "treasury": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -4
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "public": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不面對過去，就沒有未來。",
+      "oppose": "翻舊帳只會撕裂社會。"
+    },
+    "scene": "court",
+    "dlc": "intel",
+    "act": {
+      "autonomy": -15,
+      "files": -25
+    }
+  }
+]

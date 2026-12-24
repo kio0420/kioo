@@ -902,7 +902,7 @@ async function main() {
   check((/你贏了/.test(night) ? /第 2 年 2 月月報/ : /政府模擬器/).test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
   clean(p, 'government-sim');
 
-  // ---- government simulator: the diplomacy, arms, office and war DLCs and the new leaders and scenarios, on the same 375 px phone
+  // ---- government simulator: the diplomacy, arms, office, war and intelligence DLCs and the new leaders and scenarios, on the same 375 px phone
   p = await page();
   await p.setViewportSize({ width: 375, height: 740 });
   await p.goto(base + 'government-sim/');
@@ -910,11 +910,12 @@ async function main() {
   check((await p.locator('[data-option="diplomat"]').count()) === 1 && (await p.locator('[data-option="isolation"]').count()) === 1, 'government-sim: new leaders and scenarios on the first step');
   await p.click('[data-option="diplomat"]');
   for (let i = 0; i < 3; i++) await p.click('.bar .primary');
-  check(/可以玩/.test(await p.innerText('#dlc-diplomacy')) && /可以玩/.test(await p.innerText('#dlc-war')) && /製作中/.test(await p.innerText('#dlc-culture')), 'government-sim: built DLCs are marked playable, the rest as in progress');
+  check(/可以玩/.test(await p.innerText('#dlc-diplomacy')) && /可以玩/.test(await p.innerText('#dlc-war')) && /可以玩/.test(await p.innerText('#dlc-intel')) && /製作中/.test(await p.innerText('#dlc-culture')), 'government-sim: built DLCs are marked playable, the rest as in progress');
   await p.click('#dlc-diplomacy');
   await p.click('#dlc-arms');
   await p.click('#dlc-office');
   await p.click('#dlc-war');
+  await p.click('#dlc-intel');
   await p.click('#start-game');
   if (await p.locator('#start-game').count()) await p.click('#start-game');
   while (await p.locator('#event').count()) await p.locator('#event .choices button').first().click();
@@ -932,9 +933,14 @@ async function main() {
   check(await p.locator('#office-panel').isVisible(), 'government-sim: the office panel sits under the cabinet');
   await p.click('#office-speech');
   check(await p.locator('#office-fund').isDisabled(), 'government-sim: a one-level office has one move a month');
-  check((await wide()) <= 375, 'government-sim: the office panel fits a phone');
+  check(await p.locator('#intel-panel').isVisible(), 'government-sim: the intelligence panel sits under the cabinet');
+  await p.click('#intel-forecast');
+  await p.click('#intel-counter');
+  check(await p.locator('#intel-graft').isDisabled(), 'government-sim: the intelligence bureau has two moves a month');
+  check((await wide()) <= 375, 'government-sim: the office and intelligence panels fit a phone');
   await p.click('#tab-bills');
   check((await p.locator('.card .dlc-tag').count()) > 0, 'government-sim: diplomacy cards show up among the proposals');
+  check((await p.locator('.card .intel-note').count()) > 0, 'government-sim: the forecast shows hidden effects on the cards');
   clean(p, 'government-sim diplomacy');
 
   // ---- government simulator beta (desktop only): keyboard, windows, a vote and the monthly report at 1440 × 900

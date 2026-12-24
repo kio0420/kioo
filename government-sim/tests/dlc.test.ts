@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   armsAct, armsBlock, armsOf, coupFactor, createGame, dip, drawProposals, eventChoices, LEADER_IDS, LEADERS, NEIGHBORS, officeAct, officeBlock, officeDrag, officeMoves, officeOf, officeVotes,
   opOdds, resolveEvent, SCENARIO_IDS, SCENARIOS, sendEnvoy, settleMonth, signal, totalForce,
-  campaignEffect, createNation, electionDelay, endWar, foeEstimate, nationOf, startWar, talksOdds, warAct, warBlock, warCoupFactor, warOf,
+  campaignEffect, createNation, electionDelay, forecasting, intelAct, intelBlock, intelCoupFactor, intelOf, oversightBlock, replaceChief, rewriteBrief, setOversight, transparency, endWar, foeEstimate, nationOf, startWar, talksOdds, warAct, warBlock, warCoupFactor, warOf,
 } from '../src/engine';
 import type { DlcEvent, GameState, News, Policy } from '../src/engine';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS } from '../src/ui/content';
@@ -442,6 +442,100 @@ describe('對外戰爭', () => {
       startWar(state, 'claim', 3, news());
       for (let m = 0; m < 48 && !state.outcome; m++) {
         if (warOf(state).war && !warBlock(state, 'talks') && m % 6 === 5) state = warAct(state, 'talks');
+        state = play(state, 1, POLICIES, (_s, cards) => cards.filter((p) => p.dlc).concat(cards.filter((p) => !p.dlc)).slice(0, 4));
+      }
+      for (const s of Object.values(state.stats)) expect(Number.isFinite(s)).toBe(true);
+      state = drawProposals(state, POLICIES);
+      if (!state.outcome) expect(parseSave(serialize({ state, report: null, phase: 'choose' }), POLICY_IDS)?.state).toEqual(JSON.parse(JSON.stringify(state)));
+    }
+  });
+});
+
+describe('情報及調查局', () => {
+  const game = (dlc: DlcEvent['dlc'][] = ['intel'], seed = 31) => createGame({ seed, politics: true, dlc });
+
+  it('每月兩項行動，監督到國會委員會以上只剩一項；法院令狀下不能國內監控', () => {
+    let state = game();
+    state = intelAct(state, 'foreign');
+    expect(intelBlock(state, 'foreign')).toBe('used');
+    state = intelAct(state, 'forecast');
+    expect(intelBlock(state, 'graft')).toBe('moves');
+    expect(forecasting(state)).toBe(true);
+    const strict = game();
+    intelOf(strict).oversight = 3;
+    expect(intelBlock(strict, 'domestic')).toBe('oversight');
+    expect(intelBlock(strict, 'opposition')).toBe('oversight');
+    expect(intelBlock(strict, 'counter')).toBeNull();
+  });
+
+  it('境外情蒐讓看得更清楚；國內監控降低政變機率，也花自由與曝光', () => {
+    const state = game();
+    const before = transparency(state);
+    const seen = intelAct(state, 'foreign');
+    expect(transparency(seen)).toBeGreaterThan(before);
+    const watched = intelAct(state, 'domestic');
+    expect(intelCoupFactor(watched)).toBeLessThan(intelCoupFactor(state));
+    expect(watched.stats.liberty).toBeLessThan(state.stats.liberty);
+    expect(intelOf(watched).exposure).toBeGreaterThan(intelOf(state).exposure);
+  });
+
+  it('退回報告：信任小升，之後的準確度下降，同一份報告只能改一次', () => {
+    let state = play(game(), 1);
+    const accuracy = intelOf(state).accuracy;
+    state = rewriteBrief(state);
+    expect(() => rewriteBrief(state)).toThrow();
+    for (let m = 0; m < 3; m++) state = rewriteBrief(play(state, 1));
+    expect(intelOf(state).politicized).toBeGreaterThan(3);
+    state = play(state, 6);
+    expect(intelOf(state).accuracy).toBeLessThan(accuracy);
+  });
+
+  it('監督每半年調一次；撤換首長檔案歸零', () => {
+    let state = game();
+    state.politics!.capital = 10;
+    state = setOversight(state, 1);
+    expect(intelOf(state).oversight).toBe(2);
+    expect(oversightBlock(state, 1)).toBe('wait');
+    intelOf(state).files = 30;
+    intelOf(state).autonomy = 50;
+    state = replaceChief(state);
+    expect(intelOf(state).files).toBe(10);
+    expect(intelOf(state).autonomy).toBe(35);
+    expect(intelOf(state).chief.since).toBe(state.month);
+  });
+
+  it('情報透明度發布給戰爭：敵情估計區間變窄', () => {
+    const state = game(['intel', 'war']);
+    state.ext!.signals.transparency = 90;
+    startWar(state, 'status', 3, []);
+    const [lo, hi] = foeEstimate(state);
+    expect(hi - lo).toBeLessThan(20);
+  });
+
+  it('情報局的每則事件都能處理，文字與選項數量一致', () => {
+    const ids = ['whistle', 'blunder', 'files', 'double', 'deepstate', 'bugged', 'expel', 'tapping', 'concept', 'ultra', 'plot', 'shooter', 'archives'];
+    for (const id of ids) {
+      const state = game(['diplomacy', 'war', 'arms', 'intel', 'office']);
+      if (id === 'ultra') startWar(state, 'status', 3, []);
+      const event: DlcEvent = { kind: 'dlc', dlc: 'intel', id, ...(id === 'expel' ? { place: 'north' } : id === 'files' ? { place: '金載德' } : {}) };
+      state.politics!.events = [event];
+      const choices = eventChoices(state, event, INCIDENTS);
+      expect(choices.length).toBeGreaterThanOrEqual(2);
+      expect(dlcEventText(state, event).choices.length).toBe(choices.length);
+      for (const c of choices) {
+        const next = resolveEvent(state, 0, c.id, INCIDENTS);
+        expect(dlcSource(`dlc-intel-${id}-${c.id}`)).toBeTruthy();
+        if (id === 'concept') expect(next.ext!.war!.war?.front).toBe(-15);
+      }
+    }
+    for (const id of ['counter-hit', 'counter-miss', 'foreign', 'graft-hit', 'graft-miss', 'exposed']) expect(dlcNewsText('intel', id, '').title).not.toBe('情報及調查局');
+  });
+
+  it('五個 DLC 一起開，每月都用情報行動，玩滿四年都正常，存檔讀得回來', () => {
+    for (const seed of [5, 6]) {
+      let state = game(['diplomacy', 'war', 'arms', 'intel', 'office'], seed);
+      for (let m = 0; m < 48 && !state.outcome; m++) {
+        for (const op of ['counter', 'graft', 'foreign'] as const) if (!intelBlock(state, op)) state = intelAct(state, op);
         state = play(state, 1, POLICIES, (_s, cards) => cards.filter((p) => p.dlc).concat(cards.filter((p) => !p.dlc)).slice(0, 4));
       }
       for (const s of Object.values(state.stats)) expect(Number.isFinite(s)).toBe(true);
