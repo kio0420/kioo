@@ -652,6 +652,34 @@ async function main() {
     clean(p, `${name} analysis`);
   }
 
+  // ---- library (燃燒書庫): pick books, read one, download one file or a ZIP of several
+  p = await page();
+  await p.setViewportSize({ width: 360, height: 740 });
+  await p.goto(base + 'library/');
+  await p.waitForSelector('[data-id] .cover');
+  const nBooks = await p.locator('[data-id]').count();
+  check(nBooks >= 5 && await p.isHidden('#tray'), `library: books on the shelf, nothing picked (${nBooks})`);
+  check(await p.evaluate(() => document.documentElement.scrollWidth) <= 360, 'library: no sideways scroll at 360 px');
+  await p.click('[data-id="rails-of-empire"] .pick');
+  const [libOne] = await Promise.all([p.waitForEvent('download'), p.click('#get')]);
+  check(libOne.suggestedFilename() === 'rails-of-empire-SPEC.md' &&
+    fs.readFileSync(await libOne.path()).equals(fs.readFileSync(path.join(ROOT, 'library/books/rails-of-empire.md'))), 'library: one book downloads as its .md file');
+  await p.click('#all');
+  const [libZip] = await Promise.all([p.waitForEvent('download'), p.click('#get')]);
+  const lz = path.join(tmp, 'library.zip');
+  await libZip.saveAs(lz);
+  // Python's zipfile checks the directory and every CRC
+  const lzNames = JSON.parse(require('child_process').execFileSync('python3', ['-I', '-c',
+    'import sys,json,zipfile;z=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None;print(json.dumps(z.namelist()))', lz], { encoding: 'utf8' }));
+  check(lzNames.length === nBooks && lzNames.includes('chokepoint-lab/SPEC.md'), `library: ZIP holds every picked book (${lzNames.length})`);
+  await p.click('[data-id="taiwan-transport-atlas"] .cover');
+  await p.waitForSelector('#r-text h2');
+  check(p.url().endsWith('#taiwan-transport-atlas') && (await p.locator('#r-text table').count()) > 5 && await p.isVisible('#r-copy'), 'library: a book opens with its text, tables and first prompt');
+  check(await p.evaluate(() => document.querySelector('.book-open').scrollWidth) <= 360, 'library: open book has no sideways scroll at 360 px');
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(() => !document.querySelector('#reader').open && !location.hash);
+  clean(p, 'library');
+
   // ---- horoscope (星象日報): 360 px without sideways scroll, keyboard, reduced motion,
   // birth chart computed offline with no network request, same results after a reload
   p = await page();

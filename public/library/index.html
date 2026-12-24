@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>燃燒書庫｜kioo</title>
+<meta name="description" content="等著開工的專案設計書。翻開來讀，選幾本，下載帶走。">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>燃燒書庫</h1>
+    <p>等著開工的專案，一本一份設計書。翻開來讀，選幾本，丟給 Claude Code 燒。</p>
+  </div>
+  <a class="home" href="../">回站台總覽</a>
+</header>
+
+<main>
+  <p id="error" class="error" hidden>書單載入失敗，請重新整理再試一次。</p>
+  <ul id="shelf" class="shelf" aria-label="專案設計書">
+    <li id="stove" class="slot stove">
+      <div class="stand">
+        <svg viewBox="0 0 200 290" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="iron" x2="1"><stop stop-color="#4c4247"/><stop offset="1" stop-color="#231c21"/></linearGradient>
+            <radialGradient id="glow" cy=".9" r=".9"><stop stop-color="#ffb347"/><stop offset=".6" stop-color="#b3361b"/><stop offset="1" stop-color="#4a120d"/></radialGradient>
+            <clipPath id="door"><rect x="48" y="148" width="104" height="84" rx="10"/></clipPath>
+          </defs>
+          <path d="M84 0h32v108H84z" fill="url(#iron)"/><path d="M78 40h44v9H78zM78 98h44v10H78z" fill="#5d5157"/>
+          <path d="M40 262h16l-6 28H36zM144 262h16l4 28h-14z" fill="#1a1418"/>
+          <path d="M22 118Q24 108 34 108H166Q176 108 178 118V128H22Z" fill="#5d5157"/>
+          <path d="M28 128H172V254Q172 266 160 266H40Q28 266 28 254Z" fill="url(#iron)"/>
+          <rect x="40" y="140" width="120" height="100" rx="15" fill="#6b5e63"/>
+          <rect x="48" y="148" width="104" height="84" rx="10" fill="url(#glow)"/>
+          <g clip-path="url(#door)">
+            <g id="fire">
+              <path class="f1" d="M62 234C50 204 74 198 72 172C90 184 88 196 96 200C100 184 94 170 106 156C112 182 134 188 126 208C134 204 134 196 134 190C148 206 144 226 138 234Z" fill="#f2622a"/>
+              <path class="f2" d="M74 234C66 214 82 208 82 192C94 202 96 212 100 212C104 202 102 194 108 184C112 202 128 210 122 234Z" fill="#ffab3d"/>
+              <path class="f3" d="M86 234C82 222 94 216 96 206C106 214 114 222 110 234Z" fill="#fff0b3"/>
+            </g>
+            <path d="M54 224l84 10v10H54z" fill="#5b2c17"/><path d="M146 222l-84 12v10h84z" fill="#7b4122"/>
+          </g>
+          <path d="M100 148v84M48 190h104" stroke="#6b5e63" stroke-width="5"/>
+          <circle cx="160" cy="190" r="6" fill="#d9a441"/><path d="M60 250h80" stroke="#1a1418" stroke-width="4" stroke-dasharray="10 5"/>
+        </svg>
+      </div>
+      <div class="label">
+        <strong id="fire-note">爐火還小</strong>
+        <span>選越多本，火越旺。</span>
+        <button id="all" type="button" class="pick">全部選取</button>
+      </div>
+    </li>
+  </ul>
+  <noscript>
+    <ul class="plain">
+      <li><a href="books/taiwan-transport-atlas.md" download>台灣交通百年互動地圖</a></li>
+      <li><a href="books/route-politics-sim.md" download>路線政治模擬器</a></li>
+      <li><a href="books/rails-of-empire.md" download>鐵路與帝國</a></li>
+      <li><a href="books/transport-pledge-tracker.md" download>交通政見追蹤平台</a></li>
+      <li><a href="books/chokepoint-lab.md" download>全球咽喉航道推演</a></li>
+    </ul>
+  </noscript>
+</main>
+
+<div id="tray" class="tray" hidden>
+  <p id="tray-text" aria-live="polite"></p>
+  <button id="clear" type="button" class="quiet">清除</button>
+  <button id="get" type="button" class="solid">下載</button>
+</div>
+
+<dialog id="reader" aria-labelledby="r-title">
+  <div class="book-open">
+    <aside id="r-side">
+      <img id="r-cover" alt="" width="200" height="290">
+      <div class="r-meta">
+        <h2 id="r-title"></h2>
+        <p id="r-line"></p>
+        <p id="r-facts" class="facts"></p>
+      </div>
+      <div class="acts">
+        <a id="r-get" class="solid" download>下載這本</a>
+        <button id="r-pick" type="button" class="pick"></button>
+        <button id="r-copy" type="button" class="quiet">複製第一則指令</button>
+      </div>
+      <nav id="r-toc" aria-label="目錄"></nav>
+    </aside>
+    <article id="r-text" tabindex="0" aria-label="設計書全文"></article>
+    <button id="r-close" type="button" aria-label="合上書">✕</button>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
