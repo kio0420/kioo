@@ -58,6 +58,13 @@ jobs:
       - name: Vote coverage check (which plenary meetings have no parsed votes)
         if: github.event_name != 'schedule' && steps.votes.outcome == 'success'
         run: python3 -I legislative/pipeline/coverage.py --term 11 || echo "::warning::coverage check failed"
+      - name: M7 past terms 8-10 (built once; the schedule only fills in what is missing)
+        id: history
+        run: python3 -I legislative/pipeline/history.py --terms 8 9 10 ${{ github.event_name == 'schedule' && '--if-missing' || '' }}
+        continue-on-error: true
+      - name: Vote coverage for past terms
+        if: github.event_name != 'schedule' && steps.history.outcome == 'success'
+        run: for t in 8 9 10; do python3 -I legislative/pipeline/coverage.py --term $t || echo "::warning::coverage $t failed"; done
       - name: Commit changed data
         env:
           GH_TOKEN: ${{ github.token }}
