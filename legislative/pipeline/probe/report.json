@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-24T01:21:05+00:00",
+ "generatedAt": "2026-12-24T09:41:03+00:00",
  "base": "https://ly.govapi.tw/v2",
- "requests": 89,
+ "requests": 90,
  "results": [
   {
    "label": "root",
@@ -3894,7 +3894,7 @@
       ],
       "未開會日期": [],
       "開會日期依據": "AI逐字稿",
-      "更新時間": "2026-12-24T09:16:51+08:00"
+      "更新時間": "2026-12-24T17:37:05+08:00"
      },
      "會議資料": [
       {
@@ -4202,7 +4202,7 @@
    "url": "https://ly.govapi.tw/v2/meets?%E5%B1%86=11&limit=5",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 41580,
+   "bytes": 41762,
    "topKeys": [
     "total",
     "total_page",
@@ -4215,7 +4215,7 @@
     "supported_filter_fields"
    ],
    "meta": {
-    "total": 2661,
+    "total": 2665,
     "total_page": 533,
     "page": 1,
     "limit": 5,
@@ -4347,7 +4347,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T09:16:51+08:00"
+      "更新時間": "2026-12-24T17:37:05+08:00"
      },
      "會議資料": [
       {
@@ -4497,7 +4497,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T09:16:51+08:00"
+      "更新時間": "2026-12-24T17:37:05+08:00"
      },
      "會議資料": [
       {
@@ -4771,7 +4771,7 @@
       "實際開會日期": null,
       "未開會日期": null,
       "開會日期依據": null,
-      "更新時間": "2026-12-24T09:16:51+08:00"
+      "更新時間": "2026-12-24T17:37:05+08:00"
      },
      "會議資料": [
       {
@@ -4923,7 +4923,7 @@
       ],
       "未開會日期": [],
       "開會日期依據": "AI逐字稿",
-      "更新時間": "2026-12-24T09:13:05+08:00"
+      "更新時間": "2026-12-24T15:13:16+08:00"
      },
      "會議資料": [
       {
@@ -5098,8 +5098,8 @@
     "supported_filter_fields"
    ],
    "meta": {
-    "total": 2547,
-    "total_page": 510,
+    "total": 2552,
+    "total_page": 511,
     "page": 1,
     "limit": 5,
     "filter": {},
@@ -5138,23 +5138,23 @@
    "sample": [
     {
      "卷": 115,
-     "期": 93,
-     "冊別": 3,
-     "發布日期": "2026-12-23",
-     "公報編號": "1159303"
+     "期": 94,
+     "冊別": 5,
+     "發布日期": "2026-12-24",
+     "公報編號": "1159405"
     },
     {
      "卷": 115,
-     "期": 93,
-     "冊別": 2,
-     "發布日期": "2026-12-23",
-     "公報編號": "1159302"
+     "期": 94,
+     "冊別": 4,
+     "發布日期": "2026-12-24",
+     "公報編號": "1159404"
     }
    ]
   },
   {
    "label": "one gazette /gazette/{i}",
-   "url": "https://ly.govapi.tw/v2/gazette/1159303",
+   "url": "https://ly.govapi.tw/v2/gazette/1159405",
    "status": 200,
    "contentType": "application/json",
    "bytes": 351,
@@ -5170,12 +5170,12 @@
    "count": 1,
    "fields": {},
    "sample": [
-    "1159303"
+    "1159405"
    ]
   },
   {
    "label": "one gazette /gazettes/{i}",
-   "url": "https://ly.govapi.tw/v2/gazettes/1159303",
+   "url": "https://ly.govapi.tw/v2/gazettes/1159405",
    "status": 200,
    "contentType": "application/json",
    "bytes": 351,
@@ -5191,15 +5191,15 @@
    "count": 1,
    "fields": {},
    "sample": [
-    "1159303"
+    "1159405"
    ]
   },
   {
    "label": "gazette agendas /gazette/{i}/agendas",
-   "url": "https://ly.govapi.tw/v2/gazette/1159303/agendas",
+   "url": "https://ly.govapi.tw/v2/gazette/1159405/agendas",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 6310,
+   "bytes": 1877,
    "topKeys": [
     "total",
     "total_page",
@@ -5212,13 +5212,13 @@
     "supported_filter_fields"
    ],
    "meta": {
-    "total": 4,
+    "total": 1,
     "total_page": 1,
     "page": 1,
     "limit": 100,
     "filter": {
      "公報編號": [
-      "1159303"
+      "1159405"
      ]
     },
     "sort": [
@@ -5239,7 +5239,7 @@
     ]
    },
    "listKey": "gazetteagendas",
-   "count": 4,
+   "count": 1,
    "fields": {
     "公報議程編號": [
      "str"
@@ -5257,7 +5257,7 @@
      "int"
     ],
     "會期": [
-     "int"
+     "NoneType"
     ],
     "會次": [
      "NoneType"
@@ -5287,7 +5287,7 @@
      "list"
     ],
     "屆別期別篩選條件": [
-     "str"
+     "NoneType"
     ],
     "公報編號": [
      "int"
@@ -5310,81 +5310,41 @@
    },
    "sample": [
     {
-     "公報議程編號": "1159303_00001",
+     "公報議程編號": "1159405_00001",
      "卷": 115,
-     "期": 93,
-     "冊別": 3,
+     "期": 94,
+     "冊別": 5,
      "屆": 11,
-     "會期": 6,
+     "會期": null,
      "會次": null,
      "臨時會會次": null,
      "目錄編號": 1,
      "類別代碼": 3,
      "會議日期": [
-      "2026-12-02"
-     ],
-     "案由": "社會福利及衛生環境委員會第8次會議一、繼續審查中華民國116年度中央政府總預算案關於勞動部主管預算（公務及非營業特種基金預算）。二、繼續審查勞動部函送財團法人職業災害預防及重建中心116年度預算書案（前接第二冊）",
-     "起始頁碼": 1,
-     "結束頁碼": 398,
-     "doc檔案下載位置": [
-      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00002.doc"
-     ],
-     "屆別期別篩選條件": "1106",
-     "公報編號": 1159303,
-     "source": "ppg公報網頁",
-     "section": "社會福利及衛生環境委員會",
-     "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/93/03/details",
-     "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/93/LCIDC01_1159303.pdf",
-     "處理後公報網址": [
-      {
-       "type": "html",
-       "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00002/html"
-      },
-      {
-       "type": "tikahtml",
-       "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00002/tikahtml"
-      },
-      "…(+2 items)"
-     ]
-    },
-    {
-     "公報議程編號": "1159303_00002",
-     "卷": 115,
-     "期": 93,
-     "冊別": 3,
-     "屆": 11,
-     "會期": 6,
-     "會次": null,
-     "臨時會會次": null,
-     "目錄編號": 2,
-     "類別代碼": 3,
-     "會議日期": [
       "2026-12-03"
      ],
-     "案由": "修憲委員會公聽會（第7場）一、立法委員選制、席次與選區劃分應否調整？如何落實原住民族代表權保障？二、如何設計總統、行政與立法之憲法職權範圍與互動模式，以避免憲政僵局，並符合憲法權力分立原則",
-     "起始頁碼": 399,
-     "結束頁碼": 446,
+     "案由": "一、繼續審查116年度中央政府總預算案關於國防部主管收支公開及機密部分（不含國家安全局部分）（處理）。二、繼續審查116年度中央政府總預算案附屬單位預算關於國防部主管非營業基金：（處理）(一)作業基金：1.國軍生產及服務作業基金。2.國軍老舊眷村改建基金。3.國防醫學大學軍事教育基金。(二)資本計畫基金─國軍營舍及設施…(+29)",
+     "起始頁碼": 1,
+     "結束頁碼": 224,
      "doc檔案下載位置": [
-      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00003.doc"
+      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/94/LCIDC01_1159405_00002.doc"
      ],
-     "屆別期別篩選條件": "1106",
-     "公報編號": 1159303,
+     "屆別期別篩選條件": null,
+     "公報編號": 1159405,
      "source": "ppg公報網頁",
-     "section": "修憲委員會",
-     "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/93/03/details",
-     "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/93/LCIDC01_1159303.pdf",
+     "section": "外交及國防委員會",
+     "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/94/05/details",
+     "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/94/LCIDC01_1159405.pdf",
      "處理後公報網址": [
       {
        "type": "html",
        "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00003/html"
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159405_00002/html"
       },
       {
        "type": "tikahtml",
        "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00003/tikahtml"
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159405_00002/tikahtml"
       },
       "…(+2 items)"
      ]
@@ -5393,10 +5353,10 @@
   },
   {
    "label": "gazette agendas /gazettes/{i}/agendas",
-   "url": "https://ly.govapi.tw/v2/gazettes/1159303/agendas",
+   "url": "https://ly.govapi.tw/v2/gazettes/1159405/agendas",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 6310,
+   "bytes": 1877,
    "topKeys": [
     "total",
     "total_page",
@@ -5409,13 +5369,13 @@
     "supported_filter_fields"
    ],
    "meta": {
-    "total": 4,
+    "total": 1,
     "total_page": 1,
     "page": 1,
     "limit": 100,
     "filter": {
      "公報編號": [
-      "1159303"
+      "1159405"
      ]
     },
     "sort": [
@@ -5436,7 +5396,7 @@
     ]
    },
    "listKey": "gazetteagendas",
-   "count": 4,
+   "count": 1,
    "fields": {
     "公報議程編號": [
      "str"
@@ -5454,7 +5414,7 @@
      "int"
     ],
     "會期": [
-     "int"
+     "NoneType"
     ],
     "會次": [
      "NoneType"
@@ -5484,7 +5444,7 @@
      "list"
     ],
     "屆別期別篩選條件": [
-     "str"
+     "NoneType"
     ],
     "公報編號": [
      "int"
@@ -5507,81 +5467,41 @@
    },
    "sample": [
     {
-     "公報議程編號": "1159303_00001",
+     "公報議程編號": "1159405_00001",
      "卷": 115,
-     "期": 93,
-     "冊別": 3,
+     "期": 94,
+     "冊別": 5,
      "屆": 11,
-     "會期": 6,
+     "會期": null,
      "會次": null,
      "臨時會會次": null,
      "目錄編號": 1,
      "類別代碼": 3,
      "會議日期": [
-      "2026-12-02"
-     ],
-     "案由": "社會福利及衛生環境委員會第8次會議一、繼續審查中華民國116年度中央政府總預算案關於勞動部主管預算（公務及非營業特種基金預算）。二、繼續審查勞動部函送財團法人職業災害預防及重建中心116年度預算書案（前接第二冊）",
-     "起始頁碼": 1,
-     "結束頁碼": 398,
-     "doc檔案下載位置": [
-      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00002.doc"
-     ],
-     "屆別期別篩選條件": "1106",
-     "公報編號": 1159303,
-     "source": "ppg公報網頁",
-     "section": "社會福利及衛生環境委員會",
-     "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/93/03/details",
-     "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/93/LCIDC01_1159303.pdf",
-     "處理後公報網址": [
-      {
-       "type": "html",
-       "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00002/html"
-      },
-      {
-       "type": "tikahtml",
-       "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00002/tikahtml"
-      },
-      "…(+2 items)"
-     ]
-    },
-    {
-     "公報議程編號": "1159303_00002",
-     "卷": 115,
-     "期": 93,
-     "冊別": 3,
-     "屆": 11,
-     "會期": 6,
-     "會次": null,
-     "臨時會會次": null,
-     "目錄編號": 2,
-     "類別代碼": 3,
-     "會議日期": [
       "2026-12-03"
      ],
-     "案由": "修憲委員會公聽會（第7場）一、立法委員選制、席次與選區劃分應否調整？如何落實原住民族代表權保障？二、如何設計總統、行政與立法之憲法職權範圍與互動模式，以避免憲政僵局，並符合憲法權力分立原則",
-     "起始頁碼": 399,
-     "結束頁碼": 446,
+     "案由": "一、繼續審查116年度中央政府總預算案關於國防部主管收支公開及機密部分（不含國家安全局部分）（處理）。二、繼續審查116年度中央政府總預算案附屬單位預算關於國防部主管非營業基金：（處理）(一)作業基金：1.國軍生產及服務作業基金。2.國軍老舊眷村改建基金。3.國防醫學大學軍事教育基金。(二)資本計畫基金─國軍營舍及設施…(+29)",
+     "起始頁碼": 1,
+     "結束頁碼": 224,
      "doc檔案下載位置": [
-      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00003.doc"
+      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/94/LCIDC01_1159405_00002.doc"
      ],
-     "屆別期別篩選條件": "1106",
-     "公報編號": 1159303,
+     "屆別期別篩選條件": null,
+     "公報編號": 1159405,
      "source": "ppg公報網頁",
-     "section": "修憲委員會",
-     "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/93/03/details",
-     "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/93/LCIDC01_1159303.pdf",
+     "section": "外交及國防委員會",
+     "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/94/05/details",
+     "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/94/LCIDC01_1159405.pdf",
      "處理後公報網址": [
       {
        "type": "html",
        "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00003/html"
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159405_00002/html"
       },
       {
        "type": "tikahtml",
        "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00003/tikahtml"
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159405_00002/tikahtml"
       },
       "…(+2 items)"
      ]
@@ -5593,7 +5513,7 @@
    "url": "https://ly.govapi.tw/v2/gazette_agendas?%E5%B1%86=11&limit=30",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 45159,
+   "bytes": 43828,
    "topKeys": [
     "total",
     "total_page",
@@ -5606,8 +5526,8 @@
     "supported_filter_fields"
    ],
    "meta": {
-    "total": 3748,
-    "total_page": 125,
+    "total": 3754,
+    "total_page": 126,
     "page": 1,
     "limit": 30,
     "filter": {
@@ -5651,6 +5571,7 @@
      "int"
     ],
     "會期": [
+     "NoneType",
      "int"
     ],
     "會次": [
@@ -5682,6 +5603,7 @@
      "list"
     ],
     "屆別期別篩選條件": [
+     "NoneType",
      "str"
     ],
     "公報編號": [
@@ -5706,12 +5628,52 @@
    },
    "sample": [
     {
-     "公報議程編號": "1159303_00001",
+     "公報議程編號": "1159405_00001",
      "卷": 115,
-     "期": 93,
-     "冊別": 3,
+     "期": 94,
+     "冊別": 5,
      "屆": 11,
-     "會期": 6,
+     "會期": null,
+     "會次": null,
+     "臨時會會次": null,
+     "目錄編號": 1,
+     "類別代碼": 3,
+     "會議日期": [
+      "2026-12-03"
+     ],
+     "案由": "一、繼續審查116年度中央政府總預算案關於國防部主管收支公開及機密部分（不含國家安全局部分）（處理）。二、繼續審查116年度中央政府總預算案附屬單位預算關於國防部主管非營業基金：（處理）(一)作業基金：1.國軍生產及服務作業基金。2.國軍老舊眷村改建基金。3.國防醫學大學軍事教育基金。(二)資本計畫基金─國軍營舍及設施…(+29)",
+     "起始頁碼": 1,
+     "結束頁碼": 224,
+     "doc檔案下載位置": [
+      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/94/LCIDC01_1159405_00002.doc"
+     ],
+     "屆別期別篩選條件": null,
+     "公報編號": 1159405,
+     "source": "ppg公報網頁",
+     "section": "外交及國防委員會",
+     "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/94/05/details",
+     "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/94/LCIDC01_1159405.pdf",
+     "處理後公報網址": [
+      {
+       "type": "html",
+       "no": 0,
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159405_00002/html"
+      },
+      {
+       "type": "tikahtml",
+       "no": 0,
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159405_00002/tikahtml"
+      },
+      "…(+2 items)"
+     ]
+    },
+    {
+     "公報議程編號": "1159404_00001",
+     "卷": 115,
+     "期": 94,
+     "冊別": 4,
+     "屆": 11,
+     "會期": null,
      "會次": null,
      "臨時會會次": null,
      "目錄編號": 1,
@@ -5719,68 +5681,28 @@
      "會議日期": [
       "2026-12-02"
      ],
-     "案由": "社會福利及衛生環境委員會第8次會議一、繼續審查中華民國116年度中央政府總預算案關於勞動部主管預算（公務及非營業特種基金預算）。二、繼續審查勞動部函送財團法人職業災害預防及重建中心116年度預算書案（前接第二冊）",
+     "案由": "一、繼續審查116年度中央政府總預算案關於國防部主管收支公開及機密部分（不含國家安全局部分）（處理）。二、繼續審查116年度中央政府總預算案附屬單位預算關於國防部主管非營業基金：（處理）(一)作業基金：1.國軍生產及服務作業基金。2.國軍老舊眷村改建基金。3.國防醫學大學軍事教育基金。(二)資本計畫基金─國軍營舍及設施…(+36)",
      "起始頁碼": 1,
-     "結束頁碼": 398,
+     "結束頁碼": 378,
      "doc檔案下載位置": [
-      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00002.doc"
+      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/94/LCIDC01_1159404_00002.doc"
      ],
-     "屆別期別篩選條件": "1106",
-     "公報編號": 1159303,
+     "屆別期別篩選條件": null,
+     "公報編號": 1159404,
      "source": "ppg公報網頁",
-     "section": "社會福利及衛生環境委員會",
-     "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/93/03/details",
-     "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/93/LCIDC01_1159303.pdf",
+     "section": "外交及國防委員會",
+     "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/94/04/details",
+     "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/94/LCIDC01_1159404.pdf",
      "處理後公報網址": [
       {
        "type": "html",
        "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00002/html"
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159404_00002/html"
       },
       {
        "type": "tikahtml",
        "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00002/tikahtml"
-      },
-      "…(+2 items)"
-     ]
-    },
-    {
-     "公報議程編號": "1159303_00002",
-     "卷": 115,
-     "期": 93,
-     "冊別": 3,
-     "屆": 11,
-     "會期": 6,
-     "會次": null,
-     "臨時會會次": null,
-     "目錄編號": 2,
-     "類別代碼": 3,
-     "會議日期": [
-      "2026-12-03"
-     ],
-     "案由": "修憲委員會公聽會（第7場）一、立法委員選制、席次與選區劃分應否調整？如何落實原住民族代表權保障？二、如何設計總統、行政與立法之憲法職權範圍與互動模式，以避免憲政僵局，並符合憲法權力分立原則",
-     "起始頁碼": 399,
-     "結束頁碼": 446,
-     "doc檔案下載位置": [
-      "https://ppg.ly.gov.tw/ppg/download/communique1/work/115/93/LCIDC01_1159303_00003.doc"
-     ],
-     "屆別期別篩選條件": "1106",
-     "公報編號": 1159303,
-     "source": "ppg公報網頁",
-     "section": "修憲委員會",
-     "公報網網址": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/93/03/details",
-     "公報完整PDF網址": "https://ppg.ly.gov.tw/ppg/PublicationBulletinDetail/download/communique1/final/pdf/115/93/LCIDC01_1159303.pdf",
-     "處理後公報網址": [
-      {
-       "type": "html",
-       "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00003/html"
-      },
-      {
-       "type": "tikahtml",
-       "no": 0,
-       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159303_00003/tikahtml"
+       "url": "https://v2.ly.govapi.tw/gazette_agenda_doc/1159404_00002/tikahtml"
       },
       "…(+2 items)"
      ]
@@ -5789,10 +5711,10 @@
   },
   {
    "label": "one gazette_agenda /gazette_agenda/{i}",
-   "url": "https://ly.govapi.tw/v2/gazette_agenda/1159303_00001",
+   "url": "https://ly.govapi.tw/v2/gazette_agenda/1159405_00001",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 1512,
+   "bytes": 1708,
    "topKeys": [
     "error",
     "id",
@@ -5805,15 +5727,15 @@
    "count": 1,
    "fields": {},
    "sample": [
-    "1159303_00001"
+    "1159405_00001"
    ]
   },
   {
    "label": "one gazette_agenda /gazette_agendas/{i}",
-   "url": "https://ly.govapi.tw/v2/gazette_agendas/1159303_00001",
+   "url": "https://ly.govapi.tw/v2/gazette_agendas/1159405_00001",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 1512,
+   "bytes": 1708,
    "topKeys": [
     "error",
     "id",
@@ -5826,7 +5748,7 @@
    "count": 1,
    "fields": {},
    "sample": [
-    "1159303_00001"
+    "1159405_00001"
    ]
   },
   {
@@ -6186,7 +6108,7 @@
    "url": "https://ly.govapi.tw/v2/ivods?limit=3",
    "status": 200,
    "contentType": "application/json",
-   "bytes": 4332,
+   "bytes": 5454,
    "topKeys": [
     "total",
     "total_page",
@@ -6200,8 +6122,8 @@
     "supported_filter_fields"
    ],
    "meta": {
-    "total": 106424,
-    "total_page": 35475,
+    "total": 106455,
+    "total_page": 35485,
     "page": 1,
     "limit": 3,
     "filter": {},
@@ -6286,66 +6208,69 @@
    },
    "sample": [
     {
-     "IVOD_ID": 17940,
-     "IVOD_URL": "https://ivod.ly.gov.tw/Play/Full/1M/17940",
+     "IVOD_ID": 17941,
+     "IVOD_URL": "https://ivod.ly.gov.tw/Play/Full/1M/17941",
      "日期": "2026-12-24",
      "會議資料": {
-      "會議代碼": "委員會-11-6-19-12",
-      "會議代碼:str": "第11屆第6會期經濟委員會第12次全體委員會議",
+      "會議代碼": "黨團協商-2026122214",
+      "會議代碼:str": "立法院朝野黨團協商",
+      "屆": 11,
+      "會期": 6,
+      "臨時會會次": null,
+      "種類": "黨團協商",
+      "委員會代碼": [
+       15
+      ],
+      "委員會代碼:str": [
+       "內政委員會"
+      ],
+      "標題": "立法院朝野黨團協商"
+     },
+     "影片種類": "Full",
+     "開始時間": "2026-12-24T15:01:50+08:00",
+     "結束時間": "2026-12-24T15:20:00+08:00",
+     "影片長度": 1090,
+     "支援功能": [
+      "ai-transcript"
+     ],
+     "video_url": "https://h264media01.ly.gov.tw:443/vod_1/_definst_/mp4:1M/eeffa975d6a1e3eae1c147f34f54aafdba4d7caffb92b34ae74f4732e04ebd242049d8309f6f58ab5ea18f28b6918d91.mp4/pl…(+11)",
+     "會議時間": "2026-12-24T15:00:00+08:00",
+     "會議名稱": "立法院朝野黨團協商（事由：本院台灣民眾黨黨團，建請院會作成決議：「邀請行政院院長、中央選舉委員會主任委員率同相關部會首長列席，針對『115年地方公職人員選舉及全國性公民投票案第22案選務缺失、行政責任檢討及制度改革精進作為』進行專案報告並備質詢，以維護人民投票權益，重建台灣民主選舉公信力。」是否有當？請公決案。）",
+     "委員名稱": "完整會議",
+     "委員發言時間": "15:01:50 - 15:20:00"
+    },
+    {
+     "IVOD_ID": 172717,
+     "IVOD_URL": "https://ivod.ly.gov.tw/Play/Clip/1M/172717",
+     "日期": "2026-12-24",
+     "會議資料": {
+      "會議代碼": "委員會-11-6-15-12",
+      "會議代碼:str": "第11屆第6會期內政委員會第12次全體委員會議",
       "屆": 11,
       "會期": 6,
       "會次": 12,
       "臨時會會次": null,
       "種類": "委員會",
       "委員會代碼": [
-       19
+       15
       ],
       "委員會代碼:str": [
-       "經濟委員會"
+       "內政委員會"
       ],
-      "標題": "第11屆第6會期經濟委員會第12次全體委員會議"
+      "標題": "第11屆第6會期內政委員會第12次全體委員會議"
      },
-     "影片種類": "Full",
-     "開始時間": "2026-12-24T08:37:55+08:00",
-     "結束時間": "2026-12-24T08:37:55+08:00",
-     "影片長度": 0,
-     "支援功能": [],
-     "video_url": "https://h264media01.ly.gov.tw:443/vod_1/_definst_/mp4:1M/16eb79f0bb3b77dbe1c147f34f54aafd0e25690222df4dfae74f4732e04ebd2475957ed0bfa9a1355ea18f28b6918d91.mp4/pl…(+11)",
+     "影片種類": "Clip",
+     "開始時間": "2026-12-24T10:34:26+08:00",
+     "結束時間": "2026-12-24T10:41:17+08:00",
+     "影片長度": 411,
+     "支援功能": [
+      "ai-transcript"
+     ],
+     "video_url": "https://ivod-lyvod.cdn.hinet.net/vod_1/_definst_/mp4:1MClips/e5906f4d7532f324b9ee206f9afe86a4e3e55802dd7b2fff9ae8ca8f2dcfc1827fa3856ef728f5b15ea18f28b6918d91.mp…(+15)",
+     "委員名稱": "陳冠廷",
+     "委員發言時間": "10:34:26 - 10:41:17",
      "會議時間": "2026-12-24T09:00:00+08:00",
-     "會議名稱": "立法院第11屆第6會期經濟委員會第12次全體委員會議（事由：繼續審查：\n一、\t116年度中央政府總預算案關於公平交易委員會單位預算及附屬單位預算非營業部分關於公平交易委員會主管：反托拉斯基金。\n二、\t116年度中央政府總預算案關於經濟部及所屬單位預算部分。\n三、\t116年度中央政府總預算案直轄市及縣市政府一般性補助款—…(+15)",
-     "委員名稱": "完整會議",
-     "委員發言時間": "08:37:55 - 08:37:55"
-    },
-    {
-     "IVOD_ID": 17939,
-     "IVOD_URL": "https://ivod.ly.gov.tw/Play/Full/1M/17939",
-     "日期": "2026-12-24",
-     "會議資料": {
-      "會議代碼": "委員會-11-6-36-11",
-      "會議代碼:str": "第11屆第6會期司法及法制委員會第11次全體委員會議",
-      "屆": 11,
-      "會期": 6,
-      "會次": 11,
-      "臨時會會次": null,
-      "種類": "委員會",
-      "委員會代碼": [
-       36
-      ],
-      "委員會代碼:str": [
-       "司法及法制委員會"
-      ],
-      "標題": "第11屆第6會期司法及法制委員會第11次全體委員會議"
-     },
-     "影片種類": "Full",
-     "開始時間": "2026-12-24T08:34:17+08:00",
-     "結束時間": "2026-12-24T08:34:17+08:00",
-     "影片長度": 0,
-     "支援功能": [],
-     "video_url": "https://h264media01.ly.gov.tw:443/vod_1/_definst_/mp4:1M/8d241381c4f8c7fce1c147f34f54aafd0b6f8c019e799a56e74f4732e04ebd241700e5dbe0a2bfe75ea18f28b6918d91.mp4/pl…(+11)",
-     "會議時間": "2026-12-24T09:00:00+08:00",
-     "會議名稱": "立法院第11屆第6會期司法及法制委員會第11次全體委員會議（事由：一、繼續審查116年度中央政府總預算案關於司法院及所屬主管收支部分。\n二、繼續審查司法院函送財團法人法律扶助基金會116年度預算書案。\n【12月21日、23日及24日三天一次會】）",
-     "委員名稱": "完整會議",
-     "委員發言時間": "08:34:17 - 08:34:17"
+     "會議名稱": "立法院第11屆第6會期內政委員會第12次全體委員會議（事由：一、邀請內政部部長、警政署署長、法務部部長、司法院秘書長、行政院人事行政總處、銓敘部及公務人員保障暨培訓委員會就「臺灣高等法院臺南分院112年度矚上重訴字第1號改判無期徒刑之判決對警察執法尊嚴及基層員警士氣之影響，暨員警生命安全保障機制與員額之策進作為」進行專…(+366)"
     }
    ]
   },
@@ -6420,7 +6345,7 @@
    "url": "https://data.ly.gov.tw/",
    "status": 200,
    "contentType": "text/html;charset=utf-8",
-   "bytes": 30780,
+   "bytes": 30975,
    "textStart": "\r\n\r\n\r\n\r\n\r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\r\n<html lang=\"zh-TW\" xmlns=\"http://www.w3.org/1999/xhtml \"\r\n\t\t\txmlns:fb='http://www.facebook.com/2008/fbml' \r\n\t\t\txmlns:og='http://ogp.me/ns#'>\r\n\t\t<head>\r\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\r\n\t\t<meta property=\"og:site_name\" content=\"立法院開放資料服務平台\"/>\r\n\t\t<meta property"
   },
   {

@@ -57,7 +57,10 @@ async function renderDetail(all, id) {
   }
   document.title = `${l.name}｜立法院觀測站`;
   const committees = (l.committees || []).map((c) => `<li>${c.session ? `第 ${c.session} 會期：` : ''}${esc(c.name)}</li>`).join('');
-  const mapLink = l.county ? `<a href="../../election-map/#${encodeURIComponent(l.county)}">在九合一選舉地圖看${esc(l.county)}</a>` : '';
+  const mapLink = [
+    l.districtCode ? `<a href="../map/?d=${encodeURIComponent(l.districtCode)}">選區地圖</a>` : '',
+    l.county ? `<a href="../../election-map/#${encodeURIComponent(l.county)}">在九合一選舉地圖看${esc(l.county)}</a>` : '',
+  ].filter(Boolean).join('・');
   el.innerHTML = `<p><a href="./">← 委員列表</a></p>
 <div class="card member big">${photo(l)}
 <div><h1>${esc(l.name)}${l.endDate ? ' <span class="left">已離職</span>' : ''}</h1>

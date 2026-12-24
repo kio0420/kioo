@@ -343,6 +343,8 @@ async function main() {
       ['legislative bills', 'legislative/bills/', '#bills tr'],
       ['legislative bill', `legislative/bills/?id=${encodeURIComponent(bill.i)}`, '#detail dl'],
       ['legislative about', 'legislative/about/', 'main h1'],
+      ['legislative map', 'legislative/map/', '#map path.district'],
+      ['legislative map district', 'legislative/map/?d=%E8%87%BA%E5%8C%97%E5%B8%82-06', '#detail dl.facts'],
       ['legislative unknown member', 'legislative/members/?id=constructor', '#detail .notice'],
     ];
     for (const [name, url, sel] of pages) {
@@ -366,6 +368,17 @@ async function main() {
     const wide = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     check(!wide, 'legislative members: no sideways scroll at 360 px');
     clean(p, 'legislative members 360px');
+    p = await page();
+    await p.goto(base + 'legislative/map/');
+    await p.waitForSelector('#map path.district');
+    const mapInfo = await p.evaluate(() => ({
+      rows: document.querySelectorAll('#rows tr').length,
+      unpainted: [...document.querySelectorAll('#map path.district:not(.split)')].filter((e) => !/\b(q[0-4]|f-\w+|nodata)\b/.test(e.getAttribute('class'))).length,
+      wide: document.documentElement.scrollWidth > window.innerWidth + 1,
+    }));
+    check(mapInfo.rows === 73, `legislative map: 73 districts listed (${mapInfo.rows})`);
+    check(mapInfo.unpainted === 0, `legislative map: every district shape has a colour (${mapInfo.unpainted} without)`);
+    clean(p, 'legislative map');
   }
 
   // ---- ui-reference: on a phone-width screen the filter chips scroll inside their row, not the page

@@ -22,9 +22,10 @@ legislative/
 │   └── tests/            單元測試與公報樣本
 ├── overrides/aliases.json  委員姓名的其他寫法
 ├── overrides/votes.json    表決的人工修正（以 voteId 為鍵）
+├── overrides/districts-11.json  第 11 屆區域選區由哪些鄉鎮市區組成（選區地圖用）
 └── review/queue-11.json    人數或姓名對不上、需人工檢查的表決（含一小段原文）
 public/legislative/
-├── index.html, members/, votes/, network/, bills/, about/   前端（原生 JS 模組）
+├── index.html, members/, votes/, network/, bills/, map/, about/   前端（原生 JS 模組）
 ├── assets/                                 樣式與程式
 └── data/                                   管線產生的 JSON（不要手改）
 ```
