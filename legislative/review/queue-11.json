@@ -1,16 +1,5 @@
 [
  {
-  "voteId": "1157701_00012_25",
-  "parseQuality": "unknown-names",
-  "issues": {
-   "unknownNames": [
-    "其他事項"
-   ]
-  },
-  "snippet": "監察院第七屆監察委員被提名人趙卿惠\n\n同意者：50人\n\n王正旭　　王定宇　　王美惠　　王義川　　伍麗華Saidhai Tahovecahe　　　何欣純　　吳沛憶　　吳秉叡　　吳思瑤　　吳琪銘　　李坤城　　李昆澤　　李柏毅　　沈伯洋　　沈發惠　　林月琴　　林宜瑾　　林岱樺　　林俊憲　　林淑芬　　林楚茵　　邱志偉　　邱議瑩　　柯建銘　　范　雲　　徐富癸　　張宏陸　　張雅琳　　莊瑞雄　　許智傑　　郭昱晴　　郭國文　　陳秀寳　　陳亭妃　　陳俊宇　　陳冠廷　　陳素月　　陳培瑜　　陳　瑩　　黃秀芳　　黃　捷　　楊　曜　　劉建國　　蔡其昌　　蔡易餘　　賴惠員　　賴瑞隆　　鍾佳濱　　羅美玲　　蘇巧慧　　\n\n不",
-  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/77/01/details"
- },
- {
   "voteId": "1158601_00002_01",
   "parseQuality": "inferred-split",
   "issues": {
@@ -18,61 +7,6 @@
   },
   "snippet": "表決結果名單：\n\n會議名稱：立法院第11屆第6會期第7次會議　　表決型態：記名表決\n\n表決時間：中華民國115年11月13日上午11時47分23秒\n\n表決議題：議事日程草案報告事項\n\n　　　　　台灣民眾黨黨團提議\n\n表決結果：出席人數：94　　贊成人數：54　　反對人數：40　　棄權人數：0\n\n傅崐萁　　許宇甄　　洪孟楷　　謝龍介　　涂權吉　　馬文君　　許忠信　　蔡春綢　　劉書彬　　洪毓祥　　陳昭姿　　陳清龍　　王安祥　　邱慧洳　　高金素梅　邱若華　　鄭天財Sra Kacaw　　　鄭正鈐　　謝衣鳯　　林沛祥　　王鴻薇　　呂玉玲　　陳雪生　　黃建賓　　黃健豪　　葉元之　　陳永康　　賴士葆　　陳菁",
   "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/86/01/details"
- },
- {
-  "voteId": "1155701_00006_03",
-  "parseQuality": "unknown-names",
-  "issues": {
-   "unknownNames": [
-    "討論事項"
-   ]
-  },
-  "snippet": "中央選舉委員會委員被提名人黃謀信\n\n同意者：50人\n\n王世堅　　王正旭　　王定宇　　王美惠　　王義川　　\n\n伍麗華Saidhai Tahovecahe　　　何欣純　　吳沛憶　　\n\n吳秉叡　　吳思瑤　　吳琪銘　　李坤城　　李昆澤　　\n\n李柏毅　　沈伯洋　　沈發惠　　林月琴　　林岱樺　　\n\n林俊憲　　林淑芬　　林楚茵　　邱志偉　　邱議瑩　　\n\n柯建銘　　范　雲　　徐富癸　　張宏陸　　張雅琳　　\n\n莊瑞雄　　許智傑　　郭昱晴　　郭國文　　陳秀寳　　\n\n陳亭妃　　陳俊宇　　陳冠廷　　陳素月　　陳培瑜　　\n\n陳　瑩　　黃秀芳　　黃　捷　　楊　曜　　劉建國　　\n\n蔡其昌　　蔡易餘　　賴惠員　　賴瑞隆　　鍾",
-  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/115/57/01/details"
- },
- {
-  "voteId": "11410402_00011_01",
-  "parseQuality": "unknown-names",
-  "issues": {
-   "unknownNames": [
-    "討論事項"
-   ]
-  },
-  "snippet": "本案記名投票表決結果名單：\n\n贊成維持本院原決議，即反對覆議案者：59人\n\n丁學忠　　牛煦庭　　王育敏　　王鴻薇　　江啟臣　　吳宗憲　　呂玉玲　　李彥秀　　林沛祥　　林思銘　　林倩綺　　林國成　　林德福　　邱若華　　邱鎮軍　　柯志恩　　洪孟楷　　徐巧芯　　徐欣瑩　　涂權吉　　翁曉玲　　馬文君　　張啓楷　　張智倫　　張嘉郡　　許宇甄　　陳永康　　陳玉珍　　陳昭姿　　陳雪生　　陳菁徽　　陳超明　　麥玉珍　　傅崐萁　　游　顥　　黃　仁　　黃建賓　　黃珊珊　　黃健豪　　黃國昌　　楊瓊瓔　　萬美玲　　葉元之　　葛如鈞　　廖先翔　　廖偉翔　　劉書彬　　鄭天財Sra Kacaw　　鄭正鈐　　魯明哲　　盧縣一",
-  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/114/104/02/details"
- },
- {
-  "voteId": "1142301_00004_04",
-  "parseQuality": "unknown-names",
-  "issues": {
-   "unknownNames": [
-    "討論事項"
-   ]
-  },
-  "snippet": "公平交易委員會委員被提名人林慶堂\n\n同意者：113人\n\n丁學忠　　牛煦庭　　王世堅　　王正旭　　王育敏　　王定宇　　王美惠　　王義川　　王鴻薇　　伍麗華Saidhai Tahovecahe　　　江啟臣　　何欣純　　吳沛憶　　吳宗憲　　吳秉叡　　吳思瑤　　吳春城　　吳琪銘　　呂玉玲　　李坤城　　李昆澤　　李彥秀　　李柏毅　　沈伯洋　　沈發惠　　林月琴　　林沛祥　　林宜瑾　　林岱樺　　林俊憲　　林思銘　　林倩綺　　林國成　　林淑芬　　林楚茵　　林德福　　林憶君　　邱志偉　　邱若華　　邱鎮軍　　邱議瑩　　柯志恩　　柯建銘　　洪孟楷　　范　雲　　徐巧芯　　徐欣瑩　　徐富癸　　涂權吉　　翁曉玲　　馬文君",
-  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/114/23/01/details"
- },
- {
-  "voteId": "1142401_00009_01",
-  "parseQuality": "unknown-names",
-  "issues": {
-   "unknownNames": [
-    "其他事項"
-   ]
-  },
-  "snippet": "本案記名投票表決結果名單：\n\n贊成維持本院原決議，即反對覆議案者：60人\n丁學忠　　牛煦庭　　王育敏　　王鴻薇　　江啟臣　　吳宗憲　　吳春城　　呂玉玲　　李彥秀　　林沛祥　　林思銘　　林倩綺　　林國成　　林德福　　邱若華　　邱鎮軍　　柯志恩　　洪孟楷　　徐巧芯　　徐欣瑩　　涂權吉　　翁曉玲　　馬文君　　高金素梅　張啓楷　　張智倫　　張嘉郡　　許宇甄　　陳永康　　陳玉珍　　陳昭姿　　陳雪生　　陳菁徽　　陳超明　　麥玉珍　　傅崐萁　　游　顥　　黃　仁　　黃建賓　　黃健豪　　黃國昌　　楊瓊瓔　　萬美玲　　葉元之　　葛如鈞　　廖先翔　　廖偉翔　　鄭正鈐　　鄭天財Sra Kacaw　　 魯明哲　　盧縣一",
-  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/114/24/01/details"
- },
- {
-  "voteId": "1142601_00008_02",
-  "parseQuality": "unknown-names",
-  "issues": {
-   "unknownNames": [
-    "其他事項"
-   ]
-  },
-  "snippet": "本案記名投票表決結果名單：\n\n贊成維持本院原決議，即反對覆議案者：61人\n\n丁學忠　　牛煦庭　　王育敏　　王鴻薇　　江啟臣　　吳宗憲　　呂玉玲　　李彥秀　　林沛祥　　林思銘　　林倩綺　　林國成　　林德福　　林憶君　　邱若華　　邱鎮軍　　柯志恩　　洪孟楷　　徐巧芯　　徐欣瑩　　涂權吉　　翁曉玲　　馬文君　　高金素梅　張啓楷　　張智倫　　張嘉郡　　許宇甄　　陳永康　　陳玉珍　　陳昭姿　　陳雪生　　陳菁徽　　陳超明　　麥玉珍　　傅崐萁　　游　顥　　黃　仁　　黃建賓　　黃珊珊　　黃健豪　　黃國昌　　楊瓊瓔　　萬美玲　　葉元之　　葛如鈞　　廖先翔　　廖偉翔　　\n鄭天財Sra Kacaw　　　鄭正鈐　　魯",
-  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/114/26/01/details"
  },
  {
   "voteId": "1146801_00010_03",
@@ -90,16 +24,5 @@
   },
   "snippet": "司法院大法官被提名人蕭文生\n\n同意者：51人\n\n王世堅　　王正旭　　王定宇　　王美惠　　王義川　　伍麗華Saidhai Tahovecahe\n何欣純　　吳沛憶　　吳秉叡　　吳思瑤　　吳琪銘　　李坤城　　李昆澤　　李柏毅　　沈伯洋　　沈發惠　　林月琴　　林宜瑾　　林岱樺　　林俊憲　　林淑芬　　林楚茵　　邱志偉　　邱議瑩　　柯建銘　　范　雲　　徐富癸　　張宏陸　　張雅琳　　莊瑞雄　　許智傑　　郭昱晴　　郭國文　　陳秀寳　　陳亭妃　　陳俊宇　　陳冠廷　　陳素月　　陳培瑜　　陳　瑩　　黃秀芳　　黃　捷　　楊　曜　　劉建國　　蔡其昌　　蔡易餘　　賴惠員　　賴瑞隆　　鍾佳濱　　羅美玲　　蘇巧慧　　\n\n不同",
   "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/114/68/01/details"
- },
- {
-  "voteId": "1140704_00010_07",
-  "parseQuality": "unknown-names",
-  "issues": {
-   "unknownNames": [
-    "其他事項"
-   ]
-  },
-  "snippet": "司法院大法官被提名人劉靜怡\n\n同意者：8人\n\n吳春城　　林國成　　林憶君　　張啓楷　　陳昭姿　　麥玉珍　　黃珊珊　　黃國昌\n\n不同意者：105人\n\n丁學忠　　牛煦庭　　王世堅　　王正旭　　王育敏　　王定宇　　王美惠　　王義川　　王鴻薇　　伍麗華Saidhai Tahovecahe　　江啟臣　　何欣純　　吳沛憶　　吳宗憲　　吳秉叡　　吳思瑤　　吳琪銘　　呂玉玲　　李坤城　　李昆澤　　李彥秀　　李柏毅　　沈伯洋　　沈發惠　　林月琴　　林沛祥　　林宜瑾　　林岱樺　　林俊憲　　林思銘　　林倩綺　　林淑芬　　林楚茵　　林德福　　邱志偉　　邱若華　　邱鎮軍　　邱議瑩　　柯志恩　　柯建銘　　洪孟楷　　范　雲",
-  "page": "https://ppg.ly.gov.tw/ppg/publications/official-gazettes/114/07/04/details"
  }
 ]
