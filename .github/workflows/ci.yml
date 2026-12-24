@@ -73,7 +73,7 @@ jobs:
       - name: Ancient world wars data tests
         run: node --test scripts/ancient-world-wars.test.mjs
       - name: Bus map unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
-        run: node --test taipei-bus-pulse/web/planner.test.mjs taipei-bus-pulse/web/planner-mrt.test.mjs taipei-bus-pulse/web/stats-clean.test.mjs taipei-bus-pulse/web/planner-gamma.test.mjs taipei-bus-pulse/web/extras-core.test.mjs
+        run: node --test taipei-bus-pulse/web/planner.test.mjs taipei-bus-pulse/web/planner-mrt.test.mjs taipei-bus-pulse/web/stats-clean.test.mjs taipei-bus-pulse/web/planner-gamma.test.mjs taipei-bus-pulse/web/extras-core.test.mjs taipei-bus-pulse/web/planner-range.test.mjs taipei-bus-pulse/web/plan-view.test.mjs taipei-bus-pulse/web/route-card.test.mjs taipei-bus-pulse/web/planner-rail-extra.test.mjs taipei-bus-pulse/web/planner-bike.test.mjs
       - name: Bus map beta unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
         run: node --test taipei-bus-pulse/web-beta/planner.test.mjs taipei-bus-pulse/web-beta/planner-mrt.test.mjs taipei-bus-pulse/web-beta/stats-clean.test.mjs taipei-bus-pulse/web-beta/planner-gamma.test.mjs taipei-bus-pulse/web-beta/extras-core.test.mjs taipei-bus-pulse/web-beta/planner-range.test.mjs taipei-bus-pulse/web-beta/bus-schedule.test.mjs taipei-bus-pulse/web-beta/plan-view.test.mjs taipei-bus-pulse/web-beta/route-card.test.mjs taipei-bus-pulse/web-beta/mrt-station.test.mjs taipei-bus-pulse/web-beta/planner-rail-extra.test.mjs taipei-bus-pulse/web-beta/planner-bike.test.mjs
       - name: Bus map gamma unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
@@ -103,6 +103,14 @@ jobs:
           test -f /tmp/bus-ok/analysis/own-eta.json
           test -f /tmp/bus-ok/planner.js
           test -f /tmp/bus-ok/mrt-trtc.json
+          test -f /tmp/bus-ok/rail-extra.json
+          test -f /tmp/bus-ok/youbike-stations.json
+          test -f /tmp/bus-ok/bike.js
+          test -f /tmp/bus-ok/plan-view.js
+          test -f /tmp/bus-ok/route-card.js
+          test -f /tmp/bus-ok/analysis/headway.json
+          test -f /tmp/bus-ok/analysis/trip-range.json
+          test ! -f /tmp/bus-ok/mrt-card.js
           test -f /tmp/bus-ok/stats-data/stats.json
           python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-beta --beta
           test -f /tmp/bus-beta/stats.html

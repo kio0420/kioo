@@ -1,5 +1,6 @@
 // Trip planner core: pure functions on plain data (no DOM, no fetch), so it can be
-// unit tested with node. Buses and (gamma) Taipei Metro, at most two transfers,
+// unit tested with node. Buses and (gamma) Taipei Metro, light rail and Airport MRT
+// (the same metro format), at most two transfers,
 // straight-line walking.
 //
 // A "route direction" (rd) is one ordered stop list of one route in one direction:
@@ -180,6 +181,7 @@ export function mrtRouteDirs(data) {
         name: line.name ?? s.line,
         line: s.line,
         color: line.color ?? "#555555",
+        label: line.label ?? "捷運", // light rail and Airport MRT (rail-extra.json) say so
         stops,
         mrt: {
           run: gb ? [...s.run].reverse() : s.run,
@@ -187,6 +189,7 @@ export function mrtRouteDirs(data) {
           hours: s.hours ?? [360, 1440],
           headways: s.headways ?? {},
           estimated: !!s.headways_estimated,
+          timesEstimated: !!s.times_estimated,
           xfer,
         },
       });
@@ -480,6 +483,70 @@ export function indexSegments(json, into = new Map()) {
   return into;
 }
 
+// Gamma: how long a trip takes when it is slow (analysis/trip-range.json, the slowest tenth
+// of the sampled rides and waits). The json -> {ride, rideCity, wait} Maps; bad rows skipped.
+export function indexTripRange(json) {
+  const out = { ride: new Map(), rideCity: new Map(), wait: new Map() };
+  const cols = json?.columns ?? {};
+  const rows = (name) => {
+    const c = cols[name];
+    const r = json?.[name];
+    if (!Array.isArray(c) || !Array.isArray(r)) return [];
+    return r.filter(Array.isArray).map((x) => Object.fromEntries(c.map((k, i) => [k, x[i]])));
+  };
+  const factor = (x) => {
+    const p50 = Number(x.p50);
+    const slow = Number(x.slow);
+    if (!(p50 > 0) || !Number.isFinite(slow)) return null;
+    return Math.min(3, Math.max(1, slow / p50));
+  };
+  for (const x of rows("ride")) {
+    const f = factor(x);
+    if (f != null) out.ride.set(`${x.city}:${x.route_id}:${x.go_back}:${x.period}`, f);
+  }
+  for (const x of rows("ride_city")) {
+    const f = factor(x);
+    if (f != null) out.rideCity.set(`${x.city}:${x.period}`, f);
+  }
+  for (const x of rows("wait")) {
+    const s = Number(x.slow_s);
+    if (s > 0 && s < 4 * 3600) out.wait.set(`${x.city}:${x.route_id}:${x.go_back}:${x.period}`, s);
+  }
+  return out;
+}
+
+// Minutes after midnight -> the sampling window whose numbers stand for that time of day.
+export function periodOfMin(min) {
+  const h = (((Math.floor(min / 60) % 24) + 24) % 24);
+  return h < 11 ? "am" : h < 15 ? "noon" : "pm";
+}
+
+// The total of a planned option when it is slow: each bus ride takes its route's slow factor
+// (or its city's), and each estimated bus wait (not a live one, not the first bus) becomes
+// the route's slow wait, or 0.9 of the posted headway. Metro, YouBike and walking stay.
+// Returns {sec, extra, rides, own} (own: bus rides with their route's own factor), or null.
+export function slowTotal(opt, range, period) {
+  if (!opt || !range || opt.walkOnly) return null;
+  let extra = 0;
+  let rides = 0;
+  let own = 0;
+  for (const l of opt.legs ?? []) {
+    if (l.type !== "ride" || l.mrt) continue;
+    rides++;
+    const k = `${l.city}:${l.route_id}:${l.go_back}:${period}`;
+    let f = range.ride.get(k);
+    if (f != null) own++;
+    else f = range.rideCity.get(`${l.city}:${period}`) ?? range.rideCity.get(`${l.city}:all`) ?? 1;
+    extra += (l.rideSec ?? 0) * (f - 1);
+    if (!l.live && l.waitKind !== "first" && Number.isFinite(l.waitSec)) {
+      const slowWait = range.wait.get(k) ?? (l.headwaySec ? 0.9 * l.headwaySec : l.waitSec);
+      extra += Math.max(0, slowWait - l.waitSec);
+    }
+  }
+  if (!rides) return null;
+  return { sec: opt.total + extra, extra, rides, own };
+}
+
 // plan(net, origin, dest, opts)
 //   origin/dest: {lon, lat}
 //   opts: overrides of DEFAULTS plus
@@ -583,7 +650,7 @@ export function plan(net, origin, dest, opts = {}) {
     live: w.live,
     rideSec: rideSec(rd, b, a),
     legIndex,
-    ...(rd.mrt ? { mrt: true, line: rd.line, color: rd.color, estimated: rd.mrt.estimated } : {}),
+    ...(rd.mrt ? { mrt: true, line: rd.line, color: rd.color, label: rd.label, estimated: rd.mrt.estimated, timesEstimated: rd.mrt.timesEstimated } : {}),
   });
   // extraSec: entering or leaving a metro station (included in sec).
   const walkLeg = (kind, from, to, m, extraSec = 0, inStation = false) => ({
@@ -928,7 +995,7 @@ function groupParallel(options, o) {
         const k = `${r.city}:${r.route_id}`;
         if (seen.has(k)) continue;
         seen.add(k);
-        alts.push({ city: r.city, route_id: r.route_id, name: r.name, headsign: r.headsign, go_back: r.go_back, waitSec: r.waitSec, live: r.live, headwaySec: r.headwaySec, rd: r.rd, ...(r.mrt ? { mrt: true, line: r.line, color: r.color, estimated: r.estimated } : {}) });
+        alts.push({ city: r.city, route_id: r.route_id, name: r.name, headsign: r.headsign, go_back: r.go_back, waitSec: r.waitSec, live: r.live, headwaySec: r.headwaySec, rd: r.rd, ...(r.mrt ? { mrt: true, line: r.line, color: r.color, label: r.label, estimated: r.estimated, timesEstimated: r.timesEstimated } : {}) });
       }
       if (alts.length < 2) return;
       let wait = Math.min(...alts.map((a) => a.waitSec));
@@ -963,7 +1030,7 @@ export function baseNames(norm) {
   const out = new Set();
   const base = norm.replace(/\([^()]*\)$/, "");
   out.add(base);
-  const mrt = /^捷運(.+?)站$/.exec(base);
+  const mrt = /^(?:機場捷運|捷運|輕軌)(.+?)站$/.exec(base);
   if (mrt) out.add(mrt[1]);
   return out;
 }
@@ -1219,4 +1286,35 @@ export function isochroneCells(origin, points, bandsSec = [900, 1800, 2700], { c
     }
   }
   return { bands: out, cellM };
+}
+
+// ------------------------------------------------------------------ accessibility map (gamma)
+
+// Classes of the 可及性地圖: km² reachable within 30 minutes (scripts/build_access.mjs).
+export const ACCESS_BREAKS = [15, 25, 40, 55];
+
+// access.json -> GeoJSON squares {class, km2, stops}; bad rows are skipped.
+export function accessFeatures(json, breaks = ACCESS_BREAKS) {
+  const cols = Array.isArray(json?.columns) ? json.columns : [];
+  const ix = (k) => cols.indexOf(k);
+  const [iLon, iLat, iKm, iStops] = ["lon", "lat", "km2", "stops"].map(ix);
+  const gridM = Number(json?.grid_m) > 0 ? Number(json.grid_m) : 1000;
+  if ([iLon, iLat, iKm].some((i) => i < 0) || !Array.isArray(json?.cells)) return [];
+  const out = [];
+  for (const r of json.cells) {
+    if (!Array.isArray(r)) continue;
+    const lon = Number(r[iLon]);
+    const lat = Number(r[iLat]);
+    const km2 = Number(r[iKm]);
+    if (![lon, lat, km2].every(Number.isFinite)) continue;
+    const dLat = gridM / 2 / 111320;
+    const dLon = gridM / 2 / (111320 * Math.cos(rad(lat)));
+    const cls = breaks.filter((b) => km2 >= b).length;
+    out.push({
+      type: "Feature",
+      properties: { cls, km2, stops: iStops >= 0 ? Number(r[iStops]) || 0 : 0 },
+      geometry: { type: "Polygon", coordinates: [[[lon - dLon, lat - dLat], [lon + dLon, lat - dLat], [lon + dLon, lat + dLat], [lon - dLon, lat + dLat], [lon - dLon, lat - dLat]]] },
+    });
+  }
+  return out;
 }

@@ -12,9 +12,9 @@ web-beta/stats-data/ after a sanity check. With --stats-data=DIR a newer export 
 weekday sampling of tbp-sample.yml, fetched by deploy.yml) is used instead when it passes the
 same check; DIR may hold weekday/ and weekend/ exports, published in stats-data/ and
 stats-data-weekend/. The committed sample is always published in stats-data-sample/ as well
-and the page offers every set it finds. With --analysis-data=DIR (beta and gamma) the newer
-results of the 資料分析 page in DIR (recomputed every day by tbp-analysis.yml on main, fetched
-by deploy.yml) replace the committed web-gamma/analysis/ files that they pass a sanity check.
+and the page offers every set it finds. With --analysis-data=DIR (every copy since 2026-12-24)
+the newer results of the 資料分析 page in DIR (recomputed every day by tbp-analysis.yml on main,
+fetched by deploy.yml) replace the committed web-gamma/analysis/ files that pass a sanity check.
 
 Moves between the copies (they differ only in their labels after each move):
 - 2026-12-16: the gamma's fixes, metro and trip planner changes went into web-beta/.
@@ -40,6 +40,11 @@ Moves between the copies (they differ only in their labels after each move):
 - 2026-12-23 (third batch): the 表定和實際班距 / 實際平均等車時間 sections of the 資料分析 page
   went into web-beta/ (same analysis/headway.json). Still gamma only: light rail, the Airport
   MRT and YouBike in the trip planner.
+- 2026-12-24: the beta's 資料分析 page (路線健檢, 表定和實際班距, 實際平均等車時間, the 白話摘要
+  slot, daily recomputed results) and its trip planner (route option cards, slow times,
+  可及性地圖, light rail, the Airport MRT, YouBike) went into the main copy web/. Still beta
+  only (BETA_TESTING): clicking a route stop on the map, the 今天表定 box and bus types, the
+  捷運站資訊卡 and its station search, and the 路線健檢 link under a route's name.
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -84,7 +89,9 @@ BASE_FILES = (
     "mrt-trtc.json",
 )
 # Since 2026-12-17 the beta holds everything the gamma copy had: the 資料分析 page,
-# 常用站牌 / 到站提醒 / 異常警示 and the analysis results (analysis/).
+# 常用站牌 / 到站提醒 / 異常警示 and the analysis results (analysis/). Since 2026-12-24 every
+# copy also has the route option cards (plan-view.js), 路線健檢 (route-card.js) and YouBike in
+# the trip planner (bike.js).
 GAMMA_FILES = (
     *BASE_FILES,
     "analysis.html",
@@ -92,21 +99,20 @@ GAMMA_FILES = (
     "analysis.css",
     "extras.js",
     "extras-core.js",
+    "plan-view.js",
+    "route-card.js",
+    "bike.js",
 )
 # Gamma only (testing). Empty since 2026-12-23, when YouBike in the trip planner went into the
 # beta; the next gamma-only feature goes here.
 GAMMA_ONLY: tuple[str, ...] = ()
 # Moved from the gamma into the beta on 2026-12-23, not yet in the main copy: the 今天表定 box
-# and bus types (bus-schedule.js; the stop click, 可及性地圖 and slow times live in files that
-# every copy has), and in a second batch the route option cards (plan-view.js), 路線健檢 on the
-# analysis page (route-card.js) and the 捷運站資訊卡 (mrt-station.js, mrt-card.js).
+# and bus types (bus-schedule.js; the stop click lives in app.js) and the 捷運站資訊卡
+# (mrt-station.js, mrt-card.js).
 BETA_TESTING = (
     "bus-schedule.js",
-    "plan-view.js",
-    "route-card.js",
     "mrt-station.js",
     "mrt-card.js",
-    "bike.js",  # YouBike in the trip planner (2026-12-23)
 )
 # Data that a workflow refreshes in web-gamma/ only: the beta and the gamma both publish that
 # one copy. mrt-stations.json (tbp-mrt-ridership.yml): the 捷運站資訊卡's exits and riders.
@@ -115,6 +121,9 @@ BETA_TESTING = (
 # youbike-stations.json (the same workflow): YouBike stations for the trip planner (beta since
 # 2026-12-23).
 GAMMA_DATA = ("mrt-stations.json", "rail-extra.json", "youbike-stations.json")
+# The ones the main copy publishes too (its trip planner, since 2026-12-24); the 捷運站資訊卡's
+# mrt-stations.json stays beta and gamma only.
+MAIN_DATA = ("rail-extra.json", "youbike-stations.json")
 # Since 2026-12-23 the main copy has the beta's new look; nav.js is the section links of
 # stats/analysis.
 MAIN_FILES = (*GAMMA_FILES, "nav.js")
@@ -337,22 +346,20 @@ def build(
     gamma_files = (*GAMMA_FILES, *BETA_TESTING, *GAMMA_ONLY)
     for name in gamma_files if gamma else BETA_FILES if beta else MAIN_FILES:
         shutil.copyfile(web / name, out / name)
-    if gamma or beta:
-        for name in GAMMA_DATA:
-            shutil.copyfile(WEB_GAMMA / name, out / name)
+    for name in GAMMA_DATA if gamma or beta else MAIN_DATA:
+        shutil.copyfile(WEB_GAMMA / name, out / name)
     # Every copy has the 資料分析 page (the main copy since 2026-12-23): results of
     # tbp-analysis.yml (src/tbp/analysis/gamma.py); the page says if one is gone.
     (out / "analysis").mkdir(exist_ok=True)
     if gamma:
         names = (*GAMMA_ANALYSIS, *BETA_ANALYSIS, *GAMMA_ONLY_ANALYSIS, *OPTIONAL_ANALYSIS)
-    elif beta:
+    else:  # the beta (2026-12-23) and the main copy (2026-12-24)
         names = (*GAMMA_ANALYSIS, *BETA_ANALYSIS, *OPTIONAL_ANALYSIS)
-    else:
-        names = GAMMA_ANALYSIS
     for name in names:
         src = ANALYSIS_SRC / name
-        # Gamma (2026-12-18) and beta (2026-12-23): newer results recomputed every day on main.
-        if (gamma or beta) and analysis_src and valid_analysis(analysis_src / name):
+        # Newer results recomputed every day on main: gamma (2026-12-18), beta (2026-12-23),
+        # main copy (2026-12-24).
+        if analysis_src and valid_analysis(analysis_src / name):
             src = analysis_src / name
             print(f"analysis/{name}: newer results")
         if src.is_file():

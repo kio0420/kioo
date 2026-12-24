@@ -15,31 +15,41 @@ import {
   indexSegments,
   reachable,
   isochroneCells,
+  indexTripRange,
+  periodOfMin,
+  slowTotal,
+  accessFeatures,
+  ACCESS_BREAKS,
   DEFAULTS,
 } from "./planner.js";
+import { buildBikeIndex, applyLive, clearLive, planWithBike, BIKE_DEFAULTS } from "./bike.js";
+import { optionHtml as cardHtml, minutes, clockText } from "./plan-view.js";
+
+// Gamma: Taipei's live YouBike counts (same host as the bus feeds; New Taipei has no live
+// feed the page may read, so its stations are assumed usable).
+const BIKE_KMH = BIKE_DEFAULTS.bikeKmh;
+const YOUBIKE_LIVE_TPE = "https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json";
 
 const LEG_COLORS = ["#0b6bcb", "#d9480f", "#7048e8"]; // bus legs; metro legs use the line colour
 const WALK_COLOR = "#5d6b7c";
+const BIKE_COLOR = "#e8a400"; // gamma: YouBike legs
 // Gamma: isochrone bands (15 / 30 / 45 minutes), darkest for the nearest.
 const ISO_BANDS = [900, 1800, 2700];
 const ISO_COLORS = ["#2b8a3e", "#f59f00", "#e8590c"];
+// Gamma: 可及性地圖 classes (few to many km² within 30 minutes), light to dark.
+const ACCESS_COLORS = ["#fde0c5", "#facba6", "#f59e72", "#e8590c", "#a33c06"];
 const FIELDS = { o: { badge: "A", name: "起點" }, d: { badge: "B", name: "終點" } };
 
-const minutes = (sec) => Math.max(1, Math.round(sec / 60));
 const CITY_LABEL = { TPE: "臺北市", NTPC: "新北市" };
 const DEFAULT_CENTER = [121.5173, 25.0478]; // Taipei Main Station, when there is no map
 const SHOW_OPTIONS = 5;
-const clockText = (min) => {
-  const m = ((Math.round(min) % 1440) + 1440) % 1440;
-  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-};
 // Let the page paint the "planning" message before a long synchronous computation.
 const nextFrame = () => new Promise((r) => setTimeout(r, 0));
 
 export function initPlanner(ctx) {
   const { map, $, esc, cityTag } = ctx;
   // Line colours are CSS classes (style.css): the page's CSP blocks inline style attributes.
-  const mrtTag = (line) => `<span class="city-tag city-MRT mrt-${esc(line)}">捷運</span>`;
+  const mrtTag = (line, label = "捷運") => `<span class="city-tag city-MRT mrt-${esc(line)}">${esc(label)}</span>`;
   const S = {
     open: false,
     pts: { o: null, d: null },
@@ -55,6 +65,8 @@ export function initPlanner(ctx) {
     sel: -1,
     token: 0,
     drawToken: 0,
+    bikes: null, // gamma: YouBike station index, loaded when 可騎 YouBike is first ticked
+    bikeLoad: null,
   };
 
   // ------------------------------------------------------------ map layers
@@ -64,7 +76,29 @@ export function initPlanner(ctx) {
     map.addSource("plan-walk", { type: "geojson", data: emptyFc() });
     map.addSource("plan-pts", { type: "geojson", data: emptyFc() });
     map.addSource("plan-iso", { type: "geojson", data: emptyFc() });
+    map.addSource("plan-access", { type: "geojson", data: emptyFc() });
     const before = map.getLayer("buses") ? "buses" : undefined;
+    map.addLayer(
+      {
+        id: "plan-access",
+        type: "fill",
+        source: "plan-access",
+        paint: {
+          "fill-color": ["match", ["get", "cls"], 0, ACCESS_COLORS[0], 1, ACCESS_COLORS[1], 2, ACCESS_COLORS[2], 3, ACCESS_COLORS[3], ACCESS_COLORS[4]],
+          "fill-opacity": 0.55,
+          "fill-outline-color": "rgba(255,255,255,0.6)",
+        },
+      },
+      before,
+    );
+    map.on("click", "plan-access", (e) => {
+      const f = e.features?.[0];
+      if (!f || S.pick) return; // picking A or B on the map comes first
+      new maplibregl.Popup({ offset: 6 })
+        .setLngLat(e.lngLat)
+        .setText(`從這一格出發，${S.access?.minutes ?? 30} 分鐘內約可到 ${f.properties.km2} 平方公里、${f.properties.stops} 個站牌`)
+        .addTo(map);
+    });
     map.addLayer(
       {
         id: "plan-iso",
@@ -138,10 +172,12 @@ export function initPlanner(ctx) {
     map.getSource("plan-pts").setData({ type: "FeatureCollection", features: pts });
   }
   const setIso = (features) => map.getSource("plan-iso")?.setData({ type: "FeatureCollection", features });
+  const setAccess = (features) => map.getSource("plan-access")?.setData({ type: "FeatureCollection", features });
   const clearDrawing = () => {
     S.drawToken++;
     setSources([], [], []);
     setIso([]);
+    setAccess([]);
   };
 
   // ------------------------------------------------------------ markers and points
@@ -273,6 +309,14 @@ export function initPlanner(ctx) {
         } catch {
           notes.push("捷運資料載入失敗，結果不含捷運");
         }
+        // Gamma: 淡海輕軌, 安坑輕軌 and 桃園機場捷運 (scripts/build_transit_extra.py).
+        try {
+          const res = await fetch("./rail-extra.json");
+          if (!res.ok) throw new Error(String(res.status));
+          dirs.push(...mrtRouteDirs(await res.json()));
+        } catch {
+          notes.push("輕軌和機場捷運資料載入失敗，結果不含輕軌和機場捷運");
+        }
         S.dataNote = notes.join("；");
         const net = buildNetwork(dirs);
         S.index = buildStopIndex(net);
@@ -340,14 +384,22 @@ export function initPlanner(ctx) {
     return null;
   }
   // The trip's hour, the average speed and, where there is data, each segment's own speed.
+  // Gamma: how much longer rides and waits are when slow (資料分析頁的 trip-range.json).
+  function loadTripRange() {
+    S.rangeLoad ??= fetch("./analysis/trip-range.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((j) => (j ? { ...indexTripRange(j), days: Array.isArray(j.days) ? j.days.length : 0 } : null))
+      .catch(() => null);
+    return S.rangeLoad;
+  }
   async function speedModel(clock) {
-    const [speed, seg] = await Promise.all([loadSpeed(clock), loadSegments(clock)]);
+    const [speed, seg, range] = await Promise.all([loadSpeed(clock), loadSegments(clock), loadTripRange()]);
     // The stats speed is straight-line distance between stops over time, while ride
     // distances already include the rideDetour factor: scale it so it is not counted twice.
     const speedKmh = speed ? speed.kmh * DEFAULTS.rideDetour : DEFAULTS.speedKmh;
     const hour = Math.floor(clock.min / 60) % 24;
     const rideCum = seg ? segmentRideCum(seg.segs, hour, speedKmh / DEFAULTS.rideDetour) : undefined;
-    return { speed, speedKmh, rideCum, segs: seg?.segs ?? null };
+    return { speed, speedKmh, rideCum, segs: seg?.segs ?? null, range };
   }
   // Share of the shown bus segments that rode at their own measured speed.
   function segShare(opts, model) {
@@ -370,6 +422,40 @@ export function initPlanner(ctx) {
       }
     }
     return all ? { own, all } : null;
+  }
+
+  // ------------------------------------------------------------ YouBike (gamma)
+  function loadBikes() {
+    S.bikeLoad ??= fetch("./youbike-stations.json")
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      })
+      .then((j) => (S.bikes = buildBikeIndex(j)))
+      .catch((err) => {
+        S.bikeLoad = null;
+        throw err;
+      });
+    return S.bikeLoad;
+  }
+  // Live counts for a trip leaving now (Taipei stations only). Returns a note for the results.
+  async function refreshBikeLive(idx, now) {
+    if (!now) {
+      clearLive(idx);
+      return "沒有套用 YouBike 即時車數";
+    }
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      const res = await fetch(YOUBIKE_LIVE_TPE, { signal: ctrl.signal, cache: "no-cache" });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(String(res.status));
+      const n = applyLive(idx, await res.json(), Date.now());
+      return n ? "臺北市 YouBike 站已排除沒車可借或沒位可還的站，新北市沒有即時車數" : "沒有取得 YouBike 即時車數";
+    } catch {
+      clearLive(idx);
+      return "YouBike 即時車數讀取失敗，借還車站沒有檢查車數";
+    }
   }
 
   // ------------------------------------------------------------ departure time (gamma)
@@ -468,7 +554,7 @@ export function initPlanner(ctx) {
     clearDrawing();
   }
 
-  async function runPlan() {
+  async function runPlan({ fold = false } = {}) {
     const my = ++S.token;
     clearResults();
     setMsg("規劃中…（首次需下載站牌資料）", "info");
@@ -492,16 +578,32 @@ export function initPlanner(ctx) {
     if (my !== S.token) return;
     // Gamma: one run for the timetable estimate (its first options are shown at once and its
     // routes tell which live data to read), one more with live arrivals: not three runs.
-    const first = plan(net, o, d, common);
-    if (dep.now && first.options.some((x) => !x.walkOnly)) {
+    // Gamma: with 可騎 YouBike, bike options are added to the transit ones (planWithBike).
+    let bikes = null;
+    S.bikeNote = "";
+    if ($("pl-bike").checked) {
+      try {
+        bikes = await loadBikes();
+        S.bikeNote = await refreshBikeLive(bikes, dep.now);
+      } catch {
+        S.bikeNote = "YouBike 站點資料載入失敗，結果不含 YouBike";
+      }
+      if (my !== S.token) return;
+    }
+    const withBike = (r, opts) => (bikes ? planWithBike(net, bikes, o, d, opts, r) : r);
+    const first = withBike(plan(net, o, d, common), common);
+    if (dep.now && first.options.some((x) => !x.walkOnly && !x.bikeOnly)) {
       render(first, false, model, dep);
+      if (fold && S.options.length) foldForm(true);
       const live = await fetchLive(first.options);
       if (my !== S.token) return;
       await nextFrame();
       if (my !== S.token) return;
-      render(plan(net, o, d, { ...common, waitFn: liveWait(live, dep.clock, { ...DEFAULTS, speedKmh }) }), true, model, dep);
+      const liveOpts = { ...common, waitFn: liveWait(live, dep.clock, { ...DEFAULTS, speedKmh }) };
+      render(withBike(plan(net, o, d, liveOpts), common), true, model, dep);
     } else {
       render(first, true, model, dep);
+      if (fold && S.options.length) foldForm(true);
     }
   }
 
@@ -557,15 +659,73 @@ export function initPlanner(ctx) {
       setIso(feats);
       if (Number.isFinite(w)) map.fitBounds([[w, so], [e, n]], { padding: 40, duration: 600 });
     }
-    const note = $("pl-note");
-    note.hidden = false;
-    note.textContent = [
+    setNote([
       `以${dep.now ? "現在" : ` ${clockText(dep.clock.min)}`}（${dep.clock.holiday ? "假日" : "平日"}）從 A 出發計算，最多轉乘兩次`,
       "候車時間依各路線公告的首末班和班距估算，不套用即時到站",
       model.speed ? `乘車時間用實測的站間車速，沒有資料的站間用平均時速約 ${Math.round(model.speed.kmh)} km/h` : `乘車時間以時速 ${DEFAULTS.speedKmh} km/h 估算`,
       "下車後最多再走 600 公尺，步行以直線距離換算，格子約 200 公尺見方",
       ...(S.dataNote ? [S.dataNote] : []),
-    ].join("；");
+    ], "計算方式");
+  }
+
+  // Gamma: 可及性地圖. How many km² each square kilometre reaches within 30 minutes, worked
+  // out when the site was built (scripts/build_access.mjs), drawn as coloured squares.
+  async function runAccess() {
+    const my = ++S.token;
+    clearResults();
+    setMsg("載入可及性地圖中…", "info");
+    let d;
+    try {
+      const res = await fetch("./access.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error(String(res.status));
+      d = await res.json();
+    } catch (err) {
+      if (my === S.token) setMsg(`可及性地圖資料載入失敗（${err.message}），網站下次更新後再試`, "warn");
+      return;
+    }
+    if (my !== S.token) return;
+    const feats = accessFeatures(d);
+    if (!feats.length) {
+      setMsg("可及性地圖沒有資料", "warn");
+      return;
+    }
+    S.access = d;
+    setMsg("");
+    const mins = d.minutes ?? 30;
+    const b = ACCESS_BREAKS;
+    const labels = [`不到 ${b[0]}`, ...b.slice(0, -1).map((x, i) => `${x}–${b[i + 1]}`), `${b.at(-1)} 以上`];
+    const counts = labels.map((_, i) => feats.filter((f) => f.properties.cls === i).length);
+    const km = feats.map((f) => f.properties.km2).sort((x, y) => x - y);
+    const median = km[Math.floor(km.length / 2)];
+    $("pl-results").innerHTML =
+      `<li class="pl-iso-row"><b>各地 ${mins} 分鐘內能到多大範圍</b><span>中位數約 ${median} 平方公里</span></li>` +
+      labels
+        .map((l, i) => `<li class="pl-iso-row"><span class="pl-iso-sw acc-${i}" aria-hidden="true"></span><b>${l} 平方公里</b><span>${counts[i]} 格</span></li>`)
+        .reverse()
+        .join("");
+    if (ctx.mapUsable()) {
+      await layersReady;
+      if (my !== S.token) return;
+      setAccess(feats);
+      let w = Infinity;
+      let so = Infinity;
+      let e = -Infinity;
+      let n = -Infinity;
+      for (const f of feats) {
+        const [[x0, y0], , [x1, y1]] = f.geometry.coordinates[0];
+        w = Math.min(w, x0);
+        so = Math.min(so, y0);
+        e = Math.max(e, x1);
+        n = Math.max(n, y1);
+      }
+      map.fitBounds([[w, so], [e, n]], { padding: 40, duration: 600 });
+    }
+    setNote([
+      `每一格約 ${(d.grid_m ?? 1000) / 1000} 公里見方，以格子中心${d.clock ?? "平日 08:00 出發"}，${mins} 分鐘內走路、搭公車和捷運（最多轉乘兩次）能到的面積計算`,
+      "候車時間依各路線公告的首末班和班距估算，乘車時間用實測的站間車速，和等時圈的算法相同",
+      `點方格可以看數字；資料在 ${String(d.generated_at ?? "").slice(0, 10)} 網站更新時算好`,
+      ...(Array.isArray(d.notes) ? d.notes.map(String) : []),
+    ], "計算方式");
   }
 
   function render(r, final, model, dep) {
@@ -573,6 +733,7 @@ export function initPlanner(ctx) {
     const opts = r.options.slice(0, SHOW_OPTIONS);
     S.options = opts;
     S.dep = dep;
+    S.range = model.range ?? null;
     const lines = [];
     if (r.status === "same") {
       lines.push("起點和終點幾乎在同一個地方，不需要搭車");
@@ -585,8 +746,17 @@ export function initPlanner(ctx) {
       lines.push(`直接走路比搭車快（約 ${minutes(r.directWalkSec)} 分）`);
     }
     setMsg(lines.join("；"), opts.length && !lines.length ? "" : "warn");
-    $("pl-results").innerHTML = opts.map((opt, i) => optionHtml(opt, i)).join("");
-    const note = $("pl-note");
+    // Gamma: one line on when the trip starts and whether live arrivals are in, then the cards.
+    const transit = opts.some((x) => !x.walkOnly);
+    const status = !transit
+      ? ""
+      : dep.now
+      ? `現在出發・${final ? "已套用即時到站資訊" : "正在取得即時到站資訊…"}`
+      : `${clockText(dep.clock.min)} 出發（${dep.clock.holiday ? "假日" : "平日"}）・依時刻表估算，不套用即時到站`;
+    $("pl-results").innerHTML =
+      (status && opts.length ? `<li class="pl-status${dep.now && !final ? " busy" : ""}">${esc(status)}</li>` : "") +
+      opts.map((opt, i) => cardHtml(opt, i, viewFor(opt, i, 0))).join("");
+    sizeBars($("pl-results"));
     const parts = [];
     const rides = opts.flatMap((x) => x.legs.filter((l) => l.type === "ride"));
     if (rides.some((l) => !l.mrt)) {
@@ -604,92 +774,97 @@ export function initPlanner(ctx) {
         );
       }
       parts.push("候車時間依各路線公告的首末班和班距估算");
+      if (S.range && opts.some((x) => slowOf(x))) {
+        parts.push(`「慢的時候」是近 ${S.range.days} 天取樣中較慢的一成情況：公車乘車時間用同路線（沒有資料的用同城市）實測的塞車倍數，候車用實際班距算的等車時間`);
+      }
     }
-    if (rides.some((l) => l.mrt)) {
+    const rideAlts = rides.flatMap((l) => l.alts ?? [l]);
+    if (rideAlts.some((a) => a.mrt && !a.timesEstimated)) {
       parts.push("捷運乘車、候車和站內轉乘時間依臺北捷運公司公布的站間時間、班距和轉乘時間估算，營運時間以 06:00 到 24:00 計");
-      if (rides.some((l) => (l.alts ?? [l]).some((a) => a.estimated))) parts.push("環狀線的班距是估計值");
+      if (rideAlts.some((a) => a.mrt && a.estimated && !a.timesEstimated)) parts.push("環狀線的班距是估計值");
     }
+    // Gamma: light rail and Airport MRT have no official timetable here (TDX needs a key).
+    const est = [...new Set(rideAlts.filter((a) => a.timesEstimated).map((a) => a.name))];
+    if (est.length) parts.push(`${est.join("、")}的乘車時間、班距和營運時間是依營運公司公布的資訊估計，不是官方時刻表`);
+    if (opts.some((x) => x.bike)) {
+      parts.push(`YouBike 以時速 ${BIKE_KMH} 公里、直線距離加三成估算，借車和還車各算 1 分鐘`);
+      if (S.bikeNote) parts.push(S.bikeNote);
+    } else if ($("pl-bike").checked && S.bikeNote && !S.bikeNote.includes("失敗")) {
+      parts.push("這趟沒有比較快的 YouBike 組合");
+    } else if (S.bikeNote) parts.push(S.bikeNote);
     if (opts.some((x) => x.transfers)) parts.push("排序時每轉乘一次多算 5 分鐘，直達優先");
     parts.push("步行以直線距離換算");
-    if (opts.some((x) => !x.walkOnly)) parts.push(dep.now ? (final ? "已套用即時到站資訊" : "取得即時到站資訊中…") : `出發時間 ${clockText(dep.clock.min)}（${dep.clock.holiday ? "假日" : "平日"}），不套用即時到站`);
     if (S.dataNote) parts.push(S.dataNote);
-    note.hidden = !opts.length && !S.dataNote;
-    note.textContent = parts.join("；");
+    setNote(opts.length || S.dataNote ? parts : []);
     if (opts.length) selectOption(0, { fit: S.lastFitToken !== S.token });
     S.lastFitToken = S.token;
   }
 
-  function waitText(l, walkIn) {
-    if (l.live) return l.legIndex === 0 ? `約 ${minutes(walkIn + l.waitSec)} 分後到站` : `預估候車 ${minutes(l.waitSec)} 分`;
-    if (l.waitKind === "first") return `等首班車，約 ${minutes(l.waitSec)} 分`;
-    if (l.waitKind === "headway" && l.headwaySec && !l.alts) return `預估候車 ${minutes(l.waitSec)} 分（班距約 ${minutes(l.headwaySec)} 分）`;
-    return `預估候車 ${minutes(l.waitSec)} 分`;
+  // Gamma: the slow total of an option, when it is at least a minute longer.
+  function slowOf(opt) {
+    if (!S.range || !S.dep) return null;
+    const r = slowTotal(opt, S.range, periodOfMin(S.dep.clock.min));
+    return r && r.extra >= 60 ? r : null;
+  }
+  // Gamma: what plan-view.js needs to draw a card (plan-view.js has no page or map).
+  function viewFor(opt, i, sel) {
+    return {
+      esc,
+      startMin: S.dep.clock.min,
+      slowSec: slowOf(opt)?.sec ?? 0,
+      selected: i === sel,
+      mapLinks: ctx.mapUsable(),
+      stopsBetween: (l) => {
+        const rd = S.net?.rds[l.rd];
+        return rd ? rd.stops.slice(l.boardIdx + 1, l.alightIdx).map((x) => x.name) : [];
+      },
+    };
+  }
+  // The bar of walking / waiting / riding: widths in proportion to the seconds. Set from
+  // script, because the page's CSP blocks inline style attributes.
+  function sizeBars(root) {
+    for (const el of root.querySelectorAll(".pl-bar .seg")) el.style.flexGrow = el.dataset.s;
+  }
+  // Gamma: the explanations under the results, folded away and one item per line.
+  function setNote(parts, title = "這些時間怎麼估的") {
+    const note = $("pl-note");
+    note.hidden = !parts.length;
+    note.querySelector("summary").textContent = title;
+    note.querySelector("ul").innerHTML = parts.map((p) => `<li>${esc(p)}</li>`).join("");
+  }
+  // Gamma: after 規劃 the form folds into one line (A → B, 修改) so the options get the room.
+  function foldForm(fold) {
+    const p = $("planner");
+    const trip = p.querySelector(".pl-trip");
+    p.classList.toggle("pl-done", fold);
+    trip.hidden = !fold;
+    if (!fold) return;
+    const when = S.dep?.now === false ? `${clockText(S.dep.clock.min)} 出發` : "現在出發";
+    p.querySelector(".pl-trip-od").innerHTML =
+      `<span class="pl-badge a">A</span><span class="pl-trip-name">${esc($("pl-in-o").value || "起點")}</span>` +
+      `<span class="pl-trip-to" aria-hidden="true">→</span><span class="pl-badge b">B</span><span class="pl-trip-name">${esc($("pl-in-d").value || "終點")}</span>` +
+      `<span class="pl-trip-when">${esc(when)}${$("pl-bike").checked ? "・可騎 YouBike" : ""}</span>`;
+  }
+  // Gamma: a stop name in the timeline shows that stop on the map.
+  function showStop(lon, lat) {
+    if (!ctx.mapUsable() || !Number.isFinite(lon) || !Number.isFinite(lat)) return;
+    map.flyTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 16), padding: { top: 0, right: 0, left: 0, bottom: ctx.panelInset() }, duration: 600 });
   }
 
-  function optionHtml(opt, i) {
-    const dep = S.dep;
-    const arrive = dep ? `・${clockText(dep.clock.min + opt.total / 60)} 抵達` : "";
-    if (opt.walkOnly) {
-      return (
-        `<li><button type="button" class="pl-opt" data-i="${i}" aria-pressed="false">` +
-        `<div class="pl-sum"><b>${minutes(opt.total)} 分</b><span>步行${arrive}</span></div>` +
-        `<div class="st st-walk">直接走到目的地（直線約 ${Math.round(opt.legs[0].dist)} 公尺）</div></button></li>`
-      );
-    }
-    const steps = opt.legs
-      .map((l) => {
-        if (l.type === "walk") {
-          if (l.kind === "transfer") {
-            if (l.inStation) {
-              const to = l.toName && l.toName !== l.fromName ? `到 ${esc(l.toName)}` : "";
-              return `<div class="st st-walk">站內轉乘${to}，約 ${minutes(l.sec)} 分</div>`;
-            }
-            // Gamma: leaving or entering a metro station is never "the same stop".
-            if (l.fromMetro || l.toMetro) {
-              const to = esc(l.toName);
-              const how = l.fromMetro && l.toMetro ? `出站後步行到 ${to} 進站` : l.fromMetro ? `出站後步行到公車站 ${to}` : `步行到 ${to} 進站`;
-              return `<div class="st st-walk">轉乘：${how}，約 ${minutes(l.sec)} 分</div>`;
-            }
-            const same = l.dist < 30 || l.fromName === l.toName;
-            return same
-              ? `<div class="st st-walk">同站轉乘</div>`
-              : `<div class="st st-walk">轉乘：步行 ${minutes(l.sec)} 分到 ${esc(l.toName)}</div>`;
-          }
-          if (l.kind === "end") return `<div class="st st-walk">步行 ${minutes(l.sec)} 分 到目的地</div>`;
-          return `<div class="st st-walk">步行 ${minutes(l.sec)} 分</div>`;
-        }
-        const walkIn = opt.legs[0].sec;
-        const wait = waitText(l, walkIn);
-        // Gamma: parallel routes are one option; the alighting stop tells the direction.
-        const names = l.alts ? [...new Set(l.alts.map((a) => a.name))] : [];
-        const who = l.mrt
-          ? `${mrtTag(l.line)}<b>${esc(l.name)}</b>${names.length > 1 ? `、${names.slice(1).map(esc).join("、")}` : ""}（往 ${[...new Set((l.alts ?? [l]).map((a) => a.headsign))].map(esc).join(" 或 ")}）`
-          : l.alts
-          ? `${l.alts
-              .slice(0, 4)
-              .map((a) => `${cityTag(a.city)}<b>${esc(a.name)}</b>`)
-              .join("、")}${l.alts.length > 4 ? ` 等 ${l.alts.length} 條路線` : ""} 任一班（往 ${esc(l.alight.name)} 方向）`
-          : `${cityTag(l.city)}<b>${esc(l.name)}</b>（往 ${esc(l.headsign)}）`;
-        return (
-          `<div class="st st-ride">搭 ${who}於 <b>${esc(l.board.name)}</b> 上車` +
-          `<span class="st-sub">${esc(wait)}${l.live ? ' <span class="live-tag">即時</span>' : ""}</span>` +
-          `<span class="st-sub">${esc(l.stopsCount)} 站，於 <b>${esc(l.alight.name)}</b> 下車（乘車約 ${minutes(l.rideSec)} 分）</span></div>`
-        );
-      })
-      .join("");
-    const badge = opt.fastest ? '<span class="pl-fast">最快</span>' : "";
-    return (
-      `<li><button type="button" class="pl-opt" data-i="${i}" aria-pressed="false">` +
-      `<div class="pl-sum"><b>${minutes(opt.total)} 分</b>${badge}<span>${opt.transfers ? `轉乘 ${opt.transfers} 次` : "直達"}・步行 ${minutes(opt.walkSec)} 分${arrive}</span></div>` +
-      `${steps}</button></li>`
-    );
-  }
-
-  async function selectOption(i, { fit = true } = {}) {
+  async function selectOption(i, { fit = true, scroll = false } = {}) {
     const opt = S.options[i];
     if (!opt) return;
     S.sel = i;
-    for (const b of $("pl-results").querySelectorAll(".pl-opt")) b.setAttribute("aria-pressed", String(Number(b.dataset.i) === i));
+    // Gamma: the selected card opens its timeline; the others stay one short summary each.
+    for (const b of $("pl-results").querySelectorAll(".pl-opt")) {
+      const on = Number(b.dataset.i) === i;
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-expanded", String(on));
+      b.closest(".pl-card").classList.toggle("sel", on);
+      const tl = document.getElementById(b.getAttribute("aria-controls"));
+      if (tl) tl.hidden = !on;
+      if (on && scroll) b.closest(".pl-card").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
     const my = ++S.drawToken;
     if (!ctx.mapUsable()) return; // gamma: the list still works, there is just nothing to draw on
     await layersReady;
@@ -698,6 +873,15 @@ export function initPlanner(ctx) {
     const pts = [];
     const bounds = new maplibregl.LngLatBounds();
     for (const l of opt.legs) {
+      if (l.type === "bike") {
+        // Gamma: a YouBike ride is a straight line in the bike colour, docks marked.
+        ride.push({ type: "Feature", properties: { color: BIKE_COLOR }, geometry: { type: "LineString", coordinates: [l.from, l.to] } });
+        bounds.extend(l.from);
+        bounds.extend(l.to);
+        pts.push({ type: "Feature", properties: { color: BIKE_COLOR, label: `借車 ${l.fromName}` }, geometry: { type: "Point", coordinates: l.from } });
+        pts.push({ type: "Feature", properties: { color: BIKE_COLOR, label: `還車 ${l.toName}` }, geometry: { type: "Point", coordinates: l.to } });
+        continue;
+      }
       if (l.type === "walk") {
         walk.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [l.from, l.to] } });
         bounds.extend(l.from);
@@ -757,6 +941,7 @@ export function initPlanner(ctx) {
       hideSuggest(f);
     }
     clearResults();
+    foldForm(false);
     setMsg("");
     document.body.classList.remove("planning");
     $("planner").hidden = true;
@@ -771,10 +956,17 @@ export function initPlanner(ctx) {
     if (S.pts.o) runIso();
     else setMsg("請先設定起點（A）", "warn");
   });
+  $("pl-access").addEventListener("click", runAccess);
   $("pl-go").addEventListener("click", () => {
-    if (S.pts.o && S.pts.d) runPlan();
+    if (S.pts.o && S.pts.d) runPlan({ fold: true });
     else setMsg("請先設定起點和終點", "warn");
   });
+  $("planner")
+    .querySelector(".pl-edit")
+    .addEventListener("click", () => {
+      foldForm(false);
+      $("pl-in-o").focus();
+    });
   for (const f of ["o", "d"]) {
     const input = $(`pl-in-${f}`);
     input.addEventListener("input", () => showSuggest(f));
@@ -806,9 +998,17 @@ export function initPlanner(ctx) {
   $("pl-at").addEventListener("change", () => {
     if (S.pts.o && S.pts.d) runPlan();
   });
+  $("pl-bike").addEventListener("change", () => {
+    if (S.pts.o && S.pts.d) runPlan();
+  });
   $("pl-results").addEventListener("click", (e) => {
+    const stop = e.target.closest(".tl-stop");
+    if (stop) {
+      showStop(Number(stop.dataset.lon), Number(stop.dataset.lat));
+      return;
+    }
     const b = e.target.closest("button[data-i]");
-    if (b) selectOption(Number(b.dataset.i));
+    if (b) selectOption(Number(b.dataset.i), { scroll: true });
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && S.pick) {

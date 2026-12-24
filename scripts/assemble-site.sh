@@ -15,14 +15,17 @@ cp council/index.html dist/council/index.html
 # Validates TBP_API_BASE (https only) and adds its origin to the bus map's CSP.
 # Since 2026-12-17 the main copy also has the trip planner and the historical statistics page.
 # TBP_STATS_DIR (optional): newer stats export to publish instead of the committed sample
-# TBP_ANALYSIS_DIR (optional): newer 資料分析 results for the beta and gamma copies (tbp-analysis.yml)
+# TBP_ANALYSIS_DIR (optional): newer 資料分析 results for every copy (tbp-analysis.yml)
 # (deploy.yml fetches the latest one made by tbp-sample.yml).
 python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse --stop-snapshots \
-  --stats-data="${TBP_STATS_DIR:-}"
+  --stats-data="${TBP_STATS_DIR:-}" --analysis-data="${TBP_ANALYSIS_DIR:-}"
 cat dist/taipei-bus-pulse/config.js
+# Main copy (2026-12-24): the trip planner's 可及性地圖, built like the beta's and gamma's below.
+node taipei-bus-pulse/scripts/build_access.mjs dist/taipei-bus-pulse ||
+  echo "::warning::main accessibility map not built"
 
-# Test copy (taipei-bus-pulse/web-beta/): the main copy plus the gamma features moved over on
-# 2026-12-23 (stop click, 今天表定, 可及性地圖, slow times, daily recomputed analysis results).
+# Test copy (taipei-bus-pulse/web-beta/): the main copy plus the gamma features still being
+# tried there (stop click, 今天表定 and bus types, 捷運站資訊卡).
 python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse-beta --beta \
   --stats-data="${TBP_STATS_DIR:-}" --analysis-data="${TBP_ANALYSIS_DIR:-}"
 cp dist/taipei-bus-pulse/stops-*.json dist/taipei-bus-pulse-beta/ 2>/dev/null || true
@@ -35,7 +38,6 @@ cp dist/taipei-bus-pulse/stops-*.json dist/taipei-bus-pulse-gamma/ 2>/dev/null |
 # above. Optional: without it the map says that the data is missing.
 node taipei-bus-pulse/scripts/build_access.mjs dist/taipei-bus-pulse-gamma ||
   echo "::warning::accessibility map not built"
-# Beta (2026-12-23): its own map, without light rail and the Airport MRT, which its planner
-# does not have (no rail-extra.json in the beta copy).
+# Beta (2026-12-23): its own map, from its own copy of the same files.
 node taipei-bus-pulse/scripts/build_access.mjs dist/taipei-bus-pulse-beta ||
   echo "::warning::beta accessibility map not built"
