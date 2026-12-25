@@ -123,6 +123,47 @@ function weimarVote(state: GameState, round: 1 | 2): void {
   seatTo(state, '共產黨', limit(red, 30, 130), ['社會民主黨']);
 }
 
+
+// ---- 1933 美國的新政法律、1968 捷克斯洛伐克的入侵 ----
+
+const NEW_DEAL = ['bank', 'nira', 'aaa', 'relief', 'redraft', 'ss', 'wagner', 'soil'] as const;
+/** 每項還有效的新政法律每月帶動的經濟。 */
+const NEW_DEAL_PUSH: Record<(typeof NEW_DEAL)[number], number> = { bank: 0.05, nira: 0.16, aaa: 0.12, relief: 0.07, redraft: 0.08, ss: 0.03, wagner: 0.05, soil: 0.08 };
+/** 新政法律：通過了幾項、被判違憲的扣掉後還有幾項。 */
+export function newDeal(state: GameState): { passed: number; standing: number } {
+  const passed = NEW_DEAL.filter((id) => hasFlag(state, `nd-${id}`)).length;
+  const struck = NEW_DEAL.filter((id) => hasFlag(state, `struck-${id}`)).length;
+  return { passed, standing: passed - struck };
+}
+
+/** 擴編法院：執政黨自己的議員也反彈；黨內務實派不夠生氣、國會席次也夠時才過得了，過了就推翻一項違憲判決。 */
+function packCourt(state: GameState): void {
+  const politics = state.politics!;
+  const share = memberSeats(state, '民主黨') / totalSeats(state.parties);
+  const passes = politics.factions.pragmatic < 40 && share >= 0.7;
+  politics.factions.pragmatic = Math.min(100, politics.factions.pragmatic + 25);
+  if (!passes) return;
+  const struck = NEW_DEAL.find((id) => hasFlag(state, `struck-${id}`));
+  if (struck) clearFlag(state, `struck-${struck}`);
+  setFlag(state, 'enlarged');
+}
+
+/**
+ * 北方強權的耐心：關係越差、自由越多就越接近出兵。自由還很少時不會出兵；
+ * 讓步讓它多等一陣子，支持宣言或宣布中立讓它提早動手。
+ */
+export function invasionPatience(state: GameState): number {
+  const bonus = (hasFlag(state, 'concede') ? 12 : 0) + (hasFlag(state, 'balanced') ? 4 : 0)
+    - (hasFlag(state, 'manifesto') ? 6 : 0) - (hasFlag(state, 'neutral') ? 25 : 0) - (hasFlag(state, 'firm') ? 2 : 0);
+  return relation(state, 'north') + bonus - Math.max(0, state.stats.liberty - 40) * 0.5;
+}
+const invasionDue = (state: GameState) => state.stats.liberty >= 35 && invasionPatience(state) < 45;
+function invade(state: GameState): void {
+  setFlag(state, 'invaded');
+  shiftRelation(state, 'north', 15);
+  shiftRelation(state, 'ocean', -4);
+}
+
 // ---- 各劇本的史實事件 ----
 
 export const HISTORY: Record<string, HistoryDef> = {
@@ -424,6 +465,252 @@ export const HISTORY: Record<string, HistoryDef> = {
       { id: 'open', outcome: { effects: { economy: 2 }, reactions: { rural: -5, business: 5 } }, run: (s) => shiftRelation(s, 'ocean', 3) },
     ],
   },
+
+  // 1933 美國：百日新政
+  'usa1933-bank': {
+    scenario: 'usa1933', month: 1,
+    choices: () => [
+      { id: 'act', outcome: { effects: { stability: 5, economy: 2, treasury: -3 }, reactions: { middle: 4, business: 2 } }, run: (s) => setFlag(s, 'nd-bank') },
+      { id: 'nationalize', outcome: { effects: { stability: 3, treasury: -10, checks: -2 }, reactions: { labor: 4, business: -8, middle: -2 } }, run: (s) => setFlag(s, 'nd-bank') },
+      { id: 'states', outcome: { effects: { stability: -5, economy: -3 }, reactions: { middle: -4 } } },
+    ],
+  },
+  'usa1933-gold': {
+    scenario: 'usa1933', month: 2,
+    choices: () => [
+      { id: 'leave', outcome: { effects: { economy: 2 }, reactions: { rural: 4, middle: -2, business: -1 } }, run: (s) => { shiftRelation(s, 'ocean', -4); inflate(s, 3); setFlag(s, 'reflate'); } },
+      { id: 'keep', outcome: { effects: { treasury: 2, economy: -2 }, reactions: { rural: -4, business: 2 } }, run: (s) => shiftRelation(s, 'ocean', 3) },
+    ],
+  },
+  'usa1933-hundred': {
+    scenario: 'usa1933', month: 4,
+    choices: () => [
+      { id: 'both', outcome: { effects: { treasury: -5, economy: 2 }, reactions: { labor: 4, rural: 5, business: -3 } }, run: (s) => { setFlag(s, 'nd-nira'); setFlag(s, 'nd-aaa'); } },
+      { id: 'relief', outcome: { effects: { treasury: -7, economy: 1, stability: 2 }, reactions: { labor: 4, youth: 3 } }, run: (s) => setFlag(s, 'nd-relief') },
+      { id: 'balance', outcome: { effects: { treasury: 4, economy: -2 }, reactions: { labor: -5, rural: -3, business: 3 } } },
+    ],
+  },
+  'usa1933-schechter': {
+    scenario: 'usa1933', month: 27, when: (s) => hasFlag(s, 'nd-nira'),
+    choices: () => [
+      { id: 'accept', outcome: { reactions: { business: 3, labor: -4 } }, run: (s) => setFlag(s, 'struck-nira') },
+      { id: 'attack', outcome: { effects: { checks: -3 }, reactions: { labor: 2, middle: -3 } }, run: (s) => { setFlag(s, 'struck-nira'); setFlag(s, 'feud'); } },
+      { id: 'redraft', capital: 3, outcome: { effects: { treasury: -2 }, reactions: { labor: 2 } }, run: (s) => { setFlag(s, 'struck-nira'); setFlag(s, 'nd-redraft'); } },
+    ],
+  },
+  'usa1933-security': {
+    scenario: 'usa1933', month: 30,
+    choices: () => [
+      { id: 'both', outcome: { effects: { treasury: -3, stability: 2 }, reactions: { labor: 6, middle: 2, business: -6 } }, run: (s) => { setFlag(s, 'nd-ss'); setFlag(s, 'nd-wagner'); } },
+      { id: 'pension', outcome: { effects: { treasury: -2, stability: 1 }, reactions: { labor: 2, middle: 3, business: -2 } }, run: (s) => setFlag(s, 'nd-ss') },
+      { id: 'none', outcome: { reactions: { labor: -5, business: 3 } } },
+    ],
+  },
+  'usa1933-butler': {
+    scenario: 'usa1933', month: 35, when: (s) => hasFlag(s, 'nd-aaa'),
+    choices: () => [
+      { id: 'soil', capital: 2, outcome: { effects: { treasury: -3 }, reactions: { rural: 1 } }, run: (s) => { setFlag(s, 'struck-aaa'); setFlag(s, 'nd-soil'); } },
+      { id: 'accept', outcome: { effects: { treasury: 2 }, reactions: { rural: -7 } }, run: (s) => setFlag(s, 'struck-aaa') },
+      { id: 'attack', outcome: { effects: { checks: -3 }, reactions: { rural: -2, middle: -3 } }, run: (s) => { setFlag(s, 'struck-aaa'); setFlag(s, 'feud'); } },
+    ],
+  },
+  'usa1933-court': {
+    scenario: 'usa1933', month: 48, until: 50, when: (s) => newDeal(s).passed > newDeal(s).standing,
+    choices: () => [
+      { id: 'pack', outcome: { effects: { checks: -8, trust: -3 }, reactions: { middle: -5, rural: -2 } }, run: (s) => { packCourt(s); setFlag(s, 'packed'); } },
+      { id: 'wait', outcome: { effects: { checks: 1 } }, run: (s) => setFlag(s, 'switch') },
+      { id: 'amend', capital: 4, outcome: { effects: { stability: -1 }, reactions: { labor: 2 } }, run: (s) => setFlag(s, 'amend') },
+    ],
+  },
+  'usa1933-recession': {
+    scenario: 'usa1933', month: 51,
+    choices: () => [
+      { id: 'cut', outcome: { effects: { treasury: 6, economy: -4 }, reactions: { labor: -4, business: 2 } }, run: (s) => setFlag(s, 'austerity') },
+      { id: 'spend', outcome: { effects: { treasury: -6, economy: 1 }, reactions: { labor: 3, business: -2 } } },
+      { id: 'split', outcome: { effects: { treasury: 2, economy: -2 }, reactions: { labor: -1 } } },
+    ],
+  },
+
+  // 1965 新加坡：被迫獨立
+  'singapore1965-separation': {
+    scenario: 'singapore1965', month: 1,
+    choices: () => [
+      { id: 'open', outcome: { effects: { economy: 2, stability: 1 }, reactions: { business: 5, labor: -2 } }, run: (s) => setFlag(s, 'open') },
+      { id: 'protect', outcome: { effects: { treasury: 2 }, reactions: { labor: 3, business: -2 } }, run: (s) => setFlag(s, 'protect') },
+      { id: 'market', capital: 2, outcome: { effects: { stability: 2 }, reactions: { business: 1 } }, run: (s) => setFlag(s, 'market') },
+    ],
+  },
+  'singapore1965-boycott': {
+    scenario: 'singapore1965', month: 5,
+    choices: () => [
+      { id: 'byelection', outcome: { effects: { stability: 2 } }, run: (s) => seatTo(s, '人民行動黨', 49) },
+      { id: 'detain', outcome: { effects: { stability: 4, liberty: -6, checks: -3 }, reactions: { labor: -3, youth: -4 } }, run: (s) => { seatTo(s, '人民行動黨', 49); setFlag(s, 'detain'); } },
+      { id: 'invite', capital: 2, outcome: { effects: { liberty: 2, checks: 2, stability: -1 }, reactions: { labor: 2, business: -2 } } },
+    ],
+  },
+  'singapore1965-peace': {
+    scenario: 'singapore1965', month: 13,
+    choices: () => [
+      { id: 'trade', outcome: { effects: { economy: 3, stability: 1 }, reactions: { business: 3 } } },
+      { id: 'guard', outcome: { effects: { stability: 3, treasury: -3 }, reactions: { public: 2 } } },
+    ],
+  },
+  'singapore1965-service': {
+    scenario: 'singapore1965', month: 20,
+    choices: () => [
+      { id: 'all', outcome: { effects: { stability: 4, treasury: -4 }, reactions: { youth: -5, public: 3 } }, run: (s) => setFlag(s, 'service') },
+      { id: 'few', outcome: { effects: { stability: 1, treasury: -2 }, reactions: { youth: -2 } } },
+      { id: 'rely', outcome: { effects: { treasury: 2 }, reactions: { youth: 2 } }, run: (s) => setFlag(s, 'rely') },
+    ],
+  },
+  'singapore1965-withdrawal': {
+    scenario: 'singapore1965', month: 30,
+    choices: (s) => {
+      const hit = hasFlag(s, 'rely') ? 1.5 : hasFlag(s, 'service') ? 0.7 : 1;
+      return [
+        { id: 'convert', outcome: { effects: { treasury: -6, economy: -3, stability: -3 * hit }, reactions: { labor: -2, business: 3 } }, run: (x) => setFlag(x, 'convert') },
+        { id: 'delay', capital: 3, outcome: { effects: { economy: -2, stability: -2 * hit } }, run: (x) => { shiftRelation(x, 'ocean', 3); setFlag(x, 'delay'); } },
+        { id: 'absorb', outcome: { effects: { economy: -6, stability: -5 * hit }, reactions: { labor: -5 } } },
+      ];
+    },
+  },
+  'singapore1965-labour': {
+    scenario: 'singapore1965', month: 37,
+    choices: () => [
+      { id: 'pass', outcome: { effects: { economy: 2, stability: 2, liberty: -2 }, reactions: { labor: -6, business: 6 } }, run: (s) => setFlag(s, 'labourlaw') },
+      { id: 'talks', capital: 3, outcome: { effects: { stability: 1 }, reactions: { labor: -2, business: 3 } }, run: (s) => setFlag(s, 'tripartite') },
+      { id: 'keep', outcome: { effects: { economy: -1 }, reactions: { labor: 3, business: -4 } } },
+    ],
+  },
+  'singapore1965-riots': {
+    scenario: 'singapore1965', month: 46,
+    choices: () => [
+      { id: 'even', capital: 2, outcome: { effects: { stability: 2, trust: 2, liberty: -1 } }, run: (s) => setFlag(s, 'even') },
+      { id: 'curfew', outcome: { effects: { stability: 4, liberty: -4 }, reactions: { youth: -3 } } },
+      { id: 'side', outcome: { effects: { stability: -7 }, reactions: { labor: 2, public: -2 } } },
+    ],
+  },
+
+  // 1968 捷克斯洛伐克：布拉格之春
+  'prague1968-secretary': {
+    scenario: 'prague1968', month: 1,
+    choices: () => [
+      { id: 'reform', outcome: { effects: { liberty: 4 }, reactions: { youth: 4, middle: 2, public: -3 } }, run: (s) => shiftRelation(s, 'north', -3) },
+      { id: 'quiet', outcome: { effects: { stability: 2 } }, run: (s) => { gainCapital(s, 2); shiftRelation(s, 'north', 2); } },
+      { id: 'purge', capital: 3, outcome: { effects: { checks: 4, liberty: 2 }, reactions: { public: -4, youth: 3 } }, run: (s) => shiftRelation(s, 'north', -4) },
+    ],
+  },
+  'prague1968-press': {
+    scenario: 'prague1968', month: 3,
+    choices: () => [
+      { id: 'free', outcome: { effects: { liberty: 8 }, reactions: { youth: 5, middle: 3, public: -2 } }, run: (s) => { shiftRelation(s, 'north', -6); setFlag(s, 'press'); } },
+      { id: 'guide', outcome: { effects: { liberty: 3 }, reactions: { youth: 1 } }, run: (s) => shiftRelation(s, 'north', -1) },
+      { id: 'restore', outcome: { effects: { liberty: -2, stability: -2 }, reactions: { youth: -6, middle: -3 } }, run: (s) => shiftRelation(s, 'north', 4) },
+    ],
+  },
+  'prague1968-action': {
+    scenario: 'prague1968', month: 4,
+    choices: () => [
+      { id: 'full', outcome: { effects: { liberty: 6, checks: 5, economy: 1 }, reactions: { youth: 3, middle: 3, public: -3 } }, run: (s) => { shiftRelation(s, 'north', -6); setFlag(s, 'program'); } },
+      { id: 'economy', outcome: { effects: { economy: 3, liberty: 1 }, reactions: { business: 2, labor: -1 } }, run: (s) => shiftRelation(s, 'north', -2) },
+      { id: 'shelve', outcome: { effects: { stability: -1 }, reactions: { youth: -6, middle: -3 } }, run: (s) => shiftRelation(s, 'north', 3) },
+    ],
+  },
+  'prague1968-manifesto': {
+    scenario: 'prague1968', month: 6,
+    choices: () => [
+      { id: 'condemn', outcome: { reactions: { youth: -3, middle: -1 } }, run: (s) => shiftRelation(s, 'north', 3) },
+      { id: 'embrace', outcome: { effects: { liberty: 5 }, reactions: { youth: 6, middle: 2, public: -4 } }, run: (s) => { shiftRelation(s, 'north', -8); setFlag(s, 'manifesto'); } },
+      { id: 'silent', outcome: { effects: { trust: -1 } }, run: (s) => shiftRelation(s, 'north', -2) },
+    ],
+  },
+  'prague1968-letter': {
+    scenario: 'prague1968', month: 7,
+    choices: () => [
+      { id: 'firm', outcome: { effects: { stability: 2, trust: 3 }, reactions: { youth: 2 } }, run: (s) => { shiftRelation(s, 'north', -4); setFlag(s, 'firm'); } },
+      { id: 'concede', outcome: { effects: { liberty: -6, checks: -2 }, reactions: { youth: -6, middle: -3, public: 3 } }, run: (s) => { shiftRelation(s, 'north', 10); setFlag(s, 'concede'); } },
+      { id: 'neutral', outcome: { effects: { liberty: 3, stability: -2 }, reactions: { youth: 4, public: -4 } }, run: (s) => { shiftRelation(s, 'north', -20); shiftRelation(s, 'ocean', 8); setFlag(s, 'neutral'); } },
+    ],
+  },
+  'prague1968-invasion': {
+    scenario: 'prague1968', month: 8, until: 24, when: (s) => invasionDue(s),
+    choices: () => [
+      { id: 'yield', outcome: { effects: { liberty: -25, checks: -12, stability: -6 }, reactions: { youth: -8, middle: -5 } }, run: (s) => invade(s) },
+      { id: 'resist', outcome: { effects: { liberty: -25, checks: -12, stability: -18, economy: -8, treasury: -10 }, reactions: { youth: 2, public: -6 } }, run: (s) => { invade(s); startCrisis(s, 'threat', s.month); } },
+      { id: 'appeal', outcome: { effects: { liberty: -25, checks: -12, stability: -9 }, reactions: { youth: -5 } }, run: (s) => { invade(s); shiftRelation(s, 'ocean', 6); shiftRelation(s, 'north', -8); } },
+    ],
+  },
+  'prague1968-congress': {
+    scenario: 'prague1968', month: 9, until: 12, when: (s) => !hasFlag(s, 'invaded'),
+    choices: () => [
+      { id: 'reformers', outcome: { effects: { checks: 6, liberty: 3 }, reactions: { youth: 3, public: -4 } }, run: (s) => shiftRelation(s, 'north', -6) },
+      { id: 'balance', capital: 2, outcome: { effects: { checks: 3, stability: 2 } }, run: (s) => { shiftRelation(s, 'north', 2); setFlag(s, 'balanced'); } },
+      { id: 'postpone', outcome: { effects: { stability: 1 }, reactions: { youth: -4, middle: -2 } }, run: (s) => shiftRelation(s, 'north', 4) },
+    ],
+  },
+  'prague1968-federation': {
+    scenario: 'prague1968', month: 10,
+    choices: () => [
+      { id: 'federate', outcome: { effects: { stability: 3, checks: 1 }, reactions: { rural: 2 } }, run: (s) => setFlag(s, 'federation') },
+      { id: 'unitary', outcome: { effects: { stability: -3 }, reactions: { rural: -3 } } },
+    ],
+  },
+  'prague1968-normalize': {
+    scenario: 'prague1968', month: 16, until: 24, when: (s) => hasFlag(s, 'invaded'),
+    choices: () => [
+      { id: 'step', outcome: { effects: { stability: 3, liberty: -4 }, reactions: { youth: -4 } }, run: (s) => shiftRelation(s, 'north', 8) },
+      { id: 'hold', capital: 3, outcome: { effects: { stability: -4 }, reactions: { youth: 3 } }, run: (s) => shiftRelation(s, 'north', -10) },
+    ],
+  },
+
+  // 1991 印度：外匯見底
+  'india1991-reserves': {
+    scenario: 'india1991', month: 1,
+    choices: () => [
+      { id: 'imf', outcome: { effects: { treasury: 16, stability: 1 }, reactions: { labor: -3, rural: -1 } }, run: (s) => { shiftRelation(s, 'ocean', 5); setFlag(s, 'imf'); } },
+      { id: 'gold', outcome: { effects: { treasury: 9 }, reactions: { middle: -3, rural: -2 } } },
+      { id: 'default', outcome: { effects: { treasury: 5, economy: -8, stability: -4 }, reactions: { business: -6, middle: -4 } }, run: (s) => shiftRelation(s, 'ocean', -10) },
+    ],
+  },
+  'india1991-budget': {
+    scenario: 'india1991', month: 2,
+    choices: () => [
+      { id: 'bigbang', outcome: { effects: { treasury: 6, economy: -2 }, reactions: { business: 7, middle: 3, labor: -4, public: -4 } }, run: (s) => { inflate(s, 2); setFlag(s, 'licence'); } },
+      { id: 'devalue', outcome: { effects: { treasury: 3, economy: 1 }, reactions: { business: 2, labor: -1 } }, run: (s) => { inflate(s, 2); setFlag(s, 'half'); if (hasFlag(s, 'imf')) shiftRelation(s, 'ocean', -5); } },
+      { id: 'controls', outcome: { effects: { treasury: 1, economy: -3 }, reactions: { labor: 2, business: -5 } }, run: (s) => { if (hasFlag(s, 'imf')) shiftRelation(s, 'ocean', -8); } },
+    ],
+  },
+  'india1991-punjab': {
+    scenario: 'india1991', month: 9,
+    choices: () => [
+      { id: 'hold', outcome: { effects: { stability: 1, checks: 1 } }, run: (s) => seatTo(s, '印度國民大會黨', 244, ['地方政黨與其他']) },
+      { id: 'delay', outcome: { effects: { stability: -2, liberty: -1 } } },
+    ],
+  },
+  'india1991-scam': {
+    scenario: 'india1991', month: 11,
+    choices: () => [
+      { id: 'regulate', capital: 2, outcome: { effects: { checks: 3, economy: -1 }, reactions: { business: 1, middle: 2 } } },
+      { id: 'probe', outcome: { effects: { trust: 2, economy: -3 }, reactions: { business: -4, middle: 3 } } },
+      { id: 'downplay', outcome: { effects: { trust: -5, checks: -2 }, reactions: { middle: -3 } } },
+    ],
+  },
+  'india1991-babri': {
+    scenario: 'india1991', month: 19,
+    choices: () => [
+      { id: 'ban', outcome: { effects: { stability: -3, liberty: -2, trust: -1 }, reactions: { middle: 1 } } },
+      { id: 'army', outcome: { effects: { stability: -1, liberty: -4, treasury: -3 }, reactions: { youth: -2 } } },
+      { id: 'states', outcome: { effects: { stability: -9, trust: -4 }, reactions: { labor: -2, middle: -3 } } },
+    ],
+  },
+  'india1991-motion': {
+    scenario: 'india1991', month: 26,
+    choices: () => [
+      { id: 'deal', capital: 4, outcome: { effects: { treasury: -2 } } },
+      { id: 'bribe', outcome: { effects: { checks: -4, trust: -3 } }, run: (s) => setFlag(s, 'bribe') },
+      { id: 'face', outcome: {}, run: (s) => { if (averageSupport(s.groups) < 44) setFlag(s, 'motion-lost'); } },
+    ],
+  },
 };
 
 /** 智利 1973 年國會改選：執政陣營的得票大約跟著全國支持度走。 */
@@ -516,6 +803,49 @@ export function historyMonthly(state: GameState): void {
       break;
     case 'taiwan2000':
       if (month >= 12 && month <= 20) economy(-0.45);
+      break;
+    case 'usa1933': {
+      // 復甦：離開金本位讓物價回升，救濟與公共工程把錢送到失業者手上。1937 年緊縮又掉回衰退。
+      if (hasFlag(state, 'reflate')) economy(0.18);
+      // 還有效的新政法律各自帶動一點景氣；產業規則與農業補貼最有力，也最容易被法院打掉。
+      for (const [id, push] of Object.entries(NEW_DEAL_PUSH)) if (hasFlag(state, `nd-${id}`) && !hasFlag(state, `struck-${id}`)) economy(push);
+      if (hasFlag(state, 'austerity') && month <= 63) economy(-0.45);
+      if (stats.economy < 35) hurt('labor', 0.15);
+      break;
+    }
+    case 'singapore1965':
+      // 失去腹地：沒有對外招商就長不大；英軍撤離後的幾年，基地留下的工作慢慢消失。
+      if (hasFlag(state, 'open')) economy(0.27);
+      if (hasFlag(state, 'protect')) economy(month <= 24 ? 0.08 : -0.05);
+      if (hasFlag(state, 'market')) economy(month <= 18 ? 0.1 : 0.05);
+      if (hasFlag(state, 'labourlaw')) economy(0.2);
+      if (hasFlag(state, 'tripartite')) economy(0.15);
+      if (month > 30 && month <= 54) economy(hasFlag(state, 'convert') ? 0.05 : hasFlag(state, 'delay') ? -0.1 : -0.2);
+      if (hasFlag(state, 'detain')) apply(state, { effects: { stability: 0.05 } }, source);
+      break;
+    case 'prague1968':
+      // 占領之後，北方強權派來的顧問一點一點收回自由。
+      if (hasFlag(state, 'invaded') && stats.liberty > 20) apply(state, { effects: { liberty: -0.4, checks: -0.2 } }, source);
+      // 沒有被占領時，行動綱領與自由的報紙讓社會一點一點鬆開；向北方強權讓步之後慢一些。
+      if (!hasFlag(state, 'invaded')) {
+        const pace = (hasFlag(state, 'program') ? 0.5 : 0) + (hasFlag(state, 'press') ? 0.25 : 0);
+        if (pace > 0) apply(state, { effects: { liberty: pace * (hasFlag(state, 'concede') ? 0.6 : 1) } }, source);
+      }
+      break;
+    case 'india1991':
+      // 執照制度鬆綁後投資回來；只貶值的話好處小一點。物價跟著貶值慢慢降下來。
+      if (hasFlag(state, 'licence') && month >= 5) economy(0.5);
+      else if (hasFlag(state, 'half') && month >= 5) economy(0.18);
+      // 基金的貸款分期撥款；砍赤字的預算讓每月的缺口變小。
+      if (hasFlag(state, 'imf') && month <= 18) apply(state, { effects: { treasury: 0.5 } }, source);
+      if (hasFlag(state, 'licence')) apply(state, { effects: { treasury: 0.4 } }, source);
+      else if (hasFlag(state, 'half')) apply(state, { effects: { treasury: 0.15 } }, source);
+      if (month >= 4) inertia(0.3);
+      if (hasFlag(state, 'motion-lost')) {
+        clearFlag(state, 'motion-lost');
+        setFlag(state, 'fallen');
+        state.electionMonth ??= month + CONFIG.election.campaignMonths;
+      }
       break;
     default:
   }

@@ -1032,7 +1032,8 @@ export type LobbyId = 'caucus' | 'rider' | 'freeze' | 'pork' | 'rally' | 'decree
 export type FactionId = 'reform' | 'pragmatic' | 'moderate' | 'hardline';
 export type LeaderId = 'technocrat' | 'activist' | 'general' | 'boss' | 'diplomat' | 'judge' | 'tycoon' | 'unionist' | 'heir' | 'scholar';
 export type ScenarioId = 'storm' | 'minority' | 'farmland' | 'divided' | 'frontier' | 'isolation' | 'transition' | 'inflation' | 'aftershock' | 'coalition'
-  | 'weimar1930' | 'anpo1960' | 'chile1970' | 'poland1989' | 'taiwan2000';
+  | 'weimar1930' | 'anpo1960' | 'chile1970' | 'poland1989' | 'taiwan2000'
+  | 'usa1933' | 'singapore1965' | 'prague1968' | 'india1991';
 export type Regime = 'democracy' | 'flawed' | 'authoritarian';
 
 /** 要玩家當場決定的事件。沒有處理完就不能結算。 */

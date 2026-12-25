@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  createGame, drawProposals, eventChoices, hasFlag, HISTORICAL_IDS, HISTORY, historyOf, memberSeats, resolveEvent, SCENARIOS, seatTo, settleMonth, totalSeats,
+  createGame, drawProposals, eventChoices, hasFlag, HISTORICAL_IDS, HISTORY, historyOf, invasionPatience, memberSeats, newDeal, resolveEvent, SCENARIOS, seatTo, settleMonth, totalSeats,
 } from '../src/engine';
 import type { GameState, ScenarioId } from '../src/engine';
 import { INCIDENTS, POLICIES, POLICY_IDS } from '../src/ui/content';
@@ -25,8 +25,8 @@ function play(start: GameState, months: number, pick: (id: string) => string | u
 }
 
 describe('歷史劇本', () => {
-  it('有五個歷史劇本，每個都有年月、政黨、文字與史實結果', () => {
-    expect(HISTORICAL_IDS).toEqual(['weimar1930', 'anpo1960', 'chile1970', 'poland1989', 'taiwan2000']);
+  it('有九個歷史劇本，每個都有年月、政黨、文字與史實結果', () => {
+    expect(HISTORICAL_IDS).toEqual(['weimar1930', 'anpo1960', 'chile1970', 'poland1989', 'taiwan2000', 'usa1933', 'singapore1965', 'prague1968', 'india1991']);
     for (const id of HISTORICAL_IDS) {
       const rule = SCENARIOS[id];
       expect(rule.date).toBeDefined();
@@ -150,5 +150,87 @@ describe('其他歷史劇本', () => {
     expect(loaded.state.scenario).toEqual(state.scenario);
     expect(loaded.state.politics!.events).toEqual([{ kind: 'history', id: 'anpo1960-siege' }]);
     expect(parseSave(serialize({ ...save, state: { ...state, politics: { ...state.politics!, events: [{ kind: 'history', id: 'nope' }] } } }), POLICY_IDS)).toBeNull();
+  });
+});
+
+describe('第二批歷史劇本', () => {
+  it('美國：下一次大選排在 1936 年 11 月（第 45 個月）', () => {
+    const state = createGame({ seed: 3, politics: true, scenario: 'usa1933' });
+    expect(state.lastElection).toBe(-3);
+    state.politics!.events = [];
+    Object.assign(state.stats, { stability: 80, treasury: 100, trust: 70 });
+    state.month = 43;
+    const next = settleMonth(drawProposals(state, POLICIES), [], INCIDENTS).state;
+    expect(next.electionMonth).toBe(45);
+  });
+
+  it('美國：存檔保留負的上次大選月份與新政標記', () => {
+    const state = drawProposals(createGame({ seed: 3, politics: true, scenario: 'usa1933' }), POLICIES);
+    state.scenario!.flags = ['nd-nira', 'struck-nira'];
+    const loaded = parseSave(serialize({ state, report: null, phase: 'choose' as const }), POLICY_IDS)!;
+    expect(loaded.state.lastElection).toBe(-3);
+    expect(newDeal(loaded.state)).toEqual({ passed: 1, standing: 0 });
+  });
+
+  it('美國：工業復興法被判違憲會從新政法律裡扣掉', () => {
+    const picks = { 'usa1933-hundred': 'both', 'usa1933-schechter': 'accept', 'usa1933-security': 'both' } as Record<string, string>;
+    const start = createGame({ seed: 3, politics: true, scenario: 'usa1933' });
+    start.stats.treasury = 100;
+    const state = play(start, 28, (id) => picks[id]);
+    expect(state.scenario!.fired).toContain('usa1933-schechter');
+    expect(hasFlag(state, 'struck-nira')).toBe(true);
+    expect(newDeal(state)).toEqual({ passed: 3, standing: 2 });
+    expect(totalSeats(state.parties)).toBe(435);
+  });
+
+  it('美國：沒通過工業復興法就沒有黑色星期一', () => {
+    const state = play(createGame({ seed: 3, politics: true, scenario: 'usa1933' }), 28, (id) => (id === 'usa1933-hundred' ? 'relief' : undefined));
+    expect(state.scenario!.fired).toContain('usa1933-schechter');
+    expect(hasFlag(state, 'struck-nira')).toBe(false);
+    expect(newDeal(state).standing).toBe(newDeal(state).passed);
+  });
+
+  it('新加坡：在野黨杯葛後補選，執政黨 49 席，總席次 51', () => {
+    const state = play(createGame({ seed: 4, politics: true, scenario: 'singapore1965' }), 6, (id) => (id === 'singapore1965-boycott' ? 'byelection' : undefined));
+    expect(memberSeats(state, '人民行動黨')).toBe(49);
+    expect(totalSeats(state.parties)).toBe(51);
+    expect(state.politics!.events).toEqual([]);
+  });
+
+  it('布拉格：自由升得快又不讓步就會被占領，目標失敗', () => {
+    const picks = { 'prague1968-press': 'free', 'prague1968-action': 'full', 'prague1968-manifesto': 'embrace', 'prague1968-letter': 'firm' } as Record<string, string>;
+    const state = play(createGame({ seed: 2, politics: true, scenario: 'prague1968' }), 10, (id) => picks[id]);
+    expect(state.scenario!.fired).toContain('prague1968-invasion');
+    expect(hasFlag(state, 'invaded')).toBe(true);
+    expect(SCENARIOS.prague1968.goal.met({ ...state, stats: { ...state.stats, liberty: 80 } })).toBe(false);
+  });
+
+  it('布拉格：自由還很少時不會出兵，讓步讓北方強權更有耐心', () => {
+    const start = createGame({ seed: 2, politics: true, scenario: 'prague1968' });
+    const state = play(start, 9, (id) => ({ 'prague1968-secretary': 'quiet', 'prague1968-press': 'restore', 'prague1968-action': 'shelve', 'prague1968-manifesto': 'condemn', 'prague1968-letter': 'concede' } as Record<string, string>)[id]);
+    expect(hasFlag(state, 'invaded')).toBe(false);
+    const before = invasionPatience(state);
+    const bold = structuredClone(state);
+    bold.scenario!.flags = bold.scenario!.flags!.filter((f) => f !== 'concede');
+    expect(invasionPatience(bold)).toBe(before - 12);
+  });
+
+  it('印度：正面迎戰不信任案又輸掉，就要提前改選，目標失敗', () => {
+    const start = createGame({ seed: 5, politics: true, scenario: 'india1991' });
+    let state = play(start, 25);
+    for (const g of Object.values(state.groups)) g!.support = 30;
+    state.politics!.events = [{ kind: 'history', id: 'india1991-motion' }];
+    state = resolveEvent(state, 0, 'face', INCIDENTS);
+    expect(hasFlag(state, 'motion-lost')).toBe(true);
+    state = settleMonth(drawProposals(state, POLICIES), [], INCIDENTS).state;
+    expect(hasFlag(state, 'fallen')).toBe(true);
+    expect(state.electionMonth).not.toBeNull();
+    expect(SCENARIOS.india1991.goal.met({ ...state, stats: { ...state.stats, treasury: 50, economy: 70 } })).toBe(false);
+  });
+
+  it('印度：旁遮普補選後國大黨 244 席，總席次維持 521', () => {
+    const state = play(createGame({ seed: 5, politics: true, scenario: 'india1991' }), 10, (id) => (id === 'india1991-punjab' ? 'hold' : undefined));
+    expect(memberSeats(state, '印度國民大會黨')).toBe(244);
+    expect(totalSeats(state.parties)).toBe(521);
   });
 });
