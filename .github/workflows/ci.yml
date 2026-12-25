@@ -56,6 +56,10 @@ jobs:
                    scripts/*.mjs scripts/*.cjs; do
             node --check "$f"
           done
+      - name: 編制工坊 content checks (schema, levels from role breakdown, echelon) and their tests
+        run: |
+          node formation-workshop/tools/validate.mjs
+          node --test formation-workshop/tests/*.test.mjs
       - name: Mod workbench demo map is reproducible from its script
         run: |
           node mod-workbench/tools/make-fixture.mjs

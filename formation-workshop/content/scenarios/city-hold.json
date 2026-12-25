@@ -1,0 +1,348 @@
+{
+  "id": "city-hold",
+  "name": "城鎮固守（草案）",
+  "echelon": "battalion",
+  "hours": 72,
+  "status": "draft",
+  "phases": [
+    {
+      "from": 0,
+      "to": 12,
+      "label": "準備"
+    },
+    {
+      "from": 12,
+      "to": 24,
+      "label": "接觸"
+    },
+    {
+      "from": 24,
+      "to": 48,
+      "label": "主攻"
+    },
+    {
+      "from": 48,
+      "to": 72,
+      "label": "壓迫"
+    }
+  ],
+  "min_level": {
+    "hold": 2,
+    "assault": 2,
+    "indirect": 2,
+    "anti_armor": 2,
+    "air_def": 2,
+    "recon": 2,
+    "engineer": 1,
+    "sustain": 2,
+    "command": 3
+  },
+  "demand": {
+    "hold": [
+      {
+        "from": 0,
+        "to": 12,
+        "value": 6
+      },
+      {
+        "from": 12,
+        "to": 24,
+        "value": 9
+      },
+      {
+        "from": 24,
+        "to": 48,
+        "value": 13
+      },
+      {
+        "from": 48,
+        "to": 72,
+        "value": 11
+      }
+    ],
+    "assault": [
+      {
+        "from": 0,
+        "to": 12,
+        "value": 0
+      },
+      {
+        "from": 12,
+        "to": 24,
+        "value": 1
+      },
+      {
+        "from": 24,
+        "to": 48,
+        "value": 3
+      },
+      {
+        "from": 48,
+        "to": 72,
+        "value": 2
+      }
+    ],
+    "indirect": [
+      {
+        "from": 0,
+        "to": 12,
+        "value": 1
+      },
+      {
+        "from": 12,
+        "to": 24,
+        "value": 3
+      },
+      {
+        "from": 24,
+        "to": 48,
+        "value": 4
+      },
+      {
+        "from": 48,
+        "to": 72,
+        "value": 3
+      }
+    ],
+    "anti_armor": [
+      {
+        "from": 0,
+        "to": 12,
+        "value": 1
+      },
+      {
+        "from": 12,
+        "to": 24,
+        "value": 3
+      },
+      {
+        "from": 24,
+        "to": 48,
+        "value": 5
+      },
+      {
+        "from": 48,
+        "to": 72,
+        "value": 3
+      }
+    ],
+    "air_def": [
+      {
+        "from": 0,
+        "to": 12,
+        "value": 0.5
+      },
+      {
+        "from": 12,
+        "to": 24,
+        "value": 1
+      },
+      {
+        "from": 24,
+        "to": 48,
+        "value": 1.5
+      },
+      {
+        "from": 48,
+        "to": 72,
+        "value": 1.5
+      }
+    ],
+    "recon": [
+      {
+        "from": 0,
+        "to": 12,
+        "value": 2
+      },
+      {
+        "from": 12,
+        "to": 24,
+        "value": 2
+      },
+      {
+        "from": 24,
+        "to": 48,
+        "value": 1.5
+      },
+      {
+        "from": 48,
+        "to": 72,
+        "value": 1.5
+      }
+    ],
+    "engineer": [
+      {
+        "from": 0,
+        "to": 12,
+        "value": 3
+      },
+      {
+        "from": 12,
+        "to": 24,
+        "value": 2
+      },
+      {
+        "from": 24,
+        "to": 48,
+        "value": 1
+      },
+      {
+        "from": 48,
+        "to": 72,
+        "value": 1
+      }
+    ],
+    "sustain": [
+      {
+        "from": 0,
+        "to": 12,
+        "value": 3
+      },
+      {
+        "from": 12,
+        "to": 24,
+        "value": 3
+      },
+      {
+        "from": 24,
+        "to": 48,
+        "value": 3.5
+      },
+      {
+        "from": 48,
+        "to": 72,
+        "value": 3.5
+      }
+    ],
+    "command": [
+      {
+        "from": 0,
+        "to": 12,
+        "value": 1
+      },
+      {
+        "from": 12,
+        "to": 24,
+        "value": 1.2
+      },
+      {
+        "from": 24,
+        "to": 48,
+        "value": 1.5
+      },
+      {
+        "from": 48,
+        "to": 72,
+        "value": 1.5
+      }
+    ]
+  },
+  "demand_rationale": {
+    "hold": "這個情境的主考題，主攻期最高。",
+    "assault": "只需要小規模逆襲奪回據點。",
+    "indirect": "打散對方集結。",
+    "anti_armor": "對方主攻帶裝甲。",
+    "air_def": "中等程度的無人機威脅。",
+    "recon": "準備期要先摸清周邊。",
+    "engineer": "構工集中在前 12 小時。",
+    "sustain": "城內分送補給。",
+    "command": "情境本身的協調需求，另加編制自己的協調負擔。"
+  },
+  "infantry_required": [
+    {
+      "from": 0,
+      "to": 12,
+      "value": 200
+    },
+    {
+      "from": 12,
+      "to": 24,
+      "value": 240
+    },
+    {
+      "from": 24,
+      "to": 48,
+      "value": 300
+    },
+    {
+      "from": 48,
+      "to": 72,
+      "value": 280
+    }
+  ],
+  "weights": {
+    "hold": 0.3,
+    "assault": 0.0625,
+    "indirect": 0.1,
+    "anti_armor": 0.15,
+    "air_def": 0.1,
+    "recon": 0.1,
+    "engineer": 0.0625,
+    "sustain": 0.0625,
+    "command": 0.0625
+  },
+  "protect_weights": {
+    "hold": 0.4,
+    "anti_armor": 0.2,
+    "indirect": 0.15,
+    "air_def": 0.15,
+    "recon": 0.1
+  },
+  "spill": {
+    "hold": {
+      "indirect": 0.3,
+      "anti_armor": 0.3,
+      "recon": 0.2,
+      "air_def": 0.2
+    },
+    "anti_armor": {
+      "recon": 0.2,
+      "indirect": 0.2
+    }
+  },
+  "attrition_rate": [
+    {
+      "from": 0,
+      "to": 12,
+      "value": 0.0005
+    },
+    {
+      "from": 12,
+      "to": 24,
+      "value": 0.001
+    },
+    {
+      "from": 24,
+      "to": 48,
+      "value": 0.003
+    },
+    {
+      "from": 48,
+      "to": 72,
+      "value": 0.002
+    }
+  ],
+  "consumption_scale": {
+    "fuel": 0.4,
+    "ammo": 1.0,
+    "maintenance": 0.5
+  },
+  "resupply": [
+    {
+      "from": 0,
+      "to": 36,
+      "fuel": 4,
+      "ammo": 8,
+      "maintenance": 3
+    },
+    {
+      "from": 36,
+      "to": 72,
+      "fuel": 0,
+      "ammo": 0,
+      "maintenance": 0
+    }
+  ],
+  "borrow": [],
+  "terrain_note": "虛構的中型城鎮，四周平坦，只有一條補給道路，第 37 小時起被切斷。"
+}

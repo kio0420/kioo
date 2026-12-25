@@ -1,0 +1,86 @@
+{
+  "id": "g-tank-coy",
+  "name": "戰車連",
+  "basis": "game",
+  "is_infantry": false,
+  "personnel": {
+    "min": 60,
+    "max": 60
+  },
+  "self_defense_only": false,
+  "no_dedicated_equipment": [],
+  "role_breakdown": [
+    {
+      "label": "車組（排長）",
+      "count": {
+        "min": 4,
+        "max": 4
+      },
+      "primary": [
+        "assault",
+        "anti_armor"
+      ],
+      "secondary": [
+        "hold",
+        "command"
+      ]
+    },
+    {
+      "label": "車組",
+      "count": {
+        "min": 52,
+        "max": 52
+      },
+      "primary": [
+        "assault",
+        "anti_armor"
+      ],
+      "secondary": [
+        "hold"
+      ]
+    },
+    {
+      "label": "連部指揮與通信",
+      "count": {
+        "min": 2,
+        "max": 2
+      },
+      "primary": [
+        "command"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "連部補給保修",
+      "count": {
+        "min": 2,
+        "max": 2
+      },
+      "primary": [
+        "sustain"
+      ],
+      "secondary": []
+    }
+  ],
+  "capabilities": {
+    "hold": 2,
+    "assault": 5,
+    "indirect": 0,
+    "anti_armor": 5,
+    "air_def": 0,
+    "recon": 0,
+    "engineer": 0,
+    "sustain": 1,
+    "command": 1
+  },
+  "consumption": {
+    "fuel": 5,
+    "ammo": 4,
+    "maintenance": 5
+  },
+  "command_load": 2,
+  "exposure": 0.8,
+  "carry_hours": 24,
+  "carry_extra": null,
+  "source_ids": []
+}

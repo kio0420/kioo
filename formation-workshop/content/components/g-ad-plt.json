@@ -1,0 +1,70 @@
+{
+  "id": "g-ad-plt",
+  "name": "防空與反無人機排",
+  "basis": "game",
+  "is_infantry": false,
+  "personnel": {
+    "min": 30,
+    "max": 30
+  },
+  "self_defense_only": true,
+  "no_dedicated_equipment": [],
+  "role_breakdown": [
+    {
+      "label": "防空與反無人機班組",
+      "count": {
+        "min": 24,
+        "max": 24
+      },
+      "primary": [
+        "air_def"
+      ],
+      "secondary": [
+        "recon"
+      ]
+    },
+    {
+      "label": "排部指揮與通信",
+      "count": {
+        "min": 2,
+        "max": 2
+      },
+      "primary": [
+        "command"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "排部補給與保修",
+      "count": {
+        "min": 4,
+        "max": 4
+      },
+      "primary": [
+        "sustain"
+      ],
+      "secondary": []
+    }
+  ],
+  "capabilities": {
+    "hold": 1,
+    "assault": 0,
+    "indirect": 0,
+    "anti_armor": 0,
+    "air_def": 5,
+    "recon": 2,
+    "engineer": 0,
+    "sustain": 2,
+    "command": 1
+  },
+  "consumption": {
+    "fuel": 2,
+    "ammo": 3,
+    "maintenance": 3
+  },
+  "command_load": 2,
+  "exposure": 0.5,
+  "carry_hours": 24,
+  "carry_extra": null,
+  "source_ids": []
+}

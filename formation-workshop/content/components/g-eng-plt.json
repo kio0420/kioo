@@ -1,0 +1,71 @@
+{
+  "id": "g-eng-plt",
+  "name": "工兵排",
+  "basis": "game",
+  "is_infantry": false,
+  "personnel": {
+    "min": 30,
+    "max": 30
+  },
+  "self_defense_only": false,
+  "no_dedicated_equipment": [],
+  "role_breakdown": [
+    {
+      "label": "工兵班組",
+      "count": {
+        "min": 26,
+        "max": 26
+      },
+      "primary": [
+        "engineer"
+      ],
+      "secondary": [
+        "hold",
+        "assault"
+      ]
+    },
+    {
+      "label": "排部指揮與通信",
+      "count": {
+        "min": 2,
+        "max": 2
+      },
+      "primary": [
+        "command"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "排部補給",
+      "count": {
+        "min": 2,
+        "max": 2
+      },
+      "primary": [
+        "sustain"
+      ],
+      "secondary": []
+    }
+  ],
+  "capabilities": {
+    "hold": 2,
+    "assault": 2,
+    "indirect": 0,
+    "anti_armor": 0,
+    "air_def": 0,
+    "recon": 0,
+    "engineer": 5,
+    "sustain": 1,
+    "command": 1
+  },
+  "consumption": {
+    "fuel": 2,
+    "ammo": 2,
+    "maintenance": 2
+  },
+  "command_load": 1,
+  "exposure": 0.7,
+  "carry_hours": 24,
+  "carry_extra": null,
+  "source_ids": []
+}

@@ -1,0 +1,1103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "編制工坊 情境（docs/MODEL.md 5.3）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "echelon",
+    "hours",
+    "status",
+    "phases",
+    "min_level",
+    "demand",
+    "demand_rationale",
+    "infantry_required",
+    "weights",
+    "protect_weights",
+    "spill",
+    "attrition_rate",
+    "consumption_scale",
+    "resupply",
+    "borrow",
+    "terrain_note"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "echelon": {
+      "type": "string",
+      "enum": [
+        "battalion",
+        "brigade"
+      ]
+    },
+    "hours": {
+      "type": "integer",
+      "enum": [
+        72
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "final"
+      ]
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "label"
+        ],
+        "properties": {
+          "from": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "to": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "min_level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hold",
+        "assault",
+        "indirect",
+        "anti_armor",
+        "air_def",
+        "recon",
+        "engineer",
+        "sustain",
+        "command"
+      ],
+      "properties": {
+        "hold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "assault": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "indirect": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "anti_armor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "air_def": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "recon": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "engineer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "sustain": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "command": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
+    },
+    "demand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hold",
+        "assault",
+        "indirect",
+        "anti_armor",
+        "air_def",
+        "recon",
+        "engineer",
+        "sustain",
+        "command"
+      ],
+      "properties": {
+        "hold": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "value"
+            ],
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "assault": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "value"
+            ],
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "indirect": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "value"
+            ],
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "anti_armor": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "value"
+            ],
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "air_def": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "value"
+            ],
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "recon": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "value"
+            ],
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "engineer": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "value"
+            ],
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "sustain": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "value"
+            ],
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "command": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "value"
+            ],
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "demand_rationale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hold",
+        "assault",
+        "indirect",
+        "anti_armor",
+        "air_def",
+        "recon",
+        "engineer",
+        "sustain",
+        "command"
+      ],
+      "properties": {
+        "hold": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assault": {
+          "type": "string",
+          "minLength": 1
+        },
+        "indirect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anti_armor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "air_def": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recon": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engineer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sustain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "infantry_required": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "value"
+        ],
+        "properties": {
+          "from": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "to": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hold",
+        "assault",
+        "indirect",
+        "anti_armor",
+        "air_def",
+        "recon",
+        "engineer",
+        "sustain",
+        "command"
+      ],
+      "properties": {
+        "hold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "assault": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "indirect": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "anti_armor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "air_def": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "recon": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "engineer": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sustain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "command": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "protect_weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "assault": {
+          "type": "number",
+          "minimum": 0
+        },
+        "indirect": {
+          "type": "number",
+          "minimum": 0
+        },
+        "anti_armor": {
+          "type": "number",
+          "minimum": 0
+        },
+        "air_def": {
+          "type": "number",
+          "minimum": 0
+        },
+        "recon": {
+          "type": "number",
+          "minimum": 0
+        },
+        "engineer": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sustain": {
+          "type": "number",
+          "minimum": 0
+        },
+        "command": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "spill": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hold": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assault": {
+              "type": "number",
+              "minimum": 0
+            },
+            "indirect": {
+              "type": "number",
+              "minimum": 0
+            },
+            "anti_armor": {
+              "type": "number",
+              "minimum": 0
+            },
+            "air_def": {
+              "type": "number",
+              "minimum": 0
+            },
+            "recon": {
+              "type": "number",
+              "minimum": 0
+            },
+            "engineer": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sustain": {
+              "type": "number",
+              "minimum": 0
+            },
+            "command": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "assault": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assault": {
+              "type": "number",
+              "minimum": 0
+            },
+            "indirect": {
+              "type": "number",
+              "minimum": 0
+            },
+            "anti_armor": {
+              "type": "number",
+              "minimum": 0
+            },
+            "air_def": {
+              "type": "number",
+              "minimum": 0
+            },
+            "recon": {
+              "type": "number",
+              "minimum": 0
+            },
+            "engineer": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sustain": {
+              "type": "number",
+              "minimum": 0
+            },
+            "command": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "indirect": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assault": {
+              "type": "number",
+              "minimum": 0
+            },
+            "indirect": {
+              "type": "number",
+              "minimum": 0
+            },
+            "anti_armor": {
+              "type": "number",
+              "minimum": 0
+            },
+            "air_def": {
+              "type": "number",
+              "minimum": 0
+            },
+            "recon": {
+              "type": "number",
+              "minimum": 0
+            },
+            "engineer": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sustain": {
+              "type": "number",
+              "minimum": 0
+            },
+            "command": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "anti_armor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assault": {
+              "type": "number",
+              "minimum": 0
+            },
+            "indirect": {
+              "type": "number",
+              "minimum": 0
+            },
+            "anti_armor": {
+              "type": "number",
+              "minimum": 0
+            },
+            "air_def": {
+              "type": "number",
+              "minimum": 0
+            },
+            "recon": {
+              "type": "number",
+              "minimum": 0
+            },
+            "engineer": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sustain": {
+              "type": "number",
+              "minimum": 0
+            },
+            "command": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "air_def": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assault": {
+              "type": "number",
+              "minimum": 0
+            },
+            "indirect": {
+              "type": "number",
+              "minimum": 0
+            },
+            "anti_armor": {
+              "type": "number",
+              "minimum": 0
+            },
+            "air_def": {
+              "type": "number",
+              "minimum": 0
+            },
+            "recon": {
+              "type": "number",
+              "minimum": 0
+            },
+            "engineer": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sustain": {
+              "type": "number",
+              "minimum": 0
+            },
+            "command": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "recon": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assault": {
+              "type": "number",
+              "minimum": 0
+            },
+            "indirect": {
+              "type": "number",
+              "minimum": 0
+            },
+            "anti_armor": {
+              "type": "number",
+              "minimum": 0
+            },
+            "air_def": {
+              "type": "number",
+              "minimum": 0
+            },
+            "recon": {
+              "type": "number",
+              "minimum": 0
+            },
+            "engineer": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sustain": {
+              "type": "number",
+              "minimum": 0
+            },
+            "command": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "engineer": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assault": {
+              "type": "number",
+              "minimum": 0
+            },
+            "indirect": {
+              "type": "number",
+              "minimum": 0
+            },
+            "anti_armor": {
+              "type": "number",
+              "minimum": 0
+            },
+            "air_def": {
+              "type": "number",
+              "minimum": 0
+            },
+            "recon": {
+              "type": "number",
+              "minimum": 0
+            },
+            "engineer": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sustain": {
+              "type": "number",
+              "minimum": 0
+            },
+            "command": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "sustain": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assault": {
+              "type": "number",
+              "minimum": 0
+            },
+            "indirect": {
+              "type": "number",
+              "minimum": 0
+            },
+            "anti_armor": {
+              "type": "number",
+              "minimum": 0
+            },
+            "air_def": {
+              "type": "number",
+              "minimum": 0
+            },
+            "recon": {
+              "type": "number",
+              "minimum": 0
+            },
+            "engineer": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sustain": {
+              "type": "number",
+              "minimum": 0
+            },
+            "command": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "command": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hold": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assault": {
+              "type": "number",
+              "minimum": 0
+            },
+            "indirect": {
+              "type": "number",
+              "minimum": 0
+            },
+            "anti_armor": {
+              "type": "number",
+              "minimum": 0
+            },
+            "air_def": {
+              "type": "number",
+              "minimum": 0
+            },
+            "recon": {
+              "type": "number",
+              "minimum": 0
+            },
+            "engineer": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sustain": {
+              "type": "number",
+              "minimum": 0
+            },
+            "command": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "attrition_rate": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "value"
+        ],
+        "properties": {
+          "from": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "to": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "consumption_scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fuel",
+        "ammo",
+        "maintenance"
+      ],
+      "properties": {
+        "fuel": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ammo": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maintenance": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "resupply": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "fuel",
+          "ammo",
+          "maintenance"
+        ],
+        "properties": {
+          "from": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "to": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fuel": {
+            "type": "number",
+            "minimum": 0
+          },
+          "ammo": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maintenance": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "borrow": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability",
+          "amount",
+          "delay_hours",
+          "contention"
+        ],
+        "properties": {
+          "capability": {
+            "type": "string",
+            "enum": [
+              "hold",
+              "assault",
+              "indirect",
+              "anti_armor",
+              "air_def",
+              "recon",
+              "engineer",
+              "sustain",
+              "command"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "delay_hours": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "contention": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "terrain_note": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
