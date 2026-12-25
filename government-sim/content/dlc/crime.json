@@ -1,0 +1,874 @@
+[
+  {
+    "id": "dlc-crime-measure-001",
+    "title": "治平專案掃蕩",
+    "category": "security",
+    "tier": "measure",
+    "description": "全國警力同一天出動，抓幫派的首腦與打手。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1,
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "角頭一個一個抓進來。",
+      "oppose": "抓了一批，又冒出一批。"
+    },
+    "scene": "security",
+    "dlc": "crime",
+    "act": {
+      "gangPower": -8,
+      "crimeRate": -2,
+      "crimeNeed": "gangs"
+    }
+  },
+  {
+    "id": "dlc-crime-measure-002",
+    "title": "增派刑警",
+    "category": "security",
+    "tier": "measure",
+    "description": "每個分局多派一組刑警，專門辦暴力與幫派案件。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "巷口終於看得到警察。",
+      "oppose": "錢花了，案子還是破不了。"
+    },
+    "scene": "security",
+    "dlc": "crime",
+    "act": {
+      "policeCap": 6,
+      "crimeNeed": "crime"
+    }
+  },
+  {
+    "id": "dlc-crime-measure-003",
+    "title": "警察貪瀆稽查",
+    "category": "institution",
+    "tier": "measure",
+    "description": "政風單位突襲檢查分局的帳冊與酒店消費紀錄。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "收紅包的警察要先抓。",
+      "oppose": "基層警察被當成賊。"
+    },
+    "scene": "scandal",
+    "dlc": "crime",
+    "act": {
+      "policeClean": 8,
+      "crimeNeed": "dirty"
+    }
+  },
+  {
+    "id": "dlc-crime-measure-004",
+    "title": "少年輔導站",
+    "category": "education",
+    "tier": "measure",
+    "description": "在夜市與網咖附近設輔導站，把中輟的孩子找回來。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "孩子不去幫派，幫派就招不到人。",
+      "oppose": "輔導員幾個人，管得了整條街？"
+    },
+    "scene": "classroom",
+    "dlc": "crime",
+    "act": {
+      "crimeRate": -2,
+      "crimeNeed": "crime"
+    }
+  },
+  {
+    "id": "dlc-crime-measure-005",
+    "title": "查扣黑道不法所得",
+    "category": "economy",
+    "tier": "measure",
+    "description": "查封幫派的賭場、討債公司與人頭帳戶，錢充公。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "斷他們的金流最有效。",
+      "oppose": "查到最後都是小商家被凍結帳戶。"
+    },
+    "scene": "tax",
+    "dlc": "crime",
+    "act": {
+      "gangPower": -5,
+      "crimeNeed": "reach"
+    }
+  },
+  {
+    "id": "dlc-crime-measure-006",
+    "title": "證人保護計畫",
+    "category": "security",
+    "tier": "measure",
+    "description": "願意出庭指證角頭的人，給新身分與新住處。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "沒人敢作證，就沒人能定罪。",
+      "oppose": "保護得了一時，保護不了一輩子。"
+    },
+    "scene": "court",
+    "dlc": "crime",
+    "act": {
+      "gangPower": -3,
+      "gangReach": -6,
+      "crimeNeed": "captured"
+    }
+  },
+  {
+    "id": "dlc-crime-measure-007",
+    "title": "監所擴建",
+    "category": "security",
+    "tier": "measure",
+    "description": "在舊營區加蓋臨時監舍，緩解羈押人數爆滿。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "關不下了，只能先蓋。",
+      "oppose": "蓋越多，抓越多。"
+    },
+    "scene": "security",
+    "dlc": "crime",
+    "act": {
+      "prisonCells": 10,
+      "crimeHarm": -5,
+      "crimeNeed": "crowded"
+    }
+  },
+  {
+    "id": "dlc-crime-measure-008",
+    "title": "地方選舉查賄專案",
+    "category": "institution",
+    "tier": "measure",
+    "description": "選前派檢察官進駐各縣市，抓買票的樁腳。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一票一千塊的時代該結束了。",
+      "oppose": "只抓對手的樁腳？"
+    },
+    "scene": "vote",
+    "dlc": "crime",
+    "act": {
+      "crimeTies": -10,
+      "gangReach": -4,
+      "crimeNeed": "ties"
+    }
+  },
+  {
+    "id": "dlc-crime-measure-009",
+    "title": "檢查哨與臨檢",
+    "category": "security",
+    "tier": "measure",
+    "description": "例外狀態期間，軍警在主要路口設檢查哨，隨時盤查。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1,
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "rural": 1,
+      "youth": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "晚上出門安心多了。",
+      "oppose": "走在路上就要拿身分證出來。"
+    },
+    "scene": "army",
+    "dlc": "crime",
+    "act": {
+      "crimeRate": -3,
+      "crimeHarm": 3,
+      "crimeNeed": "exception"
+    }
+  },
+  {
+    "id": "dlc-crime-law-001",
+    "title": "例外狀態授權法",
+    "category": "security",
+    "tier": "law",
+    "description": "犯罪嚴重時，行政院可以宣布例外狀態，暫停部分人身自由的保障。",
+    "implementationMonths": 3,
+    "effects": {
+      "stability": 1,
+      "liberty": -2,
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 1,
+      "rural": 1,
+      "youth": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "非常時期要有非常手段。",
+      "oppose": "把總理的手綁鬆，也把人民的嘴綁緊。"
+    },
+    "scene": "security",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "emergency",
+      "crimeNeed": "crime"
+    }
+  },
+  {
+    "id": "dlc-crime-law-002",
+    "title": "檢肅流氓條例",
+    "category": "security",
+    "tier": "law",
+    "description": "警察可以把「流氓」移送管訓，不必經過一般的刑事審判。",
+    "implementationMonths": 3,
+    "effects": {
+      "stability": 1,
+      "liberty": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "rural": 1,
+      "public": 1,
+      "youth": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "流氓不用跟他講程序。",
+      "oppose": "誰是流氓，警察說了算。"
+    },
+    "scene": "security",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "hooligan",
+      "gangPower": -4,
+      "crimeNeed": "gangs"
+    }
+  },
+  {
+    "id": "dlc-crime-law-003",
+    "title": "特別刑事警察隊設置條例",
+    "category": "security",
+    "tier": "law",
+    "description": "成立一支直屬警政署的特別警力，專門對付重裝的幫派。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -2,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "幫派有長槍，警察也要有。",
+      "oppose": "特別警力最容易變成特權。"
+    },
+    "scene": "army",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "special",
+      "policeCap": 8,
+      "crimeNeed": "crime"
+    }
+  },
+  {
+    "id": "dlc-crime-law-004",
+    "title": "排除黑道參選條例",
+    "category": "institution",
+    "tier": "law",
+    "description": "有組織犯罪前科的人，不能登記參選公職。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 1,
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "rural": -2,
+      "middle": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "議會不能變成角頭的聚會所。",
+      "oppose": "地方上誰沒有幾個兄弟？"
+    },
+    "scene": "vote",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "bar",
+      "crimeNeed": "reach"
+    }
+  },
+  {
+    "id": "dlc-crime-law-005",
+    "title": "反賄選法",
+    "category": "institution",
+    "tier": "law",
+    "description": "買票與收錢的人都重罰，檢舉買票有獎金。",
+    "implementationMonths": 3,
+    "effects": {
+      "trust": 1,
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "rural": -1,
+      "youth": 1,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "選舉不是買賣。",
+      "oppose": "鄉下人吃頓流水席也要罰？"
+    },
+    "scene": "vote",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "vote",
+      "crimeTies": -5,
+      "crimeNeed": "ties"
+    }
+  },
+  {
+    "id": "dlc-crime-law-006",
+    "title": "警察監督委員會條例",
+    "category": "institution",
+    "tier": "law",
+    "description": "設立獨立的委員會，調查警察濫權與包庇的申訴。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1,
+      "public": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "警察也要有人管。",
+      "oppose": "綁手綁腳，誰還敢出勤？"
+    },
+    "scene": "court",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "oversight",
+      "policeClean": 4,
+      "crimeNeed": "dirty"
+    }
+  },
+  {
+    "id": "dlc-crime-law-007",
+    "title": "速審與法官增額法",
+    "category": "security",
+    "tier": "law",
+    "description": "多聘法官與檢察官，羈押與刑案限期審結。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -2,
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "正義太慢，就不是正義。",
+      "oppose": "法官多了，判決品質呢？"
+    },
+    "scene": "court",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "courts",
+      "crimeNeed": "crime"
+    }
+  },
+  {
+    "id": "dlc-crime-law-008",
+    "title": "青年就業方案條例",
+    "category": "labor",
+    "tier": "law",
+    "description": "補助企業雇用沒有工作的年輕人，附職業訓練。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -2,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "labor": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有工作的年輕人不會去討債。",
+      "oppose": "用納稅人的錢幫企業付薪水。"
+    },
+    "scene": "labor",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "jobs",
+      "crimeNeed": "crime"
+    }
+  },
+  {
+    "id": "dlc-crime-law-009",
+    "title": "毒品危害防制條例修正",
+    "category": "security",
+    "tier": "law",
+    "description": "販毒一律重刑，警察可以用「必要手段」對付拒捕的毒販。",
+    "implementationMonths": 3,
+    "effects": {
+      "stability": 1,
+      "liberty": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 2,
+      "rural": 1,
+      "youth": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "毒販害死的是我們的孩子。",
+      "oppose": "「必要手段」是誰說了算？"
+    },
+    "scene": "security",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "drugwar",
+      "crimeNeed": "crime"
+    }
+  },
+  {
+    "id": "dlc-crime-law-010",
+    "title": "毒品減害條例",
+    "category": "health",
+    "tier": "law",
+    "description": "吸毒者先送治療，不送監獄；毒品的錢從幫派手上流掉。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -1,
+      "liberty": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "public": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "把病人從幫派手上搶回來。",
+      "oppose": "這是在縱容吸毒。"
+    },
+    "scene": "health",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "harmreduce",
+      "gangPower": -2,
+      "crimeNeed": "crime"
+    }
+  },
+  {
+    "id": "dlc-crime-law-011",
+    "title": "洗錢防制法修正",
+    "category": "economy",
+    "tier": "law",
+    "description": "銀行要申報可疑的大額現金，人頭公司要查實際負責人。",
+    "implementationMonths": 3,
+    "effects": {
+      "economy": -1,
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "business": -1,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "黑錢洗不白，幫派就做不大。",
+      "oppose": "開戶要填一堆表，生意怎麼做？"
+    },
+    "scene": "tax",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "laundering",
+      "crimeNeed": "gangs"
+    }
+  },
+  {
+    "id": "dlc-crime-law-012",
+    "title": "黑道縣市接管條例",
+    "category": "institution",
+    "tier": "law",
+    "description": "被黑道把持的縣市，中央可以停止首長職務、派人代理。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": -2,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "市政府不能變成角頭的辦公室。",
+      "oppose": "中央說誰是黑道，就撤誰？"
+    },
+    "scene": "institution",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "takeover",
+      "crimeNeed": "captured"
+    }
+  },
+  {
+    "id": "dlc-crime-reform-001",
+    "title": "國家掃黑總署",
+    "category": "security",
+    "tier": "reform",
+    "description": "把分散在警政、調查與檢察的掃黑力量合成一個總署。",
+    "implementationMonths": 8,
+    "effects": {
+      "treasury": -3,
+      "checks": -1,
+      "stability": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "middle": 1,
+      "public": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一條鞭，從頭查到尾。",
+      "oppose": "權力集中在一個單位，誰來監督它？"
+    },
+    "scene": "security",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "agency",
+      "policeCap": 5,
+      "crimeNeed": "gangs"
+    }
+  },
+  {
+    "id": "dlc-crime-reform-002",
+    "title": "警政全面改革",
+    "category": "institution",
+    "tier": "reform",
+    "description": "警察升遷公開評比，分局長輪調，貪瀆一次就免職。",
+    "implementationMonths": 8,
+    "effects": {
+      "treasury": -3,
+      "checks": 2,
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "public": -3,
+      "youth": 2,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "乾淨的警察才抓得到黑道。",
+      "oppose": "改到最後，基層沒人想做。"
+    },
+    "scene": "institution",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "reformed",
+      "policeClean": 20,
+      "policeCap": -5,
+      "crimeNeed": "dirty"
+    }
+  },
+  {
+    "id": "dlc-crime-reform-003",
+    "title": "社會安全網計畫",
+    "category": "health",
+    "tier": "reform",
+    "description": "社工、學校、警察與醫院共用個案，從家庭開始預防犯罪。",
+    "implementationMonths": 10,
+    "effects": {
+      "treasury": -4,
+      "stability": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "youth": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "犯罪要從源頭擋下來。",
+      "oppose": "十年後才看得到成效。"
+    },
+    "scene": "welfare",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "safety",
+      "crimeRate": -3,
+      "crimeNeed": "crime"
+    }
+  },
+  {
+    "id": "dlc-crime-reform-004",
+    "title": "檢察官獨立改革",
+    "category": "institution",
+    "tier": "reform",
+    "description": "檢察總長由國會同意任命，政府不能下令停止調查。",
+    "implementationMonths": 8,
+    "effects": {
+      "checks": 4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 2,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "檢察官只對法律負責。",
+      "oppose": "查到自己人頭上，誰攔得住？"
+    },
+    "scene": "court",
+    "dlc": "crime",
+    "act": {
+      "crimeFlag": "prosecutor",
+      "gangPower": -3,
+      "crimeNeed": "reach"
+    }
+  }
+]

@@ -23,6 +23,7 @@ export * from './dlc/census';
 export * from './dlc/court';
 export * from './dlc/rebels';
 export * from './dlc/develop';
+export * from './dlc/crime';
 export * from './draw';
 export * from './election';
 export * from './factions';

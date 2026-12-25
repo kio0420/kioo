@@ -20,6 +20,7 @@ import { CENSUS_DLC } from './census';
 import { COURT_DLC } from './court';
 import { REBELS_DLC } from './rebels';
 import { DEVELOP_DLC } from './develop';
+import { CRIME_DLC } from './crime';
 
 /** 一個 DLC 事件的選項。run 在套用 outcome 之後執行。 */
 export interface DlcChoice { id: string; capital?: number; outcome: Outcome; run?: (state: GameState) => void }
@@ -49,7 +50,7 @@ export interface DlcModule {
 }
 
 /** 已經做好的 DLC。用函式回傳，避免模組互相載入時順序出錯。 */
-export const dlcModule = (id: DlcId): DlcModule | undefined => ({ diplomacy: DIPLOMACY_DLC, arms: ARMS_DLC, office: OFFICE_DLC, war: WAR_DLC, intel: INTEL_DLC, rivalry: RIVALRY_DLC, culture: CULTURE_DLC, local: LOCAL_DLC, bank: BANK_DLC, energy: ENERGY_DLC, census: CENSUS_DLC, court: COURT_DLC, rebels: REBELS_DLC, develop: DEVELOP_DLC } as Partial<Record<DlcId, DlcModule>>)[id];
+export const dlcModule = (id: DlcId): DlcModule | undefined => ({ diplomacy: DIPLOMACY_DLC, arms: ARMS_DLC, office: OFFICE_DLC, war: WAR_DLC, intel: INTEL_DLC, rivalry: RIVALRY_DLC, culture: CULTURE_DLC, local: LOCAL_DLC, bank: BANK_DLC, energy: ENERGY_DLC, census: CENSUS_DLC, court: COURT_DLC, rebels: REBELS_DLC, develop: DEVELOP_DLC, crime: CRIME_DLC } as Partial<Record<DlcId, DlcModule>>)[id];
 
 /** 這一局開著、而且做好的 DLC，依每月結算的順序。 */
 export const activeDlc = (state: GameState): DlcId[] => DLC_ORDER.filter((id) => dlcOn(state, id));
@@ -103,11 +104,13 @@ const FALLBACK: Record<SignalId, (state: GameState) => number> = {
   courtLegit: (s) => s.stats.checks,
   rebelControl: () => 0,
   chaebol: () => 0,
+  crime: (s) => Math.min(100, Math.max(0, 65 - s.stats.stability / 2)),
+  gangs: () => 30,
 };
 /** 哪個 DLC 發布哪個訊號。 */
 const PUBLISHER: Record<SignalId, DlcId> = {
   force: 'arms', deterrence: 'arms', loyalty: 'arms', prestige: 'diplomacy', allySupport: 'diplomacy', cohesion: 'culture', softPower: 'culture',
-  transparency: 'intel', dirt: 'intel', war: 'war', weariness: 'war', attack: 'rivalry', bypass: 'office', flattery: 'office', exposure: 'office', secession: 'local', reserves: 'bank', inflationRisk: 'bank', power: 'energy', fuelImport: 'energy', workforce: 'census', aging: 'census', courtLegit: 'court', rebelControl: 'rebels', chaebol: 'develop',
+  transparency: 'intel', dirt: 'intel', war: 'war', weariness: 'war', attack: 'rivalry', bypass: 'office', flattery: 'office', exposure: 'office', secession: 'local', reserves: 'bank', inflationRisk: 'bank', power: 'energy', fuelImport: 'energy', workforce: 'census', aging: 'census', courtLegit: 'court', rebelControl: 'rebels', chaebol: 'develop', crime: 'crime', gangs: 'crime',
 };
 
 /** 讀一個訊號：發布的 DLC 開著時讀它上個月底發布的值，否則用替代值。 */
