@@ -1,5 +1,5 @@
 import { ownLaws } from './laws';
-import { hasFlag, memberSeats, rulingLargest } from './history';
+import { hasFlag, memberSeats, newDeal, rulingLargest } from './history';
 import { totalSeats } from './parliament';
 import type { PartyDraft } from './parliament';
 import { AXES, groupEntries } from './types';
@@ -40,6 +40,8 @@ export interface Scenario {
   dlc?: DlcId[];
   /** 歷史劇本開局就有的標記，例如總統內閣的 backed */
   flags?: string[];
+  /** 上一次大選是第幾個月（0 或負數），讓下一次大選落在史實的月份；預設 0 */
+  lastElection?: number;
 }
 
 /** 反體制政黨的席次占比，用在威瑪劇本。 */
@@ -177,6 +179,75 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
     world: { north: 60, ocean: 62, east: 24 }, dlc: ['rivalry', 'diplomacy', 'energy'],
     goal: { by: 24, met: (s) => s.stats.economy >= 55 && rulingLargest(s) },
   },
+  /** 1933 年 3 月，美國。1932 年選出的第 73 屆眾議院 435 席。 */
+  usa1933: {
+    date: { year: 1933, month: 3 }, system: 'president', charter: { chambers: 2, electoral: 'fptp', direct: false },
+    parties: [
+      { name: '民主黨', color: '#2f5fb3', lean: { economy: -25, authority: 5 }, seats: 313 },
+      { name: '共和黨', color: '#c0392b', lean: { economy: 40, authority: 15 }, seats: 117 },
+      { name: '農工黨', color: '#2e7d32', lean: { economy: -50, authority: -10 }, seats: 5 },
+    ],
+    ruling: 0,
+    shares: { labor: 32, middle: 18, youth: 10, rural: 25, public: 5, business: 10 },
+    stats: { economy: 25, treasury: 10, stability: 45, liberty: 72, checks: 70 },
+    groupSupport: { labor: 4, rural: 3, business: -10, middle: 1 }, inflation: -3,
+    world: { north: 20, ocean: 55, east: 42 }, dlc: ['court', 'bank'],
+    // 1932 年 11 月大選，下一次是 1936 年 11 月（第 45 個月）。
+    lastElection: -3,
+    goal: { by: 48, met: (s) => s.stats.economy >= 55 && s.history.some((h) => h.election?.won) && newDeal(s).passed > 0 && newDeal(s).standing * 2 >= newDeal(s).passed },
+  },
+  /** 1965 年 8 月，新加坡。獨立時的國會 51 席。 */
+  singapore1965: {
+    date: { year: 1965, month: 8 }, system: 'cabinet', charter: { chambers: 1, electoral: 'fptp', direct: false },
+    parties: [
+      { name: '人民行動黨', color: '#d32f2f', lean: { economy: 0, authority: 30 }, seats: 38 },
+      { name: '社會主義陣線', color: '#1f4e9c', lean: { economy: -55, authority: 10 }, seats: 13 },
+    ],
+    ruling: 0,
+    shares: { labor: 38, middle: 16, youth: 16, rural: 6, public: 10, business: 14 },
+    stats: { economy: 40, treasury: 25, stability: 40, liberty: 50, checks: 45 },
+    groupSupport: { labor: -4, youth: -2, business: 4 }, inflation: 1,
+    world: { north: 20, ocean: 65, east: 55 }, dlc: ['develop', 'culture'],
+    // 1968 年 4 月提前改選（第 33 個月）。
+    lastElection: -15,
+    goal: { by: 60, met: (s) => s.stats.economy >= 70 && s.stats.stability >= 65 },
+  },
+  /** 1968 年 1 月，捷克斯洛伐克。1964 年選出的國民議會 300 席，全部屬於國民陣線。 */
+  prague1968: {
+    date: { year: 1968, month: 1 }, system: 'cabinet', charter: { chambers: 1, electoral: 'pr', direct: false },
+    parties: [
+      { name: '捷克斯洛伐克共產黨', color: '#b71c1c', lean: { economy: -60, authority: 55 }, seats: 145 },
+      { name: '斯洛伐克共產黨', color: '#e53935', lean: { economy: -55, authority: 50 }, seats: 72 },
+      { name: '捷克斯洛伐克社會黨', color: '#e67e22', lean: { economy: -30, authority: 15 }, seats: 24 },
+      { name: '捷克斯洛伐克人民黨', color: '#f1c40f', lean: { economy: -15, authority: 25 }, seats: 20 },
+      { name: '斯洛伐克復興黨', color: '#8e7cc3', lean: { economy: -20, authority: 30 }, seats: 6 },
+      { name: '自由黨', color: '#5dade2', lean: { economy: -10, authority: 20 }, seats: 5 },
+      { name: '無黨籍', color: '#8a93a6', lean: { economy: -30, authority: 25 }, seats: 28 },
+    ],
+    ruling: 0,
+    shares: { labor: 42, middle: 14, youth: 14, rural: 16, public: 9, business: 5 },
+    stats: { economy: 45, treasury: 30, stability: 55, liberty: 20, checks: 15 }, regime: 'authoritarian',
+    groupSupport: { youth: 6, middle: 2, public: 2, labor: -2 }, inflation: 1.5,
+    world: { north: 70, ocean: 25, east: 30 }, dlc: ['diplomacy', 'war'],
+    goal: { by: 24, met: (s) => s.stats.liberty >= 55 && !hasFlag(s, 'invaded') },
+  },
+  /** 1991 年 6 月，印度。1991 年 5、6 月選出的人民院，旁遮普延到隔年才投票，先算 521 席。 */
+  india1991: {
+    date: { year: 1991, month: 6 }, system: 'cabinet', charter: { chambers: 2, electoral: 'fptp', direct: false },
+    parties: [
+      { name: '印度國民大會黨', color: '#26a69a', lean: { economy: 10, authority: 10 }, seats: 232 },
+      { name: '印度人民黨', color: '#ef6c00', lean: { economy: 20, authority: 55 }, seats: 120 },
+      { name: '人民黨', color: '#2e7d32', lean: { economy: -30, authority: -10 }, seats: 59 },
+      { name: '左翼陣線', color: '#c62828', lean: { economy: -65, authority: 10 }, seats: 49 },
+      { name: '地方政黨與其他', color: '#8a93a6', lean: { economy: -15, authority: -25 }, seats: 61 },
+    ],
+    ruling: 0,
+    shares: { labor: 30, middle: 14, youth: 14, rural: 30, public: 7, business: 5 },
+    stats: { economy: 40, treasury: -35, stability: 48, liberty: 68, checks: 64 },
+    groupSupport: { business: -4, middle: -2, rural: 2 }, inflation: 12,
+    world: { north: 55, ocean: 40, east: 30 }, dlc: ['bank', 'develop'],
+    goal: { by: 36, met: (s) => s.stats.treasury >= 0 && s.stats.economy >= 55 && s.lastElection === 0 && !hasFlag(s, 'fallen') },
+  },
 };
 export const SCENARIO_IDS = Object.keys(SCENARIOS) as ScenarioId[];
 /** 照史實開局的劇本。 */
@@ -193,6 +264,7 @@ export function applyScenario(state: GameState, id: ScenarioId): void {
     for (const axis of AXES) x.lean[axis] *= leanScale ?? 1;
   }
   Object.assign(state.stats, stats);
+  state.lastElection = SCENARIOS[id].lastElection ?? 0;
   state.scenario = SCENARIOS[id].date ? { id, done: null, fired: [], flags: [...SCENARIOS[id].flags ?? []] } : { id, done: null };
 }
 
