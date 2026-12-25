@@ -962,6 +962,29 @@ async function main() {
   check((await p.locator('.card .intel-note').count()) > 0, 'government-sim: the forecast shows hidden effects on the cards');
   clean(p, 'government-sim diplomacy');
 
+  // ---- government simulator: a historical scenario opens with its own parliament, system and a dated event
+  p = await page();
+  await p.setViewportSize({ width: 375, height: 740 });
+  await p.goto(base + 'government-sim/');
+  await p.waitForSelector('.hero');
+  check(/1930 年 3 月/.test(await p.innerText('[data-option="weimar1930"]')), 'government-sim: historical scenarios show their era');
+  await p.click('[data-option="weimar1930"]');
+  check((await p.locator('[data-option="weimar1930"][aria-pressed="true"]').count()) === 1 && (await p.locator('[aria-label="開局劇本"] [aria-pressed="true"]').count()) === 0, 'government-sim: picking a historical scenario clears the free start');
+  await p.click('.bar .primary');
+  await p.click('.bar .primary');
+  check(/^國會 491 席/.test(await p.getAttribute('.seat-art svg', 'aria-label')) && (await p.locator('.party-row').count()) === 8, 'government-sim: the Weimar scenario draws the 1928 Reichstag');
+  check(await p.locator('[data-option="presparl"]').isDisabled() && (await p.locator('[data-option="presparl"][aria-pressed="true"]').count()) === 1, 'government-sim: the scenario fixes the system of government');
+  check((await wide()) <= 375, 'government-sim: the historical parliament fits a phone');
+  await p.click('.bar .primary');
+  await p.click('.bar .primary');
+  await p.waitForSelector('#event');
+  check(/史實・1930 年 3 月/.test(await p.innerText('#event .kicker')) && /總統內閣/.test(await p.innerText('#event h2')), 'government-sim: the first historical event opens with its date');
+  check(/1930 年 3 月/.test(await p.innerText('.status')), 'government-sim: historical scenarios show the real month');
+  await p.locator('#event .choices button').first().click();
+  check((await p.locator('#event').count()) === 0 || !/總統內閣/.test(await p.innerText('#event h2')), 'government-sim: a historical event can be resolved');
+  check((await wide()) <= 375, 'government-sim: the historical event fits a phone');
+  clean(p, 'government-sim history');
+
   // ---- government simulator beta (desktop only): keyboard, windows, a vote and the monthly report at 1440 × 900
   p = await page();
   await p.setViewportSize({ width: 1440, height: 900 });

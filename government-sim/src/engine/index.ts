@@ -36,6 +36,7 @@ export * from './press';
 export * from './regions';
 export * from './rng';
 export * from './scenarios';
+export * from './history';
 export * from './schedule';
 export * from './settle';
 export * from './stories';

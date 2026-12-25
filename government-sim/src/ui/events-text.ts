@@ -2,6 +2,7 @@ import type { CrisisId, GameState, GroupId, LeaderId, LobbyId, MinisterId, News,
 import { FACTION_TEXT, LEADER_TEXT, SCENARIO_TEXT } from './story-text';
 import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
 import { BULLETIN_TEXT, STORY_TEXT, storySource } from './story-events';
+import { HISTORY_META, historyEventText, historySource } from './history-text';
 import { dlcEventText, dlcNewsText, dlcSource } from './dlc-text';
 import { MINISTER_NAMES, REGIME_NAMES, SHORT_NAMES, signed, SOURCE_NAMES, STAT_NAMES } from './labels';
 
@@ -60,6 +61,7 @@ export function eventText(state: GameState, event: PendingEvent): EventText {
   }
   if (event.kind === 'story') return STORY_TEXT[event.id].of(state, event);
   if (event.kind === 'dlc') return dlcEventText(state, event);
+  if (event.kind === 'history') return historyEventText(state, event);
   if (event.kind === 'revolt') {
     const { name, revolt } = FACTION_TEXT[event.faction];
     return {
@@ -114,9 +116,12 @@ export function newsText(item: News, state: GameState): { title: string; text: s
     case 'crisis-solved': return { title: `${CRISIS_TEXT[item.id].name}落幕`, good: true, scene: CRISIS_TEXT[item.id].scene, text: '應變措施奏效，政府提早控制住局面，信任與政治資本上升。' };
     case 'crisis-faded': return { title: `${CRISIS_TEXT[item.id].name}逐漸平息`, good: false, scene: CRISIS_TEXT[item.id].scene, text: '風頭過了，但損失已經造成，沒有人把功勞算在政府頭上。' };
     case 'regime': return { title: `政體變化：${REGIME_NAMES[item.to]}`, good: item.to === 'democracy', scene: 'vote', text: REGIME_NEWS[item.to] };
-    case 'goal': return state.scenario && item.done
-      ? { title: '達成劇本目標', good: true, scene: SCENARIO_TEXT[state.scenario.id].scene, text: `「${SCENARIO_TEXT[state.scenario.id].name}」：${SCENARIO_TEXT[state.scenario.id].goal}。你做到了，可以繼續執政。` }
-      : { title: '沒有達成劇本目標', good: false, scene: 'institution', text: '時間到了，目標沒有完成。你還是總理，日子要過下去。' };
+    case 'goal': {
+      const past = state.scenario && HISTORY_META[state.scenario.id] ? `史實：${HISTORY_META[state.scenario.id]!.result}` : '';
+      return state.scenario && item.done
+        ? { title: '達成劇本目標', good: true, scene: SCENARIO_TEXT[state.scenario.id].scene, text: `「${SCENARIO_TEXT[state.scenario.id].name}」：${SCENARIO_TEXT[state.scenario.id].goal}。你做到了，可以繼續執政。${past}` }
+        : { title: '沒有達成劇本目標', good: false, scene: 'institution', text: `時間到了，目標沒有完成。你還在任上，日子要過下去。${past}` };
+    }
     case 'law': {
       const policy = POLICY_BY_ID.get(item.policy);
       const name = `「${policy?.title ?? '法律'}」`;
@@ -153,6 +158,7 @@ export function eventSource(source: string): string | null {
   if (kind === 'order') return `調整「${POLICY_BY_ID.get(id)?.title ?? '法律'}」`;
   if (kind === 'story') return storySource(source);
   if (kind === 'dlc') return dlcSource(source);
+  if (kind === 'history') return historySource(source);
   if (kind === 'lobby') return LOBBY_TEXT[id as LobbyId]?.name ?? null;
   if (kind === 'incident') return INCIDENT_BY_ID.get(id)?.title ?? null;
   if (kind === 'leader') return LEADER_TEXT[id as LeaderId] ? `${LEADER_TEXT[id as LeaderId].name}的專長` : null;

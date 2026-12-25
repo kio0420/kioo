@@ -42,6 +42,11 @@ export const SCENARIO_TEXT: Record<ScenarioId, { name: string; story: string; go
   inflation: { name: '物價脫韁', story: '物價一年漲了 11%，薪水追不上便當的價格。', goal: '第 24 個月時，物價年增率 4% 以下，經濟 55 以上', scene: 'crash' },
   aftershock: { name: '震後重建', story: '大地震才過三天，餘震不斷，半個國家還沒有電。', goal: '第 24 個月時，社會穩定 60 以上，經濟 55 以上', scene: 'quake' },
   coalition: { name: '七拼八湊的聯合政府', story: '執政黨和友黨一樣大，友黨主席每天都在想要不要倒戈。', goal: '第 24 個月前，不提前改選，通過 6 張法案', scene: 'vote' },
+  weimar1930: { name: '威瑪最後的國會多數', story: '1930 年 3 月，德國。大蕭條剛開始，大聯合內閣垮台，總統任命你組一個沒有國會多數的內閣。', goal: '第 36 個月時仍是自由民主，信任 40 以上、經濟 45 以上，共產黨與納粹黨合計不到三分之一席', scene: 'crash' },
+  anpo1960: { name: '安保條約', story: '1960 年 1 月，日本。你剛和海洋強權簽下新的安保條約，學生與工會準備包圍國會。', goal: '第 12 個月前讓條約生效，第 24 個月時社會穩定 55 以上、信任 60 以上，青年支持度 50 以上', scene: 'protest' },
+  chile1970: { name: '三分之一的總統', story: '1970 年 11 月，智利。你以 36.6% 的得票當選，要用民主的方式走向社會主義，國會多數在對手手上。', goal: '第 36 個月時仍是自由民主，物價年增率 20% 以下，勞工支持度 40 以上', scene: 'labor' },
+  poland1989: { name: '休克療法', story: '1989 年 9 月，波蘭。你是四十年來第一位非共黨總理，物價一年漲了好幾倍（遊戲裡從 60% 起跳），國會三分之二還是舊政權的人。', goal: '第 24 個月時物價年增率 25% 以下，成為自由民主，信任 35 以上', scene: 'economy' },
+  taiwan2000: { name: '第一次政黨輪替', story: '2000 年 5 月，臺灣。你以 39.3% 的得票當選總統，執政黨在立法院只有 70 席，前朝政黨仍是最大黨。', goal: '第 24 個月時經濟 55 以上，執政黨成為國會最大黨', scene: 'vote' },
 };
 
 export const ACHIEVEMENT_TEXT: Record<AchievementId, { name: string; note: string }> = {

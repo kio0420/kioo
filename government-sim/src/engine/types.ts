@@ -569,7 +569,8 @@ export type LobbyId = 'caucus' | 'rider' | 'freeze' | 'pork' | 'rally' | 'decree
 /** 執政黨：改革派與務實派；最大在野黨：溫和派與基本教義派 */
 export type FactionId = 'reform' | 'pragmatic' | 'moderate' | 'hardline';
 export type LeaderId = 'technocrat' | 'activist' | 'general' | 'boss' | 'diplomat' | 'judge' | 'tycoon' | 'unionist' | 'heir' | 'scholar';
-export type ScenarioId = 'storm' | 'minority' | 'farmland' | 'divided' | 'frontier' | 'isolation' | 'transition' | 'inflation' | 'aftershock' | 'coalition';
+export type ScenarioId = 'storm' | 'minority' | 'farmland' | 'divided' | 'frontier' | 'isolation' | 'transition' | 'inflation' | 'aftershock' | 'coalition'
+  | 'weimar1930' | 'anpo1960' | 'chile1970' | 'poland1989' | 'taiwan2000';
 export type Regime = 'democracy' | 'flawed' | 'authoritarian';
 
 /** 要玩家當場決定的事件。沒有處理完就不能結算。 */
@@ -579,7 +580,10 @@ export type PendingEvent =
   | { kind: 'revolt'; faction: FactionId }
   | StoryEvent
   | DlcEvent
+  | HistoryEvent
   | { kind: 'incident'; id: string };
+/** 歷史劇本照史實排定的事件：選項在 history.ts，文字在 src/ui/history-text.ts。 */
+export interface HistoryEvent { kind: 'history'; id: string }
 /** DLC 的事件：選項由 src/engine/dlc/ 的模組決定，文字在 src/ui/dlc-text.ts。place 是事件牽涉的鄰國或強權。 */
 export interface DlcEvent { kind: 'dlc'; dlc: DlcId; id: string; place?: string }
 
@@ -835,8 +839,8 @@ export interface GameState {
   legacy?: { outcome: GameOutcome; months: number };
   /** 這一局使用的玩家自製卡 */
   custom?: Policy[];
-  /** done 在目標月份判定前是 null */
-  scenario?: { id: ScenarioId; done: boolean | null };
+  /** done 在目標月份判定前是 null；歷史劇本另記已經發生（或作廢）的史實事件與玩家選擇留下的標記 */
+  scenario?: { id: ScenarioId; done: boolean | null; fired?: string[]; flags?: string[] };
   /** 盲測模式：畫面不顯示精確數字 */
   blind?: boolean;
   /** 這一局用過作弊 */

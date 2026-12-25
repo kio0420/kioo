@@ -170,7 +170,7 @@ describe('更多開局身分與劇本', () => {
       play(createGame({ seed: 7, politics: true, scenario: id }), 12);
     }
     expect(LEADER_IDS.length).toBe(10);
-    expect(SCENARIO_IDS.length).toBe(10);
+    expect(SCENARIO_IDS.filter((id) => !SCENARIOS[id].date).length).toBe(10);
   });
 
   it('外交官出訪效果多一半，開局和強權關係較好', () => {

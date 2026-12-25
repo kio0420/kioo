@@ -20,6 +20,7 @@ import { worldPanel } from './world';
 import { netPanel } from './net';
 import type { NetView } from './net';
 import { STORY_TEXT } from './story-events';
+import { historyKicker } from './history-text';
 import { dlcKicker } from './dlc-text';
 import { culturePanel, intelPanel, officePanel, rivalryPanel } from './dlc-panels';
 import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
@@ -51,7 +52,7 @@ export function eventPanel({ state, update }: Desk): HTMLElement | null {
   const capital = state.politics!.capital;
   return h('section', { class: `sheet event e-${event.kind}`, id: 'event', tabindex: -1 },
     scenePicture(scene),
-    h('p', { class: 'kicker' }, `${event.kind === 'story' ? STORY_TEXT[event.id].kicker : event.kind === 'dlc' ? dlcKicker(event) : { scandal: '內閣弊案', protest: '社會抗爭', revolt: '黨內逼宮', incident: '突發事件' }[event.kind]}${events.length > 1 ? `，還有 ${events.length - 1} 件` : ''}`),
+    h('p', { class: 'kicker' }, `${event.kind === 'story' ? STORY_TEXT[event.id].kicker : event.kind === 'dlc' ? dlcKicker(event) : event.kind === 'history' ? historyKicker(state) : { scandal: '內閣弊案', protest: '社會抗爭', revolt: '黨內逼宮', incident: '突發事件' }[event.kind]}${events.length > 1 ? `，還有 ${events.length - 1} 件` : ''}`),
     h('h2', null, title), h('p', null, text),
     h('ul', { class: 'choices' }, options.map((o, i) => h('li', null,
       h('button', { type: 'button', id: `choice-${o.id}`, onclick: () => update(resolveEvent(state, 0, o.id, INCIDENTS)) },

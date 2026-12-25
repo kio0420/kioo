@@ -7,12 +7,17 @@
 //   dlc-DLC id（例如 dlc-diplomacy，可以重複）、領導人或劇本的 id。只給 DLC 時，其餘用預設開局。
 // 只給一種玩家時可以同時開好幾個程式，比較快。
 // 會管國庫的玩家（兼顧兩者、用心治理）欠債時會用財政急救；加 --no-fiscal 就不用。環境變數 FISCAL_ONLY=imf 之類可以只開一招，看哪一招影響最大。
+// 加 --smart-events 時事件不隨機，挑對穩定、信任、自由與人民最有利的選項，用來量歷史劇本的難度；--prefer=shock,imf 指定一定要選的選項。
 
 import { createServer } from 'vite';
 
 /** 加上 --no-fiscal 時，模擬玩家不用財政急救，用來比較加入前後的數字。 */
 const fiscal = !process.argv.includes('--no-fiscal');
-const args = process.argv.slice(2).filter((a) => a !== '--no-fiscal');
+/** 加上 --smart-events 時，事件挑對穩定、信任、自由與人民最有利的選項，用來量歷史劇本的難度；不加就隨機選。 */
+const smartEvents = process.argv.includes('--smart-events');
+/** --prefer=shock,imf：遇到這些 id 的選項一定選，例如比較波蘭的休克療法與保住工資。 */
+const prefer = (process.argv.find((a) => a.startsWith('--prefer=')) ?? '--prefer=').slice(9).split(',').filter(Boolean);
+const args = process.argv.slice(2).filter((a) => a !== '--no-fiscal' && a !== '--smart-events' && !a.startsWith('--prefer='));
 const games = Number(args[0] ?? 300);
 const only = args[1] ?? '';
 const setup = args[2];
@@ -77,7 +82,14 @@ try {
   const react = (state, random) => {
     while (state.politics.events.length > 0) {
       const choices = E.eventChoices(state, state.politics.events[0], INCIDENTS);
-      state = E.resolveEvent(state, 0, choices[Math.floor(random() * choices.length)].id, INCIDENTS);
+      const score = (c) => {
+        const e = c.outcome.effects ?? {};
+        const r = c.outcome.reactions ?? {};
+        return (e.stability ?? 0) * 2 + (e.trust ?? 0) * 2 + (e.economy ?? 0) + (e.treasury ?? 0) * 0.4 + (e.liberty ?? 0) * 2 + (e.checks ?? 0) * 1.5
+          + E.groupEntries(state.groups).reduce((sum, [g, x]) => sum + (r[g] ?? 0) * x.share / 100, 0) * 2 - (c.capital ?? 0) * 1.5;
+      };
+      const pick = choices.find((c) => prefer.includes(c.id)) ?? (smartEvents ? [...choices].sort((a, b) => score(b) - score(a))[0] : choices[Math.floor(random() * choices.length)]);
+      state = E.resolveEvent(state, 0, pick.id, INCIDENTS);
     }
     return state;
   };

@@ -42,7 +42,13 @@ export function blocName(parties: GameState['parties'], id: PartyId): string {
 export const STAT_NAMES: Record<StatId, string> = {
   trust: '政府信任', economy: '經濟', treasury: '國庫', liberty: '公民自由', stability: '社會穩定', checks: '權力制衡',
 };
-export const POWER_NAMES: Record<PowerId, string> = { north: '北境聯邦', ocean: '大洋聯盟', east: '東陸帝國' };
+const DEFAULT_POWER_NAMES: Record<PowerId, string> = { north: '北境聯邦', ocean: '大洋聯盟', east: '東陸帝國' };
+/** 三大強權的名字。歷史劇本換成當時的國家，換局或讀檔時由 main.ts 呼叫 setPowerNames。 */
+export const POWER_NAMES: Record<PowerId, string> = { ...DEFAULT_POWER_NAMES };
+export const setPowerNames = (names: Record<PowerId, string> | null) => { Object.assign(POWER_NAMES, names ?? DEFAULT_POWER_NAMES); };
+let calendar: { year: number; month: number } | null = null;
+/** 歷史劇本用真實年月顯示月份。 */
+export const setCalendar = (start: { year: number; month: number } | null) => { calendar = start; };
 export const SECTOR_NAMES: Record<SectorId, string> = { farm: '農漁業', factory: '製造業', tech: '科技業', service: '服務業' };
 export const SYSTEM_NAMES: Record<SystemId, string> = {
   cabinet: '內閣制', semi: '半總統制（總理總統制）', presparl: '半總統制（總統議會制）', president: '總統制',
@@ -123,6 +129,10 @@ export function leanText(axis: Axis, value: number): string {
 }
 
 export function monthText(month: number): string {
+  if (calendar) {
+    const n = calendar.month - 1 + month - 1;
+    return `${calendar.year + Math.floor(n / 12)} 年 ${(n % 12) + 1} 月`;
+  }
   return `第 ${Math.ceil(month / 12)} 年 ${((month - 1) % 12) + 1} 月`;
 }
 
