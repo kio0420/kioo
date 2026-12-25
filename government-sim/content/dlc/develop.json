@@ -1,0 +1,815 @@
+[
+  {
+    "id": "dlc-develop-measure-001",
+    "title": "出口退稅",
+    "category": "economy",
+    "tier": "measure",
+    "description": "外銷產品用的進口原料，出口以後退還關稅。",
+    "implementationMonths": 0,
+    "effects": {
+      "economy": 1,
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "labor": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "做得出去，稅就退給你。",
+      "oppose": "國庫補貼的是大企業。"
+    },
+    "scene": "trade",
+    "dlc": "develop",
+    "act": {
+      "champSize": 2,
+      "developNeed": "plan"
+    }
+  },
+  {
+    "id": "dlc-develop-measure-002",
+    "title": "外銷低利貸款",
+    "category": "economy",
+    "tier": "measure",
+    "description": "國營銀行用低利率借錢給有出口訂單的冠軍企業。",
+    "implementationMonths": 0,
+    "effects": {
+      "economy": 1,
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 1
+    },
+    "reactions": {
+      "business": 2,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有訂單就有錢，工廠才擴得了。",
+      "oppose": "借來的錢，總有一天要還。"
+    },
+    "scene": "economy",
+    "dlc": "develop",
+    "act": {
+      "champSize": 3,
+      "champDebt": 6,
+      "developNeed": "plan"
+    }
+  },
+  {
+    "id": "dlc-develop-measure-003",
+    "title": "企業財務體檢",
+    "category": "economy",
+    "tier": "measure",
+    "description": "金融主管機關逐家檢查冠軍企業的負債與擔保。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "business": -1,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "早點看清楚，總比倒了才知道好。",
+      "oppose": "查帳嚇跑了投資人。"
+    },
+    "scene": "institution",
+    "dlc": "develop",
+    "act": {
+      "champDebt": -8,
+      "bankExposure": -4,
+      "developNeed": "debt"
+    }
+  },
+  {
+    "id": "dlc-develop-measure-004",
+    "title": "產學合作計畫",
+    "category": "education",
+    "tier": "measure",
+    "description": "大學和科學園區的廠商合開學程，學生畢業就進廠。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "學的東西終於用得上。",
+      "oppose": "大學不是企業的職訓所。"
+    },
+    "scene": "classroom",
+    "dlc": "develop",
+    "act": {
+      "planRush": 3,
+      "developNeed": "tech"
+    }
+  },
+  {
+    "id": "dlc-develop-measure-005",
+    "title": "工業區土地徵收",
+    "category": "economy",
+    "tier": "measure",
+    "description": "計畫需要的土地用徵收取得，補償按公告地價。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": -1,
+      "stability": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 1
+    },
+    "reactions": {
+      "rural": -2,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "沒有地，什麼計畫都是空談。",
+      "oppose": "我們的田不是用來給財團蓋廠的。"
+    },
+    "scene": "protest",
+    "dlc": "develop",
+    "act": {
+      "planRush": 4,
+      "developNeed": "plan"
+    }
+  },
+  {
+    "id": "dlc-develop-measure-006",
+    "title": "公股銀行增資",
+    "category": "economy",
+    "tier": "measure",
+    "description": "政府增資公股銀行，補強吃了太多企業放款的資本。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "stability": 1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "銀行站得穩，存款才安全。",
+      "oppose": "用稅金替銀行的爛帳買單。"
+    },
+    "scene": "economy",
+    "dlc": "develop",
+    "act": {
+      "bankExposure": -10,
+      "developNeed": "exposure"
+    }
+  },
+  {
+    "id": "dlc-develop-measure-007",
+    "title": "國營事業董事長公開遴選",
+    "category": "institution",
+    "tier": "measure",
+    "description": "國營事業的董事長改由專業委員會公開遴選。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1,
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "專業的人做專業的事。",
+      "oppose": "換湯不換藥。"
+    },
+    "scene": "institution",
+    "dlc": "develop",
+    "act": {
+      "champClout": -8,
+      "developNeed": "crony"
+    }
+  },
+  {
+    "id": "dlc-develop-measure-008",
+    "title": "財經首長與財閥座談",
+    "category": "economy",
+    "tier": "measure",
+    "description": "財經首長每季和財閥負責人開會，談投資與出口目標。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 1
+    },
+    "reactions": {
+      "business": 2,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "政府和企業一起拚經濟。",
+      "oppose": "政策是在飯桌上決定的嗎？"
+    },
+    "scene": "economy",
+    "dlc": "develop",
+    "act": {
+      "champClout": 4,
+      "champSize": 2,
+      "developNeed": "chaebol"
+    }
+  },
+  {
+    "id": "dlc-develop-law-001",
+    "title": "加工出口區設置條例",
+    "category": "economy",
+    "tier": "law",
+    "description": "在港口旁劃出免稅的加工出口區，吸引工廠做外銷。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "labor": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "工作機會就在家門口。",
+      "oppose": "工廠多了，工資卻沒漲。"
+    },
+    "scene": "trade",
+    "dlc": "develop",
+    "act": {
+      "planStart": "epz"
+    }
+  },
+  {
+    "id": "dlc-develop-law-002",
+    "title": "科學園區設置條例",
+    "category": "education",
+    "tier": "law",
+    "description": "設立科學園區，給研發型廠商租稅優惠與廠房。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "下一代的飯碗在這裡。",
+      "oppose": "錢都砸在少數幾家公司。"
+    },
+    "scene": "classroom",
+    "dlc": "develop",
+    "act": {
+      "planStart": "park"
+    }
+  },
+  {
+    "id": "dlc-develop-law-003",
+    "title": "關稅保護條例",
+    "category": "economy",
+    "tier": "law",
+    "description": "對進口的汽車、家電與鋼材課重稅，保護本國產業。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "business": 2,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先讓自己的工廠站起來。",
+      "oppose": "買什麼都比國外貴。"
+    },
+    "scene": "trade",
+    "dlc": "develop",
+    "act": {
+      "planStart": "tariff",
+      "developNeed": "plan"
+    }
+  },
+  {
+    "id": "dlc-develop-law-004",
+    "title": "技術移轉合作協定",
+    "category": "foreign",
+    "tier": "law",
+    "description": "和關係最好的強權簽約，引進生產技術、培訓工程師。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "站在巨人的肩膀上。",
+      "oppose": "技術在別人手上，就要看別人臉色。"
+    },
+    "scene": "trade",
+    "dlc": "develop",
+    "act": {
+      "planStart": "transfer",
+      "developNeed": "partner"
+    }
+  },
+  {
+    "id": "dlc-develop-law-005",
+    "title": "國家冠軍企業扶植條例",
+    "category": "economy",
+    "tier": "law",
+    "description": "由國家出資成立一家國營大廠，國營銀行提供長期貸款。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "business": 1,
+      "labor": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國家要有自己的大廠。",
+      "oppose": "國營企業最後都是爛攤子。"
+    },
+    "scene": "economy",
+    "dlc": "develop",
+    "act": {
+      "newChampion": "factory",
+      "developNeed": "room"
+    }
+  },
+  {
+    "id": "dlc-develop-law-006",
+    "title": "公平交易法",
+    "category": "economy",
+    "tier": "law",
+    "description": "禁止聯合壟斷與大企業濫用市場地位，財閥的影響力長得比較慢。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1,
+      "business": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "小店家也要有機會。",
+      "oppose": "管太多，企業就不敢做大。"
+    },
+    "scene": "institution",
+    "dlc": "develop",
+    "act": {
+      "developFlag": "fair",
+      "developNeed": "chaebol"
+    }
+  },
+  {
+    "id": "dlc-develop-law-007",
+    "title": "政治獻金法修正",
+    "category": "institution",
+    "tier": "law",
+    "description": "企業捐款設上限並全部公開，財閥不能再私下捐錢。",
+    "implementationMonths": 3,
+    "effects": {
+      "trust": 1,
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "錢和權要分開。",
+      "oppose": "選舉要錢，錢從哪裡來？"
+    },
+    "scene": "institution",
+    "dlc": "develop",
+    "act": {
+      "developFlag": "donation",
+      "developNeed": "chaebol"
+    }
+  },
+  {
+    "id": "dlc-develop-law-008",
+    "title": "銀行放款集中度限制",
+    "category": "economy",
+    "tier": "law",
+    "description": "銀行借給同一個集團的錢不能超過一定比例。",
+    "implementationMonths": 3,
+    "effects": {
+      "stability": 1,
+      "economy": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "雞蛋不要放在同一個籃子。",
+      "oppose": "好的企業借不到錢。"
+    },
+    "scene": "economy",
+    "dlc": "develop",
+    "act": {
+      "developFlag": "limit",
+      "developNeed": "exposure"
+    }
+  },
+  {
+    "id": "dlc-develop-law-009",
+    "title": "外人投資條例",
+    "category": "economy",
+    "tier": "law",
+    "description": "放寬外資投資的產業與持股上限，外資來設廠可以減稅。",
+    "implementationMonths": 4,
+    "effects": {
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "外資帶來技術，也帶來競爭。",
+      "oppose": "賺走的錢都匯回去了。"
+    },
+    "scene": "trade",
+    "dlc": "develop",
+    "act": {
+      "developFlag": "fdi",
+      "developNeed": "plan"
+    }
+  },
+  {
+    "id": "dlc-develop-law-010",
+    "title": "國營事業民營化條例",
+    "category": "economy",
+    "tier": "law",
+    "description": "把國營的冠軍企業股份賣給民間，政府只留少數股權。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": 3,
+      "stability": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": -2,
+      "business": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓企業回到市場。",
+      "oppose": "賤賣國產，工人被裁。"
+    },
+    "scene": "economy",
+    "dlc": "develop",
+    "act": {
+      "developFlag": "privatize",
+      "developNeed": "soe"
+    }
+  },
+  {
+    "id": "dlc-develop-law-011",
+    "title": "中小企業發展條例",
+    "category": "economy",
+    "tier": "law",
+    "description": "設立中小企業信用保證基金，讓小工廠也借得到錢。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "經濟不能只靠幾家大集團。",
+      "oppose": "保證基金最後還是國庫在賠。"
+    },
+    "scene": "economy",
+    "dlc": "develop",
+    "act": {
+      "developFlag": "sme",
+      "developNeed": "chaebol"
+    }
+  },
+  {
+    "id": "dlc-develop-reform-001",
+    "title": "重化工業宣言",
+    "category": "economy",
+    "tier": "reform",
+    "description": "全力發展鋼鐵、造船、石化與機械，國家出資、銀行全力放款。",
+    "implementationMonths": 4,
+    "effects": {
+      "economy": 1,
+      "treasury": -4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -1,
+      "authority": 2
+    },
+    "reactions": {
+      "labor": 2,
+      "business": 2,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "十年後，我們造得出自己的船。",
+      "oppose": "債借得太多，總有一天會爆。"
+    },
+    "scene": "economy",
+    "dlc": "develop",
+    "act": {
+      "planStart": "heavy",
+      "developNeed": "slot"
+    }
+  },
+  {
+    "id": "dlc-develop-reform-002",
+    "title": "國防自主計畫",
+    "category": "defense",
+    "tier": "reform",
+    "description": "自己設計、自己生產戰機與艦艇，國防工業交給國營大廠。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -4,
+      "stability": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "武器不能永遠靠別人賣。",
+      "oppose": "花十年造出來的，可能已經過時了。"
+    },
+    "scene": "army",
+    "dlc": "develop",
+    "act": {
+      "planStart": "defense"
+    }
+  },
+  {
+    "id": "dlc-develop-reform-003",
+    "title": "財閥改革",
+    "category": "economy",
+    "tier": "reform",
+    "description": "強制財閥出售交叉持股、切割金融部門，限制集團的大小。",
+    "implementationMonths": 6,
+    "effects": {
+      "economy": -1,
+      "checks": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": -1
+    },
+    "reactions": {
+      "labor": 2,
+      "youth": 2,
+      "business": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "經濟要屬於所有人。",
+      "oppose": "把會下金蛋的雞殺了。"
+    },
+    "scene": "institution",
+    "dlc": "develop",
+    "act": {
+      "champClout": -25,
+      "champSize": -10,
+      "bankExposure": -15,
+      "developFlag": "reformed",
+      "developNeed": "chaebol"
+    }
+  },
+  {
+    "id": "dlc-develop-reform-004",
+    "title": "金融重整",
+    "category": "economy",
+    "tier": "reform",
+    "description": "成立資產管理公司，買下銀行的壞帳，再逼企業降低負債。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -4,
+      "stability": 2,
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先把傷口清乾淨。",
+      "oppose": "爛帳都變成了全民的債。"
+    },
+    "scene": "crash",
+    "dlc": "develop",
+    "act": {
+      "bankExposure": -30,
+      "champDebt": -20,
+      "developNeed": "fragile"
+    }
+  },
+  {
+    "id": "dlc-develop-reform-005",
+    "title": "國家重大建設計畫",
+    "category": "economy",
+    "tier": "reform",
+    "description": "同時興建高速公路、港口、機場與電廠，讓所有發展計畫提早完成。",
+    "implementationMonths": 6,
+    "effects": {
+      "economy": 2,
+      "treasury": -4
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 2,
+      "business": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "路通了，工廠才跑得動。",
+      "oppose": "國庫撐不撐得住？"
+    },
+    "scene": "transport",
+    "dlc": "develop",
+    "act": {
+      "planRush": 6,
+      "champSize": 3,
+      "developNeed": "plan"
+    }
+  }
+]

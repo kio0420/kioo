@@ -6,13 +6,14 @@ import {
   CENSUS_ACTIONS, CENSUS_MOVES, censusAct, censusBlock, foreignShare, MAX_QUOTA, NATIVIST_PARTY, nativistExists, pensionNet, QUOTAS, retireCapital, retireWait, shiftingGroups, totalInflow, workforce, yearsLeft,
   clearPower, COLLAPSE, districtLabel, FULL, fullFronts, harmRisk, heldShare, peaceOdds, peaceVoteYes, poverty, REBEL_ACTIONS, REBEL_MOVES, rebelAct, rebelBlock, repression, STAGE_MONTHS,
   benchLean, confirmOdds, COURT_ACTIONS, COURT_MOVES, courtAct, courtBlock, expectedVotes, overrideLine, packOdds, quorum, sitting, strikeLine, vacancies,
+  avgDebt, bestPartner, breakupCapital, CHAEBOL, CHAMPION_SECTORS, chaebolIndex, DEVELOP_MOVES, developAct, developBlock, developWait, fragility, isChaebol, MAX_CHAMPIONS, MAX_PLANS, PLAN_SPECS as DEV_PLAN_SPECS, PLAN_TYPES,
   buildCapital, carbonOf, demandNow, effective, ENERGY_MOVES, energyAct, energyBlock, fuelImport, importCost, MAX_BUILDS, nuclearOk, PLANT_SPECS, PLANTS, powerCost, RETIRABLE, reserveMargin, saveWait, shareOf, subsidyCost,
 } from '../engine';
-import type { PowerId, RebelAction, RebelBlock, RebelFlag, CourtAction, CourtBlock, CourtFlag, CensusAction, CensusBlock, CensusFlag, ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, EnergyAction, EnergyBlock, EnergyFlag, PlantType, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
+import type { DevelopAction, DevelopBlock, DevelopFlag, PlanType, SectorId, PowerId, RebelAction, RebelBlock, RebelFlag, CourtAction, CourtBlock, CourtFlag, CensusAction, CensusBlock, CensusFlag, ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, EnergyAction, EnergyBlock, EnergyFlag, PlantType, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import { meter } from './desk';
-import { REBEL_ACTION_TEXT, REBEL_FLAG_NAMES, STAGE_NAMES, chineseNumber, COURT_ACTION_TEXT, COURT_FLAG_NAMES, LEAN_WORDS, BONUS_NAMES, CENSUS_ACTION_TEXT, CENSUS_FLAG_NAMES, QUOTA_LEVELS, QUOTA_NAMES, ENERGY_ACTION_TEXT, ENERGY_FLAG_NAMES, PLANT_NAMES, SUBSIDY_NAMES, BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
+import { DEVELOP_ACTION_TEXT, DEVELOP_FLAG_NAMES, PLAN_NAMES, PLAN_NOTES, SECTOR_WORDS, REBEL_ACTION_TEXT, REBEL_FLAG_NAMES, STAGE_NAMES, chineseNumber, COURT_ACTION_TEXT, COURT_FLAG_NAMES, LEAN_WORDS, BONUS_NAMES, CENSUS_ACTION_TEXT, CENSUS_FLAG_NAMES, QUOTA_LEVELS, QUOTA_NAMES, ENERGY_ACTION_TEXT, ENERGY_FLAG_NAMES, PLANT_NAMES, SUBSIDY_NAMES, BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
 import { GROUP_NAMES, POWER_NAMES } from './labels';
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);
@@ -393,6 +394,64 @@ export function energyPanel(state: GameState, update: (next: GameState) => void)
       button('subsidy', '減少電價補貼', '電價上漲，國庫少花', 'down'),
       button('save', ENERGY_ACTION_TEXT.save.name, ENERGY_ACTION_TEXT.save.note),
       button('import', ENERGY_ACTION_TEXT.import.name, isBlind() ? ENERGY_ACTION_TEXT.import.note : `${ENERGY_ACTION_TEXT.import.note}這個月國庫 −${importCost(state).toFixed(1)}。`)),
+    flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
+}
+
+/** 發展型國家：發展計畫、冠軍企業與財閥、銀行曝險與連鎖倒閉的風險。放在財經分頁，能源面板下面。 */
+export function developPanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const d = state.ext!.develop!;
+  const flags = (Object.keys(d.flags) as DevelopFlag[]).map((f) => DEVELOP_FLAG_NAMES[f]);
+  const NOTES: Record<DevelopBlock, string> = {
+    done: '這個月做過了', capital: '政治資本不足', unavailable: '不能做', limit: '已經在做', busy: '已經滿了', partner: '沒有關係夠好的強權',
+    cooldown: '要再等一陣子', none: '現在沒有對象',
+  };
+  const button = (action: DevelopAction, label: string, fallback: string, option?: string) => {
+    const block = developBlock(state, action, option);
+    const wait = block === 'cooldown' && (action === 'open' || action === 'deleverage') ? `還要等 ${developWait(state, action)} 個月` : null;
+    return h('button', { type: 'button', class: 'chip', id: `develop-${action}${option ? `-${option}` : ''}`, disabled: block !== null, onclick: () => update(developAct(state, action, option)) },
+      label, h('small', null, wait ?? (block ? NOTES[block] : fallback)));
+  };
+  const risk = fragility(state);
+  const index = chaebolIndex(d);
+  const left = Math.max(0, DEVELOP_MOVES - d.used.length);
+  const year = (m: number) => Math.floor((m - 1) / 12) + 1;
+  const partner = bestPartner(state);
+  const planNote = (t: PlanType) => {
+    const spec = DEV_PLAN_SPECS[t];
+    const cost = spec.monthly < 0 ? '有關稅收入' : isBlind() ? '每月花錢' : `每月國庫 −${spec.monthly.toFixed(2)}`;
+    return `${spec.months / 12} 年，資本 −${spec.capital}，${cost}`;
+  };
+  return h('section', { class: 'sheet dlc-panel', id: 'develop-panel' }, h('h2', null, '發展型國家'),
+    h('p', { class: 'hint' }, `發展計畫要做好幾年，冠軍企業靠國營銀行的貸款長大。景氣好的時候一路成長；負債堆得太高，景氣一轉就可能一家拖垮一家。本月還能做 ${left} 件事。`),
+    h('ul', { class: 'media' },
+      h('li', null, line('連鎖倒閉的風險', `${level(risk)}${num(risk)}`, risk >= 45 ? 'no' : ''), meter(risk, risk >= 45 ? 'bad' : risk >= 25 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, `冠軍企業的負債${isBlind() ? '' : `平均${num(avgDebt(d))}`}，銀行借給它們的曝險${level(d.exposure)}${num(d.exposure)}。經濟快速下滑、金融危機、物價失控或高負債時升息，都可能引爆。${d.crashes > 0 ? `已經連鎖倒閉過 ${d.crashes} 次。` : ''}${d.hazard ? '政府救過一次，企業借錢更大膽了。' : ''}`)),
+      h('li', null, line('財閥集中度', `${level(index)}${num(index)}`, index >= 40 ? 'no' : ''), meter(index, index >= 50 ? 'bad' : index >= 30 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, `規模到 ${CHAEBOL} 的冠軍企業就是財閥：每年捐政治獻金，影響力高時在國會替喜歡的法案拉票、擋下不喜歡的法案，也讓銀行越借越多。`))),
+    h('h3', null, `發展計畫（${d.plans.length}／${MAX_PLANS}）`),
+    d.plans.length > 0
+      ? h('ul', { class: 'media plans' }, d.plans.map((p) => h('li', null,
+        line(PLAN_NAMES[p.type], `第 ${year(p.due)} 年 ${((p.due - 1) % 12) + 1} 月完成`),
+        h('p', { class: 'hint' }, `扶植${SECTOR_WORDS[p.sector]}${p.monthly === 0 ? '，經費已經在法案裡編列' : isBlind() ? '' : p.monthly < 0 ? '，每月有關稅收入' : `，每月國庫 −${p.monthly.toFixed(2)}`}${p.partner ? `，技術來自${POWER_NAMES[p.partner]}` : ''}。`))))
+      : h('p', { class: 'hint' }, '目前沒有發展計畫。'),
+    h('h3', null, `冠軍企業（${d.champions.length}／${MAX_CHAMPIONS}）`),
+    d.champions.length > 0
+      ? h('ul', { class: 'media champions' }, d.champions.map((c) => h('li', null,
+        line(c.name, `${isChaebol(c) ? '財閥，' : ''}規模${level(c.size)}${num(c.size)}`, isChaebol(c) ? 'no' : ''), meter(c.debt, c.debt >= 60 ? 'bad' : c.debt >= 45 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, `${SECTOR_WORDS[c.sector]}，${c.soe ? '國營' : '民營'}${c.crony ? '，被親信把持' : ''}。負債${level(c.debt)}${num(c.debt)}，政治影響力${level(c.clout)}${num(c.clout)}。`))))
+      : h('p', { class: 'hint' }, '目前沒有冠軍企業。'),
+    h('h3', null, DEVELOP_ACTION_TEXT.plan.name),
+    h('p', { class: 'hint' }, `${DEVELOP_ACTION_TEXT.plan.note}${partner ? '' : '技術移轉要和某個強權的關係夠好。'}`),
+    h('div', { class: 'seg two' }, PLAN_TYPES.map((t) => button('plan', PLAN_NAMES[t], planNote(t), t))),
+    h('details', { class: 'more' }, h('summary', null, '每種計畫做什麼'), h('ul', { class: 'media' }, PLAN_TYPES.map((t) => h('li', null, line(PLAN_NAMES[t], ''), h('p', { class: 'hint' }, PLAN_NOTES[t]))))),
+    h('h3', null, DEVELOP_ACTION_TEXT.champion.name),
+    h('p', { class: 'hint' }, DEVELOP_ACTION_TEXT.champion.note),
+    h('div', { class: 'seg' }, CHAMPION_SECTORS.map((sector: SectorId) => button('champion', SECTOR_WORDS[sector], '成立一家', sector))),
+    h('h3', null, '管財閥'),
+    h('div', { class: 'seg two' },
+      button('open', DEVELOP_ACTION_TEXT.open.name, DEVELOP_ACTION_TEXT.open.note),
+      button('breakup', DEVELOP_ACTION_TEXT.breakup.name, `資本 −${breakupCapital(state)}。${DEVELOP_ACTION_TEXT.breakup.note}`),
+      button('deleverage', DEVELOP_ACTION_TEXT.deleverage.name, DEVELOP_ACTION_TEXT.deleverage.note)),
     flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
 }
 
