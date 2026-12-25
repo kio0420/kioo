@@ -1,4 +1,4 @@
-import { AXES, calmFactions, CONFIG, createMarket, enactLaw, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, ALL_GROUPS, BLOCS, ELECTORAL_IDS, DLC_IDS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, RESCUES, ISSUE_IDS, LOBBY_IDS, MINISTERS, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
+import { AXES, HISTORY, calmFactions, CONFIG, createMarket, enactLaw, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, ALL_GROUPS, BLOCS, ELECTORAL_IDS, DLC_IDS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, RESCUES, ISSUE_IDS, LOBBY_IDS, MINISTERS, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
 import type { GameState, Law, MonthReport } from '../engine';
 import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
 import { isCustomCard } from './custom';
@@ -54,6 +54,7 @@ function isPolitics(v: unknown): boolean {
     && listOf(v.events, (x) => isDict(x) && ((x.kind === 'scandal' && isMinister(x.minister) && isStr(x.source) && typeof x.grave === 'boolean')
       || (x.kind === 'revolt' && isFaction(x.faction)) || (x.kind === 'protest' && isGroup(x.group)) || (x.kind === 'story' && STORY_IDS.some((s) => s === x.id) && (x.group === undefined || isGroup(x.group)) && (x.minister === undefined || isMinister(x.minister)) && (x.policy === undefined || isStr(x.policy)) && (x.place === undefined || isStr(x.place)))
       || (x.kind === 'dlc' && isStr(x.dlc) && isStr(x.id) && isDlcEvent(x.dlc, x.id) && (x.place === undefined || isStr(x.place)))
+      || (x.kind === 'history' && isStr(x.id) && x.id in HISTORY)
       || (x.kind === 'incident' && INCIDENT_BY_ID.has(String(x.id)))))
     && isDict(v.press) && isDict(v.press.camps) && MEDIA.every((m) => isNum((v.press as { camps: Dict }).camps[m])) && listOf(v.press.worked, isStr) && isNum(v.press.trollHeat)
     && isDict(v.world) && isNum(v.world.meddle) && isDict(v.world.powers) && POWERS.every((id) => { const x = ((v.world as Dict).powers as Dict)[id]; return isDict(x) && isNum(x.relation); })
@@ -162,7 +163,8 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && (v.politics === null || isPolitics(v.politics))
     && (v.influence === undefined || (isDict(v.influence) && STATS.every((s) => isDict((v.influence as Dict)[s]) && isNumbers((v.influence as Dict)[s]))))
     && (v.leader === undefined || LEADER_IDS.some((id) => id === v.leader)) && (v.blind === undefined || typeof v.blind === 'boolean')
-    && (v.scenario === undefined || (isDict(v.scenario) && isScenario(v.scenario.id) && (v.scenario.done === null || typeof v.scenario.done === 'boolean')))
+    && (v.scenario === undefined || (isDict(v.scenario) && isScenario(v.scenario.id) && (v.scenario.done === null || typeof v.scenario.done === 'boolean')
+      && (v.scenario.fired === undefined || listOf(v.scenario.fired, isStr)) && (v.scenario.flags === undefined || listOf(v.scenario.flags, isStr))))
     && (v.legacy === undefined || (isDict(v.legacy) && isStr(v.legacy.outcome) && isNum(v.legacy.months))) && (v.custom === undefined || listOf(v.custom, isCustomCard))
     && (v.debtMonths === undefined || isNum(v.debtMonths)) && (v.dlc === undefined || listOf(v.dlc, (id) => DLC_IDS.some((d) => d === id))) && (v.cheated === undefined || typeof v.cheated === 'boolean')
     && (v.ext === undefined || isExt(v.ext));

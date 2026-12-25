@@ -263,7 +263,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 1
 .options { display: grid; gap: 10px; }
 .option { display: grid; grid-template-columns: 88px 1fr; gap: 12px; text-align: left; padding: 0; min-height: 88px; overflow: hidden; background: var(--raised); border: 2px solid var(--line); border-radius: 10px; }
 .option .policy-art { height: 100%; } .option > span { display: grid; gap: 2px; align-content: center; padding: 10px 12px 10px 0; } .option > span > span { font-size: .92rem; color: var(--muted); }
-.option strong { font: 700 1.12rem/1.35 var(--serif); } .option b { color: var(--ink); } .option[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.option strong { font: 700 1.12rem/1.35 var(--serif); } .option .era { font-size: .8rem; color: var(--gold); letter-spacing: .04em; } .option b { color: var(--ink); } .option[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
 .factions { display: grid; gap: 10px; margin-top: 8px; } .factions li { display: grid; gap: 6px; background: var(--raised); border-left: 4px solid var(--c); border-radius: 0 8px 8px 0; padding: 10px 12px; }
 .factions li > div { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: .92rem; } .factions strong { font-size: 1.05rem; } .factions .plain { justify-self: start; border-width: 1px; padding: 0 14px; } .factions .plain:disabled { opacity: .5; }
 .goal { grid-column: 1 / -1; background: var(--raised); border: 1px solid var(--gold); border-radius: 10px; padding: 10px 14px; } .goal strong { color: var(--gold); }

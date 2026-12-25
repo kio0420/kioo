@@ -12,6 +12,7 @@ import { charterOf, majorityOf, scaleVotes, shiftSeats, totalSeats } from './par
 import { armySupport, reactionOf } from './people';
 import { storyChoices, tellStory } from './stories';
 import { dlcChoices } from './dlc/core';
+import { hasFlag, historyChoices, queueHistory } from './history';
 import { officeDrag, officeVotes } from './dlc/office';
 import { threatFactor } from './dlc/arms';
 import { warThreatFactor } from './dlc/war';
@@ -212,6 +213,7 @@ export function eventChoices(state: GameState, event: PendingEvent, incidents: I
   }
   if (event.kind === 'story') return storyChoices(state, event).map(({ id, capital, outcome }) => ({ id, outcome, ...(capital ? { capital } : {}) }));
   if (event.kind === 'dlc') return dlcChoices(state, event).map(({ id, capital, outcome }) => ({ id, outcome, ...(capital ? { capital } : {}) }));
+  if (event.kind === 'history') return historyChoices(state, event).map(({ id, capital, outcome }) => ({ id, outcome, ...(capital ? { capital } : {}) }));
   const { group } = event;
   const bonus = state.leader ? LEADERS[state.leader].talkBonus ?? 0 : 0;
   const others = groupsIn(state.groups).filter((g) => g !== group && state.groups[g]!.support >= 45);
@@ -230,7 +232,7 @@ export function resolveEvent(previous: GameState, index: number, choiceId: strin
   const choice = event && eventChoices(previous, event, incidents).find((c) => c.id === choiceId);
   if (!politics || !event || !choice) throw new Error('沒有這個事件或選項');
   const source = event.kind === 'incident' ? `incident-${event.id}` : event.kind === 'story' ? `story-${event.id}-${choice.id}`
-    : event.kind === 'dlc' ? `dlc-${event.dlc}-${event.id}-${choice.id}` : `${event.kind}-${choice.id}`;
+    : event.kind === 'dlc' ? `dlc-${event.dlc}-${event.id}-${choice.id}` : event.kind === 'history' ? `history-${event.id}-${choice.id}` : `${event.kind}-${choice.id}`;
   apply(state, choice.outcome, source);
   const owed = Math.max(0, (choice.capital ?? 0) - politics.capital);
   politics.capital = Math.max(0, politics.capital - (choice.capital ?? 0));
@@ -248,6 +250,7 @@ export function resolveEvent(previous: GameState, index: number, choiceId: strin
   }
   if (event.kind === 'story') storyChoices(previous, event).find((c) => c.id === choiceId)?.run?.(state);
   if (event.kind === 'dlc') dlcChoices(previous, event).find((c) => c.id === choiceId)?.run?.(state);
+  if (event.kind === 'history') historyChoices(previous, event).find((c) => c.id === choiceId)?.run?.(state);
   if (event.kind === 'revolt') {
     politics.factions[event.faction] = choice.effect === 'defy' ? 70 : CONFIG.factions.startAnger;
     if (choice.effect === 'expel') expel(state);
@@ -429,6 +432,7 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   }
 
   recall(state);
+  queueHistory(state);
   tellStory(state);
 
   const free = incidents.filter((x) => !politics.seen.includes(x.id) && (!x.if || conditionHolds(x.if, state.stats)));
@@ -457,6 +461,8 @@ export function collapseRisk(state: GameState): 'coup' | 'revolution' | null {
 }
 
 export const losesConfidence = (state: GameState) => state.politics !== null && !isCampaign(state) && ruleOf(state).confidence
+  // 威瑪的總統內閣：有總統的緊急命令撐腰，國會倒不了閣。
+  && !hasFlag(state, 'decree')
   && state.stats.trust < CONFIG.regime.confidenceTrust && campSeats(state.parties) < majorityOf(totalSeats(state.parties));
 
 /** 有罷免制度時，民怨高漲的選區會罷免執政黨議員，席次轉給最大在野黨。 */

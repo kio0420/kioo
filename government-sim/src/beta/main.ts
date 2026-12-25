@@ -36,6 +36,7 @@ import type { Command } from './palette';
 import { createStage } from './stage';
 import { voteShow } from './vote';
 import { createWindows } from './windows';
+import { useScenarioLabels } from '../ui/history-text';
 
 /** 電腦專用的 Beta 版：規則、文字與各部會面板和正式版共用，只有畫面與操作不同。 */
 const KEY = 'kioo.government-sim.beta.save';
@@ -76,6 +77,7 @@ function showPage(...views: HTMLElement[]): void {
 
 function showSetup(): void {
   setBlind(false);
+  useScenarioLabels(null);
   const usable = (save: Save | null) => (save && !save.state.outcome && save.state.politics ? save : null);
   const own = usable(loadSave(POLICY_IDS, KEY));
   // Beta 還沒有進度時，可以從正式版的進度開始；正式版的存檔不會被改動。
@@ -132,6 +134,7 @@ function open(loaded: Save): void {
     keepLegacy(state);
     setBlind(state.blind === true && !state.outcome);
     setMinorName(state.politics?.party ? NEW_PARTY_NAMES[state.politics.party.group] : null);
+    useScenarioLabels(state);
     if (!storeSave(save, KEY) && !warned) {
       warned = true;
       toast('瀏覽器不允許儲存，關掉頁面就會失去進度。可以用選單匯出存檔。');

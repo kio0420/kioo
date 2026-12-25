@@ -1,5 +1,6 @@
 import { CONFIG } from './config';
 import { apply } from './politics';
+import { inflationCap } from './scenarios';
 import type { GameState, Market, News, Policy, RateStance, Rating } from './types';
 
 export const RATE_STANCES: RateStance[] = ['cut', 'hold', 'raise'];
@@ -44,7 +45,7 @@ export function updateMarket(state: GameState, enacted: Policy[], news: News[]):
 
   const spending = enacted.reduce((sum, p) => sum + Math.max(0, -(p.effects.treasury ?? 0)), 0);
   const shock = crisis && (crisis.id === 'energy' || crisis.id === 'food') ? c.crisisInflation : 0;
-  market.inflation = round(Math.min(20, Math.max(-3, market.inflation + (c.normalInflation - market.inflation) * c.settle
+  market.inflation = round(Math.min(inflationCap(state), Math.max(-3, market.inflation + (c.normalInflation - market.inflation) * c.settle
     + Math.max(0, spending - c.calmSpending) * c.perSpending + (economy - 55) * c.perHeat + c.rateEffect[market.rate] + shock)));
 
   const lean = enacted.reduce((sum, p) => sum + p.lean.economy, 0);
