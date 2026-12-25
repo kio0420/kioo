@@ -463,6 +463,10 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 .fx-minority-tint { background: linear-gradient(to bottom, rgb(20 25 40 / .45), transparent 55%); }
 .fx-broke-tint { backdrop-filter: grayscale(.85); }
 .fx-chaos-tint { opacity: 0; background: linear-gradient(transparent 40%, rgb(255 0 80 / .25) 40% 43%, transparent 43% 70%, rgb(0 255 220 / .2) 70% 72%, transparent 72%); }
+.fx-repudiate-tint { box-shadow: inset 0 0 100px rgb(160 20 20 / .35); }
+.fx-oil-tint { background: linear-gradient(to top, rgb(10 8 6 / .55), transparent 22%); }
+.fx-helicopter-tint::after { content: ""; position: absolute; top: 9vh; left: -18vw; width: 120px; height: 46px; background: rgb(40 48 56 / .8);
+  clip-path: polygon(0 18%, 100% 18%, 100% 24%, 58% 24%, 58% 40%, 80% 46%, 86% 72%, 70% 86%, 40% 86%, 30% 70%, 8% 64%, 2% 52%, 30% 54%, 34% 42%, 52% 40%, 52% 24%, 0 24%); }
 .fx-populism-tint { inset: 0 -6vw; background: linear-gradient(to right, rgb(230 50 50 / .22), transparent 35% 65%, rgb(50 100 240 / .22)); }
 
 /* 飄落與飄起的小圖 */
@@ -478,6 +482,14 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 .fx-hard-bit { top: auto; bottom: -4vh; width: calc(5px * var(--s)); height: calc(5px * var(--s)); border-radius: 50%; background: #ffb14a; box-shadow: 0 0 8px #ff5a1a; }
 .fx-minority-bit { width: 1px; height: calc(24px * var(--s)); background: rgb(190 200 230 / .55); rotate: 8deg; }
 .fx-broke-bit { width: calc(20px * var(--s)); height: calc(26px * var(--s)); background: repeating-linear-gradient(to bottom, transparent 0 5px, #b9b2a3 5px 6px) #e9e4d8; clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 60% 85%, 40% 100%, 20% 85%, 0 100%); opacity: .75; }
+.fx-repudiate-bit { width: calc(26px * var(--s)); height: calc(18px * var(--s)); border: 1px solid #b9b2a3; background: radial-gradient(circle, transparent 0 36%, rgb(200 30 30 / .85) 38% 46%, transparent 48%) #f1ead8; opacity: .8; }
+.fx-oil-bit { top: auto; bottom: -4vh; width: calc(14px * var(--s)); height: calc(14px * var(--s)); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #6b6258, #141110 60%); opacity: .85; }
+.fx-marshall-bit { width: calc(34px * var(--s)); height: calc(46px * var(--s)); background:
+  linear-gradient(#8a6a3a, #6b4f27) bottom / 60% 40% no-repeat,
+  linear-gradient(to bottom right, transparent 49%, #ddd 50% 52%, transparent 53%) 30% 60% / 30% 25% no-repeat,
+  linear-gradient(to bottom left, transparent 49%, #ddd 50% 52%, transparent 53%) 70% 60% / 30% 25% no-repeat,
+  radial-gradient(ellipse at 50% 100%, #f4f1e8 0 55%, transparent 57%) top / 100% 45% no-repeat; opacity: .9; }
+.fx-helicopter-bit { width: calc(26px * var(--s)); height: calc(13px * var(--s)); border-radius: 2px; background: linear-gradient(90deg, #4c9a5b, #8fd19a 50%, #4c9a5b); opacity: .85; }
 /* 煙火只在看月報時出現 */
 .fx-fireworks-bit { width: calc(9px * var(--s)); height: calc(14px * var(--s)); background: hsl(var(--h) 90% 62%); display: none; }
 :root.fx-fireworks body:has(.voices, .shell.report) .fx-fireworks-bit { display: block; }
@@ -489,10 +501,13 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 @media (prefers-reduced-motion: no-preference) {
   .fx-snow-bit, .fx-minority-bit { animation: fx-fall var(--t) linear var(--d) infinite; }
   .fx-rain-bit { animation: fx-fall calc(var(--t) / 6) linear var(--d) infinite; }
-  .fx-sakura-bit, .fx-leaves-bit, .fx-broke-bit, .fx-money-bit { animation: fx-fall var(--t) linear var(--d) infinite, fx-spin calc(var(--t) / 3) ease-in-out var(--d) infinite alternate; }
+  .fx-sakura-bit, .fx-leaves-bit, .fx-broke-bit, .fx-money-bit, .fx-repudiate-bit, .fx-helicopter-bit { animation: fx-fall var(--t) linear var(--d) infinite, fx-spin calc(var(--t) / 3) ease-in-out var(--d) infinite alternate; }
   .fx-money-bit { animation-duration: calc(var(--t) / 1.5), calc(var(--t) / 4); }
   .fx-fireworks-bit { animation: fx-fall calc(var(--t) / 1.6) linear var(--d) infinite, fx-spin .9s linear infinite; }
   .fx-loyal-bit, .fx-hard-bit { animation: fx-rise var(--t) linear var(--d) infinite; }
+  .fx-oil-bit { animation: fx-rise calc(var(--t) * 1.4) ease-in var(--d) infinite; }
+  .fx-marshall-bit { animation: fx-fall calc(var(--t) * 1.8) linear var(--d) infinite; }
+  .fx-helicopter-tint::after { animation: fx-fly 14s linear infinite; }
   .fx-hard-bit { animation-duration: calc(var(--t) / 2); }
   .fx-clean-bit { animation: fx-twinkle calc(var(--t) / 3) ease-in-out var(--d) infinite; }
   .fx-stars-bit { animation: fx-twinkle calc(var(--t) / 2) ease-in-out var(--d) infinite alternate; }

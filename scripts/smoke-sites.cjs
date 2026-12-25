@@ -846,6 +846,8 @@ async function main() {
   check(await p.locator('.radar').isVisible(), 'government-sim: polarization radar is drawn');
   await tab('cabinet');
   check((await p.locator('.ministers li').count()) === 6, 'government-sim: six ministers listed');
+  await tab('economy');
+  check((await p.locator('.rescue [id^="rescue-"]').count()) === 5 && await p.locator('#rescue-imf').isDisabled() && !(await p.locator('#rescue-amnesty').isDisabled()), 'government-sim: fiscal rescues listed, the IMF only when in debt');
   await tab('parliament');
   const capital = () => p.innerText('.parliament .now-line strong').then(Number);
   const start = await capital();

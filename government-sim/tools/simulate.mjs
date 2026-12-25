@@ -6,12 +6,16 @@
 //   政黨體系 id（two、moderate、polarized、dominant）、people-加選幾種人群、split（拆分軍公教）、two-chambers、direct（公投與罷免）、
 //   dlc-DLC id（例如 dlc-diplomacy，可以重複）、領導人或劇本的 id。只給 DLC 時，其餘用預設開局。
 // 只給一種玩家時可以同時開好幾個程式，比較快。
+// 會管國庫的玩家（兼顧兩者、用心治理）欠債時會用財政急救；加 --no-fiscal 就不用。環境變數 FISCAL_ONLY=imf 之類可以只開一招，看哪一招影響最大。
 
 import { createServer } from 'vite';
 
-const games = Number(process.argv[2] ?? 300);
-const only = process.argv[3] ?? '';
-const setup = process.argv[4];
+/** 加上 --no-fiscal 時，模擬玩家不用財政急救，用來比較加入前後的數字。 */
+const fiscal = !process.argv.includes('--no-fiscal');
+const args = process.argv.slice(2).filter((a) => a !== '--no-fiscal');
+const games = Number(args[0] ?? 300);
+const only = args[1] ?? '';
+const setup = args[2];
 const server = await createServer({ configFile: false, logLevel: 'error', server: { middlewareMode: true, watch: null, ws: false }, optimizeDeps: { noDiscovery: true } });
 try {
   const E = await server.ssrLoadModule('/government-sim/src/engine/index.ts');
@@ -77,6 +81,17 @@ try {
     }
     return state;
   };
+  /** 財政急救：欠債時依序用債務重整、國際貨幣基金、出售國營事業與租稅特赦；物價高或景氣差時簽社會協議。 */
+  const rescue = (state) => {
+    const { treasury, economy } = state.stats;
+    const can = (id) => (!process.env.FISCAL_ONLY || process.env.FISCAL_ONLY === id) && !E.rescueBlock(state, id);
+    if (treasury < -45 && can('restructure')) state = E.useRescue(state, 'restructure');
+    if (can('imf')) state = E.useRescue(state, 'imf');
+    if (state.stats.treasury < 0 && can('privatize')) state = E.useRescue(state, 'privatize');
+    if (state.stats.treasury < 10 && can('amnesty')) state = E.useRescue(state, 'amnesty');
+    if ((state.politics.market.inflation > 3 || economy < 45) && can('pact')) state = E.useRescue(state, 'pact');
+    return state;
+  };
   /** 先安撫最不滿的派系，再替最受歡迎、但票數不夠的法案遊說。 */
   const persuade = (state) => {
     const angriest = ['reform', 'pragmatic'].sort((a, b) => state.politics.factions[b] - state.politics.factions[a])[0];
@@ -135,6 +150,7 @@ try {
         state = E.drawProposals(state, POLICIES);
         if (choose !== players.隨機.choose) state = persuade(state);
         if (clear) state = clear(state);
+        if (clear && fiscal) state = rescue(state);
         const cards = state.proposals.map((id) => POLICY_BY_ID.get(id));
         const result = E.settleMonth(state, choose(state, cards, random).slice(0, E.CONFIG.picksPerMonth), INCIDENTS);
         state = result.state;
