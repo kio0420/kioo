@@ -73,7 +73,7 @@ export const SOURCE_NAMES: Record<string, string> = {
   drift: '自然回落', 'standing-laws': '施行中的法律', 'law-burden': '法規負擔', livelihood: '民生感受', 'mixed-signals': '政策打架', upkeep: '例行支出', promise: '兌現政見',
   inflation: '物價上漲', deflation: '通貨緊縮', rates: '利率', 'rate-change': '干預央行', gap: '貧富差距', interest: '國債利息', downgrade: '信評降為垃圾級',
   'new-system': '改變政體', system: '政體特性', cohabit: '共治磨擦', mayors: '地方市長', midterm: '地方選舉失利', redraw: '選區重劃', 'region-build': '地方建設', 'region-recruit': '拉攏市長',
-  industry: '產業結構', transition: '產業轉型', 'force-vote': '強行表決',
+  'dlc-merge': '跨部會整併', industry: '產業結構', transition: '產業轉型', 'force-vote': '強行表決',
   press: '媒體風向', 'trade-deal': '貿易協定', tariff: '關稅', 'refugee-workers': '難民投入工作', 'press-interview': '獨家專訪', 'press-adverts': '置入預算', 'press-pressure': '約談媒體', trolls: '網軍', duel: '黨主席選舉', 'override-failed': '覆議失敗',
   'code-money': '印鈔機', 'code-chaos': '亂世', 'code-populism': '民粹時代',
   'fiscal-imf': '國際貨幣基金紓困', 'fiscal-imf-terms': '紓困條件的撙節', 'fiscal-restructure': '債務重整', 'fiscal-restructure-shut': '重整後借不到錢',
