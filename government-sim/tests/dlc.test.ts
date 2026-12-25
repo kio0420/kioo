@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
-  armsAct, armsBlock, armsOf, coupFactor, createGame, dip, drawProposals, eventChoices, LEADER_IDS, LEADERS, NEIGHBORS, officeAct, officeBlock, officeDrag, officeMoves, officeOf, officeVotes,
+  armsAct, armsBlock, CONFIG, DLC_IDS, upkeepShare, armsOf, coupFactor, createGame, dip, drawProposals, eventChoices, LEADER_IDS, LEADERS, NEIGHBORS, officeAct, officeBlock, officeDrag, officeMoves, officeOf, officeVotes,
   opOdds, resolveEvent, SCENARIO_IDS, SCENARIOS, sendEnvoy, settleMonth, signal, totalForce,
   cohesion, cultureOf, distance, protestFactor, salienceBlock, tuneSalience, attackStrength, campSeats, rivalryAct, rivalryBlock, rivalryCampaign, rivalryOf, rivalryRevolution, campaignEffect, createNation, electionDelay, forecasting, intelAct, intelBlock, intelCoupFactor, intelOf, oversightBlock, replaceChief, rewriteBrief, setOversight, transparency, endWar, foeEstimate, nationOf, startWar, talksOdds, warAct, warBlock, warCoupFactor, warOf,
 } from '../src/engine';
-import type { DlcEvent, GameState, News, Policy } from '../src/engine';
+import type { DlcEvent, DlcId, GameState, News, Policy } from '../src/engine';
+import { SOURCE_NAMES } from '../src/ui/labels';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS } from '../src/ui/content';
 import { dlcEventText, dlcNewsText, dlcSource } from '../src/ui/dlc-text';
 import { eventText, newsText } from '../src/ui/events-text';
@@ -53,6 +54,31 @@ describe('DLC 骨架', () => {
       while (state.politics!.events.length > 0) state = resolveEvent(state, 0, eventChoices(state, state.politics!.events[0], INCIDENTS)[0].id, INCIDENTS);
     }
     expect(seen).toBeGreaterThan(0);
+  });
+
+  it('跨部會整併：開的 DLC 不超過門檻時不退錢，超過時退回每月結算的一部分國庫支出', () => {
+    const full = CONFIG.dlc.upkeep.full;
+    expect(upkeepShare(0)).toBe(1);
+    expect(upkeepShare(1)).toBe(1);
+    expect(upkeepShare(full)).toBe(1);
+    expect(upkeepShare(DLC_IDS.length)).toBeCloseTo(full / DLC_IDS.length);
+    const sources = (dlc: DlcId[]) => {
+      let state = createGame({ seed: 5, politics: true, dlc });
+      const seen: { source: string; delta: number }[] = [];
+      for (let i = 0; i < 24 && !state.outcome; i++) {
+        const { state: next, report } = settleMonth(state, [], INCIDENTS);
+        seen.push(...report.changes.filter((c) => c.kind === 'stat' && c.key === 'treasury'));
+        state = next;
+        state.politics!.events = [];
+      }
+      return seen;
+    };
+    expect(sources(DLC_IDS.slice(0, full)).some((c) => c.source === 'dlc-merge')).toBe(false);
+    const all = sources(DLC_IDS);
+    const refunds = all.filter((c) => c.source === 'dlc-merge');
+    expect(refunds.length).toBeGreaterThan(0);
+    expect(refunds.every((c) => c.delta > 0)).toBe(true);
+    expect(SOURCE_NAMES['dlc-merge']).toBe('跨部會整併');
   });
 
   it('訊號：發布的 DLC 開著時讀它的值，沒開時用本體的替代值', () => {

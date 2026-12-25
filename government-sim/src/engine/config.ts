@@ -153,6 +153,8 @@ export const CONFIG = {
   dlc: {
     /** 每月 10 張提案裡，DLC 卡最多幾張：措施、法案、改革各自的上限 */
     cards: { total: 3, measure: 2, law: 1, reform: 1 },
+    /** 開的 DLC 超過 full 個時，各 DLC 每月結算的國庫支出合計只付 full 個的份量，其餘由「跨部會整併」退回（見 dlc/core.ts 的 upkeepShare） */
+    upkeep: { full: 6 },
     diplomacy: {
       startPrestige: 50, startEmbassies: 18,
       /** 每月斷交的基本機率、每個敵視強權加多少、聲望低於 lowPrestige 時每差一點加多少 */

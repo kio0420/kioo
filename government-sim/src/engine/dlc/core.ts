@@ -2,7 +2,7 @@ import { CONFIG } from '../config';
 import { DLC_IDS, DLC_ORDER, dlcOn } from '../dlc';
 import { isCampaign } from '../election';
 import { armySupport } from '../people';
-import { polarization } from '../politics';
+import { apply, polarization } from '../politics';
 import { nextRandom } from '../rng';
 import { allies, POWERS } from '../world';
 import type { DlcEvent, DlcId, DlcState, GameState, News, Outcome, PendingEvent, Policy, SignalId, Tier, VoteResult } from '../types';
@@ -127,18 +127,32 @@ export function pushDlcEvent(state: GameState, event: DlcEvent): boolean {
   return true;
 }
 
+/**
+ * 開了很多 DLC 時，各 DLC 每月自己結算的國庫支出（維持費、工程款、補貼等）全額照付，
+ * 再由「跨部會整併」退回一部分，合計大約只付 CONFIG.dlc.upkeep.full 個 DLC 的份量。
+ * 開的 DLC 不超過這個數目時完全不退，所以單開一個、或六個以內的組合都不受影響；原本的七個付 6/7。
+ * 面板、事件選項與卡片上寫的代價不打折，只有每月結算的部分。
+ */
+export const upkeepShare = (count: number): number => Math.min(1, CONFIG.dlc.upkeep.full / Math.max(1, count));
+
 /** 本體每月結算完以後，依序跑每個開著的 DLC，最後發布訊號。 */
 export function runDlc(state: GameState, month: DlcMonth): void {
   const ids = activeDlc(state);
   if (ids.length === 0) return;
   createExt(state);
   const failed = new Set(month.votes.filter((v) => !v.passed).map((v) => v.policyId));
+  const { changes } = state.politics!;
+  let spent = 0;
   for (const id of ids) {
     const mod = dlcModule(id)!;
     for (const policy of month.enacted) if (policy.dlc === id) mod.enact?.(state, policy, month);
     for (const policy of month.picks) if (policy.dlc === id && failed.has(policy.id)) mod.rejected?.(state, policy);
+    const from = changes.length;
     mod.monthly(state, month);
+    for (const c of changes.slice(from)) if (c.kind === 'stat' && c.key === 'treasury' && c.delta < 0) spent -= c.delta;
   }
+  const refund = Math.round(spent * (1 - upkeepShare(ids.length)) * 100) / 100;
+  if (refund > 0) apply(state, { effects: { treasury: refund } }, 'dlc-merge');
   for (const id of ids) Object.assign(state.ext!.signals, dlcModule(id)!.signals(state));
 }
 
