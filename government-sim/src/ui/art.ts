@@ -192,6 +192,8 @@ const COVER: Record<DlcId, string> = {
   energy: [[356, 98, 0], [376, 106, -1.1]].map(([x, y, d]) => `<path d="M${x - 1} ${y + 32}l1-32 1 32Z" fill="#dfe5ef"/><g class="cover-turbine" style="animation-delay:${d}s;transform-origin:${x}px ${y}px">${[0, 120, 240].map((a) => `<path transform="rotate(${a} ${x} ${y})" d="M${x} ${y}l-1.6-13h3.2Z" fill="#f4f6fa"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="1.6" fill="#9aa3b8"/>`).join(''),
   // 11 人口與移民：廣場上推著嬰兒車的一家人，牽著孩子慢慢走來走去
   census: '<g class="cover-stroll"><circle cx="44" cy="162" r="3.2" fill="#f0c19c"/><path d="M40 178v-9q0-4 4-4t4 4v9Z" fill="#c05a4a"/><path d="M48 168l7 3" stroke="#f0c19c" stroke-width="1.6"/><path d="M55 171h9v5h-9Z" fill="#e8d6b4"/><path d="M55 171q4-6 9 0" fill="#7fb0c9"/><circle cx="57" cy="178" r="1.6" fill="#2a2f3b"/><circle cx="63" cy="178" r="1.6" fill="#2a2f3b"/><circle cx="34" cy="168" r="2.2" fill="#f0c19c"/><path d="M31.5 178v-6q0-2.6 2.5-2.6t2.5 2.6v6Z" fill="#e8c063"/><path d="M36.5 172l3.5-2" stroke="#f0c19c" stroke-width="1.2"/></g>',
+  // 12 司法與憲政：右邊一座有柱子的法院，屋頂上的天平慢慢左右擺
+  court: `<path d="M310 160v-4h40v4Z" fill="#cbbd9d"/><path d="M308 142l22-11 22 11Z" fill="#e6dabf"/><path d="M310 142h40v2h-40Z" fill="#cbbd9d"/>${[314, 322, 330, 338, 346].map((x) => `<rect x="${x - 1.5}" y="144" width="3" height="12" fill="#efe6cf"/>`).join('')}<path d="M330 131v-9" stroke="#e0b13a" stroke-width="1.4"/><g class="cover-balance" style="transform-origin:330px 122px"><path d="M320 122h20" stroke="#e0b13a" stroke-width="1.4"/><path d="M320 122l-3.5 6h7ZM340 122l-3.5 6h7Z" fill="#e0b13a"/></g>`,
 };
 
 /** 依勾選的 DLC 疊上封面圖層，順序固定。 */

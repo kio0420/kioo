@@ -406,6 +406,7 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
   .cover-window { animation: cover-dim 6s steps(1) infinite; }
   .cover-turbine { animation: cover-rotate 3.2s linear infinite; }
   .cover-stroll { animation: cover-stroll 9s ease-in-out infinite alternate; }
+  .cover-balance { animation: cover-balance 4s ease-in-out infinite alternate; }
 }
 @keyframes cover-wave { from { transform: skewY(-8deg) scaleX(.92); } to { transform: skewY(6deg) scaleX(1); } }
 @keyframes cover-sweep { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
@@ -414,6 +415,7 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 @keyframes cover-colors { 0% { fill: var(--ruling); } 25% { fill: var(--ally); } 50% { fill: var(--opposition); } 75% { fill: var(--minor); } }
 @keyframes cover-spin { from { transform: scaleX(1); } 50% { transform: scaleX(-1); } to { transform: scaleX(1); } }
 @keyframes cover-rotate { to { transform: rotate(360deg); } }
+@keyframes cover-balance { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 @keyframes cover-stroll { from { transform: translateX(-6px); } to { transform: translateX(22px); } }
 @keyframes cover-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
 @keyframes cover-dim { 0%, 85% { opacity: 1; } 86%, 92% { opacity: .2; } 93%, 100% { opacity: 1; } }
@@ -425,6 +427,10 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 .card .dlc-tag { justify-self: start; padding: 1px 8px; border-radius: 999px; background: #0e1a3b; color: var(--gold); font-size: .75rem; font-weight: 700; }
 .card .intel-note { color: var(--gold); font-size: .85rem; }
 .dlc-panel h3 { margin-top: 18px; }
+.bench { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; margin-top: 12px; }
+.bench li { display: grid; gap: 2px; padding: 6px 8px; border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 8px; background: var(--raised); }
+.bench li.friend { border-left-color: var(--ruling); } .bench li.foe { border-left-color: var(--opposition); } .bench li.open { border-style: dashed; opacity: .7; }
+.bench small { font-size: .78rem; color: var(--muted); }
 .dlc-panel li.chosen { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
 
 /* ---- 輸入碼：種類標籤與特效（src/ui/cheats.ts 的 EFFECTS） ---- */

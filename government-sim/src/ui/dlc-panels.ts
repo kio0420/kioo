@@ -4,13 +4,14 @@ import {
   resizeOffice, setModern, TALKS, talksOdds, totalForce, warAct, warBlock, districtName, LOCAL_ACTION_IDS, LOCAL_MOVES, localAct, localBlock, partyBloc, partySeats, referendumLine, referendumYes, strongRegions,
   anchorInflation, BANK_MOVES, bankAct, bankBlock, imfTerms, rateWish, REGIMES, regimeWait, STANCES, TERM,
   CENSUS_ACTIONS, CENSUS_MOVES, censusAct, censusBlock, foreignShare, MAX_QUOTA, NATIVIST_PARTY, nativistExists, pensionNet, QUOTAS, retireCapital, retireWait, shiftingGroups, totalInflow, workforce, yearsLeft,
+  benchLean, confirmOdds, COURT_ACTIONS, COURT_MOVES, courtAct, courtBlock, expectedVotes, overrideLine, packOdds, quorum, sitting, strikeLine, vacancies,
   buildCapital, carbonOf, demandNow, effective, ENERGY_MOVES, energyAct, energyBlock, fuelImport, importCost, MAX_BUILDS, nuclearOk, PLANT_SPECS, PLANTS, powerCost, RETIRABLE, reserveMargin, saveWait, shareOf, subsidyCost,
 } from '../engine';
-import type { CensusAction, CensusBlock, CensusFlag, ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, EnergyAction, EnergyBlock, EnergyFlag, PlantType, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
+import type { CourtAction, CourtBlock, CourtFlag, CensusAction, CensusBlock, CensusFlag, ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, EnergyAction, EnergyBlock, EnergyFlag, PlantType, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import { meter } from './desk';
-import { BONUS_NAMES, CENSUS_ACTION_TEXT, CENSUS_FLAG_NAMES, QUOTA_LEVELS, QUOTA_NAMES, ENERGY_ACTION_TEXT, ENERGY_FLAG_NAMES, PLANT_NAMES, SUBSIDY_NAMES, BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
+import { chineseNumber, COURT_ACTION_TEXT, COURT_FLAG_NAMES, LEAN_WORDS, BONUS_NAMES, CENSUS_ACTION_TEXT, CENSUS_FLAG_NAMES, QUOTA_LEVELS, QUOTA_NAMES, ENERGY_ACTION_TEXT, ENERGY_FLAG_NAMES, PLANT_NAMES, SUBSIDY_NAMES, BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
 import { GROUP_NAMES, POWER_NAMES } from './labels';
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);
@@ -455,3 +456,62 @@ export function censusPanel(state: GameState, update: (next: GameState) => void)
 }
 /** 反移民政黨在國會的那一筆。 */
 const partyIn = (state: GameState) => (['ruling', 'ally', 'opposition', 'minor'] as const).flatMap((b) => state.parties[b].members ?? []).find((m) => m.name === NATIVIST_PARTY) ?? null;
+
+/** 司法與憲政：法院的組成、公信力、審理中的案子與等你回應的判決。放在國會分頁，政黨對決面板下面。 */
+export function courtPanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const c = state.ext!.court!;
+  const flags = (Object.keys(c.flags) as CourtFlag[]).map((f) => COURT_FLAG_NAMES[f]);
+  const year = (m: number) => Math.floor((m - 1) / 12) + 1;
+  const NOTES: Record<CourtBlock, string> = {
+    done: '這個月做過了', capital: '政治資本不足', unavailable: '不能做', vacancy: '現在沒有出缺', votes: '國會的票不夠', limit: '已經到底了',
+    entrenched: '法院地位已經入憲', ruling: '沒有等你回應的判決', event: '先在事件裡回應',
+  };
+  const button = (action: CourtAction, label: string, fallback: string, option?: string) => {
+    const block = courtBlock(state, action, option);
+    return h('button', { type: 'button', class: 'chip', id: `court-${action}${option ? `-${option}` : ''}`, disabled: block !== null, onclick: () => update(courtAct(state, action, option)) },
+      label, h('small', null, block ? NOTES[block] : fallback));
+  };
+  const seated = sitting(c);
+  const open = vacancies(c).length;
+  const law = (id: string) => `「${POLICY_BY_ID.get(id)?.title ?? '這條法律'}」`;
+  const lean = benchLean(c);
+  const LAST: Record<string, string> = {
+    'confirmed-loyal': '國會同意了你提名的忠誠人選。', 'confirmed-respected': '國會同意了你提名的受敬重人選。', rejected: '國會否決了你的提名，席位還空著。',
+    packed: '法院擴編案過關，新的席位全部補上你的人。', packfail: '法院擴編案被自己人擋下。不過，中間那位大法官好像聽懂了。',
+    overridden: '國會表決推翻了判決。', accepted: '你接受了判決，法律失效。', defied: '你公開抨擊法院，判決擱著不執行。', attacked: '你公開抨擊法院。',
+  };
+  const last = c.last && c.last.month === state.month ? (c.last.id.startsWith('purged-') ? `退休年齡調到 ${c.retireAge} 歲，${c.last.id.slice(7)} 位大法官馬上退休。` : LAST[c.last.id]) : null;
+  const expected = c.case ? expectedVotes(c, c.case.severity) : 0;
+  return h('section', { class: 'sheet dlc-panel', id: 'court-panel' }, h('h2', null, '司法與憲政'),
+    h('p', { class: 'hint' }, `有爭議的法律通過以後，在野黨會聲請釋憲，由在任的大法官投票。判不判違憲，看法院的組成與公信力。每月最多做 ${COURT_MOVES} 件事。`),
+    h('ul', { class: 'media' },
+      h('li', null, line('法院公信力', `${level(c.legit)}${num(c.legit)}`, c.legit < 30 ? 'no' : ''), meter(c.legit, tone(c.legit, 30, 50)),
+        h('p', { class: 'hint' }, `公信力高，判決站得住，不執行的代價也高；打得太低又一再抗命，就會走到憲政危機。${c.defied >= 0.5 ? `你最近不執行判決${c.defied >= 1.5 ? '好幾次' : '過'}。` : ''}`)),
+      h('li', null, line('法院組成', `${seated.length} 位在任${open ? `，${open} 席出缺` : ''}`, seated.length < quorum(c) ? 'no' : ''),
+        h('p', { class: 'hint' }, `整體${lean <= -0.6 ? '對你不友善' : lean <= -0.2 ? '略偏不友善' : lean < 0.2 ? '中立' : lean < 0.6 ? '略偏友善' : '對你友善'}。判違憲要 ${strikeLine(c)} 票，至少 ${quorum(c)} 位在任才能開庭${seated.length < quorum(c) ? '；現在人數不夠，法院癱瘓了' : ''}。強制退休年齡 ${c.retireAge} 歲${c.packed ? `，擴編過 ${c.packed} 次` : ''}。`)),
+      c.case && h('li', null, line('審理中', law(c.case.law)),
+        h('p', { class: 'hint' }, `第 ${year(c.case.due)} 年 ${((c.case.due - 1) % 12) + 1} 月宣判${isBlind() ? '' : `，照現在的組成，預計約 ${Math.round(expected)} 票判違憲（要 ${strikeLine(c)} 票）`}。宣判前補上的大法官也會投票。`)),
+      c.ruling && h('li', { class: 'chosen' }, line('等你回應', `${law(c.ruling.law)}違憲`, 'no'),
+        h('p', { class: 'hint' }, `大法官以 ${c.ruling.votes} 比 ${c.ruling.of - c.ruling.votes} 宣告違憲。第 ${year(c.ruling.due)} 年 ${((c.ruling.due - 1) % 12) + 1} 月以前沒有回應，法律就失效。`))),
+    h('ul', { class: 'bench', 'aria-label': '大法官席位' }, c.bench.map((j) => h('li', { class: j.lean === null ? 'open' : j.lean < 0 ? 'foe' : j.lean > 0 ? 'friend' : '' },
+      h('strong', null, `第${chineseNumber(j.seat)}席`), h('span', null, j.lean === null ? '出缺' : LEAN_WORDS[String(j.lean)]),
+      h('small', null, j.lean === null ? `從第 ${year(j.since)} 年空著` : `${j.age} 歲，任期到第 ${year(j.term)} 年`)))),
+    last && h('p', { class: 'hint', role: 'status' }, last),
+    c.ruling && [h('h3', null, '回應判決'),
+      h('div', { class: 'seg two' },
+        button('accept', COURT_ACTION_TEXT.accept.name, '法律失效'),
+        button('override', COURT_ACTION_TEXT.override.name, `要 ${overrideLine(state)} 席，資本 −${COURT_ACTIONS.override.capital}`),
+        button('attack', '公開抨擊、不執行', '法律照常執行'))],
+    h('h3', null, '人事與法院'),
+    h('p', { class: 'hint' }, `${COURT_ACTION_TEXT.nominate.note}${open ? ` 國會同意的機會：忠誠的人選約 ${Math.round(confirmOdds(state, 'loyal') * 100)}%。` : ''}`),
+    h('div', { class: 'seg two' },
+      button('nominate', '提名忠誠的人選', `資本 −${COURT_ACTIONS.nominate.loyal}`, 'loyal'),
+      button('nominate', '提名受敬重的人選', `資本 −${COURT_ACTIONS.nominate.respected}`, 'respected')),
+    h('p', { class: 'hint' }, `${COURT_ACTION_TEXT.pack.note}${COURT_ACTION_TEXT.retire.note}`),
+    h('div', { class: 'seg two' },
+      button('pack', COURT_ACTION_TEXT.pack.name, `過關機會約 ${Math.round(packOdds(state) * 100)}%`),
+      button('retire', COURT_ACTION_TEXT.retire.name, `到 ${Math.max(COURT_ACTIONS.retire.min, c.retireAge - COURT_ACTIONS.retire.step)} 歲`),
+      !c.ruling && button('attack', COURT_ACTION_TEXT.attack.name, '公信力下降')),
+    !c.ruling && h('p', { class: 'hint' }, COURT_ACTION_TEXT.attack.note),
+    flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
+}
