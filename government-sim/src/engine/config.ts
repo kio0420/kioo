@@ -69,6 +69,11 @@ export const CONFIG = {
     broke: { treasury: 0, economy: -10, ratingDrop: 2 },
     chaos: { support: [8, 16], stat: [5, 10] },
     populism: { pull: 0.15 },
+    /** 求勝彩蛋：歷史上真的有人這麼做，但太誇張，只能用輸入碼打開 */
+    repudiate: { economy: -0.6, trust: -0.3 },
+    oil: { treasury: 4, economy: 0.4, curseFrom: 48, curse: -0.5, gap: 0.15 },
+    marshall: { treasury: 5, economy: 0.4, months: 48 },
+    helicopter: { support: 1.5, treasury: -1, inflation: 1.2 },
   },
   /** 每月提案張數 */
   proposals: { measure: 6, law: 3, reform: 1 },
@@ -271,6 +276,51 @@ export const CONFIG = {
   },
   /** 國庫連續這麼多個月低於 limit 就破產 */
   bankruptcy: { limit: -30, months: 6 },
+  /**
+   * 財政急救（fiscal.ts）：財經面板裡隨時可以用的五招，每招都照真實案例，有代價也有使用次數。
+   * now 是當下的效果；after 是接下來 months 個月、每月都發生的效果。
+   * 用心治理的模擬玩家會在負債時用，數值以「勝率不要大幅上升」為準調整。
+   */
+  fiscal: {
+    /** 國際貨幣基金紓困：1997 韓國、2010 希臘、1976 英國 */
+    imf: {
+      capital: 4, cooldown: 48, below: -20,
+      now: { effects: { treasury: 12, trust: -8, stability: -3 }, reactions: { labor: -4, youth: -3, public: -3 } },
+      months: 24, after: { effects: { treasury: 0.4, economy: -0.25 }, reactions: { labor: -0.7, public: -0.6, youth: -0.45, rural: -0.3, middle: -0.25 } },
+      /** 紓困後評等至少回到這一級 */
+      rating: 'B' as const,
+    },
+    /** 債務重整：2005 阿根廷、2012 希臘民間債權人減記 */
+    restructure: {
+      capital: 5, below: -40, uses: 1,
+      /** 債務留下的比例 */
+      keep: 0.6,
+      now: { effects: { economy: -8, trust: -4 }, reactions: { business: -6, middle: -5, public: -2 } },
+      inflation: 1.5,
+      months: 12, after: { effects: { economy: -0.25 } },
+    },
+    /** 出售國營事業：1984 英國電信、2005 中華電信 */
+    privatize: {
+      capital: 3, below: -15, uses: 2, cooldown: 12,
+      now: { effects: { treasury: 10, economy: 1, stability: -1 }, reactions: { labor: -4, public: -3 } },
+      gap: 2,
+      /** 賣掉以後就少了這家公司每年上繳的盈餘 */
+      months: 48, after: { effects: { treasury: -0.2 } },
+    },
+    /** 租稅特赦與資金匯回：2009 義大利、2016 印尼、2019 臺灣境外資金匯回專法 */
+    amnesty: {
+      capital: 3, uses: 1,
+      now: { effects: { treasury: 4, trust: -4, checks: -2 }, reactions: { business: 3, middle: -3, labor: -2 } },
+      gap: 1,
+    },
+    /** 勞資政社會協議：1977 西班牙蒙克洛亞協定、1982 荷蘭瓦森納協議、1987 愛爾蘭國家復甦計畫 */
+    pact: {
+      capital: 3, cooldown: 48, minSupport: 40,
+      now: { effects: { stability: 3 }, reactions: { labor: -2 } },
+      inflation: -1.5,
+      months: 12, after: { effects: { economy: 0.3, treasury: 0.2 }, reactions: { business: 0.15 } },
+    },
+  },
   /**
    * 通過門檻（100 席時的席次）。規格原為改革 67 席，但預設國會永遠達不到，改為 57。
    * 席次可以自訂以後，法案是過半（一半加一），重大改革是 57%，見 parliament.ts 的 billLine。

@@ -1,4 +1,4 @@
-import { AXES, calmFactions, CONFIG, createMarket, enactLaw, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, ALL_GROUPS, BLOCS, ELECTORAL_IDS, DLC_IDS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
+import { AXES, calmFactions, CONFIG, createMarket, enactLaw, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, ALL_GROUPS, BLOCS, ELECTORAL_IDS, DLC_IDS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, RESCUES, ISSUE_IDS, LOBBY_IDS, MINISTERS, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
 import type { GameState, Law, MonthReport } from '../engine';
 import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
 import { isCustomCard } from './custom';
@@ -34,6 +34,9 @@ function isCampaign(v: unknown): boolean {
 
 const isMarket = (v: unknown) => isDict(v) && isNum(v.inflation) && isNum(v.gap) && RATE_STANCES.some((r) => r === v.rate) && RATINGS.some((r) => r === v.rating);
 
+/** 財政急救的使用紀錄：每一招用過的月份。 */
+const isFiscal = (v: unknown) => isDict(v) && isDict(v.used) && Object.entries(v.used).every(([id, months]) => RESCUES.some((r) => r === id) && listOf(months, isNum));
+
 const isIndustry = (v: unknown) => isDict(v) && isNum(v.months) && [v.mix, v.start].every((x) => isDict(x) && SECTORS.every((s) => isNum(x[s]))) && (v.focus === null || SECTORS.some((s) => s === v.focus));
 
 function isPolitics(v: unknown): boolean {
@@ -57,7 +60,7 @@ function isPolitics(v: unknown): boolean {
     && isDict(v.regions) && isDict(v.regions.mood) && isNumbers(v.regions.mood) && isNum(v.regions.lines) && listOf(v.regions.worked, isStr) && isDict(v.regions.mayors) && Object.values(v.regions.mayors).every((m) => m === 'camp' || m === 'rival')
     && SYSTEMS.some((s) => s === v.system) && isNum(v.systemUntil) && typeof v.cohabiting === 'boolean' && isIndustry(v.industry) && (v.boycott === null || isStr(v.boycott))
     && listOf(v.rejected, isStr) && listOf(v.overrides, isStr) && (v.suit === null || isStr(v.suit)) && isDict(v.grievance) && Object.entries(v.grievance).every(([g, n]) => isGroup(g) && isNum(n))
-    && (v.charter === undefined || isCharter(v.charter))
+    && (v.charter === undefined || isCharter(v.charter)) && (v.fiscal === undefined || isFiscal(v.fiscal))
     && (v.party === null || (isDict(v.party) && isGroup(v.party.group))) && listOf(v.bulletins, isNews)
     && isMarket(v.market) && FACTION_IDS.every((id) => isDict(v.factions) && isNum(v.factions[id])) && listOf(v.soothed, isFaction)
     && Object.values(v.dissent).every((x) => isDict(x) && Object.values(x).every(isNum)) && listOf(v.decisions, isStr)

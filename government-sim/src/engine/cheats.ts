@@ -52,6 +52,7 @@ export const applyCheatMode = (previous: GameState, on: boolean) => applyModes(p
 export const MODES = [
   'cheat', 'menu', 'money', 'loyal', 'clean', 'calm', 'capital',
   'hard', 'minority', 'broke', 'chaos', 'populism',
+  'repudiate', 'oil', 'marshall', 'helicopter',
   'retro', 'snow', 'sakura', 'fireworks', 'sepia', 'rain', 'neon', 'leaves', 'stars', 'vapor',
 ] as const;
 export type ModeId = (typeof MODES)[number];
@@ -59,6 +60,7 @@ export type ModeKind = 'cheat' | 'challenge' | 'effect';
 export const MODE_KIND: Record<ModeId, ModeKind> = {
   cheat: 'cheat', menu: 'cheat', money: 'cheat', loyal: 'cheat', clean: 'cheat', calm: 'cheat', capital: 'cheat',
   hard: 'challenge', minority: 'challenge', broke: 'challenge', chaos: 'challenge', populism: 'challenge',
+  repudiate: 'cheat', oil: 'cheat', marshall: 'cheat', helicopter: 'cheat',
   retro: 'effect', snow: 'effect', sakura: 'effect', fireworks: 'effect', sepia: 'effect',
   rain: 'effect', neon: 'effect', leaves: 'effect', stars: 'effect', vapor: 'effect',
 };
@@ -124,9 +126,12 @@ function monthDice(state: GameState, month: number): () => number {
   return () => { const r = nextRandom(seed); seed = r.state; return r.value; };
 }
 
-/** 月底結算之後套用的模式：印鈔機、亂世與民粹時代。變化會列進月報。 */
+/**
+ * 月底結算之後套用的模式：印鈔機、亂世、民粹時代，以及四個求勝彩蛋（賴帳、油田、馬歇爾計畫、直升機撒錢）。
+ * 變化會列進月報。
+ */
 export function monthModes<R extends { state: GameState; report: MonthReport }>(result: R, on: readonly ModeId[]): R {
-  const ids = (['money', 'chaos', 'populism'] as const).filter((id) => on.includes(id));
+  const ids = (['money', 'chaos', 'populism', 'repudiate', 'oil', 'marshall', 'helicopter'] as const).filter((id) => on.includes(id));
   if (ids.length === 0 || result.state.outcome) return result;
   const state = structuredClone(result.state);
   const report = structuredClone(result.report);
@@ -161,6 +166,30 @@ export function monthModes<R extends { state: GameState; report: MonthReport }>(
       const delta = round((x.support - 50) * cheats.populism.pull);
       if (delta !== 0) support(g, delta, 'populism');
     }
+  }
+  // 求勝彩蛋都算作弊。
+  if (ids.some((id) => MODE_KIND[id] === 'cheat')) state.cheated = true;
+  if (ids.includes('repudiate')) {
+    // 1918 年蘇俄宣布不承認沙皇時代的外債：負債一筆勾銷，但從此沒人肯借錢。
+    if (state.stats.treasury < 0) stat('treasury', -state.stats.treasury, 'repudiate');
+    stat('economy', cheats.repudiate.economy, 'repudiate');
+    stat('trust', cheats.repudiate.trust, 'repudiate');
+    if (state.politics) state.politics.market.rating = 'D';
+  }
+  if (ids.includes('oil')) {
+    // 挖到油田：先是每月進帳；第 curseFrom 個月以後，其他產業失去競爭力（荷蘭病），貧富差距拉大。
+    stat('treasury', cheats.oil.treasury, 'oil');
+    stat('economy', report.month >= cheats.oil.curseFrom ? cheats.oil.curse : cheats.oil.economy, 'oil');
+    if (state.politics && report.month >= cheats.oil.curseFrom) state.politics.market.gap = clamp(state.politics.market.gap + cheats.oil.gap, 10, 80);
+  }
+  if (ids.includes('marshall') && report.month <= cheats.marshall.months) {
+    stat('treasury', cheats.marshall.treasury, 'marshall');
+    stat('economy', cheats.marshall.economy, 'marshall');
+  }
+  if (ids.includes('helicopter')) {
+    for (const g of groupsIn(state.groups)) support(g, cheats.helicopter.support, 'helicopter');
+    stat('treasury', cheats.helicopter.treasury, 'helicopter');
+    if (state.politics) state.politics.market.inflation += cheats.helicopter.inflation;
   }
   report.changes = [...report.changes, ...changes];
   const last = state.history.at(-1);

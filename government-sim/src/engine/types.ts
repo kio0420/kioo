@@ -696,7 +696,16 @@ export interface Law {
   inherited?: true;
 }
 
+/** 財政急救的五招，見 fiscal.ts */
+export type RescueId = 'imf' | 'restructure' | 'privatize' | 'amnesty' | 'pact';
+export interface Fiscal {
+  /** 每一招用過的月份 */
+  used: Partial<Record<RescueId, number[]>>;
+}
+
 export interface Politics {
+  /** 財政急救的使用紀錄。舊存檔沒有，視為都沒用過 */
+  fiscal?: Fiscal;
   /** 法案 id → 施行中的法律 */
   laws: Record<string, Law>;
   /** 本月排定要調整或廢止的法律，月底生效 */

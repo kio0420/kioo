@@ -70,6 +70,9 @@ export const SOURCE_NAMES: Record<string, string> = {
   industry: '產業結構', transition: '產業轉型', 'force-vote': '強行表決',
   press: '媒體風向', 'trade-deal': '貿易協定', tariff: '關稅', 'refugee-workers': '難民投入工作', 'press-interview': '獨家專訪', 'press-adverts': '置入預算', 'press-pressure': '約談媒體', trolls: '網軍', duel: '黨主席選舉', 'override-failed': '覆議失敗',
   'code-money': '印鈔機', 'code-chaos': '亂世', 'code-populism': '民粹時代',
+  'fiscal-imf': '國際貨幣基金紓困', 'fiscal-imf-terms': '紓困條件的撙節', 'fiscal-restructure': '債務重整', 'fiscal-restructure-shut': '重整後借不到錢',
+  'fiscal-privatize': '出售國營事業', 'fiscal-privatize-dividend': '少了國營事業的盈餘', 'fiscal-amnesty': '租稅特赦', 'fiscal-pact': '勞資政社會協議', 'fiscal-pact-terms': '社會協議的成效',
+  'code-repudiate': '賴帳', 'code-oil': '油田', 'code-marshall': '馬歇爾計畫', 'code-helicopter': '直升機撒錢',
 };
 
 /** scene 是手牌用的插圖，名稱見 art.ts 的 SCENES */

@@ -1,6 +1,6 @@
 import { h } from '../../../src/ui/dom';
-import { CONFIG, interestDue, isJunk, RATE_STANCES, RATINGS, SECTORS, setFocus, setRate, STATS, WORKERS } from '../engine';
-import type { GameState, RateStance, Rating, StatId } from '../engine';
+import { CONFIG, interestDue, isJunk, RATE_STANCES, RATINGS, RESCUES, rescueBlock, rescueUses, rescueWait, SECTORS, setFocus, setRate, STATS, useRescue, WORKERS } from '../engine';
+import type { GameState, RateStance, Rating, RescueId, StatId } from '../engine';
 import { isBlind, statText } from './blind';
 import { POLICY_BY_ID } from './content';
 import { sourceName } from './events-text';
@@ -33,9 +33,66 @@ export function economyPanel(state: GameState, update: (next: GameState) => void
       h('button', { type: 'button', class: 'chip', id: `rate-${r}`, 'aria-pressed': String(market.rate === r), onclick: () => update(setRate(state, r)) }, RATE_TEXT[r].name))),
     h('p', { class: 'finding' }, RATE_TEXT[market.rate].note),
     h('p', { class: 'hint' }, `每次改變方向，權力制衡 −${CONFIG.market.meddling}，因為央行應該獨立。花費超過 ${CONFIG.market.calmSpending} 的月份會推高物價。`),
+    rescuePart(state, update),
     industryPart(state, update),
     h('h3', null, '誰在影響國家數值'),
     h('div', { class: 'chips three' }, STATS.map((s) => h('button', { type: 'button', class: 'chip', 'data-influence': s, onclick: () => { document.body.append(influenceDialog(state, s)); document.querySelector<HTMLDialogElement>('dialog.influence')?.showModal(); } }, STAT_NAMES[s]))));
+}
+
+/** 財政急救五招的名稱、真實案例與代價說明。數值在 config.ts 的 fiscal。 */
+export const RESCUE_TEXT: Record<RescueId, { name: string; case: string; note: string }> = {
+  imf: {
+    name: '向國際貨幣基金求援', case: '1997 年韓國、2010 年希臘、1976 年英國',
+    note: `國庫立刻進帳，信評至少回到 ${CONFIG.fiscal.imf.rating}；但要照條件撙節 ${CONFIG.fiscal.imf.months} 個月，勞工、軍公教與青年每月流失，信任大跌。`,
+  },
+  restructure: {
+    name: '債務重整', case: '2005 年阿根廷、2012 年希臘民間債權人減記',
+    note: `負債砍掉 ${Math.round((1 - CONFIG.fiscal.restructure.keep) * 100)}%，但信評直接變成 D、物價上揚，經濟重挫一年；持有公債的企業與中產很憤怒。一局只能一次。`,
+  },
+  privatize: {
+    name: '出售國營事業', case: '1984 年英國電信、2005 年中華電信',
+    note: `一次進帳，但之後 ${CONFIG.fiscal.privatize.months} 個月少了這家公司上繳的盈餘；勞工與軍公教不滿，貧富差距拉大。一局最多 ${CONFIG.fiscal.privatize.uses} 次。`,
+  },
+  amnesty: {
+    name: '租稅特赦與資金匯回', case: '2009 年義大利、2016 年印尼、2019 年臺灣境外資金匯回專法',
+    note: '藏在海外的錢補稅就能合法匯回，小額進帳，企業高興；但守法納稅的人覺得不公平，信任與權力制衡下降。一局只能一次。',
+  },
+  pact: {
+    name: '勞資政社會協議', case: '1977 年西班牙蒙克洛亞協定、1982 年荷蘭瓦森納協議、1987 年愛爾蘭國家復甦計畫',
+    note: `工會答應節制加薪，企業答應投資與保住工作。物價馬上降，之後 ${CONFIG.fiscal.pact.months} 個月經濟與稅收穩定成長；勞工短期不滿。勞工與企業主的支持度都要有 ${CONFIG.fiscal.pact.minSupport} 才談得成。`,
+  },
+};
+
+const RESCUE_LIMIT: Record<RescueId, string> = {
+  imf: `國庫低於 ${CONFIG.fiscal.imf.below} 才能申請`,
+  restructure: `國庫低於 ${CONFIG.fiscal.restructure.below} 才能重整`,
+  privatize: `國庫低於 ${CONFIG.fiscal.privatize.below} 才會賣`,
+  amnesty: '',
+  pact: `勞工與企業主的支持度都要 ${CONFIG.fiscal.pact.minSupport} 以上`,
+};
+
+/** 財政急救：財經面板裡隨時可以用、有次數限制的五招。 */
+function rescuePart(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const why = (id: RescueId) => {
+    const block = rescueBlock(state, id);
+    if (block === 'campaign') return '競選期不能用';
+    if (block === 'used') return '這一局已經用完';
+    if (block === 'cooldown') return `還要等 ${rescueWait(state, id)} 個月`;
+    if (block === 'debt' || block === 'support') return RESCUE_LIMIT[id];
+    if (block === 'capital') return `政治資本不足，要 ${CONFIG.fiscal[id].capital}`;
+    return `政治資本 −${CONFIG.fiscal[id].capital}`;
+  };
+  return h('div', { class: 'rescue' }, h('h3', null, '財政急救'),
+    h('p', { class: 'hint' }, '國庫連續六個月低於 −30 就會破產。這五招照真實案例設計，都有代價，也有次數限制，按下去立刻生效。'),
+    h('ul', { class: 'media' }, RESCUES.map((id) => {
+      const used = rescueUses(state, id).length;
+      return h('li', null,
+        h('div', { class: 'now-line' }, h('strong', null, RESCUE_TEXT[id].name), h('span', null, used > 0 ? `用過 ${used} 次` : '')),
+        h('p', { class: 'hint' }, RESCUE_TEXT[id].note),
+        h('p', { class: 'hint' }, `真實案例：${RESCUE_TEXT[id].case}`),
+        h('button', { type: 'button', class: 'chip', id: `rescue-${id}`, disabled: rescueBlock(state, id) !== null, onclick: () => update(useRescue(state, id)) },
+          RESCUE_TEXT[id].name, h('small', null, why(id))));
+    })));
 }
 
 /** 產業結構與扶植方向。 */

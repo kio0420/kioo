@@ -19,6 +19,7 @@ export * from './dlc/culture';
 export * from './draw';
 export * from './election';
 export * from './factions';
+export * from './fiscal';
 export * from './game';
 export * from './industry';
 export * from './laws';
