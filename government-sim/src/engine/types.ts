@@ -202,6 +202,58 @@ export interface DlcAct {
   fiscalShare?: number;
   localFlag?: LocalFlag;
   localNeed?: 'identity' | 'demand' | 'autonomy' | 'takeover' | 'left' | 'unrest' | 'party';
+  /** 中央銀行與貨幣：央行獨立性、外匯存底、投機壓力的加減；物價年增率直接加減幾個百分點；施行期間的旗標；只在符合條件時出現 */
+  independence?: number;
+  reserves?: number;
+  speculation?: number;
+  inflation?: number;
+  bankFlag?: BankFlag;
+  bankNeed?: BankNeed;
+}
+export type BankFlag = 'charter' | 'target' | 'deposit' | 'tobin' | 'discipline' | 'indexation' | 'swap' | 'sterilize' | 'constitution' | 'supervise';
+export type BankNeed = 'peg' | 'float' | 'printed' | 'inflation' | 'pressure' | 'lowReserves' | 'richReserves' | 'hyper' | 'controls' | 'pliant';
+/** 匯率制度：浮動、釘住一個強權的貨幣、貨幣局、加入貨幣同盟。 */
+export type ExchangeRegime = 'float' | 'peg' | 'board' | 'union';
+/** 中央銀行與貨幣 DLC 的狀態。 */
+export interface BankState {
+  /** 央行總裁：立場 -2（鴿派）到 2（鷹派），任期到這個月；null 是從缺，由副總裁代理 */
+  governor: { stance: number; until: number } | null;
+  /** 央行獨立性 0 到 100 */
+  independence: number;
+  regime: ExchangeRegime;
+  /** 釘住、貨幣局或貨幣同盟的對象 */
+  anchor: PowerId | null;
+  /** 外匯存底 0 到 100 */
+  reserves: number;
+  /** 資本管制 */
+  controls: boolean;
+  /** 本屆政府印了多少鈔票（國庫點數），大選後歸零 */
+  printed: number;
+  /** 印鈔還沒反映到物價的部分（百分點） */
+  pipeline: number;
+  /** 投機壓力 0 到 100 */
+  pressure: number;
+  /** 本月在面板上做過的事 */
+  used: string[];
+  /** 政府施壓降息，還剩幾個月 */
+  pressed: number;
+  /** 為了守住匯率升息，還剩幾個月 */
+  hike: number;
+  /** 上次改匯率制度的月份 */
+  changed: number;
+  flags: Partial<Record<BankFlag, string>>;
+  /** 已經算過的國際貨幣基金紓困次數 */
+  imf: number;
+  /** 惡性通膨已經連續幾個月 */
+  hyper: number;
+  /** 惡性通膨的門檻（%），開局依劇本的物價決定 */
+  hyperLine: number;
+  /** 上一次大選的月份，用來在大選後把印鈔歸零 */
+  seen: number;
+  /** 最近一次投機攻擊的月份 */
+  attacked: number;
+  /** 最近一次貶值或匯率崩潰的月份 */
+  devalued: number;
 }
 export type LocalFlag = 'charter' | 'equalize' | 'bilingual' | 'clarity' | 'police' | 'senate' | 'ban' | 'dialogue' | 'transfer' | 'federal';
 /** 一個選區的地方認同與自治。 */
@@ -545,14 +597,15 @@ export interface DlcState {
   rivalry?: RivalryState;
   culture?: CultureState;
   local?: LocalState;
+  bank?: BankState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
  * force 總戰力、deterrence 嚇阻、loyalty 軍方忠誠、prestige 國際聲望、allySupport 盟友支援、cohesion 凝聚度、
  * softPower 軟實力、transparency 情報透明度、dirt 黑資料、war 戰爭狀態、weariness 厭戰、attack 在野黨攻勢、
- * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險、secession 分離運動武裝化的風險。
+ * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險、secession 分離運動武裝化的風險、reserves 外匯存底、inflationRisk 物價失控的風險。
  */
-export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession';
+export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk';
 
 export interface GroupState {
   /** 人口占比（%），六個群體合計 100 */
@@ -661,8 +714,8 @@ export interface Charter {
   /** 有公投與罷免制度 */
   direct: boolean;
 }
-/** 八個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
-export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local';
+/** 九個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
+export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {

@@ -28,7 +28,8 @@ export const interestDue = (state: GameState) =>
 
 /** 調整利率方向。央行名義上獨立，每改一次都損傷權力制衡。 */
 export function setRate(previous: GameState, rate: RateStance): GameState {
-  if (!previous.politics || previous.politics.market.rate === rate) return previous;
+  // 開了中央銀行與貨幣 DLC 時，利率由央行決定。
+  if (!previous.politics || previous.politics.market.rate === rate || previous.ext?.bank) return previous;
   const state = structuredClone(previous);
   state.politics!.market.rate = rate;
   apply(state, { effects: { checks: -CONFIG.market.meddling } }, 'rate-change');

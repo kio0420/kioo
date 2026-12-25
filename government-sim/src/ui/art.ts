@@ -186,6 +186,8 @@ const COVER: Record<DlcId, string> = {
   // 8 地方分權：左邊山丘上一面雙色的地方旗，隨風飄
   local: '<path d="M16 160v-36" stroke="#d9d2c0" stroke-width="1.6"/><g class="cover-flag" style="animation-delay:-.8s;transform-origin:16px 125px"><path d="M16 125h16v5H16Z" fill="#e0b13a"/><path d="M16 130h16v5H16Z" fill="#2f7d5b"/><circle cx="21" cy="130" r="1.8" fill="#fff6e2"/></g>',
   office: `${[0, 1, 2].map((i) => `<g transform="translate(${226 + i * 30} 168)"><path d="M0 8v-6l6-6h14l6 6v6Z" fill="#0b0f19"/><circle cx="6" cy="9" r="3" fill="#2a2f3b"/><circle cx="20" cy="9" r="3" fill="#2a2f3b"/></g>`).join('')}<rect class="cover-window" x="335" y="82" width="9" height="10" fill="#fff1b8"/>`,
+  // 9 中央銀行與貨幣：大樓牆上的匯率看板，紅綠數字輪流閃，旁邊一枚金幣
+  bank: `<rect x="170" y="86" width="46" height="16" rx="2" fill="#10151f" stroke="#9aa3b8" stroke-width="1"/>${[0, 1, 2].map((i) => `<rect class="cover-blink" style="animation-delay:-${i * 0.45}s" x="${174 + i * 13}" y="91" width="10" height="6" rx="1" fill="${i === 1 ? '#ff5647' : '#5fd38d'}"/>`).join('')}<circle cx="226" cy="94" r="6" fill="#e0b13a" stroke="#b8871f" stroke-width="1.4"/><path d="M226 90v8" stroke="#b8871f" stroke-width="1.4"/>`,
 };
 
 /** 依勾選的 DLC 疊上封面圖層，順序固定。 */

@@ -107,7 +107,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
     shares: { labor: 34, middle: 22, youth: 12, rural: 18, military: 3, civil: 5, business: 6 },
     stats: { economy: 42, treasury: 45, stability: 46, liberty: 70, checks: 62 }, support: -4, leanScale: 1.3,
     groupSupport: { labor: -8, rural: -10, youth: -6, middle: -3, business: 2, military: 4 }, inflation: 1.5,
-    world: { north: 35, ocean: 55, east: 38 }, dlc: ['rivalry', 'intel', 'office'],
+    world: { north: 35, ocean: 55, east: 38 }, dlc: ['rivalry', 'intel', 'office', 'bank'],
     goal: { by: 36, met: (s) => s.politics?.regime === 'democracy' && s.stats.trust >= 40 && s.stats.economy >= 45 && extremeShare(s) < 1 / 3 },
   },
   /** 1960 年 1 月，日本。1958 年選出的眾議院 467 席，扣掉當月出走成立民主社會黨的議員。 */
@@ -157,7 +157,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
     shares: { labor: 38, middle: 12, youth: 14, rural: 22, public: 10, business: 4 },
     stats: { economy: 36, treasury: 15, stability: 48, liberty: 56, checks: 46 }, regime: 'flawed',
     groupSupport: { labor: 6, youth: 4, middle: 2, rural: -4, public: -10 }, inflation: 60, inflationCap: 100,
-    world: { north: 48, ocean: 60, east: 56 }, dlc: ['rivalry', 'culture'],
+    world: { north: 48, ocean: 60, east: 56 }, dlc: ['rivalry', 'culture', 'bank'],
     goal: { by: 24, met: (s) => (s.politics?.market.inflation ?? 99) <= 25 && s.politics?.regime === 'democracy' && s.stats.trust >= 35 },
   },
   /** 2000 年 5 月，臺灣。1998 年選出的立法院 225 席，加上之後轉入親民黨的立委。 */

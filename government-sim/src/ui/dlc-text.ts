@@ -1,5 +1,5 @@
-import { districtName, dip, partySeats } from '../engine';
-import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag } from '../engine';
+import { BANK_ACTIONS, districtName, dip, partySeats } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime } from '../engine';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
 
@@ -843,8 +843,125 @@ const LOCAL_NEWS: Record<string, NewsDef> = {
   'party-left': { title: '地方政黨退出執政聯盟', good: false, scene: 'vote', text: (n) => `地方自治聯盟不滿中央的做法，帶著 ${n} 席退出執政聯盟。` },
 };
 
-const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS };
-const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS };
+export const BANK_FLAG_NAMES: Record<BankFlag, string> = {
+  charter: '中央銀行法修正', target: '通膨目標制', deposit: '存款保險條例', tobin: '外匯交易稅', discipline: '財政紀律法', indexation: '薪資物價連動',
+  swap: '貨幣互換協定', sterilize: '熱錢沖銷條例', constitution: '央行獨立入憲', supervise: '金融監理委員會',
+};
+export const REGIME_NAMES: Record<ExchangeRegime, string> = { float: '浮動匯率', peg: '釘住匯率', board: '貨幣局', union: '貨幣同盟' };
+export const REGIME_NOTES: Record<ExchangeRegime, string> = {
+  float: '利率自己定，物價看央行的公信力。',
+  peg: '物價往對方靠，但景氣差、國庫赤字時外匯存底會流失。',
+  board: '每一塊錢都要有外匯撐著，不能印鈔，比較不怕投機。',
+  union: '用強權的貨幣，沒有自己的利率，也不能印鈔或貶值。',
+};
+export const STANCE_NAMES: Record<string, string> = { '-2': '鴿派', '-1': '偏鴿', '0': '中間', '1': '偏鷹', '2': '鷹派' };
+export const BANK_ACTION_TEXT: Record<BankAction, { name: string; note: string }> = {
+  appoint: { name: '任命總裁', note: `從缺時資本 −${BANK_ACTIONS.appoint.capital}；開除現任要 −${BANK_ACTIONS.appoint.fire}，獨立性大降，信用評等降一級。` },
+  press: { name: '施壓降息', note: `三個月內央行照政府的意思降息。獨立性高時資本 −${BANK_ACTIONS.press.strong}，獨立性降得多。` },
+  print: { name: '印鈔填補赤字', note: `資本 −${BANK_ACTIONS.print.capital}，國庫馬上 +${BANK_ACTIONS.print.treasury}，物價在之後幾個月上漲，印得越多漲得越快。` },
+  regime: { name: '調整匯率制度', note: `資本 −${BANK_ACTIONS.regime.capital}，改完兩年內不能再改。` },
+  controls: { name: '資本管制', note: '投機壓力下降、存底流失減半，但企業不滿，經濟每月小降。' },
+  defend: { name: '動用外匯存底', note: `資本 −${BANK_ACTIONS.defend.capital}，存底 −${BANK_ACTIONS.defend.reserves}，投機壓力 −${BANK_ACTIONS.defend.pressure}。` },
+};
+const BANK_EVENTS: Record<string, EventDef> = {
+  hyper: {
+    kicker: '惡性通膨', sources: ['發行新貨幣', '改成貨幣局', '繼續印鈔'],
+    of: () => ({
+      title: '物價一天一個樣', scene: 'protest', text: '早上買得起的麵包，晚上就買不起了。商店開始拒收本國貨幣，工人領到薪水就衝去換東西。',
+      choices: [{ label: '發行新貨幣，舊幣四萬換新幣一元', note: '物價大降，但存款一夕縮水，中產不滿，信任與經濟下降；央行獨立性提高。' }, { label: '改成貨幣局', note: '花政治資本，每一塊錢都要有外匯撐著，從此不能印鈔。' }, { label: '繼續印鈔', note: '國庫小升，穩定下降，物價還會再漲。' }],
+    }),
+  },
+  term: {
+    kicker: '總裁任期屆滿', sources: ['任命鷹派總裁', '任命中間派總裁', '任命鴿派總裁'],
+    of: () => ({
+      title: '央行總裁任期屆滿', scene: 'institution', text: '央行總裁的任期到了，市場在等你提名下一任。鷹派會盯緊物價，鴿派比較願意降息救景氣。',
+      choices: [{ label: '任命鷹派', note: '企業與中產小升，獨立性提高。物價高時會升息。' }, { label: '任命中間派', note: '權力制衡小升。' }, { label: '任命鴿派', note: '勞工小升、企業小降，獨立性下降。比較常降息。' }],
+    }),
+  },
+  attack: {
+    kicker: '投機攻擊', sources: ['動用存底守住匯率', '放手讓貨幣貶值', '實施資本管制'],
+    of: () => ({
+      title: '國際炒家開始放空我們的貨幣', scene: 'trade', text: '外匯存底一個月比一個月少，幾個大型基金看準了，開始大量拋售我們的貨幣，賭央行守不住匯率。',
+      choices: [{ label: '動用存底守住', note: '存底大降，連升息四個月，經濟、企業與中產受傷。存底不夠時守不住。' }, { label: '放手貶值', note: '放棄釘住，物價跳升、信任下降，之後一年出口變便宜。' }, { label: '實施資本管制', note: '投機壓力大降，但企業不滿，自由與制衡小降。' }],
+    }),
+  },
+  shock: {
+    kicker: '強權大幅升息', sources: ['跟著升息', '不跟著升息'],
+    of: (_s, e) => ({
+      title: `${power(e.place)}的央行把利率拉到兩位數`, scene: 'trade', text: `${power(e.place)}為了壓物價大幅升息，全世界的錢都往它那裡跑。我們的貨幣開始被賣，外資一天比一天少。`,
+      choices: [{ label: '跟著升息', note: '連升息四個月，經濟下降，中產與企業不滿，投機壓力下降。' }, { label: '不跟', note: '信任小降，投機壓力大升、存底流失，物價之後會漲。' }],
+    }),
+  },
+  bankrun: {
+    kicker: '銀行擠兌', sources: ['政府保證所有存款', '大額存款負擔損失', '讓銀行倒閉'],
+    of: () => ({
+      title: '銀行門口大排長龍', scene: 'protest', text: '物價和匯率都不穩，謠言說有一家大銀行撐不住了。天還沒亮，就有幾百人在門口等著領錢。',
+      choices: [{ label: '政府保證所有存款', note: '國庫下降，穩定上升。' }, { label: '大額存款負擔一部分損失', note: '中產不滿，穩定小降。' }, { label: '讓它倒閉', note: '經濟與穩定下降，企業與中產不滿。' }],
+    }),
+  },
+  dollarize: {
+    kicker: '民間改用外幣', sources: ['默許民間用外幣', '禁止用外幣交易'],
+    of: () => ({
+      title: '大家開始用外幣標價', scene: 'trade', text: '物價漲太快，房租、車子和家電都改用強權的貨幣標價。市場上本國貨幣越來越少人收。',
+      choices: [{ label: '默許', note: '物價小降，經濟與企業小升，但央行獨立性與控制力下降。' }, { label: '禁止', note: '自由下降、企業不滿，投機壓力上升。' }],
+    }),
+  },
+  critic: {
+    kicker: '總裁公開批評政府', sources: ['尊重央行', '反擊總裁'],
+    of: () => ({
+      title: '央行總裁在國會說了重話', scene: 'court', text: '央行總裁在國會報告時說：「政府要央行印鈔、降息，是在拿全民的存款填洞。」這段話被所有電視台重播。',
+      choices: [{ label: '尊重央行，停止施壓', note: '信任與制衡小升，獨立性提高，施壓降息立刻結束。' }, { label: '反擊總裁', note: '制衡下降、企業小降，獨立性下降。' }],
+    }),
+  },
+  dividend: {
+    kicker: '央行盈餘', sources: ['要央行多繳盈餘', '盈餘留在央行'],
+    of: () => ({
+      title: '央行今年賺了一大筆', scene: 'trade', text: '外匯存底的投資收益很好。財政部長想請央行多繳一些盈餘給國庫，補今年的預算。',
+      choices: [{ label: '多繳一些', note: '國庫上升，外匯存底與獨立性下降。' }, { label: '留在央行', note: '權力制衡小升。' }],
+    }),
+  },
+  officecall: {
+    kicker: '秘書室打電話給總裁', sources: ['讓秘書室施壓總裁', '叫秘書室收手'],
+    of: () => ({
+      title: '秘書室想叫央行降息', scene: 'institution', text: '秘書長私下打電話給央行總裁，暗示選前降息「大家都好過」。總裁把通話內容記了下來。',
+      choices: [{ label: '讓秘書室繼續施壓', note: '央行獨立性大降，接下來兩個月降息；秘書室的揣摩度上升，信用評等降一級，制衡小降。' }, { label: '叫秘書室收手', note: '制衡小升，秘書室的揣摩度下降。' }],
+    }),
+  },
+  warbonds: {
+    kicker: '戰費從哪裡來', sources: ['發行戰爭公債', '叫央行印鈔'],
+    of: () => ({
+      title: '前線每個月都在燒錢', scene: 'defense', text: '國防部說彈藥和油料的錢只夠撐兩個月。財政部長問：要發戰爭公債，還是請央行直接印？',
+      choices: [{ label: '發行戰爭公債', note: '國庫上升，中產小降。' }, { label: '叫央行印鈔', note: '國庫上升更多，但物價會在之後幾個月上漲。' }],
+    }),
+  },
+  freeze: {
+    kicker: '外匯存底被凍結', sources: ['談判解凍', '凍結對方的資產', '吞下損失'],
+    of: (_s, e) => ({
+      title: `${power(e.place)}凍結了我們的外匯存底`, scene: 'trade', text: `我國放在${power(e.place)}的外匯存底被凍結了。它說，制裁結束以前，這筆錢一毛都不能動。`,
+      choices: [{ label: '談判解凍', note: `花政治資本，信任小降，只損失一小部分存底，和${power(e.place)}的關係小升。` }, { label: '凍結對方在我國的資產', note: `國庫小升、軍公教小升，但存底損失較多，和${power(e.place)}的關係下降。` }, { label: '吞下損失', note: '存底大降、投機壓力上升，經濟小降。' }],
+    }),
+  },
+  prices: {
+    kicker: '在野黨打物價', sources: ['把責任推給央行', '凍漲民生物資', '發物價補貼'],
+    of: () => ({
+      title: '在野黨在菜市場開記者會', scene: 'protest', text: '最大在野黨主席提著菜籃，一樣一樣念出今年漲了多少：「這個政府讓你的薪水變薄了。」',
+      choices: [{ label: '說是央行的責任', note: '制衡小降，央行獨立性下降。' }, { label: '凍漲民生物資', note: '物價小降，勞工小升，但企業不滿、經濟小降；搶回一點經濟議題。' }, { label: '發物價補貼', note: '國庫下降，勞工與中產小升；搶回一點經濟議題。' }],
+    }),
+  },
+};
+const BANK_NEWS: Record<string, NewsDef> = {
+  imf: { title: '紓困條件：央行要獨立', good: true, scene: 'institution', text: () => '國際貨幣基金的紓困方案要求央行獨立，兩年內不能印鈔、不能施壓降息。' },
+  devalued: { title: '放棄釘住匯率', good: false, scene: 'trade', text: () => '政府宣布放棄釘住匯率，貨幣一夜之間貶了一大截，進口的東西都變貴了。' },
+  collapse: { title: '匯率崩潰', good: false, scene: 'protest', text: () => '外匯存底用光，央行守不住匯率，貨幣崩跌。存款縮水、進口斷貨，企業一家一家倒。' },
+  exit: { title: '退出貨幣同盟', good: false, scene: 'trade', text: () => '我國退出貨幣同盟，重新發行自己的貨幣。換匯的隊伍排了好幾條街。' },
+  'regime-peg': { title: '釘住匯率', good: true, scene: 'trade', text: (n) => `央行宣布把匯率釘住${power(n)}的貨幣，物價會往它靠。` },
+  'regime-board': { title: '改成貨幣局', good: true, scene: 'trade', text: (n) => `每一塊本國貨幣，都要有等值的${power(n)}貨幣撐著。從今天起不能再印鈔。` },
+  'regime-union': { title: '加入貨幣同盟', good: true, scene: 'trade', text: (n) => `我國改用${power(n)}的貨幣。物價會穩下來，但從此沒有自己的利率。` },
+  vacant: { title: '央行總裁從缺', good: false, scene: 'institution', text: () => '央行總裁任期屆滿，新總裁還沒上任，由副總裁代理。' },
+};
+
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS };
 
 /** 事件的小標。 */
 export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
@@ -877,6 +994,10 @@ const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
   local: {
     left: '失去一個地方', share: '財政分成', demand: '地方的要求', takeover: '中央接管', unrest: '分離運動武裝化',
     ...Object.fromEntries(Object.entries(LOCAL_ACTION_TEXT).map(([id, t]) => [id, t.name])),
+  },
+  bank: {
+    hyper: '惡性通膨', collapse: '匯率崩潰', devalue: '貨幣貶值', exports: '貶值後出口變便宜', exit: '退出貨幣同盟', union: '加入貨幣同盟', peg: '釘住匯率', board: '改成貨幣局',
+    indexation: '薪資物價連動', sterilize: '熱錢沖銷', 'union-slump': '貨幣同盟裡的不景氣', controls: '資本管制', 'controls-on': '實施資本管制', 'controls-off': '解除資本管制', fire: '開除央行總裁', press: '施壓降息', print: '印鈔填補赤字',
   },
   office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
 };
@@ -914,6 +1035,11 @@ const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
     demand: ['allow', 'refuse', 'negotiate'], campaign: ['pledge', 'scare', 'neutral'], declare: ['arrest', 'allow', 'ignore'], protest: ['police', 'talk', 'ignore'],
     peace: ['deal', 'refuse'], language: ['grant', 'refuse'], clarity: ['law', 'leave'], schools: ['national', 'bilingual'], surveil: ['approve', 'decline'],
     courted: ['protest', 'ignore'], kingmaker: ['deal', 'refuse'],
+  },
+  bank: {
+    hyper: ['reform', 'board', 'print'], term: ['hawk', 'center', 'dove'], attack: ['defend', 'devalue', 'controls'], shock: ['follow', 'ignore'], bankrun: ['guarantee', 'bailin', 'fail'],
+    dollarize: ['allow', 'ban'], critic: ['listen', 'attack'], dividend: ['take', 'leave'], officecall: ['lean', 'stop'], warbonds: ['bonds', 'print'],
+    freeze: ['negotiate', 'retaliate', 'absorb'], prices: ['blame', 'freeze', 'subsidy'],
   },
   office: {
     tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],

@@ -1,14 +1,14 @@
 import type { DlcId } from './types';
 
 /**
- * 八個 DLC（設計見「政府模擬器 六大 DLC 設計初稿」與「DLC/劇本提案」）。開局第四步勾選，每個 DLC 在 src/engine/dlc/ 有一個檔案。
+ * 九個 DLC（設計見「政府模擬器 六大 DLC 設計初稿」與「DLC/劇本提案」）。開局第四步勾選，每個 DLC 在 src/engine/dlc/ 有一個檔案。
  * 還沒做好的 DLC 只記進存檔、改變封面。
  */
-export const DLC_IDS: DlcId[] = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local'];
+export const DLC_IDS: DlcId[] = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local', 'bank'];
 /** 已經可以玩的 DLC。 */
-export const PLAYABLE_DLC: DlcId[] = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local'];
-/** 每月結算的順序：情報最先，因為它決定其他 DLC 看得到多少；地方分權在文化之後，因為它讀凝聚度；政黨最後，因為它要讀所有變化來出招。 */
-export const DLC_ORDER: DlcId[] = ['office', 'intel', 'diplomacy', 'arms', 'war', 'culture', 'local', 'rivalry'];
+export const PLAYABLE_DLC: DlcId[] = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local', 'bank'];
+/** 每月結算的順序：情報最先，因為它決定其他 DLC 看得到多少；央行在戰爭之前，先定好貨幣再算戰費；地方分權在文化之後，因為它讀凝聚度；政黨最後，因為它要讀所有變化來出招。 */
+export const DLC_ORDER: DlcId[] = ['office', 'intel', 'diplomacy', 'arms', 'bank', 'war', 'culture', 'local', 'rivalry'];
 
 /** 這一局有沒有開這個 DLC。只有政治模式、而且已經做好的 DLC 才算。 */
 export const dlcOn = (state: { politics: unknown; dlc?: DlcId[] }, id: DlcId) => state.politics !== null && Boolean(state.dlc?.includes(id)) && PLAYABLE_DLC.includes(id);
@@ -30,4 +30,5 @@ export const DLC_PAIRS: Record<DlcId, DlcId[]> = {
   intel: ['office', 'diplomacy'],
   office: ['intel', 'rivalry'],
   local: ['culture', 'rivalry'],
+  bank: ['office', 'diplomacy'],
 };

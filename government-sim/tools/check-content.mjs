@@ -25,7 +25,7 @@ const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const isIntIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 
 /** DLC 卡：類別與 id 規則不同，生效月數較短（干涉行動要快），多了 dlc 與 act 欄位。 */
-const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local'];
+const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local', 'bank'];
 const DLC_CATEGORIES = ['foreign', ...CATEGORIES];
 const DLC_MONTHS = { measure: [0, 0], law: [1, 6], reform: [2, 12] };
 const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'hatred', 'insurgency', 'embassy', 'lock', 'relation', 'rivalRelation', 'othersRelation', 'pact', 'prep', 'fleet', 'recognize', 'aid',
@@ -34,7 +34,8 @@ const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'ha
   'intelCapacity', 'accuracy', 'intelExposure', 'autonomy', 'politicized', 'files', 'dirt', 'oversight', 'newChief',
   'partyFunds', 'org', 'donors', 'fame', 'dossier', 'allyMood', 'own', 'split',
   'culture', 'force', 'salience', 'cohesion', 'softPower',
-  'localIdentity', 'localDemand', 'grievance', 'separatism', 'devolve', 'fiscalShare'];
+  'localIdentity', 'localDemand', 'grievance', 'separatism', 'devolve', 'fiscalShare',
+  'independence', 'reserves', 'speculation', 'inflation'];
 const ACT_TEXT = {
   power: ['north', 'ocean', 'east', 'best'],
   flag: ['hallstein', 'estrada', 'restraint', 'climate', 'diversified', 'sanction', 'finland', 'broadcast'],
@@ -56,6 +57,8 @@ const ACT_TEXT = {
   declare: ['status', 'claim', 'concede', 'regime'],
   localFlag: ['charter', 'equalize', 'bilingual', 'clarity', 'police', 'senate', 'ban', 'dialogue', 'transfer', 'federal'],
   localNeed: ['identity', 'demand', 'autonomy', 'takeover', 'left', 'unrest', 'party'],
+  bankFlag: ['charter', 'target', 'deposit', 'tobin', 'discipline', 'indexation', 'swap', 'sterilize', 'constitution', 'supervise'],
+  bankNeed: ['peg', 'float', 'printed', 'inflation', 'pressure', 'lowReserves', 'richReserves', 'hyper', 'controls', 'pliant'],
   mark: ['chief', 'nochief', 'personnel', 'directive', 'noBypass', 'squad', 'ghost', 'security', 'nsc', 'stamp', 'special', 'politburo', 'envoys', 'council', 'closed', 'hostage', 'offbooks', 'research'],
 };
 
