@@ -108,6 +108,7 @@ export function epithet(state: GameState): string {
     [outcome === 'revolution', '被廣場推翻的人'],
     [outcome === 'ousted', '被自己的秘書室拖垮的人'],
     [outcome === 'surrender', '在降書上簽名的人'],
+    [outcome === 'breakup', '看著國家分裂的人'],
     [outcome === 'bankrupt' && support >= 52, '被帳單埋葬的理想主義者'],
     [outcome === 'bankrupt', '掏空國庫的人'],
     [politics?.regime === 'authoritarian' && stats.economy >= 65, '鐵腕現代化之父'],
@@ -127,7 +128,7 @@ export function epithet(state: GameState): string {
 }
 
 const ENDINGS = {
-  complete: '完成兩屆任期後卸任', defeat: '在大選中落敗下台', bankrupt: '因國家破產而下台', revolution: '在人民革命中出走', coup: '遭軍事政變推翻', ousted: '因秘書室醜聞遭彈劾下台', surrender: '在戰敗後簽下降書',
+  complete: '完成兩屆任期後卸任', defeat: '在大選中落敗下台', bankrupt: '因國家破產而下台', revolution: '在人民革命中出走', coup: '遭軍事政變推翻', ousted: '因秘書室醜聞遭彈劾下台', surrender: '在戰敗後簽下降書', breakup: '在國家分裂後下台',
 } as const;
 
 /** 維基百科式的歷史條目，全部由每月紀錄組成。 */

@@ -192,6 +192,61 @@ export interface DlcAct {
   softPower?: number;
   works?: CultureWork;
   cultureFlag?: CultureFlag;
+  /** 地方分權：有地方認同的選區，認同、要求、怨氣的加減；分離運動武裝化風險的加減；
+   * 把要求最高的那一區的自治程度或財政分成升一級；施行期間的旗標；只在符合條件時出現 */
+  localIdentity?: number;
+  localDemand?: number;
+  grievance?: number;
+  separatism?: number;
+  devolve?: number;
+  fiscalShare?: number;
+  localFlag?: LocalFlag;
+  localNeed?: 'identity' | 'demand' | 'autonomy' | 'takeover' | 'left' | 'unrest' | 'party';
+}
+export type LocalFlag = 'charter' | 'equalize' | 'bilingual' | 'clarity' | 'police' | 'senate' | 'ban' | 'dialogue' | 'transfer' | 'federal';
+/** 一個選區的地方認同與自治。 */
+export interface LocalRegion {
+  /** 選區 id */
+  id: string;
+  /** 地方認同 0 到 100 */
+  identity: number;
+  /** 自治程度：0 沒有、1 下放權力、2 特別自治法、3 聯邦地位 */
+  autonomy: number;
+  /** 財政分成 0 到 2 級 */
+  share: number;
+  /** 要求更多權力或公投的壓力 0 到 100 */
+  demand: number;
+  /** 被拒絕與被鎮壓的怨氣 0 到 100 */
+  grievance: number;
+  /** 公投在這個月底開票；null 是沒有排公投 */
+  vote: number | null;
+  /** 公投過後，到這個月以前不再要求公投 */
+  settled: number;
+  /** 拒絕過幾次公投 */
+  refused: number;
+  /** 中央接管還剩幾個月 */
+  takeover: number;
+  /** 公投造勢對贊成獨立的票拉高或壓低幾個百分點 */
+  swing: number;
+}
+/** 地方分權與分離運動 DLC 的狀態。 */
+export interface LocalState {
+  regions: LocalRegion[];
+  /** 已經獨立的選區 id */
+  left: string[];
+  /** 地方政黨在國會的名字 */
+  party: string;
+  /** 分離運動武裝化的風險 0 到 100，發布成訊號給未來的內戰 DLC */
+  unrest: number;
+  /** 本月在面板上做過的事（行動-選區） */
+  used: string[];
+  flags: Partial<Record<LocalFlag, string>>;
+  /** 上一次依地方認同調整地方政黨席次的選舉月份 */
+  seen: number;
+  /** 情報局監控分離運動還剩幾個月 */
+  watched: number;
+  /** 最近一次有選區獨立的月份 */
+  since: number;
 }
 export type CultureWork = 'curriculum' | 'museum' | 'film' | 'truth' | 'media';
 export type CultureFlag = 'language' | 'harshlanguage' | 'bookban' | 'censor' | 'narrative' | 'heritage' | 'festival' | 'pluralism' | 'defenseed' | 'archives';
@@ -489,14 +544,15 @@ export interface DlcState {
   intel?: IntelState;
   rivalry?: RivalryState;
   culture?: CultureState;
+  local?: LocalState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
  * force 總戰力、deterrence 嚇阻、loyalty 軍方忠誠、prestige 國際聲望、allySupport 盟友支援、cohesion 凝聚度、
  * softPower 軟實力、transparency 情報透明度、dirt 黑資料、war 戰爭狀態、weariness 厭戰、attack 在野黨攻勢、
- * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險。
+ * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險、secession 分離運動武裝化的風險。
  */
-export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure';
+export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession';
 
 export interface GroupState {
   /** 人口占比（%），六個群體合計 100 */
@@ -546,8 +602,8 @@ export interface EventModifier {
   source: string;
 }
 
-/** defeat 敗選下台；bankrupt 國家破產；revolution 人民革命；coup 軍事政變；complete 執政圓滿；ousted 醜聞被迫下台（秘書室 DLC） */
-export type GameOutcome = 'defeat' | 'bankrupt' | 'revolution' | 'coup' | 'complete' | 'ousted' | 'surrender';
+/** defeat 敗選下台；bankrupt 國家破產；revolution 人民革命；coup 軍事政變；complete 執政圓滿；ousted 醜聞被迫下台（秘書室 DLC）；surrender 戰敗投降（對外戰爭 DLC）；breakup 國家分裂（地方分權 DLC） */
+export type GameOutcome = 'defeat' | 'bankrupt' | 'revolution' | 'coup' | 'complete' | 'ousted' | 'surrender' | 'breakup';
 
 export type MinisterId = 'finance' | 'interior' | 'defense' | 'welfare' | 'education' | 'justice';
 export interface Minister {
@@ -605,8 +661,8 @@ export interface Charter {
   /** 有公投與罷免制度 */
   direct: boolean;
 }
-/** 七個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
-export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office';
+/** 八個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
+export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {

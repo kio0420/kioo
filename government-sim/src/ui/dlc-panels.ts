@@ -1,13 +1,13 @@
 import { h } from '../../../src/ui/dom';
 import {
   armsAct, armsBlock, attackStrength, BRANCHES, cohesion, distance, leanOf, salienceBlock, SALIENCE, tuneSalience, WORKS, DECLARE, RIVALRY_ACTIONS, rivalryAct, rivalryBlock, INTEL_OPS, intelAct, intelBlock, intelMoves, OVERSIGHT, oversightBlock, REPLACE_CHIEF, replaceBlock, replaceChief, rewriteBlock, rewriteBrief, setOversight, transparency, deterrence, foeEstimate, GOAL_LINE, GOALS, GUARD_CAPITAL, OFFICE_ACTIONS, officeAct, officeBlock, officeMoves, ourForce, PROJECTS, RESIZE,
-  resizeOffice, setModern, TALKS, talksOdds, totalForce, warAct, warBlock,
+  resizeOffice, setModern, TALKS, talksOdds, totalForce, warAct, warBlock, districtName, LOCAL_ACTION_IDS, LOCAL_MOVES, localAct, localBlock, partyBloc, partySeats, referendumLine, referendumYes, strongRegions,
 } from '../engine';
-import type { ArmsAction, ArmsFlag, CultureFlag, GameState, GroupId, IntelFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
+import type { ArmsAction, ArmsFlag, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import { meter } from './desk';
-import { ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
+import { AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
 import { GROUP_NAMES, POWER_NAMES } from './labels';
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);
@@ -242,5 +242,45 @@ export function culturePanel(state: GameState, update: (next: GameState) => void
     active.length > 0 && [h('h3', null, '進行中的文化工程'), h('ul', { class: 'media' }, active.map((w) => h('li', null, line(WORK_NAMES[w.id], `第 ${w.due} 個月完成`), h('p', { class: 'hint' }, `每月國庫 −${WORKS[w.id].monthly}。`))))],
     h('h3', null, '議題熱度'),
     h('div', { class: 'seg' }, tune(true, '炒熱文化議題'), tune(false, '替文化議題降溫')),
+    flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
+}
+
+const BLOC_WORDS = { ruling: '執政黨', ally: '執政聯盟', opposition: '最大在野黨', minor: '在野' } as const;
+/** 地方分權與分離運動：各地的認同、自治、要求與怨氣，公投與中央接管。放在地方分頁。 */
+export function localPanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const l = state.ext!.local!;
+  const strong = [...strongRegions(state)].sort((a, b) => b.identity - a.identity);
+  const others = l.regions.length - strong.length;
+  const flags = (Object.keys(l.flags) as LocalFlag[]).map((f) => LOCAL_FLAG_NAMES[f]);
+  const bloc = partyBloc(state);
+  const seats = partySeats(state);
+  const NOTES = { done: '這個月處理過了', capital: '政治資本不足', unavailable: '不能做', limit: '' } as const;
+  const button = (id: string, action: (typeof LOCAL_ACTION_IDS)[number]) => {
+    const block = localBlock(state, id, action);
+    return block !== 'limit' && h('button', { type: 'button', class: 'chip', id: `local-${action}-${id}`, disabled: block !== null, onclick: () => update(localAct(state, id, action)) },
+      LOCAL_ACTION_TEXT[action].name, h('small', null, block ? NOTES[block] : LOCAL_ACTION_TEXT[action].note));
+  };
+  const lost = l.left.map((id) => districtName(state, id)).filter(Boolean);
+  return h('section', { class: 'sheet dlc-panel', id: 'local-panel' }, h('h2', null, '地方分權'),
+    h('p', { class: 'hint' }, `讓步給一個地方，其他有認同的地方也會跟著要；拒絕和接管能拖時間，但怨氣會累積。准許公投就可能失去一個選區，失去兩個，國家分裂。每月最多處理 ${LOCAL_MOVES} 個地方。`),
+    h('ul', { class: 'media' },
+      h('li', null, line('武裝化的風險', `${level(l.unrest)}${num(l.unrest)}`, l.unrest > 40 ? 'no' : ''), meter(l.unrest, l.unrest > 50 ? 'bad' : l.unrest > 25 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, '怨氣太深、被拒絕太多次，分離運動會轉入地下。超過一半時每月拖累穩定。')),
+      h('li', null, line('地方自治聯盟', bloc ? `${seats} 席，${BLOC_WORDS[bloc]}` : '沒有席次'), h('p', { class: 'hint' }, '各地的認同越強，下次大選拿到的席次越多。')),
+      lost.length > 0 && h('li', null, line('已經獨立', lost.join('、'), 'no'))),
+    h('h3', null, '有地方認同的選區'),
+    strong.length === 0 ? h('p', { class: 'hint' }, '目前沒有地方認同特別強的選區。')
+      : h('ul', { class: 'media' }, strong.map((r) => {
+        const yes = referendumYes(state, r);
+        const vote = r.vote === null ? null : r.vote - state.month;
+        return h('li', null,
+          line(districtName(state, r.id), `認同${level(r.identity)}${num(r.identity)}`, r.identity >= 60 ? 'no' : ''), meter(r.identity, r.identity >= 60 ? 'bad' : r.identity >= 45 ? 'warn' : 'good'),
+          h('p', { class: 'hint' }, `${AUTONOMY_NAMES[r.autonomy]}${r.share ? `，財政分成 ${r.share} 級` : ''}。要求${level(r.demand)}${num(r.demand)}，怨氣${level(r.grievance)}${num(r.grievance)}。`
+            + (r.takeover > 0 ? `中央接管中，還有 ${r.takeover} 個月。` : '')
+            + (vote !== null ? `${vote <= 0 ? '這個月底' : `${vote} 個月後`}舉行獨立公投，${isBlind() ? '結果很難說' : `目前贊成獨立約 ${Math.round(yes)}%，過 ${referendumLine(state)}% 就獨立`}。` : '')
+            + (r.settled > state.month ? '公投剛辦過，這一代不會再要求。' : '')),
+          h('div', { class: 'seg two' }, LOCAL_ACTION_IDS.map((action) => button(r.id, action))));
+      })),
+    others > 0 && h('p', { class: 'hint' }, `其他 ${others} 個選區的地方認同很低，暫時不會提要求。`),
     flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
 }

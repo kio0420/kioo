@@ -45,16 +45,17 @@ export function districtMap(state: GameState, onPick?: (id: string) => void) {
   const svg = node('svg', { viewBox, class: 'map', role: 'group', 'aria-label': '選區地圖' });
   // 文字放在最上層，才不會被隔壁選區蓋住。
   const labels = node('g', { class: 'labels', 'aria-hidden': 'true' });
-  // 戰爭割讓的選區畫成灰色，留在地圖上提醒失去的土地。
-  for (const id of war?.lost ?? []) {
+  // 戰爭割讓、地方獨立的選區畫成灰色，留在地圖上提醒失去的土地。
+  const gone: [string, string][] = [...(war?.lost ?? []).map((id) => [id, '已割讓'] as [string, string]), ...(state.ext?.local?.left ?? []).map((id) => [id, '已獨立'] as [string, string])];
+  for (const [id, word] of gone) {
     const d = base.find((x) => x.id === id);
     if (!d) continue;
     const { path, center } = cellOf(id);
-    const area = node('g', { class: 'area ceded', 'aria-label': `${d.name}，已割讓` });
+    const area = node('g', { class: 'area ceded', 'aria-label': `${d.name}，${word}` });
     area.append(node('path', { d: path }));
     svg.append(area);
     const label = node('g', { class: 'ceded' });
-    label.append(node('text', { x: center[0], y: center[1] - 1, class: 'map-name' }, d.name), node('text', { x: center[0], y: center[1] + 13, class: 'map-value' }, '已割讓'));
+    label.append(node('text', { x: center[0], y: center[1] - 1, class: 'map-name' }, d.name), node('text', { x: center[0], y: center[1] + 13, class: 'map-value' }, word));
     labels.append(label);
   }
   const areas = new Map(nation.map((d) => {
