@@ -14,6 +14,7 @@ import { storyChoices, tellStory } from './stories';
 import { dlcChoices } from './dlc/core';
 import { hasFlag, historyChoices, queueHistory } from './history';
 import { officeDrag, officeVotes } from './dlc/office';
+import { chaebolVotes } from './dlc/develop';
 import { threatFactor } from './dlc/arms';
 import { warThreatFactor } from './dlc/war';
 import { protestFactor } from './dlc/culture';
@@ -154,7 +155,7 @@ export const lobbyVotes = (state: GameState, policy: Policy, id: LobbyId) => sca
   id === 'rally' && publicAppeal(state, policy) <= 0 ? -LOBBY.rally.votes : LOBBY[id].votes + (id === 'decree' || !state.leader ? 0 : LEADERS[state.leader].lobbyVotes ?? 0));
 
 /** 遊說換來的票，加上各派系的意外票數，扣掉委員會杯葛流失的票。表決與預估都用這個數字。 */
-export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy) + officeVotes(state, policy)
+export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy) + officeVotes(state, policy) + chaebolVotes(state, policy)
   + (state.politics?.boycott === policy.id ? scaleVotes(state.parties, CONFIG.committee.votes) : 0) + systemVotes(state, policy.tier);
 
 export const dealVotes = (state: GameState, policy: Policy) =>

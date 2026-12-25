@@ -411,6 +411,7 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
   .cover-balance { animation: cover-balance 4s ease-in-out infinite alternate; }
   .cover-dove { animation: cover-dove 16s linear infinite; }
   .cover-flap { animation: cover-flap .5s ease-in-out infinite alternate; }
+  .cover-puff { opacity: 0; animation: cover-puff 2.8s ease-out infinite; }
 }
 @keyframes cover-wave { from { transform: skewY(-8deg) scaleX(.92); } to { transform: skewY(6deg) scaleX(1); } }
 @keyframes cover-sweep { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
@@ -421,6 +422,7 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 @keyframes cover-rotate { to { transform: rotate(360deg); } }
 @keyframes cover-balance { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 @keyframes cover-dove { 0% { transform: translate(-30px, 22px); } 50% { transform: translate(190px, 12px); } 100% { transform: translate(420px, 24px); } }
+@keyframes cover-puff { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 20% { opacity: .9; } 100% { opacity: 0; transform: translate(6px, -22px) scale(1.8); } }
 @keyframes cover-flap { from { transform: scaleY(1); } to { transform: scaleY(-.6); } }
 @keyframes cover-stroll { from { transform: translateX(-6px); } to { transform: translateX(22px); } }
 @keyframes cover-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }

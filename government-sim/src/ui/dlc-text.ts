@@ -1,5 +1,5 @@
-import { clearPower, districtLabel, REBEL_ACTIONS, peaceVoteYes, STAGE_MONTHS, peaceOdds, BANK_ACTIONS, CENSUS_ACTIONS, campMajority, canOverride, COURT_ACTIONS, defyOutcome, guardian, overrideLine, VACANT_MONTHS, districtName, dip, ENERGY_ACTIONS, NATIVIST_PARTY, partySeats } from '../engine';
-import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime, EnergyAction, EnergyFlag, PlantType, CensusAction, CensusFlag, QuotaType, CourtAction, CourtFlag, RebelAction, RebelFlag } from '../engine';
+import { CHAEBOL, DEVELOP_ACTIONS, MAX_CHAMPIONS, PARTNER_LINE, clearPower, districtLabel, REBEL_ACTIONS, peaceVoteYes, STAGE_MONTHS, peaceOdds, BANK_ACTIONS, CENSUS_ACTIONS, campMajority, canOverride, COURT_ACTIONS, defyOutcome, guardian, overrideLine, VACANT_MONTHS, districtName, dip, ENERGY_ACTIONS, NATIVIST_PARTY, partySeats } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime, EnergyAction, EnergyFlag, PlantType, CensusAction, CensusFlag, QuotaType, CourtAction, CourtFlag, RebelAction, RebelFlag, DevelopAction, DevelopFlag, PlanType } from '../engine';
 import { POLICY_BY_ID } from './content';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
@@ -1440,8 +1440,118 @@ const REBELS_NEWS: Record<string, NewsDef> = {
   collapse: { title: '國家正在崩解', good: false, scene: 'protest', text: (n) => `叛軍完全占據了 ${n} 個選區，在那裡收稅、審判、發身分證。國家的信任、穩定與經濟每月都在流失，軍方也開始坐不住。` },
 };
 
-const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS, energy: ENERGY_EVENTS, census: CENSUS_EVENTS, court: COURT_EVENTS, rebels: REBELS_EVENTS };
-const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS, energy: ENERGY_NEWS, census: CENSUS_NEWS, court: COURT_NEWS, rebels: REBELS_NEWS };
+export const PLAN_NAMES: Record<PlanType, string> = { epz: '加工出口區', park: '科學園區', heavy: '重化工業計畫', tariff: '關稅保護', transfer: '技術移轉協議', defense: '國防自主計畫' };
+export const PLAN_NOTES: Record<PlanType, string> = {
+  epz: '工廠搬進免稅的園區做外銷，半年後開始賺外匯。勞工多、罷工也多。',
+  park: '頭三年幾乎看不到成果，之後科技業越長越快；做完孵出一家民營的科技公司。',
+  heavy: '鋼鐵、造船、石化一起上，經濟衝得最快，冠軍企業也借得最兇；做完留下一家國營大廠。',
+  tariff: '進口貨課重稅，國庫有收入、本國企業長得快；兩年後受保護的企業變懶，經濟反而變差。',
+  transfer: `向關係 ${PARTNER_LINE} 以上的強權買技術，三年內科技業長得快。`,
+  defense: '自己造武器，十年才做完，留下一家國營的國防工業公司；軍備擴張開著時，整備與軍工業每月上升。',
+};
+export const DEVELOP_FLAG_NAMES: Record<DevelopFlag, string> = {
+  fair: '公平交易法', donation: '政治獻金法修正', limit: '銀行放款集中度限制', fdi: '外人投資條例', privatize: '國營事業民營化條例', sme: '中小企業發展條例', reformed: '財閥改革',
+};
+export const SECTOR_WORDS: Record<string, string> = { farm: '農業', factory: '製造業', tech: '科技業', service: '服務業' };
+export const DEVELOP_ACTION_TEXT: Record<DevelopAction, { name: string; note: string }> = {
+  plan: { name: '啟動計畫', note: `同時最多三項。支出在計畫期間每月從國庫扣，人力從農業慢慢移到要扶植的產業。` },
+  champion: { name: '扶植冠軍企業', note: `資本 −${DEVELOP_ACTIONS.champion.capital}、國庫 −${DEVELOP_ACTIONS.champion.treasury}，國營銀行貸款成立一家民間的冠軍企業，最多 ${MAX_CHAMPIONS} 家。規模到 ${CHAEBOL} 就成了財閥。` },
+  open: { name: '開放外資', note: `資本 −${DEVELOP_ACTIONS.open.capital}。${DEVELOP_ACTIONS.open.months / 12} 年內外資進來，經濟與科技業成長，冠軍企業長得慢、影響力下降。三年一次。` },
+  breakup: { name: '拆分財閥', note: '最大的財閥規模砍四成、影響力大降，銀行曝險也少一些。經濟小降，企業不滿，勞工、青年與中產支持。' },
+  deleverage: { name: '要求償債', note: `資本 −${DEVELOP_ACTIONS.deleverage.capital}。一年內冠軍企業每月還債，成長減半。一年半一次。` },
+};
+const championName = (s: GameState, e: DlcEvent) => s.ext?.develop?.champions.find((c) => String(c.id) === e.place)?.name ?? '那家財閥';
+const DEVELOP_EVENTS: Record<string, EventDef> = {
+  crash: {
+    kicker: '連鎖倒閉', sources: ['國庫紓困', '讓它們倒', '拆解重整'],
+    of: () => ({
+      title: '財閥一家接一家倒下', scene: 'crash', text: '一家財閥跳票，借錢給它的銀行馬上收緊銀根，另外幾家也周轉不靈。股市連續跌停，外資排隊匯出，銀行門口開始有人排隊領錢。',
+      choices: [{ label: '國庫紓困', note: '國庫大降，銀行曝險越大賠越多；信任下降、中產不滿。財閥都活下來，負債減輕，但之後借錢更大膽。' },
+        { label: '讓它們倒', note: '經濟與穩定下降，勞工與企業不滿。負債高的冠軍企業全部倒閉，銀行曝險大降。' },
+        { label: '拆解重整', note: `花政治資本，經濟、國庫下降，制衡小升，企業不滿。財閥規模砍半、影響力歸零，負債大減。` }],
+    }),
+  },
+  overheat: {
+    kicker: '景氣過熱', sources: ['主動降溫', '不理會', '政府出面擔保'],
+    of: (s) => ({
+      title: '央行的報告說：借太多了', scene: 'economy', text: `冠軍企業平均的負債越堆越高，銀行一大半的放款都在它們身上。經濟學家說這是景氣的尾聲：${s.ext?.develop ? '只要一次衰退，就可能一家拖垮一家。' : '要小心。'}`,
+      choices: [{ label: '主動降溫', note: '經濟小降、企業不滿。一年內冠軍企業每月還債。' }, { label: '不理會', note: '企業小升，風險還在。' }, { label: '政府出面擔保', note: '國庫小降，銀行曝險下降；但企業知道政府會救，之後借得更兇。' }],
+    }),
+  },
+  boom: {
+    kicker: '出口暢旺', sources: ['趁勢擴張', '存起來', '替工人加薪'],
+    of: () => ({
+      title: '貨櫃碼頭排滿了要出口的貨', scene: 'trade', text: '加工出口區的訂單接不完，工廠三班輪流趕工。外匯一直進來，商人說這是十年來最好的一年。',
+      choices: [{ label: '趁勢擴張', note: '經濟上升、企業小升，冠軍企業長大，物價也跟著上漲。' }, { label: '把外匯存起來', note: '國庫上升。' }, { label: '替工人加薪', note: '經濟小升，勞工支持、企業小降。' }],
+    }),
+  },
+  founder: {
+    kicker: '創辦人要保護', sources: ['給它關稅保護', '拒絕', '用出口目標交換'],
+    of: (s, e) => ({
+      title: `${championName(s, e)}的創辦人到總理府拍桌子`, scene: 'economy', text: `${championName(s, e)}的創辦人說外國貨太便宜，再不擋住，工廠就要關門裁員：「我們養活了幾萬個家庭，政府要站在哪一邊？」`,
+      choices: [{ label: '給它關稅保護', note: '企業支持、中產小降。開始一項關稅保護計畫（計畫滿了就讓它的影響力上升）。' }, { label: '拒絕', note: '企業不滿，這家財閥的影響力下降。' }, { label: '用出口目標交換', note: '花政治資本，經濟小升。達到出口目標才給優惠貸款，它的負債下降、規模變大。' }],
+    }),
+  },
+  strike: {
+    kicker: '加工區罷工', sources: ['調高基本工資', '派警察驅離', '勞資協商'],
+    of: () => ({
+      title: '加工出口區的女工走出工廠', scene: 'labor', text: '加工出口區的生產線一天站十二個小時，宿舍八個人一間。今天早上，幾千名工人沒有進廠，坐在園區大門口。',
+      choices: [{ label: '調高基本工資', note: '經濟小降，勞工支持、企業小降。' }, { label: '派警察驅離', note: '穩定與自由下降，勞工與青年不滿。' }, { label: '勞資協商', note: '花政治資本，勞工小升。' }],
+    }),
+  },
+  offer: {
+    kicker: '技術移轉提議', sources: ['接受', '討價還價', '婉拒'],
+    of: (_s, e) => ({
+      title: `${power(e.place)}願意轉移關鍵技術`, scene: 'trade', text: `${power(e.place)}的大使帶來一份提議：他們的大廠願意把生產技術教給我國的工程師，條件是我國的訂單優先給他們。其他強權會覺得我們選了邊。`,
+      choices: [{ label: '接受', note: `開始一項技術移轉協議。和${power(e.place)}的關係上升，和其他強權小降。` }, { label: '討價還價', note: `花政治資本，計畫的支出少一半，和${power(e.place)}的關係小升。` }, { label: '婉拒', note: `青年小降，和${power(e.place)}的關係小降。` }],
+    }),
+  },
+  donation: {
+    kicker: '獻金醜聞', sources: ['退回獻金', '否認', '徹查'],
+    of: (s, e) => ({
+      title: `${championName(s, e)}的秘密帳本流出`, scene: 'scandal', text: `週刊拿到一本帳本，上面記著${championName(s, e)}這幾年送給執政黨的錢，一筆一筆寫得很清楚。記者在總理府門口等著問：「這些錢換到了什麼？」`,
+      choices: [{ label: '退回獻金', note: '花政治資本，信任小升、企業小降，這家財閥的影響力下降。' }, { label: '否認', note: '信任下降；政黨對決開著時，醜聞熱度與在野黨的黑資料上升。' }, { label: '徹查', note: '制衡上升、信任小升、經濟小降，企業不滿。這家財閥的影響力大降。' }],
+    }),
+  },
+  crony: {
+    kicker: '親信把持國營事業', sources: ['撤換董事長', '讓他繼續做', '徹底查帳'],
+    of: (s, e) => ({
+      title: `${championName(s, e)}的新董事長是誰的人？`, scene: 'institution', text: `${championName(s, e)}的新董事長沒有經營過任何企業，卻是秘書室常客。上任三個月，他把工程都包給自己的朋友，還向國營銀行多借了一大筆錢。`,
+      choices: [{ label: '撤換董事長', note: '花政治資本，信任小升。' }, { label: '讓他繼續做', note: '企業小升，政治資本 +1；這家企業被親信把持，越借越多。' }, { label: '徹底查帳', note: '制衡小升、經濟小降，這家企業的負債下降。' }],
+    }),
+  },
+  restrict: {
+    kicker: '技術出口管制', sources: ['配合對方', '自己研發', '公開抗議'],
+    of: (_s, e) => ({
+      title: `${power(e.place)}禁止關鍵設備賣給我國`, scene: 'trade', text: `${power(e.place)}把我國列進技術出口管制名單，科學園區買不到最新的設備。他們說，除非我國調整外交立場。`,
+      choices: [{ label: '配合對方', note: `信任小降，和${power(e.place)}的關係上升；和它簽的技術移轉協議取消。` }, { label: '自己研發', note: '國庫下降、青年小升，科技業的計畫延後一年。' }, { label: '公開抗議', note: `和${power(e.place)}的關係下降，科技業的計畫延後半年。` }],
+    }),
+  },
+  spy: {
+    kicker: '經濟間諜', sources: ['驅逐出境', '吸收當雙面間諜', '低調處理'],
+    of: (_s, e) => ({
+      title: '調查局在科學園區抓到一名工程師', scene: 'surveillance', text: `一名工程師把晶片的設計圖存進隨身碟，準備交給${power(e.place)}的商務人員。調查局在停車場把兩個人都攔了下來。`,
+      choices: [{ label: '驅逐出境', note: `人民小升，和${power(e.place)}的關係下降。` }, { label: '吸收當雙面間諜', note: '花政治資本，企業小降；情報局的能力上升。' }, { label: '低調處理', note: '信任小降，技術外流：科技業的計畫延後半年，科技業的冠軍企業變小。' }],
+    }),
+  },
+  attack: {
+    kicker: '在野黨打財閥', sources: ['推動財閥改革', '替財閥辯護', '反過來攻擊在野黨'],
+    of: () => ({
+      title: '在野黨說：這個國家是財閥的', scene: 'vote', text: '最大在野黨把財閥的捐款明細印成傳單，貼滿大學校園：「財閥賺走了成長，你們只拿到房租。」年輕人轉貼得很兇。',
+      choices: [{ label: '推動財閥改革', note: '信任小升、青年小升，企業不滿。所有財閥的影響力下降，企業捐款不再那麼集中。' }, { label: '替財閥辯護', note: '企業小升，青年與勞工不滿；醜聞熱度上升。' }, { label: '反過來攻擊在野黨', note: '花政治資本，信任小降，搶回一些經濟議題。' }],
+    }),
+  },
+};
+const DEVELOP_NEWS: Record<string, NewsDef> = {
+  'plan-done': { title: '發展計畫完成', good: true, scene: 'economy', text: (n) => `${PLAN_NAMES[n as PlanType] ?? '發展計畫'}全部完成，留下的產業基礎會一直帶動經濟。` },
+  founded: { title: '新的冠軍企業', good: true, scene: 'economy', text: (n) => `計畫完成後成立了${n || '一家新公司'}，由國營銀行提供貸款。` },
+  chaebol: { title: '冠軍企業成了財閥', good: false, scene: 'economy', text: (n) => `${n || '一家冠軍企業'}的規模大到從銀行到國會都要看它的臉色。它會捐獻金、會遊說，也會越借越多。` },
+  donate: { title: '財閥的政治獻金', good: true, scene: 'economy', text: (n) => `${n || '一家財閥'}今年又捐了一大筆政治獻金。政治資本 +1。` },
+  crash: { title: '財閥連鎖倒閉', good: false, scene: 'crash', text: () => '負債最高的財閥跳票，銀行收緊銀根，其他財閥跟著周轉不靈。經濟、國庫與信任一起往下掉。' },
+};
+
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS, energy: ENERGY_EVENTS, census: CENSUS_EVENTS, court: COURT_EVENTS, rebels: REBELS_EVENTS, develop: DEVELOP_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS, energy: ENERGY_NEWS, census: CENSUS_NEWS, court: COURT_NEWS, rebels: REBELS_NEWS, develop: DEVELOP_NEWS };
 
 /** 事件的小標。 */
 export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
@@ -1498,6 +1608,10 @@ const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
     held: '叛軍占據的國土', splinter: '分裂派系', collapse: '國家崩解', defeated: '打散叛軍', peace: '內戰結束', referendum: '和平協議公投通過', reintegrate: '重返社會計畫',
     ceasefire: '停火', 'talks-failed': '停火提議被拒絕', rescued: '人質營救成功', 'rescue-failed': '人質營救失敗',
     ...Object.fromEntries(Object.entries(REBEL_ACTION_TEXT).map(([id, t]) => [id, t.name])),
+  },
+  develop: {
+    growth: '發展計畫與冠軍企業', heavy: '重化工業計畫', tariff: '關稅保護', concentration: '財閥集中', crash: '財閥連鎖倒閉', bailout: '紓困接下呆帳',
+    ...Object.fromEntries(Object.entries(DEVELOP_ACTION_TEXT).map(([id, t]) => [id, t.name])),
   },
   office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
 };
@@ -1560,6 +1674,11 @@ const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
     offensive: ['counter', 'hold', 'talks'], massacre: ['prosecute', 'cover', 'blame'], kidnap: ['ransom', 'rescue', 'refuse'], violation: ['restrain', 'retaliate', 'monitors'],
     splinter: ['continue', 'pause', 'joint'], deal: ['referendum', 'congress', 'more'], rejected: ['revise', 'renegotiate', 'abandon'], newfront: ['crackdown', 'autonomy', 'ignore'],
     capture: ['trial', 'kill', 'trade'], foreignarms: ['protest', 'expose', 'absorb'], truth: ['commission', 'blanket', 'refuse'], amnestycourt: ['comply', 'amend', 'ignore'],
+  },
+  develop: {
+    crash: ['bailout', 'fail', 'breakup'], overheat: ['cool', 'ignore', 'guarantee'], boom: ['ride', 'save', 'wages'], founder: ['grant', 'refuse', 'trade'],
+    strike: ['raise', 'police', 'talks'], offer: ['accept', 'bargain', 'decline'], donation: ['return', 'deny', 'probe'], crony: ['fire', 'keep', 'audit'],
+    restrict: ['comply', 'domestic', 'protest'], spy: ['expel', 'turn', 'quiet'], attack: ['reform', 'defend', 'counter'],
   },
   office: {
     tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],

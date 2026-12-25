@@ -22,7 +22,7 @@ import type { NetView } from './net';
 import { STORY_TEXT } from './story-events';
 import { historyKicker } from './history-text';
 import { dlcKicker } from './dlc-text';
-import { bankPanel, censusPanel, courtPanel, culturePanel, energyPanel, intelPanel, localPanel, officePanel, rivalryPanel } from './dlc-panels';
+import { bankPanel, censusPanel, courtPanel, culturePanel, developPanel, energyPanel, intelPanel, localPanel, officePanel, rivalryPanel } from './dlc-panels';
 import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
 
 export type Tab = 'net' | 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
@@ -427,7 +427,7 @@ export function deskView(desk: Desk): HTMLElement {
     ...(isCampaign(state) ? { war: h('div', null, campaignPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district), state.ext?.local && localPanel(state, desk.update)) } : {}),
     ...(state.politics ? { net: h('div', null, netPanel(state, view, picked, desk.update, toggle)) } : {}),
     bills: billsPanel(desk, picked, toggle),
-    parliament, ...(state.politics ? { economy: h('div', null, economyPanel(state, desk.update), state.ext?.bank && bankPanel(state, desk.update), state.ext?.energy && energyPanel(state, desk.update)), world: h('div', null, worldPanel(state, desk.update)),
+    parliament, ...(state.politics ? { economy: h('div', null, economyPanel(state, desk.update), state.ext?.bank && bankPanel(state, desk.update), state.ext?.energy && energyPanel(state, desk.update), state.ext?.develop && developPanel(state, desk.update)), world: h('div', null, worldPanel(state, desk.update)),
       // 競選期已經有選戰地圖，不再放第二張。
       ...(isCampaign(state) ? {} : { regions: h('div', null, regionPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district), state.ext?.local && localPanel(state, desk.update)) }) } : {}), society: h('div', null, societyPanel(desk), state.ext?.culture && culturePanel(state, desk.update), state.ext?.census && censusPanel(state, desk.update)),
     ...(state.politics ? { cabinet: h('div', null, cabinetPanel(desk)) } : {}),

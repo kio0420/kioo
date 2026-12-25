@@ -240,6 +240,16 @@ function isExt(v: unknown): boolean {
     && listOf(rb.fronts, (f) => isDict(f) && isStr(f.id) && isNum(f.control) && isNum(f.since)) && ['free', 'jailed', 'dead'].includes(rb.leader as string)
     && (rb.peace === null || isPeace(rb.peace)) && (rb.ended === null || isNum(rb.ended)) && (rb.last === null || (isDict(rb.last) && isStr(rb.last.id) && isNum(rb.last.month)))
     && isDict(rb.until) && isNumbers(rb.until) && listOf(rb.used, isStr) && isDict(rb.flags))) return false;
+  const dv = v.develop;
+  const PLAN_IDS = ['epz', 'park', 'heavy', 'tariff', 'transfer', 'defense'];
+  const SECTOR_IDS = ['farm', 'factory', 'tech', 'service'];
+  if (dv !== undefined && !(isDict(dv) && [dv.next, dv.exposure, dv.crashes, dv.crashed].every(isNum) && typeof dv.hazard === 'boolean' && listOf(dv.trail, isNum)
+    && isDict(dv.done) && isNumbers(dv.done) && Object.keys(dv.done).every((k) => PLAN_IDS.includes(k))
+    && listOf(dv.plans, (p) => isDict(p) && PLAN_IDS.includes(p.type as string) && [p.start, p.due, p.monthly].every(isNum) && SECTOR_IDS.includes(p.sector as string)
+      && ['player', 'card', 'event'].includes(p.by as string) && (p.partner === undefined || POWERS.some((x) => x === p.partner)))
+    && listOf(dv.champions, (c) => isDict(c) && isStr(c.name) && [c.id, c.size, c.debt, c.clout, c.since, c.gave].every(isNum) && SECTOR_IDS.includes(c.sector as string)
+      && typeof c.soe === 'boolean' && typeof c.crony === 'boolean')
+    && isDict(dv.until) && isNumbers(dv.until) && listOf(dv.used, isStr) && isDict(dv.flags))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))

@@ -254,6 +254,16 @@ export interface DlcAct {
   splinter?: number;
   rebelFlag?: RebelFlag;
   rebelNeed?: RebelNeed;
+  /** 發展型國家：啟動一項發展計畫、扶植一家冠軍企業（哪個產業）；所有冠軍企業的規模、負債、政治影響力、銀行曝險的加減；所有計畫提早幾個月完成；施行期間的旗標；只在符合條件時出現 */
+  planStart?: PlanType;
+  newChampion?: SectorId;
+  champSize?: number;
+  champDebt?: number;
+  champClout?: number;
+  bankExposure?: number;
+  planRush?: number;
+  developFlag?: DevelopFlag;
+  developNeed?: DevelopNeed;
 }
 /** 四種移民配額：工作簽證、技術移民、移工、難民。 */
 export type QuotaType = 'work' | 'skilled' | 'guest' | 'refugee';
@@ -325,6 +335,39 @@ export interface CensusState {
   until: Record<string, number>;
   used: string[];
   flags: Partial<Record<CensusFlag, string>>;
+}
+/** 六種發展計畫：加工出口區、科學園區、重化工業、關稅保護、技術移轉、國防自主。 */
+export type PlanType = 'epz' | 'park' | 'heavy' | 'tariff' | 'transfer' | 'defense';
+export type DevelopFlag = 'fair' | 'donation' | 'limit' | 'fdi' | 'privatize' | 'sme' | 'reformed';
+export type DevelopNeed = 'plan' | 'slot' | 'champion' | 'room' | 'chaebol' | 'debt' | 'exposure' | 'tech' | 'soe' | 'crony' | 'partner' | 'fragile';
+export type DevelopAction = 'plan' | 'champion' | 'open' | 'breakup' | 'deleverage';
+/** 一項多年期的發展計畫：start 開始、due 完成的月份，monthly 是每月的國庫支出（負的是收入），sector 是它扶植的產業；partner 是技術移轉的對象。 */
+export interface DevPlan { type: PlanType; start: number; due: number; monthly: number; sector: SectorId; by: 'player' | 'card' | 'event'; partner?: PowerId }
+/**
+ * 一家國家冠軍企業（虛構的名字）：size 規模、debt 負債程度、clout 政治影響力，都是 0 到 100；規模到 CHAEBOL 以上就是財閥。
+ * soe 是國營，crony 是被親信把持；since 是成立的月份，gave 是上次政治獻金的月份。
+ */
+export interface Champion { id: number; name: string; sector: SectorId; size: number; debt: number; clout: number; soe: boolean; crony: boolean; since: number; gave: number }
+/** 發展型國家 DLC 的狀態。 */
+export interface DevelopState {
+  plans: DevPlan[];
+  champions: Champion[];
+  /** 下一家冠軍企業的編號 */
+  next: number;
+  /** 銀行體系借給冠軍企業的曝險 0 到 100 */
+  exposure: number;
+  /** 完成過的計畫，每種幾次：留下長期的產業基礎 */
+  done: Partial<Record<PlanType, number>>;
+  /** 最近七個月的經濟，用來看景氣是不是在轉壞 */
+  trail: number[];
+  /** 連鎖倒閉發生過幾次、上一次的月份 */
+  crashes: number;
+  crashed: number;
+  /** 紓困過：之後借錢更大膽 */
+  hazard: boolean;
+  until: Record<string, number>;
+  used: string[];
+  flags: Partial<Record<DevelopFlag, string>>;
 }
 export type RebelFlag = 'terror' | 'martial' | 'land' | 'militia' | 'border' | 'amnesty' | 'reintegrate' | 'party' | 'develop' | 'joint' | 'monitors' | 'reparation' | 'entrench' | 'total' | 'autonomy' | 'villages' | 'truth';
 export type RebelNeed = 'front' | 'fighting' | 'bigFront' | 'leader' | 'ceasefire' | 'peace' | 'agreement' | 'disarm' | 'harm' | 'foreign';
@@ -863,6 +906,7 @@ export interface DlcState {
   census?: CensusState;
   court?: CourtState;
   rebels?: RebelState;
+  develop?: DevelopState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
@@ -870,9 +914,9 @@ export interface DlcState {
  * softPower 軟實力、transparency 情報透明度、dirt 黑資料、war 戰爭狀態、weariness 厭戰、attack 在野黨攻勢、
  * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險、secession 分離運動武裝化的風險、reserves 外匯存底、inflationRisk 物價失控的風險、
  * power 備轉容量率、fuelImport 進口燃料發電的占比、workforce 勞動力（開局 100）、aging 長者占總人口的 %、courtLegit 法院公信力、
- * rebelControl 叛軍控制的國土（占全國選票比例的 %）。
+ * rebelControl 叛軍控制的國土（占全國選票比例的 %）、chaebol 財閥集中度。
  */
-export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk' | 'power' | 'fuelImport' | 'workforce' | 'aging' | 'courtLegit' | 'rebelControl';
+export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk' | 'power' | 'fuelImport' | 'workforce' | 'aging' | 'courtLegit' | 'rebelControl' | 'chaebol';
 
 export interface GroupState {
   /** 人口占比（%），六個群體合計 100 */
@@ -981,8 +1025,8 @@ export interface Charter {
   /** 有公投與罷免制度 */
   direct: boolean;
 }
-/** 十二個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
-export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank' | 'energy' | 'census' | 'court' | 'rebels';
+/** 十四個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
+export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank' | 'energy' | 'census' | 'court' | 'rebels' | 'develop';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {

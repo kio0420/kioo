@@ -196,6 +196,8 @@ const COVER: Record<DlcId, string> = {
   court: `<path d="M310 160v-4h40v4Z" fill="#cbbd9d"/><path d="M308 142l22-11 22 11Z" fill="#e6dabf"/><path d="M310 142h40v2h-40Z" fill="#cbbd9d"/>${[314, 322, 330, 338, 346].map((x) => `<rect x="${x - 1.5}" y="144" width="3" height="12" fill="#efe6cf"/>`).join('')}<path d="M330 131v-9" stroke="#e0b13a" stroke-width="1.4"/><g class="cover-balance" style="transform-origin:330px 122px"><path d="M320 122h20" stroke="#e0b13a" stroke-width="1.4"/><path d="M320 122l-3.5 6h7ZM340 122l-3.5 6h7Z" fill="#e0b13a"/></g>`,
   // 13 內戰與和平進程：一隻白鴿慢慢飛過天空，翅膀上下拍
   rebels: '<g class="cover-dove"><g class="cover-flap" style="transform-origin:0 18px"><path d="M0 18q-4-9-11-10q4 6 3 11Z" fill="#f4f6fa"/></g><path d="M-9 18q6-4 14-1q3 1 6-1l2 1-3 2q-7 4-15 2Z" fill="#ffffff"/><path d="M11 17l3 0-3 1.4Z" fill="#e0b13a"/><path d="M-9 18l-5-2 1 3Z" fill="#e8ecf3"/></g>',
+  // 14 發展型國家：左邊一座工廠，兩根煙囪輪流冒出一團團白煙
+  develop: `<path d="M96 160v-18l10 6v-6l10 6v-6l10 6v12Z" fill="#8c96aa"/><rect x="100" y="124" width="4" height="20" fill="#a8b0c0"/><rect x="110" y="130" width="4" height="14" fill="#a8b0c0"/>${[[102, 122, 0], [112, 128, 1.4]].map(([x, y, d]) => `<circle class="cover-puff" style="animation-delay:-${d}s;transform-origin:${x}px ${y}px" cx="${x}" cy="${y}" r="3.4" fill="#eef1f6"/>`).join('')}<path d="M99 154h4v3h-4ZM109 154h4v3h-4ZM119 154h4v3h-4Z" fill="#ffd777"/>`,
 };
 
 /** 依勾選的 DLC 疊上封面圖層，順序固定。 */
