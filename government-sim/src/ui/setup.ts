@@ -90,7 +90,10 @@ const DLC_LINES: Record<DlcId, string> = {
   rivalry: '最大在野黨整個任期都在跟你鬥，而且會學你的打法。',
   intel: '看得更清楚，但報告不一定對，局長也不一定忠誠。',
   office: '繞過內閣和國會直接辦事，效率高，但制衡和怨氣都在累積。',
+  local: '讓步太快，其他地方跟著要；壓得太久，怨氣會變成武裝。',
 };
+/** DLC 的個數寫成中文數字，加了新的 DLC 不用改說明文字。 */
+const COUNT = ['零', '一', '兩', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
 /** 新增政黨時依序挑還沒用過的顏色 */
 const PALETTE = ['#3c6cc0', '#c07f25', '#2f927c', '#d9534f', '#6d778c', '#8e3a9a', '#d6a52c', '#4a3b2f'];
 const isSplitGroup = (g: GroupId) => g === 'military' || g === 'civil';
@@ -431,7 +434,7 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
     onclick: () => { blind = !blind; blindSwitch.setAttribute('aria-checked', String(blind)); blindSwitch.textContent = blind ? '開啟' : '關閉'; },
   }, '關閉');
 
-  const ENDS = { complete: '完成兩屆任期', defeat: '敗選下台', bankrupt: '讓國家破產', coup: '被政變推翻', revolution: '被革命推翻', ousted: '因醜聞被迫下台', surrender: '戰敗投降' };
+  const ENDS = { complete: '完成兩屆任期', defeat: '敗選下台', bankrupt: '讓國家破產', coup: '被政變推翻', revolution: '被革命推翻', ousted: '因醜聞被迫下台', surrender: '戰敗投降', breakup: '讓國家分裂' };
   const heirSwitch = h('button', {
     type: 'button', class: 'switch', role: 'switch', id: 'inherit', 'aria-checked': 'false', 'aria-label': '接手上一局的國家',
     onclick: () => { inheriting = !inheriting; heirSwitch.setAttribute('aria-checked', String(inheriting)); heirSwitch.textContent = inheriting ? '開啟' : '關閉'; drawNation(); drawCabinet(); },
@@ -464,7 +467,7 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
     h('div', { class: 'step-page' },
       h('section', { class: 'sheet' }, h('h2', null, '選 DLC'),
         h('p', { class: 'hint' }, PLAYABLE_DLC.length === DLC_IDS.length
-          ? '七個 DLC 都可以玩了。每個都能單獨開關，開得越多，DLC 之間的聯動事件越多；每多選一個，封面就多一樣東西。'
+          ? `${COUNT[DLC_IDS.length] ?? DLC_IDS.length}個 DLC 都可以玩了。每個都能單獨開關，開得越多，DLC 之間的聯動事件越多；每多選一個，封面就多一樣東西。`
           : `每個 DLC 都能單獨開關，每多選一個，封面就多一樣東西。現在可以玩的是${PLAYABLE_DLC.map((x) => `「${DLC_NAMES[x]}」`).join('、')}，其他的還在製作：勾選會記進存檔、改變封面，遊戲內容還不會變。`),
         cover, h('div', { class: 'chips', role: 'group', 'aria-label': 'DLC 組合' }, dlcPresetButtons), dlcHint,
         h('div', { class: 'options dlc-list', role: 'group', 'aria-label': 'DLC' }, dlcButtons))),

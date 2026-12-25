@@ -1,5 +1,5 @@
-import { dip } from '../engine';
-import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork } from '../engine';
+import { districtName, dip, partySeats } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag } from '../engine';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
 
@@ -738,8 +738,113 @@ const OFFICE_NEWS: Record<string, NewsDef> = {
   'impeach-failed': { title: '彈劾案沒有通過', good: true, scene: 'vote', text: () => '國會的彈劾案差幾票沒有過，你保住了位子，但秘書室的事還沒結束。' },
 };
 
-const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS };
-const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS };
+export const LOCAL_FLAG_NAMES: Record<LocalFlag, string> = {
+  charter: '地方制度法', equalize: '財政均衡法', bilingual: '地方語言平等法', clarity: '公投明確法', police: '中央警力進駐', senate: '地方代表院',
+  ban: '分離主義政黨禁令', dialogue: '和平對話機制', transfer: '中央補助換忠誠', federal: '聯邦制憲改',
+};
+export const AUTONOMY_NAMES = ['沒有自治', '下放權力', '特別自治法', '聯邦地位'];
+export const LOCAL_ACTION_TEXT: Record<LocalAction, { name: string; note: string }> = {
+  devolve: { name: '下放權力', note: '資本 −2、國庫 −1。要求下降，其他地方會跟著要。' },
+  fund: { name: '財政分成', note: '資本 −1，之後每月國庫小降。要求下降。' },
+  allow: { name: '准許公投', note: '資本 −1，三個月後開票，可能失去這一區。' },
+  refuse: { name: '拒絕公投', note: '信任 −1。要求下降，但怨氣與認同上升。' },
+  seize: { name: '中央接管', note: '資本 −3、自由與制衡 −3。接管一年，怨氣大增，其他地方的認同也上升。' },
+};
+const place = (s: GameState, e: DlcEvent) => districtName(s, e.place) || '這個地方';
+const LOCAL_EVENTS: Record<string, EventDef> = {
+  demand: {
+    kicker: '公投要求', sources: ['准許獨立公投', '拒絕獨立公投', '和地方談判'],
+    of: (s, e) => ({
+      title: `${place(s, e)}要求舉行獨立公投`, scene: 'vote', text: `${place(s, e)}的議會通過決議，要求中央在一年內同意舉行獨立公投。地方首長說：「讓人民自己決定。」`,
+      choices: [{ label: '准許公投', note: '三個月後開票。其他地方也會想要。' }, { label: '拒絕', note: '信任小降，要求暫時下降，但怨氣與認同上升。' }, { label: '談判，多給一點自治', note: '花政治資本與國庫，自治升一級，要求大降。其他地方會跟著要。' }],
+    }),
+  },
+  campaign: {
+    kicker: '公投造勢', sources: ['承諾更多自治', '警告獨立的代價', '保持中立'],
+    of: (s, e) => ({
+      title: `${place(s, e)}下個月開票`, scene: 'vote', text: `${place(s, e)}的獨立公投下個月開票，兩邊的看板掛滿每一條街。中央要不要出手？`,
+      choices: [{ label: '承諾更多自治', note: '贊成獨立的票少一些，自治馬上升一級。' }, { label: '警告獨立的代價', note: '贊成獨立的票少一點，但怨氣上升，信任小降。' }, { label: '保持中立', note: '制衡小升。' }],
+    }),
+  },
+  declare: {
+    kicker: '片面宣布獨立', sources: ['逮捕地方首長', '改為准許公投', '不理會獨立宣言'],
+    of: (s, e) => ({
+      title: `${place(s, e)}片面宣布獨立`, scene: 'protest', text: `中央已經拒絕過好幾次，${place(s, e)}的地方首長在議會宣讀獨立宣言，群眾在廣場上升起地方旗。`,
+      choices: [{ label: '逮捕首長並接管', note: '自由與制衡下降，接管半年，怨氣與武裝化的風險大增。' }, { label: '改為准許公投', note: '兩個月後開票。' }, { label: '不理會', note: '信任下降，要求與認同上升。' }],
+    }),
+  },
+  protest: {
+    kicker: '地方抗議', sources: ['派警察驅離', '和抗議者對話', '不理會抗議'],
+    of: (s, e) => ({
+      title: `${place(s, e)}的群眾包圍中央機關`, scene: 'protest', text: `${place(s, e)}的人覺得一再被拒絕，幾萬人包圍中央派駐的辦公室，要求道歉。`,
+      choices: [{ label: '派警察驅離', note: '自由下降，怨氣與武裝化的風險上升。' }, { label: '對話', note: '花一點政治資本，怨氣下降，信任小升。' }, { label: '不理會', note: '穩定下降。' }],
+    }),
+  },
+  peace: {
+    kicker: '和平協議', sources: ['簽和平協議', '拒絕和平協議'],
+    of: () => ({
+      title: '地下組織提議停火', scene: 'institution', text: '開始有人在夜裡炸變電箱。一個地下組織透過中間人傳話：給我們的地方特別自治，我們就停火。',
+      choices: [{ label: '簽協議', note: '花國庫，軍公教不滿；怨氣最深的地方得到特別自治，武裝化的風險大降。' }, { label: '拒絕', note: '穩定小降，風險再升。' }],
+    }),
+  },
+  language: {
+    kicker: '語言地位', sources: ['給地方語言官方地位', '拒絕地方語言官方地位'],
+    of: (s, e) => ({
+      title: `${place(s, e)}要讓地方語言成為官方語言`, scene: 'classroom', text: `${place(s, e)}的議會希望公文、法院和學校都能用地方的語言，不只用國語。`,
+      choices: [{ label: '同意', note: '農村小升，怨氣與要求下降，認同小升。' }, { label: '拒絕', note: '軍公教小升，怨氣與要求上升。' }],
+    }),
+  },
+  clarity: {
+    kicker: '公投之後', sources: ['制定公投明確法', '不立法'],
+    of: (s, e) => ({
+      title: `${place(s, e)}差一點就獨立了`, scene: 'court', text: `${place(s, e)}的公投以些微差距沒有過。國會有人提議立法：以後的公投題目要清楚、門檻要更高，而且三年內不能再辦。`,
+      choices: [{ label: '立法', note: '制衡小升，各地三年內不再要求公投，要求下降。' }, { label: '不立法', note: '信任小升。' }],
+    }),
+  },
+  schools: {
+    kicker: '學校用哪種語言', sources: ['學校只教國語', '學校雙語教學'],
+    of: () => ({
+      title: '學校該用哪一種語言上課', scene: 'classroom', text: '文化部想統一課本，有地方認同的選區則要求學校用地方語言上課。兩邊的家長都在連署。',
+      choices: [{ label: '只教國語', note: '軍公教小升，地方的認同與怨氣上升，文化反彈上升。' }, { label: '雙語教學', note: '花一點國庫，地方的怨氣與要求下降，政府的文化立場往多元移一點。' }],
+    }),
+  },
+  surveil: {
+    kicker: '監控分離運動', sources: ['准許監控分離運動', '不准監控分離運動'],
+    of: () => ({
+      title: '情報局想監控分離運動', scene: 'surveillance', text: '情報局長說，幾個地方政黨的幹部和外國有聯繫。他想監聽他們一年。',
+      choices: [{ label: '准許', note: '自由小降，一年內各地的認同長得慢，情報局的曝光風險上升。' }, { label: '不准', note: '制衡小升。' }],
+    }),
+  },
+  courted: {
+    kicker: '強權插手', sources: ['抗議強權插手', '不回應強權'],
+    of: (s, e) => (s.ext?.local?.left.length
+      ? {
+        title: `${power(e.place)}承認了獨立的新國家`, scene: 'trade', text: `剛獨立出去的地方，第一個建交的就是${power(e.place)}。它的大使說：「這是人民的選擇。」`,
+        choices: [{ label: '強烈抗議', note: `和${power(e.place)}的關係大降，國際聲望小升，軍公教小升。` }, { label: '不回應', note: '信任小降，國際聲望下降，各地的認同與要求上升。' }],
+      }
+      : {
+        title: `${power(e.place)}接見分離運動的領袖`, scene: 'trade', text: `${power(e.place)}的外交部長公開接見我國一個地方政黨的主席，還說「尊重各地人民的意願」。`,
+        choices: [{ label: '抗議', note: `和${power(e.place)}的關係下降，國際聲望小升，軍公教小升。` }, { label: '不回應', note: '信任小降，國際聲望下降，各地的認同與要求上升。' }],
+      }),
+  },
+  kingmaker: {
+    kicker: '關鍵少數', sources: ['地方政黨入閣', '不和地方政黨合作'],
+    of: (s) => ({
+      title: '地方自治聯盟想談條件', scene: 'vote', text: `執政陣營差幾席才過半。地方自治聯盟的 ${s.ext?.local ? partySeats(s) : 0} 席可以補上，條件是給它的地方更多自治。`,
+      choices: [{ label: '請它入閣', note: '地方自治聯盟加入執政聯盟，要求最高的地方自治升一級，其他地方會跟著要。制衡小降。' }, { label: '不合作', note: '各地的要求上升。' }],
+    }),
+  },
+};
+const LOCAL_NEWS: Record<string, NewsDef> = {
+  left: { title: '一個地方獨立了', good: false, scene: 'protest', text: (n) => `${n}的公投過了。它宣布獨立，不再是國家的一部分，其他地方的要求跟著升高。` },
+  stayed: { title: '公投結果：留下來', good: true, scene: 'vote', text: (n) => { const [name, yes] = n.split('|'); return `${name}的獨立公投沒有過，贊成獨立的票約 ${yes}%。這一代人應該不會再要求公投了。`; } },
+  breakup: { title: '國家分裂', good: false, scene: 'protest', text: (n) => `${n}也獨立了，國家只剩下原來的一部分。` },
+  'takeover-end': { title: '中央接管結束', good: true, scene: 'institution', text: (n) => `${n}的中央接管結束，地方政府恢復運作。` },
+  'party-left': { title: '地方政黨退出執政聯盟', good: false, scene: 'vote', text: (n) => `地方自治聯盟不滿中央的做法，帶著 ${n} 席退出執政聯盟。` },
+};
+
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS };
 
 /** 事件的小標。 */
 export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
@@ -769,6 +874,10 @@ const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
     'attack-issue': '在野黨拉高它的議題', underground: '在野黨轉入地下', fundraise: '黨庫募款', hearing: '國會質詢',
   },
   culture: { identity: '文化認同', works: '文化工程經費', truth: '真相調查', museum: '國家歷史博物館', film: '國際影視補助', media: '公共媒體重整', language: '語言政策' },
+  local: {
+    left: '失去一個地方', share: '財政分成', demand: '地方的要求', takeover: '中央接管', unrest: '分離運動武裝化',
+    ...Object.fromEntries(Object.entries(LOCAL_ACTION_TEXT).map(([id, t]) => [id, t.name])),
+  },
   office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
 };
 /** 每個事件的選項 id，順序和 src/engine/dlc/ 的模組相同，用來找來源的名稱。 */
@@ -800,6 +909,11 @@ const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
   culture: {
     textbook: ['hold', 'soften', 'consult'], exhibit: ['defend', 'revise'], statue: ['move', 'keep', 'park'], kulturkampf: ['pause', 'press'], reckoning: ['repeal', 'keep'],
     football: ['calm', 'stoke'], cyberstatue: ['attribute', 'quiet'], defenseed: ['adopt', 'decline'], textbookwar: ['defend', 'freeze'], festival: ['fund', 'skip'],
+  },
+  local: {
+    demand: ['allow', 'refuse', 'negotiate'], campaign: ['pledge', 'scare', 'neutral'], declare: ['arrest', 'allow', 'ignore'], protest: ['police', 'talk', 'ignore'],
+    peace: ['deal', 'refuse'], language: ['grant', 'refuse'], clarity: ['law', 'leave'], schools: ['national', 'bilingual'], surveil: ['approve', 'decline'],
+    courted: ['protest', 'ignore'], kingmaker: ['deal', 'refuse'],
   },
   office: {
     tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],

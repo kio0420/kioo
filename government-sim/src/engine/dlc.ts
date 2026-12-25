@@ -1,14 +1,14 @@
 import type { DlcId } from './types';
 
 /**
- * 七個 DLC（設計見「政府模擬器 六大 DLC 設計初稿」）。開局第四步勾選，每個 DLC 在 src/engine/dlc/ 有一個檔案。
+ * 八個 DLC（設計見「政府模擬器 六大 DLC 設計初稿」與「DLC/劇本提案」）。開局第四步勾選，每個 DLC 在 src/engine/dlc/ 有一個檔案。
  * 還沒做好的 DLC 只記進存檔、改變封面。
  */
-export const DLC_IDS: DlcId[] = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office'];
+export const DLC_IDS: DlcId[] = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local'];
 /** 已經可以玩的 DLC。 */
-export const PLAYABLE_DLC: DlcId[] = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office'];
-/** 每月結算的順序：情報最先，因為它決定其他 DLC 看得到多少；政黨最後，因為它要讀所有變化來出招。 */
-export const DLC_ORDER: DlcId[] = ['office', 'intel', 'diplomacy', 'arms', 'war', 'culture', 'rivalry'];
+export const PLAYABLE_DLC: DlcId[] = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local'];
+/** 每月結算的順序：情報最先，因為它決定其他 DLC 看得到多少；地方分權在文化之後，因為它讀凝聚度；政黨最後，因為它要讀所有變化來出招。 */
+export const DLC_ORDER: DlcId[] = ['office', 'intel', 'diplomacy', 'arms', 'war', 'culture', 'local', 'rivalry'];
 
 /** 這一局有沒有開這個 DLC。只有政治模式、而且已經做好的 DLC 才算。 */
 export const dlcOn = (state: { politics: unknown; dlc?: DlcId[] }, id: DlcId) => state.politics !== null && Boolean(state.dlc?.includes(id)) && PLAYABLE_DLC.includes(id);
@@ -17,7 +17,7 @@ export const dlcOn = (state: { politics: unknown; dlc?: DlcId[] }, id: DlcId) =>
 export const DLC_PRESETS: Record<'all' | 'world' | 'home', DlcId[]> = {
   all: [...DLC_IDS],
   world: ['diplomacy', 'war', 'arms', 'intel'],
-  home: ['culture', 'rivalry', 'office'],
+  home: ['culture', 'rivalry', 'office', 'local'],
 };
 
 /** 每張 DLC 卡建議搭配的 DLC：兩個都開才會出現的聯動事件最多的組合。 */
@@ -25,8 +25,9 @@ export const DLC_PAIRS: Record<DlcId, DlcId[]> = {
   diplomacy: ['intel', 'war'],
   war: ['arms', 'diplomacy'],
   arms: ['war', 'intel'],
-  culture: ['rivalry', 'office'],
+  culture: ['rivalry', 'local'],
   rivalry: ['culture', 'intel'],
   intel: ['office', 'diplomacy'],
   office: ['intel', 'rivalry'],
+  local: ['culture', 'rivalry'],
 };

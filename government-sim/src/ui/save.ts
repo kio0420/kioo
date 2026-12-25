@@ -155,7 +155,7 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && listOf(v.eventModifiers, (x) => isDict(x) && isStr(x.tag) && isNum(x.multiplier) && isNum(x.until))
     && knownIds(v.passedLaws) && knownIds(v.proposals) && isDict(v.cooldown) && Object.values(v.cooldown).every(isNum)
     && isNum(v.lastElection) && (v.electionMonth === null || isNum(v.electionMonth)) && isNum(v.electionPenalty)
-    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'bankrupt' || v.outcome === 'revolution' || v.outcome === 'coup' || v.outcome === 'complete' || v.outcome === 'ousted' || v.outcome === 'surrender')
+    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'bankrupt' || v.outcome === 'revolution' || v.outcome === 'coup' || v.outcome === 'complete' || v.outcome === 'ousted' || v.outcome === 'surrender' || v.outcome === 'breakup')
     && listOf(v.history, (x) => isDict(x) && isNum(x.month) && listOf(x.picks, isStr) && isNum(x.support)
       && isDict(x.stats) && Object.values(x.stats).every(isNum) && listOf(x.rejected, isStr) && listOf(x.decisions, isStr)
       && listOf(x.news, isNews) && (x.election === undefined || (isDict(x.election) && typeof x.election.won === 'boolean' && isNum(x.election.share))))
@@ -203,6 +203,10 @@ function isExt(v: unknown): boolean {
     && isDict(c.groups) && Object.values(c.groups).every((x) => isDict(x) && isNum(x.old) && isNum(x.young)) && isDict(c.flags)
     && listOf(c.pushes, (p) => isDict(p) && isNum(p.month) && isNum(p.dir) && isNum(p.force))
     && listOf(c.works, (w) => isDict(w) && isStr(w.id) && isNum(w.start) && isNum(w.due)))) return false;
+  const l = v.local;
+  if (l !== undefined && !(isDict(l) && listOf(l.left, isStr) && isStr(l.party) && [l.unrest, l.seen, l.watched, l.since].every(isNum) && listOf(l.used, isStr) && isDict(l.flags)
+    && listOf(l.regions, (r) => isDict(r) && isStr(r.id) && [r.identity, r.autonomy, r.share, r.demand, r.grievance, r.settled, r.refused, r.takeover, r.swing].every(isNum)
+      && (r.vote === null || isNum(r.vote))))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))

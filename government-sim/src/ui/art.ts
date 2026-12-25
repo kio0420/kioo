@@ -183,6 +183,8 @@ const COVER: Record<DlcId, string> = {
   // 6 情報及調查局：屋頂雷達與天線，雷達轉動、天線閃燈
   intel: '<path d="M82 54v-22M82 32l-6 10M82 32l6 10" stroke="#9aa3b8" stroke-width="2"/><circle class="cover-blink" cx="82" cy="30" r="2.6" fill="#ff5647"/><path d="M28 70v-6h4v6Z" fill="#9aa3b8"/><g class="cover-radar" style="transform-origin:30px 62px"><path d="M18 62q12-14 24 0Z" fill="#cbd3e6"/><path d="M30 62v-8" stroke="#cbd3e6" stroke-width="2"/></g>',
   // 7 總統／總理府秘書室：國會前的黑色車隊與一扇亮著的辦公室窗，窗燈偶爾暗一下
+  // 8 地方分權：左邊山丘上一面雙色的地方旗，隨風飄
+  local: '<path d="M16 160v-36" stroke="#d9d2c0" stroke-width="1.6"/><g class="cover-flag" style="animation-delay:-.8s;transform-origin:16px 125px"><path d="M16 125h16v5H16Z" fill="#e0b13a"/><path d="M16 130h16v5H16Z" fill="#2f7d5b"/><circle cx="21" cy="130" r="1.8" fill="#fff6e2"/></g>',
   office: `${[0, 1, 2].map((i) => `<g transform="translate(${226 + i * 30} 168)"><path d="M0 8v-6l6-6h14l6 6v6Z" fill="#0b0f19"/><circle cx="6" cy="9" r="3" fill="#2a2f3b"/><circle cx="20" cy="9" r="3" fill="#2a2f3b"/></g>`).join('')}<rect class="cover-window" x="335" y="82" width="9" height="10" fill="#fff1b8"/>`,
 };
 
