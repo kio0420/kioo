@@ -141,5 +141,31 @@
     "milestones": 3,
     "on": "#ffffff",
     "cover": ["專案", "總控台"]
+  },
+  {
+    "id": "constitution-workshop",
+    "title": "憲法工坊",
+    "genre": "制度模擬",
+    "line": "自己寫一部憲法，放手跑 40 年，看哪一條救了國家、哪一條埋下禍根。",
+    "style": "top",
+    "tone": "#23565a",
+    "text": "#f6e7bd",
+    "tasks": 18,
+    "milestones": 3,
+    "on": "#ffffff",
+    "cover": ["憲法", "工坊"]
+  },
+  {
+    "id": "coalition-puzzle",
+    "title": "組閣拼圖",
+    "genre": "益智遊戲",
+    "line": "用德國、日本、馬來西亞的真實席次湊過半，還要記得誰不肯跟誰合作。",
+    "style": "top",
+    "tone": "#f7d6e0",
+    "text": "#2c1a3a",
+    "tasks": 18,
+    "milestones": 3,
+    "on": "#2c1a3a",
+    "cover": ["組閣", "拼圖"]
   }
 ]
