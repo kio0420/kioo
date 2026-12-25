@@ -25,7 +25,7 @@ const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const isIntIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 
 /** DLC 卡：類別與 id 規則不同，生效月數較短（干涉行動要快），多了 dlc 與 act 欄位。 */
-const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local', 'bank', 'energy', 'census', 'court'];
+const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local', 'bank', 'energy', 'census', 'court', 'rebels'];
 const DLC_CATEGORIES = ['foreign', ...CATEGORIES];
 const DLC_MONTHS = { measure: [0, 0], law: [1, 6], reform: [2, 12] };
 const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'hatred', 'insurgency', 'embassy', 'lock', 'relation', 'rivalRelation', 'othersRelation', 'pact', 'prep', 'fleet', 'recognize', 'aid',
@@ -38,7 +38,8 @@ const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'ha
   'independence', 'reserves', 'speculation', 'inflation',
   'powerDemand', 'powerSubsidy', 'fuelPrice', 'standby',
   'fertility', 'pensionFund', 'contribution', 'benefit', 'retireAge', 'integration', 'nativism', 'workforce',
-  'courtLegit', 'benchPrestige', 'judgeAge', 'pack', 'unseat', 'sway'];
+  'courtLegit', 'benchPrestige', 'judgeAge', 'pack', 'unseat', 'sway',
+  'rebelStrength', 'rebelGrievance', 'frontControl', 'civilianHarm', 'rebelForeign', 'splinter'];
 const ACT_TEXT = {
   power: ['north', 'ocean', 'east', 'best'],
   flag: ['hallstein', 'estrada', 'restraint', 'climate', 'diversified', 'sanction', 'finland', 'broadcast'],
@@ -73,6 +74,8 @@ const ACT_TEXT = {
   courtFlag: ['threshold', 'term12', 'queue', 'override', 'selection', 'reasonable', 'transparency', 'ethics', 'access', 'budget', 'entrench', 'charter', 'abolish'],
   courtNeed: ['lowLegit', 'quiet', 'vacancy', 'ruling', 'case', 'struck', 'hostile', 'aged', 'attacked', 'packable', 'notDemocracy'],
   courtFill: ['loyal', 'respected'],
+  rebelFlag: ['terror', 'martial', 'land', 'militia', 'border', 'amnesty', 'reintegrate', 'party', 'develop', 'joint', 'monitors', 'reparation', 'entrench', 'total', 'autonomy', 'villages', 'truth'],
+  rebelNeed: ['front', 'fighting', 'bigFront', 'leader', 'ceasefire', 'peace', 'agreement', 'disarm', 'harm', 'foreign'],
   mark: ['chief', 'nochief', 'personnel', 'directive', 'noBypass', 'squad', 'ghost', 'security', 'nsc', 'stamp', 'special', 'politburo', 'envoys', 'council', 'closed', 'hostage', 'offbooks', 'research'],
 };
 

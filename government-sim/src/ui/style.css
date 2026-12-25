@@ -177,6 +177,7 @@ dialog::backdrop { background: rgb(4 9 24 / .75); }
 .map text { text-anchor: middle; pointer-events: none; fill: #0b1530; font-weight: 700; }
 .map-name { font-size: 13px; } .map-value { font-size: 14px; }
 .pending text, .safe text { fill: #fff; }
+.area.contested:not(.selected) path { stroke: #d9473b; stroke-dasharray: 5 3; }
 .ceded { --fill: #4a4f5c; } .ceded path { fill: #4a4f5c; opacity: .75; stroke-dasharray: 5 3; } .ceded text { fill: #c9ccd6; }
 .legend { display: flex; justify-content: center; gap: 18px; font-size: .9rem; color: var(--muted); }
 .legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--fill); margin-right: 6px; vertical-align: -2px; }
@@ -395,6 +396,7 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 
 /* 封面圖層：每個 DLC 一樣會動的東西。系統設定減少動畫時全部停住。 */
 .cover-board { fill: var(--ruling); }
+.cover-dove { transform: translate(80px, 16px); }
 @media (prefers-reduced-motion: no-preference) {
   .cover-flag { animation: cover-wave 1.6s ease-in-out infinite alternate; }
   .cover-beam { animation: cover-sweep 7s ease-in-out infinite alternate; }
@@ -407,6 +409,8 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
   .cover-turbine { animation: cover-rotate 3.2s linear infinite; }
   .cover-stroll { animation: cover-stroll 9s ease-in-out infinite alternate; }
   .cover-balance { animation: cover-balance 4s ease-in-out infinite alternate; }
+  .cover-dove { animation: cover-dove 16s linear infinite; }
+  .cover-flap { animation: cover-flap .5s ease-in-out infinite alternate; }
 }
 @keyframes cover-wave { from { transform: skewY(-8deg) scaleX(.92); } to { transform: skewY(6deg) scaleX(1); } }
 @keyframes cover-sweep { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
@@ -416,6 +420,8 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 @keyframes cover-spin { from { transform: scaleX(1); } 50% { transform: scaleX(-1); } to { transform: scaleX(1); } }
 @keyframes cover-rotate { to { transform: rotate(360deg); } }
 @keyframes cover-balance { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes cover-dove { 0% { transform: translate(-30px, 22px); } 50% { transform: translate(190px, 12px); } 100% { transform: translate(420px, 24px); } }
+@keyframes cover-flap { from { transform: scaleY(1); } to { transform: scaleY(-.6); } }
 @keyframes cover-stroll { from { transform: translateX(-6px); } to { transform: translateX(22px); } }
 @keyframes cover-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
 @keyframes cover-dim { 0%, 85% { opacity: 1; } 86%, 92% { opacity: .2; } 93%, 100% { opacity: 1; } }

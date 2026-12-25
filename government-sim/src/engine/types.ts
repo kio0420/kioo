@@ -245,6 +245,15 @@ export interface DlcAct {
   courtFill?: 'loyal' | 'respected';
   courtFlag?: CourtFlag;
   courtNeed?: CourtNeed;
+  /** 內戰與和平進程：叛軍兵力、怨氣、控制最多的那一區的控制程度、平民傷亡紀錄、外國支援、分裂派系兵力的加減；施行期間的旗標；只在符合條件時出現 */
+  rebelStrength?: number;
+  rebelGrievance?: number;
+  frontControl?: number;
+  civilianHarm?: number;
+  rebelForeign?: number;
+  splinter?: number;
+  rebelFlag?: RebelFlag;
+  rebelNeed?: RebelNeed;
 }
 /** 四種移民配額：工作簽證、技術移民、移工、難民。 */
 export type QuotaType = 'work' | 'skilled' | 'guest' | 'refugee';
@@ -316,6 +325,45 @@ export interface CensusState {
   until: Record<string, number>;
   used: string[];
   flags: Partial<Record<CensusFlag, string>>;
+}
+export type RebelFlag = 'terror' | 'martial' | 'land' | 'militia' | 'border' | 'amnesty' | 'reintegrate' | 'party' | 'develop' | 'joint' | 'monitors' | 'reparation' | 'entrench' | 'total' | 'autonomy' | 'villages' | 'truth';
+export type RebelNeed = 'front' | 'fighting' | 'bigFront' | 'leader' | 'ceasefire' | 'peace' | 'agreement' | 'disarm' | 'harm' | 'foreign';
+export type RebelAction = 'clear' | 'hearts' | 'talks' | 'mediate' | 'amnesty';
+/** 叛軍占據的一個選區：control 是控制程度 0 到 100，since 是開始的月份。選區還在國內，只是有爭議。 */
+export interface RebelFront { id: string; control: number; since: number }
+/**
+ * 和平進程：stage 1 停火、2 協議、3 解除武裝、4 重返社會。since 是進入這一階段的月份，due 是這一階段最快結束的月份；
+ * vote 是協議公投開票的月份；route 是協議怎麼通過的（公投或國會）；rejected 是公投被否決過幾次。
+ */
+export interface PeaceProcess { stage: 1 | 2 | 3 | 4; since: number; due: number; vote: number | null; route: 'referendum' | 'congress' | null; rejected: number }
+/** 內戰與和平進程 DLC 的狀態。 */
+export interface RebelState {
+  /** 武裝團體的名字（不是真實的團體） */
+  name: string;
+  /** 叛軍兵力 0 到 100 */
+  strength: number;
+  fronts: RebelFront[];
+  /** 叛軍能動員的怨氣 0 到 100：貧窮、鎮壓與平民傷亡讓它上升 */
+  grievance: number;
+  /** 平民傷亡與人權紀錄 0 到 100，每月慢慢淡去 */
+  harm: number;
+  /** 外國支援 0 到 100 */
+  foreign: number;
+  /** 不接受和談的分裂派系兵力 0 到 100 */
+  splinter: number;
+  /** 叛軍首領：在逃、被捕或死亡 */
+  leader: 'free' | 'jailed' | 'dead';
+  peace: PeaceProcess | null;
+  /** 清剿累積的傷亡（人） */
+  casualties: number;
+  /** 叛亂結束的月份；還在打是 null */
+  ended: number | null;
+  /** 面板上一件事的結果，只在當月顯示 */
+  last: { id: string; month: number } | null;
+  /** 各種有期限的狀態與事件的冷卻：hearts 民心之戰、mediator 外國調停、talks 和談冷卻、atrocity 本月清剿傷及平民 */
+  until: Record<string, number>;
+  used: string[];
+  flags: Partial<Record<RebelFlag, string>>;
 }
 export type CourtFlag = 'threshold' | 'term12' | 'queue' | 'override' | 'selection' | 'reasonable' | 'transparency' | 'ethics' | 'access' | 'budget' | 'entrench' | 'charter' | 'abolish';
 export type CourtNeed = 'lowLegit' | 'quiet' | 'vacancy' | 'ruling' | 'case' | 'struck' | 'hostile' | 'aged' | 'attacked' | 'packable' | 'notDemocracy';
@@ -814,15 +862,17 @@ export interface DlcState {
   energy?: EnergyState;
   census?: CensusState;
   court?: CourtState;
+  rebels?: RebelState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
  * force 總戰力、deterrence 嚇阻、loyalty 軍方忠誠、prestige 國際聲望、allySupport 盟友支援、cohesion 凝聚度、
  * softPower 軟實力、transparency 情報透明度、dirt 黑資料、war 戰爭狀態、weariness 厭戰、attack 在野黨攻勢、
  * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險、secession 分離運動武裝化的風險、reserves 外匯存底、inflationRisk 物價失控的風險、
- * power 備轉容量率、fuelImport 進口燃料發電的占比、workforce 勞動力（開局 100）、aging 長者占總人口的 %、courtLegit 法院公信力。
+ * power 備轉容量率、fuelImport 進口燃料發電的占比、workforce 勞動力（開局 100）、aging 長者占總人口的 %、courtLegit 法院公信力、
+ * rebelControl 叛軍控制的國土（占全國選票比例的 %）。
  */
-export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk' | 'power' | 'fuelImport' | 'workforce' | 'aging' | 'courtLegit';
+export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk' | 'power' | 'fuelImport' | 'workforce' | 'aging' | 'courtLegit' | 'rebelControl';
 
 export interface GroupState {
   /** 人口占比（%），六個群體合計 100 */
@@ -932,7 +982,7 @@ export interface Charter {
   direct: boolean;
 }
 /** 十二個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
-export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank' | 'energy' | 'census' | 'court';
+export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank' | 'energy' | 'census' | 'court' | 'rebels';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {

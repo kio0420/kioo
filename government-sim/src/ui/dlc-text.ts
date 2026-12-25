@@ -1,5 +1,5 @@
-import { BANK_ACTIONS, CENSUS_ACTIONS, campMajority, canOverride, COURT_ACTIONS, defyOutcome, guardian, overrideLine, VACANT_MONTHS, districtName, dip, ENERGY_ACTIONS, NATIVIST_PARTY, partySeats } from '../engine';
-import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime, EnergyAction, EnergyFlag, PlantType, CensusAction, CensusFlag, QuotaType, CourtAction, CourtFlag } from '../engine';
+import { clearPower, districtLabel, REBEL_ACTIONS, peaceVoteYes, STAGE_MONTHS, peaceOdds, BANK_ACTIONS, CENSUS_ACTIONS, campMajority, canOverride, COURT_ACTIONS, defyOutcome, guardian, overrideLine, VACANT_MONTHS, districtName, dip, ENERGY_ACTIONS, NATIVIST_PARTY, partySeats } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime, EnergyAction, EnergyFlag, PlantType, CensusAction, CensusFlag, QuotaType, CourtAction, CourtFlag, RebelAction, RebelFlag } from '../engine';
 import { POLICY_BY_ID } from './content';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
@@ -1313,8 +1313,135 @@ const COURT_NEWS: Record<string, NewsDef> = {
   lapsed: { title: '判決期限到了', good: false, scene: 'court', text: (n) => `政府沒有在期限內回應，${lawName(n)}依判決失效。` },
 };
 
-const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS, energy: ENERGY_EVENTS, census: CENSUS_EVENTS, court: COURT_EVENTS };
-const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS, energy: ENERGY_NEWS, census: CENSUS_NEWS, court: COURT_NEWS };
+// ---- 內戰與和平進程 ----
+
+export const STAGE_NAMES = ['還在打', '停火', '談協議', '解除武裝', '重返社會'];
+export const REBEL_FLAG_NAMES: Record<RebelFlag, string> = {
+  terror: '反恐特別條例', martial: '戰區戒嚴令', land: '農村土地改革', militia: '民兵自衛隊', border: '邊境管制與武器禁運', amnesty: '特赦條例', reintegrate: '重返社會基金',
+  party: '政治參與保障', develop: '戰區發展特別預算', joint: '軍警情報聯合指揮', monitors: '人權觀察員進駐', reparation: '戰爭受害者賠償', entrench: '和平協議入憲',
+  total: '國土安全總動員', autonomy: '偏鄉自治區', villages: '新村計畫', truth: '真相與和解委員會',
+};
+export const REBEL_ACTION_TEXT: Record<RebelAction, { name: string; note: string }> = {
+  clear: { name: '軍事清剿', note: `資本 −${REBEL_ACTIONS.clear.capital}、國庫 −${REBEL_ACTIONS.clear.treasury}。總戰力越高打得越重，叛軍兵力與控制最多的那一區都會退；但怨氣上升，還可能傷及平民。和談期間只能打分裂派系。` },
+  hearts: { name: '民心之戰', note: `資本 −${REBEL_ACTIONS.hearts.capital}、國庫 −${REBEL_ACTIONS.hearts.treasury}。接下來 ${REBEL_ACTIONS.hearts.months} 個月，叛軍招募變少、怨氣下降、據點慢慢退。慢，但不會留下仇恨。` },
+  talks: { name: '談判', note: `資本 −${REBEL_ACTIONS.talks.capital}。沒有和談時試著停火，叛軍不一定答應；停火滿 ${STAGE_MONTHS.ceasefire} 個月以後，開始談和平協議。` },
+  mediate: { name: '外國調停', note: `資本 −${REBEL_ACTIONS.mediate.capital}。要國際聲望 ${REBEL_ACTIONS.mediate.prestige} 以上，或和某個強權關係很好。接下來一年，和談比較容易成功，停火也比較不會破局。` },
+  amnesty: { name: '特赦與重返社會', note: `資本 −${REBEL_ACTIONS.amnesty.capital}、國庫 −${REBEL_ACTIONS.amnesty.treasury}。願意放下武器的人可以回家，叛軍兵力下降；受害者家屬與軍公教不滿。` },
+};
+const rebelName = (s: GameState) => s.ext?.rebels?.name ?? '叛軍';
+const bigFront = (s: GameState) => { const f = [...(s.ext?.rebels?.fronts ?? [])].sort((a, b) => b.control - a.control)[0]; return f ? districtLabel(s, f.id) : '山區'; };
+const sponsorName = (place: string | undefined) => (place === 'war' ? '交戰中的敵國' : POWER_NAMES[place as PowerId] ?? '外國');
+const REBELS_EVENTS: Record<string, EventDef> = {
+  offensive: {
+    kicker: '叛軍大攻勢', sources: ['增兵反攻', '固守待援', '趁機提議停火'],
+    of: (s) => ({
+      title: `${rebelName(s)}攻下了${bigFront(s)}的縣城`, scene: 'army', text: `${rebelName(s)}一夜之間攻進${bigFront(s)}的縣城，燒了警察局，在廣場上升起自己的旗子。逃出來的鎮長打電話到總理府：「再不派人來，整個縣都是他們的了。」`,
+      choices: [{ label: '增兵反攻', note: '國庫下降、穩定小降，那一區的控制大幅退回，叛軍兵力下降；平民傷亡的紀錄上升。' }, { label: '固守待援', note: '信任小降，叛軍在那一區站得更穩。' },
+        { label: '趁機提議停火', note: `花政治資本，叛軍有${isOnRebels(s) ? `約 ${Math.round(Math.min(0.95, peaceOdds(s) + 0.1) * 100)}% 的` : '一些'}機會答應；不答應的話信任小降。` }],
+    }),
+  },
+  massacre: {
+    kicker: '清剿傷及平民', sources: ['調查並起訴', '封鎖消息', '說是叛軍幹的'],
+    of: () => ({
+      title: '清剿行動打死了一村的人', scene: 'protest', text: '部隊在山裡追擊叛軍，砲彈落在一座村子裡。地方記者拍到的照片裡，有好幾個孩子。國防部說：「現場是交戰區。」',
+      choices: [{ label: '調查並起訴', note: '制衡與信任上升，平民傷亡的紀錄下降；軍方不高興。' }, { label: '封鎖消息', note: '自由與制衡下降；消息總會傳出去，怨氣與傷亡紀錄上升。' }, { label: '說是叛軍幹的', note: '信任小降，山裡的人不相信，怨氣大幅上升，國際聲望下降。' }],
+    }),
+  },
+  kidnap: {
+    kicker: '人質事件', sources: ['付贖金', '派特種部隊營救', '拒絕談判'],
+    of: (s) => ({
+      title: '外國工程師被綁架', scene: 'surveillance', text: `${rebelName(s)}綁走了三名在山區蓋水壩的外國工程師，開價一大筆贖金。他們的國家每天打電話來問進度。`,
+      choices: [{ label: '付贖金', note: '國庫下降，人平安回來，但叛軍拿到錢買更多槍。' }, { label: '派特種部隊營救', note: `成功的話信任上升、叛軍小挫；失敗的話信任與穩定下降。${isOnRebels(s) ? `成功的機會約 ${Math.round(Math.min(1, 0.45 + clearPower(s) / 100) * 100)}%。` : ''}` },
+        { label: '拒絕談判', note: '信任小降，和關係最好的強權變差一點。' }],
+    }),
+  },
+  violation: {
+    kicker: '停火破局', sources: ['保持克制', '報復', '請停火監督團進駐'],
+    of: (s) => ({
+      title: '停火線上有人開槍', scene: 'army', text: `停火才剛開始，一支巡邏隊在停火線附近遭到伏擊。${rebelName(s)}說是不聽指揮的小隊幹的，軍方要求立刻報復。`,
+      choices: [{ label: '保持克制', note: '信任小降，停火繼續。' }, { label: '報復', note: '穩定小升，停火破局，叛軍回到戰場，一年內很難再談。' }, { label: '請停火監督團進駐', note: '花政治資本，接下來半年像有外國調停一樣，停火比較穩。' }],
+    }),
+  },
+  splinter: {
+    kicker: '分裂派系攻擊', sources: ['和談照常', '暫停和談', '和前叛軍聯手清剿'],
+    of: (s) => ({
+      title: '不接受和談的人引爆了炸彈', scene: 'protest', text: `一群不接受和談的${rebelName(s)}成員另立門戶，在市場引爆炸彈。反對和談的人說：「這就是跟恐怖分子談的下場。」`,
+      choices: [{ label: '和談照常', note: '信任與穩定下降，接下來幾個月，協議公投比較難過。' }, { label: '暫停和談', note: '穩定小升，協議晚三個月，叛軍的怨氣小升。' }, { label: '和前叛軍聯手清剿', note: '花政治資本，分裂派系少一半，平民傷亡的紀錄小升。' }],
+    }),
+  },
+  deal: {
+    kicker: '和平協議', sources: ['交付公投', '送國會批准', '再談三個月'],
+    of: (s) => ({
+      title: '和平協議草案談好了', scene: 'vote', text: `談判代表帶回一份厚厚的協議：${rebelName(s)}繳械、交出據點，換來特赦、土地與參政的保障。接下來要讓它生效。${isOnRebels(s) ? `照現在的民意，公投大約 ${Math.round(peaceVoteYes(s))}% 贊成。` : ''}`,
+      choices: [{ label: '交付公投', note: '制衡小升，兩個月後開票；過了的話協議最站得住，分裂派系也少，但可能被否決。' }, { label: '送國會批准', note: '花政治資本，信任與制衡下降，馬上開始解除武裝；不服的人比較多。' }, { label: '再談三個月', note: '穩定小降，三個月後再決定。' }],
+    }),
+  },
+  rejected: {
+    kicker: '公投否決', sources: ['修改後送國會', '重新談判', '放棄和談'],
+    of: (_s, e) => ({
+      title: `和平協議只拿到 ${e.place ?? '不到一半'}% 的贊成`, scene: 'vote', text: '和平協議公投以些微差距沒有過。反對的人說他們要的是和平，不是這份和平。叛軍的代表說，他們願意再等一陣子，但不會等太久。',
+      choices: [{ label: '修改後送國會', note: '花政治資本，信任下降，馬上開始解除武裝；不服的人比較多。' }, { label: '重新談判', note: '穩定小降，四個月後再拿出新的協議。' }, { label: '放棄和談', note: '信任下降，叛軍回到戰場，一年內很難再談。' }],
+    }),
+  },
+  newfront: {
+    kicker: '分離運動拿起槍', sources: ['戒嚴鎮壓', '談地方自治', '先不處理'],
+    of: (s, e) => ({
+      title: `${districtLabel(s, e.place) || '一個地方'}出現了新的戰線`, scene: 'protest', text: `${districtLabel(s, e.place) || '那個地方'}的分離運動被壓了太久，一批年輕人帶著槍上山，加入了${rebelName(s)}。地方報紙的頭條是：「他們不再相信選票。」`,
+      choices: [{ label: '戒嚴鎮壓', note: '自由與制衡下降，那一區的控制小退，但怨氣上升，地方的怨氣也上升。' },
+        { label: '談地方自治', note: `花政治資本，觀望的軍公教小降，那一區的控制減半${s.ext?.local ? '，地方的自治程度升一級、要求與怨氣下降' : ''}。` }, { label: '先不處理', note: '穩定小降。' }],
+    }),
+  },
+  capture: {
+    kicker: '抓到叛軍首領', sources: ['公開審判', '秘密處決', '用他換停火'],
+    of: (s) => ({
+      title: `${rebelName(s)}的首領被捕了`, scene: 'surveillance', text: `情報局追了好幾年，終於在一間舞蹈教室樓上的公寓裡抓到${rebelName(s)}的首領。他沒有抵抗，只問了一句：「你們打算怎麼辦？」`,
+      choices: [{ label: '公開審判', note: '制衡與信任上升，叛軍兵力下降，之後招募也變少。' }, { label: '秘密處決', note: '自由與制衡下降，叛軍兵力大降但怨氣大升，平民傷亡紀錄與情報局曝光上升。' },
+        { label: '用他換停火', note: `花政治資本，叛軍${isOnRebels(s) ? `約有 ${Math.round(Math.min(0.95, peaceOdds(s) + 0.25 + 0.12) * 100)}% 的機會` : '有機會'}答應停火。` }],
+    }),
+  },
+  foreignarms: {
+    kicker: '外國武裝叛軍', sources: ['提出抗議', '在國際上公開證據', '默默承受'],
+    of: (_s, e) => ({
+      title: `${sponsorName(e.place)}在送槍給叛軍`, scene: 'trade', text: `海關在邊境攔到一卡車武器，彈藥箱上的編號追得到${sponsorName(e.place)}。叛軍最近換上的新槍，很可能都是這樣來的。`,
+      choices: [{ label: '提出抗議', note: `觀望的軍公教小升，外國支援下降${e.place && e.place !== 'war' ? `，和${sponsorName(e.place)}的關係變差` : ''}。` }, { label: '在國際上公開證據', note: '國庫小降；國際聲望越高，外國支援降得越多。' }, { label: '默默承受', note: '穩定小降，外國支援繼續增加。' }],
+    }),
+  },
+  truth: {
+    kicker: '和平協議的條件', sources: ['設立真相委員會', '全面特赦', '拒絕這個條件'],
+    of: (s) => ({
+      title: '叛軍要求說出真相', scene: 'court', text: `談判桌上，${rebelName(s)}的代表提出一個條件：戰爭中雙方做過的事，要有人調查、要有人說出來。軍方的代表說，那他們寧可不簽。`,
+      choices: [{ label: '設立真相委員會', note: '國庫下降、信任小升，怨氣與平民傷亡紀錄下降，公投比較好過；文化工程的凝聚度長期加成上升，軍方不高興。' },
+        { label: '全面特赦', note: '信任小降、觀望的軍公教不滿，叛軍兵力與怨氣小降，公投比較難過。' }, { label: '拒絕這個條件', note: '叛軍的怨氣小升。' }],
+    }),
+  },
+  amnestycourt: {
+    kicker: '特赦被判違憲', sources: ['接受判決', '修法補救', '不理會判決'],
+    of: () => ({
+      title: '大法官宣告特赦違憲', scene: 'court', text: '受害者家屬聲請釋憲，大法官認定特赦範圍太大，侵害了被害人的訴訟權。已經下山的人擔心會被抓回去。',
+      choices: [{ label: '接受判決', note: '制衡上升，一部分回家的人又上山，叛軍兵力與怨氣上升；一年內不能再特赦。' }, { label: '修法補救', note: '花政治資本，制衡小升，特赦繼續有效。' }, { label: '不理會判決', note: '制衡下降、信任小降。' }],
+    }),
+  },
+};
+const isOnRebels = (s: GameState) => Boolean(s.ext?.rebels);
+const REBELS_NEWS: Record<string, NewsDef> = {
+  ceasefire: { title: '叛軍答應停火', good: true, scene: 'vote', text: () => `叛軍同意停火。停火滿 ${STAGE_MONTHS.ceasefire} 個月以後，可以開始談和平協議。` },
+  broken: { title: '和談破裂', good: false, scene: 'army', text: () => '和談破裂，叛軍回到山裡。一年內很難再坐上談判桌。' },
+  disarm: { title: '叛軍開始繳械', good: true, scene: 'army', text: (n) => `協議生效，叛軍開始一批一批交出武器與據點。${Number(n) > 0 ? `不接受協議的人另組分裂派系，兵力大約 ${n}。` : '幾乎所有人都接受了協議。'}` },
+  passed: { title: '和平協議公投通過', good: true, scene: 'vote', text: (n) => `和平協議公投以 ${n}% 的贊成通過。叛軍開始繳械。` },
+  rejected: { title: '和平協議公投沒有過', good: false, scene: 'vote', text: (n) => `和平協議公投只拿到 ${n}% 的贊成，協議沒有生效。` },
+  reintegrate: { title: '叛軍的武器都交出來了', good: true, scene: 'labor', text: () => '最後一批武器交出來了，據點也全部歸還。接下來是重返社會：職訓、住處與工作，國庫每月要花一點錢。' },
+  'peace-done': { title: '內戰正式結束', good: true, scene: 'vote', text: () => '最後一批前叛軍完成重返社會的計畫。內戰正式結束，信任與穩定上升。' },
+  'peace-splinter': { title: '和平完成，但還有人不肯下山', good: false, scene: 'army', text: () => '大部分前叛軍都回到社會了。不接受協議的分裂派系還在山裡，變成一支小規模的叛軍。' },
+  defeated: { title: '叛軍被打散了', good: true, scene: 'army', text: () => '叛軍沒有地盤、也沒有兵力了。內戰結束，信任與穩定上升；只要山裡的怨氣不散，有一天還可能再起。' },
+  reborn: { title: '山裡又有人拿起槍', good: false, scene: 'protest', text: (n) => `怨氣一直沒散，${n || '山區'}出現了新的武裝團體。` },
+  cleared: { title: '收回一個據點', good: true, scene: 'army', text: (n) => `${n}的叛軍據點全部收回來了。` },
+  spread: { title: '叛軍開出新的戰線', good: false, scene: 'army', text: (n) => `叛軍越來越強，開始在${n}活動。` },
+  newfront: { title: '分離運動轉成武裝', good: false, scene: 'protest', text: (n) => `${n}的分離運動被壓得太兇，有人帶著槍上山，加入叛軍。` },
+  collapse: { title: '國家正在崩解', good: false, scene: 'protest', text: (n) => `叛軍完全占據了 ${n} 個選區，在那裡收稅、審判、發身分證。國家的信任、穩定與經濟每月都在流失，軍方也開始坐不住。` },
+};
+
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS, energy: ENERGY_EVENTS, census: CENSUS_EVENTS, court: COURT_EVENTS, rebels: REBELS_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS, energy: ENERGY_NEWS, census: CENSUS_NEWS, court: COURT_NEWS, rebels: REBELS_NEWS };
 
 /** 事件的小標。 */
 export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
@@ -1366,6 +1493,11 @@ const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
   court: {
     paralyzed: '法院癱瘓', lapsed: '判決到期，法律失效', overridden: '國會推翻判決', 'override-failed': '推翻判決失敗', 'nominate-loyal': '提名忠誠的大法官', 'nominate-respected': '提名受敬重的大法官',
     refund: '違憲判決退還稅款與年金', pack: '擴編法院', 'pack-failed': '擴編法院被擋下', retire: '調低大法官退休年齡', accept: '接受判決', defy: '拒絕執行判決', attack: '公開抨擊法院',
+  },
+  rebels: {
+    held: '叛軍占據的國土', splinter: '分裂派系', collapse: '國家崩解', defeated: '打散叛軍', peace: '內戰結束', referendum: '和平協議公投通過', reintegrate: '重返社會計畫',
+    ceasefire: '停火', 'talks-failed': '停火提議被拒絕', rescued: '人質營救成功', 'rescue-failed': '人質營救失敗',
+    ...Object.fromEntries(Object.entries(REBEL_ACTION_TEXT).map(([id, t]) => [id, t.name])),
   },
   office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
 };
@@ -1423,6 +1555,11 @@ const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
     ruling: ['accept', 'amend', 'override', 'attack'], landmark: ['accept', 'override', 'threaten', 'attack'], retire: ['loyal', 'respected', 'wait'], backlash: ['whip', 'concede', 'deal'],
     voided: ['comply', 'appeal', 'emergency'], crisis: ['restore', 'convention', 'decree'], reservists: ['pause', 'punish', 'talks'], aidfreeze: ['restore', 'absorb', 'pivot'],
     decrees: ['comply', 'narrow', 'defy'], warrant: ['comply', 'shop', 'ignore'], curriculum: ['comply', 'revise', 'defy'],
+  },
+  rebels: {
+    offensive: ['counter', 'hold', 'talks'], massacre: ['prosecute', 'cover', 'blame'], kidnap: ['ransom', 'rescue', 'refuse'], violation: ['restrain', 'retaliate', 'monitors'],
+    splinter: ['continue', 'pause', 'joint'], deal: ['referendum', 'congress', 'more'], rejected: ['revise', 'renegotiate', 'abandon'], newfront: ['crackdown', 'autonomy', 'ignore'],
+    capture: ['trial', 'kill', 'trade'], foreignarms: ['protest', 'expose', 'absorb'], truth: ['commission', 'blanket', 'refuse'], amnestycourt: ['comply', 'amend', 'ignore'],
   },
   office: {
     tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],

@@ -1,4 +1,5 @@
 import { territoryLean } from './dlc/war';
+import { rebelReach } from './dlc/rebels';
 import { dirtBonus } from './dlc/intel';
 import { rivalryCampaign } from './dlc/rivalry';
 import { CONFIG } from './config';
@@ -161,8 +162,10 @@ export function campaignEffect(state: GameState): CampaignEffect {
     const tactic: Tactic = TACTICS[play.id];
     tactics += add(tactic.groups ?? {}, play.all);
     if (play.district && tactic.district) {
-      districts[play.district] = (districts[play.district] ?? 0) + tactic.district;
-      tactics += (tactic.district * (nation.find((d) => d.id === play.district)?.weight ?? 0)) / 100;
+      // 內戰開著時，叛軍控制越多的選區，選戰越難打進去。
+      const reach = tactic.district * rebelReach(state, play.district);
+      districts[play.district] = (districts[play.district] ?? 0) + reach;
+      tactics += (reach * (nation.find((d) => d.id === play.district)?.weight ?? 0)) / 100;
     }
   }
   if (campaign) for (const id of ISSUE_IDS) platform += add(issueBoost(state, id, campaign.platform[id]));
