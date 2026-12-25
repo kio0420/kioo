@@ -909,7 +909,7 @@ async function main() {
   check((/你贏了/.test(night) ? /第 2 年 2 月月報/ : /政府模擬器/).test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
   clean(p, 'government-sim');
 
-  // ---- government simulator: all nine DLCs and the new leaders and scenarios, on the same 375 px phone
+  // ---- government simulator: all ten DLCs and the new leaders and scenarios, on the same 375 px phone
   p = await page();
   await p.setViewportSize({ width: 375, height: 740 });
   await p.goto(base + 'government-sim/');
@@ -917,7 +917,7 @@ async function main() {
   check((await p.locator('[data-option="diplomat"]').count()) === 1 && (await p.locator('[data-option="isolation"]').count()) === 1, 'government-sim: new leaders and scenarios on the first step');
   await p.click('[data-option="diplomat"]');
   for (let i = 0; i < 3; i++) await p.click('.bar .primary');
-  check(/可以玩/.test(await p.innerText('#dlc-diplomacy')) && /可以玩/.test(await p.innerText('#dlc-war')) && /可以玩/.test(await p.innerText('#dlc-intel')) && /可以玩/.test(await p.innerText('#dlc-rivalry')) && /可以玩/.test(await p.innerText('#dlc-culture')) && /可以玩/.test(await p.innerText('#dlc-local')) && /可以玩/.test(await p.innerText('#dlc-bank')) && !/製作中/.test(await p.innerText('main')), 'government-sim: all nine DLCs are marked playable');
+  check(/可以玩/.test(await p.innerText('#dlc-diplomacy')) && /可以玩/.test(await p.innerText('#dlc-war')) && /可以玩/.test(await p.innerText('#dlc-intel')) && /可以玩/.test(await p.innerText('#dlc-rivalry')) && /可以玩/.test(await p.innerText('#dlc-culture')) && /可以玩/.test(await p.innerText('#dlc-local')) && /可以玩/.test(await p.innerText('#dlc-bank')) && /可以玩/.test(await p.innerText('#dlc-energy')) && !/製作中/.test(await p.innerText('main')), 'government-sim: all ten DLCs are marked playable');
   await p.click('#dlc-diplomacy');
   await p.click('#dlc-arms');
   await p.click('#dlc-office');
@@ -927,6 +927,7 @@ async function main() {
   await p.click('#dlc-culture');
   await p.click('#dlc-local');
   await p.click('#dlc-bank');
+  await p.click('#dlc-energy');
   await p.click('#start-game');
   if (await p.locator('#start-game').count()) await p.click('#start-game');
   while (await p.locator('#event').count()) await p.locator('#event .choices button').first().click();
@@ -970,6 +971,10 @@ async function main() {
   await p.click('#bank-controls');
   check(await p.locator('#bank-controls').isDisabled(), 'government-sim: capital controls change once a month');
   check((await wide()) <= 375, 'government-sim: the central bank panel fits a phone');
+  check(await p.locator('#energy-panel').isVisible() && (await p.locator('#energy-panel [id^="energy-build-"]').count()) === 5 && (await p.locator('#energy-panel [id^="energy-retire-"]').count()) === 3, 'government-sim: the energy panel sits in the economy tab with five kinds of power plant');
+  await p.click('#energy-subsidy-down');
+  check(await p.locator('#energy-subsidy-up').isDisabled() && await p.locator('#energy-subsidy-down').isDisabled(), 'government-sim: the power price subsidy changes once a month');
+  check((await wide()) <= 375, 'government-sim: the energy panel fits a phone');
   await p.click('#tab-bills');
   check((await p.locator('.card .dlc-tag').count()) > 0, 'government-sim: diplomacy cards show up among the proposals');
   check((await p.locator('.card .intel-note').count()) > 0, 'government-sim: the forecast shows hidden effects on the cards');

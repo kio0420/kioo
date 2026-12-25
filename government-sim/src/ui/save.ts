@@ -211,6 +211,14 @@ function isExt(v: unknown): boolean {
   if (k !== undefined && !(isDict(k) && [k.independence, k.reserves, k.printed, k.pipeline, k.pressure, k.pressed, k.hike, k.changed, k.imf, k.hyper, k.hyperLine, k.seen, k.attacked, k.devalued].every(isNum)
     && ['float', 'peg', 'board', 'union'].includes(k.regime as string) && (k.anchor === null || POWERS.some((p) => p === k.anchor)) && typeof k.controls === 'boolean'
     && listOf(k.used, isStr) && isDict(k.flags) && (k.governor === null || (isDict(k.governor) && isNum(k.governor.stance) && isNum(k.governor.until))))) return false;
+  const e = v.energy;
+  const PLANT_IDS = ['coal', 'gas', 'nuclear', 'hydro', 'renew'];
+  if (e !== undefined && !(isDict(e) && isDict(e.capacity) && PLANT_IDS.every((p) => isNum((e.capacity as Dict)[p]))
+    && [e.demand, e.subsidy, e.fuel, e.standby, e.short, e.blackouts, e.jumped, e.accident, e.utility, e.low].every(isNum) && POWERS.some((p) => p === e.supplier)
+    && (e.vote === null || e.vote === 'yes' || e.vote === 'no') && isDict(e.until) && isNumbers(e.until) && listOf(e.used, isStr) && isDict(e.flags)
+    && (e.pledge === null || (isDict(e.pledge) && [e.pledge.target, e.pledge.by, e.pledge.from].every(isNum)))
+    && listOf(e.builds, (b) => isDict(b) && PLANT_IDS.includes(b.type as string) && [b.size, b.start, b.due, b.monthly].every(isNum) && isStr(b.place) && typeof b.held === 'boolean'
+      && ['player', 'card', 'utility', 'scenario'].includes(b.by as string)))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))
