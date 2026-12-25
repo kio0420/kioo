@@ -1,5 +1,5 @@
-import { BANK_ACTIONS, districtName, dip, ENERGY_ACTIONS, partySeats } from '../engine';
-import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime, EnergyAction, EnergyFlag, PlantType } from '../engine';
+import { BANK_ACTIONS, CENSUS_ACTIONS, districtName, dip, ENERGY_ACTIONS, NATIVIST_PARTY, partySeats } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime, EnergyAction, EnergyFlag, PlantType, CensusAction, CensusFlag, QuotaType } from '../engine';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
 
@@ -1076,8 +1076,122 @@ const ENERGY_NEWS: Record<string, NewsDef> = {
   cancelled: { title: '核電廠停建', good: false, scene: 'energy', text: (n) => `興建中的${plant(n)}電廠宣布停建，已經蓋好的部分只能封存。` },
 };
 
-const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS, energy: ENERGY_EVENTS };
-const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS, energy: ENERGY_NEWS };
+export const QUOTA_NAMES: Record<QuotaType, string> = { work: '工作簽證', skilled: '技術移民', guest: '移工', refugee: '難民' };
+export const QUOTA_LEVELS = ['關閉', '少量', '中等', '大量'];
+export const BONUS_NAMES = ['沒有', '每胎一筆', '每月津貼', '大幅加碼'];
+export const CENSUS_FLAG_NAMES: Record<CensusFlag, string> = {
+  childcare: '公共托育法', parental: '育嬰留職停薪延長', housing: '青年社會住宅條例', points: '計點制技術移民法', integrate: '新住民融合法', guestlaw: '移工權益保障法',
+  asylum: '難民法', border: '邊境管制強化條例', silver: '中高齡就業促進法', fundreform: '年金基金投資改革', unified: '年金一元化', autoadjust: '年金自動調整機制', citizenship: '歸化條件放寬',
+};
+export const CENSUS_ACTION_TEXT: Record<CensusAction, { name: string; note: string }> = {
+  retire: { name: '延後退休一歲', note: `資本 −${CENSUS_ACTIONS.retire.capital}，繳費的人變多、領年金的人變少，勞動力也多一點。一年一次，最多到 ${CENSUS_ACTIONS.retire.max} 歲；可能引來罷工。` },
+  rate: { name: '年金費率', note: `每次調 ${CENSUS_ACTIONS.rate.step} 個百分點，不花政治資本。調高企業與勞工不滿，調低基金更快用完。` },
+  benefit: { name: '年金給付', note: `資本 −${CENSUS_ACTIONS.benefit.capital}，每次調 ${CENSUS_ACTIONS.benefit.step} 個百分點。調降長者與軍公教不滿，可能引來抗議。` },
+  quota: { name: '移民配額', note: `資本 −${CENSUS_ACTIONS.quota.capital}，每月調一種一級。移民補上勞動力，也讓排外情緒升高；移工做幾年就回國，難民一開始大多不能工作。` },
+  bonus: { name: '生育補助', note: `資本 −${CENSUS_ACTIONS.bonus.capital}，每級每月國庫 −${CENSUS_ACTIONS.bonus.monthly}。生育率要好幾年才慢慢回升一點。` },
+};
+const CENSUS_EVENTS: Record<string, EventDef> = {
+  bankrupt: {
+    kicker: '年金破產', sources: ['國庫補足年金', '砍年金給付', '大幅調高費率'],
+    of: () => ({
+      title: '年金基金見底了', scene: 'welfare', text: '年金基金的帳戶歸零，下個月的退休金發不出來。長者在銀行門口排隊，電話打爆了年金局。',
+      choices: [{ label: '國庫補足', note: '國庫馬上下降，之後每個月的缺口也由國庫墊，墊的比缺的多。' }, { label: '砍年金給付', note: '給付少十五個百分點，穩定下降，長者、軍公教與農漁民不滿。' }, { label: '大幅調高費率', note: '費率多三個百分點，經濟小降，企業、勞工與中產不滿。' }],
+    }),
+  },
+  strike: {
+    kicker: '延後退休的罷工', sources: ['堅持延後退休', '撤回延後退休', '分階段實施'],
+    of: () => ({
+      title: '工會宣布無限期罷工', scene: 'protest', text: '退休年齡延後一歲的消息一出，鐵路、港口和垃圾車一起停擺。街上堆滿垃圾，工會說：「做到死才能退休嗎？」',
+      choices: [{ label: '堅持到底', note: '穩定下降，勞工與軍公教不滿。延後退休照常實施。' }, { label: '撤回', note: '退休年齡改回來，信任下降，勞工小升。' }, { label: '分階段實施', note: '花政治資本，信任小降，勞工小降。延後退休照常實施。' }],
+    }),
+  },
+  protest: {
+    kicker: '年金改革抗議', sources: ['堅持調降給付', '設最低給付保障', '延長過渡期'],
+    of: () => ({
+      title: '退休的老師和公務員包圍了國會', scene: 'protest', text: '年金給付調降的法案三讀前一天，上萬名退休軍公教把國會團團圍住。有人說：「當年說好的，現在全都不算了。」',
+      choices: [{ label: '堅持調降', note: '穩定下降，軍公教與長者不滿。' }, { label: '設最低給付保障', note: '給付回升五個百分點，國庫小降，軍公教與長者小升。' }, { label: '延長過渡期', note: '花政治資本，軍公教小升。' }],
+    }),
+  },
+  report: {
+    kicker: '高齡社會報告', sources: ['成立年金改革委員會', '公開完整精算報告', '淡化處理'],
+    of: (s) => ({
+      title: '精算報告：撐起年金的人越來越少', scene: 'institution', text: `主計單位的精算報告指出，長者已經占總人口的${Math.round(s.ext?.census?.cohorts.old ?? 20)}%，每一個長者，背後只有${(s.ext?.census ? s.ext.census.cohorts.working / Math.max(1, s.ext.census.cohorts.old) : 4).toFixed(1)}個工作年齡的人。孩子越生越少，這個數字只會越來越小。`,
+      choices: [{ label: '成立年金改革委員會', note: '制衡小升。四年內延後退休少花政治資本，罷工的機會也比較小。' }, { label: '公開完整報告', note: '信任小降、制衡上升。四年內調降給付比較不會引來抗議。' }, { label: '淡化處理', note: '軍公教與長者小升。四年內延後退休比較容易引來罷工。' }],
+    }),
+  },
+  riot: {
+    kicker: '反移民暴動', sources: ['強力鎮壓', '暫停所有移民配額', '社區對話'],
+    of: () => ({
+      title: '移民開的小吃店被砸了', scene: 'protest', text: '一則移工打人的謠言在網路上傳開，晚上就有幾百人衝進移民聚集的街區，砸店、放火。警察到的時候，整條街都是碎玻璃。',
+      choices: [{ label: '強力鎮壓', note: '穩定小降、自由下降，排外情緒小降。' }, { label: '暫停所有配額', note: '每種配額降一級，排外情緒大降；企業與新移民不滿，農漁民小升。' }, { label: '社區對話', note: '花政治資本，信任小升，融入程度上升、排外情緒下降。' }],
+    }),
+  },
+  party: {
+    kicker: '反移民政黨成立', sources: ['收緊移民，搶回議題', '正面辯論', '不理會'],
+    of: () => ({
+      title: `「${NATIVIST_PARTY}」成立`, scene: 'vote', text: `幾位在野黨議員退黨，另組「${NATIVIST_PARTY}」，口號是「工作先給自己人」。民調顯示，新黨在鄉下和工業區特別受歡迎。`,
+      choices: [{ label: '收緊移民', note: '每種配額降一級，排外情緒下降；企業與新移民不滿，農漁民小升。' }, { label: '正面辯論', note: '花政治資本，信任小升，排外情緒小降。' }, { label: '不理會', note: '農漁民小降。' }],
+    }),
+  },
+  boat: {
+    kicker: '難民船', sources: ['收容難民', '送往第三國', '拒絕靠岸'],
+    of: () => ({
+      title: '一艘擠滿難民的漁船漂到外海', scene: 'tents', text: '海巡在外海發現一艘破舊的漁船，上面擠了三百多個人，已經好幾天沒有水。船長說，他們從戰火裡逃出來。',
+      choices: [{ label: '收容', note: '國庫下降，青年小升、農漁民小降；排外情緒上升，國際聲望與強權關係小升。' }, { label: '送往第三國', note: '國庫與自由小降。' }, { label: '拒絕靠岸', note: '自由與信任下降，農漁民小升；排外情緒小降，國際聲望下降。' }],
+    }),
+  },
+  shortage: {
+    kicker: '企業缺工', sources: ['放寬移工', '鼓勵中高齡就業', '補助自動化'],
+    of: () => ({
+      title: '工業總會：再不開放，工廠就要外移', scene: 'labor', text: '工廠招不到人，生產線一半是空的，看護也請不到。工業總會理事長在記者會上說，訂單接得到，卻沒有人做。',
+      choices: [{ label: '放寬移工', note: '移工配額多一級，企業支持、勞工不滿。' }, { label: '鼓勵中高齡就業', note: '勞動力暫時多一些，勞工小降。' }, { label: '補助自動化', note: '國庫下降、經濟小升，勞動力暫時多一些。' }],
+    }),
+  },
+  integration: {
+    kicker: '移工問題', sources: ['立法保障移工', '加強查緝逃逸移工', '不處理'],
+    of: () => ({
+      title: '十二個移工擠在貨櫃屋裡', scene: 'labor', text: '記者拍到移工住在工地旁的貨櫃屋，沒有窗、沒有冷氣，薪水還被仲介扣走一半。有人受不了，逃離雇主，成了失聯移工。',
+      choices: [{ label: '立法保障', note: '融入程度上升；企業小降，新移民支持。' }, { label: '加強查緝', note: '自由小降，排外情緒小降，融入程度下降；新移民不滿。' }, { label: '不處理', note: '融入程度下降、排外情緒上升。' }],
+    }),
+  },
+  bonus: {
+    kicker: '生育補助的成果', sources: ['擴大生育補助', '維持現狀', '再加碼', '取消生育補助'],
+    of: (_s, e) => (e.place === 'up'
+      ? {
+        title: '出生數兩年來第一次回升', scene: 'welfare', text: '戶政統計顯示，新生兒比前兩年多了一些。發放生育補助的官員說，年輕夫妻終於敢生第二胎。',
+        choices: [{ label: '擴大補助', note: '生育補助多一級，國庫小降，青年小升。' }, { label: '維持現狀', note: '信任小升。' }],
+      }
+      : {
+        title: '發了兩年錢，孩子還是沒變多', scene: 'welfare', text: '生育補助發了兩年，出生數幾乎沒有變。學者說，年輕人不生，是因為房價、工時和托育，不是一筆錢的問題。',
+        choices: [{ label: '再加碼', note: '生育補助多一級，國庫小降。' }, { label: '取消補助', note: '補助歸零，信任小降、青年小降。' }],
+      }),
+  },
+  capital: {
+    kicker: '移民集中首都', sources: ['發放地區簽證', '興建社會住宅', '不處理'],
+    of: (s, e) => ({
+      title: `${districtName(s, e.place) || '首都'}的房租一年漲了兩成`, scene: 'housing', text: `新來的移民幾乎都住進了${districtName(s, e.place) || '首都'}，老公寓一間分成好幾間出租。本地的年輕人說，他們已經住不起自己長大的城市。`,
+      choices: [{ label: '發放地區簽證', note: '新移民要先到其他地方工作，首都的怨氣下降，其他有地方認同的地方要求下降；農漁民小升。' }, { label: '興建社會住宅', note: '國庫下降，首都的怨氣下降，中產小升。' }, { label: '不處理', note: '首都的怨氣上升，中產小降。' }],
+    }),
+  },
+  conscripts: {
+    kicker: '兵源不足', sources: ['延長役期', '開放新住民從軍', '提高募兵待遇'],
+    of: () => ({
+      title: '國防部：再過十年，兵就不夠了', scene: 'army', text: '出生數一年比一年少，國防部估計，十年後的適齡役男只剩現在的七成，好幾個營已經湊不滿人。',
+      choices: [{ label: '延長役期', note: '青年不滿，軍隊整備上升。' }, { label: '開放新住民從軍', note: '整備小升，融入程度小升，排外情緒小升；新移民支持。' }, { label: '提高募兵待遇', note: '國庫下降，整備小升。' }],
+    }),
+  },
+};
+const CENSUS_NEWS: Record<string, NewsDef> = {
+  broke: { title: '年金基金用完了', good: false, scene: 'welfare', text: () => '年金基金帳戶見底，每個月的缺口改由國庫墊付。只要繳的比發的少，國庫就會一直失血。' },
+  restored: { title: '年金收支恢復平衡', good: true, scene: 'welfare', text: () => '繳進年金的錢終於比發出去的多，基金開始重新累積。' },
+  seats: { title: '反移民政黨的席次', good: false, scene: 'vote', text: (n) => `選後，「${NATIVIST_PARTY}」在國會有 ${n} 席。` },
+  shrink: { title: '人口開始減少', good: false, scene: 'welfare', text: () => '戶政統計顯示，今年死亡的人比出生與移入的人多，總人口第一次減少。' },
+  superaged: { title: '進入超高齡社會', good: false, scene: 'welfare', text: () => '長者已經超過總人口的五分之一。醫院、長照與年金的壓力，接下來每年都會更重。' },
+  auto: { title: '年金自動調整', good: false, scene: 'institution', text: () => '依照今年的精算結果，年金給付自動調降一點，費率自動調高一點。' },
+};
+
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS, energy: ENERGY_EVENTS, census: CENSUS_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS, energy: ENERGY_NEWS, census: CENSUS_NEWS };
 
 /** 事件的小標。 */
 export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
@@ -1120,6 +1234,11 @@ const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
     'price-up': '電價上漲', 'price-down': '電價下降', blackout: '缺電大停電', 'pledge-met': '減碳承諾達成', 'pledge-missed': '減碳承諾跳票', subsidy: '電價補貼', price: '電價反映成本',
     'carbon-tax': '碳費收入', feedin: '再生能源收購', scrubber: '空污設備', smog: '燃煤空污', chronic: '長期缺電', reliable: '供電穩定', idle: '電廠閒置', meltdown: '核電事故',
     save: '節電宣導', import: '緊急購電',
+  },
+  census: {
+    broke: '年金破產由國庫墊付', workforce: '勞動力的變化', shortage: '企業缺工', nativism: '排外情緒', quotas: '移民配額', spend: '生育補助與移民安置', refugees: '難民安置',
+    retire: '延後退休', 'rate-up': '調高年金費率', 'rate-down': '調低年金費率', 'benefit-up': '調高年金給付', 'benefit-down': '調降年金給付',
+    'quota-work': '調整工作簽證配額', 'quota-skilled': '調整技術移民配額', 'quota-guest': '調整移工配額', 'quota-refugee': '調整難民配額', 'bonus-up': '增加生育補助', 'bonus-down': '減少生育補助',
   },
   office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
 };
@@ -1167,6 +1286,11 @@ const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
     siting: ['compensate', 'police', 'relocate', 'cancel'], refuse: ['concede', 'override', 'share'], meltdown: ['phaseout', 'inquiry', 'continue'], blockade: ['ration', 'convoy', 'coal'],
     gascut: ['concede', 'switch', 'ration'], fueltax: ['backdown', 'hold', 'rebate'], heat: ['cut', 'buy', 'gamble'], fuelshock: ['absorb', 'pass', 'release'],
     referendum: ['hold', 'refuse'], summit: ['bold', 'modest', 'decline'], smog: ['curb', 'mask', 'filter'], issue: ['debate', 'yield', 'vote'],
+  },
+  census: {
+    bankrupt: ['bailout', 'cut', 'raise'], strike: ['hold', 'withdraw', 'phase'], protest: ['hold', 'floor', 'transition'], report: ['commission', 'publish', 'bury'],
+    riot: ['crack', 'pause', 'talk'], party: ['tighten', 'debate', 'ignore'], boat: ['accept', 'third', 'turn'], shortage: ['guest', 'silver', 'automate'],
+    integration: ['protect', 'crack', 'ignore'], bonus: ['expand', 'keep', 'double', 'drop'], capital: ['regional', 'housing', 'ignore'], conscripts: ['extend', 'open', 'pay'],
   },
   office: {
     tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],

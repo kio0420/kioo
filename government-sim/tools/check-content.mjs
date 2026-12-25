@@ -25,7 +25,7 @@ const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const isIntIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 
 /** DLC 卡：類別與 id 規則不同，生效月數較短（干涉行動要快），多了 dlc 與 act 欄位。 */
-const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local', 'bank', 'energy'];
+const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local', 'bank', 'energy', 'census'];
 const DLC_CATEGORIES = ['foreign', ...CATEGORIES];
 const DLC_MONTHS = { measure: [0, 0], law: [1, 6], reform: [2, 12] };
 const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'hatred', 'insurgency', 'embassy', 'lock', 'relation', 'rivalRelation', 'othersRelation', 'pact', 'prep', 'fleet', 'recognize', 'aid',
@@ -36,7 +36,8 @@ const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'ha
   'culture', 'force', 'salience', 'cohesion', 'softPower',
   'localIdentity', 'localDemand', 'grievance', 'separatism', 'devolve', 'fiscalShare',
   'independence', 'reserves', 'speculation', 'inflation',
-  'powerDemand', 'powerSubsidy', 'fuelPrice', 'standby'];
+  'powerDemand', 'powerSubsidy', 'fuelPrice', 'standby',
+  'fertility', 'pensionFund', 'contribution', 'benefit', 'retireAge', 'integration', 'nativism', 'workforce'];
 const ACT_TEXT = {
   power: ['north', 'ocean', 'east', 'best'],
   flag: ['hallstein', 'estrada', 'restraint', 'climate', 'diversified', 'sanction', 'finland', 'broadcast'],
@@ -64,6 +65,10 @@ const ACT_TEXT = {
   retirePlant: ['coal', 'gas', 'nuclear', 'hydro', 'renew'],
   energyFlag: ['feedin', 'carbonTax', 'efficiency', 'safety', 'grid', 'market', 'stockpile', 'phaseout', 'scrubber', 'climate', 'transition'],
   energyNeed: ['short', 'coal', 'nuclear', 'nuclearOk', 'pledge', 'fuelShock', 'subsidy'],
+  quotaUp: ['work', 'skilled', 'guest', 'refugee'],
+  quotaDown: ['work', 'skilled', 'guest', 'refugee'],
+  censusFlag: ['childcare', 'parental', 'housing', 'points', 'integrate', 'guestlaw', 'asylum', 'border', 'silver', 'fundreform', 'unified', 'autoadjust', 'citizenship'],
+  censusNeed: ['aging', 'deficit', 'broke', 'shortage', 'refugees', 'guests', 'backlash', 'lowBirth', 'settled'],
   mark: ['chief', 'nochief', 'personnel', 'directive', 'noBypass', 'squad', 'ghost', 'security', 'nsc', 'stamp', 'special', 'politburo', 'envoys', 'council', 'closed', 'hostage', 'offbooks', 'research'],
 };
 

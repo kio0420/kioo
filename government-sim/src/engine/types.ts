@@ -219,6 +219,91 @@ export interface DlcAct {
   standby?: number;
   energyFlag?: EnergyFlag;
   energyNeed?: EnergyNeed;
+  /** 人口與移民：生育率目標加減（百分之一）；年金基金撥補幾點；費率加減幾個百分點；給付加減幾個百分點；退休年齡加減幾歲；
+   * 融入程度、排外情緒的加減；一次性的勞動力加減；調高或調低一種移民配額；施行期間的旗標；只在符合條件時出現 */
+  fertility?: number;
+  pensionFund?: number;
+  contribution?: number;
+  benefit?: number;
+  retireAge?: number;
+  integration?: number;
+  nativism?: number;
+  workforce?: number;
+  quotaUp?: QuotaType;
+  quotaDown?: QuotaType;
+  censusFlag?: CensusFlag;
+  censusNeed?: CensusNeed;
+}
+/** 四種移民配額：工作簽證、技術移民、移工、難民。 */
+export type QuotaType = 'work' | 'skilled' | 'guest' | 'refugee';
+export type CensusFlag = 'childcare' | 'parental' | 'housing' | 'points' | 'integrate' | 'guestlaw' | 'asylum' | 'border' | 'silver' | 'fundreform' | 'unified' | 'autoadjust' | 'citizenship';
+export type CensusNeed = 'aging' | 'deficit' | 'broke' | 'shortage' | 'refugees' | 'guests' | 'backlash' | 'lowBirth' | 'settled';
+/** 人口結構（%）：兒童（0 到 14 歲）、工作年齡（15 到 64 歲）、長者（65 歲以上），合計 100。 */
+export interface Cohorts { young: number; working: number; old: number }
+/** 接手上一局時帶過來的人口與年金。 */
+export interface CensusCarry {
+  cohorts: Cohorts;
+  fertility: number;
+  life: number;
+  fund: number;
+  retire: number;
+  rate: number;
+  benefit: number;
+  foreign: number;
+  /** 前面幾局一共過了幾年 */
+  years: number;
+}
+/** 人口與移民 DLC 的狀態。 */
+export interface CensusState {
+  cohorts: Cohorts;
+  /** 總人口指數，開局 100 */
+  pop: number;
+  /** 開局的工作年齡人口（指數），用來算勞動力 */
+  base: number;
+  /** 總生育率 */
+  fertility: number;
+  /** 不靠政策時的生育率；生育補助與法律在這上面加 */
+  natural: number;
+  /** 平均餘命（歲），每年慢慢上升 */
+  life: number;
+  /** 退休年齡 */
+  retire: number;
+  /** 年金費率（%） */
+  rate: number;
+  /** 年金給付（所得替代率，%） */
+  benefit: number;
+  /** 年金基金餘額（點），用完就是年金破產 */
+  fund: number;
+  /** 年金破產了幾個月；0 是還沒破產 */
+  broke: number;
+  /** 生育補助 0 到 3 級 */
+  bonus: number;
+  /** 四種移民配額，各 0 到 3 級 */
+  quotas: Record<QuotaType, number>;
+  /** 定居的移民與還在的移工（人口指數的點，總人口開局是 100） */
+  settled: number;
+  guests: number;
+  /** 開局時長者與外來人口占總人口的 %，用來算群體占比要移多少 */
+  start: { old: number; foreign: number };
+  /** 排外情緒 0 到 100 */
+  nativism: number;
+  /** 移民融入程度 0 到 100 */
+  integration: number;
+  /** 一次性的勞動力加成，每月消退 */
+  boost: number;
+  /** 前面幾局一共過了幾年；這一局又過了幾年 */
+  carried: number;
+  years: number;
+  /** 長者、新移民兩個群體的人口占比已經因為人口變化移了幾個百分點 */
+  shifted: { elderly: number; migrant: number };
+  /** 反移民政黨在國會的名字；還沒成立是 null */
+  party: string | null;
+  /** 上一次依排外情緒調整反移民政黨席次的選舉月份 */
+  seen: number;
+  /** 各種有期限的狀態與事件的冷卻：raised 上次延後退休、cut 上次調降給付、strike 罷工 */
+  until: Record<string, number>;
+  used: string[];
+  flags: Partial<Record<CensusFlag, string>>;
 }
 /** 五種電廠：燃煤、燃氣（含燃油）、核能、水力、再生能源（太陽能與風力）。 */
 export type PlantType = 'coal' | 'gas' | 'nuclear' | 'hydro' | 'renew';
@@ -667,15 +752,16 @@ export interface DlcState {
   local?: LocalState;
   bank?: BankState;
   energy?: EnergyState;
+  census?: CensusState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
  * force 總戰力、deterrence 嚇阻、loyalty 軍方忠誠、prestige 國際聲望、allySupport 盟友支援、cohesion 凝聚度、
  * softPower 軟實力、transparency 情報透明度、dirt 黑資料、war 戰爭狀態、weariness 厭戰、attack 在野黨攻勢、
  * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險、secession 分離運動武裝化的風險、reserves 外匯存底、inflationRisk 物價失控的風險、
- * power 備轉容量率、fuelImport 進口燃料發電的占比。
+ * power 備轉容量率、fuelImport 進口燃料發電的占比、workforce 勞動力（開局 100）、aging 長者占總人口的 %。
  */
-export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk' | 'power' | 'fuelImport';
+export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk' | 'power' | 'fuelImport' | 'workforce' | 'aging';
 
 export interface GroupState {
   /** 人口占比（%），六個群體合計 100 */
@@ -784,8 +870,8 @@ export interface Charter {
   /** 有公投與罷免制度 */
   direct: boolean;
 }
-/** 十個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
-export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank' | 'energy';
+/** 十一個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
+export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank' | 'energy' | 'census';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {
@@ -815,7 +901,7 @@ export interface Industry {
   months: number;
 }
 /** 上一局留下的國家 */
-export interface Legacy { outcome: GameOutcome; months: number; stats: Stats; gap: number; leans: Partial<Record<GroupId, Lean>> }
+export interface Legacy { outcome: GameOutcome; months: number; stats: Stats; gap: number; leans: Partial<Record<GroupId, Lean>>; census?: CensusCarry }
 
 export type MediaId = 'public' | 'tycoon' | 'web';
 export interface Press {
@@ -1015,7 +1101,7 @@ export interface GameState {
   influence?: Record<StatId, Record<string, number>>;
   leader?: LeaderId;
   /** 接手上一局的國家時，前任怎麼下台的 */
-  legacy?: { outcome: GameOutcome; months: number };
+  legacy?: { outcome: GameOutcome; months: number; census?: CensusCarry };
   /** 這一局使用的玩家自製卡 */
   custom?: Policy[];
   /** done 在目標月份判定前是 null；歷史劇本另記已經發生（或作廢）的史實事件與玩家選擇留下的標記 */

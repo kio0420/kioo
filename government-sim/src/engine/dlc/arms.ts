@@ -4,7 +4,7 @@ import { apply, appoint } from '../politics';
 import { hostile, POWERS, RIVAL_OF, shiftRelation } from '../world';
 import type { ArmsFlag, ArmsState, BranchId, DlcEvent, GameState, News, Policy, PowerId, ProjectId } from '../types';
 import type { DlcChoice, DlcModule, DlcMonth } from './core';
-import { dlcRandom, pushDlcEvent } from './core';
+import { AGING_FALLBACK, dlcRandom, pushDlcEvent, signal } from './core';
 
 /**
  * DLC 3 軍備擴張：國防預算、五個兵種與整備度、軍購專案、兵役制度、軍方忠誠與政變防範、軍工複合體與安全困境。
@@ -45,6 +45,11 @@ export const PROJECTS: Record<ProjectId, ProjectSpec> = {
 };
 
 const clamp = (v: number, lo = 0, hi = 100) => Math.min(hi, Math.max(lo, v));
+/** 兵源的倍數：長者占總人口的 % 比替代值每高 1 點，整備的成長少約 3%；沒開人口與移民時剛好是 1。 */
+export const conscripts = (state: GameState) => {
+  const aging = signal(state, 'aging');
+  return aging === AGING_FALLBACK ? 1 : Math.min(1.15, Math.max(0.6, 1 - (aging - AGING_FALLBACK) / 30));
+};
 const roll = (state: GameState) => dlcRandom(state, 'arms');
 export const armsOf = (state: GameState): ArmsState => state.ext!.arms!;
 const note = (news: News[], id: string, name?: string) => news.push({ type: 'dlc', dlc: 'arms', id, ...(name === undefined ? {} : { name }) });
@@ -123,7 +128,8 @@ function monthly(state: GameState, { news }: DlcMonth): void {
 
   // 現代化與整備分同一筆錢。
   const share = a.budget * (a.modern / 100);
-  a.readiness = clamp(a.readiness + a.budget * (1 - a.modern / 100) * 0.9 - 1.2);
+  // 兵源：開著人口與移民時，長者越多、出生越少，適齡的年輕人越少，整備長得越慢（只讀訊號；沒開時是 1）。
+  a.readiness = clamp(a.readiness + a.budget * (1 - a.modern / 100) * 0.9 * conscripts(state) - 1.2);
   for (const b of BRANCHES) a.branches[b] = clamp(a.branches[b] + share * 0.08 - 0.15);
 
   // 兵役制度：預設的徵兵制已經算在本體裡。募兵貴，景氣好時招不到人，但年輕人不必當兵；選擇性徵兵介於兩者之間。

@@ -219,6 +219,13 @@ function isExt(v: unknown): boolean {
     && (e.pledge === null || (isDict(e.pledge) && [e.pledge.target, e.pledge.by, e.pledge.from].every(isNum)))
     && listOf(e.builds, (b) => isDict(b) && PLANT_IDS.includes(b.type as string) && [b.size, b.start, b.due, b.monthly].every(isNum) && isStr(b.place) && typeof b.held === 'boolean'
       && ['player', 'card', 'utility', 'scenario'].includes(b.by as string)))) return false;
+  const n = v.census;
+  const QUOTA_IDS = ['work', 'skilled', 'guest', 'refugee'];
+  const isCohorts = (x: unknown) => isDict(x) && [x.young, x.working, x.old].every(isNum);
+  if (n !== undefined && !(isDict(n) && isCohorts(n.cohorts) && isDict(n.quotas) && QUOTA_IDS.every((q) => isNum((n.quotas as Dict)[q]))
+    && [n.pop, n.base, n.fertility, n.natural, n.life, n.retire, n.rate, n.benefit, n.fund, n.broke, n.bonus, n.settled, n.guests, n.nativism, n.integration, n.boost, n.carried, n.years, n.seen].every(isNum)
+    && isDict(n.start) && isNum(n.start.old) && isNum(n.start.foreign) && isDict(n.shifted) && isNum(n.shifted.elderly) && isNum(n.shifted.migrant)
+    && (n.party === null || isStr(n.party)) && isDict(n.until) && isNumbers(n.until) && listOf(n.used, isStr) && isDict(n.flags))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))

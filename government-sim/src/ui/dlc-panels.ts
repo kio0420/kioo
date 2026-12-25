@@ -3,13 +3,14 @@ import {
   armsAct, armsBlock, attackStrength, BRANCHES, cohesion, distance, leanOf, salienceBlock, SALIENCE, tuneSalience, WORKS, DECLARE, RIVALRY_ACTIONS, rivalryAct, rivalryBlock, INTEL_OPS, intelAct, intelBlock, intelMoves, OVERSIGHT, oversightBlock, REPLACE_CHIEF, replaceBlock, replaceChief, rewriteBlock, rewriteBrief, setOversight, transparency, deterrence, foeEstimate, GOAL_LINE, GOALS, GUARD_CAPITAL, OFFICE_ACTIONS, officeAct, officeBlock, officeMoves, ourForce, PROJECTS, RESIZE,
   resizeOffice, setModern, TALKS, talksOdds, totalForce, warAct, warBlock, districtName, LOCAL_ACTION_IDS, LOCAL_MOVES, localAct, localBlock, partyBloc, partySeats, referendumLine, referendumYes, strongRegions,
   anchorInflation, BANK_MOVES, bankAct, bankBlock, imfTerms, rateWish, REGIMES, regimeWait, STANCES, TERM,
+  CENSUS_ACTIONS, CENSUS_MOVES, censusAct, censusBlock, foreignShare, MAX_QUOTA, NATIVIST_PARTY, nativistExists, pensionNet, QUOTAS, retireCapital, retireWait, shiftingGroups, totalInflow, workforce, yearsLeft,
   buildCapital, carbonOf, demandNow, effective, ENERGY_MOVES, energyAct, energyBlock, fuelImport, importCost, MAX_BUILDS, nuclearOk, PLANT_SPECS, PLANTS, powerCost, RETIRABLE, reserveMargin, saveWait, shareOf, subsidyCost,
 } from '../engine';
-import type { ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, EnergyAction, EnergyBlock, EnergyFlag, PlantType, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
+import type { CensusAction, CensusBlock, CensusFlag, ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, EnergyAction, EnergyBlock, EnergyFlag, PlantType, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import { meter } from './desk';
-import { ENERGY_ACTION_TEXT, ENERGY_FLAG_NAMES, PLANT_NAMES, SUBSIDY_NAMES, BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
+import { BONUS_NAMES, CENSUS_ACTION_TEXT, CENSUS_FLAG_NAMES, QUOTA_LEVELS, QUOTA_NAMES, ENERGY_ACTION_TEXT, ENERGY_FLAG_NAMES, PLANT_NAMES, SUBSIDY_NAMES, BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
 import { GROUP_NAMES, POWER_NAMES } from './labels';
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);
@@ -392,3 +393,65 @@ export function energyPanel(state: GameState, update: (next: GameState) => void)
       button('import', ENERGY_ACTION_TEXT.import.name, isBlind() ? ENERGY_ACTION_TEXT.import.note : `${ENERGY_ACTION_TEXT.import.note}這個月國庫 −${importCost(state).toFixed(1)}。`)),
     flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
 }
+
+/** 人口與移民：人口結構、生育率、年金基金與預計用完的年份、勞動力、移民與排外情緒。放在社會分頁，文化面板下面。 */
+export function censusPanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const c = state.ext!.census!;
+  const flags = (Object.keys(c.flags) as CensusFlag[]).map((f) => CENSUS_FLAG_NAMES[f]);
+  const NOTES: Record<CensusBlock, string> = { done: '這個月做過了', capital: '政治資本不足', unavailable: '不能做', limit: '已經到底了', cooldown: `還要等 ${retireWait(state)} 個月` };
+  const button = (action: CensusAction, label: string, fallback: string, option?: string) => {
+    const block = censusBlock(state, action, option);
+    return h('button', { type: 'button', class: 'chip', id: `census-${action}${option ? `-${option}` : ''}`, disabled: block !== null, onclick: () => update(censusAct(state, action, option)) },
+      label, h('small', null, block ? NOTES[block] : fallback));
+  };
+  const left = yearsLeft(state);
+  const net = pensionNet(state);
+  const year = Math.floor((state.month - 1) / 12) + 1;
+  const fundText = c.broke > 0 ? '已經用完' : left === null ? '四十年內用不完' : `約 ${left} 年後用完`;
+  const fundTone = c.broke > 0 || (left !== null && left <= 4) ? 'bad' : left !== null && left <= 10 ? 'warn' : 'good';
+  const labour = workforce(state);
+  const foreign = foreignShare(c);
+  const party = c.party && nativistExists(state) ? partyIn(state) : null;
+  const shifting = shiftingGroups(state);
+  return h('section', { class: 'sheet dlc-panel', id: 'census-panel' }, h('h2', null, '人口與移民'),
+    h('p', { class: 'hint' }, `人口每年往前推一年：孩子越生越少，長者越來越多，繳年金的人跟著變少。頭兩屆通常撐得住，第三屆起才真的吃緊；接手上一局時，人口與年金也會一起帶過去。每月最多做 ${CENSUS_MOVES} 件事。`),
+    h('ul', { class: 'media' },
+      h('li', null, line('人口結構', isBlind() ? (c.cohorts.old >= 20 ? '超高齡社會' : c.cohorts.old >= 14 ? '高齡社會' : '年輕') : `長者 ${c.cohorts.old.toFixed(1)}%`, c.cohorts.old >= 20 ? 'no' : ''),
+        meter(c.cohorts.old * 3, c.cohorts.old >= 20 ? 'bad' : c.cohorts.old >= 14 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, isBlind() ? '長者越多，撐起年金的人越少。'
+          : `兒童 ${c.cohorts.young.toFixed(1)}%、工作年齡 ${c.cohorts.working.toFixed(1)}%、長者 ${c.cohorts.old.toFixed(1)}%。總人口指數 ${c.pop.toFixed(1)}，開局是 100。${shifting.length > 0 ? '長者與新移民群體的人口占比會跟著人口結構慢慢變。' : ''}`)),
+      h('li', null, line('生育率', isBlind() ? (c.fertility < 1.3 ? '很低' : c.fertility < 2.1 ? '偏低' : '足夠') : `每位女性 ${c.fertility.toFixed(2)} 個孩子`, c.fertility < 1.3 ? 'no' : ''),
+        h('p', { class: 'hint' }, `要 2.1 才能維持人口。平均餘命${isBlind() ? '每年慢慢延長' : ` ${c.life.toFixed(1)} 歲`}。生育補助：${BONUS_NAMES[c.bonus]}。`)),
+      h('li', null, line('年金基金', fundText, fundTone === 'bad' ? 'no' : ''), meter(c.broke > 0 ? 0 : left === null ? 100 : left * 5, fundTone),
+        h('p', { class: 'hint' }, c.broke > 0 ? '每個月的缺口由國庫墊付，墊的比缺的多。調高費率、調降給付或延後退休，收支打平才會恢復。'
+          : `${isBlind() ? '' : `餘額 ${c.fund.toFixed(1)}，${Math.abs(net) < 0.005 ? '每月收支大致打平' : `每月${net >= 0 ? '多' : '少'} ${Math.abs(net).toFixed(2)}`}。`}${left === null ? '' : `照現在的條件，大約在第 ${year + left} 年用完。`}不算之後的政策與景氣。`)),
+      h('li', null, line('退休與年金', `${c.retire} 歲退休`),
+        h('p', { class: 'hint' }, `費率 ${c.rate}%，給付是退休前所得的 ${c.benefit}%。`)),
+      h('li', null, line('勞動力', `${labour >= 99 ? '足夠' : labour >= 95 ? '吃緊' : '缺工'}${num(labour)}`, labour < 97 ? 'no' : ''), meter((labour - 80) * 3, labour < 95 ? 'bad' : labour < 99 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, '開局是 100。工作年齡的人變少，經濟慢慢被拖累，企業也會抱怨缺工。')),
+      h('li', null, line('外來人口', isBlind() ? (foreign >= 8 ? '很多' : foreign >= 4 ? '不少' : '不多') : `${foreign.toFixed(1)}%`),
+        h('p', { class: 'hint' }, isBlind() ? '移民補上勞動力。' : `今年預計再進來總人口的 ${totalInflow(c).toFixed(2)}%。移工做幾年就回國，其他移民會定居下來。`)),
+      h('li', null, line('排外情緒', `${level(c.nativism)}${num(c.nativism)}`, c.nativism >= 50 ? 'no' : ''), meter(c.nativism, c.nativism >= 55 ? 'bad' : c.nativism >= 35 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, `移民融入程度${level(c.integration)}${num(c.integration)}。配額越多、景氣越差，排外情緒越高；太高時會有暴動${state.dlc?.includes('rivalry') ? '，也可能出現反移民政黨' : ''}。`)),
+      party && h('li', null, line(NATIVIST_PARTY, `${party.seats} 席`, 'no'), h('p', { class: 'hint' }, '每次選舉依排外情緒調整席次。'))),
+    h('h3', null, '退休與年金'),
+    h('p', { class: 'hint' }, `${CENSUS_ACTION_TEXT.retire.note}${CENSUS_ACTION_TEXT.rate.note}${CENSUS_ACTION_TEXT.benefit.note}`),
+    h('div', { class: 'seg two' },
+      button('retire', CENSUS_ACTION_TEXT.retire.name, `資本 −${retireCapital(state)}，到 ${c.retire + 1} 歲`),
+      button('rate', '調高費率', `到 ${c.rate + CENSUS_ACTIONS.rate.step}%`, 'up'),
+      button('rate', '調低費率', `到 ${c.rate - CENSUS_ACTIONS.rate.step}%`, 'down'),
+      button('benefit', '調高給付', `到 ${c.benefit + CENSUS_ACTIONS.benefit.step}%`, 'up'),
+      button('benefit', '調降給付', `到 ${c.benefit - CENSUS_ACTIONS.benefit.step}%`, 'down')),
+    h('h3', null, CENSUS_ACTION_TEXT.quota.name),
+    h('p', { class: 'hint' }, CENSUS_ACTION_TEXT.quota.note),
+    h('ul', { class: 'media' }, QUOTAS.map((q) => h('li', null, line(QUOTA_NAMES[q], `${QUOTA_LEVELS[c.quotas[q]]}（${c.quotas[q]}／${MAX_QUOTA}）`),
+      h('div', { class: 'seg two' }, button('quota', '調高', `${QUOTA_NAMES[q]}多一級`, `${q}-up`), button('quota', '調低', `${QUOTA_NAMES[q]}少一級`, `${q}-down`))))),
+    h('h3', null, CENSUS_ACTION_TEXT.bonus.name),
+    h('p', { class: 'hint' }, CENSUS_ACTION_TEXT.bonus.note),
+    h('div', { class: 'seg two' },
+      button('bonus', '增加生育補助', BONUS_NAMES[Math.min(CENSUS_ACTIONS.bonus.max, c.bonus + 1)], 'up'),
+      button('bonus', '減少生育補助', BONUS_NAMES[Math.max(0, c.bonus - 1)], 'down')),
+    flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
+}
+/** 反移民政黨在國會的那一筆。 */
+const partyIn = (state: GameState) => (['ruling', 'ally', 'opposition', 'minor'] as const).flatMap((b) => state.parties[b].members ?? []).find((m) => m.name === NATIVIST_PARTY) ?? null;
