@@ -20,7 +20,7 @@ import { worldPanel } from './world';
 import { netPanel } from './net';
 import type { NetView } from './net';
 import { STORY_TEXT } from './story-events';
-import { historyKicker } from './history-text';
+import { COLONY_NAMES, COLONY_STATUS_NAMES, historyKicker } from './history-text';
 import { dlcKicker } from './dlc-text';
 import { bankPanel, censusPanel, courtPanel, crimePanel, culturePanel, developPanel, energyPanel, intelPanel, localPanel, officePanel, rivalryPanel } from './dlc-panels';
 import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
@@ -371,7 +371,10 @@ export function alerts(state: GameState): HTMLElement[] {
     && h('p', { class: 'warning alarm', role: 'status' }, `國庫已經連續 ${state.debtMonths} 個月低於 ${CONFIG.bankruptcy.limit}，滿 ${CONFIG.bankruptcy.months} 個月就會破產。`);
   const goal = state.scenario?.done === null
     && h('p', { class: 'goal' }, h('strong', null, `${SCENARIO_TEXT[state.scenario.id].name}　`), `${SCENARIO_TEXT[state.scenario.id].goal}（還有 ${SCENARIOS[state.scenario.id].goal.by - state.month + 1} 個月）`);
-  return [goal, alarm, debt].filter((x): x is HTMLElement => !!x);
+  // 1945 英國與 1958 法國：海外屬地的狀態與獨立壓力。
+  const colonies = state.scenario?.colonies?.length
+    && h('p', { class: 'goal colonies' }, h('strong', null, '海外屬地　'), state.scenario.colonies.map((c, i) => `${i > 0 ? '、' : ''}${COLONY_NAMES[c.id] ?? c.id}（${COLONY_STATUS_NAMES[c.status]}${c.status === 'free' ? '' : `，獨立壓力 ${statText(c.pressure)}`}）`).join(''));
+  return [goal, colonies, alarm, debt].filter((x): x is HTMLElement => !!x);
 }
 
 export function deskView(desk: Desk): HTMLElement {

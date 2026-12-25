@@ -1,5 +1,5 @@
 import { ownLaws } from './laws';
-import { hasFlag, memberSeats, newDeal, rulingLargest } from './history';
+import { colonyStart, hasFlag, memberSeats, newDeal, rulingLargest, welfareLaws } from './history';
 import { totalSeats } from './parliament';
 import type { PartyDraft } from './parliament';
 import { AXES, groupEntries } from './types';
@@ -40,8 +40,10 @@ export interface Scenario {
   dlc?: DlcId[];
   /** 歷史劇本開局就有的標記，例如總統內閣的 backed */
   flags?: string[];
-  /** 上一次大選是第幾個月（0 或負數），讓下一次大選落在史實的月份；預設 0 */
+  /** 上一次大選是第幾個月，讓下一次大選落在史實的月份；預設 0。正數表示第一屆比四年長（見 termStart） */
   lastElection?: number;
+  /** 開局的貧富差距指數，預設照本體 */
+  gap?: number;
 }
 
 /** 反體制政黨的席次占比，用在威瑪劇本。 */
@@ -248,6 +250,81 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
     world: { north: 55, ocean: 40, east: 30 }, dlc: ['bank', 'develop'],
     goal: { by: 36, met: (s) => s.stats.treasury >= 0 && s.stats.economy >= 55 && s.lastElection === 0 && !hasFlag(s, 'fallen') },
   },
+  /** 1945 年 7 月，英國。7 月 5 日投票、26 日開票的下議院 640 席。 */
+  britain1945: {
+    date: { year: 1945, month: 7 }, system: 'monarchy', charter: { chambers: 2, electoral: 'fptp', direct: false },
+    parties: [
+      { name: '工黨', color: '#c62828', lean: { economy: -40, authority: 0 }, seats: 393 },
+      { name: '保守黨與盟友', color: '#1f4e9c', lean: { economy: 35, authority: 25 }, seats: 210 },
+      { name: '自由黨', color: '#f0a30a', lean: { economy: 0, authority: -15 }, seats: 12 },
+      { name: '無黨籍與小黨', color: '#8a93a6', lean: { economy: -30, authority: -10 }, seats: 25 },
+    ],
+    ruling: 0,
+    shares: { labor: 40, middle: 20, youth: 10, rural: 8, public: 12, business: 10 },
+    stats: { economy: 40, treasury: -28, trust: 70, stability: 60, liberty: 75, checks: 75 },
+    groupSupport: { labor: 6, youth: 4, business: -8 }, inflation: 3,
+    world: { north: 50, ocean: 70, east: 50 }, dlc: ['bank'],
+    // 下一次大選在 1950 年 2 月（第 56 個月）。
+    lastElection: 8,
+    goal: { by: 56, met: (s) => s.history.some((h) => h.election?.won) && welfareLaws(s) >= 8 && s.stats.treasury >= -20 },
+  },
+  /** 1958 年 5 月，法國。1956 年 1 月選出的國民議會，本土 544 席。 */
+  france1958: {
+    date: { year: 1958, month: 5 }, system: 'cabinet', charter: { chambers: 2, electoral: 'pr', direct: false },
+    parties: [
+      { name: '人民共和運動', color: '#2e86c1', lean: { economy: -10, authority: 0 }, seats: 71 },
+      { name: '共產黨', color: '#b71c1c', lean: { economy: -75, authority: 40 }, seats: 147 },
+      { name: '社會黨', color: '#e53935', lean: { economy: -35, authority: -5 }, seats: 88 },
+      { name: '激進黨', color: '#f39c12', lean: { economy: -5, authority: -10 }, seats: 73 },
+      { name: '溫和派', color: '#1f3a5f', lean: { economy: 40, authority: 15 }, seats: 95 },
+      { name: '布熱德派', color: '#6d4c41', lean: { economy: 30, authority: 50 }, seats: 51 },
+      { name: '社會共和派', color: '#5d6d7e', lean: { economy: 0, authority: 25 }, seats: 16 },
+      { name: '其他', color: '#8a93a6', lean: { economy: 0, authority: 0 }, seats: 3 },
+    ],
+    ruling: 0, split: true,
+    shares: { labor: 32, middle: 20, youth: 12, rural: 20, military: 4, civil: 6, business: 6 },
+    stats: { economy: 55, treasury: 20, trust: 38, stability: 30, liberty: 75, checks: 64 },
+    groupSupport: { military: -30, rural: -3, labor: -4 }, inflation: 5,
+    world: { north: 35, ocean: 55, east: 55 }, dlc: ['arms'],
+    // 上一次大選是 1956 年 1 月。
+    lastElection: -28,
+    goal: { by: 48, met: (s) => s.politics?.regime === 'democracy' && s.stats.stability >= 55 },
+  },
+  /** 1994 年 5 月，南非。4 月 26 到 29 日選出的國民議會 400 席。 */
+  southafrica1994: {
+    date: { year: 1994, month: 5 }, system: 'consensus', charter: { chambers: 2, electoral: 'pr', direct: false },
+    parties: [
+      { name: '非洲民族議會', color: '#1b7a3a', lean: { economy: -35, authority: -10 }, seats: 252 },
+      { name: '國民黨', color: '#1f4e9c', lean: { economy: 30, authority: 25 }, seats: 82 },
+      { name: '因卡塔自由黨', color: '#c0392b', lean: { economy: 15, authority: 35 }, seats: 43 },
+      { name: '自由陣線', color: '#e67e22', lean: { economy: 35, authority: 55 }, seats: 9 },
+      { name: '民主黨', color: '#3498db', lean: { economy: 35, authority: -25 }, seats: 7 },
+      { name: '泛非主義者大會', color: '#2e7d32', lean: { economy: -65, authority: 20 }, seats: 5 },
+      { name: '非洲基督教民主黨', color: '#8e44ad', lean: { economy: 10, authority: 40 }, seats: 2 },
+    ],
+    ruling: 0,
+    shares: { labor: 38, middle: 14, youth: 18, rural: 16, public: 6, business: 8 },
+    stats: { economy: 38, treasury: 15, trust: 65, stability: 42, liberty: 70, checks: 66 },
+    groupSupport: { labor: 6, youth: 4, business: -6, middle: -4 }, inflation: 9, gap: 72,
+    world: { north: 40, ocean: 60, east: 55 }, dlc: ['culture', 'crime'],
+    goal: { by: 36, met: (s) => (s.politics?.market.gap ?? 99) <= 52 && s.stats.stability >= 55 && hasFlag(s, 'constitution') },
+  },
+  /** 1998 年 5 月，印尼。1997 年選出的國會 500 席，其中 75 席由軍方指派。 */
+  indonesia1998: {
+    date: { year: 1998, month: 5 }, system: 'president', charter: { chambers: 1, electoral: 'pr', direct: false },
+    parties: [
+      { name: '專業集團', color: '#f1c40f', lean: { economy: 20, authority: 40 }, seats: 325 },
+      { name: '建設團結黨', color: '#27ae60', lean: { economy: -5, authority: 50 }, seats: 89 },
+      { name: '印尼民主黨', color: '#c0392b', lean: { economy: -25, authority: -10 }, seats: 11 },
+      { name: '軍方指派議員', color: '#5d6d7e', lean: { economy: 15, authority: 62 }, seats: 75 },
+    ],
+    ruling: 0, split: true, regime: 'flawed',
+    shares: { labor: 30, middle: 14, youth: 16, rural: 28, military: 3, civil: 5, business: 4 },
+    stats: { economy: 20, treasury: 12, trust: 30, stability: 25, liberty: 40, checks: 30 },
+    groupSupport: { youth: -10, middle: -6, business: -6, military: 4 }, inflation: 60, inflationCap: 100,
+    world: { north: 45, ocean: 50, east: 50 }, dlc: ['local', 'bank'],
+    goal: { by: 18, met: (s) => s.politics?.regime === 'democracy' && s.stats.economy >= 40 },
+  },
 };
 export const SCENARIO_IDS = Object.keys(SCENARIOS) as ScenarioId[];
 /** 照史實開局的劇本。 */
@@ -266,12 +343,21 @@ export function applyScenario(state: GameState, id: ScenarioId): void {
   Object.assign(state.stats, stats);
   state.lastElection = SCENARIOS[id].lastElection ?? 0;
   state.scenario = SCENARIOS[id].date ? { id, done: null, fired: [], flags: [...SCENARIOS[id].flags ?? []] } : { id, done: null };
+  const colonies = colonyStart(id);
+  if (colonies.length > 0) state.scenario.colonies = colonies;
 }
+
+/**
+ * 這一屆任期從第幾個月算起。劇本把第一次大選排到史實的月份、而且比四年還晚時（lastElection 是正數，例如 1945 英國），
+ * 第一屆從開局算起；之後照常從上一次大選算起。
+ */
+export const termStart = (state: GameState): number => (state.scenario && state.lastElection > 0 && state.lastElection === SCENARIOS[state.scenario.id].lastElection ? 0 : state.lastElection);
 
 /** 政治模式開局後，套用劇本的外交關係、物價與政體。 */
 export function applyScenarioPolitics(state: GameState, id: ScenarioId): void {
-  const { world, inflation, regime } = SCENARIOS[id];
+  const { world, inflation, regime, gap } = SCENARIOS[id];
   const politics = state.politics!;
+  if (gap !== undefined) politics.market.gap = gap;
   for (const [power, relation] of Object.entries(world ?? {}) as [PowerId, number][]) politics.world.powers[power].relation = relation;
   if (inflation !== undefined) politics.market.inflation = inflation;
   if (regime) {
