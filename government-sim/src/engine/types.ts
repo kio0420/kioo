@@ -209,6 +209,74 @@ export interface DlcAct {
   inflation?: number;
   bankFlag?: BankFlag;
   bankNeed?: BankNeed;
+  /** 能源轉型：用電需求加減幾 %；開始興建一座電廠；讓一種電廠提前除役一部分；電價補貼加減幾級；燃料價格加減幾點；
+   * 半年的臨時備用容量；施行期間的旗標；只在符合條件時出現 */
+  powerDemand?: number;
+  buildPlant?: PlantType;
+  retirePlant?: PlantType;
+  powerSubsidy?: number;
+  fuelPrice?: number;
+  standby?: number;
+  energyFlag?: EnergyFlag;
+  energyNeed?: EnergyNeed;
+}
+/** 五種電廠：燃煤、燃氣（含燃油）、核能、水力、再生能源（太陽能與風力）。 */
+export type PlantType = 'coal' | 'gas' | 'nuclear' | 'hydro' | 'renew';
+export type EnergyFlag = 'feedin' | 'carbonTax' | 'efficiency' | 'safety' | 'grid' | 'market' | 'stockpile' | 'phaseout' | 'scrubber' | 'climate' | 'transition';
+export type EnergyNeed = 'short' | 'coal' | 'nuclear' | 'nuclearOk' | 'pledge' | 'fuelShock' | 'subsidy';
+/** 一座興建中的電廠。 */
+export interface PlantBuild {
+  type: PlantType;
+  /** 完工後增加的裝置容量（點，開局用電需求約 85） */
+  size: number;
+  start: number;
+  /** 完工的月份；被抗爭擋下時每月往後延 */
+  due: number;
+  /** 興建期間每月從國庫支出 */
+  monthly: number;
+  /** 蓋在哪個選區 */
+  place: string;
+  /** 被選址抗爭或地方拒絕擋下，還沒處理 */
+  held: boolean;
+  /** 誰蓋的：玩家、法案、電力公司自己的計畫、歷史劇本 */
+  by: 'player' | 'card' | 'utility' | 'scenario';
+}
+/** 能源轉型 DLC 的狀態。 */
+export interface EnergyState {
+  /** 各種電廠的裝置容量（點） */
+  capacity: Record<PlantType, number>;
+  /** 用電需求（點），跟著經濟成長 */
+  demand: number;
+  /** 電價補貼 0 到 2 級；0 是電價反映成本 */
+  subsidy: number;
+  /** 燃料價格指數，100 是平常 */
+  fuel: number;
+  builds: PlantBuild[];
+  /** 供應天然氣的強權 */
+  supplier: PowerId;
+  /** 臨時備用容量（點），到 until.standby 為止 */
+  standby: number;
+  /** 各種有期限的狀態，到這個月為止：cut 斷氣、convoy 護航、ration 配給、saving 節電宣導、coalmax 燃煤全開、
+   * standby 臨時備用；以及事件的冷卻 */
+  until: Record<string, number>;
+  /** 減碳承諾：碳排放降到 target 以下，期限 by，承諾時是 from */
+  pledge: { target: number; by: number; from: number } | null;
+  /** 核能公投的結果；null 是還沒辦過 */
+  vote: 'yes' | 'no' | null;
+  /** 備轉容量率連續為負幾個月 */
+  short: number;
+  /** 因為缺電造成的大停電次數 */
+  blackouts: number;
+  /** 上次電價調漲的月份 */
+  jumped: number;
+  /** 最近一次核電事故的月份 */
+  accident: number;
+  /** 電力公司上次自己追加機組的月份 */
+  utility: number;
+  /** 歷來最低的備轉容量率 */
+  low: number;
+  used: string[];
+  flags: Partial<Record<EnergyFlag, string>>;
 }
 export type BankFlag = 'charter' | 'target' | 'deposit' | 'tobin' | 'discipline' | 'indexation' | 'swap' | 'sterilize' | 'constitution' | 'supervise';
 export type BankNeed = 'peg' | 'float' | 'printed' | 'inflation' | 'pressure' | 'lowReserves' | 'richReserves' | 'hyper' | 'controls' | 'pliant';
@@ -598,14 +666,16 @@ export interface DlcState {
   culture?: CultureState;
   local?: LocalState;
   bank?: BankState;
+  energy?: EnergyState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
  * force 總戰力、deterrence 嚇阻、loyalty 軍方忠誠、prestige 國際聲望、allySupport 盟友支援、cohesion 凝聚度、
  * softPower 軟實力、transparency 情報透明度、dirt 黑資料、war 戰爭狀態、weariness 厭戰、attack 在野黨攻勢、
- * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險、secession 分離運動武裝化的風險、reserves 外匯存底、inflationRisk 物價失控的風險。
+ * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險、secession 分離運動武裝化的風險、reserves 外匯存底、inflationRisk 物價失控的風險、
+ * power 備轉容量率、fuelImport 進口燃料發電的占比。
  */
-export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk';
+export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk' | 'power' | 'fuelImport';
 
 export interface GroupState {
   /** 人口占比（%），六個群體合計 100 */
@@ -714,8 +784,8 @@ export interface Charter {
   /** 有公投與罷免制度 */
   direct: boolean;
 }
-/** 九個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
-export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank';
+/** 十個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
+export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank' | 'energy';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {

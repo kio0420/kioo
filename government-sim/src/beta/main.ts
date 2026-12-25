@@ -15,7 +15,7 @@ import { timeline } from '../ui/chronicle';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS, useCustom } from '../ui/content';
 import { alerts, billsPanel, cabinetPanel, crisisBanner, eventPanel, newView, parliamentPanel, societyPanel } from '../ui/desk';
 import type { Desk, DeskView } from '../ui/desk';
-import { bankPanel } from '../ui/dlc-panels';
+import { bankPanel, energyPanel } from '../ui/dlc-panels';
 import { economyPanel } from '../ui/economy';
 import { campaignPanel, snapDialog } from '../ui/election';
 import { sourceName } from '../ui/events-text';
@@ -117,7 +117,7 @@ function open(loaded: Save): void {
   const redrawBills = () => { const bills = parliamentPanel(desk(), () => windows.refresh()); return [bills]; };
   const specs: { id: string; title: string; width: number; height: number; body: () => Child[] }[] = [
     { id: 'parliament', title: '國會', width: 620, height: 640, body: redrawBills },
-    { id: 'economy', title: '財經', width: 560, height: 620, body: () => panel([economyPanel(save.state, update), ...(save.state.ext?.bank ? [bankPanel(save.state, update)] : [])]) },
+    { id: 'economy', title: '財經', width: 560, height: 620, body: () => panel([economyPanel(save.state, update), ...(save.state.ext?.bank ? [bankPanel(save.state, update)] : []), ...(save.state.ext?.energy ? [energyPanel(save.state, update)] : [])]) },
     { id: 'world', title: '外交', width: 560, height: 560, body: () => panel(worldPanel(save.state, update)) },
     { id: 'regions', title: '地方', width: 560, height: 640, body: () => panel(regionPanel(save.state, (next, district) => { view.district = district; update(next); }, view.district)) },
     { id: 'society', title: '社會', width: 860, height: 640, body: () => societyPanel(desk()) },

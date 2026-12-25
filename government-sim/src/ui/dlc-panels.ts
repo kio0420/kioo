@@ -3,12 +3,13 @@ import {
   armsAct, armsBlock, attackStrength, BRANCHES, cohesion, distance, leanOf, salienceBlock, SALIENCE, tuneSalience, WORKS, DECLARE, RIVALRY_ACTIONS, rivalryAct, rivalryBlock, INTEL_OPS, intelAct, intelBlock, intelMoves, OVERSIGHT, oversightBlock, REPLACE_CHIEF, replaceBlock, replaceChief, rewriteBlock, rewriteBrief, setOversight, transparency, deterrence, foeEstimate, GOAL_LINE, GOALS, GUARD_CAPITAL, OFFICE_ACTIONS, officeAct, officeBlock, officeMoves, ourForce, PROJECTS, RESIZE,
   resizeOffice, setModern, TALKS, talksOdds, totalForce, warAct, warBlock, districtName, LOCAL_ACTION_IDS, LOCAL_MOVES, localAct, localBlock, partyBloc, partySeats, referendumLine, referendumYes, strongRegions,
   anchorInflation, BANK_MOVES, bankAct, bankBlock, imfTerms, rateWish, REGIMES, regimeWait, STANCES, TERM,
+  buildCapital, carbonOf, demandNow, effective, ENERGY_MOVES, energyAct, energyBlock, fuelImport, importCost, MAX_BUILDS, nuclearOk, PLANT_SPECS, PLANTS, powerCost, RETIRABLE, reserveMargin, saveWait, shareOf, subsidyCost,
 } from '../engine';
-import type { ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
+import type { ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, EnergyAction, EnergyBlock, EnergyFlag, PlantType, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import { meter } from './desk';
-import { BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
+import { ENERGY_ACTION_TEXT, ENERGY_FLAG_NAMES, PLANT_NAMES, SUBSIDY_NAMES, BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
 import { GROUP_NAMES, POWER_NAMES } from './labels';
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);
@@ -333,5 +334,61 @@ export function bankPanel(state: GameState, update: (next: GameState) => void): 
     h('h3', null, BANK_ACTION_TEXT.regime.name),
     h('p', { class: 'hint' }, `${BANK_ACTION_TEXT.regime.note}放棄釘住或貨幣局會讓物價跳升；釘住要存底 30 以上，貨幣局要 45 以上，貨幣同盟要和一個強權的關係 55 以上。`),
     h('div', { class: 'seg two' }, REGIMES.map((r) => button('regime', REGIME_NAMES[r], REGIME_NOTES[r], r))),
+    flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
+}
+
+/** 能源轉型：備轉容量率、發電組合、燃料進口、碳排放、電價補貼與興建中的電廠。放在財經分頁，央行面板下面。 */
+export function energyPanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const e = state.ext!.energy!;
+  const margin = reserveMargin(state);
+  const carbon = carbonOf(state);
+  const flags = (Object.keys(e.flags) as EnergyFlag[]).map((f) => ENERGY_FLAG_NAMES[f]);
+  const NOTES: Record<EnergyBlock, string> = {
+    done: '這個月做過了', capital: '政治資本不足', unavailable: '不能做', limit: '現在不能用', vote: '公投或法律不准蓋',
+    busy: `已經有 ${MAX_BUILDS} 座在蓋`, cooldown: `還要等 ${saveWait(state)} 個月`, blockade: '封鎖中，買不進來',
+  };
+  const button = (action: EnergyAction, label: string, fallback: string, option?: string) => {
+    const block = energyBlock(state, action, option);
+    return h('button', { type: 'button', class: 'chip', id: `energy-${action}${option ? `-${option}` : ''}`, disabled: block !== null, onclick: () => update(energyAct(state, action, option)) },
+      label, h('small', null, block ? NOTES[block] : fallback));
+  };
+  const buildNote = (p: PlantType) => {
+    const spec = PLANT_SPECS[p];
+    const years = p === 'renew' ? '一到兩年' : `${spec.months / 12} 年`;
+    return `${years}，資本 −${buildCapital(e, p)}${isBlind() ? '' : `，+${spec.size} 點`}`;
+  };
+  const marginText = isBlind() ? (margin < 0 ? '不夠' : margin < 8 ? '吃緊' : '足夠') : `${margin.toFixed(1)}%`;
+  const pledge = e.pledge;
+  return h('section', { class: 'sheet dlc-panel', id: 'energy-panel' }, h('h2', null, '能源轉型'),
+    h('p', { class: 'hint' }, `電廠要蓋好幾年才派得上用場。備轉容量率掉到負的就可能大停電，連續缺電三個月，經濟與信任每月流失。備轉容量率預計低於 8% 時，國營電力公司會自己追加燃氣機組，造價也由國庫出。每月最多做 ${ENERGY_MOVES} 件事。`),
+    h('ul', { class: 'media' },
+      h('li', null, line('備轉容量率', marginText, margin < 0 ? 'no' : ''), meter(Math.max(0, margin) * 4, margin < 0 ? 'bad' : margin < 8 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, isBlind() ? '用電跟著經濟成長，電廠卻要好幾年才蓋得好。'
+          : `用電需求約 ${Math.round(demandNow(state))} 點，真正用得上的發電容量約 ${Math.round(effective(state))} 點。太陽能與風力只算三成多。${e.short > 0 ? `已經連續缺電 ${e.short} 個月。` : ''}`)),
+      h('li', null, line('發電組合', `${PLANTS.filter((p) => e.capacity[p] > 0).length} 種電廠`),
+        h('p', { class: 'hint' }, `${PLANTS.filter((p) => e.capacity[p] > 0).map((p) => `${PLANT_NAMES[p]}${isBlind() ? '' : ` ${Math.round(shareOf(e, p))}%`}`).join('、')}。`)),
+      h('li', null, line('進口燃料', `${level(fuelImport(state))}${num(fuelImport(state))}`, fuelImport(state) > 70 ? 'no' : ''),
+        h('p', { class: 'hint' }, `燃煤和燃氣都要進口，天然氣主要向${POWER_NAMES[e.supplier]}買。${e.fuel >= 120 ? '國際燃料價格正在高點。' : ''}`)),
+      h('li', null, line('碳排放', `${level(carbon)}${num(carbon)}`, pledge && carbon > pledge.target ? 'no' : ''), meter(carbon, carbon > 50 ? 'bad' : carbon > 35 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, pledge ? `減碳承諾：${isBlind() ? '降到一定程度以下' : `降到 ${pledge.target} 以下`}，還有 ${Math.max(0, pledge.by - state.month)} 個月。` : '目前沒有減碳承諾。')),
+      h('li', null, line('電價', SUBSIDY_NAMES[e.subsidy]),
+        h('p', { class: 'hint' }, e.subsidy > 0 ? (isBlind() ? '國庫每月補貼電價。' : `國庫每月補貼約 ${subsidyCost(state).toFixed(2)}。發電成本 ${powerCost(state).toFixed(2)}，1 是平常。`) : '電價反映成本，燃料一貴民眾就痛。')),
+      e.vote !== null && h('li', null, line('核能公投', e.vote === 'yes' ? '通過，可以蓋核電' : '沒通過，不能蓋核電', e.vote === 'no' ? 'no' : ''))),
+    e.builds.length > 0 && [h('h3', null, '興建中的電廠'), h('ul', { class: 'media' }, e.builds.map((b) => h('li', null,
+      line(PLANT_NAMES[b.type], b.held ? '抗爭中，停工' : `第 ${b.due} 個月完工`, b.held ? 'no' : ''),
+      h('p', { class: 'hint' }, `蓋在${districtName(state, b.place) || '某地'}${isBlind() ? '' : `，每月國庫 −${b.monthly.toFixed(2)}`}${b.by === 'utility' ? '，電力公司追加' : ''}。`))))],
+    h('h3', null, ENERGY_ACTION_TEXT.build.name),
+    h('p', { class: 'hint' }, `${ENERGY_ACTION_TEXT.build.note}${nuclearOk(e) ? '' : '核電目前不能蓋。'}`),
+    h('div', { class: 'seg two' }, PLANTS.map((p) => button('build', PLANT_NAMES[p], buildNote(p), p))),
+    h('h3', null, ENERGY_ACTION_TEXT.retire.name),
+    h('p', { class: 'hint' }, ENERGY_ACTION_TEXT.retire.note),
+    h('div', { class: 'seg' }, RETIRABLE.map((p) => button('retire', PLANT_NAMES[p], e.capacity[p] >= 2 ? '關掉四分之一' : '已經沒有了', p))),
+    h('h3', null, '電價與用電'),
+    h('p', { class: 'hint' }, ENERGY_ACTION_TEXT.subsidy.note),
+    h('div', { class: 'seg two' },
+      button('subsidy', '增加電價補貼', '電價下降，國庫多花', 'up'),
+      button('subsidy', '減少電價補貼', '電價上漲，國庫少花', 'down'),
+      button('save', ENERGY_ACTION_TEXT.save.name, ENERGY_ACTION_TEXT.save.note),
+      button('import', ENERGY_ACTION_TEXT.import.name, isBlind() ? ENERGY_ACTION_TEXT.import.note : `${ENERGY_ACTION_TEXT.import.note}這個月國庫 −${importCost(state).toFixed(1)}。`)),
     flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
 }

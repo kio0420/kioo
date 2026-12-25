@@ -174,7 +174,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
     shares: { labor: 28, middle: 26, youth: 16, rural: 10, public: 10, business: 10 },
     stats: { economy: 56, treasury: 36, stability: 56, liberty: 80, checks: 74 },
     groupSupport: { youth: 6, labor: 2, middle: 1, rural: -5, public: -9, business: -3 }, inflation: 1.3,
-    world: { north: 60, ocean: 62, east: 24 }, dlc: ['rivalry', 'diplomacy'],
+    world: { north: 60, ocean: 62, east: 24 }, dlc: ['rivalry', 'diplomacy', 'energy'],
     goal: { by: 24, met: (s) => s.stats.economy >= 55 && rulingLargest(s) },
   },
 };

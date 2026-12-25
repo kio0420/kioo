@@ -1,5 +1,5 @@
-import { BANK_ACTIONS, districtName, dip, partySeats } from '../engine';
-import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime } from '../engine';
+import { BANK_ACTIONS, districtName, dip, ENERGY_ACTIONS, partySeats } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime, EnergyAction, EnergyFlag, PlantType } from '../engine';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
 
@@ -960,8 +960,124 @@ const BANK_NEWS: Record<string, NewsDef> = {
   vacant: { title: '央行總裁從缺', good: false, scene: 'institution', text: () => '央行總裁任期屆滿，新總裁還沒上任，由副總裁代理。' },
 };
 
-const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS };
-const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS };
+export const PLANT_NAMES: Record<PlantType, string> = { coal: '燃煤', gas: '燃氣', nuclear: '核能', hydro: '水力', renew: '再生能源' };
+export const ENERGY_FLAG_NAMES: Record<EnergyFlag, string> = {
+  feedin: '再生能源發展條例', carbonTax: '碳費徵收', efficiency: '能源效率標準', safety: '核子安全管制條例', grid: '強韌電網計畫', market: '電業法修正',
+  stockpile: '燃料安全存量條例', phaseout: '非核家園推動法', scrubber: '燃煤電廠空污改善', climate: '氣候變遷因應法', transition: '國家能源轉型方案',
+};
+export const SUBSIDY_NAMES = ['反映成本', '部分補貼', '大幅補貼'];
+export const ENERGY_ACTION_TEXT: Record<EnergyAction, { name: string; note: string }> = {
+  build: { name: '興建電廠', note: '造價在興建期間每月從國庫扣，工期越長越晚派上用場。可能遇到選址抗爭。' },
+  retire: { name: '提前除役', note: `資本 −${ENERGY_ACTIONS.retire.capital}，關掉這種電廠的四分之一，備用電力跟著變少。` },
+  subsidy: { name: '電價補貼', note: '每月調一次。補貼越多國庫花越多、大家越不省電；調低就是漲電價，可能引來抗爭。' },
+  save: { name: '節電宣導', note: `資本 −${ENERGY_ACTIONS.save.capital}，半年內用電少 ${ENERGY_ACTIONS.save.cut * 100}%，一年一次。` },
+  import: { name: '緊急購電', note: `資本 −${ENERGY_ACTIONS.import.capital}，向鄰國買電、進口燃料，三個月多 ${ENERGY_ACTIONS.import.size} 點備用電力，很貴。` },
+};
+const plant = (id: string | undefined) => PLANT_NAMES[(id ?? 'gas') as PlantType] ?? '電廠';
+const site = (s: GameState, e: DlcEvent) => districtName(s, e.place) || '這個地方';
+const heldPlant = (s: GameState, e: DlcEvent) => plant(s.ext?.energy?.builds.find((b) => b.held && b.place === e.place)?.type);
+const ENERGY_EVENTS: Record<string, EventDef> = {
+  siting: {
+    kicker: '選址抗爭', sources: ['補償居民後動工', '派警察排除抗爭', '換一個地方蓋', '取消這座電廠'],
+    of: (s, e) => ({
+      title: `${site(s, e)}的居民圍住${heldPlant(s, e)}電廠工地`, scene: 'protest', text: `${heldPlant(s, e)}電廠要蓋在${site(s, e)}，居民拉起白布條堵住工地門口：「要蓋去蓋在別人家旁邊。」工程停了下來。`,
+      choices: [{ label: '補償居民，再動工', note: '國庫下降，農漁民小升，工程恢復。' }, { label: '派警察排除', note: '穩定與自由下降，農漁民與青年不滿，工程恢復。' }, { label: '換一個地方蓋', note: '信任小降，完工延後半年。' }, { label: '取消這座電廠', note: '信任小降、企業不滿，已經花的錢拿不回來。' }],
+    }),
+  },
+  refuse: {
+    kicker: '地方拒絕電廠', sources: ['尊重地方，取消電廠', '中央強行興建', '分給地方電費收入'],
+    of: (s, e) => ({
+      title: `${site(s, e)}的地方政府不准蓋${heldPlant(s, e)}電廠`, scene: 'vote', text: `${site(s, e)}的地方議會通過決議，拒絕發給建照：「中央要電，卻要我們承擔風險。」地方政黨說這是自治的底線。`,
+      choices: [{ label: '尊重地方，取消電廠', note: '信任小降，這個地方的怨氣下降。' }, { label: '中央強行興建', note: '花政治資本，自由與制衡下降；這個地方的怨氣與認同上升。' }, { label: '分一部分電費收入給地方', note: '國庫下降，這個地方的要求下降，完工延後三個月。' }],
+    }),
+  },
+  meltdown: {
+    kicker: '核電事故', sources: ['全面停用核電', '成立獨立調查', '照常運轉'],
+    of: () => ({
+      title: '核電廠冷卻系統故障', scene: 'quake', text: '核電廠的冷卻系統在深夜故障，周圍二十公里的居民連夜撤離。電視上一直重播廠房冒煙的畫面。',
+      choices: [{ label: '全面停用核電', note: '核電關掉一半、興建中的全部停工，從此不能再蓋。青年支持、企業不滿。' }, { label: '成立獨立調查', note: '制衡與信任小升，興建中的核電廠延後一年。' }, { label: '照常運轉', note: '信任下降、青年不滿，企業小升。' }],
+    }),
+  },
+  blockade: {
+    kicker: '燃料進不來', sources: ['全國配給用電', '派軍艦護航油輪', '燃煤電廠全開'],
+    of: () => ({
+      title: '油輪和運煤船被擋在外海', scene: 'defense', text: '敵軍封鎖了航道，天然氣和燃煤的船進不來。電力公司說，儲槽裡的燃料只夠撐幾個星期。',
+      choices: [{ label: '全國配給用電', note: '一年內用電少一些，經濟與中產小降。' }, { label: '派軍艦護航', note: '國庫下降，一年內燃料能進來一半。' }, { label: '燃煤電廠全開', note: '一年內燃煤照常發電，但空氣變差，青年與農漁民不滿。' }],
+    }),
+  },
+  gascut: {
+    kicker: '強權斷氣', sources: ['讓步恢復供氣', '改向其他強權買氣', '配給天然氣'],
+    of: (_s, e) => ({
+      title: `${power(e.place)}切斷了天然氣`, scene: 'trade', text: `${power(e.place)}說管線要「檢修」，供應的天然氣少了一半。誰都知道，這是因為兩國的關係越來越差。`,
+      choices: [{ label: '讓步，恢復供氣', note: `花政治資本，信任與制衡小降，和${power(e.place)}的關係上升。` }, { label: '改向其他強權買', note: '國庫下降、燃料變貴，三個月後恢復。' }, { label: '配給天然氣', note: '經濟下降，企業與中產不滿；半年內用電少一些。' }],
+    }),
+  },
+  fueltax: {
+    kicker: '燃料稅抗爭', sources: ['撤回漲價', '堅持漲價', '發放能源補助'],
+    of: () => ({
+      title: '穿著反光背心的人塞滿了圓環', scene: 'protest', text: '電價和油價一起漲，鄉下開車上班的人最受不了。抗議的人穿著反光背心，週末都上街，有的地方開始燒車。',
+      choices: [{ label: '撤回漲價', note: '電價補貼回升一級，信任下降，勞工與農漁民小升。' }, { label: '堅持漲價', note: '穩定下降，勞工與農漁民不滿。' }, { label: '發放能源補助', note: '國庫下降，勞工與農漁民小升。' }],
+    }),
+  },
+  heat: {
+    kicker: '熱浪', sources: ['分區輪流限電', '高價緊急購電', '賭它撐得過去'],
+    of: () => ({
+      title: '連續十天超過三十八度', scene: 'energy', text: '熱浪不肯走，每個人都把冷氣開到最強。電力公司說今天下午的備用電力可能不夠，要政府決定怎麼辦。',
+      choices: [{ label: '分區輪流限電', note: '經濟下降，企業與中產不滿，但不會全國停電。' }, { label: '高價緊急購電', note: '國庫下降，兩個月多一些備用電力。' }, { label: '賭它撐得過去', note: '備用電力太少時，有一半機會全國大停電。' }],
+    }),
+  },
+  fuelshock: {
+    kicker: '燃料價格暴漲', sources: ['國庫吸收漲價', '反映在電價上', '釋出戰備存量'],
+    of: () => ({
+      title: '天然氣與燃煤一個月漲了六成', scene: 'trade', text: '產氣國減產，國際燃料價格一路往上衝。電力公司每發一度電都在賠錢，問政府誰來付。',
+      choices: [{ label: '國庫吸收', note: '國庫下降，勞工與中產小升。' }, { label: '反映在電價上', note: '物價上漲，勞工與中產不滿，企業小升；可能引來抗爭。' }, { label: '釋出戰備存量', note: '國庫小降，燃料價格回落一些。' }],
+    }),
+  },
+  referendum: {
+    kicker: '核能公投', sources: ['舉辦核能公投', '拒絕舉辦公投'],
+    of: () => ({
+      title: '核能公投的連署過了門檻', scene: 'vote', text: '民間團體收集了幾十萬份連署，要大家投票決定：還要不要蓋核電廠。',
+      choices: [{ label: '舉辦公投', note: '制衡小升。通過就能繼續蓋核電，沒通過的話興建中的核電廠全部停工。缺過電、燃料貴時比較多人支持；剛出過事故就很少。' }, { label: '拒絕舉辦', note: '制衡下降，青年不滿。' }],
+    }),
+  },
+  summit: {
+    kicker: '氣候峰會', sources: ['承諾大幅減碳', '承諾小幅減碳', '不做承諾'],
+    of: () => ({
+      title: '各國領袖在氣候峰會上簽減碳承諾', scene: 'environment', text: '三個強權都簽了減碳承諾，主辦國等著看你上台。承諾了就要做到，到期沒達成，國內外都會記得。',
+      choices: [{ label: '五年內減三成', note: '青年支持、企業不滿，和強權的關係小升。到期達成信任上升，沒達成下降。' }, { label: '四年內減一成五', note: '青年小升。到期再看。' }, { label: '不做承諾', note: '青年不滿、企業小升，和強權的關係小降。' }],
+    }),
+  },
+  smog: {
+    kicker: '空污警報', sources: ['燃煤電廠降載', '發口罩、停戶外課', '補助電廠裝濾網'],
+    of: () => ({
+      title: '天空變成灰黃色', scene: 'environment', text: '空氣品質連續一週紫爆，學校停了戶外課，醫院的呼吸道門診排到走廊。大家都知道燃煤電廠是元凶之一。',
+      choices: [{ label: '燃煤電廠降載', note: '經濟小降，青年與農漁民小升，兩個月少 4 點備用電力。' }, { label: '發口罩、停戶外課', note: '穩定小降，青年與農漁民不滿。' }, { label: '補助電廠裝濾網', note: '國庫下降，三年內不會再有空污警報。' }],
+    }),
+  },
+  issue: {
+    kicker: '核電變成選戰議題', sources: ['公開辯論核電', '不碰這個議題', '交給公投決定'],
+    of: (s) => ({
+      title: '在野黨把核電變成選戰主軸', scene: 'vote', text: `最大在野黨主席站在核電廠前開記者會：「${s.ext?.energy?.vote === 'no' || (s.ext?.energy?.accident ?? -99) > -99 ? '要安全，不要核電。' : '缺電的時候，誰來負責？'}」這個議題一下子成了選戰主軸。`,
+      choices: [{ label: '公開辯論', note: '花政治資本，信任小升，搶回一些環境議題。' }, { label: '不碰這個議題', note: '青年小降，在野黨拿走環境議題，炒熱它。' }, { label: '交給公投決定', note: '制衡小升，馬上舉辦核能公投。' }],
+    }),
+  },
+};
+const ENERGY_NEWS: Record<string, NewsDef> = {
+  online: { title: '新電廠併網', good: true, scene: 'energy', text: (n) => `一座${plant(n)}電廠完工併網，備用電力增加了。` },
+  utility: { title: '電力公司追加機組', good: true, scene: 'energy', text: (n) => `預計備用電力不夠，國營電力公司自己追加了一座${plant(n)}電廠，造價由國庫支出。` },
+  blackout: { title: '供電不足，大停電', good: false, scene: 'energy', text: () => '用電超過發電，電網跳脫，半個國家一片漆黑。電梯困人、紅綠燈全滅，工廠的生產線停了。' },
+  chronic: { title: '長期缺電', good: false, scene: 'energy', text: () => '備用電力已經連續三個月不夠，限電成了日常。企業開始把工廠搬到國外，經濟與信任每月流失。' },
+  recovered: { title: '供電恢復正常', good: true, scene: 'energy', text: () => '新電廠上線，備用電力終於回到正數，限電結束了。' },
+  'pledge-met': { title: '減碳承諾達成', good: true, scene: 'environment', text: () => '碳排放如期降到承諾的目標以下，國際上的評價很好。' },
+  'pledge-missed': { title: '減碳承諾跳票', good: false, scene: 'environment', text: () => '期限到了，碳排放還是沒有降到承諾的目標。年輕人說政府只會開空頭支票。' },
+  'vote-yes': { title: '核能公投通過', good: true, scene: 'vote', text: () => '多數人投下同意票，核電可以繼續蓋，新核電廠的阻力也小了。' },
+  'vote-no': { title: '核能公投沒有通過', good: false, scene: 'vote', text: () => '多數人反對核電，興建中的核電廠全部停工，之後也不能再蓋。' },
+  meltdown: { title: '核電事故', good: false, scene: 'quake', text: () => '一座核電廠發生事故，機組永久停機，附近居民撤離。' },
+  cancelled: { title: '核電廠停建', good: false, scene: 'energy', text: (n) => `興建中的${plant(n)}電廠宣布停建，已經蓋好的部分只能封存。` },
+};
+
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS, energy: ENERGY_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS, energy: ENERGY_NEWS };
 
 /** 事件的小標。 */
 export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
@@ -998,6 +1114,12 @@ const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
   bank: {
     hyper: '惡性通膨', collapse: '匯率崩潰', devalue: '貨幣貶值', exports: '貶值後出口變便宜', exit: '退出貨幣同盟', union: '加入貨幣同盟', peg: '釘住匯率', board: '改成貨幣局',
     indexation: '薪資物價連動', sterilize: '熱錢沖銷', 'union-slump': '貨幣同盟裡的不景氣', controls: '資本管制', 'controls-on': '實施資本管制', 'controls-off': '解除資本管制', fire: '開除央行總裁', press: '施壓降息', print: '印鈔填補赤字',
+  },
+  energy: {
+    build: '興建電廠', renew: '興建再生能源', coal: '興建燃煤電廠', nuclear: '興建核電廠', 'retire-coal': '燃煤電廠除役', 'retire-nuclear': '核電廠除役', 'retire-gas': '燃氣電廠除役',
+    'price-up': '電價上漲', 'price-down': '電價下降', blackout: '缺電大停電', 'pledge-met': '減碳承諾達成', 'pledge-missed': '減碳承諾跳票', subsidy: '電價補貼', price: '電價反映成本',
+    'carbon-tax': '碳費收入', feedin: '再生能源收購', scrubber: '空污設備', smog: '燃煤空污', chronic: '長期缺電', reliable: '供電穩定', idle: '電廠閒置', meltdown: '核電事故',
+    save: '節電宣導', import: '緊急購電',
   },
   office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
 };
@@ -1040,6 +1162,11 @@ const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
     hyper: ['reform', 'board', 'print'], term: ['hawk', 'center', 'dove'], attack: ['defend', 'devalue', 'controls'], shock: ['follow', 'ignore'], bankrun: ['guarantee', 'bailin', 'fail'],
     dollarize: ['allow', 'ban'], critic: ['listen', 'attack'], dividend: ['take', 'leave'], officecall: ['lean', 'stop'], warbonds: ['bonds', 'print'],
     freeze: ['negotiate', 'retaliate', 'absorb'], prices: ['blame', 'freeze', 'subsidy'],
+  },
+  energy: {
+    siting: ['compensate', 'police', 'relocate', 'cancel'], refuse: ['concede', 'override', 'share'], meltdown: ['phaseout', 'inquiry', 'continue'], blockade: ['ration', 'convoy', 'coal'],
+    gascut: ['concede', 'switch', 'ration'], fueltax: ['backdown', 'hold', 'rebate'], heat: ['cut', 'buy', 'gamble'], fuelshock: ['absorb', 'pass', 'release'],
+    referendum: ['hold', 'refuse'], summit: ['bold', 'modest', 'decline'], smog: ['curb', 'mask', 'filter'], issue: ['debate', 'yield', 'vote'],
   },
   office: {
     tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],
