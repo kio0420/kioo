@@ -909,7 +909,7 @@ async function main() {
   check((/你贏了/.test(night) ? /第 2 年 2 月月報/ : /政府模擬器/).test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
   clean(p, 'government-sim');
 
-  // ---- government simulator: all ten DLCs and the new leaders and scenarios, on the same 375 px phone
+  // ---- government simulator: all eleven DLCs and the new leaders and scenarios, on the same 375 px phone
   p = await page();
   await p.setViewportSize({ width: 375, height: 740 });
   await p.goto(base + 'government-sim/');
@@ -917,7 +917,7 @@ async function main() {
   check((await p.locator('[data-option="diplomat"]').count()) === 1 && (await p.locator('[data-option="isolation"]').count()) === 1, 'government-sim: new leaders and scenarios on the first step');
   await p.click('[data-option="diplomat"]');
   for (let i = 0; i < 3; i++) await p.click('.bar .primary');
-  check(/可以玩/.test(await p.innerText('#dlc-diplomacy')) && /可以玩/.test(await p.innerText('#dlc-war')) && /可以玩/.test(await p.innerText('#dlc-intel')) && /可以玩/.test(await p.innerText('#dlc-rivalry')) && /可以玩/.test(await p.innerText('#dlc-culture')) && /可以玩/.test(await p.innerText('#dlc-local')) && /可以玩/.test(await p.innerText('#dlc-bank')) && /可以玩/.test(await p.innerText('#dlc-energy')) && !/製作中/.test(await p.innerText('main')), 'government-sim: all ten DLCs are marked playable');
+  check(/可以玩/.test(await p.innerText('#dlc-diplomacy')) && /可以玩/.test(await p.innerText('#dlc-war')) && /可以玩/.test(await p.innerText('#dlc-intel')) && /可以玩/.test(await p.innerText('#dlc-rivalry')) && /可以玩/.test(await p.innerText('#dlc-culture')) && /可以玩/.test(await p.innerText('#dlc-local')) && /可以玩/.test(await p.innerText('#dlc-bank')) && /可以玩/.test(await p.innerText('#dlc-energy')) && /可以玩/.test(await p.innerText('#dlc-census')) && !/製作中/.test(await p.innerText('main')), 'government-sim: all eleven DLCs are marked playable');
   await p.click('#dlc-diplomacy');
   await p.click('#dlc-arms');
   await p.click('#dlc-office');
@@ -928,6 +928,7 @@ async function main() {
   await p.click('#dlc-local');
   await p.click('#dlc-bank');
   await p.click('#dlc-energy');
+  await p.click('#dlc-census');
   await p.click('#start-game');
   if (await p.locator('#start-game').count()) await p.click('#start-game');
   while (await p.locator('#event').count()) await p.locator('#event .choices button').first().click();
@@ -966,6 +967,10 @@ async function main() {
   await p.click('#culture-heat');
   check(await p.locator('#culture-cool').isDisabled(), 'government-sim: culture salience changes once a month');
   check((await wide()) <= 375, 'government-sim: the culture panel fits a phone');
+  check(await p.locator('#census-panel').isVisible() && (await p.locator('#census-panel [id^="census-quota-"]').count()) === 8, 'government-sim: the population panel sits in the society tab with four immigration quotas');
+  await p.click('#census-rate-up');
+  check(await p.locator('#census-rate-up').isDisabled() && await p.locator('#census-rate-down').isDisabled(), 'government-sim: the pension contribution rate changes once a month');
+  check((await wide()) <= 375, 'government-sim: the population panel fits a phone');
   await p.click('#tab-economy');
   check(await p.locator('#bank-panel').isVisible() && (await p.locator('#rate-raise').count()) === 0 && (await p.locator('#bank-panel [id^="bank-regime-"]').count()) === 4, 'government-sim: the central bank panel sits in the economy tab and sets the rates');
   await p.click('#bank-controls');

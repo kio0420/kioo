@@ -190,6 +190,8 @@ const COVER: Record<DlcId, string> = {
   bank: `<rect x="170" y="86" width="46" height="16" rx="2" fill="#10151f" stroke="#9aa3b8" stroke-width="1"/>${[0, 1, 2].map((i) => `<rect class="cover-blink" style="animation-delay:-${i * 0.45}s" x="${174 + i * 13}" y="91" width="10" height="6" rx="1" fill="${i === 1 ? '#ff5647' : '#5fd38d'}"/>`).join('')}<circle cx="226" cy="94" r="6" fill="#e0b13a" stroke="#b8871f" stroke-width="1.4"/><path d="M226 90v8" stroke="#b8871f" stroke-width="1.4"/>`,
   // 10 能源轉型：遠方山上兩座風車，葉片一直轉
   energy: [[356, 98, 0], [376, 106, -1.1]].map(([x, y, d]) => `<path d="M${x - 1} ${y + 32}l1-32 1 32Z" fill="#dfe5ef"/><g class="cover-turbine" style="animation-delay:${d}s;transform-origin:${x}px ${y}px">${[0, 120, 240].map((a) => `<path transform="rotate(${a} ${x} ${y})" d="M${x} ${y}l-1.6-13h3.2Z" fill="#f4f6fa"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="1.6" fill="#9aa3b8"/>`).join(''),
+  // 11 人口與移民：廣場上推著嬰兒車的一家人，牽著孩子慢慢走來走去
+  census: '<g class="cover-stroll"><circle cx="44" cy="162" r="3.2" fill="#f0c19c"/><path d="M40 178v-9q0-4 4-4t4 4v9Z" fill="#c05a4a"/><path d="M48 168l7 3" stroke="#f0c19c" stroke-width="1.6"/><path d="M55 171h9v5h-9Z" fill="#e8d6b4"/><path d="M55 171q4-6 9 0" fill="#7fb0c9"/><circle cx="57" cy="178" r="1.6" fill="#2a2f3b"/><circle cx="63" cy="178" r="1.6" fill="#2a2f3b"/><circle cx="34" cy="168" r="2.2" fill="#f0c19c"/><path d="M31.5 178v-6q0-2.6 2.5-2.6t2.5 2.6v6Z" fill="#e8c063"/><path d="M36.5 172l3.5-2" stroke="#f0c19c" stroke-width="1.2"/></g>',
 };
 
 /** 依勾選的 DLC 疊上封面圖層，順序固定。 */

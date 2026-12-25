@@ -16,6 +16,7 @@ import { WAR_DLC } from './war';
 import { LOCAL_DLC } from './local';
 import { BANK_DLC } from './bank';
 import { ENERGY_DLC } from './energy';
+import { CENSUS_DLC } from './census';
 
 /** 一個 DLC 事件的選項。run 在套用 outcome 之後執行。 */
 export interface DlcChoice { id: string; capital?: number; outcome: Outcome; run?: (state: GameState) => void }
@@ -45,7 +46,7 @@ export interface DlcModule {
 }
 
 /** 已經做好的 DLC。用函式回傳，避免模組互相載入時順序出錯。 */
-export const dlcModule = (id: DlcId): DlcModule | undefined => ({ diplomacy: DIPLOMACY_DLC, arms: ARMS_DLC, office: OFFICE_DLC, war: WAR_DLC, intel: INTEL_DLC, rivalry: RIVALRY_DLC, culture: CULTURE_DLC, local: LOCAL_DLC, bank: BANK_DLC, energy: ENERGY_DLC } as Partial<Record<DlcId, DlcModule>>)[id];
+export const dlcModule = (id: DlcId): DlcModule | undefined => ({ diplomacy: DIPLOMACY_DLC, arms: ARMS_DLC, office: OFFICE_DLC, war: WAR_DLC, intel: INTEL_DLC, rivalry: RIVALRY_DLC, culture: CULTURE_DLC, local: LOCAL_DLC, bank: BANK_DLC, energy: ENERGY_DLC, census: CENSUS_DLC } as Partial<Record<DlcId, DlcModule>>)[id];
 
 /** 這一局開著、而且做好的 DLC，依每月結算的順序。 */
 export const activeDlc = (state: GameState): DlcId[] => DLC_ORDER.filter((id) => dlcOn(state, id));
@@ -69,6 +70,9 @@ export function dlcRandom(state: GameState, id: DlcId): number {
   return roll.value;
 }
 
+/** 沒開人口與移民時，長者占總人口的 %；軍備擴張用它算兵源，等於這個值時兵源不變。 */
+export const AGING_FALLBACK = 17;
+
 /** 發布者沒開時，訊號用本體的數值估算。 */
 const FALLBACK: Record<SignalId, (state: GameState) => number> = {
   force: (s) => s.passedLaws.filter((id) => id.startsWith('defense-')).length * 5 + s.stats.stability / 2,
@@ -91,11 +95,13 @@ const FALLBACK: Record<SignalId, (state: GameState) => number> = {
   inflationRisk: (s) => Math.min(100, Math.max(0, ((s.politics?.market.inflation ?? 2) - 3) * 4)),
   power: (s) => (s.politics?.crisis?.id === 'blackout' ? -5 : 15),
   fuelImport: () => 70,
+  workforce: () => 100,
+  aging: () => AGING_FALLBACK,
 };
 /** 哪個 DLC 發布哪個訊號。 */
 const PUBLISHER: Record<SignalId, DlcId> = {
   force: 'arms', deterrence: 'arms', loyalty: 'arms', prestige: 'diplomacy', allySupport: 'diplomacy', cohesion: 'culture', softPower: 'culture',
-  transparency: 'intel', dirt: 'intel', war: 'war', weariness: 'war', attack: 'rivalry', bypass: 'office', flattery: 'office', exposure: 'office', secession: 'local', reserves: 'bank', inflationRisk: 'bank', power: 'energy', fuelImport: 'energy',
+  transparency: 'intel', dirt: 'intel', war: 'war', weariness: 'war', attack: 'rivalry', bypass: 'office', flattery: 'office', exposure: 'office', secession: 'local', reserves: 'bank', inflationRisk: 'bank', power: 'energy', fuelImport: 'energy', workforce: 'census', aging: 'census',
 };
 
 /** 讀一個訊號：發布的 DLC 開著時讀它上個月底發布的值，否則用替代值。 */

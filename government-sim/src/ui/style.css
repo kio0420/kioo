@@ -405,6 +405,7 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
   .cover-blink { animation: cover-blink 1.4s steps(1) infinite; }
   .cover-window { animation: cover-dim 6s steps(1) infinite; }
   .cover-turbine { animation: cover-rotate 3.2s linear infinite; }
+  .cover-stroll { animation: cover-stroll 9s ease-in-out infinite alternate; }
 }
 @keyframes cover-wave { from { transform: skewY(-8deg) scaleX(.92); } to { transform: skewY(6deg) scaleX(1); } }
 @keyframes cover-sweep { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
@@ -413,6 +414,7 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 @keyframes cover-colors { 0% { fill: var(--ruling); } 25% { fill: var(--ally); } 50% { fill: var(--opposition); } 75% { fill: var(--minor); } }
 @keyframes cover-spin { from { transform: scaleX(1); } 50% { transform: scaleX(-1); } to { transform: scaleX(1); } }
 @keyframes cover-rotate { to { transform: rotate(360deg); } }
+@keyframes cover-stroll { from { transform: translateX(-6px); } to { transform: translateX(22px); } }
 @keyframes cover-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
 @keyframes cover-dim { 0%, 85% { opacity: 1; } 86%, 92% { opacity: .2; } 93%, 100% { opacity: 1; } }
 
