@@ -25,7 +25,7 @@ const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const isIntIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 
 /** DLC 卡：類別與 id 規則不同，生效月數較短（干涉行動要快），多了 dlc 與 act 欄位。 */
-const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local', 'bank', 'energy', 'census', 'court', 'rebels', 'develop'];
+const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local', 'bank', 'energy', 'census', 'court', 'rebels', 'develop', 'crime'];
 const DLC_CATEGORIES = ['foreign', ...CATEGORIES];
 const DLC_MONTHS = { measure: [0, 0], law: [1, 6], reform: [2, 12] };
 const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'hatred', 'insurgency', 'embassy', 'lock', 'relation', 'rivalRelation', 'othersRelation', 'pact', 'prep', 'fleet', 'recognize', 'aid',
@@ -40,7 +40,8 @@ const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'ha
   'fertility', 'pensionFund', 'contribution', 'benefit', 'retireAge', 'integration', 'nativism', 'workforce',
   'courtLegit', 'benchPrestige', 'judgeAge', 'pack', 'unseat', 'sway',
   'rebelStrength', 'rebelGrievance', 'frontControl', 'civilianHarm', 'rebelForeign', 'splinter',
-  'champSize', 'champDebt', 'champClout', 'bankExposure', 'planRush'];
+  'champSize', 'champDebt', 'champClout', 'bankExposure', 'planRush',
+  'crimeRate', 'gangPower', 'policeCap', 'policeClean', 'gangReach', 'crimeTies', 'crimeHarm', 'prisonCells'];
 const ACT_TEXT = {
   power: ['north', 'ocean', 'east', 'best'],
   flag: ['hallstein', 'estrada', 'restraint', 'climate', 'diversified', 'sanction', 'finland', 'broadcast'],
@@ -81,6 +82,8 @@ const ACT_TEXT = {
   newChampion: ['factory', 'tech', 'service'],
   developFlag: ['fair', 'donation', 'limit', 'fdi', 'privatize', 'sme', 'reformed'],
   developNeed: ['plan', 'slot', 'champion', 'room', 'chaebol', 'debt', 'exposure', 'tech', 'soe', 'crony', 'partner', 'fragile'],
+  crimeFlag: ['emergency', 'hooligan', 'special', 'bar', 'vote', 'oversight', 'courts', 'jobs', 'drugwar', 'harmreduce', 'laundering', 'agency', 'reformed', 'safety', 'prosecutor', 'takeover'],
+  crimeNeed: ['crime', 'gangs', 'ties', 'reach', 'dirty', 'exception', 'crowded', 'captured', 'harm', 'noException'],
   mark: ['chief', 'nochief', 'personnel', 'directive', 'noBypass', 'squad', 'ghost', 'security', 'nsc', 'stamp', 'special', 'politburo', 'envoys', 'council', 'closed', 'hostage', 'offbooks', 'research'],
 };
 

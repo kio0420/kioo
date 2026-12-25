@@ -250,6 +250,11 @@ function isExt(v: unknown): boolean {
     && listOf(dv.champions, (c) => isDict(c) && isStr(c.name) && [c.id, c.size, c.debt, c.clout, c.since, c.gave].every(isNum) && SECTOR_IDS.includes(c.sector as string)
       && typeof c.soe === 'boolean' && typeof c.crony === 'boolean')
     && isDict(dv.until) && isNumbers(dv.until) && listOf(dv.used, isStr) && isDict(dv.flags))) return false;
+  const cr = v.crime;
+  const CRIME_ACTION_IDS = ['sweep', 'exception', 'lift', 'reform', 'prevent', 'broker', 'cut'];
+  if (cr !== undefined && !(isDict(cr) && [cr.crime, cr.gangs, cr.capacity, cr.integrity, cr.detained, cr.cells, cr.ties, cr.harm].every(isNum)
+    && isDict(cr.influence) && isNumbers(cr.influence) && listOf(cr.captured, isStr) && listOf(cr.brokered, isStr) && (cr.exception === null || isNum(cr.exception))
+    && isDict(cr.until) && isNumbers(cr.until) && listOf(cr.used, (x) => CRIME_ACTION_IDS.includes(x as string)) && isDict(cr.flags))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))

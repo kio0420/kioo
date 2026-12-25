@@ -1,5 +1,5 @@
-import { CHAEBOL, DEVELOP_ACTIONS, MAX_CHAMPIONS, PARTNER_LINE, clearPower, districtLabel, REBEL_ACTIONS, peaceVoteYes, STAGE_MONTHS, peaceOdds, BANK_ACTIONS, CENSUS_ACTIONS, campMajority, canOverride, COURT_ACTIONS, defyOutcome, guardian, overrideLine, VACANT_MONTHS, districtName, dip, ENERGY_ACTIONS, NATIVIST_PARTY, partySeats } from '../engine';
-import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime, EnergyAction, EnergyFlag, PlantType, CensusAction, CensusFlag, QuotaType, CourtAction, CourtFlag, RebelAction, RebelFlag, DevelopAction, DevelopFlag, PlanType } from '../engine';
+import { CAPTURE_LINE, CRIME_ACTIONS, CHAEBOL, DEVELOP_ACTIONS, MAX_CHAMPIONS, PARTNER_LINE, clearPower, districtLabel, REBEL_ACTIONS, peaceVoteYes, STAGE_MONTHS, peaceOdds, BANK_ACTIONS, CENSUS_ACTIONS, campMajority, canOverride, COURT_ACTIONS, defyOutcome, guardian, overrideLine, VACANT_MONTHS, districtName, dip, ENERGY_ACTIONS, NATIVIST_PARTY, partySeats } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime, EnergyAction, EnergyFlag, PlantType, CensusAction, CensusFlag, QuotaType, CourtAction, CourtFlag, RebelAction, RebelFlag, DevelopAction, DevelopFlag, PlanType, CrimeAction, CrimeFlag } from '../engine';
 import { POLICY_BY_ID } from './content';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
@@ -1550,8 +1550,139 @@ const DEVELOP_NEWS: Record<string, NewsDef> = {
   crash: { title: '財閥連鎖倒閉', good: false, scene: 'crash', text: () => '負債最高的財閥跳票，銀行收緊銀根，其他財閥跟著周轉不靈。經濟、國庫與信任一起往下掉。' },
 };
 
-const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS, energy: ENERGY_EVENTS, census: CENSUS_EVENTS, court: COURT_EVENTS, rebels: REBELS_EVENTS, develop: DEVELOP_EVENTS };
-const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS, energy: ENERGY_NEWS, census: CENSUS_NEWS, court: COURT_NEWS, rebels: REBELS_NEWS, develop: DEVELOP_NEWS };
+export const CRIME_FLAG_NAMES: Record<CrimeFlag, string> = {
+  emergency: '例外狀態授權法', hooligan: '檢肅流氓條例', special: '特別刑事警察隊', bar: '排除黑道參選條例', vote: '反賄選法', oversight: '警察監督委員會',
+  courts: '速審與法官增額法', jobs: '青年就業方案', drugwar: '毒品危害防制條例修正', harmreduce: '毒品減害條例', laundering: '洗錢防制法修正', agency: '國家掃黑總署',
+  reformed: '警政全面改革', safety: '社會安全網計畫', prosecutor: '檢察官獨立', takeover: '黑道縣市接管條例',
+};
+export const CRIME_ACTION_TEXT: Record<CrimeAction, { name: string; note: string }> = {
+  sweep: { name: '掃黑專案', note: `資本 −${CRIME_ACTIONS.sweep.capital}、國庫 −${CRIME_ACTIONS.sweep.treasury}。幫派勢力與滲透最深的三區下降，犯罪率小降、自由小降。情報局這個月做過反貪調查時更有力；警察太不清廉時，消息會走漏。` },
+  exception: { name: '宣布例外狀態', note: '犯罪率掉得很快，民眾馬上支持；但每月羈押更多人，自由與制衡一點一點流失，關得比床位多時人權紀錄惡化得更快。' },
+  lift: { name: '解除例外狀態', note: `資本 −${CRIME_ACTIONS.lift.capital}。被羈押的人慢慢放出來，犯罪率會回升。` },
+  reform: { name: '警察改革', note: `資本 −${CRIME_ACTIONS.reform.capital}、國庫 −${CRIME_ACTIONS.reform.treasury}。清廉大升，警力短期下降，軍公教小降。一年一次。` },
+  prevent: { name: '社區預防計畫', note: `資本 −${CRIME_ACTIONS.prevent.capital}、國庫 −${CRIME_ACTIONS.prevent.treasury}。一年內犯罪率往下走，幫派招不到年輕人。一年一次。` },
+  broker: { name: '收受樁腳', note: `滲透 ${CRIME_ACTIONS.broker.line} 以上的選區民心上升，${CRIME_ACTIONS.broker.months} 個月內選戰也有加成。黑道從此在那裡受保護，滲透與幫派勢力上升，樁腳關係越深，被揭發時越痛。` },
+  cut: { name: '切割黑道', note: `資本 −${CRIME_ACTIONS.cut.capital}。樁腳關係大降，信任上升；收過樁腳的地方民心下降，黑道報復讓犯罪率上升。` },
+};
+const placeName = (s: GameState, e: DlcEvent) => districtLabel(s, e.place) || '那個地方';
+const CRIME_EVENTS: Record<string, EventDef> = {
+  gangwar: {
+    kicker: '幫派火併', sources: ['派特勤隊鎮壓', '找角頭談', '不介入'],
+    of: (s, e) => ({
+      title: `${placeName(s, e)}的兩個幫派當街開槍`, scene: 'security', text: `為了搶${placeName(s, e)}的砂石場與賭場，兩個幫派在夜市旁邊互相開槍，一個路人中彈。地方議員打電話來，說他可以找兩邊的大哥喝茶。`,
+      choices: [{ label: '派特勤隊鎮壓', note: '穩定與自由小降，中產與農村小升。幫派勢力與這一區的滲透下降，人權紀錄小升。' },
+        { label: '找角頭談', note: '穩定小升。槍聲停了，但樁腳關係與這一區的滲透上升。' },
+        { label: '不介入', note: '穩定與信任下降，中產小降。兩個幫派互相消耗，但這一區的滲透上升。' }],
+    }),
+  },
+  bossarrest: {
+    kicker: '大哥落網', sources: ['公開審判', '認罪協商換情報', '移送外島秘密羈押'],
+    of: () => ({
+      title: '全國最大幫派的老大被捕', scene: 'court', text: '掃黑專案在山上的別墅抓到了通緝十年的幫派老大。電視台整天播他上手銬的畫面，他的律師說他只是「地方上的熱心人士」。',
+      choices: [{ label: '公開審判', note: '信任與制衡上升，幫派勢力下降；他的手下報復，犯罪率小升。' },
+        { label: '認罪協商換情報', note: '制衡小降。幫派勢力下降、警力上升，滲透最深的地方被清掉一些。' },
+        { label: '移送外島秘密羈押', note: '自由與制衡下降，軍公教小升、青年小降。幫派勢力大降，人權紀錄上升。' }],
+    }),
+  },
+  sweepoffer: {
+    kicker: '全國大掃蕩', sources: ['全面掃蕩', '只抓首腦', '不要'],
+    of: () => ({
+      title: '警政首長提出全國大掃蕩', scene: 'security', text: '警政首長帶著一份名單來：上千個「治平對象」，同一個晚上全國一起抓，不必一個一個起訴，先移送管訓再說。「三個月，街上就乾淨了。」',
+      choices: [{ label: '全面掃蕩', note: '穩定上升，自由與制衡下降；軍公教、農村、中產支持，青年不滿。幫派勢力與各地滲透大降，羈押人數與人權紀錄上升。' },
+        { label: '只抓首腦', note: '花政治資本，穩定小升。幫派勢力下降。' },
+        { label: '不要', note: '軍公教與農村小降。' }],
+    }),
+  },
+  buying: {
+    kicker: '賄選醜聞', sources: ['切割並送辦', '否認', '犧牲地方樁腳'],
+    of: (s, e) => ({
+      title: `${placeName(s, e)}的樁腳被拍到發錢`, scene: 'scandal', text: `${placeName(s, e)}的里長在廟口一戶一戶發紅包，信封上印著執政黨候選人的名字。影片在網路上傳開，記者查到他和當地角頭是結拜兄弟。`,
+      choices: [{ label: '切割並送辦', note: '信任小升、農村不滿。樁腳關係大降，這一區的滲透下降。' },
+        { label: '否認', note: '信任下降；政黨對決開著時，醜聞熱度與在野黨的黑資料上升。' },
+        { label: '犧牲地方樁腳', note: '花政治資本，信任小降。樁腳關係小降，這一區的民心下降。' }],
+    }),
+  },
+  corrupt: {
+    kicker: '警察包庇', sources: ['大整肅', '內部懲處', '掩蓋'],
+    of: () => ({
+      title: '分局長每個月收酒店的錢', scene: 'scandal', text: '一名員警把分局的帳本交給週刊：轄區裡的酒店、賭場每個月固定「孝敬」，臨檢前一天一定會接到電話。整個分局都知道。',
+      choices: [{ label: '大整肅', note: '信任小升，軍公教不滿。清廉大升，但警力下降。' },
+        { label: '內部懲處', note: '信任小降，清廉小升。' },
+        { label: '掩蓋', note: '信任下降，清廉下降，幫派勢力小升。' }],
+    }),
+  },
+  prison: {
+    kicker: '監獄爆滿', sources: ['蓋新監獄', '大批假釋', '繼續塞'],
+    of: (s) => ({
+      title: '一間牢房關了三十個人', scene: 'security', text: `例外狀態以來，羈押的人已經${s.ext?.crime ? `有 ${s.ext.crime.detained.toLocaleString()} 人` : '多到關不下'}。監所裡有人中暑死亡，家屬在門口舉著照片，說他只是在路邊被盤查。`,
+      choices: [{ label: '蓋新監獄', note: '國庫下降，床位大增。' },
+        { label: '大批假釋', note: '軍公教與農村小降。羈押的人少四成，犯罪率上升。' },
+        { label: '繼續塞', note: '自由與穩定下降，人權紀錄大升。' }],
+    }),
+  },
+  prosecutor: {
+    kicker: '檢察官遇刺', sources: ['全國掃黑總動員', '成立特別檢察署', '低調處理'],
+    of: () => ({
+      title: '偵辦黑道的檢察官被炸死', scene: 'protest', text: '負責偵辦地方黑金案的檢察官，在高速公路上連同座車被炸。上萬人自發走上街頭，舉著他的照片，喊著要政府說清楚：到底站在哪一邊。',
+      choices: [{ label: '全國掃黑總動員', note: '信任與穩定上升、自由下降，中產與青年支持。幫派勢力與各地滲透大降；但檢方一路查下去，政府收過的樁腳也會被查出來，樁腳關係越深，信任掉越多。' },
+        { label: '成立特別檢察署', note: '花政治資本，制衡上升、信任小升。幫派勢力下降，清廉上升，兩年內掃黑更有力。' },
+        { label: '低調處理', note: '信任大降、穩定下降，幫派勢力上升。' }],
+    }),
+  },
+  killings: {
+    kicker: '法外處決', sources: ['公開支持', '下令調查', '否認'],
+    of: () => ({
+      title: '一個月內，街上多了上百具屍體', scene: 'protest', text: '警方說他們都是「拒捕的毒販」。屍體旁邊常常放著一張紙板，寫著「我是毒販，不要學我」。人權團體說，裡面有很多只是住在貧民區的年輕人。',
+      choices: [{ label: '公開支持', note: '自由大降、制衡下降、穩定小升，軍公教與農村支持、青年不滿。犯罪率與幫派勢力下降，人權紀錄大升。' },
+        { label: '下令調查', note: '信任與制衡小升，軍公教不滿。清廉小升，犯罪率小升。' },
+        { label: '否認', note: '信任與自由下降，人權紀錄上升。' }],
+    }),
+  },
+  oldfriend: {
+    kicker: '老朋友來訪', sources: ['見面', '拒見', '公開切割'],
+    of: (s, e) => ({
+      title: `${placeName(s, e)}的老朋友來總理府泡茶`, scene: 'institution', text: `你還在地方當議長的時候，${placeName(s, e)}的這位「董事長」幫你跑過三次選舉。他今天帶了一盒茶葉來，說兄弟們最近被警察盯得很緊，想請你關照一下。`,
+      choices: [{ label: '見面', note: '農村小升，政治資本 +2。樁腳關係與幫派勢力上升。' },
+        { label: '拒見', note: '農村小降，犯罪率小升。' },
+        { label: '公開切割', note: '花政治資本，信任上升，農村不滿、中產支持。樁腳關係大降，犯罪率小升。' }],
+    }),
+  },
+  wiretap: {
+    kicker: '監聽到警察', sources: ['收網', '吸收線民', '壓下來'],
+    of: () => ({
+      title: '調查局的監聽裡出現了警察的聲音', scene: 'surveillance', text: '調查局監聽一個幫派的電話，錄到刑警隊長告訴他們什麼時候臨檢、哪個證人住在哪裡。局長問你：要現在收網，還是繼續聽下去？',
+      choices: [{ label: '收網', note: '信任小升。幫派勢力下降、清廉上升，情報局的曝光風險小升。' },
+        { label: '吸收線民', note: '花政治資本，軍公教小降。幫派勢力小降，情報局的能力上升。' },
+        { label: '壓下來', note: '信任小降。樁腳關係上升，局長手上的檔案也多了一份。' }],
+    }),
+  },
+  expose: {
+    kicker: '在野黨揭黑金', sources: ['道歉切割', '反咬在野黨也有樁腳', '提告誹謗'],
+    of: () => ({
+      title: '在野黨公布執政黨的樁腳名單', scene: 'vote', text: '最大在野黨在記者會上攤開一張表：執政黨在各地的樁腳，誰有前科、誰是哪個幫派的堂主。他們說：「這就是你們選贏的方法。」',
+      choices: [{ label: '道歉切割', note: '信任小降、農村不滿。樁腳關係大降。' },
+        { label: '反咬在野黨也有樁腳', note: '信任下降，醜聞熱度上升。' },
+        { label: '提告誹謗', note: '花政治資本，自由小降。在野黨的黑資料下降，醜聞熱度小升。' }],
+    }),
+  },
+  courtblock: {
+    kicker: '例外狀態違憲', sources: ['遵守判決', '縮小範圍', '拒絕執行'],
+    of: () => ({
+      title: '大法官宣告例外狀態違憲', scene: 'court', text: '大法官說，例外狀態已經超過必要的範圍，無令狀的羈押違反人身自由，限期解除。警政首長說，現在放人，街上會回到從前。',
+      choices: [{ label: '遵守判決', note: '制衡上升、信任小升，軍公教小降。例外狀態解除。' },
+        { label: '縮小範圍', note: '花政治資本，制衡小升。例外狀態繼續，羈押的人少三成。' },
+        { label: '拒絕執行', note: '制衡大降、自由與信任下降，軍公教小升。例外狀態繼續。' }],
+    }),
+  },
+};
+const CRIME_NEWS: Record<string, NewsDef> = {
+  captured: { title: '市長落到黑道手上', good: false, scene: 'scandal', text: (n) => `${n || '一個地方'}的新市長是當地幫派的堂主。工程、垃圾清運、砂石場都由他的人包下，那裡的民心一直往下掉。` },
+  freed: { title: '黑道退出市政府', good: true, scene: 'vote', text: (n) => `${n || '一個地方'}的黑道勢力退下去了，市政府不再是角頭的辦公室。` },
+  deep: { title: '地方政府被黑道滲透', good: false, scene: 'protest', text: (n) => `已經有 ${n} 個地方的市長落到黑道背景的人手上（${CAPTURE_LINE} 個以上就是全國性的危機）。信任與穩定每月都在流失，檢察官的性命也受到威脅。` },
+};
+
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS, energy: ENERGY_EVENTS, census: CENSUS_EVENTS, court: COURT_EVENTS, rebels: REBELS_EVENTS, develop: DEVELOP_EVENTS, crime: CRIME_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS, energy: ENERGY_NEWS, census: CENSUS_NEWS, court: COURT_NEWS, rebels: REBELS_NEWS, develop: DEVELOP_NEWS, crime: CRIME_NEWS };
 
 /** 事件的小標。 */
 export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
@@ -1612,6 +1743,10 @@ const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
   develop: {
     growth: '發展計畫與冠軍企業', heavy: '重化工業計畫', tariff: '關稅保護', concentration: '財閥集中', crash: '財閥連鎖倒閉', bailout: '紓困接下呆帳',
     ...Object.fromEntries(Object.entries(DEVELOP_ACTION_TEXT).map(([id, t]) => [id, t.name])),
+  },
+  crime: {
+    exception: '例外狀態', 'exception-on': '宣布例外狀態', harm: '羈押與執法留下的人權紀錄', crime: '治安', captured: '黑道把持地方政府', 'ties-exposed': '樁腳被檢方查出',
+    ...Object.fromEntries(Object.entries(CRIME_ACTION_TEXT).filter(([id]) => id !== 'exception').map(([id, t]) => [id, t.name])),
   },
   office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
 };
@@ -1679,6 +1814,11 @@ const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
     crash: ['bailout', 'fail', 'breakup'], overheat: ['cool', 'ignore', 'guarantee'], boom: ['ride', 'save', 'wages'], founder: ['grant', 'refuse', 'trade'],
     strike: ['raise', 'police', 'talks'], offer: ['accept', 'bargain', 'decline'], donation: ['return', 'deny', 'probe'], crony: ['fire', 'keep', 'audit'],
     restrict: ['comply', 'domestic', 'protest'], spy: ['expel', 'turn', 'quiet'], attack: ['reform', 'defend', 'counter'],
+  },
+  crime: {
+    gangwar: ['swat', 'truce', 'wait'], bossarrest: ['trial', 'plea', 'island'], sweepoffer: ['all', 'targeted', 'decline'], buying: ['prosecute', 'deny', 'scapegoat'],
+    corrupt: ['purge', 'discipline', 'cover'], prison: ['build', 'parole', 'cram'], prosecutor: ['mobilize', 'special', 'quiet'], killings: ['back', 'probe', 'deny'],
+    oldfriend: ['meet', 'refuse', 'cut'], wiretap: ['raid', 'turn', 'bury'], expose: ['apologize', 'counter', 'sue'], courtblock: ['comply', 'narrow', 'defy'],
   },
   office: {
     tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],

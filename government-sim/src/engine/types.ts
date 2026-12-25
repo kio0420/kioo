@@ -264,6 +264,17 @@ export interface DlcAct {
   planRush?: number;
   developFlag?: DevelopFlag;
   developNeed?: DevelopNeed;
+  /** 治安與黑金：犯罪率、幫派勢力、警力、警察清廉、各選區黑道滲透、樁腳關係、人權紀錄的加減；監所增加幾千個床位；施行期間的旗標；只在符合條件時出現 */
+  crimeRate?: number;
+  gangPower?: number;
+  policeCap?: number;
+  policeClean?: number;
+  gangReach?: number;
+  crimeTies?: number;
+  crimeHarm?: number;
+  prisonCells?: number;
+  crimeFlag?: CrimeFlag;
+  crimeNeed?: CrimeNeed;
 }
 /** 四種移民配額：工作簽證、技術移民、移工、難民。 */
 export type QuotaType = 'work' | 'skilled' | 'guest' | 'refugee';
@@ -368,6 +379,36 @@ export interface DevelopState {
   until: Record<string, number>;
   used: string[];
   flags: Partial<Record<DevelopFlag, string>>;
+}
+export type CrimeFlag = 'emergency' | 'hooligan' | 'special' | 'bar' | 'vote' | 'oversight' | 'courts' | 'jobs' | 'drugwar' | 'harmreduce' | 'laundering' | 'agency' | 'reformed' | 'safety' | 'prosecutor' | 'takeover';
+export type CrimeNeed = 'crime' | 'gangs' | 'ties' | 'reach' | 'dirty' | 'exception' | 'crowded' | 'captured' | 'harm' | 'noException';
+export type CrimeAction = 'sweep' | 'exception' | 'lift' | 'reform' | 'prevent' | 'broker' | 'cut';
+/**
+ * 治安與黑金 DLC 的狀態。crime 犯罪率、gangs 幫派勢力、capacity 警力、integrity 警察清廉，都是 0 到 100。
+ * influence 是本體十二個選區各自的黑道滲透（0 到 100）；captured 是市長已經落到黑道背景的人手上的選區。
+ */
+export interface CrimeState {
+  crime: number;
+  gangs: number;
+  capacity: number;
+  integrity: number;
+  influence: Record<string, number>;
+  captured: string[];
+  /** 例外狀態從哪個月開始；null 是沒有 */
+  exception: number | null;
+  /** 羈押中的人數 */
+  detained: number;
+  /** 監所的床位 */
+  cells: number;
+  /** 和黑道樁腳的關係 0 到 100：收得越多，黑道越受保護，被揭發時越痛 */
+  ties: number;
+  /** 收過樁腳的選區：黑道在那裡被保護 */
+  brokered: string[];
+  /** 人權紀錄 0 到 100：羈押過多、法外處決留下的傷害 */
+  harm: number;
+  until: Record<string, number>;
+  used: CrimeAction[];
+  flags: Partial<Record<CrimeFlag, string>>;
 }
 export type RebelFlag = 'terror' | 'martial' | 'land' | 'militia' | 'border' | 'amnesty' | 'reintegrate' | 'party' | 'develop' | 'joint' | 'monitors' | 'reparation' | 'entrench' | 'total' | 'autonomy' | 'villages' | 'truth';
 export type RebelNeed = 'front' | 'fighting' | 'bigFront' | 'leader' | 'ceasefire' | 'peace' | 'agreement' | 'disarm' | 'harm' | 'foreign';
@@ -907,6 +948,7 @@ export interface DlcState {
   court?: CourtState;
   rebels?: RebelState;
   develop?: DevelopState;
+  crime?: CrimeState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
@@ -914,9 +956,9 @@ export interface DlcState {
  * softPower 軟實力、transparency 情報透明度、dirt 黑資料、war 戰爭狀態、weariness 厭戰、attack 在野黨攻勢、
  * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險、secession 分離運動武裝化的風險、reserves 外匯存底、inflationRisk 物價失控的風險、
  * power 備轉容量率、fuelImport 進口燃料發電的占比、workforce 勞動力（開局 100）、aging 長者占總人口的 %、courtLegit 法院公信力、
- * rebelControl 叛軍控制的國土（占全國選票比例的 %）、chaebol 財閥集中度。
+ * rebelControl 叛軍控制的國土（占全國選票比例的 %）、chaebol 財閥集中度、crime 犯罪率、gangs 幫派勢力。
  */
-export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk' | 'power' | 'fuelImport' | 'workforce' | 'aging' | 'courtLegit' | 'rebelControl' | 'chaebol';
+export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk' | 'power' | 'fuelImport' | 'workforce' | 'aging' | 'courtLegit' | 'rebelControl' | 'chaebol' | 'crime' | 'gangs';
 
 export interface GroupState {
   /** 人口占比（%），六個群體合計 100 */
@@ -1025,8 +1067,8 @@ export interface Charter {
   /** 有公投與罷免制度 */
   direct: boolean;
 }
-/** 十四個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
-export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank' | 'energy' | 'census' | 'court' | 'rebels' | 'develop';
+/** 十五個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
+export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank' | 'energy' | 'census' | 'court' | 'rebels' | 'develop' | 'crime';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {

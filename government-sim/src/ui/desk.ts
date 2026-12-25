@@ -22,7 +22,7 @@ import type { NetView } from './net';
 import { STORY_TEXT } from './story-events';
 import { historyKicker } from './history-text';
 import { dlcKicker } from './dlc-text';
-import { bankPanel, censusPanel, courtPanel, culturePanel, developPanel, energyPanel, intelPanel, localPanel, officePanel, rivalryPanel } from './dlc-panels';
+import { bankPanel, censusPanel, courtPanel, crimePanel, culturePanel, developPanel, energyPanel, intelPanel, localPanel, officePanel, rivalryPanel } from './dlc-panels';
 import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
 
 export type Tab = 'net' | 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
@@ -352,8 +352,8 @@ export const cabinetPanel = ({ state, update }: Desk): HTMLElement => {
   const base = h('section', { class: 'sheet' }, h('h2', null, '內閣六部'), cabinetList(state),
     adviceList(state),
     h('p', { class: 'hint' }, `能力高，政策的好處變大；低於 ${CONFIG.cabinet.bungleBelow} 可能執行不力。清廉低，推政策時容易爆發弊案。${isCohabiting(state) ? `共治期間，所有部長的能力少 ${CONFIG.systems.cohabitPenalty}。` : ''}`));
-  // 開了秘書室時，內閣分頁下面多一張秘書室面板。
-  const extra = [state.ext?.office && officePanel(state, update), state.ext?.intel && intelPanel(state, update)].filter((x): x is HTMLElement => Boolean(x));
+  // 開了秘書室、情報局、治安與黑金時，內閣分頁下面多一張那個 DLC 的面板。
+  const extra = [state.ext?.office && officePanel(state, update), state.ext?.intel && intelPanel(state, update), state.ext?.crime && crimePanel(state, update)].filter((x): x is HTMLElement => Boolean(x));
   return extra.length > 0 ? h('div', null, base, ...extra) : base;
 };
 

@@ -198,6 +198,8 @@ const COVER: Record<DlcId, string> = {
   rebels: '<g class="cover-dove"><g class="cover-flap" style="transform-origin:0 18px"><path d="M0 18q-4-9-11-10q4 6 3 11Z" fill="#f4f6fa"/></g><path d="M-9 18q6-4 14-1q3 1 6-1l2 1-3 2q-7 4-15 2Z" fill="#ffffff"/><path d="M11 17l3 0-3 1.4Z" fill="#e0b13a"/><path d="M-9 18l-5-2 1 3Z" fill="#e8ecf3"/></g>',
   // 14 發展型國家：左邊一座工廠，兩根煙囪輪流冒出一團團白煙
   develop: `<path d="M96 160v-18l10 6v-6l10 6v-6l10 6v12Z" fill="#8c96aa"/><rect x="100" y="124" width="4" height="20" fill="#a8b0c0"/><rect x="110" y="130" width="4" height="14" fill="#a8b0c0"/>${[[102, 122, 0], [112, 128, 1.4]].map(([x, y, d]) => `<circle class="cover-puff" style="animation-delay:-${d}s;transform-origin:${x}px ${y}px" cx="${x}" cy="${y}" r="3.4" fill="#eef1f6"/>`).join('')}<path d="M99 154h4v3h-4ZM109 154h4v3h-4ZM119 154h4v3h-4Z" fill="#ffd777"/>`,
+  // 15 治安與黑金：街上一輛警車，車頂的紅藍警示燈輪流閃
+  crime: '<g transform="translate(170 170)"><path d="M0 8v-6l6-6h14l6 6v6Z" fill="#eef1f6"/><path d="M0 4h26v2H0Z" fill="#2f5fb3"/><path d="M8 0l2-4h6l2 4Z" fill="#9fb8e0"/><circle cx="6" cy="9" r="3" fill="#2a2f3b"/><circle cx="20" cy="9" r="3" fill="#2a2f3b"/><rect class="cover-blink" x="9" y="-7" width="4" height="3" fill="#ff4a3d"/><rect class="cover-blink" style="animation-delay:-.7s" x="13" y="-7" width="4" height="3" fill="#3d7bff"/></g>',
 };
 
 /** 依勾選的 DLC 疊上封面圖層，順序固定。 */

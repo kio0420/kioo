@@ -6,14 +6,15 @@ import {
   CENSUS_ACTIONS, CENSUS_MOVES, censusAct, censusBlock, foreignShare, MAX_QUOTA, NATIVIST_PARTY, nativistExists, pensionNet, QUOTAS, retireCapital, retireWait, shiftingGroups, totalInflow, workforce, yearsLeft,
   clearPower, COLLAPSE, districtLabel, FULL, fullFronts, harmRisk, heldShare, peaceOdds, peaceVoteYes, poverty, REBEL_ACTIONS, REBEL_MOVES, rebelAct, rebelBlock, repression, STAGE_MONTHS,
   benchLean, confirmOdds, COURT_ACTIONS, COURT_MOVES, courtAct, courtBlock, expectedVotes, overrideLine, packOdds, quorum, sitting, strikeLine, vacancies,
+  brokerDistricts, CAPTURE, CAPTURE_LINE, CRIME_MOVES, crimeAct, crimeBlock, crimeTarget, crimeWait, effectivePolice, exceptionCapital, inException, sweepPower, worstDistricts,
   avgDebt, bestPartner, breakupCapital, CHAEBOL, CHAMPION_SECTORS, chaebolIndex, DEVELOP_MOVES, developAct, developBlock, developWait, fragility, isChaebol, MAX_CHAMPIONS, MAX_PLANS, PLAN_SPECS as DEV_PLAN_SPECS, PLAN_TYPES,
   buildCapital, carbonOf, demandNow, effective, ENERGY_MOVES, energyAct, energyBlock, fuelImport, importCost, MAX_BUILDS, nuclearOk, PLANT_SPECS, PLANTS, powerCost, RETIRABLE, reserveMargin, saveWait, shareOf, subsidyCost,
 } from '../engine';
-import type { DevelopAction, DevelopBlock, DevelopFlag, PlanType, SectorId, PowerId, RebelAction, RebelBlock, RebelFlag, CourtAction, CourtBlock, CourtFlag, CensusAction, CensusBlock, CensusFlag, ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, EnergyAction, EnergyBlock, EnergyFlag, PlantType, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
+import type { CrimeAction, CrimeBlock, CrimeFlag, DevelopAction, DevelopBlock, DevelopFlag, PlanType, SectorId, PowerId, RebelAction, RebelBlock, RebelFlag, CourtAction, CourtBlock, CourtFlag, CensusAction, CensusBlock, CensusFlag, ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, EnergyAction, EnergyBlock, EnergyFlag, PlantType, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import { meter } from './desk';
-import { DEVELOP_ACTION_TEXT, DEVELOP_FLAG_NAMES, PLAN_NAMES, PLAN_NOTES, SECTOR_WORDS, REBEL_ACTION_TEXT, REBEL_FLAG_NAMES, STAGE_NAMES, chineseNumber, COURT_ACTION_TEXT, COURT_FLAG_NAMES, LEAN_WORDS, BONUS_NAMES, CENSUS_ACTION_TEXT, CENSUS_FLAG_NAMES, QUOTA_LEVELS, QUOTA_NAMES, ENERGY_ACTION_TEXT, ENERGY_FLAG_NAMES, PLANT_NAMES, SUBSIDY_NAMES, BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
+import { CRIME_ACTION_TEXT, CRIME_FLAG_NAMES, DEVELOP_ACTION_TEXT, DEVELOP_FLAG_NAMES, PLAN_NAMES, PLAN_NOTES, SECTOR_WORDS, REBEL_ACTION_TEXT, REBEL_FLAG_NAMES, STAGE_NAMES, chineseNumber, COURT_ACTION_TEXT, COURT_FLAG_NAMES, LEAN_WORDS, BONUS_NAMES, CENSUS_ACTION_TEXT, CENSUS_FLAG_NAMES, QUOTA_LEVELS, QUOTA_NAMES, ENERGY_ACTION_TEXT, ENERGY_FLAG_NAMES, PLANT_NAMES, SUBSIDY_NAMES, BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
 import { GROUP_NAMES, POWER_NAMES } from './labels';
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);
@@ -638,5 +639,60 @@ export function rebelsPanel(state: GameState, update: (next: GameState) => void)
     h('div', { class: 'seg two' }, button('talks', talksNote), button('mediate', `資本 −${REBEL_ACTIONS.mediate.capital}`)),
     h('p', { class: 'hint' }, REBEL_ACTION_TEXT.amnesty.note),
     h('div', { class: 'seg two' }, button('amnesty', `資本 −${REBEL_ACTIONS.amnesty.capital}，國庫 −${REBEL_ACTIONS.amnesty.treasury}`)),
+    flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
+}
+
+/** 治安與黑金：犯罪率、幫派勢力、警力與清廉、例外狀態與羈押、樁腳關係、各地的黑道滲透，以及每月兩件事。放在內閣分頁，情報局面板下面。 */
+export function crimePanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const c = state.ext!.crime!;
+  const flags = (Object.keys(c.flags) as CrimeFlag[]).map((f) => CRIME_FLAG_NAMES[f]);
+  const NOTES: Record<CrimeBlock, string> = {
+    done: '這個月做過了', capital: '政治資本不足', unavailable: '不能做', active: '已經在例外狀態', inactive: '沒有例外狀態', cooldown: '要再等一陣子', none: '現在沒有對象',
+  };
+  const button = (action: CrimeAction, note: string) => {
+    const block = crimeBlock(state, action);
+    const wait = block === 'cooldown' && (action === 'reform' || action === 'prevent') ? `還要等 ${crimeWait(state, action)} 個月` : null;
+    return h('button', { type: 'button', class: 'chip', id: `crime-${action}`, disabled: block !== null, onclick: () => update(crimeAct(state, action)) },
+      CRIME_ACTION_TEXT[action].name, h('small', null, wait ?? (block ? NOTES[block] : note)));
+  };
+  const left = Math.max(0, CRIME_MOVES - c.used.length);
+  const target = crimeTarget(state);
+  const months = c.exception === null ? 0 : state.month - c.exception;
+  const worst = worstDistricts(state, 5);
+  const brokers = brokerDistricts(state).length;
+  return h('section', { class: 'sheet dlc-panel', id: 'crime-panel' }, h('h2', null, '治安與黑金'),
+    h('p', { class: 'hint' }, `鐵腕讓犯罪率掉得快、支持來得快，自由與制衡的代價慢慢才到；預防比較慢，也要花錢。收了樁腳，選票馬上來，黑道也從此受你保護。本月還能做 ${left} 件事。`),
+    h('ul', { class: 'media' },
+      h('li', null, line('犯罪率', `${level(c.crime)}${num(c.crime)}`, c.crime >= 50 ? 'no' : ''), meter(c.crime, c.crime >= 50 ? 'bad' : c.crime >= 35 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, `${isBlind() ? '' : `正往 ${Math.round(target)} 走。`}景氣差、貧富差距大、幫派大時上升；有效的警力、預防計畫與例外狀態壓得住。`)),
+      h('li', null, line('幫派勢力', `${level(c.gangs)}${num(c.gangs)}`, c.gangs >= 50 ? 'no' : ''), meter(c.gangs, c.gangs >= 50 ? 'bad' : c.gangs >= 35 ? 'warn' : 'good')),
+      h('li', null, line('警力', `${level(c.capacity)}${num(c.capacity)}`), line('警察清廉', `${level(c.integrity)}${num(c.integrity)}`, c.integrity < 45 ? 'no' : ''), meter(c.integrity, tone(c.integrity, 40, 55)),
+        h('p', { class: 'hint' }, `清廉越低，警力被吃掉越多${isBlind() ? '' : `（實際能用的警力${num(effectivePolice(c))}）`}；低於 40 時掃黑的消息會走漏。`)),
+      h('li', null, line('例外狀態', c.exception === null ? '沒有' : `第 ${months + 1} 個月`, c.exception === null ? '' : 'no'),
+        h('p', { class: 'hint' }, `羈押中 ${c.detained.toLocaleString()} 人，監所床位 ${c.cells.toLocaleString()} 個。${c.detained > c.cells ? '已經關不下了。' : ''}`)),
+      h('li', null, line('樁腳關係', `${level(c.ties)}${num(c.ties)}`, c.ties >= 25 ? 'no' : ''), meter(c.ties, c.ties >= 40 ? 'bad' : c.ties >= 20 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, '關係越深，黑道越受保護，賄選醜聞與在野黨的揭發也越常見。')),
+      h('li', null, line('人權紀錄', `${level(c.harm)}${num(c.harm)}`, c.harm >= 30 ? 'no' : ''), meter(c.harm, c.harm >= 40 ? 'bad' : c.harm >= 20 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, '羈押過多、法外處決留下的傷害，每月拉低自由。'))),
+    h('h3', null, '黑道滲透最深的地方'),
+    h('p', { class: 'hint' }, `滲透到 ${CAPTURE} 以上，市長可能落到黑道背景的人手上；${CAPTURE_LINE} 個地方以上，信任與穩定流失得更快，檢察官也有生命危險。`),
+    h('ul', { class: 'media gangs' }, worst.map((id) => {
+      const n = c.influence[id] ?? 0;
+      const taken = c.captured.includes(id);
+      return h('li', null, line(districtLabel(state, id), `${taken ? '市長是黑道的人，' : ''}滲透${level(n)}${num(n)}`, taken || n >= CAPTURE ? 'no' : ''), meter(n, n >= CAPTURE ? 'bad' : n >= 45 ? 'warn' : 'good'),
+        c.brokered.includes(id) && h('p', { class: 'hint' }, '收過這裡的樁腳，黑道在這裡受保護。'));
+    })),
+    h('h3', null, '鐵腕'),
+    h('div', { class: 'seg two' },
+      button('sweep', isBlind() ? `資本 −2，國庫 −1` : `力道 ${Math.round(sweepPower(state))}，資本 −2，國庫 −1`),
+      inException(c) ? button('lift', CRIME_ACTION_TEXT.lift.note) : button('exception', `資本 −${exceptionCapital(state)}。犯罪率掉得快，自由與制衡慢慢流失。`)),
+    h('p', { class: 'hint' }, CRIME_ACTION_TEXT.sweep.note),
+    h('h3', null, '預防'),
+    h('div', { class: 'seg two' }, button('reform', CRIME_ACTION_TEXT.reform.note), button('prevent', CRIME_ACTION_TEXT.prevent.note)),
+    h('h3', null, '黑金'),
+    h('div', { class: 'seg two' },
+      button('broker', brokers > 0 ? `${brokers} 個地方的角頭願意幫忙` : CRIME_ACTION_TEXT.broker.note),
+      button('cut', CRIME_ACTION_TEXT.cut.note)),
+    h('p', { class: 'hint' }, CRIME_ACTION_TEXT.broker.note),
     flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
 }
