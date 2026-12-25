@@ -1033,8 +1033,14 @@ export type FactionId = 'reform' | 'pragmatic' | 'moderate' | 'hardline';
 export type LeaderId = 'technocrat' | 'activist' | 'general' | 'boss' | 'diplomat' | 'judge' | 'tycoon' | 'unionist' | 'heir' | 'scholar';
 export type ScenarioId = 'storm' | 'minority' | 'farmland' | 'divided' | 'frontier' | 'isolation' | 'transition' | 'inflation' | 'aftershock' | 'coalition'
   | 'weimar1930' | 'anpo1960' | 'chile1970' | 'poland1989' | 'taiwan2000'
-  | 'usa1933' | 'singapore1965' | 'prague1968' | 'india1991';
+  | 'usa1933' | 'singapore1965' | 'prague1968' | 'india1991'
+  | 'britain1945' | 'france1958' | 'southafrica1994' | 'indonesia1998';
 export type Regime = 'democracy' | 'flawed' | 'authoritarian';
+/** 海外屬地的狀態：直接統治、自治、已獨立、殖民地戰爭 */
+export type ColonyStatus = 'held' | 'self' | 'free' | 'war';
+export const COLONY_STATUSES: readonly ColonyStatus[] = ['held', 'self', 'free', 'war'];
+/** 1945 英國與 1958 法國劇本的海外屬地；pressure 是當地要求獨立的壓力（0 到 100）。 */
+export interface Colony { id: string; pressure: number; status: ColonyStatus }
 
 /** 要玩家當場決定的事件。沒有處理完就不能結算。 */
 export type PendingEvent =
@@ -1303,7 +1309,7 @@ export interface GameState {
   /** 這一局使用的玩家自製卡 */
   custom?: Policy[];
   /** done 在目標月份判定前是 null；歷史劇本另記已經發生（或作廢）的史實事件與玩家選擇留下的標記 */
-  scenario?: { id: ScenarioId; done: boolean | null; fired?: string[]; flags?: string[] };
+  scenario?: { id: ScenarioId; done: boolean | null; fired?: string[]; flags?: string[]; colonies?: Colony[] };
   /** 盲測模式：畫面不顯示精確數字 */
   blind?: boolean;
   /** 這一局用過作弊 */

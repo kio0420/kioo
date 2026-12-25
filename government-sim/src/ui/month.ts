@@ -1,5 +1,5 @@
 import { h } from '../../../src/ui/dom';
-import { averageSupport, campSeats, CONFIG, groupEntries, isCampaign, monthVoices, ownLaws, STATS } from '../engine';
+import { averageSupport, campSeats, CONFIG, groupEntries, isCampaign, monthVoices, ownLaws, STATS, termStart } from '../engine';
 import type { AchievementId, Change, GameState, GroupId, MonthReport, StatId } from '../engine';
 import { groupPortrait, nationScene, policyScene, scenePicture, statIcon } from './art';
 import { freshAwards } from './awards';
@@ -22,8 +22,10 @@ export function statusBand(state: GameState, title: string, menu: HTMLElement, l
     const total = last?.changes.filter((c) => c.kind === 'stat' && c.key === s).reduce((sum, c) => sum + c.delta, 0) ?? 0;
     return Math.abs(total) >= 0.05 && h('small', { class: total > 0 ? 'up' : 'down' }, changeText(total));
   };
-  const term = state.month - state.lastElection;
-  const facts = state.outcome ? [] : [`任期第 ${term} / ${CONFIG.termMonths} 個月`, `執政陣營 ${campSeats(state.parties)} 席`,
+  // 1945 英國的第一屆比四年長，從開局算到 1950 年 2 月的大選。
+  const start = termStart(state);
+  const term = state.month - start;
+  const facts = state.outcome ? [] : [`任期第 ${term} / ${state.lastElection + CONFIG.termMonths - start} 個月`, `執政陣營 ${campSeats(state.parties)} 席`,
     ...(state.politics ? [...(state.politics.system === 'cabinet' ? [] : [`${SYSTEM_NAMES[state.politics.system]}${state.politics.cohabiting ? '，共治中' : ''}`]), REGIME_NAMES[state.politics.regime], `政治資本 ${state.politics.capital}`] : [])];
   return h('header', { class: 'status' },
     h('div', { class: 'view' }, nationScene(state, `${scene}${state.dlc?.length ? `，已開 ${state.dlc.length} 個 DLC` : ''}`, state.dlc ?? []), h('div', { class: 'status-top' }, h('h1', { tabindex: -1 }, title), menu)),

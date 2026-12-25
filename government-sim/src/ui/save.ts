@@ -1,4 +1,4 @@
-import { AXES, HISTORY, calmFactions, CONFIG, createMarket, enactLaw, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, ALL_GROUPS, BLOCS, ELECTORAL_IDS, DLC_IDS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, RESCUES, ISSUE_IDS, LOBBY_IDS, MINISTERS, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
+import { AXES, HISTORY, calmFactions, CONFIG, createMarket, enactLaw, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, ALL_GROUPS, BLOCS, ELECTORAL_IDS, DLC_IDS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, RESCUES, ISSUE_IDS, LOBBY_IDS, MINISTERS, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS, COLONY_IDS, COLONY_STATUSES } from '../engine';
 import type { GameState, Law, MonthReport } from '../engine';
 import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
 import { isCustomCard } from './custom';
@@ -164,7 +164,9 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && (v.influence === undefined || (isDict(v.influence) && STATS.every((s) => isDict((v.influence as Dict)[s]) && isNumbers((v.influence as Dict)[s]))))
     && (v.leader === undefined || LEADER_IDS.some((id) => id === v.leader)) && (v.blind === undefined || typeof v.blind === 'boolean')
     && (v.scenario === undefined || (isDict(v.scenario) && isScenario(v.scenario.id) && (v.scenario.done === null || typeof v.scenario.done === 'boolean')
-      && (v.scenario.fired === undefined || listOf(v.scenario.fired, isStr)) && (v.scenario.flags === undefined || listOf(v.scenario.flags, isStr))))
+      && (v.scenario.fired === undefined || listOf(v.scenario.fired, isStr)) && (v.scenario.flags === undefined || listOf(v.scenario.flags, isStr))
+      && (v.scenario.colonies === undefined || listOf(v.scenario.colonies, (c) => isDict(c) && COLONY_IDS.includes(c.id as string) && isNum(c.pressure)
+        && COLONY_STATUSES.includes(c.status as never)))))
     && (v.legacy === undefined || (isDict(v.legacy) && isStr(v.legacy.outcome) && isNum(v.legacy.months))) && (v.custom === undefined || listOf(v.custom, isCustomCard))
     && (v.debtMonths === undefined || isNum(v.debtMonths)) && (v.dlc === undefined || listOf(v.dlc, (id) => DLC_IDS.some((d) => d === id))) && (v.cheated === undefined || typeof v.cheated === 'boolean')
     && (v.ext === undefined || isExt(v.ext));

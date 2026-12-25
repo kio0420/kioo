@@ -111,6 +111,9 @@ export interface SetupOptions {
   importFile: () => void;
 }
 
+/** 歷史劇本分組的年代。 */
+const ERAS: [number, number][] = [[1930, 1959], [1960, 1979], [1980, 2000]];
+
 export function setupView({ resume, start, importFile }: SetupOptions): HTMLElement {
   // ---- 開局選項 ----
   let extras: GroupId[] = [];
@@ -429,11 +432,19 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
     { id: undefined, name: '自由開局', scene: 'institution', lines: ['人口與國會自己設定，沒有指定目標。'] },
     ...SCENARIO_IDS.filter((id) => !SCENARIOS[id].date).map((id) => ({ id, name: SCENARIO_TEXT[id].name, scene: SCENARIO_TEXT[id].scene, lines: [SCENARIO_TEXT[id].story, h('b', null, `目標：${SCENARIO_TEXT[id].goal}`)] })),
   ], () => scenario, (id) => { scenario = id; });
-  const histories = picker<ScenarioId | undefined>('歷史劇本', SCENARIO_IDS.filter((id) => SCENARIOS[id].date).map((id) => ({
+  // 歷史劇本照年代排，分成三個時期，每個時期前面有一個小標題。
+  const year = (id: ScenarioId) => SCENARIOS[id].date!.year * 12 + SCENARIOS[id].date!.month;
+  const historyIds = SCENARIO_IDS.filter((id) => SCENARIOS[id].date).sort((a, b) => year(a) - year(b));
+  const histories = picker<ScenarioId | undefined>('歷史劇本', historyIds.map((id) => ({
     id, name: SCENARIO_TEXT[id].name, scene: SCENARIO_TEXT[id].scene,
     lines: [h('small', { class: 'era' }, HISTORY_META[id]?.era ?? ''), SCENARIO_TEXT[id].story, h('b', null, `目標：${SCENARIO_TEXT[id].goal}`),
       ...(SCENARIOS[id].dlc?.length ? [h('span', null, `建議搭配：${SCENARIOS[id].dlc!.map((x) => DLC_NAMES[x]).join('、')}`)] : [])],
   })), () => scenario, (id) => { scenario = id; });
+  for (const [from, to] of ERAS) {
+    const first = historyIds.find((id) => SCENARIOS[id].date!.year >= from && SCENARIOS[id].date!.year <= to);
+    const button = first && histories.querySelector(`[data-option="${first}"]`);
+    if (button) histories.insertBefore(h('h3', { class: 'era-head' }, `${from}–${to}`), button);
+  }
   const systems = picker<SystemId>('政體', SYSTEMS.map((id) => ({ id, name: SYSTEM_NAMES[id], scene: SYSTEM_TEXT[id].scene, lines: [SYSTEM_TEXT[id].note] })), () => system, (id) => { system = id; });
   const systemsBox = h('fieldset', null, systems);
   const blindSwitch = h('button', {

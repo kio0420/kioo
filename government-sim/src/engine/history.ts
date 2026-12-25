@@ -1,11 +1,11 @@
 import { CONFIG } from './config';
 import { averageSupport } from './game';
-import { BLOCS, syncBloc, totalSeats } from './parliament';
+import { BLOCS, charterOf, syncBloc, totalSeats } from './parliament';
 import type { PartyDraft } from './parliament';
 import { fitHundred } from './people';
 import { apply, startCrisis } from './politics';
 import type { StoryChoice } from './stories';
-import type { GameState, HistoryEvent, Member, PartyId, PowerId, ScenarioId } from './types';
+import type { Colony, ColonyStatus, GameState, HistoryEvent, Member, PartyId, PowerId, ScenarioId } from './types';
 import { shiftRelation } from './world';
 
 /**
@@ -162,6 +162,151 @@ function invade(state: GameState): void {
   setFlag(state, 'invaded');
   shiftRelation(state, 'north', 15);
   shiftRelation(state, 'ocean', -4);
+}
+
+// ---- 1945 英國與 1958 法國的海外屬地 ----
+
+/**
+ * 海外屬地：直接統治時每月花國庫、帶來一點聲望（穩定與軍方、中產的支持），當地要求獨立的壓力一路上升；
+ * 給自治時花費與聲望減半、壓力漲得慢；殖民地戰爭很花錢、傷穩定，但會慢慢把壓力壓下去，壓到 40 以下就恢復統治。
+ * 直接統治時壓力滿 100 就爆發戰爭，自治時壓力滿 100 就和平獨立。只有這兩個劇本有，其他劇本完全不受影響。
+ */
+interface ColonyRule {
+  scenario: ScenarioId;
+  /** 開局的壓力與狀態 */
+  pressure: number;
+  status?: ColonyStatus;
+  /** 直接統治時每月上升的壓力；戰爭時每月壓下的壓力 */
+  growth: number;
+  suppress: number;
+  /** 每月花的國庫（負數是賺錢，例如賺美元的馬來亞橡膠與錫）；戰爭時另外的花費 */
+  cost: number;
+  warCost: number;
+  /** 直接統治時每月帶來的聲望 */
+  prestige: number;
+}
+export const COLONY_RULES: Record<string, ColonyRule> = {
+  india: { scenario: 'britain1945', pressure: 78, growth: 0.8, suppress: 0.4, cost: 0.35, warCost: 1.6, prestige: 0.05 },
+  malaya: { scenario: 'britain1945', pressure: 30, growth: 0.8, suppress: 1.2, cost: -0.15, warCost: 0.5, prestige: 0.02 },
+  algeria: { scenario: 'france1958', pressure: 80, status: 'war', growth: 0.5, suppress: 0.25, cost: 0.3, warCost: 0.7, prestige: 0.04 },
+  africa: { scenario: 'france1958', pressure: 45, growth: 0.8, suppress: 1, cost: 0.2, warCost: 0.8, prestige: 0.03 },
+};
+export const COLONY_IDS = Object.keys(COLONY_RULES);
+
+/** 開局的海外屬地；沒有屬地的劇本是空陣列。 */
+export const colonyStart = (id: ScenarioId): Colony[] => COLONY_IDS.filter((c) => COLONY_RULES[c].scenario === id)
+  .map((c) => ({ id: c, pressure: COLONY_RULES[c].pressure, status: COLONY_RULES[c].status ?? 'held' }));
+export const colonyOf = (state: GameState, id: string): Colony | undefined => state.scenario?.colonies?.find((c) => c.id === id);
+/** 改變一個屬地的狀態與壓力。沒有這個屬地時什麼都不做。 */
+export function setColony(state: GameState, id: string, status: ColonyStatus | null, pressure = 0): void {
+  const colony = colonyOf(state, id);
+  if (!colony) return;
+  if (status) colony.status = status;
+  colony.pressure = limit(colony.pressure + pressure, 0, 100);
+}
+const colonyIs = (state: GameState, id: string, ...status: ColonyStatus[]) => status.includes(colonyOf(state, id)?.status ?? 'free');
+
+/** 每月的屬地花費、聲望與獨立壓力。 */
+function colonyMonthly(state: GameState): void {
+  const colonies = state.scenario?.colonies;
+  if (!colonies?.length) return;
+  const source = `history-${state.scenario!.id}-colonies`;
+  let treasury = 0;
+  let stability = 0;
+  let pride = 0;
+  for (const colony of colonies) {
+    const rule = COLONY_RULES[colony.id];
+    if (!rule) continue;
+    if (colony.status === 'held') {
+      treasury -= rule.cost; stability += rule.prestige; pride += rule.prestige;
+      colony.pressure += rule.growth;
+      if (colony.pressure >= 100) { colony.status = 'war'; stability -= 4; }
+    } else if (colony.status === 'self') {
+      treasury -= rule.cost / 2; stability += rule.prestige / 2; pride += rule.prestige / 2;
+      colony.pressure += rule.growth * 0.4;
+      if (colony.pressure >= 100) { colony.status = 'free'; stability -= 1; }
+    } else if (colony.status === 'war') {
+      treasury -= rule.cost + rule.warCost; stability -= 0.25; pride += 0.02;
+      colony.pressure -= rule.suppress;
+      if (colony.pressure < 40) colony.status = 'held';
+    }
+    colony.pressure = Math.round(limit(colony.pressure, 0, 100) * 10) / 10;
+  }
+  apply(state, { effects: { treasury, stability }, reactions: { military: pride * 8, middle: pride * 3 } }, source);
+}
+
+// ---- 1945 英國、1958 法國、1994 南非、1998 印尼 ----
+
+/** 1994 南非開局的貧富差距指數。 */
+const SCENARIO_GAP = 72;
+
+/** 1945 英國：自己通過的健康與勞工法律，加上劇本裡的國民保險與全民健保。 */
+export function welfareLaws(state: GameState): number {
+  const own = state.passedLaws.filter((id) => (id.startsWith('health-') || id.startsWith('labor-')) && !state.politics?.laws[id]?.inherited).length;
+  return own + ['insurance', 'nhs', 'homes'].filter((f) => hasFlag(state, f)).length;
+}
+
+/** 1958 法國的新憲法：改成半總統制，國會改回兩輪投票的單一選區。 */
+function fifthRepublic(state: GameState): void {
+  const politics = state.politics!;
+  politics.system = 'semi';
+  politics.charter = { ...charterOf(state), electoral: 'fptp' };
+  politics.systemUntil = state.month + CONFIG.systems.wait;
+  setFlag(state, 'fifth');
+}
+
+/**
+ * 照史實的選舉結果改寫席次：targets 裡的政黨直接設成那個數字，rest 拿剩下的席次。
+ * 開了 DLC 多出來的政黨（例如地方政黨）保留原本的席次；剩下的不夠時，從 targets 裡最大的政黨扣。總席次不變。
+ */
+function setSeats(state: GameState, targets: [string, number][], rest: string): void {
+  const total = totalSeats(state.parties);
+  const all = roster(state).map((x) => x.m);
+  const others = all.filter((m) => m.name !== rest && !targets.some(([name]) => name === m.name)).reduce((sum, m) => sum + m.seats, 0);
+  for (const m of all) {
+    const t = targets.find(([name]) => name === m.name);
+    if (t) m.seats = t[1];
+  }
+  let left = total - others - targets.reduce((sum, [name, n]) => sum + (all.some((m) => m.name === name) ? n : 0), 0);
+  if (left < 0) {
+    const big = all.filter((m) => targets.some(([name]) => name === m.name)).sort((a, b) => b.seats - a.seats)[0];
+    big.seats = Math.max(0, big.seats + left);
+    left = 0;
+  }
+  const keeper = all.find((m) => m.name === rest);
+  if (keeper) keeper.seats = left;
+  resync(state);
+}
+
+/** 1958 年 11 月國會改選：照 466 席的本土結果換算成 544 席。和新共和派聯合提名時，戴高樂派拿得更多。 */
+function franceVote(state: GameState, joint: boolean): void {
+  const gaullists = Math.round(limit((joint ? 221 : 165) + (averageSupport(state.groups) - 45) * 2, 120, 260));
+  const targets: [string, number][] = [['新共和聯盟', gaullists], ['共產黨', 12], ['社會黨', 47], ['激進黨', 43], ['人民共和運動', 67], ['布熱德派', 0], ['其他', 0]];
+  renameMember(state, '社會共和派', '新共和聯盟');
+  setSeats(state, targets, '溫和派');
+  state.lastElection = state.month;
+}
+
+/** 1999 年 6 月印尼大選：48 黨參選，軍方指派的席次從 75 減到 38，新政黨出現。專業集團的席次看你的支持度與有沒有動員官僚。 */
+function indonesiaVote(state: GameState, machine: boolean): void {
+  addMember(state, 'opposition', { name: '民族覺醒黨', color: '#1b8a3c', lean: { economy: -10, authority: 25 } });
+  addMember(state, 'opposition', { name: '國家使命黨', color: '#1f5fa8', lean: { economy: 5, authority: 10 } });
+  addMember(state, 'minor', { name: '其他政黨', color: '#8a93a6', lean: { economy: -5, authority: 20 } });
+  renameMember(state, '印尼民主黨', '印尼民主奮鬥黨', { economy: -25, authority: 0 });
+  const golkar = Math.round(limit(120 + (averageSupport(state.groups) - 40) * 3 + (machine ? 25 : 0), 80, 200));
+  const targets: [string, number][] = [['專業集團', golkar], ['印尼民主奮鬥黨', 153 + 120 - golkar], ['民族覺醒黨', 51], ['建設團結黨', 58], ['國家使命黨', 34], ['軍方指派議員', 38]];
+  setSeats(state, targets, '其他政黨');
+  setFlag(state, 'voted');
+}
+
+/** 開了地方分權 DLC 時，印尼最強的兩個地方認同選區（東帝汶與亞齊）認同更高、要求更多。沒開就什麼都不做。 */
+function seedProvinces(state: GameState): void {
+  const local = state.dlc?.includes('local') ? state.ext?.local : undefined;
+  if (!local) return;
+  for (const region of [...local.regions].sort((a, b) => b.identity - a.identity).slice(0, 2)) {
+    region.identity = Math.max(region.identity, 75);
+    region.demand = Math.max(region.demand, 45);
+  }
 }
 
 // ---- 各劇本的史實事件 ----
@@ -711,6 +856,268 @@ export const HISTORY: Record<string, HistoryDef> = {
       { id: 'face', outcome: {}, run: (s) => { if (averageSupport(s.groups) < 44) setFlag(s, 'motion-lost'); } },
     ],
   },
+
+  // 1945 英國：戰後的福利國家
+  'britain1945-program': {
+    scenario: 'britain1945', month: 1,
+    choices: () => [
+      { id: 'insurance', outcome: { effects: { treasury: -3, stability: 2 }, reactions: { labor: 4, middle: 2, business: -2 } }, run: (s) => setFlag(s, 'insurance') },
+      { id: 'nationalise', outcome: { effects: { treasury: -2, economy: 1 }, reactions: { labor: 5, business: -6 } }, run: (s) => setFlag(s, 'nationalise') },
+      { id: 'homes', outcome: { effects: { treasury: -4, stability: 3 }, reactions: { labor: 2, middle: 3, youth: 2 } }, run: (s) => setFlag(s, 'homes') },
+    ],
+  },
+  'britain1945-lendlease': {
+    scenario: 'britain1945', month: 2,
+    choices: () => [
+      { id: 'loan', outcome: { effects: { stability: -1 } }, run: (s) => setFlag(s, 'talks') },
+      { id: 'austerity', outcome: { effects: { treasury: 5, economy: -3, stability: -2 }, reactions: { labor: -3, middle: -3 } }, run: (s) => setFlag(s, 'ration') },
+      { id: 'retreat', outcome: { effects: { treasury: 6 }, reactions: { middle: -3, public: -3 } }, run: (s) => { for (const c of COLONY_IDS) setColony(s, c, null, 10); shiftRelation(s, 'ocean', -3); } },
+    ],
+  },
+  'britain1945-loan': {
+    scenario: 'britain1945', month: 6, when: (s) => hasFlag(s, 'talks'),
+    choices: () => [
+      { id: 'accept', outcome: { effects: { treasury: 22, economy: 1 }, reactions: { labor: -1 } }, run: (s) => { shiftRelation(s, 'ocean', 5); setFlag(s, 'convertible'); } },
+      { id: 'haggle', capital: 3, outcome: { effects: { treasury: 12 } }, run: (s) => shiftRelation(s, 'ocean', -2) },
+      { id: 'refuse', outcome: { effects: { economy: -3, stability: -2 }, reactions: { labor: 2, middle: -3 } }, run: (s) => { shiftRelation(s, 'ocean', -8); setFlag(s, 'ration'); } },
+    ],
+  },
+  'britain1945-winter': {
+    scenario: 'britain1945', month: 20,
+    choices: () => [
+      { id: 'shutdown', outcome: { effects: { economy: -4, stability: 1 }, reactions: { labor: -2, business: -3 } } },
+      { id: 'miners', outcome: { effects: { treasury: -5, economy: -2 }, reactions: { labor: 3 } } },
+      { id: 'import', outcome: { effects: { treasury: -8, economy: -1 } }, run: (s) => shiftRelation(s, 'ocean', 2) },
+    ],
+  },
+  'britain1945-convertibility': {
+    scenario: 'britain1945', month: 25, when: (s) => hasFlag(s, 'convertible'),
+    choices: () => [
+      { id: 'suspend', outcome: { effects: { treasury: -3, trust: -2 } }, run: (s) => shiftRelation(s, 'ocean', -4) },
+      { id: 'hold', outcome: { effects: { treasury: -14, economy: -1 } }, run: (s) => shiftRelation(s, 'ocean', 4) },
+      { id: 'cut', outcome: { effects: { treasury: 2, economy: -4 }, reactions: { labor: -4, middle: -2 } }, run: (s) => setFlag(s, 'ration') },
+    ],
+  },
+  'britain1945-india': {
+    scenario: 'britain1945', month: 26, when: (s) => colonyIs(s, 'india', 'held', 'self', 'war'),
+    choices: () => [
+      { id: 'partition', outcome: { effects: { stability: -2, trust: 2 }, reactions: { public: -2, middle: -1 } }, run: (s) => setColony(s, 'india', 'free') },
+      { id: 'dominion', capital: 3, outcome: { effects: { stability: 1 } }, run: (s) => setColony(s, 'india', 'self', -20) },
+      { id: 'hold', outcome: { effects: { treasury: -6, trust: -4, liberty: -2 }, reactions: { labor: -4, youth: -3, public: 3 } }, run: (s) => { setColony(s, 'india', 'war'); shiftRelation(s, 'ocean', -6); } },
+    ],
+  },
+  'britain1945-nhs': {
+    scenario: 'britain1945', month: 37,
+    choices: () => [
+      { id: 'free', outcome: { effects: { treasury: -6, trust: 3 }, reactions: { labor: 5, middle: 4, rural: 2 } }, run: (s) => setFlag(s, 'nhs') },
+      { id: 'charges', outcome: { effects: { treasury: -2, trust: 1 }, reactions: { labor: 1, middle: 2 } }, run: (s) => setFlag(s, 'nhs') },
+      { id: 'delay', outcome: { effects: { treasury: 2, trust: -3 }, reactions: { labor: -5, middle: -3 } } },
+    ],
+  },
+  'britain1945-devalue': {
+    scenario: 'britain1945', month: 51,
+    choices: () => [
+      { id: 'devalue', outcome: { effects: { economy: 3, trust: -2, treasury: 3 }, reactions: { middle: -2, business: 3 } }, run: (s) => { inflate(s, 2); setFlag(s, 'devalued'); } },
+      { id: 'defend', outcome: { effects: { treasury: -10, economy: -2 } }, run: (s) => shiftRelation(s, 'ocean', 2) },
+      { id: 'cuts', outcome: { effects: { treasury: 5, economy: -2 }, reactions: { labor: -5, middle: -1 } } },
+    ],
+  },
+  'britain1945-malaya': {
+    scenario: 'britain1945', month: 36, until: 55, when: (s) => colonyIs(s, 'malaya', 'held', 'war') && (colonyOf(s, 'malaya')?.pressure ?? 0) >= 50,
+    choices: () => [
+      { id: 'emergency', outcome: { effects: { liberty: -1, treasury: -2 }, reactions: { public: 2 } }, run: (s) => setColony(s, 'malaya', 'war') },
+      { id: 'self', capital: 2, outcome: { effects: { stability: 1 }, reactions: { business: -2 } }, run: (s) => setColony(s, 'malaya', 'self', -15) },
+      { id: 'leave', outcome: { effects: { treasury: -3, stability: -1 }, reactions: { business: -3, public: -2 } }, run: (s) => setColony(s, 'malaya', 'free') },
+    ],
+  },
+
+  // 1958 法國：阿爾及爾政變
+  'france1958-algiers': {
+    scenario: 'france1958', month: 1,
+    choices: () => [
+      { id: 'general', outcome: { effects: { stability: 7, trust: 4, checks: -4 }, reactions: { military: 22, labor: -4, youth: -2 } }, run: (s) => { setFlag(s, 'general'); gainCapital(s, 3); } },
+      { id: 'firm', outcome: { effects: { stability: -6, checks: 2, trust: 2 }, reactions: { military: -10, labor: 3 } }, run: (s) => setFlag(s, 'firm') },
+      { id: 'talk', outcome: { effects: { stability: 2, liberty: -1 }, reactions: { military: 12, labor: -2 } }, run: (s) => { setFlag(s, 'frenchalgeria'); setColony(s, 'algeria', null, 10); } },
+    ],
+  },
+  'france1958-paris': {
+    scenario: 'france1958', month: 2, until: 3, when: (s) => hasFlag(s, 'firm'),
+    choices: () => [
+      { id: 'yield', outcome: { effects: { stability: 4, checks: -6, liberty: -3, trust: -2 }, reactions: { military: 18 } }, run: (s) => setFlag(s, 'general') },
+      { id: 'defend', outcome: { effects: { stability: -6, trust: 3 }, reactions: { military: -8, labor: 4, youth: 3 } }, run: (s) => startCrisis(s, 'threat', s.month) },
+      { id: 'dissolve', capital: 4, outcome: { effects: { stability: -2, checks: 2 } }, run: (s) => setFlag(s, 'snap') },
+    ],
+  },
+  'france1958-constitution': {
+    scenario: 'france1958', month: 5,
+    choices: () => [
+      { id: 'semi', outcome: { effects: { stability: 8, trust: 3, checks: -5 }, reactions: { military: 4, middle: 3, labor: -3 } }, run: (s) => { fifthRepublic(s); setColony(s, 'africa', 'self', -10); } },
+      { id: 'parliament', capital: 3, outcome: { effects: { stability: 3, checks: 3 }, reactions: { military: -3 } }, run: (s) => setColony(s, 'africa', 'self') },
+      { id: 'keep', outcome: { effects: { stability: -3, trust: -2 }, reactions: { military: -4 } } },
+    ],
+  },
+  'france1958-election': {
+    scenario: 'france1958', month: 7, when: (s) => hasFlag(s, 'fifth'),
+    choices: () => [
+      { id: 'joint', outcome: { effects: { stability: 2, checks: -1 } }, run: (s) => franceVote(s, true) },
+      { id: 'apart', outcome: { effects: { checks: 1 } }, run: (s) => franceVote(s, false) },
+    ],
+  },
+  'france1958-barricades': {
+    scenario: 'france1958', month: 21, when: (s) => colonyIs(s, 'algeria', 'war', 'held', 'self'),
+    choices: () => [
+      { id: 'wait', outcome: { effects: { stability: -2, trust: 3 }, reactions: { military: -3 } } },
+      { id: 'concede', outcome: { effects: { stability: 2, trust: -2 }, reactions: { military: 6 } }, run: (s) => { setFlag(s, 'frenchalgeria'); setColony(s, 'algeria', null, 8); shiftRelation(s, 'ocean', -3); } },
+      { id: 'clear', outcome: { effects: { stability: 1, liberty: -2 }, reactions: { military: -8, middle: 2 } } },
+    ],
+  },
+  'france1958-selfdet': {
+    scenario: 'france1958', month: 33, when: (s) => colonyIs(s, 'algeria', 'war', 'held', 'self'),
+    choices: () => [
+      { id: 'vote', outcome: { effects: { trust: 4, stability: 1 }, reactions: { military: -10, labor: 2 } }, run: (s) => { setFlag(s, 'selfdet'); setColony(s, 'algeria', null, 10); } },
+      { id: 'delay', outcome: { effects: { stability: -2 }, reactions: { military: 2 } } },
+      { id: 'integrate', outcome: { effects: { stability: -1, trust: -3 }, reactions: { military: 8, labor: -3 } }, run: (s) => { setFlag(s, 'frenchalgeria'); setColony(s, 'algeria', null, 15); shiftRelation(s, 'ocean', -5); } },
+    ],
+  },
+  'france1958-putsch': {
+    scenario: 'france1958', month: 36, until: 40, when: (s) => (hasFlag(s, 'selfdet') || (s.groups.military?.support ?? 50) < 35) && colonyIs(s, 'algeria', 'war', 'held', 'self'),
+    choices: () => [
+      { id: 'broadcast', outcome: { effects: { stability: -3, trust: 2 }, reactions: { military: -4 } }, run: (s) => apply(s, s.stats.trust >= 45 ? { effects: { stability: 4, trust: 4 } } : { effects: { stability: -6 } }, 'history-france1958-putsch-broadcast') },
+      { id: 'deal', outcome: { effects: { checks: -5, liberty: -3, trust: -4 }, reactions: { military: 10 } }, run: (s) => { clearFlag(s, 'selfdet'); setColony(s, 'algeria', null, 15); } },
+      { id: 'force', outcome: { effects: { stability: -6, liberty: -1 }, reactions: { military: -12, labor: 4 } }, run: (s) => startCrisis(s, 'threat', s.month) },
+    ],
+  },
+  'france1958-evian': {
+    scenario: 'france1958', month: 47, when: (s) => colonyIs(s, 'algeria', 'war', 'held', 'self'),
+    choices: () => [
+      { id: 'accords', outcome: { effects: { stability: -2, trust: 4 }, reactions: { military: -8, labor: 3 } }, run: (s) => { setColony(s, 'algeria', 'free'); shiftRelation(s, 'ocean', 4); } },
+      { id: 'coast', outcome: { effects: { stability: -4, treasury: -4 }, reactions: { military: 2 } }, run: (s) => setColony(s, 'algeria', 'self', -10) },
+      { id: 'fight', outcome: { effects: { trust: -3 }, reactions: { military: 3, youth: -4 } }, run: (s) => shiftRelation(s, 'ocean', -4) },
+    ],
+  },
+  'france1958-africa': {
+    scenario: 'france1958', month: 8, until: 46, when: (s) => colonyIs(s, 'africa', 'held', 'self') && (colonyOf(s, 'africa')?.pressure ?? 0) >= 55,
+    choices: () => [
+      { id: 'free', outcome: { effects: { stability: -1, trust: 2 }, reactions: { military: -2 } }, run: (s) => { setColony(s, 'africa', 'free'); shiftRelation(s, 'ocean', 3); } },
+      { id: 'community', capital: 2, outcome: { effects: { stability: 1 } }, run: (s) => setColony(s, 'africa', 'self', -20) },
+      { id: 'hold', outcome: { effects: { liberty: -2, trust: -2 }, reactions: { military: 3 } }, run: (s) => { setColony(s, 'africa', 'war'); shiftRelation(s, 'ocean', -4); } },
+    ],
+  },
+
+  // 1994 南非：國民團結政府
+  'southafrica1994-rdp': {
+    scenario: 'southafrica1994', month: 1,
+    choices: () => [
+      { id: 'rdp', outcome: { effects: { treasury: -8, stability: 2 }, reactions: { labor: 5, youth: 3, rural: 3, business: -2 } }, run: (s) => setFlag(s, 'rdp') },
+      { id: 'prudent', outcome: { effects: { economy: 2, treasury: 2 }, reactions: { business: 5, labor: -5, youth: -3 } }, run: (s) => setFlag(s, 'prudent') },
+      { id: 'seize', outcome: { effects: { treasury: 4, economy: -4, stability: -2 }, reactions: { labor: 6, rural: 4, business: -10, middle: -5 } }, run: (s) => { setFlag(s, 'rdp'); setFlag(s, 'fast'); } },
+    ],
+  },
+  'southafrica1994-land': {
+    scenario: 'southafrica1994', month: 7,
+    choices: () => [
+      { id: 'court', outcome: { effects: { treasury: -3, checks: 2 }, reactions: { rural: 4, business: -1 } }, run: (s) => setFlag(s, 'land') },
+      { id: 'market', outcome: { effects: { treasury: -5 }, reactions: { rural: 1, business: 2 } } },
+      { id: 'expropriate', outcome: { effects: { economy: -3, stability: -2 }, reactions: { rural: 7, business: -8, middle: -3 } }, run: (s) => { setFlag(s, 'land'); setFlag(s, 'fast'); } },
+    ],
+  },
+  'southafrica1994-trc': {
+    scenario: 'southafrica1994', month: 15,
+    choices: () => [
+      { id: 'amnesty', outcome: { effects: { trust: 4, stability: 3 }, reactions: { youth: -2, public: 1 } }, run: (s) => setFlag(s, 'trc') },
+      { id: 'trials', outcome: { effects: { stability: -4, checks: 3, trust: 1 }, reactions: { labor: 3, youth: 3, public: -5, business: -2 } } },
+      { id: 'forget', outcome: { effects: { stability: 1, trust: -5 }, reactions: { labor: -4, youth: -5, public: 3 } } },
+    ],
+  },
+  'southafrica1994-kzn': {
+    scenario: 'southafrica1994', month: 20,
+    choices: () => [
+      { id: 'police', outcome: { effects: { stability: 3, liberty: -2, treasury: -2 } }, run: (s) => setFlag(s, 'kzn-peace') },
+      { id: 'talks', capital: 3, outcome: { effects: { stability: 2, checks: 1 }, reactions: { rural: 2 } }, run: (s) => setFlag(s, 'kzn-peace') },
+      { id: 'local', outcome: { effects: { stability: -5, trust: -2 }, reactions: { rural: -3 } } },
+    ],
+  },
+  'southafrica1994-rand': {
+    scenario: 'southafrica1994', month: 22,
+    choices: () => [
+      { id: 'rates', outcome: { effects: { economy: -2 }, reactions: { business: 1, middle: -2 } }, run: (s) => inflate(s, -1) },
+      { id: 'spend', outcome: { effects: { treasury: -4, economy: 1 }, reactions: { labor: 2, business: -3 } }, run: (s) => inflate(s, 2) },
+      { id: 'discipline', outcome: { effects: { treasury: 2, economy: -1 }, reactions: { business: 4, labor: -3 } } },
+    ],
+  },
+  'southafrica1994-constitution': {
+    scenario: 'southafrica1994', month: 25,
+    choices: () => [
+      { id: 'adopt', outcome: { effects: { trust: 4, stability: -2, checks: 3 }, reactions: { business: -3, middle: -2, labor: 2 } }, run: (s) => { setFlag(s, 'constitution'); setFlag(s, 'gnu-ends'); } },
+      { id: 'keep', capital: 4, outcome: { effects: { stability: 2, checks: 2 }, reactions: { labor: -4, youth: -3 } }, run: (s) => setFlag(s, 'constitution') },
+      { id: 'delay', outcome: { effects: { trust: -3 }, reactions: { labor: -2 } } },
+    ],
+  },
+  'southafrica1994-gear': {
+    scenario: 'southafrica1994', month: 26,
+    choices: () => [
+      { id: 'gear', outcome: { effects: { economy: 3, treasury: 4 }, reactions: { business: 6, middle: 2, labor: -6 } }, run: (s) => setFlag(s, 'gear') },
+      { id: 'rdp', outcome: { effects: { treasury: -5 }, reactions: { labor: 4, youth: 2, business: -5 } }, run: (s) => setFlag(s, 'rdp') },
+      { id: 'mix', capital: 2, outcome: { effects: { economy: 1 }, reactions: { business: 2, labor: -1 } }, run: (s) => setFlag(s, 'mix') },
+    ],
+  },
+  'southafrica1994-vote2': {
+    scenario: 'southafrica1994', month: 29, until: 33, when: (s) => !hasFlag(s, 'constitution'),
+    choices: () => [
+      { id: 'adopt', outcome: { effects: { trust: 3, stability: -1, checks: 3 }, reactions: { business: -2 } }, run: (s) => setFlag(s, 'constitution') },
+      { id: 'delay', outcome: { effects: { trust: -4, stability: -2 } } },
+    ],
+  },
+
+  // 1998 印尼：強人下台之後
+  'indonesia1998-reformasi': {
+    scenario: 'indonesia1998', month: 1,
+    choices: () => [
+      { id: 'open', outcome: { effects: { liberty: 12, checks: 5, stability: -2 }, reactions: { youth: 7, middle: 3, military: -5 } }, run: (s) => setFlag(s, 'open') },
+      { id: 'slow', outcome: { effects: { liberty: 4, stability: 3 }, reactions: { youth: -6, military: 2 } } },
+      { id: 'martial', outcome: { effects: { stability: 5, liberty: -6, checks: -3 }, reactions: { youth: -10, middle: -3, military: 8 } }, run: (s) => setFlag(s, 'martial') },
+    ],
+  },
+  'indonesia1998-semanggi': {
+    scenario: 'indonesia1998', month: 7,
+    choices: () => [
+      { id: 'probe', outcome: { effects: { checks: 6, trust: 2, stability: -2 }, reactions: { youth: 5, military: -8 } }, run: (s) => setFlag(s, 'seats-cut') },
+      { id: 'defend', outcome: { effects: { stability: 2, trust: -4, liberty: -3 }, reactions: { youth: -8, military: 5 } } },
+      { id: 'timetable', outcome: { effects: { liberty: 2, checks: 2 }, reactions: { youth: -3 } } },
+    ],
+  },
+  'indonesia1998-timor': {
+    scenario: 'indonesia1998', month: 9,
+    choices: () => [
+      { id: 'ballot', outcome: { effects: { liberty: 2, stability: -1 }, reactions: { military: -6, youth: 2 } }, run: (s) => { setFlag(s, 'ballot'); shiftRelation(s, 'ocean', 4); shiftRelation(s, 'east', 6); } },
+      { id: 'autonomy', outcome: { effects: { stability: 1 }, reactions: { military: 2 } }, run: (s) => shiftRelation(s, 'east', -3) },
+      { id: 'troops', outcome: { effects: { treasury: -3, liberty: -2 }, reactions: { military: 5, youth: -3 } }, run: (s) => { shiftRelation(s, 'ocean', -5); shiftRelation(s, 'east', -6); setFlag(s, 'occupy'); } },
+    ],
+  },
+  'indonesia1998-election': {
+    scenario: 'indonesia1998', month: 14,
+    choices: () => [
+      { id: 'free', outcome: { effects: { liberty: 8, checks: 8, trust: 4 }, reactions: { youth: 4, middle: 3 } }, run: (s) => indonesiaVote(s, false) },
+      { id: 'machine', outcome: { effects: { liberty: 4, checks: 2, trust: -3 }, reactions: { youth: -3, civil: 3 } }, run: (s) => indonesiaVote(s, true) },
+      { id: 'delay', outcome: { effects: { liberty: -5, stability: -6, trust: -5 }, reactions: { youth: -10, middle: -4, military: 3 } } },
+    ],
+  },
+  'indonesia1998-ballot': {
+    scenario: 'indonesia1998', month: 16, when: (s) => hasFlag(s, 'ballot'),
+    choices: () => [
+      { id: 'accept', outcome: { effects: { stability: -2, trust: 2, liberty: 1 }, reactions: { military: -10, youth: 2 } }, run: (s) => { setFlag(s, 'timor-free'); shiftRelation(s, 'ocean', 6); shiftRelation(s, 'east', 6); } },
+      { id: 'martial', outcome: { effects: { stability: 1, liberty: -4, trust: -3 }, reactions: { military: 5, youth: -4 } }, run: (s) => { shiftRelation(s, 'ocean', -10); shiftRelation(s, 'east', -12); setFlag(s, 'sanction'); } },
+      { id: 'stall', outcome: { effects: { stability: -3 }, reactions: { military: 2 } }, run: (s) => { shiftRelation(s, 'ocean', -5); shiftRelation(s, 'east', -5); } },
+    ],
+  },
+  'indonesia1998-speech': {
+    scenario: 'indonesia1998', month: 18,
+    choices: () => [
+      { id: 'withdraw', outcome: { effects: { trust: 5, stability: 3, checks: 2 }, reactions: { youth: 3, middle: 2 } }, run: (s) => setFlag(s, 'withdrew') },
+      { id: 'stand', outcome: { effects: { stability: -4, trust: -2 }, reactions: { youth: -4 } } },
+      { id: 'deal', outcome: { effects: { checks: -6, trust: -5 }, reactions: { military: 6, youth: -6 } } },
+    ],
+  },
 };
 
 /** 智利 1973 年國會改選：執政陣營的得票大約跟著全國支持度走。 */
@@ -846,6 +1253,66 @@ export function historyMonthly(state: GameState): void {
         setFlag(state, 'fallen');
         state.electionMonth ??= month + CONFIG.election.campaignMonths;
       }
+      break;
+    case 'britain1945':
+      // 復員與重建帶動前兩年的景氣；戰時欠下的外債每月要付利息。配給越久，人民越累。
+      if (month <= 24) economy(0.12);
+      apply(state, { effects: { treasury: -0.25 } }, source);
+      if (hasFlag(state, 'ration') && month <= 40) hurt('middle', 0.08);
+      if (hasFlag(state, 'nationalise')) apply(state, { reactions: { labor: 0.05, business: -0.05 } }, source);
+      if (hasFlag(state, 'insurance') || hasFlag(state, 'nhs')) apply(state, { effects: { stability: 0.05 } }, source);
+      if (hasFlag(state, 'devalued') && month > 51) economy(0.2);
+      colonyMonthly(state);
+      break;
+    case 'france1958':
+      // 解散國會：月底進入競選期（和印度的倒閣一樣在月底排，存檔才不會有競選期卻沒有選戰）。
+      if (hasFlag(state, 'snap')) {
+        clearFlag(state, 'snap');
+        state.electionMonth ??= month + CONFIG.election.campaignMonths;
+      }
+      // 第五共和的強勢行政權讓政局穩下來；第四共和的內閣照樣每半年就倒。
+      if (hasFlag(state, 'fifth')) apply(state, { effects: { stability: 0.1 } }, source);
+      else if (month % 6 === 0) apply(state, { effects: { stability: -1.5, trust: -1 } }, source);
+      // 想保住法屬阿爾及利亞的軍方，看到政府走向自決就越來越不耐。
+      if (hasFlag(state, 'selfdet') && colonyIs(state, 'algeria', 'war', 'held')) apply(state, { reactions: { military: -0.3 } }, source);
+      if (month <= 36) economy(0.08);
+      colonyMonthly(state);
+      break;
+    case 'southafrica1994': {
+      // 種族隔離留下的差距：沒有重分配時差距幾乎不會自己變小。重分配太急，資本與人才外流。
+      market.gap += (market.gap - CONFIG.market.driftGap) * CONFIG.market.gapSettle + 0.25;
+      if (hasFlag(state, 'rdp')) market.gap -= 0.12;
+      if (hasFlag(state, 'land')) market.gap -= 0.06;
+      if (hasFlag(state, 'gear')) { market.gap += 0.04; economy(0.15); }
+      if (hasFlag(state, 'mix')) economy(0.06);
+      if (hasFlag(state, 'fast')) { economy(-0.15); apply(state, { reactions: { business: -0.1, middle: -0.1 } }, source); }
+      if (hasFlag(state, 'prudent')) economy(0.08);
+      market.gap = Math.round(Math.min(80, Math.max(10, market.gap)) * 10) / 10;
+      // 差距縮小的速度：一年縮小超過 6 點，資本與技術人才外流；過了第一年還不到 2 點，你的基本盤失望。
+      {
+        const pace = ((SCENARIO_GAP - market.gap) / month) * 12;
+        if (pace > 6) apply(state, { effects: { economy: -0.3, treasury: -0.2 }, reactions: { business: -0.3, middle: -0.2 } }, source);
+        else if (month > 12 && pace < 2) apply(state, { reactions: { labor: -0.3, youth: -0.3 } }, source);
+      }
+      // 犯罪與失業讓社會不容易穩下來。
+      apply(state, { effects: { stability: -0.12 } }, source);
+      // 夸祖魯－納塔爾的政治暴力。
+      if (!hasFlag(state, 'kzn-peace')) apply(state, { effects: { stability: -0.15 } }, source);
+      // 國民黨退出之後，舊政權的支持者對政府更沒信心。
+      if (hasFlag(state, 'gnu-ends') && month <= 34) apply(state, { reactions: { business: -0.1, middle: -0.05 } }, source);
+      break;
+    }
+    case 'indonesia1998':
+      if (month === 1) seedProvinces(state);
+      // 貨幣崩盤後：物價慢慢降下來，經濟從谷底回升；開放讓外資與援助回來，戒嚴與制裁拖住復甦。
+      market.inflation *= month <= 6 ? 0.93 : 0.82;
+      if (month >= 4) economy(hasFlag(state, 'martial') ? 0.4 : 0.7);
+      if (hasFlag(state, 'sanction')) economy(-0.35);
+      // 開放新聞與組黨後，報紙、政黨與工會一個月比一個月多；國際貨幣基金與世界銀行的援助分期撥款。
+      if (hasFlag(state, 'open') && month <= 24) apply(state, { effects: { liberty: 0.6 } }, source);
+      if (!hasFlag(state, 'martial') && !hasFlag(state, 'sanction') && month <= 24) apply(state, { effects: { treasury: 0.6 } }, source);
+      if (hasFlag(state, 'occupy')) apply(state, { effects: { treasury: -0.4, stability: -0.1 } }, source);
+      if (!hasFlag(state, 'voted') && month > 14) apply(state, { effects: { stability: -0.3 }, reactions: { youth: -0.3 } }, source);
       break;
     default:
   }
