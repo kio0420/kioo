@@ -233,6 +233,13 @@ function isExt(v: unknown): boolean {
     && (jc.case === null || (isDict(jc.case) && isStr(jc.case.law) && isNum(jc.case.due) && typeof jc.case.landmark === 'boolean' && isNum(jc.case.severity) && isNum(jc.case.refund)))
     && (jc.ruling === null || (isDict(jc.ruling) && isStr(jc.ruling.law) && [jc.ruling.due, jc.ruling.votes, jc.ruling.of, jc.ruling.refund].every(isNum) && typeof jc.ruling.landmark === 'boolean'))
     && (jc.last === null || (isDict(jc.last) && isStr(jc.last.id) && isNum(jc.last.month))) && isDict(jc.until) && isNumbers(jc.until) && listOf(jc.used, isStr) && isDict(jc.flags))) return false;
+  const rb = v.rebels;
+  const isPeace = (p: unknown) => isDict(p) && [1, 2, 3, 4].includes(p.stage as number) && isNum(p.since) && isNum(p.due) && (p.vote === null || isNum(p.vote))
+    && (p.route === null || p.route === 'referendum' || p.route === 'congress') && isNum(p.rejected);
+  if (rb !== undefined && !(isDict(rb) && isStr(rb.name) && [rb.strength, rb.grievance, rb.harm, rb.foreign, rb.splinter, rb.casualties].every(isNum)
+    && listOf(rb.fronts, (f) => isDict(f) && isStr(f.id) && isNum(f.control) && isNum(f.since)) && ['free', 'jailed', 'dead'].includes(rb.leader as string)
+    && (rb.peace === null || isPeace(rb.peace)) && (rb.ended === null || isNum(rb.ended)) && (rb.last === null || (isDict(rb.last) && isStr(rb.last.id) && isNum(rb.last.month)))
+    && isDict(rb.until) && isNumbers(rb.until) && listOf(rb.used, isStr) && isDict(rb.flags))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))

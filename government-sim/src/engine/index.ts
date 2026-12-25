@@ -21,6 +21,7 @@ export * from './dlc/bank';
 export * from './dlc/energy';
 export * from './dlc/census';
 export * from './dlc/court';
+export * from './dlc/rebels';
 export * from './draw';
 export * from './election';
 export * from './factions';

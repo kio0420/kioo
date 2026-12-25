@@ -4,14 +4,15 @@ import {
   resizeOffice, setModern, TALKS, talksOdds, totalForce, warAct, warBlock, districtName, LOCAL_ACTION_IDS, LOCAL_MOVES, localAct, localBlock, partyBloc, partySeats, referendumLine, referendumYes, strongRegions,
   anchorInflation, BANK_MOVES, bankAct, bankBlock, imfTerms, rateWish, REGIMES, regimeWait, STANCES, TERM,
   CENSUS_ACTIONS, CENSUS_MOVES, censusAct, censusBlock, foreignShare, MAX_QUOTA, NATIVIST_PARTY, nativistExists, pensionNet, QUOTAS, retireCapital, retireWait, shiftingGroups, totalInflow, workforce, yearsLeft,
+  clearPower, COLLAPSE, districtLabel, FULL, fullFronts, harmRisk, heldShare, peaceOdds, peaceVoteYes, poverty, REBEL_ACTIONS, REBEL_MOVES, rebelAct, rebelBlock, repression, STAGE_MONTHS,
   benchLean, confirmOdds, COURT_ACTIONS, COURT_MOVES, courtAct, courtBlock, expectedVotes, overrideLine, packOdds, quorum, sitting, strikeLine, vacancies,
   buildCapital, carbonOf, demandNow, effective, ENERGY_MOVES, energyAct, energyBlock, fuelImport, importCost, MAX_BUILDS, nuclearOk, PLANT_SPECS, PLANTS, powerCost, RETIRABLE, reserveMargin, saveWait, shareOf, subsidyCost,
 } from '../engine';
-import type { CourtAction, CourtBlock, CourtFlag, CensusAction, CensusBlock, CensusFlag, ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, EnergyAction, EnergyBlock, EnergyFlag, PlantType, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
+import type { PowerId, RebelAction, RebelBlock, RebelFlag, CourtAction, CourtBlock, CourtFlag, CensusAction, CensusBlock, CensusFlag, ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, EnergyAction, EnergyBlock, EnergyFlag, PlantType, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import { meter } from './desk';
-import { chineseNumber, COURT_ACTION_TEXT, COURT_FLAG_NAMES, LEAN_WORDS, BONUS_NAMES, CENSUS_ACTION_TEXT, CENSUS_FLAG_NAMES, QUOTA_LEVELS, QUOTA_NAMES, ENERGY_ACTION_TEXT, ENERGY_FLAG_NAMES, PLANT_NAMES, SUBSIDY_NAMES, BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
+import { REBEL_ACTION_TEXT, REBEL_FLAG_NAMES, STAGE_NAMES, chineseNumber, COURT_ACTION_TEXT, COURT_FLAG_NAMES, LEAN_WORDS, BONUS_NAMES, CENSUS_ACTION_TEXT, CENSUS_FLAG_NAMES, QUOTA_LEVELS, QUOTA_NAMES, ENERGY_ACTION_TEXT, ENERGY_FLAG_NAMES, PLANT_NAMES, SUBSIDY_NAMES, BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
 import { GROUP_NAMES, POWER_NAMES } from './labels';
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);
@@ -513,5 +514,70 @@ export function courtPanel(state: GameState, update: (next: GameState) => void):
       button('retire', COURT_ACTION_TEXT.retire.name, `到 ${Math.max(COURT_ACTIONS.retire.min, c.retireAge - COURT_ACTIONS.retire.step)} 歲`),
       !c.ruling && button('attack', COURT_ACTION_TEXT.attack.name, '公信力下降')),
     !c.ruling && h('p', { class: 'hint' }, COURT_ACTION_TEXT.attack.note),
+    flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
+}
+
+/** 內戰與和平進程：叛軍兵力、占據的選區、怨氣、和平進程的四個階段，以及每月兩件事。放在外交分頁，在對外戰爭下面。 */
+export function rebelsPanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const r = state.ext!.rebels!;
+  const flags = (Object.keys(r.flags) as RebelFlag[]).map((f) => REBEL_FLAG_NAMES[f]);
+  const NOTES: Record<RebelBlock, string> = {
+    done: '這個月做過了', capital: '政治資本不足', unavailable: '現在不行', peace: '和談中，現在不行', wait: '要再等一陣子', mediator: '已經有人在調停', over: '叛亂已經結束', court: '一年內不能再特赦',
+  };
+  const button = (action: RebelAction, note: string) => {
+    const block = rebelBlock(state, action);
+    return h('button', { type: 'button', class: 'chip', id: `rebels-${action}`, disabled: block !== null, onclick: () => update(rebelAct(state, action)) },
+      REBEL_ACTION_TEXT[action].name, h('small', null, block ? NOTES[block] : note));
+  };
+  const held = heldShare(state);
+  const full = fullFronts(r);
+  const p = r.peace;
+  const year = (m: number) => Math.floor((m - 1) / 12) + 1;
+  const left = Math.max(0, REBEL_MOVES - r.used.length);
+  const LAST: Record<string, string> = {
+    cleared: '部隊攻進叛軍的據點，叛軍往山裡退。', 'splinter-hit': '部隊追擊不接受協議的分裂派系。', atrocity: '清剿行動出事了：砲彈落進了村子裡。',
+    hearts: '工程隊和醫療隊進了山。', ceasefire: '叛軍答應停火了。', refused: `叛軍拒絕停火。${REBEL_ACTIONS.talks.gap} 個月後可以再試。`, agreement: '雙方開始談和平協議。', amnesty: '一批叛軍放下武器下山了。',
+  };
+  const last = r.last && r.last.month === state.month ? (r.last.id.startsWith('mediator-') ? `${POWER_NAMES[r.last.id.slice(9) as PowerId] ?? '強權'}答應出面調停。` : LAST[r.last.id]) : null;
+  const talksNote = !p ? (isBlind() ? '試著停火' : `叛軍答應的機會約 ${Math.round(peaceOdds(state) * 100)}%`) : p.stage === 1 ? (state.month >= p.due ? '開始談和平協議' : `停火滿 ${STAGE_MONTHS.ceasefire} 個月才能談`) : '協議已經在談了';
+  const stageLine = p
+    ? h('li', { class: 'chosen' }, line('和平進程', `${STAGE_NAMES[p.stage]}（第 ${p.stage} 步，共 4 步）`, 'ok'),
+      h('p', { class: 'hint' }, p.stage === 1 ? `停火中，戰線不動。第 ${year(p.due)} 年 ${((p.due - 1) % 12) + 1} 月以後可以開始談協議；停火線上隨時可能有人開槍。`
+        : p.stage === 2 ? (p.vote !== null ? `協議交付公投，第 ${year(p.vote)} 年 ${((p.vote - 1) % 12) + 1} 月開票${isBlind() ? '' : `，現在大約 ${Math.round(peaceVoteYes(state))}% 贊成`}。`
+          : `正在談協議，第 ${year(p.due)} 年 ${((p.due - 1) % 12) + 1} 月談好以後，要交付公投或送國會批准${isBlind() ? '' : `；公投現在大約 ${Math.round(peaceVoteYes(state))}% 贊成`}。${p.rejected ? `公投已經被否決過 ${p.rejected} 次。` : ''}`)
+          : p.stage === 3 ? '叛軍每月交出一批武器與據點。交完以後進入重返社會。'
+            : `前叛軍在職訓與安置計畫裡，第 ${year(p.due)} 年 ${((p.due - 1) % 12) + 1} 月完成；國庫每月花一點錢。`))
+    : null;
+  if (r.ended !== null) {
+    return h('section', { class: 'sheet dlc-panel', id: 'rebels-panel' }, h('h2', null, '內戰與和平進程'),
+      h('p', { class: 'hint' }, `第 ${year(r.ended)} 年，內戰結束了。山裡的怨氣如果一直很高，兩年後可能有人再拿起槍。`),
+      h('ul', { class: 'media' }, h('li', null, line('怨氣', `${level(r.grievance)}${num(r.grievance)}`, r.grievance >= 60 ? 'no' : ''), meter(r.grievance, r.grievance >= 60 ? 'bad' : r.grievance >= 45 ? 'warn' : 'good'))),
+      flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
+  }
+  return h('section', { class: 'sheet dlc-panel', id: 'rebels-panel' }, h('h2', null, '內戰與和平進程'),
+    h('p', { class: 'hint' }, `${r.name}在山區占據了一部分國土，在那裡收稅、招兵。貧窮、鎮壓與平民傷亡都會替它招到人。本月還能做 ${left} 件事。`),
+    h('ul', { class: 'media' },
+      h('li', null, line('叛軍兵力', `${level(r.strength)}${num(r.strength)}`, r.strength >= 50 ? 'no' : ''), meter(r.strength, r.strength >= 50 ? 'bad' : r.strength >= 30 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, `兵力超過二十，戰線就會往外推；超過五十，會開出新的戰線。首領${r.leader === 'free' ? '還在逃' : r.leader === 'jailed' ? '已經被捕' : '已經死了'}。`)),
+      h('li', null, line('占據的國土', isBlind() ? `${r.fronts.length} 個選區有戰線` : `全國 ${held.toFixed(1)}%，${r.fronts.length} 個選區有戰線`, full >= COLLAPSE ? 'no' : ''),
+        h('p', { class: 'hint' }, `那裡的稅收不進來，民心與市長、選戰都打折。完全被占的選區有 ${full} 個；到 ${COLLAPSE} 個，國家開始崩解，軍方也會坐不住。`)),
+      h('li', null, line('怨氣', `${level(r.grievance)}${num(r.grievance)}`, r.grievance >= 55 ? 'no' : ''), meter(r.grievance, r.grievance >= 55 ? 'bad' : r.grievance >= 40 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, `貧窮${level(poverty(state))}、鎮壓${level(repression(state))}。景氣差、自由低、清剿傷到平民，怨氣都會上升。`)),
+      h('li', null, line('平民傷亡紀錄', `${level(r.harm)}${num(r.harm)}`, r.harm >= 40 ? 'no' : ''), meter(r.harm, r.harm >= 40 ? 'bad' : r.harm >= 20 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, `清剿傷及平民的機會約 ${Math.round(harmRisk(state) * 100)}%。傷亡紀錄多，怨氣高、和談難、公投也難過。歷來清剿傷亡 ${r.casualties.toLocaleString()} 人。`)),
+      r.foreign >= 1 && h('li', null, line('外國支援', `${level(r.foreign)}${num(r.foreign)}`, r.foreign >= 30 ? 'no' : ''), h('p', { class: 'hint' }, '對外戰爭的敵方、敵視我們的強權，都會送槍給叛軍。')),
+      r.splinter >= 1 && h('li', null, line('分裂派系', `${level(r.splinter)}${num(r.splinter)}`, 'no'), h('p', { class: 'hint' }, '不接受和談的人。和談期間只能清剿他們。')),
+      stageLine),
+    r.fronts.length > 0 && [h('h3', null, '戰線'),
+      h('ul', { class: 'media fronts' }, r.fronts.map((f) => h('li', null, line(districtLabel(state, f.id), f.control >= FULL ? '完全被占' : `控制${level(f.control)}${num(f.control)}`, f.control >= 50 ? 'no' : ''),
+        meter(f.control, f.control >= 50 ? 'bad' : f.control >= 25 ? 'warn' : 'good'))))],
+    last && h('p', { class: 'hint', role: 'status' }, last),
+    h('h3', null, '本月要做的事'),
+    h('p', { class: 'hint' }, `${REBEL_ACTION_TEXT.clear.note}${isBlind() ? '' : `現在的力道約 ${Math.round(clearPower(state))}。`}`),
+    h('div', { class: 'seg two' }, button('clear', `資本 −${REBEL_ACTIONS.clear.capital}，國庫 −${REBEL_ACTIONS.clear.treasury}`), button('hearts', `資本 −${REBEL_ACTIONS.hearts.capital}，國庫 −${REBEL_ACTIONS.hearts.treasury}`)),
+    h('p', { class: 'hint' }, `${REBEL_ACTION_TEXT.talks.note}${REBEL_ACTION_TEXT.mediate.note}`),
+    h('div', { class: 'seg two' }, button('talks', talksNote), button('mediate', `資本 −${REBEL_ACTIONS.mediate.capital}`)),
+    h('p', { class: 'hint' }, REBEL_ACTION_TEXT.amnesty.note),
+    h('div', { class: 'seg two' }, button('amnesty', `資本 −${REBEL_ACTIONS.amnesty.capital}，國庫 −${REBEL_ACTIONS.amnesty.treasury}`)),
     flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
 }

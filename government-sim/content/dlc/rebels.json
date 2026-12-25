@@ -1,0 +1,812 @@
+[
+  {
+    "id": "dlc-rebels-measure-001",
+    "title": "戰區宵禁與檢查哨",
+    "category": "security",
+    "tier": "measure",
+    "description": "在叛軍出沒的鄉鎮實施宵禁，主要道路設檢查哨。叛軍兵力小降，但居民的怨氣上升。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "晚上不出門，命就保得住。",
+      "oppose": "我們在自己的村子裡被當成嫌犯。"
+    },
+    "scene": "security",
+    "dlc": "rebels",
+    "act": {
+      "rebelStrength": -3,
+      "rebelGrievance": 3,
+      "civilianHarm": 2,
+      "rebelNeed": "fighting"
+    }
+  },
+  {
+    "id": "dlc-rebels-measure-002",
+    "title": "山區道路與電力工程",
+    "category": "economy",
+    "tier": "measure",
+    "description": "替叛軍占據的山區鋪路、拉電線，讓政府的服務進得去。那一區的控制慢慢退，怨氣下降。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "路通了，人心也通了。",
+      "oppose": "錢丟進山裡，最後是誰在收過路費？"
+    },
+    "scene": "transport",
+    "dlc": "rebels",
+    "act": {
+      "frontControl": -4,
+      "rebelGrievance": -3,
+      "rebelNeed": "front"
+    }
+  },
+  {
+    "id": "dlc-rebels-measure-003",
+    "title": "懸賞叛軍首領",
+    "category": "security",
+    "tier": "measure",
+    "description": "公開懸賞叛軍首領的行蹤。叛軍內部開始互相猜疑。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {},
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "總有人會為了錢開口。",
+      "oppose": "懸賞只會讓他變成英雄。"
+    },
+    "scene": "surveillance",
+    "dlc": "rebels",
+    "act": {
+      "rebelStrength": -2,
+      "rebelNeed": "leader"
+    }
+  },
+  {
+    "id": "dlc-rebels-measure-004",
+    "title": "投誠專線",
+    "category": "security",
+    "tier": "measure",
+    "description": "設一支專線，讓想離開叛軍的人打電話來，政府保證安全與工作。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {},
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "每一個走出山的人，都少一把槍。",
+      "oppose": "殺過人的也能打電話就回家？"
+    },
+    "scene": "media",
+    "dlc": "rebels",
+    "act": {
+      "rebelStrength": -3,
+      "rebelNeed": "front"
+    }
+  },
+  {
+    "id": "dlc-rebels-measure-005",
+    "title": "停火監督小組",
+    "category": "institution",
+    "tier": "measure",
+    "description": "派文官和地方耆老到停火線上巡視，有人開槍就當場記錄。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有人看著，就不敢亂來。",
+      "oppose": "幾個老人家擋得住子彈？"
+    },
+    "scene": "institution",
+    "dlc": "rebels",
+    "act": {
+      "rebelGrievance": -2,
+      "splinter": -3,
+      "rebelNeed": "ceasefire"
+    }
+  },
+  {
+    "id": "dlc-rebels-measure-006",
+    "title": "受害者家屬慰問金",
+    "category": "economy",
+    "tier": "measure",
+    "description": "清剿中傷亡的平民家屬，由政府發慰問金並公開道歉。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "trust": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": -1
+    },
+    "reactions": {
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國家做錯了，就要認。",
+      "oppose": "道歉會讓軍隊抬不起頭。"
+    },
+    "scene": "welfare",
+    "dlc": "rebels",
+    "act": {
+      "civilianHarm": -6,
+      "rebelGrievance": -2,
+      "rebelNeed": "harm"
+    }
+  },
+  {
+    "id": "dlc-rebels-measure-007",
+    "title": "邊境巡邏增援",
+    "category": "defense",
+    "tier": "measure",
+    "description": "調派部隊守住叛軍的補給路線，攔截從國外運進來的武器。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {},
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先斷了他們的槍。",
+      "oppose": "邊境那麼長，守得住幾公里？"
+    },
+    "scene": "defense",
+    "dlc": "rebels",
+    "act": {
+      "rebelForeign": -8,
+      "rebelNeed": "foreign"
+    }
+  },
+  {
+    "id": "dlc-rebels-law-001",
+    "title": "反恐特別條例",
+    "category": "security",
+    "tier": "law",
+    "description": "警方可以不經法院先拘留嫌疑人，軍隊可以進入民宅搜查。清剿的力道大增，怨氣也跟著上升。",
+    "implementationMonths": 2,
+    "effects": {
+      "liberty": -3,
+      "checks": -2,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "非常時期要用非常手段。",
+      "oppose": "今天抓叛軍，明天就抓記者。"
+    },
+    "scene": "security",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "terror",
+      "rebelNeed": "fighting"
+    }
+  },
+  {
+    "id": "dlc-rebels-law-002",
+    "title": "戰區戒嚴令",
+    "category": "defense",
+    "tier": "law",
+    "description": "叛軍占得最多的地方改由軍方管理，地方首長暫停職權。據點慢慢收回，平民傷亡的紀錄會累積。",
+    "implementationMonths": 1,
+    "effects": {
+      "liberty": -4,
+      "checks": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "rural": -2,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先把秩序找回來。",
+      "oppose": "槍口對著的，是我們自己的人民。"
+    },
+    "scene": "army",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "martial",
+      "rebelNeed": "bigFront"
+    }
+  },
+  {
+    "id": "dlc-rebels-law-003",
+    "title": "農村土地改革",
+    "category": "economy",
+    "tier": "law",
+    "description": "把閒置的大片農地分給佃農，叛軍最能招人的理由少了一個。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -2,
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -3,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "business": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有了自己的地，誰還要上山？",
+      "oppose": "這是在獎勵拿槍的人。"
+    },
+    "scene": "economy",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "land",
+      "rebelGrievance": -3,
+      "rebelNeed": "front"
+    }
+  },
+  {
+    "id": "dlc-rebels-law-004",
+    "title": "民兵自衛隊組織法",
+    "category": "security",
+    "tier": "law",
+    "description": "讓地方自己組織武裝自衛隊，政府提供槍枝與薪水。叛軍退得快，但自衛隊常常自己也出事。",
+    "implementationMonths": 2,
+    "effects": {
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 1,
+      "authority": 2
+    },
+    "reactions": {
+      "rural": 1,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "自己的村子自己守。",
+      "oppose": "給地方武裝發槍，等於養出第二支叛軍。"
+    },
+    "scene": "army",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "militia",
+      "rebelNeed": "fighting"
+    }
+  },
+  {
+    "id": "dlc-rebels-law-005",
+    "title": "邊境管制與武器禁運法",
+    "category": "defense",
+    "tier": "law",
+    "description": "加強邊境查驗，並請國際組織對叛軍實施武器禁運。外國的支援慢慢斷掉。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "沒有外援，他們撐不久。",
+      "oppose": "邊境一管，生意也一起管死了。"
+    },
+    "scene": "defense",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "border",
+      "rebelForeign": -5,
+      "rebelNeed": "foreign"
+    }
+  },
+  {
+    "id": "dlc-rebels-law-006",
+    "title": "特赦條例",
+    "category": "institution",
+    "tier": "law",
+    "description": "願意繳械的叛軍成員可以免除刑責。特赦的效果更大，但受害者家屬很不滿，法院也可能審查。",
+    "implementationMonths": 2,
+    "effects": {
+      "trust": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "public": -1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "和平總要有人先讓一步。",
+      "oppose": "殺了人不用負責，那法律是什麼？"
+    },
+    "scene": "court",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "amnesty",
+      "rebelStrength": -5,
+      "rebelNeed": "front"
+    }
+  },
+  {
+    "id": "dlc-rebels-law-007",
+    "title": "重返社會基金",
+    "category": "labor",
+    "tier": "law",
+    "description": "替繳械的人安排職業訓練、住處與小額創業貸款，重返社會的時間縮短。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "給他們一份工作，就不會再拿槍。",
+      "oppose": "守法的人反而沒有這種待遇。"
+    },
+    "scene": "labor",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "reintegrate",
+      "rebelNeed": "disarm"
+    }
+  },
+  {
+    "id": "dlc-rebels-law-008",
+    "title": "政治參與保障法",
+    "category": "institution",
+    "tier": "law",
+    "description": "保證放下武器的叛軍可以組政黨參選，前幾屆保留少數席次。叛軍更願意談，分裂派系也比較少。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 1,
+      "trust": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "public": -1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓他們用選票吵，不要用子彈吵。",
+      "oppose": "打輸了還送國會席次？"
+    },
+    "scene": "vote",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "party",
+      "rebelNeed": "agreement"
+    }
+  },
+  {
+    "id": "dlc-rebels-law-009",
+    "title": "戰區發展特別預算",
+    "category": "economy",
+    "tier": "law",
+    "description": "叛軍占據的地方，未來四年學校、診所與道路的預算加倍。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -2,
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "貧窮才是叛軍最好的招募官。",
+      "oppose": "錢給了叛軍的地盤，等於給了叛軍。"
+    },
+    "scene": "economy",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "develop",
+      "rebelNeed": "front"
+    }
+  },
+  {
+    "id": "dlc-rebels-law-010",
+    "title": "軍警情報聯合指揮法",
+    "category": "defense",
+    "tier": "law",
+    "description": "軍隊、警察與情報單位成立聯合指揮部，清剿的情報更準，誤傷平民的機會降低。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -1,
+      "checks": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "三個單位終於講同一種話。",
+      "oppose": "權力集中在一個指揮部，誰來看著它？"
+    },
+    "scene": "defense",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "joint",
+      "rebelNeed": "fighting"
+    }
+  },
+  {
+    "id": "dlc-rebels-law-011",
+    "title": "人權觀察員進駐法",
+    "category": "institution",
+    "tier": "law",
+    "description": "邀請國際人權觀察員進入戰區。平民傷亡的紀錄淡去得快，清剿也比較不會出事，但力道打折。",
+    "implementationMonths": 1,
+    "effects": {
+      "checks": 2,
+      "liberty": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "public": -1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "攤在陽光下，誰都不敢亂來。",
+      "oppose": "外國人來看我們怎麼打仗？"
+    },
+    "scene": "institution",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "monitors",
+      "civilianHarm": -5,
+      "rebelNeed": "harm"
+    }
+  },
+  {
+    "id": "dlc-rebels-law-012",
+    "title": "戰爭受害者賠償條例",
+    "category": "health",
+    "tier": "law",
+    "description": "不分加害者是誰，戰爭中受傷、失去家人或土地的人都可以申請賠償。和平協議比較容易得到民眾支持。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -3,
+      "trust": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": -1
+    },
+    "reactions": {
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先照顧受傷的人，才談得上和解。",
+      "oppose": "國庫沒錢，還要替叛軍收爛攤子。"
+    },
+    "scene": "welfare",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "reparation",
+      "rebelGrievance": -4,
+      "rebelNeed": "peace"
+    }
+  },
+  {
+    "id": "dlc-rebels-reform-001",
+    "title": "和平協議入憲",
+    "category": "institution",
+    "tier": "reform",
+    "description": "把和平協議寫進憲法，下一任政府不能隨意推翻。不接受協議的分裂派系少一半。",
+    "implementationMonths": 6,
+    "effects": {
+      "checks": 1,
+      "trust": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "和平不能只靠一任政府。",
+      "oppose": "把一份談判的結果寫進憲法，太草率。"
+    },
+    "scene": "vote",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "entrench",
+      "rebelNeed": "disarm"
+    }
+  },
+  {
+    "id": "dlc-rebels-reform-002",
+    "title": "國土安全總動員",
+    "category": "defense",
+    "tier": "reform",
+    "description": "全國進入總動員，後備部隊投入清剿。叛軍兵力大降，自由、制衡與經濟都要付代價。",
+    "implementationMonths": 3,
+    "effects": {
+      "liberty": -5,
+      "checks": -3,
+      "economy": -2,
+      "stability": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 1,
+      "authority": 4
+    },
+    "reactions": {
+      "youth": -2,
+      "public": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "這一仗必須打贏。",
+      "oppose": "整個國家都被拖進一座山裡。"
+    },
+    "scene": "army",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "total",
+      "rebelStrength": -8,
+      "civilianHarm": 4,
+      "rebelNeed": "bigFront"
+    }
+  },
+  {
+    "id": "dlc-rebels-reform-003",
+    "title": "偏鄉自治區",
+    "category": "institution",
+    "tier": "reform",
+    "description": "叛軍出身的地區成立自治區，自己管教育、土地與警察。怨氣大降，叛軍也更願意談。",
+    "implementationMonths": 8,
+    "effects": {
+      "checks": 1,
+      "stability": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "public": -2,
+      "rural": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓山裡的人自己決定山裡的事。",
+      "oppose": "今天給自治，明天就要獨立。"
+    },
+    "scene": "institution",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "autonomy",
+      "rebelGrievance": -5,
+      "rebelNeed": "front"
+    }
+  },
+  {
+    "id": "dlc-rebels-reform-004",
+    "title": "新村計畫",
+    "category": "security",
+    "tier": "reform",
+    "description": "把叛軍據點周圍零散的村落遷進有圍籬、有警衛的新村，切斷叛軍的糧食與人力。招募減半，但遷村的人很不滿。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": -3,
+      "treasury": -4,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "rural": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "斷了他們的糧，就斷了他們的命。",
+      "oppose": "把整個村子關進鐵絲網裡。"
+    },
+    "scene": "housing",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "villages",
+      "rebelNeed": "bigFront"
+    }
+  },
+  {
+    "id": "dlc-rebels-reform-005",
+    "title": "真相與和解委員會",
+    "category": "institution",
+    "tier": "reform",
+    "description": "成立委員會調查雙方在戰爭中的暴行，說出真相的人可以減刑。平民傷亡的傷口慢慢癒合，軍方不太高興。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -2,
+      "checks": 2,
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "public": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先知道發生了什麼，才能原諒。",
+      "oppose": "把軍人和叛軍放在同一張被告席上？"
+    },
+    "scene": "court",
+    "dlc": "rebels",
+    "act": {
+      "rebelFlag": "truth",
+      "civilianHarm": -15,
+      "rebelGrievance": -6,
+      "loyalty": -3,
+      "rebelNeed": "peace"
+    }
+  }
+]

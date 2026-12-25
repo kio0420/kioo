@@ -79,14 +79,17 @@ export function districtMap(state: GameState, onPick?: (id: string) => void) {
     return [d.id, { area, label, value, name: d.name }] as const;
   }));
   svg.append(labels);
+  // 內戰：叛軍占據一部分的選區還在國內，邊框畫成紅色虛線。
+  const contested = new Map((state.dlc?.includes('rebels') ? state.ext?.rebels?.fronts ?? [] : []).map((f) => [f.id, f.control]));
   const paint = (shares: Record<string, number>, selected?: string, numbers = true) => {
     for (const [id, { area, label, value, name }] of areas) {
       const share = shares[id];
       const state = share === undefined ? { cls: 'pending', text: '尚未開票' } : standing(share);
-      area.setAttribute('class', `area ${state.cls}${id === selected ? ' selected' : ''}`);
+      const held = contested.get(id);
+      area.setAttribute('class', `area ${state.cls}${held !== undefined ? ' contested' : ''}${id === selected ? ' selected' : ''}`);
       label.setAttribute('class', state.cls);
       value.textContent = share === undefined || !numbers ? '' : share.toFixed(0);
-      area.setAttribute('aria-label', share === undefined ? `${name}，尚未開票` : `${name}，${numbers ? `執政陣營 ${percent(share)}，` : ''}${state.text}`);
+      area.setAttribute('aria-label', `${share === undefined ? `${name}，尚未開票` : `${name}，${numbers ? `執政陣營 ${percent(share)}，` : ''}${state.text}`}${held !== undefined ? `，叛軍控制約 ${Math.round(held)}%` : ''}`);
       if (id === selected) labels.before(area);
     }
   };
