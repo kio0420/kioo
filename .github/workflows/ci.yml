@@ -35,6 +35,10 @@ jobs:
           node --test aml-sandbox/tests/*.test.ts
           node aml-sandbox/cli/aml.ts bench --seeds 3 --check
           node aml-sandbox/cli/aml.ts atlas --check
+      - name: 編制工坊 core type check and formation calculation tests
+        run: |
+          npx tsc -p formation-workshop/tsconfig.json
+          node --test formation-workshop/tests/*.test.ts
       - name: Build
         run: npm run build
 
