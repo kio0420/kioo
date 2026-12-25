@@ -226,6 +226,13 @@ function isExt(v: unknown): boolean {
     && [n.pop, n.base, n.fertility, n.natural, n.life, n.retire, n.rate, n.benefit, n.fund, n.broke, n.bonus, n.settled, n.guests, n.nativism, n.integration, n.boost, n.carried, n.years, n.seen].every(isNum)
     && isDict(n.start) && isNum(n.start.old) && isNum(n.start.foreign) && isDict(n.shifted) && isNum(n.shifted.elderly) && isNum(n.shifted.migrant)
     && (n.party === null || isStr(n.party)) && isDict(n.until) && isNumbers(n.until) && listOf(n.used, isStr) && isDict(n.flags))) return false;
+  const jc = v.court;
+  const BY = ['start', 'loyal', 'respected', 'consensus', 'packed'];
+  const isJustice = (j: unknown) => isDict(j) && [j.seat, j.age, j.term, j.prestige, j.since].every(isNum) && (j.lean === null || isNum(j.lean)) && BY.includes(j.by as string);
+  if (jc !== undefined && !(isDict(jc) && [jc.base, jc.legit, jc.retireAge, jc.defied, jc.packed, jc.struck, jc.upheld].every(isNum) && listOf(jc.bench, isJustice)
+    && (jc.case === null || (isDict(jc.case) && isStr(jc.case.law) && isNum(jc.case.due) && typeof jc.case.landmark === 'boolean' && isNum(jc.case.severity) && isNum(jc.case.refund)))
+    && (jc.ruling === null || (isDict(jc.ruling) && isStr(jc.ruling.law) && [jc.ruling.due, jc.ruling.votes, jc.ruling.of, jc.ruling.refund].every(isNum) && typeof jc.ruling.landmark === 'boolean'))
+    && (jc.last === null || (isDict(jc.last) && isStr(jc.last.id) && isNum(jc.last.month))) && isDict(jc.until) && isNumbers(jc.until) && listOf(jc.used, isStr) && isDict(jc.flags))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))

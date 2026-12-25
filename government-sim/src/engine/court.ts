@@ -1,4 +1,5 @@
 import { CONFIG } from './config';
+import { dlcOn } from './dlc';
 import { rollDissent } from './factions';
 import { removeLaw } from './laws';
 import { random } from './politics';
@@ -11,6 +12,8 @@ export const isDisputed = (p: Policy) => p.tier !== 'measure' && ((p.effects.lib
 export function recordVotes(state: GameState, votes: VoteResult[], enacted: Policy[]): void {
   const politics = state.politics!;
   politics.rejected = votes.filter((v) => !v.passed).map((v) => v.policyId);
+  // 司法與憲政開著時，案子改由有席位的法院審理（dlc/court.ts），這裡不再擲骰。
+  if (dlcOn(state, 'court')) return;
   const disputed = enacted.find(isDisputed);
   if (disputed && !politics.suit && politics.regime !== 'authoritarian' && random(state) < CONFIG.court.base + state.stats.checks / 200) politics.suit = disputed.id;
 }

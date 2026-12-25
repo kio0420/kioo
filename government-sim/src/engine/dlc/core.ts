@@ -17,6 +17,7 @@ import { LOCAL_DLC } from './local';
 import { BANK_DLC } from './bank';
 import { ENERGY_DLC } from './energy';
 import { CENSUS_DLC } from './census';
+import { COURT_DLC } from './court';
 
 /** 一個 DLC 事件的選項。run 在套用 outcome 之後執行。 */
 export interface DlcChoice { id: string; capital?: number; outcome: Outcome; run?: (state: GameState) => void }
@@ -46,7 +47,7 @@ export interface DlcModule {
 }
 
 /** 已經做好的 DLC。用函式回傳，避免模組互相載入時順序出錯。 */
-export const dlcModule = (id: DlcId): DlcModule | undefined => ({ diplomacy: DIPLOMACY_DLC, arms: ARMS_DLC, office: OFFICE_DLC, war: WAR_DLC, intel: INTEL_DLC, rivalry: RIVALRY_DLC, culture: CULTURE_DLC, local: LOCAL_DLC, bank: BANK_DLC, energy: ENERGY_DLC, census: CENSUS_DLC } as Partial<Record<DlcId, DlcModule>>)[id];
+export const dlcModule = (id: DlcId): DlcModule | undefined => ({ diplomacy: DIPLOMACY_DLC, arms: ARMS_DLC, office: OFFICE_DLC, war: WAR_DLC, intel: INTEL_DLC, rivalry: RIVALRY_DLC, culture: CULTURE_DLC, local: LOCAL_DLC, bank: BANK_DLC, energy: ENERGY_DLC, census: CENSUS_DLC, court: COURT_DLC } as Partial<Record<DlcId, DlcModule>>)[id];
 
 /** 這一局開著、而且做好的 DLC，依每月結算的順序。 */
 export const activeDlc = (state: GameState): DlcId[] => DLC_ORDER.filter((id) => dlcOn(state, id));
@@ -97,11 +98,12 @@ const FALLBACK: Record<SignalId, (state: GameState) => number> = {
   fuelImport: () => 70,
   workforce: () => 100,
   aging: () => AGING_FALLBACK,
+  courtLegit: (s) => s.stats.checks,
 };
 /** 哪個 DLC 發布哪個訊號。 */
 const PUBLISHER: Record<SignalId, DlcId> = {
   force: 'arms', deterrence: 'arms', loyalty: 'arms', prestige: 'diplomacy', allySupport: 'diplomacy', cohesion: 'culture', softPower: 'culture',
-  transparency: 'intel', dirt: 'intel', war: 'war', weariness: 'war', attack: 'rivalry', bypass: 'office', flattery: 'office', exposure: 'office', secession: 'local', reserves: 'bank', inflationRisk: 'bank', power: 'energy', fuelImport: 'energy', workforce: 'census', aging: 'census',
+  transparency: 'intel', dirt: 'intel', war: 'war', weariness: 'war', attack: 'rivalry', bypass: 'office', flattery: 'office', exposure: 'office', secession: 'local', reserves: 'bank', inflationRisk: 'bank', power: 'energy', fuelImport: 'energy', workforce: 'census', aging: 'census', courtLegit: 'court',
 };
 
 /** 讀一個訊號：發布的 DLC 開著時讀它上個月底發布的值，否則用替代值。 */

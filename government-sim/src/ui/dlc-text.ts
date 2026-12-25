@@ -1,5 +1,6 @@
-import { BANK_ACTIONS, CENSUS_ACTIONS, districtName, dip, ENERGY_ACTIONS, NATIVIST_PARTY, partySeats } from '../engine';
-import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime, EnergyAction, EnergyFlag, PlantType, CensusAction, CensusFlag, QuotaType } from '../engine';
+import { BANK_ACTIONS, CENSUS_ACTIONS, campMajority, canOverride, COURT_ACTIONS, defyOutcome, guardian, overrideLine, VACANT_MONTHS, districtName, dip, ENERGY_ACTIONS, NATIVIST_PARTY, partySeats } from '../engine';
+import type { ArmsFlag, BranchId, DiplomacyFlag, DlcEvent, DlcId, ForeignRegime, GameState, NeighborId, OfficeAction, OfficeFlag, OpId, PowerId, PowerLeader, ProjectId, WarEnemy, WarFlag, WarGoal, IntelFlag, IntelOp, RivalAttack, RivalryAction, RivalryFlag, CultureFlag, CultureWork, LocalAction, LocalFlag, BankAction, BankFlag, ExchangeRegime, EnergyAction, EnergyFlag, PlantType, CensusAction, CensusFlag, QuotaType, CourtAction, CourtFlag } from '../engine';
+import { POLICY_BY_ID } from './content';
 import type { EventText } from './events-text';
 import { DLC_NAMES, POWER_NAMES } from './labels';
 
@@ -1190,8 +1191,130 @@ const CENSUS_NEWS: Record<string, NewsDef> = {
   auto: { title: '年金自動調整', good: false, scene: 'institution', text: () => '依照今年的精算結果，年金給付自動調降一點，費率自動調高一點。' },
 };
 
-const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS, energy: ENERGY_EVENTS, census: CENSUS_EVENTS };
-const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS, energy: ENERGY_NEWS, census: CENSUS_NEWS };
+const DIGITS = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+/** 1 到 99 寫成中文數字：十、十一、二十一。 */
+export const chineseNumber = (n: number) => (n < 10 ? DIGITS[n] : `${n >= 20 ? DIGITS[Math.floor(n / 10)] : ''}十${DIGITS[n % 10]}`);
+/** 大法官的席位名稱，例如「第三席大法官」。 */
+export const seatName = (seat: number | string | undefined) => `第${chineseNumber(Number(seat) || 1)}席大法官`;
+export const LEAN_WORDS: Record<string, string> = { '-2': '很不友善', '-1': '不友善', '0': '中立', '1': '友善', '2': '很忠誠' };
+export const COURT_FLAG_NAMES: Record<CourtFlag, string> = {
+  threshold: '提高違憲門檻修正案', term12: '大法官十二年任期', queue: '憲法法庭審理順序法', override: '國會凌駕條款', selection: '司法人事由國會多數任命', reasonable: '限縮合理性審查',
+  transparency: '司法透明法', ethics: '法官倫理法', access: '人民聲請釋憲', budget: '司法預算保障條例', entrench: '憲法法院地位入憲', charter: '人權法典入憲', abolish: '廢除違憲審查',
+};
+export const COURT_ACTION_TEXT: Record<CourtAction, { name: string; note: string }> = {
+  nominate: { name: '提名大法官', note: `出缺時才能提。忠誠的人選資本 −${COURT_ACTIONS.nominate.loyal}、法院公信力下降，國會不一定放行；受敬重的人選資本 −${COURT_ACTIONS.nominate.respected}，大多能過，但不一定站在你這邊。` },
+  pack: { name: '擴編法院', note: `資本 −${COURT_ACTIONS.pack.capital}，多開幾席全部補上忠誠的人。制衡大降、公信力大降，可能引來抗議與黨內反彈；要國會過半，自己人也可能跑票。` },
+  retire: { name: '調低退休年齡', note: `資本 −${COURT_ACTIONS.retire.capital}，大法官的退休年齡提早 ${COURT_ACTIONS.retire.step} 歲，超齡的人馬上退休，空出來的席位由你提名。制衡與公信力下降。` },
+  override: { name: '國會推翻判決', note: `資本 −${COURT_ACTIONS.override.capital}，國會再表決一次，讓被宣告違憲的法律繼續有效。執政陣營的席次要夠，公信力與制衡下降。` },
+  accept: { name: '接受判決', note: '法律失效，信任與制衡小升，法院公信力上升。' },
+  attack: { name: '公開抨擊法院', note: '公信力下降，之後的判決比較不敢對著你來，抗命的代價也變小；有判決等你回應時，等於拒絕執行。' },
+};
+const lawName = (id: string | undefined) => `「${POLICY_BY_ID.get(id ?? '')?.title ?? '這條法律'}」`;
+const refundOf = (s: GameState) => s.ext?.court?.ruling?.refund ?? 0;
+const rulingVotes = (s: GameState) => { const r = s.ext?.court?.ruling; return r ? `${r.votes} 比 ${r.of - r.votes}` : '多數'; };
+const overrideNote = (s: GameState) => (s.ext?.court ? `執政陣營要有 ${overrideLine(s)} 席，現在${canOverride(s) ? '夠' : '不夠'}；不夠的話法律照樣失效，信任下降。` : '');
+const defyNote = (s: GameState) => {
+  const o = s.ext?.court ? defyOutcome(s) : null;
+  return `法律照常執行。法院公信力越高，代價越大：這次制衡 −${o ? Math.round(-(o.effects?.checks ?? 0)) : 4}、信任 −${o ? Math.round(-(o.effects?.trust ?? 0) * 10) / 10 : 1}，青年與中產不滿，公信力大降。`;
+};
+const COURT_EVENTS: Record<string, EventDef> = {
+  ruling: {
+    kicker: '違憲判決', sources: ['接受違憲判決', '修法補救', '國會推翻判決', '拒絕執行判決'],
+    of: (s, e) => ({
+      title: `大法官宣告${lawName(e.place)}違憲`, scene: 'court', text: `憲法法庭以 ${rulingVotes(s)} 作出判決：${lawName(e.place)}${refundOf(s) ? `侵害人民的財產權與信賴保護，限期兩個月內失效，已經收的錢要退回一部分（國庫 −${refundOf(s)}）` : '侵害人民的權利，限期兩個月內失效'}。記者擠在法院門口，等你的回應。`,
+      choices: [{ label: '接受判決', note: '法律失效，信任與制衡小升，法院公信力上升。' }, { label: '修法補救', note: '保留法律，對自由與制衡的傷害減半。' },
+        { label: '交國會推翻', note: overrideNote(s) }, { label: '公開抨擊、拒絕執行', note: defyNote(s) }],
+    }),
+  },
+  landmark: {
+    kicker: '里程碑判決', sources: ['接受違憲判決', '國會推翻判決', '揚言擴編法院', '拒絕執行判決'],
+    of: (s, e) => ({
+      title: `你的旗艦改革${lawName(e.place)}被判違憲`, scene: 'court', text: `憲法法庭以 ${rulingVotes(s)} 宣告${lawName(e.place)}違憲。這是你競選時最大的承諾，也是你推得最辛苦的一條法律。支持者在網路上喊：「${chineseNumber(s.ext?.court?.bench.filter((j) => j.lean !== null).length ?? 9)}個沒人選的人，憑什麼？」${refundOf(s) ? `判決生效時，已經收的錢要退回一部分（國庫 −${refundOf(s)}）。` : ''}`,
+      choices: [{ label: '接受判決', note: '改革失效，信任小升、制衡上升，法院公信力上升。' }, { label: '交國會推翻', note: overrideNote(s) },
+        { label: '揚言擴編法院', note: '花政治資本，改革仍然失效；公信力下降，但中間那位大法官有一半的機會開始往你這邊靠。' }, { label: '公開抨擊、拒絕執行', note: defyNote(s) }],
+    }),
+  },
+  retire: {
+    kicker: '大法官退休', sources: ['提名忠誠的人選', '提名受敬重的人選', '先不提名'],
+    of: (s, e) => ({
+      title: `${seatName(e.place)}宣布退休`, scene: 'court', text: `${seatName(e.place)}在任期最後一天交出辭呈。法院出現空缺，在野黨已經放話：任何人選都要經過最嚴格的審查。`,
+      choices: [{ label: '提名忠誠的人選', note: `花政治資本，制衡小降、法院公信力下降。${s.ext?.court && !campMajority(s) ? '執政陣營沒有過半，國會只肯放行一個沒那麼忠誠的人。' : ''}` },
+        { label: '提名受敬重的人選', note: '花政治資本，制衡小升、公信力上升，但不一定站在你這邊。' }, { label: '先不提名', note: `之後可以在司法面板提名；${VACANT_MONTHS} 個月沒人提名，國會會協商出一個中間的人選。` }],
+    }),
+  },
+  backlash: {
+    kicker: '擴編的黨內反彈', sources: ['黨紀處分', '放手讓反對的人走', '私下交換'],
+    of: () => ({
+      title: '自己人也不挺擴編法院', scene: 'vote', text: '法院擴編案一出，執政黨的資深議員公開說：「今天我們這樣做，明天換對方執政也可以這樣做。」幾位議員揚言退黨。',
+      choices: [{ label: '黨紀處分', note: '花政治資本，穩定小降，少數議員退黨，黨內改革派更不滿。' }, { label: '放手讓他們走', note: '比較多議員退黨，信任小升，法院公信力回升一些。' }, { label: '私下交換', note: '國庫下降，只有一兩位議員退黨。' }],
+    }),
+  },
+  voided: {
+    kicker: '選舉無效判決', sources: ['接受判決，重新選舉', '提起上訴', '宣布緊急狀態'],
+    of: () => ({
+      title: '法院判決你的選舉無效', scene: 'court', text: '大法官認定，執政黨在幾個選區用公家資源輔選，那幾區的當選無效。在野黨要求你下台，你的幕僚說：「還有一條路，宣布緊急狀態，什麼都先停下來。」',
+      choices: [{ label: '接受判決，重新選舉', note: '那幾區的席次轉給最大在野黨；信任與制衡上升，法院公信力上升。' }, { label: '提起上訴', note: '花政治資本，制衡小降、公信力小降；一半的機會還是要讓出一些席次。' },
+        { label: '宣布緊急狀態', note: '保住席次，穩定小升；自由與制衡大降，青年與中產憤怒，法院公信力崩落。' }],
+    }),
+  },
+  crisis: {
+    kicker: '憲政危機', sources: ['讓步，恢復法院', '召開制憲會議', '以命令統治'],
+    of: () => ({
+      title: '兩個法院，兩套憲法', scene: 'protest', text: '大法官宣布政府的命令一律無效，政府宣布不再承認大法官。公務員不知道該聽誰的，法院門口和總統府門口各站著一群人。',
+      choices: [{ label: '讓步，恢復法院', note: '花政治資本，穩定、制衡與信任下降，但法院公信力大幅回升，抗命的紀錄清掉。' }, { label: '召開制憲會議', note: '國庫下降，穩定與信任下降；公信力回到中等，抗命的紀錄減半。' },
+        { label: '以命令統治', note: '自由與制衡大降、信任大降，不友善的大法官全部被趕走。政體可能就此滑向威權。' }],
+    }),
+  },
+  reservists: {
+    kicker: '後備軍人拒絕服役', sources: ['暫停司法改革', '懲處拒絕服役的人', '和軍方代表談'],
+    of: () => ({
+      title: '上千名後備軍人說：不再回營', scene: 'army', text: '法院改革引發連續幾個週末的大遊行。上千名後備軍人與飛行員聯名宣布，只要政府繼續打擊法院，他們就不再回營受訓。',
+      choices: [{ label: '暫停改革', note: '整備小降，制衡與穩定小升，法院公信力上升，抗命的紀錄少一些。' }, { label: '懲處拒絕服役的人', note: '自由與穩定下降，整備與軍方忠誠下降，青年不滿。' }, { label: '和軍方代表談', note: '花政治資本，穩定小降，整備下降。' }],
+    }),
+  },
+  aidfreeze: {
+    kicker: '盟友凍結援助', sources: ['恢復司法獨立', '自己吞下', '轉向其他強權'],
+    of: (s) => ({
+      title: `${POWER_NAMES[guardian(s)]}凍結了給你的援助`, scene: 'trade', text: `${POWER_NAMES[guardian(s)]}宣布，在法院恢復獨立以前，原本承諾的貸款與援助一律凍結。大使私下說：「我們不是干涉內政，是不想替打擊法院的政府出錢。」`,
+      choices: [{ label: '恢復司法獨立', note: '花政治資本，制衡小升，法院公信力上升。' }, { label: '自己吞下', note: `國庫下降，國際聲望下降，和${POWER_NAMES[guardian(s)]}的關係變差。` },
+        { label: '轉向其他強權', note: `國庫與制衡小降，和${POWER_NAMES[guardian(s)]}的關係大幅變差，和它的對手變好。` }],
+    }),
+  },
+  decrees: {
+    kicker: '命令被判違憲', sources: ['照判決收回命令', '縮小範圍', '照發不誤'],
+    of: () => ({
+      title: '秘書室的命令被判違憲', scene: 'court', text: '大法官認定，秘書室繞過內閣與國會直接下的命令，沒有法律授權，全部無效。各部會的公文卡在半路，不知道該不該執行。',
+      choices: [{ label: '照判決收回', note: '秘書室繞道程度大降，制衡上升，法院公信力上升。' }, { label: '縮小範圍', note: '花政治資本，繞道程度小降，公信力小升。' }, { label: '照發不誤', note: '制衡下降、信任小降，秘書室的醜聞曝險上升，法院公信力大降。' }],
+    }),
+  },
+  warrant: {
+    kicker: '監聽令狀被駁回', sources: ['停止監控', '找友善的法官重新聲請', '不理會駁回'],
+    of: () => ({
+      title: '法院駁回情報局的監聽令狀', scene: 'surveillance', text: '情報局聲請的國內監聽令狀被法院駁回，理由是「看不出急迫的危險」。局長打電話來問：要停手，還是換個法官再試一次？',
+      choices: [{ label: '停止監控', note: '國內監控的效果馬上結束，制衡小升，法院公信力小升。' }, { label: '找友善的法官再聲請', note: '花政治資本，制衡小降，情報局曝光小升，公信力下降。' }, { label: '不理會駁回', note: '自由下降、制衡小降，情報局曝光上升，公信力下降。' }],
+    }),
+  },
+  curriculum: {
+    kicker: '文化工程被告上法院', sources: ['照判決停止', '修改以後再推', '照做不誤'],
+    of: (_s, e) => ({
+      title: `${e.place === 'truth' ? '真相調查委員會' : '新課綱'}被判違憲`, scene: 'classroom', text: `${e.place === 'truth' ? '被調查的家屬聲請釋憲，大法官認定真相調查委員會的調查權沒有正當程序。' : '家長團體聲請釋憲，大法官認定新課綱的審議過程跳過了法定程序。'}文化部長問你，接下來怎麼辦。`,
+      choices: [{ label: '照判決停止', note: '這項文化工程停下來，制衡小升，法院公信力上升。' }, { label: '修改以後再推', note: '花政治資本，完成時間延後半年，公信力小升。' }, { label: '照做不誤', note: '制衡下降，文化反彈上升，法院公信力大降。' }],
+    }),
+  },
+};
+const votesText = (n: string) => { const [v, of] = n.split('|'); return `${v} 比 ${Number(of) - Number(v)}`; };
+const COURT_NEWS: Record<string, NewsDef> = {
+  vacant: { title: '大法官出缺', good: false, scene: 'court', text: (n) => `${n} 位大法官任期屆滿或到了退休年齡，法院出現空缺。可以在司法面板提名。` },
+  filled: { title: '國會協商補上大法官', good: true, scene: 'court', text: (n) => `${seatName(n)}出缺太久，國會協商出一位兩邊都能接受的人選。` },
+  paralyzed: { title: '法院人數不足，無法開庭', good: false, scene: 'court', text: () => '在任的大法官太少，達不到開庭的門檻。案子一件也判不下來。' },
+  filed: { title: '法律被聲請釋憲', good: false, scene: 'court', text: (n) => `在野黨聲請憲法法庭審理${lawName(n)}，兩個月後宣判。` },
+  struck: { title: '法律被宣告違憲', good: false, scene: 'court', text: (n) => `大法官以 ${votesText(n)} 宣告${lawName(n.split('|')[2])}違憲。` },
+  upheld: { title: '法律通過釋憲', good: true, scene: 'court', text: (n) => `大法官以 ${votesText(n)} 認定${lawName(n.split('|')[2])}合憲，法院的公信力也高了一點。` },
+  lapsed: { title: '判決期限到了', good: false, scene: 'court', text: (n) => `政府沒有在期限內回應，${lawName(n)}依判決失效。` },
+};
+
+const EVENTS: Partial<Record<DlcId, Record<string, EventDef>>> = { diplomacy: DIPLOMACY_EVENTS, arms: ARMS_EVENTS, office: OFFICE_EVENTS, war: WAR_EVENTS, intel: INTEL_EVENTS, rivalry: RIVALRY_EVENTS, culture: CULTURE_EVENTS, local: LOCAL_EVENTS, bank: BANK_EVENTS, energy: ENERGY_EVENTS, census: CENSUS_EVENTS, court: COURT_EVENTS };
+const NEWS: Partial<Record<DlcId, Record<string, NewsDef>>> = { diplomacy: DIPLOMACY_NEWS, arms: ARMS_NEWS, office: OFFICE_NEWS, war: WAR_NEWS, intel: INTEL_NEWS, rivalry: RIVALRY_NEWS, culture: CULTURE_NEWS, local: LOCAL_NEWS, bank: BANK_NEWS, energy: ENERGY_NEWS, census: CENSUS_NEWS, court: COURT_NEWS };
 
 /** 事件的小標。 */
 export const dlcKicker = (event: DlcEvent) => EVENTS[event.dlc]?.[event.id]?.kicker ?? DLC_NAMES[event.dlc];
@@ -1239,6 +1362,10 @@ const SOURCES: Partial<Record<DlcId, Record<string, string>>> = {
     broke: '年金破產由國庫墊付', workforce: '勞動力的變化', shortage: '企業缺工', nativism: '排外情緒', quotas: '移民配額', spend: '生育補助與移民安置', refugees: '難民安置',
     retire: '延後退休', 'rate-up': '調高年金費率', 'rate-down': '調低年金費率', 'benefit-up': '調高年金給付', 'benefit-down': '調降年金給付',
     'quota-work': '調整工作簽證配額', 'quota-skilled': '調整技術移民配額', 'quota-guest': '調整移工配額', 'quota-refugee': '調整難民配額', 'bonus-up': '增加生育補助', 'bonus-down': '減少生育補助',
+  },
+  court: {
+    paralyzed: '法院癱瘓', lapsed: '判決到期，法律失效', overridden: '國會推翻判決', 'override-failed': '推翻判決失敗', 'nominate-loyal': '提名忠誠的大法官', 'nominate-respected': '提名受敬重的大法官',
+    refund: '違憲判決退還稅款與年金', pack: '擴編法院', 'pack-failed': '擴編法院被擋下', retire: '調低大法官退休年齡', accept: '接受判決', defy: '拒絕執行判決', attack: '公開抨擊法院',
   },
   office: { upkeep: '秘書室經費', bypass: '秘書室繞道', ...Object.fromEntries(Object.entries(OFFICE_ACTION_TEXT).map(([id, t]) => [id, t.name])) },
 };
@@ -1291,6 +1418,11 @@ const CHOICE_IDS: Partial<Record<DlcId, Record<string, string[]>>> = {
     bankrupt: ['bailout', 'cut', 'raise'], strike: ['hold', 'withdraw', 'phase'], protest: ['hold', 'floor', 'transition'], report: ['commission', 'publish', 'bury'],
     riot: ['crack', 'pause', 'talk'], party: ['tighten', 'debate', 'ignore'], boat: ['accept', 'third', 'turn'], shortage: ['guest', 'silver', 'automate'],
     integration: ['protect', 'crack', 'ignore'], bonus: ['expand', 'keep', 'double', 'drop'], capital: ['regional', 'housing', 'ignore'], conscripts: ['extend', 'open', 'pay'],
+  },
+  court: {
+    ruling: ['accept', 'amend', 'override', 'attack'], landmark: ['accept', 'override', 'threaten', 'attack'], retire: ['loyal', 'respected', 'wait'], backlash: ['whip', 'concede', 'deal'],
+    voided: ['comply', 'appeal', 'emergency'], crisis: ['restore', 'convention', 'decree'], reservists: ['pause', 'punish', 'talks'], aidfreeze: ['restore', 'absorb', 'pivot'],
+    decrees: ['comply', 'narrow', 'defy'], warrant: ['comply', 'shop', 'ignore'], curriculum: ['comply', 'revise', 'defy'],
   },
   office: {
     tablet: ['apologize', 'deny', 'prosecutor'], breakin: ['cover', 'confess'], magazine: ['shred', 'disclose'], bodyguard: ['mild', 'fire'], coat: ['keep', 'resign'],

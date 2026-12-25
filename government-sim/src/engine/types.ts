@@ -233,6 +233,18 @@ export interface DlcAct {
   quotaDown?: QuotaType;
   censusFlag?: CensusFlag;
   censusNeed?: CensusNeed;
+  /** 司法與憲政：法院公信力加減；在任大法官的個人聲望加減；強制退休年齡加減幾歲（調低時超齡的大法官馬上退休）；
+   * 法院擴編幾席（全部補上忠誠的人）；解除幾位最不友善的大法官；拉攏中間的那一位大法官（傾向加減）；
+   * 補一位出缺的大法官；施行期間的旗標；只在符合條件時出現 */
+  courtLegit?: number;
+  benchPrestige?: number;
+  judgeAge?: number;
+  pack?: number;
+  unseat?: number;
+  sway?: number;
+  courtFill?: 'loyal' | 'respected';
+  courtFlag?: CourtFlag;
+  courtNeed?: CourtNeed;
 }
 /** 四種移民配額：工作簽證、技術移民、移工、難民。 */
 export type QuotaType = 'work' | 'skilled' | 'guest' | 'refugee';
@@ -304,6 +316,54 @@ export interface CensusState {
   until: Record<string, number>;
   used: string[];
   flags: Partial<Record<CensusFlag, string>>;
+}
+export type CourtFlag = 'threshold' | 'term12' | 'queue' | 'override' | 'selection' | 'reasonable' | 'transparency' | 'ethics' | 'access' | 'budget' | 'entrench' | 'charter' | 'abolish';
+export type CourtNeed = 'lowLegit' | 'quiet' | 'vacancy' | 'ruling' | 'case' | 'struck' | 'hostile' | 'aged' | 'attacked' | 'packable' | 'notDemocracy';
+export type CourtAction = 'nominate' | 'pack' | 'retire' | 'override' | 'accept' | 'attack';
+/** 一個大法官席位。lean 是對政府的傾向，-2（很不友善）到 2（很忠誠）；出缺時是 null。 */
+export interface Justice {
+  /** 第幾席，從 1 開始 */
+  seat: number;
+  lean: number | null;
+  age: number;
+  /** 任期到哪個月 */
+  term: number;
+  /** 個人聲望 0 到 100 */
+  prestige: number;
+  /** 怎麼來的：開局就在、忠誠的人選、受敬重的人選、國會協商、擴編 */
+  by: 'start' | 'loyal' | 'respected' | 'consensus' | 'packed';
+  /** 就任或出缺的月份 */
+  since: number;
+}
+/** 法院正在審理的案子：哪一條法律、哪個月宣判、是不是政府的旗艦改革、這條法律有多嚴重（加在每位大法官判違憲的機率上）、
+ * 違憲時國庫要退回多少（增稅、砍年金的案子才有）。 */
+export interface CourtCase { law: string; due: number; landmark: boolean; severity: number; refund: number }
+/** 已經宣告違憲、等政府回應的判決：限期 due 以前回應，逾期法律自動失效。 */
+export interface CourtRuling { law: string; due: number; landmark: boolean; votes: number; of: number; refund: number }
+/** 司法與憲政 DLC 的狀態。 */
+export interface CourtState {
+  /** 開局的法定席次（9 或 15）；擴編以後 bench 會比較長 */
+  base: number;
+  bench: Justice[];
+  /** 法院公信力 0 到 100 */
+  legit: number;
+  /** 大法官的強制退休年齡 */
+  retireAge: number;
+  case: CourtCase | null;
+  ruling: CourtRuling | null;
+  /** 不執行判決的累積次數，每月慢慢淡去 */
+  defied: number;
+  /** 擴編過幾次 */
+  packed: number;
+  /** 判違憲、判合憲的次數 */
+  struck: number;
+  upheld: number;
+  /** 面板上一件事的結果，只在當月顯示 */
+  last: { id: string; month: number } | null;
+  /** 各種有期限的狀態與事件的冷卻：assault 上次打擊法院、struck 上次判違憲、packed 上次擴編 */
+  until: Record<string, number>;
+  used: string[];
+  flags: Partial<Record<CourtFlag, string>>;
 }
 /** 五種電廠：燃煤、燃氣（含燃油）、核能、水力、再生能源（太陽能與風力）。 */
 export type PlantType = 'coal' | 'gas' | 'nuclear' | 'hydro' | 'renew';
@@ -753,15 +813,16 @@ export interface DlcState {
   bank?: BankState;
   energy?: EnergyState;
   census?: CensusState;
+  court?: CourtState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
  * force 總戰力、deterrence 嚇阻、loyalty 軍方忠誠、prestige 國際聲望、allySupport 盟友支援、cohesion 凝聚度、
  * softPower 軟實力、transparency 情報透明度、dirt 黑資料、war 戰爭狀態、weariness 厭戰、attack 在野黨攻勢、
  * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險、secession 分離運動武裝化的風險、reserves 外匯存底、inflationRisk 物價失控的風險、
- * power 備轉容量率、fuelImport 進口燃料發電的占比、workforce 勞動力（開局 100）、aging 長者占總人口的 %。
+ * power 備轉容量率、fuelImport 進口燃料發電的占比、workforce 勞動力（開局 100）、aging 長者占總人口的 %、courtLegit 法院公信力。
  */
-export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk' | 'power' | 'fuelImport' | 'workforce' | 'aging';
+export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk' | 'power' | 'fuelImport' | 'workforce' | 'aging' | 'courtLegit';
 
 export interface GroupState {
   /** 人口占比（%），六個群體合計 100 */
@@ -870,8 +931,8 @@ export interface Charter {
   /** 有公投與罷免制度 */
   direct: boolean;
 }
-/** 十一個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
-export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank' | 'energy' | 'census';
+/** 十二個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
+export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank' | 'energy' | 'census' | 'court';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {

@@ -22,7 +22,7 @@ import type { NetView } from './net';
 import { STORY_TEXT } from './story-events';
 import { historyKicker } from './history-text';
 import { dlcKicker } from './dlc-text';
-import { bankPanel, censusPanel, culturePanel, energyPanel, intelPanel, localPanel, officePanel, rivalryPanel } from './dlc-panels';
+import { bankPanel, censusPanel, courtPanel, culturePanel, energyPanel, intelPanel, localPanel, officePanel, rivalryPanel } from './dlc-panels';
 import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
 
 export type Tab = 'net' | 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
@@ -417,7 +417,7 @@ export function deskView(desk: Desk): HTMLElement {
   const parliament = h('div', null);
   const drawParliament = () => {
     const focused = parliament.contains(document.activeElement) ? document.activeElement?.id : null;
-    parliament.replaceChildren(parliamentPanel(desk, drawParliament), ...(state.ext?.rivalry ? [rivalryPanel(state, desk.update)] : []));
+    parliament.replaceChildren(parliamentPanel(desk, drawParliament), ...(state.ext?.rivalry ? [rivalryPanel(state, desk.update)] : []), ...(state.ext?.court ? [courtPanel(state, desk.update)] : []));
     if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
   };
   drawParliament();
