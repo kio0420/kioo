@@ -972,7 +972,7 @@ async function main() {
   check((await p.locator('[data-option="weimar1930"][aria-pressed="true"]').count()) === 1 && (await p.locator('[aria-label="開局劇本"] [aria-pressed="true"]').count()) === 0, 'government-sim: picking a historical scenario clears the free start');
   await p.click('.bar .primary');
   await p.click('.bar .primary');
-  check((await p.locator('.seat-art .seat').count()) === 491 && (await p.locator('.party-row').count()) === 8, 'government-sim: the Weimar scenario draws the 1928 Reichstag');
+  check(/^國會 491 席/.test(await p.getAttribute('.seat-art svg', 'aria-label')) && (await p.locator('.party-row').count()) === 8, 'government-sim: the Weimar scenario draws the 1928 Reichstag');
   check(await p.locator('[data-option="presparl"]').isDisabled() && (await p.locator('[data-option="presparl"][aria-pressed="true"]').count()) === 1, 'government-sim: the scenario fixes the system of government');
   check((await wide()) <= 375, 'government-sim: the historical parliament fits a phone');
   await p.click('.bar .primary');
