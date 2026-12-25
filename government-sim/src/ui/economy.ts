@@ -29,10 +29,12 @@ export function economyPanel(state: GameState, update: (next: GameState) => void
     market.gap >= CONFIG.market.wideGap && h('p', { class: 'no' }, '貧富差距太大，勞工與青年越來越激進。'),
     due > 0 && h('p', { class: 'no' }, isBlind() ? '國庫負債，每個月都要付利息。' : `國庫負債，這個月要付利息 ${signed(-due).slice(1)}。評等越差，利息越高。`),
     h('h3', null, '利率方向'),
-    h('div', { class: 'seg', role: 'group', 'aria-label': '利率方向' }, RATE_STANCES.map((r) =>
+    // 開了中央銀行與貨幣 DLC 時，利率由央行決定，政府只能在央行面板施壓。
+    !state.ext?.bank && h('div', { class: 'seg', role: 'group', 'aria-label': '利率方向' }, RATE_STANCES.map((r) =>
       h('button', { type: 'button', class: 'chip', id: `rate-${r}`, 'aria-pressed': String(market.rate === r), onclick: () => update(setRate(state, r)) }, RATE_TEXT[r].name))),
-    h('p', { class: 'finding' }, RATE_TEXT[market.rate].note),
-    h('p', { class: 'hint' }, `每次改變方向，權力制衡 −${CONFIG.market.meddling}，因為央行應該獨立。花費超過 ${CONFIG.market.calmSpending} 的月份會推高物價。`),
+    h('p', { class: 'finding' }, state.ext?.bank ? `央行這個月${RATE_TEXT[market.rate].name === '不動' ? '利率不動' : RATE_TEXT[market.rate].name}。${RATE_TEXT[market.rate].note}` : RATE_TEXT[market.rate].note),
+    h('p', { class: 'hint' }, state.ext?.bank ? `利率由央行總裁決定，想要降息只能到下面的央行面板施壓。花費超過 ${CONFIG.market.calmSpending} 的月份會推高物價。`
+      : `每次改變方向，權力制衡 −${CONFIG.market.meddling}，因為央行應該獨立。花費超過 ${CONFIG.market.calmSpending} 的月份會推高物價。`),
     rescuePart(state, update),
     industryPart(state, update),
     h('h3', null, '誰在影響國家數值'),

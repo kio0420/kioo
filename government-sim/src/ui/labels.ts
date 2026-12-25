@@ -63,7 +63,7 @@ export const ELECTORAL_NOTES: Record<ElectoralId, string> = {
   sntv: '一區選多人、每人一票，中型政黨有機會。台灣 2008 年以前。',
 };
 export const DLC_NAMES: Record<DlcId, string> = {
-  diplomacy: '外交強化', war: '對外戰爭', arms: '軍備擴張', culture: '國內文化設計工程', rivalry: '政黨對決', intel: '情報及調查局', office: '總統／總理府秘書室', local: '地方分權',
+  diplomacy: '外交強化', war: '對外戰爭', arms: '軍備擴張', culture: '國內文化設計工程', rivalry: '政黨對決', intel: '情報及調查局', office: '總統／總理府秘書室', local: '地方分權', bank: '央行貨幣',
 };
 export const TIER_NAMES: Record<Tier, string> = { measure: '行政措施', law: '法案', reform: '重大改革' };
 export const TONE_NAMES: Record<Tone, string> = { support: '支持', wait: '觀望', unhappy: '不滿', angry: '憤怒' };

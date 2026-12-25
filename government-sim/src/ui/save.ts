@@ -207,6 +207,10 @@ function isExt(v: unknown): boolean {
   if (l !== undefined && !(isDict(l) && listOf(l.left, isStr) && isStr(l.party) && [l.unrest, l.seen, l.watched, l.since].every(isNum) && listOf(l.used, isStr) && isDict(l.flags)
     && listOf(l.regions, (r) => isDict(r) && isStr(r.id) && [r.identity, r.autonomy, r.share, r.demand, r.grievance, r.settled, r.refused, r.takeover, r.swing].every(isNum)
       && (r.vote === null || isNum(r.vote))))) return false;
+  const k = v.bank;
+  if (k !== undefined && !(isDict(k) && [k.independence, k.reserves, k.printed, k.pipeline, k.pressure, k.pressed, k.hike, k.changed, k.imf, k.hyper, k.hyperLine, k.seen, k.attacked, k.devalued].every(isNum)
+    && ['float', 'peg', 'board', 'union'].includes(k.regime as string) && (k.anchor === null || POWERS.some((p) => p === k.anchor)) && typeof k.controls === 'boolean'
+    && listOf(k.used, isStr) && isDict(k.flags) && (k.governor === null || (isDict(k.governor) && isNum(k.governor.stance) && isNum(k.governor.until))))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))

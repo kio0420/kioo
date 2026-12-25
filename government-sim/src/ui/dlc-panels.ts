@@ -2,12 +2,13 @@ import { h } from '../../../src/ui/dom';
 import {
   armsAct, armsBlock, attackStrength, BRANCHES, cohesion, distance, leanOf, salienceBlock, SALIENCE, tuneSalience, WORKS, DECLARE, RIVALRY_ACTIONS, rivalryAct, rivalryBlock, INTEL_OPS, intelAct, intelBlock, intelMoves, OVERSIGHT, oversightBlock, REPLACE_CHIEF, replaceBlock, replaceChief, rewriteBlock, rewriteBrief, setOversight, transparency, deterrence, foeEstimate, GOAL_LINE, GOALS, GUARD_CAPITAL, OFFICE_ACTIONS, officeAct, officeBlock, officeMoves, ourForce, PROJECTS, RESIZE,
   resizeOffice, setModern, TALKS, talksOdds, totalForce, warAct, warBlock, districtName, LOCAL_ACTION_IDS, LOCAL_MOVES, localAct, localBlock, partyBloc, partySeats, referendumLine, referendumYes, strongRegions,
+  anchorInflation, BANK_MOVES, bankAct, bankBlock, imfTerms, rateWish, REGIMES, regimeWait, STANCES, TERM,
 } from '../engine';
-import type { ArmsAction, ArmsFlag, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
+import type { ArmsAction, ArmsFlag, BankAction, BankBlock, BankFlag, CultureFlag, GameState, GroupId, IntelFlag, LocalFlag, OfficeFlag, RivalryFlag, WarAction, WarFlag } from '../engine';
 import { isBlind } from './blind';
 import { POLICY_BY_ID } from './content';
 import { meter } from './desk';
-import { AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
+import { BANK_ACTION_TEXT, BANK_FLAG_NAMES, REGIME_NAMES, REGIME_NOTES, STANCE_NAMES, AUTONOMY_NAMES, LOCAL_ACTION_TEXT, LOCAL_FLAG_NAMES, ARMS_FLAG_NAMES, ATTACK_NAMES, CULTURE_FLAG_NAMES, WORK_NAMES, BRANCH_NAMES, enemyName, ISSUE_NAMES, RIVALRY_ACTION_TEXT, RIVALRY_FLAG_NAMES, INTEL_FLAG_NAMES, INTEL_OP_TEXT, OVERSIGHT_NAMES, GUARD_NAMES, OFFICE_ACTION_TEXT, OFFICE_FLAG_NAMES, PROJECT_NAMES, RUNG_NAMES, WAR_FLAG_NAMES, WAR_GOAL_NAMES } from './dlc-text';
 import { GROUP_NAMES, POWER_NAMES } from './labels';
 
 const num = (n: number) => (isBlind() ? '' : ` ${Math.round(n)}`);
@@ -282,5 +283,55 @@ export function localPanel(state: GameState, update: (next: GameState) => void):
           h('div', { class: 'seg two' }, LOCAL_ACTION_IDS.map((action) => button(r.id, action))));
       })),
     others > 0 && h('p', { class: 'hint' }, `其他 ${others} 個選區的地方認同很低，暫時不會提要求。`),
+    flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
+}
+
+const RATE_WORDS = { cut: '降息', hold: '利率不動', raise: '升息' } as const;
+const STANCE_WORDS = { hawk: '任命鷹派', center: '任命中間派', dove: '任命鴿派' } as const;
+/** 中央銀行與貨幣：總裁、獨立性、匯率制度、外匯存底、投機壓力與印鈔。放在財經分頁。 */
+export function bankPanel(state: GameState, update: (next: GameState) => void): HTMLElement {
+  const b = state.ext!.bank!;
+  const { inflation } = state.politics!.market;
+  const flags = (Object.keys(b.flags) as BankFlag[]).map((f) => BANK_FLAG_NAMES[f]);
+  const pegged = b.regime !== 'float';
+  const NOTES: Record<BankBlock, string> = {
+    done: '這個月做過了', capital: '政治資本不足', unavailable: '不能做', limit: '現在不能用', terms: '紓困條件或法律不准',
+    cooldown: `還要等 ${regimeWait(state)} 個月`, reserves: '外匯存底不夠', relation: '和強權的關係不夠好',
+  };
+  const note = (block: BankBlock | null, fallback: string) => (block ? NOTES[block] : fallback);
+  const button = (action: BankAction, label: string, fallback: string, option?: string) => {
+    const block = bankBlock(state, action, option);
+    return h('button', { type: 'button', class: 'chip', id: `bank-${action}${option ? `-${option}` : ''}`, disabled: block !== null, onclick: () => update(bankAct(state, action, option)) },
+      label, h('small', null, block === 'limit' && action === 'appoint' ? '現任就是這一派' : block === 'limit' && action === 'regime' && b.regime === option ? '目前的制度' : note(block, fallback)));
+  };
+  const governor = b.governor ? `${STANCE_NAMES[String(b.governor.stance)]}，任期還有 ${Math.max(0, b.governor.until - state.month)} 個月` : '從缺，副總裁代理';
+  const wish = rateWish(state);
+  const hyperNear = inflation >= b.hyperLine * 0.6;
+  return h('section', { class: 'sheet dlc-panel', id: 'bank-panel' }, h('h2', null, '中央銀行與貨幣'),
+    h('p', { class: 'hint' }, `利率由央行決定，看總裁的立場、物價與景氣；獨立性越低，越照政府的意思。印鈔能馬上補國庫，但物價會在之後幾個月上漲，漲過 ${isBlind() ? '某個門檻' : `${b.hyperLine}%`} 就是惡性通膨。每月最多做 ${BANK_MOVES} 件事。`),
+    h('ul', { class: 'media' },
+      h('li', null, line('央行總裁', governor), h('p', { class: 'hint' }, `本月央行決定：${RATE_WORDS[wish]}。${b.pressed > 0 ? `政府施壓中，還有 ${b.pressed} 個月。` : ''}${b.hike > 0 ? `為了守住匯率連續升息，還有 ${b.hike} 個月。` : ''}`)),
+      h('li', null, line('央行獨立性', `${level(b.independence)}${num(b.independence)}`, b.independence < 35 ? 'no' : ''), meter(b.independence, tone(b.independence, 35, 55)),
+        h('p', { class: 'hint' }, imfTerms(state) ? '國際貨幣基金的紓困條件還在，不能印鈔，也不能施壓降息。' : '獨立性高，物價比較穩；太低時市場不相信央行，物價慢慢往上飄。')),
+      h('li', null, line('匯率制度', `${REGIME_NAMES[b.regime]}${pegged && b.anchor ? `（${POWER_NAMES[b.anchor]}）` : ''}`),
+        h('p', { class: 'hint' }, `${REGIME_NOTES[b.regime]}${pegged && !isBlind() ? `對方的物價約 ${anchorInflation(state)}%。` : ''}`)),
+      b.regime !== 'union' && h('li', null, line('外匯存底', `${level(b.reserves)}${num(b.reserves)}`, b.reserves < 30 ? 'no' : ''), meter(b.reserves, tone(b.reserves, 30, 45))),
+      b.regime !== 'union' && h('li', null, line('投機壓力', `${level(b.pressure)}${num(b.pressure)}`, b.pressure > 50 ? 'no' : ''), meter(b.pressure, b.pressure > 55 ? 'bad' : b.pressure > 30 ? 'warn' : 'good'),
+        h('p', { class: 'hint' }, pegged ? '壓力高、存底又低，炒家就會攻擊匯率。' : '浮動匯率不會被攻擊，但壓力高時貨幣貶值，進口物價上漲。')),
+      h('li', null, line('印鈔', b.printed > 0 ? `本屆印了${num(b.printed) || '一些'}` : '本屆還沒印', hyperNear ? 'no' : ''),
+        h('p', { class: 'hint' }, b.pipeline >= 0.5 ? (isBlind() ? '還有一些物價上漲在路上。' : `還有約 ${b.pipeline.toFixed(1)} 個百分點的物價上漲在路上。`) : '沒有還沒反映的印鈔。')),
+      h('li', null, line('資本管制', b.controls ? '實施中' : '沒有', b.controls ? 'no' : ''))),
+    h('h3', null, '任命總裁'),
+    h('p', { class: 'hint' }, `任期 ${TERM / 12} 年。${BANK_ACTION_TEXT.appoint.note}`),
+    h('div', { class: 'seg' }, (Object.keys(STANCES) as (keyof typeof STANCES)[]).map((id) => button('appoint', STANCE_WORDS[id], b.governor ? '開除現任，換人' : '補上空缺', id))),
+    h('h3', null, '央行與匯率'),
+    h('div', { class: 'seg two' },
+      button('press', BANK_ACTION_TEXT.press.name, BANK_ACTION_TEXT.press.note),
+      button('print', BANK_ACTION_TEXT.print.name, BANK_ACTION_TEXT.print.note),
+      button('controls', b.controls ? '解除資本管制' : '實施資本管制', BANK_ACTION_TEXT.controls.note),
+      button('defend', BANK_ACTION_TEXT.defend.name, BANK_ACTION_TEXT.defend.note)),
+    h('h3', null, BANK_ACTION_TEXT.regime.name),
+    h('p', { class: 'hint' }, `${BANK_ACTION_TEXT.regime.note}放棄釘住或貨幣局會讓物價跳升；釘住要存底 30 以上，貨幣局要 45 以上，貨幣同盟要和一個強權的關係 55 以上。`),
+    h('div', { class: 'seg two' }, REGIMES.map((r) => button('regime', REGIME_NAMES[r], REGIME_NOTES[r], r))),
     flags.length > 0 && h('p', { class: 'hint' }, `施行中：${flags.join('、')}`));
 }
