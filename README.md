@@ -30,6 +30,8 @@
 | 立法院觀測站（測試版） | [/kioo/legislative/](https://kio0420.github.io/kioo/legislative/) | `public/legislative/`（資料管線在 `legislative/`） | 純靜態 JS + Python 資料管線（GitHub Actions 每天跑） | [legislative/README.md](legislative/README.md) |
 | 燃燒書庫：等著開工的專案設計書 | [/kioo/library/](https://kio0420.github.io/kioo/library/) | `public/library/` | 純靜態 JS | [public/library/README.md](public/library/README.md) |
 
+站台總覽也列出放在其他 repo 的專案：[台灣選舉資料平台](https://kio0420.github.io/taiwan-election-lab/)（[taiwan-election-lab](https://github.com/kio0420/taiwan-election-lab)），以及網站還沒上線、先連到原始碼的 [程式兵推聯賽](https://github.com/kio0420/code-wargame-league) 和 [歷史重跑一萬次](https://github.com/kio0420/history-10000)。這些卡片在 `src/ui/sites.ts` 標成 `out`。
+
 ## 目錄結構
 
 ```
