@@ -140,8 +140,48 @@ async function main() {
   const shown = await p.evaluate(() => [...document.querySelectorAll('.hub-sec')].filter((s) => !s.hidden).map((s) => s.id));
   check(shown.length === 1 && shown[0] === 'cat-transit', `hub: filter shows only the transit section (${shown})`);
   await p.click('.view-seg[data-v="list"]');
-  check(await p.evaluate(() => document.querySelector('.hub-wrap').classList.contains('is-list')), 'hub: list view toggles');
+  check(await p.evaluate(() => document.querySelector('.hub-main').classList.contains('is-list')), 'hub: list view toggles');
+  // obsidian redesign (2026-12): search box, preview dialog whose main button opens the site, no sideways scrolling
+  await p.click('.chip[data-f="all"]');
+  await p.fill('#search-input', 'HOI4');
+  await p.waitForTimeout(250);
+  const found = await p.evaluate(() => [...document.querySelectorAll('.site-item')].filter((i) => !i.hidden && !i.closest('.hub-sec').hidden).map((i) => i.dataset.key));
+  check(found.length === 1 && found[0] === 'ModWb', `hub: search finds a site by tag (${found})`);
+  await p.fill('#search-input', 'zzzz-no-match');
+  await p.waitForTimeout(250);
+  check(await p.isVisible('.empty'), 'hub: search with no match shows the empty state');
+  await p.fill('#search-input', '');
+  await p.waitForTimeout(250);
+  await p.click('.view-seg[data-v="grid"]');
+  const firstHref = await p.getAttribute('.site-item:first-child .site-link', 'href');
+  await p.click('.site-item:first-child .site-peek');
+  check(await p.evaluate(() => document.getElementById('project-modal').open), 'hub: a card opens the preview dialog');
+  check((await p.getAttribute('#pv-cta', 'href')) === firstHref, `hub: the preview's main button opens the site (${firstHref})`);
+  await p.keyboard.press('Escape');
+  await p.waitForTimeout(400);
+  check(!(await p.evaluate(() => document.getElementById('project-modal').open)), 'hub: Esc closes the preview dialog');
+  await p.click('.icon-btn');
+  check(await p.evaluate(() => document.getElementById('info-modal').open), 'hub: info button opens the about dialog');
+  await p.keyboard.press('Escape');
+  await p.waitForTimeout(400);
+  await p.click('.lang-seg[lang="en"]');
+  check((await p.textContent('.chip[data-f="all"]')).includes('All'), 'hub: language switch redraws in English');
+  await p.click('.lang-seg[lang="zh-TW"]');
   clean(p, 'hub');
+  for (const [w, hgt, name] of [[360, 780, 'phone'], [1440, 900, 'desktop']]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: hgt } });
+    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+    const q = await ctx.newPage();
+    await q.goto(base + 'index.html');
+    await q.waitForSelector('.site-card');
+    check(await q.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `hub: no sideways scrolling at ${w}px`);
+    if (process.env.SMOKE_SHOTS) {
+      fs.mkdirSync(process.env.SMOKE_SHOTS, { recursive: true });
+      await q.waitForTimeout(1200);
+      await q.screenshot({ path: path.join(process.env.SMOKE_SHOTS, `hub-${name}.png`), fullPage: true });
+    }
+    await ctx.close();
+  }
 
   // ---- 12axes
   p = await page();
