@@ -24,8 +24,8 @@ cat dist/taipei-bus-pulse/config.js
 node taipei-bus-pulse/scripts/build_access.mjs dist/taipei-bus-pulse ||
   echo "::warning::main accessibility map not built"
 
-# Test copy (taipei-bus-pulse/web-beta/): the main copy plus the gamma features still being
-# tried there (stop click, 今天表定 and bus types, 捷運站資訊卡).
+# Test copy (taipei-bus-pulse/web-beta/): since 2026-12-26 the same features as the main copy;
+# the next features to try go here first.
 python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse-beta --beta \
   --stats-data="${TBP_STATS_DIR:-}" --analysis-data="${TBP_ANALYSIS_DIR:-}"
 cp dist/taipei-bus-pulse/stops-*.json dist/taipei-bus-pulse-beta/ 2>/dev/null || true

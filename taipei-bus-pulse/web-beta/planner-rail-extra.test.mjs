@@ -1,6 +1,6 @@
-// The beta's trip planner with the light rail and the Airport MRT (moved from the gamma on
-// 2026-12-23). The data file lives in web-gamma/ (scripts/build_transit_extra.py writes it
-// there) and the beta publishes that copy (build_pages.GAMMA_DATA).
+// The trip planner with the light rail and the Airport MRT, and the station search of the
+// 捷運站資訊卡 (every copy since 2026-12-26). The data file lives in web-gamma/
+// (scripts/build_transit_extra.py writes it there) and every copy publishes it.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

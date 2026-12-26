@@ -136,14 +136,14 @@ def test_committed_seeds_are_valid(bp: ModuleType, city: str) -> None:
 
 
 def test_main_build_has_everything_the_beta_has(bp: ModuleType, tmp_path: Path) -> None:
-    # since 2026-12-23 the main copy has the beta's new look, 資料分析 page and extras, and since
-    # 2026-12-24 its 資料分析 additions and trip planner; the map-page features still in the
-    # beta (BETA_TESTING) are not in it yet
+    # since 2026-12-23 the main copy has the beta's new look, 資料分析 page and extras, since
+    # 2026-12-24 its 資料分析 additions and trip planner, and since 2026-12-26 its map-page
+    # features (MAP_PAGE_FILES); anything new in the beta (BETA_TESTING) is not in it yet
     bp.build("", tmp_path / "main")
     main = tmp_path / "main"
     names = {p.name for p in main.iterdir()}
     assert set(bp.MAIN_FILES) | {"config.js"} <= names
-    for name in ("plan-view.js", "route-card.js", "bike.js", *bp.MAIN_DATA):
+    for name in ("plan-view.js", "route-card.js", "bike.js", *bp.MAP_PAGE_FILES, *bp.MAIN_DATA):
         assert name in names
     for name in (*bp.GAMMA_ONLY, *bp.BETA_TESTING, *(set(bp.GAMMA_DATA) - set(bp.MAIN_DATA))):
         assert name not in names
@@ -161,21 +161,12 @@ def test_main_build_has_everything_the_beta_has(bp: ModuleType, tmp_path: Path) 
     assert (main / "stats-data-sample" / "stats.json").is_file()
 
 
-# Gamma features moved into the beta on 2026-12-23 and not yet into the main copy: clicking a
-# route stop on the map, the 今天表定 box and bus types, the 捷運站資訊卡 and its station search,
-# and the 路線健檢 link under a route's name. The 資料分析 additions and the trip planner went
-# into the main copy on 2026-12-24.
-BETA_TESTING_NEW = {
-    "bus-schedule.js",
-    "bus-schedule.test.mjs",
-    *("mrt-station.js", "mrt-station.test.mjs", "mrt-card.js"),
-}
-BETA_TESTING_CHANGED = {
-    "app.js",
-    "index.html",
-    "style.css",
-    "planner-rail-extra.test.mjs",  # the beta's also tests the station search (mrt-station.js)
-}
+# Files of the beta not yet in the main copy, and files that differ in more than their labels.
+# Both empty since 2026-12-26, when the beta's map-page features (clicking a route stop on the
+# map, the 今天表定 box and bus types, the 捷運站資訊卡 and its station search, the 路線健檢 link
+# under a route's name) went into the main copy; the next beta-only feature goes here.
+BETA_TESTING_NEW: set[str] = set()
+BETA_TESTING_CHANGED: set[str] = set()
 
 
 def test_main_and_beta_differ_only_in_their_labels() -> None:
@@ -428,12 +419,14 @@ def test_weekend_only_export_keeps_the_sample_as_default(bp: ModuleType, tmp_pat
     assert (tmp_path / "beta" / "stats-data-weekend" / "stats.json").exists()
 
 
-# Map-page elements of the beta that the main copy does not have yet (BETA_TESTING_NEW).
-MAP_PAGE_TESTING_IDS = {"route-card", "route-sched", "mrt-card"}
+# Page elements of the beta that the main copy does not have yet (BETA_TESTING_NEW). Empty since
+# 2026-12-26, when route-card, route-sched and mrt-card went into the main copy.
+MAP_PAGE_TESTING_IDS: set[str] = set()
 
 
 def test_main_pages_have_the_ids_of_the_beta_planner_and_analysis_page() -> None:
-    # since 2026-12-24 the main copy has the beta's trip planner and 資料分析 page
+    # since 2026-12-24 the main copy has the beta's trip planner and 資料分析 page, and since
+    # 2026-12-26 its map page
     root = Path(__file__).resolve().parents[1]
     for page in ("index.html", "analysis.html"):
         main, beta = (

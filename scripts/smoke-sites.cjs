@@ -637,8 +637,8 @@ async function main() {
     await p.goto(base + dir);
     await p.waitForSelector('#map-note:not([hidden])', { timeout: 15000 });
     check(/地圖無法顯示/.test(await p.innerText('#map-note')), `${name}: says the map is unavailable instead of hanging`);
-    if (name !== 'bus main') {
-      // 捷運站資訊卡 (gamma, beta since 2026-12-23): typing a station name lists it; choosing it opens the card
+    {
+      // 捷運站資訊卡 (gamma, beta since 2026-12-23, main since 2026-12-26): typing a station name lists it; choosing it opens the card
       await p.fill('#search', '台北車站');
       await p.waitForSelector('#results button[data-mrt]', { timeout: 15000 });
       await p.click('#results button[data-mrt]');
