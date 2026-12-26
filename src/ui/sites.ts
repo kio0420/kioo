@@ -49,7 +49,9 @@ export const SITES: Site[] = [
       { href: 'taipei-bus-pulse-gamma/', key: 'BusGamma' },
     ],
   },
+  { href: 'https://github.com/kio0420/parallel-taipei', key: 'ParallelTaipei', cat: 'transit', img: 'paralleltaipei', out: 'repo' },
   { href: 'mod-workbench/', key: 'ModWb', cat: 'tools', img: 'modwb' },
+  { href: 'https://github.com/kio0420/coderedact', key: 'Coderedact', cat: 'tools', img: 'coderedact', out: 'repo' },
   { href: 'ui-reference/', key: 'UiRef', cat: 'design', img: 'uiref' },
   { href: 'library/', key: 'Library', cat: 'library', img: 'library' },
 ];
