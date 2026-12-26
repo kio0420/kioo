@@ -1,11 +1,12 @@
-// The trip planner with the light rail and the Airport MRT (moved from the beta on 2026-12-24;
-// the station search test stays with the beta's 捷運站資訊卡). The data file lives in web-gamma/
+// The trip planner with the light rail and the Airport MRT, and the station search of the
+// 捷運站資訊卡 (every copy since 2026-12-26). The data file lives in web-gamma/
 // (scripts/build_transit_extra.py writes it there) and every copy publishes it.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildNetwork, plan, mrtRouteDirs } from "./planner.js";
 import { legClass, optionHtml } from "./plan-view.js";
+import { buildStationIndex, searchStations } from "./mrt-station.js";
 
 const read = (name) => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
 const trtc = read("./mrt-trtc.json");
@@ -40,4 +41,11 @@ test("a metro trip continues on the light rail", () => {
   assert.deepEqual(rides.map((l) => l.label), ["捷運", "輕軌"]);
   const html = optionHtml(r.options[0], 0, { esc, startMin: 600, selected: false, mapLinks: false, stopsBetween: () => [] });
   assert.ok(html.includes("c-mrt-V"), html);
+});
+
+test("station search finds light rail and Airport MRT stations", () => {
+  const index = buildStationIndex([trtc, rail]);
+  const names = (q) => searchStations(index, q).map((s) => s.name);
+  assert.ok(names("崁頂").some((n) => n.includes("崁頂")), names("崁頂").join());
+  assert.ok(names("機場第一航廈").length > 0);
 });
