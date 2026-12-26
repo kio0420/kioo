@@ -127,6 +127,11 @@ async function main() {
   }));
   check(hub.links.length >= 11, `hub: lists all sites and their other versions (${hub.links.length} links)`);
   for (const href of [...hub.links, ...hub.imgs]) {
+    // Projects in other repositories link to their own site or GitHub repository.
+    if (/^https:/.test(href)) {
+      check(/^https:\/\/(kio0420\.github\.io|github\.com\/kio0420)\//.test(href), `hub: ${href} is one of the owner's sites or repositories`);
+      continue;
+    }
     let rel = decodeURI(href.replace(/^\.\//, '').split(/[?#]/)[0]);
     if (rel === '' || rel.endsWith('/')) rel += 'index.html';
     check(fs.existsSync(path.join(ROOT, rel)), `hub: ${href} exists`);

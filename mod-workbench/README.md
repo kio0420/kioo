@@ -2,7 +2,7 @@
 
 在瀏覽器裡做《鋼鐵雄心4》（HOI4）的 mod：在地圖上改州的歸屬、核心、建築，建新國家（名稱、顏色、國旗、政治、領袖），最後匯出成遊戲可以直接載入的 mod 資料夾。全程不用 AI，所有規則、驗證、轉換都是寫死的程式。
 
-網址：<https://kio0420.github.io/kioo/mod-workbench/>（開發中，站台總覽還沒有列出）
+網址：<https://kio0420.github.io/kioo/mod-workbench/>（開發中）
 規格書：專案資料夾的 `specs/mod-workbench.md`（v1.0，2026-12-23）
 
 ## 目前進度：M4（事件編輯器）

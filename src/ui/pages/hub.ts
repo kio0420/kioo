@@ -47,7 +47,7 @@ function card(s: Site, eager: boolean, wide: boolean): HTMLElement {
         h('h3', null, h('a', { class: 'site-link', href: s.href }, t('site' + s.key + 'Name'))),
         h('p', { class: 'site-desc' }, t('site' + s.key + 'Desc')),
         more,
-        h('span', { class: 'site-go', 'aria-hidden': 'true' }, t('hubOpen'), ' →'))));
+        h('span', { class: 'site-go', 'aria-hidden': 'true' }, t(s.out === 'repo' ? 'hubRepo' : 'hubOpen'), ' →'))));
 }
 
 export function render(): void {
