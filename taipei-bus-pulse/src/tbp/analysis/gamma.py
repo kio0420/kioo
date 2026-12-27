@@ -690,6 +690,8 @@ TRIP_BREAK_S = 20 * 60  # a pause this long (or going back along the route) star
 DWELL_MIN_N = 3  # dwells per stop and window before the stop's median counts
 DWELL_MIN_STOPS = 5  # stops with a median per route direction and window before it gets its own
 CALIB_BINS = (("5–9 段", 5), ("10–19 段", 10), ("20–39 段", 20), ("40 段以上", 40))
+CALIB_ROUTE_MIN_SEGS = 15  # stretches this long count for a route direction's own check
+CALIB_ROUTE_MIN_N = 5
 
 
 def random_wait_quantile(gaps: list[float], q: float) -> float:
@@ -756,7 +758,7 @@ def trip_range(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
         GROUP BY s.city, s.route_id, s.go_back, s.car_id, s.date, s.period, s.stretch
         HAVING count(*) >= {TRIP_MIN_SEGS} AND sum(m.med) > 0"""
     )
-    dwell, dwell_city, calib = _dwell_and_calibration(con)
+    dwell, dwell_city, calib, calib_routes = _dwell_and_calibration(con)
     q = f"round(quantile_cont(ratio, 0.5), 2), round(quantile_cont(ratio, {SLOW_Q}), 2)"
     ride = _rows(
         con,
@@ -790,10 +792,12 @@ def trip_range(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
             "ride": ["city", "route_id", "go_back", "period", "n", "p50", "slow"],
             "ride_city": ["city", "period", "n", "p50", "slow"],
             "wait": ["city", "route_id", "go_back", "period", "n", "mean_s", "slow_s"],
-            "dwell": ["city", "route_id", "go_back", "period", "stops", "dwell_s"],
-            "dwell_city": ["city", "period", "stops", "dwell_s"],
-            "calib": ["city", "segs", "n", "actual_s", "fixed_ratio", "dwell_ratio",
+            "dwell": ["city", "route_id", "go_back", "kind", "period", "stops", "dwell_s"],
+            "dwell_city": ["city", "kind", "period", "stops", "dwell_s"],
+            "calib": ["city", "kind", "segs", "n", "actual_s", "fixed_ratio", "dwell_ratio",
                       "fixed_extra_s", "dwell_extra_s"],
+            "calib_routes": ["city", "route_id", "go_back", "kind", "n", "segs", "actual_s",
+                             "fixed_ratio", "dwell_ratio"],
         },
         "rule": {
             "slow_q": SLOW_Q, "trip_min_segs": TRIP_MIN_SEGS, "trip_min_n": TRIP_MIN_N,
@@ -806,25 +810,29 @@ def trip_range(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
         "dwell": dwell,
         "dwell_city": dwell_city,
         "calib": calib,
+        "calib_routes": calib_routes,
     }  # fmt: skip
 
 
 def _dwell_and_calibration(
     con: duckdb.DuckDBPyConnection,
-) -> tuple[list[list[Any]], list[list[Any]], list[list[Any]]]:
+) -> tuple[list[list[Any]], list[list[Any]], list[list[Any]], list[list[Any]]]:
     """How long a bus stands at the stops it passes, and a check of the planner's ride time.
 
     Dwell: the median dwell (arrival to departure, 0-600 s) of each intermediate stop (not
-    the first or last of the route direction, where buses lay over) in each window; the
-    route direction's dwell is the mean of its stops' medians, which is what the planner adds
-    per stop passed. Skipped stops count with their short pass-through time, so this is
-    usually well under the 20 s the planner used to add for every stop.
+    the first or last of the route direction, where buses lay over) per day type (weekday,
+    weekend, and both as "all") and window; the route direction's dwell is the mean of its
+    stops' medians, which is what the planner adds per stop passed. Skipped stops count
+    with their pass-through time. Arrival and departure come from the feed's stop events,
+    so the time between them also holds the slowing down and pulling out near the stop; the
+    segment travel times (departure to the next arrival) leave that time out, so the two
+    add up to the actual ride.
 
     Calibration: for the stretches of trip_range (one bus, consecutive segments), the actual
     time from the first departure to the last arrival against the planner's model: the
     median travel time of each segment plus either a fixed 20 s per intermediate stop or
-    the measured dwell medians. Ratios are actual over model; extra_s is the median of
-    actual minus model per stretch.
+    the measured dwell medians (same day type). Ratios are actual over model; extra_s is
+    the median of actual minus model per stretch.
     """
     con.execute(
         f"""CREATE OR REPLACE TEMP TABLE tr_dwell AS
@@ -834,64 +842,77 @@ def _dwell_and_calibration(
         ),
         o AS (
             SELECT a.city, a.route_id, a.go_back, a.seq_no AS seq, a.dwell_seconds AS dwell,
-                   period_of(a.arrive_time) AS period
+                   kind_of(a.date) AS kind, period_of(a.arrive_time) AS period
             FROM stop_arrivals a JOIN e USING (city, route_id, go_back)
             WHERE a.dwell_seconds BETWEEN 0 AND 600 AND a.seq_no > e.lo AND a.seq_no < e.hi
               AND period_of(a.arrive_time) <> 'other'
         )
-        SELECT city, route_id, go_back, seq, period, median(dwell) AS w
-        FROM o GROUP BY ALL HAVING count(*) >= {DWELL_MIN_N}"""
+        SELECT city, route_id, go_back, seq, kind, period, median(dwell) AS w
+        FROM o GROUP BY ALL HAVING count(*) >= {DWELL_MIN_N}
+        UNION ALL
+        SELECT city, route_id, go_back, seq, 'all', period, median(dwell)
+        FROM o GROUP BY city, route_id, go_back, seq, period HAVING count(*) >= {DWELL_MIN_N}"""
     )
     dwell = _rows(
         con,
-        f"""SELECT city, route_id, go_back, period, count(*), round(avg(w), 1) FROM tr_dwell
-            GROUP BY ALL HAVING count(*) >= {DWELL_MIN_STOPS} ORDER BY ALL""",
+        f"""SELECT city, route_id, go_back, kind, period, count(*), round(avg(w), 1)
+            FROM tr_dwell GROUP BY ALL HAVING count(*) >= {DWELL_MIN_STOPS} ORDER BY ALL""",
     )
     dwell_city = _rows(
         con,
-        """SELECT city, period, count(*), round(avg(w), 1) FROM tr_dwell GROUP BY ALL
-            UNION ALL SELECT city, 'all', count(*), round(avg(w), 1) FROM tr_dwell GROUP BY ALL
-            ORDER BY ALL""",
+        """SELECT city, kind, period, count(*), round(avg(w), 1) FROM tr_dwell GROUP BY ALL
+            UNION ALL SELECT city, kind, 'all', count(*), round(avg(w), 1) FROM tr_dwell
+            GROUP BY ALL ORDER BY ALL""",
+    )
+    con.execute(
+        f"""CREATE OR REPLACE TEMP TABLE calib_x AS
+        WITH m AS (
+            SELECT city, route_id, go_back, seq, period, median(travel_s) AS med
+            FROM tr_seg GROUP BY ALL HAVING count(*) >= 3
+        ),
+        cd AS (SELECT city, kind, period, avg(w) AS w FROM tr_dwell GROUP BY ALL),
+        s AS (
+            SELECT t.*, kind_of(t.date) AS kind, m.med,
+                   CASE WHEN t.seq = min(t.seq) OVER st THEN 0
+                        ELSE coalesce(d.w, cd.w, {BASELINE_DWELL_S}) END AS dw
+            FROM tr_seg t
+            JOIN m USING (city, route_id, go_back, seq, period)
+            LEFT JOIN tr_dwell d ON d.city = t.city AND d.route_id = t.route_id
+                 AND d.go_back = t.go_back AND d.seq = t.seq AND d.period = t.period
+                 AND d.kind = kind_of(t.date)
+            LEFT JOIN cd ON cd.city = t.city AND cd.period = t.period
+                 AND cd.kind = kind_of(t.date)
+            WINDOW st AS (PARTITION BY t.city, t.route_id, t.go_back, t.car_id, t.date,
+                                       t.period, t.stretch)
+        )
+        SELECT city, route_id, go_back, any_value(kind) AS kind, count(*) AS k,
+               epoch(max(arrive_time) - min(depart_time)) AS actual,
+               sum(med) + {BASELINE_DWELL_S} * (count(*) - 1) AS fixed,
+               sum(med) + sum(dw) AS dwelled
+        FROM s GROUP BY city, route_id, go_back, car_id, date, period, stretch
+        HAVING count(*) >= {TRIP_MIN_SEGS} AND count(*) = max(seq) - min(seq) + 1
+           AND sum(med) > 0"""
     )
     bins = _bin_sql("k", tuple((label, float(lo)) for label, lo in CALIB_BINS))
+    stats = """count(*), round(median(actual)), round(median(actual / fixed), 3),
+               round(median(actual / dwelled), 3), round(median(actual - fixed)),
+               round(median(actual - dwelled))"""
     calib = _rows(
         con,
-        f"""WITH m AS (
-                SELECT city, route_id, go_back, seq, period, median(travel_s) AS med
-                FROM tr_seg GROUP BY ALL HAVING count(*) >= 3
-            ),
-            cd AS (SELECT city, period, avg(w) AS w FROM tr_dwell GROUP BY ALL),
-            s AS (
-                SELECT t.*, m.med,
-                       CASE WHEN t.seq = min(t.seq) OVER st THEN 0
-                            ELSE coalesce(d.w, cd.w, {BASELINE_DWELL_S}) END AS dw
-                FROM tr_seg t
-                JOIN m USING (city, route_id, go_back, seq, period)
-                LEFT JOIN tr_dwell d USING (city, route_id, go_back, seq, period)
-                LEFT JOIN cd USING (city, period)
-                WINDOW st AS (PARTITION BY t.city, t.route_id, t.go_back, t.car_id, t.date,
-                                           t.period, t.stretch)
-            ),
-            x AS (
-                SELECT city, count(*) AS k,
-                       epoch(max(arrive_time) - min(depart_time)) AS actual,
-                       sum(med) + {BASELINE_DWELL_S} * (count(*) - 1) AS fixed,
-                       sum(med) + sum(dw) AS dwelled
-                FROM s GROUP BY city, route_id, go_back, car_id, date, period, stretch
-                HAVING count(*) >= {TRIP_MIN_SEGS} AND count(*) = max(seq) - min(seq) + 1
-            )
-            SELECT city, {bins} AS b, count(*), round(median(actual)),
-                   round(median(actual / fixed), 3), round(median(actual / dwelled), 3),
-                   round(median(actual - fixed)), round(median(actual - dwelled))
-            FROM x WHERE fixed > 0 AND dwelled > 0 GROUP BY ALL
-            UNION ALL
-            SELECT city, 'all', count(*), round(median(actual)),
-                   round(median(actual / fixed), 3), round(median(actual / dwelled), 3),
-                   round(median(actual - fixed)), round(median(actual - dwelled))
-            FROM x WHERE fixed > 0 AND dwelled > 0 GROUP BY ALL
+        f"""SELECT city, kind, {bins}, {stats} FROM calib_x GROUP BY ALL
+            UNION ALL SELECT city, kind, 'all', {stats} FROM calib_x GROUP BY ALL
             ORDER BY ALL""",
     )
-    return dwell, dwell_city, calib
+    # Per route direction, the long stretches only (enough stops for the dwell to matter).
+    calib_routes = _rows(
+        con,
+        f"""SELECT city, route_id, go_back, kind, count(*), round(median(k)),
+                   round(median(actual)), round(median(actual / fixed), 3),
+                   round(median(actual / dwelled), 3)
+            FROM calib_x WHERE k >= {CALIB_ROUTE_MIN_SEGS}
+            GROUP BY ALL HAVING count(*) >= {CALIB_ROUTE_MIN_N} ORDER BY ALL""",
+    )
+    return dwell, dwell_city, calib, calib_routes
 
 
 def analyze(settings: Settings, out: Path, note: str = "") -> list[Path]:
