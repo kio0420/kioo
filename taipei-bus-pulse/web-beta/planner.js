@@ -15,7 +15,7 @@ export const DEFAULTS = {
   walkDetour: 1.25, // straight-line walking distance x this
   rideDetour: 1.2, // stop-to-stop straight distance x this
   speedKmh: 18,
-  dwellSec: 20, // per intermediate stop
+  dwellSec: 20, // per intermediate stop, when no measured dwell is known (opts.dwellFn)
   walkR: 600, // origin/destination to boarding/alighting stop (straight line, m)
   transferR: 250, // transfer walk (straight line, m)
   cap: 3, // nearest stops kept per route direction around each end (a global cap of ~25 stops starves dense areas)
@@ -41,7 +41,16 @@ export const DEFAULTS = {
   maxTransfers: 2,
   twoTransferCandidates: 8, // middle routes rebuilt in full for the two-transfer options
   twoTransferGainSec: 300, // a second transfer must save at least this much
+  // 12/27: a long segment (a bus on 國道 or an expressway between two stops) without a
+  // measured speed rides at least this fast, not at the citywide average; the measured
+  // segments of 4 km or more have a median of 47 km/h on weekdays, 53 km/h on weekends.
+  longSegM: 4000,
+  longSegKmh: 45,
 };
+
+// A stop the bus passes without stopping (GetStop names such as 「國道1號17Km(虛擬站不停靠)」):
+// nobody boards or alights there and the bus does not stand there.
+export const isPassStop = (name) => /虛擬|不停靠/.test(String(name ?? ""));
 
 const R_EARTH = 6371008.8;
 const rad = (d) => (d * Math.PI) / 180;
@@ -79,6 +88,15 @@ export function buildNetwork(routeDirs, o = DEFAULTS) {
       cum[i] = cum[i - 1] + distM(stops[i - 1].lon, stops[i - 1].lat, stops[i].lon, stops[i].lat) * o.rideDetour;
     }
     const rd = { ...r, stops, cum, id: rds.length, rkey: `${r.city}:${r.route_id}` };
+    // halts[i]: stops the bus stands at before stop i (all of them but the pass stops).
+    if (!r.mrt) {
+      const pass = stops.map((s) => isPassStop(s.name));
+      if (pass.some(Boolean)) {
+        rd.pass = Uint8Array.from(pass, Number);
+        rd.halts = new Float64Array(stops.length);
+        for (let i = 1; i < stops.length; i++) rd.halts[i] = rd.halts[i - 1] + (pass[i - 1] ? 0 : 1);
+      }
+    }
     if (r.mrt) {
       if (stops.length !== r.stops.length) continue; // a metro pattern is all or nothing
       // arr[i]: arrival at stop i after leaving the first stop; dep[i]: leaving stop i.
@@ -98,6 +116,7 @@ export function buildNetwork(routeDirs, o = DEFAULTS) {
   const metro = []; // (rd, idx) pairs of metro stops
   for (const rd of rds) {
     rd.stops.forEach((s, i) => {
+      if (rd.pass?.[i]) return; // nobody gets on or off at a pass stop
       const k = cellKey(Math.floor(s.lon / CELL_LON), Math.floor(s.lat / CELL_LAT));
       let a = grid.get(k);
       if (!a) grid.set(k, (a = []));
@@ -421,16 +440,51 @@ function rideRunFn(rideCum, speed) {
   };
 }
 
+// The trip may have faster buses that are not in the data: the feeds cover Taipei and New
+// Taipei city buses only, so 公路客運 (intercity coaches such as 1813 or 9006, which leave
+// from 基隆轉運站) and Keelung city buses are missing. True when an end is in the Keelung /
+// 瑞芳 area (north of 25.09 N, east of 121.67 E; 汐止 lies south of it) or the trip is long.
+export const COVERAGE = { keelungLat: 25.09, keelungLon: 121.67, longM: 20000 };
+export function coachGap(origin, dest, c = COVERAGE) {
+  const inKeelung = (p) => p && p.lat > c.keelungLat && p.lon > c.keelungLon;
+  if (inKeelung(origin) || inKeelung(dest)) return "keelung";
+  if (origin && dest && distM(origin.lon, origin.lat, dest.lon, dest.lat) >= c.longM) return "long";
+  return null;
+}
+
+// Stops the bus stands at before stop i (i without pass stops, see buildNetwork).
+const haltsBefore = (rd, i) => (rd.halts ? rd.halts[i] : i);
+
+// Dwell per stop passed for a route direction: opts.dwellFn(rd) (see dwellFnFrom), cached per
+// route direction for one planning run, or the fixed default.
+function dwellOfFn(dwellFn, fixed) {
+  if (!dwellFn) return () => fixed;
+  const cache = new Map();
+  return (rd) => {
+    let v = cache.get(rd.id);
+    if (v === undefined) {
+      v = Number(dwellFn(rd));
+      if (!Number.isFinite(v) || v < 0) v = fixed;
+      cache.set(rd.id, v);
+    }
+    return v;
+  };
+}
+
 // Gamma: per-segment speeds. segs: Map "CITY:route_id:go_back:from_stop-to_stop" ->
 // {hours: Map hour -> [speed_kmh, n]} (from stats-data/segments-<CITY>.json, speeds over the
 // straight stop-to-stop distance). Returns a rideCum function for plan(): each segment at
 // its own median speed for `hour` (or the nearest sampled hour with enough samples), others
 // at `fallbackKmh` (also straight-line based). The result keeps how many segments used their
 // own speed, for the note under the results.
-export function segmentRideCum(segs, hour, fallbackKmh, { minN = 3, minKmh = 3, maxKmh = 60, maxHourGap = 3 } = {}) {
+// 12/27: `alt` (optional) is a second Map of the same kind (weekday segments for a weekend
+// trip): a segment missing from `segs` takes its speed from there before the fallback. A
+// segment of longSegM or more without any measured speed rides at least longSegKmh.
+export function segmentRideCum(segs, hour, fallbackKmh, { minN = 3, minKmh = 3, maxKmh = 60, maxHourGap = 3, alt = null, longSegM = DEFAULTS.longSegM, longSegKmh = DEFAULTS.longSegKmh } = {}) {
   const stats = { own: 0, all: 0 };
-  const speedOf = (key) => {
-    const e = segs.get(key);
+  const speedOf = (key) => speedIn(segs, key) ?? (alt ? speedIn(alt, key) : null);
+  const speedIn = (map, key) => {
+    const e = map.get(key);
     if (!e) return null;
     let best = null;
     for (const [h, [v, n]] of e.hours) {
@@ -450,7 +504,8 @@ export function segmentRideCum(segs, hour, fallbackKmh, { minN = 3, minKmh = 3, 
       const v = st[i - 1].stop_id != null && st[i].stop_id != null ? speedOf(`${rd.city}:${rd.route_id}:${rd.go_back}:${st[i - 1].stop_id}-${st[i].stop_id}`) : null;
       stats.all++;
       if (v) stats.own++;
-      c[i] = c[i - 1] + d / (((v ?? fallbackKmh) * 1000) / 3600);
+      const kmh = v ?? (d >= longSegM ? Math.max(fallbackKmh, longSegKmh) : fallbackKmh);
+      c[i] = c[i - 1] + d / ((kmh * 1000) / 3600);
     }
     return c;
   };
@@ -486,7 +541,7 @@ export function indexSegments(json, into = new Map()) {
 // Gamma: how long a trip takes when it is slow (analysis/trip-range.json, the slowest tenth
 // of the sampled rides and waits). The json -> {ride, rideCity, wait} Maps; bad rows skipped.
 export function indexTripRange(json) {
-  const out = { ride: new Map(), rideCity: new Map(), wait: new Map() };
+  const out = { ride: new Map(), rideCity: new Map(), wait: new Map(), dwell: new Map(), dwellCity: new Map() };
   const cols = json?.columns ?? {};
   const rows = (name) => {
     const c = cols[name];
@@ -512,7 +567,41 @@ export function indexTripRange(json) {
     const s = Number(x.slow_s);
     if (s > 0 && s < 4 * 3600) out.wait.set(`${x.city}:${x.route_id}:${x.go_back}:${x.period}`, s);
   }
+  // Measured dwell per stop passed (mean of the stops' median dwells, analysis since 12/27).
+  const dwellOk = (v) => Number.isFinite(v) && v >= 0 && v <= 120;
+  // kind: weekday, weekend or all (both day types).
+  for (const x of rows("dwell")) {
+    const v = Number(x.dwell_s);
+    if (dwellOk(v)) out.dwell.set(`${x.city}:${x.route_id}:${x.go_back}:${x.kind ?? "all"}:${x.period}`, v);
+  }
+  for (const x of rows("dwell_city")) {
+    const v = Number(x.dwell_s);
+    if (dwellOk(v)) out.dwellCity.set(`${x.city}:${x.kind ?? "all"}:${x.period}`, v);
+  }
   return out;
+}
+
+// Seconds a bus stands at each stop it passes, per route direction, from trip-range.json:
+// the route direction's own measured dwell for the day type and window (or for both day
+// types), else its city's, else the fixed DEFAULTS.dwellSec (the planner's old rule, kept
+// while the file has no dwell). These are the times between the feed's arrival and
+// departure events, which also hold the slowing down and pulling out that the segment
+// speeds leave out, so the two together add up to the measured ride.
+export function dwellFnFrom(range, period, holiday = false, fallback = DEFAULTS.dwellSec) {
+  if (!range?.dwell || !range?.dwellCity || (!range.dwell.size && !range.dwellCity.size)) return null;
+  const kind = holiday ? "weekend" : "weekday";
+  return (rd) => {
+    const r = `${rd.city}:${rd.route_id}:${rd.go_back}`;
+    return (
+      range.dwell.get(`${r}:${kind}:${period}`) ??
+      range.dwell.get(`${r}:all:${period}`) ??
+      range.dwellCity.get(`${rd.city}:${kind}:${period}`) ??
+      range.dwellCity.get(`${rd.city}:${kind}:all`) ??
+      range.dwellCity.get(`${rd.city}:all:${period}`) ??
+      range.dwellCity.get(`${rd.city}:all:all`) ??
+      fallback
+    );
+  };
 }
 
 // Minutes after midnight -> the sampling window whose numbers stand for that time of day.
@@ -554,6 +643,7 @@ export function slowTotal(opt, range, period) {
 //            against first/last bus and waits come from the headway (gamma)
 //     waitFn(rd, stop, {legIndex, arriveSec, idx}) -> seconds | {sec, live, kind, headwaySec}
 //            | null (not running)    default: scheduledWait() with opts.clock
+//     dwellFn(rd) -> seconds a bus stands at each stop it passes (default: dwellSec)
 // Returns {status, options, originMissing, destMissing, near, directWalkM, directWalkSec}
 // status: "ok" | "walk" (only the walk-only option) | "no-stops" | "none" | "same"
 // Options are in recommended order (a transfer counts transferPenaltySec extra); the one
@@ -616,10 +706,12 @@ export function plan(net, origin, dest, opts = {}) {
   // Bus: distance over the speed plus a dwell per intermediate stop; metro: the timetable.
   // Gamma: with opts.rideCum, a bus rides each segment at that segment's own speed.
   const run = rideRunFn(opts.rideCum, speed);
-  const rideSec = (rd, b, a) => (rd.mrt ? rd.arr[a] - rd.dep[b] : run(rd, a) - run(rd, b) + o.dwellSec * (a - b - 1));
+  const dwell = dwellOfFn(opts.dwellFn, o.dwellSec);
+  const rideSec = (rd, b, a) =>
+    rd.mrt ? rd.arr[a] - rd.dep[b] : run(rd, a) - run(rd, b) + dwell(rd) * (haltsBefore(rd, a) - haltsBefore(rd, b) - 1);
   // Ride time as "arrival at a" minus "departure from b", for the two-transfer scan.
-  const arrRel = (rd, i) => (rd.mrt ? rd.arr[i] : run(rd, i) + o.dwellSec * i);
-  const depRel = (rd, i) => (rd.mrt ? rd.dep[i] : run(rd, i) + o.dwellSec * (i + 1));
+  const arrRel = (rd, i) => (rd.mrt ? rd.arr[i] : run(rd, i) + dwell(rd) * haltsBefore(rd, i));
+  const depRel = (rd, i) => (rd.mrt ? rd.dep[i] : run(rd, i) + dwell(rd) * (haltsBefore(rd, i) + 1));
   const enter = (rd) => enterSec(rd, o);
   const exit = (rd) => exitSec(rd, o);
   const xferSec = (rd1, x, rd2, y, d) => transferSecFor(rd1, x, rd2, y, d, o);
@@ -755,6 +847,7 @@ export function plan(net, origin, dest, opts = {}) {
       const wait1 = waitAt(rd1, b.idx, 0, w1);
       if (!wait1) continue;
       for (let x = b.idx + 1; x <= last; x++) {
+        if (rd1.pass?.[x]) continue;
         const sx = rd1.stops[x];
         const t1 = w1 + wait1.sec + rideSec(rd1, b.idx, x);
         const lk = `${rd1.mrt ? "M" : "B"}${sx.lon},${sx.lat}`;
@@ -829,6 +922,7 @@ export function plan(net, origin, dest, opts = {}) {
       for (const a of alights) {
         const tail = exit(rd3) + walkSecFor(a.d, o);
         for (let y = Math.max(0, a.idx - o.maxDownstream); y < a.idx; y++) {
+          if (rd3.pass?.[y]) continue;
           const w = waitAt(rd3, y, 2, estArrive);
           if (!w) continue;
           const rem = w.sec + rideSec(rd3, y, a.idx) + tail;
@@ -1137,9 +1231,10 @@ export function reachable(net, origin, opts = {}) {
   const maxSec = opts.maxSec ?? 2700;
   const speed = o.speedKmh / 3.6;
   const run = rideRunFn(opts.rideCum, speed);
+  const dwell = dwellOfFn(opts.dwellFn, o.dwellSec);
   const waitFn = opts.waitFn ?? ((rd, _s, { arriveSec, idx }) => scheduledWait(rd, idx, arriveSec, o.clock, o));
-  const arrRel = (rd, i) => (rd.mrt ? rd.arr[i] : run(rd, i) + o.dwellSec * i);
-  const depRel = (rd, i) => (rd.mrt ? rd.dep[i] : run(rd, i) + o.dwellSec * (i + 1));
+  const arrRel = (rd, i) => (rd.mrt ? rd.arr[i] : run(rd, i) + dwell(rd) * haltsBefore(rd, i));
+  const depRel = (rd, i) => (rd.mrt ? rd.dep[i] : run(rd, i) + dwell(rd) * (haltsBefore(rd, i) + 1));
   const board = net.rds.map((rd) => new Float64Array(rd.stops.length).fill(Infinity));
   const ride = net.rds.map((rd) => new Float64Array(rd.stops.length).fill(Infinity));
   let marked = new Map(); // rd id -> smallest marked stop index this round
@@ -1187,6 +1282,7 @@ export function reachable(net, origin, opts = {}) {
       const rdId = improved[k];
       const x = improved[k + 1];
       const rd = net.rds[rdId];
+      if (rd.pass?.[x]) continue;
       const s = rd.stops[x];
       const t = ride[rdId][x];
       for (const n of transferStops(net, s.lon, s.lat, !!rd.mrt, o)) {
@@ -1209,6 +1305,7 @@ export function reachable(net, origin, opts = {}) {
   };
   net.rds.forEach((rd, rdId) => {
     rd.stops.forEach((s, i) => {
+      if (rd.pass?.[i]) return;
       const t = ride[rdId][i] + exitSec(rd, o);
       if (t <= maxSec) put(s.lon, s.lat, t);
     });
