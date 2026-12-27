@@ -22,6 +22,9 @@ import {
   isochroneCells,
   segmentRideCum,
   indexSegments,
+  indexTripRange,
+  dwellFnFrom,
+  periodOfMin,
   distM,
   DEFAULTS,
 } from "../web-gamma/planner.js";
@@ -118,7 +121,7 @@ export function gridOrigins(points, gridM, nearM) {
 export function accessCells(net, origins, opts) {
   const maxSec = opts.minutes * 60;
   return origins.map((origin) => {
-    const r = reachable(net, origin, { clock: opts.clock, rideCum: opts.rideCum, speedKmh: opts.speedKmh, maxSec });
+    const r = reachable(net, origin, { clock: opts.clock, rideCum: opts.rideCum, dwellFn: opts.dwellFn, speedKmh: opts.speedKmh, maxSec });
     const iso = isochroneCells(origin, r.points, [maxSec], { cellM: opts.cellM });
     const cells = iso.bands.reduce((s, b) => s + b.cells, 0);
     return [
@@ -171,10 +174,16 @@ async function main() {
   const speedKmh = DEFAULTS.speedKmh;
   const rideCum = segs.size ? segmentRideCum(segs, Math.floor(ACCESS.clock.min / 60), speedKmh / DEFAULTS.rideDetour) : undefined;
   if (!segs.size) notes.push("沒有站間實測車速，乘車用平均時速");
+  // 12/27: measured dwell at the stops passed (analysis/trip-range.json), as on the page.
+  const tr = join(site, "analysis", "trip-range.json");
+  const dwellFn = existsSync(tr)
+    ? dwellFnFrom(indexTripRange(JSON.parse(readFileSync(tr, "utf8"))), periodOfMin(ACCESS.clock.min), !!ACCESS.clock.holiday) ?? undefined
+    : undefined;
+  if (!dwellFn) notes.push(`沒有實測停站時間，每站停 ${DEFAULTS.dwellSec} 秒`);
   const stops = net.rds.flatMap((rd) => rd.stops);
   const origins = gridOrigins(stops, ACCESS.gridM, ACCESS.nearStopM);
   const t0 = Date.now();
-  const cells = accessCells(net, origins, { ...ACCESS, rideCum, speedKmh });
+  const cells = accessCells(net, origins, { ...ACCESS, rideCum, dwellFn, speedKmh });
   const out = {
     version: 1,
     generated_at: new Date().toISOString().replace(/\.\d+Z$/, "Z"),

@@ -16,6 +16,8 @@ import {
   reachable,
   isochroneCells,
   indexTripRange,
+  dwellFnFrom,
+  coachGap,
   periodOfMin,
   slowTotal,
   accessFeatures,
@@ -375,11 +377,24 @@ export function initPlanner(ctx) {
     }
     return S.segLoad.get(dir);
   }
+  // 12/27: a weekend trip also reads the weekday segments, for the segments that the smaller
+  // weekend sampling has no speed for (alt), before the citywide average.
   async function loadSegments(clock) {
     const order = clock.holiday ? ["stats-data-weekend", "stats-data", "stats-data-sample"] : ["stats-data", "stats-data-sample"];
-    for (const dir of order) {
+    for (const [i, dir] of order.entries()) {
       const m = await loadSegmentsFrom(dir);
-      if (m.size) return { segs: m, weekend: dir.endsWith("weekend") };
+      if (!m.size) continue;
+      let alt = null;
+      if (dir.endsWith("weekend")) {
+        for (const next of order.slice(i + 1)) {
+          const n = await loadSegmentsFrom(next);
+          if (n.size) {
+            alt = n;
+            break;
+          }
+        }
+      }
+      return { segs: m, alt, weekend: dir.endsWith("weekend") };
     }
     return null;
   }
@@ -398,8 +413,10 @@ export function initPlanner(ctx) {
     // distances already include the rideDetour factor: scale it so it is not counted twice.
     const speedKmh = speed ? speed.kmh * DEFAULTS.rideDetour : DEFAULTS.speedKmh;
     const hour = Math.floor(clock.min / 60) % 24;
-    const rideCum = seg ? segmentRideCum(seg.segs, hour, speedKmh / DEFAULTS.rideDetour) : undefined;
-    return { speed, speedKmh, rideCum, segs: seg?.segs ?? null, range };
+    const rideCum = seg ? segmentRideCum(seg.segs, hour, speedKmh / DEFAULTS.rideDetour, { alt: seg.alt }) : undefined;
+    // Measured dwell at the stops passed (trip-range.json), else the fixed 20 s per stop.
+    const dwellFn = dwellFnFrom(range, periodOfMin(clock.min), clock.holiday);
+    return { speed, speedKmh, rideCum, dwellFn, segs: seg?.segs ?? null, range };
   }
   // Share of the shown bus segments that rode at their own measured speed.
   function segShare(opts, model) {
@@ -572,7 +589,7 @@ export function initPlanner(ctx) {
     if (my !== S.token) return;
     const { speedKmh } = model;
     // Gamma: buses ride each segment at its own measured speed where there is one.
-    const common = { speedKmh, clock: dep.clock, maxOptions: 10, rideCum: model.rideCum };
+    const common = { speedKmh, clock: dep.clock, maxOptions: 10, rideCum: model.rideCum, dwellFn: model.dwellFn ?? undefined };
     const { o, d } = S.pts;
     await nextFrame();
     if (my !== S.token) return;
@@ -628,7 +645,7 @@ export function initPlanner(ctx) {
     await nextFrame();
     if (my !== S.token) return;
     const origin = S.pts.o;
-    const r = reachable(net, origin, { speedKmh: model.speedKmh, clock: dep.clock, rideCum: model.rideCum, maxSec: ISO_BANDS.at(-1) });
+    const r = reachable(net, origin, { speedKmh: model.speedKmh, clock: dep.clock, rideCum: model.rideCum, dwellFn: model.dwellFn ?? undefined, maxSec: ISO_BANDS.at(-1) });
     const iso = isochroneCells(origin, r.points, ISO_BANDS);
     const km2 = (cells) => (cells * iso.cellM * iso.cellM) / 1e6;
     let cum = 0;
@@ -745,7 +762,19 @@ export function initPlanner(ctx) {
     } else if (r.status === "walk") {
       lines.push(`直接走路比搭車快（約 ${minutes(r.directWalkSec)} 分）`);
     }
-    setMsg(lines.join("；"), opts.length && !lines.length ? "" : "warn");
+    // Intercity coaches and Keelung city buses are not in the data: say so where they matter.
+    const gap = r.status === "same" ? null : coachGap(S.pts.o, S.pts.d);
+    const gapLine = gap === "keelung"
+      ? "這裡沒有公路客運（例如 1813、9006）和基隆市公車的資料，基隆一帶出發或抵達時，實際可能有更快的走法"
+      : gap === "long"
+      ? "這裡沒有公路客運（國道客運）的資料，長距離跨區時實際可能有更快的走法"
+      : "";
+    if (lines.length) {
+      if (gapLine) lines.push(gapLine);
+      setMsg(lines.join("；"), "warn");
+    } else {
+      setMsg(gapLine, gapLine ? "info" : "");
+    }
     // Gamma: one line on when the trip starts and whether live arrivals are in, then the cards.
     const transit = opts.some((x) => !x.walkOnly);
     const status = !transit
@@ -773,6 +802,11 @@ export function initPlanner(ctx) {
             : "這些路段沒有足夠的實測車速，全程用平均車速",
         );
       }
+      parts.push(
+        model.dwellFn
+          ? "每經過一站另加該路線實測的停站時間（沒有資料的用同城市平均；國道上不停靠的虛擬站不算）"
+          : `每經過一站另加 ${DEFAULTS.dwellSec} 秒停站時間`,
+      );
       parts.push("候車時間依各路線公告的首末班和班距估算");
       if (S.range && opts.some((x) => slowOf(x))) {
         parts.push(`「慢的時候」是近 ${S.range.days} 天取樣中較慢的一成情況：公車乘車時間用同路線（沒有資料的用同城市）實測的塞車倍數，候車用實際班距算的等車時間`);
