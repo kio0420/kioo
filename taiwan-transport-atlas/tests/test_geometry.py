@@ -79,6 +79,18 @@ def test_qing_length_matches_source():
     assert length(sum((LINES[f"trunk-qing-{s}"] for s in QING), [])) == pytest.approx(96, abs=3)
 
 
+# S0013 第15–16、24、40、45頁引《臺灣鐵道史》：各站離基隆海岸的（哩, 鎖）
+MILEPOSTS = [(0, 45), (3, 75), (9, 4), (14, 63), (19, 26), (28, 6), (34, 76), (41, 34)]
+
+
+@pytest.mark.parametrize("i", range(len(MILEPOSTS) - 1))
+def test_qing_segments_match_recorded_mileposts(i):
+    (m1, c1), (m2, c2) = MILEPOSTS[i : i + 2]
+    recorded = (m2 - m1 + (c2 - c1) / 80) * 1.60935
+    # 八堵—水返腳短約一成二：舊線的彎道位置查不到
+    assert length(LINES[f"trunk-qing-{QING[i]}"]) == pytest.approx(recorded, rel=0.13 if i == 1 else 0.07)
+
+
 def test_grade_a_vertices_come_from_the_official_file():
     official = set()
     for f in json.loads((DATA / "ogdl/tra-lines.geojson").read_text(encoding="utf-8"))["features"]:
