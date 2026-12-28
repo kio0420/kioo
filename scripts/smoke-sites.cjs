@@ -1057,16 +1057,25 @@ async function main() {
   await amlShot('atlas');
   clean(p, 'aml-sandbox');
 
-  // ---- 台灣交通百年地圖 (placeholder page): heading shows
-  p = await page();
-  await p.goto(base + 'taiwan-transport-atlas/');
-  await p.waitForSelector('#app h1');
-  check((await p.innerText('#app h1')) === '台灣交通百年互動地圖', 'taiwan-transport-atlas: heading shows the title');
-  clean(p, 'taiwan-transport-atlas');
-
   // ---- mod workbench: mini demo data, the 1949 example project, map colours and tools, zip export
   // (its map is WebGL2; headless Chromium needs SwiftShader for that)
   const glBrowser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  // ---- 台灣交通百年地圖: map, timeline, panel and shareable address (WebGL2, so it uses glBrowser too)
+  p = await page(glBrowser);
+  await p.goto(base + 'taiwan-transport-atlas/#year=1902&seg=trunk-qing-yangmei-hsinchu');
+  await p.waitForSelector('#map canvas');
+  check((await p.innerText('#panel h2')) === '楊梅—新竹', 'taiwan-transport-atlas: the address opens a segment');
+  check(/已消失/.test(await p.innerText('#panel .status')), 'taiwan-transport-atlas: the 1893 line is gone in 1902');
+  await p.fill('.track input', '1893');
+  await p.waitForFunction(() => /營運中・年份有爭議/.test(document.querySelector('#panel .status').textContent));
+  await p.waitForFunction(() => location.hash.includes('year=1893'));
+  check(true, 'taiwan-transport-atlas: moving the timeline updates the status and the address');
+  await p.click('#tab-1');
+  check((await p.locator('#tabpanel-1 h4').count()) === 6, 'taiwan-transport-atlas: the policy file shows six fields');
+  await p.locator('#tabpanel-1 .cite').first().click();
+  check(await p.isVisible('#tabpanel-2 li:focus a'), 'taiwan-transport-atlas: a citation opens its source');
+  clean(p, 'taiwan-transport-atlas');
+
   p = await page(glBrowser);
   await p.setViewportSize({ width: 1400, height: 900 });
   await p.goto(base + 'mod-workbench/');

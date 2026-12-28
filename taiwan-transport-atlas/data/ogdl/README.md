@@ -10,6 +10,13 @@
 | `tra-stations.geojson` | 已產生 | 臺鐵車站，268 筆，WGS84（EPSG:4326） |
 | `tra-lines.geojson` | 已產生 | 鐵路線，980 筆、約 1,628 公里，WGS84 |
 | `trunk-south-*.geojson`、`coast-*.geojson` | 已產生 | 7 個沿線未見改線的線段，由 `etl/cut_lines.py` 從 `tra-lines.geojson` 切出（A 級） |
+| `basemap.geojson` | 已產生 | 網頁底圖：現代海岸線（本島，簡化到約 100 公尺）與 16 個現代地名，由 `etl/build_basemap.py` 產生 |
+
+## 來源：海岸線
+
+- [taiwan-atlas](https://github.com/dkaoster/taiwan-atlas) 2021.9.20 的 `nation-10t.json`（MIT），源自內政部國土測繪中心[直轄市、縣市界線（7442）](https://data.gov.tw/dataset/7442)
+- 檔案 sha256：`29f3cafbb3f6f6aab2e15aef7bd71d11f7e9bab3da172f18d1bd23530fe4f902`
+- 2026-12-28 直接向 7442 的下載點取檔時被拒（403），所以改用這個整理版
 
 ## 來源：臺鐵車站
 

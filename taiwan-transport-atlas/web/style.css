@@ -1,29 +1,560 @@
 :root {
   color-scheme: light dark;
-  font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", sans-serif;
-  line-height: 1.6;
+  --paper: #fff;
+  --ink: #20272e;
+  --soft: #56616b;
+  --rule: #ccd2d6;
+  --sea: #dbe5ea;
+  --land: #f7f5ef;
+  --shore: #a9b4ba;
+  --rail: #1f5fa8;
+  --build: #c2560c;
+  --gone: #7d868d;
+  --mark: #f3cf62;
+  font: 16px/1.6 system-ui, -apple-system, "Noto Sans TC", "PingFang TC", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1a1e22;
+    --ink: #e6e9eb;
+    --soft: #a7b0b7;
+    --rule: #3c444b;
+    --sea: #14181b;
+    --land: #23282d;
+    --shore: #4e5961;
+    --rail: #4a90d9;
+    --build: #d4702a;
+    --gone: #8a949b;
+    --mark: #6b5718;
+  }
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overscroll-behavior: none;
 }
 
 body {
-  margin: 0;
-  padding: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--build);
+  outline-offset: 1px;
+}
+
+#panel:focus {
+  outline: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+header {
+  padding: 0.4rem 1rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 h1 {
-  font-size: 1.5rem;
-  margin: 0.5rem 0;
+  font-size: 1.1rem;
+  margin: 0;
 }
 
-p {
-  margin: 0.5rem 0;
+header p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.75rem;
 }
 
-@media (min-width: 600px) {
-  body {
-    padding: 2rem;
+main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mapwrap {
+  isolation: isolate; /* 地圖按鈕不可蓋過抽屜 */
+}
+
+.mapwrap,
+#map {
+  position: absolute;
+  inset: 0;
+}
+
+.nomap {
+  padding: 4rem 1.5rem;
+}
+
+.place {
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 2px var(--land), 0 0 2px var(--land), 0 0 4px var(--land);
+}
+
+.flag {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+button.flag {
+  cursor: pointer;
+}
+
+.legend {
+  position: absolute;
+  top: 86px;
+  left: 10px;
+  max-width: 15rem;
+  padding: 0 0.75rem;
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--rule);
+  font-size: 0.875rem;
+}
+
+.legend summary,
+.legend label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.legend ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.9rem;
+}
+
+.key {
+  width: 34px;
+  height: 0;
+  border-top: 4px solid var(--rail);
+}
+
+.key.uncertain {
+  border-top-style: dashed;
+}
+
+.key.construction {
+  height: 4px;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--build) 0 4px, transparent 4px 8px);
+}
+
+.key.planned {
+  border-top: 4px dotted var(--ink);
+}
+
+.key.gone {
+  border-top: 2px dashed var(--gone);
+}
+
+/* 手機：抽屜 */
+.sheet {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  height: 48px;
+  max-height: 100%;
+  min-height: 48px;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  border-radius: 12px 12px 0 0;
+}
+
+.sheet[data-state="mid"] {
+  height: 52%;
+}
+
+.sheet[data-state="high"] {
+  height: 94%;
+}
+
+.sheet[data-state="low"]:not([style*="height"]) #panel {
+  visibility: hidden;
+}
+
+.grip {
+  flex: none;
+  min-height: 47px;
+  padding: 10px 1rem 0;
+  border: 0;
+  background: linear-gradient(var(--soft), var(--soft)) center 7px / 40px 4px no-repeat;
+  font-weight: 600;
+  touch-action: none;
+  cursor: grab;
+}
+
+#panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 1rem 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+#panel h2 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+#panel h3 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1.0625rem;
+}
+
+#panel h4 {
+  margin: 1.1rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+#panel p {
+  margin: 0.25rem 0;
+}
+
+#panel ul,
+#panel ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+#panel li {
+  margin-bottom: 0.5rem;
+}
+
+#panel .rows,
+#panel .happened,
+#panel .events,
+#panel .sources {
+  list-style: none;
+  padding: 0;
+}
+
+#panel .rows li {
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+#panel .events > li,
+#panel .sources > li {
+  margin: 0;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:hover span:first-child {
+  text-decoration: underline;
+}
+
+.note,
+.status {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.status[data-status="operating"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.link,
+.cite {
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: var(--rail);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cite {
+  padding: 0.2rem 0.15rem;
+  font-size: 0.8125rem;
+}
+
+a {
+  color: var(--rail);
+}
+
+.tabs {
+  position: sticky;
+  top: 0;
+  display: flex;
+  margin: 0.5rem 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.tabs button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+  border-color: var(--rail);
+  font-weight: 700;
+}
+
+.sources li:focus {
+  outline: 3px solid var(--build);
+  outline-offset: -3px;
+}
+
+summary {
+  min-height: 44px;
+  line-height: 44px;
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.15rem 1.5rem 0.15rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+}
+
+/* 手機的抽屜把手已經寫了名稱 */
+@media (max-width: 799px) {
+  #panel .title {
+    position: absolute;
+    clip-path: inset(50%);
+    margin: 0;
   }
 
-  h1 {
-    font-size: 2rem;
+  .bars {
+    height: 32px !important;
+  }
+}
+
+/* 時間軸 */
+.time {
+  padding: 0.5rem 1rem calc(0.4rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+}
+
+.now {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.now p {
+  margin: 0;
+}
+
+.now strong {
+  margin-right: 0.6rem;
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.play {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  height: 44px;
+  margin-top: 0.25rem;
+}
+
+.bars span {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  cursor: pointer;
+}
+
+.bars i {
+  flex: 1;
+  margin: 0 1px;
+  border-radius: 2px 2px 0 0;
+  background: var(--rail);
+  opacity: 0.45;
+}
+
+.bars .on i,
+.bars span:hover i {
+  opacity: 1;
+}
+
+/* 讓滑桿圓鈕中心對齊各年長條的中心（36 年、圓鈕 24px） */
+.time input[type="range"] {
+  --edge: calc(100% / 72 - 12px);
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: calc(100% - 2 * var(--edge));
+  height: 32px;
+  margin: 0 var(--edge);
+  background: linear-gradient(var(--rule), var(--rule)) center / 100% 4px no-repeat;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.time input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: var(--rail);
+  box-shadow: 0 0 0 1px var(--rail);
+}
+
+.time input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: var(--rail);
+  box-shadow: 0 0 0 1px var(--rail);
+}
+
+/* 清領 1887–1894 共 8 年，日治 1895–1922 共 28 年 */
+.eras {
+  display: flex;
+  color: var(--soft);
+  font-size: 0.8125rem;
+}
+
+.eras span {
+  flex: 8;
+  padding-left: 0.4rem;
+  border-left: 1px solid var(--soft);
+}
+
+.eras span + span {
+  flex: 28;
+}
+
+/* MapLibre 控制鈕跟著深淺色 */
+.maplibregl-ctrl.maplibregl-ctrl-group button {
+  width: 36px;
+  height: 36px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .maplibregl-ctrl-group {
+    filter: invert(0.88) hue-rotate(180deg);
+  }
+}
+
+@media (min-width: 800px) {
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  main {
+    display: flex;
+  }
+
+  .mapwrap {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sheet,
+  .sheet[data-state] {
+    position: static;
+    width: 380px;
+    height: auto !important;
+    border: 0;
+    border-left: 1px solid var(--rule);
+    border-radius: 0;
+  }
+
+  .sheet[data-state] #panel {
+    visibility: visible !important;
+  }
+
+  .grip {
+    display: none;
   }
 }
