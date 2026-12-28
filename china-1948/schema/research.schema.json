@@ -1,0 +1,61 @@
+{
+  "title": "1948 抉擇 史料檔（research/*.json）",
+  "description": "欄位說明見 research/SCHEMA.md。查不到的值填 null，但欄位不能省。",
+  "type": "object",
+  "required": ["sources", "claims"],
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "title", "author", "author_relation", "written_year", "published_year", "stance", "source_type", "url", "accessed", "language", "notes"],
+        "additionalProperties": false,
+        "properties": {
+          "source_id": { "type": "string", "pattern": "^S-[A-Z]{2}-\\d{3}$" },
+          "title": { "type": "string", "minLength": 1 },
+          "author": { "type": ["string", "null"] },
+          "author_relation": { "type": ["string", "null"] },
+          "written_year": { "type": ["integer", "null"], "minimum": 1900, "maximum": 2100 },
+          "published_year": { "type": ["integer", "null"], "minimum": 1900, "maximum": 2100 },
+          "stance": { "type": "string", "enum": ["roc", "prc", "third_party"] },
+          "source_type": { "type": "string", "enum": ["official_history", "memoir", "periodical", "academic", "news", "archive", "encyclopedia", "other"] },
+          "url": { "type": ["string", "null"], "pattern": "^https?://" },
+          "accessed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "language": { "type": "string", "minLength": 1 },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "topic", "subject", "date_start", "date_end", "value", "value_max", "unit", "statement", "source_id", "locator", "excerpt", "names", "conflicts_with"],
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": { "type": "string", "pattern": "^C-[A-Z]{2}-\\d{3}$" },
+          "topic": { "type": "string", "enum": ["timeline", "strength", "loss", "civilian", "logistics", "intelligence", "decision", "naming"] },
+          "subject": { "type": "string", "minLength": 1 },
+          "date_start": { "type": ["string", "null"], "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" },
+          "date_end": { "type": ["string", "null"], "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" },
+          "value": { "type": ["number", "null"] },
+          "value_max": { "type": ["number", "null"] },
+          "unit": { "type": ["string", "null"] },
+          "statement": { "type": "string", "minLength": 1 },
+          "source_id": { "type": "string", "pattern": "^S-[A-Z]{2}-\\d{3}$" },
+          "locator": { "type": ["string", "null"] },
+          "excerpt": { "type": ["string", "null"] },
+          "names": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": { "roc": { "type": ["string", "null"] }, "prc": { "type": ["string", "null"] }, "third_party": { "type": ["string", "null"] } }
+          },
+          "conflicts_with": { "type": "array", "items": { "type": "string", "pattern": "^C-[A-Z]{2}-\\d{3}$" } }
+        }
+      }
+    }
+  }
+}

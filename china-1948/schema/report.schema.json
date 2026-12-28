@@ -1,0 +1,39 @@
+{
+  "title": "1948 抉擇 戰報（RULES.md 5.2）",
+  "description": "遊戲產生的戰報都是虛構的，fictional 必須是 true。bias 與 truth_ref 只給裁判與真實檔案，介面層讀不到。",
+  "type": "object",
+  "required": ["id", "from", "sent_turn", "arrives_turn", "claims", "bias", "truth_ref", "fictional"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^R-" },
+    "from": { "type": "string", "minLength": 1 },
+    "sent_turn": { "type": "integer", "minimum": 1 },
+    "arrives_turn": { "type": "integer", "minimum": 2 },
+    "claims": {
+      "type": "object",
+      "required": ["own_strength", "own_losses", "lost_nodes", "enemy_strength", "situation", "ammo_request", "orders_executed", "civil"],
+      "additionalProperties": false,
+      "properties": {
+        "own_strength": { "type": "number", "minimum": 0 },
+        "own_losses": { "type": "number", "minimum": 0 },
+        "lost_nodes": { "type": "array", "items": { "type": "string" } },
+        "enemy_strength": { "type": "number", "minimum": 0 },
+        "situation": { "type": "string", "enum": ["穩定", "吃緊", "危急", "失陷"] },
+        "ammo_request": { "type": "number", "minimum": 0 },
+        "orders_executed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["order_id", "claimed"],
+            "additionalProperties": false,
+            "properties": { "order_id": { "type": "string" }, "claimed": { "type": "string", "enum": ["完整", "部分", "變更", "拖延"] } }
+          }
+        },
+        "civil": { "type": ["string", "null"] }
+      }
+    },
+    "bias": { "type": "string", "enum": ["honest", "optimistic", "alarmist"] },
+    "truth_ref": { "type": "string", "pattern": "^state@turn\\d+$" },
+    "fictional": { "type": "boolean", "enum": [true] }
+  }
+}

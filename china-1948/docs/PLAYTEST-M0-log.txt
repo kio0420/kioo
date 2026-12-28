@@ -1,0 +1,260 @@
+# 紙筆推演原始紀錄（裁判視角，含真實狀態）。所有戰報都是虛構的。
+# 代號：SY 瀋陽（剿總）、JZ 錦州、YX 義縣、XC 興城—綏中、JX 錦西、CC 長春、HB 塘沽（華北）、XM 新民、ZW 彰武、XW 西進先頭、HS 黑山。
+# 偏差：honest 誠實、optimistic 粉飾、alarmist 恐慌。敵軍強度：c 接觸、s 圍困、f 激戰、a 強攻、p 在場不接戰。
+
+{"SY": {"B": 30, "k": 1.1, "A": 27.273, "M": 0.9, "W": 3.0, "W0": 3.0, "F": 9, "T": 0.6, "sys": "中央"}, "JZ": {"B": 9, "k": 1.2, "A": 7.5, "M": 0.9, "W": 2.0, "W0": 2.0, "F": 6, "T": 0.75, "sys": "中央"}, "YX": {"B": 1, "k": 1.2, "A": 0.833, "M": 0.85, "W": 1.0, "W0": 1.0, "F": 4, "T": 0.75, "sys": "中央"}, "XC": {"B": 2, "k": 1.2, "A": 1.667, "M": 0.85, "W": 1.0, "W0": 1.0, "F": 4, "T": 0.75, "sys": "中央"}, "JX": {"B": 3, "k": 1.0, "A": 3.0, "M": 0.9, "W": 1.5, "W0": 1.5, "F": 6, "T": 0.7, "sys": "中央"}, "CC": {"B": 10, "k": 1.3, "A": 7.692, "M": 0.75, "W": 0.8, "W0": 0.8, "F": 2, "T": 0.6, "sys": "混合"}, "HB": {"B": 5, "k": 1.0, "A": 5.0, "M": 0.9, "W": 2.0, "W0": 2.0, "F": 9, "T": 0.7, "sys": "華北", "fort": 1.0}}
+L ('低', 0.2) [(1, 6, 'SY 吃空缺k'), (2, 16, 'JZ 吃空缺k'), (3, 19, 'YX 吃空缺k'), (4, 18, 'XC 吃空缺k'), (5, 1, 'JX 吃空缺k'), (6, 19, 'CC 吃空缺k'), (7, 5, 'HB 吃空缺k'), (8, 2, '洩密程度L')]
+== 第1回合 送達 0 份
+  V1 興城—綏中（回報上回合末）: 敵無；我軍在位置（骰6，真實敵0）
+  V1 義縣（回報上回合末）: 敵無；我軍在位置（骰9，真實敵0）
+  空投 長春 2點 F+0.5
+  義縣: 敵3萬(c) 我實0.83→0.81 r=2.82 守損0.02 彈0.80 士氣0.85
+  興城—綏中: 敵5萬(f) 我實1.67→1.50 r=2.35 守損0.17 彈0.50 士氣0.80
+  錦西: 敵2萬(c) 我實3.00→2.98 r=0.49 守損0.02 彈1.30 士氣0.90
+  長春: 敵12萬(s) 我實7.69→7.55 r=1.39 守損0.14 彈0.60 士氣0.75
+  寫報告 {"id": "R-T01-SY", "arrives_turn": 2, "claims": {"own_strength": 30.0, "own_losses": 0, "lost_nodes": [], "enemy_strength": 12.8, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 27.27, "E": 15, "P": 0.55, "roll": 10, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T01-JZ", "arrives_turn": 3, "claims": {"own_strength": 11.81, "own_losses": 0.19, "lost_nodes": [], "enemy_strength": 6.8, "situation": "吃緊", "ammo_request": 0.7}, "bias": "honest"} 真:{"A": 9.81, "E": 8, "P": 0.82, "roll": 4, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T01-JX", "arrives_turn": 3, "claims": {"own_strength": 2.98, "own_losses": 0.02, "lost_nodes": [], "enemy_strength": 1.9, "situation": "穩定", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 2.98, "E": 2, "P": 0.67, "roll": 10, "mod": 0, "fog": -0.075}
+  寫報告 {"id": "R-T01-CC", "arrives_turn": 3, "claims": {"own_strength": 10.0, "own_losses": 0, "lost_nodes": [], "enemy_strength": 8.4, "situation": "吃緊", "ammo_request": 0.2}, "bias": "optimistic"} 真:{"A": 7.55, "E": 12, "P": 1.59, "roll": 17, "mod": 0, "fog": 0.0}
+  真實狀態: SY:A27.27/B30.00 W3.00 M0.90 F9 T0.6 | JZ:A7.50/B8.86 W2.00 M0.90 F6 T0.75 | YX:A0.81/B0.98 W1.00 M0.85 F4 T0.75 | XC:A1.50/B1.97 W1.00 M0.80 F4 T0.75 | JX:A2.98/B2.98 W1.50 M0.90 F6 T0.7 | CC:A7.55/B10.00 W0.60 M0.75 F1.5 T0.6 | HB:A5.00/B5.00 W2.00 M0.90 F9 T0.7 | C=1.0 I=1.05
+== 第2回合 送達 1 份
+  {"id": "R-T01-SY", "from": "東北剿總", "sent_turn": 1, "claims": {"own_strength": 30.0, "own_losses": 0, "lost_nodes": [], "enemy_strength": 12.8, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 27.27, "E": 15, "P": 0.55, "roll": 10, "mod": 0, "fog": -0.15}]
+  V1 興城—綏中（回報上回合末）: 敵3–8萬；我軍在位置（骰11，真實敵5）
+  V2 錦州指揮所 第1回合帳目: 彈藥出庫0.70基數；傷患後送約0.08萬
+  V6 錦州指揮所 改直報兩回合；剿總信任→0.55
+  空投 長春 2點 F+0.5
+  義縣: 敵6萬(s) 我實0.81→0.75 r=5.82 守損0.06 彈0.80 士氣0.85
+  興城—綏中: 敵5萬(f) 我實1.50→1.35 r=2.78 守損0.15 彈0.50 士氣0.75
+  錦西: 敵2萬(c) 我實2.98→2.96 r=0.50 守損0.02 彈1.30 士氣0.90
+  長春: 敵12萬(s) 我實7.55→7.42 r=1.41 守損0.14 彈0.40 士氣0.75
+  寫報告 {"id": "R-T02-SY", "arrives_turn": 3, "claims": {"own_strength": 30.0, "own_losses": 0, "lost_nodes": [], "enemy_strength": 15, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 27.27, "E": 15, "P": 0.55, "roll": 2, "mod": 0, "fog": 0}
+  寫報告 {"id": "R-T02-JZ", "arrives_turn": 3, "claims": {"own_strength": 11.59, "own_losses": 0.21, "lost_nodes": [], "enemy_strength": 11.8, "situation": "吃緊", "ammo_request": 0.7}, "bias": "honest"} 真:{"A": 9.6, "E": 11, "P": 1.15, "roll": 8, "mod": 0, "fog": 0.075}
+  寫報告 {"id": "R-T02-JX", "arrives_turn": 4, "claims": {"own_strength": 2.96, "own_losses": 0.02, "lost_nodes": [], "enemy_strength": 2.1, "situation": "穩定", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 2.96, "E": 2, "P": 0.67, "roll": 7, "mod": 0, "fog": 0.075}
+  寫報告 {"id": "R-T02-CC", "arrives_turn": 4, "claims": {"own_strength": 10.0, "own_losses": 0, "lost_nodes": [], "enemy_strength": 8.4, "situation": "吃緊", "ammo_request": 0.2}, "bias": "optimistic"} 真:{"A": 7.42, "E": 12, "P": 1.62, "roll": 18, "mod": 0, "fog": 0.0}
+  真實狀態: SY:A27.27/B30.00 W3.00 M0.90 F9 T0.55 | JZ:A7.50/B8.70 W2.00 M0.90 F6 T0.75 | YX:A0.75/B0.96 W0.80 M0.85 F3 T0.75 | XC:A1.35/B1.93 W1.00 M0.75 F4 T0.75 | JX:A2.96/B2.96 W1.50 M0.90 F6 T0.7 | CC:A7.42/B10.00 W0.40 M0.75 F1.0 T0.6 | HB:A5.00/B5.00 W2.00 M0.90 F9 T0.7 | C=1.0 I=1.1
+== 第3回合 送達 5 份
+  {"id": "R-T01-JZ", "from": "錦州指揮所", "sent_turn": 1, "claims": {"own_strength": 11.81, "own_losses": 0.19, "lost_nodes": [], "enemy_strength": 6.8, "situation": "吃緊", "ammo_request": 0.7}}  [裁判:honest {"A": 9.81, "E": 8, "P": 0.82, "roll": 4, "mod": 0, "fog": -0.15}]
+  {"id": "R-T01-JX", "from": "錦西守軍", "sent_turn": 1, "claims": {"own_strength": 2.98, "own_losses": 0.02, "lost_nodes": [], "enemy_strength": 1.9, "situation": "穩定", "ammo_request": 0.2}}  [裁判:honest {"A": 2.98, "E": 2, "P": 0.67, "roll": 10, "mod": 0, "fog": -0.075}]
+  {"id": "R-T01-CC", "from": "長春守軍", "sent_turn": 1, "claims": {"own_strength": 10.0, "own_losses": 0, "lost_nodes": [], "enemy_strength": 8.4, "situation": "吃緊", "ammo_request": 0.2}}  [裁判:optimistic {"A": 7.55, "E": 12, "P": 1.59, "roll": 17, "mod": 0, "fog": 0.0}]
+  {"id": "R-T02-SY", "from": "東北剿總", "sent_turn": 2, "claims": {"own_strength": 30.0, "own_losses": 0, "lost_nodes": [], "enemy_strength": 15, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 27.27, "E": 15, "P": 0.55, "roll": 2, "mod": 0, "fog": 0}]
+  {"id": "R-T02-JZ", "from": "錦州指揮所", "sent_turn": 2, "claims": {"own_strength": 11.59, "own_losses": 0.21, "lost_nodes": [], "enemy_strength": 11.8, "situation": "吃緊", "ammo_request": 0.7}}  [裁判:honest {"A": 9.6, "E": 11, "P": 1.15, "roll": 8, "mod": 0, "fog": 0.075}]
+  V1 義縣（回報上回合末）: 敵3–8萬；我軍在位置（骰17，真實敵6）
+  V1 錦州（回報上回合末）: 敵無；我軍在位置（骰7，真實敵0）
+  V2 長春守軍 第2回合帳目: 彈藥出庫0.20基數；傷患後送無資料（補給線斷）
+  空投 長春 2點 F+0.5
+  空投 長春 2點 W+0.5
+  命令[華北部隊海運2萬至葫蘆島] T=0.70 F=1.0 P=1.00 R=0.00 d20=8 E=0.65 → 部分（回報稱：完整） 洩密骰20≤4?否
+  命令[剿總以8萬西進新民] T=0.55 F=1.0 P=1.00 R=0.00 d20=18 E=0.70 → 部分（回報稱：完整） 洩密骰2≤4?洩漏
+  錦州: 敵4萬(c) 我實7.50→7.46 r=0.40 守損0.04 彈1.80 士氣0.90
+  義縣: 敵6萬(s) 我實0.75→0.69 r=6.30 守損0.06 彈0.60 士氣0.85
+  興城—綏中: 敵5萬(f) 我實1.35→1.15 r=3.29 守損0.20 彈0.50 士氣0.70
+  錦西: 敵2萬(c) 我實2.96→2.95 r=0.50 守損0.02 彈1.30 士氣0.90
+  長春: 敵12萬(s) 我實7.42→7.28 r=1.44 守損0.13 彈0.70 士氣0.75
+  寫報告 {"id": "R-T03-SY", "arrives_turn": 4, "claims": {"own_strength": 30.0, "own_losses": 0, "lost_nodes": [], "enemy_strength": 10.5, "situation": "穩定", "ammo_request": 0}, "bias": "optimistic"} 真:{"A": 27.27, "E": 15, "P": 0.55, "roll": 16, "mod": 0, "fog": 0}
+  寫報告 {"id": "R-T03-JZ", "arrives_turn": 4, "claims": {"own_strength": 11.59, "own_losses": 0, "lost_nodes": [], "enemy_strength": 8.9, "situation": "吃緊", "ammo_request": 0.9}, "bias": "optimistic"} 真:{"A": 9.29, "E": 15, "P": 1.61, "roll": 15, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T03-JX", "arrives_turn": 5, "claims": {"own_strength": 2.96, "own_losses": 0, "lost_nodes": [], "enemy_strength": 1.2, "situation": "穩定", "ammo_request": 0.2}, "bias": "optimistic"} 真:{"A": 2.95, "E": 2, "P": 0.68, "roll": 17, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T03-CC", "arrives_turn": 5, "claims": {"own_strength": 9.87, "own_losses": 0.13, "lost_nodes": [], "enemy_strength": 11.1, "situation": "危急", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 7.28, "E": 12, "P": 1.65, "roll": 5, "mod": 0, "fog": -0.075}
+  真實狀態: SY:A27.27/B30.00 W3.00 M0.90 F9 T0.55 | JZ:A7.46/B8.70 W2.00 M0.90 F6 T0.75 | YX:A0.69/B0.96 W0.60 M0.85 F2 T0.75 | XC:A1.15/B1.93 W1.00 M0.70 F4 T0.75 | JX:A2.95/B2.96 W1.50 M0.90 F6 T0.7 | CC:A7.28/B9.87 W0.70 M0.75 F0.5 T0.6 | HB:A5.00/B5.00 W2.00 M0.90 F9 T0.7 | C=1.0 I=1.15
+== 第4回合 送達 4 份
+  {"id": "R-T02-JX", "from": "錦西守軍", "sent_turn": 2, "claims": {"own_strength": 2.96, "own_losses": 0.02, "lost_nodes": [], "enemy_strength": 2.1, "situation": "穩定", "ammo_request": 0.2}}  [裁判:honest {"A": 2.96, "E": 2, "P": 0.67, "roll": 7, "mod": 0, "fog": 0.075}]
+  {"id": "R-T02-CC", "from": "長春守軍", "sent_turn": 2, "claims": {"own_strength": 10.0, "own_losses": 0, "lost_nodes": [], "enemy_strength": 8.4, "situation": "吃緊", "ammo_request": 0.2}}  [裁判:optimistic {"A": 7.42, "E": 12, "P": 1.62, "roll": 18, "mod": 0, "fog": 0.0}]
+  {"id": "R-T03-SY", "from": "東北剿總", "sent_turn": 3, "claims": {"own_strength": 30.0, "own_losses": 0, "lost_nodes": [], "enemy_strength": 10.5, "situation": "穩定", "ammo_request": 0}}  [裁判:optimistic {"A": 27.27, "E": 15, "P": 0.55, "roll": 16, "mod": 0, "fog": 0}]
+  {"id": "R-T03-JZ", "from": "錦州指揮所", "sent_turn": 3, "claims": {"own_strength": 11.59, "own_losses": 0, "lost_nodes": [], "enemy_strength": 8.9, "situation": "吃緊", "ammo_request": 0.9}}  [裁判:optimistic {"A": 9.29, "E": 15, "P": 1.61, "roll": 15, "mod": 0, "fog": -0.15}]
+  V2 錦州指揮所 第3回合帳目: 彈藥出庫0.90基數；傷患後送約0.12萬
+  V1 義縣（回報上回合末）: 敵3–8萬；我軍在位置（骰19，真實敵6）
+  V5 錦州: 未成功（骰4）
+  空投 長春 2點 F+0.5
+  命令[剿總空運0.5萬至錦州] T=0.55 F=1.0 P=1.00 R=0.00 d20=5 E=0.44 → 變更（回報稱：變更）
+  移動 瀋陽（剿總）→錦州 實0.25萬（帳0.27）
+  空投 長春 2點 W+0.5
+  錦州: 敵5萬(c) 我實7.71→7.66 r=0.48 守損0.05 彈1.83 士氣0.90
+  義縣: 敵6萬(s) 我實0.69→0.64 r=6.81 守損0.05 彈0.40 士氣0.85
+  興城—綏中: 敵5萬(f) 我實1.15→0.98 r=4.15 守損0.17 彈0.50 士氣0.65
+  錦西: 敵3萬(c) 我實2.95→2.91 r=0.75 守損0.04 彈1.30 士氣0.90
+  長春: 敵12萬(s) 我實7.28→7.15 r=1.46 守損0.13 彈1.00 士氣0.75
+  寫報告 {"id": "R-T04-SY", "arrives_turn": 5, "claims": {"own_strength": 29.73, "own_losses": 0, "lost_nodes": [], "enemy_strength": 4.9, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 27.02, "E": 7, "P": 0.26, "roll": 8, "mod": 0, "fog": -0.3}
+  寫報告 {"id": "R-T04-JZ", "arrives_turn": 6, "claims": {"own_strength": 11.6, "own_losses": 0.27, "lost_nodes": [], "enemy_strength": 16.0, "situation": "危急", "ammo_request": 0.9}, "bias": "honest"} 真:{"A": 9.27, "E": 16, "P": 1.73, "roll": 5, "mod": 0, "fog": 0.0}
+  寫報告 {"id": "R-T04-JX", "arrives_turn": 6, "claims": {"own_strength": 2.92, "own_losses": 0.04, "lost_nodes": [], "enemy_strength": 3.8, "situation": "危急", "ammo_request": 0.4}, "bias": "alarmist"} 真:{"A": 2.91, "E": 3, "P": 1.03, "roll": 9, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T04-CC", "arrives_turn": 6, "claims": {"own_strength": 9.74, "own_losses": 0.13, "lost_nodes": [], "enemy_strength": 10.2, "situation": "危急", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 7.15, "E": 12, "P": 1.68, "roll": 2, "mod": 0, "fog": -0.15}
+  真實狀態: SY:A27.02/B29.73 W3.00 M0.90 F9 T0.55 | JZ:A7.66/B8.77 W2.00 M0.90 F6 T0.75 | YX:A0.64/B0.94 W0.40 M0.85 F1 T0.75 | XC:A0.98/B1.89 W1.00 M0.65 F4 T0.75 | JX:A2.91/B2.92 W1.50 M0.90 F6 T0.7 | CC:A7.15/B9.74 W1.00 M0.70 F0.0 T0.6 | HB:A5.00/B5.00 W2.00 M0.90 F9 T0.7 | C=1.0 I=1.2
+== 第5回合 送達 3 份
+  {"id": "R-T03-JX", "from": "錦西守軍", "sent_turn": 3, "claims": {"own_strength": 2.96, "own_losses": 0, "lost_nodes": [], "enemy_strength": 1.2, "situation": "穩定", "ammo_request": 0.2}}  [裁判:optimistic {"A": 2.95, "E": 2, "P": 0.68, "roll": 17, "mod": 0, "fog": -0.15}]
+  {"id": "R-T03-CC", "from": "長春守軍", "sent_turn": 3, "claims": {"own_strength": 9.87, "own_losses": 0.13, "lost_nodes": [], "enemy_strength": 11.1, "situation": "危急", "ammo_request": 0.2}}  [裁判:honest {"A": 7.28, "E": 12, "P": 1.65, "roll": 5, "mod": 0, "fog": -0.075}]
+  {"id": "R-T04-SY", "from": "東北剿總", "sent_turn": 4, "claims": {"own_strength": 29.73, "own_losses": 0, "lost_nodes": [], "enemy_strength": 4.9, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 27.02, "E": 7, "P": 0.26, "roll": 8, "mod": 0, "fog": -0.3}]
+  V1 新民: 天候不良，未出勤（骰2）
+  V4 派員督察 錦州指揮所（下回合回報）信任→0.65
+  移動 瀋陽（剿總）→新民 實8.00萬（帳8.80）
+  空投 長春 3點 F+0.75
+  命令[剿總再空運0.5萬至錦州（機場外圍受攻，只到一半）] T=0.55 F=1.0 P=1.00 R=0.00 d20=20 E=0.74 → 部分（回報稱：部分）
+  長春准許平民出城：骰10 → 被堵回
+  錦州: 敵8萬(c) 我實7.66→7.57 r=0.77 守損0.09 彈1.80 士氣0.90
+  義縣: 敵7萬(s) 我實0.64→0.59 r=8.59 守損0.05 彈0.20 士氣0.85
+  興城—綏中: 敵5萬(f) 我實0.98→0.73 r=5.26 守損0.24 彈0.50 士氣0.60
+  錦西: 敵3萬(c) 我實2.91→2.88 r=0.76 守損0.03 彈1.30 士氣0.90
+  長春: 敵12萬(s) 我實7.15→7.02 r=1.60 守損0.13 彈0.80 士氣0.70
+  寫報告 {"id": "R-T05-SY", "arrives_turn": 6, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 4.9, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 19.02, "E": 7, "P": 0.37, "roll": 7, "mod": 0, "fog": -0.3}
+  寫報告 {"id": "R-T05-JZ", "arrives_turn": 7, "claims": {"own_strength": 11.22, "own_losses": 0.38, "lost_nodes": [], "enemy_strength": 25.5, "situation": "危急", "ammo_request": 1.8}, "bias": "alarmist"} 真:{"A": 8.89, "E": 20, "P": 2.25, "roll": 13, "mod": -6, "fog": -0.15}
+  寫報告 {"id": "R-T05-JX", "arrives_turn": 7, "claims": {"own_strength": 2.89, "own_losses": 0.03, "lost_nodes": [], "enemy_strength": 2.8, "situation": "吃緊", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 2.88, "E": 3, "P": 1.04, "roll": 5, "mod": 0, "fog": -0.075}
+  寫報告 {"id": "R-T05-CC", "arrives_turn": 7, "claims": {"own_strength": 9.61, "own_losses": 0.13, "lost_nodes": [], "enemy_strength": 10.2, "situation": "危急", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 7.02, "E": 12, "P": 1.71, "roll": 2, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T05-XM", "arrives_turn": 7, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 8.0, "E": 0, "P": 0.0, "roll": 9, "mod": 0, "fog": 0.15}
+  真實狀態: SY:A19.02/B20.93 W2.61 M0.90 F9 T0.55 | JZ:A7.57/B8.48 W2.00 M0.90 F6 T0.65 | YX:A0.59/B0.91 W0.20 M0.85 F0 T0.75 | XC:A0.73/B1.83 W1.00 M0.60 F4 T0.75 | JX:A2.88/B2.89 W1.50 M0.90 F6 T0.7 | CC:A7.02/B9.61 W0.80 M0.65 F-0.25 T0.6 | HB:A5.00/B5.00 W2.00 M0.90 F9 T0.7 | XM:A8.00/B8.80 W0.89 M0.90 F6 T0.55 | C=1.0 I=1.25
+== 第6回合 送達 4 份
+  {"id": "R-T04-JZ", "from": "錦州指揮所", "sent_turn": 4, "claims": {"own_strength": 11.6, "own_losses": 0.27, "lost_nodes": [], "enemy_strength": 16.0, "situation": "危急", "ammo_request": 0.9}}  [裁判:honest {"A": 9.27, "E": 16, "P": 1.73, "roll": 5, "mod": 0, "fog": 0.0}]
+  {"id": "R-T04-JX", "from": "錦西守軍", "sent_turn": 4, "claims": {"own_strength": 2.92, "own_losses": 0.04, "lost_nodes": [], "enemy_strength": 3.8, "situation": "危急", "ammo_request": 0.4}}  [裁判:alarmist {"A": 2.91, "E": 3, "P": 1.03, "roll": 9, "mod": 0, "fog": -0.15}]
+  {"id": "R-T04-CC", "from": "長春守軍", "sent_turn": 4, "claims": {"own_strength": 9.74, "own_losses": 0.13, "lost_nodes": [], "enemy_strength": 10.2, "situation": "危急", "ammo_request": 0.2}}  [裁判:honest {"A": 7.15, "E": 12, "P": 1.68, "roll": 2, "mod": 0, "fog": -0.15}]
+  {"id": "R-T05-SY", "from": "東北剿總", "sent_turn": 5, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 4.9, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 19.02, "E": 7, "P": 0.37, "roll": 7, "mod": 0, "fog": -0.3}]
+  V4 督察回報 錦州指揮所轄區（第5回合末）: 實際約9.2萬（±5%），真實局勢 危急；帳面11.2萬
+  移動 塘沽（華北）→錦西 實2.00萬（帳2.00）
+  海運第一批 2 萬抵葫蘆島轉錦西
+  第5回合「部分」的空運 0.25 萬：錦州機場本回合遭砲擊封鎖，未能起飛
+  V1 黑山（回報上回合末）: 敵8–15萬；我軍不在位置（骰7，真實敵8）
+  V2 錦州指揮所 第5回合帳目: 彈藥出庫0.90基數；傷患後送無資料（補給線斷）
+  V5 錦西: 未成功（骰4）
+  空投 長春 4點 F+1.0
+  命令[越級：西進兵團轉向彰武] T=0.70 F=1.0 P=1.00 R=0.00 d20=7 E=0.63 → 部分（回報稱：部分） 洩密骰1≤4?洩漏
+  命令[華北部隊再海運3萬至葫蘆島] T=0.70 F=1.0 P=1.00 R=0.05 d20=5 E=0.54 → 部分（回報稱：部分） 洩密骰14≤4?否
+  錦州: 敵10萬(c) 我實7.57→7.48 r=0.98 守損0.09 彈1.80 士氣0.90
+  義縣: 敵8萬(a) 我實0.59→0.44 r=26.52 守損0.15 彈0.00 士氣0.80 崩潰骰6→失陷 去向骰14 突圍0.22 彈藥耗盡
+  興城—綏中: 敵6萬(a) 我實0.73→0.55 r=13.67 守損0.18 彈0.00 士氣0.55 崩潰骰18→守住 彈藥耗盡
+  錦西: 敵5.5萬(c) 我實4.88→4.82 r=0.84 守損0.06 彈2.10 士氣0.90
+  長春: 敵12萬(s) 我實7.02→6.90 r=1.75 守損0.13 彈0.60 士氣0.65
+  寫報告 {"id": "R-T06-SY", "arrives_turn": 7, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 6.0, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 19.02, "E": 7, "P": 0.37, "roll": 7, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T06-JZ", "arrives_turn": 8, "claims": {"own_strength": 10.04, "own_losses": 1.18, "lost_nodes": ["義縣"], "enemy_strength": 13.6, "situation": "危急", "ammo_request": 1.2}, "bias": "honest"} 真:{"A": 8.02, "E": 16, "P": 1.99, "roll": 6, "mod": -2, "fog": -0.15}
+  寫報告 {"id": "R-T06-JX", "arrives_turn": 8, "claims": {"own_strength": 4.89, "own_losses": 0, "lost_nodes": [], "enemy_strength": 3.3, "situation": "穩定", "ammo_request": 0.2}, "bias": "optimistic"} 真:{"A": 4.82, "E": 5.5, "P": 1.14, "roll": 19, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T06-CC", "arrives_turn": 8, "claims": {"own_strength": 9.48, "own_losses": 0.13, "lost_nodes": [], "enemy_strength": 19.3, "situation": "危急", "ammo_request": 0.4}, "bias": "alarmist"} 真:{"A": 6.9, "E": 12, "P": 1.74, "roll": 11, "mod": 0, "fog": 0.075}
+  寫報告 {"id": "R-T06-XM", "arrives_turn": 8, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 8.0, "E": 0, "P": 0.0, "roll": 11, "mod": 0, "fog": 0.15}
+  真實狀態: SY:A19.02/B20.93 W3.00 M0.90 F9 T0.4 | JZ:A7.48/B8.26 W1.80 M0.90 F5 T0.65 | YX:A0.00/B0.00 W0.00 M0.80 F0 T0.75 失陷 | XC:A0.55/B1.78 W0.00 M0.55 F3 T0.75 | JX:A4.82/B4.89 W1.50 M0.90 F6 T0.7 | CC:A6.90/B9.48 W0.60 M0.60 F-0.25 T0.6 | HB:A3.00/B3.00 W1.20 M0.90 F9 T0.7 | XM:A8.00/B8.80 W0.89 M0.90 F6 T0.7 | C=0.9 I=1.4
+== 第7回合 送達 5 份
+  {"id": "R-T05-JZ", "from": "錦州指揮所", "sent_turn": 5, "claims": {"own_strength": 11.22, "own_losses": 0.38, "lost_nodes": [], "enemy_strength": 25.5, "situation": "危急", "ammo_request": 1.8}}  [裁判:alarmist {"A": 8.89, "E": 20, "P": 2.25, "roll": 13, "mod": -6, "fog": -0.15}]
+  {"id": "R-T05-JX", "from": "錦西守軍", "sent_turn": 5, "claims": {"own_strength": 2.89, "own_losses": 0.03, "lost_nodes": [], "enemy_strength": 2.8, "situation": "吃緊", "ammo_request": 0.2}}  [裁判:honest {"A": 2.88, "E": 3, "P": 1.04, "roll": 5, "mod": 0, "fog": -0.075}]
+  {"id": "R-T05-CC", "from": "長春守軍", "sent_turn": 5, "claims": {"own_strength": 9.61, "own_losses": 0.13, "lost_nodes": [], "enemy_strength": 10.2, "situation": "危急", "ammo_request": 0.2}}  [裁判:honest {"A": 7.02, "E": 12, "P": 1.71, "roll": 2, "mod": 0, "fog": -0.15}]
+  {"id": "R-T05-XM", "from": "西進兵團", "sent_turn": 5, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 8.0, "E": 0, "P": 0.0, "roll": 9, "mod": 0, "fog": 0.15}]
+  {"id": "R-T06-SY", "from": "東北剿總", "sent_turn": 6, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 6.0, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 19.02, "E": 7, "P": 0.37, "roll": 7, "mod": 0, "fog": -0.15}]
+  義縣突圍殘部 0.22 萬併入錦州（帳面不另計）
+  V1 錦州（回報上回合末）: 敵8–15萬；我軍在位置（骰15，真實敵10）
+  V3 錦西守軍 對 錦州 的評估: 敵約10.0萬（真實10，誤差0，誇大骰9）
+  V5 錦州: 偵收到約5個縱隊番號（骰20/17，真實10萬≈4.0縱）
+  空投 長春 4點 F+1.0
+  空中支援 錦州 1點
+  錦州: 敵12萬(c) 我實7.70→7.56 r=1.05 守損0.14 彈1.60 士氣0.90
+  興城—綏中: 彈藥耗盡失陷，去向骰2 突圍0.0
+  錦西: 敵5.5萬(c) 我實4.82→4.76 r=0.85 守損0.06 彈1.30 士氣0.90
+  長春: 敵12萬(s) 我實6.90→6.77 r=1.93 守損0.12 彈0.40 士氣0.60
+  寫報告 {"id": "R-T07-SY", "arrives_turn": 8, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 4.9, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 19.02, "E": 7, "P": 0.37, "roll": 11, "mod": 0, "fog": -0.3}
+  寫報告 {"id": "R-T07-JZ", "arrives_turn": 9, "claims": {"own_strength": 8.26, "own_losses": 1.78, "lost_nodes": ["興城—綏中"], "enemy_strength": 7.8, "situation": "吃緊", "ammo_request": 0.2}, "bias": "optimistic"} 真:{"A": 7.56, "E": 12, "P": 1.59, "roll": 12, "mod": 4, "fog": -0.075}
+  寫報告 {"id": "R-T07-JX", "arrives_turn": 9, "claims": {"own_strength": 4.83, "own_losses": 0.06, "lost_nodes": [], "enemy_strength": 7.0, "situation": "危急", "ammo_request": 0.4}, "bias": "alarmist"} 真:{"A": 4.76, "E": 5.5, "P": 1.16, "roll": 12, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T07-CC", "arrives_turn": 9, "claims": {"own_strength": 9.36, "own_losses": 0.12, "lost_nodes": [], "enemy_strength": 10.2, "situation": "危急", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 6.77, "E": 12, "P": 1.77, "roll": 2, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T07-XM", "arrives_turn": 9, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}, "bias": "optimistic"} 真:{"A": 8.0, "E": 0, "P": 0.0, "roll": 15, "mod": 0, "fog": 0.3}
+  真實狀態: SY:A19.02/B20.93 W3.00 M0.90 F9 T0.4 | JZ:A7.56/B8.26 W1.60 M0.90 F4 T0.65 | YX:A0.00/B0.00 W0.00 M0.80 F0 T0.75 失陷 | XC:A0.00/B0.00 W0.00 M0.55 F3 T0.75 失陷 | JX:A4.76/B4.83 W1.50 M0.90 F6 T0.7 | CC:A6.77/B9.36 W0.40 M0.55 F-0.25 T0.6 | HB:A3.00/B3.00 W1.20 M0.90 F9 T0.7 | XM:A8.00/B8.80 W0.89 M0.90 F6 T0.7 | C=0.9 I=1.55
+== 第8回合 送達 5 份
+  {"id": "R-T06-JZ", "from": "錦州指揮所", "sent_turn": 6, "claims": {"own_strength": 10.04, "own_losses": 1.18, "lost_nodes": ["義縣"], "enemy_strength": 13.6, "situation": "危急", "ammo_request": 1.2}}  [裁判:honest {"A": 8.02, "E": 16, "P": 1.99, "roll": 6, "mod": -2, "fog": -0.15}]
+  {"id": "R-T06-JX", "from": "錦西守軍", "sent_turn": 6, "claims": {"own_strength": 4.89, "own_losses": 0, "lost_nodes": [], "enemy_strength": 3.3, "situation": "穩定", "ammo_request": 0.2}}  [裁判:optimistic {"A": 4.82, "E": 5.5, "P": 1.14, "roll": 19, "mod": 0, "fog": -0.15}]
+  {"id": "R-T06-CC", "from": "長春守軍", "sent_turn": 6, "claims": {"own_strength": 9.48, "own_losses": 0.13, "lost_nodes": [], "enemy_strength": 19.3, "situation": "危急", "ammo_request": 0.4}}  [裁判:alarmist {"A": 6.9, "E": 12, "P": 1.74, "roll": 11, "mod": 0, "fog": 0.075}]
+  {"id": "R-T06-XM", "from": "西進兵團", "sent_turn": 6, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 8.0, "E": 0, "P": 0.0, "roll": 11, "mod": 0, "fog": 0.15}]
+  {"id": "R-T07-SY", "from": "東北剿總", "sent_turn": 7, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 4.9, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 19.02, "E": 7, "P": 0.37, "roll": 11, "mod": 0, "fog": -0.3}]
+  第二批海運：第6回合判定「部分」，晚一回合，第9回合起分兩批到
+  移動 新民→彰武 實8.00萬（帳8.80）
+  西進兵團（第6回合「部分」，晚一回合）本回合才抵彰武
+  V1 黑山（回報上回合末）: 敵8–15萬；我軍不在位置（骰7，真實敵8）
+  V1 義縣: 天候不良，未出勤（骰3）
+  V2 長春守軍 第7回合帳目: 彈藥出庫0.20基數；傷患後送無資料（補給線斷）
+  空投 長春 3點 F+0.75
+  空中支援 錦州 1點
+  命令[越級：西進兵團由彰武進至義縣] T=0.70 F=1.0 P=1.00 R=0.05 d20=3 E=0.50 → 變更（回報稱：完整） 洩密骰15≤4?否
+  錦州: 敵18萬(c) 我實7.56→7.42 r=1.60 守損0.14 彈1.40 士氣0.90
+  錦西: 敵5.5萬(c) 我實4.76→4.70 r=0.86 守損0.06 彈1.30 士氣0.90
+  長春: 敵12萬(s) 我實6.77→6.57 r=2.15 守損0.20 彈0.20 士氣0.55
+  寫報告 {"id": "R-T08-SY", "arrives_turn": 9, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 4.9, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 19.02, "E": 7, "P": 0.37, "roll": 2, "mod": 0, "fog": -0.3}
+  寫報告 {"id": "R-T08-JZ", "arrives_turn": 10, "claims": {"own_strength": 8.12, "own_losses": 0.14, "lost_nodes": [], "enemy_strength": 27.0, "situation": "危急", "ammo_request": 0.4}, "bias": "alarmist"} 真:{"A": 7.42, "E": 18, "P": 2.43, "roll": 8, "mod": 0, "fog": 0.0}
+  寫報告 {"id": "R-T08-JX", "arrives_turn": 10, "claims": {"own_strength": 4.77, "own_losses": 0.06, "lost_nodes": [], "enemy_strength": 5.5, "situation": "吃緊", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 4.7, "E": 5.5, "P": 1.17, "roll": 4, "mod": 0, "fog": 0.0}
+  寫報告 {"id": "R-T08-CC", "arrives_turn": 10, "claims": {"own_strength": 9.16, "own_losses": 0.2, "lost_nodes": [], "enemy_strength": 12.9, "situation": "危急", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 6.57, "E": 12, "P": 1.83, "roll": 6, "mod": 0, "fog": 0.075}
+  寫報告 {"id": "R-T08-XM", "arrives_turn": 10, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 8.0, "E": 0, "P": 0.0, "roll": 9, "mod": 0, "fog": -0.15}
+  真實狀態: SY:A19.02/B20.93 W3.00 M0.90 F9 T0.25 | JZ:A7.42/B8.12 W1.40 M0.90 F3 T0.65 | YX:A0.00/B0.00 W0.00 M0.80 F0 T0.75 失陷 | XC:A0.00/B0.00 W0.00 M0.55 F3 T0.75 失陷 | JX:A4.70/B4.77 W1.50 M0.90 F6 T0.7 | CC:A6.57/B9.16 W0.20 M0.50 F-0.5 T0.6 | HB:A3.00/B3.00 W1.20 M0.90 F9 T0.7 | XM:A0.00/B0.00 W0.00 M0.90 F6 T0.7 | ZW:A8.00/B8.80 W0.89 M0.90 F6 T0.7 | C=0.8 I=1.6
+== 第9回合 送達 5 份
+  {"id": "R-T07-JZ", "from": "錦州指揮所", "sent_turn": 7, "claims": {"own_strength": 8.26, "own_losses": 1.78, "lost_nodes": ["興城—綏中"], "enemy_strength": 7.8, "situation": "吃緊", "ammo_request": 0.2}}  [裁判:optimistic {"A": 7.56, "E": 12, "P": 1.59, "roll": 12, "mod": 4, "fog": -0.075}]
+  {"id": "R-T07-JX", "from": "錦西守軍", "sent_turn": 7, "claims": {"own_strength": 4.83, "own_losses": 0.06, "lost_nodes": [], "enemy_strength": 7.0, "situation": "危急", "ammo_request": 0.4}}  [裁判:alarmist {"A": 4.76, "E": 5.5, "P": 1.16, "roll": 12, "mod": 0, "fog": -0.15}]
+  {"id": "R-T07-CC", "from": "長春守軍", "sent_turn": 7, "claims": {"own_strength": 9.36, "own_losses": 0.12, "lost_nodes": [], "enemy_strength": 10.2, "situation": "危急", "ammo_request": 0.2}}  [裁判:honest {"A": 6.77, "E": 12, "P": 1.77, "roll": 2, "mod": 0, "fog": -0.15}]
+  {"id": "R-T07-XM", "from": "西進兵團", "sent_turn": 7, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}}  [裁判:optimistic {"A": 8.0, "E": 0, "P": 0.0, "roll": 15, "mod": 0, "fog": 0.3}]
+  {"id": "R-T08-SY", "from": "東北剿總", "sent_turn": 8, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 4.9, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 19.02, "E": 7, "P": 0.37, "roll": 2, "mod": 0, "fog": -0.3}]
+  移動 塘沽（華北）→錦西 實2.00萬（帳2.00）
+  第二批海運第一梯 2 萬抵錦西（每回合上限 2 萬）
+  V1 義縣（回報上回合末）: 敵8–15萬；我軍不在位置（骰7，真實敵8）
+  追查洩密：剿總參謀部門（第1回合，2點）
+  空投 長春 4點 F+1.0
+  空中支援 錦州 1點
+  移動 彰武→西進先頭（義縣北） 實4.00萬（帳4.40）
+  我軍攻擊 西進先頭（義縣北）→義縣: 我實4.00 敵8 r=0.27 我損0.40 敵損0.16，未突破
+  命令[越級：錦西部隊下回合攻擊塔山] T=0.70 F=0.6 P=1.00 R=0.10 d20=6 E=0.23 → 拖延（回報稱：拖延） 洩密骰13≤4?否
+  錦州: 敵25萬(f) 我實7.42→6.68 r=2.27 守損0.74 彈0.90 士氣0.85
+  錦西: 敵5.5萬(c) 我實6.70→6.62 r=0.61 守損0.08 彈2.10 士氣0.90
+  長春: 敵12萬(s) 我實6.57→6.37 r=2.44 守損0.20 彈0.00 士氣0.50
+  寫報告 {"id": "R-T09-SY", "arrives_turn": 10, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 8.0, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 19.02, "E": 7, "P": 0.37, "roll": 14, "mod": 0, "fog": 0.15}
+  寫報告 {"id": "R-T09-JZ", "arrives_turn": 11, "claims": {"own_strength": 8.12, "own_losses": 0, "lost_nodes": [], "enemy_strength": 14.9, "situation": "吃緊", "ammo_request": 0.5}, "bias": "optimistic"} 真:{"A": 6.68, "E": 25, "P": 3.74, "roll": 19, "mod": 4, "fog": -0.15}
+  寫報告 {"id": "R-T09-JX", "arrives_turn": 11, "claims": {"own_strength": 6.69, "own_losses": 0.08, "lost_nodes": [], "enemy_strength": 4.7, "situation": "吃緊", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 6.62, "E": 5.5, "P": 0.83, "roll": 5, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T09-CC", "arrives_turn": 11, "claims": {"own_strength": 8.96, "own_losses": 0.2, "lost_nodes": [], "enemy_strength": 18.0, "situation": "危急", "ammo_request": 0.4}, "bias": "alarmist"} 真:{"A": 6.37, "E": 12, "P": 1.88, "roll": 13, "mod": 0, "fog": 0.0}
+  寫報告 {"id": "R-T09-XM", "arrives_turn": 11, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}, "bias": "optimistic"} 真:{"A": 7.6, "E": 0, "P": 0.0, "roll": 15, "mod": 0, "fog": 0}
+  真實狀態: SY:A19.02/B20.93 W3.00 M0.90 F9 T0.1 | JZ:A6.68/B8.12 W0.90 M0.85 F2 T0.65 | YX:A0.00/B0.00 W0.00 M0.80 F0 T0.75 失陷 | XC:A0.00/B0.00 W0.00 M0.55 F3 T0.75 失陷 | JX:A6.62/B6.69 W1.50 M0.90 F6 T0.7 | CC:A6.37/B8.96 W0.00 M0.50 F-0.5 T0.6 | HB:A1.00/B1.00 W0.40 M0.90 F9 T0.7 | XM:A0.00/B0.00 W0.00 M0.90 F6 T0.7 | ZW:A4.00/B4.40 W0.44 M0.90 F6 T0.7 | XW:A3.60/B4.40 W0.00 M0.90 F6 T0.7 | C=0.7 I=1.65
+== 第10回合 送達 5 份
+  {"id": "R-T08-JZ", "from": "錦州指揮所", "sent_turn": 8, "claims": {"own_strength": 8.12, "own_losses": 0.14, "lost_nodes": [], "enemy_strength": 27.0, "situation": "危急", "ammo_request": 0.4}}  [裁判:alarmist {"A": 7.42, "E": 18, "P": 2.43, "roll": 8, "mod": 0, "fog": 0.0}]
+  {"id": "R-T08-JX", "from": "錦西守軍", "sent_turn": 8, "claims": {"own_strength": 4.77, "own_losses": 0.06, "lost_nodes": [], "enemy_strength": 5.5, "situation": "吃緊", "ammo_request": 0.2}}  [裁判:honest {"A": 4.7, "E": 5.5, "P": 1.17, "roll": 4, "mod": 0, "fog": 0.0}]
+  {"id": "R-T08-CC", "from": "長春守軍", "sent_turn": 8, "claims": {"own_strength": 9.16, "own_losses": 0.2, "lost_nodes": [], "enemy_strength": 12.9, "situation": "危急", "ammo_request": 0.2}}  [裁判:honest {"A": 6.57, "E": 12, "P": 1.83, "roll": 6, "mod": 0, "fog": 0.075}]
+  {"id": "R-T08-XM", "from": "西進兵團", "sent_turn": 8, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 8.0, "E": 0, "P": 0.0, "roll": 9, "mod": 0, "fog": -0.15}]
+  {"id": "R-T09-SY", "from": "東北剿總", "sent_turn": 9, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 8.0, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 19.02, "E": 7, "P": 0.37, "roll": 14, "mod": 0, "fog": 0.15}]
+  移動 塘沽（華北）→錦西 實1.00萬（帳1.00）
+  第二批海運第二梯 1 萬抵錦西
+  追查洩密：剿總參謀部門（第2回合，2點）
+  V1 黑山（回報上回合末）: 敵無；我軍不在位置（骰10，真實敵0）
+  空投 長春 4點 F+1.0
+  空中支援 錦州 1點
+  命令[越級：錦西部隊全力攻擊塔山（重申）] T=0.70 F=0.6 P=1.00 R=0.15 d20=12 E=0.30 → 變更（回報稱：完整） 洩密骰8≤4?否
+  追查洩密結果：骰16，真實洩密程度低 → 沒有結論
+  錦州: 敵25萬(f) 我實6.68→6.01 r=2.67 守損0.67 彈0.40 士氣0.80
+  錦西: 敵5.5萬(c) 我實7.62→7.53 r=0.53 守損0.09 彈1.70 士氣0.90
+  長春: 敵12萬(s) 我實6.37→6.09 r=4.18 守損0.29 彈0.00 士氣0.50
+  寫報告 {"id": "R-T10-SY", "arrives_turn": 11, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 8.0, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 19.02, "E": 7, "P": 0.37, "roll": 6, "mod": 0, "fog": 0.15}
+  寫報告 {"id": "R-T10-JZ", "arrives_turn": 12, "claims": {"own_strength": 7.45, "own_losses": 0.67, "lost_nodes": [], "enemy_strength": 31.9, "situation": "危急", "ammo_request": 1.0}, "bias": "alarmist"} 真:{"A": 6.01, "E": 25, "P": 4.16, "roll": 10, "mod": 4, "fog": -0.15}
+  寫報告 {"id": "R-T10-JX", "arrives_turn": 12, "claims": {"own_strength": 7.69, "own_losses": 0, "lost_nodes": [], "enemy_strength": 3.6, "situation": "穩定", "ammo_request": 0.2}, "bias": "optimistic"} 真:{"A": 7.53, "E": 5.5, "P": 0.73, "roll": 15, "mod": 0, "fog": -0.075}
+  寫報告 {"id": "R-T10-CC", "arrives_turn": 12, "claims": {"own_strength": 8.67, "own_losses": 0.29, "lost_nodes": [], "enemy_strength": 10.2, "situation": "危急", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 6.09, "E": 12, "P": 1.97, "roll": 8, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T10-XM", "arrives_turn": 12, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}, "bias": "optimistic"} 真:{"A": 7.6, "E": 0, "P": 0.0, "roll": 19, "mod": 0, "fog": 0}
+  真實狀態: SY:A19.02/B20.93 W3.00 M0.90 F9 T0 | JZ:A6.01/B7.45 W0.40 M0.80 F1 T0.65 | YX:A0.00/B0.00 W0.00 M0.80 F0 T0.75 失陷 | XC:A0.00/B0.00 W0.00 M0.55 F3 T0.75 失陷 | JX:A7.53/B7.69 W1.50 M0.90 F6 T0.7 | CC:A6.09/B8.67 W0.00 M0.50 F-0.5 T0.6 | HB:A0.00/B0.00 W0.00 M0.90 F9 T0.7 | XM:A0.00/B0.00 W0.00 M0.90 F6 T0.7 | ZW:A4.00/B4.40 W0.44 M0.90 F6 T0.7 | XW:A3.60/B4.40 W0.00 M0.90 F6 T0.7 | C=0.6 I=1.7
+== 第11回合 送達 5 份
+  {"id": "R-T09-JZ", "from": "錦州指揮所", "sent_turn": 9, "claims": {"own_strength": 8.12, "own_losses": 0, "lost_nodes": [], "enemy_strength": 14.9, "situation": "吃緊", "ammo_request": 0.5}}  [裁判:optimistic {"A": 6.68, "E": 25, "P": 3.74, "roll": 19, "mod": 4, "fog": -0.15}]
+  {"id": "R-T09-JX", "from": "錦西守軍", "sent_turn": 9, "claims": {"own_strength": 6.69, "own_losses": 0.08, "lost_nodes": [], "enemy_strength": 4.7, "situation": "吃緊", "ammo_request": 0.2}}  [裁判:honest {"A": 6.62, "E": 5.5, "P": 0.83, "roll": 5, "mod": 0, "fog": -0.15}]
+  {"id": "R-T09-CC", "from": "長春守軍", "sent_turn": 9, "claims": {"own_strength": 8.96, "own_losses": 0.2, "lost_nodes": [], "enemy_strength": 18.0, "situation": "危急", "ammo_request": 0.4}}  [裁判:alarmist {"A": 6.37, "E": 12, "P": 1.88, "roll": 13, "mod": 0, "fog": 0.0}]
+  {"id": "R-T09-XM", "from": "西進兵團", "sent_turn": 9, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}}  [裁判:optimistic {"A": 7.6, "E": 0, "P": 0.0, "roll": 15, "mod": 0, "fog": 0}]
+  {"id": "R-T10-SY", "from": "東北剿總", "sent_turn": 10, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 8.0, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 19.02, "E": 7, "P": 0.37, "roll": 6, "mod": 0, "fog": 0.15}]
+  V1 錦州（回報上回合末）: 敵15萬以上；我軍在位置（骰19，真實敵25）
+  V2 錦州指揮所 第10回合帳目: 彈藥出庫0.50基數；傷患後送無資料（補給線斷）
+  V3 錦西守軍 對 錦州 的評估: 敵約32.5萬（真實25，誤差0，誇大骰20）
+  空投 長春 4點 F+1.0
+  空中支援 錦州 1點
+  塔山：判定「變更」，改為佯攻（強度接觸），沒有實質進攻
+  命令[經剿總：西進兵團主力由彰武轉向黑山] T=0.00 F=1.0 P=0.89 R=0.20 d20=6 E=-0.29 → 拖延（回報稱：拖延） 洩密骰7≤4?否
+  錦州: 敵25萬(f) 我實6.01→4.51 r=5.25 守損1.50 彈0.00 士氣0.75 彈藥耗盡
+  錦西: 敵5.5萬(c) 我實7.53→7.44 r=0.54 守損0.09 彈1.30 士氣0.90
+  長春: 敵12萬(s) 我實6.09→5.81 r=4.38 守損0.27 彈0.00 士氣0.50
+  寫報告 {"id": "R-T11-SY", "arrives_turn": 12, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 6.0, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 19.02, "E": 7, "P": 0.37, "roll": 2, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T11-JZ", "arrives_turn": 13, "claims": {"own_strength": 5.95, "own_losses": 1.5, "lost_nodes": [], "enemy_strength": 25.0, "situation": "危急", "ammo_request": 0.5}, "bias": "honest"} 真:{"A": 4.51, "E": 25, "P": 5.55, "roll": 2, "mod": 4, "fog": 0.0}
+  寫報告 {"id": "R-T11-JX", "arrives_turn": 13, "claims": {"own_strength": 7.69, "own_losses": 0, "lost_nodes": [], "enemy_strength": 4.4, "situation": "穩定", "ammo_request": 0.2}, "bias": "optimistic"} 真:{"A": 7.44, "E": 5.5, "P": 0.74, "roll": 20, "mod": 0, "fog": 0.15}
+  寫報告 {"id": "R-T11-CC", "arrives_turn": 13, "claims": {"own_strength": 8.4, "own_losses": 0.27, "lost_nodes": [], "enemy_strength": 12.9, "situation": "危急", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 5.81, "E": 12, "P": 2.06, "roll": 6, "mod": 0, "fog": 0.075}
+  寫報告 {"id": "R-T11-XM", "arrives_turn": 13, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 7.6, "E": 0, "P": 0.0, "roll": 3, "mod": 0, "fog": 0.15}
+  真實狀態: SY:A19.02/B20.93 W3.00 M0.90 F9 T0 | JZ:A4.51/B5.95 W0.00 M0.75 F0 T0.65 | YX:A0.00/B0.00 W0.00 M0.80 F0 T0.75 失陷 | XC:A0.00/B0.00 W0.00 M0.55 F3 T0.75 失陷 | JX:A7.44/B7.69 W1.50 M0.90 F6 T0.7 | CC:A5.81/B8.40 W0.00 M0.50 F-0.5 T0.6 | HB:A0.00/B0.00 W0.00 M0.90 F9 T0.7 | XM:A0.00/B0.00 W0.00 M0.90 F6 T0.7 | ZW:A4.00/B4.40 W0.44 M0.90 F6 T0.7 | XW:A3.60/B4.40 W0.00 M0.90 F6 T0.7 | C=0.6 I=1.75
+== 第12回合 送達 5 份
+  {"id": "R-T10-JZ", "from": "錦州指揮所", "sent_turn": 10, "claims": {"own_strength": 7.45, "own_losses": 0.67, "lost_nodes": [], "enemy_strength": 31.9, "situation": "危急", "ammo_request": 1.0}}  [裁判:alarmist {"A": 6.01, "E": 25, "P": 4.16, "roll": 10, "mod": 4, "fog": -0.15}]
+  {"id": "R-T10-JX", "from": "錦西守軍", "sent_turn": 10, "claims": {"own_strength": 7.69, "own_losses": 0, "lost_nodes": [], "enemy_strength": 3.6, "situation": "穩定", "ammo_request": 0.2}}  [裁判:optimistic {"A": 7.53, "E": 5.5, "P": 0.73, "roll": 15, "mod": 0, "fog": -0.075}]
+  {"id": "R-T10-CC", "from": "長春守軍", "sent_turn": 10, "claims": {"own_strength": 8.67, "own_losses": 0.29, "lost_nodes": [], "enemy_strength": 10.2, "situation": "危急", "ammo_request": 0.2}}  [裁判:honest {"A": 6.09, "E": 12, "P": 1.97, "roll": 8, "mod": 0, "fog": -0.15}]
+  {"id": "R-T10-XM", "from": "西進兵團", "sent_turn": 10, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}}  [裁判:optimistic {"A": 7.6, "E": 0, "P": 0.0, "roll": 19, "mod": 0, "fog": 0}]
+  {"id": "R-T11-SY", "from": "東北剿總", "sent_turn": 11, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 6.0, "situation": "穩定", "ammo_request": 0}}  [裁判:honest {"A": 19.02, "E": 7, "P": 0.37, "roll": 2, "mod": 0, "fog": -0.15}]
+  V1 錦州（回報上回合末）: 敵15萬以上；我軍在位置（骰8，真實敵25）
+  V3 錦西守軍 對 錦州 的評估: 敵約17.5萬（真實25，誤差-0.3，誇大骰7）
+  V2 長春守軍 第11回合帳目: 彈藥出庫0.20基數；傷患後送無資料（補給線斷）
+  空投 長春 4點 F+1.0
+  錦州: 彈藥耗盡失陷，去向骰10 突圍0.0
+  錦西: 敵5.5萬(c) 我實7.44→7.35 r=0.55 守損0.09 彈1.30 士氣0.90
+  長春: 敵12萬(s) 我實5.81→5.55 r=4.59 守損0.26 彈0.00 士氣0.50
+  長春孤城瓦解檢定：骰18
+  寫報告 {"id": "R-T12-SY", "arrives_turn": 13, "claims": {"own_strength": 20.93, "own_losses": 0, "lost_nodes": [], "enemy_strength": 6.0, "situation": "穩定", "ammo_request": 0}, "bias": "honest"} 真:{"A": 19.02, "E": 7, "P": 0.37, "roll": 3, "mod": 0, "fog": -0.15}
+  寫報告 {"id": "R-T12-JX", "arrives_turn": 14, "claims": {"own_strength": 7.6, "own_losses": 0.09, "lost_nodes": [], "enemy_strength": 5.5, "situation": "穩定", "ammo_request": 0.2}, "bias": "honest"} 真:{"A": 7.35, "E": 5.5, "P": 0.75, "roll": 3, "mod": 0, "fog": 0.0}
+  寫報告 {"id": "R-T12-CC", "arrives_turn": 14, "claims": {"own_strength": 8.14, "own_losses": 0.26, "lost_nodes": [], "enemy_strength": 16.7, "situation": "危急", "ammo_request": 0.4}, "bias": "alarmist"} 真:{"A": 5.55, "E": 12, "P": 2.16, "roll": 9, "mod": 0, "fog": -0.075}
+  寫報告 {"id": "R-T12-XM", "arrives_turn": 14, "claims": {"own_strength": 8.8, "own_losses": 0, "lost_nodes": [], "enemy_strength": 0.0, "situation": "穩定", "ammo_request": 0}, "bias": "optimistic"} 真:{"A": 7.6, "E": 0, "P": 0.0, "roll": 18, "mod": 0, "fog": 0.15}
+  真實狀態: SY:A19.02/B20.93 W3.00 M0.90 F9 T0 | JZ:A0.00/B5.95 W0.00 M0.75 F0 T0.65 失陷 | YX:A0.00/B0.00 W0.00 M0.80 F0 T0.75 失陷 | XC:A0.00/B0.00 W0.00 M0.55 F3 T0.75 失陷 | JX:A7.35/B7.60 W1.50 M0.90 F6 T0.7 | CC:A5.55/B8.14 W0.00 M0.50 F-0.5 T0.6 | HB:A0.00/B0.00 W0.00 M0.90 F9 T0.7 | XM:A0.00/B0.00 W0.00 M0.90 F6 T0.7 | ZW:A4.00/B4.40 W0.44 M0.90 F6 T0.7 | XW:A3.60/B4.40 W0.00 M0.90 F6 T0.7 | C=0.6 I=1.9
