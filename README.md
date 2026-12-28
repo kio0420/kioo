@@ -60,7 +60,7 @@ kioo/
 ├── mod-workbench/        策略遊戲 Mod 工作台（Vite 入口 mod-workbench/index.html）
 ├── legislative/          立法院觀測站的資料管線（發布檔在 public/legislative/）
 ├── scripts/              十二向度資料腳本、網站組裝與瀏覽器冒煙測試
-├── CLAUDE.md, .claude/skills/   Claude Code 的規則與 skill（ponytail、ponytail-review、design-md），不會發布到網站
+├── CLAUDE.md, .claude/skills/   Claude Code 的規則與 skill（ponytail、ponytail-review、design-md、impeccable-lite），不會發布到網站
 └── .github/              CI、部署與 Dependabot 設定
 ```
 
@@ -185,6 +185,6 @@ flowchart LR
 | 中國行政區劃地圖 | OpenStreetMap 道路、鐵路、車站（ODbL）；OpenFreeMap 底圖；MapLibre GL JS（BSD-3-Clause）；echarts-china-counties 區縣邊界（MIT，邊界源自高德地圖，限非商業、公開免費使用）；cn-atlas 地級與省級輪廓（ISC，源自 shengshixian.com）；china-division 區劃代碼與鄉級名單（MIT，源自國家統計局）；opencc-js 繁簡轉換（建置時使用，Apache-2.0） | 網站頁尾、`china-map/README.md` |
 | 古典世界歷史地圖 | aourednik/historical-basemaps 疆域（GPL-3.0，`public/ancient-world/data/polities.json` 衍生自此，依 GPL-3.0 散布）；Natural Earth 海陸輪廓（公有領域，經 world-atlas 1:50m 取得）；Leaflet（BSD-2-Clause） | 網站頁尾、`docs/ancient-world.md` |
 | 古典世界歷史地圖 | Seshat Cliopatria 疆域（Seshat Global History Databank，CC BY 4.0，簡化後併入 `public/ancient-world/data/polities.json`） | 網站頁尾、`docs/ancient-world.md` |
-| Claude Code skill（不發布） | [ponytail](https://github.com/DietrichGebert/ponytail) 5.x 的兩份 SKILL.md（MIT，commit `c018488`，未修改）；[awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 的六份設計分析（MIT，commit `990a5dc`，刪去執行外部套件的行） | `.claude/skills/*/LICENSE` |
+| Claude Code skill（不發布） | [ponytail](https://github.com/DietrichGebert/ponytail) 5.x 的兩份 SKILL.md（MIT，commit `c018488`，未修改）；[awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 的六份設計分析（MIT，commit `990a5dc`，刪去執行外部套件的行）；[impeccable](https://github.com/pbakaus/impeccable) 的六份檢查規則（Apache-2.0，commit `6e77654`，移除引擎與 hooks 相關內容） | `.claude/skills/*/LICENSE` |
 
 字型使用 Google Fonts（SIL Open Font License），不需在頁面署名。新增第三方素材時，請把來源與授權補進上表與對應的說明位置。
