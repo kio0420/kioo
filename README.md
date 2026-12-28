@@ -62,7 +62,7 @@ kioo/
 ├── legislative/          立法院觀測站的資料管線（發布檔在 public/legislative/）
 ├── taiwan-transport-atlas/  台灣交通百年互動地圖（Vite 入口 taiwan-transport-atlas/index.html）
 ├── scripts/              十二向度資料腳本、網站組裝與瀏覽器冒煙測試
-├── CLAUDE.md, .claude/skills/   Claude Code 的規則與 skill（ponytail、ponytail-review、design-md），不會發布到網站
+├── CLAUDE.md, .claude/skills/   Claude Code 的規則與 skill（ponytail、ponytail-review、design-md、impeccable-lite），不會發布到網站
 └── .github/              CI、部署與 Dependabot 設定
 ```
 
@@ -188,6 +188,6 @@ flowchart LR
 | 台灣交通百年地圖 | 鐵路線、車站（內政部國土測繪中心，政府資料開放授權條款第 1 版）；taiwan-atlas 海岸線（MIT）；早期路線依中研院人社中心老地圖描繪（CC BY-NC，圖磚未收錄）；MapLibre GL JS（BSD-3-Clause） | 網站「收錄範圍與資料來源」、`taiwan-transport-atlas/data/*/README.md` |
 | 古典世界歷史地圖 | aourednik/historical-basemaps 疆域（GPL-3.0，`public/ancient-world/data/polities.json` 衍生自此，依 GPL-3.0 散布）；Natural Earth 海陸輪廓（公有領域，經 world-atlas 1:50m 取得）；Leaflet（BSD-2-Clause） | 網站頁尾、`docs/ancient-world.md` |
 | 古典世界歷史地圖 | Seshat Cliopatria 疆域（Seshat Global History Databank，CC BY 4.0，簡化後併入 `public/ancient-world/data/polities.json`） | 網站頁尾、`docs/ancient-world.md` |
-| Claude Code skill（不發布） | [ponytail](https://github.com/DietrichGebert/ponytail) 5.x 的兩份 SKILL.md（MIT，commit `c018488`，未修改）；[awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 的六份設計分析（MIT，commit `990a5dc`，刪去執行外部套件的行） | `.claude/skills/*/LICENSE` |
+| Claude Code skill（不發布） | [ponytail](https://github.com/DietrichGebert/ponytail) 5.x 的兩份 SKILL.md（MIT，commit `c018488`，未修改）；[awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 的六份設計分析（MIT，commit `990a5dc`，刪去執行外部套件的行）；[impeccable](https://github.com/pbakaus/impeccable) 的六份檢查規則（Apache-2.0，commit `6e77654`，移除引擎與 hooks 相關內容） | `.claude/skills/*/LICENSE` |
 
 字型使用 Google Fonts（SIL Open Font License），不需在頁面署名。新增第三方素材時，請把來源與授權補進上表與對應的說明位置。
