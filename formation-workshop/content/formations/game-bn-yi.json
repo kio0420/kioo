@@ -1,0 +1,47 @@
+{
+  "id": "game-bn-yi",
+  "name": "乙營（以步兵為主）",
+  "echelon": "battalion",
+  "basis": "game",
+  "status": "standing",
+  "year": 2026,
+  "confidence": "high",
+  "manning": {
+    "min": 1,
+    "max": 1
+  },
+  "components": [
+    {
+      "component_id": "g-bn-hq",
+      "count": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    {
+      "component_id": "g-mech-coy",
+      "count": {
+        "min": 2,
+        "max": 2
+      }
+    },
+    {
+      "component_id": "g-lt-coy",
+      "count": {
+        "min": 2,
+        "max": 2
+      }
+    },
+    {
+      "component_id": "g-log-coy",
+      "count": {
+        "min": 1,
+        "max": 1
+      }
+    }
+  ],
+  "design_intent": "T01 紙上推演用：把人數集中在步兵。",
+  "design_cost": null,
+  "supersedes": null,
+  "source_ids": []
+}

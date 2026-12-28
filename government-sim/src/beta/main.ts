@@ -15,6 +15,7 @@ import { timeline } from '../ui/chronicle';
 import { INCIDENTS, POLICIES, POLICY_BY_ID, POLICY_IDS, useCustom } from '../ui/content';
 import { alerts, billsPanel, cabinetPanel, crisisBanner, eventPanel, newView, parliamentPanel, societyPanel } from '../ui/desk';
 import type { Desk, DeskView } from '../ui/desk';
+import { bankPanel, censusPanel, courtPanel, developPanel, energyPanel } from '../ui/dlc-panels';
 import { economyPanel } from '../ui/economy';
 import { campaignPanel, snapDialog } from '../ui/election';
 import { sourceName } from '../ui/events-text';
@@ -36,6 +37,7 @@ import type { Command } from './palette';
 import { createStage } from './stage';
 import { voteShow } from './vote';
 import { createWindows } from './windows';
+import { useScenarioLabels } from '../ui/history-text';
 
 /** 電腦專用的 Beta 版：規則、文字與各部會面板和正式版共用，只有畫面與操作不同。 */
 const KEY = 'kioo.government-sim.beta.save';
@@ -76,6 +78,7 @@ function showPage(...views: HTMLElement[]): void {
 
 function showSetup(): void {
   setBlind(false);
+  useScenarioLabels(null);
   const usable = (save: Save | null) => (save && !save.state.outcome && save.state.politics ? save : null);
   const own = usable(loadSave(POLICY_IDS, KEY));
   // Beta 還沒有進度時，可以從正式版的進度開始；正式版的存檔不會被改動。
@@ -111,13 +114,13 @@ function open(loaded: Save): void {
 
   const desk = (): Desk => ({ state: save.state, view, update, submit: () => endMonth() });
   const panel = (el: HTMLElement | HTMLElement[]): Child[] => (Array.isArray(el) ? el : [el]);
-  const redrawBills = () => { const bills = parliamentPanel(desk(), () => windows.refresh()); return [bills]; };
+  const redrawBills = () => { const bills = parliamentPanel(desk(), () => windows.refresh()); return [bills, ...(save.state.ext?.court ? [courtPanel(save.state, update)] : [])]; };
   const specs: { id: string; title: string; width: number; height: number; body: () => Child[] }[] = [
     { id: 'parliament', title: '國會', width: 620, height: 640, body: redrawBills },
-    { id: 'economy', title: '財經', width: 560, height: 620, body: () => panel(economyPanel(save.state, update)) },
+    { id: 'economy', title: '財經', width: 560, height: 620, body: () => panel([economyPanel(save.state, update), ...(save.state.ext?.bank ? [bankPanel(save.state, update)] : []), ...(save.state.ext?.energy ? [energyPanel(save.state, update)] : []), ...(save.state.ext?.develop ? [developPanel(save.state, update)] : [])]) },
     { id: 'world', title: '外交', width: 560, height: 560, body: () => panel(worldPanel(save.state, update)) },
     { id: 'regions', title: '地方', width: 560, height: 640, body: () => panel(regionPanel(save.state, (next, district) => { view.district = district; update(next); }, view.district)) },
-    { id: 'society', title: '社會', width: 860, height: 640, body: () => societyPanel(desk()) },
+    { id: 'society', title: '社會', width: 860, height: 640, body: () => [...societyPanel(desk()), ...(save.state.ext?.census ? [censusPanel(save.state, update)] : [])] },
     { id: 'cabinet', title: '內閣', width: 640, height: 600, body: () => panel(cabinetPanel(desk())) },
     { id: 'charts', title: '數據', width: 760, height: 620, body: () => chartsBody(save.state) },
     { id: 'timeline', title: '時光軸', width: 620, height: 620, body: () => [timeline(save.state)] },
@@ -132,6 +135,7 @@ function open(loaded: Save): void {
     keepLegacy(state);
     setBlind(state.blind === true && !state.outcome);
     setMinorName(state.politics?.party ? NEW_PARTY_NAMES[state.politics.party.group] : null);
+    useScenarioLabels(state);
     if (!storeSave(save, KEY) && !warned) {
       warned = true;
       toast('瀏覽器不允許儲存，關掉頁面就會失去進度。可以用選單匯出存檔。');

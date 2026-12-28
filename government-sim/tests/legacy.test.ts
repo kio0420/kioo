@@ -108,7 +108,7 @@ describe('領導人出身', () => {
 describe('劇本', () => {
   it.each(SCENARIO_IDS)('%s 可以開局，目標不會一開始就達成', (scenario) => {
     const state = createGame({ seed: 2, politics: true, scenario });
-    expect(state.scenario).toEqual({ id: scenario, done: null });
+    expect(state.scenario).toMatchObject({ id: scenario, done: null });
     expect(SCENARIOS[scenario].goal.met(state)).toBe(false);
     expect(state.politics!.crisis?.id ?? null).toBe(SCENARIOS[scenario].crisis ?? null);
   });

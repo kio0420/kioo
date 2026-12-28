@@ -25,16 +25,66 @@ const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const isIntIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 
 /** DLC 卡：類別與 id 規則不同，生效月數較短（干涉行動要快），多了 dlc 與 act 欄位。 */
-const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office'];
-const DLC_CATEGORIES = ['foreign'];
+const DLC_IDS = ['diplomacy', 'war', 'arms', 'culture', 'rivalry', 'intel', 'office', 'local', 'bank', 'energy', 'census', 'court', 'rebels', 'develop', 'crime'];
+const DLC_CATEGORIES = ['foreign', ...CATEGORIES];
 const DLC_MONTHS = { measure: [0, 0], law: [1, 6], reform: [2, 12] };
-const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'hatred', 'insurgency', 'embassy', 'lock', 'relation', 'rivalRelation', 'othersRelation', 'pact', 'prep', 'fleet', 'recognize', 'aid'];
+const ACT_NUMBERS = ['prestige', 'exposure', 'opposition', 'fear', 'unrest', 'hatred', 'insurgency', 'embassy', 'lock', 'relation', 'rivalRelation', 'othersRelation', 'pact', 'prep', 'fleet', 'recognize', 'aid',
+  'budget', 'boost', 'readiness', 'loyalty', 'guard', 'industry', 'scare', 'cap', 'size', 'bypass', 'resentment', 'flattery', 'officeExposure', 'authoritarian', 'ambition', 'ledger', 'capital', 'factions', 'stall',
+  'tension', 'weariness', 'resistance', 'revanch', 'front', 'foe', 'pride',
+  'intelCapacity', 'accuracy', 'intelExposure', 'autonomy', 'politicized', 'files', 'dirt', 'oversight', 'newChief',
+  'partyFunds', 'org', 'donors', 'fame', 'dossier', 'allyMood', 'own', 'split',
+  'culture', 'force', 'salience', 'cohesion', 'softPower',
+  'localIdentity', 'localDemand', 'grievance', 'separatism', 'devolve', 'fiscalShare',
+  'independence', 'reserves', 'speculation', 'inflation',
+  'powerDemand', 'powerSubsidy', 'fuelPrice', 'standby',
+  'fertility', 'pensionFund', 'contribution', 'benefit', 'retireAge', 'integration', 'nativism', 'workforce',
+  'courtLegit', 'benchPrestige', 'judgeAge', 'pack', 'unseat', 'sway',
+  'rebelStrength', 'rebelGrievance', 'frontControl', 'civilianHarm', 'rebelForeign', 'splinter',
+  'champSize', 'champDebt', 'champClout', 'bankExposure', 'planRush',
+  'crimeRate', 'gangPower', 'policeCap', 'policeClean', 'gangReach', 'crimeTies', 'crimeHarm', 'prisonCells'];
 const ACT_TEXT = {
   power: ['north', 'ocean', 'east', 'best'],
   flag: ['hallstein', 'estrada', 'restraint', 'climate', 'diversified', 'sanction', 'finland', 'broadcast'],
   unflag: ['hallstein', 'estrada', 'restraint', 'climate', 'diversified', 'sanction', 'finland', 'broadcast'],
   op: ['coup', 'landing', 'storm', 'invasion', 'nofly', 'invite'],
   needs: ['occupation', 'regime-changed', 'pact', 'no-pact', 'hallstein', 'puppet'],
+  project: ['sub', 'jet', 'shield', 'drones', 'cybercom', 'reserve', 'stealth', 'rivalair', 'coprod', 'g2g', 'fleet'],
+  supplier: ['north', 'ocean', 'east', 'best', 'rival'],
+  branch: ['army', 'navy', 'air', 'cyber', 'missile'],
+  armsFlag: ['conscript', 'volunteer', 'selective', 'audit', 'lobby', 'austerity', 'native', 'fund', 'offset'],
+  officeFlag: ['chief', 'nochief', 'personnel', 'directive', 'noBypass', 'squad', 'ghost', 'security', 'nsc', 'stamp', 'special', 'politburo', 'envoys', 'council', 'closed', 'hostage', 'offbooks', 'research'],
+  warFlag: ['bonds', 'mobilize', 'censor', 'autonomy', 'pension', 'inquiry', 'rationing', 'martial', 'reconstruct', 'memorial', 'refuge', 'volunteers', 'coalition', 'wall', 'delay'],
+  warNeed: ['war', 'peace', 'gained', 'lost'],
+  works: ['curriculum', 'museum', 'film', 'truth', 'media'],
+  cultureFlag: ['language', 'harshlanguage', 'bookban', 'censor', 'narrative', 'heritage', 'festival', 'pluralism', 'defenseed', 'archives'],
+  rivalryFlag: ['publicfund', 'donorcap', 'primary', 'whip', 'quota', 'banned', 'jailed', 'debate', 'transparency', 'membership'],
+  issue: ['economy', 'labor', 'health', 'education', 'security', 'defense', 'environment', 'institution', 'foreign'],
+  intelFlag: ['expand', 'wiretap', 'realname', 'declassify', 'whistle', 'infra', 'term', 'antiinfil', 'pro', 'split', 'redteam', 'digital', 'informants', 'secret', 'hearing'],
+  declare: ['status', 'claim', 'concede', 'regime'],
+  localFlag: ['charter', 'equalize', 'bilingual', 'clarity', 'police', 'senate', 'ban', 'dialogue', 'transfer', 'federal'],
+  localNeed: ['identity', 'demand', 'autonomy', 'takeover', 'left', 'unrest', 'party'],
+  bankFlag: ['charter', 'target', 'deposit', 'tobin', 'discipline', 'indexation', 'swap', 'sterilize', 'constitution', 'supervise'],
+  bankNeed: ['peg', 'float', 'printed', 'inflation', 'pressure', 'lowReserves', 'richReserves', 'hyper', 'controls', 'pliant'],
+  buildPlant: ['coal', 'gas', 'nuclear', 'hydro', 'renew'],
+  retirePlant: ['coal', 'gas', 'nuclear', 'hydro', 'renew'],
+  energyFlag: ['feedin', 'carbonTax', 'efficiency', 'safety', 'grid', 'market', 'stockpile', 'phaseout', 'scrubber', 'climate', 'transition'],
+  energyNeed: ['short', 'coal', 'nuclear', 'nuclearOk', 'pledge', 'fuelShock', 'subsidy'],
+  quotaUp: ['work', 'skilled', 'guest', 'refugee'],
+  quotaDown: ['work', 'skilled', 'guest', 'refugee'],
+  censusFlag: ['childcare', 'parental', 'housing', 'points', 'integrate', 'guestlaw', 'asylum', 'border', 'silver', 'fundreform', 'unified', 'autoadjust', 'citizenship'],
+  censusNeed: ['aging', 'deficit', 'broke', 'shortage', 'refugees', 'guests', 'backlash', 'lowBirth', 'settled'],
+  courtFlag: ['threshold', 'term12', 'queue', 'override', 'selection', 'reasonable', 'transparency', 'ethics', 'access', 'budget', 'entrench', 'charter', 'abolish'],
+  courtNeed: ['lowLegit', 'quiet', 'vacancy', 'ruling', 'case', 'struck', 'hostile', 'aged', 'attacked', 'packable', 'notDemocracy'],
+  courtFill: ['loyal', 'respected'],
+  rebelFlag: ['terror', 'martial', 'land', 'militia', 'border', 'amnesty', 'reintegrate', 'party', 'develop', 'joint', 'monitors', 'reparation', 'entrench', 'total', 'autonomy', 'villages', 'truth'],
+  rebelNeed: ['front', 'fighting', 'bigFront', 'leader', 'ceasefire', 'peace', 'agreement', 'disarm', 'harm', 'foreign'],
+  planStart: ['epz', 'park', 'heavy', 'tariff', 'transfer', 'defense'],
+  newChampion: ['factory', 'tech', 'service'],
+  developFlag: ['fair', 'donation', 'limit', 'fdi', 'privatize', 'sme', 'reformed'],
+  developNeed: ['plan', 'slot', 'champion', 'room', 'chaebol', 'debt', 'exposure', 'tech', 'soe', 'crony', 'partner', 'fragile'],
+  crimeFlag: ['emergency', 'hooligan', 'special', 'bar', 'vote', 'oversight', 'courts', 'jobs', 'drugwar', 'harmreduce', 'laundering', 'agency', 'reformed', 'safety', 'prosecutor', 'takeover'],
+  crimeNeed: ['crime', 'gangs', 'ties', 'reach', 'dirty', 'exception', 'crowded', 'captured', 'harm', 'noException'],
+  mark: ['chief', 'nochief', 'personnel', 'directive', 'noBypass', 'squad', 'ghost', 'security', 'nsc', 'stamp', 'special', 'politburo', 'envoys', 'council', 'closed', 'hostage', 'offbooks', 'research'],
 };
 
 /** 回傳錯誤訊息陣列；空陣列代表全部通過。dlc 為 true 時檢查 content/dlc/ 的 DLC 卡。 */

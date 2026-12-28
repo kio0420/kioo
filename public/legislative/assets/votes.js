@@ -1,8 +1,10 @@
 import {
   TERM, TYPE_LABEL, esc, loadAllVotes, loadJson, missingData, param, partyBadge, partyClass, resultTag, showUpdated,
+  termAmp, termQs, termSwitcher,
 } from './common.js';
 
 showUpdated(document.getElementById('updated'));
+termSwitcher();
 
 const $ = (id) => document.getElementById(id);
 const PAGE = 50;
@@ -17,7 +19,7 @@ function qualityTag(v) {
 
 function renderPage() {
   $('votes').innerHTML = shown.slice(pageNo * PAGE, (pageNo + 1) * PAGE).map((v) => `<tr>
-<td><a href="?id=${encodeURIComponent(v.voteId)}">${esc(v.motion || '（議題未載明）')}</a><br><span class="muted">${esc(TYPE_LABEL[v.motionType] || '')}</span>${qualityTag(v)}</td>
+<td><a href="?id=${encodeURIComponent(v.voteId)}${termAmp}">${esc(v.motion || '（議題未載明）')}</a><br><span class="muted">${esc(TYPE_LABEL[v.motionType] || '')}</span>${qualityTag(v)}</td>
 <td>${resultTag(v.result)}</td>
 <td class="num hide-sm">${v.tally.yes ?? '—'}／${v.tally.no ?? '—'}／${v.tally.abstain ?? '—'}</td>
 <td class="d num hide-sm">${esc(v.date || '')}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">沒有符合的表決</td></tr>';
@@ -47,7 +49,7 @@ async function renderDetail(all, id) {
   el.hidden = false;
   const v = all.find((x) => x.voteId === id);
   if (!v) {
-    el.innerHTML = '<p class="notice">找不到這次表決。</p><p><a href="./">回表決列表</a></p>';
+    el.innerHTML = '<p class="notice">找不到這次表決。</p><p><a href="./${termQs}">回表決列表</a></p>';
     return;
   }
   const legs = (await loadJson(`legislators-${TERM}.json`)).legislators;
@@ -72,7 +74,7 @@ async function renderDetail(all, id) {
   const issues = v.issues && Object.keys(v.issues).length
     ? `<div class="notice">解析時有對不上的地方，數字可能不準：<code>${esc(JSON.stringify(v.issues))}</code></div>` : '';
   const page = /^https:\/\/ppg\.ly\.gov\.tw\//.test(v.source.page || '') ? v.source.page : null;
-  el.innerHTML = `<p><a href="./">← 表決列表</a></p>
+  el.innerHTML = `<p><a href="./${termQs}">← 表決列表</a></p>
 <h1>${esc(v.motion || '（議題未載明）')}</h1>
 <p class="lead">${resultTag(v.result)} ${esc(TYPE_LABEL[v.motionType] || '')}・${esc(v.date || '')}${v.time ? ' ' + esc(v.time.slice(11, 16)) : ''}・${esc(v.meetId || '')}</p>
 ${issues}

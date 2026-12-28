@@ -17,6 +17,7 @@ import { loadSave, parseSave, serialize, storeSave } from './save';
 import type { Save } from './save';
 import { setupView } from './setup';
 import { NEW_PARTY_NAMES } from './story-events';
+import { useScenarioLabels } from './history-text';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 let warned = false;
@@ -47,6 +48,7 @@ function notify(text: string): void {
 
 function showSetup(): void {
   setBlind(false);
+  useScenarioLabels(null);
   const stored = loadSave(POLICY_IDS);
   const save = stored?.state.outcome ? null : stored;
   show(setupView({
@@ -64,6 +66,7 @@ function play(loaded: Save, view?: DeskView): void {
   keepLegacy(state);
   setBlind(state.blind === true && !state.outcome);
   setMinorName(state.politics?.party ? NEW_PARTY_NAMES[state.politics.party.group] : null);
+  useScenarioLabels(state);
   const stored = storeSave(save);
   const choose = (next: typeof state) => play({ state: drawProposals(next, POLICIES), report, phase: 'choose' });
   /** 本月內的決定（事件、遊說、拜票）：重畫但留在原地。 */

@@ -1,0 +1,165 @@
+{
+  "id": "g-mech-coy",
+  "name": "機步連",
+  "basis": "game",
+  "is_infantry": true,
+  "personnel": {
+    "min": 120,
+    "max": 120
+  },
+  "crew": {
+    "driver": {
+      "min": 10,
+      "max": 10
+    },
+    "commander": {
+      "min": 10,
+      "max": 10
+    },
+    "gunner": {
+      "min": 10,
+      "max": 10
+    }
+  },
+  "self_defense_only": false,
+  "no_dedicated_equipment": [],
+  "role_breakdown": [
+    {
+      "label": "車組（射手，兼負對空）",
+      "count": {
+        "min": 10,
+        "max": 10
+      },
+      "primary": [
+        "assault"
+      ],
+      "secondary": [
+        "anti_armor",
+        "air_def"
+      ]
+    },
+    {
+      "label": "車組（駕駛、車長）",
+      "count": {
+        "min": 20,
+        "max": 20
+      },
+      "primary": [
+        "assault"
+      ],
+      "secondary": [
+        "anti_armor"
+      ]
+    },
+    {
+      "label": "下車步兵（構工班）",
+      "count": {
+        "min": 9,
+        "max": 9
+      },
+      "primary": [
+        "hold",
+        "assault"
+      ],
+      "secondary": [
+        "engineer"
+      ]
+    },
+    {
+      "label": "下車步兵（無人機）",
+      "count": {
+        "min": 3,
+        "max": 3
+      },
+      "primary": [
+        "hold",
+        "assault"
+      ],
+      "secondary": [
+        "recon"
+      ]
+    },
+    {
+      "label": "下車步兵（排長、班長）",
+      "count": {
+        "min": 12,
+        "max": 12
+      },
+      "primary": [
+        "hold",
+        "assault"
+      ],
+      "secondary": [
+        "command"
+      ]
+    },
+    {
+      "label": "下車步兵",
+      "count": {
+        "min": 46,
+        "max": 46
+      },
+      "primary": [
+        "hold",
+        "assault"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "反裝甲組",
+      "count": {
+        "min": 12,
+        "max": 12
+      },
+      "primary": [
+        "anti_armor"
+      ],
+      "secondary": [
+        "hold"
+      ]
+    },
+    {
+      "label": "連部指揮與通信",
+      "count": {
+        "min": 4,
+        "max": 4
+      },
+      "primary": [
+        "command"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "連部補給、保修、醫護",
+      "count": {
+        "min": 4,
+        "max": 4
+      },
+      "primary": [
+        "sustain"
+      ],
+      "secondary": []
+    }
+  ],
+  "capabilities": {
+    "hold": 4,
+    "assault": 5,
+    "indirect": 0,
+    "anti_armor": 2,
+    "air_def": 1,
+    "recon": 1,
+    "engineer": 1,
+    "sustain": 1,
+    "command": 1
+  },
+  "consumption": {
+    "fuel": 3,
+    "ammo": 3,
+    "maintenance": 3
+  },
+  "command_load": 1,
+  "exposure": 1.0,
+  "carry_hours": 24,
+  "carry_extra": null,
+  "source_ids": []
+}

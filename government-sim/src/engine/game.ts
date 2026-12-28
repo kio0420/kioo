@@ -7,6 +7,7 @@ import { LEADERS } from './leaders';
 import { createPolitics, startCrisis } from './politics';
 import { applyScenario, applyScenarioPolitics, SCENARIOS } from './scenarios';
 import { createExt } from './dlc/core';
+import { queueHistory } from './history';
 import { POWERS, shiftRelation } from './world';
 import { groupEntries, groupsIn, STATS } from './types';
 import type { Charter, DlcId, GameState, GroupId, LeaderId, Legacy, PartyId, Policy, ScenarioId, SystemId } from './types';
@@ -56,14 +57,15 @@ function assertHundred(values: number[], label: string): void {
 export function createGame(options: GameOptions): GameState {
   const scenario = options.scenario ? SCENARIOS[options.scenario] : null;
   // 劇本固定人口與國會，只用六個基本群體與四個預設政黨。
-  const people = scenario ? peopleOf() : peopleOf(options.people, options.split);
+  const people = scenario ? peopleOf([], scenario.split) : peopleOf(options.people, options.split);
   const shares = scenario?.shares ?? (scenario ? undefined : options.shares);
   if (shares && Object.keys(shares).some((g) => !people.includes(g as GroupId))) throw new Error('人口占比裡有這一局沒有的群體');
   const groups = makeGroups(people, shares);
   assertHundred(groupsIn(groups).map((g) => groups[g]!.share), '人口占比');
   const seats = scenario?.seats ?? (scenario ? undefined : options.seats);
   let parties: GameState['parties'];
-  if (!scenario && options.parties) parties = buildParties(options.parties, options.ruling ?? 0);
+  if (scenario?.parties) parties = buildParties(scenario.parties, scenario.ruling ?? 0);
+  else if (!scenario && options.parties) parties = buildParties(options.parties, options.ruling ?? 0);
   else {
     const fallback = Object.fromEntries((['ruling', 'ally', 'opposition', 'minor'] as const).map((p, i) => [p, DEFAULT_ROSTER[i].seats])) as Record<PartyId, number>;
     const four = seats ?? fallback;
@@ -109,14 +111,17 @@ export function createGame(options: GameOptions): GameState {
   state.stats.trust = averageSupport(groups);
   if (options.politics) {
     state.politics = createPolitics(state);
-    if (options.system) state.politics.system = options.system;
-    if (options.charter && !scenario) state.politics.charter = { ...DEFAULT_CHARTER, ...options.charter };
+    const system = scenario?.system ?? options.system;
+    if (system) state.politics.system = system;
+    if (scenario?.charter) state.politics.charter = { ...scenario.charter };
+    else if (options.charter && !scenario) state.politics.charter = { ...DEFAULT_CHARTER, ...options.charter };
     if (state.legacy) state.politics.market.gap = Math.round((state.politics.market.gap + options.legacy!.gap) / 2);
     if (scenario?.crisis) startCrisis(state, scenario.crisis, 1, 2);
     if (options.scenario) applyScenarioPolitics(state, options.scenario);
     const relations = options.leader ? LEADERS[options.leader].relations ?? 0 : 0;
     for (const id of POWERS) shiftRelation(state, id, relations);
     createExt(state);
+    queueHistory(state, true);
   }
   return state;
 }

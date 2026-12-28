@@ -1,0 +1,105 @@
+{
+  "id": "g-fires-coy",
+  "name": "火力連",
+  "basis": "game",
+  "is_infantry": false,
+  "personnel": {
+    "min": 80,
+    "max": 80
+  },
+  "self_defense_only": true,
+  "no_dedicated_equipment": [],
+  "role_breakdown": [
+    {
+      "label": "迫砲班組（排長）",
+      "count": {
+        "min": 2,
+        "max": 2
+      },
+      "primary": [
+        "indirect"
+      ],
+      "secondary": [
+        "command"
+      ]
+    },
+    {
+      "label": "迫砲班組",
+      "count": {
+        "min": 54,
+        "max": 54
+      },
+      "primary": [
+        "indirect"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "射擊指揮與前進觀測",
+      "count": {
+        "min": 12,
+        "max": 12
+      },
+      "primary": [
+        "indirect"
+      ],
+      "secondary": [
+        "recon"
+      ]
+    },
+    {
+      "label": "連部指揮與通信",
+      "count": {
+        "min": 3,
+        "max": 3
+      },
+      "primary": [
+        "command"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "連部補給",
+      "count": {
+        "min": 3,
+        "max": 3
+      },
+      "primary": [
+        "sustain"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "駕駛（兼負運補）",
+      "count": {
+        "min": 6,
+        "max": 6
+      },
+      "primary": [],
+      "secondary": [
+        "sustain"
+      ]
+    }
+  ],
+  "capabilities": {
+    "hold": 1,
+    "assault": 0,
+    "indirect": 5,
+    "anti_armor": 0,
+    "air_def": 0,
+    "recon": 1,
+    "engineer": 0,
+    "sustain": 1,
+    "command": 1
+  },
+  "consumption": {
+    "fuel": 2,
+    "ammo": 5,
+    "maintenance": 2
+  },
+  "command_load": 2,
+  "exposure": 0.4,
+  "carry_hours": 24,
+  "carry_extra": null,
+  "source_ids": []
+}

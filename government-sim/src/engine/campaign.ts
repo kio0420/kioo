@@ -1,5 +1,10 @@
+import { territoryLean } from './dlc/war';
+import { rebelReach } from './dlc/rebels';
+import { brokerBonus } from './dlc/crime';
+import { dirtBonus } from './dlc/intel';
+import { rivalryCampaign } from './dlc/rivalry';
 import { CONFIG } from './config';
-import { createNation, nationalRallyBonus } from './nation';
+import { nationalRallyBonus, nationOf } from './nation';
 import { nextRandom } from './rng';
 import { reactionOf } from './people';
 import { groupEntries } from './types';
@@ -89,7 +94,7 @@ export function tacticBlock(state: GameState, id: TacticId, district?: string): 
   if (!campaign?.hand.includes(id)) return 'gone';
   const tactic: Tactic = TACTICS[id];
   if (campaign.funds < tactic.cost) return 'funds';
-  return tactic.district && !createNation(state.seed).some((d) => d.id === district) ? 'district' : null;
+  return tactic.district && !nationOf(state).some((d) => d.id === district) ? 'district' : null;
 }
 
 export function playTactic(previous: GameState, id: TacticId, district?: string): GameState {
@@ -146,7 +151,7 @@ export function campaignEffect(state: GameState): CampaignEffect {
   const { campaign } = state;
   const groups: Partial<Record<GroupId, number>> = Object.fromEntries(groupEntries(state.groups).map(([g]) => [g, 0]));
   const districts: Record<string, number> = {};
-  const nation = createNation(state.seed);
+  const nation = nationOf(state);
   /** 加上各群體的變化，回傳對全國的影響 */
   const add = (boost: Boost, all = 0) => groupEntries(state.groups).reduce((sum, [g, x]) => {
     const points = reactionOf(boost, g) + all;
@@ -158,15 +163,17 @@ export function campaignEffect(state: GameState): CampaignEffect {
     const tactic: Tactic = TACTICS[play.id];
     tactics += add(tactic.groups ?? {}, play.all);
     if (play.district && tactic.district) {
-      districts[play.district] = (districts[play.district] ?? 0) + tactic.district;
-      tactics += (tactic.district * (nation.find((d) => d.id === play.district)?.weight ?? 0)) / 100;
+      // 內戰開著時，叛軍控制越多的選區，選戰越難打進去。
+      const reach = tactic.district * rebelReach(state, play.district);
+      districts[play.district] = (districts[play.district] ?? 0) + reach;
+      tactics += (reach * (nation.find((d) => d.id === play.district)?.weight ?? 0)) / 100;
     }
   }
   if (campaign) for (const id of ISSUE_IDS) platform += add(issueBoost(state, id, campaign.platform[id]));
   for (const id of campaign?.rivals ?? []) rival += add(RIVALS[id]);
   let local = 0;
   if (state.politics) {
-    local += state.politics.world.meddle + state.politics.regions.lines;
+    local += state.politics.world.meddle + state.politics.regions.lines + territoryLean(state) + dirtBonus(state) + rivalryCampaign(state) + brokerBonus(state);
     for (const [id, mood] of Object.entries(state.politics.regions.mood)) {
       districts[id] = (districts[id] ?? 0) + mood;
       local += (mood * (nation.find((d) => d.id === id)?.weight ?? 0)) / 100;

@@ -195,6 +195,26 @@ def test_gamma_analyses(
     assert [(r["route_id"], r["period"], r["n"]) for r in wait] == [(ROUTE, "am", am["n"])]
     assert wait[0]["mean_s"] / 60 == pytest.approx(am["wait_min"], abs=0.06)
     assert wait[0]["slow_s"] > wait[0]["mean_s"]
+    # Every bus stands DWELL_S at every stop; the first and last stop are left out. The test
+    # days are weekdays, so there are rows for "weekday" and for both day types ("all").
+    dwell = rows_of(tr["dwell"], tr["columns"]["dwell"])
+    assert [(r["route_id"], r["kind"], r["period"], r["stops"], r["dwell_s"]) for r in dwell] == [
+        (ROUTE, "all", "am", N_STOPS - 2, DWELL_S), (ROUTE, "weekday", "am", N_STOPS - 2, DWELL_S)
+    ]  # fmt: skip
+    dcity = {
+        (r["kind"], r["period"]): r for r in rows_of(tr["dwell_city"], tr["columns"]["dwell_city"])
+    }
+    assert set(dcity) == {("all", "am"), ("all", "all"), ("weekday", "am"), ("weekday", "all")}
+    assert dcity[("weekday", "all")]["dwell_s"] == DWELL_S
+    # A whole trip is 11 segments at the median plus 10 dwells of 20 s: both models match
+    # for the punctual buses (the median stretch), the late one only adds to the spread.
+    calib = {r["segs"]: r for r in rows_of(tr["calib"], tr["columns"]["calib"])}
+    assert set(calib) == {"10–19 段", "all"}
+    allc = calib["all"]
+    assert allc["kind"] == "weekday" and allc["n"] == 8 * len(DAYS)
+    assert allc["actual_s"] == 11 * RUN_S + 10 * DWELL_S
+    assert allc["fixed_ratio"] == allc["dwell_ratio"] == 1.0
+    assert allc["fixed_extra_s"] == allc["dwell_extra_s"] == 0
 
 
 def test_headway_skips_gaps_between_windows(settings: Settings, tmp_path: Path) -> None:

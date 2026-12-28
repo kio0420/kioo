@@ -16,7 +16,8 @@ import re
 import unicodedata
 
 # 原住民族名的間隔號在不同轉檔裡寫法不一，統一成「‧」。
-_DOTS = str.maketrans({"・": "‧", "·": "‧", "•": "‧", "．": "‧", "ˑ": "‧", "･": "‧"})
+# NFKC 會先把全形句點「．」變成半形「.」，所以半形句點也當間隔號（名冊：廖國棟Sufin．Siluko；公報：巴魕剌..）
+_DOTS = str.maketrans({"・": "‧", "·": "‧", "•": "‧", "．": "‧", ".": "‧", "ˑ": "‧", "･": "‧"})
 _SPACES = set(" \t\r\n\u3000\u00a0")
 
 # 動態規劃的代價
@@ -58,13 +59,32 @@ class Roster:
     def __init__(self, entries=()):
         self.by_name = {}
         self.max_len = 1
+        self.latin_subs = []  # (regex, 漢字名)：公報只寫族名拼音時換回漢字名
         for key, names in entries:
             self.add(key, names)
+
+    def _add_latin(self, name):
+        """名冊「谷辣斯．尤達卡Kolas Yotaka」→ 公報裡的「Kolas Yotaka」或「谷辣斯‧尤達卡 Kolas Yotaka」都換成漢字名，
+        之後照一般流程比對。只處理有漢字、也有至少 4 個字母拼音的名字。"""
+        s = unicodedata.normalize("NFKC", name).translate(_DOTS)
+        m = re.search(r"[A-Za-z]", s)
+        if not m:
+            return
+        cjk, latin = s[: m.start()].strip(" ‧"), s[m.start():]
+        words = re.findall(r"[A-Za-z]+", latin)
+        if not cjk or sum(len(w) for w in words) < 4:
+            return
+        cjk_pat = r"\s*‧?\s*".join(re.escape(ch) for ch in cjk.replace("‧", ""))
+        latin_pat = r"[\s‧\-]*".join(re.escape(w) for w in words)
+        rx = re.compile(rf"(?:{cjk_pat}\s*‧?\s*)?{latin_pat}", re.IGNORECASE)
+        if all(r.pattern != rx.pattern for r, _ in self.latin_subs):
+            self.latin_subs.append((rx, cjk))
 
     def add(self, key, names):
         if isinstance(names, str):
             names = [names]
         for n in names:
+            self._add_latin(n)
             norm = normalize(n)
             if not norm:
                 continue
@@ -82,7 +102,10 @@ class Roster:
 
 def split_names(text: str, roster: Roster):
     """回傳 (names, unknown)。names 是名冊裡的正規化姓名，依原文順序；unknown 是切不出來的字段。"""
-    raw = strip_latin(unicodedata.normalize("NFKC", text).translate(_DOTS))
+    raw = unicodedata.normalize("NFKC", text).translate(_DOTS)
+    for rx, cjk in roster.latin_subs:
+        raw = rx.sub(f" {cjk} ", raw)
+    raw = strip_latin(raw)
     chars = []
     space_before = []  # space_before[i]：第 i 個字前面原本有空白
     pending_space = True

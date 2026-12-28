@@ -1,0 +1,820 @@
+[
+  {
+    "id": "dlc-culture-reform-001",
+    "title": "課綱全面修訂",
+    "category": "education",
+    "tier": "reform",
+    "description": "三年內全面改寫中小學課綱，往多元的方向調整。年輕世代慢慢改變，家長團體可能抗議。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 2,
+      "public": -2,
+      "rural": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "下一代要認識更完整的自己。",
+      "oppose": "把政治帶進教室。"
+    },
+    "scene": "classroom",
+    "dlc": "culture",
+    "act": {
+      "works": "curriculum",
+      "culture": 12,
+      "salience": 10
+    }
+  },
+  {
+    "id": "dlc-culture-reform-002",
+    "title": "傳統價值課綱",
+    "category": "education",
+    "tier": "reform",
+    "description": "課綱加重傳統倫理與經典的比例。年長者支持，年輕人反彈。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "rural": 2,
+      "public": 1,
+      "youth": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "根留住了，才長得高。",
+      "oppose": "又回到背誦的年代。"
+    },
+    "scene": "classroom",
+    "dlc": "culture",
+    "act": {
+      "works": "curriculum",
+      "culture": -12,
+      "salience": 10
+    }
+  },
+  {
+    "id": "dlc-culture-reform-003",
+    "title": "國家歷史博物館",
+    "category": "education",
+    "tier": "reform",
+    "description": "興建國家歷史博物館，兩年後開館。凝聚度長期上升，觀光帶動經濟，展覽的觀點可能引發爭議。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓每個人都在這裡找到自己的故事。",
+      "oppose": "誰的歷史？"
+    },
+    "scene": "culture",
+    "dlc": "culture",
+    "act": {
+      "works": "museum",
+      "salience": 5
+    }
+  },
+  {
+    "id": "dlc-culture-law-001",
+    "title": "國家語言發展法",
+    "category": "education",
+    "tier": "law",
+    "description": "保障各族群語言在學校、媒體與公共服務的使用。農村與地方支持上升，凝聚度慢慢上升。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "rural": 3,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "語言是文化的根。",
+      "oppose": "公文要用幾種語言寫？"
+    },
+    "scene": "culture",
+    "dlc": "culture",
+    "act": {
+      "cultureFlag": "language",
+      "culture": 4,
+      "cohesion": 2
+    }
+  },
+  {
+    "id": "dlc-culture-law-002",
+    "title": "國語強制推行令",
+    "category": "education",
+    "tier": "law",
+    "description": "學校與公家機關一律只用國語，違者處罰。凝聚度短期上升，但自由下降、反彈升高。",
+    "implementationMonths": 2,
+    "effects": {
+      "liberty": -2,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "rural": -3,
+      "public": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "同一種語言，同一個國家。",
+      "oppose": "我阿嬤的話被當成罪。"
+    },
+    "scene": "classroom",
+    "dlc": "culture",
+    "act": {
+      "cultureFlag": "harshlanguage",
+      "culture": -8,
+      "force": 4,
+      "cohesion": 4
+    }
+  },
+  {
+    "id": "dlc-culture-reform-004",
+    "title": "國際影視補助計畫",
+    "category": "economy",
+    "tier": "reform",
+    "description": "補助本國影視作品進軍國際市場，一年半後軟實力大增，年輕人有感。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓世界看見我們。",
+      "oppose": "拿稅金拍電影。"
+    },
+    "scene": "media",
+    "dlc": "culture",
+    "act": {
+      "works": "film",
+      "culture": 3
+    }
+  },
+  {
+    "id": "dlc-culture-reform-005",
+    "title": "真相調查委員會",
+    "category": "institution",
+    "tier": "reform",
+    "description": "成立委員會調查威權時期的國家暴力。頭兩年穩定下降，三年後凝聚度大幅上升，被調查的一方不滿。",
+    "implementationMonths": 6,
+    "effects": {
+      "trust": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 2,
+      "public": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "沒有真相，就沒有和解。",
+      "oppose": "翻舊帳，撕裂社會。"
+    },
+    "scene": "court",
+    "dlc": "culture",
+    "act": {
+      "works": "truth",
+      "culture": 5,
+      "salience": 15
+    }
+  },
+  {
+    "id": "dlc-culture-reform-006",
+    "title": "公共媒體重整",
+    "category": "institution",
+    "tier": "reform",
+    "description": "把公共電視改成獨立董事會管理，政府不再派人。短期媒體批評增加，長期信任穩定。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "公共媒體屬於公眾，不屬於政府。",
+      "oppose": "納稅人養的媒體罵政府。"
+    },
+    "scene": "media",
+    "dlc": "culture",
+    "act": {
+      "works": "media"
+    }
+  },
+  {
+    "id": "dlc-culture-measure-001",
+    "title": "國家紀念日",
+    "category": "institution",
+    "tier": "measure",
+    "description": "訂定新的國家紀念日。便宜而且馬上生效，但很容易把議題炒熱。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "記住我們從哪裡來。",
+      "oppose": "又放一天假。"
+    },
+    "scene": "culture",
+    "dlc": "culture",
+    "act": {
+      "culture": 4,
+      "salience": 15,
+      "cohesion": 1
+    }
+  },
+  {
+    "id": "dlc-culture-measure-002",
+    "title": "街道更名",
+    "category": "institution",
+    "tier": "measure",
+    "description": "把威權時期領袖命名的街道改名。年輕人叫好，年長者不滿。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 2,
+      "public": -2,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不再紀念獨裁者。",
+      "oppose": "地址全部都要改。"
+    },
+    "scene": "protest",
+    "dlc": "culture",
+    "act": {
+      "culture": 6,
+      "salience": 20,
+      "force": 1
+    }
+  },
+  {
+    "id": "dlc-culture-measure-003",
+    "title": "傳統節慶補助",
+    "category": "economy",
+    "tier": "measure",
+    "description": "補助各地的廟會與傳統節慶。農村開心，年輕人覺得太吵。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "文化要活在生活裡。",
+      "oppose": "鞭炮聲吵一整晚。"
+    },
+    "scene": "culture",
+    "dlc": "culture",
+    "act": {
+      "culture": -4,
+      "salience": 5,
+      "cohesion": 1
+    }
+  },
+  {
+    "id": "dlc-culture-measure-004",
+    "title": "多元家庭宣導",
+    "category": "health",
+    "tier": "measure",
+    "description": "推出宣導短片，介紹各種家庭的樣子。年輕人支持，宗教團體反對。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 2,
+      "rural": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "每個家庭都值得被看見。",
+      "oppose": "把觀念強塞給孩子。"
+    },
+    "scene": "media",
+    "dlc": "culture",
+    "act": {
+      "culture": 6,
+      "salience": 12
+    }
+  },
+  {
+    "id": "dlc-culture-law-003",
+    "title": "文化資產保存法",
+    "category": "education",
+    "tier": "law",
+    "description": "保存老街、古蹟與傳統工藝，限制拆除。凝聚度上升，建商不滿。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "rural": 1,
+      "business": -2,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "拆了就再也回不來。",
+      "oppose": "老房子擋住發展。"
+    },
+    "scene": "culture",
+    "dlc": "culture",
+    "act": {
+      "cultureFlag": "heritage",
+      "culture": -3,
+      "cohesion": 3
+    }
+  },
+  {
+    "id": "dlc-culture-law-004",
+    "title": "多元文化基本法",
+    "category": "institution",
+    "tier": "law",
+    "description": "明定國家尊重各族群、宗教與性別的文化差異，設立專責機關。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 2,
+      "labor": 2,
+      "rural": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "差異是力量。",
+      "oppose": "一部法律改變不了人心。"
+    },
+    "scene": "institution",
+    "dlc": "culture",
+    "act": {
+      "cultureFlag": "pluralism",
+      "culture": 8,
+      "salience": 8
+    }
+  },
+  {
+    "id": "dlc-culture-law-005",
+    "title": "全民國防教育",
+    "category": "education",
+    "tier": "law",
+    "description": "高中以上加入國防教育課程，舉辦軍事博物館與退伍軍人節。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "保家衛國從認識開始。",
+      "oppose": "學校不是兵營。"
+    },
+    "scene": "classroom",
+    "dlc": "culture",
+    "act": {
+      "cultureFlag": "defenseed",
+      "culture": -3,
+      "cohesion": 2
+    }
+  },
+  {
+    "id": "dlc-culture-law-006",
+    "title": "禁書目錄",
+    "category": "security",
+    "tier": "law",
+    "description": "列出一份禁止出版與販售的書單。凝聚度短期上升，自由與制衡大跌。只在非民主政體出現。",
+    "implementationMonths": 1,
+    "effects": {
+      "liberty": -6,
+      "checks": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 5
+    },
+    "reactions": {
+      "youth": -3,
+      "middle": -2,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有些思想會毒害社會。",
+      "oppose": "焚書的國家，最後也會焚人。"
+    },
+    "scene": "surveillance",
+    "dlc": "culture",
+    "act": {
+      "cultureFlag": "bookban",
+      "culture": -10,
+      "force": 6,
+      "cohesion": 5
+    }
+  },
+  {
+    "id": "dlc-culture-law-007",
+    "title": "出版審查制度",
+    "category": "security",
+    "tier": "law",
+    "description": "所有出版品要先送審才能上市。要情報局配合才有效。只在非民主政體出現。",
+    "implementationMonths": 2,
+    "effects": {
+      "liberty": -5,
+      "checks": -4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 5
+    },
+    "reactions": {
+      "youth": -3,
+      "middle": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "維護社會秩序。",
+      "oppose": "作家只能寫被允許的東西。"
+    },
+    "scene": "surveillance",
+    "dlc": "culture",
+    "act": {
+      "cultureFlag": "censor",
+      "culture": -6,
+      "force": 5,
+      "cohesion": 3
+    }
+  },
+  {
+    "id": "dlc-culture-law-008",
+    "title": "統一歷史口徑",
+    "category": "institution",
+    "tier": "law",
+    "description": "政府、學校與媒體對重大歷史事件採用同一種說法。凝聚度上升，政權一旦更替會被清算。",
+    "implementationMonths": 2,
+    "effects": {
+      "liberty": -3,
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一個國家要有共同的記憶。",
+      "oppose": "歷史不該只有一種版本。"
+    },
+    "scene": "institution",
+    "dlc": "culture",
+    "act": {
+      "cultureFlag": "narrative",
+      "culture": -5,
+      "force": 3
+    }
+  },
+  {
+    "id": "dlc-culture-law-009",
+    "title": "政治檔案開放條例",
+    "category": "institution",
+    "tier": "law",
+    "description": "開放威權時期的政治檔案供民眾查閱。長期凝聚度上升，短期衝突升高。",
+    "implementationMonths": 2,
+    "effects": {
+      "trust": 2,
+      "stability": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 2,
+      "public": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "知道真相是每個人的權利。",
+      "oppose": "檔案裡的名字會毀了一個家庭。"
+    },
+    "scene": "court",
+    "dlc": "culture",
+    "act": {
+      "cultureFlag": "archives",
+      "culture": 4,
+      "salience": 12,
+      "cohesion": 3
+    }
+  },
+  {
+    "id": "dlc-culture-measure-005",
+    "title": "移除威權銅像",
+    "category": "institution",
+    "tier": "measure",
+    "description": "把公共空間裡的威權領袖銅像移到紀念公園。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "stability": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 2,
+      "public": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "公共空間不該崇拜獨裁者。",
+      "oppose": "你們在抹去歷史。"
+    },
+    "scene": "protest",
+    "dlc": "culture",
+    "act": {
+      "culture": 7,
+      "salience": 25,
+      "force": 2
+    }
+  },
+  {
+    "id": "dlc-culture-measure-006",
+    "title": "文化交流年",
+    "category": "foreign",
+    "tier": "measure",
+    "description": "和友好國家互辦文化年，軟實力上升。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "文化是最好的外交官。",
+      "oppose": "花錢辦活動。"
+    },
+    "scene": "trade",
+    "dlc": "culture",
+    "act": {
+      "softPower": 6
+    }
+  },
+  {
+    "id": "dlc-culture-measure-007",
+    "title": "文化議題降溫談話",
+    "category": "institution",
+    "tier": "measure",
+    "description": "總理公開呼籲各方暫停文化議題的爭論，把焦點拉回經濟。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先把日子過好。",
+      "oppose": "逃避問題。"
+    },
+    "scene": "vote",
+    "dlc": "culture",
+    "act": {
+      "salience": -20
+    }
+  },
+  {
+    "id": "dlc-culture-law-010",
+    "title": "原住民族傳統領域劃設",
+    "category": "environment",
+    "tier": "law",
+    "description": "劃設原住民族傳統領域，開發要經部落同意。",
+    "implementationMonths": 3,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "rural": 2,
+      "business": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "這片土地本來就是他們的。",
+      "oppose": "開發案全部卡住。"
+    },
+    "scene": "environment",
+    "dlc": "culture",
+    "act": {
+      "culture": 5,
+      "cohesion": 2
+    }
+  },
+  {
+    "id": "dlc-culture-measure-008",
+    "title": "孝親楷模表揚",
+    "category": "health",
+    "tier": "measure",
+    "description": "表揚孝順長輩的模範家庭，強調傳統家庭價值。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "rural": 2,
+      "public": 2,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "孝順是根本。",
+      "oppose": "政府管到家裡來了。"
+    },
+    "scene": "welfare",
+    "dlc": "culture",
+    "act": {
+      "culture": -5,
+      "salience": 8
+    }
+  }
+]

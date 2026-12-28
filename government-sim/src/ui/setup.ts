@@ -2,7 +2,7 @@ import { h } from '../../../src/ui/dom';
 import {
   allocate, assignBlocs, averageSupport, AXES, buildParties, createGame, DEFAULT_CHARTER, DEFAULT_GROUPS, DLC_IDS, DLC_PAIRS, DLC_PRESETS, ELECTORAL_IDS, fitHundred,
   groupEntries, LEADERS, majorityOf, MAX_GROUPS, OPTIONAL_GROUPS, PARTY_RANGE, PARTY_SYSTEMS, peopleOf, POPULATION_PRESETS, LEADER_IDS, SCENARIO_IDS,
-  PLAYABLE_DLC, scaledSystem, SEAT_RANGE, startingGroup, SYSTEMS,
+  PLAYABLE_DLC, scaledSystem, SCENARIOS, SEAT_RANGE, startingGroup, SYSTEMS,
 } from '../engine';
 import type { Charter, DlcId, GameState, GroupId, LeaderId, PartyDraft, PartyId, PartySystemId, ScenarioId, SystemId } from '../engine';
 import { groupPortrait, nationScene, scenePicture } from './art';
@@ -16,6 +16,7 @@ import { hemicycle } from './hemicycle';
 import { DLC_NAMES, ELECTORAL_NAMES, ELECTORAL_NOTES, GROUP_CARES, GROUP_NAMES, leanText, SYSTEM_NAMES } from './labels';
 import { outcomeParts } from './events-text';
 import { LEADER_TEXT, NEWCOMER, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
+import { HISTORY_META } from './history-text';
 
 /** 總和固定 100 的一組滑桿。拖動時就地更新，不重畫整頁。 */
 function sliders<K extends string>(
@@ -89,7 +90,17 @@ const DLC_LINES: Record<DlcId, string> = {
   rivalry: '最大在野黨整個任期都在跟你鬥，而且會學你的打法。',
   intel: '看得更清楚，但報告不一定對，局長也不一定忠誠。',
   office: '繞過內閣和國會直接辦事，效率高，但制衡和怨氣都在累積。',
+  local: '讓步太快，其他地方跟著要；壓得太久，怨氣會變成武裝。',
+  bank: '印鈔能救國庫，但物價之後會飛；釘住匯率能穩物價，但外匯存底會被投機客盯上。',
+  energy: '電廠要蓋好幾年，這一屆的決定落在下一屆；備用電力不夠，就會大停電。',
+  census: '年金頭兩屆還撐得住，第三屆起才真的吃緊；開放移民補得了人力，排外情緒也跟著來。',
+  court: '大法官一席一席換，判決就跟著變；把法院打得太狠，憲政危機會反過來吞掉你。',
+  develop: '前幾年一路成長，財閥越養越大；負債堆得太高，景氣一轉就是一場連鎖倒閉。',
+  crime: '例外狀態讓街頭馬上安靜，羈押的人卻越關越多；收了樁腳選票就來，黑道也從此吃定你。',
+  rebels: '清剿很快，但每一顆打偏的砲彈都會替叛軍招到新兵；和談要走四步，每一步都有人想搞砸。',
 };
+/** DLC 的個數寫成中文數字，加了新的 DLC 不用改說明文字。 */
+const COUNT = ['零', '一', '兩', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五'];
 /** 新增政黨時依序挑還沒用過的顏色 */
 const PALETTE = ['#3c6cc0', '#c07f25', '#2f927c', '#d9534f', '#6d778c', '#8e3a9a', '#d6a52c', '#4a3b2f'];
 const isSplitGroup = (g: GroupId) => g === 'military' || g === 'civil';
@@ -99,6 +110,9 @@ export interface SetupOptions {
   start: (state: GameState) => void;
   importFile: () => void;
 }
+
+/** 歷史劇本分組的年代。 */
+const ERAS: [number, number][] = [[1930, 1959], [1960, 1979], [1980, 2000]];
 
 export function setupView({ resume, start, importFile }: SetupOptions): HTMLElement {
   // ---- 開局選項 ----
@@ -366,25 +380,46 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
     h('h3', null, '選舉制度'), h('div', { class: 'chips five', role: 'group', 'aria-label': '選舉制度' }, electoralChips), electoralNote,
     h('ul', { class: 'modes' }, h('li', null, h('div', null, h('strong', null, '公投與罷免'), h('span', null, '重大改革要交付公投；信任太低時，執政黨議員可能被罷免。')), directSwitch)));
   const fixed = ['這個劇本的人口是固定的。', '這個劇本的國會是固定的：100 席、四個政黨、一院制、比例代表。'].map((t) => h('p', { class: 'hint' }, t));
+  const systemNote = h('p', { class: 'hint' });
   const refresh = () => {
+    const rule = scenario ? SCENARIOS[scenario] : null;
     if (scenario) {
       extras = [];
-      split = false;
+      split = rule?.split ?? false;
       regroup();
       const game = createGame({ seed: 0, scenario });
       people.reset(Object.fromEntries(groupEntries(game.groups).map(([g, x]) => [g, x.share])) as Record<GroupId, number>);
     }
+    // 歷史劇本照當時的國會與政體開局，畫面上直接換成那個國會。
+    if (rule?.parties) {
+      drafts = rule.parties.map((d) => ({ ...d, lean: { ...d.lean } }));
+      total = drafts.reduce((sum, d) => sum + d.seats, 0);
+      seatInput.value = String(total);
+      ruling = rule.ruling ?? 0;
+      if (rule.charter) charter = { ...rule.charter };
+      drawParties();
+      drawCharter();
+      fixed[1].textContent = `這個劇本的國會照當時的席次：${total} 席、${drafts.length} 個政黨、${charter.chambers === 1 ? '一院制' : '兩院制'}、${ELECTORAL_NAMES[charter.electoral]}。`;
+    } else fixed[1].textContent = '這個劇本的國會是固定的：100 席、四個政黨、一院制、比例代表。';
+    if (rule?.system) system = rule.system;
+    systemNote.textContent = rule?.system ? `這個劇本的政體是${SYSTEM_NAMES[rule.system]}，執政期間可以修憲改制。` : '執政期間也可以修憲改制。';
+    systemsBox.toggleAttribute('disabled', Boolean(rule?.system));
+    remark();
     for (const field of [peopleField, groupField, seatField, partyField, charterField]) field.toggleAttribute('disabled', scenario !== undefined);
     for (const el of fixed) el.hidden = scenario === undefined;
     drawNation();
     drawCabinet();
     startGuard();
   };
+  /** 每組圖卡的標示；兩組劇本共用一個選擇，所以選一張要重新標示全部。 */
+  const marks: (() => void)[] = [];
+  const remark = () => marks.forEach((m) => m());
   /** 一組單選的圖卡。 */
   const picker = <T,>(label: string, items: { id: T; name: string; scene: string; lines: (Node | string)[] }[], current: () => T, pick: (id: T) => void) => {
-    const buttons = items.map((item) => h('button', { type: 'button', class: 'option', 'data-option': String(item.id ?? 'none'), onclick: () => { pick(item.id); mark(); refresh(); } },
+    const buttons = items.map((item) => h('button', { type: 'button', class: 'option', 'data-option': String(item.id ?? 'none'), onclick: () => { pick(item.id); remark(); refresh(); } },
       scenePicture(item.scene), h('span', null, h('strong', null, item.name), item.lines.map((l) => h('span', null, l)))));
     const mark = () => buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(items[i].id === current())));
+    marks.push(mark);
     mark();
     return h('div', { class: 'options', role: 'group', 'aria-label': label }, buttons);
   };
@@ -395,15 +430,29 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
   ], () => leader, (id) => { leader = id; });
   const scenarios = picker<ScenarioId | undefined>('開局劇本', [
     { id: undefined, name: '自由開局', scene: 'institution', lines: ['人口與國會自己設定，沒有指定目標。'] },
-    ...SCENARIO_IDS.map((id) => ({ id, name: SCENARIO_TEXT[id].name, scene: SCENARIO_TEXT[id].scene, lines: [SCENARIO_TEXT[id].story, h('b', null, `目標：${SCENARIO_TEXT[id].goal}`)] })),
+    ...SCENARIO_IDS.filter((id) => !SCENARIOS[id].date).map((id) => ({ id, name: SCENARIO_TEXT[id].name, scene: SCENARIO_TEXT[id].scene, lines: [SCENARIO_TEXT[id].story, h('b', null, `目標：${SCENARIO_TEXT[id].goal}`)] })),
   ], () => scenario, (id) => { scenario = id; });
+  // 歷史劇本照年代排，分成三個時期，每個時期前面有一個小標題。
+  const year = (id: ScenarioId) => SCENARIOS[id].date!.year * 12 + SCENARIOS[id].date!.month;
+  const historyIds = SCENARIO_IDS.filter((id) => SCENARIOS[id].date).sort((a, b) => year(a) - year(b));
+  const histories = picker<ScenarioId | undefined>('歷史劇本', historyIds.map((id) => ({
+    id, name: SCENARIO_TEXT[id].name, scene: SCENARIO_TEXT[id].scene,
+    lines: [h('small', { class: 'era' }, HISTORY_META[id]?.era ?? ''), SCENARIO_TEXT[id].story, h('b', null, `目標：${SCENARIO_TEXT[id].goal}`),
+      ...(SCENARIOS[id].dlc?.length ? [h('span', null, `建議搭配：${SCENARIOS[id].dlc!.map((x) => DLC_NAMES[x]).join('、')}`)] : [])],
+  })), () => scenario, (id) => { scenario = id; });
+  for (const [from, to] of ERAS) {
+    const first = historyIds.find((id) => SCENARIOS[id].date!.year >= from && SCENARIOS[id].date!.year <= to);
+    const button = first && histories.querySelector(`[data-option="${first}"]`);
+    if (button) histories.insertBefore(h('h3', { class: 'era-head' }, `${from}–${to}`), button);
+  }
   const systems = picker<SystemId>('政體', SYSTEMS.map((id) => ({ id, name: SYSTEM_NAMES[id], scene: SYSTEM_TEXT[id].scene, lines: [SYSTEM_TEXT[id].note] })), () => system, (id) => { system = id; });
+  const systemsBox = h('fieldset', null, systems);
   const blindSwitch = h('button', {
     type: 'button', class: 'switch', role: 'switch', id: 'blind', 'aria-checked': 'false', 'aria-label': '盲測模式',
     onclick: () => { blind = !blind; blindSwitch.setAttribute('aria-checked', String(blind)); blindSwitch.textContent = blind ? '開啟' : '關閉'; },
   }, '關閉');
 
-  const ENDS = { complete: '完成兩屆任期', defeat: '敗選下台', bankrupt: '讓國家破產', coup: '被政變推翻', revolution: '被革命推翻' };
+  const ENDS = { complete: '完成兩屆任期', defeat: '敗選下台', bankrupt: '讓國家破產', coup: '被政變推翻', revolution: '被革命推翻', ousted: '因醜聞被迫下台', surrender: '戰敗投降', breakup: '讓國家分裂' };
   const heirSwitch = h('button', {
     type: 'button', class: 'switch', role: 'switch', id: 'inherit', 'aria-checked': 'false', 'aria-label': '接手上一局的國家',
     onclick: () => { inheriting = !inheriting; heirSwitch.setAttribute('aria-checked', String(inheriting)); heirSwitch.textContent = inheriting ? '開啟' : '關閉'; drawNation(); drawCabinet(); },
@@ -413,6 +462,8 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
     h('div', { class: 'step-page' },
       h('section', { class: 'sheet' }, h('h2', null, '你是誰'), leaders),
       h('section', { class: 'sheet' }, h('h2', null, '從哪裡開始'), scenarios),
+      h('section', { class: 'sheet' }, h('h2', null, '歷史劇本'),
+        h('p', { class: 'hint' }, '照真實的年代、國會與政體開局，史實事件會在當年的月份發生，但你的選擇可以讓歷史改道。結束時會對照真實的結果。'), histories),
       h('section', { class: 'sheet' },
         h('ul', { class: 'modes' }, h('li', null, h('div', null, h('strong', null, '盲測模式'), h('span', null, '不顯示精確數字，只能從民眾的語氣和新聞判斷。下台後才公布。')), blindSwitch),
           past && h('li', null, h('div', null, h('strong', null, '接手上一局的國家'), h('span', null, `前任執政 ${past.months} 個月後${ENDS[past.outcome]}。國家數值與人民立場會留下一半的影響；玩劇本時不適用。`)), heirSwitch)),
@@ -423,7 +474,7 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
       h('section', { class: 'sheet' }, h('h2', null, '有哪些人群'), h('p', { class: 'hint' }, '六種基本人群一定有，還可以再加選。'), fixed[0], groupField),
       h('section', { class: 'sheet' }, h('h2', null, '人口比例'), peopleField)),
     h('div', { class: 'step-page' },
-      h('section', { class: 'sheet' }, h('h2', null, '政體'), systems, h('p', { class: 'hint' }, '執政期間也可以修憲改制。')),
+      h('section', { class: 'sheet' }, h('h2', null, '政體'), systemsBox, systemNote),
       h('section', { class: 'sheet' }, h('h2', null, '制度'), fixed[1], charterField),
       h('section', { class: 'sheet' }, h('h2', null, '國會'), seatArt, parliament, seatField, partyField),
       h('section', { class: 'sheet' },
@@ -433,7 +484,9 @@ export function setupView({ resume, start, importFile }: SetupOptions): HTMLElem
         h('button', { type: 'button', class: 'plain', id: 'reshuffle', onclick: () => { seed = newSeed(); drawCabinet(); } }, '換一批人選'))),
     h('div', { class: 'step-page' },
       h('section', { class: 'sheet' }, h('h2', null, '選 DLC'),
-        h('p', { class: 'hint' }, `每個 DLC 都能單獨開關，每多選一個，封面就多一樣東西。現在可以玩的是${PLAYABLE_DLC.map((x) => `「${DLC_NAMES[x]}」`).join('、')}，其他的還在製作：勾選會記進存檔、改變封面，遊戲內容還不會變。`),
+        h('p', { class: 'hint' }, PLAYABLE_DLC.length === DLC_IDS.length
+          ? `${COUNT[DLC_IDS.length] ?? DLC_IDS.length}個 DLC 都可以玩了。每個都能單獨開關，開得越多，DLC 之間的聯動事件越多；每多選一個，封面就多一樣東西。`
+          : `每個 DLC 都能單獨開關，每多選一個，封面就多一樣東西。現在可以玩的是${PLAYABLE_DLC.map((x) => `「${DLC_NAMES[x]}」`).join('、')}，其他的還在製作：勾選會記進存檔、改變封面，遊戲內容還不會變。`),
         cover, h('div', { class: 'chips', role: 'group', 'aria-label': 'DLC 組合' }, dlcPresetButtons), dlcHint,
         h('div', { class: 'options dlc-list', role: 'group', 'aria-label': 'DLC' }, dlcButtons))),
   ];

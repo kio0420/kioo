@@ -1,0 +1,819 @@
+[
+  {
+    "id": "dlc-local-measure-001",
+    "title": "地方首長會議",
+    "category": "institution",
+    "tier": "measure",
+    "description": "總理和各地首長每季開一次會，地方的要求有地方說。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有事坐下來談。",
+      "oppose": "開會不能當飯吃。"
+    },
+    "scene": "institution",
+    "dlc": "local",
+    "act": {
+      "localDemand": -8,
+      "grievance": -5,
+      "localNeed": "demand"
+    }
+  },
+  {
+    "id": "dlc-local-measure-002",
+    "title": "地方建設專款",
+    "category": "economy",
+    "tier": "measure",
+    "description": "撥一筆錢給有地方認同的選區修路蓋橋，讓他們感覺中央有在照顧。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 1,
+      "labor": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "看得到的建設最有說服力。",
+      "oppose": "拿錢買安靜。"
+    },
+    "scene": "transport",
+    "dlc": "local",
+    "act": {
+      "localDemand": -6,
+      "localNeed": "demand"
+    }
+  },
+  {
+    "id": "dlc-local-measure-003",
+    "title": "國慶到地方巡迴",
+    "category": "institution",
+    "tier": "measure",
+    "description": "今年的國慶活動移到地方舉辦，總理親自到場。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1,
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "大家都是一家人。",
+      "oppose": "地方不想要中央的煙火。"
+    },
+    "scene": "culture",
+    "dlc": "local",
+    "act": {
+      "localIdentity": -2,
+      "localNeed": "identity"
+    }
+  },
+  {
+    "id": "dlc-local-measure-004",
+    "title": "地方語言電視台",
+    "category": "education",
+    "tier": "measure",
+    "description": "補助一個用地方語言播出的電視台。認同可能更強，但怨氣會小一點。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "rural": 2,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "語言活著，文化才活著。",
+      "oppose": "這是在替分離運動做宣傳。"
+    },
+    "scene": "media",
+    "dlc": "local",
+    "act": {
+      "grievance": -8,
+      "localIdentity": 2,
+      "localNeed": "identity"
+    }
+  },
+  {
+    "id": "dlc-local-measure-005",
+    "title": "和地方政黨主席會面",
+    "category": "institution",
+    "tier": "measure",
+    "description": "在總理府接見地方自治聯盟的主席，談地方的要求。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "對話好過對立。",
+      "oppose": "跟要分裂國家的人喝茶？"
+    },
+    "scene": "vote",
+    "dlc": "local",
+    "act": {
+      "localDemand": -10,
+      "localNeed": "party"
+    }
+  },
+  {
+    "id": "dlc-local-measure-006",
+    "title": "加派警力維安",
+    "category": "security",
+    "tier": "measure",
+    "description": "要求最高的地方加派鎮暴警察。可以壓住地下組織，但地方的人會覺得被當成敵人。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "安全第一。",
+      "oppose": "警察越多，越像占領。"
+    },
+    "scene": "protest",
+    "dlc": "local",
+    "act": {
+      "separatism": -8,
+      "grievance": 6,
+      "localNeed": "unrest"
+    }
+  },
+  {
+    "id": "dlc-local-measure-007",
+    "title": "赦免地方抗議者",
+    "category": "security",
+    "tier": "measure",
+    "description": "赦免因為地方抗議被起訴的人，換取對話的空間。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "public": -2,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先放人，才能談。",
+      "oppose": "違法就是違法。"
+    },
+    "scene": "court",
+    "dlc": "local",
+    "act": {
+      "grievance": -15,
+      "separatism": -5,
+      "localNeed": "unrest"
+    }
+  },
+  {
+    "id": "dlc-local-measure-008",
+    "title": "公投前全國電視辯論",
+    "category": "institution",
+    "tier": "measure",
+    "description": "公投前請兩邊上全國電視辯論，讓全國都聽到留下來的理由。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1,
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "把道理講清楚。",
+      "oppose": "中央又在干預地方的選擇。"
+    },
+    "scene": "media",
+    "dlc": "local",
+    "act": {
+      "localIdentity": -3,
+      "localNeed": "demand"
+    }
+  },
+  {
+    "id": "dlc-local-law-001",
+    "title": "地方制度法",
+    "category": "institution",
+    "tier": "law",
+    "description": "把一部分權力正式交給地方，要求最高的地方先得到自治。之後各地的要求也長得慢一點。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "rural": 1,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "離人民最近的政府最懂人民。",
+      "oppose": "今天放權，明天就要獨立。"
+    },
+    "scene": "institution",
+    "dlc": "local",
+    "act": {
+      "localFlag": "charter",
+      "devolve": 1,
+      "localNeed": "demand"
+    }
+  },
+  {
+    "id": "dlc-local-law-002",
+    "title": "財政均衡法",
+    "category": "economy",
+    "tier": "law",
+    "description": "中央多分一點稅收給地方，要求最高的地方財政分成升一級。",
+    "implementationMonths": 3,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "錢跟著事情走。",
+      "oppose": "中央的錢會不夠用。"
+    },
+    "scene": "tax",
+    "dlc": "local",
+    "act": {
+      "localFlag": "equalize",
+      "fiscalShare": 1,
+      "localNeed": "demand"
+    }
+  },
+  {
+    "id": "dlc-local-law-003",
+    "title": "地方語言平等法",
+    "category": "education",
+    "tier": "law",
+    "description": "地方語言和國語在公文、法院、學校一律平等。怨氣消得快，認同長得慢。",
+    "implementationMonths": 3,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "rural": 2,
+      "public": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "每一種語言都是國家的語言。",
+      "oppose": "國家要有共同語言。"
+    },
+    "scene": "classroom",
+    "dlc": "local",
+    "act": {
+      "localFlag": "bilingual",
+      "grievance": -10,
+      "localNeed": "identity"
+    }
+  },
+  {
+    "id": "dlc-local-law-004",
+    "title": "公投明確法",
+    "category": "institution",
+    "tier": "law",
+    "description": "獨立公投的題目要清楚，贊成要過 55% 才算數。地方會覺得被設下門檻。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國家大事要有清楚的多數。",
+      "oppose": "改規則就是不想輸。"
+    },
+    "scene": "court",
+    "dlc": "local",
+    "act": {
+      "localFlag": "clarity",
+      "localDemand": 6,
+      "localIdentity": 2,
+      "localNeed": "demand"
+    }
+  },
+  {
+    "id": "dlc-local-law-005",
+    "title": "中央警力進駐條例",
+    "category": "security",
+    "tier": "law",
+    "description": "中央警察可以直接在地方執法，不用經過地方政府。",
+    "implementationMonths": 2,
+    "effects": {
+      "liberty": -2,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "法律在每一寸土地上都一樣。",
+      "oppose": "這是占領，不是執法。"
+    },
+    "scene": "surveillance",
+    "dlc": "local",
+    "act": {
+      "localFlag": "police",
+      "separatism": -10,
+      "grievance": 10,
+      "localNeed": "demand"
+    }
+  },
+  {
+    "id": "dlc-local-law-006",
+    "title": "設立地方代表院",
+    "category": "institution",
+    "tier": "law",
+    "description": "國會多一個由各地代表組成的院，地方的聲音有固定的位子。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "分歧在國會裡吵，比在街上吵好。",
+      "oppose": "又多一個擋法案的地方。"
+    },
+    "scene": "vote",
+    "dlc": "local",
+    "act": {
+      "localFlag": "senate",
+      "localDemand": -5,
+      "localNeed": "identity"
+    }
+  },
+  {
+    "id": "dlc-local-law-007",
+    "title": "和平對話機制",
+    "category": "institution",
+    "tier": "law",
+    "description": "設一個常設的對話窗口，和地下組織的中間人固定見面。",
+    "implementationMonths": 2,
+    "effects": {
+      "trust": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "public": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "槍聲停了，才有未來。",
+      "oppose": "跟恐怖分子談判？"
+    },
+    "scene": "institution",
+    "dlc": "local",
+    "act": {
+      "localFlag": "dialogue",
+      "separatism": -10,
+      "localNeed": "unrest"
+    }
+  },
+  {
+    "id": "dlc-local-law-008",
+    "title": "中央補助換忠誠",
+    "category": "economy",
+    "tier": "law",
+    "description": "每年撥固定的補助給地方，條件是地方政府不推公投。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "穩定是值得花錢的。",
+      "oppose": "用錢買不到認同。"
+    },
+    "scene": "tax",
+    "dlc": "local",
+    "act": {
+      "localFlag": "transfer",
+      "localDemand": -10,
+      "localNeed": "demand"
+    }
+  },
+  {
+    "id": "dlc-local-law-009",
+    "title": "特別自治法",
+    "category": "institution",
+    "tier": "law",
+    "description": "給已經有自治的地方一部特別法：自己的警察、教育和稅收。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "public": -1,
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "給它真正的自治，它就不用獨立。",
+      "oppose": "國中之國。"
+    },
+    "scene": "court",
+    "dlc": "local",
+    "act": {
+      "devolve": 1,
+      "localDemand": -5,
+      "localNeed": "autonomy"
+    }
+  },
+  {
+    "id": "dlc-local-law-010",
+    "title": "結束中央接管",
+    "category": "institution",
+    "tier": "law",
+    "description": "提前結束中央接管，讓地方政府恢復運作。",
+    "implementationMonths": 1,
+    "effects": {
+      "liberty": 1,
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "接管只能是暫時的。",
+      "oppose": "問題根本還沒解決。"
+    },
+    "scene": "institution",
+    "dlc": "local",
+    "act": {
+      "grievance": -12,
+      "localNeed": "takeover"
+    }
+  },
+  {
+    "id": "dlc-local-law-011",
+    "title": "分離主義政黨禁令",
+    "category": "security",
+    "tier": "law",
+    "description": "宣布主張分離的政黨違憲，地方自治聯盟的議員全部失去席次。",
+    "implementationMonths": 1,
+    "effects": {
+      "liberty": -3,
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 4
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國家的完整不容挑戰。",
+      "oppose": "禁掉政黨，禁不掉人心。"
+    },
+    "scene": "surveillance",
+    "dlc": "local",
+    "act": {
+      "localFlag": "ban",
+      "grievance": 20,
+      "separatism": 10,
+      "authoritarian": 1
+    }
+  },
+  {
+    "id": "dlc-local-reform-001",
+    "title": "聯邦制憲改",
+    "category": "institution",
+    "tier": "reform",
+    "description": "修憲改成聯邦制，有地方認同的地方都得到特別自治。要求大降，但其他問題都要跟地方談。",
+    "implementationMonths": 8,
+    "effects": {
+      "checks": 3,
+      "stability": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "public": -2,
+      "rural": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "用聯邦留住每一個地方。",
+      "oppose": "國家會變成一盤散沙。"
+    },
+    "scene": "court",
+    "dlc": "local",
+    "act": {
+      "localFlag": "federal",
+      "grievance": -10,
+      "localNeed": "demand"
+    }
+  },
+  {
+    "id": "dlc-local-reform-002",
+    "title": "財政聯邦化",
+    "category": "economy",
+    "tier": "reform",
+    "description": "稅收大部分改由地方徵收，再分一部分給中央。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -1,
+      "economy": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 1,
+      "authority": -1
+    },
+    "reactions": {
+      "rural": 1,
+      "business": 1,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "誰收稅，誰負責。",
+      "oppose": "中央會窮到辦不了事。"
+    },
+    "scene": "tax",
+    "dlc": "local",
+    "act": {
+      "fiscalShare": 1,
+      "localDemand": -10,
+      "localNeed": "demand"
+    }
+  },
+  {
+    "id": "dlc-local-reform-003",
+    "title": "國家整合綱領",
+    "category": "education",
+    "tier": "reform",
+    "description": "一套十年的整合計畫：共同課綱、共同節日、到各地交換的公務員。",
+    "implementationMonths": 6,
+    "effects": {
+      "trust": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 2,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓下一代先認識彼此。",
+      "oppose": "這是同化。"
+    },
+    "scene": "classroom",
+    "dlc": "local",
+    "act": {
+      "localIdentity": -5,
+      "grievance": 5,
+      "localNeed": "identity"
+    }
+  },
+  {
+    "id": "dlc-local-reform-004",
+    "title": "重劃地方行政區",
+    "category": "institution",
+    "tier": "reform",
+    "description": "把有地方認同的選區和隔壁合併，稀釋地方的力量。",
+    "implementationMonths": 6,
+    "effects": {
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "rural": -2,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "行政區要依效率畫。",
+      "oppose": "為了選票改地圖。"
+    },
+    "scene": "vote",
+    "dlc": "local",
+    "act": {
+      "localIdentity": -6,
+      "grievance": 12,
+      "localNeed": "identity"
+    }
+  },
+  {
+    "id": "dlc-local-reform-005",
+    "title": "地方自治權入憲",
+    "category": "institution",
+    "tier": "reform",
+    "description": "把地方自治寫進憲法，以後中央不能隨便接管。要求最高的地方再升一級自治。",
+    "implementationMonths": 8,
+    "effects": {
+      "checks": 3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "rural": 1,
+      "public": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "自治不再看中央的臉色。",
+      "oppose": "憲法變成分離運動的工具。"
+    },
+    "scene": "court",
+    "dlc": "local",
+    "act": {
+      "devolve": 1,
+      "grievance": -8,
+      "localDemand": -5,
+      "localNeed": "demand"
+    }
+  }
+]

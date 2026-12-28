@@ -20,7 +20,7 @@
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="../"><b>立法院觀測站</b><small>法案走到哪了・委員怎麼投</small></a>
-<nav class="main" aria-label="主選單"><a href="../">首頁</a><a href="../members/">委員</a><a href="../votes/">表決</a><a href="../network/">投票空間</a><a href="../bills/">法案</a><a href="../map/">選區地圖</a><a href="../about/" aria-current="page">資料與方法</a></nav>
+<nav class="main" aria-label="主選單"><a href="../">首頁</a><a href="../members/">委員</a><a href="../votes/">表決</a><a href="../network/">投票空間</a><a href="../bills/">法案</a><a href="../map/">選區地圖</a><a href="../history/">歷屆</a><a href="../about/" aria-current="page">資料與方法</a></nav>
 </div></header>
 <div class="beta"><div class="wrap">第 11 屆的委員、議案與記名表決每天自動更新。表決名單是從公報文字解析的，少數可能有誤，一切以立法院公告為準。</div></div>
 <main><div class="wrap">
@@ -33,6 +33,8 @@
 <li>官方原始資料：<a href="https://data.ly.gov.tw/" rel="noopener">立法院開放資料服務平台</a>。</li>
 </ul>
 <p>資料依政府資料開放授權條款使用，一切以立法院公告為準。</p>
+<h2>歷屆資料</h2>
+<p>第 8 到 10 屆的委員名冊與院會記名表決，用和第 11 屆相同的解析器與統計方法產生，只產生一次，之後不再每天重抓。同一位委員跨屆的對應，用立法院的「歷屆立法委員編號」。早期公報的格式和現在不完全一樣，所以歷屆能解析到的表決比例可能比較低。歷屆的委員、表決與投票空間，在那幾頁上方的「屆次」選單切換；<a href="../history/">歷屆</a>頁有各屆摘要與同一位委員的跨屆曲線。</p>
 <h2>更新方式</h2>
 <p>GitHub Actions 每天台灣時間凌晨 3 點抓一次資料，產生靜態 JSON 檔。網站本身沒有伺服器，也不蒐集任何個人資料。</p>
 <h2>表決名單怎麼解析</h2>

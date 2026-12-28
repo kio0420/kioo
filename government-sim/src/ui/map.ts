@@ -39,7 +39,7 @@ const centroid = (polygon: Point[]): Point => {
  * 先在橢圓裡切出直線邊界，再用同一個扭曲函式移動所有頂點：
  * 相鄰選區的共同邊界會扭成同一條曲線，不會出現縫隙。
  */
-export function drawMap(seed: number, count: number): CountryMap {
+export function drawMap(seed: number, count: number, extra = 0): CountryMap {
   let rng = seed ^ 0x71a3c5e7;
   const random = () => { const r = nextRandom(rng); rng = r.state; return r.value; };
   const [cx, cy, rx, ry] = [0, 0, 100 + random() * 22, 122 + random() * 18];
@@ -78,6 +78,18 @@ export function drawMap(seed: number, count: number): CountryMap {
     all.push(...points);
     return { path: `M${points.map(text).join('L')}Z`, center: centroid(points) };
   });
+  // 戰爭得到的領土畫成島東邊的小島，不影響本島的形狀。
+  const east = Math.max(...all.map((p) => p[0]));
+  for (let i = 0; i < extra; i++) {
+    const [ox, oy, r] = [east + 30, -60 + i * 48, 18];
+    const points = Array.from({ length: 24 }, (_, k): Point => {
+      const a = (k / 24) * Math.PI * 2;
+      const wobble = 1 + Math.sin(a * 3 + i * 1.7) * 0.12 + Math.sin(a * 5 + i) * 0.06;
+      return [ox + r * wobble * Math.cos(a), oy + r * wobble * Math.sin(a)];
+    });
+    all.push(...points);
+    districts.push({ path: `M${points.map(text).join('L')}Z`, center: [ox, oy] });
+  }
   const [xs, ys] = [all.map((p) => p[0]), all.map((p) => p[1])];
   const [left, top] = [Math.min(...xs) - 6, Math.min(...ys) - 6];
   return { viewBox: [left, top, Math.max(...xs) + 6 - left, Math.max(...ys) + 6 - top].map((n) => n.toFixed(1)).join(' '), districts };

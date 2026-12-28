@@ -183,7 +183,23 @@ const COVER: Record<DlcId, string> = {
   // 6 情報及調查局：屋頂雷達與天線，雷達轉動、天線閃燈
   intel: '<path d="M82 54v-22M82 32l-6 10M82 32l6 10" stroke="#9aa3b8" stroke-width="2"/><circle class="cover-blink" cx="82" cy="30" r="2.6" fill="#ff5647"/><path d="M28 70v-6h4v6Z" fill="#9aa3b8"/><g class="cover-radar" style="transform-origin:30px 62px"><path d="M18 62q12-14 24 0Z" fill="#cbd3e6"/><path d="M30 62v-8" stroke="#cbd3e6" stroke-width="2"/></g>',
   // 7 總統／總理府秘書室：國會前的黑色車隊與一扇亮著的辦公室窗，窗燈偶爾暗一下
+  // 8 地方分權：左邊山丘上一面雙色的地方旗，隨風飄
+  local: '<path d="M16 160v-36" stroke="#d9d2c0" stroke-width="1.6"/><g class="cover-flag" style="animation-delay:-.8s;transform-origin:16px 125px"><path d="M16 125h16v5H16Z" fill="#e0b13a"/><path d="M16 130h16v5H16Z" fill="#2f7d5b"/><circle cx="21" cy="130" r="1.8" fill="#fff6e2"/></g>',
   office: `${[0, 1, 2].map((i) => `<g transform="translate(${226 + i * 30} 168)"><path d="M0 8v-6l6-6h14l6 6v6Z" fill="#0b0f19"/><circle cx="6" cy="9" r="3" fill="#2a2f3b"/><circle cx="20" cy="9" r="3" fill="#2a2f3b"/></g>`).join('')}<rect class="cover-window" x="335" y="82" width="9" height="10" fill="#fff1b8"/>`,
+  // 9 中央銀行與貨幣：大樓牆上的匯率看板，紅綠數字輪流閃，旁邊一枚金幣
+  bank: `<rect x="170" y="86" width="46" height="16" rx="2" fill="#10151f" stroke="#9aa3b8" stroke-width="1"/>${[0, 1, 2].map((i) => `<rect class="cover-blink" style="animation-delay:-${i * 0.45}s" x="${174 + i * 13}" y="91" width="10" height="6" rx="1" fill="${i === 1 ? '#ff5647' : '#5fd38d'}"/>`).join('')}<circle cx="226" cy="94" r="6" fill="#e0b13a" stroke="#b8871f" stroke-width="1.4"/><path d="M226 90v8" stroke="#b8871f" stroke-width="1.4"/>`,
+  // 10 能源轉型：遠方山上兩座風車，葉片一直轉
+  energy: [[356, 98, 0], [376, 106, -1.1]].map(([x, y, d]) => `<path d="M${x - 1} ${y + 32}l1-32 1 32Z" fill="#dfe5ef"/><g class="cover-turbine" style="animation-delay:${d}s;transform-origin:${x}px ${y}px">${[0, 120, 240].map((a) => `<path transform="rotate(${a} ${x} ${y})" d="M${x} ${y}l-1.6-13h3.2Z" fill="#f4f6fa"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="1.6" fill="#9aa3b8"/>`).join(''),
+  // 11 人口與移民：廣場上推著嬰兒車的一家人，牽著孩子慢慢走來走去
+  census: '<g class="cover-stroll"><circle cx="44" cy="162" r="3.2" fill="#f0c19c"/><path d="M40 178v-9q0-4 4-4t4 4v9Z" fill="#c05a4a"/><path d="M48 168l7 3" stroke="#f0c19c" stroke-width="1.6"/><path d="M55 171h9v5h-9Z" fill="#e8d6b4"/><path d="M55 171q4-6 9 0" fill="#7fb0c9"/><circle cx="57" cy="178" r="1.6" fill="#2a2f3b"/><circle cx="63" cy="178" r="1.6" fill="#2a2f3b"/><circle cx="34" cy="168" r="2.2" fill="#f0c19c"/><path d="M31.5 178v-6q0-2.6 2.5-2.6t2.5 2.6v6Z" fill="#e8c063"/><path d="M36.5 172l3.5-2" stroke="#f0c19c" stroke-width="1.2"/></g>',
+  // 12 司法與憲政：右邊一座有柱子的法院，屋頂上的天平慢慢左右擺
+  court: `<path d="M310 160v-4h40v4Z" fill="#cbbd9d"/><path d="M308 142l22-11 22 11Z" fill="#e6dabf"/><path d="M310 142h40v2h-40Z" fill="#cbbd9d"/>${[314, 322, 330, 338, 346].map((x) => `<rect x="${x - 1.5}" y="144" width="3" height="12" fill="#efe6cf"/>`).join('')}<path d="M330 131v-9" stroke="#e0b13a" stroke-width="1.4"/><g class="cover-balance" style="transform-origin:330px 122px"><path d="M320 122h20" stroke="#e0b13a" stroke-width="1.4"/><path d="M320 122l-3.5 6h7ZM340 122l-3.5 6h7Z" fill="#e0b13a"/></g>`,
+  // 13 內戰與和平進程：一隻白鴿慢慢飛過天空，翅膀上下拍
+  rebels: '<g class="cover-dove"><g class="cover-flap" style="transform-origin:0 18px"><path d="M0 18q-4-9-11-10q4 6 3 11Z" fill="#f4f6fa"/></g><path d="M-9 18q6-4 14-1q3 1 6-1l2 1-3 2q-7 4-15 2Z" fill="#ffffff"/><path d="M11 17l3 0-3 1.4Z" fill="#e0b13a"/><path d="M-9 18l-5-2 1 3Z" fill="#e8ecf3"/></g>',
+  // 14 發展型國家：左邊一座工廠，兩根煙囪輪流冒出一團團白煙
+  develop: `<path d="M96 160v-18l10 6v-6l10 6v-6l10 6v12Z" fill="#8c96aa"/><rect x="100" y="124" width="4" height="20" fill="#a8b0c0"/><rect x="110" y="130" width="4" height="14" fill="#a8b0c0"/>${[[102, 122, 0], [112, 128, 1.4]].map(([x, y, d]) => `<circle class="cover-puff" style="animation-delay:-${d}s;transform-origin:${x}px ${y}px" cx="${x}" cy="${y}" r="3.4" fill="#eef1f6"/>`).join('')}<path d="M99 154h4v3h-4ZM109 154h4v3h-4ZM119 154h4v3h-4Z" fill="#ffd777"/>`,
+  // 15 治安與黑金：街上一輛警車，車頂的紅藍警示燈輪流閃
+  crime: '<g transform="translate(170 170)"><path d="M0 8v-6l6-6h14l6 6v6Z" fill="#eef1f6"/><path d="M0 4h26v2H0Z" fill="#2f5fb3"/><path d="M8 0l2-4h6l2 4Z" fill="#9fb8e0"/><circle cx="6" cy="9" r="3" fill="#2a2f3b"/><circle cx="20" cy="9" r="3" fill="#2a2f3b"/><rect class="cover-blink" x="9" y="-7" width="4" height="3" fill="#ff4a3d"/><rect class="cover-blink" style="animation-delay:-.7s" x="13" y="-7" width="4" height="3" fill="#3d7bff"/></g>',
 };
 
 /** 依勾選的 DLC 疊上封面圖層，順序固定。 */

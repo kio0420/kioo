@@ -27,7 +27,7 @@ from lyapi import ApiError, Client  # noqa: E402
 from names import Roster  # noqa: E402
 from votes import meeting_id, parse_votes  # noqa: E402
 
-PARSER_VERSION = 8  # 8：名單後的「討論事項」等段落標題不當名字； 7：議事錄的記名投票（覆議、同意權、彈劾）； 6：也解析議事錄、記錄每份文件的名單數； 5：西元年的表決時間； 2：以處理後文件為單位；3：沒寫人數的類別、漏了類別標題的名單；4：預算案類型
+PARSER_VERSION = 10  # 10：公報只寫族名拼音（Kolas Yotaka）時對回名冊； 9：名冊裡全形句點分隔的原住民族名（廖國棟Sufin．Siluko）也去拼音、略過上一屆的表決； 8：名單後的「討論事項」等段落標題不當名字； 7：議事錄的記名投票（覆議、同意權、彈劾）； 6：也解析議事錄、記錄每份文件的名單數； 5：西元年的表決時間； 2：以處理後文件為單位；3：沒寫人數的類別、漏了類別標題的名單；4：預算案類型
 REVIEW_DIR = os.path.join(ROOT, "legislative", "review")
 PROBE_DIR = os.path.join(HERE, "probe")
 
@@ -137,6 +137,7 @@ def main():
             if doc not in index["agendas"]][: a.max_docs]
     done_ids = set()
     new_votes = []
+    other_term = 0
     for doc, url, ag in todo:
         aid = doc
         try:
@@ -162,6 +163,10 @@ def main():
                     codes[pos[lid]] = code
             mid = meeting_id(v["meeting"]) or meet_by_date.get(vdate)
             session = mid.split("-")[2] if mid else str(ag.get("會期") or "x")
+            if session == "x" and not vdate:
+                # 不屬於這一屆任何一次院會、也沒有日期：多半是上一屆最後的院會，刊在這一屆第一期公報
+                other_term += 1
+                continue
             new_votes.append((session, {
                 "voteId": vid,
                 "term": term,
@@ -193,6 +198,13 @@ def main():
         sessions[s] = [v for v in sessions[s] if v["source"]["agenda"] not in done_ids]
     for s, v in new_votes:
         sessions.setdefault(s, []).append(v)
+    for s in [k for k, v in sessions.items() if not v]:  # 沒有表決的會期不留空檔案
+        del sessions[s]
+        stale = os.path.join(vote_dir, f"{term}-{s}.json")
+        if os.path.exists(stale):
+            os.remove(stale)
+    if other_term:
+        print(f"::notice::term {term}: skipped {other_term} votes with no session and no date (likely the previous term)")
 
     # 同一次表決可能同時出現在院會紀錄和議事錄：以（會議、表決時間到秒）或（日期、每位委員的票）判斷，
     # 保留院會紀錄的版本

@@ -8,6 +8,8 @@ import { enactLaw, lawBurden, orderOutcome, removeLaw, restraint, standingEffect
 import { collapseOdds, livelihoodReactions, mixedSignals } from './livelihood';
 import { judgeScenario } from './scenarios';
 import { runDlc } from './dlc/core';
+import { historyMonthly } from './history';
+import { electionDelay } from './dlc/war';
 import { conditionHolds, schedulePolicy } from './schedule';
 import { billLine, charterOf, totalSeats } from './parliament';
 import { armySupport, reactionOf } from './people';
@@ -216,6 +218,7 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
     recordVotes(state, votes, enacted);
     afterEnacted(state, enacted, news);
     runDlc(state, { enacted, votes, picks, news });
+    historyMonthly(state);
   }
 
   // 6. 稅收（用月初的經濟）與赤字
@@ -241,7 +244,8 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
   // 8. 破產、選舉與任期
   const { coup, revolution } = CONFIG.collapse;
   const odds = collapseOdds(state);
-  if (state.politics && !loyalArmy(state) && stats.stability < coup.stability && armySupport(groups) < coup.army) state.outcome = 'coup';
+  // 秘書室 DLC 的彈劾可能已經在本月結束這一局。
+  if (state.outcome) { /* 已經下台 */ } else if (state.politics && !loyalArmy(state) && stats.stability < coup.stability && armySupport(groups) < coup.army) state.outcome = 'coup';
   else if (state.politics && stats.trust < revolution.trust && stats.stability < revolution.stability) state.outcome = 'revolution';
   else if (odds.coup > 0 && random(state) < odds.coup) state.outcome = 'coup';
   else if (odds.revolution > 0 && random(state) < odds.revolution) state.outcome = 'revolution';
@@ -263,7 +267,7 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
     news.push({ type: 'no-confidence' });
   }
   // 任期最後兩個月自動進入競選期；執政圓滿的那次不必再選。
-  const termEnd = state.lastElection + CONFIG.termMonths;
+  const termEnd = state.lastElection + CONFIG.termMonths + electionDelay(state);
   if (!state.outcome && !isCampaign(state) && termEnd < CONFIG.goalMonths
     && state.month > termEnd - CONFIG.election.campaignMonths) {
     state.electionMonth = termEnd;

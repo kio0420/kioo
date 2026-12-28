@@ -1,0 +1,866 @@
+[
+  {
+    "id": "dlc-bank-measure-001",
+    "title": "央行總裁國會報告",
+    "category": "institution",
+    "tier": "measure",
+    "description": "請央行總裁每季到國會說明利率與物價，讓大家知道央行在想什麼。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "透明才有公信力。",
+      "oppose": "又多一場作秀。"
+    },
+    "scene": "institution",
+    "dlc": "bank",
+    "act": {
+      "independence": 4
+    }
+  },
+  {
+    "id": "dlc-bank-measure-002",
+    "title": "發行抗通膨公債",
+    "category": "economy",
+    "tier": "measure",
+    "description": "發一批利息跟著物價走的公債，把市場上多出來的錢收回來。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先把熱錢收回來。",
+      "oppose": "利息以後誰來付？"
+    },
+    "scene": "economy",
+    "dlc": "bank",
+    "act": {
+      "inflation": -1,
+      "bankNeed": "inflation"
+    }
+  },
+  {
+    "id": "dlc-bank-measure-003",
+    "title": "財政部長喊話穩匯率",
+    "category": "economy",
+    "tier": "measure",
+    "description": "財政部長公開說匯率一定守得住，請大家不要恐慌換匯。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "穩住信心最重要。",
+      "oppose": "喊話擋不住炒家。"
+    },
+    "scene": "trade",
+    "dlc": "bank",
+    "act": {
+      "speculation": -8,
+      "bankNeed": "pressure"
+    }
+  },
+  {
+    "id": "dlc-bank-measure-004",
+    "title": "央行進場買本國貨幣",
+    "category": "economy",
+    "tier": "measure",
+    "description": "央行拿一部分外匯存底在市場上買回本國貨幣，讓炒家知道央行還有子彈。",
+    "implementationMonths": 0,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "子彈就是要用在這時候。",
+      "oppose": "存底打完就沒了。"
+    },
+    "scene": "trade",
+    "dlc": "bank",
+    "act": {
+      "reserves": -10,
+      "speculation": -15,
+      "bankNeed": "pressure"
+    }
+  },
+  {
+    "id": "dlc-bank-measure-005",
+    "title": "凍漲民生物資",
+    "category": "labor",
+    "tier": "measure",
+    "description": "米、油、瓦斯和公車票先凍漲半年，業者的成本由政府協調。",
+    "implementationMonths": 0,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 1,
+      "rural": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先讓大家吃得起飯。",
+      "oppose": "凍漲只是把問題往後推。"
+    },
+    "scene": "economy",
+    "dlc": "bank",
+    "act": {
+      "inflation": -1,
+      "bankNeed": "inflation"
+    }
+  },
+  {
+    "id": "dlc-bank-measure-006",
+    "title": "公開黃金與外匯存底",
+    "category": "institution",
+    "tier": "measure",
+    "description": "每個月公布央行有多少黃金和外匯，用數字說服市場。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "數字攤開來最有說服力。",
+      "oppose": "存底低的時候公開，等於告訴炒家。"
+    },
+    "scene": "trade",
+    "dlc": "bank",
+    "act": {
+      "speculation": -5,
+      "bankNeed": "lowReserves"
+    }
+  },
+  {
+    "id": "dlc-bank-measure-007",
+    "title": "出口廠商匯兌避險補貼",
+    "category": "economy",
+    "tier": "measure",
+    "description": "浮動匯率讓訂單價格每天在變，政府補貼中小出口廠商一部分避險成本。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "labor": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓工廠敢接長單。",
+      "oppose": "匯率風險本來就該自己承擔。"
+    },
+    "scene": "trade",
+    "dlc": "bank",
+    "act": {
+      "speculation": -3,
+      "bankNeed": "float"
+    }
+  },
+  {
+    "id": "dlc-bank-measure-008",
+    "title": "國人回存運動",
+    "category": "economy",
+    "tier": "measure",
+    "description": "鼓勵把放在海外的存款匯回國內，給一點利息優惠。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "錢留在自己的國家。",
+      "oppose": "用優惠買來的存款，風一吹就走。"
+    },
+    "scene": "economy",
+    "dlc": "bank",
+    "act": {
+      "reserves": 5,
+      "bankNeed": "lowReserves"
+    }
+  },
+  {
+    "id": "dlc-bank-law-001",
+    "title": "中央銀行法修正",
+    "category": "institution",
+    "tier": "law",
+    "description": "總裁任期固定、不能隨意開除，央行的首要任務寫明是穩定物價。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "央行要有自己的判斷。",
+      "oppose": "民選政府管不動央行，誰對選民負責？"
+    },
+    "scene": "court",
+    "dlc": "bank",
+    "act": {
+      "independence": 15,
+      "bankFlag": "charter"
+    }
+  },
+  {
+    "id": "dlc-bank-law-002",
+    "title": "通膨目標制",
+    "category": "economy",
+    "tier": "law",
+    "description": "央行公開承諾把物價年增率控制在 2% 左右，做不到要到國會解釋。",
+    "implementationMonths": 4,
+    "effects": {
+      "trust": 1,
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "目標清楚，預期就穩。",
+      "oppose": "景氣不好時還在盯物價。"
+    },
+    "scene": "economy",
+    "dlc": "bank",
+    "act": {
+      "independence": 8,
+      "bankFlag": "target"
+    }
+  },
+  {
+    "id": "dlc-bank-law-003",
+    "title": "存款保險條例",
+    "category": "economy",
+    "tier": "law",
+    "description": "每個帳戶一定金額以內的存款由保險基金保障，銀行倒了也拿得回來。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "labor": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不用半夜去排隊領錢。",
+      "oppose": "銀行冒險，全民買單。"
+    },
+    "scene": "economy",
+    "dlc": "bank",
+    "act": {
+      "bankFlag": "deposit"
+    }
+  },
+  {
+    "id": "dlc-bank-law-004",
+    "title": "外匯交易稅",
+    "category": "economy",
+    "tier": "law",
+    "description": "短線換匯課一點點稅，長期投資不受影響，讓炒家的成本變高。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": 1,
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "business": -1,
+      "labor": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓熱錢慢下來。",
+      "oppose": "外資會改去別的國家。"
+    },
+    "scene": "trade",
+    "dlc": "bank",
+    "act": {
+      "speculation": -10,
+      "bankFlag": "tobin"
+    }
+  },
+  {
+    "id": "dlc-bank-law-005",
+    "title": "財政紀律法",
+    "category": "institution",
+    "tier": "law",
+    "description": "法律禁止央行直接借錢給政府，赤字只能靠稅收和公債。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 2,
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": -1
+    },
+    "reactions": {
+      "business": 1,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "印鈔機要上鎖。",
+      "oppose": "危機來時手會被綁住。"
+    },
+    "scene": "court",
+    "dlc": "bank",
+    "act": {
+      "independence": 5,
+      "bankFlag": "discipline"
+    }
+  },
+  {
+    "id": "dlc-bank-law-006",
+    "title": "薪資物價連動",
+    "category": "labor",
+    "tier": "law",
+    "description": "基本工資與年金每年依物價自動調整，物價漲多少，薪水跟著漲多少。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "public": 1,
+      "business": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "薪水不再被物價吃掉。",
+      "oppose": "物價和工資互相追，越追越高。"
+    },
+    "scene": "welfare",
+    "dlc": "bank",
+    "act": {
+      "bankFlag": "indexation"
+    }
+  },
+  {
+    "id": "dlc-bank-law-007",
+    "title": "貨幣互換協定",
+    "category": "foreign",
+    "tier": "law",
+    "description": "和關係最好的強權簽貨幣互換協定，危機時可以借對方的貨幣撐住匯率。",
+    "implementationMonths": 4,
+    "effects": {},
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "多一道防火牆。",
+      "oppose": "靠別人的錢守自己的門。"
+    },
+    "scene": "trade",
+    "dlc": "bank",
+    "act": {
+      "reserves": 15,
+      "speculation": -8,
+      "bankFlag": "swap"
+    }
+  },
+  {
+    "id": "dlc-bank-law-008",
+    "title": "熱錢沖銷條例",
+    "category": "economy",
+    "tier": "law",
+    "description": "外資大量流入時，央行發行定存單把多出來的錢收回，存底慢慢累積。",
+    "implementationMonths": 3,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "熱錢進來不要變成泡沫。",
+      "oppose": "沖銷的利息要央行吃下來。"
+    },
+    "scene": "economy",
+    "dlc": "bank",
+    "act": {
+      "bankFlag": "sterilize",
+      "bankNeed": "float"
+    }
+  },
+  {
+    "id": "dlc-bank-law-009",
+    "title": "開放外資買公債",
+    "category": "economy",
+    "tier": "law",
+    "description": "讓外國基金買我國公債，國庫借錢比較便宜，但錢也可能一夜撤走。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": 1,
+      "stability": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "資金成本變低。",
+      "oppose": "熱錢來得快去得也快。"
+    },
+    "scene": "trade",
+    "dlc": "bank",
+    "act": {
+      "reserves": 8,
+      "speculation": 5
+    }
+  },
+  {
+    "id": "dlc-bank-law-010",
+    "title": "央行盈餘繳庫條例",
+    "category": "institution",
+    "tier": "law",
+    "description": "央行每年的盈餘大部分要繳給國庫，用來補預算。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": 2,
+      "checks": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "央行的錢也是人民的錢。",
+      "oppose": "把央行當提款機。"
+    },
+    "scene": "tax",
+    "dlc": "bank",
+    "act": {
+      "independence": -6,
+      "bankNeed": "pliant"
+    }
+  },
+  {
+    "id": "dlc-bank-law-011",
+    "title": "打擊地下匯兌",
+    "category": "security",
+    "tier": "law",
+    "description": "資本管制實施後，地下錢莊生意變好。調查局成立專案查緝。",
+    "implementationMonths": 3,
+    "effects": {
+      "liberty": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "管制要有牙齒。",
+      "oppose": "越查越多人把錢藏起來。"
+    },
+    "scene": "security",
+    "dlc": "bank",
+    "act": {
+      "speculation": -6,
+      "bankNeed": "controls"
+    }
+  },
+  {
+    "id": "dlc-bank-law-012",
+    "title": "停止央行墊款",
+    "category": "institution",
+    "tier": "law",
+    "description": "已經印下去的鈔票不再追加，政府改發公債補赤字，讓市場知道印鈔機停了。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -2,
+      "trust": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "停下來就是最好的消息。",
+      "oppose": "公債利息只會更高。"
+    },
+    "scene": "economy",
+    "dlc": "bank",
+    "act": {
+      "independence": 6,
+      "inflation": -1,
+      "bankNeed": "printed"
+    }
+  },
+  {
+    "id": "dlc-bank-law-013",
+    "title": "外匯存底多元化",
+    "category": "economy",
+    "tier": "law",
+    "description": "存底不再只放一個強權的貨幣，分散到黃金和其他強權，降低被凍結的風險。",
+    "implementationMonths": 4,
+    "effects": {},
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "雞蛋不要放同一個籃子。",
+      "oppose": "黃金不會生利息。"
+    },
+    "scene": "trade",
+    "dlc": "bank",
+    "act": {
+      "reserves": 3,
+      "speculation": -3
+    }
+  },
+  {
+    "id": "dlc-bank-reform-001",
+    "title": "幣制改革",
+    "category": "economy",
+    "tier": "reform",
+    "description": "發行新貨幣，舊幣四萬元換新幣一元，新幣的發行量有上限，由外匯和黃金撐著。",
+    "implementationMonths": 2,
+    "effects": {
+      "trust": -3,
+      "economy": -2,
+      "stability": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": -2,
+      "labor": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "從頭開始，物價才停得下來。",
+      "oppose": "一輩子的存款變成一張紙。"
+    },
+    "scene": "economy",
+    "dlc": "bank",
+    "act": {
+      "inflation": -25,
+      "independence": 10,
+      "bankNeed": "hyper"
+    }
+  },
+  {
+    "id": "dlc-bank-reform-002",
+    "title": "央行獨立入憲",
+    "category": "institution",
+    "tier": "reform",
+    "description": "把央行的獨立地位寫進憲法，總裁由國會同意任命，政府不能下指令。",
+    "implementationMonths": 8,
+    "effects": {
+      "checks": 3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 1,
+      "business": 1,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "寫進憲法，誰上台都一樣。",
+      "oppose": "憲法管到利率太過頭了。"
+    },
+    "scene": "court",
+    "dlc": "bank",
+    "act": {
+      "independence": 20,
+      "bankFlag": "constitution"
+    }
+  },
+  {
+    "id": "dlc-bank-reform-003",
+    "title": "資本帳全面開放",
+    "category": "economy",
+    "tier": "reform",
+    "description": "外資可以自由進出股市、債市和房地產，資本管制全部取消。",
+    "implementationMonths": 6,
+    "effects": {
+      "economy": 2,
+      "stability": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 3,
+      "authority": -1
+    },
+    "reactions": {
+      "business": 2,
+      "labor": -1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "世界的錢都能進來。",
+      "oppose": "炒家也能自由進出。"
+    },
+    "scene": "trade",
+    "dlc": "bank",
+    "act": {
+      "reserves": 10,
+      "speculation": 15
+    }
+  },
+  {
+    "id": "dlc-bank-reform-004",
+    "title": "金融監理委員會",
+    "category": "institution",
+    "tier": "reform",
+    "description": "銀行、保險和證券改由一個獨立的委員會監督，壞帳早一點被發現。",
+    "implementationMonths": 6,
+    "effects": {
+      "checks": 2,
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "問題銀行早點處理。",
+      "oppose": "又多一個管東管西的機關。"
+    },
+    "scene": "court",
+    "dlc": "bank",
+    "act": {
+      "bankFlag": "supervise"
+    }
+  },
+  {
+    "id": "dlc-bank-reform-005",
+    "title": "外匯存底成立主權基金",
+    "category": "economy",
+    "tier": "reform",
+    "description": "把多出來的外匯存底拿去投資海外資產，每年的收益補國庫。",
+    "implementationMonths": 6,
+    "effects": {},
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1
+    },
+    "delayed": [
+      {
+        "afterMonths": 12,
+        "repeatMonths": 8,
+        "then": {
+          "effects": {
+            "treasury": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "存底要會生錢。",
+      "oppose": "投資失利誰負責？"
+    },
+    "scene": "trade",
+    "dlc": "bank",
+    "act": {
+      "reserves": -15,
+      "bankNeed": "richReserves"
+    }
+  }
+]

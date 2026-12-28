@@ -1,0 +1,7785 @@
+{
+ "term": 9,
+ "legislators": [
+  {
+   "id": "L9-1162",
+   "personId": 1162,
+   "term": 9,
+   "name": "余宛如",
+   "englishName": "Yu Wan-Ju",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1005",
+   "personId": 1005,
+   "term": 9,
+   "name": "吳志揚",
+   "englishName": "WuChih-Yang",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1165",
+   "personId": 1165,
+   "term": 9,
+   "name": "吳焜裕",
+   "englishName": "Wu Kuen-Yuh",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 8,
+     "name": "經費稽核委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1163",
+   "personId": 1163,
+   "term": 9,
+   "name": "吳玉琴",
+   "englishName": "Wu Yu-Chin",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1170",
+   "personId": 1170,
+   "term": 9,
+   "name": "周春米",
+   "englishName": "Chou Chun-Mi",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1171",
+   "personId": 1171,
+   "term": 9,
+   "name": "周陳秀霞",
+   "englishName": "Chou Chen Hsiu-Hsia",
+   "aliases": [],
+   "gender": "女",
+   "party": "親民黨",
+   "caucus": "親民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經費稽核委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1115",
+   "personId": 1115,
+   "term": 9,
+   "name": "尤美女",
+   "englishName": "Yu Mei-Nu",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "經費稽核委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1033",
+   "personId": 1033,
+   "term": 9,
+   "name": "張麗善",
+   "englishName": "Chang Li-Shan",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": "2018-11-02",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1027",
+   "personId": 1027,
+   "term": 9,
+   "name": "徐國勇",
+   "englishName": "Hsu Kuo-Yung",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": "2016-10-01",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 1,
+     "name": "經費稽核委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1180",
+   "personId": 1180,
+   "term": 9,
+   "name": "徐榛蔚",
+   "englishName": "Hsu Chen-Wei",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": "2018-12-25",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1179",
+   "personId": 1179,
+   "term": 9,
+   "name": "徐永明",
+   "englishName": "Hsu Yung-Ming",
+   "aliases": [],
+   "gender": "男",
+   "party": "時代力量",
+   "caucus": "時代力量",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 7,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經費稽核委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1203",
+   "personId": 1203,
+   "term": 9,
+   "name": "施義芳",
+   "englishName": "Shih Yi-Fang",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-05-26",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "經費稽核委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1188",
+   "personId": 1188,
+   "term": 9,
+   "name": "曾銘宗",
+   "englishName": "TsengMing-chung",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "經費稽核委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0709",
+   "personId": 709,
+   "term": 9,
+   "name": "李應元",
+   "englishName": "Lee Ying-Yuan",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": "2016-05-20",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0902",
+   "personId": 902,
+   "term": 9,
+   "name": "李鴻鈞",
+   "englishName": "Lee Hung-Chun",
+   "aliases": [],
+   "gender": "男",
+   "party": "親民黨",
+   "caucus": "親民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1204",
+   "personId": 1204,
+   "term": 9,
+   "name": "李麗芬",
+   "englishName": "Lee Li-Feng",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-05-26",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1207",
+   "personId": 1207,
+   "term": 9,
+   "name": "林奕華",
+   "englishName": "Lin yihua",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2018-11-09",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 6,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1174",
+   "personId": 1174,
+   "term": 9,
+   "name": "林靜儀",
+   "englishName": "Lin Ching-Yi",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1175",
+   "personId": 1175,
+   "term": 9,
+   "name": "林麗蟬",
+   "englishName": "Lin Li-Chan",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    },
+    {
+     "session": 8,
+     "name": "經費稽核委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1176",
+   "personId": 1176,
+   "term": 9,
+   "name": "柯志恩",
+   "englishName": "Ko Chih-En",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0921",
+   "personId": 921,
+   "term": 9,
+   "name": "段宜康",
+   "englishName": "Tuan Yi-kang",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0997",
+   "personId": 997,
+   "term": 9,
+   "name": "王榮璋",
+   "englishName": "Wang Jung-Chang",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 6,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1113",
+   "personId": 1113,
+   "term": 9,
+   "name": "王育敏",
+   "englishName": "Wang Yu-Min",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0022",
+   "personId": 22,
+   "term": 9,
+   "name": "王金平",
+   "englishName": "Wang Jin-Pyng",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1209",
+   "personId": 1209,
+   "term": 9,
+   "name": "童惠珍",
+   "englishName": "HUI-CHEN TUNG",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2019-01-02",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1194",
+   "personId": 1194,
+   "term": 9,
+   "name": "蔡培慧",
+   "englishName": "Tsai Pei-Hui",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1206",
+   "personId": 1206,
+   "term": 9,
+   "name": "蔣絜安",
+   "englishName": "CHIANGCHIEH-AN",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2018-07-17",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 6,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0692",
+   "personId": 692,
+   "term": 9,
+   "name": "蘇嘉全",
+   "englishName": "Su Jia-chyuan",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1184",
+   "personId": 1184,
+   "term": 9,
+   "name": "許毓仁",
+   "englishName": "Hsu Yu-Jen",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1169",
+   "personId": 1169,
+   "term": 9,
+   "name": "谷辣斯．尤達卡Kolas Yotaka",
+   "englishName": "Kolas Yotaka",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": "2018-07-16",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1205",
+   "personId": 1205,
+   "term": 9,
+   "name": "邱泰源",
+   "englishName": "Chiu Tai-Yuan",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-10-04",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0935",
+   "personId": 935,
+   "term": 9,
+   "name": "郭正亮",
+   "englishName": "Kuo Jeng-Liang",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-09-02",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1214",
+   "personId": 1214,
+   "term": 9,
+   "name": "鄭秀玲",
+   "englishName": "JANG SHOW LING",
+   "aliases": [],
+   "gender": "女",
+   "party": "時代力量",
+   "caucus": "時代力量",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2019-09-11",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1147",
+   "personId": 1147,
+   "term": 9,
+   "name": "鄭麗君",
+   "englishName": "Cheng Li-Chiun",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": "2016-05-20",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1198",
+   "personId": 1198,
+   "term": 9,
+   "name": "鍾孔炤",
+   "englishName": "Chung Kung-Chao",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0735",
+   "personId": 735,
+   "term": 9,
+   "name": "陳其邁",
+   "englishName": "Chen Chi-Mai",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": "2018-11-03",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1185",
+   "personId": 1185,
+   "term": 9,
+   "name": "陳宜民",
+   "englishName": "Chen Yi-Ming",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 1,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 3,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 6,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "經費稽核委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1150",
+   "personId": 1150,
+   "term": 9,
+   "name": "陳怡潔",
+   "englishName": "Chen Yi-Chieh",
+   "aliases": [],
+   "gender": "女",
+   "party": "親民黨",
+   "caucus": "親民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1186",
+   "personId": 1186,
+   "term": 9,
+   "name": "陳曼麗",
+   "englishName": "Chen Man-Li",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 8,
+     "name": "經費稽核委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1208",
+   "personId": 1208,
+   "term": 9,
+   "name": "陳靜敏",
+   "englishName": "Ching-Min Chen",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2018-11-09",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "程序委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1202",
+   "personId": 1202,
+   "term": 9,
+   "name": "顧立雄",
+   "englishName": "Koo Li-Hsiung",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": "2016-08-31",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1181",
+   "personId": 1181,
+   "term": 9,
+   "name": "高潞．以用．巴魕剌Kawlo．Iyun．Pacidal",
+   "englishName": "Kawlo．Iyun．Pacidal",
+   "aliases": [],
+   "gender": "女",
+   "party": "時代力量",
+   "caucus": "時代力量",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": "2019-09-04",
+   "leaveReason": "喪失黨籍",
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 1,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "程序委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0660",
+   "personId": 660,
+   "term": 9,
+   "name": "黃昭順",
+   "englishName": "Huang Chao-Shun",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "不分區",
+   "district": "全國不分區及僑居國外國民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1109",
+   "personId": 1109,
+   "term": 9,
+   "name": "馬文君",
+   "englishName": "Ma Wen-Chun",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "南投縣第1選舉區",
+   "county": "南投縣",
+   "districtNo": 1,
+   "districtCode": "南投縣-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1156",
+   "personId": 1156,
+   "term": 9,
+   "name": "許淑華",
+   "englishName": "Hsu Shu-Hua",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "南投縣第2選舉區",
+   "county": "南投縣",
+   "districtNo": 2,
+   "districtCode": "南投縣-02",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1122",
+   "personId": 1122,
+   "term": 9,
+   "name": "李俊俋",
+   "englishName": "Lee Chun-Yi",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "嘉義市選舉區",
+   "county": "嘉義市",
+   "districtNo": 1,
+   "districtCode": "嘉義市-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1193",
+   "personId": 1193,
+   "term": 9,
+   "name": "蔡易餘",
+   "englishName": "Tsai Yi-Yu",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "嘉義縣第1選舉區",
+   "county": "嘉義縣",
+   "districtNo": 1,
+   "districtCode": "嘉義縣-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0832",
+   "personId": 832,
+   "term": 9,
+   "name": "陳明文",
+   "englishName": "Chen Ming-Wen",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "嘉義縣第2選舉區",
+   "county": "嘉義縣",
+   "districtNo": 2,
+   "districtCode": "嘉義縣-02",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1195",
+   "personId": 1195,
+   "term": 9,
+   "name": "蔡適應",
+   "englishName": "Tsai Shih-Ying",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "基隆市選舉區",
+   "county": "基隆市",
+   "districtNo": 1,
+   "districtCode": "基隆市-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1136",
+   "personId": 1136,
+   "term": 9,
+   "name": "陳歐珀",
+   "englishName": "Chen Ou-Po",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "宜蘭縣選舉區",
+   "county": "宜蘭縣",
+   "districtNo": 1,
+   "districtCode": "宜蘭縣-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1104",
+   "personId": 1104,
+   "term": 9,
+   "name": "蘇震清",
+   "englishName": "Su Chen-Ching",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "屏東縣第1選舉區",
+   "county": "屏東縣",
+   "districtNo": 1,
+   "districtCode": "屏東縣-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1199",
+   "personId": 1199,
+   "term": 9,
+   "name": "鍾佳濱",
+   "englishName": "Chung Chia-Pin",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "屏東縣第2選舉區",
+   "county": "屏東縣",
+   "districtNo": 2,
+   "districtCode": "屏東縣-02",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1155",
+   "personId": 1155,
+   "term": 9,
+   "name": "莊瑞雄",
+   "englishName": "Chuang Jui-Hsiung",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "屏東縣第3選舉區",
+   "county": "屏東縣",
+   "districtNo": 3,
+   "districtCode": "屏東縣-03",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 1,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1212",
+   "personId": 1212,
+   "term": 9,
+   "name": "柯呈枋",
+   "englishName": "KECheng-Fang",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "彰化縣第1選舉區",
+   "county": "彰化縣",
+   "districtNo": 1,
+   "districtCode": "彰化縣-01",
+   "startDate": "2019-03-21",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1114",
+   "personId": 1114,
+   "term": 9,
+   "name": "王惠美",
+   "englishName": "Wang Hui-Mei",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "彰化縣第1選舉區",
+   "county": "彰化縣",
+   "districtNo": 1,
+   "districtCode": "彰化縣-01",
+   "startDate": "2016-02-01",
+   "endDate": "2018-12-25",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1189",
+   "personId": 1189,
+   "term": 9,
+   "name": "黃秀芳",
+   "englishName": "Huang Shiou-Fang",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "彰化縣第2選舉區",
+   "county": "彰化縣",
+   "districtNo": 2,
+   "districtCode": "彰化縣-02",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1177",
+   "personId": 1177,
+   "term": 9,
+   "name": "洪宗熠",
+   "englishName": "Hung Chun-Yi",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "彰化縣第3選舉區",
+   "county": "彰化縣",
+   "districtNo": 3,
+   "districtCode": "彰化縣-03",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1157",
+   "personId": 1157,
+   "term": 9,
+   "name": "陳素月",
+   "englishName": "Chen Su-Yueh",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "彰化縣第4選舉區",
+   "county": "彰化縣",
+   "districtNo": 4,
+   "districtCode": "彰化縣-04",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1167",
+   "personId": 1167,
+   "term": 9,
+   "name": "呂孫綾",
+   "englishName": "Lu Sun-Ling",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "新北市第1選舉區",
+   "county": "新北市",
+   "districtNo": 1,
+   "districtCode": "新北市-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1021",
+   "personId": 1021,
+   "term": 9,
+   "name": "林淑芬",
+   "englishName": "Lin Shu-Fen",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "新北市第2選舉區",
+   "county": "新北市",
+   "districtNo": 2,
+   "districtCode": "新北市-02",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1088",
+   "personId": 1088,
+   "term": 9,
+   "name": "余天",
+   "englishName": "YUTIEN",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "新北市第3選舉區",
+   "county": "新北市",
+   "districtNo": 3,
+   "districtCode": "新北市-03",
+   "startDate": "2019-03-21",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0927",
+   "personId": 927,
+   "term": 9,
+   "name": "高志鵬",
+   "englishName": "Gao Jyh-Peng",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "新北市第3選舉區",
+   "county": "新北市",
+   "districtNo": 3,
+   "districtCode": "新北市-03",
+   "startDate": "2016-02-01",
+   "endDate": "2018-12-26",
+   "leaveReason": "依108年01月04日台立人字第1071402131號函，因案於107年12月26日經最高法院判決褫奪公權確定，並自判決確定之日起，註銷名籍。",
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1008",
+   "personId": 1008,
+   "term": 9,
+   "name": "吳秉叡",
+   "englishName": "WuPing-Jui",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "新北市第4選舉區",
+   "county": "新北市",
+   "districtNo": 4,
+   "districtCode": "新北市-04",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1201",
+   "personId": 1201,
+   "term": 9,
+   "name": "蘇巧慧",
+   "englishName": "Su Chiao-Hui",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "新北市第5選舉區",
+   "county": "新北市",
+   "districtNo": 5,
+   "districtCode": "新北市-05",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1182",
+   "personId": 1182,
+   "term": 9,
+   "name": "張宏陸",
+   "englishName": "Chang Hung-Lu",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "新北市第6選舉區",
+   "county": "新北市",
+   "districtNo": 6,
+   "districtCode": "新北市-06",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1200",
+   "personId": 1200,
+   "term": 9,
+   "name": "羅致政",
+   "englishName": "Lo Chih-Cheng",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "新北市第7選舉區",
+   "county": "新北市",
+   "districtNo": 7,
+   "districtCode": "新北市-07",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1161",
+   "personId": 1161,
+   "term": 9,
+   "name": "江永昌",
+   "englishName": "Chiang Yung-Chang",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "新北市第8選舉區",
+   "county": "新北市",
+   "districtNo": 8,
+   "districtCode": "新北市-08",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0912",
+   "personId": 912,
+   "term": 9,
+   "name": "林德福",
+   "englishName": "Lin Te-Fu",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "新北市第9選舉區",
+   "county": "新北市",
+   "districtNo": 9,
+   "districtCode": "新北市-09",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1166",
+   "personId": 1166,
+   "term": 9,
+   "name": "吳琪銘",
+   "englishName": "Wu Chi-Ming",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "新北市第10選舉區",
+   "county": "新北市",
+   "districtNo": 10,
+   "districtCode": "新北市-10",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0882",
+   "personId": 882,
+   "term": 9,
+   "name": "羅明才",
+   "englishName": "Lo Ming-Tsai",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "新北市第11選舉區",
+   "county": "新北市",
+   "districtNo": 11,
+   "districtCode": "新北市-11",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1190",
+   "personId": 1190,
+   "term": 9,
+   "name": "黃國昌",
+   "englishName": "Huang Kuo-Chang",
+   "aliases": [],
+   "gender": "男",
+   "party": "時代力量",
+   "caucus": "時代力量",
+   "seatType": "區域",
+   "district": "新北市第12選舉區",
+   "county": "新北市",
+   "districtNo": 12,
+   "districtCode": "新北市-12",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0626",
+   "personId": 626,
+   "term": 9,
+   "name": "柯建銘",
+   "englishName": "Ker Chien-Ming",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "新竹市選舉區",
+   "county": "新竹市",
+   "districtNo": 1,
+   "districtCode": "新竹市-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1018",
+   "personId": 1018,
+   "term": 9,
+   "name": "林為洲",
+   "englishName": "Lin Wei-Chou",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "新竹縣選舉區",
+   "county": "新竹縣",
+   "districtNo": 1,
+   "districtCode": "新竹縣-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1066",
+   "personId": 1066,
+   "term": 9,
+   "name": "鄭運鵬",
+   "englishName": "Cheng Yun-Peng",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "桃園市第1選舉區",
+   "county": "桃園市",
+   "districtNo": 1,
+   "districtCode": "桃園市-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1187",
+   "personId": 1187,
+   "term": 9,
+   "name": "陳賴素美",
+   "englishName": "Chen Lai Su-Mei",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "桃園市第2選舉區",
+   "county": "桃園市",
+   "districtNo": 2,
+   "districtCode": "桃園市-02",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0842",
+   "personId": 842,
+   "term": 9,
+   "name": "陳學聖",
+   "englishName": "ChenShei-Saint",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "桃園市第3選舉區",
+   "county": "桃園市",
+   "districtNo": 3,
+   "districtCode": "桃園市-03",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0751",
+   "personId": 751,
+   "term": 9,
+   "name": "鄭寶清",
+   "englishName": "ChengPao-Ching",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "桃園市第4選舉區",
+   "county": "桃園市",
+   "districtNo": 4,
+   "districtCode": "桃園市-04",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1121",
+   "personId": 1121,
+   "term": 9,
+   "name": "呂玉玲",
+   "englishName": "Lu Yu-Ling",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "桃園市第5選舉區",
+   "county": "桃園市",
+   "districtNo": 5,
+   "districtCode": "桃園市-05",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 5,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1192",
+   "personId": 1192,
+   "term": 9,
+   "name": "趙正宇",
+   "englishName": "Chao Cheng-Yu",
+   "aliases": [],
+   "gender": "男",
+   "party": "無黨籍",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "桃園市第6選舉區",
+   "county": "桃園市",
+   "districtNo": 6,
+   "districtCode": "桃園市-06",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1142",
+   "personId": 1142,
+   "term": 9,
+   "name": "楊曜",
+   "englishName": "Yang Yao",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "澎湖縣選舉區",
+   "county": "澎湖縣",
+   "districtNo": 1,
+   "districtCode": "澎湖縣-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1062",
+   "personId": 1062,
+   "term": 9,
+   "name": "蔡其昌",
+   "englishName": "Tsai Chi-Chang",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺中市第1選舉區",
+   "county": "臺中市",
+   "districtNo": 1,
+   "districtCode": "臺中市-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 2,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1149",
+   "personId": 1149,
+   "term": 9,
+   "name": "顏寬恒",
+   "englishName": "Yen Kuan-Heng",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "臺中市第2選舉區",
+   "county": "臺中市",
+   "districtNo": 2,
+   "districtCode": "臺中市-02",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1178",
+   "personId": 1178,
+   "term": 9,
+   "name": "洪慈庸",
+   "englishName": "Hung Tzu-Yung",
+   "aliases": [],
+   "gender": "女",
+   "party": "無黨籍",
+   "caucus": null,
+   "seatType": "區域",
+   "district": "臺中市第3選舉區",
+   "county": "臺中市",
+   "districtNo": 3,
+   "districtCode": "臺中市-03",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1183",
+   "personId": 1183,
+   "term": 9,
+   "name": "張廖萬堅",
+   "englishName": "Chang Liao Wan-Chien",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺中市第4選舉區",
+   "county": "臺中市",
+   "districtNo": 4,
+   "districtCode": "臺中市-04",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0528",
+   "personId": 528,
+   "term": 9,
+   "name": "沈智慧",
+   "englishName": "SHEN CHIN HWEI",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "臺中市第5選舉區",
+   "county": "臺中市",
+   "districtNo": 5,
+   "districtCode": "臺中市-05",
+   "startDate": "2019-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0872",
+   "personId": 872,
+   "term": 9,
+   "name": "盧秀燕",
+   "englishName": "Lu Shiow-Yen",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "臺中市第5選舉區",
+   "county": "臺中市",
+   "districtNo": 5,
+   "districtCode": "臺中市-05",
+   "startDate": "2016-02-01",
+   "endDate": "2018-11-20",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 1,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 2,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1158",
+   "personId": 1158,
+   "term": 9,
+   "name": "黃國書",
+   "englishName": "Huang Kuo-Shu",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺中市第6選舉區",
+   "county": "臺中市",
+   "districtNo": 6,
+   "districtCode": "臺中市-06",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1118",
+   "personId": 1118,
+   "term": 9,
+   "name": "何欣純",
+   "englishName": "Ho Hsin-Chun",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺中市第7選舉區",
+   "county": "臺中市",
+   "districtNo": 7,
+   "districtCode": "臺中市-07",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1116",
+   "personId": 1116,
+   "term": 9,
+   "name": "江啟臣",
+   "englishName": "Chiang Chi-Chen",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "臺中市第8選舉區",
+   "county": "臺中市",
+   "districtNo": 8,
+   "districtCode": "臺中市-08",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1164",
+   "personId": 1164,
+   "term": 9,
+   "name": "吳思瑤",
+   "englishName": "Wu Szu-Yao",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺北市第1選舉區",
+   "county": "臺北市",
+   "districtNo": 1,
+   "districtCode": "臺北市-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 5,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1210",
+   "personId": 1210,
+   "term": 9,
+   "name": "何志偉",
+   "englishName": "HO CHIH-WEI",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺北市第2選舉區",
+   "county": "臺北市",
+   "districtNo": 2,
+   "districtCode": "臺北市-02",
+   "startDate": "2019-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1129",
+   "personId": 1129,
+   "term": 9,
+   "name": "姚文智",
+   "englishName": "Yao Wen-Chih",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺北市第2選舉區",
+   "county": "臺北市",
+   "districtNo": 2,
+   "districtCode": "臺北市-02",
+   "startDate": "2016-02-01",
+   "endDate": "2018-11-18",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1196",
+   "personId": 1196,
+   "term": 9,
+   "name": "蔣萬安",
+   "englishName": "Chiang Wan-An",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "臺北市第3選舉區",
+   "county": "臺北市",
+   "districtNo": 3,
+   "districtCode": "臺北市-03",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "程序委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1168",
+   "personId": 1168,
+   "term": 9,
+   "name": "李彥秀",
+   "englishName": "Lee Yen-Hsiu",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "臺北市第4選舉區",
+   "county": "臺北市",
+   "districtNo": 4,
+   "districtCode": "臺北市-04",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "程序委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 5,
+     "name": "程序委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1173",
+   "personId": 1173,
+   "term": 9,
+   "name": "林昶佐",
+   "englishName": "Lim Tshiong-Tso",
+   "aliases": [],
+   "gender": "男",
+   "party": "無黨籍",
+   "caucus": null,
+   "seatType": "區域",
+   "district": "臺北市第5選舉區",
+   "county": "臺北市",
+   "districtNo": 5,
+   "districtCode": "臺北市-05",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1107",
+   "personId": 1107,
+   "term": 9,
+   "name": "蔣乃辛",
+   "englishName": "Chiang Nai-Shin",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "臺北市第6選舉區",
+   "county": "臺北市",
+   "districtNo": 6,
+   "districtCode": "臺北市-06",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1050",
+   "personId": 1050,
+   "term": 9,
+   "name": "費鴻泰",
+   "englishName": "Fai Hrong-Tai",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "臺北市第7選舉區",
+   "county": "臺北市",
+   "districtNo": 7,
+   "districtCode": "臺北市-07",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0869",
+   "personId": 869,
+   "term": 9,
+   "name": "賴士葆",
+   "englishName": "Lai  Shyh-Bao",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "臺北市第8選舉區",
+   "county": "臺北市",
+   "districtNo": 8,
+   "districtCode": "臺北市-08",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "財政委員會"
+    },
+    {
+     "session": 1,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "財政委員會"
+    },
+    {
+     "session": 2,
+     "name": "程序委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "財政委員會"
+    },
+    {
+     "session": 4,
+     "name": "財政委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "財政委員會"
+    },
+    {
+     "session": 8,
+     "name": "財政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0857",
+   "personId": 857,
+   "term": 9,
+   "name": "葉宜津",
+   "englishName": "Yeh Yi-Jin",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺南市第1選舉區",
+   "county": "臺南市",
+   "districtNo": 1,
+   "districtCode": "臺南市-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1211",
+   "personId": 1211,
+   "term": 9,
+   "name": "郭國文",
+   "englishName": "KUO Kuo-Wen",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺南市第2選舉區",
+   "county": "臺南市",
+   "districtNo": 2,
+   "districtCode": "臺南市-02",
+   "startDate": "2019-03-21",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1052",
+   "personId": 1052,
+   "term": 9,
+   "name": "黃偉哲",
+   "englishName": "Huang Wei-Che",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺南市第2選舉區",
+   "county": "臺南市",
+   "districtNo": 2,
+   "districtCode": "臺南市-02",
+   "startDate": "2016-02-01",
+   "endDate": "2018-12-25",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 1,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1094",
+   "personId": 1094,
+   "term": 9,
+   "name": "陳亭妃",
+   "englishName": "Chen Ting-Fei",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺南市第3選舉區",
+   "county": "臺南市",
+   "districtNo": 3,
+   "districtCode": "臺南市-03",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1172",
+   "personId": 1172,
+   "term": 9,
+   "name": "林俊憲",
+   "englishName": "Lin Chun-Hsien",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺南市第4選舉區",
+   "county": "臺南市",
+   "districtNo": 4,
+   "districtCode": "臺南市-04",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1160",
+   "personId": 1160,
+   "term": 9,
+   "name": "王定宇",
+   "englishName": "Wang Ting-Yu",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺南市第5選舉區",
+   "county": "臺南市",
+   "districtNo": 5,
+   "districtCode": "臺南市-05",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1145",
+   "personId": 1145,
+   "term": 9,
+   "name": "劉櫂豪",
+   "englishName": "Liu Chao-Hao",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "臺東縣選舉區",
+   "county": "臺東縣",
+   "districtNo": 1,
+   "districtCode": "臺東縣-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0976",
+   "personId": 976,
+   "term": 9,
+   "name": "蕭美琴",
+   "englishName": "Hsiao Bi-Khim",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "花蓮縣選舉區",
+   "county": "花蓮縣",
+   "districtNo": 1,
+   "districtCode": "花蓮縣-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 5,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0837",
+   "personId": 837,
+   "term": 9,
+   "name": "陳超明",
+   "englishName": "Chen Chao-Ming",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "苗栗縣第1選舉區",
+   "county": "苗栗縣",
+   "districtNo": 1,
+   "districtCode": "苗栗縣-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1154",
+   "personId": 1154,
+   "term": 9,
+   "name": "徐志榮",
+   "englishName": "Hsu Chih-Jung",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "苗栗縣第2選舉區",
+   "county": "苗栗縣",
+   "districtNo": 2,
+   "districtCode": "苗栗縣-02",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1134",
+   "personId": 1134,
+   "term": 9,
+   "name": "陳雪生",
+   "englishName": "Chen Hsueh-Sheng",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "連江縣選舉區",
+   "county": "連江縣",
+   "districtNo": 1,
+   "districtCode": "連江縣-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1191",
+   "personId": 1191,
+   "term": 9,
+   "name": "楊鎮浯",
+   "englishName": "Yang Cheng-Wu",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "金門縣選舉區",
+   "county": "金門縣",
+   "districtNo": 1,
+   "districtCode": "金門縣-01",
+   "startDate": "2016-02-01",
+   "endDate": "2018-12-25",
+   "leaveReason": "辭職",
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 5,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1213",
+   "personId": 1213,
+   "term": 9,
+   "name": "陳玉珍",
+   "englishName": "Chen Yu-Jen",
+   "aliases": [],
+   "gender": "女",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "區域",
+   "district": "金門縣選舉區",
+   "county": "金門縣",
+   "districtNo": 1,
+   "districtCode": "金門縣-01",
+   "startDate": "2019-03-21",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0989",
+   "personId": 989,
+   "term": 9,
+   "name": "蘇治芬",
+   "englishName": "Su Chih-Feng",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "雲林縣第1選舉區",
+   "county": "雲林縣",
+   "districtNo": 1,
+   "districtCode": "雲林縣-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1108",
+   "personId": 1108,
+   "term": 9,
+   "name": "劉建國",
+   "englishName": "Liu  Chien-Kuo",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "雲林縣第2選舉區",
+   "county": "雲林縣",
+   "districtNo": 2,
+   "districtCode": "雲林縣-02",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "財政委員會"
+    },
+    {
+     "session": 6,
+     "name": "財政委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0917",
+   "personId": 917,
+   "term": 9,
+   "name": "邱議瑩",
+   "englishName": "Chiu Yi-Ying",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "高雄市第1選舉區",
+   "county": "高雄市",
+   "districtNo": 1,
+   "districtCode": "高雄市-01",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1128",
+   "personId": 1128,
+   "term": 9,
+   "name": "邱志偉",
+   "englishName": "Chiu Chih-Wei",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "高雄市第2選舉區",
+   "county": "高雄市",
+   "districtNo": 2,
+   "districtCode": "高雄市-02",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 1,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0966",
+   "personId": 966,
+   "term": 9,
+   "name": "劉世芳",
+   "englishName": "Liu Shyh-Fang",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "高雄市第3選舉區",
+   "county": "高雄市",
+   "districtNo": 3,
+   "districtCode": "高雄市-03",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 3,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 4,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "內政委員會"
+    },
+    {
+     "session": 8,
+     "name": "內政委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0908",
+   "personId": 908,
+   "term": 9,
+   "name": "林岱樺",
+   "englishName": "Lin Tai-Hua",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "高雄市第4選舉區",
+   "county": "高雄市",
+   "districtNo": 4,
+   "districtCode": "高雄市-04",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 1,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1059",
+   "personId": 1059,
+   "term": 9,
+   "name": "管碧玲",
+   "englishName": "Kuan Bi-Ling",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "高雄市第5選舉區",
+   "county": "高雄市",
+   "districtNo": 5,
+   "districtCode": "高雄市-05",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 8,
+     "name": "司法及法制委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1011",
+   "personId": 1011,
+   "term": 9,
+   "name": "李昆澤",
+   "englishName": "Lee Kun-Tse",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "高雄市第6選舉區",
+   "county": "高雄市",
+   "districtNo": 6,
+   "districtCode": "高雄市-06",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 4,
+     "name": "交通委員會"
+    },
+    {
+     "session": 5,
+     "name": "交通委員會"
+    },
+    {
+     "session": 6,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "交通委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1144",
+   "personId": 1144,
+   "term": 9,
+   "name": "趙天麟",
+   "englishName": "Chao Tien-Lin",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "高雄市第7選舉區",
+   "county": "高雄市",
+   "districtNo": 7,
+   "districtCode": "高雄市-07",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 8,
+     "name": "外交及國防委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1133",
+   "personId": 1133,
+   "term": 9,
+   "name": "許智傑",
+   "englishName": "Hsu Chih-Chieh",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "高雄市第8選舉區",
+   "county": "高雄市",
+   "districtNo": 8,
+   "districtCode": "高雄市-08",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 5,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 6,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1197",
+   "personId": 1197,
+   "term": 9,
+   "name": "賴瑞隆",
+   "englishName": "Lai Jui-Lung",
+   "aliases": [],
+   "gender": "男",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "區域",
+   "district": "高雄市第9選舉區",
+   "county": "高雄市",
+   "districtNo": 9,
+   "districtCode": "高雄市-09",
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "內政委員會"
+    },
+    {
+     "session": 2,
+     "name": "內政委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0999",
+   "personId": 999,
+   "term": 9,
+   "name": "孔文吉",
+   "englishName": "Kung Wen-Chi",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "山地原住民",
+   "district": "山地原住民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 4,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1103",
+   "personId": 1103,
+   "term": 9,
+   "name": "簡東明Uliw．Qaljupayare",
+   "englishName": "Chien Tung-Ming",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "山地原住民",
+   "district": "山地原住民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 3,
+     "name": "交通委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0930",
+   "personId": 930,
+   "term": 9,
+   "name": "高金素梅",
+   "englishName": "Kao Chin Su-Mei",
+   "aliases": [],
+   "gender": "女",
+   "party": "無黨團結聯盟",
+   "caucus": "親民黨",
+   "seatType": "山地原住民",
+   "district": "山地原住民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 1,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 2,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 2,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 3,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 3,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 4,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 4,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 5,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 6,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 7,
+     "name": "教育及文化委員會"
+    },
+    {
+     "session": 8,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 8,
+     "name": "教育及文化委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-0964",
+   "personId": 964,
+   "term": 9,
+   "name": "廖國棟Sufin．Siluko",
+   "englishName": "Liao Kuo-Tung",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "平地原住民",
+   "district": "平地原住民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 2,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 3,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 3,
+     "name": "程序委員會"
+    },
+    {
+     "session": 4,
+     "name": "司法及法制委員會"
+    },
+    {
+     "session": 5,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 6,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1146",
+   "personId": 1146,
+   "term": 9,
+   "name": "鄭天財 Sra Kacaw",
+   "englishName": "Jeng Tian-Tsair",
+   "aliases": [],
+   "gender": "男",
+   "party": "中國國民黨",
+   "caucus": "中國國民黨",
+   "seatType": "平地原住民",
+   "district": "平地原住民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "交通委員會"
+    },
+    {
+     "session": 1,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 2,
+     "name": "交通委員會"
+    },
+    {
+     "session": 2,
+     "name": "經費稽核委員會"
+    },
+    {
+     "session": 3,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "內政委員會"
+    },
+    {
+     "session": 4,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 5,
+     "name": "內政委員會"
+    },
+    {
+     "session": 6,
+     "name": "內政委員會"
+    },
+    {
+     "session": 7,
+     "name": "經濟委員會"
+    },
+    {
+     "session": 8,
+     "name": "經濟委員會"
+    }
+   ],
+   "photo": null
+  },
+  {
+   "id": "L9-1047",
+   "personId": 1047,
+   "term": 9,
+   "name": "陳瑩",
+   "englishName": "Chen Ying",
+   "aliases": [],
+   "gender": "女",
+   "party": "民主進步黨",
+   "caucus": "民主進步黨",
+   "seatType": "平地原住民",
+   "district": "平地原住民",
+   "county": null,
+   "districtNo": null,
+   "districtCode": null,
+   "startDate": "2016-02-01",
+   "endDate": null,
+   "leaveReason": null,
+   "committees": [
+    {
+     "session": 1,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 2,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 3,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 3,
+     "name": "紀律委員會"
+    },
+    {
+     "session": 4,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 5,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 6,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 7,
+     "name": "社會福利及衛生環境委員會"
+    },
+    {
+     "session": 8,
+     "name": "社會福利及衛生環境委員會"
+    }
+   ],
+   "photo": null
+  }
+ ]
+}

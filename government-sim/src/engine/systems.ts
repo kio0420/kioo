@@ -3,6 +3,7 @@ import { campSeats } from './election';
 import { majorityOf, scaleVotes, shareLine, totalSeats } from './parliament';
 import { apply } from './politics';
 import type { GameState, News, SystemId } from './types';
+import { hasFlag } from './history';
 
 /**
  * 八種政體的規則。
@@ -70,7 +71,8 @@ export function systemVotes(state: GameState, tier: 'measure' | 'law' | 'reform'
   return scaleVotes(state.parties, rule.votes + (tier === 'reform' ? rule.reformVotes : 0));
 }
 /** 失去國會多數，由在野黨組閣。 */
-export const isCohabiting = (state: GameState) => ruleOf(state).cohabit && campSeats(state.parties) < majorityOf(totalSeats(state.parties));
+/** 威瑪劇本的總統內閣有總統撐腰（標記 backed），總統不跟你唱反調，就不算共治。 */
+export const isCohabiting = (state: GameState) => ruleOf(state).cohabit && !hasFlag(state, 'backed') && campSeats(state.parties) < majorityOf(totalSeats(state.parties));
 /** 修憲改成某個政體需要的席次。 */
 export const changeVotes = (state: GameState, to: SystemId) => shareLine(totalSeats(state.parties), SYSTEM_RULES[to].change);
 

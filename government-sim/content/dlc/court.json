@@ -1,0 +1,814 @@
+[
+  {
+    "id": "dlc-court-measure-001",
+    "title": "司法院開放日",
+    "category": "institution",
+    "tier": "measure",
+    "description": "開放憲法法庭與大法官辦公室，讓民眾進來看判決怎麼寫出來。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1,
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "原來大法官也是人。",
+      "oppose": "參觀一天就會相信法院？"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtLegit": 3,
+      "courtNeed": "lowLegit"
+    }
+  },
+  {
+    "id": "dlc-court-measure-002",
+    "title": "判決書白話化",
+    "category": "education",
+    "tier": "measure",
+    "description": "每份判決附一頁白話摘要，看得懂才信得過。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "終於看得懂判決在說什麼。",
+      "oppose": "把法律講得太簡單會失真。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtLegit": 2,
+      "courtNeed": "lowLegit"
+    }
+  },
+  {
+    "id": "dlc-court-measure-003",
+    "title": "黨團聲明尊重判決",
+    "category": "institution",
+    "tier": "measure",
+    "description": "執政黨團開記者會，表示雖然不同意，仍然尊重大法官的判決。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "輸了也要守規矩。",
+      "oppose": "自己的法案被廢了還說尊重？"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtLegit": 2,
+      "courtNeed": "ruling"
+    }
+  },
+  {
+    "id": "dlc-court-measure-004",
+    "title": "發言人痛批判決",
+    "category": "institution",
+    "tier": "measure",
+    "description": "政府發言人在記者會上點名批評判決，說大法官不懂民意。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "rural": 1,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "民選的政府才代表人民。",
+      "oppose": "政府開始對法院放話了。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtLegit": -3,
+      "courtNeed": "ruling"
+    }
+  },
+  {
+    "id": "dlc-court-measure-005",
+    "title": "延攬學者出任大法官",
+    "category": "institution",
+    "tier": "measure",
+    "description": "請一位受各界敬重的法學教授補上出缺的席位，不必經過政治交換。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {},
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "這個人選誰都說不出話。",
+      "oppose": "不一定會站在政府這邊。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFill": "respected",
+      "courtNeed": "vacancy"
+    }
+  },
+  {
+    "id": "dlc-court-measure-006",
+    "title": "憲法法庭公開言詞辯論",
+    "category": "institution",
+    "tier": "measure",
+    "description": "審理中的案子開放全程直播，雙方律師當庭攻防。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1,
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {},
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "攤在陽光下最公平。",
+      "oppose": "把法庭變成電視節目。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtLegit": 2,
+      "courtNeed": "case"
+    }
+  },
+  {
+    "id": "dlc-court-measure-007",
+    "title": "府方邀大法官餐敘",
+    "category": "institution",
+    "tier": "measure",
+    "description": "審理期間，總統府的人請一位關鍵的大法官吃飯，說是交換意見。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "溝通一下有什麼不對？",
+      "oppose": "案子還沒判，飯局就先吃了。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "sway": 1,
+      "courtLegit": -4,
+      "courtNeed": "case"
+    }
+  },
+  {
+    "id": "dlc-court-law-001",
+    "title": "提高違憲門檻修正案",
+    "category": "institution",
+    "tier": "law",
+    "description": "憲法訴訟法修正：判違憲要三分之二的大法官同意，開庭的人數也要更多。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "middle": -1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "少數大法官不該推翻多數民意。",
+      "oppose": "這是在綁住法院的手。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "threshold",
+      "courtLegit": -6,
+      "courtNeed": "hostile"
+    }
+  },
+  {
+    "id": "dlc-court-law-002",
+    "title": "憲法法庭審理順序法",
+    "category": "institution",
+    "tier": "law",
+    "description": "案子一律照收件順序審理，不能插隊，審得比較慢。",
+    "implementationMonths": 2,
+    "effects": {
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先來先審，公平。",
+      "oppose": "急迫的案子也要排兩年？"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "queue",
+      "courtLegit": -3,
+      "courtNeed": "hostile"
+    }
+  },
+  {
+    "id": "dlc-court-law-003",
+    "title": "國會凌駕條款",
+    "category": "institution",
+    "tier": "law",
+    "description": "國會過半就能讓被宣告違憲的法律繼續有效。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": -3,
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "middle": -1,
+      "youth": -1,
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "最後該由人民選出的國會說了算。",
+      "oppose": "多數想做什麼都可以了。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "override",
+      "courtLegit": -6,
+      "courtNeed": "struck"
+    }
+  },
+  {
+    "id": "dlc-court-law-004",
+    "title": "司法人事改由國會多數任命",
+    "category": "institution",
+    "tier": "law",
+    "description": "大法官人選委員會改由國會多數派主導，提名一定過。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "人事不該被少數卡住。",
+      "oppose": "法院以後就是執政黨的。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "selection",
+      "courtLegit": -5,
+      "courtNeed": "vacancy"
+    }
+  },
+  {
+    "id": "dlc-court-law-005",
+    "title": "限縮合理性審查",
+    "category": "institution",
+    "tier": "law",
+    "description": "法院不能再以「明顯不合理」為由推翻政府的決定。",
+    "implementationMonths": 2,
+    "effects": {
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": -1,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "政策好不好，交給選民判斷。",
+      "oppose": "政府做什麼都沒人能說不合理了。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "reasonable",
+      "courtLegit": -4,
+      "courtNeed": "struck"
+    }
+  },
+  {
+    "id": "dlc-court-law-006",
+    "title": "司法透明法",
+    "category": "institution",
+    "tier": "law",
+    "description": "大法官的利益揭露、會議紀錄與不同意見書全部公開。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 1,
+      "trust": 1,
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "公開透明，法院才站得住。",
+      "oppose": "大法官以後不敢寫真心話。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "transparency",
+      "courtNeed": "lowLegit"
+    }
+  },
+  {
+    "id": "dlc-court-law-007",
+    "title": "法官倫理法",
+    "category": "institution",
+    "tier": "law",
+    "description": "訂出大法官的迴避、兼職與收受餽贈規範，違反的人可以被懲戒。",
+    "implementationMonths": 3,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "法官也要有人管。",
+      "oppose": "懲戒會不會被拿來整肅？"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "ethics",
+      "benchPrestige": 5,
+      "courtNeed": "lowLegit"
+    }
+  },
+  {
+    "id": "dlc-court-law-008",
+    "title": "擴大人民聲請釋憲",
+    "category": "institution",
+    "tier": "law",
+    "description": "人民用盡救濟以後，可以直接聲請憲法法庭審理。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 2,
+      "liberty": 1,
+      "treasury": -2,
+      "economy": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "每個人都能找憲法撐腰。",
+      "oppose": "法院會被案子淹沒，政府也綁手綁腳。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "access",
+      "courtLegit": 4,
+      "courtNeed": "quiet"
+    }
+  },
+  {
+    "id": "dlc-court-law-009",
+    "title": "司法預算保障條例",
+    "category": "institution",
+    "tier": "law",
+    "description": "司法預算不得低於前一年，行政院不能刪。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -3,
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "法院不必看政府臉色。",
+      "oppose": "又多一筆砍不掉的預算。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "budget",
+      "courtNeed": "quiet"
+    }
+  },
+  {
+    "id": "dlc-court-law-010",
+    "title": "大法官任期十二年不得連任",
+    "category": "institution",
+    "tier": "law",
+    "description": "新任大法官一任十二年，不能連任，不用討好任何人。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不用想下一任，才敢判。",
+      "oppose": "十二年太長，出錯也換不掉。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "term12",
+      "courtLegit": 3,
+      "courtNeed": "lowLegit"
+    }
+  },
+  {
+    "id": "dlc-court-law-011",
+    "title": "大法官彈劾程序法",
+    "category": "institution",
+    "tier": "law",
+    "description": "國會可以用過半的票數，彈劾「濫權」的大法官。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "middle": -1,
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "大法官不是神，也該被監督。",
+      "oppose": "第一個被彈劾的，就是判你違憲的那位。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "unseat": 1,
+      "courtLegit": -8,
+      "courtNeed": "hostile"
+    }
+  },
+  {
+    "id": "dlc-court-law-012",
+    "title": "法官退休年齡下修",
+    "category": "institution",
+    "tier": "law",
+    "description": "大法官的強制退休年齡提早五歲，超齡的人立刻退休。",
+    "implementationMonths": 2,
+    "effects": {
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓年輕一點的人上來。",
+      "oppose": "這是換掉整批大法官的藉口。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "judgeAge": -5,
+      "courtLegit": -8,
+      "courtNeed": "aged"
+    }
+  },
+  {
+    "id": "dlc-court-reform-001",
+    "title": "憲法修正：大法官擴編",
+    "category": "institution",
+    "tier": "reform",
+    "description": "法院多開幾席，新的席位由現任政府提名。",
+    "implementationMonths": 6,
+    "effects": {
+      "checks": -5
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 3
+    },
+    "reactions": {
+      "middle": -2,
+      "youth": -2,
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "法院太老了，該換血。",
+      "oppose": "輸了比賽就加派自己的裁判。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "pack": 1,
+      "courtLegit": -12,
+      "courtNeed": "packable"
+    }
+  },
+  {
+    "id": "dlc-court-reform-002",
+    "title": "憲法法院地位入憲",
+    "category": "institution",
+    "tier": "reform",
+    "description": "席次、任期與預算寫進憲法，以後的政府都不能隨便改。",
+    "implementationMonths": 6,
+    "effects": {
+      "checks": 3,
+      "trust": 1,
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "把法院的獨立鎖進憲法裡。",
+      "oppose": "把法院變成誰都管不了的機關。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "entrench",
+      "courtLegit": 8,
+      "courtNeed": "attacked"
+    }
+  },
+  {
+    "id": "dlc-court-reform-003",
+    "title": "司法改革國是會議",
+    "category": "institution",
+    "tier": "reform",
+    "description": "邀法官、律師、學者與受害者坐下來，一起重新設計司法。",
+    "implementationMonths": 4,
+    "effects": {
+      "trust": 2,
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "大家一起把司法修好。",
+      "oppose": "開完會就沒有下文。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtLegit": 10,
+      "benchPrestige": 3,
+      "courtNeed": "lowLegit"
+    }
+  },
+  {
+    "id": "dlc-court-reform-004",
+    "title": "廢除違憲審查",
+    "category": "institution",
+    "tier": "reform",
+    "description": "法律合不合憲，改由國會自己決定，法院不再審。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": -8,
+      "liberty": -3,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 5
+    },
+    "reactions": {
+      "middle": -3,
+      "youth": -3,
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不要再讓法官擋住國家前進。",
+      "oppose": "從此沒有人能說政府違憲了。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "abolish",
+      "courtLegit": -40,
+      "courtNeed": "notDemocracy"
+    }
+  },
+  {
+    "id": "dlc-court-reform-005",
+    "title": "人權法典入憲",
+    "category": "institution",
+    "tier": "reform",
+    "description": "把言論、集會、隱私與正當程序一條一條寫進憲法。",
+    "implementationMonths": 8,
+    "effects": {
+      "liberty": 2,
+      "checks": 2,
+      "stability": -1,
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -3
+    },
+    "reactions": {
+      "youth": 2,
+      "middle": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "權利寫進憲法，才真的保得住。",
+      "oppose": "以後每一條法律都會被告上法院。"
+    },
+    "scene": "court",
+    "dlc": "court",
+    "act": {
+      "courtFlag": "charter",
+      "courtLegit": 5,
+      "courtNeed": "quiet"
+    }
+  }
+]

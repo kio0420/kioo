@@ -176,6 +176,29 @@ describe('更多輸入碼', () => {
     expect(monthModes(result, ['chaos'])).toEqual(monthModes(result, ['chaos']));
   });
 
+  it('求勝彩蛋：賴帳、油田、馬歇爾計畫與直升機撒錢都算作弊，月底變化列進月報', () => {
+    const result = settleMonth(drawProposals(base, policies), []);
+    const debt = structuredClone(result);
+    debt.state.stats.treasury = -50;
+    const repudiated = monthModes(debt, ['repudiate']);
+    expect(repudiated.state.stats.treasury).toBe(0);
+    expect(repudiated.state.politics!.market.rating).toBe('D');
+    expect(repudiated.state.cheated).toBe(true);
+    const on: ModeId[] = ['oil', 'marshall', 'helicopter'];
+    const after = monthModes(result, on);
+    const sources = new Set(after.report.changes.map((c) => c.source));
+    for (const id of on) expect(sources.has(`code-${id}`)).toBe(true);
+    const { oil, marshall, helicopter } = CONFIG.cheats;
+    expect(after.state.stats.treasury).toBeCloseTo(result.state.stats.treasury + oil.treasury + marshall.treasury + helicopter.treasury);
+    expect(after.state.politics!.market.inflation).toBeCloseTo(result.state.politics!.market.inflation + helicopter.inflation);
+    expect(after.state.cheated).toBe(true);
+    // 荷蘭病：油田開久了反而拖累經濟。
+    const late = structuredClone(result);
+    late.report.month = oil.curseFrom;
+    const cursed = monthModes(late, ['oil']).report.changes.find((c) => c.source === 'code-oil' && c.key === 'economy');
+    expect(cursed?.delta).toBe(oil.curse);
+  });
+
   it('挑戰模式玩得完，存檔讀得回來', () => {
     for (const on of [['hard'], ['minority', 'broke'], ['chaos'], ['populism']] as ModeId[][]) {
       const state = playWith(3, on, 30);

@@ -1,0 +1,399 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "編制工坊 組件（docs/MODEL.md 5.1）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "basis",
+    "is_infantry",
+    "personnel",
+    "capabilities",
+    "consumption",
+    "command_load",
+    "exposure",
+    "source_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "basis": {
+      "type": "string",
+      "enum": [
+        "sourced",
+        "game"
+      ]
+    },
+    "is_infantry": {
+      "type": "boolean"
+    },
+    "personnel": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "max": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "crew": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "driver",
+        "commander",
+        "gunner"
+      ],
+      "properties": {
+        "driver": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "max": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "commander": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "max": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "gunner": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "max": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "self_defense_only": {
+      "type": "boolean"
+    },
+    "no_dedicated_equipment": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "hold",
+          "assault",
+          "indirect",
+          "anti_armor",
+          "air_def",
+          "recon",
+          "engineer",
+          "sustain",
+          "command"
+        ]
+      }
+    },
+    "role_breakdown": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "count",
+          "primary",
+          "secondary"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "min",
+              "max"
+            ],
+            "properties": {
+              "min": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "max": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          },
+          "primary": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "enum": [
+                "hold",
+                "assault",
+                "indirect",
+                "anti_armor",
+                "air_def",
+                "recon",
+                "engineer",
+                "sustain",
+                "command"
+              ]
+            }
+          },
+          "secondary": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "hold",
+                "assault",
+                "indirect",
+                "anti_armor",
+                "air_def",
+                "recon",
+                "engineer",
+                "sustain",
+                "command"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hold",
+        "assault",
+        "indirect",
+        "anti_armor",
+        "air_def",
+        "recon",
+        "engineer",
+        "sustain",
+        "command"
+      ],
+      "properties": {
+        "hold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "assault": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "indirect": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "anti_armor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "air_def": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "recon": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "engineer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "sustain": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "command": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
+    },
+    "rating_notes": {
+      "type": "string"
+    },
+    "consumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fuel",
+        "ammo",
+        "maintenance"
+      ],
+      "properties": {
+        "fuel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "ammo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "maintenance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
+    },
+    "command_load": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "exposure": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "carry_hours": {
+      "type": "number",
+      "minimum": 0
+    },
+    "carry_extra": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fuel",
+            "ammo",
+            "maintenance"
+          ],
+          "properties": {
+            "fuel": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ammo": {
+              "type": "number",
+              "minimum": 0
+            },
+            "maintenance": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

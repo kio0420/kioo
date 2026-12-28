@@ -1,0 +1,107 @@
+{
+  "id": "g-log-coy",
+  "name": "後勤連",
+  "basis": "game",
+  "is_infantry": false,
+  "personnel": {
+    "min": 80,
+    "max": 80
+  },
+  "self_defense_only": true,
+  "no_dedicated_equipment": [],
+  "role_breakdown": [
+    {
+      "label": "補給",
+      "count": {
+        "min": 30,
+        "max": 30
+      },
+      "primary": [
+        "sustain"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "運輸",
+      "count": {
+        "min": 25,
+        "max": 25
+      },
+      "primary": [
+        "sustain"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "保修（工程機具）",
+      "count": {
+        "min": 6,
+        "max": 6
+      },
+      "primary": [
+        "sustain"
+      ],
+      "secondary": [
+        "engineer"
+      ]
+    },
+    {
+      "label": "保修",
+      "count": {
+        "min": 9,
+        "max": 9
+      },
+      "primary": [
+        "sustain"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "連部指揮與通信",
+      "count": {
+        "min": 4,
+        "max": 4
+      },
+      "primary": [
+        "command"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "連部補給",
+      "count": {
+        "min": 6,
+        "max": 6
+      },
+      "primary": [
+        "sustain"
+      ],
+      "secondary": []
+    }
+  ],
+  "capabilities": {
+    "hold": 1,
+    "assault": 0,
+    "indirect": 0,
+    "anti_armor": 0,
+    "air_def": 0,
+    "recon": 0,
+    "engineer": 1,
+    "sustain": 5,
+    "command": 1
+  },
+  "consumption": {
+    "fuel": 2,
+    "ammo": 0,
+    "maintenance": 1
+  },
+  "command_load": 1,
+  "exposure": 0.2,
+  "carry_hours": 24,
+  "carry_extra": {
+    "fuel": 300,
+    "ammo": 300,
+    "maintenance": 150
+  },
+  "source_ids": []
+}

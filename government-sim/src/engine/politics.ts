@@ -12,6 +12,12 @@ import { charterOf, majorityOf, scaleVotes, shiftSeats, totalSeats } from './par
 import { armySupport, reactionOf } from './people';
 import { storyChoices, tellStory } from './stories';
 import { dlcChoices } from './dlc/core';
+import { hasFlag, historyChoices, queueHistory } from './history';
+import { officeDrag, officeVotes } from './dlc/office';
+import { chaebolVotes } from './dlc/develop';
+import { threatFactor } from './dlc/arms';
+import { warThreatFactor } from './dlc/war';
+import { protestFactor } from './dlc/culture';
 import { nextRandom } from './rng';
 import { conditionHolds } from './schedule';
 import { collapseOdds } from './livelihood';
@@ -73,7 +79,7 @@ export const effectiveAbility = (m: Minister, month: number) => m.ability - (mon
 /** 部長能力對政策正面效果的倍率，能力 50 時不增不減。 */
 export function efficiency(state: GameState, policy: Policy): number {
   const minister = state.politics?.cabinet[MINISTER_OF[policy.category]];
-  return minister ? 1 + (effectiveAbility(minister, state.month) - (isCohabiting(state) ? CONFIG.systems.cohabitPenalty : 0) - 50) / CONFIG.cabinet.abilityScale : 1;
+  return minister ? 1 + (effectiveAbility(minister, state.month) - (isCohabiting(state) ? CONFIG.systems.cohabitPenalty : 0) - officeDrag(state) - 50) / CONFIG.cabinet.abilityScale : 1;
 }
 
 /** 依部長能力放大或縮小政策的好處；代價與國庫不受影響。 */
@@ -149,7 +155,7 @@ export const lobbyVotes = (state: GameState, policy: Policy, id: LobbyId) => sca
   id === 'rally' && publicAppeal(state, policy) <= 0 ? -LOBBY.rally.votes : LOBBY[id].votes + (id === 'decree' || !state.leader ? 0 : LEADERS[state.leader].lobbyVotes ?? 0));
 
 /** 遊說換來的票，加上各派系的意外票數，扣掉委員會杯葛流失的票。表決與預估都用這個數字。 */
-export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy)
+export const extraVotes = (state: GameState, policy: Policy) => dealVotes(state, policy) + dissentOf(state, policy) + officeVotes(state, policy) + chaebolVotes(state, policy)
   + (state.politics?.boycott === policy.id ? scaleVotes(state.parties, CONFIG.committee.votes) : 0) + systemVotes(state, policy.tier);
 
 export const dealVotes = (state: GameState, policy: Policy) =>
@@ -208,6 +214,7 @@ export function eventChoices(state: GameState, event: PendingEvent, incidents: I
   }
   if (event.kind === 'story') return storyChoices(state, event).map(({ id, capital, outcome }) => ({ id, outcome, ...(capital ? { capital } : {}) }));
   if (event.kind === 'dlc') return dlcChoices(state, event).map(({ id, capital, outcome }) => ({ id, outcome, ...(capital ? { capital } : {}) }));
+  if (event.kind === 'history') return historyChoices(state, event).map(({ id, capital, outcome }) => ({ id, outcome, ...(capital ? { capital } : {}) }));
   const { group } = event;
   const bonus = state.leader ? LEADERS[state.leader].talkBonus ?? 0 : 0;
   const others = groupsIn(state.groups).filter((g) => g !== group && state.groups[g]!.support >= 45);
@@ -226,7 +233,7 @@ export function resolveEvent(previous: GameState, index: number, choiceId: strin
   const choice = event && eventChoices(previous, event, incidents).find((c) => c.id === choiceId);
   if (!politics || !event || !choice) throw new Error('沒有這個事件或選項');
   const source = event.kind === 'incident' ? `incident-${event.id}` : event.kind === 'story' ? `story-${event.id}-${choice.id}`
-    : event.kind === 'dlc' ? `dlc-${event.dlc}-${event.id}-${choice.id}` : `${event.kind}-${choice.id}`;
+    : event.kind === 'dlc' ? `dlc-${event.dlc}-${event.id}-${choice.id}` : event.kind === 'history' ? `history-${event.id}-${choice.id}` : `${event.kind}-${choice.id}`;
   apply(state, choice.outcome, source);
   const owed = Math.max(0, (choice.capital ?? 0) - politics.capital);
   politics.capital = Math.max(0, politics.capital - (choice.capital ?? 0));
@@ -244,6 +251,7 @@ export function resolveEvent(previous: GameState, index: number, choiceId: strin
   }
   if (event.kind === 'story') storyChoices(previous, event).find((c) => c.id === choiceId)?.run?.(state);
   if (event.kind === 'dlc') dlcChoices(previous, event).find((c) => c.id === choiceId)?.run?.(state);
+  if (event.kind === 'history') historyChoices(previous, event).find((c) => c.id === choiceId)?.run?.(state);
   if (event.kind === 'revolt') {
     politics.factions[event.faction] = choice.effect === 'defy' ? 70 : CONFIG.factions.startAnger;
     if (choice.effect === 'expel') expel(state);
@@ -389,7 +397,7 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   }
   politics.probes = politics.probes.filter((p) => p.due > next);
 
-  const heat = 1 + Math.max(0, polarization(state) - CONFIG.protest.calmPolarization) / 40;
+  const heat = (1 + Math.max(0, polarization(state) - CONFIG.protest.calmPolarization) / 40) * protestFactor(state);
   const calm = state.leader ? LEADERS[state.leader].calm : undefined;
   const angry = groupsIn(state.groups).filter((g) => g !== calm && state.groups[g]!.share > 0 && next >= (politics.quietUntil[g] ?? 0)).filter((g) => {
     const { support } = state.groups[g]!;
@@ -413,7 +421,7 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   if (!politics.crisis && next >= politics.nextCrisis) {
     // 有強權敵視我國時，危機比較可能是軍事威脅。
     const roll = random(state);
-    const id = hostile(state).length > 0 && random(state) < 0.35 ? 'threat' : CRISIS_IDS[Math.floor(roll * CRISIS_IDS.length)];
+    const id = hostile(state).length > 0 && random(state) < 0.35 * threatFactor(state) * warThreatFactor(state) ? 'threat' : CRISIS_IDS[Math.floor(roll * CRISIS_IDS.length)];
     startCrisis(state, id, next);
     const helper = allies(state)[0];
     if (helper) {
@@ -425,6 +433,7 @@ export function prepareNextMonth(state: GameState, incidents: Incident[], news: 
   }
 
   recall(state);
+  queueHistory(state);
   tellStory(state);
 
   const free = incidents.filter((x) => !politics.seen.includes(x.id) && (!x.if || conditionHolds(x.if, state.stats)));
@@ -453,6 +462,8 @@ export function collapseRisk(state: GameState): 'coup' | 'revolution' | null {
 }
 
 export const losesConfidence = (state: GameState) => state.politics !== null && !isCampaign(state) && ruleOf(state).confidence
+  // 威瑪的總統內閣：有總統的緊急命令撐腰，國會倒不了閣。
+  && !hasFlag(state, 'decree')
   && state.stats.trust < CONFIG.regime.confidenceTrust && campSeats(state.parties) < majorityOf(totalSeats(state.parties));
 
 /** 有罷免制度時，民怨高漲的選區會罷免執政黨議員，席次轉給最大在野黨。 */

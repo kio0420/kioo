@@ -14,7 +14,7 @@ export function regionPanel(state: GameState, update: (next: GameState, district
   const { regions } = state.politics!;
   // 地圖用民調平均，和選戰畫面一致。
   const shares = sharesByDistrict(state, polls(state, averageSupport(state.groups)).average);
-  const map = districtMap(state.seed, pick);
+  const map = districtMap(state, pick);
   const detail = h('div', { class: 'district', role: 'status' });
   const wait = monthsToMidterm(state);
   const block = redrawBlock(state);
@@ -37,8 +37,10 @@ export function regionPanel(state: GameState, update: (next: GameState, district
   if (initial && initial in regions.mayors) pick(initial);
   else detail.append(h('p', null, '點一個選區，看市長與民心，並決定要不要撥款。'));
   const mayors = friendlyMayors(state);
+  const seats = Object.keys(regions.mayors).length;
+  const half = seats / 2;
   return h('section', { class: 'sheet' }, h('h2', null, '地方'),
-    h('p', { class: 'finding' }, `12 位市長中有 ${mayors} 位是自己人，${mayors > 6 ? '施政順利，經濟與穩定每月小幅上升。' : mayors < 6 ? '其他人常唱反調，經濟與穩定每月小幅下降。' : '雙方打平。'}${wait === null ? '這一屆的地方選舉已經結束。' : wait === 0 ? '這個月底舉行地方選舉。' : `${wait} 個月後舉行地方選舉。`}`),
+    h('p', { class: 'finding' }, `${seats} 位市長中有 ${mayors} 位是自己人，${mayors > half ? '施政順利，經濟與穩定每月小幅上升。' : mayors < half ? '其他人常唱反調，經濟與穩定每月小幅下降。' : '雙方打平。'}${wait === null ? '這一屆的地方選舉已經結束。' : wait === 0 ? '這個月底舉行地方選舉。' : `${wait} 個月後舉行地方選舉。`}`),
     map.svg, legend(), detail,
     h('h3', null, '選區重劃'),
     h('p', { class: 'hint' }, regions.lines > 0 ? `新的選區界線已經生效，下次大選約多 ${gain} 個百分點。` : regions.lines < 0 ? '法院宣告新的選區界線無效，這一屆不能再試。'

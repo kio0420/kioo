@@ -1,12 +1,12 @@
 import { CONFIG } from './config';
 import { averageSupport } from './game';
-import { createNation, districtShares } from './nation';
+import { districtShares, nationOf } from './nation';
 import { apply, random } from './politics';
 import type { GameState, News, Regions } from './types';
 
 /** 各區目前的地方選情，含固定的地方傾向與民心。 */
 const localShares = (state: GameState, mood: Record<string, number> = {}) =>
-  districtShares(createNation(state.seed), state.groups, [], averageSupport(state.groups), {}, mood);
+  districtShares(nationOf(state), state.groups, [], averageSupport(state.groups), {}, mood);
 
 export function createRegions(state: GameState): Regions {
   const shares = localShares(state);
@@ -90,7 +90,7 @@ export function updateRegions(state: GameState, news: News[]): void {
   const politics = state.politics!;
   const { regions } = politics;
   regions.worked = [];
-  const edge = friendlyMayors(state) - 6;
+  const edge = friendlyMayors(state) - Object.keys(regions.mayors).length / 2;
   if (edge !== 0) apply(state, { effects: { stability: edge * 0.06, economy: edge * 0.04 } }, 'mayors');
   if (state.month === state.lastElection + CONFIG.regions.midterm) {
     const before = friendlyMayors(state);

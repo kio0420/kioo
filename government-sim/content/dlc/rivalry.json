@@ -1,0 +1,808 @@
+[
+  {
+    "id": "dlc-rivalry-law-001",
+    "title": "政黨補助金制度",
+    "category": "institution",
+    "tier": "law",
+    "description": "依得票數由國庫補助政黨，每個政黨的黨庫每月多一點，對企業捐款的依賴降低。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -2,
+      "checks": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "政黨不該只靠財團養。",
+      "oppose": "納稅人的錢拿去養政黨。"
+    },
+    "scene": "vote",
+    "dlc": "rivalry",
+    "act": {
+      "rivalryFlag": "publicfund",
+      "donors": -10
+    }
+  },
+  {
+    "id": "dlc-rivalry-law-002",
+    "title": "政治獻金上限",
+    "category": "institution",
+    "tier": "law",
+    "description": "限制單一企業的政治獻金。捐款集中度慢慢下降，黨庫一時變少。",
+    "implementationMonths": 2,
+    "effects": {
+      "trust": 2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 2,
+      "business": -3
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一家企業不能買下一個政黨。",
+      "oppose": "合法的捐款也被當成賄賂。"
+    },
+    "scene": "court",
+    "dlc": "rivalry",
+    "act": {
+      "rivalryFlag": "donorcap",
+      "partyFunds": -8
+    }
+  },
+  {
+    "id": "dlc-rivalry-reform-001",
+    "title": "黨內初選制度化",
+    "category": "institution",
+    "tier": "reform",
+    "description": "提名一律經過黨員投票。組織力上升，派系爭得更兇。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓黨員決定，比密室協商好。",
+      "oppose": "初選打到最後，大選就輸了。"
+    },
+    "scene": "vote",
+    "dlc": "rivalry",
+    "act": {
+      "rivalryFlag": "primary",
+      "org": 6,
+      "factions": 5
+    }
+  },
+  {
+    "id": "dlc-rivalry-law-003",
+    "title": "黨鞭制度",
+    "category": "institution",
+    "tier": "law",
+    "description": "黨團投票前由黨鞭統一意見，違反的黨員停權。",
+    "implementationMonths": 1,
+    "effects": {
+      "checks": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "團結才有力量。",
+      "oppose": "議員只剩舉手的功能。"
+    },
+    "scene": "vote",
+    "dlc": "rivalry",
+    "act": {
+      "rivalryFlag": "whip",
+      "org": 3
+    }
+  },
+  {
+    "id": "dlc-rivalry-law-004",
+    "title": "不分區女性與青年保障名額",
+    "category": "institution",
+    "tier": "law",
+    "description": "政黨的不分區名單要保障女性與青年。年輕人的支持上升，黨內老將不滿。",
+    "implementationMonths": 2,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 2,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國會要像這個社會。",
+      "oppose": "能力比身分重要。"
+    },
+    "scene": "vote",
+    "dlc": "rivalry",
+    "act": {
+      "rivalryFlag": "quota",
+      "issue": "education",
+      "own": 5
+    }
+  },
+  {
+    "id": "dlc-rivalry-reform-002",
+    "title": "政黨財務公開法",
+    "category": "institution",
+    "tier": "reform",
+    "description": "政黨的收支每季公開。對手手上的黑資料慢慢失效，自己的帳也要攤開。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 3,
+      "trust": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "middle": 2,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "攤在陽光下，誰都不怕。",
+      "oppose": "對手一定會雞蛋裡挑骨頭。"
+    },
+    "scene": "court",
+    "dlc": "rivalry",
+    "act": {
+      "rivalryFlag": "transparency",
+      "dossier": -10,
+      "donors": -5
+    }
+  },
+  {
+    "id": "dlc-rivalry-law-005",
+    "title": "黨員招募計畫",
+    "category": "institution",
+    "tier": "law",
+    "description": "在各地開設黨部服務處，招募新黨員。組織力慢慢上升，黨庫少一筆。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 1,
+      "labor": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "樁腳是選舉的根。",
+      "oppose": "黨部比圖書館還多。"
+    },
+    "scene": "vote",
+    "dlc": "rivalry",
+    "act": {
+      "rivalryFlag": "membership",
+      "partyFunds": -6,
+      "org": 4
+    }
+  },
+  {
+    "id": "dlc-rivalry-law-006",
+    "title": "電視辯論制度",
+    "category": "institution",
+    "tier": "law",
+    "description": "大選前舉辦三場電視辯論。在野黨主席的聲望看他的表現，選戰更透明。",
+    "implementationMonths": 1,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓選民直接比較。",
+      "oppose": "辯論只看口才。"
+    },
+    "scene": "media",
+    "dlc": "rivalry",
+    "act": {
+      "rivalryFlag": "debate",
+      "fame": -3
+    }
+  },
+  {
+    "id": "dlc-rivalry-measure-001",
+    "title": "經濟議題記者會",
+    "category": "economy",
+    "tier": "measure",
+    "description": "總理親自說明經濟政策的成果，拿回經濟議題的話語權。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "數字會說話。",
+      "oppose": "又在自吹自擂。"
+    },
+    "scene": "economy",
+    "dlc": "rivalry",
+    "act": {
+      "issue": "economy",
+      "own": 8
+    }
+  },
+  {
+    "id": "dlc-rivalry-measure-002",
+    "title": "治安強化專案",
+    "category": "security",
+    "tier": "measure",
+    "description": "警方擴大掃蕩詐騙與毒品，拿回治安議題。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1,
+      "liberty": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 2
+    },
+    "reactions": {
+      "public": 1,
+      "middle": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓人民走在路上安心。",
+      "oppose": "又是選前的作秀。"
+    },
+    "scene": "security",
+    "dlc": "rivalry",
+    "act": {
+      "issue": "security",
+      "own": 8
+    }
+  },
+  {
+    "id": "dlc-rivalry-measure-003",
+    "title": "國防白皮書公開",
+    "category": "defense",
+    "tier": "measure",
+    "description": "公開國防白皮書，讓國防不再是在野黨的專利。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國防是全民的事。",
+      "oppose": "白皮書寫得再漂亮也沒用。"
+    },
+    "scene": "defense",
+    "dlc": "rivalry",
+    "act": {
+      "issue": "defense",
+      "own": 8
+    }
+  },
+  {
+    "id": "dlc-rivalry-measure-004",
+    "title": "黨庫募款餐會",
+    "category": "economy",
+    "tier": "measure",
+    "description": "邀請企業界參加募款餐會。黨庫充實，捐款更集中在企業。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "選舉需要資源。",
+      "oppose": "一桌一百萬，誰付得起？"
+    },
+    "scene": "economy",
+    "dlc": "rivalry",
+    "act": {
+      "partyFunds": 12,
+      "donors": 8
+    }
+  },
+  {
+    "id": "dlc-rivalry-measure-005",
+    "title": "友黨政策協商",
+    "category": "institution",
+    "tier": "measure",
+    "description": "和友黨坐下來談共同政見，答應他們一部分要求。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "合作才能執政。",
+      "oppose": "小黨綁架大黨。"
+    },
+    "scene": "vote",
+    "dlc": "rivalry",
+    "act": {
+      "allyMood": 15
+    }
+  },
+  {
+    "id": "dlc-rivalry-measure-006",
+    "title": "友黨入閣",
+    "category": "institution",
+    "tier": "measure",
+    "description": "讓友黨推薦一位部長。友黨更滿意，執政黨內有人失去位子。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "分享權力，分擔責任。",
+      "oppose": "位子給了別人，自己人怎麼辦？"
+    },
+    "scene": "vote",
+    "dlc": "rivalry",
+    "act": {
+      "allyMood": 20,
+      "factions": 6
+    }
+  },
+  {
+    "id": "dlc-rivalry-measure-007",
+    "title": "反擊黑函",
+    "category": "institution",
+    "tier": "measure",
+    "description": "成立闢謠小組，逐條回應在野黨的指控。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "謊言不能讓它飛。",
+      "oppose": "越描越黑。"
+    },
+    "scene": "media",
+    "dlc": "rivalry",
+    "act": {
+      "dossier": -12
+    }
+  },
+  {
+    "id": "dlc-rivalry-measure-008",
+    "title": "質詢在野黨主席",
+    "category": "institution",
+    "tier": "measure",
+    "description": "在國會公開質詢在野黨主席的財務與過去言論。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "權力者都要受檢驗。",
+      "oppose": "國會變成鬥爭的戰場。"
+    },
+    "scene": "vote",
+    "dlc": "rivalry",
+    "act": {
+      "fame": -8
+    }
+  },
+  {
+    "id": "dlc-rivalry-reform-003",
+    "title": "政黨轉型正義條例",
+    "category": "institution",
+    "tier": "reform",
+    "description": "清查舊政權時期政黨取得的不當資產。在野黨的黨庫大減，對方說是政治追殺。",
+    "implementationMonths": 4,
+    "effects": {
+      "checks": 2,
+      "stability": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -2
+    },
+    "reactions": {
+      "youth": 2,
+      "public": -2,
+      "rural": -1
+    },
+    "delayed": [
+      {
+        "afterMonths": 6,
+        "then": {
+          "effects": {
+            "trust": 1
+          }
+        }
+      }
+    ],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不當取得的財產要還給人民。",
+      "oppose": "用國家機器消滅對手。"
+    },
+    "scene": "court",
+    "dlc": "rivalry",
+    "act": {
+      "issue": "institution",
+      "own": 6,
+      "fame": 5
+    }
+  },
+  {
+    "id": "dlc-rivalry-reform-004",
+    "title": "解散在野黨",
+    "category": "institution",
+    "tier": "reform",
+    "description": "以危害國家安全為由解散最大在野黨。它轉入地下，革命的風險大幅上升。只在威權政體出現。",
+    "implementationMonths": 2,
+    "effects": {
+      "liberty": -10,
+      "checks": -8,
+      "stability": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 5
+    },
+    "reactions": {
+      "youth": -3,
+      "middle": -3,
+      "public": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國家不能被顛覆勢力綁架。",
+      "oppose": "今天解散他們，明天就輪到你。"
+    },
+    "scene": "army",
+    "dlc": "rivalry",
+    "act": {
+      "rivalryFlag": "banned"
+    }
+  },
+  {
+    "id": "dlc-rivalry-measure-009",
+    "title": "逮捕在野黨主席",
+    "category": "security",
+    "tier": "measure",
+    "description": "以貪汙罪名逮捕在野黨主席。在野黨轉入地下，新主席聲望更高。只在威權政體出現。",
+    "implementationMonths": 0,
+    "effects": {
+      "liberty": -6,
+      "checks": -5,
+      "trust": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 5
+    },
+    "reactions": {
+      "youth": -3,
+      "middle": -2,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "法律之前人人平等。",
+      "oppose": "這是政治迫害。"
+    },
+    "scene": "court",
+    "dlc": "rivalry",
+    "act": {
+      "rivalryFlag": "jailed"
+    }
+  },
+  {
+    "id": "dlc-rivalry-law-007",
+    "title": "選區服務處補助",
+    "category": "institution",
+    "tier": "law",
+    "description": "補助各選區的議員服務處，議員更常下鄉。組織力上升。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "labor": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "服務選民是議員的本分。",
+      "oppose": "拿公帑養樁腳。"
+    },
+    "scene": "vote",
+    "dlc": "rivalry",
+    "act": {
+      "org": 5
+    }
+  },
+  {
+    "id": "dlc-rivalry-measure-010",
+    "title": "拉攏在野黨議員",
+    "category": "institution",
+    "tier": "measure",
+    "description": "私下接觸在野黨的幾位議員，說服他們出走。",
+    "implementationMonths": 0,
+    "effects": {
+      "checks": -2,
+      "trust": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "良禽擇木而棲。",
+      "oppose": "這是在買票。"
+    },
+    "scene": "vote",
+    "dlc": "rivalry",
+    "act": {
+      "split": 10,
+      "fame": -5
+    }
+  },
+  {
+    "id": "dlc-rivalry-law-008",
+    "title": "環境議題主導",
+    "category": "environment",
+    "tier": "law",
+    "description": "提出全面的減碳時間表，把環境變成執政黨的招牌。",
+    "implementationMonths": 3,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "business": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "這是下一代的議題。",
+      "oppose": "時間表定了，產業怎麼辦？"
+    },
+    "scene": "environment",
+    "dlc": "rivalry",
+    "act": {
+      "issue": "environment",
+      "own": 10
+    }
+  },
+  {
+    "id": "dlc-rivalry-law-009",
+    "title": "勞工政策白皮書",
+    "category": "labor",
+    "tier": "law",
+    "description": "和工會共同擬定勞工政策，拿下勞工議題。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -2,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 3,
+      "business": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "工人的聲音要被聽見。",
+      "oppose": "又是對企業開刀。"
+    },
+    "scene": "welfare",
+    "dlc": "rivalry",
+    "act": {
+      "issue": "labor",
+      "own": 10
+    }
+  },
+  {
+    "id": "dlc-rivalry-measure-011",
+    "title": "黨務幹部集訓",
+    "category": "education",
+    "tier": "measure",
+    "description": "全國黨務幹部集中受訓，學習動員與網路宣傳。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "組織要現代化。",
+      "oppose": "黨工也要上補習班？"
+    },
+    "scene": "classroom",
+    "dlc": "rivalry",
+    "act": {
+      "org": 4,
+      "partyFunds": -3
+    }
+  }
+]

@@ -1,0 +1,783 @@
+[
+  {
+    "id": "dlc-arms-law-001",
+    "title": "國防特別基金",
+    "category": "defense",
+    "tier": "law",
+    "description": "設立一筆專款專用的國防特別基金，接下來幾年的軍購由基金支付一半。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一次把缺口補起來。",
+      "oppose": "特別基金就是不受監督的預算。"
+    },
+    "scene": "defense",
+    "dlc": "arms",
+    "act": {
+      "armsFlag": "fund",
+      "budget": 1
+    }
+  },
+  {
+    "id": "dlc-arms-reform-001",
+    "title": "隱形戰機採購",
+    "category": "defense",
+    "tier": "reform",
+    "description": "向關係最好的強權採購最新的隱形戰機，十八個月交機，之後每年維修費越來越高。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -6
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "天空要守得住。",
+      "oppose": "一架飛機的錢，可以蓋十間醫院。"
+    },
+    "scene": "defense",
+    "dlc": "arms",
+    "act": {
+      "project": "stealth",
+      "supplier": "best"
+    }
+  },
+  {
+    "id": "dlc-arms-reform-002",
+    "title": "自研戰機",
+    "category": "defense",
+    "tier": "reform",
+    "description": "自己設計、自己生產新一代戰機。工業與科技會成長，但超支機率很高，強權也不樂見。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 2,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不能永遠看別人臉色。",
+      "oppose": "研發十年，飛不起來怎麼辦？"
+    },
+    "scene": "defense",
+    "dlc": "arms",
+    "act": {
+      "project": "jet",
+      "power": "best",
+      "relation": -5
+    }
+  },
+  {
+    "id": "dlc-arms-reform-003",
+    "title": "國防自主工業",
+    "category": "defense",
+    "tier": "reform",
+    "description": "長期扶植國內軍工產業，外購的零件斷供時影響減半。",
+    "implementationMonths": 8,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 2,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "自己的國家自己造。",
+      "oppose": "效率差、成本高，最後還是要買外國的。"
+    },
+    "scene": "defense",
+    "dlc": "arms",
+    "act": {
+      "armsFlag": "native",
+      "industry": 15
+    }
+  },
+  {
+    "id": "dlc-arms-law-002",
+    "title": "向對立陣營購買防空",
+    "category": "defense",
+    "tier": "law",
+    "description": "向關係最好的強權的對手購買防空飛彈，價格便宜、交貨快。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "誰的東西好用就買誰的。",
+      "oppose": "盟友會把我們踢出合作計畫。"
+    },
+    "scene": "defense",
+    "dlc": "arms",
+    "act": {
+      "project": "rivalair",
+      "supplier": "rival",
+      "power": "best",
+      "relation": -15
+    }
+  },
+  {
+    "id": "dlc-arms-law-003",
+    "title": "強權出資合作生產",
+    "category": "defense",
+    "tier": "law",
+    "description": "由關係最好的強權出錢，和我國共同生產防空系統，部分產線設在對方境內。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "別人出錢，我們出力，很划算。",
+      "oppose": "命脈掌握在別人手上。"
+    },
+    "scene": "defense",
+    "dlc": "arms",
+    "act": {
+      "project": "coprod",
+      "supplier": "best",
+      "power": "best",
+      "relation": 5,
+      "industry": 3
+    }
+  },
+  {
+    "id": "dlc-arms-measure-001",
+    "title": "彈藥庫存補充",
+    "category": "defense",
+    "tier": "measure",
+    "description": "緊急採購彈藥與零件，補足多年的庫存缺口。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "打仗打的是庫存。",
+      "oppose": "倉庫堆滿，錢就沒了。"
+    },
+    "scene": "army",
+    "dlc": "arms",
+    "act": {
+      "readiness": 6
+    }
+  },
+  {
+    "id": "dlc-arms-reform-004",
+    "title": "停止徵兵改募兵",
+    "category": "defense",
+    "tier": "reform",
+    "description": "結束義務役，全面改為志願役。年輕人鬆一口氣，但軍餉變貴，初期員額不足。",
+    "implementationMonths": 8,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -1,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 3,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "沒有人應該被迫拿槍。",
+      "oppose": "沒有人要來當兵，國家誰來守？"
+    },
+    "scene": "army",
+    "dlc": "arms",
+    "act": {
+      "armsFlag": "volunteer",
+      "readiness": -5
+    }
+  },
+  {
+    "id": "dlc-arms-law-004",
+    "title": "選擇性徵兵",
+    "category": "defense",
+    "tier": "law",
+    "description": "每年只依需要徵召一部分適齡青年，男女都可能被徵召。",
+    "implementationMonths": 4,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": -1,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "需要多少徵多少，比較公平。",
+      "oppose": "抽籤決定誰去當兵，哪裡公平？"
+    },
+    "scene": "army",
+    "dlc": "arms",
+    "act": {
+      "armsFlag": "selective"
+    }
+  },
+  {
+    "id": "dlc-arms-measure-002",
+    "title": "軍人加薪",
+    "category": "defense",
+    "tier": "measure",
+    "description": "全面調高軍人薪資與加給，留住有經驗的士官。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -4
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "留住人才才有戰力。",
+      "oppose": "軍人加薪，老師怎麼辦？"
+    },
+    "scene": "army",
+    "dlc": "arms",
+    "act": {
+      "readiness": 4,
+      "loyalty": 6
+    }
+  },
+  {
+    "id": "dlc-arms-reform-005",
+    "title": "軍購特別稽核",
+    "category": "defense",
+    "tier": "reform",
+    "description": "成立跨黨派委員會，逐案稽核過去十年的軍購。",
+    "implementationMonths": 6,
+    "effects": {
+      "checks": 4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 2,
+      "public": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "每一分國防預算都該經得起檢驗。",
+      "oppose": "把將領當成嫌犯，軍心會散。"
+    },
+    "scene": "court",
+    "dlc": "arms",
+    "act": {
+      "armsFlag": "audit",
+      "loyalty": -8,
+      "industry": -10
+    }
+  },
+  {
+    "id": "dlc-arms-law-005",
+    "title": "政府間直接採購",
+    "category": "defense",
+    "tier": "law",
+    "description": "跳過招標，直接和關係最好的強權政府簽約買戰機，半年交貨。",
+    "implementationMonths": 1,
+    "effects": {
+      "checks": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "快才是重點。",
+      "oppose": "沒有招標，價錢誰說了算？"
+    },
+    "scene": "defense",
+    "dlc": "arms",
+    "act": {
+      "project": "g2g",
+      "supplier": "best"
+    }
+  },
+  {
+    "id": "dlc-arms-law-006",
+    "title": "抵銷投資條款",
+    "category": "defense",
+    "tier": "law",
+    "description": "外國軍火商必須把約一半的金額投資在我國產業。",
+    "implementationMonths": 3,
+    "effects": {
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "labor": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "買武器也要帶動就業。",
+      "oppose": "誰拿到合作夥伴的資格，大家都在看。"
+    },
+    "scene": "economy",
+    "dlc": "arms",
+    "act": {
+      "armsFlag": "offset",
+      "industry": 6
+    }
+  },
+  {
+    "id": "dlc-arms-reform-006",
+    "title": "造艦競賽",
+    "category": "defense",
+    "tier": "reform",
+    "description": "大量建造新軍艦，造船廠全面開工。鄰國會跟著加碼。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -5
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 3,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "海權決定國家的命運。",
+      "oppose": "我們造一艘，他們造兩艘。"
+    },
+    "scene": "defense",
+    "dlc": "arms",
+    "act": {
+      "project": "fleet"
+    }
+  },
+  {
+    "id": "dlc-arms-measure-003",
+    "title": "最壞情境威脅評估",
+    "category": "defense",
+    "tier": "measure",
+    "description": "發表國防評估報告，以最壞的情況估算鄰國的威脅。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "寧可高估，也不要被突襲。",
+      "oppose": "嚇唬人民來要預算。"
+    },
+    "scene": "surveillance",
+    "dlc": "arms",
+    "act": {
+      "scare": 1,
+      "budget": 1,
+      "loyalty": 3
+    }
+  },
+  {
+    "id": "dlc-arms-measure-004",
+    "title": "整備優先",
+    "category": "defense",
+    "tier": "measure",
+    "description": "今年的預算先拿去維修與訓練，新裝備的進度往後延。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先讓現有的船出得了港。",
+      "oppose": "現代化又延後了。"
+    },
+    "scene": "army",
+    "dlc": "arms",
+    "act": {
+      "readiness": 8,
+      "stall": 3
+    }
+  },
+  {
+    "id": "dlc-arms-law-007",
+    "title": "國防緊縮",
+    "category": "defense",
+    "tier": "law",
+    "description": "國防預算降到最低，取消大型演習，省下的錢移給社福。",
+    "implementationMonths": 2,
+    "effects": {
+      "treasury": 3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -1,
+      "authority": -1
+    },
+    "reactions": {
+      "public": -3,
+      "labor": 1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "和平年代不需要那麼多軍費。",
+      "oppose": "等到需要的時候就來不及了。"
+    },
+    "scene": "welfare",
+    "dlc": "arms",
+    "act": {
+      "armsFlag": "austerity",
+      "budget": -2,
+      "readiness": -6
+    }
+  },
+  {
+    "id": "dlc-arms-measure-005",
+    "title": "無人機與遊盪彈藥",
+    "category": "defense",
+    "tier": "measure",
+    "description": "用一年時間建立無人機與遊盪彈藥的產線，便宜又能大量生產。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": 1,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "小國對抗大國的辦法。",
+      "oppose": "對手也會用便宜的防空反制。"
+    },
+    "scene": "army",
+    "dlc": "arms",
+    "act": {
+      "project": "drones"
+    }
+  },
+  {
+    "id": "dlc-arms-law-008",
+    "title": "軍工遊說管制",
+    "category": "defense",
+    "tier": "law",
+    "description": "限制軍火商的政治獻金與遊說活動，公開所有國防承包商的捐款。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "business": -2,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國防不該被軍火商綁架。",
+      "oppose": "軍工產業也是國家的產業。"
+    },
+    "scene": "institution",
+    "dlc": "arms",
+    "act": {
+      "armsFlag": "lobby",
+      "industry": -15
+    }
+  },
+  {
+    "id": "dlc-arms-measure-006",
+    "title": "秘密取回禁運裝備",
+    "category": "defense",
+    "tier": "measure",
+    "description": "派人把已經付款、卻被供應國禁運的軍艦開回國。",
+    "implementationMonths": 0,
+    "effects": {},
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "我們付過錢的東西，本來就是我們的。",
+      "oppose": "這樣做，以後沒有國家敢賣我們武器。"
+    },
+    "scene": "defense",
+    "dlc": "arms",
+    "act": {
+      "branch": "navy",
+      "boost": 8,
+      "power": "best",
+      "relation": -10
+    }
+  },
+  {
+    "id": "dlc-arms-reform-007",
+    "title": "國造潛艦",
+    "category": "defense",
+    "tier": "reform",
+    "description": "自己建造潛艦，三年完成。約一半機率延宕或超支。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -4
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "labor": 2,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "潛艦是嚇阻的關鍵。",
+      "oppose": "一艘都還沒下水，預算已經追加兩次。"
+    },
+    "scene": "defense",
+    "dlc": "arms",
+    "act": {
+      "project": "sub"
+    }
+  },
+  {
+    "id": "dlc-arms-reform-008",
+    "title": "飛彈防禦網",
+    "category": "defense",
+    "tier": "reform",
+    "description": "建立全國飛彈防禦網，兩年完成。鄰國會把它看成威脅。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -5
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 2,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓每座城市都有保護傘。",
+      "oppose": "對方只要多造幾顆飛彈就能打穿。"
+    },
+    "scene": "defense",
+    "dlc": "arms",
+    "act": {
+      "project": "shield"
+    }
+  },
+  {
+    "id": "dlc-arms-law-009",
+    "title": "網路作戰司令部",
+    "category": "defense",
+    "tier": "law",
+    "description": "成立網路作戰司令部，負責防禦與反制網路攻擊。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": -1,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "下一場戰爭從網路開始。",
+      "oppose": "網路部隊會不會拿來監控人民？"
+    },
+    "scene": "surveillance",
+    "dlc": "arms",
+    "act": {
+      "project": "cybercom"
+    }
+  },
+  {
+    "id": "dlc-arms-law-010",
+    "title": "後備動員系統",
+    "category": "defense",
+    "tier": "law",
+    "description": "重建後備部隊，延長教召並更新裝備。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": -3,
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "全民國防，人人有責。",
+      "oppose": "每年都要被叫回去，工作怎麼辦？"
+    },
+    "scene": "army",
+    "dlc": "arms",
+    "act": {
+      "project": "reserve"
+    }
+  }
+]

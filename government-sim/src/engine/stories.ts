@@ -1,7 +1,7 @@
 import { CONFIG } from './config';
 import { amend, strikeDown } from './court';
 import { appoint, MINISTERS, random } from './politics';
-import { createNation } from './nation';
+import { nationOf } from './nation';
 import type { GameState, GroupId, MinisterId, Outcome, PartyId, PowerId, StoryEvent, StoryId } from './types';
 import { groupsIn } from './types';
 import { fitMembers, scaleVotes, shiftSeats, syncBloc, totalSeats } from './parliament';
@@ -195,7 +195,7 @@ export function tellStory(state: GameState): void {
     return;
   }
   if (quiet('disaster') && random(state) < CONFIG.regions.disaster) {
-    const nation = createNation(state.seed);
+    const nation = nationOf(state);
     push({ id: 'disaster', place: nation[Math.floor(random(state) * nation.length)].id }, 'disaster', 6);
     return;
   }

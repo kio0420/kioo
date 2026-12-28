@@ -127,6 +127,11 @@ async function main() {
   }));
   check(hub.links.length >= 11, `hub: lists all sites and their other versions (${hub.links.length} links)`);
   for (const href of [...hub.links, ...hub.imgs]) {
+    // Projects in other repositories link to their own site or GitHub repository.
+    if (/^https:/.test(href)) {
+      check(/^https:\/\/(kio0420\.github\.io|github\.com\/kio0420)\//.test(href), `hub: ${href} is one of the owner's sites or repositories`);
+      continue;
+    }
     let rel = decodeURI(href.replace(/^\.\//, '').split(/[?#]/)[0]);
     if (rel === '' || rel.endsWith('/')) rel += 'index.html';
     check(fs.existsSync(path.join(ROOT, rel)), `hub: ${href} exists`);
@@ -135,8 +140,48 @@ async function main() {
   const shown = await p.evaluate(() => [...document.querySelectorAll('.hub-sec')].filter((s) => !s.hidden).map((s) => s.id));
   check(shown.length === 1 && shown[0] === 'cat-transit', `hub: filter shows only the transit section (${shown})`);
   await p.click('.view-seg[data-v="list"]');
-  check(await p.evaluate(() => document.querySelector('.hub-wrap').classList.contains('is-list')), 'hub: list view toggles');
+  check(await p.evaluate(() => document.querySelector('.hub-main').classList.contains('is-list')), 'hub: list view toggles');
+  // obsidian redesign (2026-12): search box, preview dialog whose main button opens the site, no sideways scrolling
+  await p.click('.chip[data-f="all"]');
+  await p.fill('#search-input', 'HOI4');
+  await p.waitForTimeout(250);
+  const found = await p.evaluate(() => [...document.querySelectorAll('.site-item')].filter((i) => !i.hidden && !i.closest('.hub-sec').hidden).map((i) => i.dataset.key));
+  check(found.length === 1 && found[0] === 'ModWb', `hub: search finds a site by tag (${found})`);
+  await p.fill('#search-input', 'zzzz-no-match');
+  await p.waitForTimeout(250);
+  check(await p.isVisible('.empty'), 'hub: search with no match shows the empty state');
+  await p.fill('#search-input', '');
+  await p.waitForTimeout(250);
+  await p.click('.view-seg[data-v="grid"]');
+  const firstHref = await p.getAttribute('.site-item:first-child .site-link', 'href');
+  await p.click('.site-item:first-child .site-peek');
+  check(await p.evaluate(() => document.getElementById('project-modal').open), 'hub: a card opens the preview dialog');
+  check((await p.getAttribute('#pv-cta', 'href')) === firstHref, `hub: the preview's main button opens the site (${firstHref})`);
+  await p.keyboard.press('Escape');
+  await p.waitForTimeout(400);
+  check(!(await p.evaluate(() => document.getElementById('project-modal').open)), 'hub: Esc closes the preview dialog');
+  await p.click('.icon-btn');
+  check(await p.evaluate(() => document.getElementById('info-modal').open), 'hub: info button opens the about dialog');
+  await p.keyboard.press('Escape');
+  await p.waitForTimeout(400);
+  await p.click('.lang-seg[lang="en"]');
+  check((await p.textContent('.chip[data-f="all"]')).includes('All'), 'hub: language switch redraws in English');
+  await p.click('.lang-seg[lang="zh-TW"]');
   clean(p, 'hub');
+  for (const [w, hgt, name] of [[360, 780, 'phone'], [1440, 900, 'desktop']]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: hgt } });
+    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+    const q = await ctx.newPage();
+    await q.goto(base + 'index.html');
+    await q.waitForSelector('.site-card');
+    check(await q.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `hub: no sideways scrolling at ${w}px`);
+    if (process.env.SMOKE_SHOTS) {
+      fs.mkdirSync(process.env.SMOKE_SHOTS, { recursive: true });
+      await q.waitForTimeout(1200);
+      await q.screenshot({ path: path.join(process.env.SMOKE_SHOTS, `hub-${name}.png`), fullPage: true });
+    }
+    await ctx.close();
+  }
 
   // ---- 12axes
   p = await page();
@@ -346,6 +391,11 @@ async function main() {
       ['legislative bill', `legislative/bills/?id=${encodeURIComponent(bill.i)}`, '#detail dl'],
       ['legislative about', 'legislative/about/', 'main h1'],
       ['legislative map', 'legislative/map/', '#map path.district'],
+      ['legislative history', 'legislative/history/', '#terms table'],
+      ['legislative history person', 'legislative/history/?p=1008', '#person .history-chart circle'],
+      ['legislative past-term votes', 'legislative/votes/?term=9', '#votes tr'],
+      ['legislative past-term member', 'legislative/members/?id=L9-1008', '#history table'],
+      ['legislative past-term network', 'legislative/network/?term=10', '#plot circle'],
       ['legislative map district', 'legislative/map/?d=%E8%87%BA%E5%8C%97%E5%B8%82-06', '#detail dl.facts'],
       ['legislative unknown member', 'legislative/members/?id=constructor', '#detail .notice'],
     ];
@@ -390,7 +440,7 @@ async function main() {
     await p.waitForSelector('#map path.district');
     check(await p.evaluate(() => document.documentElement.classList.contains('cb')), 'legislative: colour-blind palette is kept on the next page');
     clean(p, 'legislative colour-blind toggle');
-    for (const pg of ['legislative/', 'legislative/map/', 'legislative/bills/', 'legislative/votes/', 'legislative/network/']) {
+    for (const pg of ['legislative/', 'legislative/map/', 'legislative/bills/', 'legislative/votes/', 'legislative/network/', 'legislative/history/']) {
       p = await page();
       await p.setViewportSize({ width: 360, height: 740 });
       await p.goto(base + pg);
@@ -632,8 +682,8 @@ async function main() {
     await p.goto(base + dir);
     await p.waitForSelector('#map-note:not([hidden])', { timeout: 15000 });
     check(/地圖無法顯示/.test(await p.innerText('#map-note')), `${name}: says the map is unavailable instead of hanging`);
-    if (name !== 'bus main') {
-      // 捷運站資訊卡 (gamma, beta since 2026-12-23): typing a station name lists it; choosing it opens the card
+    {
+      // 捷運站資訊卡 (gamma, beta since 2026-12-23, main since 2026-12-26): typing a station name lists it; choosing it opens the card
       await p.fill('#search', '台北車站');
       await p.waitForSelector('#results button[data-mrt]', { timeout: 15000 });
       await p.click('#results button[data-mrt]');
@@ -841,6 +891,8 @@ async function main() {
   check(await p.locator('.radar').isVisible(), 'government-sim: polarization radar is drawn');
   await tab('cabinet');
   check((await p.locator('.ministers li').count()) === 6, 'government-sim: six ministers listed');
+  await tab('economy');
+  check((await p.locator('.rescue [id^="rescue-"]').count()) === 5 && await p.locator('#rescue-imf').isDisabled() && !(await p.locator('#rescue-amnesty').isDisabled()), 'government-sim: fiscal rescues listed, the IMF only when in debt');
   await tab('parliament');
   const capital = () => p.innerText('.parliament .now-line strong').then(Number);
   const start = await capital();
@@ -902,7 +954,7 @@ async function main() {
   check((/你贏了/.test(night) ? /第 2 年 2 月月報/ : /政府模擬器/).test(await p.innerText('h1')), 'government-sim: resumes from the browser save');
   clean(p, 'government-sim');
 
-  // ---- government simulator: the diplomacy DLC and the new leaders and scenarios, on the same 375 px phone
+  // ---- government simulator: all fifteen DLCs and the new leaders and scenarios, on the same 375 px phone
   p = await page();
   await p.setViewportSize({ width: 375, height: 740 });
   await p.goto(base + 'government-sim/');
@@ -910,8 +962,22 @@ async function main() {
   check((await p.locator('[data-option="diplomat"]').count()) === 1 && (await p.locator('[data-option="isolation"]').count()) === 1, 'government-sim: new leaders and scenarios on the first step');
   await p.click('[data-option="diplomat"]');
   for (let i = 0; i < 3; i++) await p.click('.bar .primary');
-  check(/可以玩/.test(await p.innerText('#dlc-diplomacy')) && /製作中/.test(await p.innerText('#dlc-war')), 'government-sim: the diplomacy DLC is marked playable, the rest as in progress');
+  check(/可以玩/.test(await p.innerText('#dlc-diplomacy')) && /可以玩/.test(await p.innerText('#dlc-war')) && /可以玩/.test(await p.innerText('#dlc-intel')) && /可以玩/.test(await p.innerText('#dlc-rivalry')) && /可以玩/.test(await p.innerText('#dlc-culture')) && /可以玩/.test(await p.innerText('#dlc-local')) && /可以玩/.test(await p.innerText('#dlc-bank')) && /可以玩/.test(await p.innerText('#dlc-energy')) && /可以玩/.test(await p.innerText('#dlc-census')) && /可以玩/.test(await p.innerText('#dlc-court')) && /可以玩/.test(await p.innerText('#dlc-rebels')) && /可以玩/.test(await p.innerText('#dlc-develop')) && /可以玩/.test(await p.innerText('#dlc-crime')) && !/製作中/.test(await p.innerText('main')), 'government-sim: all fifteen DLCs are marked playable');
   await p.click('#dlc-diplomacy');
+  await p.click('#dlc-arms');
+  await p.click('#dlc-office');
+  await p.click('#dlc-war');
+  await p.click('#dlc-intel');
+  await p.click('#dlc-rivalry');
+  await p.click('#dlc-culture');
+  await p.click('#dlc-local');
+  await p.click('#dlc-bank');
+  await p.click('#dlc-energy');
+  await p.click('#dlc-census');
+  await p.click('#dlc-court');
+  await p.click('#dlc-rebels');
+  await p.click('#dlc-develop');
+  await p.click('#dlc-crime');
   await p.click('#start-game');
   if (await p.locator('#start-game').count()) await p.click('#start-game');
   while (await p.locator('#event').count()) await p.locator('#event .choices button').first().click();
@@ -919,10 +985,102 @@ async function main() {
   check(await p.locator('#diplomacy-panel').isVisible() && (await p.locator('#diplomacy-panel [id^="target-"]').count()) === 2, 'government-sim: the diplomacy panel lists the neighbours');
   await p.click('#envoy-east');
   check(await p.locator('#envoy-east').isDisabled(), 'government-sim: the foreign minister travels once a month');
-  check((await wide()) <= 375, 'government-sim: the diplomacy panel fits a phone');
+  check(await p.locator('#arms-panel').isVisible() && (await p.locator('#arms-panel .media li').count()) >= 10, 'government-sim: the arms panel shows force, branches and loyalty');
+  await p.click('#arms-budget-up');
+  check(await p.locator('#arms-budget-down').isDisabled(), 'government-sim: the defense budget changes once a month');
+  check(await p.locator('#war-panel').isVisible() && (await p.locator('#war-panel [id^="war-declare-"]').count()) === 4, 'government-sim: the war panel offers four war goals');
+  check(await p.locator('#war-declare-claim').isDisabled(), 'government-sim: a calm border does not allow a war');
+  check((await wide()) <= 375, 'government-sim: the diplomacy, arms and war panels fit a phone');
+  check(await p.locator('#rebels-panel').isVisible() && (await p.locator('#rebels-panel .fronts li').count()) >= 1, 'government-sim: the civil war panel sits under the war panel and lists the rebel fronts');
+  await p.click('#rebels-hearts');
+  check(await p.locator('#rebels-hearts').isDisabled(), 'government-sim: each civil war move once a month');
+  check((await wide()) <= 375, 'government-sim: the civil war panel fits a phone');
+  await p.click('#tab-cabinet');
+  check(await p.locator('#office-panel').isVisible(), 'government-sim: the office panel sits under the cabinet');
+  await p.click('#office-speech');
+  check(await p.locator('#office-fund').isDisabled(), 'government-sim: a one-level office has one move a month');
+  check(await p.locator('#intel-panel').isVisible(), 'government-sim: the intelligence panel sits under the cabinet');
+  await p.click('#intel-forecast');
+  await p.click('#intel-counter');
+  check(await p.locator('#intel-graft').isDisabled(), 'government-sim: the intelligence bureau has two moves a month');
+  check((await wide()) <= 375, 'government-sim: the office and intelligence panels fit a phone');
+  check(await p.locator('#crime-panel').isVisible() && (await p.locator('#crime-panel .gangs li').count()) === 5, 'government-sim: the crime panel sits under the intelligence panel and lists where gangs reach deepest');
+  const crimeFree = p.locator('#crime-panel button.chip:not([disabled])');
+  if (await crimeFree.count()) {
+    const crimeMove = await crimeFree.first().getAttribute('id');
+    await p.click(`#${crimeMove}`);
+    check(await p.locator(`#${crimeMove}`).isDisabled(), 'government-sim: each crime move once a month');
+  } else check(/政治資本不足/.test(await p.innerText('#crime-panel')), 'government-sim: crime moves wait for political capital');
+  check((await wide()) <= 375, 'government-sim: the crime panel fits a phone');
+  await p.click('#tab-parliament');
+  check(await p.locator('#rivalry-panel').isVisible(), 'government-sim: the party rivalry panel sits in the parliament tab');
+  await p.click('#rivalry-fundraise');
+  check(await p.locator('#rivalry-organize').isDisabled(), 'government-sim: one party chore a month');
+  check((await wide()) <= 375, 'government-sim: the rivalry panel fits a phone');
+  check(await p.locator('#court-panel').isVisible() && (await p.locator('#court-panel .bench li').count()) >= 9, 'government-sim: the court panel sits in the parliament tab and lists every seat');
+  check(await p.locator('#court-nominate-loyal').isDisabled(), 'government-sim: no nomination without a vacancy');
+  await p.click('#court-attack');
+  check(await p.locator('#court-attack').isDisabled(), 'government-sim: the court is attacked at most once a month');
+  check((await wide()) <= 375, 'government-sim: the court panel fits a phone');
+  await p.click('#tab-regions');
+  check(await p.locator('#local-panel').isVisible() && (await p.locator('#local-panel .media li').count()) >= 4, 'government-sim: the local autonomy panel lists the regions with a strong identity');
+  const localMove = await p.locator('#local-panel button.chip:not([disabled])').first().getAttribute('id');
+  await p.click(`#${localMove}`);
+  check(await p.locator(`#${localMove}`).isDisabled(), 'government-sim: one local move per region a month');
+  check((await wide()) <= 375, 'government-sim: the local autonomy panel fits a phone');
+  await p.click('#tab-society');
+  check(await p.locator('#culture-panel').isVisible() && (await p.locator('#culture-panel .media li').count()) >= 10, 'government-sim: the culture panel lists both generations of each group');
+  await p.click('#culture-heat');
+  check(await p.locator('#culture-cool').isDisabled(), 'government-sim: culture salience changes once a month');
+  check((await wide()) <= 375, 'government-sim: the culture panel fits a phone');
+  check(await p.locator('#census-panel').isVisible() && (await p.locator('#census-panel [id^="census-quota-"]').count()) === 8, 'government-sim: the population panel sits in the society tab with four immigration quotas');
+  await p.click('#census-rate-up');
+  check(await p.locator('#census-rate-up').isDisabled() && await p.locator('#census-rate-down').isDisabled(), 'government-sim: the pension contribution rate changes once a month');
+  check((await wide()) <= 375, 'government-sim: the population panel fits a phone');
+  await p.click('#tab-economy');
+  check(await p.locator('#bank-panel').isVisible() && (await p.locator('#rate-raise').count()) === 0 && (await p.locator('#bank-panel [id^="bank-regime-"]').count()) === 4, 'government-sim: the central bank panel sits in the economy tab and sets the rates');
+  await p.click('#bank-controls');
+  check(await p.locator('#bank-controls').isDisabled(), 'government-sim: capital controls change once a month');
+  check((await wide()) <= 375, 'government-sim: the central bank panel fits a phone');
+  check(await p.locator('#energy-panel').isVisible() && (await p.locator('#energy-panel [id^="energy-build-"]').count()) === 5 && (await p.locator('#energy-panel [id^="energy-retire-"]').count()) === 3, 'government-sim: the energy panel sits in the economy tab with five kinds of power plant');
+  await p.click('#energy-subsidy-down');
+  check(await p.locator('#energy-subsidy-up').isDisabled() && await p.locator('#energy-subsidy-down').isDisabled(), 'government-sim: the power price subsidy changes once a month');
+  check((await wide()) <= 375, 'government-sim: the energy panel fits a phone');
+  check(await p.locator('#develop-panel').isVisible() && (await p.locator('#develop-panel [id^="develop-plan-"]').count()) === 6 && (await p.locator('#develop-panel .champions li').count()) >= 1, 'government-sim: the development panel sits under the energy panel with six plans and the national champions');
+  const devFree = p.locator('#develop-panel button.chip:not([disabled])');
+  if (await devFree.count()) {
+    const devMove = await devFree.first().getAttribute('id');
+    await p.click(`#${devMove}`);
+    check(await p.locator(`#${devMove}`).isDisabled(), 'government-sim: each development move once a month');
+  } else check(/政治資本不足/.test(await p.innerText('#develop-panel')), 'government-sim: development moves wait for political capital');
+  check((await wide()) <= 375, 'government-sim: the development panel fits a phone');
   await p.click('#tab-bills');
   check((await p.locator('.card .dlc-tag').count()) > 0, 'government-sim: diplomacy cards show up among the proposals');
+  check((await p.locator('.card .intel-note').count()) > 0, 'government-sim: the forecast shows hidden effects on the cards');
   clean(p, 'government-sim diplomacy');
+
+  // ---- government simulator: a historical scenario opens with its own parliament, system and a dated event
+  p = await page();
+  await p.setViewportSize({ width: 375, height: 740 });
+  await p.goto(base + 'government-sim/');
+  await p.waitForSelector('.hero');
+  check(/1930 年 3 月/.test(await p.innerText('[data-option="weimar1930"]')), 'government-sim: historical scenarios show their era');
+  await p.click('[data-option="weimar1930"]');
+  check((await p.locator('[data-option="weimar1930"][aria-pressed="true"]').count()) === 1 && (await p.locator('[aria-label="開局劇本"] [aria-pressed="true"]').count()) === 0, 'government-sim: picking a historical scenario clears the free start');
+  await p.click('.bar .primary');
+  await p.click('.bar .primary');
+  check(/^國會 491 席/.test(await p.getAttribute('.seat-art svg', 'aria-label')) && (await p.locator('.party-row').count()) === 8, 'government-sim: the Weimar scenario draws the 1928 Reichstag');
+  check(await p.locator('[data-option="presparl"]').isDisabled() && (await p.locator('[data-option="presparl"][aria-pressed="true"]').count()) === 1, 'government-sim: the scenario fixes the system of government');
+  check((await wide()) <= 375, 'government-sim: the historical parliament fits a phone');
+  await p.click('.bar .primary');
+  await p.click('.bar .primary');
+  await p.waitForSelector('#event');
+  check(/史實・1930 年 3 月/.test(await p.innerText('#event .kicker')) && /總統內閣/.test(await p.innerText('#event h2')), 'government-sim: the first historical event opens with its date');
+  check(/1930 年 3 月/.test(await p.innerText('.status')), 'government-sim: historical scenarios show the real month');
+  await p.locator('#event .choices button').first().click();
+  check((await p.locator('#event').count()) === 0 || !/總統內閣/.test(await p.innerText('#event h2')), 'government-sim: a historical event can be resolved');
+  check((await wide()) <= 375, 'government-sim: the historical event fits a phone');
+  clean(p, 'government-sim history');
 
   // ---- government simulator beta (desktop only): keyboard, windows, a vote and the monthly report at 1440 × 900
   p = await page();

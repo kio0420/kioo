@@ -1,0 +1,79 @@
+{
+  "id": "g-bn-hq",
+  "name": "營部連",
+  "basis": "game",
+  "is_infantry": false,
+  "personnel": {
+    "min": 60,
+    "max": 60
+  },
+  "self_defense_only": true,
+  "no_dedicated_equipment": [],
+  "role_breakdown": [
+    {
+      "label": "參謀與指揮所",
+      "count": {
+        "min": 30,
+        "max": 30
+      },
+      "primary": [
+        "command"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "通信",
+      "count": {
+        "min": 15,
+        "max": 15
+      },
+      "primary": [
+        "command"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "情報與小型無人機組",
+      "count": {
+        "min": 5,
+        "max": 5
+      },
+      "primary": [
+        "recon"
+      ],
+      "secondary": []
+    },
+    {
+      "label": "補給、醫護與行政",
+      "count": {
+        "min": 10,
+        "max": 10
+      },
+      "primary": [
+        "sustain"
+      ],
+      "secondary": []
+    }
+  ],
+  "capabilities": {
+    "hold": 1,
+    "assault": 0,
+    "indirect": 0,
+    "anti_armor": 0,
+    "air_def": 0,
+    "recon": 1,
+    "engineer": 0,
+    "sustain": 2,
+    "command": 5
+  },
+  "consumption": {
+    "fuel": 1,
+    "ammo": 0,
+    "maintenance": 1
+  },
+  "command_load": 0,
+  "exposure": 0.3,
+  "carry_hours": 24,
+  "carry_extra": null,
+  "source_ids": []
+}
