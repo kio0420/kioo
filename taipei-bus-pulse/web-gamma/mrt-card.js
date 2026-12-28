@@ -36,7 +36,9 @@ function hourBars(hourly, nowHour) {
 }
 
 export function initMrtCard({ getMap, onOpen = () => {}, onClose = () => {} } = {}) {
-  const S = { index: null, stations: null, bikes: null, bikesAt: 0, markers: [], open: null };
+  // seq goes up on every show and close, so a card still loading when the user moves on
+  // (a new search, a bus route) never opens afterwards.
+  const S = { index: null, stations: null, bikes: null, bikesAt: 0, markers: [], open: null, seq: 0 };
   const ready = Promise.all([
     getJson("./mrt-trtc.json"),
     getJson("./rail-extra.json").catch(() => null),
@@ -61,10 +63,12 @@ export function initMrtCard({ getMap, onOpen = () => {}, onClose = () => {} } = 
   }
 
   function close() {
+    S.seq += 1;
+    const wasOpen = S.open != null || !$("mrt-card").hidden;
     S.open = null;
     clearMarkers();
     $("mrt-card").hidden = true;
-    onClose();
+    if (wasOpen) onClose();
   }
 
   function drawExits(st, exits) {
@@ -82,7 +86,9 @@ export function initMrtCard({ getMap, onOpen = () => {}, onClose = () => {} } = 
   }
 
   async function show(key) {
+    const seq = ++S.seq;
     await ready;
+    if (seq !== S.seq) return;
     const st = S.index.get(key);
     if (!st) return;
     S.open = key;
@@ -129,14 +135,14 @@ export function initMrtCard({ getMap, onOpen = () => {}, onClose = () => {} } = 
     const points = [[st.lon, st.lat], ...exits.map(([, lon, lat]) => [lon, lat])];
     try {
       const near = nearbyBikes(await bikes(), points);
-      if (S.open !== key) return;
+      if (S.open !== key || seq !== S.seq) return;
       $("mrt-bikes").innerHTML = near.length
         ? `<ul class="list mrt-bike-list">${near
             .map((b) => `<li><b>${esc(b.name)}</b><span>可借 ${b.rent}、可還 ${b.ret}・約 ${b.d} 公尺</span></li>`)
             .join("")}</ul><p class="hint">更新於 ${esc(near[0].updated.slice(11, 16))}。新北市的站沒有即時車數，不列出。</p>`
         : `<p class="hint">附近沒有臺北市的 YouBike 站（新北市的站沒有即時車數）。</p>`;
     } catch (err) {
-      if (S.open === key) $("mrt-bikes").innerHTML = `<p class="hint">YouBike 即時資料載入失敗：${esc(err.message)}</p>`;
+      if (S.open === key && seq === S.seq) $("mrt-bikes").innerHTML = `<p class="hint">YouBike 即時資料載入失敗：${esc(err.message)}</p>`;
     }
   }
 
@@ -156,6 +162,8 @@ export function initMrtCard({ getMap, onOpen = () => {}, onClose = () => {} } = 
     lineChips: (st) => st.lines.map((l) => `<span class="mrt-dot mrt-${esc(l.code)}"></span>`).join(""),
     show,
     close,
+    // Typing a new search closes the card: the results it opened from are gone.
+    bindSearch: (input) => input.addEventListener("input", close),
     isOpen: () => S.open != null,
   };
 }
