@@ -35,6 +35,10 @@ jobs:
           node --test aml-sandbox/tests/*.test.ts
           node aml-sandbox/cli/aml.ts bench --seeds 3 --check
           node aml-sandbox/cli/aml.ts atlas --check
+      - name: 1948 抉擇 engine type check and tests (the interface cannot read the true state; same seed, same game)
+        run: |
+          npx tsc -p china-1948/tsconfig.json
+          node --test china-1948/engine/tests/*.test.ts
       - name: Build
         run: npm run build
 
