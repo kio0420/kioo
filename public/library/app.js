@@ -29,16 +29,18 @@
   for (const b of books) {
     const name = el('span', { class: 'name', 'aria-hidden': 'true' }, b.cover.join('\n'));
     name.style.color = b.text;
+    const turn = () => { location.hash = b.id; };
     const pick = el('button', { type: 'button', class: 'pick', 'aria-label': `選取《${b.title}》`, onclick: () => toggle(b.id) });
     const li = el('li', { class: `slot ${b.style}`, 'data-id': b.id },
       el('div', { class: 'stand' },
-        el('button', { type: 'button', class: 'cover', 'aria-label': `翻開《${b.title}》`, onclick: () => { location.hash = b.id; } },
+        el('button', { type: 'button', class: 'cover', 'aria-label': `翻開《${b.title}》`, onclick: turn },
           el('img', { src: `covers/${b.id}.svg`, alt: '', width: 200, height: 290 }), name, el('span', { class: 'ribbon' }))),
       el('div', { class: 'label' },
-        el('strong', null, b.title), el('span', null, b.line), el('span', { class: 'facts' }, facts(b)),
+        el('strong', { onclick: turn }, b.title), el('span', null, b.line), el('span', { class: 'facts' }, facts(b)),
         el('div', { class: 'row' }, pick)));
+    li.style.setProperty('--tone', b.tone);
     slots.set(b.id, { li, pick });
-    $('shelf').insertBefore(li, $('stove'));
+    $('shelf').append(li);
   }
 
   // ---- 選取
@@ -54,7 +56,7 @@
     }
     const n = picked.size;
     const full = n === books.length;
-    $('fire').style.setProperty('--n', (n / books.length) * 5);
+    document.body.style.setProperty('--n', (n / books.length) * 5);
     $('fire-note').textContent = n === 0 ? '爐火還小' : full ? '爐火全開' : '火正在旺';
     $('all').textContent = full ? '全部取消' : '全部選取';
     $('tray').hidden = n === 0;
@@ -71,7 +73,7 @@
     if (!full) books.forEach((b) => picked.add(b.id));
     draw();
   };
-  $('clear').onclick = () => { picked.clear(); draw(); $('all').focus(); };
+  $('clear').onclick = () => { picked.clear(); draw(); $('all').focus({ preventScroll: true }); };
 
   // ---- 下載
   const save = (blob, name) => {
