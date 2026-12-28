@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>早期路線目視檢查</title>
+<style>/*LEAFLET_CSS*/</style>
+<style>
+html,body{height:100%;margin:0;font:16px/1.5 system-ui,"Noto Sans TC",sans-serif;color:#1d2733;background:#fff}
+body{display:flex;flex-direction:column}
+#map{flex:1;min-height:0;background:#e9edf0}
+#panel{padding:10px 12px;border-top:1px solid #b9c2cb;max-height:46vh;overflow:auto;box-sizing:border-box}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+select,button,textarea,input{font:inherit}
+select,button{min-height:44px;padding:0 12px;border:1px solid #74818e;border-radius:6px;background:#fff;color:inherit}
+#seg{flex:1;min-width:0}
+button[aria-pressed=true],.main{background:#1f4e79;color:#fff;border-color:#1f4e79}
+button:disabled{opacity:.45}
+:focus-visible{outline:3px solid #e08a00;outline-offset:1px}
+textarea{width:100%;box-sizing:border-box;min-height:52px;border:1px solid #74818e;border-radius:6px;padding:8px}
+p{margin:0 0 8px}
+.dot{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #c2185b;box-sizing:border-box}
+.dot.end{background:#c2185b}
+.dot.sel{background:#ffd600;border-color:#000}
+.dot.mid{border:2px solid #c2185b;opacity:.65;transform:scale(.6)}
+label.op{display:flex;align-items:center;gap:6px}
+@media(min-width:900px){body{flex-direction:row}#panel{order:-1;width:360px;max-height:none;border-top:0;border-right:1px solid #b9c2cb}}
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="老地圖與描繪路線"></div>
+<div id="panel">
+  <div class="row"><button id="prev" aria-label="上一段">◀</button><select id="seg" aria-label="線段"></select><button id="next" aria-label="下一段">▶</button></div>
+  <p id="basis"></p>
+  <div class="row">
+    <select id="layer" aria-label="底圖"></select>
+    <label class="op">路線透明度<input id="op" type="range" min="0.1" max="1" step="0.1" value="0.8"></label>
+  </div>
+  <div class="row">
+    <button id="edit" aria-pressed="false">修改路線</button><button id="del" disabled>刪除選取的點</button><button id="undo" disabled>復原</button>
+  </div>
+  <div class="row"><button id="ok" aria-pressed="false">這段沒問題</button><button id="bad" aria-pressed="false">這段要改</button></div>
+  <p><label for="note">備註（可只寫文字，不必自己拖點）</label><textarea id="note"></textarea></p>
+  <div class="row"><button id="save" class="main">下載檢查結果</button><button id="copy">複製檢查結果</button><span id="msg" role="status"></span></div>
+</div>
+<script>/*LEAFLET_JS*/</script>
+<script>
+const S = /*DATA*/[];
+const NAME = {keelung:'基隆',badu:'八堵',shuifanjiao:'水返腳（汐止）',xizhi:'汐止',xikou:'錫口（松山）',dadaocheng:'大稻埕',daleikeng:'打類坑（迴龍）',taoyuan:'桃園',zhongli:'中壢',yangmei:'楊梅',hsinchu:'新竹',taipei:'臺北',takao:'打狗（高雄）',tainan:'臺南',shinei:'新營',chiayi:'嘉義',douliu:'斗六',changhua:'彰化',huludun:'葫蘆墩（豐原）',zhonggang:'中港（竹南）',miaoli:'苗栗',sanchahe:'三叉河（三義）',zhunan:'竹南',qingshui:'清水',zhuifen:'追分',chenggong:'成功'};
+const label = id => { const p = id.split('-'); return (id.includes('-qing-') ? '清代' : id.startsWith('coast') ? '海線' : '縱貫線') + '　' + p.slice(-2).map(x => NAME[x] || x).join('—'); };
+const sinica = (id, ext) => ['https://gis.sinica.edu.tw/tileserver/file-exists.php?img=' + id + '-' + ext + '-{z}-{x}-{y}', '中央研究院人社中心 GIS 專題中心（CC BY-NC）'];
+const LAYERS = {
+  JM20K_1904: ['1904 臺灣堡圖 1:20,000', ...sinica('JM20K_1904', 'jpg')],
+  JM200K_1897_new: ['1897 二十萬分一圖（有偏移）', ...sinica('JM200K_1897_new', 'png')],
+  JM50K_1924_new: ['1924 五萬分一地形圖', ...sinica('JM50K_1924_new', 'png')],
+  now: ['現代地圖（國土測繪中心）', 'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', '內政部國土測繪中心'],
+};
+const $ = i => document.getElementById(i), KEY = 'atlas-t05-review';
+const orig = Object.fromEntries(S.map(s => [s.id, JSON.stringify(s.coords)]));
+let notes = {}, cur = 0, editing = false, sel = -1, undo = [];
+try {
+  const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+  notes = o.notes || {};
+  for (const s of S) if (o.segments && o.segments[s.id]) s.coords = o.segments[s.id];
+} catch { /* 沒有儲存空間時照常使用 */ }
+const map = L.map('map', { zoomSnap: 0.5, maxZoom: 18 });
+let base;
+const setLayer = k => {
+  if (base) base.remove();
+  $('layer').value = k;
+  base = L.tileLayer(LAYERS[k][1], { attribution: LAYERS[k][2], maxNativeZoom: 16, maxZoom: 18 });
+  // 圖磚伺服器在大量請求時偶爾失敗，稍後重試
+  base.on('tileerror', ({ tile }) => {
+    const n = +(tile.dataset.retry || 0);
+    if (n < 5) { tile.dataset.retry = n + 1; setTimeout(() => { const u = tile.src; tile.src = ''; tile.src = u; }, 600 * (n + 1)); }
+  }).addTo(map);
+};
+for (const k in LAYERS) $('layer').add(new Option(LAYERS[k][0], k));
+const flip = c => c.map(([x, y]) => [y, x]);
+const lines = S.map((s, i) => L.polyline(flip(s.coords)).addTo(map).on('click', () => { if (!editing) pick(i, false); }));
+const marks = L.layerGroup().addTo(map);
+const result = () => ({
+  segments: Object.fromEntries(S.filter(s => JSON.stringify(s.coords) !== orig[s.id]).map(s => [s.id, s.coords])),
+  notes,
+});
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(result())); } catch { /* 同上 */ } };
+const snap = () => { undo.push(JSON.stringify(S.map(s => s.coords))); if (undo.length > 50) undo.shift(); };
+// 相接線段共用端點，要一起移動
+function move(i, ll) {
+  const s = S[cur], old = s.coords[i], now = [+ll.lng.toFixed(5), +ll.lat.toFixed(5)];
+  if (i === 0 || i === s.coords.length - 1)
+    for (const t of S) if (t !== s && t.grade !== 'A')
+      for (const j of [0, t.coords.length - 1]) if (t.coords[j][0] === old[0] && t.coords[j][1] === old[1]) t.coords[j] = now;
+  s.coords[i] = now;
+}
+const dot = c => L.divIcon({ className: '', html: '<div class="dot ' + c + '"></div>', iconSize: [18, 18] });
+function draw() {
+  const op = +$('op').value;
+  lines.forEach((l, i) => {
+    l.setLatLngs(flip(S[i].coords)).setStyle({ color: i === cur ? '#c2185b' : S[i].id.includes('-qing-') ? '#b35c00' : '#1f4e79', weight: i === cur ? 5 : 3, opacity: op, dashArray: S[i].grade === 'C' ? '10 8' : null });
+  });
+  lines[cur].bringToFront();
+  marks.clearLayers();
+  $('del').disabled = !(editing && sel > 0 && sel < S[cur].coords.length - 1);
+  $('undo').disabled = !undo.length;
+  if (!editing) return;
+  const c = S[cur].coords, view = map.getBounds().pad(0.2);
+  c.forEach(([x, y], i) => {
+    if (view.contains([y, x])) L.marker([y, x], { draggable: true, icon: dot(i === sel ? 'sel' : i === 0 || i === c.length - 1 ? 'end' : '') })
+      .on('click', () => { sel = i; draw(); })
+      .on('dragend', e => { snap(); move(i, e.target.getLatLng()); sel = i; store(); draw(); }).addTo(marks);
+    if (i && map.getZoom() >= 14) {
+      const m = [(c[i - 1][1] + y) / 2, (c[i - 1][0] + x) / 2];
+      if (view.contains(m)) L.marker(m, { draggable: true, icon: dot('mid') })
+        .on('dragend', e => { snap(); const q = e.target.getLatLng(); c.splice(i, 0, [+q.lng.toFixed(5), +q.lat.toFixed(5)]); sel = i; store(); draw(); }).addTo(marks);
+    }
+  });
+}
+function panel() {
+  const s = S[cur], n = notes[s.id] || {};
+  $('seg').value = cur;
+  $('basis').textContent = s.grade + ' 級。' + s.basis;
+  $('edit').disabled = s.grade === 'A';
+  $('edit').setAttribute('aria-pressed', editing);
+  $('ok').setAttribute('aria-pressed', n.ok === '沒問題');
+  $('bad').setAttribute('aria-pressed', n.ok === '要改');
+  $('note').value = n.text || '';
+  [...$('seg').options].forEach((o, i) => { const k = (notes[S[i].id] || {}).ok; o.text = (k === '沒問題' ? '✓ ' : k ? '✎ ' : '') + S[i].grade + '　' + label(S[i].id); });
+}
+function pick(i, fit = true) {
+  cur = (i + S.length) % S.length; editing = false; sel = -1;
+  if (fit) { setLayer(S[cur].layer); map.fitBounds(lines[cur].getBounds(), { padding: [20, 20] }); }
+  panel(); draw();
+}
+const note = ch => { const id = S[cur].id; notes[id] = { ...notes[id], ...ch }; if (!notes[id].ok && !notes[id].text) delete notes[id]; store(); };
+S.forEach((s, i) => $('seg').add(new Option(label(s.id), i)));
+$('seg').onchange = e => pick(+e.target.value);
+$('prev').onclick = () => pick(cur - 1);
+$('next').onclick = () => pick(cur + 1);
+$('layer').onchange = e => setLayer(e.target.value);
+$('op').oninput = draw;
+$('edit').onclick = () => { editing = !editing; sel = -1; panel(); draw(); };
+$('del').onclick = () => { snap(); S[cur].coords.splice(sel, 1); sel = -1; store(); draw(); };
+$('undo').onclick = () => { JSON.parse(undo.pop()).forEach((c, i) => { S[i].coords = c; }); sel = -1; store(); draw(); };
+for (const [b, v] of [['ok', '沒問題'], ['bad', '要改']]) $(b).onclick = () => { note({ ok: (notes[S[cur].id] || {}).ok === v ? '' : v }); panel(); };
+$('note').oninput = e => note({ text: e.target.value });
+$('save').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(result())], { type: 'application/json' }));
+  a.download = 't05-review.json'; a.click();
+  $('msg').textContent = '已下載';
+};
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(JSON.stringify(result())); $('msg').textContent = '已複製'; }
+  catch { $('msg').textContent = '無法複製，請改用下載'; }
+};
+map.on('moveend', () => { if (editing) draw(); });
+pick(0);
+</script>
+</body>
+</html>

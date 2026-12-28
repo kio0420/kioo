@@ -37,6 +37,7 @@ export const SITES: Site[] = [
     href: 'china-map/', key: 'China', cat: 'maps', img: 'china', tags: ['行政區|Admin areas', '鄉鎮街道|Townships', '鐵路|Railways'],
     variants: [{ href: 'china-map-beta/', key: 'ChinaBeta' }],
   },
+  { href: 'taiwan-transport-atlas/', key: 'TransportAtlas', cat: 'maps', img: 'transportatlas', tags: ['時間軸|Timeline', '縱貫線與海線|West Coast railways', '1887–1922'], beta: true },
   { href: 'election-map/', key: 'Map', cat: 'elections', img: 'election', tags: ['九合一|Local elections', '議員選區|Council districts', '公投|Referendum'] },
   { href: 'president-map/', key: 'President', cat: 'elections', img: 'president', tags: ['總統大選|Presidential', '投開票所|Polling stations', '1996–2024'] },
   { href: 'us-election-map/', key: 'UsMap', cat: 'elections', img: 'us', tags: ['期中選舉|Midterms', '眾議院選區|House districts', '1960–2024'] },
