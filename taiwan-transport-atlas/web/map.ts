@@ -18,7 +18,7 @@ setWorkerUrl(workerUrl);
 
 type Features = Parameters<GeoJSONSource['setData']>[0];
 
-const HIT = ['planned', 'construction', 'gone', 'suspended', 'operating', 'operating-c'];
+const HIT = ['planned', 'construction', 'gone', 'suspended', 'operating', 'operating-c', 'hsr'];
 
 const boundsOf = (segments: readonly AtlasSegment[]): LngLatBoundsLike => {
   const xs = segments.flatMap((s) => s.coords.map((c) => c[0]));
@@ -34,6 +34,7 @@ function lines(segments: readonly AtlasSegment[], view: View): Features {
       properties: {
         id: s.id,
         grade: s.geometry_grade,
+        mode: s.mode === 'light_rail' ? 'metro' : s.mode,
         status: status(s, view.year).status,
         selected: view.seg ? s.id === view.seg : s.line_id === view.line,
       },
@@ -55,6 +56,11 @@ function style(basemap: Basemap, data: Features): StyleSpecification {
     layout: { 'line-join': 'round', 'line-cap': round ? 'round' : 'butt' },
     paint,
   });
+  // 顏色分運具；高鐵另加白心雙線、捷運較細，不單靠顏色
+  const railOrMetro = ['match', ['get', 'mode'], 'metro', color('metro'), color('rail')];
+  const isHsr = ['==', ['get', 'mode'], 'hsr'];
+  const lineWidth = (['interpolate', ['linear'], ['zoom'], ...[[6, 0.7], [9, 1], [14, 2]].flatMap(([z, k]) =>
+    [z, ['match', ['get', 'mode'], 'metro', 2.8 * k!, 4 * k!]])]);
   const shown = ['any', is('operating'), is('suspended')];
   return {
     version: 8,
@@ -72,8 +78,10 @@ function style(basemap: Basemap, data: Features): StyleSpecification {
       line('construction', is('under_construction'), { 'line-color': color('build'), 'line-width': width(3.5), 'line-dasharray': [0.8, 0.8] }),
       line('casing', shown, { 'line-color': color('land'), 'line-width': width(6.5) }, true),
       line('suspended', is('suspended'), { 'line-color': color('gone'), 'line-width': width(4) }, true),
-      line('operating', ['all', is('operating'), ['!=', ['get', 'grade'], 'C']], { 'line-color': color('rail'), 'line-width': width(4) }, true),
-      line('operating-c', ['all', is('operating'), ['==', ['get', 'grade'], 'C']], { 'line-color': color('rail'), 'line-width': width(4), 'line-dasharray': [2.4, 1] }),
+      line('hsr', ['all', is('operating'), isHsr], { 'line-color': color('hsr'), 'line-width': width(5) }, true),
+      line('hsr-core', ['all', is('operating'), isHsr], { 'line-color': color('land'), 'line-width': width(1.6) }, true),
+      line('operating', ['all', is('operating'), ['!=', ['get', 'grade'], 'C'], ['!', isHsr]], { 'line-color': railOrMetro, 'line-width': lineWidth }, true),
+      line('operating-c', ['all', is('operating'), ['==', ['get', 'grade'], 'C']], { 'line-color': railOrMetro, 'line-width': lineWidth, 'line-dasharray': [2.4, 1] }),
     ],
   } as unknown as StyleSpecification;
 }

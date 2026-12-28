@@ -17,7 +17,7 @@ const gone = h('input', { type: 'checkbox' });
 const key = (kind: string, text: string) => h('li', {}, h('span', { class: `key ${kind}`, 'aria-hidden': 'true' }), text);
 const legend = h('details', { class: 'legend' }, h('summary', {}, '圖例'),
   h('ul', {},
-    key('operating', '營運中'), key('uncertain', '營運中，位置為推估'), key('construction', '施工中'), key('planned', '規劃中'), key('gone', '已消失'),
+    key('operating', '鐵路'), key('hsr', '高鐵'), key('metro', '捷運、輕軌'), key('uncertain', '營運中，位置為推估'), key('suspended', '停駛中'), key('construction', '施工中'), key('planned', '規劃中'), key('gone', '已消失'),
     h('li', {}, h('span', { class: 'flag', 'aria-hidden': 'true' }, '?'), '年份有爭議')),
   h('label', {}, gone, '顯示已消失的路線'));
 
@@ -46,10 +46,10 @@ const time = h('footer', { class: 'time' },
   h('div', { class: 'track' },
     h('div', { class: 'bars', 'aria-hidden': 'true' }, ...bars),
     slider,
-    h('div', { class: 'eras', 'aria-hidden': 'true' }, h('span', {}, '清領'), h('span', {}, '日治'))));
+    h('div', { class: 'eras', 'aria-hidden': 'true' }, h('span', {}, '清領'), h('span', {}, '日治'), h('span', {}, '戰後'))));
 
 document.getElementById('app')!.replaceChildren(h('header', {}, h('h1', {}, '台灣交通百年互動地圖'),
-  h('p', {}, '底圖：內政部國土測繪中心。早期路線依中研院老地圖描繪。')), stage, time);
+  h('p', {}, '底圖：內政部國土測繪中心。早期路線依中研院老地圖描繪；部分路線 © OpenStreetMap 貢獻者。')), stage, time);
 
 const panel = createPanel(panelBox, { segments, sources, dossiers, yearly }, (line, seg) => {
   select(line, seg);

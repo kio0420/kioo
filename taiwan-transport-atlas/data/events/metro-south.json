@@ -1,0 +1,277 @@
+[
+  {
+    "id": "krtc-r-xiaogang-qiaotouhuochezhan",
+    "mode": "metro",
+    "line_id": "krtc-r",
+    "names": [
+      {"from": "2008", "to": null, "name": "高雄捷運紅線", "source_ids": ["S0802", "S0805"]}
+    ],
+    "geometry_ref": "ogdl/krtc-r-xiaogang-qiaotouhuochezhan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2001-10-24", "precision": "day", "source_ids": ["S0801", "S0806"], "note": "紅橘線路網整體開工日。"},
+      {
+        "type": "opened",
+        "date": "2008-03-09",
+        "precision": "day",
+        "source_ids": ["S0802", "S0803", "S0804"],
+        "related_dates": [
+          {"label": "開始收費營運", "date": "2008-04-07", "precision": "day", "source_ids": ["S0801", "S0836"]}
+        ],
+        "note": "3月9日起免費試營運（D5）。高雄市捷運局文件（S0801、S0836）把4月7日稱為通車營運；S0805只寫97年4月。"
+      }
+    ],
+    "dossier_id": "D026"
+  },
+  {
+    "id": "krtc-r-qiaotouhuochezhan-nangangshan",
+    "mode": "metro",
+    "line_id": "krtc-r",
+    "names": [
+      {"from": "2012", "to": null, "name": "高雄捷運紅線", "source_ids": ["S0805"]}
+    ],
+    "geometry_ref": "ogdl/krtc-r-qiaotouhuochezhan-nangangshan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2011-01-03", "precision": "day", "source_ids": ["S0807"], "note": "R24 南岡山站主體工程開工。"},
+      {"type": "opened", "date": "2012-12-23", "precision": "day", "source_ids": ["S0805", "S0808"], "note": "南岡山站（R24）後改名岡山高醫站（S0811 以新名稱呼 R24）。"}
+    ],
+    "dossier_id": "D026"
+  },
+  {
+    "id": "krtc-r-nangangshan-gangshanchezhan",
+    "mode": "metro",
+    "line_id": "krtc-r",
+    "names": [
+      {"from": "2024", "to": null, "name": "高雄捷運紅線", "source_ids": ["S0811"]}
+    ],
+    "geometry_ref": "ogdl/krtc-r-nangangshan-gangshanchezhan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2018-11-11", "precision": "day", "source_ids": ["S0809"], "note": "岡山路竹延伸線第一階段（R24—RK1）動土；S0810 只寫2018年11月動工。"},
+      {
+        "type": "opened",
+        "date": "2024-06-30",
+        "precision": "day",
+        "source_ids": ["S0811", "S0812"],
+        "related_dates": [
+          {"label": "開始收費營運", "date": "2024-09-01", "precision": "day", "source_ids": ["S0812"]}
+        ]
+      }
+    ],
+    "dossier_id": "D026"
+  },
+  {
+    "id": "krtc-o-xiziwan-daliao",
+    "mode": "metro",
+    "line_id": "krtc-o",
+    "names": [
+      {"from": "2008", "to": null, "name": "高雄捷運橘線", "source_ids": ["S0802", "S0805"]}
+    ],
+    "geometry_ref": "ogdl/krtc-o-xiziwan-daliao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2001-10-24", "precision": "day", "source_ids": ["S0801", "S0806"], "note": "紅橘線路網整體開工日。"},
+      {
+        "type": "opened",
+        "date": "2008-09-14",
+        "precision": "day",
+        "source_ids": ["S0802"],
+        "related_dates": [
+          {"label": "開始收費營運（局方文件稱通車營運）", "date": "2008-09-22", "precision": "day", "source_ids": ["S0801", "S0836"]}
+        ],
+        "note": "西子灣站後改名哈瑪星站。S0805 只寫97年9月。9月14日起加入營運（D5）。"
+      }
+    ],
+    "dossier_id": "D026"
+  },
+  {
+    "id": "krtc-c-lizinei-kaixuanzhonghua",
+    "mode": "light_rail",
+    "line_id": "krtc-c",
+    "names": [
+      {"from": "2015", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0805"]}
+    ],
+    "geometry_ref": "osm/krtc-c-lizinei-kaixuanzhonghua.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的現行路線；官方圖資的輕軌不完整。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2013-06-04", "precision": "day", "source_ids": ["S0813"], "note": "第一階段（C1—C14）開工動土典禮。"},
+      {"type": "opened", "date": "2015-10-16", "precision": "day", "source_ids": ["S0805", "S0814"], "note": "C1—C4 試營運；S0814 只寫去年10月。"}
+    ],
+    "dossier_id": "D027"
+  },
+  {
+    "id": "krtc-c-kaixuanzhonghua-gaoxiongzhanlanguan",
+    "mode": "light_rail",
+    "line_id": "krtc-c",
+    "names": [
+      {"from": "2016", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0805"]}
+    ],
+    "geometry_ref": "osm/krtc-c-kaixuanzhonghua-gaoxiongzhanlanguan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的現行路線；官方圖資的輕軌不完整。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2013-06-04", "precision": "day", "source_ids": ["S0813"]},
+      {"type": "opened", "date": "2016-07-04", "precision": "day", "source_ids": ["S0805", "S0814"]}
+    ],
+    "dossier_id": "D027"
+  },
+  {
+    "id": "krtc-c-gaoxiongzhanlanguan-boerdayi",
+    "mode": "light_rail",
+    "line_id": "krtc-c",
+    "names": [
+      {"from": "2017", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0805"]}
+    ],
+    "geometry_ref": "osm/krtc-c-gaoxiongzhanlanguan-boerdayi.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的現行路線；官方圖資的輕軌不完整。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2013-06-04", "precision": "day", "source_ids": ["S0813"]},
+      {"type": "opened", "date": "2017-06-30", "precision": "day", "source_ids": ["S0805"], "note": "C8—C12。S0816 記6月26日交通部准予營運，未寫啟用日。"}
+    ],
+    "dossier_id": "D027"
+  },
+  {
+    "id": "krtc-c-boerdayi-hamaxing",
+    "mode": "light_rail",
+    "line_id": "krtc-c",
+    "names": [
+      {"from": "2017", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0805"]}
+    ],
+    "geometry_ref": "osm/krtc-c-boerdayi-hamaxing.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的現行路線；官方圖資的輕軌不完整。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2013-06-04", "precision": "day", "source_ids": ["S0813"]},
+      {"type": "opened", "date": "2017-09-26", "precision": "day", "source_ids": ["S0805", "S0815"], "note": "C12—C14，第一階段全線通車；11月1日起收費（S0815）。"}
+    ],
+    "dossier_id": "D027"
+  },
+  {
+    "id": "krtc-c-hamaxing-gushanqugongsuo",
+    "mode": "light_rail",
+    "line_id": "krtc-c",
+    "names": [
+      {"from": "2021", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0805"]}
+    ],
+    "geometry_ref": "osm/krtc-c-hamaxing-gushanqugongsuo.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的現行路線；官方圖資的輕軌不完整。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2017-02-09", "precision": "day", "source_ids": ["S0817"], "note": "第二階段動土典禮；S0817 稱預計3月正式動工。"},
+      {"type": "opened", "date": "2021-01-12", "precision": "day", "source_ids": ["S0805"], "note": "S0805 寫 C15—C17；本段含 C14—C15 區間。S0818 只寫2021年初通車。"}
+    ],
+    "dossier_id": "D027"
+  },
+  {
+    "id": "krtc-c-kaixuangongyuan-lizinei",
+    "mode": "light_rail",
+    "line_id": "krtc-c",
+    "names": [
+      {"from": "2021", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0805"]}
+    ],
+    "geometry_ref": "osm/krtc-c-kaixuangongyuan-lizinei.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的現行路線；官方圖資的輕軌不完整。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2017-02-09", "precision": "day", "source_ids": ["S0817"], "note": "第二階段（C14—C37）動土典禮。"},
+      {"type": "opened", "date": "2021-01-12", "precision": "day", "source_ids": ["S0805"], "note": "S0805 寫 C32—C37；S0818 記路網自 C32 經 C1 籬仔內站營運。"}
+    ],
+    "dossier_id": "D027"
+  },
+  {
+    "id": "krtc-c-gushanqugongsuo-taitiemeishuguan",
+    "mode": "light_rail",
+    "line_id": "krtc-c",
+    "names": [
+      {"from": "2021", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0805"]}
+    ],
+    "geometry_ref": "osm/krtc-c-gushanqugongsuo-taitiemeishuguan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的現行路線；官方圖資的輕軌不完整。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2017-02-09", "precision": "day", "source_ids": ["S0817"]},
+      {"type": "opened", "date": "2021-12-16", "precision": "day", "source_ids": ["S0805", "S0819"], "note": "C17—C20。"}
+    ],
+    "dossier_id": "D027"
+  },
+  {
+    "id": "krtc-c-taitiemeishuguan-aihezhixin",
+    "mode": "light_rail",
+    "line_id": "krtc-c",
+    "names": [
+      {"from": "2022", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0820"]}
+    ],
+    "geometry_ref": "osm/krtc-c-taitiemeishuguan-aihezhixin.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的現行路線；官方圖資的輕軌不完整。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2017-02-09", "precision": "day", "source_ids": ["S0817"]},
+      {"type": "opened", "date": "2022-10-05", "precision": "day", "source_ids": ["S0820", "S0821"], "note": "C20—C24 試營運。"}
+    ],
+    "dossier_id": "D027"
+  },
+  {
+    "id": "krtc-c-aihezhixin-kaixuangongyuan",
+    "mode": "light_rail",
+    "line_id": "krtc-c",
+    "names": [
+      {"from": "2024", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0822"]}
+    ],
+    "geometry_ref": "osm/krtc-c-aihezhixin-kaixuangongyuan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的現行路線；官方圖資的輕軌不完整。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2017-02-09", "precision": "day", "source_ids": ["S0817"], "note": "2018年12月至2020年11月爭議路段暫停施工（S0837）。"},
+      {"type": "opened", "date": "2024-01-01", "precision": "day", "source_ids": ["S0822", "S0823"], "note": "C24—C32 成圓試營運。"}
+    ],
+    "dossier_id": "D027"
+  },
+  {
+    "id": "tmrt-g-beitunzongzhan-gaotietaizhongzhan",
+    "mode": "metro",
+    "line_id": "tmrt-g",
+    "names": [
+      {"from": "2020", "to": null, "name": "臺中捷運綠線", "source_ids": ["S0824", "S0825"]}
+    ],
+    "geometry_ref": "ogdl/tmrt-g-beitunzongzhan-gaotietaizhongzhan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2009", "precision": "year", "source_ids": ["S0824"], "note": "民國98年10月動工。"},
+      {"type": "opened", "date": "2020-11-16", "precision": "day", "source_ids": ["S0824", "S0825"], "note": "首次試營運（D5）。"},
+      {"type": "suspended", "date": "2020-11-22", "precision": "day", "source_ids": ["S0826"], "note": "11月21日聯結器軸心斷裂，22日起暫停試營運。中斷跨年度（至2021年3月25日），依 D14 記停駛。"},
+      {
+        "type": "opened",
+        "date": "2021-03-25",
+        "precision": "day",
+        "source_ids": ["S0827", "S0824"],
+        "related_dates": [
+          {"label": "正式通車", "date": "2021-04-25", "precision": "day", "source_ids": ["S0827", "S0828"]}
+        ],
+        "note": "重新試營運。S0827 為事前公告；S0824 只寫3月重新試營運。"
+      }
+    ],
+    "dossier_id": "D028"
+  }
+]

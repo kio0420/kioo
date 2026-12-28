@@ -19,6 +19,21 @@ CHAINS = {
         "-trunk-south-chiayi-douliu", "-trunk-south-shinei-chiayi", "-trunk-south-tainan-shinei", "-trunk-south-takao-tainan"],
     "海線": ["coast-zhunan-qingshui", "coast-qingshui-zhuifen", "coast-zhuifen-changhua"],
     "成追線": ["coast-chenggong-zhuifen", "coast-zhuifen-changhua"],
+    "宜蘭線": [f"yilan-{s}" for s in (
+        "badu-sijiaoting", "sijiaoting-ruifang", "ruifang-houtong", "houtong-sandiaoling", "sandiaoling-mudan", "mudan-shuangxi",
+        "shuangxi-fulong", "fulong-shicheng", "shicheng-dali", "dali-toucheng", "toucheng-jiaoxi", "jiaoxi-yilan", "yilan-suao")],
+    "北迴線": [f"beihui-{s}" for s in ("suaoxin-wuta", "wuta-hanben", "hanben-heping", "heping-xincheng", "xincheng-beipu", "beipu-hualien")],
+    "臺東線（762 公釐）": [f"taitung-{s}" for s in (
+        "hualien-shoufeng", "shoufeng-fenglin", "fenglin-guangfu", "guangfu-fuyuan", "fuyuan-ruisui", "ruisui-yuli", "yuli-guanshan", "guanshan-taitung")],
+    "臺東線與南迴線": ["taitung-hualien-shoufeng-1067", "taitung-shoufeng-fenglin-2013", "taitung-fenglin-ruisui-1067", "taitung-ruisui-sanmin-ziqiang",
+                 "taitung-sanmin-yuli-1067", "taitung-yuli-guanshan-1067", "taitung-guanshan-taitung-1067",
+                 "nanhui-taitung-zhiben", "nanhui-zhiben-taimali", "nanhui-taimali-fangliao"],
+    "屏東線": [f"pingtung-{s}" for s in (
+        "kaohsiung-jiuqutang", "jiuqutang-pingtung", "pingtung-chaozhou", "chaozhou-nanzhou", "nanzhou-linbian", "linbian-jiadong", "jiadong-fangliao")],
+    "高鐵": ["hsr-nangang-taipei", "hsr-taipei-banqiao", "hsr-banqiao-zuoying"],
+    "高雄輕軌（環狀）": [f"krtc-c-{s}" for s in (
+        "lizinei-kaixuanzhonghua", "kaixuanzhonghua-gaoxiongzhanlanguan", "gaoxiongzhanlanguan-boerdayi", "boerdayi-hamaxing", "hamaxing-gushanqugongsuo",
+        "gushanqugongsuo-taitiemeishuguan", "taitiemeishuguan-aihezhixin", "aihezhixin-kaixuangongyuan", "kaixuangongyuan-lizinei")],
 }
 
 
@@ -36,6 +51,7 @@ def feature(seg):
     return fc["features"][0]
 
 
+GRADES = {s["id"]: s["geometry_grade"] for s in SEGMENTS}
 LINES = {s["id"]: feature(s)["geometry"]["coordinates"] for s in SEGMENTS if s["geometry_ref"]}
 
 
@@ -59,11 +75,13 @@ def test_traced_files_name_their_maps_and_are_all_used():
 def test_line_is_plausible(seg):
     line = LINES[seg]
     assert len(line) >= 2
-    assert all(120 < x < 122.1 and 22.5 < y < 25.3 for x, y in line)
-    assert all(0 < km(a, b) < 2.5 for a, b in zip(line, line[1:]))
-    # 沒有折返尖角（描點順序錯誤）
+    assert all(120 < x < 122.1 and 21.9 < y < 25.3 for x, y in line)
+    # 直的長隧道只有兩個點；C 級可以有推估的長直線
+    limit = 6 if GRADES[seg] == "C" else 4
+    assert all(0 < km(a, b) < limit for a, b in zip(line, line[1:]))
+    # 沒有折返尖角（描點順序錯誤）；圖幅接縫處有 80 公尺內的小折，不算
     for a, b, c in zip(line, line[1:], line[2:]):
-        if km(a, b) > 0.05 and km(b, c) > 0.05:
+        if km(a, b) > 0.08 and km(b, c) > 0.08:
             assert km(a, c) > 0.75 * max(km(a, b), km(b, c)), (seg, b)
 
 
@@ -91,13 +109,37 @@ def test_qing_segments_match_recorded_mileposts(i):
     assert length(LINES[f"trunk-qing-{QING[i]}"]) == pytest.approx(recorded, rel=0.13 if i == 1 else 0.07)
 
 
-def test_grade_a_vertices_come_from_the_official_file():
+# S0004（臺鐵沿革表）與各線官方里程（公里）
+RECORDED = {
+    "宜蘭線": (CHAINS["宜蘭線"], 95.0), "北迴線": (CHAINS["北迴線"], 79.2), "屏東線": (CHAINS["屏東線"], 61.3),
+    "平溪線": (["pingxi-sandiaoling-jingtong"], 12.9), "東港線": (["donggang-zhenan-donggang"], 6.2),
+    "內灣線": (["neiwan-xinzhu-zhudong", "neiwan-zhudong-hexing", "neiwan-hexing-neiwan"], 27.9),
+    "集集線": (["jiji-ershui-zhuoshui", "jiji-zhuoshui-jiji", "jiji-jiji-checheng"], 29.7),
+    "淡水線": (["tamsui-taipei-tamsui"], 21.2), "新店線": (["xindian-wanhua-gongguan", "xindian-gongguan-xindian"], 10.4),
+    "中和線": (["zhonghe-banqiao-zhonghe"], 6.5), "東勢線": (["dongshi-fengyuan-dongshi"], 14.1),
+}
+
+
+@pytest.mark.parametrize("name", RECORDED)
+def test_m1_lengths_match_recorded_mileage(name):
+    ids, recorded = RECORDED[name]
+    assert sum(length(LINES[i]) for i in ids) == pytest.approx(recorded, rel=0.05)
+
+
+def test_grade_a_vertices_come_from_the_official_files():
     official = set()
-    for f in json.loads((DATA / "ogdl/tra-lines.geojson").read_text(encoding="utf-8"))["features"]:
-        g = f["geometry"]
-        for line in [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]:
-            official |= {tuple(p) for p in line}
-    grade_a = [s["id"] for s in SEGMENTS if s["geometry_grade"] == "A"]
-    assert len(grade_a) == 7
-    for seg in grade_a:
-        assert all(tuple(p) in official for p in LINES[seg]), seg
+    for name in ("tra-lines", "hsr-lines", "metro-lines", "topo-tunnels"):
+        for f in json.loads((DATA / f"ogdl/{name}.geojson").read_text(encoding="utf-8"))["features"]:
+            g = f["geometry"]
+            for line in [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]:
+                official |= {tuple(p[:2]) for p in line}
+    for s in SEGMENTS:
+        if s["geometry_grade"] == "A":
+            assert s["geometry_ref"].startswith("ogdl/"), s["id"]
+            assert all(tuple(p) in official for p in LINES[s["id"]]), s["id"]
+
+
+def test_osm_geometry_stays_in_its_own_folder():
+    """ODbL 的線段只放 data/osm，且不得列 A。"""
+    files = {f"osm/{p.name}" for p in (DATA / "osm").glob("*.geojson")} - {f"osm/{n}.geojson" for n in ("disused-rail", "nanhui-rail", "light-rail")}
+    assert files == {s["geometry_ref"] for s in SEGMENTS if s["geometry_ref"].startswith("osm/")}

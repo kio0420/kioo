@@ -1,7 +1,7 @@
 import { DOSSIER_FIELDS, type AtlasSegment, type Dossier, type Source } from './data';
 import { h } from './dom';
 import {
-  dateLabel, EVENT_LABEL, eventsIn, LAST_YEAR, lengthKm, LINES, nameAt, segmentLabel, STATUS_LABEL, type View, type YearRow,
+  dateLabel, EVENT_LABEL, eventLabel, eventsIn, LAST_YEAR, lengthKm, LINE_GROUPS, LINES, nameAt, segmentLabel, STATUS_LABEL, type View, type YearRow,
 } from './model';
 import { orderedEvents, status, type SegmentEvent } from './status';
 
@@ -75,9 +75,9 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
     root.querySelectorAll<HTMLElement>('[role=tabpanel]').forEach((p, j) => (p.hidden = i !== j));
   }
 
-  function eventItem(e: SegmentEvent) {
+  function eventItem(s: AtlasSegment, e: SegmentEvent) {
     return h('li', {},
-      h('p', {}, h('strong', {}, `${dateLabel(e.date, e.precision)}　${EVENT_LABEL[e.type]}`), ' ', ...cites(e.source_ids)),
+      h('p', {}, h('strong', {}, `${dateLabel(e.date, e.precision)}　${eventLabel(s, e)}`), ' ', ...cites(e.source_ids)),
       e.by && h('p', {}, '取代它的新線：', ...e.by.flatMap((id) => [segButton(id), ' '])),
       e.replaces && h('p', {}, '取代的舊線：', ...e.replaces.flatMap((id) => [segButton(id), ' '])),
       e.claims && h('div', { class: 'claims' },
@@ -105,13 +105,13 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
       // 同一條線同類事件併成一列
       const groups = new Map<string, AtlasSegment[]>();
       for (const { segment, event } of found) {
-        const key = `${segment.line_id}|${event.type}`;
+        const key = `${segment.line_id}|${eventLabel(segment, event)}`;
         groups.set(key, [...(groups.get(key) ?? []), segment]);
       }
       list.replaceChildren(
         ...[...groups].map(([key, segs]) => {
-          const [line, type] = key.split('|') as [string, SegmentEvent['type']];
-          return h('li', {}, h('strong', {}, `${LINES.find((l) => l.id === line)!.name}${EVENT_LABEL[type]}`), '：',
+          const [line, label] = key.split('|');
+          return h('li', {}, h('strong', {}, `${LINES.find((l) => l.id === line)!.name}${label}`), '：',
             ...segs.flatMap((s, i) => [i ? '、' : '', segButton(s.id)]));
         }),
         ...(found.length ? [] : [h('li', {}, '這一年沒有收錄的事件。')]),
@@ -120,7 +120,7 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
     return [
       heading, list,
       h('h2', {}, '路線'),
-      h('ul', { class: 'rows' }, ...LINES.map((l) => {
+      ...LINE_GROUPS.flatMap((g) => [h('h3', {}, g.name), h('ul', { class: 'rows' }, ...g.lines.map((l) => {
         const own = data.segments.filter((s) => s.line_id === l.id);
         const info = h('span', { class: 'status' });
         live.push((year) => {
@@ -128,15 +128,15 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
           info.textContent = km ? `營運約 ${Math.round(km)} 公里` : '沒有營運路段';
         });
         return h('li', {}, h('button', { type: 'button', class: 'row', click: () => select(l.id, null) }, h('span', {}, l.name), info));
-      })),
+      }))]),
       h('details', {}, h('summary', {}, '各年底營運里程'),
-        h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '年'), h('th', { scope: 'col' }, '公里（約）'))),
-          h('tbody', {}, ...data.yearly.map((r) => h('tr', {}, h('td', {}, String(r.year)), h('td', {}, String(Math.round(r.km)))))))),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '年'), h('th', { scope: 'col' }, '臺鐵與民營鐵路'), h('th', { scope: 'col' }, '高鐵'), h('th', { scope: 'col' }, '捷運與輕軌'), h('th', { scope: 'col' }, '合計（約）'))),
+          h('tbody', {}, ...data.yearly.map((r) => h('tr', {}, h('td', {}, String(r.year)), ...[r.rail, r.hsr, r.metro, r.km].map((v) => h('td', {}, String(Math.round(v))))))))),
       h('details', {}, h('summary', {}, '收錄範圍與資料來源'),
-        h('p', {}, `目前只收錄縱貫線與海線到 ${LAST_YEAR} 年。之後的改線、其他鐵路與公路還沒有資料。`),
-        h('p', {}, '狀態以每年 12 月 31 日為準。里程由圖上線段量得，是約數。'),
-        h('p', {}, '海岸線與地名是現代的，只供對照位置。海岸線、車站與現代路線：內政部國土測繪中心（政府資料開放授權條款第 1 版），海岸線經 taiwan-atlas（MIT）整理。'),
-        h('p', {}, '早期路線依中央研究院人社中心 GIS 專題中心的老地圖描繪（CC BY-NC，姓名標示、非商業）。地圖程式：MapLibre GL JS（BSD-3-Clause）。')),
+        h('p', {}, `收錄 ${LAST_YEAR} 年以前通車的臺鐵、高鐵、捷運與輕軌，以及新店線。糖業、林業、鹽業鐵路和公路還沒有資料；施工中的新路線不收。`),
+        h('p', {}, '狀態以每年 12 月 31 日為準。里程由圖上線段量得，是約數；同一段路有兩條線經過時會各算一次。'),
+        h('p', {}, '海岸線與地名是現代的，只供對照位置。海岸線、車站與現代路線：內政部國土測繪中心（政府資料開放授權條款第 1 版），現代輕軌與多數已拆除路線：© OpenStreetMap 貢獻者（ODbL），海岸線經 taiwan-atlas（MIT）整理。'),
+        h('p', {}, '早期路線與部分已拆除路線依中央研究院人社中心 GIS 專題中心的老地圖描繪（CC BY-NC，姓名標示、非商業）。地圖程式：MapLibre GL JS（BSD-3-Clause）。')),
     ];
   }
 
@@ -144,7 +144,7 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
     return [
       h('p', {}, chip(s), `　約 ${lengthKm(s.coords).toFixed(1)} 公里`),
       h('h3', {}, '經過'),
-      h('ol', { class: 'events' }, ...orderedEvents(s.events).concat(s.events.filter((e) => e.date === null)).map(eventItem)),
+      h('ol', { class: 'events' }, ...orderedEvents(s.events).concat(s.events.filter((e) => e.date === null)).map((e) => eventItem(s, e))),
       h('h3', {}, '位置可信度'),
       h('p', {}, `${s.geometry_grade} 級：${GRADE[s.geometry_grade]}。`),
       h('p', { class: 'note' }, ...linked(s.geometry_basis)),

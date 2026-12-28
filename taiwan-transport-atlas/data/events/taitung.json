@@ -1,0 +1,834 @@
+[
+  {
+    "id": "taitung-hualien-shoufeng",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1910", "to": "1982", "name": "臺東線", "source_ids": ["S0401"]}
+    ],
+    "geometry_ref": "traced/taitung-hualien-shoufeng.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "花蓮舊站到吉安以南，依 1924 年五萬分一地形圖描繪；以南沿用官方現代路線。",
+    "gauge_mm": 762,
+    "dossier_id": "D004",
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1910-02-01",
+        "precision": "day",
+        "source_ids": ["S0404"],
+        "claims": [
+          {"date": "1909", "precision": "year", "source_ids": ["S0004", "S0003", "S0403"], "as_stated": "1909年展開鋪設工程"},
+          {"date": "1910", "precision": "year", "source_ids": ["S0401"], "as_stated": "1910年2月…動工"},
+          {"date": "1910-02-01", "precision": "day", "source_ids": ["S0404"], "as_stated": "2月1日花蓮至鯉魚尾（壽豐）間的鐵路開工"}
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1910-12-16",
+        "precision": "day",
+        "source_ids": ["S0404"],
+        "claims": [
+          {"date": "1910-12-15", "precision": "day", "source_ids": ["S0404"], "as_stated": "12月15日花蓮至鯉魚尾（壽豐）間鐵路通車"},
+          {"date": "1910-12-16", "precision": "day", "source_ids": ["S0404"], "as_stated": "12月16日花蓮港驛開始營業，同日花蓮港至鯉魚尾鐵路通車"}
+        ],
+        "note": "起點為花蓮舊站（花蓮港驛），不是今花蓮站。同一頁面兩處日期不同。"
+      },
+      {"type": "replaced", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "by": ["taitung-hualien-shoufeng-1067"], "note": "改軌距（D2）。S0004：花蓮至田蒲民國71年拆除。"}
+    ]
+  },
+  {
+    "id": "taitung-shoufeng-fenglin",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1912", "to": "1982", "name": "臺東線", "source_ids": ["S0401"]}
+    ],
+    "geometry_ref": "osm/taitung-shoufeng-fenglin.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。",
+    "gauge_mm": 762,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "construction_start", "date": "1911-04-01", "precision": "day", "source_ids": ["S0404"]},
+      {"type": "opened", "date": "1912-06-21", "precision": "day", "source_ids": ["S0404"]},
+      {"type": "replaced", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "by": ["taitung-shoufeng-fenglin-1067"]}
+    ]
+  },
+  {
+    "id": "taitung-fenglin-guangfu",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1913", "to": "1982", "name": "臺東線", "source_ids": ["S0401"]}
+    ],
+    "geometry_ref": "osm/taitung-fenglin-guangfu.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。",
+    "gauge_mm": 762,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "construction_start", "date": "1911-05-10", "precision": "day", "source_ids": ["S0404"]},
+      {"type": "opened", "date": "1913-11-20", "precision": "day", "source_ids": ["S0404"]},
+      {"type": "replaced", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "by": ["taitung-fenglin-ruisui-1067"]}
+    ]
+  },
+  {
+    "id": "taitung-guangfu-fuyuan",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1914", "to": "1982", "name": "臺東線", "source_ids": ["S0401"]}
+    ],
+    "geometry_ref": "ogdl/taitung-guangfu-fuyuan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 762,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "opened", "date": "1914-03-08", "precision": "day", "source_ids": ["S0404"]},
+      {"type": "replaced", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "by": ["taitung-fenglin-ruisui-1067"]}
+    ]
+  },
+  {
+    "id": "taitung-fuyuan-ruisui",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1915", "to": "1982", "name": "臺東線", "source_ids": ["S0401"]}
+    ],
+    "geometry_ref": "osm/taitung-fuyuan-ruisui.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。",
+    "gauge_mm": 762,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "opened", "date": "1915-01-26", "precision": "day", "source_ids": ["S0404"]},
+      {"type": "replaced", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "by": ["taitung-fenglin-ruisui-1067"]}
+    ]
+  },
+  {
+    "id": "taitung-ruisui-yuli",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1917", "to": "1982", "name": "臺東線", "source_ids": ["S0401"]}
+    ],
+    "geometry_ref": "osm/taitung-ruisui-yuli.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。舞鶴一帶有兩處以直線接合。",
+    "gauge_mm": 762,
+    "dossier_id": "D004",
+    "events": [
+      {
+        "type": "opened",
+        "date": "1917-11-01",
+        "precision": "day",
+        "source_ids": ["S0404"],
+        "related_dates": [
+          {"label": "臺東線鐵路開通式（玉里）", "date": "1917-11-11", "precision": "day", "source_ids": ["S0404"]}
+        ],
+        "note": "S0404 另記 1917-05-15 水尾—璞石閣竣工。S0401、S0403 只寫年份。"
+      },
+      {"type": "replaced", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "by": ["taitung-ruisui-sanmin-1067", "taitung-sanmin-yuli-1067"]}
+    ]
+  },
+  {
+    "id": "taitung-yuli-guanshan",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1926", "to": "1982", "name": "臺東線", "source_ids": ["S0401", "S0407"]}
+    ],
+    "geometry_ref": "osm/taitung-yuli-guanshan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。",
+    "gauge_mm": 762,
+    "dossier_id": "D004",
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1921",
+        "precision": "year",
+        "source_ids": ["S0401", "S0404"],
+        "claims": [
+          {"date": "1921", "precision": "year", "source_ids": ["S0401", "S0404"], "as_stated": "1921年度起為期三年；7月，臺東線第二期工程開工"},
+          {"date": "1922", "precision": "year", "source_ids": ["S0407"], "as_stated": "大正11年（1922），官方開始修築玉里至里壠間的鐵路"},
+          {"date": "1923", "precision": "year", "source_ids": ["S0406"], "as_stated": "第二期工程自大正12年（1923）開工"}
+        ],
+        "date_basis": "S0401、S0404 與 S0004 都寫 1921 年；1922、1923 各只有一個來源。"
+      },
+      {
+        "type": "opened",
+        "date": "1926-03-25",
+        "precision": "day",
+        "source_ids": ["S0404", "S0405"],
+        "related_dates": [
+          {"label": "東部鐵道全通式（玉里）", "date": "1926-03-27", "precision": "day", "source_ids": ["S0401"]}
+        ],
+        "note": "全線接通日。分段先行通車（安通、東竹、池上，約1924年）未查到可靠來源，未另切。S0406 記玉里至里壠 1925 年完成（完工，非通車）。S0004：1921–1926。"
+      },
+      {"type": "replaced", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "by": ["taitung-yuli-guanshan-1067"]}
+    ]
+  },
+  {
+    "id": "taitung-guanshan-taitung",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1919", "to": "1922", "name": "臺東開拓會社私營鐵道", "source_ids": ["S0407"]},
+      {"from": "1922", "to": "1982", "name": "臺東線", "source_ids": ["S0401", "S0407"]}
+    ],
+    "geometry_ref": "osm/taitung-guanshan-taitung.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。",
+    "gauge_mm": 762,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "construction_start", "date": "1917", "precision": "year", "source_ids": ["S0407"]},
+      {"type": "opened", "date": "1919-12-06", "precision": "day", "source_ids": ["S0404"], "note": "私營鐵道，S0404 記以載運甘蔗等原料為主（D12）；客運開始日查無資料。S0401 只寫1919年底完成。S0404 另記 1919-02-01 卑南—北絲鬮（初鹿）先行完工通車。S0004 的 1922 是官方收購年，非通車。"},
+      {"type": "replaced", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "by": ["taitung-guanshan-taitung-1067", "taitung-taitung-taitungjiu"]}
+    ]
+  },
+  {
+    "id": "taitung-taitungjiu-taitunghaian",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": null, "to": "1982", "name": "臺東海岸線", "source_ids": ["S0404"]}
+    ],
+    "geometry_ref": "osm/taitung-taitungjiu-taitunghaian.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。",
+    "gauge_mm": null,
+    "dossier_id": "D004",
+    "events": [
+      {
+        "type": "opened",
+        "date": "1929-04-01",
+        "precision": "day",
+        "source_ids": ["S0404"],
+        "claims": [
+          {"date": "1922", "precision": "year", "source_ids": ["S0404"], "as_stated": "1922年4月，通往臺東海岸的1.2公里接駁鐵路完工"},
+          {"date": "1923", "precision": "year", "source_ids": ["S0004"], "as_stated": "臺東─臺東海岸 1.3公里 通車年份1923"},
+          {"date": "1929-04-01", "precision": "day", "source_ids": ["S0404"], "as_stated": "4月1日，全長1.2公里的臺東海岸線鐵路通車"}
+        ]
+      },
+      {"type": "closed", "date": "1982-06-27", "precision": "day", "source_ids": ["S0404", "S0004"]}
+    ]
+  },
+  {
+    "id": "taitung-hualien-shoufeng-1067",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1982", "to": null, "name": "花東線", "source_ids": ["S0404"]}
+    ],
+    "geometry_ref": "ogdl/taitung-hualien-shoufeng-1067.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401", "S0404"]},
+      {
+        "type": "opened",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": ["S0401", "S0004"],
+        "related_dates": [
+          {"label": "拓寬完工通車", "date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0404"]}
+        ],
+        "note": "6月27日是寬軌首班營業列車（D5）。起點改為今花蓮站（新站），花蓮—田浦一段離開舊線。花蓮—田浦 2.4 公里已先於 1980 年通車（S0004），未另切線段。"
+      },
+      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "replaces": ["taitung-hualien-shoufeng"]},
+      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0404", "S0408"], "note": "花東鐵路電氣化。壽豐附近局部雙軌化（S0004：2015–2016 壽豐—南平、壽豐—豐田）未涵蓋整段，不記 double_tracked。"}
+    ]
+  },
+  {
+    "id": "taitung-shoufeng-fenglin-1067",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1982", "to": "2013", "name": "花東線", "source_ids": ["S0404"]}
+    ],
+    "geometry_ref": "osm/taitung-shoufeng-fenglin-1067.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。",
+    "gauge_mm": 1067,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401", "S0404"]},
+      {"type": "opened", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"]},
+      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "replaces": ["taitung-shoufeng-fenglin"]},
+      {"type": "replaced", "date": "2013-11-14", "precision": "day", "source_ids": ["S0404"], "by": ["taitung-shoufeng-fenglin-2013"], "note": "新溪口隧道啟用，舊溪口隧道與溪口站廢止。改線起訖只涵蓋本段一部分。"}
+    ]
+  },
+  {
+    "id": "taitung-shoufeng-fenglin-2013",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "2013", "to": null, "name": "花東線", "source_ids": ["S0404"]}
+    ],
+    "geometry_ref": "ogdl/taitung-shoufeng-fenglin-2013.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "opened", "date": "2013-11-14", "precision": "day", "source_ids": ["S0404"]},
+      {"type": "rerouted", "date": "2013-11-14", "precision": "day", "source_ids": ["S0404"], "replaces": ["taitung-shoufeng-fenglin-1067"], "note": "溪口改線（新溪口隧道）。"},
+      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0404", "S0408"]}
+    ]
+  },
+  {
+    "id": "taitung-fenglin-ruisui-1067",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1982", "to": null, "name": "花東線", "source_ids": ["S0404"]}
+    ],
+    "geometry_ref": "ogdl/taitung-fenglin-ruisui-1067.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401", "S0404"]},
+      {"type": "opened", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"]},
+      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "replaces": ["taitung-fenglin-guangfu", "taitung-guangfu-fuyuan", "taitung-fuyuan-ruisui"]},
+      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0404", "S0408"], "note": "段內另有 2007 鳳林—萬榮改線、2013 新光復隧道（S0404），未另切線段。"}
+    ]
+  },
+  {
+    "id": "taitung-ruisui-sanmin-1067",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1982", "to": "1985", "name": "花東線", "source_ids": ["S0404"]}
+    ],
+    "geometry_ref": "osm/taitung-ruisui-sanmin-1067.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。舞鶴一帶有兩處以直線接合。",
+    "gauge_mm": 1067,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401", "S0404"]},
+      {"type": "opened", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "note": "自強隧道未完工，暫用舊掃叭隧道鋪 1067mm（S0404）。"},
+      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "replaces": ["taitung-ruisui-yuli"]},
+      {"type": "replaced", "date": "1985-01-01", "precision": "day", "source_ids": ["S0404"], "by": ["taitung-ruisui-sanmin-ziqiang"]}
+    ]
+  },
+  {
+    "id": "taitung-ruisui-sanmin-ziqiang",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1985", "to": null, "name": "花東線", "source_ids": ["S0404"]}
+    ],
+    "geometry_ref": "ogdl/taitung-ruisui-sanmin-ziqiang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D004",
+    "events": [
+      {
+        "type": "opened",
+        "date": "1985-01-01",
+        "precision": "day",
+        "source_ids": ["S0404"],
+        "related_dates": [
+          {"label": "軌道切換", "date": "1984-12-28", "precision": "day", "source_ids": ["S0404"]}
+        ]
+      },
+      {"type": "rerouted", "date": "1985-01-01", "precision": "day", "source_ids": ["S0404"], "replaces": ["taitung-ruisui-sanmin-1067"], "note": "自強一號隧道取代掃叭隧道。"},
+      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0404", "S0408"], "note": "2017-09-26 新自強隧道啟用（S0404），未另切線段。"}
+    ]
+  },
+  {
+    "id": "taitung-sanmin-yuli-1067",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1982", "to": null, "name": "花東線", "source_ids": ["S0404"]}
+    ],
+    "geometry_ref": "ogdl/taitung-sanmin-yuli-1067.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401", "S0404"]},
+      {"type": "opened", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"]},
+      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "replaces": ["taitung-ruisui-yuli"]},
+      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0404", "S0408"]}
+    ]
+  },
+  {
+    "id": "taitung-yuli-guanshan-1067",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1982", "to": null, "name": "花東線", "source_ids": ["S0404"]}
+    ],
+    "geometry_ref": "ogdl/taitung-yuli-guanshan-1067.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401", "S0404"]},
+      {"type": "opened", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"]},
+      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "replaces": ["taitung-yuli-guanshan"]},
+      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0404", "S0408"], "note": "段內 2007-03-30 玉里—東里截彎取直（S0404），未另切線段。"}
+    ]
+  },
+  {
+    "id": "taitung-guanshan-taitung-1067",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1982", "to": null, "name": "花東線", "source_ids": ["S0404"]}
+    ],
+    "geometry_ref": "ogdl/taitung-guanshan-taitung-1067.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401", "S0404"]},
+      {"type": "opened", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "note": "終點為今臺東站（原卑南站）。鹿野以南為中興改線段 14.8 公里（S0401）。"},
+      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "replaces": ["taitung-guanshan-taitung"]},
+      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0404", "S0408"], "note": "段內 2013-06-27 關山—瑞和截彎取直、2013-08-29 新山里隧道（S0404），未另切線段。"}
+    ]
+  },
+  {
+    "id": "taitung-taitung-taitungjiu",
+    "mode": "rail",
+    "line_id": "taitung",
+    "names": [
+      {"from": "1982", "to": "2001", "name": "花東線", "source_ids": ["S0404"]}
+    ],
+    "geometry_ref": "osm/taitung-taitung-taitungjiu.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。",
+    "gauge_mm": 1067,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401", "S0404"]},
+      {"type": "opened", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"]},
+      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401"], "replaces": ["taitung-guanshan-taitung"]},
+      {
+        "type": "closed",
+        "date": "2001-06-01",
+        "precision": "day",
+        "source_ids": ["S0404"],
+        "claims": [
+          {"date": "2001-05-31", "precision": "day", "source_ids": ["S0429"], "as_stated": "民國90年（2001）5月31日廢止"},
+          {"date": "2001-06-01", "precision": "day", "source_ids": ["S0404"], "as_stated": "6月1日，臺東舊站廢除裁撤"}
+        ],
+        "note": "S0430（台鐵說法）記 90 年 4 月間裁撤市區台東站業務。"
+      }
+    ]
+  },
+  {
+    "id": "hualien-port-hualienjiu-nanbin",
+    "mode": "rail",
+    "line_id": "hualien-port",
+    "names": [
+      {"from": "1912", "to": "1941", "name": "花蓮港海岸線（南濱線）", "source_ids": ["S0404"]}
+    ],
+    "geometry_ref": "traced/hualien-port-hualienjiu-nanbin.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依 1924 年五萬分一地形圖描繪。",
+    "gauge_mm": null,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "opened", "date": "1912-01-14", "precision": "day", "source_ids": ["S0404"]},
+      {"type": "closed", "date": "1941", "precision": "year", "source_ids": ["S0428"], "note": "S0428：1941年廢止，鐵道於1982年拆除。"}
+    ]
+  },
+  {
+    "id": "hualien-port-hualienjiu-hualienport",
+    "mode": "rail",
+    "line_id": "hualien-port",
+    "names": [
+      {"from": "1939", "to": "1982", "name": "舊花蓮港線", "source_ids": ["S0428"]}
+    ],
+    "geometry_ref": "traced/hualien-port-hualienjiu-hualienport.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依 1944 年美軍二萬五千分一地形圖描繪。圖上標為 2 呎軌距，與沿革資料不同；終點依沿革表里程 4 公里推定。",
+    "gauge_mm": null,
+    "dossier_id": "D004",
+    "events": [
+      {
+        "type": "opened",
+        "date": "1939-09-20",
+        "precision": "day",
+        "source_ids": ["S0428", "S0404"],
+        "claims": [
+          {"date": "1939-04-12", "precision": "day", "source_ids": ["S0404"], "as_stated": "4月12日，長4公里的花蓮臨港線鐵路完工"},
+          {"date": "1939-09-20", "precision": "day", "source_ids": ["S0428", "S0404"], "as_stated": "同年9月20日自花蓮港驛至東花蓮港驛共計4.0公里的鐵道完工"}
+        ],
+        "note": "S0004：建築 1931、通車 1939。"
+      },
+      {"type": "closed", "date": "1982", "precision": "year", "source_ids": ["S0004"], "note": "S0004「花蓮─花蓮港 4 公里，民國71年拆除」。"}
+    ]
+  },
+  {
+    "id": "hualien-port-hualien-hualienport",
+    "mode": "rail",
+    "line_id": "hualien-port",
+    "names": [
+      {"from": "1979", "to": null, "name": "花蓮港線", "source_ids": ["S0004"]}
+    ],
+    "geometry_ref": "ogdl/hualien-port-hualien-hualienport.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": null,
+    "dossier_id": "D004",
+    "events": [
+      {"type": "construction_start", "date": "1975", "precision": "year", "source_ids": ["S0004"]},
+      {"type": "opened", "date": "1979", "precision": "year", "source_ids": ["S0004"], "note": "今花蓮站—花蓮港 5.8 公里；單一來源。"}
+    ]
+  },
+  {
+    "id": "pingtung-kaohsiung-jiuqutang",
+    "mode": "rail",
+    "line_id": "pingtung",
+    "names": [
+      {"from": "1907", "to": "1941", "name": "鳳山支線", "source_ids": ["S0413", "S0409"]},
+      {"from": "1941", "to": null, "name": "屏東線", "source_ids": ["S0419"]}
+    ],
+    "geometry_ref": "ogdl/pingtung-kaohsiung-jiuqutang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D005",
+    "events": [
+      {"type": "construction_start", "date": "1907-04-19", "precision": "day", "source_ids": ["S0413"], "note": "S0004「高雄港─九曲堂」建築年份 1904。"},
+      {
+        "type": "opened",
+        "date": "1907-10-01",
+        "precision": "day",
+        "source_ids": ["S0409", "S0413"],
+        "claims": [
+          {"date": "1907-10-01", "precision": "day", "source_ids": ["S0409", "S0413"], "as_stated": "一九○七年十月一日，官鐵鳳山支線通至九曲堂"},
+          {"date": "1907", "precision": "year", "source_ids": ["S0431", "S0004"], "as_stated": "明治40年(1907)通車"},
+          {"date": "1908", "precision": "year", "source_ids": ["S0003"], "as_stated": "1908年高雄延伸至九曲堂的鳳山支線完成"}
+        ],
+        "note": "起點原為打狗停車場（後稱高雄港），1908年打狗停車場南遷；1941年高雄新站啟用後線路改由今高雄站出發（S0413、S0414），舊線位未另建線段。S0413：打狗川橋 1908-02-28 完工切換。",
+        "date_basis": "1907-10-01 有兩個來源寫明日期，S0004 年份相符；1908 只見於 S0003 的概述。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1990",
+        "precision": "year",
+        "source_ids": ["S0411"],
+        "claims": [
+          {"date": "1989", "precision": "year", "source_ids": ["S0004"], "as_stated": "鳳山─九曲堂(雙線) 通車年份1989"},
+          {"date": "1990", "precision": "year", "source_ids": ["S0411"], "as_stated": "1990年6月完工通車"}
+        ],
+        "note": "S0004：高雄—鳳山 1942 雙線。"
+      },
+      {"type": "electrified", "date": "1996-09-14", "precision": "day", "source_ids": ["S0411"]},
+      {"type": "underground", "date": "2018-10-14", "precision": "day", "source_ids": ["S0426"], "note": "僅高雄—鳳山（建國路大智陸橋西側）一段地下化。"}
+    ]
+  },
+  {
+    "id": "pingtung-jiuqutang-pingtung",
+    "mode": "rail",
+    "line_id": "pingtung",
+    "names": [
+      {"from": "1913", "to": "1941", "name": "官鐵九曲堂—阿緱間", "source_ids": ["S0409"]},
+      {"from": "1941", "to": null, "name": "屏東線", "source_ids": ["S0419"]}
+    ],
+    "geometry_ref": "ogdl/pingtung-jiuqutang-pingtung.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D005",
+    "events": [
+      {"type": "construction_start", "date": "1911", "precision": "year", "source_ids": ["S0409", "S0004"]},
+      {
+        "type": "opened",
+        "date": "1913-12-20",
+        "precision": "day",
+        "source_ids": ["S0409", "S0410"],
+        "related_dates": [
+          {"label": "通車典禮（阿緱）", "date": "1914-02-15", "precision": "day", "source_ids": ["S0409"]},
+          {"label": "正式通車", "date": "1914", "precision": "year", "source_ids": ["S0411"]}
+        ],
+        "note": "12月20日開始營業（D5）。下淡水溪鐵橋。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1990",
+        "precision": "year",
+        "source_ids": ["S0411"],
+        "claims": [
+          {"date": "1988", "precision": "year", "source_ids": ["S0004"], "as_stated": "六塊厝─屏東(雙線) 通車年份1988"},
+          {"date": "1990", "precision": "year", "source_ids": ["S0411"], "as_stated": "1990年6月完工通車"}
+        ],
+        "note": "S0004：九曲堂—六塊厝 1987。新高屏溪鐵路橋與舊橋並列，未視為改線。"
+      },
+      {"type": "electrified", "date": "1996-09-14", "precision": "day", "source_ids": ["S0411"]}
+    ]
+  },
+  {
+    "id": "pingtung-pingtung-chaozhou",
+    "mode": "rail",
+    "line_id": "pingtung",
+    "names": [
+      {"from": "1920", "to": "1941", "name": "潮州線", "source_ids": ["S0409", "S0414"]},
+      {"from": "1941", "to": null, "name": "屏東線", "source_ids": ["S0419"]}
+    ],
+    "geometry_ref": "ogdl/pingtung-pingtung-chaozhou.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D005",
+    "events": [
+      {"type": "construction_start", "date": "1917", "precision": "year", "source_ids": ["S0414"], "note": "S0004「屏東─南州」建築年份 1920。"},
+      {
+        "type": "opened",
+        "date": "1920-02-22",
+        "precision": "day",
+        "source_ids": ["S0415"],
+        "claims": [
+          {"date": "1919", "precision": "year", "source_ids": ["S0414"], "as_stated": "1919年完成屏東至潮州段"},
+          {"date": "1920", "precision": "year", "source_ids": ["S0411"], "as_stated": "1920年通車至潮州"},
+          {"date": "1920-02-22", "precision": "day", "source_ids": ["S0415"], "as_stated": "1920年2月22日啟用的台鐵潮州站"}
+        ]
+      },
+      {"type": "double_tracked", "date": "2015-08-23", "precision": "day", "source_ids": ["S0425"]},
+      {"type": "electrified", "date": "2015-08-23", "precision": "day", "source_ids": ["S0425"], "note": "同日高架化通車（D11，原路廊）。歸來—潮州西正線 2013-06-25 先單軌高架。"}
+    ]
+  },
+  {
+    "id": "pingtung-chaozhou-nanzhou",
+    "mode": "rail",
+    "line_id": "pingtung",
+    "names": [
+      {"from": "1923", "to": "1941", "name": "潮州線", "source_ids": ["S0409"]},
+      {"from": "1941", "to": null, "name": "屏東線", "source_ids": ["S0419"]}
+    ],
+    "geometry_ref": "ogdl/pingtung-chaozhou-nanzhou.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D005",
+    "events": [
+      {
+        "type": "opened",
+        "date": "1923-10-21",
+        "precision": "day",
+        "source_ids": ["S0409"],
+        "claims": [
+          {"date": "1923-10-21", "precision": "day", "source_ids": ["S0409"], "as_stated": "一九二三年十月二十一日，官鐵潮州線通車至溪州"},
+          {"date": "1923", "precision": "year", "source_ids": ["S0414", "S0004"], "as_stated": "1923年完成潮州至溪州段"},
+          {"date": "1927", "precision": "year", "source_ids": ["S0003"], "as_stated": "1927年通到溪州"}
+        ],
+        "note": "南州舊名溪州。S0402 記潮州線 1923年12月完工。",
+        "date_basis": "1923-10-21 有明確日期，S0414、S0004 年份相符；1927 只見於 S0003 的概述。"
+      },
+      {"type": "electrified", "date": "2019-12-23", "precision": "day", "source_ids": ["S0427"]}
+    ]
+  },
+  {
+    "id": "pingtung-nanzhou-linbian",
+    "mode": "rail",
+    "line_id": "pingtung",
+    "names": [
+      {"from": "1941", "to": null, "name": "屏東線", "source_ids": ["S0419"]}
+    ],
+    "geometry_ref": "ogdl/pingtung-nanzhou-linbian.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D005",
+    "events": [
+      {"type": "construction_start", "date": "1937", "precision": "year", "source_ids": ["S0414"]},
+      {"type": "opened", "date": "1940", "precision": "year", "source_ids": ["S0416"], "note": "依林邊車站設立年；S0004 整段 南州—枋寮 1940–1941。"},
+      {"type": "electrified", "date": "2019-12-23", "precision": "day", "source_ids": ["S0427"]}
+    ]
+  },
+  {
+    "id": "pingtung-linbian-jiadong",
+    "mode": "rail",
+    "line_id": "pingtung",
+    "names": [
+      {"from": "1941", "to": null, "name": "屏東線", "source_ids": ["S0419"]}
+    ],
+    "geometry_ref": "ogdl/pingtung-linbian-jiadong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D005",
+    "events": [
+      {"type": "construction_start", "date": "1937", "precision": "year", "source_ids": ["S0414"]},
+      {
+        "type": "opened",
+        "date": "1940-07-19",
+        "precision": "day",
+        "source_ids": ["S0417"],
+        "claims": [
+          {"date": "1940-07-01", "precision": "day", "source_ids": ["S0418"], "as_stated": "昭和15年(1940年)7月1日設佳東驛"},
+          {"date": "1940-07-19", "precision": "day", "source_ids": ["S0417"], "as_stated": "佳冬車站於1940年7月19日正式設站"}
+        ]
+      },
+      {
+        "type": "suspended",
+        "date": "1944",
+        "precision": "year",
+        "source_ids": ["S0004", "S0418"],
+        "claims": [
+          {"date": "1943", "precision": "year", "source_ids": ["S0416"], "as_stated": "到了1943年…便將它拆除"},
+          {"date": "1944", "precision": "year", "source_ids": ["S0004", "S0418"], "as_stated": "民國33年拆除"}
+        ],
+        "note": "戰時拆除軌道。"
+      },
+      {"type": "opened", "date": "1953-01-16", "precision": "day", "source_ids": ["S0418", "S0419"], "note": "復軌。S0420 作1953年1月中旬。"},
+      {"type": "electrified", "date": "2019-12-23", "precision": "day", "source_ids": ["S0427"]}
+    ]
+  },
+  {
+    "id": "pingtung-jiadong-fangliao",
+    "mode": "rail",
+    "line_id": "pingtung",
+    "names": [
+      {"from": "1941", "to": null, "name": "屏東線", "source_ids": ["S0419"]}
+    ],
+    "geometry_ref": "ogdl/pingtung-jiadong-fangliao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D005",
+    "events": [
+      {"type": "construction_start", "date": "1937", "precision": "year", "source_ids": ["S0414"]},
+      {
+        "type": "opened",
+        "date": "1941-12-15",
+        "precision": "day",
+        "source_ids": ["S0419", "S0417"],
+        "claims": [
+          {"date": "1941-12-15", "precision": "day", "source_ids": ["S0419", "S0417"], "as_stated": "昭和16年(1941年)12月15日，林邊至枋寮間完工通車"},
+          {"date": "1942-02-16", "precision": "day", "source_ids": ["S0420"], "as_stated": "佳冬至枋寮於民國卅一年二月十六日才開通營運"}
+        ],
+        "date_basis": "1941-12-15 有兩個來源寫明日期，S0004 年份相符；1942-02-16 只有一個來源。"
+      },
+      {
+        "type": "suspended",
+        "date": "1944",
+        "precision": "year",
+        "source_ids": ["S0004", "S0418"],
+        "claims": [
+          {"date": "1943", "precision": "year", "source_ids": ["S0416"], "as_stated": "到了1943年…便將它拆除"},
+          {"date": "1944", "precision": "year", "source_ids": ["S0004", "S0418"], "as_stated": "民國33年拆除"}
+        ]
+      },
+      {"type": "opened", "date": "1953-01-16", "precision": "day", "source_ids": ["S0418", "S0419"], "note": "復軌。"},
+      {"type": "electrified", "date": "2019-12-23", "precision": "day", "source_ids": ["S0427"]}
+    ]
+  },
+  {
+    "id": "donggang-zhenan-donggang",
+    "mode": "rail",
+    "line_id": "donggang",
+    "names": [
+      {"from": "1940", "to": null, "name": "東港線", "source_ids": ["S0402"]}
+    ],
+    "geometry_ref": "osm/donggang-zhenan-donggang.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。",
+    "gauge_mm": 1067,
+    "dossier_id": "D006",
+    "events": [
+      {"type": "approved", "date": "1936", "precision": "year", "source_ids": ["S0402"]},
+      {"type": "construction_start", "date": "1938-03-17", "precision": "day", "source_ids": ["S0402"]},
+      {"type": "opened", "date": "1940-07-19", "precision": "day", "source_ids": ["S0402"], "note": "起點社邊站即今鎮安。S0004 作 1941。"},
+      {"type": "suspended", "date": "1991-03-01", "precision": "day", "source_ids": ["S0421"], "note": "客運停駛；S0402：2月28日開出最後一班客運列車，軍事運輸續用。"},
+      {"type": "closed", "date": "2002", "precision": "year", "source_ids": ["S0402"], "note": "2002年7月空軍營區撤離。S0004：民國84年拆1.15公里。"}
+    ]
+  },
+  {
+    "id": "nanhui-taitung-zhiben",
+    "mode": "rail",
+    "line_id": "nanhui",
+    "names": [
+      {"from": "1985", "to": null, "name": "南迴線", "source_ids": ["S0412"]}
+    ],
+    "geometry_ref": "ogdl/nanhui-taitung-zhiben.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D007",
+    "events": [
+      {"type": "construction_start", "date": "1980", "precision": "year", "source_ids": ["S0004"]},
+      {"type": "opened", "date": "1985", "precision": "year", "source_ids": ["S0004"], "note": "臺東站即原卑南站。單一來源。"}
+    ]
+  },
+  {
+    "id": "nanhui-zhiben-taimali",
+    "mode": "rail",
+    "line_id": "nanhui",
+    "names": [
+      {"from": "1988", "to": null, "name": "南迴線", "source_ids": ["S0412"]}
+    ],
+    "geometry_ref": "ogdl/nanhui-zhiben-taimali.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "dossier_id": "D007",
+    "events": [
+      {"type": "construction_start", "date": "1980-07-01", "precision": "day", "source_ids": ["S0424"]},
+      {"type": "opened", "date": "1988", "precision": "year", "source_ids": ["S0004", "S0412"]},
+      {
+        "type": "electrified",
+        "date": "2020-12-23",
+        "precision": "day",
+        "source_ids": ["S0423"],
+        "related_dates": [
+          {"label": "電氣化通車典禮", "date": "2020-12-20", "precision": "day", "source_ids": ["S0423"]}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nanhui-taimali-fangliao",
+    "mode": "rail",
+    "line_id": "nanhui",
+    "names": [
+      {"from": "1991", "to": null, "name": "南迴線", "source_ids": ["S0412"]}
+    ],
+    "geometry_ref": "osm/nanhui-taimali-fangliao.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "官方現代路線，中央山脈段的隧道缺口以 OpenStreetMap 現行線形補上。",
+    "gauge_mm": 1067,
+    "dossier_id": "D007",
+    "events": [
+      {"type": "construction_start", "date": "1980-07-01", "precision": "day", "source_ids": ["S0424"]},
+      {
+        "type": "opened",
+        "date": "1991-12-16",
+        "precision": "day",
+        "source_ids": ["S0422", "S0412", "S0423"],
+        "related_dates": [
+          {"label": "臨時營運", "date": "1992-01-12", "precision": "day", "source_ids": ["S0412"]},
+          {"label": "正式通車", "date": "1992-10-05", "precision": "day", "source_ids": ["S0422"]}
+        ],
+        "note": "通車剪綵並試乘，免費試乘10日後停駛（S0412），依 D5 以試營運首日計。"
+      },
+      {
+        "type": "electrified",
+        "date": "2020-12-23",
+        "precision": "day",
+        "source_ids": ["S0423"],
+        "related_dates": [
+          {"label": "電氣化通車典禮", "date": "2020-12-20", "precision": "day", "source_ids": ["S0423"]}
+        ]
+      }
+    ]
+  }
+]

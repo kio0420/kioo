@@ -35,3 +35,10 @@ def test_every_segment_has_a_dossier_and_every_dossier_is_used():
     used = {s["dossier_id"] for s in load("events")}
     assert None not in used
     assert used == {d["id"] for d in load("dossiers")}
+
+
+def test_quote_matching_ignores_spacing_and_splits_on_ellipsis():
+    from check_sources import norm, quotes
+
+    assert quotes("第 1 頁：『台北－竹南…1935』、說明") == ["台北－竹南", "1935"]
+    assert norm("台 北－竹南") == norm("臺北竹南")

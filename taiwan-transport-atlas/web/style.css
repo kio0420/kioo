@@ -8,6 +8,8 @@
   --land: #f7f5ef;
   --shore: #a9b4ba;
   --rail: #1f5fa8;
+  --hsr: #a8123c;
+  --metro: #2a9d63;
   --build: #c2560c;
   --gone: #7d868d;
   --mark: #f3cf62;
@@ -24,6 +26,8 @@
     --land: #23282d;
     --shore: #4e5961;
     --rail: #4a90d9;
+    --hsr: #ce3854;
+    --metro: #45b578;
     --build: #d4702a;
     --gone: #8a949b;
     --mark: #6b5718;
@@ -171,6 +175,20 @@ button.flag {
   width: 34px;
   height: 0;
   border-top: 4px solid var(--rail);
+}
+
+.key.hsr {
+  height: 2px;
+  border: solid var(--hsr);
+  border-width: 2px 0;
+}
+
+.key.metro {
+  border-top: 3px solid var(--metro);
+}
+
+.key.suspended {
+  border-top-color: var(--gone);
 }
 
 .key.uncertain {
@@ -448,7 +466,7 @@ td {
 
 .bars i {
   flex: 1;
-  margin: 0 1px;
+  margin: 0 0.5px;
   border-radius: 2px 2px 0 0;
   background: var(--rail);
   opacity: 0.45;
@@ -459,9 +477,9 @@ td {
   opacity: 1;
 }
 
-/* 讓滑桿圓鈕中心對齊各年長條的中心（36 年、圓鈕 24px） */
+/* 讓滑桿圓鈕中心對齊各年長條的中心（140 年、圓鈕 24px） */
 .time input[type="range"] {
-  --edge: calc(100% / 72 - 12px);
+  --edge: calc(100% / 280 - 12px);
   -webkit-appearance: none;
   appearance: none;
   display: block;
@@ -493,7 +511,7 @@ td {
   box-shadow: 0 0 0 1px var(--rail);
 }
 
-/* 清領 1887–1894 共 8 年，日治 1895–1922 共 28 年 */
+/* 清領 1887–1894 共 8 年，日治 1895–1944 共 50 年，戰後 1945 年起共 82 年 */
 .eras {
   display: flex;
   color: var(--soft);
@@ -502,12 +520,17 @@ td {
 
 .eras span {
   flex: 8;
-  padding-left: 0.4rem;
+  padding-left: 0.3rem;
   border-left: 1px solid var(--soft);
+  white-space: nowrap;
 }
 
 .eras span + span {
-  flex: 28;
+  flex: 50;
+}
+
+.eras span + span + span {
+  flex: 82;
 }
 
 /* MapLibre 控制鈕跟著深淺色 */
