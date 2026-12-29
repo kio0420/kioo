@@ -127,7 +127,7 @@ if (app) {
     });
   }
 
-  app.addEventListener('change', (event) => {
+  app.addEventListener('input', (event) => {
     const target = event.target as HTMLInputElement | null;
     if (!target || !target.dataset.historianInput || !state.historianState) return;
 
@@ -135,8 +135,32 @@ if (app) {
     const maxInput = app.querySelector<HTMLInputElement>('[data-historian-input="max"]');
     const minVal = Number(minInput?.value ?? state.historianState.estimate.min);
     const maxVal = Number(maxInput?.value ?? state.historianState.estimate.max);
+    if (!Number.isFinite(minVal) || !Number.isFinite(maxVal)) return;
+
     state.historianState = updateHistorianEstimate(state.historianState, minVal, maxVal);
-    render();
+    const activeCase = historianCases.find((c) => c.id === state.historianState?.activeCaseId);
+    if (!activeCase) return;
+
+    const est = state.historianState.estimate;
+    const readout = app.querySelector<HTMLElement>('.historian-current-readout');
+    if (readout) {
+      readout.textContent =
+        est.min === est.max
+          ? `${est.min.toLocaleString('en-US')} ${activeCase.unit_label}`
+          : `${est.min.toLocaleString('en-US')} – ${est.max.toLocaleString('en-US')} ${activeCase.unit_label}`;
+    }
+    const bar = app.querySelector<HTMLElement>('.historian-scale-user');
+    const bounds = activeCase.slider_bounds;
+    if (bar && bounds.max > bounds.min) {
+      const clampPct = (v: number) =>
+        Number(
+          (((Math.max(bounds.min, Math.min(bounds.max, v)) - bounds.min) / (bounds.max - bounds.min)) * 100).toFixed(2),
+        );
+      const left = clampPct(est.min);
+      const right = clampPct(est.max);
+      bar.style.left = `${left}%`;
+      bar.style.width = `${Math.max(1.5, right - left)}%`;
+    }
   });
 
   app.addEventListener('click', (event) => {
