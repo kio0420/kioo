@@ -41,3 +41,9 @@ node taipei-bus-pulse/scripts/build_access.mjs dist/taipei-bus-pulse-gamma ||
 # Beta (2026-12-23): its own map, from its own copy of the same files.
 node taipei-bus-pulse/scripts/build_access.mjs dist/taipei-bus-pulse-beta ||
   echo "::warning::beta accessibility map not built"
+
+# 將領履歷表（Commander Resume）：獨立 Vite + React 子站，打包至 dist/commander-resume/
+npm --prefix commander-resume/web ci --ignore-scripts
+npm --prefix commander-resume/web run build
+rm -rf dist/commander-resume
+cp -r commander-resume/web/dist dist/commander-resume

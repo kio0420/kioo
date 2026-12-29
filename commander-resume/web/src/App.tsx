@@ -32,7 +32,7 @@ export const App: React.FC = () => {
   const [sortId, setSortId] = useState<"region_era" | "era_asc" | "era_desc" | "name_zh">("region_era");
 
   useEffect(() => {
-    fetch("/data/commanders_bundle.json")
+    fetch("./data/commanders_bundle.json")
       .then((res) => {
         if (!res.ok) throw new Error(`無法載入資料 (${res.status})`);
         return res.text();
