@@ -1,0 +1,115 @@
+{
+  "commander_id": "Q34836",
+  "name_en": "Ulysses S. Grant",
+  "name_zh": "尤利西斯·S·格蘭特",
+  "birth_year": 1822,
+  "death_year": 1885,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "美國（聯邦軍／美國陸軍）"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "North America",
+  "command_level_note": "野戰軍團、戰區暨全聯邦軍總司令（國家級最高統帥）",
+  "military_education": {
+    "summary": "西點軍校（United States Military Academy，1839–1843年就讀，全班39人中排名第21名畢業）。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "美國第4步兵團軍官（參與美墨戰爭，任上尉後於1854年辭職）",
+      "period": "1843–1854",
+      "source_id": "S2"
+    },
+    {
+      "title": "伊利諾州第21志願步兵團上校團長、田納西軍團司令、密西西比軍區司令",
+      "period": "1861–1864",
+      "source_id": "S2"
+    },
+    {
+      "title": "美國陸軍總司令（中將，1866年晉升陸軍五星上將 General of the Army）",
+      "period": "1864–1869",
+      "source_id": "S1"
+    },
+    {
+      "title": "美國代理戰爭部長",
+      "period": "1867–1868",
+      "source_id": "S1"
+    },
+    {
+      "title": "美國第18任總統",
+      "period": "1869–1877",
+      "source_id": "S1"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "從政",
+      "退役",
+      "寫回憶錄"
+    ],
+    "summary": "戰後續任美國陸軍總司令至1869年，當選並連任第18任美國總統（1869–1877），任內推動第十五修正案、設立司法部並強硬鎮壓三K黨，但第二任期因內閣多起貪腐醜聞（如威士忌集團案）聲望受挫。卸任後展開兩年半環球外交訪問，1880年爭取第三任期共和黨提名未果；1884年遭券商合夥人沃德（Grant & Ward）詐欺牽連破產且罹患喉癌，1885年獲國會恢復陸軍上將退休俸，臨終前完成經典回憶錄並於1885年7月23日逝世。",
+    "wrote_memoirs": true,
+    "memoir_note": "在重病且瀕臨破產之際，於馬克·吐溫協助下於1885年7月18日（逝世前五日）完成兩卷本《格蘭特個人回憶錄》（Personal Memoirs of U. S. Grant），死後出版成為暢銷書並為遺孀帶來約45萬美元版稅。該書以平實坦率著稱，獲文學界與軍史界高度評價，並於書中坦承後悔發動1864年冷港戰役最後一次強攻。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "美軍正式命令、美國國會與總統施政檔案及主流史學研究",
+    "summary": "未受軍事法庭定罪，但美軍軍令與總統施政檔案記錄多項重大爭議：內戰期間於1862年12月頒布排猶命令《第11號總令》遭林肯撤銷；總統任內推行以強制同化為核心之原住民『和平政策』，期間仍爆發逾200次印第安戰爭與馬里亞斯河、骷髏洞等屠殺事件，並擱置護牛法案及停止驅離黑山淘金客而直接導致大蘇族戰爭；另包含1871年出兵攻打朝鮮江華島、奧弗蘭戰役高傷亡爭議與任內政府貪腐案。",
+    "items": [
+      {
+        "event": "《第11號總令》集體驅逐轄區內猶太人（1862年12月）",
+        "detail": "1862年12月17日任田納西軍區司令期間，以打擊走私棉花投機為由頒布《第11號總令》，命令於24小時內將『作為一個群體的猶太人』全部驅逐出軍區（實際參與非法貿易者多非猶太人）。此令導致肯塔基州帕杜卡等地猶太居民遭逐並引發抗議，國會眾院譴責動議僅以56對53票險遭否決；林肯總統於1863年1月3日下令撤銷，格蘭特於1月17日正式廢止。格蘭特事後公開承認此令出於憤怒與思慮不周，就任總統後任命逾50位猶太裔聯邦官員以示彌補。",
+        "basis": "美軍正式軍令與國會紀錄",
+        "source_id": "S3"
+      },
+      {
+        "event": "聯邦原住民政策、滅絕野牛配合策略與黑山違約（1869–1877）",
+        "detail": "任總統期間推行『和平政策』，主張以宗教傳教士取代腐敗代理人並推動原住民放棄游牧、學習英語與基督教化以強制同化，並於1871年終止承認部落主權條約地位。任內美軍與原住民仍交戰逾200次，先後發生1870年馬里亞斯河屠殺（Marias Massacre）、1872年骷髏洞屠殺（第5騎兵團擊斃約75名亞瓦派阿帕契人）及1875年堪薩斯27名夏安人遭屠殺事件。1874年格蘭特以口袋否決擱置保護美洲野牛法案，配合內政部長德拉諾以撲殺野牛迫使平原印第安人就範之方針；1875年11月依謝里登建議停止驅離擅闖蘇族黑山保護區之白人淘金客，引爆大蘇族戰爭並於1876–1877年迫使蘇族放棄黑山。",
+        "basis": "美國聯邦政府檔案與主流史學",
+        "source_id": "S2"
+      },
+      {
+        "event": "1871年遠征朝鮮（江華島戰役／辛未洋擾）",
+        "detail": "1871年派遣由海軍上將約翰·羅傑斯率領之5艘軍艦及逾1,200名美軍赴朝鮮迫使通商與查明謝爾曼將軍號事件；美艦闖入漢江遭砲擊後，美軍於6月10日摧毀多座朝鮮砲台，在江華島戰役擊斃250名朝鮮官兵（美軍陣亡3人），惟未能打破朝鮮鎖國。",
+        "basis": "美國外交與海軍史料",
+        "source_id": "S2"
+      },
+      {
+        "event": "1864年奧弗蘭戰役高傷亡消耗戰與冷港強攻批評",
+        "detail": "1864年5–6月率軍在維吉尼亞對李將軍展開連續消耗戰，在荒原、史波特斯凡尼亞與冷港均付出極大傷亡（僅6月3日冷港強攻即造成聯邦軍12,000至14,000人傷亡），引起南方與北方反戰輿論指責；格蘭特於回憶錄中亦坦言後悔下令冷港最後一次強攻。",
+        "basis": "戰役傷亡統計與個人回憶錄",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S3"
+  },
+  "contradictions": [
+    "格蘭特軍事指揮與總統評價的史學轉折：19世紀末至20世紀初受『敗局神話』（Lost Cause）與鄧寧學派（Dunning School）影響，史家多貶抑其為僅憑兵力優勢取勝的『屠夫』將領及腐敗無能總統；自1950年代及21世紀初（McFeely、Jean Edward Smith、H. W. Brands、Ronald C. White、Ron Chernow 等人研究）重新評價後，主流史學肯定其大戰略視野以及總統任內捍衛非裔民權、擊潰三K黨的貢獻。",
+    "原住民『和平政策』雙重評價：相較19世紀同時代主張軍事殲滅者被視為具人道改革意圖，但現代史學批評其強制同化政策漠視原住民部落文化與主權，且執政期間未能阻止屠殺事件並默許破壞條約與美洲野牛滅絕。"
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q34836 (Ulysses S. Grant)",
+      "url": "https://www.wikidata.org/wiki/Q34836",
+      "accessed_date": "2026-12-29",
+      "location": "Special:EntityData/Q34836.json: P569 (birth), P570 (death), P27, P241, P410, P69, P39"
+    },
+    {
+      "source_id": "S2",
+      "title": "Ulysses S. Grant — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ulysses_S._Grant",
+      "accessed_date": "2026-12-29",
+      "location": "Early military career; Civilian struggles; Civil War (Vicksburg; Overland Campaign; Cold Harbor); Presidency (Reconstruction; Foreign affairs -> Korean expedition; Federal Indian policy); Post-presidency (Memoirs); Legacy"
+    },
+    {
+      "source_id": "S3",
+      "title": "General Order No. 11 (1862) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/General_Order_No._11_(1862)",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Order; Aftermath (Lincoln revocation; Congress censure votes; 1868 election apology); Historiography"
+    }
+  ]
+}

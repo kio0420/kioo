@@ -1,0 +1,1264 @@
+commander_id,commander_name,link_uri,isqno,year,role,side_score,side_force_ratio,log_side_force_ratio,co_commander_count,battle_weight,is_joint_command,is_top_level,model_eligible
+Q311452,"Albert VII, Archduke of Austria",https://www.wikidata.org/wiki/Q311452,1,1600,attacker,0.0,1.0176991150442478,0.017544309650909525,1,1.0,False,True,True
+Q164062,Maurice of Nassau,https://www.wikidata.org/wiki/Q164062,1,1600,defender,1.0,0.9826086956521739,-0.017544309650909508,1,1.0,False,True,True
+Q695234,"Charles Bonaventure de Longueval, Count of Bucquoy",https://www.wikidata.org/wiki/Q695234,2,1620,attacker,1.0,1.9047619047619047,0.6443570163905132,1,1.0,False,True,True
+Q63024,"Christian I, Prince of Anhalt-Bernburg",https://www.wikidata.org/wiki/Q63024,2,1620,defender,0.0,0.525,-0.6443570163905132,1,1.0,False,True,True
+Q1537353,Gonzalo Fernández de Córdoba,https://www.wikidata.org/wiki/Q1537353,3,1622,attacker,1.0,1.0,0.0,2,0.5,True,True,True
+Q155534,"Johann Tserclaes, Count of Tilly",https://www.wikidata.org/wiki/Q155534,3,1622,attacker,1.0,1.0,0.0,2,0.5,True,True,True
+Q65236,Georg Friedrich of Baden,https://www.wikidata.org/wiki/Q65236,3,1622,defender,0.0,1.0,0.0,1,1.0,False,True,True
+Q441405,Ernst von Mansfeld,https://www.wikidata.org/wiki/Q441405,4,1626,attacker,0.0,0.53125,-0.6325225587435105,1,1.0,False,True,True
+Q153545,Albrecht von Wallenstein,https://www.wikidata.org/wiki/Q153545,4,1626,defender,1.0,1.8823529411764706,0.6325225587435105,1,1.0,False,True,True
+Q155534,"Johann Tserclaes, Count of Tilly",https://www.wikidata.org/wiki/Q155534,5,1626,attacker,1.0,0.85,-0.16251892949777494,1,1.0,False,True,True
+Q153586,Christian IV of Denmark,https://www.wikidata.org/wiki/Q153586,5,1626,defender,0.0,1.1764705882352942,0.16251892949777494,1,1.0,False,True,True
+Q155534,"Johann Tserclaes, Count of Tilly",https://www.wikidata.org/wiki/Q155534,6,1631,attacker,0.0,0.845442536327609,-0.1678950770837312,1,1.0,False,True,True
+Q52938,Gustavus Adolphus of Sweden,https://www.wikidata.org/wiki/Q52938,6,1631,defender,1.0,1.1828125,0.16789507708373128,1,1.0,False,True,True
+Q52938,Gustavus Adolphus of Sweden,https://www.wikidata.org/wiki/Q52938,7,1632,attacker,1.0,1.2222222222222223,0.20067069546215124,1,1.0,False,True,True
+Q155534,"Johann Tserclaes, Count of Tilly",https://www.wikidata.org/wiki/Q155534,7,1632,defender,0.0,0.8181818181818181,-0.20067069546215124,1,1.0,False,True,True
+Q52938,Gustavus Adolphus of Sweden,https://www.wikidata.org/wiki/Q52938,8,1632,attacker,0.0,0.7666666666666667,-0.2657031657330056,1,1.0,False,True,True
+Q153545,Albrecht von Wallenstein,https://www.wikidata.org/wiki/Q153545,8,1632,defender,1.0,1.3043478260869565,0.2657031657330057,1,1.0,False,True,True
+Q52938,Gustavus Adolphus of Sweden,https://www.wikidata.org/wiki/Q52938,9,1632,attacker,1.0,0.8725769407441433,-0.1363044445595807,1,1.0,False,True,True
+Q153545,Albrecht von Wallenstein,https://www.wikidata.org/wiki/Q153545,9,1632,defender,0.0,1.146030743314382,0.13630444455958063,1,1.0,False,True,True
+Q550657,"Gustav Horn, Count of Pori",https://www.wikidata.org/wiki/Q550657,10,1634,attacker,0.0,0.7142857142857143,-0.3364722366212129,2,0.5,True,True,True
+Q61118,Bernard of Saxe-Weimar,https://www.wikidata.org/wiki/Q61118,10,1634,attacker,0.0,0.7142857142857143,-0.3364722366212129,2,0.5,True,True,True
+Q150575,"Ferdinand III, Holy Roman Emperor",https://www.wikidata.org/wiki/Q150575,10,1634,defender,1.0,1.4,0.3364722366212129,2,0.5,True,True,True
+Q559041,Cardinal-Infante Ferdinand of Austria,https://www.wikidata.org/wiki/Q559041,10,1634,defender,1.0,1.4,0.3364722366212129,2,0.5,True,True,True
+Q498046,Johan Banér,https://www.wikidata.org/wiki/Q498046,11,1636,attacker,1.0,0.7333333333333333,-0.3101549283038396,1,1.0,False,True,True
+Q366652,"Johann Georg I, Elector of Saxony",https://www.wikidata.org/wiki/Q366652,11,1636,defender,0.0,1.3636363636363638,0.3101549283038396,2,0.5,True,True,True
+Q78305,Melchior von Hatzfeldt,https://www.wikidata.org/wiki/Q78305,11,1636,defender,0.0,1.3636363636363638,0.3101549283038396,2,0.5,True,True,True
+Q316816,Lennart Torstensson,https://www.wikidata.org/wiki/Q316816,12,1642,attacker,1.0,0.8333333333333334,-0.1823215567939546,1,1.0,False,True,True
+Q437295,Archduke Leopold Wilhelm of Austria,https://www.wikidata.org/wiki/Q437295,12,1642,defender,0.0,1.2,0.1823215567939546,1,1.0,False,True,True
+Q310837,"Louis, Grand Condé",https://www.wikidata.org/wiki/Q310837,13,1643,attacker,1.0,0.8846153846153846,-0.12260232209233239,1,1.0,False,True,True
+Q252902,Francisco de Melo,https://www.wikidata.org/wiki/Q252902,13,1643,defender,0.0,1.1304347826086958,0.12260232209233247,1,1.0,False,True,True
+Q644425,Franz von Mercy,https://www.wikidata.org/wiki/Q644425,14,1643,attacker,1.0,1.2222222222222223,0.20067069546215124,1,1.0,False,True,True
+Q896755,Josias von Rantzou,https://www.wikidata.org/wiki/Q896755,14,1643,defender,0.0,0.8181818181818181,-0.20067069546215124,1,1.0,False,True,True
+Q303216,"Henri de la Tour d'Auvergne, Vicomte de Turenne",https://www.wikidata.org/wiki/Q303216,15,1644,attacker,1.0,1.1875,0.17185025692665923,2,0.5,True,True,True
+Q310837,"Louis, Grand Condé",https://www.wikidata.org/wiki/Q310837,15,1644,attacker,1.0,1.1875,0.17185025692665923,2,0.5,True,True,True
+Q644425,Franz von Mercy,https://www.wikidata.org/wiki/Q644425,15,1644,defender,0.0,0.8421052631578947,-0.17185025692665928,1,1.0,False,True,True
+Q78305,Melchior von Hatzfeldt,https://www.wikidata.org/wiki/Q78305,16,1645,attacker,0.0,1.0,0.0,1,1.0,False,True,True
+Q316816,Lennart Torstensson,https://www.wikidata.org/wiki/Q316816,16,1645,defender,1.0,1.0,0.0,1,1.0,False,True,True
+Q63850,Johann von Werth,https://www.wikidata.org/wiki/Q63850,17,1645,attacker,1.0,0.9090909090909091,-0.0953101798043249,2,0.5,True,True,True
+Q644425,Franz von Mercy,https://www.wikidata.org/wiki/Q644425,17,1645,attacker,1.0,0.9090909090909091,-0.0953101798043249,2,0.5,True,True,True
+Q303216,"Henri de la Tour d'Auvergne, Vicomte de Turenne",https://www.wikidata.org/wiki/Q303216,17,1645,defender,0.0,1.1,0.09531017980432493,1,1.0,False,True,True
+Q310837,"Louis, Grand Condé",https://www.wikidata.org/wiki/Q310837,18,1645,attacker,1.0,1.125,0.11778303565638346,1,1.0,False,True,True
+Q63850,Johann von Werth,https://www.wikidata.org/wiki/Q63850,18,1645,defender,0.0,0.8888888888888888,-0.11778303565638351,2,0.5,True,True,True
+Q644425,Franz von Mercy,https://www.wikidata.org/wiki/Q644425,18,1645,defender,0.0,0.8888888888888888,-0.11778303565638351,2,0.5,True,True,True
+Q310837,"Louis, Grand Condé",https://www.wikidata.org/wiki/Q310837,19,1648,attacker,1.0,0.7777777777777778,-0.25131442828090605,1,1.0,False,True,True
+Q437295,Archduke Leopold Wilhelm of Austria,https://www.wikidata.org/wiki/Q437295,19,1648,defender,0.0,1.2857142857142856,0.251314428280906,1,1.0,False,True,True
+Q81506,Charles I of England,https://www.wikidata.org/wiki/Q81506,20,1642,attacker,1.0,0.9616677874915938,-0.03908622320620216,1,1.0,False,True,True
+Q2701696,"Robert Devereux, 3rd Earl of Essex",https://www.wikidata.org/wiki/Q2701696,20,1642,defender,0.0,1.03986013986014,0.03908622320620217,1,1.0,False,True,True
+Q2702018,"Edward Montagu, 2nd Earl of Manchester",https://www.wikidata.org/wiki/Q2702018,21,1644,attacker,1.0,1.542857142857143,0.43363598507486073,1,1.0,False,True,True
+Q76930,Prince Rupert of the Rhine,https://www.wikidata.org/wiki/Q76930,21,1644,defender,0.0,0.6481481481481481,-0.43363598507486073,1,1.0,False,True,True
+Q5240961,"David Wemyss, 2nd Earl of Wemyss",https://www.wikidata.org/wiki/Q5240961,22,1644,attacker,0.0,2.2666666666666666,0.8183103235139513,1,1.0,False,True,True
+Q979180,"James Graham, 1st Marquess of Montrose",https://www.wikidata.org/wiki/Q979180,22,1644,defender,1.0,0.4411764705882353,-0.8183103235139514,1,1.0,False,True,True
+Q979180,"James Graham, 1st Marquess of Montrose",https://www.wikidata.org/wiki/Q979180,23,1644,attacker,1.0,0.7205882352941176,-0.3276874070654801,1,1.0,False,True,True
+Q4081211,William Baillie,https://www.wikidata.org/wiki/Q4081211,23,1644,defender,0.0,1.3877551020408163,0.32768740706548005,1,1.0,False,True,True
+Q2702018,"Edward Montagu, 2nd Earl of Manchester",https://www.wikidata.org/wiki/Q2702018,24,1644,attacker,0.0,2.2,0.7884573603642703,1,1.0,False,True,True
+Q81506,Charles I of England,https://www.wikidata.org/wiki/Q81506,24,1644,defender,1.0,0.45454545454545453,-0.7884573603642702,1,1.0,False,True,True
+Q81506,Charles I of England,https://www.wikidata.org/wiki/Q81506,25,1645,attacker,0.0,0.6923076923076923,-0.3677247801253174,1,1.0,False,True,True
+Q550612,"Thomas Fairfax, 3rd Lord Fairfax of Cameron",https://www.wikidata.org/wiki/Q550612,25,1645,defender,1.0,1.4444444444444444,0.36772478012531734,1,1.0,False,True,True
+Q44279,Oliver Cromwell,https://www.wikidata.org/wiki/Q44279,26,1648,attacker,1.0,0.42857142857142855,-0.8472978603872037,1,1.0,False,True,True
+Q336106,"James Hamilton, 1st Duke of Hamilton",https://www.wikidata.org/wiki/Q336106,26,1648,defender,0.0,2.3333333333333335,0.8472978603872037,1,1.0,False,True,True
+Q44279,Oliver Cromwell,https://www.wikidata.org/wiki/Q44279,27,1650,attacker,1.0,0.5,-0.6931471805599453,1,1.0,False,True,True
+Q4259456,"David Leslie, 1st Lord Newark",https://www.wikidata.org/wiki/Q4259456,27,1650,defender,0.0,2.0,0.6931471805599453,1,1.0,False,True,True
+Q44279,Oliver Cromwell,https://www.wikidata.org/wiki/Q44279,28,1651,attacker,1.0,1.75,0.5596157879354227,1,1.0,False,True,True
+Q122553,Charles II of England,https://www.wikidata.org/wiki/Q122553,28,1651,defender,0.0,0.5714285714285714,-0.5596157879354228,1,1.0,False,True,True
+Q303216,"Henri de la Tour d'Auvergne, Vicomte de Turenne",https://www.wikidata.org/wiki/Q303216,29,1652,attacker,1.0,2.0,0.6931471805599453,1,1.0,False,True,True
+Q310837,"Louis, Grand Condé",https://www.wikidata.org/wiki/Q310837,29,1652,defender,0.0,0.5,-0.6931471805599453,1,1.0,False,True,True
+Q303216,"Henri de la Tour d'Auvergne, Vicomte de Turenne",https://www.wikidata.org/wiki/Q303216,30,1658,attacker,1.0,1.25,0.22314355131420976,1,1.0,False,True,True
+Q442594,John Joseph of Austria,https://www.wikidata.org/wiki/Q442594,30,1658,defender,0.0,0.8,-0.2231435513142097,1,1.0,False,True,True
+Q510679,Köprülü Fazıl Ahmed Pasha,https://www.wikidata.org/wiki/Q510679,31,1664,attacker,0.0,2.0,0.6931471805599453,1,1.0,False,True,True
+Q454789,"Raimondo, Prince Montecuccoli",https://www.wikidata.org/wiki/Q454789,31,1664,defender,1.0,0.5,-0.6931471805599453,1,1.0,False,True,True
+Q156949,"Charles V, Duke of Lorraine",https://www.wikidata.org/wiki/Q156949,32,1683,attacker,1.0,0.7102803738317757,-0.34209549417557517,2,0.5,True,True,True
+Q53454,John III Sobieski,https://www.wikidata.org/wiki/Q53454,32,1683,attacker,1.0,0.7102803738317757,-0.34209549417557517,2,0.5,True,True,True
+Q334140,Kara Mustafa Paşa,https://www.wikidata.org/wiki/Q334140,32,1683,defender,0.0,1.4078947368421053,0.3420954941755751,1,1.0,False,True,True
+Q53454,John III Sobieski,https://www.wikidata.org/wiki/Q53454,33,1673,attacker,1.0,0.625,-0.4700036292457356,1,1.0,False,True,True
+unlinked_hussein_pasha,Hussein Pasha,,33,1673,defender,0.0,1.6,0.47000362924573563,1,1.0,False,True,True
+Q303216,"Henri de la Tour d'Auvergne, Vicomte de Turenne",https://www.wikidata.org/wiki/Q303216,34,1674,attacker,1.0,1.2666666666666666,0.23638877806423034,1,1.0,False,True,True
+Q255150,Aeneas de Caprara,https://www.wikidata.org/wiki/Q255150,34,1674,defender,0.0,0.7894736842105263,-0.2363887780642304,1,1.0,False,True,True
+Q310837,"Louis, Grand Condé",https://www.wikidata.org/wiki/Q310837,35,1674,attacker,1.0,0.7142857142857143,-0.3364722366212129,1,1.0,False,True,True
+Q129987,William III of England,https://www.wikidata.org/wiki/Q129987,35,1674,defender,0.0,1.4,0.3364722366212129,1,1.0,False,True,True
+Q303216,"Henri de la Tour d'Auvergne, Vicomte de Turenne",https://www.wikidata.org/wiki/Q303216,36,1674,attacker,0.5,0.694006309148265,-0.36527422752491906,1,1.0,False,True,True
+Q686601,Alexander von Bournonville,https://www.wikidata.org/wiki/Q686601,36,1674,defender,0.5,1.440909090909091,0.36527422752491906,1,1.0,False,True,True
+Q303216,"Henri de la Tour d'Auvergne, Vicomte de Turenne",https://www.wikidata.org/wiki/Q303216,37,1675,attacker,1.0,1.1,0.09531017980432493,1,1.0,False,True,True
+Q686601,Alexander von Bournonville,https://www.wikidata.org/wiki/Q686601,37,1675,defender,0.0,0.9090909090909091,-0.0953101798043249,1,1.0,False,True,True
+Q152727,Frederick William of Brandenburg,https://www.wikidata.org/wiki/Q152727,38,1675,attacker,1.0,0.9375,-0.06453852113757118,1,1.0,False,True,True
+Q836183,Waldemar von Wrangel,https://www.wikidata.org/wiki/Q836183,38,1675,defender,0.0,1.0666666666666667,0.06453852113757116,1,1.0,False,True,True
+Q140235,"James Scott, 1st Duke of Monmouth",https://www.wikidata.org/wiki/Q140235,39,1685,attacker,0.0,1.3333333333333333,0.28768207245178085,1,1.0,False,True,True
+Q2915948,"Louis de Duras, 2nd Earl of Feversham",https://www.wikidata.org/wiki/Q2915948,39,1685,defender,1.0,0.75,-0.2876820724517809,1,1.0,False,True,True
+Q892818,"John Graham, 1st Viscount Dundee",https://www.wikidata.org/wiki/Q892818,40,1689,attacker,1.0,0.8235294117647058,-0.1941560144409575,1,1.0,False,True,True
+Q5931614,Hugh Mackay,https://www.wikidata.org/wiki/Q5931614,40,1689,defender,0.0,1.2142857142857144,0.19415601444095756,1,1.0,False,True,True
+Q1872081,"Louis de Crevant, Duke of Humières",https://www.wikidata.org/wiki/Q1872081,41,1689,attacker,0.0,0.6857142857142857,-0.37729423114146804,1,1.0,False,True,True
+Q62507,George Frederick of Waldeck-Eisenberg,https://www.wikidata.org/wiki/Q62507,41,1689,defender,1.0,1.4583333333333333,0.377294231141468,1,1.0,False,True,True
+Q357136,"François-Henri de Montmorency, duc de Luxembourg",https://www.wikidata.org/wiki/Q357136,42,1690,attacker,1.0,1.3157894736842106,0.27443684570176036,1,1.0,False,True,True
+Q62507,George Frederick of Waldeck-Eisenberg,https://www.wikidata.org/wiki/Q62507,42,1690,defender,0.0,0.7599999999999999,-0.2744368457017604,1,1.0,False,True,True
+Q129987,William III of England,https://www.wikidata.org/wiki/Q129987,43,1690,attacker,1.0,1.5217391304347827,0.41985384556026406,1,1.0,False,True,True
+Q126188,James II of England,https://www.wikidata.org/wiki/Q126188,43,1690,defender,0.0,0.6571428571428571,-0.419853845560264,1,1.0,False,True,True
+Q1910657,"Godert de Ginkell, 1st Earl of Athlone",https://www.wikidata.org/wiki/Q1910657,44,1691,attacker,1.0,0.72,-0.3285040669720361,1,1.0,False,True,True
+Q2750100,Marquis de St Ruth,https://www.wikidata.org/wiki/Q2750100,44,1691,defender,0.0,1.3888888888888888,0.32850406697203605,1,1.0,False,True,True
+Q129987,William III of England,https://www.wikidata.org/wiki/Q129987,45,1692,attacker,0.0,1.105263157894737,0.10008345855698263,1,1.0,False,True,True
+Q357136,"François-Henri de Montmorency, duc de Luxembourg",https://www.wikidata.org/wiki/Q357136,45,1692,defender,1.0,0.9047619047619047,-0.10008345855698265,1,1.0,False,True,True
+Q357136,"François-Henri de Montmorency, duc de Luxembourg",https://www.wikidata.org/wiki/Q357136,46,1693,attacker,1.0,1.6,0.47000362924573563,1,1.0,False,True,True
+Q129987,William III of England,https://www.wikidata.org/wiki/Q129987,46,1693,defender,0.0,0.625,-0.4700036292457356,1,1.0,False,True,True
+Q315308,Nicolas Catinat,https://www.wikidata.org/wiki/Q315308,47,1693,attacker,1.0,1.1111111111111112,0.10536051565782635,1,1.0,False,True,True
+Q209579,Victor Amadeus II of Savoy,https://www.wikidata.org/wiki/Q209579,47,1693,defender,0.0,0.8999999999999999,-0.1053605156578264,1,1.0,False,True,True
+Q152428,Eugene of Savoy,https://www.wikidata.org/wiki/Q152428,48,1697,attacker,1.0,0.5,-0.6931471805599453,1,1.0,False,True,True
+Q199659,Mustafa II,https://www.wikidata.org/wiki/Q199659,48,1697,defender,0.0,2.0,0.6931471805599453,1,1.0,False,True,True
+Q52934,Carl XII of Sweden,https://www.wikidata.org/wiki/Q52934,49,1709,attacker,0.0,0.26875,-1.3139736995402644,1,1.0,False,True,True
+Q8479,Peter the Great,https://www.wikidata.org/wiki/Q8479,49,1709,defender,1.0,3.7209302325581395,1.3139736995402644,1,1.0,False,True,True
+Q152428,Eugene of Savoy,https://www.wikidata.org/wiki/Q152428,50,1704,attacker,1.0,0.9285714285714286,-0.07410797215372185,2,0.5,True,True,True
+Q153803,"John Churchill, 1st Duke of Marlborough",https://www.wikidata.org/wiki/Q153803,50,1704,attacker,1.0,0.9285714285714286,-0.07410797215372185,2,0.5,True,True,True
+Q112932,"Camille d'Hostun, duc de Tallard",https://www.wikidata.org/wiki/Q112932,50,1704,defender,0.0,1.0769230769230769,0.07410797215372183,3,0.3333333333333333,True,True,True
+Q57628,"Maximilian II Emanuel, Elector of Bavaria",https://www.wikidata.org/wiki/Q57628,50,1704,defender,0.0,1.0769230769230769,0.07410797215372183,3,0.3333333333333333,True,True,True
+Q614104,Ferdinand de Marsin,https://www.wikidata.org/wiki/Q614104,50,1704,defender,0.0,1.0769230769230769,0.07410797215372183,3,0.3333333333333333,True,True,True
+Q153803,"John Churchill, 1st Duke of Marlborough",https://www.wikidata.org/wiki/Q153803,51,1706,attacker,1.0,1.0333333333333334,0.03278982282299097,1,1.0,False,True,True
+Q453571,"François de Neufville, duc de Villeroi",https://www.wikidata.org/wiki/Q453571,51,1706,defender,0.0,0.9677419354838709,-0.032789822822990956,2,0.5,True,True,True
+Q57628,"Maximilian II Emanuel, Elector of Bavaria",https://www.wikidata.org/wiki/Q57628,51,1706,defender,0.0,0.9677419354838709,-0.032789822822990956,2,0.5,True,True,True
+Q152428,Eugene of Savoy,https://www.wikidata.org/wiki/Q152428,52,1708,attacker,1.0,0.9411764705882353,-0.060624621816434854,2,0.5,True,True,True
+Q153803,"John Churchill, 1st Duke of Marlborough",https://www.wikidata.org/wiki/Q153803,52,1708,attacker,1.0,0.9411764705882353,-0.060624621816434854,2,0.5,True,True,True
+Q1127505,"Louis, Dauphin of France, Duke of Burgundy",https://www.wikidata.org/wiki/Q1127505,52,1708,defender,0.0,1.0625,0.06062462181643484,2,0.5,True,True,True
+Q315513,"Louis Joseph, Duke of Vendôme",https://www.wikidata.org/wiki/Q315513,52,1708,defender,0.0,1.0625,0.06062462181643484,2,0.5,True,True,True
+Q152428,Eugene of Savoy,https://www.wikidata.org/wiki/Q152428,53,1709,attacker,1.0,1.375,0.3184537311185346,2,0.5,True,True,True
+Q153803,"John Churchill, 1st Duke of Marlborough",https://www.wikidata.org/wiki/Q153803,53,1709,attacker,1.0,1.375,0.3184537311185346,2,0.5,True,True,True
+Q158654,Claude Louis Hector de Villars,https://www.wikidata.org/wiki/Q158654,53,1709,defender,0.0,0.7272727272727273,-0.3184537311185346,2,0.5,True,True,True
+Q316827,"Louis François, duc de Boufflers",https://www.wikidata.org/wiki/Q316827,53,1709,defender,0.0,0.7272727272727273,-0.3184537311185346,2,0.5,True,True,True
+Q152428,Eugene of Savoy,https://www.wikidata.org/wiki/Q152428,54,1716,attacker,1.0,1.05,0.04879016416943204,1,1.0,False,True,True
+Q1189261,Silahdar Damat Ali Pasha,https://www.wikidata.org/wiki/Q1189261,54,1716,defender,0.0,0.9523809523809523,-0.048790164169432056,1,1.0,False,True,True
+Q112124,Wilhelm Reinhard von Neipperg,https://www.wikidata.org/wiki/Q112124,55,1741,attacker,0.0,0.8227272727272728,-0.19513051508653576,1,1.0,False,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,55,1741,defender,1.0,1.2154696132596685,0.19513051508653578,1,1.0,False,True,True
+Q158232,Prince Charles Alexander of Lorraine,https://www.wikidata.org/wiki/Q158232,56,1742,attacker,0.0,1.183673469387755,0.16862271243579272,1,1.0,False,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,56,1742,defender,1.0,0.8448275862068966,-0.1686227124357927,1,1.0,False,True,True
+Q131981,George II of Great Britain,https://www.wikidata.org/wiki/Q131981,57,1743,attacker,1.0,1.3461538461538463,0.2972515234679317,1,1.0,False,True,True
+Q376707,Adrien Maurice de Noailles,https://www.wikidata.org/wiki/Q376707,57,1743,defender,0.0,0.7428571428571428,-0.29725152346793177,1,1.0,False,True,True
+Q378088,"Prince William, Duke of Cumberland",https://www.wikidata.org/wiki/Q378088,58,1745,attacker,0.0,0.8333333333333334,-0.1823215567939546,1,1.0,False,True,True
+Q76723,Maurice de Saxe,https://www.wikidata.org/wiki/Q76723,58,1745,defender,1.0,1.2,0.1823215567939546,1,1.0,False,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,59,1745,attacker,1.0,0.7575757575757576,-0.2776317365982795,1,1.0,False,True,True
+Q158232,Prince Charles Alexander of Lorraine,https://www.wikidata.org/wiki/Q158232,59,1745,defender,0.0,1.32,0.27763173659827955,1,1.0,False,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,60,1745,attacker,1.0,0.5502926829268293,-0.5973049915215791,1,1.0,False,True,True
+Q158232,Prince Charles Alexander of Lorraine,https://www.wikidata.org/wiki/Q158232,60,1745,defender,0.0,1.8172147859232337,0.5973049915215792,1,1.0,False,True,True
+Q61695,"Leopold I, Prince of Anhalt-Dessau",https://www.wikidata.org/wiki/Q61695,61,1745,attacker,1.0,0.9935897435897436,-0.0064308903302904025,1,1.0,False,True,True
+Q70885,Frederick Augustus Rutowsky,https://www.wikidata.org/wiki/Q70885,61,1745,defender,0.0,1.0064516129032257,0.006430890330290332,1,1.0,False,True,True
+Q312581,Charles Edward Stuart,https://www.wikidata.org/wiki/Q312581,62,1745,attacker,1.0,1.0909090909090908,0.0870113769896297,1,1.0,False,True,True
+Q333803,John Cope,https://www.wikidata.org/wiki/Q333803,62,1745,defender,0.0,0.9166666666666667,-0.08701137698962969,1,1.0,False,True,True
+Q312581,Charles Edward Stuart,https://www.wikidata.org/wiki/Q312581,63,1746,attacker,0.0,0.6,-0.5108256237659907,1,1.0,False,True,True
+Q378088,"Prince William, Duke of Cumberland",https://www.wikidata.org/wiki/Q378088,63,1746,defender,1.0,1.6666666666666667,0.5108256237659907,1,1.0,False,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,64,1756,attacker,1.0,0.8405797101449275,-0.17366349405084008,1,1.0,False,True,True
+Q112039,Maximilian Ulysses Browne,https://www.wikidata.org/wiki/Q112039,64,1756,defender,0.0,1.1896551724137931,0.17366349405084008,1,1.0,False,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,65,1757,attacker,1.0,1.0483870967741935,0.04725288485054551,1,1.0,False,True,True
+Q158232,Prince Charles Alexander of Lorraine,https://www.wikidata.org/wiki/Q158232,65,1757,defender,0.0,0.9538461538461539,-0.0472528848505455,1,1.0,False,True,True
+Q1998495,Siraj ud-Daulah,https://www.wikidata.org/wiki/Q1998495,66,1757,attacker,0.0,16.823529411764707,2.8227784667636366,1,1.0,False,True,True
+Q162296,Robert Clive,https://www.wikidata.org/wiki/Q162296,66,1757,defender,1.0,0.05944055944055944,-2.8227784667636366,1,1.0,False,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,67,1757,attacker,0.0,0.7272727272727273,-0.3184537311185346,1,1.0,False,True,True
+Q93365,Leopold Joseph von Daun,https://www.wikidata.org/wiki/Q93365,67,1757,defender,1.0,1.375,0.3184537311185346,1,1.0,False,True,True
+Q563371,Louis Charles César Le Tellier,https://www.wikidata.org/wiki/Q563371,68,1757,attacker,1.0,1.6666666666666667,0.5108256237659907,1,1.0,False,True,True
+Q378088,"Prince William, Duke of Cumberland",https://www.wikidata.org/wiki/Q378088,68,1757,defender,0.0,0.6,-0.5108256237659907,1,1.0,False,True,True
+Q213998,Prince Joseph of Saxe-Hildburghausen,https://www.wikidata.org/wiki/Q213998,69,1757,attacker,0.0,1.9090909090909092,0.6466271649250525,2,0.5,True,True,True
+Q658916,"Charles, Prince of Soubise",https://www.wikidata.org/wiki/Q658916,69,1757,attacker,0.0,1.9090909090909092,0.6466271649250525,2,0.5,True,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,69,1757,defender,1.0,0.5238095238095238,-0.6466271649250525,1,1.0,False,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,70,1757,attacker,1.0,0.5076923076923077,-0.6778797084291569,1,1.0,False,True,True
+Q158232,Prince Charles Alexander of Lorraine,https://www.wikidata.org/wiki/Q158232,70,1757,defender,0.0,1.9696969696969697,0.6778797084291569,1,1.0,False,True,True
+Q215480,Duke Ferdinand of Brunswick-Wolfenbüttel,https://www.wikidata.org/wiki/Q215480,71,1758,attacker,1.0,0.64,-0.4462871026284195,1,1.0,False,True,True
+Q537780,"Louis de Bourbon, Count of Clermont",https://www.wikidata.org/wiki/Q537780,71,1758,defender,0.0,1.5625,0.44628710262841953,1,1.0,False,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,72,1758,attacker,1.0,0.8314087759815243,-0.1846336965523341,1,1.0,False,True,True
+Q180806,William Fermor,https://www.wikidata.org/wiki/Q180806,72,1758,defender,0.0,1.2027777777777777,0.1846336965523341,1,1.0,False,True,True
+Q93365,Leopold Joseph von Daun,https://www.wikidata.org/wiki/Q93365,73,1758,attacker,1.0,2.5806451612903225,0.9480394301887354,1,1.0,False,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,73,1758,defender,0.0,0.3875,-0.9480394301887354,1,1.0,False,True,True
+Q215480,Duke Ferdinand of Brunswick-Wolfenbüttel,https://www.wikidata.org/wiki/Q215480,74,1759,attacker,0.0,0.8,-0.2231435513142097,1,1.0,False,True,True
+Q695929,"Victor-François, 2nd duc de Broglie",https://www.wikidata.org/wiki/Q695929,74,1759,defender,1.0,1.25,0.22314355131420976,1,1.0,False,True,True
+Q215480,Duke Ferdinand of Brunswick-Wolfenbüttel,https://www.wikidata.org/wiki/Q215480,75,1759,attacker,1.0,0.75,-0.2876820724517809,1,1.0,False,True,True
+Q454837,Louis Georges Érasme de Contades,https://www.wikidata.org/wiki/Q454837,75,1759,defender,0.0,1.3333333333333333,0.28768207245178085,1,1.0,False,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,76,1759,attacker,0.0,0.8554621848739495,-0.15611338899510707,1,1.0,False,True,True
+Q663376,Pyotr Saltykov,https://www.wikidata.org/wiki/Q663376,76,1759,defender,1.0,1.1689587426326131,0.15611338899510716,1,1.0,False,True,True
+Q453589,Louis-Joseph de Montcalm,https://www.wikidata.org/wiki/Q453589,77,1759,attacker,0.0,0.9375,-0.06453852113757118,1,1.0,False,True,True
+Q379812,James Wolfe,https://www.wikidata.org/wiki/Q379812,77,1759,defender,1.0,1.0666666666666667,0.06453852113757116,1,1.0,False,True,True
+Q93365,Leopold Joseph von Daun,https://www.wikidata.org/wiki/Q93365,78,1759,attacker,1.0,2.814814814814815,1.034896474282002,1,1.0,False,True,True
+Q72350,Friedrich August von Finck,https://www.wikidata.org/wiki/Q72350,78,1759,defender,0.0,0.35526315789473684,-1.034896474282002,1,1.0,False,True,True
+Q215480,Duke Ferdinand of Brunswick-Wolfenbüttel,https://www.wikidata.org/wiki/Q215480,79,1760,attacker,1.0,1.1176470588235294,0.1112256351102244,1,1.0,False,True,True
+Q1185569,Louis Nicolas Victor de Félix d'Ollières,https://www.wikidata.org/wiki/Q1185569,79,1760,defender,0.0,0.8947368421052632,-0.11122563511022437,1,1.0,False,True,True
+Q440276,Ernst Gideon von Laudon,https://www.wikidata.org/wiki/Q440276,80,1760,attacker,0.0,1.0,0.0,2,0.5,True,True,True
+Q93365,Leopold Joseph von Daun,https://www.wikidata.org/wiki/Q93365,80,1760,attacker,0.0,1.0,0.0,2,0.5,True,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,80,1760,defender,1.0,1.0,0.0,1,1.0,False,True,True
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,81,1760,attacker,1.0,0.9363295880149812,-0.06578774053800314,1,1.0,False,True,True
+Q93365,Leopold Joseph von Daun,https://www.wikidata.org/wiki/Q93365,81,1760,defender,0.0,1.068,0.06578774053800315,1,1.0,False,True,True
+Q581935,Thomas Gage,https://www.wikidata.org/wiki/Q581935,82,1775,attacker,1.0,0.828125,-0.18859116980755003,1,1.0,False,True,True
+Q2141930,William Prescott,https://www.wikidata.org/wiki/Q2141930,82,1775,defender,0.0,1.2075471698113207,0.18859116980754997,1,1.0,False,True,True
+Q444947,Richard Montgomery,https://www.wikidata.org/wiki/Q444947,83,1776,attacker,0.0,0.6111111111111112,-0.49247648509779407,1,1.0,False,True,True
+Q335163,Guy Carleton,https://www.wikidata.org/wiki/Q335163,83,1776,defender,1.0,1.6363636363636362,0.49247648509779407,1,1.0,False,True,True
+Q333422,"William Howe, 5th Viscount Howe",https://www.wikidata.org/wiki/Q333422,84,1776,attacker,1.0,1.0,0.0,1,1.0,False,True,True
+Q23,George Washington,https://www.wikidata.org/wiki/Q23,84,1776,defender,0.0,1.0,0.0,1,1.0,False,True,True
+Q23,George Washington,https://www.wikidata.org/wiki/Q23,85,1776,attacker,1.0,1.5921052631578947,0.46505720531041,1,1.0,False,True,True
+Q875270,Johann Rall,https://www.wikidata.org/wiki/Q875270,85,1776,defender,0.0,0.628099173553719,-0.46505720531041,1,1.0,False,True,True
+Q23,George Washington,https://www.wikidata.org/wiki/Q23,86,1777,attacker,1.0,4.0,1.3862943611198906,1,1.0,False,True,True
+Q5080744,Charles Mawhood,https://www.wikidata.org/wiki/Q5080744,86,1777,defender,0.0,0.25,-1.3862943611198906,1,1.0,False,True,True
+Q436775,John Burgoyne,https://www.wikidata.org/wiki/Q436775,87,1777,attacker,0.5,0.6285714285714286,-0.46430560813109784,1,1.0,False,True,True
+Q365124,Horatio Gates,https://www.wikidata.org/wiki/Q365124,87,1777,defender,0.5,1.590909090909091,0.4643056081310979,1,1.0,False,True,True
+Q23,George Washington,https://www.wikidata.org/wiki/Q23,88,1777,attacker,0.0,1.2444444444444445,0.2186892009648295,1,1.0,False,True,True
+Q333422,"William Howe, 5th Viscount Howe",https://www.wikidata.org/wiki/Q333422,88,1777,defender,1.0,0.8035714285714286,-0.21868920096482944,1,1.0,False,True,True
+Q436775,John Burgoyne,https://www.wikidata.org/wiki/Q436775,89,1777,attacker,0.0,0.45454545454545453,-0.7884573603642702,1,1.0,False,True,True
+Q365124,Horatio Gates,https://www.wikidata.org/wiki/Q365124,89,1777,defender,1.0,2.2,0.7884573603642703,1,1.0,False,True,True
+Q450734,Henry Clinton,https://www.wikidata.org/wiki/Q450734,90,1778,attacker,0.5,1.1818181818181819,0.16705408466316624,1,1.0,False,True,True
+Q23,George Washington,https://www.wikidata.org/wiki/Q23,90,1778,defender,0.5,0.8461538461538461,-0.1670540846631662,1,1.0,False,True,True
+Q164723,"Charles Cornwallis, 1st Marquess Cornwallis",https://www.wikidata.org/wiki/Q164723,91,1780,attacker,1.0,0.6885245901639344,-0.37320424588994294,1,1.0,False,True,True
+Q365124,Horatio Gates,https://www.wikidata.org/wiki/Q365124,91,1780,defender,0.0,1.4523809523809523,0.3732042458899429,1,1.0,False,True,True
+Q332464,Banastre Tarleton,https://www.wikidata.org/wiki/Q332464,92,1781,attacker,0.0,1.0731707317073171,0.07061756721395342,1,1.0,False,True,True
+Q2767,Daniel Morgan,https://www.wikidata.org/wiki/Q2767,92,1781,defender,1.0,0.9318181818181818,-0.07061756721395342,1,1.0,False,True,True
+Q164723,"Charles Cornwallis, 1st Marquess Cornwallis",https://www.wikidata.org/wiki/Q164723,93,1781,attacker,1.0,0.4270622611822881,-0.8508254656515101,1,1.0,False,True,True
+Q366113,Nathanael Greene,https://www.wikidata.org/wiki/Q366113,93,1781,defender,0.0,2.341578947368421,0.8508254656515101,1,1.0,False,True,True
+Q692434,"Francis Rawdon-Hastings, 1st Marquess of Hastings",https://www.wikidata.org/wiki/Q692434,94,1781,attacker,1.0,0.5802707930367504,-0.5442603998522282,1,1.0,False,True,True
+Q366113,Nathanael Greene,https://www.wikidata.org/wiki/Q366113,94,1781,defender,0.0,1.7233333333333334,0.5442603998522281,1,1.0,False,True,True
+Q366113,Nathanael Greene,https://www.wikidata.org/wiki/Q366113,95,1781,attacker,0.0,1.1,0.09531017980432493,1,1.0,False,True,True
+Q17318963,Alexander Stewart,https://www.wikidata.org/wiki/Q17318963,95,1781,defender,1.0,0.9090909090909091,-0.0953101798043249,1,1.0,False,True,True
+Q58773,"Charles William Ferdinand, Duke of Brunswick-Wolfenbüttel",https://www.wikidata.org/wiki/Q58773,96,1792,attacker,0.0,0.9444444444444444,-0.05715841383994864,1,1.0,False,True,True
+Q378572,Charles François Dumouriez,https://www.wikidata.org/wiki/Q378572,96,1792,defender,1.0,1.0588235294117647,0.05715841383994862,1,1.0,False,True,True
+Q378572,Charles François Dumouriez,https://www.wikidata.org/wiki/Q378572,97,1792,attacker,1.0,3.076923076923077,1.1239300966523995,1,1.0,False,True,True
+Q60657,"Albert Casimir, Duke of Teschen",https://www.wikidata.org/wiki/Q60657,97,1792,defender,0.0,0.32499999999999996,-1.1239300966523997,1,1.0,False,True,True
+Q378572,Charles François Dumouriez,https://www.wikidata.org/wiki/Q378572,98,1793,attacker,0.0,1.0465116279069768,0.04546237407675741,1,1.0,False,True,True
+Q68771,Prince Josias of Coburg,https://www.wikidata.org/wiki/Q68771,98,1793,defender,1.0,0.9555555555555555,-0.0454623740767574,1,1.0,False,True,True
+Q1685098,Jean Nicolas Houchard,https://www.wikidata.org/wiki/Q1685098,99,1793,attacker,1.0,3.230769230769231,1.1727202608218317,1,1.0,False,True,True
+Q213573,"Prince Frederick, Duke of York and Albany",https://www.wikidata.org/wiki/Q213573,99,1793,defender,0.0,0.30952380952380953,-1.1727202608218315,1,1.0,False,True,True
+Q250003,Jean-Baptiste Jourdan,https://www.wikidata.org/wiki/Q250003,100,1793,attacker,1.0,1.9130434782608696,0.6486954179891115,1,1.0,False,True,True
+Q68771,Prince Josias of Coburg,https://www.wikidata.org/wiki/Q68771,100,1793,defender,0.0,0.5227272727272727,-0.6486954179891115,1,1.0,False,True,True
+Q68771,Prince Josias of Coburg,https://www.wikidata.org/wiki/Q68771,101,1794,attacker,0.0,0.6301369863013698,-0.4618180446592962,1,1.0,False,True,True
+Q250003,Jean-Baptiste Jourdan,https://www.wikidata.org/wiki/Q250003,101,1794,defender,1.0,1.5869565217391306,0.4618180446592962,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,102,1796,attacker,1.0,1.7,0.5306282510621704,1,1.0,False,True,True
+Q563424,Johann Peter Beaulieu,https://www.wikidata.org/wiki/Q563424,102,1796,defender,0.0,0.5882352941176471,-0.5306282510621704,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,103,1796,attacker,1.0,1.2,0.1823215567939546,1,1.0,False,True,True
+Q78691,Dagobert Sigmund von Wurmser,https://www.wikidata.org/wiki/Q78691,103,1796,defender,0.0,0.8333333333333334,-0.1823215567939546,1,1.0,False,True,True
+Q84201,"Archduke Charles, Duke of Teschen",https://www.wikidata.org/wiki/Q84201,104,1796,attacker,1.0,0.8888888888888888,-0.11778303565638351,1,1.0,False,True,True
+Q333806,Jean Victor Marie Moreau,https://www.wikidata.org/wiki/Q333806,104,1796,defender,0.0,1.125,0.11778303565638346,1,1.0,False,True,True
+Q84201,"Archduke Charles, Duke of Teschen",https://www.wikidata.org/wiki/Q84201,105,1796,attacker,1.0,1.4666666666666666,0.3829922522561057,1,1.0,False,True,True
+Q250003,Jean-Baptiste Jourdan,https://www.wikidata.org/wiki/Q250003,105,1796,defender,0.0,0.6818181818181819,-0.3829922522561057,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,106,1796,attacker,1.0,1.3622047244094488,0.3091045080391877,1,1.0,False,True,True
+Q608030,József Alvinczi,https://www.wikidata.org/wiki/Q608030,106,1796,defender,0.0,0.7341040462427746,-0.30910450803918765,1,1.0,False,True,True
+Q608030,József Alvinczi,https://www.wikidata.org/wiki/Q608030,107,1797,attacker,0.0,1.3658536585365855,0.31177962403084153,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,107,1797,defender,1.0,0.7321428571428571,-0.3117796240308415,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,108,1798,attacker,1.0,1.1904761904761905,0.17435338714477774,1,1.0,False,True,True
+Q715652,Murad Bey,https://www.wikidata.org/wiki/Q715652,108,1798,defender,0.0,0.84,-0.1743533871447778,1,1.0,False,True,True
+Q250003,Jean-Baptiste Jourdan,https://www.wikidata.org/wiki/Q250003,109,1799,attacker,0.0,0.76,-0.2744368457017603,1,1.0,False,True,True
+Q84201,"Archduke Charles, Duke of Teschen",https://www.wikidata.org/wiki/Q84201,109,1799,defender,1.0,1.3157894736842106,0.27443684570176036,1,1.0,False,True,True
+Q16155015,Azmzâde Abdullah Pasha (died 1809),https://www.wikidata.org/wiki/Q16155015,110,1799,attacker,0.0,7.777777777777778,2.05127066471314,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,110,1799,defender,1.0,0.1285714285714286,-2.0512706647131393,1,1.0,False,True,True
+Q84201,"Archduke Charles, Duke of Teschen",https://www.wikidata.org/wiki/Q84201,111,1799,attacker,0.0,1.6,0.47000362924573563,1,1.0,False,True,True
+Q242609,André Masséna,https://www.wikidata.org/wiki/Q242609,111,1799,defender,1.0,0.625,-0.4700036292457356,1,1.0,False,True,True
+Q154232,Alexander Suvorov,https://www.wikidata.org/wiki/Q154232,112,1799,attacker,1.0,1.4285714285714286,0.3566749439387324,1,1.0,False,True,True
+Q128743,Barthélémy Catherine Joubert,https://www.wikidata.org/wiki/Q128743,112,1799,defender,0.0,0.7,-0.35667494393873245,2,0.5,True,True,True
+Q333806,Jean Victor Marie Moreau,https://www.wikidata.org/wiki/Q333806,112,1799,defender,0.0,0.7,-0.35667494393873245,2,0.5,True,True,True
+Q242609,André Masséna,https://www.wikidata.org/wiki/Q242609,113,1799,attacker,1.0,1.5217391304347827,0.41985384556026406,1,1.0,False,True,True
+Q1376893,Alexander Rimsky-Korsakov,https://www.wikidata.org/wiki/Q1376893,113,1799,defender,0.0,0.6571428571428571,-0.419853845560264,1,1.0,False,True,True
+Q333806,Jean Victor Marie Moreau,https://www.wikidata.org/wiki/Q333806,114,1800,attacker,1.0,1.0,0.0,1,1.0,False,True,True
+Q78695,Paul Kray,https://www.wikidata.org/wiki/Q78695,114,1800,defender,0.0,1.0,0.0,1,1.0,False,True,True
+Q112009,Michael von Melas,https://www.wikidata.org/wiki/Q112009,115,1800,attacker,0.0,1.0689655172413792,0.06669137449867214,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,115,1800,defender,1.0,0.935483870967742,-0.06669137449867216,1,1.0,False,True,True
+Q93427,Archduke John of Austria,https://www.wikidata.org/wiki/Q93427,116,1800,attacker,0.0,1.0363636363636364,0.035718082602079246,1,1.0,False,True,True
+Q333806,Jean Victor Marie Moreau,https://www.wikidata.org/wiki/Q333806,116,1800,defender,1.0,0.9649122807017544,-0.03571808260207923,1,1.0,False,True,True
+Q185801,Mikhail Kutuzov,https://www.wikidata.org/wiki/Q185801,117,1805,attacker,0.0,1.1666666666666667,0.15415067982725836,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,117,1805,defender,1.0,0.8571428571428571,-0.15415067982725836,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,118,1806,attacker,1.0,1.8113207547169812,0.5940562779157145,1,1.0,False,True,True
+Q696782,"Frederick Louis, Prince of Hohenlohe-Ingelfingen",https://www.wikidata.org/wiki/Q696782,118,1806,defender,0.0,0.5520833333333334,-0.5940562779157144,1,1.0,False,True,True
+Q58773,"Charles William Ferdinand, Duke of Brunswick-Wolfenbüttel",https://www.wikidata.org/wiki/Q58773,119,1806,attacker,0.0,2.3518518518518516,0.8552030398943168,1,1.0,False,True,True
+Q158778,Louis-Nicolas Davout,https://www.wikidata.org/wiki/Q158778,119,1806,defender,1.0,0.4251968503937008,-0.8552030398943168,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,120,1807,attacker,0.5,0.975,-0.025317807984289897,1,1.0,False,True,True
+Q57777,Levin August von Bennigsen,https://www.wikidata.org/wiki/Q57777,120,1807,defender,0.5,1.0256410256410258,0.025317807984290005,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,121,1807,attacker,1.0,1.3333333333333333,0.28768207245178085,1,1.0,False,True,True
+Q57777,Levin August von Bennigsen,https://www.wikidata.org/wiki/Q57777,121,1807,defender,0.0,0.75,-0.2876820724517809,1,1.0,False,True,True
+Q353907,Jean-Andoche Junot,https://www.wikidata.org/wiki/Q353907,122,1808,attacker,0.0,0.6658163265306123,-0.40674143246776906,1,1.0,False,True,True
+Q131691,"Arthur Wellesley, 1st Duke of Wellington",https://www.wikidata.org/wiki/Q131691,122,1808,defender,1.0,1.5019157088122603,0.406741432467769,1,1.0,False,True,True
+Q296023,Jean-de-Dieu Soult,https://www.wikidata.org/wiki/Q296023,123,1809,attacker,0.0,1.3918918918918919,0.330663895025466,1,1.0,False,True,True
+Q711378,John Moore,https://www.wikidata.org/wiki/Q711378,123,1809,defender,1.0,0.7184466019417476,-0.330663895025466,1,1.0,False,True,True
+Q84201,"Archduke Charles, Duke of Teschen",https://www.wikidata.org/wiki/Q84201,124,1809,attacker,0.0,1.121212121212121,0.11441035117774412,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,124,1809,defender,1.0,0.891891891891892,-0.11441035117774409,1,1.0,False,True,True
+Q84201,"Archduke Charles, Duke of Teschen",https://www.wikidata.org/wiki/Q84201,125,1809,attacker,1.0,1.5,0.4054651081081644,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,125,1809,defender,0.0,0.6666666666666666,-0.40546510810816444,1,1.0,False,True,True
+Q155545,Eugène de Beauharnais,https://www.wikidata.org/wiki/Q155545,126,1809,attacker,1.0,0.9459459459459459,-0.055569851154810765,1,1.0,False,True,True
+Q93427,Archduke John of Austria,https://www.wikidata.org/wiki/Q93427,126,1809,defender,0.0,1.0571428571428572,0.055569851154810786,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,127,1809,attacker,1.0,1.0,0.0,1,1.0,False,True,True
+Q84201,"Archduke Charles, Duke of Teschen",https://www.wikidata.org/wiki/Q84201,127,1809,defender,0.0,1.0,0.0,1,1.0,False,True,True
+Q7726,Joseph Bonaparte,https://www.wikidata.org/wiki/Q7726,128,1809,attacker,0.0,0.8440366972477065,-0.16955930518010334,1,1.0,False,True,True
+Q131691,"Arthur Wellesley, 1st Duke of Wellington",https://www.wikidata.org/wiki/Q131691,128,1809,defender,1.0,1.184782608695652,0.16955930518010334,2,0.5,True,True,True
+Q603213,Gregorio García de la Cuesta,https://www.wikidata.org/wiki/Q603213,128,1809,defender,1.0,1.184782608695652,0.16955930518010334,2,0.5,True,True,True
+Q242609,André Masséna,https://www.wikidata.org/wiki/Q242609,129,1810,attacker,0.0,1.269504912348295,0.23862699166932386,1,1.0,False,True,True
+Q131691,"Arthur Wellesley, 1st Duke of Wellington",https://www.wikidata.org/wiki/Q131691,129,1810,defender,1.0,0.7877086494688923,-0.23862699166932383,1,1.0,False,True,True
+Q242609,André Masséna,https://www.wikidata.org/wiki/Q242609,130,1811,attacker,0.0,1.2917558886509637,0.2560024468362439,1,1.0,False,True,True
+Q131691,"Arthur Wellesley, 1st Duke of Wellington",https://www.wikidata.org/wiki/Q131691,130,1811,defender,1.0,0.7741400745959386,-0.2560024468362439,1,1.0,False,True,True
+Q296023,Jean-de-Dieu Soult,https://www.wikidata.org/wiki/Q296023,131,1811,attacker,0.0,0.7666666666666667,-0.2657031657330056,1,1.0,False,True,True
+Q332633,"William Beresford, 1st Viscount Beresford",https://www.wikidata.org/wiki/Q332633,131,1811,defender,1.0,1.3043478260869565,0.2657031657330057,1,1.0,False,True,True
+Q131691,"Arthur Wellesley, 1st Duke of Wellington",https://www.wikidata.org/wiki/Q131691,132,1812,attacker,1.0,1.0952380952380953,0.09097177820572679,1,1.0,False,True,True
+Q312676,Auguste de Marmont,https://www.wikidata.org/wiki/Q312676,132,1812,defender,0.0,0.9130434782608695,-0.09097177820572676,1,1.0,False,True,True
+Q131691,"Arthur Wellesley, 1st Duke of Wellington",https://www.wikidata.org/wiki/Q131691,133,1813,attacker,1.0,1.1622662589674233,0.15037177070767882,1,1.0,False,True,True
+Q250003,Jean-Baptiste Jourdan,https://www.wikidata.org/wiki/Q250003,133,1813,defender,0.0,0.8603880498849005,-0.15037177070767876,2,0.5,True,True,True
+Q7726,Joseph Bonaparte,https://www.wikidata.org/wiki/Q7726,133,1813,defender,0.0,0.8603880498849005,-0.15037177070767876,2,0.5,True,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,134,1812,attacker,1.0,1.0,0.0,1,1.0,False,True,True
+Q185801,Mikhail Kutuzov,https://www.wikidata.org/wiki/Q185801,134,1812,defender,0.0,1.0,0.0,1,1.0,False,True,True
+Q153522,Gebhard Leberecht von Blücher,https://www.wikidata.org/wiki/Q153522,135,1813,attacker,0.0,0.775,-0.25489224962879004,2,0.5,True,True,True
+Q432580,"Peter, 1st Prince of Sayn-Wittgenstein-Ludwigsburg",https://www.wikidata.org/wiki/Q432580,135,1813,attacker,0.0,0.775,-0.25489224962879004,2,0.5,True,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,135,1813,defender,1.0,1.2903225806451613,0.25489224962879004,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,136,1813,attacker,1.0,2.051546391752577,0.7185938462211094,1,1.0,False,True,True
+Q153522,Gebhard Leberecht von Blücher,https://www.wikidata.org/wiki/Q153522,136,1813,defender,0.0,0.4874371859296483,-0.7185938462211094,2,0.5,True,True,True
+Q432580,"Peter, 1st Prince of Sayn-Wittgenstein-Ludwigsburg",https://www.wikidata.org/wiki/Q432580,136,1813,defender,0.0,0.4874371859296483,-0.7185938462211094,2,0.5,True,True,True
+Q163755,"Karl Philipp, Prince of Schwarzenberg",https://www.wikidata.org/wiki/Q163755,137,1813,attacker,0.0,1.4166666666666667,0.3483066942682158,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,137,1813,defender,1.0,0.7058823529411764,-0.34830669426821587,1,1.0,False,True,True
+Q163755,"Karl Philipp, Prince of Schwarzenberg",https://www.wikidata.org/wiki/Q163755,138,1813,attacker,1.0,1.8603465851172274,0.6207628064512288,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,138,1813,defender,0.0,0.5375342465753424,-0.6207628064512288,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,139,1813,attacker,1.0,1.5,0.4054651081081644,1,1.0,False,True,True
+Q64759,Carl Philipp von Wrede,https://www.wikidata.org/wiki/Q64759,139,1813,defender,0.0,0.6666666666666666,-0.40546510810816444,1,1.0,False,True,True
+Q153522,Gebhard Leberecht von Blücher,https://www.wikidata.org/wiki/Q153522,140,1814,attacker,1.0,2.75,1.0116009116784799,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,140,1814,defender,0.0,0.36363636363636365,-1.0116009116784799,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,141,1814,attacker,0.0,0.56,-0.579818495252942,1,1.0,False,True,True
+Q153522,Gebhard Leberecht von Blücher,https://www.wikidata.org/wiki/Q153522,141,1814,defender,1.0,1.7857142857142856,0.579818495252942,1,1.0,False,True,True
+Q163755,"Karl Philipp, Prince of Schwarzenberg",https://www.wikidata.org/wiki/Q163755,142,1814,attacker,1.0,2.6666666666666665,0.9808292530117262,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,142,1814,defender,0.0,0.375,-0.9808292530117262,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,143,1815,attacker,1.0,0.8150913806622836,-0.20445504851464108,1,1.0,False,True,True
+Q153522,Gebhard Leberecht von Blücher,https://www.wikidata.org/wiki/Q153522,143,1815,defender,0.0,1.226856305592967,0.20445504851464116,1,1.0,False,True,True
+Q40756,Michel Ney,https://www.wikidata.org/wiki/Q40756,144,1815,attacker,0.0,0.7919739375092552,-0.2332267948944484,1,1.0,False,True,True
+Q131691,"Arthur Wellesley, 1st Duke of Wellington",https://www.wikidata.org/wiki/Q131691,144,1815,defender,1.0,1.2626678134699525,0.2332267948944484,1,1.0,False,True,True
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,145,1815,attacker,0.0,0.49630308185565664,-0.7005684867452037,1,1.0,False,True,True
+Q131691,"Arthur Wellesley, 1st Duke of Wellington",https://www.wikidata.org/wiki/Q131691,145,1815,defender,1.0,2.014897824653922,0.7005684867452037,2,0.5,True,True,True
+Q153522,Gebhard Leberecht von Blücher,https://www.wikidata.org/wiki/Q153522,145,1815,defender,1.0,2.014897824653922,0.7005684867452037,2,0.5,True,True,True
+Q11869,William Henry Harrison,https://www.wikidata.org/wiki/Q11869,146,1813,attacker,1.0,1.9444444444444444,0.664976303593249,1,1.0,False,True,True
+Q1599723,Henry Procter,https://www.wikidata.org/wiki/Q1599723,146,1813,defender,0.0,0.5142857142857143,-0.6649763035932489,1,1.0,False,True,True
+Q1265505,Phineas Riall,https://www.wikidata.org/wiki/Q1265505,147,1814,attacker,0.0,0.7924528301886793,-0.23262229526875347,1,1.0,False,True,True
+Q11122898,Jacob Brown,https://www.wikidata.org/wiki/Q11122898,147,1814,defender,1.0,1.2619047619047619,0.2326222952687535,1,1.0,False,True,True
+Q11122898,Jacob Brown,https://www.wikidata.org/wiki/Q11122898,148,1814,attacker,0.0,0.6666666666666666,-0.40546510810816444,1,1.0,False,True,True
+Q543131,Gordon Drummond,https://www.wikidata.org/wiki/Q543131,148,1814,defender,1.0,1.5,0.4054651081081644,1,1.0,False,True,True
+Q1293005,Edward Pakenham,https://www.wikidata.org/wiki/Q1293005,149,1815,attacker,0.0,1.875,0.6286086594223741,1,1.0,False,True,True
+Q11817,Andrew Jackson,https://www.wikidata.org/wiki/Q11817,149,1815,defender,1.0,0.5333333333333333,-0.6286086594223742,1,1.0,False,True,True
+Q8605,Simón Bolívar,https://www.wikidata.org/wiki/Q8605,150,1819,attacker,1.0,1.0,0.0,1,1.0,False,True,True
+Q3186437,José María Barreiro Manjón,https://www.wikidata.org/wiki/Q3186437,150,1819,defender,0.0,1.0,0.0,1,1.0,False,True,True
+Q8605,Simón Bolívar,https://www.wikidata.org/wiki/Q8605,151,1821,attacker,1.0,1.2355212355212355,0.21149293409423445,1,1.0,False,True,True
+Q204946,Miguel de la Torre y Pando,https://www.wikidata.org/wiki/Q204946,151,1821,defender,0.0,0.8093750000000001,-0.2114929340942344,1,1.0,False,True,True
+Q8605,Simón Bolívar,https://www.wikidata.org/wiki/Q8605,152,1822,attacker,1.0,0.8181818181818182,-0.2006706954621511,1,1.0,False,True,True
+Q5721773,Basilio Modesto García,https://www.wikidata.org/wiki/Q5721773,152,1822,defender,0.0,1.222222222222222,0.20067069546215105,1,1.0,False,True,True
+Q3305004,Melchior Aymerich,https://www.wikidata.org/wiki/Q3305004,153,1822,attacker,0.0,1.0416666666666667,0.0408219945202552,1,1.0,False,True,True
+Q189779,Antonio José de Sucre,https://www.wikidata.org/wiki/Q189779,153,1822,defender,1.0,0.96,-0.040821994520255166,1,1.0,False,True,True
+Q8605,Simón Bolívar,https://www.wikidata.org/wiki/Q8605,154,1824,attacker,1.0,1.0,0.0,1,1.0,False,True,True
+Q3486430,José de Canterac,https://www.wikidata.org/wiki/Q3486430,154,1824,defender,0.0,1.0,0.0,1,1.0,False,True,True
+Q1394060,José de La Serna,https://www.wikidata.org/wiki/Q1394060,155,1824,attacker,0.0,1.6107266435986158,0.47668540860468955,1,1.0,False,True,True
+Q189779,Antonio José de Sucre,https://www.wikidata.org/wiki/Q189779,155,1824,defender,1.0,0.6208378088077336,-0.47668540860468955,1,1.0,False,True,True
+Q216547,Sam Houston,https://www.wikidata.org/wiki/Q216547,156,1836,attacker,1.0,0.464375,-0.7670628635101134,1,1.0,False,True,True
+Q189145,Antonio López de Santa Anna,https://www.wikidata.org/wiki/Q189145,156,1836,defender,0.0,2.1534320323014806,0.7670628635101135,1,1.0,False,True,True
+Q11896,Zachary Taylor,https://www.wikidata.org/wiki/Q11896,157,1846,attacker,1.0,0.38133333333333336,-0.9640813957105034,1,1.0,False,True,True
+Q431576,Mariano Arista,https://www.wikidata.org/wiki/Q431576,157,1846,defender,0.0,2.622377622377622,0.9640813957105034,1,1.0,False,True,True
+Q11896,Zachary Taylor,https://www.wikidata.org/wiki/Q11896,158,1846,attacker,1.0,0.30357142857142855,-1.1921383466789333,1,1.0,False,True,True
+Q431576,Mariano Arista,https://www.wikidata.org/wiki/Q431576,158,1846,defender,0.0,3.294117647058824,1.1921383466789333,1,1.0,False,True,True
+Q189145,Antonio López de Santa Anna,https://www.wikidata.org/wiki/Q189145,159,1847,attacker,0.0,2.9417944946417314,1.0790197674762851,1,1.0,False,True,True
+Q11896,Zachary Taylor,https://www.wikidata.org/wiki/Q11896,159,1847,defender,1.0,0.3399285714285714,-1.0790197674762854,1,1.0,False,True,True
+Q354759,Winfield Scott,https://www.wikidata.org/wiki/Q354759,160,1847,attacker,1.0,0.7083333333333334,-0.3448404862917295,1,1.0,False,True,True
+Q189145,Antonio López de Santa Anna,https://www.wikidata.org/wiki/Q189145,160,1847,defender,0.0,1.4117647058823528,0.3448404862917294,1,1.0,False,True,True
+Q2603914,Gideon Johnson Pillow,https://www.wikidata.org/wiki/Q2603914,161,1847,attacker,1.0,1.125,0.11778303565638346,1,1.0,False,True,True
+Q1208779,Gabriel Valencia,https://www.wikidata.org/wiki/Q1208779,161,1847,defender,0.0,0.8888888888888888,-0.11778303565638351,1,1.0,False,True,True
+Q354759,Winfield Scott,https://www.wikidata.org/wiki/Q354759,162,1847,attacker,1.0,0.8092380952380952,-0.21166209714207346,1,1.0,False,True,True
+Q189145,Antonio López de Santa Anna,https://www.wikidata.org/wiki/Q189145,162,1847,defender,0.0,1.2357302577380251,0.21166209714207337,1,1.0,False,True,True
+Q3568734,William J. Worth,https://www.wikidata.org/wiki/Q3568734,163,1847,attacker,1.0,0.25833333333333336,-1.3535045382968995,1,1.0,False,True,True
+Q189145,Antonio López de Santa Anna,https://www.wikidata.org/wiki/Q189145,163,1847,defender,0.0,3.8709677419354835,1.3535045382968998,1,1.0,False,True,True
+Q354759,Winfield Scott,https://www.wikidata.org/wiki/Q354759,164,1847,attacker,1.0,0.4786666666666667,-0.7367508180420772,1,1.0,False,True,True
+Q189145,Antonio López de Santa Anna,https://www.wikidata.org/wiki/Q189145,164,1847,defender,0.0,2.0891364902506964,0.7367508180420772,1,1.0,False,True,True
+Q115687,Jacques Leroy de Saint Arnaud,https://www.wikidata.org/wiki/Q115687,165,1854,attacker,1.0,1.7857142857142858,0.5798184952529422,2,0.5,True,True,True
+Q335138,"FitzRoy Somerset, 1st Baron Raglan",https://www.wikidata.org/wiki/Q335138,165,1854,attacker,1.0,1.7857142857142858,0.5798184952529422,2,0.5,True,True,True
+Q374393,Alexander Sergeyevich Menshikov,https://www.wikidata.org/wiki/Q374393,165,1854,defender,0.0,0.5599999999999999,-0.5798184952529423,1,1.0,False,True,True
+Q374393,Alexander Sergeyevich Menshikov,https://www.wikidata.org/wiki/Q374393,166,1854,attacker,0.0,2.625,0.965080896043587,1,1.0,False,True,True
+Q335138,"FitzRoy Somerset, 1st Baron Raglan",https://www.wikidata.org/wiki/Q335138,166,1854,defender,1.0,0.38095238095238093,-0.9650808960435872,2,0.5,True,True,True
+Q551525,François Certain de Canrobert,https://www.wikidata.org/wiki/Q551525,166,1854,defender,1.0,0.38095238095238093,-0.9650808960435872,2,0.5,True,True,True
+Q7721,Napoleon III,https://www.wikidata.org/wiki/Q7721,167,1859,attacker,1.0,0.7804537635106624,-0.2478797803577287,1,1.0,False,True,True
+Q698020,Ferenc Gyulay,https://www.wikidata.org/wiki/Q698020,167,1859,defender,0.0,1.2813058847993346,0.24787978035772865,1,1.0,False,True,True
+Q7721,Napoleon III,https://www.wikidata.org/wiki/Q7721,168,1859,attacker,1.0,1.1,0.09531017980432493,1,1.0,False,True,True
+Q51056,Franz Joseph I of Austria,https://www.wikidata.org/wiki/Q51056,168,1859,defender,0.0,0.9090909090909091,-0.0953101798043249,1,1.0,False,True,True
+Q44205,Helmuth von Moltke the Elder,https://www.wikidata.org/wiki/Q44205,169,1866,attacker,1.0,1.0232558139534884,0.02298951822469878,1,1.0,False,True,True
+Q78563,Ludwig von Benedek,https://www.wikidata.org/wiki/Q78563,169,1866,defender,0.0,0.9772727272727272,-0.022989518224698833,1,1.0,False,True,True
+Q471272,Alfonso La Marmora,https://www.wikidata.org/wiki/Q471272,170,1866,attacker,0.0,1.2,0.1823215567939546,1,1.0,False,True,True
+Q310807,"Archduke Albrecht, Duke of Teschen",https://www.wikidata.org/wiki/Q310807,170,1866,defender,1.0,0.8333333333333334,-0.1823215567939546,1,1.0,False,True,True
+Q707558,Irvin McDowell,https://www.wikidata.org/wiki/Q707558,171,1861,attacker,0.0,1.0769230769230769,0.07410797215372183,1,1.0,False,True,True
+Q313976,P. G. T. Beauregard,https://www.wikidata.org/wiki/Q313976,171,1861,defender,1.0,0.9285714285714286,-0.07410797215372185,2,0.5,True,True,True
+Q439669,Joseph E. Johnston,https://www.wikidata.org/wiki/Q439669,171,1861,defender,1.0,0.9285714285714286,-0.07410797215372185,2,0.5,True,True,True
+Q517116,Nathaniel Lyon,https://www.wikidata.org/wiki/Q517116,172,1861,attacker,0.0,0.5307125307125307,-0.63353477775843,1,1.0,False,True,True
+Q2008915,Benjamin McCulloch,https://www.wikidata.org/wiki/Q2008915,172,1861,defender,1.0,1.8842592592592595,0.6335347777584301,1,1.0,False,True,True
+Q34836,Ulysses S. Grant,https://www.wikidata.org/wiki/Q34836,173,1861,attacker,1.0,0.6288,-0.4639420378671402,1,1.0,False,True,True
+Q1368292,Leonidas Polk,https://www.wikidata.org/wiki/Q1368292,173,1861,defender,0.0,1.5903307888040712,0.4639420378671402,1,1.0,False,True,True
+Q1403915,Felix Zollicoffer,https://www.wikidata.org/wiki/Q1403915,174,1862,attacker,0.0,1.0,0.0,1,1.0,False,True,True
+Q740330,George Henry Thomas,https://www.wikidata.org/wiki/Q740330,174,1862,defender,1.0,1.0,0.0,1,1.0,False,True,True
+Q542938,John B. Floyd,https://www.wikidata.org/wiki/Q542938,175,1862,attacker,0.0,0.7777777777777778,-0.25131442828090605,1,1.0,False,True,True
+Q34836,Ulysses S. Grant,https://www.wikidata.org/wiki/Q34836,175,1862,defender,1.0,1.2857142857142856,0.251314428280906,1,1.0,False,True,True
+Q1246956,Earl Van Dorn,https://www.wikidata.org/wiki/Q1246956,176,1862,attacker,0.0,1.543047619047619,0.4337594342448218,1,1.0,False,True,True
+Q197539,Samuel Curtis,https://www.wikidata.org/wiki/Q197539,176,1862,defender,1.0,0.6480681397358351,-0.4337594342448218,1,1.0,False,True,True
+Q216124,Stonewall Jackson,https://www.wikidata.org/wiki/Q216124,177,1862,attacker,0.0,0.441,-0.818710403535291,1,1.0,False,True,True
+Q923522,James Shields,https://www.wikidata.org/wiki/Q923522,177,1862,defender,1.0,2.2675736961451247,0.818710403535291,1,1.0,False,True,True
+Q361140,Albert Sidney Johnston,https://www.wikidata.org/wiki/Q361140,178,1862,attacker,0.0,0.6040082619888643,-0.5041674023513655,1,1.0,False,True,True
+Q34836,Ulysses S. Grant,https://www.wikidata.org/wiki/Q34836,178,1862,defender,1.0,1.6556064923801264,0.5041674023513655,1,1.0,False,True,True
+Q216124,Stonewall Jackson,https://www.wikidata.org/wiki/Q216124,179,1862,attacker,1.0,15.051740357478833,2.71149362287997,1,1.0,False,True,True
+Q6254485,John Reese Kenly,https://www.wikidata.org/wiki/Q6254485,179,1862,defender,0.0,0.0664375,-2.71149362287997,1,1.0,False,True,True
+Q216124,Stonewall Jackson,https://www.wikidata.org/wiki/Q216124,180,1862,attacker,1.0,2.2857142857142856,0.8266785731844679,1,1.0,False,True,True
+Q714106,Nathaniel P. Banks,https://www.wikidata.org/wiki/Q714106,180,1862,defender,0.0,0.4375,-0.8266785731844679,1,1.0,False,True,True
+Q169011,John C. Frémont,https://www.wikidata.org/wiki/Q169011,181,1862,attacker,0.0,2.1,0.7419373447293773,1,1.0,False,True,True
+Q431200,Richard S. Ewell,https://www.wikidata.org/wiki/Q431200,181,1862,defender,1.0,0.47619047619047616,-0.7419373447293773,1,1.0,False,True,True
+Q216124,Stonewall Jackson,https://www.wikidata.org/wiki/Q216124,182,1862,attacker,1.0,5.0,1.6094379124341003,1,1.0,False,True,True
+Q5384999,Erastus B. Tyler,https://www.wikidata.org/wiki/Q5384999,182,1862,defender,0.0,0.2,-1.6094379124341003,1,1.0,False,True,True
+Q1556831,Gustavus Woodson Smith,https://www.wikidata.org/wiki/Q1556831,183,1862,attacker,0.0,1.0004545780797665,0.00045447479045200573,2,0.5,True,True,True
+Q439669,Joseph E. Johnston,https://www.wikidata.org/wiki/Q439669,183,1862,attacker,0.0,1.0004545780797665,0.00045447479045200573,2,0.5,True,True,True
+Q310192,George Brinton McClellan,https://www.wikidata.org/wiki/Q310192,183,1862,defender,1.0,0.9995456284675722,-0.0004544747904520403,1,1.0,False,True,True
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,184,1862,attacker,0.0,1.0752990851513018,0.07259884162936506,1,1.0,False,True,True
+Q1421282,Fitz John Porter,https://www.wikidata.org/wiki/Q1421282,184,1862,defender,1.0,0.9299738219895289,-0.07259884162936502,1,1.0,False,True,True
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,185,1862,attacker,0.0,1.666510785058748,0.5107320904271331,1,1.0,False,True,True
+Q1421282,Fitz John Porter,https://www.wikidata.org/wiki/Q1421282,185,1862,defender,1.0,0.6000561226279421,-0.5107320904271331,1,1.0,False,True,True
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,186,1862,attacker,0.0,1.0408302837602736,0.04001874441110916,1,1.0,False,True,True
+Q1421282,Fitz John Porter,https://www.wikidata.org/wiki/Q1421282,186,1862,defender,1.0,0.9607714298888734,-0.040018744411109176,3,0.3333333333333333,True,True,True
+Q1594218,Samuel P. Heintzelman,https://www.wikidata.org/wiki/Q1594218,186,1862,defender,1.0,0.9607714298888734,-0.040018744411109176,3,0.3333333333333333,True,True,True
+Q887218,Edwin Vose Sumner,https://www.wikidata.org/wiki/Q887218,186,1862,defender,1.0,0.9607714298888734,-0.040018744411109176,3,0.3333333333333333,True,True,True
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,187,1862,attacker,0.0,1.0456895896175002,0.04467656215303626,1,1.0,False,True,True
+Q310192,George Brinton McClellan,https://www.wikidata.org/wiki/Q310192,187,1862,defender,1.0,0.9563067376101421,-0.044676562153036316,1,1.0,False,True,True
+Q714106,Nathaniel P. Banks,https://www.wikidata.org/wiki/Q714106,188,1862,attacker,0.0,0.4766144349477683,-0.7410474274329494,1,1.0,False,True,True
+Q216124,Stonewall Jackson,https://www.wikidata.org/wiki/Q216124,188,1862,defender,1.0,2.09813200498132,0.7410474274329493,1,1.0,False,True,True
+Q465291,John Pope,https://www.wikidata.org/wiki/Q465291,189,1862,attacker,0.0,1.5598738846415399,0.4446049748149597,1,1.0,False,True,True
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,189,1862,defender,1.0,0.6410774677658,-0.4446049748149597,1,1.0,False,True,True
+Q310192,George Brinton McClellan,https://www.wikidata.org/wiki/Q310192,190,1862,attacker,1.0,1.595339457763836,0.4670865397767516,1,1.0,False,True,True
+Q1161058,Daniel Harvey Hill,https://www.wikidata.org/wiki/Q1161058,190,1862,defender,0.0,0.6268258426966292,-0.4670865397767515,1,1.0,False,True,True
+Q310192,George Brinton McClellan,https://www.wikidata.org/wiki/Q310192,191,1862,attacker,0.0,1.9565217391304348,0.6711682738411701,1,1.0,False,True,True
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,191,1862,defender,1.0,0.5111111111111111,-0.6711682738411702,1,1.0,False,True,True
+Q541708,William Rosecrans,https://www.wikidata.org/wiki/Q541708,192,1862,attacker,0.0,1.0403366907835627,0.039544401898467654,1,1.0,False,True,True
+Q1246956,Earl Van Dorn,https://www.wikidata.org/wiki/Q1246956,192,1862,defender,1.0,0.9612272727272727,-0.039544401898467633,1,1.0,False,True,True
+Q724339,Don Carlos Buell,https://www.wikidata.org/wiki/Q724339,193,1862,attacker,0.5,2.30875,0.8367062525313126,1,1.0,False,True,True
+Q380562,Braxton Bragg,https://www.wikidata.org/wiki/Q380562,193,1862,defender,0.5,0.4331348132106118,-0.8367062525313126,1,1.0,False,True,True
+Q355444,Ambrose Burnside,https://www.wikidata.org/wiki/Q355444,194,1862,attacker,0.0,1.4622260231457853,0.3799599479733839,1,1.0,False,True,True
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,194,1862,defender,1.0,0.6838887997962398,-0.37995994797338395,1,1.0,False,True,True
+Q380562,Braxton Bragg,https://www.wikidata.org/wiki/Q380562,195,1863,attacker,0.5,0.8389371980676329,-0.17561942863286992,1,1.0,False,True,True
+Q541708,William Rosecrans,https://www.wikidata.org/wiki/Q541708,195,1863,defender,0.5,1.1919843372106413,0.17561942863286986,1,1.0,False,True,True
+Q315597,Joseph Hooker,https://www.wikidata.org/wiki/Q315597,196,1863,attacker,0.0,1.8557445969913946,0.6182860155153329,1,1.0,False,True,True
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,196,1863,defender,1.0,0.5388672566371682,-0.6182860155153329,1,1.0,False,True,True
+Q34836,Ulysses S. Grant,https://www.wikidata.org/wiki/Q34836,197,1863,attacker,1.0,1.46865,0.384343611486053,1,1.0,False,True,True
+Q731456,John C. Pemberton,https://www.wikidata.org/wiki/Q731456,197,1863,defender,0.0,0.6808974228032547,-0.38434361148605295,1,1.0,False,True,True
+Q2520510,Alfred Pleasonton,https://www.wikidata.org/wiki/Q2520510,198,1863,attacker,1.0,1.2,0.1823215567939546,1,1.0,False,True,True
+Q313583,J. E. B. Stuart,https://www.wikidata.org/wiki/Q313583,198,1863,defender,0.0,0.8333333333333334,-0.1823215567939546,1,1.0,False,True,True
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,199,1863,attacker,0.0,0.9011273997766812,-0.1041086331712678,1,1.0,False,True,True
+Q297121,George Meade,https://www.wikidata.org/wiki/Q297121,199,1863,defender,1.0,1.1097210008793668,0.10410863317126774,1,1.0,False,True,True
+Q380562,Braxton Bragg,https://www.wikidata.org/wiki/Q380562,200,1863,attacker,1.0,1.1391913709594312,0.13031868699751079,1,1.0,False,True,True
+Q541708,William Rosecrans,https://www.wikidata.org/wiki/Q541708,200,1863,defender,0.0,0.8778156379097186,-0.13031868699751076,1,1.0,False,True,True
+Q34836,Ulysses S. Grant,https://www.wikidata.org/wiki/Q34836,201,1863,attacker,1.0,1.525,0.4219944100593749,1,1.0,False,True,True
+Q380562,Braxton Bragg,https://www.wikidata.org/wiki/Q380562,201,1863,defender,0.0,0.6557377049180328,-0.4219944100593748,1,1.0,False,True,True
+Q34836,Ulysses S. Grant,https://www.wikidata.org/wiki/Q34836,202,1864,attacker,0.0,1.6697255223269152,0.5126592550323512,1,1.0,False,True,True
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,202,1864,defender,1.0,0.5989008292850483,-0.5126592550323512,1,1.0,False,True,True
+Q34836,Ulysses S. Grant,https://www.wikidata.org/wiki/Q34836,203,1864,attacker,0.0,1.8,0.5877866649021191,1,1.0,False,True,True
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,203,1864,defender,1.0,0.5555555555555556,-0.587786664902119,1,1.0,False,True,True
+Q273212,John C. Breckinridge,https://www.wikidata.org/wiki/Q273212,204,1864,attacker,1.0,0.970873786407767,-0.02955880224154439,1,1.0,False,True,True
+Q63190,Franz Sigel,https://www.wikidata.org/wiki/Q63190,204,1864,defender,0.0,1.03,0.02955880224154443,1,1.0,False,True,True
+Q34836,Ulysses S. Grant,https://www.wikidata.org/wiki/Q34836,205,1864,attacker,0.0,1.8289322033898305,0.6037323011382373,1,1.0,False,True,True
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,205,1864,defender,1.0,0.5467671235415682,-0.6037323011382373,1,1.0,False,True,True
+Q188936,William Tecumseh Sherman,https://www.wikidata.org/wiki/Q188936,206,1864,attacker,0.0,0.9149608075339762,-0.0888740479201884,1,1.0,False,True,True
+Q439669,Joseph E. Johnston,https://www.wikidata.org/wiki/Q439669,206,1864,defender,1.0,1.0929429892141755,0.08887404792018834,1,1.0,False,True,True
+Q553533,John Bell Hood,https://www.wikidata.org/wiki/Q553533,207,1864,attacker,0.0,0.9351010477183574,-0.06710068310680323,1,1.0,False,True,True
+Q740330,George Henry Thomas,https://www.wikidata.org/wiki/Q740330,207,1864,defender,1.0,1.0694031435853866,0.06710068310680325,1,1.0,False,True,True
+Q553533,John Bell Hood,https://www.wikidata.org/wiki/Q553533,208,1864,attacker,0.0,1.2118646848443089,0.19216023524616338,1,1.0,False,True,True
+Q1354905,James B. McPherson,https://www.wikidata.org/wiki/Q1354905,208,1864,defender,1.0,0.8251746358368982,-0.19216023524616338,1,1.0,False,True,True
+Q817488,Benjamin Franklin Butler,https://www.wikidata.org/wiki/Q817488,209,1864,attacker,0.0,1.5373141521482445,0.4300368367408164,1,1.0,False,True,True
+Q313976,P. G. T. Beauregard,https://www.wikidata.org/wiki/Q313976,209,1864,defender,1.0,0.6504851325297428,-0.43003683674081633,1,1.0,False,True,True
+Q1460144,Gouverneur Kemble Warren,https://www.wikidata.org/wiki/Q1460144,210,1864,attacker,1.0,1.3720835869344694,0.31633045086956213,1,1.0,False,True,True
+Q358391,Ambrose Powell Hill,https://www.wikidata.org/wiki/Q358391,210,1864,defender,0.0,0.7288185716398049,-0.3163304508695621,1,1.0,False,True,True
+Q355452,Philip Sheridan,https://www.wikidata.org/wiki/Q355452,211,1864,attacker,1.0,2.204934806759048,0.790697942366054,1,1.0,False,True,True
+Q257497,Jubal Early,https://www.wikidata.org/wiki/Q257497,211,1864,defender,0.0,0.4535281482856461,-0.790697942366054,1,1.0,False,True,True
+Q257497,Jubal Early,https://www.wikidata.org/wiki/Q257497,212,1864,attacker,0.0,0.5971650069739531,-0.5155618101879955,1,1.0,False,True,True
+Q355452,Philip Sheridan,https://www.wikidata.org/wiki/Q355452,212,1864,defender,1.0,1.6745790331341661,0.5155618101879955,1,1.0,False,True,True
+Q553533,John Bell Hood,https://www.wikidata.org/wiki/Q553533,213,1864,attacker,0.0,0.9627044632950356,-0.03800880598268779,1,1.0,False,True,True
+Q996047,John Schofield,https://www.wikidata.org/wiki/Q996047,213,1864,defender,1.0,1.0387403799680262,0.03800880598268772,1,1.0,False,True,True
+Q740330,George Henry Thomas,https://www.wikidata.org/wiki/Q740330,214,1864,attacker,1.0,2.1447408109622095,0.7630187110287063,1,1.0,False,True,True
+Q553533,John Bell Hood,https://www.wikidata.org/wiki/Q553533,214,1864,defender,0.0,0.4662568058987805,-0.7630187110287063,1,1.0,False,True,True
+Q439669,Joseph E. Johnston,https://www.wikidata.org/wiki/Q439669,215,1865,attacker,0.0,0.45,-0.7985076962177716,1,1.0,False,True,True
+Q188936,William Tecumseh Sherman,https://www.wikidata.org/wiki/Q188936,215,1865,defender,1.0,2.2222222222222223,0.7985076962177716,1,1.0,False,True,True
+Q355452,Philip Sheridan,https://www.wikidata.org/wiki/Q355452,216,1865,attacker,0.5,2.258961557663505,0.8149052199278346,1,1.0,False,True,True
+Q454069,George Pickett,https://www.wikidata.org/wiki/Q454069,216,1865,defender,0.5,0.442681282736977,-0.8149052199278347,1,1.0,False,True,True
+Q355452,Philip Sheridan,https://www.wikidata.org/wiki/Q355452,217,1865,attacker,1.0,3.0,1.0986122886681098,1,1.0,False,True,True
+Q454069,George Pickett,https://www.wikidata.org/wiki/Q454069,217,1865,defender,0.0,0.3333333333333333,-1.0986122886681098,1,1.0,False,True,True
+Q3806582,James H. Wilson,https://www.wikidata.org/wiki/Q3806582,218,1865,attacker,1.0,1.9285714285714286,0.6567795363890705,1,1.0,False,True,True
+Q366102,Nathan Bedford Forrest,https://www.wikidata.org/wiki/Q366102,218,1865,defender,0.0,0.5185185185185185,-0.6567795363890705,1,1.0,False,True,True
+Q2744270,Horatio Wright,https://www.wikidata.org/wiki/Q2744270,219,1865,attacker,1.0,1.4285714285714286,0.3566749439387324,2,0.5,True,True,True
+Q355452,Philip Sheridan,https://www.wikidata.org/wiki/Q355452,219,1865,attacker,1.0,1.4285714285714286,0.3566749439387324,2,0.5,True,True,True
+Q1344911,Richard H. Anderson,https://www.wikidata.org/wiki/Q1344911,219,1865,defender,0.0,0.7,-0.35667494393873245,2,0.5,True,True,True
+Q431200,Richard S. Ewell,https://www.wikidata.org/wiki/Q431200,219,1865,defender,0.0,0.7,-0.35667494393873245,2,0.5,True,True,True
+Q58600,"Frederick III, German Emperor",https://www.wikidata.org/wiki/Q58600,220,1870,attacker,1.0,8.5,2.1400661634962708,1,1.0,False,True,True
+Q318402,Abel Douay,https://www.wikidata.org/wiki/Q318402,220,1870,defender,0.0,0.11764705882352941,-2.1400661634962708,1,1.0,False,True,True
+Q58600,"Frederick III, German Emperor",https://www.wikidata.org/wiki/Q58600,221,1870,attacker,1.0,2.0,0.6931471805599453,1,1.0,False,True,True
+Q158838,Patrice de MacMahon,https://www.wikidata.org/wiki/Q158838,221,1870,defender,0.0,0.5,-0.6931471805599453,1,1.0,False,True,True
+Q61474,Karl Friedrich von Steinmetz,https://www.wikidata.org/wiki/Q61474,222,1870,attacker,1.0,1.5,0.4054651081081644,1,1.0,False,True,True
+Q573644,Charles Auguste Frossard,https://www.wikidata.org/wiki/Q573644,222,1870,defender,0.0,0.6666666666666666,-0.40546510810816444,1,1.0,False,True,True
+Q44205,Helmuth von Moltke the Elder,https://www.wikidata.org/wiki/Q44205,223,1870,attacker,1.0,0.5575221238938053,-0.5842530923208079,1,1.0,False,True,True
+Q81518,François Achille Bazaine,https://www.wikidata.org/wiki/Q81518,223,1870,defender,0.0,1.7936507936507937,0.5842530923208079,1,1.0,False,True,True
+Q44205,Helmuth von Moltke the Elder,https://www.wikidata.org/wiki/Q44205,224,1870,attacker,1.0,1.654867256637168,0.503720798142246,1,1.0,False,True,True
+Q81518,François Achille Bazaine,https://www.wikidata.org/wiki/Q81518,224,1870,defender,0.0,0.6042780748663102,-0.5037207981422459,1,1.0,False,True,True
+Q44205,Helmuth von Moltke the Elder,https://www.wikidata.org/wiki/Q44205,225,1870,attacker,1.0,1.6666666666666667,0.5108256237659907,1,1.0,False,True,True
+Q158838,Patrice de MacMahon,https://www.wikidata.org/wiki/Q158838,225,1870,defender,0.0,0.6,-0.5108256237659907,1,1.0,False,True,True
+Q567331,Louis d'Aurelle de Paladines,https://www.wikidata.org/wiki/Q567331,226,1870,attacker,1.0,3.0,1.0986122886681098,1,1.0,False,True,True
+Q76454,Ludwig Freiherr von und zu der Tann-Rathsamhausen,https://www.wikidata.org/wiki/Q76454,226,1870,defender,0.0,0.3333333333333333,-1.0986122886681098,1,1.0,False,True,True
+Q60505,Prince Friedrich Karl of Prussia,https://www.wikidata.org/wiki/Q60505,227,1870,attacker,1.0,0.7413793103448276,-0.2992428948528569,1,1.0,False,True,True
+Q567331,Louis d'Aurelle de Paladines,https://www.wikidata.org/wiki/Q567331,227,1870,defender,0.0,1.3488372093023255,0.2992428948528569,1,1.0,False,True,True
+Q60505,Prince Friedrich Karl of Prussia,https://www.wikidata.org/wiki/Q60505,228,1871,attacker,1.0,0.8181818181818182,-0.2006706954621511,1,1.0,False,True,True
+Q239760,Antoine Chanzy,https://www.wikidata.org/wiki/Q239760,228,1871,defender,0.0,1.222222222222222,0.20067069546215105,1,1.0,False,True,True
+Q249976,Charles Denis Bourbaki,https://www.wikidata.org/wiki/Q249976,229,1871,attacker,0.0,2.75,1.0116009116784799,1,1.0,False,True,True
+Q64634,August von Werder,https://www.wikidata.org/wiki/Q64634,229,1871,defender,1.0,0.36363636363636365,-1.0116009116784799,1,1.0,False,True,True
+Q1477522,Ntshingwayo Khoza,https://www.wikidata.org/wiki/Q1477522,230,1879,attacker,1.0,11.11111111111111,2.407945608651872,2,0.5,True,True,True
+unlinked_mavumengwana,Mavumengwana,,230,1879,attacker,1.0,11.11111111111111,2.407945608651872,2,0.5,True,True,True
+Q5727281,Henry Pulleine,https://www.wikidata.org/wiki/Q5727281,230,1879,defender,0.0,0.09,-2.4079456086518722,1,1.0,False,True,True
+Q380403,Cetshwayo kaMpande,https://www.wikidata.org/wiki/Q380403,231,1879,attacker,0.0,3.761519653940192,1.3248230390317897,1,1.0,False,True,True
+Q336300,"Frederic Thesiger, 2nd Baron Chelmsford",https://www.wikidata.org/wiki/Q336300,231,1879,defender,1.0,0.26585,-1.3248230390317897,1,1.0,False,True,True
+Q13035631,Nicolas Smit,https://www.wikidata.org/wiki/Q13035631,232,1881,attacker,1.0,3.4285714285714284,1.2321436812926323,1,1.0,False,True,True
+Q679286,George Pomeroy Colley,https://www.wikidata.org/wiki/Q679286,232,1881,defender,0.0,0.2916666666666667,-1.2321436812926323,1,1.0,False,True,True
+Q336077,"Garnet Wolseley, 1st Viscount Wolseley",https://www.wikidata.org/wiki/Q336077,233,1882,attacker,1.0,0.87005,-0.1392045977205497,1,1.0,False,True,True
+Q365919,Ahmed ‘Urabi,https://www.wikidata.org/wiki/Q365919,233,1882,defender,0.0,1.1493592322280328,0.13920459772054963,1,1.0,False,True,True
+Q307678,Abdallahi ibn Muhammad,https://www.wikidata.org/wiki/Q307678,234,1898,attacker,0.0,2.131782945736434,0.7569586933048991,1,1.0,False,True,True
+Q216129,"Horatio Kitchener, 1st Earl Kitchener",https://www.wikidata.org/wiki/Q216129,234,1898,defender,1.0,0.4690909090909091,-0.7569586933048992,1,1.0,False,True,True
+Q244748,Menilek II,https://www.wikidata.org/wiki/Q244748,235,1896,attacker,1.0,5.925633302059158,1.7792875677327347,1,1.0,False,True,True
+Q733360,Oreste Baratieri,https://www.wikidata.org/wiki/Q733360,235,1896,defender,0.0,0.16875833333333334,-1.7792875677327347,1,1.0,False,True,True
+Q336745,"Paul Methuen, 3rd Baron Methuen",https://www.wikidata.org/wiki/Q336745,236,1899,attacker,1.0,2.2857142857142856,0.8266785731844679,1,1.0,False,True,True
+Q380938,Koos de la Rey,https://www.wikidata.org/wiki/Q380938,236,1899,defender,0.0,0.4375,-0.8266785731844679,2,0.5,True,True,True
+Q591879,Piet Cronjé,https://www.wikidata.org/wiki/Q591879,236,1899,defender,0.0,0.4375,-0.8266785731844679,2,0.5,True,True,True
+Q336745,"Paul Methuen, 3rd Baron Methuen",https://www.wikidata.org/wiki/Q336745,237,1899,attacker,0.0,1.6666666666666667,0.5108256237659907,1,1.0,False,True,True
+Q591879,Piet Cronjé,https://www.wikidata.org/wiki/Q591879,237,1899,defender,1.0,0.6,-0.5108256237659907,1,1.0,False,True,True
+Q726293,Redvers Buller,https://www.wikidata.org/wiki/Q726293,238,1899,attacker,0.0,2.4383636363636363,0.8913271734903778,1,1.0,False,True,True
+Q159397,Louis Botha,https://www.wikidata.org/wiki/Q159397,238,1899,defender,1.0,0.41011110282603835,-0.8913271734903778,1,1.0,False,True,True
+Q726293,Redvers Buller,https://www.wikidata.org/wiki/Q726293,239,1900,attacker,0.0,4.8,1.5686159179138452,1,1.0,False,True,True
+Q469797,Piet Joubert,https://www.wikidata.org/wiki/Q469797,239,1900,defender,1.0,0.20833333333333334,-1.5686159179138452,1,1.0,False,True,True
+Q335008,"Frederick Roberts, 1st Earl Roberts",https://www.wikidata.org/wiki/Q335008,240,1900,attacker,0.5,3.75,1.3217558399823195,1,1.0,False,True,True
+Q591879,Piet Cronjé,https://www.wikidata.org/wiki/Q591879,240,1900,defender,0.5,0.26666666666666666,-1.3217558399823195,1,1.0,False,True,True
+Q582285,William Rufus Shafter,https://www.wikidata.org/wiki/Q582285,241,1898,attacker,1.0,9.462939698492463,2.2473830851600733,1,1.0,False,True,True
+Q4796482,Arsenio Linares y Pombo,https://www.wikidata.org/wiki/Q4796482,241,1898,defender,0.0,0.1056754065715234,-2.2473830851600733,1,1.0,False,True,True
+Q1319672,Kuroki Tamemoto,https://www.wikidata.org/wiki/Q1319672,242,1904,attacker,1.0,3.111111111111111,1.1349799328389845,1,1.0,False,True,True
+Q887944,Mikhail Zasulich,https://www.wikidata.org/wiki/Q887944,242,1904,defender,0.0,0.3214285714285714,-1.1349799328389847,1,1.0,False,True,True
+Q968012,Oku Yasukata,https://www.wikidata.org/wiki/Q968012,243,1904,attacker,1.0,0.9473684210526315,-0.05406722127027582,1,1.0,False,True,True
+Q444008,Georg von Stackelberg,https://www.wikidata.org/wiki/Q444008,243,1904,defender,0.0,1.0555555555555556,0.05406722127027579,1,1.0,False,True,True
+Q359819,Ōyama Iwao,https://www.wikidata.org/wiki/Q359819,244,1904,attacker,1.0,0.9,-0.10536051565782628,1,1.0,False,True,True
+Q527156,Alexei Kuropatkin,https://www.wikidata.org/wiki/Q527156,244,1904,defender,0.0,1.1111111111111112,0.10536051565782635,1,1.0,False,True,True
+Q527156,Alexei Kuropatkin,https://www.wikidata.org/wiki/Q527156,245,1904,attacker,0.0,1.4482758620689655,0.37037378829689427,1,1.0,False,True,True
+Q359819,Ōyama Iwao,https://www.wikidata.org/wiki/Q359819,245,1904,defender,1.0,0.6904761904761905,-0.37037378829689427,1,1.0,False,True,True
+Q2995312,Oskar Gripenberg,https://www.wikidata.org/wiki/Q2995312,246,1905,attacker,0.0,1.45,0.371563556432483,1,1.0,False,True,True
+Q359819,Ōyama Iwao,https://www.wikidata.org/wiki/Q359819,246,1905,defender,1.0,0.6896551724137931,-0.37156355643248296,1,1.0,False,True,True
+Q359819,Ōyama Iwao,https://www.wikidata.org/wiki/Q359819,247,1905,attacker,1.0,1.0129032258064516,0.012820688429061469,1,1.0,False,True,True
+Q527156,Alexei Kuropatkin,https://www.wikidata.org/wiki/Q527156,247,1905,defender,0.0,0.9872611464968153,-0.012820688429061434,1,1.0,False,True,True
+Q313133,Radomir Putnik,https://www.wikidata.org/wiki/Q313133,248,1912,attacker,1.0,0.9363636363636364,-0.06575137756278042,1,1.0,False,True,True
+Q27883,Zeki Kolaç,https://www.wikidata.org/wiki/Q27883,248,1912,defender,0.0,1.0679611650485437,0.06575137756278043,1,1.0,False,True,True
+Q2620533,Radko Dimitriev,https://www.wikidata.org/wiki/Q2620533,249,1912,attacker,1.0,1.2727272727272727,0.24116205681688804,1,1.0,False,True,True
+Q3656768,Abdullah Kölemen,https://www.wikidata.org/wiki/Q3656768,249,1912,defender,0.0,0.7857142857142857,-0.2411620568168881,1,1.0,False,True,True
+Q313133,Radomir Putnik,https://www.wikidata.org/wiki/Q313133,250,1912,attacker,1.0,2.5,0.9162907318741551,1,1.0,False,True,True
+Q313133,Radomir Putnik,https://www.wikidata.org/wiki/Q313133,251,1912,attacker,1.0,1.3333333333333333,0.28768207245178085,1,1.0,False,True,True
+unlinked_kara_said_pasha,Kara Said Pasha,,251,1912,defender,0.0,0.75,-0.2876820724517809,1,1.0,False,True,True
+Q7035541,Nikola Ivanov,https://www.wikidata.org/wiki/Q7035541,252,1913,attacker,1.0,2.026666666666667,0.706392407309966,1,1.0,False,True,True
+Q4548295,Mehmed Şükrü Paşa,https://www.wikidata.org/wiki/Q4548295,252,1913,defender,0.0,0.4934210526315789,-0.706392407309966,1,1.0,False,True,True
+Q885,Józef Piłsudski,https://www.wikidata.org/wiki/Q885,253,1920,attacker,1.0,0.8,-0.2231435513142097,1,1.0,False,True,True
+Q142141,Mikhail Tukhachevsky,https://www.wikidata.org/wiki/Q142141,253,1920,defender,0.0,1.25,0.22314355131420976,1,1.0,False,True,True
+Q885,Józef Piłsudski,https://www.wikidata.org/wiki/Q885,254,1920,attacker,1.0,0.7373271889400922,-0.30472353830663257,1,1.0,False,True,True
+Q142141,Mikhail Tukhachevsky,https://www.wikidata.org/wiki/Q142141,254,1920,defender,0.0,1.35625,0.3047235383066326,1,1.0,False,True,True
+Q165220,Mario Roatta,https://www.wikidata.org/wiki/Q165220,255,1937,attacker,0.0,0.52,-0.6539264674066639,1,1.0,False,True,True
+Q1659005,José Miaja,https://www.wikidata.org/wiki/Q1659005,255,1937,defender,1.0,1.923076923076923,0.6539264674066639,1,1.0,False,True,True
+Q571045,Kōtoku Satō,https://www.wikidata.org/wiki/Q571045,256,1938,attacker,1.0,0.9657534246575342,-0.03484673133016819,1,1.0,False,True,True
+Q4148253,Kuzma Grebennik,https://www.wikidata.org/wiki/Q4148253,256,1938,defender,0.0,1.0354609929078014,0.0348467313301681,1,1.0,False,True,True
+Q48129,Vasily Blyukher,https://www.wikidata.org/wiki/Q48129,257,1938,attacker,0.0,1.3289036544850499,0.2843542823591063,1,1.0,False,True,True
+Q11042064,Suetaka Kamezou,https://www.wikidata.org/wiki/Q11042064,257,1938,defender,1.0,0.7525,-0.2843542823591063,1,1.0,False,True,True
+Q48129,Vasily Blyukher,https://www.wikidata.org/wiki/Q48129,258,1938,attacker,0.0,2.5,0.9162907318741551,1,1.0,False,True,True
+Q11042064,Suetaka Kamezou,https://www.wikidata.org/wiki/Q11042064,258,1938,defender,1.0,0.4,-0.916290731874155,1,1.0,False,True,True
+Q112240171,Takemitsu Yamagata,https://www.wikidata.org/wiki/Q112240171,259,1939,attacker,0.5,1.0586319218241043,0.056977434742540356,1,1.0,False,True,True
+unlinked_bykov,Bykov,,259,1939,defender,0.5,0.9446153846153846,-0.056977434742540314,1,1.0,False,True,True
+Q124617,Georgy Zhukov,https://www.wikidata.org/wiki/Q124617,260,1939,attacker,1.0,1.9,0.6418538861723947,1,1.0,False,True,True
+Q11618991,Rippei Ogisu,https://www.wikidata.org/wiki/Q11618991,260,1939,defender,0.0,0.5263157894736842,-0.6418538861723948,1,1.0,False,True,True
+Q442464,Hjalmar Siilasvuo,https://www.wikidata.org/wiki/Q442464,261,1939,attacker,1.0,0.3004607064165053,-1.2024382942339844,1,1.0,False,True,True
+Q502124,Andrey Zelentsov,https://www.wikidata.org/wiki/Q502124,261,1939,defender,0.0,3.328222222222222,1.2024382942339844,1,1.0,False,True,True
+Q207958,Joseph Joffre,https://www.wikidata.org/wiki/Q207958,262,1914,attacker,0.0,1.3246376811594203,0.2811389738628449,1,1.0,False,True,True
+Q57130,Helmuth von Moltke the Younger,https://www.wikidata.org/wiki/Q57130,262,1914,defender,1.0,0.7549234135667396,-0.2811389738628449,1,1.0,False,True,True
+Q57130,Helmuth von Moltke the Younger,https://www.wikidata.org/wiki/Q57130,263,1914,attacker,1.0,0.875,-0.13353139262452263,1,1.0,False,True,True
+Q207958,Joseph Joffre,https://www.wikidata.org/wiki/Q207958,263,1914,defender,0.0,1.1428571428571428,0.13353139262452257,1,1.0,False,True,True
+Q207958,Joseph Joffre,https://www.wikidata.org/wiki/Q207958,264,1914,attacker,0.0,0.9,-0.10536051565782628,1,1.0,False,True,True
+Q57130,Helmuth von Moltke the Younger,https://www.wikidata.org/wiki/Q57130,264,1914,defender,1.0,1.1111111111111112,0.10536051565782635,1,1.0,False,True,True
+Q61030,Karl von Bülow,https://www.wikidata.org/wiki/Q61030,265,1914,attacker,1.0,1.7322834645669292,0.5494404598937703,1,1.0,False,True,True
+Q725621,Charles Lanrezac,https://www.wikidata.org/wiki/Q725621,265,1914,defender,0.0,0.5772727272727273,-0.5494404598937702,1,1.0,False,True,True
+Q60252,Alexander von Kluck,https://www.wikidata.org/wiki/Q60252,266,1914,attacker,1.0,3.7142857142857144,1.3121863889661687,1,1.0,False,True,True
+Q335059,"John French, 1st Earl of Ypres",https://www.wikidata.org/wiki/Q335059,266,1914,defender,0.0,0.2692307692307692,-1.3121863889661687,1,1.0,False,True,True
+Q60252,Alexander von Kluck,https://www.wikidata.org/wiki/Q60252,267,1914,attacker,1.0,6.25,1.8325814637483102,1,1.0,False,True,True
+Q335059,"John French, 1st Earl of Ypres",https://www.wikidata.org/wiki/Q335059,267,1914,defender,0.0,0.16,-1.8325814637483102,1,1.0,False,True,True
+Q61030,Karl von Bülow,https://www.wikidata.org/wiki/Q61030,268,1914,attacker,0.5,1.3,0.26236426446749106,1,1.0,False,True,True
+Q725621,Charles Lanrezac,https://www.wikidata.org/wiki/Q725621,268,1914,defender,0.5,0.7692307692307692,-0.2623642644674911,1,1.0,False,True,True
+Q57130,Helmuth von Moltke the Younger,https://www.wikidata.org/wiki/Q57130,269,1914,attacker,0.0,1.2681159420289856,0.2375322887663094,1,1.0,False,True,True
+Q207958,Joseph Joffre,https://www.wikidata.org/wiki/Q207958,269,1914,defender,1.0,0.7885714285714285,-0.23753228876630947,1,1.0,False,True,True
+Q81042,Michel-Joseph Maunoury,https://www.wikidata.org/wiki/Q81042,270,1914,attacker,0.5,2.2222222222222223,0.7985076962177716,1,1.0,False,True,True
+Q78160,Hans von Gronau,https://www.wikidata.org/wiki/Q78160,270,1914,defender,0.5,0.44999999999999996,-0.7985076962177717,1,1.0,False,True,True
+Q81042,Michel-Joseph Maunoury,https://www.wikidata.org/wiki/Q81042,271,1914,attacker,0.5,1.2611464968152866,0.23202122534622713,1,1.0,False,True,True
+Q60252,Alexander von Kluck,https://www.wikidata.org/wiki/Q60252,271,1914,defender,0.5,0.7929292929292929,-0.23202122534622718,1,1.0,False,True,True
+Q360859,Louis Franchet d'Espèrey,https://www.wikidata.org/wiki/Q360859,272,1914,attacker,1.0,2.768292682926829,1.0182307702171496,1,1.0,False,True,True
+Q61030,Karl von Bülow,https://www.wikidata.org/wiki/Q61030,272,1914,defender,0.0,0.3612334801762115,-1.0182307702171496,1,1.0,False,True,True
+Q335059,"John French, 1st Earl of Ypres",https://www.wikidata.org/wiki/Q335059,273,1914,attacker,1.0,6.923076923076923,1.9348603128687283,1,1.0,False,True,True
+Q60252,Alexander von Kluck,https://www.wikidata.org/wiki/Q60252,273,1914,defender,0.0,0.14444444444444443,-1.9348603128687285,1,1.0,False,True,True
+Q67160,Max von Hausen,https://www.wikidata.org/wiki/Q67160,274,1914,attacker,0.0,0.7163120567375887,-0.33363937353690876,1,1.0,False,True,True
+Q192615,Ferdinand Foch,https://www.wikidata.org/wiki/Q192615,274,1914,defender,1.0,1.396039603960396,0.33363937353690876,1,1.0,False,True,True
+Q60504,"Albrecht, Duke of Württemberg",https://www.wikidata.org/wiki/Q60504,275,1914,attacker,0.0,0.6647058823529411,-0.40841061833792125,1,1.0,False,True,True
+Q1224806,Fernand de Langle de Cary,https://www.wikidata.org/wiki/Q1224806,275,1914,defender,1.0,1.504424778761062,0.40841061833792125,1,1.0,False,True,True
+Q57621,"Wilhelm, German Crown Prince",https://www.wikidata.org/wiki/Q57621,276,1914,attacker,0.0,0.7888888888888889,-0.23712979328894968,1,1.0,False,True,True
+Q176522,Maurice Sarrail,https://www.wikidata.org/wiki/Q176522,276,1914,defender,1.0,1.267605633802817,0.2371297932889497,1,1.0,False,True,True
+Q207958,Joseph Joffre,https://www.wikidata.org/wiki/Q207958,277,1914,attacker,0.0,1.1827586206896552,0.16784952418542023,1,1.0,False,True,True
+Q57153,Erich von Falkenhayn,https://www.wikidata.org/wiki/Q57153,277,1914,defender,1.0,0.8454810495626822,-0.1678495241854202,1,1.0,False,True,True
+Q4012,Paul von Rennenkampf,https://www.wikidata.org/wiki/Q4012,278,1914,attacker,0.0,1.25,0.22314355131420976,1,1.0,False,True,True
+Q63715,Hermann von François,https://www.wikidata.org/wiki/Q63715,278,1914,defender,1.0,0.8,-0.2231435513142097,1,1.0,False,True,True
+Q61022,Maximilian von Prittwitz,https://www.wikidata.org/wiki/Q61022,279,1914,attacker,0.5,0.8,-0.2231435513142097,1,1.0,False,True,True
+Q4012,Paul von Rennenkampf,https://www.wikidata.org/wiki/Q4012,279,1914,defender,0.5,1.25,0.22314355131420976,1,1.0,False,True,True
+Q2667,Paul von Hindenburg,https://www.wikidata.org/wiki/Q2667,280,1914,attacker,1.0,1.16875,0.15593480162075968,1,1.0,False,True,True
+Q504378,Alexander Samsonov,https://www.wikidata.org/wiki/Q504378,280,1914,defender,0.0,0.8556149732620321,-0.15593480162075973,1,1.0,False,True,True
+Q2667,Paul von Hindenburg,https://www.wikidata.org/wiki/Q2667,281,1914,attacker,1.0,1.0571428571428572,0.055569851154810786,1,1.0,False,True,True
+Q4012,Paul von Rennenkampf,https://www.wikidata.org/wiki/Q4012,281,1914,defender,0.0,0.9459459459459459,-0.055569851154810765,1,1.0,False,True,True
+Q78781,Viktor Dankl von Krasnik,https://www.wikidata.org/wiki/Q78781,282,1914,attacker,1.0,1.3461538461538463,0.2972515234679317,1,1.0,False,True,True
+Q1985942,Anton von Saltza,https://www.wikidata.org/wiki/Q1985942,282,1914,defender,0.0,0.7428571428571428,-0.29725152346793177,1,1.0,False,True,True
+Q78790,Moritz von Auffenberg,https://www.wikidata.org/wiki/Q78790,283,1914,attacker,1.0,1.1538461538461537,0.14310084364067324,1,1.0,False,True,True
+Q1858607,Pavel Plehve,https://www.wikidata.org/wiki/Q1858607,283,1914,defender,0.0,0.8666666666666667,-0.1431008436406733,1,1.0,False,True,True
+Q3445409,Rudolf von Brudermann,https://www.wikidata.org/wiki/Q3445409,284,1914,attacker,0.0,0.5,-0.6931471805599453,1,1.0,False,True,True
+Q1190083,Nikolay Ivanov,https://www.wikidata.org/wiki/Q1190083,284,1914,defender,1.0,2.0,0.6931471805599453,1,1.0,False,True,True
+Q78521,Franz Conrad von Hötzendorf,https://www.wikidata.org/wiki/Q78521,285,1914,attacker,0.0,0.9615384615384616,-0.03922071315328127,1,1.0,False,True,True
+Q1190083,Nikolay Ivanov,https://www.wikidata.org/wiki/Q1190083,285,1914,defender,1.0,1.04,0.03922071315328133,1,1.0,False,True,True
+Q76909,August von Mackensen,https://www.wikidata.org/wiki/Q76909,286,1914,attacker,1.0,0.65,-0.4307829160924542,1,1.0,False,True,True
+Q160869,Grand Duke Nicholas Nikolaevich of Russia,https://www.wikidata.org/wiki/Q160869,286,1914,defender,0.0,1.5384615384615383,0.43078291609245417,1,1.0,False,True,True
+Q93364,Oskar Potiorek,https://www.wikidata.org/wiki/Q93364,287,1914,attacker,0.0,1.0,0.0,1,1.0,False,True,True
+Q313133,Radomir Putnik,https://www.wikidata.org/wiki/Q313133,287,1914,defender,1.0,1.0,0.0,1,1.0,False,True,True
+Q313133,Radomir Putnik,https://www.wikidata.org/wiki/Q313133,288,1914,attacker,1.0,0.6666666666666666,-0.40546510810816444,1,1.0,False,True,True
+Q93364,Oskar Potiorek,https://www.wikidata.org/wiki/Q93364,288,1914,defender,0.0,1.5,0.4054651081081644,1,1.0,False,True,True
+Q1224806,Fernand de Langle de Cary,https://www.wikidata.org/wiki/Q1224806,289,1915,attacker,0.0,1.9148321990143158,0.64962999425775,1,1.0,False,True,True
+Q67160,Max von Hausen,https://www.wikidata.org/wiki/Q67160,289,1915,defender,1.0,0.5222389724356853,-0.6496299942577501,1,1.0,False,True,True
+Q312564,"Douglas Haig, 1st Earl Haig",https://www.wikidata.org/wiki/Q312564,290,1915,attacker,0.0,2.175,0.7770286645406473,1,1.0,False,True,True
+Q44893,"Rupprecht, Crown Prince of Bavaria",https://www.wikidata.org/wiki/Q44893,290,1915,defender,1.0,0.4597701149425288,-0.7770286645406473,1,1.0,False,True,True
+Q60504,"Albrecht, Duke of Württemberg",https://www.wikidata.org/wiki/Q60504,291,1915,attacker,0.0,0.7894736842105263,-0.2363887780642304,1,1.0,False,True,True
+Q532574,Horace Smith-Dorrien,https://www.wikidata.org/wiki/Q532574,291,1915,defender,1.0,1.2666666666666666,0.23638877806423034,1,1.0,False,True,True
+Q312564,"Douglas Haig, 1st Earl Haig",https://www.wikidata.org/wiki/Q312564,292,1915,attacker,0.0,3.012166666666667,1.1026596426254467,1,1.0,False,True,True
+Q44893,"Rupprecht, Crown Prince of Bavaria",https://www.wikidata.org/wiki/Q44893,292,1915,defender,1.0,0.331986941846954,-1.1026596426254467,1,1.0,False,True,True
+Q312564,"Douglas Haig, 1st Earl Haig",https://www.wikidata.org/wiki/Q312564,293,1915,attacker,0.0,3.97916,1.3810707417446653,1,1.0,False,True,True
+Q44893,"Rupprecht, Crown Prince of Bavaria",https://www.wikidata.org/wiki/Q44893,293,1915,defender,1.0,0.2513093215653555,-1.3810707417446653,1,1.0,False,True,True
+Q2667,Paul von Hindenburg,https://www.wikidata.org/wiki/Q2667,294,1915,attacker,1.0,2.1666666666666665,0.7731898882334817,1,1.0,False,True,True
+Q551287,Thadeus von Sivers,https://www.wikidata.org/wiki/Q551287,294,1915,defender,0.0,0.46153846153846156,-0.7731898882334817,1,1.0,False,True,True
+Q76909,August von Mackensen,https://www.wikidata.org/wiki/Q76909,295,1915,attacker,1.0,0.9863013698630136,-0.013793322132335873,1,1.0,False,True,True
+Q2620533,Radko Dimitriev,https://www.wikidata.org/wiki/Q2620533,295,1915,defender,0.0,1.0138888888888888,0.01379332213233577,1,1.0,False,True,True
+Q333809,Luigi Cadorna,https://www.wikidata.org/wiki/Q333809,296,1915,attacker,0.0,2.0,0.6931471805599453,1,1.0,False,True,True
+Q93363,Svetozar Boroević,https://www.wikidata.org/wiki/Q93363,296,1915,defender,1.0,0.5,-0.6931471805599453,1,1.0,False,True,True
+Q333809,Luigi Cadorna,https://www.wikidata.org/wiki/Q333809,297,1915,attacker,0.0,1.556420233463035,0.4423884622127622,1,1.0,False,True,True
+Q93363,Svetozar Boroević,https://www.wikidata.org/wiki/Q93363,297,1915,defender,1.0,0.6425,-0.44238846221276223,1,1.0,False,True,True
+Q333809,Luigi Cadorna,https://www.wikidata.org/wiki/Q333809,298,1915,attacker,0.0,2.267515923566879,0.8186849255037224,1,1.0,False,True,True
+Q93363,Svetozar Boroević,https://www.wikidata.org/wiki/Q93363,298,1915,defender,1.0,0.4410112359550562,-0.8186849255037223,1,1.0,False,True,True
+Q333809,Luigi Cadorna,https://www.wikidata.org/wiki/Q333809,299,1915,attacker,0.0,2.286764705882353,0.827138026443182,1,1.0,False,True,True
+Q93363,Svetozar Boroević,https://www.wikidata.org/wiki/Q93363,299,1915,defender,1.0,0.43729903536977494,-0.8271380264431821,1,1.0,False,True,True
+Q699617,Ian Hamilton,https://www.wikidata.org/wiki/Q699617,300,1915,attacker,0.5,3.2,1.1631508098056809,1,1.0,False,True,True
+Q57470,Otto Liman von Sanders,https://www.wikidata.org/wiki/Q57470,300,1915,defender,0.5,0.3125,-1.1631508098056809,1,1.0,False,True,True
+Q3087170,Frederick Stopford,https://www.wikidata.org/wiki/Q3087170,301,1915,attacker,0.0,1.5822784810126582,0.4588658848352796,1,1.0,False,True,True
+Q57470,Otto Liman von Sanders,https://www.wikidata.org/wiki/Q57470,301,1915,defender,1.0,0.632,-0.4588658848352796,1,1.0,False,True,True
+Q333688,Charles Townshend,https://www.wikidata.org/wiki/Q333688,302,1915,attacker,1.0,0.9734513274336283,-0.02690745291992438,1,1.0,False,True,True
+Q982721,Sakallı Nureddin Paşa,https://www.wikidata.org/wiki/Q982721,302,1915,defender,0.0,1.0272727272727273,0.026907452919924402,1,1.0,False,True,True
+Q333688,Charles Townshend,https://www.wikidata.org/wiki/Q333688,303,1915,attacker,0.0,0.6743137254901961,-0.3940598082801509,1,1.0,False,True,True
+Q982721,Sakallı Nureddin Paşa,https://www.wikidata.org/wiki/Q982721,303,1915,defender,1.0,1.4829892410584473,0.39405980828015097,1,1.0,False,True,True
+Q81184,Émile Fayolle,https://www.wikidata.org/wiki/Q81184,304,1916,attacker,0.0,2.0,0.6931471805599453,2,0.5,True,True,True
+Q958348,"Henry Rawlinson, 1st Baron Rawlinson",https://www.wikidata.org/wiki/Q958348,304,1916,attacker,0.0,2.0,0.6931471805599453,2,0.5,True,True,True
+Q77414,Fritz von Below,https://www.wikidata.org/wiki/Q77414,304,1916,defender,1.0,0.5,-0.6931471805599453,1,1.0,False,True,True
+Q958348,"Henry Rawlinson, 1st Baron Rawlinson",https://www.wikidata.org/wiki/Q958348,305,1916,attacker,0.0,3.0526315789473686,1.1160040313799788,1,1.0,False,False,False
+Q77414,Fritz von Below,https://www.wikidata.org/wiki/Q77414,305,1916,defender,1.0,0.3275862068965517,-1.1160040313799788,1,1.0,False,False,False
+Q3783704,Havelock Hudson,https://www.wikidata.org/wiki/Q3783704,306,1916,attacker,0.0,4.035714285714286,1.3951833085371366,1,1.0,False,False,False
+Q958348,"Henry Rawlinson, 1st Baron Rawlinson",https://www.wikidata.org/wiki/Q958348,307,1916,attacker,0.5,3.0,1.0986122886681098,1,1.0,False,False,False
+Q77414,Fritz von Below,https://www.wikidata.org/wiki/Q77414,307,1916,defender,0.5,0.3333333333333333,-1.0986122886681098,1,1.0,False,False,False
+Q312564,"Douglas Haig, 1st Earl Haig",https://www.wikidata.org/wiki/Q312564,308,1916,attacker,1.0,2.111111111111111,0.7472144018302211,1,1.0,False,False,False
+Q77414,Fritz von Below,https://www.wikidata.org/wiki/Q77414,308,1916,defender,0.0,0.47368421052631576,-0.7472144018302211,1,1.0,False,False,False
+Q261965,Nikolai Yudenich,https://www.wikidata.org/wiki/Q261965,309,1916,attacker,1.0,1.6885245901639345,0.5238551240563246,1,1.0,False,True,True
+Q318076,Abdul Kerim Pasha,https://www.wikidata.org/wiki/Q318076,309,1916,defender,0.0,0.5922330097087378,-0.5238551240563246,1,1.0,False,True,True
+Q4424633,Vladimir Vasilyevich Smirnov,https://www.wikidata.org/wiki/Q4424633,310,1916,attacker,0.0,1.9444444444444444,0.664976303593249,1,1.0,False,True,True
+Q61023,Hermann von Eichhorn,https://www.wikidata.org/wiki/Q61023,310,1916,defender,1.0,0.5142857142857143,-0.6649763035932489,1,1.0,False,True,True
+Q207738,Aleksey Brusilov,https://www.wikidata.org/wiki/Q207738,311,1916,attacker,1.0,1.2,0.1823215567939546,1,1.0,False,True,True
+Q78521,Franz Conrad von Hötzendorf,https://www.wikidata.org/wiki/Q78521,311,1916,defender,0.0,0.8333333333333334,-0.1823215567939546,1,1.0,False,True,True
+Q333809,Luigi Cadorna,https://www.wikidata.org/wiki/Q333809,312,1916,attacker,0.0,1.875,0.6286086594223741,1,1.0,False,True,True
+Q93363,Svetozar Boroević,https://www.wikidata.org/wiki/Q93363,312,1916,defender,1.0,0.5333333333333333,-0.6286086594223742,1,1.0,False,True,True
+Q78521,Franz Conrad von Hötzendorf,https://www.wikidata.org/wiki/Q78521,313,1916,attacker,1.0,1.805084745762712,0.5906075412437604,1,1.0,False,True,True
+Q1443863,Guglielmo Pecori Giraldi,https://www.wikidata.org/wiki/Q1443863,313,1916,defender,0.0,0.5539906103286385,-0.5906075412437604,1,1.0,False,True,True
+Q333809,Luigi Cadorna,https://www.wikidata.org/wiki/Q333809,314,1916,attacker,1.0,1.1627906976744187,0.1508228897345837,1,1.0,False,True,True
+Q78521,Franz Conrad von Hötzendorf,https://www.wikidata.org/wiki/Q78521,314,1916,defender,0.0,0.86,-0.15082288973458366,1,1.0,False,True,True
+Q333809,Luigi Cadorna,https://www.wikidata.org/wiki/Q333809,315,1916,attacker,1.0,1.8333333333333333,0.6061358035703155,1,1.0,False,True,True
+Q93363,Svetozar Boroević,https://www.wikidata.org/wiki/Q93363,315,1916,defender,0.0,0.5454545454545455,-0.6061358035703154,1,1.0,False,True,True
+Q312564,"Douglas Haig, 1st Earl Haig",https://www.wikidata.org/wiki/Q312564,316,1917,attacker,0.5,2.3,0.8329091229351039,1,1.0,False,True,True
+Q73415,Ludwig von Falkenhausen,https://www.wikidata.org/wiki/Q73415,316,1917,defender,0.5,0.4347826086956522,-0.8329091229351039,1,1.0,False,True,True
+Q49448,Robert Nivelle,https://www.wikidata.org/wiki/Q49448,317,1917,attacker,0.0,2.0833333333333335,0.7339691750802005,1,1.0,False,True,True
+Q73402,Max von Boehn,https://www.wikidata.org/wiki/Q73402,317,1917,defender,1.0,0.48,-0.7339691750802004,2,0.5,True,True,True
+Q77414,Fritz von Below,https://www.wikidata.org/wiki/Q77414,317,1917,defender,1.0,0.48,-0.7339691750802004,2,0.5,True,True,True
+Q336040,"Herbert Plumer, 1st Viscount Plumer",https://www.wikidata.org/wiki/Q336040,318,1917,attacker,1.0,1.8,0.5877866649021191,1,1.0,False,True,True
+Q73384,Friedrich Sixt von Armin,https://www.wikidata.org/wiki/Q73384,318,1917,defender,0.0,0.5555555555555556,-0.587786664902119,1,1.0,False,True,True
+Q312564,"Douglas Haig, 1st Earl Haig",https://www.wikidata.org/wiki/Q312564,319,1917,attacker,0.0,1.9,0.6418538861723947,1,1.0,False,True,True
+Q73384,Friedrich Sixt von Armin,https://www.wikidata.org/wiki/Q73384,319,1917,defender,1.0,0.5263157894736842,-0.6418538861723948,1,1.0,False,True,True
+Q334974,"Julian Byng, 1st Viscount Byng of Vimy",https://www.wikidata.org/wiki/Q334974,320,1917,attacker,1.0,1.2,0.1823215567939546,1,1.0,False,True,True
+Q62476,Georg von der Marwitz,https://www.wikidata.org/wiki/Q62476,320,1917,defender,0.0,0.8333333333333334,-0.1823215567939546,1,1.0,False,True,True
+Q62476,Georg von der Marwitz,https://www.wikidata.org/wiki/Q62476,321,1917,attacker,1.0,1.4444444444444444,0.36772478012531734,1,1.0,False,True,True
+Q334974,"Julian Byng, 1st Viscount Byng of Vimy",https://www.wikidata.org/wiki/Q334974,321,1917,defender,0.0,0.6923076923076923,-0.3677247801253174,1,1.0,False,True,True
+Q333809,Luigi Cadorna,https://www.wikidata.org/wiki/Q333809,322,1917,attacker,1.0,1.696969696969697,0.528844129268669,1,1.0,False,True,True
+Q93363,Svetozar Boroević,https://www.wikidata.org/wiki/Q93363,322,1917,defender,0.0,0.5892857142857143,-0.528844129268669,1,1.0,False,True,True
+Q333809,Luigi Cadorna,https://www.wikidata.org/wiki/Q333809,323,1917,attacker,1.0,2.0555555555555554,0.7205461547480596,1,1.0,False,True,True
+Q93363,Svetozar Boroević,https://www.wikidata.org/wiki/Q93363,323,1917,defender,0.0,0.4864864864864865,-0.7205461547480597,1,1.0,False,True,True
+Q78521,Franz Conrad von Hötzendorf,https://www.wikidata.org/wiki/Q78521,324,1917,attacker,1.0,1.048780487804878,0.047628048989254664,1,1.0,False,True,True
+Q333809,Luigi Cadorna,https://www.wikidata.org/wiki/Q333809,324,1917,defender,0.0,0.9534883720930232,-0.047628048989254705,1,1.0,False,True,True
+Q1320918,Frederick Stanley Maude,https://www.wikidata.org/wiki/Q1320918,325,1917,attacker,1.0,4.380952380952381,1.4772661393256175,1,1.0,False,True,True
+Q982721,Sakallı Nureddin Paşa,https://www.wikidata.org/wiki/Q982721,325,1917,defender,0.0,0.22826086956521738,-1.4772661393256175,1,1.0,False,True,True
+Q2668631,Archibald James Murray,https://www.wikidata.org/wiki/Q2668631,326,1917,attacker,0.0,0.9615384615384616,-0.03922071315328127,1,1.0,False,True,True
+Q61808,Friedrich Freiherr Kress von Kressenstein,https://www.wikidata.org/wiki/Q61808,326,1917,defender,1.0,1.04,0.03922071315328133,1,1.0,False,True,True
+Q2668631,Archibald James Murray,https://www.wikidata.org/wiki/Q2668631,327,1917,attacker,0.0,1.25,0.22314355131420976,1,1.0,False,True,True
+Q61808,Friedrich Freiherr Kress von Kressenstein,https://www.wikidata.org/wiki/Q61808,327,1917,defender,1.0,0.8,-0.2231435513142097,1,1.0,False,True,True
+Q334846,"Edmund Allenby, 1st Viscount Allenby",https://www.wikidata.org/wiki/Q334846,328,1917,attacker,1.0,2.0930232558139537,0.7386095546367027,1,1.0,False,True,True
+Q61808,Friedrich Freiherr Kress von Kressenstein,https://www.wikidata.org/wiki/Q61808,328,1917,defender,0.0,0.47777777777777775,-0.7386095546367027,1,1.0,False,True,True
+Q334846,"Edmund Allenby, 1st Viscount Allenby",https://www.wikidata.org/wiki/Q334846,329,1917,attacker,1.0,5.483870967741935,1.7018112325651154,1,1.0,False,True,True
+Q61808,Friedrich Freiherr Kress von Kressenstein,https://www.wikidata.org/wiki/Q61808,329,1917,defender,0.0,0.1823529411764706,-1.7018112325651154,1,1.0,False,True,True
+Q58579,Erich Ludendorff,https://www.wikidata.org/wiki/Q58579,330,1918,attacker,1.0,2.0,0.6931471805599453,1,1.0,False,True,True
+Q312564,"Douglas Haig, 1st Earl Haig",https://www.wikidata.org/wiki/Q312564,330,1918,defender,0.0,0.5,-0.6931471805599453,1,1.0,False,True,True
+Q58579,Erich Ludendorff,https://www.wikidata.org/wiki/Q58579,331,1918,attacker,0.5,1.1666666666666667,0.15415067982725836,1,1.0,False,True,True
+Q312564,"Douglas Haig, 1st Earl Haig",https://www.wikidata.org/wiki/Q312564,331,1918,defender,0.5,0.8571428571428571,-0.15415067982725836,1,1.0,False,True,True
+Q58579,Erich Ludendorff,https://www.wikidata.org/wiki/Q58579,332,1918,attacker,1.0,1.25,0.22314355131420976,1,1.0,False,True,True
+Q312564,"Douglas Haig, 1st Earl Haig",https://www.wikidata.org/wiki/Q312564,332,1918,defender,0.0,0.8,-0.2231435513142097,1,1.0,False,True,True
+unlinked_grothe,Grothe,,333,1918,attacker,1.0,4.726153846153847,1.5531117313778802,1,1.0,False,True,True
+unlinked_upton,Upton,,333,1918,defender,0.0,0.21158854166666666,-1.55311173137788,1,1.0,False,True,True
+Q57621,"Wilhelm, German Crown Prince",https://www.wikidata.org/wiki/Q57621,334,1918,attacker,0.0,3.3333333333333335,1.2039728043259361,1,1.0,False,True,True
+Q3022525,Denis Auguste Duchêne,https://www.wikidata.org/wiki/Q3022525,334,1918,defender,1.0,0.3,-1.2039728043259361,1,1.0,False,True,True
+Q55264611,Hanson Edward Ely,https://www.wikidata.org/wiki/Q55264611,335,1918,attacker,1.0,11.97103448275862,2.48248993878957,1,1.0,False,True,True
+unlinked_frederichs,Frederichs,,335,1918,defender,0.0,0.0835349694665284,-2.4824899387895702,1,1.0,False,True,True
+Q3161134,James Harbord,https://www.wikidata.org/wiki/Q3161134,336,1918,attacker,0.5,1.466283405842138,0.3827309039090591,1,1.0,False,True,True
+Q106849,Richard von Conta,https://www.wikidata.org/wiki/Q106849,336,1918,defender,0.5,0.6819963971601145,-0.3827309039090591,1,1.0,False,True,True
+Q117290034,Julius Spear Turrill,https://www.wikidata.org/wiki/Q117290034,337,1918,attacker,1.0,1.1851098454027664,0.16983546683345443,1,1.0,False,True,True
+unlinked_berry,Berry,,338,1918,attacker,0.0,1.7305976806422836,0.5484668289852138,1,1.0,False,True,True
+unlinked_hartlieb,Hartlieb,,338,1918,defender,1.0,0.5778350515463918,-0.5484668289852138,1,1.0,False,True,True
+Q131605454,Berton William Sibley,https://www.wikidata.org/wiki/Q131605454,339,1918,attacker,0.5,2.021449704142012,0.7038149293251587,1,1.0,False,True,True
+unlinked_bischoff,Bischoff,,339,1918,defender,0.5,0.4946944749359678,-0.7038149293251587,1,1.0,False,True,True
+Q18331356,Paul Bernard Malone,https://www.wikidata.org/wiki/Q18331356,340,1918,attacker,0.0,0.9122629582806574,-0.09182699901923996,1,1.0,False,True,True
+unlinked_rotenbucher,Rotenbucher,,340,1918,defender,1.0,1.0961751662971175,0.09182699901923999,1,1.0,False,True,True
+unlinked_wise,Wise,,341,1918,attacker,1.0,1.8592880978865407,0.6201936713885331,1,1.0,False,True,True
+unlinked_hartlieb,Hartlieb,,341,1918,defender,0.0,0.5378402632366138,-0.620193671388533,1,1.0,False,True,True
+unlinked_wise,Wise,,342,1918,attacker,1.0,0.8949795081967213,-0.1109544568389812,1,1.0,False,True,True
+unlinked_hartlieb,Hartlieb,,342,1918,defender,0.0,1.117344018317115,0.11095445683898122,1,1.0,False,True,True
+Q6793045,Maurice Edwin Shearer,https://www.wikidata.org/wiki/Q6793045,343,1918,defender,1.0,0.7124661246612467,-0.33902291230469156,1,1.0,False,True,True
+unlinked_adams,Adams,,344,1918,attacker,0.0,1.188375350140056,0.1725871223346966,1,1.0,False,True,True
+Q6793045,Maurice Edwin Shearer,https://www.wikidata.org/wiki/Q6793045,345,1918,attacker,0.0,0.802555910543131,-0.21995375594610955,1,1.0,False,True,True
+unlinked_karlberg,Karlberg,,345,1918,defender,1.0,1.2460191082802548,0.21995375594610958,1,1.0,False,True,True
+Q6793045,Maurice Edwin Shearer,https://www.wikidata.org/wiki/Q6793045,346,1918,attacker,1.0,2.8803363518758087,1.0579070761743352,1,1.0,False,True,True
+unlinked_karlberg,Karlberg,,346,1918,defender,0.0,0.3471816752750954,-1.0579070761743352,1,1.0,False,True,True
+Q17626937,Edward Mann Lewis,https://www.wikidata.org/wiki/Q17626937,347,1918,attacker,1.0,1.2369183240007724,0.21262306374521203,1,1.0,False,True,True
+unlinked_bouton,Bouton,,348,1918,attacker,1.0,0.8712852180625241,-0.1377858952709695,1,1.0,False,False,False
+unlinked_elliot,Elliot,,349,1918,attacker,1.0,0.870774579872513,-0.13837214174223442,1,1.0,False,False,False
+Q57621,"Wilhelm, German Crown Prince",https://www.wikidata.org/wiki/Q57621,350,1918,attacker,0.0,0.9166666666666666,-0.08701137698962981,1,1.0,False,True,True
+Q360859,Louis Franchet d'Espèrey,https://www.wikidata.org/wiki/Q360859,350,1918,defender,1.0,1.090909090909091,0.0870113769896299,1,1.0,False,True,True
+Q57621,"Wilhelm, German Crown Prince",https://www.wikidata.org/wiki/Q57621,351,1918,attacker,0.0,0.8888888888888888,-0.11778303565638351,1,1.0,False,True,True
+Q360859,Louis Franchet d'Espèrey,https://www.wikidata.org/wiki/Q360859,351,1918,defender,1.0,1.125,0.11778303565638346,1,1.0,False,True,True
+Q508659,Charles Mangin,https://www.wikidata.org/wiki/Q508659,352,1918,attacker,1.0,1.6666666666666667,0.5108256237659907,1,1.0,False,True,True
+Q125845,Karl Louis Johannes Richard von Eben,https://www.wikidata.org/wiki/Q125845,352,1918,defender,0.0,0.6,-0.5108256237659907,1,1.0,False,True,True
+unlinked_smith,Smith,,353,1918,attacker,1.0,1.660803186193163,0.5073013324565004,1,1.0,False,True,True
+Q125799,Paul von Kneussl,https://www.wikidata.org/wiki/Q125799,353,1918,defender,0.0,0.6021183053557154,-0.5073013324565006,1,1.0,False,True,True
+unlinked_babcock,Babcock,,354,1918,attacker,1.0,1.8922268118663161,0.6377543428666659,1,1.0,False,True,True
+unlinked_carl,Carl,,354,1918,defender,0.0,0.5284778725937687,-0.6377543428666658,1,1.0,False,True,True
+Q2975571,Clarence R. Huebner,https://www.wikidata.org/wiki/Q2975571,355,1918,attacker,1.0,2.875,1.0560526742493137,1,1.0,False,True,True
+Q125799,Paul von Kneussl,https://www.wikidata.org/wiki/Q125799,355,1918,defender,0.0,0.34782608695652173,-1.0560526742493137,1,1.0,False,True,True
+unlinked_waddill,Waddill,,356,1918,attacker,1.0,7.929203539823009,2.07055259426259,1,1.0,False,True,True
+unlinked_stockmar,Stockmar,,356,1918,defender,0.0,0.12611607142857142,-2.07055259426259,1,1.0,False,True,True
+Q6243604,John Leonard Hines,https://www.wikidata.org/wiki/Q6243604,357,1918,attacker,1.0,4.274793388429752,1.4527357710289113,1,1.0,False,True,True
+unlinked_stengel,Stengel,,357,1918,defender,0.0,0.23392943450942483,-1.4527357710289115,1,1.0,False,True,True
+Q5488889,Frank Parker,https://www.wikidata.org/wiki/Q5488889,358,1918,attacker,1.0,2.01375,0.699998655509047,1,1.0,False,True,True
+unlinked_buchholtz,Buchholtz,,358,1918,defender,0.0,0.4965859714463067,-0.699998655509047,1,1.0,False,True,True
+Q192615,Ferdinand Foch,https://www.wikidata.org/wiki/Q192615,359,1918,attacker,1.0,1.8125,0.5947071077466928,1,1.0,False,True,True
+Q57621,"Wilhelm, German Crown Prince",https://www.wikidata.org/wiki/Q57621,359,1918,defender,0.0,0.5517241379310345,-0.5947071077466928,1,1.0,False,True,True
+Q5081580,Charles Pelot Summerall,https://www.wikidata.org/wiki/Q5081580,360,1918,attacker,1.0,11.428571428571429,2.436116485618568,1,1.0,False,False,False
+unlinked_baron_von_toll,Baron Von Toll,,360,1918,defender,0.0,0.0875,-2.436116485618568,1,1.0,False,False,False
+Q5081580,Charles Pelot Summerall,https://www.wikidata.org/wiki/Q5081580,361,1918,attacker,1.0,9.566787003610107,2.2582974127929294,1,1.0,False,False,False
+unlinked_otto,Otto,,361,1918,defender,0.0,0.10452830188679246,-2.2582974127929294,1,1.0,False,False,False
+Q312564,"Douglas Haig, 1st Earl Haig",https://www.wikidata.org/wiki/Q312564,362,1918,attacker,1.0,1.3235294117647058,0.28030196515415834,1,1.0,False,True,True
+Q44893,"Rupprecht, Crown Prince of Bavaria",https://www.wikidata.org/wiki/Q44893,362,1918,defender,0.0,0.7555555555555555,-0.2803019651541584,1,1.0,False,True,True
+Q312564,"Douglas Haig, 1st Earl Haig",https://www.wikidata.org/wiki/Q312564,363,1918,attacker,1.0,1.5,0.4054651081081644,1,1.0,False,True,True
+Q44893,"Rupprecht, Crown Prince of Bavaria",https://www.wikidata.org/wiki/Q44893,363,1918,defender,0.0,0.6666666666666666,-0.40546510810816444,1,1.0,False,True,True
+Q272383,John J. Pershing,https://www.wikidata.org/wiki/Q272383,364,1918,attacker,1.0,4.0,1.3862943611198906,1,1.0,False,True,True
+Q125840,Georg Fuchs,https://www.wikidata.org/wiki/Q125840,364,1918,defender,0.0,0.25,-1.3862943611198906,1,1.0,False,True,True
+Q26258801,Frank Ellis Bamford,https://www.wikidata.org/wiki/Q26258801,365,1918,attacker,1.0,6.319617224880383,1.8436586406411073,1,1.0,False,False,False
+unlinked_gerlach,Gerlach,,365,1918,defender,0.0,0.1582374318594791,-1.8436586406411073,1,1.0,False,False,False
+Q272383,John J. Pershing,https://www.wikidata.org/wiki/Q272383,366,1918,attacker,1.0,1.5789473684210527,0.4567584024957149,1,1.0,False,True,True
+Q62716,Karl von Einem,https://www.wikidata.org/wiki/Q62716,366,1918,defender,0.0,0.6333333333333333,-0.456758402495715,1,1.0,False,True,True
+Q4591657,John Archer Lejeune,https://www.wikidata.org/wiki/Q4591657,367,1918,attacker,1.0,2.0,0.6931471805599453,1,1.0,False,True,True
+Q1580875,Hans Krug von Nidda,https://www.wikidata.org/wiki/Q1580875,367,1918,defender,0.0,0.5,-0.6931471805599453,1,1.0,False,True,True
+unlinked_arnold,Arnold,,368,1918,attacker,1.0,12.393548387096773,2.5171760458493098,1,1.0,False,False,False
+unlinked_doerstling,Doerstling,,368,1918,defender,0.0,0.08068714211348256,-2.51717604584931,1,1.0,False,False,False
+unlinked_hunt,Hunt,,369,1918,attacker,1.0,6.574074074074074,1.8831337429111414,1,1.0,False,False,False
+unlinked_webendoerfer,Webendoerfer,,369,1918,defender,0.0,0.15211267605633802,-1.8831337429111414,1,1.0,False,False,False
+Q5670514,Harry Lee,https://www.wikidata.org/wiki/Q5670514,370,1918,attacker,1.0,3.056768558951965,1.117358331489165,1,1.0,False,False,False
+unlinked_grundell,Grundell,,370,1918,defender,0.0,0.3271428571428571,-1.117358331489165,1,1.0,False,False,False
+unlinked_doerstling,Doerstling,,371,1918,defender,0.0,0.07258938244853738,-2.622936615111886,1,1.0,False,False,False
+Q8017877,William Ruthven Smith,https://www.wikidata.org/wiki/Q8017877,372,1918,attacker,0.5,1.8,0.5877866649021191,1,1.0,False,True,True
+Q1583412,Hans Hammerstein-Gesmold,https://www.wikidata.org/wiki/Q1583412,372,1918,defender,0.5,0.5555555555555556,-0.587786664902119,1,1.0,False,True,True
+Q192615,Ferdinand Foch,https://www.wikidata.org/wiki/Q192615,373,1918,attacker,1.0,1.6666666666666667,0.5108256237659907,1,1.0,False,True,True
+Q58579,Erich Ludendorff,https://www.wikidata.org/wiki/Q58579,373,1918,defender,0.0,0.6,-0.5108256237659907,1,1.0,False,True,True
+unlinked_hunt,Hunt,,374,1918,attacker,0.5,1.6443759630200308,0.49736095845726924,1,1.0,False,False,False
+unlinked_schonstadt,Schonstadt,,374,1918,defender,0.5,0.6081334332833583,-0.49736095845726924,1,1.0,False,False,False
+unlinked_erickson,Erickson,,375,1918,attacker,0.5,2.8578199052132702,1.050059063251119,1,1.0,False,False,False
+unlinked_kaesbach,Kaesbach,,375,1918,defender,0.5,0.34991708126036486,-1.0500590632511189,1,1.0,False,False,False
+Q26263350,George Columbus Barnhardt,https://www.wikidata.org/wiki/Q26263350,376,1918,attacker,1.0,2.765463917525773,1.017208403007425,1,1.0,False,False,False
+unlinked_gackenholz,Gackenholz,,376,1918,defender,0.0,0.3616029822926375,-1.0172084030074249,1,1.0,False,False,False
+unlinked_coppock,Coppock,,377,1918,attacker,1.0,2.110939311944337,0.7471330199661246,1,1.0,False,False,False
+unlinked_plehwe,Plehwe,,377,1918,defender,0.0,0.47372276139901115,-0.7471330199661246,1,1.0,False,False,False
+unlinked_erickson,Erickson,,378,1918,attacker,1.0,1.505847076461769,0.4093555813678062,1,1.0,False,False,False
+unlinked_ihlenfeld,Ihlenfeld,,378,1918,defender,0.0,0.6640780565511748,-0.40935558136780625,1,1.0,False,False,False
+unlinked_hunt,Hunt,,379,1918,attacker,1.0,1.6335042735042735,0.49072756821979796,1,1.0,False,False,False
+unlinked_bruns,Bruns,,379,1918,defender,0.0,0.6121808287986605,-0.49072756821979796,1,1.0,False,False,False
+Q371724,Charles W. Ryder,https://www.wikidata.org/wiki/Q371724,380,1918,attacker,1.0,1.1509949278189622,0.14062672296979442,1,1.0,False,False,False
+unlinked_krause,Krause,,380,1918,defender,0.0,0.8688135593220339,-0.14062672296979445,1,1.0,False,False,False
+Q272383,John J. Pershing,https://www.wikidata.org/wiki/Q272383,381,1918,attacker,1.0,1.5783658652075552,0.4563900492934549,1,1.0,False,True,True
+Q62428,Max von Gallwitz,https://www.wikidata.org/wiki/Q62428,381,1918,defender,0.0,0.6335666666666666,-0.45639004929345495,1,1.0,False,True,True
+Q371724,Charles W. Ryder,https://www.wikidata.org/wiki/Q371724,382,1918,attacker,1.0,4.087837837837838,1.4080161842667265,1,1.0,False,False,False
+Q1733634,Karl von Lewinski,https://www.wikidata.org/wiki/Q1733634,382,1918,defender,0.0,0.24462809917355371,-1.4080161842667265,1,1.0,False,False,False
+unlinked_harrel,Harrel,,383,1918,attacker,1.0,1.2018126888217522,0.18383099104280887,1,1.0,False,False,False
+unlinked_hanstein,Hanstein,,383,1918,defender,0.0,0.8320764203117145,-0.18383099104280887,1,1.0,False,False,False
+Q78578,Archduke Eugen of Austria,https://www.wikidata.org/wiki/Q78578,384,1918,attacker,0.0,1.0714285714285714,0.06899287148695142,1,1.0,False,True,True
+Q333778,Armando Diaz,https://www.wikidata.org/wiki/Q333778,384,1918,defender,1.0,0.9333333333333333,-0.06899287148695143,1,1.0,False,True,True
+Q334846,"Edmund Allenby, 1st Viscount Allenby",https://www.wikidata.org/wiki/Q334846,385,1918,attacker,1.0,2.803835616438356,1.0309883427885,1,1.0,False,True,True
+Q57470,Otto Liman von Sanders,https://www.wikidata.org/wiki/Q57470,385,1918,defender,0.0,0.35665428962282586,-1.0309883427885,1,1.0,False,True,True
+Q14060,Erwin Rommel,https://www.wikidata.org/wiki/Q14060,386,1942,attacker,0.0,1.0333333333333334,0.03278982282299097,1,1.0,False,True,True
+Q152025,Bernard Montgomery,https://www.wikidata.org/wiki/Q152025,386,1942,defender,1.0,0.9677419354838709,-0.032789822822990956,1,1.0,False,True,True
+Q152025,Bernard Montgomery,https://www.wikidata.org/wiki/Q152025,387,1942,attacker,1.0,2.095321365100786,0.7397069378395945,1,1.0,False,True,True
+Q14060,Erwin Rommel,https://www.wikidata.org/wiki/Q14060,387,1942,defender,0.0,0.477253760046445,-0.7397069378395945,1,1.0,False,True,True
+Q152025,Bernard Montgomery,https://www.wikidata.org/wiki/Q152025,388,1942,attacker,1.0,2.095321365100786,0.7397069378395945,1,1.0,False,False,False
+Q58745,Georg Stumme,https://www.wikidata.org/wiki/Q58745,388,1942,defender,0.0,0.477253760046445,-0.7397069378395945,2,0.5,True,False,False
+Q60566,Wilhelm Ritter von Thoma,https://www.wikidata.org/wiki/Q60566,388,1942,defender,0.0,0.477253760046445,-0.7397069378395945,2,0.5,True,False,False
+Q152025,Bernard Montgomery,https://www.wikidata.org/wiki/Q152025,389,1942,attacker,1.0,2.1111023560003153,0.7472102546638761,1,1.0,False,False,False
+Q14060,Erwin Rommel,https://www.wikidata.org/wiki/Q14060,389,1942,defender,0.0,0.47368617497760523,-0.7472102546638762,1,1.0,False,False,False
+Q152025,Bernard Montgomery,https://www.wikidata.org/wiki/Q152025,390,1942,attacker,1.0,2.1752577319587627,0.7771471549726836,1,1.0,False,False,False
+Q14060,Erwin Rommel,https://www.wikidata.org/wiki/Q14060,390,1942,defender,0.0,0.45971563981042657,-0.7771471549726836,1,1.0,False,False,False
+Q95191,Friedrich Freiherr von Broich,https://www.wikidata.org/wiki/Q95191,391,1942,attacker,0.0,2.473404255319149,0.9055954427574071,1,1.0,False,True,True
+Q6242412,John K. Waters,https://www.wikidata.org/wiki/Q6242412,391,1942,defender,1.0,0.4043010752688172,-0.9055954427574071,1,1.0,False,True,True
+Q95191,Friedrich Freiherr von Broich,https://www.wikidata.org/wiki/Q95191,392,1943,attacker,0.0,0.4677778282392479,-0.7597618217670584,1,1.0,False,True,True
+Q716991,Terry de la Mesa Allen,https://www.wikidata.org/wiki/Q716991,392,1943,defender,1.0,2.1377669902912624,0.7597618217670584,1,1.0,False,True,True
+Q323514,Manton S. Eddy,https://www.wikidata.org/wiki/Q323514,393,1943,attacker,1.0,4.8196,1.5726909370669844,1,1.0,False,True,True
+Q930250,Karl Bülowius,https://www.wikidata.org/wiki/Q930250,393,1943,defender,0.0,0.20748609843140509,-1.5726909370669844,1,1.0,False,True,True
+Q5301198,Douglas Alexander Graham,https://www.wikidata.org/wiki/Q5301198,394,1943,attacker,1.0,3.0392941176470587,1.111625290313553,1,1.0,False,True,True
+Q7377322,Rudolf Sieckenius,https://www.wikidata.org/wiki/Q7377322,394,1943,defender,0.0,0.3290237671285902,-1.111625290313553,1,1.0,False,True,True
+Q3809321,John Hawkesworth,https://www.wikidata.org/wiki/Q3809321,395,1943,attacker,1.0,3.0392941176470587,1.111625290313553,1,1.0,False,True,True
+Q7377322,Rudolf Sieckenius,https://www.wikidata.org/wiki/Q7377322,395,1943,defender,0.0,0.3290237671285902,-1.111625290313553,1,1.0,False,True,True
+Q665616,Troy H. Middleton,https://www.wikidata.org/wiki/Q665616,396,1943,attacker,0.0,1.4835518474374254,0.39443910953972566,1,1.0,False,True,True
+Q7377322,Rudolf Sieckenius,https://www.wikidata.org/wiki/Q7377322,396,1943,defender,1.0,0.6740580059452077,-0.3944391095397257,1,1.0,False,True,True
+Q7377322,Rudolf Sieckenius,https://www.wikidata.org/wiki/Q7377322,397,1943,attacker,0.0,1.3116651825467498,0.2712974617241871,1,1.0,False,True,True
+Q5301198,Douglas Alexander Graham,https://www.wikidata.org/wiki/Q5301198,397,1943,defender,1.0,0.7623896809232859,-0.27129746172418706,1,1.0,False,True,True
+Q2564387,Wilhelm Schmalz,https://www.wikidata.org/wiki/Q2564387,398,1943,attacker,0.0,1.161260354571495,0.14950592785233166,1,1.0,False,True,True
+Q3809321,John Hawkesworth,https://www.wikidata.org/wiki/Q3809321,398,1943,defender,1.0,0.8611333333333333,-0.14950592785233163,1,1.0,False,True,True
+Q7377322,Rudolf Sieckenius,https://www.wikidata.org/wiki/Q7377322,399,1943,attacker,0.0,1.1609014262075485,0.14919679489718984,1,1.0,False,True,True
+Q665616,Troy H. Middleton,https://www.wikidata.org/wiki/Q665616,399,1943,defender,1.0,0.8613995791759995,-0.14919679489718984,1,1.0,False,True,True
+Q2531866,Gerald Templer,https://www.wikidata.org/wiki/Q2531866,400,1943,attacker,1.0,2.1057898498927807,0.7446906223570945,1,1.0,False,True,True
+Q63845,Smilo Freiherr von Lüttwitz,https://www.wikidata.org/wiki/Q63845,400,1943,defender,0.0,0.4748811948404616,-0.7446906223570945,1,1.0,False,True,True
+Q665616,Troy H. Middleton,https://www.wikidata.org/wiki/Q665616,401,1943,attacker,1.0,2.32408236347359,0.8433252787547799,1,1.0,False,True,True
+Q63845,Smilo Freiherr von Lüttwitz,https://www.wikidata.org/wiki/Q63845,401,1943,defender,0.0,0.43027734976887516,-0.84332527875478,1,1.0,False,True,True
+Q2564387,Wilhelm Schmalz,https://www.wikidata.org/wiki/Q2564387,402,1943,attacker,0.0,0.7032571912013537,-0.3520326059959796,1,1.0,False,True,True
+Q3809321,John Hawkesworth,https://www.wikidata.org/wiki/Q3809321,402,1943,defender,1.0,1.421954887218045,0.3520326059959795,1,1.0,False,True,True
+Q2092845,George Erskine,https://www.wikidata.org/wiki/Q2092845,403,1943,attacker,1.0,1.8042885473475458,0.5901663574905585,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,403,1943,defender,0.0,0.5542350759084976,-0.5901663574905585,1,1.0,False,True,True
+Q371724,Charles W. Ryder,https://www.wikidata.org/wiki/Q371724,404,1943,attacker,1.0,2.8298368298368297,1.0402190526914266,1,1.0,False,True,True
+Q66251,Ernst-Günther Baade,https://www.wikidata.org/wiki/Q66251,404,1943,defender,0.0,0.35337726523887975,-1.0402190526914266,1,1.0,False,True,True
+Q6536811,Lewis Lyne,https://www.wikidata.org/wiki/Q6536811,405,1943,attacker,0.0,2.107125,0.7453244591183349,1,1.0,False,True,True
+Q2564387,Wilhelm Schmalz,https://www.wikidata.org/wiki/Q2564387,405,1943,defender,1.0,0.474580293053331,-0.7453244591183349,1,1.0,False,True,True
+Q3809321,John Hawkesworth,https://www.wikidata.org/wiki/Q3809321,406,1943,attacker,1.0,2.1776170630056386,0.7782311885776236,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,406,1943,defender,0.0,0.4592175626231354,-0.7782311885776236,1,1.0,False,True,True
+Q665616,Troy H. Middleton,https://www.wikidata.org/wiki/Q665616,407,1943,attacker,1.0,3.3045843045843046,1.1953106876575068,1,1.0,False,True,True
+Q63845,Smilo Freiherr von Lüttwitz,https://www.wikidata.org/wiki/Q63845,407,1943,defender,0.0,0.3026099224077122,-1.195310687657507,1,1.0,False,True,True
+Q2626460,Lucian Truscott,https://www.wikidata.org/wiki/Q2626460,408,1943,attacker,1.0,2.5484137931034483,0.9354711237017755,1,1.0,False,True,True
+Q2564387,Wilhelm Schmalz,https://www.wikidata.org/wiki/Q2564387,408,1943,defender,0.0,0.3924009525871401,-0.9354711237017755,1,1.0,False,True,True
+Q371724,Charles W. Ryder,https://www.wikidata.org/wiki/Q371724,409,1943,attacker,0.0,3.3062888198757765,1.1958263579168367,1,1.0,False,True,True
+Q66251,Ernst-Günther Baade,https://www.wikidata.org/wiki/Q66251,409,1943,defender,1.0,0.3024539156980157,-1.1958263579168367,1,1.0,False,True,True
+Q2092845,George Erskine,https://www.wikidata.org/wiki/Q2092845,410,1943,attacker,1.0,1.7940525927746376,0.5844770791347926,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,410,1943,defender,0.0,0.5573972602739726,-0.5844770791347925,1,1.0,False,True,True
+Q2531866,Gerald Templer,https://www.wikidata.org/wiki/Q2531866,411,1943,attacker,1.0,2.2655062853985357,0.8177982595191484,1,1.0,False,True,True
+Q2564387,Wilhelm Schmalz,https://www.wikidata.org/wiki/Q2564387,411,1943,defender,0.0,0.44140243902439025,-0.8177982595191483,1,1.0,False,True,True
+Q3809321,John Hawkesworth,https://www.wikidata.org/wiki/Q3809321,412,1943,attacker,1.0,2.153051181102362,0.7668859900933422,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,412,1943,defender,0.0,0.4644571428571429,-0.7668859900933422,1,1.0,False,True,True
+Q2092845,George Erskine,https://www.wikidata.org/wiki/Q2092845,413,1943,attacker,0.0,1.7309594460929774,0.5486758478970883,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,413,1943,defender,1.0,0.5777142857142856,-0.5486758478970885,1,1.0,False,True,True
+Q371724,Charles W. Ryder,https://www.wikidata.org/wiki/Q371724,414,1943,attacker,1.0,2.668881506090808,0.9816594730677152,1,1.0,False,True,True
+Q66251,Ernst-Günther Baade,https://www.wikidata.org/wiki/Q66251,414,1943,defender,0.0,0.374688796680498,-0.9816594730677151,1,1.0,False,True,True
+Q2531866,Gerald Templer,https://www.wikidata.org/wiki/Q2531866,415,1943,attacker,0.0,2.890814814814815,1.0615384052284231,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,415,1943,defender,1.0,0.34592323066673497,-1.0615384052284234,1,1.0,False,True,True
+Q2626460,Lucian Truscott,https://www.wikidata.org/wiki/Q2626460,416,1943,attacker,0.0,2.5281754492841912,0.9274978762830967,1,1.0,False,True,True
+Q66251,Ernst-Günther Baade,https://www.wikidata.org/wiki/Q66251,416,1943,defender,1.0,0.3955421686746988,-0.9274978762830965,1,1.0,False,True,True
+Q665616,Troy H. Middleton,https://www.wikidata.org/wiki/Q665616,417,1943,attacker,0.0,2.650624428876028,0.9747952457790328,1,1.0,False,True,True
+Q66251,Ernst-Günther Baade,https://www.wikidata.org/wiki/Q66251,417,1943,defender,1.0,0.3772695931969662,-0.9747952457790329,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,418,1943,attacker,1.0,1.5273076923076923,0.42350650712167803,1,1.0,False,True,True
+Q2531866,Gerald Templer,https://www.wikidata.org/wiki/Q2531866,418,1943,defender,0.0,0.6547469151347268,-0.423506507121678,1,1.0,False,True,True
+Q2626460,Lucian Truscott,https://www.wikidata.org/wiki/Q2626460,419,1943,attacker,0.5,2.058675396625535,0.7220627646342027,1,1.0,False,True,True
+Q66251,Ernst-Günther Baade,https://www.wikidata.org/wiki/Q66251,419,1943,defender,0.5,0.4857492354740061,-0.7220627646342027,1,1.0,False,True,True
+Q3809321,John Hawkesworth,https://www.wikidata.org/wiki/Q3809321,420,1943,attacker,0.0,2.341196626251977,0.8506621774002228,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,420,1943,defender,1.0,0.4271320011258091,-0.8506621774002228,1,1.0,False,True,True
+Q2531866,Gerald Templer,https://www.wikidata.org/wiki/Q2531866,421,1943,attacker,1.0,6.309002433090025,1.8419775710424298,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,421,1943,defender,0.0,0.15850366370998842,-1.8419775710424298,1,1.0,False,True,True
+Q15300213,Fred L. Walker,https://www.wikidata.org/wiki/Q15300213,422,1943,attacker,1.0,1.6882603406326033,0.5236986145140907,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,422,1943,defender,0.0,0.5923257070798055,-0.5236986145140907,1,1.0,False,True,True
+Q7365168,Ronald Penney,https://www.wikidata.org/wiki/Q7365168,423,1944,attacker,1.0,2.8666666666666667,1.0531499145913523,1,1.0,False,True,True
+Q69630,Fritz-Hubert Gräser,https://www.wikidata.org/wiki/Q69630,423,1944,defender,0.0,0.3488372093023256,-1.0531499145913523,1,1.0,False,True,True
+Q69630,Fritz-Hubert Gräser,https://www.wikidata.org/wiki/Q69630,424,1944,attacker,0.0,0.852080551846907,-0.16007421220061108,1,1.0,False,True,True
+Q7365168,Ronald Penney,https://www.wikidata.org/wiki/Q7365168,424,1944,defender,1.0,1.1735979630475941,0.16007421220061105,1,1.0,False,True,True
+Q7365168,Ronald Penney,https://www.wikidata.org/wiki/Q7365168,425,1944,attacker,1.0,1.1767121473042788,0.16272423363007615,1,1.0,False,True,True
+Q69630,Fritz-Hubert Gräser,https://www.wikidata.org/wiki/Q69630,425,1944,defender,0.0,0.8498255093999775,-0.16272423363007613,1,1.0,False,True,True
+Q69630,Fritz-Hubert Gräser,https://www.wikidata.org/wiki/Q69630,426,1944,attacker,1.0,2.6468375025422004,0.9733655320678559,1,1.0,False,True,True
+Q7365168,Ronald Penney,https://www.wikidata.org/wiki/Q7365168,426,1944,defender,0.0,0.3778093664758539,-0.9733655320678558,1,1.0,False,True,True
+Q69630,Fritz-Hubert Gräser,https://www.wikidata.org/wiki/Q69630,427,1944,attacker,0.0,5.867109634551495,1.7693621164150295,1,1.0,False,True,True
+Q7365168,Ronald Penney,https://www.wikidata.org/wiki/Q7365168,427,1944,defender,1.0,0.17044167610419025,-1.7693621164150297,1,1.0,False,True,True
+Q3129878,Hellmuth Pfeifer,https://www.wikidata.org/wiki/Q3129878,428,1944,attacker,0.5,1.4836,0.3944715666332987,1,1.0,False,True,True
+Q67153718,William W. Eagles,https://www.wikidata.org/wiki/Q67153718,428,1944,defender,0.5,0.6740361283364789,-0.39447156663329863,1,1.0,False,True,True
+Q69630,Fritz-Hubert Gräser,https://www.wikidata.org/wiki/Q69630,429,1944,attacker,1.0,1.552058657642414,0.43958221591950825,1,1.0,False,True,True
+Q7365168,Ronald Penney,https://www.wikidata.org/wiki/Q7365168,429,1944,defender,0.0,0.6443055454611527,-0.4395822159195082,1,1.0,False,True,True
+Q67153718,William W. Eagles,https://www.wikidata.org/wiki/Q67153718,430,1944,attacker,0.0,1.8934576798078282,0.638404617863218,1,1.0,False,True,True
+Q3783113,Hans-Georg Hildebrandt,https://www.wikidata.org/wiki/Q3783113,430,1944,defender,1.0,0.528134328358209,-0.638404617863218,1,1.0,False,True,True
+Q60899,Eberhard von Mackensen,https://www.wikidata.org/wiki/Q60899,431,1944,attacker,0.0,2.047911787665886,0.716820633820851,1,1.0,False,True,True
+Q67153718,William W. Eagles,https://www.wikidata.org/wiki/Q67153718,431,1944,defender,1.0,0.4883022823652738,-0.7168206338208509,1,1.0,False,True,True
+Q3129878,Hellmuth Pfeifer,https://www.wikidata.org/wiki/Q3129878,432,1944,attacker,1.0,2.2003893043745517,0.7886343012431967,1,1.0,False,True,True
+Q2531866,Gerald Templer,https://www.wikidata.org/wiki/Q2531866,432,1944,defender,0.0,0.4544650339882671,-0.7886343012431967,1,1.0,False,True,True
+unlinked_bourquin,Bourquin,,433,1944,attacker,0.0,0.7972773160658747,-0.22655271081800063,1,1.0,False,True,True
+Q67153718,William W. Eagles,https://www.wikidata.org/wiki/Q67153718,433,1944,defender,1.0,1.2542687216217945,0.22655271081800069,1,1.0,False,True,True
+Q134112638,John E. Sloan,https://www.wikidata.org/wiki/Q134112638,434,1944,attacker,1.0,2.021837837837838,0.7040069184889213,1,1.0,False,True,True
+Q61125729,Bernhard Steinmetz,https://www.wikidata.org/wiki/Q61125729,434,1944,defender,0.0,0.49459950807400277,-0.7040069184889213,1,1.0,False,True,True
+Q15439328,John B. Coulter,https://www.wikidata.org/wiki/Q15439328,435,1944,attacker,1.0,2.2073455349465667,0.7917906782036269,1,1.0,False,True,True
+Q61125729,Bernhard Steinmetz,https://www.wikidata.org/wiki/Q61125729,435,1944,defender,0.0,0.4530328324986088,-0.7917906782036269,1,1.0,False,True,True
+Q15439328,John B. Coulter,https://www.wikidata.org/wiki/Q15439328,436,1944,attacker,1.0,2.1944,0.7859086606412564,1,1.0,False,True,True
+Q61125729,Bernhard Steinmetz,https://www.wikidata.org/wiki/Q61125729,436,1944,defender,0.0,0.4557054320087496,-0.7859086606412563,1,1.0,False,True,True
+Q134112638,John E. Sloan,https://www.wikidata.org/wiki/Q134112638,437,1944,attacker,1.0,2.2286062081558127,0.8013763713021643,1,1.0,False,True,True
+Q61125729,Bernhard Steinmetz,https://www.wikidata.org/wiki/Q61125729,437,1944,defender,0.0,0.4487109460345204,-0.8013763713021643,1,1.0,False,True,True
+Q15439328,John B. Coulter,https://www.wikidata.org/wiki/Q15439328,438,1944,attacker,1.0,3.040513963550544,1.1120265680853387,1,1.0,False,True,True
+Q61125729,Bernhard Steinmetz,https://www.wikidata.org/wiki/Q61125729,438,1944,defender,0.0,0.32889176369124623,-1.1120265680853387,1,1.0,False,True,True
+Q134112638,John E. Sloan,https://www.wikidata.org/wiki/Q134112638,439,1944,attacker,1.0,2.8698224852071004,1.0542501760144096,1,1.0,False,True,True
+Q61125729,Bernhard Steinmetz,https://www.wikidata.org/wiki/Q61125729,439,1944,defender,0.0,0.3484536082474227,-1.0542501760144096,1,1.0,False,True,True
+Q134112638,John E. Sloan,https://www.wikidata.org/wiki/Q134112638,440,1944,attacker,1.0,2.6923192544716668,0.9904029985367032,1,1.0,False,True,True
+Q61125729,Bernhard Steinmetz,https://www.wikidata.org/wiki/Q61125729,440,1944,defender,0.0,0.3714269763287182,-0.9904029985367032,1,1.0,False,True,True
+Q15439328,John B. Coulter,https://www.wikidata.org/wiki/Q15439328,441,1944,attacker,1.0,2.7100556140087178,0.9969691564554753,1,1.0,False,True,True
+Q61125729,Bernhard Steinmetz,https://www.wikidata.org/wiki/Q61125729,441,1944,defender,0.0,0.3689961175818081,-0.9969691564554753,1,1.0,False,True,True
+Q7183649,Philip Gregson-Ellis,https://www.wikidata.org/wiki/Q7183649,442,1944,attacker,0.5,1.379982496618665,0.32207081547901256,1,1.0,False,True,True
+Q569380,Heinrich Trettner,https://www.wikidata.org/wiki/Q569380,442,1944,defender,0.5,0.7246468722974921,-0.3220708154790125,1,1.0,False,True,True
+Q7365168,Ronald Penney,https://www.wikidata.org/wiki/Q7365168,443,1944,attacker,0.5,2.6022846836013827,0.9563897836371885,1,1.0,False,True,True
+Q92327,Gustav Heistermann von Ziehlberg,https://www.wikidata.org/wiki/Q92327,443,1944,defender,0.5,0.38427771039103564,-0.9563897836371886,1,1.0,False,True,True
+Q5393596,Ernest N. Harmon,https://www.wikidata.org/wiki/Q5393596,444,1944,attacker,1.0,1.7459227467811158,0.5572832106087042,1,1.0,False,True,True
+Q66251,Ernst-Günther Baade,https://www.wikidata.org/wiki/Q66251,444,1944,defender,0.0,0.572763028515241,-0.5572832106087042,1,1.0,False,True,True
+Q456657,John W. O'Daniel,https://www.wikidata.org/wiki/Q456657,445,1944,attacker,1.0,1.6742957746478873,0.5153926438242389,1,1.0,False,True,True
+Q3129536,Heinz Greiner,https://www.wikidata.org/wiki/Q3129536,445,1944,defender,0.0,0.5972660357518402,-0.5153926438242389,1,1.0,False,True,True
+Q15439328,John B. Coulter,https://www.wikidata.org/wiki/Q15439328,446,1944,attacker,1.0,2.5765416127641223,0.9464480395441797,1,1.0,False,True,True
+Q67427,Walter Fries,https://www.wikidata.org/wiki/Q67427,446,1944,defender,0.0,0.3881171548117155,-0.9464480395441798,1,1.0,False,True,True
+Q5393596,Ernest N. Harmon,https://www.wikidata.org/wiki/Q5393596,447,1944,attacker,0.0,1.6778616046077715,0.5175201282478041,1,1.0,False,True,True
+Q3129536,Heinz Greiner,https://www.wikidata.org/wiki/Q3129536,447,1944,defender,1.0,0.5959967122757821,-0.517520128247804,1,1.0,False,True,True
+Q67153718,William W. Eagles,https://www.wikidata.org/wiki/Q67153718,448,1944,attacker,0.5,1.798074199943359,0.5867162032420635,1,1.0,False,True,True
+Q92327,Gustav Heistermann von Ziehlberg,https://www.wikidata.org/wiki/Q92327,448,1944,defender,0.5,0.556150574893684,-0.5867162032420635,1,1.0,False,True,True
+Q371724,Charles W. Ryder,https://www.wikidata.org/wiki/Q371724,449,1944,attacker,0.0,1.3124316441851986,0.2718816335065981,1,1.0,False,True,True
+Q66251,Ernst-Günther Baade,https://www.wikidata.org/wiki/Q66251,449,1944,defender,1.0,0.7619444444444444,-0.27188163350659816,1,1.0,False,True,True
+Q7183649,Philip Gregson-Ellis,https://www.wikidata.org/wiki/Q7183649,450,1944,attacker,1.0,2.0217024041585443,0.7039399308141417,1,1.0,False,True,True
+Q569380,Heinrich Trettner,https://www.wikidata.org/wiki/Q569380,450,1944,defender,0.0,0.49463264125474066,-0.7039399308141419,1,1.0,False,True,True
+Q5393596,Ernest N. Harmon,https://www.wikidata.org/wiki/Q5393596,451,1944,attacker,0.0,1.8803240301246757,0.6314441184394871,1,1.0,False,True,True
+Q66251,Ernst-Günther Baade,https://www.wikidata.org/wiki/Q66251,451,1944,defender,1.0,0.5318232304533674,-0.6314441184394871,1,1.0,False,True,True
+Q371724,Charles W. Ryder,https://www.wikidata.org/wiki/Q371724,452,1944,attacker,0.0,2.8323510150622133,1.0411071141473471,1,1.0,False,True,True
+Q66251,Ernst-Günther Baade,https://www.wikidata.org/wiki/Q66251,452,1944,defender,1.0,0.35306358381502895,-1.0411071141473471,1,1.0,False,True,True
+Q15439328,John B. Coulter,https://www.wikidata.org/wiki/Q15439328,453,1944,attacker,1.0,1.7400092222563788,0.5538904133597361,1,1.0,False,True,True
+Q2564387,Wilhelm Schmalz,https://www.wikidata.org/wiki/Q2564387,453,1944,defender,0.0,0.5747095976326134,-0.553890413359736,1,1.0,False,True,True
+Q67153718,William W. Eagles,https://www.wikidata.org/wiki/Q67153718,454,1944,attacker,0.5,1.225863412100753,0.20364542192805007,1,1.0,False,True,True
+Q92327,Gustav Heistermann von Ziehlberg,https://www.wikidata.org/wiki/Q92327,454,1944,defender,0.5,0.815751567530927,-0.20364542192805002,1,1.0,False,True,True
+Q456657,John W. O'Daniel,https://www.wikidata.org/wiki/Q456657,455,1944,attacker,1.0,2.631490455939076,0.967550398953163,1,1.0,False,True,True
+Q2564387,Wilhelm Schmalz,https://www.wikidata.org/wiki/Q2564387,455,1944,defender,0.0,0.38001277859209986,-0.9675503989531629,1,1.0,False,True,True
+Q7365168,Ronald Penney,https://www.wikidata.org/wiki/Q7365168,456,1944,attacker,1.0,3.501704283740212,1.253249788190918,1,1.0,False,True,True
+Q569380,Heinrich Trettner,https://www.wikidata.org/wiki/Q569380,456,1944,defender,0.0,0.28557522822340903,-1.253249788190918,1,1.0,False,True,True
+Q15439328,John B. Coulter,https://www.wikidata.org/wiki/Q15439328,457,1944,attacker,1.0,4.2489189189189185,1.446664578559198,1,1.0,False,True,True
+Q71119,Alfred Schlemm,https://www.wikidata.org/wiki/Q71119,457,1944,defender,0.0,0.2353539851154507,-1.446664578559198,1,1.0,False,True,True
+Q5078568,Charles H. Gerhardt,https://www.wikidata.org/wiki/Q5078568,458,1944,attacker,1.0,2.4304,0.8880558528593714,1,1.0,False,True,True
+Q62768,Eugen Meindl,https://www.wikidata.org/wiki/Q62768,458,1944,defender,0.0,0.41145490454246214,-0.8880558528593714,1,1.0,False,True,True
+Q540593,Miles Dempsey,https://www.wikidata.org/wiki/Q540593,459,1944,attacker,0.0,1.3254434782608695,0.28174710401268455,1,1.0,False,True,True
+Q60885,Heinrich Eberbach,https://www.wikidata.org/wiki/Q60885,459,1944,defender,1.0,0.7544644614435858,-0.2817471040126845,1,1.0,False,True,True
+Q301853,Joseph Lawton Collins,https://www.wikidata.org/wiki/Q301853,460,1944,attacker,1.0,4.1042345276872965,1.4120192523583266,1,1.0,False,True,True
+Q61222,Dietrich von Choltitz,https://www.wikidata.org/wiki/Q61222,460,1944,defender,0.0,0.24365079365079365,-1.4120192523583266,1,1.0,False,True,True
+Q63830,Hans Freiherr von Funck,https://www.wikidata.org/wiki/Q63830,461,1944,attacker,0.0,0.9213673978245944,-0.08189641040934748,1,1.0,False,True,True
+Q821183,Leland Hobbs,https://www.wikidata.org/wiki/Q821183,461,1944,defender,1.0,1.0853433737302427,0.08189641040934748,1,1.0,False,True,True
+Q126051522,Lindsay McDonald Silvester,https://www.wikidata.org/wiki/Q126051522,462,1944,attacker,0.5,1.8793993993993994,0.6309522573963814,1,1.0,False,True,True
+Q68452,Kurt von der Chevallerie,https://www.wikidata.org/wiki/Q68452,462,1944,defender,0.5,0.5320848779240701,-0.6309522573963813,1,1.0,False,True,True
+Q126051522,Lindsay McDonald Silvester,https://www.wikidata.org/wiki/Q126051522,463,1944,attacker,1.0,2.872,1.0550086511859778,1,1.0,False,False,False
+Q3483402,Siegfried Macholz,https://www.wikidata.org/wiki/Q3483402,463,1944,defender,0.0,0.34818941504178275,-1.0550086511859778,1,1.0,False,False,False
+Q484690,Walton H. Walker,https://www.wikidata.org/wiki/Q484690,464,1944,attacker,1.0,2.7079333333333335,0.9961857363324164,1,1.0,False,True,True
+Q68452,Kurt von der Chevallerie,https://www.wikidata.org/wiki/Q68452,464,1944,defender,0.0,0.36928530983037494,-0.9961857363324164,1,1.0,False,True,True
+Q484690,Walton H. Walker,https://www.wikidata.org/wiki/Q484690,465,1944,attacker,0.5,1.4368915662650603,0.3624821458399191,1,1.0,False,True,True
+Q62764,Otto von Knobelsdorff,https://www.wikidata.org/wiki/Q62764,465,1944,defender,0.5,0.6959467391122067,-0.36248214583991906,1,1.0,False,True,True
+Q484690,Walton H. Walker,https://www.wikidata.org/wiki/Q484690,466,1944,attacker,0.0,1.535977766548762,0.42916715971756825,1,1.0,False,True,True
+Q62764,Otto von Knobelsdorff,https://www.wikidata.org/wiki/Q62764,466,1944,defender,1.0,0.6510510905681482,-0.42916715971756814,1,1.0,False,True,True
+Q63320,Walter Krüger,https://www.wikidata.org/wiki/Q63320,467,1944,attacker,0.0,1.5625,0.44628710262841953,1,1.0,False,True,True
+Q2729755,John Shirley Wood,https://www.wikidata.org/wiki/Q2729755,467,1944,defender,1.0,0.64,-0.4462871026284195,1,1.0,False,True,True
+Q5078551,Charles H. Corlett,https://www.wikidata.org/wiki/Q5078551,468,1944,attacker,1.0,1.6444070904645476,0.49737988791780924,1,1.0,False,True,True
+Q693082,Friedrich Köchling,https://www.wikidata.org/wiki/Q693082,468,1944,defender,0.0,0.6081219217544839,-0.4973798879178091,1,1.0,False,True,True
+Q768816,Norman Cota,https://www.wikidata.org/wiki/Q768816,469,1944,attacker,0.0,1.012,0.011928570865273812,1,1.0,False,True,True
+Q3056491,Erich Straube,https://www.wikidata.org/wiki/Q3056491,469,1944,defender,1.0,0.9881422924901185,-0.011928570865273845,1,1.0,False,True,True
+Q323514,Manton S. Eddy,https://www.wikidata.org/wiki/Q323514,470,1944,attacker,1.0,4.221765304392064,1.4402533591534161,1,1.0,False,True,True
+Q61239,Hermann Balck,https://www.wikidata.org/wiki/Q61239,470,1944,defender,0.0,0.23686773846941747,-1.4402533591534161,1,1.0,False,True,True
+Q2729755,John Shirley Wood,https://www.wikidata.org/wiki/Q2729755,471,1944,attacker,1.0,3.8969155118462226,1.3601853458152184,1,1.0,False,False,False
+Q66693,Hermann Prieß,https://www.wikidata.org/wiki/Q66693,471,1944,defender,0.0,0.2566132103608874,-1.3601853458152187,1,1.0,False,False,False
+Q124574351,Holmes E. Dager,https://www.wikidata.org/wiki/Q124574351,472,1944,attacker,1.0,3.4256783587028456,1.2312995130378486,1,1.0,False,False,False
+Q63331,Wend von Wietersheim,https://www.wikidata.org/wiki/Q63331,472,1944,defender,0.0,0.29191298636065066,-1.2312995130378486,1,1.0,False,False,False
+Q323514,Manton S. Eddy,https://www.wikidata.org/wiki/Q323514,473,1944,attacker,1.0,3.255337890212106,1.180296076789785,1,1.0,False,True,True
+Q66693,Hermann Prieß,https://www.wikidata.org/wiki/Q66693,473,1944,defender,0.0,0.3071877739655602,-1.180296076789785,1,1.0,False,True,True
+Q280290,Creighton Abrams,https://www.wikidata.org/wiki/Q280290,474,1944,attacker,1.0,1.5873600245436417,0.46207227438138043,1,1.0,False,False,False
+Q63331,Wend von Wietersheim,https://www.wikidata.org/wiki/Q63331,474,1944,defender,0.0,0.6299768071124855,-0.46207227438138043,1,1.0,False,False,False
+Q323514,Manton S. Eddy,https://www.wikidata.org/wiki/Q323514,475,1944,attacker,1.0,2.7454315347573774,1.0099382701675663,1,1.0,False,True,True
+Q63952,Max Simon,https://www.wikidata.org/wiki/Q63952,475,1944,defender,0.0,0.3642414634420571,-1.0099382701675663,1,1.0,False,True,True
+Q124574351,Holmes E. Dager,https://www.wikidata.org/wiki/Q124574351,476,1944,attacker,1.0,1.478755124860231,0.39120060197494,1,1.0,False,False,False
+Q60973,Fritz Bayerlein,https://www.wikidata.org/wiki/Q60973,476,1944,defender,0.0,0.676244486452426,-0.39120060197494,1,1.0,False,False,False
+Q2729755,John Shirley Wood,https://www.wikidata.org/wiki/Q2729755,477,1944,attacker,1.0,2.267609658522646,0.8187262628180189,1,1.0,False,False,False
+Q60973,Fritz Bayerlein,https://www.wikidata.org/wiki/Q60973,477,1944,defender,0.0,0.4409930061117762,-0.8187262628180189,1,1.0,False,False,False
+Q2729755,John Shirley Wood,https://www.wikidata.org/wiki/Q2729755,478,1944,attacker,1.0,2.4179949352003574,0.882938657566899,1,1.0,False,False,False
+Q60973,Fritz Bayerlein,https://www.wikidata.org/wiki/Q60973,478,1944,defender,0.0,0.4135657959586003,-0.882938657566899,1,1.0,False,False,False
+Q323514,Manton S. Eddy,https://www.wikidata.org/wiki/Q323514,479,1944,attacker,0.5,2.9329903620734568,1.0760225039597264,1,1.0,False,True,True
+Q63952,Max Simon,https://www.wikidata.org/wiki/Q63952,479,1944,defender,0.5,0.3409489553498079,-1.0760225039597264,1,1.0,False,True,True
+Q2729755,John Shirley Wood,https://www.wikidata.org/wiki/Q2729755,480,1944,attacker,1.0,3.2715089344804764,1.1852513263281994,1,1.0,False,True,True
+Q2863350,Arnold Burmeister,https://www.wikidata.org/wiki/Q2863350,480,1944,defender,0.0,0.3056693470894654,-1.1852513263281994,1,1.0,False,True,True
+Q323514,Manton S. Eddy,https://www.wikidata.org/wiki/Q323514,481,1944,attacker,1.0,2.8563220215231264,1.0495347907553854,1,1.0,False,True,True
+Q63952,Max Simon,https://www.wikidata.org/wiki/Q63952,481,1944,defender,0.0,0.3501005812596552,-1.0495347907553854,1,1.0,False,True,True
+Q5931325,Hugh Joseph Gaffey,https://www.wikidata.org/wiki/Q5931325,482,1944,attacker,0.5,3.0182394924662965,1.1046737118911751,1,1.0,False,False,False
+Q2863350,Arnold Burmeister,https://www.wikidata.org/wiki/Q2863350,482,1944,defender,0.5,0.33131897004729377,-1.1046737118911751,1,1.0,False,False,False
+Q19840709,Franz Sensfuß,https://www.wikidata.org/wiki/Q19840709,483,1944,attacker,1.0,1.1582117211026175,0.14687719586075987,1,1.0,False,True,True
+Q3421072,Raymond O. Barton,https://www.wikidata.org/wiki/Q3421072,483,1944,defender,0.0,0.8634000000000001,-0.14687719586075984,1,1.0,False,True,True
+Q71718,Walther Lucht,https://www.wikidata.org/wiki/Q71718,484,1944,attacker,0.5,4.350870174034807,1.4703758651032597,1,1.0,False,True,True
+Q94532747,Robert W. Hasbrouck,https://www.wikidata.org/wiki/Q94532747,484,1944,defender,0.5,0.22983908045977014,-1.4703758651032597,1,1.0,False,True,True
+Q64291,Heinrich Freiherr von Lüttwitz,https://www.wikidata.org/wiki/Q64291,485,1944,attacker,0.0,7.5640338214064755,2.023404622151428,1,1.0,False,True,True
+Q124608089,William L. Roberts,https://www.wikidata.org/wiki/Q124608089,485,1944,defender,1.0,0.13220459130814113,-2.023404622151428,1,1.0,False,True,True
+Q70560,Heinz Guderian,https://www.wikidata.org/wiki/Q70560,486,1940,attacker,1.0,0.8,-0.2231435513142097,1,1.0,False,True,True
+Q940480,Gaston Billotte,https://www.wikidata.org/wiki/Q940480,486,1940,defender,0.0,1.25,0.22314355131420976,1,1.0,False,True,True
+Q1909098,Takurō Matsui,https://www.wikidata.org/wiki/Q1909098,487,1941,attacker,1.0,0.5833333333333334,-0.5389965007326869,1,1.0,False,True,True
+Q5237837,David Murray-Lyon,https://www.wikidata.org/wiki/Q5237837,487,1941,defender,0.0,1.7142857142857142,0.5389965007326869,1,1.0,False,True,True
+Q57137,Paul Ludwig Ewald von Kleist,https://www.wikidata.org/wiki/Q57137,488,1941,attacker,1.0,0.88,-0.12783337150988489,1,1.0,False,True,True
+Q390171,Mikhail Kirponos,https://www.wikidata.org/wiki/Q390171,488,1941,defender,0.0,1.1363636363636365,0.127833371509885,1,1.0,False,True,True
+Q70534,Fedor von Bock,https://www.wikidata.org/wiki/Q70534,489,1941,attacker,0.0,0.8017492711370262,-0.22095934949936866,1,1.0,False,True,True
+Q855,Joseph Stalin,https://www.wikidata.org/wiki/Q855,489,1941,defender,1.0,1.2472727272727273,0.22095934949936866,1,1.0,False,True,True
+Q855,Joseph Stalin,https://www.wikidata.org/wiki/Q855,490,1941,attacker,1.0,1.2048863636363636,0.18638525845950032,1,1.0,False,True,True
+Q70534,Fedor von Bock,https://www.wikidata.org/wiki/Q70534,490,1941,defender,0.0,0.8299537866641516,-0.18638525845950038,1,1.0,False,True,True
+Q2991756,Max Reyter,https://www.wikidata.org/wiki/Q2991756,491,1942,attacker,1.0,4.501869547154134,1.5044927654219138,1,1.0,False,True,True
+Q70536,Walter Model,https://www.wikidata.org/wiki/Q70536,491,1942,defender,0.0,0.22212993724621632,-1.5044927654219138,1,1.0,False,True,True
+Q4397351,Vladimir Romanovsky,https://www.wikidata.org/wiki/Q4397351,492,1943,attacker,1.0,4.0,1.3862943611198906,1,1.0,False,True,True
+Q60994,Georg Lindemann,https://www.wikidata.org/wiki/Q60994,492,1943,defender,0.0,0.25,-1.3862943611198906,1,1.0,False,True,True
+Q62764,Otto von Knobelsdorff,https://www.wikidata.org/wiki/Q62764,493,1943,attacker,1.0,1.3777777777777778,0.32047189527477177,1,1.0,False,True,True
+Q4516618,Ivan Chistyakov,https://www.wikidata.org/wiki/Q4516618,493,1943,defender,0.0,0.7258064516129032,-0.32047189527477177,1,1.0,False,True,True
+Q57150,Hermann Hoth,https://www.wikidata.org/wiki/Q57150,494,1943,attacker,1.0,1.8666666666666667,0.6241543090729939,1,1.0,False,True,True
+Q4516618,Ivan Chistyakov,https://www.wikidata.org/wiki/Q4516618,494,1943,defender,0.0,0.5357142857142857,-0.6241543090729939,1,1.0,False,True,True
+Q62764,Otto von Knobelsdorff,https://www.wikidata.org/wiki/Q62764,495,1943,attacker,1.0,0.40268456375838924,-0.9096017437233586,1,1.0,False,True,True
+Q4516618,Ivan Chistyakov,https://www.wikidata.org/wiki/Q4516618,495,1943,defender,0.0,2.4833333333333334,0.9096017437233584,1,1.0,False,True,True
+Q62764,Otto von Knobelsdorff,https://www.wikidata.org/wiki/Q62764,496,1943,attacker,0.0,0.43410852713178294,-0.8344607136265229,1,1.0,False,True,True
+Q4516618,Ivan Chistyakov,https://www.wikidata.org/wiki/Q4516618,496,1943,defender,1.0,2.303571428571429,0.834460713626523,1,1.0,False,True,True
+Q185024,Ivan Konev,https://www.wikidata.org/wiki/Q185024,497,1943,attacker,1.0,0.9477521263669502,-0.05366228099343241,1,1.0,False,True,True
+Q57181,Paul Hausser,https://www.wikidata.org/wiki/Q57181,497,1943,defender,0.0,1.0551282051282052,0.05366228099343241,1,1.0,False,True,True
+Q299364,Nikolai Vatutin,https://www.wikidata.org/wiki/Q299364,498,1943,attacker,1.0,3.5021428571428572,1.2533750260478833,1,1.0,False,True,True
+Q57150,Hermann Hoth,https://www.wikidata.org/wiki/Q57150,498,1943,defender,0.0,0.28553946563328575,-1.2533750260478833,1,1.0,False,True,True
+Q4280118,Ivan Managarov,https://www.wikidata.org/wiki/Q4280118,499,1943,attacker,1.0,4.666666666666667,1.540445040947149,1,1.0,False,False,False
+Q8029779,Wolf-Günther Trierenberg,https://www.wikidata.org/wiki/Q8029779,499,1943,defender,0.0,0.21428571428571427,-1.540445040947149,1,1.0,False,False,False
+Q48149,Fyodor Ivanovich Tolbukhin,https://www.wikidata.org/wiki/Q48149,500,1943,attacker,1.0,2.498685714285714,0.915764879352235,1,1.0,False,True,True
+Q62758,Karl-Adolf Hollidt,https://www.wikidata.org/wiki/Q62758,500,1943,defender,0.0,0.4002103963226382,-0.9157648793522349,1,1.0,False,True,True
+Q299364,Nikolai Vatutin,https://www.wikidata.org/wiki/Q299364,501,1944,attacker,1.0,3.0171597633136096,1.1043159131380367,1,1.0,False,True,True
+Q2568377,Wilhelm Stemmermann,https://www.wikidata.org/wiki/Q2568377,501,1944,defender,0.0,0.33143753677191606,-1.1043159131380367,1,1.0,False,True,True
+Q48149,Fyodor Ivanovich Tolbukhin,https://www.wikidata.org/wiki/Q48149,503,1944,attacker,1.0,5.522319444444444,1.7087979612451891,1,1.0,False,True,True
+Q66230,Karl Allmendinger,https://www.wikidata.org/wiki/Q66230,503,1944,defender,0.0,0.18108333102787427,-1.7087979612451891,1,1.0,False,True,True
+Q2570051,Viktor Obukhov,https://www.wikidata.org/wiki/Q2570051,504,1944,attacker,1.0,1.8941176470588235,0.6387531084941465,1,1.0,False,True,True
+Q185024,Ivan Konev,https://www.wikidata.org/wiki/Q185024,505,1944,attacker,1.0,1.3333333333333333,0.28768207245178085,1,1.0,False,True,True
+Q57927,Josef Harpe,https://www.wikidata.org/wiki/Q57927,505,1944,defender,0.0,0.75,-0.2876820724517809,1,1.0,False,True,True
+Q4456335,Tertishniy,https://www.wikidata.org/wiki/Q4456335,506,1944,attacker,1.0,11.818181818181818,2.469639177657212,1,1.0,False,True,True
+Q4456335,Tertishniy,https://www.wikidata.org/wiki/Q4456335,507,1944,attacker,1.0,2.9844961240310077,1.093430929926112,1,1.0,False,True,True
+Q4123355,Fyodor Volkov,https://www.wikidata.org/wiki/Q4123355,508,1944,attacker,1.0,2.4901960784313726,0.9123614537342655,1,1.0,False,True,True
+Q4123355,Fyodor Volkov,https://www.wikidata.org/wiki/Q4123355,509,1944,attacker,0.0,2.7421875,1.0087559595462487,1,1.0,False,True,True
+Q204338,Rodion Malinovsky,https://www.wikidata.org/wiki/Q204338,510,1944,attacker,1.0,1.5625,0.44628710262841953,1,1.0,False,True,True
+Q60400,Johannes Frießner,https://www.wikidata.org/wiki/Q60400,510,1944,defender,0.0,0.64,-0.4462871026284195,1,1.0,False,True,True
+Q124617,Georgy Zhukov,https://www.wikidata.org/wiki/Q124617,511,1945,attacker,1.0,3.9285714285714284,1.3682758556172123,1,1.0,False,True,True
+Q57927,Josef Harpe,https://www.wikidata.org/wiki/Q57927,511,1945,defender,0.0,0.2545454545454546,-1.368275855617212,1,1.0,False,True,True
+Q40482,Konstantin Rokossovsky,https://www.wikidata.org/wiki/Q40482,512,1945,attacker,1.0,1.564102564102564,0.44731221804366483,1,1.0,False,True,True
+Q60552,Georg-Hans Reinhardt,https://www.wikidata.org/wiki/Q60552,512,1945,defender,0.0,0.639344262295082,-0.4473122180436648,1,1.0,False,True,True
+Q953245,Nikolai Lyashchenko,https://www.wikidata.org/wiki/Q953245,513,1945,attacker,0.5,3.4838709677419355,1.2481440226390734,1,1.0,False,True,True
+Q953245,Nikolai Lyashchenko,https://www.wikidata.org/wiki/Q953245,514,1945,attacker,1.0,3.1064102564102565,1.1334678011328883,1,1.0,False,True,True
+unlinked_zalizyuk,Zalizyuk,,515,1945,attacker,1.0,3.5959809624537282,1.2798168225057407,1,1.0,False,True,True
+Q48100,Nikolay Ivanovich Krylov,https://www.wikidata.org/wiki/Q48100,516,1945,attacker,1.0,1.96,0.6729444732424258,1,1.0,False,True,True
+unlinked_selichi,Selichi,,516,1945,defender,0.0,0.5102040816326531,-0.6729444732424258,1,1.0,False,True,True
+Q3100137,Julian C. Smith,https://www.wikidata.org/wiki/Q3100137,517,1943,attacker,1.0,1.8610421836228288,0.6211366445836731,1,1.0,False,True,True
+Q164472,Keiji Shibazaki,https://www.wikidata.org/wiki/Q164472,517,1943,defender,0.0,0.5373333333333333,-0.6211366445836731,1,1.0,False,True,True
+Q5672232,Harry Schmidt,https://www.wikidata.org/wiki/Q5672232,518,1945,attacker,1.0,1.8532786885245902,0.6169563345506677,1,1.0,False,True,True
+Q297013,Tadamichi Kuribayashi,https://www.wikidata.org/wiki/Q297013,518,1945,defender,0.0,0.5395842547545334,-0.6169563345506676,1,1.0,False,True,True
+Q1280926,Harry Bluett Liversedge,https://www.wikidata.org/wiki/Q1280926,519,1945,attacker,1.0,2.0,0.6931471805599453,1,1.0,False,True,True
+Q297013,Tadamichi Kuribayashi,https://www.wikidata.org/wiki/Q297013,519,1945,defender,0.0,0.5,-0.6931471805599453,1,1.0,False,True,True
+Q528235,Holland Smith,https://www.wikidata.org/wiki/Q528235,520,1945,attacker,1.0,11.91806331471136,2.4780551748388984,1,1.0,False,True,True
+Q297013,Tadamichi Kuribayashi,https://www.wikidata.org/wiki/Q297013,520,1945,defender,0.0,0.08390625,-2.4780551748388984,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,521,1945,attacker,1.0,16.34857142857143,2.794140519126596,1,1.0,False,True,True
+unlinked_aoyanagi,Aoyanagi,,521,1945,defender,0.0,0.0611674239776302,-2.7941405191265964,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,522,1945,attacker,1.0,6.344137931034483,1.8475312260625372,1,1.0,False,True,True
+Q11032490,Takeo Fujioka,https://www.wikidata.org/wiki/Q11032490,522,1945,defender,0.0,0.15762582889444504,-1.8475312260625372,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,523,1945,attacker,1.0,3.828154724159797,1.3423828918333878,1,1.0,False,True,True
+Q11032490,Takeo Fujioka,https://www.wikidata.org/wiki/Q11032490,523,1945,defender,0.0,0.2612224614874938,-1.3423828918333878,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,524,1945,attacker,1.0,6.265769230769231,1.835101363056596,1,1.0,False,True,True
+Q11032490,Takeo Fujioka,https://www.wikidata.org/wiki/Q11032490,524,1945,defender,0.0,0.15959732367564913,-1.835101363056596,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,525,1945,attacker,0.0,2.9188,1.071172572909328,1,1.0,False,True,True
+unlinked_yoshida,Yoshida,,525,1945,defender,1.0,0.34260655063724815,-1.071172572909328,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,526,1945,attacker,0.0,3.5524444444444443,1.2676359424275532,1,1.0,False,True,True
+unlinked_yoshida,Yoshida,,526,1945,defender,1.0,0.2814963092706118,-1.2676359424275532,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,527,1945,attacker,0.0,3.8923456790123456,1.3590119782143095,1,1.0,False,True,True
+unlinked_yoshida,Yoshida,,527,1945,defender,1.0,0.25691448870844963,-1.3590119782143095,1,1.0,False,True,True
+Q63972946,Tatsumi Amamiya,https://www.wikidata.org/wiki/Q63972946,528,1945,attacker,0.0,0.44625407166123776,-0.8068668217590723,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,528,1945,defender,1.0,2.240875912408759,0.8068668217590722,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,529,1945,attacker,1.0,2.9394941634241247,1.0782375132906303,1,1.0,False,True,True
+Q63972946,Tatsumi Amamiya,https://www.wikidata.org/wiki/Q63972946,529,1945,defender,0.0,0.34019458600833935,-1.0782375132906303,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,530,1945,attacker,1.0,4.806171360095866,1.5699007921292956,1,1.0,False,True,True
+Q1050388,Mitsuru Ushijima,https://www.wikidata.org/wiki/Q1050388,530,1945,defender,0.0,0.20806582310041763,-1.5699007921292953,1,1.0,False,True,True
+Q63972946,Tatsumi Amamiya,https://www.wikidata.org/wiki/Q63972946,531,1945,attacker,0.0,0.253533624897002,-1.3722588221554262,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,531,1945,defender,1.0,3.94425,1.3722588221554262,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,532,1945,attacker,0.0,5.28,1.6639260977181702,1,1.0,False,True,True
+Q63972946,Tatsumi Amamiya,https://www.wikidata.org/wiki/Q63972946,532,1945,defender,1.0,0.1893939393939394,-1.66392609771817,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,533,1945,attacker,1.0,5.848076923076923,1.7661128761018916,1,1.0,False,True,True
+Q63972946,Tatsumi Amamiya,https://www.wikidata.org/wiki/Q63972946,533,1945,defender,0.0,0.17099638276882603,-1.7661128761018916,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,534,1945,attacker,0.5,4.597428571428572,1.5254971409816451,1,1.0,False,True,True
+Q1050388,Mitsuru Ushijima,https://www.wikidata.org/wiki/Q1050388,534,1945,defender,0.5,0.21751289540737057,-1.5254971409816451,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,535,1945,attacker,1.0,6.4008,1.8564229825537772,1,1.0,False,True,True
+Q1050388,Mitsuru Ushijima,https://www.wikidata.org/wiki/Q1050388,535,1945,defender,0.0,0.15623047119110112,-1.856422982553777,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,536,1945,attacker,1.0,2.0948,0.7394580834231956,1,1.0,False,True,True
+Q1050388,Mitsuru Ushijima,https://www.wikidata.org/wiki/Q1050388,536,1945,defender,0.0,0.47737254153141107,-0.7394580834231956,1,1.0,False,True,True
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,537,1945,attacker,1.0,7.904,2.0673689604455667,1,1.0,False,True,True
+Q1050388,Mitsuru Ushijima,https://www.wikidata.org/wiki/Q1050388,537,1945,defender,0.0,0.12651821862348178,-2.0673689604455667,1,1.0,False,True,True
+Q108808230,James L. Bradley,https://www.wikidata.org/wiki/Q108808230,538,1945,attacker,1.0,9.541,2.2555983017697088,1,1.0,False,True,True
+unlinked_aoyanagi,Aoyanagi,,538,1945,defender,0.0,0.10481081647626035,-2.2555983017697088,1,1.0,False,True,True
+Q108808230,James L. Bradley,https://www.wikidata.org/wiki/Q108808230,539,1945,attacker,1.0,6.3406896551724135,1.8469875409515533,1,1.0,False,True,True
+Q11032490,Takeo Fujioka,https://www.wikidata.org/wiki/Q11032490,539,1945,defender,0.0,0.15771155101152926,-1.8469875409515533,1,1.0,False,True,True
+Q108808230,James L. Bradley,https://www.wikidata.org/wiki/Q108808230,540,1945,attacker,0.0,7.082333333333334,1.957603420265392,1,1.0,False,True,True
+Q11032490,Takeo Fujioka,https://www.wikidata.org/wiki/Q11032490,540,1945,defender,1.0,0.14119640419823976,-1.957603420265392,1,1.0,False,True,True
+Q108808230,James L. Bradley,https://www.wikidata.org/wiki/Q108808230,541,1945,attacker,1.0,5.721,1.7441436152863916,1,1.0,False,True,True
+Q11032490,Takeo Fujioka,https://www.wikidata.org/wiki/Q11032490,541,1945,defender,0.0,0.17479461632581716,-1.7441436152863916,1,1.0,False,True,True
+Q108808230,James L. Bradley,https://www.wikidata.org/wiki/Q108808230,542,1945,attacker,1.0,4.63974358974359,1.5346591038801052,1,1.0,False,True,True
+Q11032490,Takeo Fujioka,https://www.wikidata.org/wiki/Q11032490,542,1945,defender,0.0,0.21552915169936446,-1.534659103880105,1,1.0,False,True,True
+Q108808230,James L. Bradley,https://www.wikidata.org/wiki/Q108808230,543,1945,attacker,0.5,3.730885692657078,1.3166456565831683,1,1.0,False,True,True
+Q63972946,Tatsumi Amamiya,https://www.wikidata.org/wiki/Q63972946,543,1945,defender,0.5,0.2680328700415948,-1.3166456565831683,1,1.0,False,True,True
+Q108808230,James L. Bradley,https://www.wikidata.org/wiki/Q108808230,544,1945,attacker,0.5,4.408871137271389,1.4836186787478134,1,1.0,False,True,True
+Q63972946,Tatsumi Amamiya,https://www.wikidata.org/wiki/Q63972946,544,1945,defender,0.5,0.2268154293615601,-1.4836186787478134,1,1.0,False,True,True
+Q108808230,James L. Bradley,https://www.wikidata.org/wiki/Q108808230,545,1945,attacker,1.0,4.650579607286492,1.5369918585597848,1,1.0,False,True,True
+Q63972946,Tatsumi Amamiya,https://www.wikidata.org/wiki/Q63972946,545,1945,defender,0.0,0.21502696103367586,-1.5369918585597848,1,1.0,False,True,True
+Q108808230,James L. Bradley,https://www.wikidata.org/wiki/Q108808230,546,1945,attacker,1.0,4.69425,1.5463383554907835,1,1.0,False,True,True
+Q63972946,Tatsumi Amamiya,https://www.wikidata.org/wiki/Q63972946,546,1945,defender,0.0,0.21302657506523937,-1.5463383554907837,1,1.0,False,True,True
+Q108808230,James L. Bradley,https://www.wikidata.org/wiki/Q108808230,547,1945,attacker,0.5,4.390588235294118,1.4794632124828724,1,1.0,False,True,True
+Q63972946,Tatsumi Amamiya,https://www.wikidata.org/wiki/Q63972946,547,1945,defender,0.5,0.2277599142550911,-1.4794632124828724,1,1.0,False,True,True
+Q108808230,James L. Bradley,https://www.wikidata.org/wiki/Q108808230,548,1945,attacker,1.0,5.860615384615385,1.7682546125147764,1,1.0,False,True,True
+Q1050388,Mitsuru Ushijima,https://www.wikidata.org/wiki/Q1050388,548,1945,defender,0.0,0.1706305454927285,-1.7682546125147767,1,1.0,False,True,True
+Q2904594,Elad Peled,https://www.wikidata.org/wiki/Q2904594,549,1967,attacker,1.0,1.7694805194805194,0.5706860116896696,1,1.0,False,True,True
+unlinked_el_khalidi,El Khalidi,,549,1967,defender,0.0,0.5651376146788991,-0.5706860116896696,1,1.0,False,True,True
+Q448886,Uzi Narkiss,https://www.wikidata.org/wiki/Q448886,550,1967,attacker,1.0,2.0354411764705884,0.710712589732504,1,1.0,False,True,True
+unlinked_ata_al,Ata Al,,550,1967,defender,0.0,0.49129398164872473,-0.710712589732504,1,1.0,False,True,True
+Q2904594,Elad Peled,https://www.wikidata.org/wiki/Q2904594,551,1967,attacker,1.0,1.292929292929293,0.2569104137850273,1,1.0,False,True,True
+unlinked_el_khalidi,El Khalidi,,551,1967,defender,0.0,0.7734374999999999,-0.2569104137850274,1,1.0,False,True,True
+unlinked_ram,Ram,,552,1967,attacker,1.0,0.981651376146789,-0.018519047767237527,1,1.0,False,True,True
+unlinked_el_khalidi,El Khalidi,,552,1967,defender,0.0,1.0186915887850467,0.018519047767237527,1,1.0,False,True,True
+Q2904594,Elad Peled,https://www.wikidata.org/wiki/Q2904594,553,1967,attacker,1.0,1.2384259259259258,0.21384115865189615,1,1.0,False,True,True
+unlinked_el_khalidi,El Khalidi,,553,1967,defender,0.0,0.8074766355140187,-0.2138411586518962,1,1.0,False,True,True
+Q371935,Israel Tal,https://www.wikidata.org/wiki/Q371935,554,1967,attacker,1.0,1.001025641025641,0.0010251154152453505,1,1.0,False,True,True
+unlinked_soliman,Soliman,,554,1967,defender,0.0,0.9989754098360656,-0.001025115415245297,1,1.0,False,True,True
+Q791344,Avraham Yoffe,https://www.wikidata.org/wiki/Q791344,555,1967,attacker,1.0,1.0398009950248757,0.03902934390573529,1,1.0,False,True,True
+unlinked_nasser,Nasser,,555,1967,defender,0.0,0.9617224880382774,-0.03902934390573534,1,1.0,False,True,True
+Q60206,Ariel Sharon,https://www.wikidata.org/wiki/Q60206,556,1967,attacker,1.0,1.0449864498644987,0.044003918695863446,1,1.0,False,True,True
+unlinked_naguib,Naguib,,556,1967,defender,0.0,0.9569502074688796,-0.04400391869586343,1,1.0,False,True,True
+Q371935,Israel Tal,https://www.wikidata.org/wiki/Q371935,557,1967,attacker,1.0,0.5421176470588235,-0.6122722401026808,1,1.0,False,True,True
+unlinked_soliman,Soliman,,557,1967,defender,0.0,1.8446180555555558,0.6122722401026808,1,1.0,False,True,True
+Q791344,Avraham Yoffe,https://www.wikidata.org/wiki/Q791344,558,1967,attacker,0.5,3.6,1.2809338454620642,1,1.0,False,True,True
+unlinked_nasser,Nasser,,558,1967,defender,0.5,0.2777777777777778,-1.2809338454620642,1,1.0,False,True,True
+Q371935,Israel Tal,https://www.wikidata.org/wiki/Q371935,559,1967,attacker,1.0,0.6962750716332379,-0.36201047886187865,1,1.0,False,True,True
+unlinked_hasni,Hasni,,559,1967,defender,0.0,1.4362139917695471,0.36201047886187854,1,1.0,False,True,True
+Q791344,Avraham Yoffe,https://www.wikidata.org/wiki/Q791344,560,1967,attacker,1.0,2.9,1.0647107369924282,1,1.0,False,True,True
+unlinked_ghoul,Ghoul,,560,1967,defender,0.0,0.3448275862068966,-1.0647107369924282,1,1.0,False,True,True
+Q791344,Avraham Yoffe,https://www.wikidata.org/wiki/Q791344,561,1967,defender,1.0,0.3295454545454546,-1.1100409844917323,1,1.0,False,True,True
+Q371935,Israel Tal,https://www.wikidata.org/wiki/Q371935,562,1967,attacker,1.0,0.7555555555555555,-0.2803019651541584,1,1.0,False,True,True
+unlinked_ghoul,Ghoul,,562,1967,defender,0.0,1.3235294117647058,0.28030196515415834,1,1.0,False,True,True
+Q60206,Ariel Sharon,https://www.wikidata.org/wiki/Q60206,563,1967,attacker,1.0,1.0178861788617886,0.0177281032935806,1,1.0,False,True,True
+unlinked_hassan,Hassan,,563,1967,defender,0.0,0.9824281150159745,-0.017728103293580606,1,1.0,False,True,True
+Q2915878,Shmuel Gonen,https://www.wikidata.org/wiki/Q2915878,564,1967,defender,1.0,1.0285714285714287,0.02817087696669644,1,1.0,False,True,True
+Q6956673,Yona Efrat,https://www.wikidata.org/wiki/Q6956673,565,1967,attacker,1.0,0.6587009803921569,-0.41748559496228915,1,1.0,False,True,True
+unlinked_amir,Amir,,565,1967,defender,0.0,1.518139534883721,0.4174855949622892,1,1.0,False,True,True
+unlinked_ram,Ram,,566,1967,attacker,1.0,1.2298850574712643,0.2069207158073224,1,1.0,False,True,True
+unlinked_tayan,Tayan,,566,1967,defender,0.0,0.8130841121495328,-0.20692071580732235,1,1.0,False,True,True
+Q1133532,Albert Mandler,https://www.wikidata.org/wiki/Q1133532,567,1967,attacker,1.0,0.6834112149532711,-0.38065852890988555,1,1.0,False,True,True
+unlinked_amir,Amir,,567,1967,defender,0.0,1.4632478632478632,0.38065852890988555,1,1.0,False,True,True
+Q2915878,Shmuel Gonen,https://www.wikidata.org/wiki/Q2915878,568,1968,attacker,0.5,0.7384957941613063,-0.30313987213686383,1,1.0,False,True,True
+Q12243230,Mashour Haditha Al-Jazy,https://www.wikidata.org/wiki/Q12243230,568,1968,defender,0.5,1.354103852596315,0.3031398721368639,1,1.0,False,True,True
+Q3460404,Saad Mamoun,https://www.wikidata.org/wiki/Q3460404,569,1973,attacker,1.0,6.619528619528619,1.8900241619044122,1,1.0,False,True,True
+Q1133532,Albert Mandler,https://www.wikidata.org/wiki/Q1133532,569,1973,defender,0.0,0.1510681586978637,-1.8900241619044122,1,1.0,False,True,True
+Q2821420,Abdul Munim Wassel,https://www.wikidata.org/wiki/Q2821420,570,1973,attacker,1.0,7.566225165562914,2.0236942859534355,1,1.0,False,True,True
+Q1133532,Albert Mandler,https://www.wikidata.org/wiki/Q1133532,570,1973,defender,0.0,0.13216630196936544,-2.0236942859534355,1,1.0,False,True,True
+Q3460404,Saad Mamoun,https://www.wikidata.org/wiki/Q3460404,571,1973,attacker,1.0,4.565,1.518418514046932,1,1.0,False,True,True
+Q1133532,Albert Mandler,https://www.wikidata.org/wiki/Q1133532,571,1973,defender,0.0,0.21905805038335158,-1.5184185140469317,1,1.0,False,True,True
+Q2821420,Abdul Munim Wassel,https://www.wikidata.org/wiki/Q2821420,572,1973,attacker,1.0,4.112932604735883,1.4141363032000767,1,1.0,False,True,True
+Q1133532,Albert Mandler,https://www.wikidata.org/wiki/Q1133532,572,1973,defender,0.0,0.24313551815766166,-1.4141363032000767,1,1.0,False,True,True
+Q2624233,Avraham Adan,https://www.wikidata.org/wiki/Q2624233,573,1973,attacker,0.0,0.3833036773428232,-0.958927712739162,1,1.0,False,True,True
+Q3460404,Saad Mamoun,https://www.wikidata.org/wiki/Q3460404,573,1973,defender,1.0,2.6088974854932303,0.9589277127391619,1,1.0,False,True,True
+Q3460404,Saad Mamoun,https://www.wikidata.org/wiki/Q3460404,574,1973,attacker,0.0,1.8700460829493089,0.6259630738512548,1,1.0,False,True,True
+Q2915878,Shmuel Gonen,https://www.wikidata.org/wiki/Q2915878,574,1973,defender,1.0,0.5347461803844258,-0.6259630738512549,1,1.0,False,True,True
+Q2821420,Abdul Munim Wassel,https://www.wikidata.org/wiki/Q2821420,575,1973,attacker,0.0,2.0265734265734268,0.7063463996266748,1,1.0,False,True,True
+Q7053771,Kalman Magen,https://www.wikidata.org/wiki/Q7053771,575,1973,defender,1.0,0.4934437543133195,-0.7063463996266748,1,1.0,False,True,True
+Q60206,Ariel Sharon,https://www.wikidata.org/wiki/Q60206,576,1973,attacker,1.0,0.7358734258960284,-0.3066971507275185,1,1.0,False,True,True
+Q12181626,Ibrahim El-Orabi,https://www.wikidata.org/wiki/Q12181626,576,1973,defender,0.0,1.3589293549802544,0.3066971507275184,2,0.5,True,True,True
+Q12224134,Abd Rab el-Nabi,https://www.wikidata.org/wiki/Q12224134,576,1973,defender,0.0,1.3589293549802544,0.3066971507275184,2,0.5,True,True,True
+Q2624233,Avraham Adan,https://www.wikidata.org/wiki/Q2624233,577,1973,attacker,1.0,0.7844733984799132,-0.2427426162687196,1,1.0,False,True,True
+Q12224134,Abd Rab el-Nabi,https://www.wikidata.org/wiki/Q12224134,577,1973,defender,0.0,1.2747404844290657,0.24274261626871962,1,1.0,False,True,True
+Q2624233,Avraham Adan,https://www.wikidata.org/wiki/Q2624233,578,1973,attacker,1.0,1.0781078107810782,0.07520747748713885,1,1.0,False,True,True
+Q4664515,Abd-Al-Minaam Khaleel,https://www.wikidata.org/wiki/Q4664515,578,1973,defender,0.0,0.9275510204081632,-0.07520747748713887,1,1.0,False,True,True
+Q60206,Ariel Sharon,https://www.wikidata.org/wiki/Q60206,579,1973,attacker,0.0,0.7124895222129086,-0.338990072613554,1,1.0,False,True,True
+Q4664515,Abd-Al-Minaam Khaleel,https://www.wikidata.org/wiki/Q4664515,579,1973,defender,1.0,1.403529411764706,0.338990072613554,1,1.0,False,True,True
+Q2624233,Avraham Adan,https://www.wikidata.org/wiki/Q2624233,580,1973,attacker,1.0,0.4546347486880139,-0.7882609325438471,1,1.0,False,True,True
+Q2821420,Abdul Munim Wassel,https://www.wikidata.org/wiki/Q2821420,580,1973,defender,0.0,2.199567901234568,0.7882609325438471,1,1.0,False,True,True
+Q2624233,Avraham Adan,https://www.wikidata.org/wiki/Q2624233,581,1973,attacker,1.0,0.6328125,-0.4575811092471784,1,1.0,False,True,True
+Q2821420,Abdul Munim Wassel,https://www.wikidata.org/wiki/Q2821420,581,1973,defender,0.0,1.5802469135802468,0.4575811092471783,1,1.0,False,True,True
+Q2624233,Avraham Adan,https://www.wikidata.org/wiki/Q2624233,582,1973,attacker,1.0,0.5183872396987151,-0.6570327490257338,1,1.0,False,True,True
+Q2821420,Abdul Munim Wassel,https://www.wikidata.org/wiki/Q2821420,582,1973,defender,0.0,1.9290598290598289,0.6570327490257338,1,1.0,False,True,True
+Q2624233,Avraham Adan,https://www.wikidata.org/wiki/Q2624233,583,1973,attacker,0.0,0.6504652193176783,-0.4300674500721211,1,1.0,False,True,True
+Q2821420,Abdul Munim Wassel,https://www.wikidata.org/wiki/Q2821420,583,1973,defender,1.0,1.537361215176078,0.4300674500721211,1,1.0,False,True,True
+Q7053771,Kalman Magen,https://www.wikidata.org/wiki/Q7053771,584,1973,attacker,1.0,0.7455540355677155,-0.2936276650865344,1,1.0,False,True,True
+Q2821420,Abdul Munim Wassel,https://www.wikidata.org/wiki/Q2821420,584,1973,defender,0.0,1.3412844036697247,0.2936276650865344,1,1.0,False,True,True
+Q1588608,Hasan Turkmani,https://www.wikidata.org/wiki/Q1588608,585,1973,attacker,0.5,4.889807162534435,1.5871528676446653,1,1.0,False,True,True
+Q958368,Avigdor Ben-Gal,https://www.wikidata.org/wiki/Q958368,585,1973,defender,0.5,0.20450704225352115,-1.5871528676446653,1,1.0,False,True,True
+unlinked_abrash,Abrash,,586,1973,attacker,0.0,3.9599651871192343,1.3762352340962405,1,1.0,False,True,True
+Q958368,Avigdor Ben-Gal,https://www.wikidata.org/wiki/Q958368,586,1973,defender,1.0,0.25252747252747254,-1.3762352340962403,1,1.0,False,True,True
+Q2836110,Ali Aslan,https://www.wikidata.org/wiki/Q2836110,587,1973,attacker,1.0,3.9380798709156917,1.3706932621127508,1,1.0,False,True,True
+Q2903595,Yitzhak Ben Shoham,https://www.wikidata.org/wiki/Q2903595,587,1973,defender,0.0,0.25393085787451986,-1.3706932621127508,1,1.0,False,True,True
+Q2836110,Ali Aslan,https://www.wikidata.org/wiki/Q2836110,588,1973,attacker,0.0,3.4895238095238095,1.249765282642452,1,1.0,False,True,True
+Q6993894,Dan Laner,https://www.wikidata.org/wiki/Q6993894,588,1973,defender,1.0,0.2865720524017467,-1.249765282642452,1,1.0,False,True,True
+unlinked_juhni,Juhni,,589,1973,attacker,0.0,1.7995968902965735,0.5875626899863732,1,1.0,False,True,True
+Q2777873,Ori Orr,https://www.wikidata.org/wiki/Q2777873,589,1973,defender,1.0,0.55568,-0.5875626899863733,1,1.0,False,True,True
+Q12409614,Moshe Peled,https://www.wikidata.org/wiki/Q12409614,590,1973,attacker,1.0,0.7508631578947368,-0.28653185701027406,1,1.0,False,True,True
+Q2836110,Ali Aslan,https://www.wikidata.org/wiki/Q2836110,590,1973,defender,0.0,1.3318005944036337,0.28653185701027406,1,1.0,False,True,True
+Q6993894,Dan Laner,https://www.wikidata.org/wiki/Q6993894,591,1973,attacker,1.0,0.8671933528570456,-0.142493313389502,1,1.0,False,True,True
+Q1588608,Hasan Turkmani,https://www.wikidata.org/wiki/Q1588608,591,1973,defender,0.0,1.1531453702976517,0.14249331338950197,1,1.0,False,True,True
+unlinked_abrash,Abrash,,592,1973,attacker,0.0,5.866543095458758,1.7692655498800873,1,1.0,False,True,True
+Q958368,Avigdor Ben-Gal,https://www.wikidata.org/wiki/Q958368,592,1973,defender,1.0,0.17045813586097947,-1.769265549880087,1,1.0,False,True,True
+Q2910092,Amir Drori,https://www.wikidata.org/wiki/Q2910092,593,1973,attacker,0.0,1.70056854074542,0.5309626308836063,1,1.0,False,True,True
+Q365524,Raphael Eitan,https://www.wikidata.org/wiki/Q365524,594,1973,attacker,1.0,0.8298969072164949,-0.1864537940788651,1,1.0,False,True,True
+unlinked_berakdar,Berakdar,,594,1973,defender,0.0,1.2049689440993787,0.186453794078865,1,1.0,False,True,True
+Q6993894,Dan Laner,https://www.wikidata.org/wiki/Q6993894,595,1973,attacker,1.0,0.6837209302325581,-0.3802054413489266,1,1.0,False,True,True
+unlinked_juhni,Juhni,,595,1973,defender,0.0,1.4625850340136055,0.38020544134892653,1,1.0,False,True,True
+unlinked_lafta,Lafta,,596,1973,attacker,0.0,0.8741258741258742,-0.13453089295760612,1,1.0,False,True,True
+Q6993894,Dan Laner,https://www.wikidata.org/wiki/Q6993894,596,1973,defender,1.0,1.144,0.13453089295760606,1,1.0,False,True,True
+Q6993894,Dan Laner,https://www.wikidata.org/wiki/Q6993894,597,1973,attacker,1.0,0.9166666666666666,-0.08701137698962981,1,1.0,False,True,True
+unlinked_lafta,Lafta,,597,1973,defender,0.0,1.090909090909091,0.0870113769896299,1,1.0,False,True,True
+unlinked_el_majali,El Majali,,598,1973,attacker,0.0,1.0454545454545454,0.044451762570833796,1,1.0,False,True,True
+Q6993894,Dan Laner,https://www.wikidata.org/wiki/Q6993894,598,1973,defender,1.0,0.9565217391304348,-0.04445176257083381,1,1.0,False,True,True
+Q1588608,Hasan Turkmani,https://www.wikidata.org/wiki/Q1588608,599,1973,attacker,0.0,2.220496894409938,0.7977309971495994,1,1.0,False,True,True
+Q12409614,Moshe Peled,https://www.wikidata.org/wiki/Q12409614,599,1973,defender,1.0,0.45034965034965035,-0.7977309971495994,1,1.0,False,True,True
+Q2910092,Amir Drori,https://www.wikidata.org/wiki/Q2910092,600,1973,attacker,0.0,1.2,0.1823215567939546,1,1.0,False,True,True
+Q2910092,Amir Drori,https://www.wikidata.org/wiki/Q2910092,601,1973,attacker,1.0,2.4,0.8754687373538999,1,1.0,False,True,True
+Q1982316,Heinz Ziegler,https://www.wikidata.org/wiki/Q1982316,602,1943,attacker,1.0,1.200075004687793,0.18238405874716107,1,1.0,False,True,True
+unlinked_mcquillion,Mcquillion,,602,1943,defender,0.0,0.83328125,-0.18238405874716104,1,1.0,False,True,True
+Q76431173,Robert Stack,https://www.wikidata.org/wiki/Q76431173,603,1943,attacker,0.0,0.32673031026252985,-1.1186201876277344,1,1.0,False,True,True
+Q1982316,Heinz Ziegler,https://www.wikidata.org/wiki/Q1982316,603,1943,defender,1.0,3.060628195763331,1.1186201876277344,1,1.0,False,True,True
+Q14060,Erwin Rommel,https://www.wikidata.org/wiki/Q14060,604,1943,attacker,1.0,1.3200075429002451,0.2776374509003204,1,1.0,False,True,True
+unlinked_stark,Stark,,604,1943,defender,0.0,0.7575714285714286,-0.2776374509003204,1,1.0,False,True,True
+unlinked_wyatt,Wyatt,,605,1944,attacker,0.0,3.6363636363636362,1.2909841813155658,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,605,1944,defender,1.0,0.275,-1.2909841813155656,1,1.0,False,True,True
+unlinked_wyatt,Wyatt,,606,1944,attacker,0.0,3.4545454545454546,1.2396908869280152,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,606,1944,defender,1.0,0.2894736842105263,-1.2396908869280152,1,1.0,False,True,True
+unlinked_martin,Martin,,607,1944,attacker,0.0,4.277777777777778,1.4534336639575192,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,607,1944,defender,1.0,0.23376623376623376,-1.4534336639575192,1,1.0,False,True,True
+unlinked_martin,Martin,,608,1944,attacker,0.0,4.187777777777778,1.4321702299428247,1,1.0,False,True,True
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,608,1944,defender,1.0,0.23879013000795968,-1.4321702299428247,1,1.0,False,True,True
+Q60899,Eberhard von Mackensen,https://www.wikidata.org/wiki/Q60899,609,1944,attacker,0.0,3.2444444444444445,1.1769441319380167,1,1.0,False,True,True
+unlinked_brown,Brown,,609,1944,defender,1.0,0.3082191780821918,-1.1769441319380167,1,1.0,False,True,True
+Q60899,Eberhard von Mackensen,https://www.wikidata.org/wiki/Q60899,610,1944,attacker,1.0,3.116039603960396,1.1365628377994894,1,1.0,False,True,True
+unlinked_kammerer,Kammerer,,610,1944,defender,0.0,0.3209201830198271,-1.1365628377994896,1,1.0,False,True,True
+Q60899,Eberhard von Mackensen,https://www.wikidata.org/wiki/Q60899,611,1944,attacker,0.0,2.1621621621621623,0.7711087220296572,1,1.0,False,True,True
+unlinked_dulaney,Dulaney,,611,1944,defender,1.0,0.46249999999999997,-0.7711087220296572,1,1.0,False,True,True
+Q64291,Heinrich Freiherr von Lüttwitz,https://www.wikidata.org/wiki/Q64291,612,1944,attacker,0.0,2.2027027027027026,0.7896851076025926,1,1.0,False,False,False
+unlinked_johnson,Johnson,,612,1944,defender,1.0,0.4539877300613497,-0.7896851076025926,1,1.0,False,False,False
+Q62759,Otto Baum,https://www.wikidata.org/wiki/Q62759,613,1944,attacker,0.0,1.8478260869565217,0.6140098600012215,1,1.0,False,False,False
+unlinked_birks,Birks,,613,1944,defender,1.0,0.5411764705882353,-0.6140098600012215,1,1.0,False,False,False
+unlinked_peterson,Peterson,,614,1944,attacker,0.0,1.2338308457711442,0.21012383810590637,1,1.0,False,True,True
+Q3056491,Erich Straube,https://www.wikidata.org/wiki/Q3056491,614,1944,defender,1.0,0.810483870967742,-0.21012383810590635,1,1.0,False,True,True
+unlinked_seely,Seely,,615,1944,attacker,0.0,1.2608695652173914,0.23180161405732438,1,1.0,False,True,True
+Q3056491,Erich Straube,https://www.wikidata.org/wiki/Q3056491,615,1944,defender,1.0,0.793103448275862,-0.23180161405732444,1,1.0,False,True,True
+Q5216465,Daniel B. Strickler,https://www.wikidata.org/wiki/Q5216465,616,1944,attacker,0.0,1.337837837837838,0.29105475693042027,1,1.0,False,True,True
+Q3056491,Erich Straube,https://www.wikidata.org/wiki/Q3056491,616,1944,defender,1.0,0.7474747474747474,-0.29105475693042027,1,1.0,False,True,True
+Q130176222,Chester Hirschfelder,https://www.wikidata.org/wiki/Q130176222,617,1944,attacker,1.0,5.928571428571429,1.7797832781813394,1,1.0,False,True,True
+Q67186,Hugo Kraas,https://www.wikidata.org/wiki/Q67186,618,1944,attacker,1.0,2.4318349299926307,0.8886460876197024,1,1.0,False,True,True
+unlinked_tuttle,Tuttle,,618,1944,defender,0.0,0.41121212121212125,-0.8886460876197023,1,1.0,False,True,True
+Q67186,Hugo Kraas,https://www.wikidata.org/wiki/Q67186,619,1944,attacker,0.0,1.378787878787879,0.32120476449042457,1,1.0,False,True,True
+unlinked_boos,Boos,,619,1944,defender,1.0,0.7252747252747253,-0.3212047644904245,1,1.0,False,True,True
+Q1561525,Günther Hoffmann-Schönborn,https://www.wikidata.org/wiki/Q1561525,620,1944,attacker,1.0,1.0512820512820513,0.050010420574661416,1,1.0,False,True,True
+unlinked_cavender,Cavender,,620,1944,defender,0.0,0.9512195121951219,-0.05001042057466142,1,1.0,False,True,True
+Q5503855,Friedrich Kittel,https://www.wikidata.org/wiki/Q5503855,621,1944,attacker,1.0,2.558139534883721,0.9392802500988539,1,1.0,False,True,True
+unlinked_reid,Reid,,621,1944,defender,0.0,0.3909090909090909,-0.9392802500988539,1,1.0,False,True,True
+Q1561525,Günther Hoffmann-Schönborn,https://www.wikidata.org/wiki/Q1561525,622,1944,attacker,1.0,6.975609756097561,1.9424197441155449,1,1.0,False,True,True
+unlinked_devine,Devine,,622,1944,defender,0.0,0.14335664335664336,-1.9424197441155449,1,1.0,False,True,True
+Q1561525,Günther Hoffmann-Schönborn,https://www.wikidata.org/wiki/Q1561525,623,1944,attacker,1.0,3.0843373493975905,1.1263368366829647,1,1.0,False,True,True
+unlinked_deschenneux,Deschenneux,,623,1944,defender,0.0,0.32421875,-1.1263368366829645,1,1.0,False,True,True
+Q64291,Heinrich Freiherr von Lüttwitz,https://www.wikidata.org/wiki/Q64291,624,1944,attacker,1.0,8.202247191011235,2.1044081644102968,1,1.0,False,True,True
+Q109932441,Hurley Fuller,https://www.wikidata.org/wiki/Q109932441,624,1944,defender,0.0,0.1219178082191781,-2.1044081644102968,1,1.0,False,True,True
+Q63320,Walter Krüger,https://www.wikidata.org/wiki/Q63320,625,1944,attacker,1.0,2.7874564459930316,1.0251295119083061,1,1.0,False,True,True
+unlinked_nelson,Nelson,,625,1944,defender,0.0,0.35874999999999996,-1.0251295119083064,1,1.0,False,True,True

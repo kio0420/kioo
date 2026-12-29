@@ -1,0 +1,142 @@
+{
+  "commander_id": "Q1050388",
+  "name_en": "Mitsuru Ushijima",
+  "name_zh": "牛島滿",
+  "birth_year": 1887,
+  "death_year": 1945,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "大日本帝國（大日本帝國陸軍）"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "East Asia",
+  "command_level_note": "戰區軍級最高指揮官（沖繩第32軍司令官，陣亡／自決前獲晉升陸軍大將）",
+  "military_education": {
+    "summary": "熊本陸軍地方幼年學校、東京陸軍中央幼年學校；1908年畢業於陸軍士官學校第20期（全兵科第3名、步兵科第2名，獲賜恩賜銀時計）；1916年畢業於陸軍大學校第28期（全班56人中第51名）。",
+    "source_id": "S3"
+  },
+  "positions": [
+    {
+      "title": "近衛步兵第4聯隊少尉／中隊長、西伯利亞派遣軍野戰交通部參謀、陸軍步兵學校教官、步兵第43聯隊大隊長、第一鹿兒島中學配屬將校",
+      "period": "1908–1928",
+      "source_id": "S3"
+    },
+    {
+      "title": "步兵第23聯隊附、下關要塞參謀、陸軍戶山學校教育部長（1932）、陸軍省高級副官（1933–1936）、步兵第1聯隊長（1936二二六事件後調北滿治安）",
+      "period": "1928–1937",
+      "source_id": "S3"
+    },
+    {
+      "title": "第6師團步兵第36旅團長（參與華北作戰、南京攻略戰與武漢會戰；少將）",
+      "period": "1937–1939",
+      "source_id": "S3"
+    },
+    {
+      "title": "陸軍預科士官學校長兼陸軍戶山學校長（1939）、第11師團長（1939–1941駐滿洲；中將）、陸軍公主嶺學校長（1941）、陸軍士官學校長（1942–1944）",
+      "period": "1939–1944",
+      "source_id": "S3"
+    },
+    {
+      "title": "第32軍司令官（防衛沖繩及琉球群島；1945年6月20日晉升陸軍大將）",
+      "period": "1944–1945",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "自殺"
+    ],
+    "summary": "1945年6月在沖繩戰役敗局已定、拒絕美軍勸降後，於6月18日發出訣別電報與最終命令（「無愧於生、毋作俘虜」），隨後與參謀長長勇在沖繩南部摩文仁第32軍司令部壕內依古式切腹並由副官介錯身亡（自決日期各來源載為6月22日或6月23日凌晨；大日本帝國陸軍最後一位晉升大將者，6月23日後來定為沖繩「慰靈之日」）。未撰寫回憶錄（查無回憶錄著作紀錄）。",
+    "wrote_memoirs": false,
+    "memoir_note": null,
+    "source_id": "S3"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "主流史學研究、日本政府與沖繩縣官方史料及司法判決文獻",
+    "summary": "1945年6月敗戰自決故未曾受戰犯審判，但主史料記載兩項重大歷史責任與爭議：一為沖繩戰役期間批准動員青壯男子與中學生（「鐵血勤皇隊」、「姬百合學徒隊」）、決策撤往人口密集之沖繩南部導致軍民混雜造成約9.4萬至逾10萬名沖繩平民喪生，以及最後訓令嚴禁投降並牽涉日軍發放手榴彈與強迫居民「集體自決」及殺害疑為間諜平民之爭議；二為1937年任第6師團步兵第36旅團長期間參與南京攻略戰，該師團（師團長谷壽夫戰後因南京大屠殺遭判處死刑槍決）涉及南京大屠殺暴行，惟目前查無針對牛島滿個人於南京期間直接下令屠殺之獨立裁判認定。",
+    "items": [
+      {
+        "event": "沖繩戰役平民動員、南部撤退決策與大量居民死亡爭議（1944–1945年）",
+        "detail": "1944年底牛島滿裁可高級參謀八原博通擬定之《南西諸島警備要領》，雖預擬老幼婦孺北遷，卻全面防衛召集17至45歲男子並徵用中學男女學生任通信與醫療勤務（形成「鐵血勤皇隊」與「姬百合學徒隊」），造成大量少年少女犧牲。1945年5月底首里防線將破時，牛島採納南部撤退案將司令部遷往摩文仁，但延遲至決定撤退7日後（5月29日）才通知沖繩縣知事島田叡疏散民眾往知念半島，此時退路已遭美軍追擊切斷，致使沖繩平民約60%的死傷集中於南部撤退後；沖繩縣官方與平和祈念資料館估計居民犧牲逾9.4萬至10萬人以上。",
+        "basis": "日本戰史叢書、沖繩縣平和祈念資料館史料及主流史學研究",
+        "source_id": "S4"
+      },
+      {
+        "event": "沖繩軍民「集體自決」、嚴禁被俘命令及日軍殺害居民爭議（1945年）",
+        "detail": "戰役末期日軍宣傳美軍將進行殘殺強姦，沖繩發生多起民眾「集體自決」（估計逾千人死亡）及日軍以涉嫌間諜或使用沖繩方言為由殺害平民（學者估計數百至約1,000人），部分倖存者證詞指出日軍士兵曾分發手榴彈並催促居民自盡；牛島於6月18日裁可參謀長長勇附加「生不為虜囚之辱，活於悠久大義」之最終命令，亦被批評導致殘兵與民眾拒絕投降而大幅增加6月19日後死傷。戰後其孫牛島貞滿亦曾公開批判祖父命令致使住民成為犧牲。",
+        "basis": "倖存者證詞、2008年大阪地方法院判決認定及主流史學研究",
+        "source_id": "S4"
+      },
+      {
+        "event": "第6師團步兵第36旅團長時期參與南京攻略戰經歷（1937年12月）",
+        "detail": "1937年12月牛島滿任第6師團（師團長谷壽夫）步兵第36旅團長參與南京攻略戰，日語維基百科記載該旅團截斷退路並俘獲約20,000名中國軍俘虜。英語維基百科《6th Division》與《Hisao Tani》條目指出第6師團為南京大屠殺參與部隊之一，谷壽夫戰後遭南京審判戰犯軍事法庭定罪處決；須區分者為南京軍事法庭判決書中所指承擔共同責任之「Ushijima」係第18師團長牛島貞雄（Sadao Ushijima），而非第36旅團長牛島滿，且目前查無牛島滿個人在南京受起訴或個人下令屠殺之直接裁判紀錄。",
+        "basis": "部隊作戰序列史料與遠東／南京戰犯法庭相關文獻",
+        "source_id": "S5"
+      }
+    ],
+    "source_id": "S4"
+  },
+  "contradictions": [
+    {
+      "topic": "自決日期分歧（1945年6月22日 vs 6月23日）",
+      "accounts": [
+        "Wikidata P570、英語維基百科及第32軍衛兵司令濱川昌也軍曹手記記載牛島滿於1945年6月22日（凌晨約4時30分）自決。",
+        "日語維基百科主要採記6月23日凌晨約4時15分自決（中文維基百科年譜亦列6月23日清晨，同時備註「據說在22日自決」），沖繩縣亦據6月23日制定為「慰靈之日」。"
+      ],
+      "source_id": "S3"
+    },
+    {
+      "topic": "自決方式細節（切腹介錯 vs 注射氰化物）",
+      "accounts": [
+        "八原博通、濱川昌也證言及美國陸軍部戰史《Okinawa: The Last Battle》記載牛島與長勇均按古式切腹自盡，並由坂口勝大尉（或因坂口受傷改由藤田曹長）揮刀介錯。",
+        "前沖繩縣知事大田昌秀稱在美國國家檔案館發現文件與遺體照片，指兩人係注射含氰化鉀毒劑自殺且未見切腹傷痕；濱川昌也則另記兩人似於切腹前先服用了氰化鉀。"
+      ],
+      "source_id": "S3"
+    },
+    {
+      "topic": "日軍於沖繩平民「集體自決」中是否下令強迫之日本國內爭議",
+      "accounts": [
+        "2007年日本文部科學省一度要求教科書刪除日軍強迫民眾「集體自決」之敘述（僅保留發放手榴彈），引發沖繩11萬人集會抗議；作家曾野綾子等否認存在軍方命令。2008年大阪地方法院在「大江健三郎訴訟案」中裁定日軍「深度涉入」集體自決（引據駐軍發放手榴彈及無駐軍島嶼未發生集體自決之事實），文科省其後亦恢復相關記述。"
+      ],
+      "source_id": "S4"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q1050388 (Mitsuru Ushijima)",
+      "url": "https://www.wikidata.org/wiki/Q1050388",
+      "accessed_date": "2026-12-29",
+      "location": "Special:EntityData/Q1050388.json: P569 (birth), P570 (death), P27, P241, P410, P69, P607, P1196, P509"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: Mitsuru Ushijima",
+      "url": "https://en.wikipedia.org/wiki/Mitsuru_Ushijima",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Biography (Early career; World War II; Death)"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia (ja): 牛島満",
+      "url": "https://ja.wikipedia.org/wiki/%E7%89%9B%E5%B3%B6%E6%BA%80",
+      "accessed_date": "2026-12-29",
+      "location": "生涯（生い立ち、日中戦争、チェスト部隊、沖縄の戦い、最期）; 評価"
+    },
+    {
+      "source_id": "S4",
+      "title": "Wikipedia: Battle of Okinawa & 沖縄戦",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Okinawa",
+      "accessed_date": "2026-12-29",
+      "location": "Civilian losses, suicides, and atrocities; MEXT textbook controversy (cross-checked with https://ja.wikipedia.org/wiki/%E6%B2%96%E7%B8%84%E6%88%A6)"
+    },
+    {
+      "source_id": "S5",
+      "title": "Wikipedia: 6th Division (Imperial Japanese Army) & Hisao Tani",
+      "url": "https://en.wikipedia.org/wiki/Hisao_Tani",
+      "accessed_date": "2026-12-29",
+      "location": "Trial and execution (identifying Sadao Ushijima of 18th Div); 6th Division Nanjing campaign (https://en.wikipedia.org/wiki/6th_Division_(Imperial_Japanese_Army))"
+    }
+  ]
+}

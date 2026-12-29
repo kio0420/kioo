@@ -1,0 +1,117 @@
+{
+  "commander_id": "Q158778",
+  "name_en": "Louis-Nicolas Davout",
+  "name_zh": "路易·尼古拉·達武",
+  "birth_year": 1770,
+  "death_year": 1823,
+  "birth_death_source_id": "S1",
+  "allegiance": ["法蘭西王國", "法蘭西第一共和國", "法蘭西第一帝國"],
+  "allegiance_source_id": "S2",
+  "region_group": "Europe",
+  "command_level_note": "法蘭西帝國元帥、軍團司令（大軍團第三軍與第一軍）暨戰爭部長",
+  "military_education": {
+    "summary": "布列訥軍事學校（Brienne-le-Château）；巴黎軍事學院（École Militaire，1785年9月入學，1788年2月畢業）",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "法國大革命戰爭志願軍營長、旅級將軍、師級將軍",
+      "period": "1792–1800",
+      "source_id": "S2"
+    },
+    {
+      "title": "法蘭西帝國元帥（首批18位帝國元帥之一）",
+      "period": "1804–1815",
+      "source_id": "S2"
+    },
+    {
+      "title": "大軍團第三軍司令、第一軍司令",
+      "period": "1805–1812",
+      "source_id": "S2"
+    },
+    {
+      "title": "華沙公國總督、漢薩諸城總督暨漢堡第32軍區／第13軍司令",
+      "period": "1807–1814",
+      "source_id": "S2"
+    },
+    {
+      "title": "百日王朝戰爭部長兼巴黎防務指揮官",
+      "period": "1815",
+      "source_id": "S2"
+    },
+    {
+      "title": "法蘭西貴族院議員（Peer of France）暨奧爾日河畔薩維尼市長",
+      "period": "1819–1823",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": ["退役", "流亡", "從政"],
+    "summary": "1814年首次波旁復辟後退居私產並遭王室冷落；1815年百日王朝期間任戰爭部長並主導滑鐵盧戰後巴黎防務，於7月14日向路易十八歸順交出兵權。第二次復辟後遭剝奪頭銜並於1815年12月被流放軟禁至盧維耶（Louviers），同時為部屬與內伊元帥辯護；1817年恢復軍階與爵位，1819年入法蘭西貴族院，1822年當選奧爾日河畔薩維尼市長，1823年6月1日因肺結核病逝於巴黎。",
+    "wrote_memoirs": false,
+    "memoir_note": "未撰寫個人戰史回憶錄；惟於1814年7月20日向法王路易十八呈遞約三十頁之《致國王申辯書》（Mémoire de M. le Maréchal Davout, Prince d'Eckmühl, au Roi）以辯駁漢堡圍城指控，其軍政書信集則於身後1885–1887年間彙編出版。",
+    "source_id": "S4"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "波旁復辟初期王室究責文獻與主流史學記載",
+    "summary": "達武雖以嚴禁部屬劫掠敵國村鎮（違者處死）與治軍嚴整著稱，但於1813–1814年漢堡圍城戰期間採取極端嚴厲的守城與徵用手段，包括在寒冬驅逐上萬名貧困平民與孤兒出城導致大量凍餓死亡、拆毀郊區民宅，以及強行沒收漢堡銀行白銀儲備，戰後引發德國輿論長期憎恨與波旁政府正式究責。",
+    "items": [
+      {
+        "event": "漢堡圍城戰驅逐貧民與拆毀郊區民宅（1813–1814）",
+        "detail": "為延長補給有限的漢堡要塞防禦，達武於1813年12月寒冬將城內無力自備半年糧食之貧困市民與孤兒強行驅逐出城（人數記載自15,360人至高達25,000人不等），致使眾多平民於冰天雪地中凍餓而死；1814年1月並下令拆毀阿爾托納（Altona）等郊區大量房屋以清出防禦射界。1806至1814年法軍佔領結束時，漢堡人口幾乎減半至約55,000人。",
+        "basis": "主流史學與圍城戰史文獻",
+        "source_id": "S2"
+      },
+      {
+        "event": "沒收漢堡銀行白銀儲備與波旁王室三項指控（1813–1814）",
+        "detail": "1813年11月因漢堡未能繳足戰爭賠款且法軍現金枯竭，達武下令沒收漢堡銀行（Hamburger Bank）約748.9萬馬克（折合約1,300萬法郎）白銀並改鑄漢堡硬幣以支付軍餉及工事工資。1814年6月返法後，路易十八政府通知其面臨三項指控：對波旁白旗開火、私吞漢堡銀行資金、以及施行「令法蘭西蒙羞之專斷行為」。達武於1814年7月呈遞《致國王申辯書》並提出帳冊紀錄後，王室接受其辯解而未予起訴。",
+        "basis": "王室審查文書與主流史學",
+        "source_id": "S3"
+      }
+    ],
+    "source_id": "S3"
+  },
+  "contradictions": [
+    {
+      "topic": "漢堡圍城戰驅逐平民人數",
+      "details": "enwiki《Louis-Nicolas Davout》條目稱達武驅逐「多達25,000名最貧困市民」（up to 25,000），而 enwiki《Siege of Hamburg》條目則具體記載1813年12月24至26日間共撤離孤兒及平民15,360人；兩者數字差異予以並列保留。",
+      "source_ids": ["S2", "S3"]
+    },
+    {
+      "topic": "1813–1814年漢堡治軍與對民態度評價",
+      "details": "一方面其嚴酷守城措施被普遍評為殘酷，長期成為德法仇恨記憶；另一方面《Siege of Hamburg》及法文傳記亦記載其在1813年5月收復漢堡後曾緩和拿破崙的報復命令、促成7月大赦，並嚴懲私掠行為且完整保留漢堡銀行支出帳冊。",
+      "source_ids": ["S2", "S3", "S4"]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q158778 (Louis-Nicolas Davout)",
+      "url": "https://www.wikidata.org/wiki/Q158778",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27, P39, P509 (tuberculosis)"
+    },
+    {
+      "source_id": "S2",
+      "title": "Louis-Nicolas Davout - Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/Louis-Nicolas_Davout",
+      "accessed_date": "2026-12-29",
+      "location": "Early life; Napoleonic Wars; Hundred Days; Later life"
+    },
+    {
+      "source_id": "S3",
+      "title": "Siege of Hamburg - Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Hamburg",
+      "accessed_date": "2026-12-29",
+      "location": "Course of the siege; Hamburger Bank bullion affair; Consequences"
+    },
+    {
+      "source_id": "S4",
+      "title": "Louis Nicolas Davout - Wikipedia (fr)",
+      "url": "https://fr.wikipedia.org/wiki/Louis_Nicolas_Davout",
+      "accessed_date": "2026-12-29",
+      "location": "Hambourg; Bibliographie (Mémoire au Roi, Correspondance)"
+    }
+  ]
+}

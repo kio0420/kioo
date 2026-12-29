@@ -1,0 +1,150 @@
+{
+  "commander_id": "Q131691",
+  "name_en": "Arthur Wellesley, 1st Duke of Wellington",
+  "name_zh": "威靈頓公爵（阿瑟·韋爾斯利）",
+  "birth_year": 1769,
+  "death_year": 1852,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "愛爾蘭王國（1800年前）",
+    "大不列顛及愛爾蘭聯合王國",
+    "葡萄牙王國（聯軍指揮時期）"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "Europe",
+  "command_level_note": "戰區／聯軍最高統帥（會戰層級，曾任印度邁索爾地區司令、半島英葡聯軍司令、滑鐵盧聯軍司令及反法同盟駐巴黎佔領軍總司令）",
+  "military_education": {
+    "summary": "1781–1784年就讀伊頓公學（Eton College），1786年赴法國昂熱皇家馬術學院（French Royal Academy of Equitation in Angers）習騎術與法語；未曾就讀正規軍校，1787年入伍後藉家族政商關係與當時英國陸軍買官制度（purchase）在數年間晉升至中校，實戰與後勤指揮能力主要源自法蘭德斯戰役（1794–1795）及印度戰場歷練。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "愛爾蘭下議院特里姆選區議員、英國陸軍少尉至上校",
+      "period": "1787–1796",
+      "source_id": "S2"
+    },
+    {
+      "title": "塞林加帕坦暨邁索爾總督（Governor of Seringapatam and Mysore）、英國陸軍少將（1802）",
+      "period": "1799–1805",
+      "source_id": "S2"
+    },
+    {
+      "title": "愛爾蘭布政司（Chief Secretary for Ireland）、英國下議院議員",
+      "period": "1806–1809",
+      "source_id": "S2"
+    },
+    {
+      "title": "伊比利半島英葡聯軍司令、英國陸軍元帥（1813）、駐法國大使（1814–1815）、滑鐵盧聯軍總司令（1815）",
+      "period": "1808–1815",
+      "source_id": "S1"
+    },
+    {
+      "title": "反法同盟駐巴黎多國佔領軍總司令",
+      "period": "1815–1818",
+      "source_id": "S2"
+    },
+    {
+      "title": "軍械總管（1819–1827）、英國首相（1828–1830、1834代理）、外交大臣（1834–1835）、上議院保守黨領袖（1828–1846）、英國陸軍總司令（1827–1828、1842–1852）",
+      "period": "1819–1852",
+      "source_id": "S1"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "從政",
+      "退役",
+      "任內病逝"
+    ],
+    "summary": "1818年結束野戰軍職返國從政，兩度出任英國首相並長期擔任托利／保守黨上議院領袖，1846年退出政壇但續任英國陸軍總司令（Commander-in-Chief of the Forces）至1852年9月14日因中風併發症於肯特郡沃爾默城堡逝世，獲國葬於聖保羅座堂。",
+    "wrote_memoirs": false,
+    "memoir_note": "未撰寫個人回憶錄，但生前留有大量官方戰地公文（The Dispatches，1834–1838年由 John Gurwood 彙編出版），並於1842年發表《滑鐵盧戰役備忘錄》（Memorandum on the Battle of Waterloo）回應克勞塞維茨對1815年戰役的評論。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "主流史學記載、地方教區檔案與戰時公文",
+    "summary": "主流史學與地方教區檔案記載威靈頓所部於印度殖民征服與伊比利半島圍城戰期間發生多起嚴重的劫掠、焚城與屠殺平民事件（如1812年巴達霍斯圍城暴行與1813年聖塞瓦斯蒂安焚城劫掠），威靈頓本人亦於印度戰爭藉戰利品鉅額致富並主導對起義軍民之高傷亡清剿。",
+    "items": [
+      {
+        "event": "巴達霍斯圍城戰後的英軍大劫掠與殺戮平民（1812年4月）",
+        "detail": "半島戰爭期間，威靈頓下令強攻西班牙邊境要塞巴達霍斯，聯軍付出約4,800人傷亡後破城。進城英軍因傷亡慘重且搶飲大量酒類而全面失控，展開長達三日的劫掠、破壞與對各年齡層平民的強姦及殺戮，甚至開槍射擊試圖制止的英軍軍官。威靈頓於15至18小時後始下令制止，耗時72小時才恢復軍紀。據西班牙歷史學家研究巴達霍斯教區當時神父所立清單，留守約1,200至1,500名平民中有250至280人死傷（佔留城人口20%–30%）；威靈頓隨後鞭笞多名士兵並豎起絞刑架，但無人遭處決。",
+        "basis": "西班牙地方教區檔案研究與主流史學",
+        "source_id": "S3"
+      },
+      {
+        "event": "聖塞瓦斯蒂安圍城戰之焚城劫掠與威靈頓否認責任（1813年8–9月）",
+        "detail": "威靈頓麾下湯瑪斯·格雷厄姆（Thomas Graham）率英葡聯軍攻陷西班牙城市聖塞瓦斯蒂安後，士兵再次酗酒暴走，縱火焚城七日並大規模強姦、搶劫及屠殺當地平民。全城600棟房屋幾乎焚毀殆盡，僅餘30棟供聯軍指揮部使用；據當地彙整的75份證詞與史家菲利普·德懷爾（Philip G. Dwyer）研究，遇害平民可能高達約1,000人（近半數城市人口或重大比例居民死傷）。戰後市議會致函威靈頓請求救濟災民遭拒，威靈頓更於1813年11月公開否認英軍參與焚城，將責任歸咎於法軍。",
+        "basis": "當地市民證詞檔案（75份報告）、市議會審理紀錄與主流史學",
+        "source_id": "S4"
+      },
+      {
+        "event": "印度殖民征服之鎮壓、戰利品致富與馬拉普拉巴河溺斃事件（1799–1805年）",
+        "detail": "第四次英邁戰爭攻陷塞林加帕坦（1799年）後，英軍發生酗酒劫掠，威靈頓雖以鞭刑及絞死四人恢復秩序，但其印度服役期間亦透過戰役獎金／戰利品（prize money）累積達42,000英鎊財富。1800年鎮壓頓迪亞·瓦格（Dhondia Wagh）反英起義期間，威靈頓於7月30–31日在馬拉普拉巴河（Malaprabha/Malpoorba）突襲潰退人潮，據記載約5,000人被驅入河中溺斃；馬拉塔史料並稱瓦格陣亡後，威靈頓將其帶血鬍鬚帶回英國作為戰利品（威靈頓後來出資撫養瓦格4歲孤子）。",
+        "basis": "戰時公文與印度／英國主流史學",
+        "source_id": "S5"
+      },
+      {
+        "event": "維多利亞戰役軍紀潰散言論與剝奪愛爾蘭選民選舉權爭議（1813年；1828–1833年）",
+        "detail": "1813年維多利亞戰役後英軍因爭搶法軍輜重潰散並騷擾平民，威靈頓於公文中痛斥士兵為「地球上的渣滓（the scum of the earth）」（後補充稱將其訓練為優秀戰士實屬奇蹟）。從政擔任首相期間，他於1829年雖通過《天主教徒救濟法案》，但附帶將愛爾蘭郡選民財產門檻提高五倍，大幅剝奪多數愛爾蘭選民選舉權，並因法案爭議與溫奇爾西伯爵決鬥；其後亦堅決反對1832年《改革法案》與1833年猶太人平權法案。",
+        "basis": "官方軍政公文與英國國會紀錄",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S3"
+  },
+  "contradictions": [
+    {
+      "topic": "出生日期與地點記載分歧",
+      "accounts": [
+        "多數傳記與《Arthur Wellesley, 1st Duke of Wellington》條目引述當時報紙證據及母親回憶，採1769年5月1日生於都柏林梅林街6號宅邸。",
+        "都柏林聖彼得教堂受洗登記簿顯示其於1769年4月30日受洗，另有1852年《泰晤士報》訃聞及早期回憶錄主張其出生於米斯郡丹甘城堡（Dangan Castle）。"
+      ],
+      "source_id": "S2"
+    },
+    {
+      "topic": "滑鐵盧戰役兵力部署與普英功勞責任爭議",
+      "accounts": [
+        "普魯士方面及克勞塞維茨曾質疑威靈頓在利尼戰役前對布呂歇爾的援軍承諾以及將17,000名部隊留駐哈爾（Hal）之決策。",
+        "威靈頓於1842年《滑鐵盧戰役備忘錄》反駁相關指控；克勞塞維茨在其1815年戰役研究中大體為威靈頓開脫，但戰役勝利主要歸功於英軍堅守抑或普軍及時馳援長期存在國別史學爭論。"
+      ],
+      "source_id": "S2"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q131691 (Arthur Wellesley, 1st Duke of Wellington)",
+      "url": "https://www.wikidata.org/wiki/Q131691",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27 (citizenship), P241 (military branch), P69 (educated at), P39 (positions held), P410 (military rank)"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: Arthur Wellesley, 1st Duke of Wellington",
+      "url": "https://en.wikipedia.org/wiki/Arthur_Wellesley,_1st_Duke_of_Wellington",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Early life (Birth date and place, Childhood); India: 1797–1805; Peninsular War: 1808–1814; Hundred Days and aftermath (Controversy, Army of occupation in Paris); Prime Minister: 1828–1830; Later political career: 1830–1852; Death and funeral; Personality"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia: Siege of Badajoz (1812)",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Badajoz_(1812)",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Rampage; Aftermath"
+    },
+    {
+      "source_id": "S4",
+      "title": "Wikipedia: Siege of San Sebastián",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_San_Sebasti%C3%A1n",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Ransacking and burning"
+    },
+    {
+      "source_id": "S5",
+      "title": "Wikipedia: Dhondia Wagh",
+      "url": "https://en.wikipedia.org/wiki/Dhondia_Wagh",
+      "accessed_date": "2026-12-29",
+      "location": "Wellesley's campaign"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "commander_id": "Q189145",
+  "name_en": "Antonio López de Santa Anna",
+  "name_zh": "安東尼奧·洛佩斯·德·桑塔·安納",
+  "birth_year": 1794,
+  "death_year": 1876,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "西班牙帝國（新西班牙總督轄區殖民軍，1810–1821）",
+    "墨西哥第一帝國（1821–1823）",
+    "墨西哥共和國（聯邦制／中央集權制共和國，1823–1855）"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "Latin America",
+  "command_level_note": "國家最高統帥兼野戰軍總司令（墨西哥大元帥暨多次出任總統）",
+  "military_education": {
+    "summary": "未曾就讀正規軍事學院；早年於韋拉克魯斯神學院（Seminario de Veracruz）受基礎正規教育，1810年（16歲）經其母與地方總督交誼破格以見習軍官（cadete）身分加入西班牙殖民軍「韋拉克魯斯常備步兵團」（Regimiento Fijo de Veracruz），在上司何塞·華金·德·阿雷東多（José Joaquín de Arredondo）麾下於實戰中學習反游擊與鎮壓戰術。",
+    "source_id": "S3"
+  },
+  "positions": [
+    {
+      "title": "西班牙殖民軍韋拉克魯斯常備步兵團見習軍官、上尉、中校暨第11師師長（1821年倒戈加入伊圖爾維德獨立軍）",
+      "period": "1810–1821",
+      "source_id": "S2"
+    },
+    {
+      "title": "墨西哥帝國韋拉克魯斯駐軍司令、準將（Brigadier General）暨猶加敦軍事司令（1824）",
+      "period": "1821–1825",
+      "source_id": "S2"
+    },
+    {
+      "title": "韋拉克魯斯副州長與州長、抗擊西班牙復辟遠征軍之墨西哥軍司令（1829年坦皮科戰役）",
+      "period": "1827–1832",
+      "source_id": "S2"
+    },
+    {
+      "title": "墨西哥總統（間歇出任，依史家口徑為5至11次，累計執政約6年；含中央集權獨裁時期暨「最尊貴殿下」頭銜）兼作戰軍／墨西哥陸軍總司令",
+      "period": "1833–1855",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "流亡",
+      "退役",
+      "寫回憶錄"
+    ],
+    "summary": "1848年美墨戰爭戰敗後一度流亡牙買加與哥倫比亞圖爾瓦科；1853年獲保守派迎回再度出任總統並自封終身獨裁官，因《加茲登購地》割地賣土與高壓統治引發自由派「阿尤特拉革命」（Plan of Ayutla），於1855年8月倒台並展開長期流亡（先後居古巴、美國紐約史泰登島、哥倫比亞與丹屬西印度聖托馬斯島）。1865年法國干涉墨西哥期間曾兩度致信自由派政府及馬西米連諾皇帝請纓參戰均遭拒。1874年乘總統塞巴斯蒂安·萊爾多·德特哈達大赦返國，時已殘疾且近乎失明，1876年6月21日卒於墨西哥城。",
+    "wrote_memoirs": true,
+    "memoir_note": "先後於1837年返國時撰寫針對德州戰役決策之自述《宣言》（manifesto），流亡及晚年亦撰寫回憶錄（英譯本為 Ann F. Crawford 編譯之《鷹：桑塔·安納自傳》，The Eagle: The Autobiography of Santa Anna；英語維基條目亦引述其回憶錄中「寧願戰場冒險而不甘久居總統府」之語），並於1874年致函為阿拉莫之戰處置辯護。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "墨西哥國會戰時法令（1835年托內爾法令）、參戰官兵證詞與主流史學記載",
+    "summary": "主流史學與戰時文獻明確記載桑塔·安納於鎮壓國內聯邦派與1836年德克薩斯獨立戰爭期間下令或縱容多起大規模處決戰俘與洗劫平民事件，最著者為1836年3月戈利亞德大屠殺處決逾340至445名已投降德州戰俘、阿拉莫戰役懸掛紅旗宣告「不留活口」並處決投降者，以及1835年縱兵劫掠薩卡特卡斯城48小時與1842年道森屠殺；此外其頻繁政變倒戈、獨裁鎮壓異議與喪失墨西哥半壁領土（德州、美墨戰爭割地與加茲登購地）亦使其長期在墨西哥史觀中被視為「賣國賊」（vendepatria）。",
+    "items": [
+      {
+        "event": "戈利亞德大屠殺（Goliad Massacre）：下令處決數百名已投降戰俘（1836年3月27日）",
+        "detail": "1836年3月雷富希奧與科萊托（Coleto）戰役後，詹姆斯·范寧（James Fannin）上校率領之德州部隊在獲悉可能獲釋假釋的情況下向墨軍烏雷亞（José de Urrea）將軍投降並押回戈利亞德。烏雷亞曾致函桑塔·安納請求寬赦，但桑塔·安納援引由其推動、墨西哥國會於1835年12月30日通過之《托內爾法令》（Tornel Decree，將外籍武裝參戰者視為海盜一律就地正法），屢次電令烏雷亞並直接下令戈利亞德駐軍指揮官波爾蒂利亞（José Nicolás de la Portilla）執行處決。3月27日（聖枝主日），墨軍以整理木柴或釋放為由將戰俘押出營區近距離射殺，並刺死／毆斃傷兵與教堂內病患（含范寧本人）；不同條目記死亡人數為逾342人至425–445人（另有28人裝死逃生、約20人因「戈利亞德天使」弗朗西塔·阿拉韋斯求情倖免、75名納什維爾營人員獲免）。",
+        "basis": "墨西哥戰時軍令與主流史學",
+        "source_id": "S4"
+      },
+      {
+        "event": "阿拉莫戰役（Battle of the Alamo）「不留活口」紅旗令與處決投降者爭議（1836年2–3月）",
+        "detail": "1836年2月23日墨軍包圍聖安東尼奧阿拉莫要塞時即升起代表「不留活口」（no quarter）之血紅旗幟，拒絕有條件投降。3月6日破城後，墨軍殲滅絕大多數守軍（多數目擊估計182至257人陣亡，主條目記189人）；依多份戰時與墨西哥軍官（如 José Enrique de la Peña）記載，有5至7名德州守軍投降並被帶至桑塔·安納面前，桑塔·安納怒斥部下違背不留活口命令而下令當場處決（部分史料指大衛·克拉克特亦在其中，惟學界對此細節仍有爭議）。1874年桑塔·安納曾致函辯稱處決阿拉莫守軍係當時唯一選擇。",
+        "basis": "參戰軍官日記、目擊證詞與主流史學",
+        "source_id": "S5"
+      },
+      {
+        "event": "縱兵洗劫薩卡特卡斯城（1835年）與 1842 年道森屠殺（Masacre de Dawson）",
+        "detail": "1835年5月12日桑塔·安納擊敗反對中央集權之薩卡特卡斯（Zacatecas）州民兵並俘獲近3,000人後，縱容部隊洗劫薩卡特卡斯城長達48小時。西語維基百科亦記載1842年其派軍遠征德州期間發生「道森屠殺」，墨軍奉桑塔·安納命令殺害36名德州民兵。",
+        "basis": "主流史學記載",
+        "source_id": "S3"
+      },
+      {
+        "event": "獨裁鎮壓、對外割地與《加茲登購地》財政虧損爭議（1836–1855年）",
+        "detail": "1841–1844年與1853–1855年獨裁執政期間查禁反對派報刊、監禁異議人士並徵收苛捐雜稅（如門窗稅、犬隻稅）；1854年透過《加茲登購地》（Venta de La Mesilla）將墨西哥西北部領土售予美國，且為急取現金不惜與美國銀行家折價交易，導致墨西哥國庫實得僅25萬美元（相對銀行家取得65萬美元債權與原議高額價款），最終引發自由派起義倒台。",
+        "basis": "外交條約紀錄與主流史學",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S4"
+  },
+  "contradictions": [
+    {
+      "topic": "出任墨西哥總統次數統計",
+      "accounts": [
+        "傳記學者 Will Fowler 統計桑塔·安納共出任6屆總統；德州歷史學會（TSHA）統計為5屆。",
+        "拉美史學者 Alexander Dawson、德州大學圖書館、西語維基百科《Antonio López de Santa Anna》及 Wikidata（P39）均統計其前後共11次就任總統（因多次請假領兵復又回任，實際累計執政約6年）。"
+      ],
+      "source_id": "S2"
+    },
+    {
+      "topic": "戈利亞德與阿拉莫戰役死亡及處決人數與情節分歧",
+      "accounts": [
+        "戈利亞德大屠殺處決人數：英語維基百科《Antonio López de Santa Anna》記「逾342名戰俘（more than 342）」；《Goliad massacre》專條記「425至445名戰俘」。",
+        "阿拉莫戰役守軍與投降者處決：目擊估計陣亡人數介於182至257人（《Antonio López de Santa Anna》記189人）；對於大衛·克拉克特（Davy Crockett）是否投降後遭桑塔·安納下令處決，墨軍軍官 de la Peña 等人稱其投降後被殺，另一證詞（Ben）稱其戰死於大量墨軍屍體旁，學者 Mary Deborah Petite 等人則認為處決投降者之部分故事恐係政敵事後編造以抹黑桑塔·安納。"
+      ],
+      "source_id": "S5"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q189145 (Antonio López de Santa Anna)",
+      "url": "https://www.wikidata.org/wiki/Q189145",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27 (citizenship), P241 (military branch), P39 (positions held), P410 (military rank)"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: Antonio López de Santa Anna (en)",
+      "url": "https://en.wikipedia.org/wiki/Antonio_L%C3%B3pez_de_Santa_Anna",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Early life; Military and political career (1810–1855); Later years and death; Legacy; Further reading"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia: Antonio López de Santa Anna (es)",
+      "url": "https://es.wikipedia.org/wiki/Antonio_L%C3%B3pez_de_Santa_Anna",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Primeros años y formación; Presidencias (1839) (1841-1842) (1843) (1844); Presidencia (1853-1855); Exilio definitivo y muerte"
+    },
+    {
+      "source_id": "S4",
+      "title": "Wikipedia: Goliad massacre (en)",
+      "url": "https://en.wikipedia.org/wiki/Goliad_massacre",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Background; Massacre"
+    },
+    {
+      "source_id": "S5",
+      "title": "Wikipedia: Battle of the Alamo (en)",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_the_Alamo",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Background; Siege (Investment); Aftermath (Casualties); Legacy"
+    }
+  ]
+}

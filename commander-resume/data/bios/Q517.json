@@ -1,0 +1,139 @@
+{
+  "commander_id": "Q517",
+  "name_en": "Napoleon",
+  "name_zh": "拿破崙一世",
+  "birth_year": 1769,
+  "death_year": 1821,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "法蘭西王國（皇家陸軍時期）",
+    "法蘭西第一共和國",
+    "法蘭西第一帝國"
+  ],
+  "allegiance_source_id": "S2",
+  "region_group": "Europe",
+  "command_level_note": "戰區／國家最高統帥（會戰層級，大軍團總司令與皇帝）",
+  "military_education": {
+    "summary": "1779年入學奧頓宗教學校習法語，同年轉入布列訥軍校（Brienne-le-Château）；1784–1785年就讀巴黎軍事學院（École militaire）砲兵科，通過數學家拉普拉斯考核後以砲兵少尉畢業。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "拉費爾砲兵團少尉至上尉、土倫圍城戰砲兵指揮官、旅級將軍（Brigadier General）",
+      "period": "1785–1795",
+      "source_id": "S2"
+    },
+    {
+      "title": "內政軍團司令、義大利軍團（Army of Italy）總司令、埃及遠征軍司令",
+      "period": "1795–1799",
+      "source_id": "S2"
+    },
+    {
+      "title": "法蘭西第一共和國第一執政（First Consul；1802年起為終身執政）、義大利共和國總統",
+      "period": "1799–1804",
+      "source_id": "S1"
+    },
+    {
+      "title": "法蘭西皇帝（Emperor of the French）、義大利國王（1805–1814）",
+      "period": "1804–1814、1815",
+      "source_id": "S1"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "流亡",
+      "寫回憶錄"
+    ],
+    "summary": "1814年第六次反法同盟攻陷巴黎後退位並流放厄爾巴島；1815年百日王朝於滑鐵盧戰敗後再度退位並向英軍投降，遭流放南大西洋聖赫勒拿島監禁直至1821年病逝。",
+    "wrote_memoirs": true,
+    "memoir_note": "流放聖赫勒拿島期間向隨行人員口述大量戰史評論與生平回憶；其中由拉斯卡斯（Emmanuel de Las Cases）筆錄整理並於1823年出版的《聖赫勒拿島回憶錄》（Mémorial de Sainte-Hélène），長期深刻塑造後世對其戰績與政治形象的敘事。",
+    "source_id": "S5"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "主流史學記載與戰時文獻",
+    "summary": "主流史學與戰時文獻明確記載拿破崙於遠征、佔領及殖民統治期間涉及多起重大戰爭罪行與人權爭議，包括1799年雅法屠殺數千名奧斯曼戰俘與縱容洗劫、1802年於法屬殖民地恢復奴隸制並派兵鎮壓海地、制度化掠奪歐洲被佔領區財富與藝術品，以及綁架並秘密軍法處決昂吉安公爵與高壓鎮壓反抗。",
+    "items": [
+      {
+        "event": "雅法圍城戰屠殺戰俘與洗劫平民（1799年3月）",
+        "detail": "埃及與敘利亞遠征期間，法軍攻陷雅法後因先前派往談判的法方使者遭奧斯曼守將斬首，拿破崙縱容士兵對城內進行兩天兩夜的屠殺、搶劫與強姦，並處決當地總督。隨後因軍糧與看守兵力短缺、鼠疫蔓延，且部分守軍為先前於阿里什（El Arish）立誓不再參戰卻重返戰場之戰俘，拿破崙推翻繼子歐仁·德·博阿爾內給予饒命的承諾，下令除約20名奧斯曼軍官外，將其餘戰俘（多為阿爾巴尼亞士兵；史料估計約2,440至4,100人，維基主條目則列1,500至5,000人）押至雅法南方海灘以槍決或刺刀處決，歷時三日完成。",
+        "basis": "主流史學與戰時隨軍書信及回憶錄記載",
+        "source_id": "S3"
+      },
+      {
+        "event": "恢復法屬殖民地奴隸制與聖多明哥遠征（1802年）",
+        "detail": "1794年2月法國國民公會曾廢除全法屬殖民地奴隸制，但拿破崙於1802年5月20日頒布法案（Law of 20 May 1802）在《亞眠和約》收回之殖民地恢復並維持奴隸制；同年7月派兵重新奪取瓜德羅普並恢復奴隸制，同時派遣妹夫勒克萊爾（Charles Leclerc）率29,000人遠征聖多明哥（海地）企圖鎮壓杜桑·盧維杜爾與起義軍、重建統治。此外，拿破崙政府亦禁止黑人與混血人種進入法國本土。",
+        "basis": "官方立法文件（1802年5月20日法令）與主流史學",
+        "source_id": "S4"
+      },
+      {
+        "event": "制度化掠奪被佔領區財富與文物（1796–1814年）",
+        "detail": "自1796–1797年首次義大利戰役起，拿破崙即下令對威尼斯及義大利諸邦進行大規模掠奪，據估計單該次戰役即榨取4,500萬法鎊與1,200萬鎊貴金屬珠寶，並劫走威尼斯聖馬可銅馬及逾300件畫作雕塑運往巴黎羅浮宮；執政與帝制期間亦對吞併領土與附庸國課徵重稅、強徵兵役，並實施有利法國貿易的歧視性關稅。",
+        "basis": "主流史學與戰時財政及外交文獻",
+        "source_id": "S2"
+      },
+      {
+        "event": "跨境綁架處決昂吉安公爵與鎮壓叛亂（1795–1814年）",
+        "detail": "1804年拿破崙侵犯巴登主權，下令跨境綁架波旁王室成員昂吉安公爵（Duc d'Enghien），在缺乏其涉入刺殺陰謀確證的情況下經秘密軍事審判予以處決；對國內葡月13日王黨叛亂（以葡萄彈鎮壓，致約300至1,400人死亡）及西班牙半島戰爭期間之反法起義均採取殘酷鎮壓（半島游擊戰期間雙方皆犯下暴行），並伴隨廢除新聞自由、流放及監禁政敵。",
+        "basis": "主流史學記載",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S3"
+  },
+  "contradictions": [
+    {
+      "topic": "雅法戰俘處決人數估計",
+      "accounts": [
+        "Wikipedia「Napoleon」條目之「Egyptian expedition」節記載處決「1,500–5,000」名戰俘，「Criticism」節引述 Bell 與 McLynn 記載為「3,000–5,000」名土耳其戰俘。",
+        "Wikipedia「Siege of Jaffa」條目引述不同史料記載處決人數約「2,440」人或「4,100」人。"
+      ],
+      "source_id": "S3"
+    },
+    {
+      "topic": "阿克撤退毒殺染疫法軍傳聞與死因爭議",
+      "accounts": [
+        "Wikipedia「Napoleon」條目「Egyptian expedition」節記載，1799年5月自阿克撤退回埃及時「據稱（alleged）」曾下令以鴉片毒殺染疫法軍士兵以加速撤軍，惟無定論。",
+        "其1821年死因早期曾有砒霜中毒說（因毛髮檢出高濃度砷），但後續研究於其童年及妻兒毛髮亦檢出高濃度砷（當時醫藥與髮膏常用砷），2021年國際腸胃病理團隊研究再度確認其死於胃癌（與英法雙方驗屍報告一致）。"
+      ],
+      "source_id": "S2"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q517 (Napoleon Bonaparte)",
+      "url": "https://www.wikidata.org/wiki/Q517",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27 (citizenship), P69 (educated at: École Militaire), P39 (positions held), P410 (military rank)"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: Napoleon",
+      "url": "https://en.wikipedia.org/wiki/Napoleon",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Early life; Early career (13 Vendémiaire, First Italian campaign, Egyptian expedition); Ruler of France (Temporary peace in Europe, Bonaparte becomes Napoleon I, Peninsular War and Erfurt); Exile on Saint Helena; Death; Memory and evaluation (Criticism, Propaganda and memory)"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia: Siege of Jaffa",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Jaffa",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Siege"
+    },
+    {
+      "source_id": "S4",
+      "title": "Wikipedia: Law of 20 May 1802",
+      "url": "https://en.wikipedia.org/wiki/Law_of_20_May_1802",
+      "accessed_date": "2026-12-29",
+      "location": "Lead & body text"
+    },
+    {
+      "source_id": "S5",
+      "title": "Wikipedia: The Memorial of Saint Helena",
+      "url": "https://en.wikipedia.org/wiki/The_Memorial_of_Saint_Helena",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Composition and publication"
+    }
+  ]
+}

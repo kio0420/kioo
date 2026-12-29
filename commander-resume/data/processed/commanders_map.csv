@@ -1,0 +1,635 @@
+commander_id,commander_name,link_uri,wikidata_id,wikipedia_url,is_linked,confidence,raw_names,battle_count,top_level_battle_count,model_eligible_battle_count,effective_battle_weight,model_eligible_effective_weight,first_year,last_year
+Q1045773,Archibald Vincent Arnold,https://www.wikidata.org/wiki/Q1045773,Q1045773,https://en.wikipedia.org/wiki/Archibald_Vincent_Arnold,True,high,MG ARNOLD,17,17,17,17.0,17.0,1945,1945
+Q1050388,Mitsuru Ushijima,https://www.wikidata.org/wiki/Q1050388,Q1050388,https://en.wikipedia.org/wiki/Mitsuru_Ushijima,True,high,LG USHIJIMA,6,6,6,6.0,6.0,1945,1945
+Q106849,Richard von Conta,https://www.wikidata.org/wiki/Q106849,Q106849,https://en.wikipedia.org/wiki/Richard_von_Conta,True,high,GEN CONTA,1,1,1,1.0,1.0,1918,1918
+Q108808230,James L. Bradley,https://www.wikidata.org/wiki/Q108808230,Q108808230,https://en.wikipedia.org/wiki/James_L._Bradley,True,high,MG BRADLEY,11,11,11,11.0,11.0,1945,1945
+Q109932441,Hurley Fuller,https://www.wikidata.org/wiki/Q109932441,Q109932441,,True,high,COL FULLER,1,1,1,1.0,1.0,1944,1944
+Q11032490,Takeo Fujioka,https://www.wikidata.org/wiki/Q11032490,Q11032490,,True,high,LG FUJIOKA,7,7,7,7.0,7.0,1945,1945
+Q11042064,Suetaka Kamezou,https://www.wikidata.org/wiki/Q11042064,Q11042064,,True,high,LG SUETAKA,2,2,2,2.0,2.0,1938,1938
+Q11122898,Jacob Brown,https://www.wikidata.org/wiki/Q11122898,Q11122898,https://en.wikipedia.org/wiki/Jacob_Brown_(general),True,high,BROWN,2,2,2,2.0,2.0,1814,1814
+Q112009,Michael von Melas,https://www.wikidata.org/wiki/Q112009,Q112009,https://en.wikipedia.org/wiki/Michael_von_Melas,True,high,MELAS,1,1,1,1.0,1.0,1800,1800
+Q112039,Maximilian Ulysses Browne,https://www.wikidata.org/wiki/Q112039,Q112039,https://en.wikipedia.org/wiki/Maximilian_Ulysses_Browne,True,high,BROWNE,1,1,1,1.0,1.0,1756,1756
+Q112124,Wilhelm Reinhard von Neipperg,https://www.wikidata.org/wiki/Q112124,Q112124,https://en.wikipedia.org/wiki/Wilhelm_Reinhard_von_Neipperg,True,high,NEIPPERG,1,1,1,1.0,1.0,1741,1741
+Q112240171,Takemitsu Yamagata,https://www.wikidata.org/wiki/Q112240171,Q112240171,,True,high,COL YAMAGATA,1,1,1,1.0,1.0,1939,1939
+Q1127505,"Louis, Dauphin of France, Duke of Burgundy",https://www.wikidata.org/wiki/Q1127505,Q1127505,"https://en.wikipedia.org/wiki/Louis,_Duke_of_Burgundy",True,high,BURGUNDY,1,1,1,0.5,0.5,1708,1708
+Q112932,"Camille d'Hostun, duc de Tallard",https://www.wikidata.org/wiki/Q112932,Q112932,"https://en.wikipedia.org/wiki/Camille_d'Hostun,_duc_de_Tallard",True,high,TALLARD,1,1,1,0.3333333333333333,0.3333333333333333,1704,1704
+Q1133532,Albert Mandler,https://www.wikidata.org/wiki/Q1133532,Q1133532,https://en.wikipedia.org/wiki/Albert_Mandler,True,high,COL MENDLER; MG MENDLER,5,5,5,5.0,5.0,1967,1973
+Q115687,Jacques Leroy de Saint Arnaud,https://www.wikidata.org/wiki/Q115687,Q115687,https://en.wikipedia.org/wiki/Jacques_Leroy_de_Saint-Arnaud,True,high,SAINT-ARNAUD,1,1,1,0.5,0.5,1854,1854
+Q1161058,Daniel Harvey Hill,https://www.wikidata.org/wiki/Q1161058,Q1161058,https://en.wikipedia.org/wiki/Daniel_Harvey_Hill,True,high,D. H. HILL,1,1,1,1.0,1.0,1862,1862
+Q11618991,Rippei Ogisu,https://www.wikidata.org/wiki/Q11618991,Q11618991,,True,high,LG OGISU,1,1,1,1.0,1.0,1939,1939
+Q117290034,Julius Spear Turrill,https://www.wikidata.org/wiki/Q117290034,Q117290034,https://en.wikipedia.org/wiki/Julius_Spear_Turrill,True,high,MAJ TURRILL,1,1,1,1.0,1.0,1918,1918
+Q11817,Andrew Jackson,https://www.wikidata.org/wiki/Q11817,Q11817,https://en.wikipedia.org/wiki/Andrew_Jackson,True,high,JACKSON,1,1,1,1.0,1.0,1815,1815
+Q1185569,Louis Nicolas Victor de Félix d'Ollières,https://www.wikidata.org/wiki/Q1185569,Q1185569,https://en.wikipedia.org/wiki/Louis_Nicolas_Victor_de_F%C3%A9lix_d'Olli%C3%A8res,True,medium,MUY,1,1,1,1.0,1.0,1760,1760
+Q11869,William Henry Harrison,https://www.wikidata.org/wiki/Q11869,Q11869,https://en.wikipedia.org/wiki/William_Henry_Harrison,True,high,HARRISON,1,1,1,1.0,1.0,1813,1813
+Q1189261,Silahdar Damat Ali Pasha,https://www.wikidata.org/wiki/Q1189261,Q1189261,https://en.wikipedia.org/wiki/Silahdar_Damat_Ali_Pasha,True,high,ALI PASHA,1,1,1,1.0,1.0,1716,1716
+Q11896,Zachary Taylor,https://www.wikidata.org/wiki/Q11896,Q11896,https://en.wikipedia.org/wiki/Zachary_Taylor,True,high,TAYLOR,3,3,3,3.0,3.0,1846,1847
+Q1190083,Nikolay Ivanov,https://www.wikidata.org/wiki/Q1190083,Q1190083,https://en.wikipedia.org/wiki/Nikolai_Ivanov_(general),True,high,GEN IVANOV,2,2,2,2.0,2.0,1914,1914
+Q1208779,Gabriel Valencia,https://www.wikidata.org/wiki/Q1208779,Q1208779,https://en.wikipedia.org/wiki/Gabriel_Valencia,True,high,VALENCIA,1,1,1,1.0,1.0,1847,1847
+Q12181626,Ibrahim El-Orabi,https://www.wikidata.org/wiki/Q12181626,Q12181626,https://en.wikipedia.org/wiki/Ibrahim_El-Orabi,True,medium,BG OWBY,1,1,1,0.5,0.5,1973,1973
+Q12224134,Abd Rab el-Nabi,https://www.wikidata.org/wiki/Q12224134,Q12224134,https://en.wikipedia.org/wiki/Abd_Rab_el-Nabi,True,high,BG HAFIZ,2,2,2,1.5,1.5,1973,1973
+Q12243230,Mashour Haditha Al-Jazy,https://www.wikidata.org/wiki/Q12243230,Q12243230,https://en.wikipedia.org/wiki/Mashour_Haditha_Al-Jazy,True,medium,MG HADITHA,1,1,1,1.0,1.0,1968,1968
+Q1224806,Fernand de Langle de Cary,https://www.wikidata.org/wiki/Q1224806,Q1224806,https://en.wikipedia.org/wiki/Fernand_de_Langle_de_Cary,True,high,GEN LANGLE DE CARY,2,2,2,2.0,2.0,1914,1915
+Q122553,Charles II of England,https://www.wikidata.org/wiki/Q122553,Q122553,https://en.wikipedia.org/wiki/Charles_II_of_England,True,high,CHARLES II,1,1,1,1.0,1.0,1651,1651
+Q12409614,Moshe Peled,https://www.wikidata.org/wiki/Q12409614,Q12409614,https://en.wikipedia.org/wiki/Moshe_Peled_(soldier),True,medium,MG PELED,2,2,2,2.0,2.0,1973,1973
+Q124574351,Holmes E. Dager,https://www.wikidata.org/wiki/Q124574351,Q124574351,https://en.wikipedia.org/wiki/Holmes_E._Dager,True,high,BG DAGER,2,0,0,2.0,0.0,1944,1944
+Q124608089,William L. Roberts,https://www.wikidata.org/wiki/Q124608089,Q124608089,,True,medium,COL ROBERTS,1,1,1,1.0,1.0,1944,1944
+Q124617,Georgy Zhukov,https://www.wikidata.org/wiki/Q124617,Q124617,https://en.wikipedia.org/wiki/Georgy_Zhukov,True,high,GEN ZHUKOV; MARSHAL ZHUKOV,2,2,2,2.0,2.0,1939,1945
+Q1246956,Earl Van Dorn,https://www.wikidata.org/wiki/Q1246956,Q1246956,https://en.wikipedia.org/wiki/Earl_Van_Dorn,True,high,VAN DORN,2,2,2,2.0,2.0,1862,1862
+Q125799,Paul von Kneussl,https://www.wikidata.org/wiki/Q125799,Q125799,https://en.wikipedia.org/wiki/Paul_von_Kneussl,True,low,LG KNEUSSL,2,2,2,2.0,2.0,1918,1918
+Q125840,Georg Fuchs,https://www.wikidata.org/wiki/Q125840,Q125840,https://en.wikipedia.org/wiki/Georg_Fuchs,True,high,GEN FUCHS,1,1,1,1.0,1.0,1918,1918
+Q125845,Karl Louis Johannes Richard von Eben,https://www.wikidata.org/wiki/Q125845,Q125845,https://en.wikipedia.org/wiki/Johannes_von_Eben,True,high,GEN EBEN,1,1,1,1.0,1.0,1918,1918
+Q126051522,Lindsay McDonald Silvester,https://www.wikidata.org/wiki/Q126051522,Q126051522,,True,high,MG SILVESTER,2,1,1,2.0,1.0,1944,1944
+Q126188,James II of England,https://www.wikidata.org/wiki/Q126188,Q126188,https://en.wikipedia.org/wiki/James_II_of_England,True,high,JAMES II,1,1,1,1.0,1.0,1690,1690
+Q1265505,Phineas Riall,https://www.wikidata.org/wiki/Q1265505,Q1265505,https://en.wikipedia.org/wiki/Phineas_Riall,True,high,RIALL,1,1,1,1.0,1.0,1814,1814
+Q1280926,Harry Bluett Liversedge,https://www.wikidata.org/wiki/Q1280926,Q1280926,https://en.wikipedia.org/wiki/Harry_B._Liversedge,True,high,COL LIVERSEDGE,1,1,1,1.0,1.0,1945,1945
+Q128743,Barthélémy Catherine Joubert,https://www.wikidata.org/wiki/Q128743,Q128743,https://en.wikipedia.org/wiki/Barth%C3%A9lemy_Catherine_Joubert,True,high,JOUBERT,1,1,1,0.5,0.5,1799,1799
+Q1293005,Edward Pakenham,https://www.wikidata.org/wiki/Q1293005,Q1293005,https://en.wikipedia.org/wiki/Edward_Pakenham,True,high,PAKENHAM,1,1,1,1.0,1.0,1815,1815
+Q129987,William III of England,https://www.wikidata.org/wiki/Q129987,Q129987,https://en.wikipedia.org/wiki/William_III_of_England,True,high,ORANGE; WILLIAM III,4,4,4,4.0,4.0,1674,1693
+Q130176222,Chester Hirschfelder,https://www.wikidata.org/wiki/Q130176222,Q130176222,https://en.wikipedia.org/wiki/Chester_Hirschfelder,True,high,COL HIRSCHFELDER,1,1,1,1.0,1.0,1944,1944
+Q13035631,Nicolas Smit,https://www.wikidata.org/wiki/Q13035631,Q13035631,https://en.wikipedia.org/wiki/Nicolaas_Smit,True,high,SMIDT,1,1,1,1.0,1.0,1881,1881
+Q131605454,Berton William Sibley,https://www.wikidata.org/wiki/Q131605454,Q131605454,,True,medium,MAJ SIBLEY,1,1,1,1.0,1.0,1918,1918
+Q131691,"Arthur Wellesley, 1st Duke of Wellington",https://www.wikidata.org/wiki/Q131691,Q131691,"https://en.wikipedia.org/wiki/Arthur_Wellesley,_1st_Duke_of_Wellington",True,high,WELLESLEY; WELLESLLEY; WELLINGTON,8,8,8,7.0,7.0,1808,1815
+Q1319672,Kuroki Tamemoto,https://www.wikidata.org/wiki/Q1319672,Q1319672,https://en.wikipedia.org/wiki/Kuroki_Tamemoto,True,high,TAMEMOTO KUROKI,1,1,1,1.0,1.0,1904,1904
+Q131981,George II of Great Britain,https://www.wikidata.org/wiki/Q131981,Q131981,https://en.wikipedia.org/wiki/George_II_of_Great_Britain,True,high,GEORGE II,1,1,1,1.0,1.0,1743,1743
+Q1320918,Frederick Stanley Maude,https://www.wikidata.org/wiki/Q1320918,Q1320918,https://en.wikipedia.org/wiki/Stanley_Maude,True,high,GEN MAUDE,1,1,1,1.0,1.0,1917,1917
+Q134112638,John E. Sloan,https://www.wikidata.org/wiki/Q134112638,Q134112638,https://en.wikipedia.org/wiki/John_E._Sloan,True,high,MG SLOAN,4,4,4,4.0,4.0,1944,1944
+Q1344911,Richard H. Anderson,https://www.wikidata.org/wiki/Q1344911,Q1344911,https://en.wikipedia.org/wiki/Richard_H._Anderson_(general),True,medium,ANDERSON,1,1,1,0.5,0.5,1865,1865
+Q1354905,James B. McPherson,https://www.wikidata.org/wiki/Q1354905,Q1354905,https://en.wikipedia.org/wiki/James_B._McPherson,True,high,MCPHERSON,1,1,1,1.0,1.0,1864,1864
+Q1368292,Leonidas Polk,https://www.wikidata.org/wiki/Q1368292,Q1368292,https://en.wikipedia.org/wiki/Leonidas_Polk,True,high,POLK,1,1,1,1.0,1.0,1861,1861
+Q1376893,Alexander Rimsky-Korsakov,https://www.wikidata.org/wiki/Q1376893,Q1376893,https://en.wikipedia.org/wiki/Alexander_Korsakov,True,high,KORSAKOV,1,1,1,1.0,1.0,1799,1799
+Q1394060,José de La Serna,https://www.wikidata.org/wiki/Q1394060,Q1394060,"https://en.wikipedia.org/wiki/Jos%C3%A9_de_la_Serna,_1st_Count_of_the_Andes",True,high,LA SERNA,1,1,1,1.0,1.0,1824,1824
+Q140235,"James Scott, 1st Duke of Monmouth",https://www.wikidata.org/wiki/Q140235,Q140235,"https://en.wikipedia.org/wiki/James_Scott,_Duke_of_Monmouth",True,high,MONMOUTH,1,1,1,1.0,1.0,1685,1685
+Q1403915,Felix Zollicoffer,https://www.wikidata.org/wiki/Q1403915,Q1403915,https://en.wikipedia.org/wiki/Felix_Zollicoffer,True,high,ZOLLICOFFER,1,1,1,1.0,1.0,1862,1862
+Q14060,Erwin Rommel,https://www.wikidata.org/wiki/Q14060,Q14060,https://en.wikipedia.org/wiki/Erwin_Rommel,True,high,FM ROMMEL; GFM ROMMEL,5,3,3,5.0,3.0,1942,1943
+Q1421282,Fitz John Porter,https://www.wikidata.org/wiki/Q1421282,Q1421282,https://en.wikipedia.org/wiki/Fitz_John_Porter,True,high,PORTER,3,3,3,2.3333333333333335,2.3333333333333335,1862,1862
+Q142141,Mikhail Tukhachevsky,https://www.wikidata.org/wiki/Q142141,Q142141,https://en.wikipedia.org/wiki/Mikhail_Tukhachevsky,True,high,TUKHACHEVSKI,2,2,2,2.0,2.0,1920,1920
+Q1443863,Guglielmo Pecori Giraldi,https://www.wikidata.org/wiki/Q1443863,Q1443863,https://en.wikipedia.org/wiki/Guglielmo_Pecori_Giraldi,True,high,GEN PECORI-GIRALDI,1,1,1,1.0,1.0,1916,1916
+Q1460144,Gouverneur Kemble Warren,https://www.wikidata.org/wiki/Q1460144,Q1460144,https://en.wikipedia.org/wiki/Gouverneur_K._Warren,True,high,WARREN,1,1,1,1.0,1.0,1864,1864
+Q1477522,Ntshingwayo Khoza,https://www.wikidata.org/wiki/Q1477522,Q1477522,https://en.wikipedia.org/wiki/Ntshingwayo_Khoza,True,high,TSHINGWAYO,1,1,1,0.5,0.5,1879,1879
+Q150575,"Ferdinand III, Holy Roman Emperor",https://www.wikidata.org/wiki/Q150575,Q150575,"https://en.wikipedia.org/wiki/Ferdinand_III,_Holy_Roman_Emperor",True,high,FERDINAND,1,1,1,0.5,0.5,1634,1634
+Q152025,Bernard Montgomery,https://www.wikidata.org/wiki/Q152025,Q152025,https://en.wikipedia.org/wiki/Bernard_Montgomery,True,high,LG MONTGOMERY,5,2,2,5.0,2.0,1942,1942
+Q152428,Eugene of Savoy,https://www.wikidata.org/wiki/Q152428,Q152428,https://en.wikipedia.org/wiki/Prince_Eugene_of_Savoy,True,high,EUGENE,5,5,5,3.5,3.5,1697,1716
+Q152727,Frederick William of Brandenburg,https://www.wikidata.org/wiki/Q152727,Q152727,"https://en.wikipedia.org/wiki/Frederick_William,_the_Great_Elector",True,high,FREDERICK WILLIAM,1,1,1,1.0,1.0,1675,1675
+Q15300213,Fred L. Walker,https://www.wikidata.org/wiki/Q15300213,Q15300213,https://en.wikipedia.org/wiki/Fred_L._Walker,True,high,MG WALKER,1,1,1,1.0,1.0,1943,1943
+Q153522,Gebhard Leberecht von Blücher,https://www.wikidata.org/wiki/Q153522,Q153522,https://en.wikipedia.org/wiki/Gebhard_Leberecht_von_Bl%C3%BCcher,True,high; medium,BLUECHER,6,6,6,4.5,4.5,1813,1815
+Q153545,Albrecht von Wallenstein,https://www.wikidata.org/wiki/Q153545,Q153545,https://en.wikipedia.org/wiki/Albrecht_von_Wallenstein,True,high,WALLENSTEIN,3,3,3,3.0,3.0,1626,1632
+Q153586,Christian IV of Denmark,https://www.wikidata.org/wiki/Q153586,Q153586,https://en.wikipedia.org/wiki/Christian_IV_of_Denmark,True,high,CHRISTIAN IV,1,1,1,1.0,1.0,1626,1626
+Q1537353,Gonzalo Fernández de Córdoba,https://www.wikidata.org/wiki/Q1537353,Q1537353,https://en.wikipedia.org/wiki/Gonzalo_Fern%C3%A1ndez_de_C%C3%B3rdoba_(1585%E2%80%931635),True,high,CORDOVA,1,1,1,0.5,0.5,1622,1622
+Q153803,"John Churchill, 1st Duke of Marlborough",https://www.wikidata.org/wiki/Q153803,Q153803,"https://en.wikipedia.org/wiki/John_Churchill,_1st_Duke_of_Marlborough",True,high,MARLBOROUGH,4,4,4,2.5,2.5,1704,1709
+Q154232,Alexander Suvorov,https://www.wikidata.org/wiki/Q154232,Q154232,https://en.wikipedia.org/wiki/Alexander_Suvorov,True,high,SUVAROV,1,1,1,1.0,1.0,1799,1799
+Q15439328,John B. Coulter,https://www.wikidata.org/wiki/Q15439328,Q15439328,https://en.wikipedia.org/wiki/John_B._Coulter,True,high,MG COULTER,7,7,7,7.0,7.0,1944,1944
+Q155534,"Johann Tserclaes, Count of Tilly",https://www.wikidata.org/wiki/Q155534,Q155534,"https://en.wikipedia.org/wiki/Johann_Tserclaes,_Count_of_Tilly",True,high,TILLY,4,4,4,3.5,3.5,1622,1632
+Q155545,Eugène de Beauharnais,https://www.wikidata.org/wiki/Q155545,Q155545,https://en.wikipedia.org/wiki/Eug%C3%A8ne_de_Beauharnais,True,high,EUGENE,1,1,1,1.0,1.0,1809,1809
+Q1556831,Gustavus Woodson Smith,https://www.wikidata.org/wiki/Q1556831,Q1556831,https://en.wikipedia.org/wiki/Gustavus_Woodson_Smith,True,high,SMITH,1,1,1,0.5,0.5,1862,1862
+Q1561525,Günther Hoffmann-Schönborn,https://www.wikidata.org/wiki/Q1561525,Q1561525,https://en.wikipedia.org/wiki/G%C3%BCnther_Hoffmann-Sch%C3%B6nborn,True,low; medium,COL HOFFMAN-SCHONBORN,3,3,3,3.0,3.0,1944,1944
+Q156949,"Charles V, Duke of Lorraine",https://www.wikidata.org/wiki/Q156949,Q156949,https://en.wikipedia.org/wiki/Charles_V_of_Lorraine,True,high,LORRAINE,1,1,1,0.5,0.5,1683,1683
+Q1580875,Hans Krug von Nidda,https://www.wikidata.org/wiki/Q1580875,Q1580875,,True,medium,GEN NIDDA,1,1,1,1.0,1.0,1918,1918
+Q158232,Prince Charles Alexander of Lorraine,https://www.wikidata.org/wiki/Q158232,Q158232,https://en.wikipedia.org/wiki/Prince_Charles_Alexander_of_Lorraine,True,high,LORRAINE,5,5,5,5.0,5.0,1742,1757
+Q1583412,Hans Hammerstein-Gesmold,https://www.wikidata.org/wiki/Q1583412,Q1583412,,True,low,MG HAMMERSTEIN,1,1,1,1.0,1.0,1918,1918
+Q158654,Claude Louis Hector de Villars,https://www.wikidata.org/wiki/Q158654,Q158654,"https://en.wikipedia.org/wiki/Claude_Louis_Hector_de_Villars,_1st_Duke_of_Villars",True,high,VILLARS,1,1,1,0.5,0.5,1709,1709
+Q158778,Louis-Nicolas Davout,https://www.wikidata.org/wiki/Q158778,Q158778,https://en.wikipedia.org/wiki/Louis-Nicolas_Davout,True,high,DAVOUT,1,1,1,1.0,1.0,1806,1806
+Q158838,Patrice de MacMahon,https://www.wikidata.org/wiki/Q158838,Q158838,https://en.wikipedia.org/wiki/Patrice_de_MacMahon,True,high; medium,MACMAHON; MACMAHON (WIMPFEN),2,2,2,2.0,2.0,1870,1870
+Q1588608,Hasan Turkmani,https://www.wikidata.org/wiki/Q1588608,Q1588608,https://en.wikipedia.org/wiki/Hasan_Turkmani,True,high,COL TOURKMANI,3,3,3,3.0,3.0,1973,1973
+Q159397,Louis Botha,https://www.wikidata.org/wiki/Q159397,Q159397,https://en.wikipedia.org/wiki/Louis_Botha,True,high,BOTHA,1,1,1,1.0,1.0,1899,1899
+Q1594218,Samuel P. Heintzelman,https://www.wikidata.org/wiki/Q1594218,Q1594218,https://en.wikipedia.org/wiki/Samuel_P._Heintzelman,True,high,HEINTZELMAN,1,1,1,0.3333333333333333,0.3333333333333333,1862,1862
+Q1599723,Henry Procter,https://www.wikidata.org/wiki/Q1599723,Q1599723,https://en.wikipedia.org/wiki/Henry_Procter_(British_Army_officer),True,high,PROCTOR,1,1,1,1.0,1.0,1813,1813
+Q160869,Grand Duke Nicholas Nikolaevich of Russia,https://www.wikidata.org/wiki/Q160869,Q160869,https://en.wikipedia.org/wiki/Grand_Duke_Nicholas_Nikolaevich_of_Russia_(born_1856),True,high,GRAND DK NICHOLAS,1,1,1,1.0,1.0,1914,1914
+Q16155015,Azmzâde Abdullah Pasha (died 1809),https://www.wikidata.org/wiki/Q16155015,Q16155015,https://en.wikipedia.org/wiki/Abdullah_Pasha_al-Azm,True,medium,ABDALLAH PASHA,1,1,1,1.0,1.0,1799,1799
+Q162296,Robert Clive,https://www.wikidata.org/wiki/Q162296,Q162296,https://en.wikipedia.org/wiki/Robert_Clive,True,high,CLIVE,1,1,1,1.0,1.0,1757,1757
+Q163755,"Karl Philipp, Prince of Schwarzenberg",https://www.wikidata.org/wiki/Q163755,Q163755,"https://en.wikipedia.org/wiki/Karl_Philipp,_Prince_of_Schwarzenberg",True,high,SCHWARZENBERG,3,3,3,3.0,3.0,1813,1814
+Q164062,Maurice of Nassau,https://www.wikidata.org/wiki/Q164062,Q164062,"https://en.wikipedia.org/wiki/Maurice,_Prince_of_Orange",True,high,MAURICE OF NASSAU,1,1,1,1.0,1.0,1600,1600
+Q164472,Keiji Shibazaki,https://www.wikidata.org/wiki/Q164472,Q164472,https://en.wikipedia.org/wiki/Keiji_Shibazaki,True,high,ADM SHIBASAKI,1,1,1,1.0,1.0,1943,1943
+Q164723,"Charles Cornwallis, 1st Marquess Cornwallis",https://www.wikidata.org/wiki/Q164723,Q164723,"https://en.wikipedia.org/wiki/Charles_Cornwallis,_1st_Marquess_Cornwallis",True,high,CORNWALLIS,2,2,2,2.0,2.0,1780,1781
+Q165220,Mario Roatta,https://www.wikidata.org/wiki/Q165220,Q165220,https://en.wikipedia.org/wiki/Mario_Roatta,True,high,GEN ROATTA,1,1,1,1.0,1.0,1937,1937
+Q165557,Robert E. Lee,https://www.wikidata.org/wiki/Q165557,Q165557,https://en.wikipedia.org/wiki/Robert_E._Lee,True,high,LEE,12,12,12,12.0,12.0,1862,1864
+Q1659005,José Miaja,https://www.wikidata.org/wiki/Q1659005,Q1659005,https://en.wikipedia.org/wiki/Jos%C3%A9_Miaja,True,high,GEN MIAJA,1,1,1,1.0,1.0,1937,1937
+Q1685098,Jean Nicolas Houchard,https://www.wikidata.org/wiki/Q1685098,Q1685098,https://en.wikipedia.org/wiki/Jean_Nicolas_Houchard,True,high,HOUCHARD,1,1,1,1.0,1.0,1793,1793
+Q169011,John C. Frémont,https://www.wikidata.org/wiki/Q169011,Q169011,https://en.wikipedia.org/wiki/John_C._Fr%C3%A9mont,True,high,FREMONT,1,1,1,1.0,1.0,1862,1862
+Q17318963,Alexander Stewart,https://www.wikidata.org/wiki/Q17318963,Q17318963,https://en.wikipedia.org/wiki/Alexander_Stewart_(British_Army_officer),True,high,STEWART,1,1,1,1.0,1.0,1781,1781
+Q1733634,Karl von Lewinski,https://www.wikidata.org/wiki/Q1733634,Q1733634,,True,medium,LG LEWINSKI,1,0,0,1.0,0.0,1918,1918
+Q17626937,Edward Mann Lewis,https://www.wikidata.org/wiki/Q17626937,Q17626937,https://en.wikipedia.org/wiki/Edward_Mann_Lewis,True,medium,BG LEWIS,1,1,1,1.0,1.0,1918,1918
+Q176522,Maurice Sarrail,https://www.wikidata.org/wiki/Q176522,Q176522,https://en.wikipedia.org/wiki/Maurice_Sarrail,True,high,GEN SARRAIL,1,1,1,1.0,1.0,1914,1914
+Q180806,William Fermor,https://www.wikidata.org/wiki/Q180806,Q180806,https://en.wikipedia.org/wiki/William_Fermor,True,high,FERMOR,1,1,1,1.0,1.0,1758,1758
+Q18331356,Paul Bernard Malone,https://www.wikidata.org/wiki/Q18331356,Q18331356,https://en.wikipedia.org/wiki/Paul_Bernard_Malone,True,high,COL MALONE,1,1,1,1.0,1.0,1918,1918
+Q185024,Ivan Konev,https://www.wikidata.org/wiki/Q185024,Q185024,https://en.wikipedia.org/wiki/Ivan_Konev,True,high,GEN KONEV; MARSHAL KONEV,2,2,2,2.0,2.0,1943,1944
+Q185801,Mikhail Kutuzov,https://www.wikidata.org/wiki/Q185801,Q185801,https://en.wikipedia.org/wiki/Mikhail_Kutuzov,True,high,KUTUSOV; KUTUZOV,2,2,2,2.0,2.0,1805,1812
+Q1858607,Pavel Plehve,https://www.wikidata.org/wiki/Q1858607,Q1858607,https://en.wikipedia.org/wiki/Paul_von_Plehwe,True,high,GEN PLEHVE,1,1,1,1.0,1.0,1914,1914
+Q1872081,"Louis de Crevant, Duke of Humières",https://www.wikidata.org/wiki/Q1872081,Q1872081,"https://en.wikipedia.org/wiki/Louis_de_Crevant,_Duke_of_Humi%C3%A8res",True,high,D'HUMIERES,1,1,1,1.0,1.0,1689,1689
+Q188936,William Tecumseh Sherman,https://www.wikidata.org/wiki/Q188936,Q188936,https://en.wikipedia.org/wiki/William_Tecumseh_Sherman,True,high,SHERMAN,2,2,2,2.0,2.0,1864,1865
+Q189145,Antonio López de Santa Anna,https://www.wikidata.org/wiki/Q189145,Q189145,https://en.wikipedia.org/wiki/Antonio_L%C3%B3pez_de_Santa_Anna,True,high,SANTA ANNA,6,6,6,6.0,6.0,1836,1847
+Q189779,Antonio José de Sucre,https://www.wikidata.org/wiki/Q189779,Q189779,https://en.wikipedia.org/wiki/Antonio_Jos%C3%A9_de_Sucre,True,high,SUCRE,2,2,2,2.0,2.0,1822,1824
+Q1909098,Takurō Matsui,https://www.wikidata.org/wiki/Q1909098,Q1909098,https://en.wikipedia.org/wiki/Takuro_Matsui,True,high,LG MATSUI,1,1,1,1.0,1.0,1941,1941
+Q1910657,"Godert de Ginkell, 1st Earl of Athlone",https://www.wikidata.org/wiki/Q1910657,Q1910657,"https://en.wikipedia.org/wiki/Godert_de_Ginkel,_1st_Earl_of_Athlone",True,high,GINCKEL,1,1,1,1.0,1.0,1691,1691
+Q192615,Ferdinand Foch,https://www.wikidata.org/wiki/Q192615,Q192615,https://en.wikipedia.org/wiki/Ferdinand_Foch,True,high; medium,GEN FOCH,3,3,3,3.0,3.0,1914,1918
+Q197539,Samuel Curtis,https://www.wikidata.org/wiki/Q197539,Q197539,https://en.wikipedia.org/wiki/Samuel_Ryan_Curtis,True,high,CURTIS,1,1,1,1.0,1.0,1862,1862
+Q1982316,Heinz Ziegler,https://www.wikidata.org/wiki/Q1982316,Q1982316,https://en.wikipedia.org/wiki/Heinz_Ziegler,True,high,GEN ZIEGLER,2,2,2,2.0,2.0,1943,1943
+Q19840709,Franz Sensfuß,https://www.wikidata.org/wiki/Q19840709,Q19840709,https://en.wikipedia.org/wiki/Franz_Sensfu%C3%9F,True,high,MG SENSFUSS,1,1,1,1.0,1.0,1944,1944
+Q1985942,Anton von Saltza,https://www.wikidata.org/wiki/Q1985942,Q1985942,https://en.wikipedia.org/wiki/Anton_Yegorovich_von_Saltza,True,high,GEN SALZA,1,1,1,1.0,1.0,1914,1914
+Q199659,Mustafa II,https://www.wikidata.org/wiki/Q199659,Q199659,https://en.wikipedia.org/wiki/Mustafa_II,True,high,MUSTAFA II,1,1,1,1.0,1.0,1697,1697
+Q1998495,Siraj ud-Daulah,https://www.wikidata.org/wiki/Q1998495,Q1998495,https://en.wikipedia.org/wiki/Siraj-ud-Daulah,True,high,SIRAJ UD-DAULA,1,1,1,1.0,1.0,1757,1757
+Q2008915,Benjamin McCulloch,https://www.wikidata.org/wiki/Q2008915,Q2008915,https://en.wikipedia.org/wiki/Benjamin_McCulloch,True,high,MCCULLOCH,1,1,1,1.0,1.0,1861,1861
+Q204338,Rodion Malinovsky,https://www.wikidata.org/wiki/Q204338,Q204338,https://en.wikipedia.org/wiki/Rodion_Malinovsky,True,high,GEN MALINOVSKY,1,1,1,1.0,1.0,1944,1944
+Q204946,Miguel de la Torre y Pando,https://www.wikidata.org/wiki/Q204946,Q204946,https://en.wikipedia.org/wiki/Miguel_de_la_Torre,True,high,LA TORRE,1,1,1,1.0,1.0,1821,1821
+Q207738,Aleksey Brusilov,https://www.wikidata.org/wiki/Q207738,Q207738,https://en.wikipedia.org/wiki/Aleksei_Brusilov,True,high,GEN BRUSILOV,1,1,1,1.0,1.0,1916,1916
+Q207958,Joseph Joffre,https://www.wikidata.org/wiki/Q207958,Q207958,https://en.wikipedia.org/wiki/Joseph_Joffre,True,high,GEN JOFFRE,5,5,5,5.0,5.0,1914,1914
+Q2092845,George Erskine,https://www.wikidata.org/wiki/Q2092845,Q2092845,https://en.wikipedia.org/wiki/George_Erskine,True,high,MG ERSKINE,3,3,3,3.0,3.0,1943,1943
+Q209579,Victor Amadeus II of Savoy,https://www.wikidata.org/wiki/Q209579,Q209579,https://en.wikipedia.org/wiki/Victor_Amadeus_II,True,high,DUKE OF SAVOY,1,1,1,1.0,1.0,1693,1693
+Q213573,"Prince Frederick, Duke of York and Albany",https://www.wikidata.org/wiki/Q213573,Q213573,"https://en.wikipedia.org/wiki/Prince_Frederick,_Duke_of_York_and_Albany",True,high,YORK,1,1,1,1.0,1.0,1793,1793
+Q213998,Prince Joseph of Saxe-Hildburghausen,https://www.wikidata.org/wiki/Q213998,Q213998,https://en.wikipedia.org/wiki/Prince_Joseph_of_Saxe-Hildburghausen,True,high,SAXE-HILDBURGHAUSEN,1,1,1,0.5,0.5,1757,1757
+Q2141930,William Prescott,https://www.wikidata.org/wiki/Q2141930,Q2141930,https://en.wikipedia.org/wiki/William_Prescott,True,high,PRESCOTT,1,1,1,1.0,1.0,1775,1775
+Q215480,Duke Ferdinand of Brunswick-Wolfenbüttel,https://www.wikidata.org/wiki/Q215480,Q215480,https://en.wikipedia.org/wiki/Duke_Ferdinand_of_Brunswick-Wolfenb%C3%BCttel,True,high,BRUNSWICK; FERDINAND,4,4,4,4.0,4.0,1758,1760
+Q216124,Stonewall Jackson,https://www.wikidata.org/wiki/Q216124,Q216124,https://en.wikipedia.org/wiki/Stonewall_Jackson,True,high,JACKSON,5,5,5,5.0,5.0,1862,1862
+Q216129,"Horatio Kitchener, 1st Earl Kitchener",https://www.wikidata.org/wiki/Q216129,Q216129,"https://en.wikipedia.org/wiki/Herbert_Kitchener,_1st_Earl_Kitchener",True,high,KITCHENER,1,1,1,1.0,1.0,1898,1898
+Q216547,Sam Houston,https://www.wikidata.org/wiki/Q216547,Q216547,https://en.wikipedia.org/wiki/Sam_Houston,True,high,HOUSTON,1,1,1,1.0,1.0,1836,1836
+Q23,George Washington,https://www.wikidata.org/wiki/Q23,Q23,https://en.wikipedia.org/wiki/George_Washington,True,high,WASHINGTON,5,5,5,5.0,5.0,1776,1778
+Q239760,Antoine Chanzy,https://www.wikidata.org/wiki/Q239760,Q239760,https://en.wikipedia.org/wiki/Antoine_Chanzy,True,high,CHANZY,1,1,1,1.0,1.0,1871,1871
+Q242609,André Masséna,https://www.wikidata.org/wiki/Q242609,Q242609,https://en.wikipedia.org/wiki/Andr%C3%A9_Mass%C3%A9na,True,high,MASSENA,4,4,4,4.0,4.0,1799,1811
+Q244748,Menilek II,https://www.wikidata.org/wiki/Q244748,Q244748,https://en.wikipedia.org/wiki/Menelik_II,True,high,MENELIK II,1,1,1,1.0,1.0,1896,1896
+Q249976,Charles Denis Bourbaki,https://www.wikidata.org/wiki/Q249976,Q249976,https://en.wikipedia.org/wiki/Charles-Denis_Bourbaki,True,high,BOURBAKI,1,1,1,1.0,1.0,1871,1871
+Q250003,Jean-Baptiste Jourdan,https://www.wikidata.org/wiki/Q250003,Q250003,https://en.wikipedia.org/wiki/Jean-Baptiste_Jourdan,True,high; medium,JOURDAN,5,5,5,4.5,4.5,1793,1813
+Q2520510,Alfred Pleasonton,https://www.wikidata.org/wiki/Q2520510,Q2520510,https://en.wikipedia.org/wiki/Alfred_Pleasonton,True,high,PLEASANTON,1,1,1,1.0,1.0,1863,1863
+Q252902,Francisco de Melo,https://www.wikidata.org/wiki/Q252902,Q252902,https://en.wikipedia.org/wiki/Francisco_de_Melo,True,high,MELLO,1,1,1,1.0,1.0,1643,1643
+Q2531866,Gerald Templer,https://www.wikidata.org/wiki/Q2531866,Q2531866,https://en.wikipedia.org/wiki/Gerald_Templer,True,high; low; medium,MG TEMPLER,6,6,6,6.0,6.0,1943,1944
+Q255150,Aeneas de Caprara,https://www.wikidata.org/wiki/Q255150,Q255150,https://en.wikipedia.org/wiki/Aeneas_de_Caprara,True,high,CAPARA,1,1,1,1.0,1.0,1674,1674
+Q2564387,Wilhelm Schmalz,https://www.wikidata.org/wiki/Q2564387,Q2564387,https://en.wikipedia.org/wiki/Wilhelm_Schmalz,True,medium,MG SCHMALTZ,7,7,7,7.0,7.0,1943,1944
+Q2568377,Wilhelm Stemmermann,https://www.wikidata.org/wiki/Q2568377,Q2568377,https://en.wikipedia.org/wiki/Wilhelm_Stemmermann,True,high,GEN STEMMERMAN,1,1,1,1.0,1.0,1944,1944
+Q2570051,Viktor Obukhov,https://www.wikidata.org/wiki/Q2570051,Q2570051,https://en.wikipedia.org/wiki/Viktor_Obukhov,True,high,LG OBUKHOV,1,1,1,1.0,1.0,1944,1944
+Q257497,Jubal Early,https://www.wikidata.org/wiki/Q257497,Q257497,https://en.wikipedia.org/wiki/Jubal_Early,True,high,EARLY,2,2,2,2.0,2.0,1864,1864
+Q2603914,Gideon Johnson Pillow,https://www.wikidata.org/wiki/Q2603914,Q2603914,https://en.wikipedia.org/wiki/Gideon_Johnson_Pillow,True,high,PILLOW,1,1,1,1.0,1.0,1847,1847
+Q261965,Nikolai Yudenich,https://www.wikidata.org/wiki/Q261965,Q261965,https://en.wikipedia.org/wiki/Nikolai_Yudenich,True,high,GEN YUDENICH,1,1,1,1.0,1.0,1916,1916
+Q2620533,Radko Dimitriev,https://www.wikidata.org/wiki/Q2620533,Q2620533,https://en.wikipedia.org/wiki/Radko_Dimitriev,True,high,GEN DIMITRIEV,2,2,2,2.0,2.0,1912,1915
+Q2624233,Avraham Adan,https://www.wikidata.org/wiki/Q2624233,Q2624233,https://en.wikipedia.org/wiki/Avraham_Adan,True,high,MG ADAN,7,7,7,7.0,7.0,1973,1973
+Q26258801,Frank Ellis Bamford,https://www.wikidata.org/wiki/Q26258801,Q26258801,https://en.wikipedia.org/wiki/Frank_Ellis_Bamford,True,high,BG BAMFORD,1,0,0,1.0,0.0,1918,1918
+Q26263350,George Columbus Barnhardt,https://www.wikidata.org/wiki/Q26263350,Q26263350,https://en.wikipedia.org/wiki/George_Columbus_Barnhardt,True,medium,COL BARNHARDT,1,0,0,1.0,0.0,1918,1918
+Q2626460,Lucian Truscott,https://www.wikidata.org/wiki/Q2626460,Q2626460,https://en.wikipedia.org/wiki/Lucian_Truscott,True,high,MG TRUSCOTT,3,3,3,3.0,3.0,1943,1943
+Q2667,Paul von Hindenburg,https://www.wikidata.org/wiki/Q2667,Q2667,https://en.wikipedia.org/wiki/Paul_von_Hindenburg,True,high,GEN HINDENBURG; GEN VON HINDENBURG,3,3,3,3.0,3.0,1914,1915
+Q2668631,Archibald James Murray,https://www.wikidata.org/wiki/Q2668631,Q2668631,https://en.wikipedia.org/wiki/Archibald_Murray,True,high,GEN MURRAY,2,2,2,2.0,2.0,1917,1917
+Q2701696,"Robert Devereux, 3rd Earl of Essex",https://www.wikidata.org/wiki/Q2701696,Q2701696,"https://en.wikipedia.org/wiki/Robert_Devereux,_3rd_Earl_of_Essex",True,high,ESSEX,1,1,1,1.0,1.0,1642,1642
+Q2702018,"Edward Montagu, 2nd Earl of Manchester",https://www.wikidata.org/wiki/Q2702018,Q2702018,"https://en.wikipedia.org/wiki/Edward_Montagu,_2nd_Earl_of_Manchester",True,high,MANCHESTER,2,2,2,2.0,2.0,1644,1644
+Q272383,John J. Pershing,https://www.wikidata.org/wiki/Q272383,Q272383,https://en.wikipedia.org/wiki/John_J._Pershing,True,high,GEN PERSHING,3,3,3,3.0,3.0,1918,1918
+Q2729755,John Shirley Wood,https://www.wikidata.org/wiki/Q2729755,Q2729755,https://en.wikipedia.org/wiki/John_Shirley_Wood,True,high,MG WOOD,5,2,2,5.0,2.0,1944,1944
+Q273212,John C. Breckinridge,https://www.wikidata.org/wiki/Q273212,Q273212,https://en.wikipedia.org/wiki/John_C._Breckinridge,True,high,BRECKINRIDGE,1,1,1,1.0,1.0,1864,1864
+Q2744270,Horatio Wright,https://www.wikidata.org/wiki/Q2744270,Q2744270,https://en.wikipedia.org/wiki/Horatio_Wright,True,high,WRIGHT,1,1,1,0.5,0.5,1865,1865
+Q2750100,Marquis de St Ruth,https://www.wikidata.org/wiki/Q2750100,Q2750100,https://en.wikipedia.org/wiki/Charles_Chalmot_de_Saint-Ruhe,True,high,ST. RUTH,1,1,1,1.0,1.0,1691,1691
+Q2767,Daniel Morgan,https://www.wikidata.org/wiki/Q2767,Q2767,https://en.wikipedia.org/wiki/Daniel_Morgan,True,high,MORGAN,1,1,1,1.0,1.0,1781,1781
+Q2777873,Ori Orr,https://www.wikidata.org/wiki/Q2777873,Q2777873,https://en.wikipedia.org/wiki/Ori_Orr,True,medium,COL OR,1,1,1,1.0,1.0,1973,1973
+Q27883,Zeki Kolaç,https://www.wikidata.org/wiki/Q27883,Q27883,https://en.wikipedia.org/wiki/Zeki_Pasha,True,high,ZEHKI PASHA,1,1,1,1.0,1.0,1912,1912
+Q280290,Creighton Abrams,https://www.wikidata.org/wiki/Q280290,Q280290,https://en.wikipedia.org/wiki/Creighton_Abrams,True,high,LCOL ABRAMS,1,0,0,1.0,0.0,1944,1944
+Q2821420,Abdul Munim Wassel,https://www.wikidata.org/wiki/Q2821420,Q2821420,https://en.wikipedia.org/wiki/Abdul_Munim_Wassel,True,high,MG WASSEL,8,8,8,8.0,8.0,1973,1973
+Q2836110,Ali Aslan,https://www.wikidata.org/wiki/Q2836110,Q2836110,https://en.wikipedia.org/wiki/Ali_Aslan,True,high,BG ASLAN,3,3,3,3.0,3.0,1973,1973
+Q2863350,Arnold Burmeister,https://www.wikidata.org/wiki/Q2863350,Q2863350,https://en.wikipedia.org/wiki/Arnold_Burmeister,True,medium,COL BURMEISTER,2,1,1,2.0,1.0,1944,1944
+Q2903595,Yitzhak Ben Shoham,https://www.wikidata.org/wiki/Q2903595,Q2903595,,True,high,COL BEN SHOHAM,1,1,1,1.0,1.0,1973,1973
+Q2904594,Elad Peled,https://www.wikidata.org/wiki/Q2904594,Q2904594,https://en.wikipedia.org/wiki/Elad_Peled,True,high; medium,BG PELED,3,3,3,3.0,3.0,1967,1967
+Q2910092,Amir Drori,https://www.wikidata.org/wiki/Q2910092,Q2910092,https://en.wikipedia.org/wiki/Amir_Drori,True,high,COL DRORI,3,3,3,3.0,3.0,1973,1973
+Q2915878,Shmuel Gonen,https://www.wikidata.org/wiki/Q2915878,Q2915878,https://en.wikipedia.org/wiki/Shmuel_Gonen,True,high,BG GONEN; COL GONEN; MG GONEN,3,3,3,3.0,3.0,1967,1973
+Q2915948,"Louis de Duras, 2nd Earl of Feversham",https://www.wikidata.org/wiki/Q2915948,Q2915948,"https://en.wikipedia.org/wiki/Louis_de_Duras,_2nd_Earl_of_Feversham",True,high,FEVERSHAM,1,1,1,1.0,1.0,1685,1685
+Q296023,Jean-de-Dieu Soult,https://www.wikidata.org/wiki/Q296023,Q296023,https://en.wikipedia.org/wiki/Jean-de-Dieu_Soult,True,high,SOULT,2,2,2,2.0,2.0,1809,1811
+Q297013,Tadamichi Kuribayashi,https://www.wikidata.org/wiki/Q297013,Q297013,https://en.wikipedia.org/wiki/Tadamichi_Kuribayashi,True,high,GEN KURIBAYASHI,3,3,3,3.0,3.0,1945,1945
+Q297121,George Meade,https://www.wikidata.org/wiki/Q297121,Q297121,https://en.wikipedia.org/wiki/George_Meade,True,high,MEADE,1,1,1,1.0,1.0,1863,1863
+Q2975571,Clarence R. Huebner,https://www.wikidata.org/wiki/Q2975571,Q2975571,https://en.wikipedia.org/wiki/Clarence_R._Huebner,True,high,MAJ HUEBNER,1,1,1,1.0,1.0,1918,1918
+Q2991756,Max Reyter,https://www.wikidata.org/wiki/Q2991756,Q2991756,https://en.wikipedia.org/wiki/Max_Reyter,True,high,GEN REYTER,1,1,1,1.0,1.0,1942,1942
+Q299364,Nikolai Vatutin,https://www.wikidata.org/wiki/Q299364,Q299364,https://en.wikipedia.org/wiki/Nikolai_Vatutin,True,high,GEN VATUTIN,2,2,2,2.0,2.0,1943,1944
+Q2995312,Oskar Gripenberg,https://www.wikidata.org/wiki/Q2995312,Q2995312,https://en.wikipedia.org/wiki/Oskar_Gripenberg,True,high,GRIPPENBERG,1,1,1,1.0,1.0,1905,1905
+Q301853,Joseph Lawton Collins,https://www.wikidata.org/wiki/Q301853,Q301853,https://en.wikipedia.org/wiki/J._Lawton_Collins,True,high,MG COLLINS,1,1,1,1.0,1.0,1944,1944
+Q3022525,Denis Auguste Duchêne,https://www.wikidata.org/wiki/Q3022525,Q3022525,https://en.wikipedia.org/wiki/Denis_Auguste_Duch%C3%AAne,True,high,GEN DOUCHENE,1,1,1,1.0,1.0,1918,1918
+Q303216,"Henri de la Tour d'Auvergne, Vicomte de Turenne",https://www.wikidata.org/wiki/Q303216,Q303216,"https://en.wikipedia.org/wiki/Henri_de_La_Tour_d'Auvergne,_Viscount_of_Turenne",True,high; medium,TURENNE,7,7,7,6.5,6.5,1644,1675
+Q3056491,Erich Straube,https://www.wikidata.org/wiki/Q3056491,Q3056491,https://en.wikipedia.org/wiki/Erich_Straube,True,high,GEN STRAUBE,4,4,4,4.0,4.0,1944,1944
+Q307678,Abdallahi ibn Muhammad,https://www.wikidata.org/wiki/Q307678,Q307678,https://en.wikipedia.org/wiki/Abdallahi_ibn_Muhammad,True,high,ABDULLAHINI,1,1,1,1.0,1.0,1898,1898
+Q3087170,Frederick Stopford,https://www.wikidata.org/wiki/Q3087170,Q3087170,https://en.wikipedia.org/wiki/Frederick_Stopford,True,high,LG STOPFORD,1,1,1,1.0,1.0,1915,1915
+Q3100137,Julian C. Smith,https://www.wikidata.org/wiki/Q3100137,Q3100137,https://en.wikipedia.org/wiki/Julian_C._Smith,True,high,MG SMITH,1,1,1,1.0,1.0,1943,1943
+Q310192,George Brinton McClellan,https://www.wikidata.org/wiki/Q310192,Q310192,https://en.wikipedia.org/wiki/George_B._McClellan,True,high,MCCLELLAN,4,4,4,4.0,4.0,1862,1862
+Q310807,"Archduke Albrecht, Duke of Teschen",https://www.wikidata.org/wiki/Q310807,Q310807,"https://en.wikipedia.org/wiki/Archduke_Albrecht,_Duke_of_Teschen",True,high,ARCHDUKE ALBERT,1,1,1,1.0,1.0,1866,1866
+Q310837,"Louis, Grand Condé",https://www.wikidata.org/wiki/Q310837,Q310837,"https://en.wikipedia.org/wiki/Louis,_Grand_Cond%C3%A9",True,high,CONDE; ENGHIEN,6,6,6,5.5,5.5,1643,1674
+Q311452,"Albert VII, Archduke of Austria",https://www.wikidata.org/wiki/Q311452,Q311452,https://en.wikipedia.org/wiki/Albert_VII_of_Austria,True,high,ALBERT OF AUSTRIA,1,1,1,1.0,1.0,1600,1600
+Q312564,"Douglas Haig, 1st Earl Haig",https://www.wikidata.org/wiki/Q312564,Q312564,"https://en.wikipedia.org/wiki/Douglas_Haig,_1st_Earl_Haig",True,high,FM HAIG; GEN HAIG,11,10,10,11.0,10.0,1915,1918
+Q312581,Charles Edward Stuart,https://www.wikidata.org/wiki/Q312581,Q312581,https://en.wikipedia.org/wiki/Charles_Edward_Stuart,True,high,PRINCE CHARLES EDWARD,2,2,2,2.0,2.0,1745,1746
+Q312676,Auguste de Marmont,https://www.wikidata.org/wiki/Q312676,Q312676,https://en.wikipedia.org/wiki/Auguste_de_Marmont,True,high,MARMONT,1,1,1,1.0,1.0,1812,1812
+Q3129536,Heinz Greiner,https://www.wikidata.org/wiki/Q3129536,Q3129536,https://en.wikipedia.org/wiki/Heinz_Greiner,True,high,LG GREINER,2,2,2,2.0,2.0,1944,1944
+Q3129878,Hellmuth Pfeifer,https://www.wikidata.org/wiki/Q3129878,Q3129878,https://en.wikipedia.org/wiki/Hellmuth_Pfeifer,True,high,GEN PFEIFFER; LG PFEIFFER,2,2,2,2.0,2.0,1944,1944
+Q313133,Radomir Putnik,https://www.wikidata.org/wiki/Q313133,Q313133,https://en.wikipedia.org/wiki/Radomir_Putnik,True,high; medium,FM PUTNIK; GEN PUTNIK,5,5,5,5.0,5.0,1912,1914
+Q313583,J. E. B. Stuart,https://www.wikidata.org/wiki/Q313583,Q313583,https://en.wikipedia.org/wiki/J._E._B._Stuart,True,high,STUART,1,1,1,1.0,1.0,1863,1863
+Q313976,P. G. T. Beauregard,https://www.wikidata.org/wiki/Q313976,Q313976,https://en.wikipedia.org/wiki/P._G._T._Beauregard,True,high,BEAUREGARD,2,2,2,1.5,1.5,1861,1864
+Q315308,Nicolas Catinat,https://www.wikidata.org/wiki/Q315308,Q315308,https://en.wikipedia.org/wiki/Nicolas_Catinat,True,high,CATINAT,1,1,1,1.0,1.0,1693,1693
+Q315513,"Louis Joseph, Duke of Vendôme",https://www.wikidata.org/wiki/Q315513,Q315513,"https://en.wikipedia.org/wiki/Louis_Joseph,_Duke_of_Vend%C3%B4me",True,high,VENDOME,1,1,1,0.5,0.5,1708,1708
+Q315597,Joseph Hooker,https://www.wikidata.org/wiki/Q315597,Q315597,https://en.wikipedia.org/wiki/Joseph_Hooker,True,high,HOOKER,1,1,1,1.0,1.0,1863,1863
+Q3161134,James Harbord,https://www.wikidata.org/wiki/Q3161134,Q3161134,https://en.wikipedia.org/wiki/James_Harbord,True,high,BG HARBORD,1,1,1,1.0,1.0,1918,1918
+Q316816,Lennart Torstensson,https://www.wikidata.org/wiki/Q316816,Q316816,https://en.wikipedia.org/wiki/Lennart_Torstensson,True,high,TORSTENSSON; TORTENSSON,2,2,2,2.0,2.0,1642,1645
+Q316827,"Louis François, duc de Boufflers",https://www.wikidata.org/wiki/Q316827,Q316827,https://en.wikipedia.org/wiki/Louis-Fran%C3%A7ois_de_Boufflers,True,high,BOUFFLERS,1,1,1,0.5,0.5,1709,1709
+Q318076,Abdul Kerim Pasha,https://www.wikidata.org/wiki/Q318076,Q318076,https://en.wikipedia.org/wiki/Abdul_Kerim_Pasha,True,high,ABDUL KERIM PASHA,1,1,1,1.0,1.0,1916,1916
+Q318402,Abel Douay,https://www.wikidata.org/wiki/Q318402,Q318402,https://en.wikipedia.org/wiki/Abel_Douay,True,high,DOUAY,1,1,1,1.0,1.0,1870,1870
+Q3186437,José María Barreiro Manjón,https://www.wikidata.org/wiki/Q3186437,Q3186437,https://en.wikipedia.org/wiki/Jos%C3%A9_Mar%C3%ADa_Barreiro_Manj%C3%B3n,True,high,BARREIRO,1,1,1,1.0,1.0,1819,1819
+Q323514,Manton S. Eddy,https://www.wikidata.org/wiki/Q323514,Q323514,https://en.wikipedia.org/wiki/Manton_S._Eddy,True,high,MG EDDY,6,6,6,6.0,6.0,1943,1944
+Q3305004,Melchior Aymerich,https://www.wikidata.org/wiki/Q3305004,Q3305004,https://en.wikipedia.org/wiki/Melchor_Aymerich,True,high,AYMERICH,1,1,1,1.0,1.0,1822,1822
+Q332464,Banastre Tarleton,https://www.wikidata.org/wiki/Q332464,Q332464,https://en.wikipedia.org/wiki/Banastre_Tarleton,True,high,TARLETON,1,1,1,1.0,1.0,1781,1781
+Q332633,"William Beresford, 1st Viscount Beresford",https://www.wikidata.org/wiki/Q332633,Q332633,"https://en.wikipedia.org/wiki/William_Beresford,_1st_Viscount_Beresford",True,high,BERESFORD,1,1,1,1.0,1.0,1811,1811
+Q333422,"William Howe, 5th Viscount Howe",https://www.wikidata.org/wiki/Q333422,Q333422,"https://en.wikipedia.org/wiki/William_Howe,_5th_Viscount_Howe",True,high,HOWE,2,2,2,2.0,2.0,1776,1777
+Q333688,Charles Townshend,https://www.wikidata.org/wiki/Q333688,Q333688,https://en.wikipedia.org/wiki/Charles_Townshend_(British_Army_officer),True,high,MG TOWNSHEND,2,2,2,2.0,2.0,1915,1915
+Q333778,Armando Diaz,https://www.wikidata.org/wiki/Q333778,Q333778,https://en.wikipedia.org/wiki/Armando_Diaz,True,high,GEN DIEZ,1,1,1,1.0,1.0,1918,1918
+Q333803,John Cope,https://www.wikidata.org/wiki/Q333803,Q333803,https://en.wikipedia.org/wiki/John_Cope_(British_Army_officer),True,high,COPE,1,1,1,1.0,1.0,1745,1745
+Q333806,Jean Victor Marie Moreau,https://www.wikidata.org/wiki/Q333806,Q333806,https://en.wikipedia.org/wiki/Jean_Victor_Marie_Moreau,True,high; medium,MOREAU,4,4,4,3.5,3.5,1796,1800
+Q333809,Luigi Cadorna,https://www.wikidata.org/wiki/Q333809,Q333809,https://en.wikipedia.org/wiki/Luigi_Cadorna,True,high,GEN CADORNA,10,10,10,10.0,10.0,1915,1917
+Q334140,Kara Mustafa Paşa,https://www.wikidata.org/wiki/Q334140,Q334140,https://en.wikipedia.org/wiki/Kara_Mustafa_Pasha,True,high,KARA MUSTAFA,1,1,1,1.0,1.0,1683,1683
+Q334846,"Edmund Allenby, 1st Viscount Allenby",https://www.wikidata.org/wiki/Q334846,Q334846,"https://en.wikipedia.org/wiki/Edmund_Allenby,_1st_Viscount_Allenby",True,high,GEN ALLENBY,3,3,3,3.0,3.0,1917,1918
+Q334974,"Julian Byng, 1st Viscount Byng of Vimy",https://www.wikidata.org/wiki/Q334974,Q334974,"https://en.wikipedia.org/wiki/Julian_Byng,_1st_Viscount_Byng_of_Vimy",True,high,GEN BYNG,2,2,2,2.0,2.0,1917,1917
+Q335008,"Frederick Roberts, 1st Earl Roberts",https://www.wikidata.org/wiki/Q335008,Q335008,"https://en.wikipedia.org/wiki/Frederick_Roberts,_1st_Earl_Roberts",True,high,ROBERTS,1,1,1,1.0,1.0,1900,1900
+Q335059,"John French, 1st Earl of Ypres",https://www.wikidata.org/wiki/Q335059,Q335059,"https://en.wikipedia.org/wiki/John_French,_1st_Earl_of_Ypres",True,high,FM FRENCH,3,3,3,3.0,3.0,1914,1914
+Q335138,"FitzRoy Somerset, 1st Baron Raglan",https://www.wikidata.org/wiki/Q335138,Q335138,"https://en.wikipedia.org/wiki/FitzRoy_Somerset,_1st_Baron_Raglan",True,high,RAGLAN,2,2,2,1.0,1.0,1854,1854
+Q335163,Guy Carleton,https://www.wikidata.org/wiki/Q335163,Q335163,"https://en.wikipedia.org/wiki/Guy_Carleton,_1st_Baron_Dorchester",True,high,CARLETON,1,1,1,1.0,1.0,1776,1776
+Q33550,Frederick II of Prussia,https://www.wikidata.org/wiki/Q33550,Q33550,https://en.wikipedia.org/wiki/Frederick_the_Great,True,high,FREDERICK II,14,14,14,14.0,14.0,1741,1760
+Q336040,"Herbert Plumer, 1st Viscount Plumer",https://www.wikidata.org/wiki/Q336040,Q336040,"https://en.wikipedia.org/wiki/Herbert_Plumer,_1st_Viscount_Plumer",True,high,GEN PLUMER,1,1,1,1.0,1.0,1917,1917
+Q336077,"Garnet Wolseley, 1st Viscount Wolseley",https://www.wikidata.org/wiki/Q336077,Q336077,"https://en.wikipedia.org/wiki/Garnet_Wolseley,_1st_Viscount_Wolseley",True,high,WOLSELEY,1,1,1,1.0,1.0,1882,1882
+Q336106,"James Hamilton, 1st Duke of Hamilton",https://www.wikidata.org/wiki/Q336106,Q336106,"https://en.wikipedia.org/wiki/James_Hamilton,_1st_Duke_of_Hamilton",True,high,HAMILTON,1,1,1,1.0,1.0,1648,1648
+Q336300,"Frederic Thesiger, 2nd Baron Chelmsford",https://www.wikidata.org/wiki/Q336300,Q336300,"https://en.wikipedia.org/wiki/Frederic_Thesiger,_2nd_Baron_Chelmsford",True,high,CHELMSFORD,1,1,1,1.0,1.0,1879,1879
+Q336745,"Paul Methuen, 3rd Baron Methuen",https://www.wikidata.org/wiki/Q336745,Q336745,"https://en.wikipedia.org/wiki/Paul_Methuen,_3rd_Baron_Methuen",True,high,METHUEN,2,2,2,2.0,2.0,1899,1899
+Q3421072,Raymond O. Barton,https://www.wikidata.org/wiki/Q3421072,Q3421072,https://en.wikipedia.org/wiki/Raymond_O._Barton,True,high,MG BARTON,1,1,1,1.0,1.0,1944,1944
+Q3445409,Rudolf von Brudermann,https://www.wikidata.org/wiki/Q3445409,Q3445409,https://en.wikipedia.org/wiki/Rudolf_von_Brudermann,True,high,GEN BRUDERMAN,1,1,1,1.0,1.0,1914,1914
+Q3460404,Saad Mamoun,https://www.wikidata.org/wiki/Q3460404,Q3460404,https://en.wikipedia.org/wiki/Saad_Mamoun,True,high,MG MAMOUN,4,4,4,4.0,4.0,1973,1973
+Q3483402,Siegfried Macholz,https://www.wikidata.org/wiki/Q3483402,Q3483402,https://en.wikipedia.org/wiki/Siegfried_Macholz,True,medium,GEN MACHOLZ,1,0,0,1.0,0.0,1944,1944
+Q34836,Ulysses S. Grant,https://www.wikidata.org/wiki/Q34836,Q34836,https://en.wikipedia.org/wiki/Ulysses_S._Grant,True,high,GRANT,8,8,8,8.0,8.0,1861,1864
+Q3486430,José de Canterac,https://www.wikidata.org/wiki/Q3486430,Q3486430,https://en.wikipedia.org/wiki/Jos%C3%A9_de_Canterac,True,high,CANTERAC,1,1,1,1.0,1.0,1824,1824
+Q353907,Jean-Andoche Junot,https://www.wikidata.org/wiki/Q353907,Q353907,https://en.wikipedia.org/wiki/Jean-Andoche_Junot,True,high,JUNOT,1,1,1,1.0,1.0,1808,1808
+Q354759,Winfield Scott,https://www.wikidata.org/wiki/Q354759,Q354759,https://en.wikipedia.org/wiki/Winfield_Scott,True,high,SCOTT,3,3,3,3.0,3.0,1847,1847
+Q355444,Ambrose Burnside,https://www.wikidata.org/wiki/Q355444,Q355444,https://en.wikipedia.org/wiki/Ambrose_Burnside,True,high,BURNSIDE,1,1,1,1.0,1.0,1862,1862
+Q355452,Philip Sheridan,https://www.wikidata.org/wiki/Q355452,Q355452,https://en.wikipedia.org/wiki/Philip_Sheridan,True,high,SHERIDAN,5,5,5,4.5,4.5,1864,1865
+Q3568734,William J. Worth,https://www.wikidata.org/wiki/Q3568734,Q3568734,https://en.wikipedia.org/wiki/William_J._Worth,True,high,WORTH,1,1,1,1.0,1.0,1847,1847
+Q357136,"François-Henri de Montmorency, duc de Luxembourg",https://www.wikidata.org/wiki/Q357136,Q357136,"https://en.wikipedia.org/wiki/Fran%C3%A7ois-Henri_de_Montmorency,_duc_de_Luxembourg",True,high,LUXEMBOURG,3,3,3,3.0,3.0,1690,1693
+Q358391,Ambrose Powell Hill,https://www.wikidata.org/wiki/Q358391,Q358391,https://en.wikipedia.org/wiki/A._P._Hill,True,high,HILL,1,1,1,1.0,1.0,1864,1864
+Q359819,Ōyama Iwao,https://www.wikidata.org/wiki/Q359819,Q359819,https://en.wikipedia.org/wiki/%C5%8Cyama_Iwao,True,high,OYAMA,4,4,4,4.0,4.0,1904,1905
+Q360859,Louis Franchet d'Espèrey,https://www.wikidata.org/wiki/Q360859,Q360859,https://en.wikipedia.org/wiki/Louis_Franchet_d'Esp%C3%A8rey,True,high,GEN FRANCHET D'ESPEREY,3,3,3,3.0,3.0,1914,1918
+Q361140,Albert Sidney Johnston,https://www.wikidata.org/wiki/Q361140,Q361140,https://en.wikipedia.org/wiki/Albert_Sidney_Johnston,True,high,A. S. JOHNSTON,1,1,1,1.0,1.0,1862,1862
+Q365124,Horatio Gates,https://www.wikidata.org/wiki/Q365124,Q365124,https://en.wikipedia.org/wiki/Horatio_Gates,True,high,GATES,3,3,3,3.0,3.0,1777,1780
+Q365524,Raphael Eitan,https://www.wikidata.org/wiki/Q365524,Q365524,https://en.wikipedia.org/wiki/Rafael_Eitan,True,high,BG EITAN,1,1,1,1.0,1.0,1973,1973
+Q3656768,Abdullah Kölemen,https://www.wikidata.org/wiki/Q3656768,Q3656768,https://en.wikipedia.org/wiki/K%C3%B6lemen_Abdullah_Pasha,True,high,ABDALLA PASHA,1,1,1,1.0,1.0,1912,1912
+Q365919,Ahmed ‘Urabi,https://www.wikidata.org/wiki/Q365919,Q365919,https://en.wikipedia.org/wiki/Ahmed_Urabi,True,high,ARABI,1,1,1,1.0,1.0,1882,1882
+Q366102,Nathan Bedford Forrest,https://www.wikidata.org/wiki/Q366102,Q366102,https://en.wikipedia.org/wiki/Nathan_Bedford_Forrest,True,high,FORREST,1,1,1,1.0,1.0,1865,1865
+Q366113,Nathanael Greene,https://www.wikidata.org/wiki/Q366113,Q366113,https://en.wikipedia.org/wiki/Nathanael_Greene,True,high,GREENE,3,3,3,3.0,3.0,1781,1781
+Q366652,"Johann Georg I, Elector of Saxony",https://www.wikidata.org/wiki/Q366652,Q366652,https://en.wikipedia.org/wiki/John_George_I_of_Saxony,True,high,JOHN GEORGE,1,1,1,0.5,0.5,1636,1636
+Q371724,Charles W. Ryder,https://www.wikidata.org/wiki/Q371724,Q371724,https://en.wikipedia.org/wiki/Charles_W._Ryder,True,high,MAJ RYDER; MG RYDER,7,5,5,7.0,5.0,1918,1944
+Q371935,Israel Tal,https://www.wikidata.org/wiki/Q371935,Q371935,https://en.wikipedia.org/wiki/Israel_Tal,True,high,BG TAL,4,4,4,4.0,4.0,1967,1967
+Q374393,Alexander Sergeyevich Menshikov,https://www.wikidata.org/wiki/Q374393,Q374393,https://en.wikipedia.org/wiki/Alexander_Sergeyevich_Menshikov,True,high,MENSHIKOV,2,2,2,2.0,2.0,1854,1854
+Q376707,Adrien Maurice de Noailles,https://www.wikidata.org/wiki/Q376707,Q376707,"https://en.wikipedia.org/wiki/Adrien_Maurice_de_Noailles,_3rd_Duke_of_Noailles",True,high,NOAILLES,1,1,1,1.0,1.0,1743,1743
+Q378088,"Prince William, Duke of Cumberland",https://www.wikidata.org/wiki/Q378088,Q378088,"https://en.wikipedia.org/wiki/Prince_William,_Duke_of_Cumberland",True,high,CUMBERLAND; DUKE OF CUMBERLAND,3,3,3,3.0,3.0,1745,1757
+Q3783113,Hans-Georg Hildebrandt,https://www.wikidata.org/wiki/Q3783113,Q3783113,,True,medium,LG HILDEBRANDT,1,1,1,1.0,1.0,1944,1944
+Q3783704,Havelock Hudson,https://www.wikidata.org/wiki/Q3783704,Q3783704,https://en.wikipedia.org/wiki/Havelock_Hudson,True,high,MG HUDSON,1,0,0,1.0,0.0,1916,1916
+Q378572,Charles François Dumouriez,https://www.wikidata.org/wiki/Q378572,Q378572,https://en.wikipedia.org/wiki/Charles_Fran%C3%A7ois_Dumouriez,True,high,DUMOURIEZ,3,3,3,3.0,3.0,1792,1793
+Q379812,James Wolfe,https://www.wikidata.org/wiki/Q379812,Q379812,https://en.wikipedia.org/wiki/James_Wolfe,True,high,WOLFE,1,1,1,1.0,1.0,1759,1759
+Q380403,Cetshwayo kaMpande,https://www.wikidata.org/wiki/Q380403,Q380403,https://en.wikipedia.org/wiki/Cetshwayo,True,high,CETEWAYO,1,1,1,1.0,1.0,1879,1879
+Q380562,Braxton Bragg,https://www.wikidata.org/wiki/Q380562,Q380562,https://en.wikipedia.org/wiki/Braxton_Bragg,True,high,BRAGG,4,4,4,4.0,4.0,1862,1863
+Q3806582,James H. Wilson,https://www.wikidata.org/wiki/Q3806582,Q3806582,https://en.wikipedia.org/wiki/James_H._Wilson,True,high,WILSON,1,1,1,1.0,1.0,1865,1865
+Q3809321,John Hawkesworth,https://www.wikidata.org/wiki/Q3809321,Q3809321,https://en.wikipedia.org/wiki/John_Hawkesworth_(British_Army_officer),True,high,MG HAWKESWORTH,6,6,6,6.0,6.0,1943,1943
+Q380938,Koos de la Rey,https://www.wikidata.org/wiki/Q380938,Q380938,https://en.wikipedia.org/wiki/Koos_de_la_Rey,True,high,DE LA REY,1,1,1,0.5,0.5,1899,1899
+Q390171,Mikhail Kirponos,https://www.wikidata.org/wiki/Q390171,Q390171,https://en.wikipedia.org/wiki/Mikhail_Kirponos,True,high,GEN KIRPONOS,1,1,1,1.0,1.0,1941,1941
+Q4012,Paul von Rennenkampf,https://www.wikidata.org/wiki/Q4012,Q4012,https://en.wikipedia.org/wiki/Paul_von_Rennenkampf,True,high; medium,GEN RENNENKAMPF,3,3,3,3.0,3.0,1914,1914
+Q40482,Konstantin Rokossovsky,https://www.wikidata.org/wiki/Q40482,Q40482,https://en.wikipedia.org/wiki/Konstantin_Rokossovsky,True,high,MARSHAL ROKOSSOVSKIY,1,1,1,1.0,1.0,1945,1945
+Q40756,Michel Ney,https://www.wikidata.org/wiki/Q40756,Q40756,https://en.wikipedia.org/wiki/Michel_Ney,True,high,NEY,1,1,1,1.0,1.0,1815,1815
+Q4081211,William Baillie,https://www.wikidata.org/wiki/Q4081211,Q4081211,https://en.wikipedia.org/wiki/William_Baillie_(soldier),True,high,BAILLIE,1,1,1,1.0,1.0,1644,1644
+Q4123355,Fyodor Volkov,https://www.wikidata.org/wiki/Q4123355,Q4123355,,True,high,MG VOLKOV,2,2,2,2.0,2.0,1944,1944
+Q4148253,Kuzma Grebennik,https://www.wikidata.org/wiki/Q4148253,Q4148253,https://en.wikipedia.org/wiki/Kuzma_Grebennik,True,high,COL GREBENNIK,1,1,1,1.0,1.0,1938,1938
+Q4259456,"David Leslie, 1st Lord Newark",https://www.wikidata.org/wiki/Q4259456,Q4259456,"https://en.wikipedia.org/wiki/David_Leslie,_1st_Lord_Newark",True,high,LESLIE,1,1,1,1.0,1.0,1650,1650
+Q4280118,Ivan Managarov,https://www.wikidata.org/wiki/Q4280118,Q4280118,https://en.wikipedia.org/wiki/Ivan_Managarov,True,high,GEN MANAGOROV,1,0,0,1.0,0.0,1943,1943
+Q431200,Richard S. Ewell,https://www.wikidata.org/wiki/Q431200,Q431200,https://en.wikipedia.org/wiki/Richard_S._Ewell,True,high,EWELL,2,2,2,1.5,1.5,1862,1865
+Q431576,Mariano Arista,https://www.wikidata.org/wiki/Q431576,Q431576,https://en.wikipedia.org/wiki/Mariano_Arista,True,high,ARISTA,2,2,2,2.0,2.0,1846,1846
+Q432580,"Peter, 1st Prince of Sayn-Wittgenstein-Ludwigsburg",https://www.wikidata.org/wiki/Q432580,Q432580,https://en.wikipedia.org/wiki/Peter_Wittgenstein,True,high,WITTGENSTEIN,2,2,2,1.0,1.0,1813,1813
+Q436775,John Burgoyne,https://www.wikidata.org/wiki/Q436775,Q436775,https://en.wikipedia.org/wiki/John_Burgoyne,True,high,BURGOYNE,2,2,2,2.0,2.0,1777,1777
+Q437295,Archduke Leopold Wilhelm of Austria,https://www.wikidata.org/wiki/Q437295,Q437295,https://en.wikipedia.org/wiki/Archduke_Leopold_Wilhelm_of_Austria,True,high,LEOPOLD WILLIAM,2,2,2,2.0,2.0,1642,1648
+Q439669,Joseph E. Johnston,https://www.wikidata.org/wiki/Q439669,Q439669,https://en.wikipedia.org/wiki/Joseph_E._Johnston,True,high,J. E. JOHNSTON; JOHNSTON,4,4,4,3.0,3.0,1861,1865
+Q4397351,Vladimir Romanovsky,https://www.wikidata.org/wiki/Q4397351,Q4397351,https://en.wikipedia.org/wiki/Vladimir_Zakharovich_Romanovsky,True,high,GEN ROMANOVSKIY,1,1,1,1.0,1.0,1943,1943
+Q440276,Ernst Gideon von Laudon,https://www.wikidata.org/wiki/Q440276,Q440276,https://en.wikipedia.org/wiki/Ernst_Gideon_von_Laudon,True,high,LAUDON,1,1,1,0.5,0.5,1760,1760
+Q441405,Ernst von Mansfeld,https://www.wikidata.org/wiki/Q441405,Q441405,https://en.wikipedia.org/wiki/Ernst_von_Mansfeld,True,high,MANSFIELD,1,1,1,1.0,1.0,1626,1626
+Q44205,Helmuth von Moltke the Elder,https://www.wikidata.org/wiki/Q44205,Q44205,https://en.wikipedia.org/wiki/Helmuth_von_Moltke_the_Elder,True,high,MOLTKE,4,4,4,4.0,4.0,1866,1870
+Q4424633,Vladimir Vasilyevich Smirnov,https://www.wikidata.org/wiki/Q4424633,Q4424633,https://en.wikipedia.org/wiki/Vladimir_Smirnov_(general),True,high,GEN SMIRNOV,1,1,1,1.0,1.0,1916,1916
+Q442464,Hjalmar Siilasvuo,https://www.wikidata.org/wiki/Q442464,Q442464,https://en.wikipedia.org/wiki/Hjalmar_Siilasvuo,True,high,COL SIILASVUO,1,1,1,1.0,1.0,1939,1939
+Q442594,John Joseph of Austria,https://www.wikidata.org/wiki/Q442594,Q442594,https://en.wikipedia.org/wiki/John_Joseph_of_Austria,True,high,DON JUAN,1,1,1,1.0,1.0,1658,1658
+Q44279,Oliver Cromwell,https://www.wikidata.org/wiki/Q44279,Q44279,https://en.wikipedia.org/wiki/Oliver_Cromwell,True,high,CROMWELL,3,3,3,3.0,3.0,1648,1651
+Q444008,Georg von Stackelberg,https://www.wikidata.org/wiki/Q444008,Q444008,https://en.wikipedia.org/wiki/Georg_von_Stackelberg,True,high,STAKELBERG,1,1,1,1.0,1.0,1904,1904
+Q444947,Richard Montgomery,https://www.wikidata.org/wiki/Q444947,Q444947,https://en.wikipedia.org/wiki/Richard_Montgomery,True,high,MONTGOMERY,1,1,1,1.0,1.0,1776,1776
+Q4456335,Tertishniy,https://www.wikidata.org/wiki/Q4456335,Q4456335,,True,high,MG TERTISHNIY,2,2,2,2.0,2.0,1944,1944
+Q448886,Uzi Narkiss,https://www.wikidata.org/wiki/Q448886,Q448886,https://en.wikipedia.org/wiki/Uzi_Narkiss,True,high,BG NARKISS,1,1,1,1.0,1.0,1967,1967
+Q44893,"Rupprecht, Crown Prince of Bavaria",https://www.wikidata.org/wiki/Q44893,Q44893,"https://en.wikipedia.org/wiki/Rupprecht,_Crown_Prince_of_Bavaria",True,high,CR PR RUPPRECHT,5,5,5,5.0,5.0,1915,1918
+Q450734,Henry Clinton,https://www.wikidata.org/wiki/Q450734,Q450734,"https://en.wikipedia.org/wiki/Henry_Clinton_(British_Army_officer,_born_1730)",True,high,CLINTON,1,1,1,1.0,1.0,1778,1778
+Q4516618,Ivan Chistyakov,https://www.wikidata.org/wiki/Q4516618,Q4516618,https://en.wikipedia.org/wiki/Ivan_Chistyakov,True,high,GEN CHISTYAKOV; LG CHISTYAKOV,4,4,4,4.0,4.0,1943,1943
+Q453571,"François de Neufville, duc de Villeroi",https://www.wikidata.org/wiki/Q453571,Q453571,"https://en.wikipedia.org/wiki/Fran%C3%A7ois_de_Neufville,_2nd_Duke_of_Villeroy",True,high,VILLEROY,1,1,1,0.5,0.5,1706,1706
+Q453589,Louis-Joseph de Montcalm,https://www.wikidata.org/wiki/Q453589,Q453589,https://en.wikipedia.org/wiki/Louis-Joseph_de_Montcalm,True,high,MONTCALM,1,1,1,1.0,1.0,1759,1759
+Q454069,George Pickett,https://www.wikidata.org/wiki/Q454069,Q454069,https://en.wikipedia.org/wiki/George_Pickett,True,high,PICKETT,2,2,2,2.0,2.0,1865,1865
+Q454789,"Raimondo, Prince Montecuccoli",https://www.wikidata.org/wiki/Q454789,Q454789,https://en.wikipedia.org/wiki/Raimondo_Montecuccoli,True,high,MONTECUCCOLI,1,1,1,1.0,1.0,1664,1664
+Q4548295,Mehmed Şükrü Paşa,https://www.wikidata.org/wiki/Q4548295,Q4548295,https://en.wikipedia.org/wiki/Mehmed_%C5%9E%C3%BCkr%C3%BC_Pasha,True,high,SHUKRI PASHA,1,1,1,1.0,1.0,1913,1913
+Q454837,Louis Georges Érasme de Contades,https://www.wikidata.org/wiki/Q454837,Q454837,https://en.wikipedia.org/wiki/Louis_Georges_%C3%89rasme_de_Contades,True,high,CONTADES,1,1,1,1.0,1.0,1759,1759
+Q456657,John W. O'Daniel,https://www.wikidata.org/wiki/Q456657,Q456657,https://en.wikipedia.org/wiki/John_W._O'Daniel,True,high,MG O'DANIEL,2,2,2,2.0,2.0,1944,1944
+Q4591657,John Archer Lejeune,https://www.wikidata.org/wiki/Q4591657,Q4591657,https://en.wikipedia.org/wiki/John_A._Lejeune,True,high,MG LEJEUNE,1,1,1,1.0,1.0,1918,1918
+Q465291,John Pope,https://www.wikidata.org/wiki/Q465291,Q465291,https://en.wikipedia.org/wiki/John_Pope_(general),True,high,POPE,1,1,1,1.0,1.0,1862,1862
+Q4664515,Abd-Al-Minaam Khaleel,https://www.wikidata.org/wiki/Q4664515,Q4664515,https://en.wikipedia.org/wiki/Abdul_Munim_Khaleel,True,high,MG KALIL,2,2,2,2.0,2.0,1973,1973
+Q469797,Piet Joubert,https://www.wikidata.org/wiki/Q469797,Q469797,https://en.wikipedia.org/wiki/Piet_Joubert,True,medium,JOUBERT,1,1,1,1.0,1.0,1900,1900
+Q471272,Alfonso La Marmora,https://www.wikidata.org/wiki/Q471272,Q471272,https://en.wikipedia.org/wiki/Alfonso_Ferrero_La_Marmora,True,high,LA MARMORA,1,1,1,1.0,1.0,1866,1866
+Q4796482,Arsenio Linares y Pombo,https://www.wikidata.org/wiki/Q4796482,Q4796482,https://en.wikipedia.org/wiki/Arsenio_Linares_y_Pombo,True,high,LINARES,1,1,1,1.0,1.0,1898,1898
+Q48100,Nikolay Ivanovich Krylov,https://www.wikidata.org/wiki/Q48100,Q48100,https://en.wikipedia.org/wiki/Nikolay_Krylov_(marshal),True,high,COL GEN KRYLOV,1,1,1,1.0,1.0,1945,1945
+Q48129,Vasily Blyukher,https://www.wikidata.org/wiki/Q48129,Q48129,https://en.wikipedia.org/wiki/Vasily_Blyukher,True,high,MARSHAL BLUCHER,2,2,2,2.0,2.0,1938,1938
+Q48149,Fyodor Ivanovich Tolbukhin,https://www.wikidata.org/wiki/Q48149,Q48149,https://en.wikipedia.org/wiki/Fyodor_Tolbukhin,True,high,GEN TOLBUKHIN,2,2,2,2.0,2.0,1943,1944
+Q484690,Walton H. Walker,https://www.wikidata.org/wiki/Q484690,Q484690,https://en.wikipedia.org/wiki/Walton_Walker,True,high,MG WALKER,3,3,3,3.0,3.0,1944,1944
+Q49448,Robert Nivelle,https://www.wikidata.org/wiki/Q49448,Q49448,https://en.wikipedia.org/wiki/Robert_Nivelle,True,high,GEN NIVELLE,1,1,1,1.0,1.0,1917,1917
+Q498046,Johan Banér,https://www.wikidata.org/wiki/Q498046,Q498046,https://en.wikipedia.org/wiki/Johan_Ban%C3%A9r,True,high,BANER,1,1,1,1.0,1.0,1636,1636
+Q502124,Andrey Zelentsov,https://www.wikidata.org/wiki/Q502124,Q502124,,True,medium,GEN SELENTSOV,1,1,1,1.0,1.0,1939,1939
+Q504378,Alexander Samsonov,https://www.wikidata.org/wiki/Q504378,Q504378,https://en.wikipedia.org/wiki/Alexander_Samsonov,True,high,GEN SAMSONOV,1,1,1,1.0,1.0,1914,1914
+Q5078551,Charles H. Corlett,https://www.wikidata.org/wiki/Q5078551,Q5078551,https://en.wikipedia.org/wiki/Charles_H._Corlett,True,high,MG CORLETT,1,1,1,1.0,1.0,1944,1944
+Q5078568,Charles H. Gerhardt,https://www.wikidata.org/wiki/Q5078568,Q5078568,https://en.wikipedia.org/wiki/Charles_H._Gerhardt,True,high,MG GERHARDT,1,1,1,1.0,1.0,1944,1944
+Q5080744,Charles Mawhood,https://www.wikidata.org/wiki/Q5080744,Q5080744,https://en.wikipedia.org/wiki/Charles_Mawhood,True,high,MAWHOOD,1,1,1,1.0,1.0,1777,1777
+Q5081580,Charles Pelot Summerall,https://www.wikidata.org/wiki/Q5081580,Q5081580,https://en.wikipedia.org/wiki/Charles_Pelot_Summerall,True,high,GEN SUMMERALL,2,0,0,2.0,0.0,1918,1918
+Q508659,Charles Mangin,https://www.wikidata.org/wiki/Q508659,Q508659,https://en.wikipedia.org/wiki/Charles_Mangin,True,high,GEN MANGIN,1,1,1,1.0,1.0,1918,1918
+Q51056,Franz Joseph I of Austria,https://www.wikidata.org/wiki/Q51056,Q51056,https://en.wikipedia.org/wiki/Franz_Joseph_I,True,high,FRANZ JOSEPH I,1,1,1,1.0,1.0,1859,1859
+Q510679,Köprülü Fazıl Ahmed Pasha,https://www.wikidata.org/wiki/Q510679,Q510679,https://en.wikipedia.org/wiki/K%C3%B6pr%C3%BCl%C3%BCzade_Faz%C4%B1l_Ahmed_Pasha,True,high,AHMED KOPRULU,1,1,1,1.0,1.0,1664,1664
+Q517,Napoleon,https://www.wikidata.org/wiki/Q517,Q517,https://en.wikipedia.org/wiki/Napoleon,True,high,BONAPARTE; NAPOLEON I,25,25,25,25.0,25.0,1796,1815
+Q517116,Nathaniel Lyon,https://www.wikidata.org/wiki/Q517116,Q517116,https://en.wikipedia.org/wiki/Nathaniel_Lyon,True,high,LYON,1,1,1,1.0,1.0,1861,1861
+Q5216465,Daniel B. Strickler,https://www.wikidata.org/wiki/Q5216465,Q5216465,https://en.wikipedia.org/wiki/Daniel_Strickler,True,high,COL STRICKLER,1,1,1,1.0,1.0,1944,1944
+Q5237837,David Murray-Lyon,https://www.wikidata.org/wiki/Q5237837,Q5237837,https://en.wikipedia.org/wiki/David_Murray-Lyon,True,high,MG MURRAY-LYON,1,1,1,1.0,1.0,1941,1941
+Q5240961,"David Wemyss, 2nd Earl of Wemyss",https://www.wikidata.org/wiki/Q5240961,Q5240961,"https://en.wikipedia.org/wiki/David_Wemyss,_2nd_Earl_of_Wemyss",True,medium,ELCHO,1,1,1,1.0,1.0,1644,1644
+Q527156,Alexei Kuropatkin,https://www.wikidata.org/wiki/Q527156,Q527156,https://en.wikipedia.org/wiki/Aleksey_Kuropatkin,True,high,KUROPATKIN,3,3,3,3.0,3.0,1904,1905
+Q528235,Holland Smith,https://www.wikidata.org/wiki/Q528235,Q528235,https://en.wikipedia.org/wiki/Holland_Smith,True,medium,GEN SMITH,1,1,1,1.0,1.0,1945,1945
+Q52934,Carl XII of Sweden,https://www.wikidata.org/wiki/Q52934,Q52934,https://en.wikipedia.org/wiki/Charles_XII_of_Sweden,True,high,CHARLES XII,1,1,1,1.0,1.0,1709,1709
+Q52938,Gustavus Adolphus of Sweden,https://www.wikidata.org/wiki/Q52938,Q52938,https://en.wikipedia.org/wiki/Gustavus_Adolphus,True,high,GUSTAVUS ADOLPHUS,4,4,4,4.0,4.0,1631,1632
+Q5301198,Douglas Alexander Graham,https://www.wikidata.org/wiki/Q5301198,Q5301198,https://en.wikipedia.org/wiki/Douglas_Graham_(British_Army_officer),True,high,MG GRAHAM,2,2,2,2.0,2.0,1943,1943
+Q532574,Horace Smith-Dorrien,https://www.wikidata.org/wiki/Q532574,Q532574,https://en.wikipedia.org/wiki/Horace_Smith-Dorrien,True,high,GEN SMITH-DORRIEN,1,1,1,1.0,1.0,1915,1915
+Q53454,John III Sobieski,https://www.wikidata.org/wiki/Q53454,Q53454,https://en.wikipedia.org/wiki/John_III_Sobieski,True,high,SOBIESKI,2,2,2,1.5,1.5,1673,1683
+Q537780,"Louis de Bourbon, Count of Clermont",https://www.wikidata.org/wiki/Q537780,Q537780,"https://en.wikipedia.org/wiki/Louis,_Count_of_Clermont",True,high,CLERMONT,1,1,1,1.0,1.0,1758,1758
+Q5384999,Erastus B. Tyler,https://www.wikidata.org/wiki/Q5384999,Q5384999,https://en.wikipedia.org/wiki/Erastus_B._Tyler,True,high,TYLER,1,1,1,1.0,1.0,1862,1862
+Q5393596,Ernest N. Harmon,https://www.wikidata.org/wiki/Q5393596,Q5393596,https://en.wikipedia.org/wiki/Ernest_N._Harmon,True,high; medium,MG HARMON,3,3,3,3.0,3.0,1944,1944
+Q540593,Miles Dempsey,https://www.wikidata.org/wiki/Q540593,Q540593,https://en.wikipedia.org/wiki/Miles_Dempsey,True,high,LG DEMPSEY,1,1,1,1.0,1.0,1944,1944
+Q541708,William Rosecrans,https://www.wikidata.org/wiki/Q541708,Q541708,https://en.wikipedia.org/wiki/William_Rosecrans,True,high,ROSECRANS,3,3,3,3.0,3.0,1862,1863
+Q542938,John B. Floyd,https://www.wikidata.org/wiki/Q542938,Q542938,https://en.wikipedia.org/wiki/John_B._Floyd,True,high,FLOYD,1,1,1,1.0,1.0,1862,1862
+Q543131,Gordon Drummond,https://www.wikidata.org/wiki/Q543131,Q543131,https://en.wikipedia.org/wiki/Gordon_Drummond,True,high,DRUMMOND,1,1,1,1.0,1.0,1814,1814
+Q5488889,Frank Parker,https://www.wikidata.org/wiki/Q5488889,Q5488889,https://en.wikipedia.org/wiki/Frank_Parker_(United_States_Army_officer),True,medium,COL PARKER,1,1,1,1.0,1.0,1918,1918
+Q5503855,Friedrich Kittel,https://www.wikidata.org/wiki/Q5503855,Q5503855,https://en.wikipedia.org/wiki/Friedrich_Kittel,True,high,GEN KITTEL,1,1,1,1.0,1.0,1944,1944
+Q550612,"Thomas Fairfax, 3rd Lord Fairfax of Cameron",https://www.wikidata.org/wiki/Q550612,Q550612,https://en.wikipedia.org/wiki/Thomas_Fairfax,True,high,FAIRFAX,1,1,1,1.0,1.0,1645,1645
+Q550657,"Gustav Horn, Count of Pori",https://www.wikidata.org/wiki/Q550657,Q550657,https://en.wikipedia.org/wiki/Gustav_Horn,True,high,HORN,1,1,1,0.5,0.5,1634,1634
+Q551287,Thadeus von Sivers,https://www.wikidata.org/wiki/Q551287,Q551287,https://en.wikipedia.org/wiki/Thadeus_von_Sivers,True,high,GEN SIEVERS,1,1,1,1.0,1.0,1915,1915
+Q551525,François Certain de Canrobert,https://www.wikidata.org/wiki/Q551525,Q551525,https://en.wikipedia.org/wiki/Fran%C3%A7ois_Certain_de_Canrobert,True,high,CANROBERT,1,1,1,0.5,0.5,1854,1854
+Q55264611,Hanson Edward Ely,https://www.wikidata.org/wiki/Q55264611,Q55264611,https://en.wikipedia.org/wiki/Hanson_Edward_Ely,True,high,COL ELY,1,1,1,1.0,1.0,1918,1918
+Q553533,John Bell Hood,https://www.wikidata.org/wiki/Q553533,Q553533,https://en.wikipedia.org/wiki/John_Bell_Hood,True,high,HOOD,4,4,4,4.0,4.0,1864,1864
+Q559041,Cardinal-Infante Ferdinand of Austria,https://www.wikidata.org/wiki/Q559041,Q559041,https://en.wikipedia.org/wiki/Cardinal-Infante_Ferdinand_of_Austria,True,high,CARDINAL-INFANTE,1,1,1,0.5,0.5,1634,1634
+Q563371,Louis Charles César Le Tellier,https://www.wikidata.org/wiki/Q563371,Q563371,"https://en.wikipedia.org/wiki/Louis_Charles_C%C3%A9sar_Le_Tellier,_Duke_of_Estr%C3%A9es",True,high,ESTREES,1,1,1,1.0,1.0,1757,1757
+Q563424,Johann Peter Beaulieu,https://www.wikidata.org/wiki/Q563424,Q563424,https://en.wikipedia.org/wiki/Johann_Peter_Beaulieu,True,high,BEAULIEU,1,1,1,1.0,1.0,1796,1796
+Q5670514,Harry Lee,https://www.wikidata.org/wiki/Q5670514,Q5670514,https://en.wikipedia.org/wiki/Harry_Lee_(United_States_Marine),True,medium,COL LEE,1,0,0,1.0,0.0,1918,1918
+Q5672232,Harry Schmidt,https://www.wikidata.org/wiki/Q5672232,Q5672232,https://en.wikipedia.org/wiki/Harry_Schmidt_(USMC),True,high,MG SCHMIDT,1,1,1,1.0,1.0,1945,1945
+Q567331,Louis d'Aurelle de Paladines,https://www.wikidata.org/wiki/Q567331,Q567331,https://en.wikipedia.org/wiki/Louis_d'Aurelle_de_Paladines,True,high,AURELLE,2,2,2,2.0,2.0,1870,1870
+Q569380,Heinrich Trettner,https://www.wikidata.org/wiki/Q569380,Q569380,https://en.wikipedia.org/wiki/Heinrich_Trettner,True,high,COL TRETTNER,3,3,3,3.0,3.0,1944,1944
+Q571045,Kōtoku Satō,https://www.wikidata.org/wiki/Q571045,Q571045,https://en.wikipedia.org/wiki/K%C5%8Dtoku_Sat%C5%8D,True,medium,COL SATO,1,1,1,1.0,1.0,1938,1938
+Q57130,Helmuth von Moltke the Younger,https://www.wikidata.org/wiki/Q57130,Q57130,https://en.wikipedia.org/wiki/Helmuth_von_Moltke_the_Younger,True,high,GEN MOLTKE,4,4,4,4.0,4.0,1914,1914
+Q57137,Paul Ludwig Ewald von Kleist,https://www.wikidata.org/wiki/Q57137,Q57137,https://en.wikipedia.org/wiki/Paul_Ludwig_Ewald_von_Kleist,True,high,GEN VON KLEIST,1,1,1,1.0,1.0,1941,1941
+Q57150,Hermann Hoth,https://www.wikidata.org/wiki/Q57150,Q57150,https://en.wikipedia.org/wiki/Hermann_Hoth,True,high,GEN HOTH,2,2,2,2.0,2.0,1943,1943
+Q57153,Erich von Falkenhayn,https://www.wikidata.org/wiki/Q57153,Q57153,https://en.wikipedia.org/wiki/Erich_von_Falkenhayn,True,high,GEN FALKENHAYN,1,1,1,1.0,1.0,1914,1914
+Q57181,Paul Hausser,https://www.wikidata.org/wiki/Q57181,Q57181,https://en.wikipedia.org/wiki/Paul_Hausser,True,high,GEN HAUSSER,1,1,1,1.0,1.0,1943,1943
+Q5721773,Basilio Modesto García,https://www.wikidata.org/wiki/Q5721773,Q5721773,,True,low,GARCIA,1,1,1,1.0,1.0,1822,1822
+Q5727281,Henry Pulleine,https://www.wikidata.org/wiki/Q5727281,Q5727281,https://en.wikipedia.org/wiki/Henry_Pulleine,True,high,PULLEINE,1,1,1,1.0,1.0,1879,1879
+Q573644,Charles Auguste Frossard,https://www.wikidata.org/wiki/Q573644,Q573644,https://en.wikipedia.org/wiki/Charles_Auguste_Frossard,True,high,FROSSARD,1,1,1,1.0,1.0,1870,1870
+Q57470,Otto Liman von Sanders,https://www.wikidata.org/wiki/Q57470,Q57470,https://en.wikipedia.org/wiki/Otto_Liman_von_Sanders,True,high; medium,GEN LIMAN VON SANDERS,3,3,3,3.0,3.0,1915,1918
+Q57621,"Wilhelm, German Crown Prince",https://www.wikidata.org/wiki/Q57621,Q57621,"https://en.wikipedia.org/wiki/Wilhelm,_German_Crown_Prince",True,high,CR PR WILHELM,5,5,5,5.0,5.0,1914,1918
+Q57628,"Maximilian II Emanuel, Elector of Bavaria",https://www.wikidata.org/wiki/Q57628,Q57628,https://en.wikipedia.org/wiki/Maximilian_II_Emanuel,True,high,MAX EMMANUEL OF BAVARIA,2,2,2,0.8333333333333333,0.8333333333333333,1704,1706
+Q57777,Levin August von Bennigsen,https://www.wikidata.org/wiki/Q57777,Q57777,https://en.wikipedia.org/wiki/Levin_August_von_Bennigsen,True,high,BENNIGSEN,2,2,2,2.0,2.0,1807,1807
+Q57927,Josef Harpe,https://www.wikidata.org/wiki/Q57927,Q57927,https://en.wikipedia.org/wiki/Josef_Harpe,True,high,GEN HARPE; GFM HARPE,2,2,2,2.0,2.0,1944,1945
+Q581935,Thomas Gage,https://www.wikidata.org/wiki/Q581935,Q581935,https://en.wikipedia.org/wiki/Thomas_Gage,True,high,GAGE,1,1,1,1.0,1.0,1775,1775
+Q582285,William Rufus Shafter,https://www.wikidata.org/wiki/Q582285,Q582285,https://en.wikipedia.org/wiki/William_Rufus_Shafter,True,high,SHAFTER,1,1,1,1.0,1.0,1898,1898
+Q58579,Erich Ludendorff,https://www.wikidata.org/wiki/Q58579,Q58579,https://en.wikipedia.org/wiki/Erich_Ludendorff,True,high; medium,GEN LUDENDORFF,4,4,4,4.0,4.0,1918,1918
+Q58600,"Frederick III, German Emperor",https://www.wikidata.org/wiki/Q58600,Q58600,"https://en.wikipedia.org/wiki/Frederick_III,_German_Emperor",True,high,FRIEDRICH WILHELM,2,2,2,2.0,2.0,1870,1870
+Q58745,Georg Stumme,https://www.wikidata.org/wiki/Q58745,Q58745,https://en.wikipedia.org/wiki/Georg_Stumme,True,medium,GENS STUMM,1,0,0,0.5,0.0,1942,1942
+Q58773,"Charles William Ferdinand, Duke of Brunswick-Wolfenbüttel",https://www.wikidata.org/wiki/Q58773,Q58773,"https://en.wikipedia.org/wiki/Charles_William_Ferdinand,_Duke_of_Brunswick",True,high,BRUNSWICK,2,2,2,2.0,2.0,1792,1806
+Q591879,Piet Cronjé,https://www.wikidata.org/wiki/Q591879,Q591879,https://en.wikipedia.org/wiki/Piet_Cronj%C3%A9,True,high,CRONJE,3,3,3,2.5,2.5,1899,1900
+Q5931325,Hugh Joseph Gaffey,https://www.wikidata.org/wiki/Q5931325,Q5931325,https://en.wikipedia.org/wiki/Hugh_Joseph_Gaffey,True,medium,MG GAFFEY,1,0,0,1.0,0.0,1944,1944
+Q5931614,Hugh Mackay,https://www.wikidata.org/wiki/Q5931614,Q5931614,https://en.wikipedia.org/wiki/Hugh_Mackay_(Scottish_general),True,high,MACKAY,1,1,1,1.0,1.0,1689,1689
+Q60206,Ariel Sharon,https://www.wikidata.org/wiki/Q60206,Q60206,https://en.wikipedia.org/wiki/Ariel_Sharon,True,high,BG SHARON; MG SHARON,4,4,4,4.0,4.0,1967,1973
+Q60252,Alexander von Kluck,https://www.wikidata.org/wiki/Q60252,Q60252,https://en.wikipedia.org/wiki/Alexander_von_Kluck,True,high,GEN KLUCK,4,4,4,4.0,4.0,1914,1914
+Q603213,Gregorio García de la Cuesta,https://www.wikidata.org/wiki/Q603213,Q603213,https://en.wikipedia.org/wiki/Gregorio_Garc%C3%ADa_de_la_Cuesta,True,high,CUESTA,1,1,1,0.5,0.5,1809,1809
+Q60400,Johannes Frießner,https://www.wikidata.org/wiki/Q60400,Q60400,https://en.wikipedia.org/wiki/Johannes_Frie%C3%9Fner,True,high,GEN FRIESSNER,1,1,1,1.0,1.0,1944,1944
+Q60504,"Albrecht, Duke of Württemberg",https://www.wikidata.org/wiki/Q60504,Q60504,"https://en.wikipedia.org/wiki/Albrecht,_Duke_of_W%C3%BCrttemberg",True,high,DK OF WUERTTEMBERG; DK OF WUERTTEMBURG,2,2,2,2.0,2.0,1914,1915
+Q60505,Prince Friedrich Karl of Prussia,https://www.wikidata.org/wiki/Q60505,Q60505,https://en.wikipedia.org/wiki/Prince_Friedrich_Karl_of_Prussia_(1828%E2%80%931885),True,high,FRIEDRICH KARL; FRIEDRICK KARL,2,2,2,2.0,2.0,1870,1871
+Q60552,Georg-Hans Reinhardt,https://www.wikidata.org/wiki/Q60552,Q60552,https://en.wikipedia.org/wiki/Georg-Hans_Reinhardt,True,high,GEN REINHARDT,1,1,1,1.0,1.0,1945,1945
+Q60566,Wilhelm Ritter von Thoma,https://www.wikidata.org/wiki/Q60566,Q60566,https://en.wikipedia.org/wiki/Wilhelm_Ritter_von_Thoma,True,high,THOMA,1,0,0,0.5,0.0,1942,1942
+Q60657,"Albert Casimir, Duke of Teschen",https://www.wikidata.org/wiki/Q60657,Q60657,"https://en.wikipedia.org/wiki/Albert_Casimir,_Duke_of_Teschen",True,high,TESCHEN,1,1,1,1.0,1.0,1792,1792
+Q608030,József Alvinczi,https://www.wikidata.org/wiki/Q608030,Q608030,https://en.wikipedia.org/wiki/J%C3%B3zsef_Alvinczi,True,high,ALVINTZI,2,2,2,2.0,2.0,1796,1797
+Q60885,Heinrich Eberbach,https://www.wikidata.org/wiki/Q60885,Q60885,https://en.wikipedia.org/wiki/Heinrich_Eberbach,True,medium,GEN EBERBACH,1,1,1,1.0,1.0,1944,1944
+Q60899,Eberhard von Mackensen,https://www.wikidata.org/wiki/Q60899,Q60899,https://en.wikipedia.org/wiki/Eberhard_von_Mackensen,True,high; medium,GEN MACKENSEN; GEN MACKENSON,4,4,4,4.0,4.0,1944,1944
+Q60973,Fritz Bayerlein,https://www.wikidata.org/wiki/Q60973,Q60973,https://en.wikipedia.org/wiki/Fritz_Bayerlein,True,high,LG BAYERLEIN,3,0,0,3.0,0.0,1944,1944
+Q60994,Georg Lindemann,https://www.wikidata.org/wiki/Q60994,Q60994,https://en.wikipedia.org/wiki/Georg_Lindemann,True,high,GEN LINDEMANN,1,1,1,1.0,1.0,1943,1943
+Q61022,Maximilian von Prittwitz,https://www.wikidata.org/wiki/Q61022,Q61022,https://en.wikipedia.org/wiki/Maximilian_von_Prittwitz,True,high,GEN VON PRITTWITZ,1,1,1,1.0,1.0,1914,1914
+Q61023,Hermann von Eichhorn,https://www.wikidata.org/wiki/Q61023,Q61023,https://en.wikipedia.org/wiki/Hermann_von_Eichhorn,True,high,GEN EICHHORN,1,1,1,1.0,1.0,1916,1916
+Q61030,Karl von Bülow,https://www.wikidata.org/wiki/Q61030,Q61030,https://en.wikipedia.org/wiki/Karl_von_B%C3%BClow,True,high,GEN BUELOW,3,3,3,3.0,3.0,1914,1914
+Q61118,Bernard of Saxe-Weimar,https://www.wikidata.org/wiki/Q61118,Q61118,https://en.wikipedia.org/wiki/Bernard_of_Saxe-Weimar,True,high,SAXE-WEIMAR,1,1,1,0.5,0.5,1634,1634
+Q61125729,Bernhard Steinmetz,https://www.wikidata.org/wiki/Q61125729,Q61125729,,True,medium,MG STEINMETZ,8,8,8,8.0,8.0,1944,1944
+Q61222,Dietrich von Choltitz,https://www.wikidata.org/wiki/Q61222,Q61222,https://en.wikipedia.org/wiki/Dietrich_von_Choltitz,True,high,LG CHOLITZ,1,1,1,1.0,1.0,1944,1944
+Q61239,Hermann Balck,https://www.wikidata.org/wiki/Q61239,Q61239,https://en.wikipedia.org/wiki/Hermann_Balck,True,medium,GEN BALCK,1,1,1,1.0,1.0,1944,1944
+Q614104,Ferdinand de Marsin,https://www.wikidata.org/wiki/Q614104,Q614104,https://en.wikipedia.org/wiki/Ferdinand_de_Marsin,True,high,MARSIN,1,1,1,0.3333333333333333,0.3333333333333333,1704,1704
+Q61474,Karl Friedrich von Steinmetz,https://www.wikidata.org/wiki/Q61474,Q61474,https://en.wikipedia.org/wiki/Karl_Friedrich_von_Steinmetz,True,high,STEINMETZ,1,1,1,1.0,1.0,1870,1870
+Q61695,"Leopold I, Prince of Anhalt-Dessau",https://www.wikidata.org/wiki/Q61695,Q61695,https://en.wikipedia.org/wiki/Leopold_I_of_Anhalt-Dessau,True,high,ANHALT-DESSAU,1,1,1,1.0,1.0,1745,1745
+Q61808,Friedrich Freiherr Kress von Kressenstein,https://www.wikidata.org/wiki/Q61808,Q61808,https://en.wikipedia.org/wiki/Friedrich_Freiherr_Kress_von_Kressenstein,True,high,GEN KRESS VON KRESSENSTEIN,4,4,4,4.0,4.0,1917,1917
+Q6242412,John K. Waters,https://www.wikidata.org/wiki/Q6242412,Q6242412,https://en.wikipedia.org/wiki/John_K._Waters,True,medium,LCOL WATERS,1,1,1,1.0,1.0,1942,1942
+Q62428,Max von Gallwitz,https://www.wikidata.org/wiki/Q62428,Q62428,https://en.wikipedia.org/wiki/Max_von_Gallwitz,True,high,GEN GALLWITZ,1,1,1,1.0,1.0,1918,1918
+Q6243604,John Leonard Hines,https://www.wikidata.org/wiki/Q6243604,Q6243604,https://en.wikipedia.org/wiki/John_L._Hines,True,high,BG HINES,1,1,1,1.0,1.0,1918,1918
+Q62476,Georg von der Marwitz,https://www.wikidata.org/wiki/Q62476,Q62476,https://en.wikipedia.org/wiki/Georg_von_der_Marwitz,True,high,GEN MARWITZ,2,2,2,2.0,2.0,1917,1917
+Q62507,George Frederick of Waldeck-Eisenberg,https://www.wikidata.org/wiki/Q62507,Q62507,https://en.wikipedia.org/wiki/Prince_Georg_Friedrich_of_Waldeck,True,high,WALDECK,2,2,2,2.0,2.0,1689,1690
+Q6254485,John Reese Kenly,https://www.wikidata.org/wiki/Q6254485,Q6254485,https://en.wikipedia.org/wiki/John_Reese_Kenly,True,high,KENLY,1,1,1,1.0,1.0,1862,1862
+Q62716,Karl von Einem,https://www.wikidata.org/wiki/Q62716,Q62716,https://en.wikipedia.org/wiki/Karl_von_Einem,True,high,GEN EINEM,1,1,1,1.0,1.0,1918,1918
+Q62758,Karl-Adolf Hollidt,https://www.wikidata.org/wiki/Q62758,Q62758,https://en.wikipedia.org/wiki/Karl-Adolf_Hollidt,True,high,GEN HOLLIDT,1,1,1,1.0,1.0,1943,1943
+Q62759,Otto Baum,https://www.wikidata.org/wiki/Q62759,Q62759,https://en.wikipedia.org/wiki/Otto_Baum,True,high,COL BAUM,1,0,0,1.0,0.0,1944,1944
+Q62764,Otto von Knobelsdorff,https://www.wikidata.org/wiki/Q62764,Q62764,https://en.wikipedia.org/wiki/Otto_von_Knobelsdorff,True,high,GEN KNOBELSDORF; GEN KNOBELSDORFF,5,5,5,5.0,5.0,1943,1944
+Q62768,Eugen Meindl,https://www.wikidata.org/wiki/Q62768,Q62768,https://en.wikipedia.org/wiki/Eugen_Meindl,True,high,GEN MEINDL,1,1,1,1.0,1.0,1944,1944
+Q63024,"Christian I, Prince of Anhalt-Bernburg",https://www.wikidata.org/wiki/Q63024,Q63024,https://en.wikipedia.org/wiki/Christian_I_of_Anhalt-Bernburg,True,high,CHRISTIAN OF ANHALT-BERNBERG,1,1,1,1.0,1.0,1620,1620
+Q63190,Franz Sigel,https://www.wikidata.org/wiki/Q63190,Q63190,https://en.wikipedia.org/wiki/Franz_Sigel,True,high,SIGEL,1,1,1,1.0,1.0,1864,1864
+Q63320,Walter Krüger,https://www.wikidata.org/wiki/Q63320,Q63320,https://en.wikipedia.org/wiki/Walter_Kr%C3%BCger_(Wehrmacht_general),True,medium,GEN KRUEGER,2,2,2,2.0,2.0,1944,1944
+Q63331,Wend von Wietersheim,https://www.wikidata.org/wiki/Q63331,Q63331,https://en.wikipedia.org/wiki/Wend_von_Wietersheim,True,high,LG WIETERSHEIM,2,0,0,2.0,0.0,1944,1944
+Q63715,Hermann von François,https://www.wikidata.org/wiki/Q63715,Q63715,https://en.wikipedia.org/wiki/Hermann_von_Fran%C3%A7ois,True,high,GEN VON FRANCOIS,1,1,1,1.0,1.0,1914,1914
+Q63830,Hans Freiherr von Funck,https://www.wikidata.org/wiki/Q63830,Q63830,https://en.wikipedia.org/wiki/Hans_von_Funck,True,high,GEN FUNCK,1,1,1,1.0,1.0,1944,1944
+Q63845,Smilo Freiherr von Lüttwitz,https://www.wikidata.org/wiki/Q63845,Q63845,https://en.wikipedia.org/wiki/Smilo_Freiherr_von_L%C3%BCttwitz,True,low; medium,MG LUETTWITZ,3,3,3,3.0,3.0,1943,1943
+Q63850,Johann von Werth,https://www.wikidata.org/wiki/Q63850,Q63850,https://en.wikipedia.org/wiki/Johann_von_Werth,True,high,WERTH,2,2,2,1.0,1.0,1645,1645
+Q63952,Max Simon,https://www.wikidata.org/wiki/Q63952,Q63952,https://en.wikipedia.org/wiki/Max_Simon,True,high,LG SIMON,3,3,3,3.0,3.0,1944,1944
+Q63972946,Tatsumi Amamiya,https://www.wikidata.org/wiki/Q63972946,Q63972946,,True,high,LG AMAMIYA,10,10,10,10.0,10.0,1945,1945
+Q64291,Heinrich Freiherr von Lüttwitz,https://www.wikidata.org/wiki/Q64291,Q64291,https://en.wikipedia.org/wiki/Heinrich_Freiherr_von_L%C3%BCttwitz,True,high,GEN LUETTWITZ; GEN VON LUETTWITZ,3,2,2,3.0,2.0,1944,1944
+Q644425,Franz von Mercy,https://www.wikidata.org/wiki/Q644425,Q644425,https://en.wikipedia.org/wiki/Franz_von_Mercy,True,high,MERCY,4,4,4,3.0,3.0,1643,1645
+Q64634,August von Werder,https://www.wikidata.org/wiki/Q64634,Q64634,https://en.wikipedia.org/wiki/August_von_Werder,True,high,WERDER,1,1,1,1.0,1.0,1871,1871
+Q64759,Carl Philipp von Wrede,https://www.wikidata.org/wiki/Q64759,Q64759,https://en.wikipedia.org/wiki/Karl_Philipp_von_Wrede,True,high,WREDE,1,1,1,1.0,1.0,1813,1813
+Q65236,Georg Friedrich of Baden,https://www.wikidata.org/wiki/Q65236,Q65236,"https://en.wikipedia.org/wiki/George_Frederick,_Margrave_of_Baden-Durlach",True,high,BADEN-DURLACH,1,1,1,1.0,1.0,1622,1622
+Q6536811,Lewis Lyne,https://www.wikidata.org/wiki/Q6536811,Q6536811,https://en.wikipedia.org/wiki/Lewis_Lyne,True,high,BG LYNE,1,1,1,1.0,1.0,1943,1943
+Q658916,"Charles, Prince of Soubise",https://www.wikidata.org/wiki/Q658916,Q658916,"https://en.wikipedia.org/wiki/Charles,_Prince_of_Soubise",True,high,SOUBISE,1,1,1,0.5,0.5,1757,1757
+Q66230,Karl Allmendinger,https://www.wikidata.org/wiki/Q66230,Q66230,https://en.wikipedia.org/wiki/Karl_Allmendinger,True,high,GEN ALLMENDINGER,1,1,1,1.0,1.0,1944,1944
+Q66251,Ernst-Günther Baade,https://www.wikidata.org/wiki/Q66251,Q66251,https://en.wikipedia.org/wiki/Ernst-G%C3%BCnther_Baade,True,medium,MG BAADE,10,10,10,10.0,10.0,1943,1944
+Q663376,Pyotr Saltykov,https://www.wikidata.org/wiki/Q663376,Q663376,https://en.wikipedia.org/wiki/Pyotr_Saltykov,True,high,SALTYKOV,1,1,1,1.0,1.0,1759,1759
+Q665616,Troy H. Middleton,https://www.wikidata.org/wiki/Q665616,Q665616,https://en.wikipedia.org/wiki/Troy_H._Middleton,True,high,MG MIDDLETON,5,5,5,5.0,5.0,1943,1943
+Q66693,Hermann Prieß,https://www.wikidata.org/wiki/Q66693,Q66693,https://en.wikipedia.org/wiki/Hermann_Priess,True,high,LG PRIESS,2,1,1,2.0,1.0,1944,1944
+Q67153718,William W. Eagles,https://www.wikidata.org/wiki/Q67153718,Q67153718,https://en.wikipedia.org/wiki/William_W._Eagles,True,high,MG EAGLES,6,6,6,6.0,6.0,1944,1944
+Q67160,Max von Hausen,https://www.wikidata.org/wiki/Q67160,Q67160,https://en.wikipedia.org/wiki/Max_von_Hausen,True,high,GEN HAUSEN,2,2,2,2.0,2.0,1914,1915
+Q67186,Hugo Kraas,https://www.wikidata.org/wiki/Q67186,Q67186,https://en.wikipedia.org/wiki/Hugo_Kraas,True,high,COL KRAAS,2,2,2,2.0,2.0,1944,1944
+Q67427,Walter Fries,https://www.wikidata.org/wiki/Q67427,Q67427,https://en.wikipedia.org/wiki/Walter_Fries,True,high,MG FRIES,1,1,1,1.0,1.0,1944,1944
+Q679286,George Pomeroy Colley,https://www.wikidata.org/wiki/Q679286,Q679286,https://en.wikipedia.org/wiki/George_Colley_(British_Army_officer),True,high,COLLEY,1,1,1,1.0,1.0,1881,1881
+Q6793045,Maurice Edwin Shearer,https://www.wikidata.org/wiki/Q6793045,Q6793045,https://en.wikipedia.org/wiki/Maurice_E._Shearer,True,medium,MAJ SHEARER,3,3,3,3.0,3.0,1918,1918
+Q68452,Kurt von der Chevallerie,https://www.wikidata.org/wiki/Q68452,Q68452,https://en.wikipedia.org/wiki/Kurt_von_der_Chevallerie,True,high,GEN CHEVALLERIE,2,2,2,2.0,2.0,1944,1944
+Q686601,Alexander von Bournonville,https://www.wikidata.org/wiki/Q686601,Q686601,https://en.wikipedia.org/wiki/Alexander_von_Bournonville,True,high,BOURNONVILLE,2,2,2,2.0,2.0,1674,1675
+Q68771,Prince Josias of Coburg,https://www.wikidata.org/wiki/Q68771,Q68771,https://en.wikipedia.org/wiki/Prince_Josias_of_Saxe-Coburg-Saalfeld,True,high,SAXE-COBURG,3,3,3,3.0,3.0,1793,1794
+Q692434,"Francis Rawdon-Hastings, 1st Marquess of Hastings",https://www.wikidata.org/wiki/Q692434,Q692434,"https://en.wikipedia.org/wiki/Francis_Rawdon-Hastings,_1st_Marquess_of_Hastings",True,high,RAWDON,1,1,1,1.0,1.0,1781,1781
+Q693082,Friedrich Köchling,https://www.wikidata.org/wiki/Q693082,Q693082,https://en.wikipedia.org/wiki/Friedrich_K%C3%B6chling,True,high,GEN KOECHLING,1,1,1,1.0,1.0,1944,1944
+Q695234,"Charles Bonaventure de Longueval, Count of Bucquoy",https://www.wikidata.org/wiki/Q695234,Q695234,"https://en.wikipedia.org/wiki/Charles_Bonaventure_de_Longueval,_2nd_Count_of_Bucquoy",True,high,BUCQUOI,1,1,1,1.0,1.0,1620,1620
+Q6956673,Yona Efrat,https://www.wikidata.org/wiki/Q6956673,Q6956673,https://en.wikipedia.org/wiki/Yona_Efrat,True,high,COL EFRAT,1,1,1,1.0,1.0,1967,1967
+Q695929,"Victor-François, 2nd duc de Broglie",https://www.wikidata.org/wiki/Q695929,Q695929,"https://en.wikipedia.org/wiki/Victor_Fran%C3%A7ois_de_Broglie,_2nd_Duke_of_Broglie",True,high,BROGLIE,1,1,1,1.0,1.0,1759,1759
+Q69630,Fritz-Hubert Gräser,https://www.wikidata.org/wiki/Q69630,Q69630,https://en.wikipedia.org/wiki/Fritz-Hubert_Gr%C3%A4ser,True,high,LG GRAESER,6,6,6,6.0,6.0,1944,1944
+Q696782,"Frederick Louis, Prince of Hohenlohe-Ingelfingen",https://www.wikidata.org/wiki/Q696782,Q696782,"https://en.wikipedia.org/wiki/Friedrich_Ludwig,_Prince_of_Hohenlohe-Ingelfingen",True,medium,HOHENLOHE,1,1,1,1.0,1.0,1806,1806
+Q698020,Ferenc Gyulay,https://www.wikidata.org/wiki/Q698020,Q698020,https://en.wikipedia.org/wiki/Ferenc_Gyulay,True,high,GYULAI,1,1,1,1.0,1.0,1859,1859
+Q6993894,Dan Laner,https://www.wikidata.org/wiki/Q6993894,Q6993894,https://en.wikipedia.org/wiki/Dan_Laner,True,high,MG LANER,6,6,6,6.0,6.0,1973,1973
+Q699617,Ian Hamilton,https://www.wikidata.org/wiki/Q699617,Q699617,https://en.wikipedia.org/wiki/Ian_Hamilton_(British_Army_officer),True,high,GEN HAMILTON,1,1,1,1.0,1.0,1915,1915
+Q7035541,Nikola Ivanov,https://www.wikidata.org/wiki/Q7035541,Q7035541,https://en.wikipedia.org/wiki/Nikola_Ivanov,True,high,GEN IVANHOFF,1,1,1,1.0,1.0,1913,1913
+Q70534,Fedor von Bock,https://www.wikidata.org/wiki/Q70534,Q70534,https://en.wikipedia.org/wiki/Fedor_von_Bock,True,high,FM VON BOCK,2,2,2,2.0,2.0,1941,1941
+Q70536,Walter Model,https://www.wikidata.org/wiki/Q70536,Q70536,https://en.wikipedia.org/wiki/Walter_Model,True,high,GEN MODEL,1,1,1,1.0,1.0,1942,1942
+Q7053771,Kalman Magen,https://www.wikidata.org/wiki/Q7053771,Q7053771,,True,high,BG MAGEN,2,2,2,2.0,2.0,1973,1973
+Q70560,Heinz Guderian,https://www.wikidata.org/wiki/Q70560,Q70560,https://en.wikipedia.org/wiki/Heinz_Guderian,True,high,GEN GUDERIAN,1,1,1,1.0,1.0,1940,1940
+Q707558,Irvin McDowell,https://www.wikidata.org/wiki/Q707558,Q707558,https://en.wikipedia.org/wiki/Irvin_McDowell,True,high,MACDOWELL,1,1,1,1.0,1.0,1861,1861
+Q70885,Frederick Augustus Rutowsky,https://www.wikidata.org/wiki/Q70885,Q70885,https://en.wikipedia.org/wiki/Frederick_Augustus_Rutowsky,True,high,RUTKOWSKI,1,1,1,1.0,1.0,1745,1745
+Q71119,Alfred Schlemm,https://www.wikidata.org/wiki/Q71119,Q71119,https://en.wikipedia.org/wiki/Alfred_Schlemm,True,medium,GEN SCHLEMM,1,1,1,1.0,1.0,1944,1944
+Q711378,John Moore,https://www.wikidata.org/wiki/Q711378,Q711378,https://en.wikipedia.org/wiki/John_Moore_(British_Army_officer),True,high,MOORE,1,1,1,1.0,1.0,1809,1809
+Q714106,Nathaniel P. Banks,https://www.wikidata.org/wiki/Q714106,Q714106,https://en.wikipedia.org/wiki/Nathaniel_P._Banks,True,high,BANKS,2,2,2,2.0,2.0,1862,1862
+Q715652,Murad Bey,https://www.wikidata.org/wiki/Q715652,Q715652,https://en.wikipedia.org/wiki/Murad_Bey,True,high,MURAD BEY,1,1,1,1.0,1.0,1798,1798
+Q716991,Terry de la Mesa Allen,https://www.wikidata.org/wiki/Q716991,Q716991,https://en.wikipedia.org/wiki/Terry_de_la_Mesa_Allen_Sr.,True,high,MG ALLEN,1,1,1,1.0,1.0,1943,1943
+Q71718,Walther Lucht,https://www.wikidata.org/wiki/Q71718,Q71718,https://en.wikipedia.org/wiki/Walther_Lucht,True,high,GEN LUCHT,1,1,1,1.0,1.0,1944,1944
+Q7183649,Philip Gregson-Ellis,https://www.wikidata.org/wiki/Q7183649,Q7183649,https://en.wikipedia.org/wiki/Philip_Gregson-Ellis,True,high,MG GREGSON-ELLIS,2,2,2,2.0,2.0,1944,1944
+Q72350,Friedrich August von Finck,https://www.wikidata.org/wiki/Q72350,Q72350,https://en.wikipedia.org/wiki/Friedrich_August_von_Finck,True,high,FINCK,1,1,1,1.0,1.0,1759,1759
+Q724339,Don Carlos Buell,https://www.wikidata.org/wiki/Q724339,Q724339,https://en.wikipedia.org/wiki/Don_Carlos_Buell,True,high,BUELL,1,1,1,1.0,1.0,1862,1862
+Q725621,Charles Lanrezac,https://www.wikidata.org/wiki/Q725621,Q725621,https://en.wikipedia.org/wiki/Charles_Lanrezac,True,high,GEN LANREZAC,2,2,2,2.0,2.0,1914,1914
+Q726293,Redvers Buller,https://www.wikidata.org/wiki/Q726293,Q726293,https://en.wikipedia.org/wiki/Redvers_Buller,True,high,BULLER,2,2,2,2.0,2.0,1899,1900
+Q731456,John C. Pemberton,https://www.wikidata.org/wiki/Q731456,Q731456,https://en.wikipedia.org/wiki/John_C._Pemberton,True,high,PEMBERTON,1,1,1,1.0,1.0,1863,1863
+Q733360,Oreste Baratieri,https://www.wikidata.org/wiki/Q733360,Q733360,https://en.wikipedia.org/wiki/Oreste_Baratieri,True,high,BARATIERI,1,1,1,1.0,1.0,1896,1896
+Q73384,Friedrich Sixt von Armin,https://www.wikidata.org/wiki/Q73384,Q73384,https://en.wikipedia.org/wiki/Friedrich_Sixt_von_Armin,True,high,GEN ARNIM,2,2,2,2.0,2.0,1917,1917
+Q73402,Max von Boehn,https://www.wikidata.org/wiki/Q73402,Q73402,https://en.wikipedia.org/wiki/Max_von_Boehn_(general),True,high,GENS BOEHN,1,1,1,0.5,0.5,1917,1917
+Q73415,Ludwig von Falkenhausen,https://www.wikidata.org/wiki/Q73415,Q73415,https://en.wikipedia.org/wiki/Ludwig_von_Falkenhausen,True,high,GEN FALKENHAUSEN,1,1,1,1.0,1.0,1917,1917
+Q7365168,Ronald Penney,https://www.wikidata.org/wiki/Q7365168,Q7365168,https://en.wikipedia.org/wiki/Ronald_Penney,True,high,MG PENNEY,8,8,8,8.0,8.0,1944,1944
+Q7377322,Rudolf Sieckenius,https://www.wikidata.org/wiki/Q7377322,Q7377322,https://en.wikipedia.org/wiki/Rudolf_Sieckenius,True,high,MG SICKENIUS; MG SIKENIUS,5,5,5,5.0,5.0,1943,1943
+Q740330,George Henry Thomas,https://www.wikidata.org/wiki/Q740330,Q740330,https://en.wikipedia.org/wiki/George_Henry_Thomas,True,high,THOMAS,3,3,3,3.0,3.0,1862,1864
+Q76431173,Robert Stack,https://www.wikidata.org/wiki/Q76431173,Q76431173,,True,medium,COL STACK,1,1,1,1.0,1.0,1943,1943
+Q76454,Ludwig Freiherr von und zu der Tann-Rathsamhausen,https://www.wikidata.org/wiki/Q76454,Q76454,https://en.wikipedia.org/wiki/Ludwig_Freiherr_von_und_zu_der_Tann-Rathsamhausen,True,high,VON DER TANN,1,1,1,1.0,1.0,1870,1870
+Q76723,Maurice de Saxe,https://www.wikidata.org/wiki/Q76723,Q76723,https://en.wikipedia.org/wiki/Maurice_de_Saxe,True,high,SAXE,1,1,1,1.0,1.0,1745,1745
+Q768816,Norman Cota,https://www.wikidata.org/wiki/Q768816,Q768816,https://en.wikipedia.org/wiki/Norman_Cota,True,high,MG COTA,1,1,1,1.0,1.0,1944,1944
+Q76909,August von Mackensen,https://www.wikidata.org/wiki/Q76909,Q76909,https://en.wikipedia.org/wiki/August_von_Mackensen,True,high,GEN MACKENSEN,2,2,2,2.0,2.0,1914,1915
+Q76930,Prince Rupert of the Rhine,https://www.wikidata.org/wiki/Q76930,Q76930,https://en.wikipedia.org/wiki/Prince_Rupert_of_the_Rhine,True,high,RUPERT,1,1,1,1.0,1.0,1644,1644
+Q7721,Napoleon III,https://www.wikidata.org/wiki/Q7721,Q7721,https://en.wikipedia.org/wiki/Napoleon_III,True,high,NAPOLEON III,2,2,2,2.0,2.0,1859,1859
+Q7726,Joseph Bonaparte,https://www.wikidata.org/wiki/Q7726,Q7726,https://en.wikipedia.org/wiki/Joseph_Bonaparte,True,high,JOSEPH BONAPARTE,2,2,2,1.5,1.5,1809,1813
+Q77414,Fritz von Below,https://www.wikidata.org/wiki/Q77414,Q77414,https://en.wikipedia.org/wiki/Fritz_von_Below,True,high; medium,BELOW; GEN BELOW,5,2,2,4.5,1.5,1916,1917
+Q78160,Hans von Gronau,https://www.wikidata.org/wiki/Q78160,Q78160,https://en.wikipedia.org/wiki/Hans_von_Gronau,True,high,GEN GRONAU,1,1,1,1.0,1.0,1914,1914
+Q78305,Melchior von Hatzfeldt,https://www.wikidata.org/wiki/Q78305,Q78305,https://en.wikipedia.org/wiki/Melchior_von_Hatzfeldt,True,high,HATZFELD,2,2,2,1.5,1.5,1636,1645
+Q78521,Franz Conrad von Hötzendorf,https://www.wikidata.org/wiki/Q78521,Q78521,https://en.wikipedia.org/wiki/Franz_Conrad_von_H%C3%B6tzendorf,True,medium,GEN CONRAD,5,5,5,5.0,5.0,1914,1917
+Q78563,Ludwig von Benedek,https://www.wikidata.org/wiki/Q78563,Q78563,https://en.wikipedia.org/wiki/Ludwig_von_Benedek,True,high,BENEDEK,1,1,1,1.0,1.0,1866,1866
+Q78578,Archduke Eugen of Austria,https://www.wikidata.org/wiki/Q78578,Q78578,https://en.wikipedia.org/wiki/Archduke_Eugen_of_Austria,True,high,ARCHDUKE EUGENE,1,1,1,1.0,1.0,1918,1918
+Q78691,Dagobert Sigmund von Wurmser,https://www.wikidata.org/wiki/Q78691,Q78691,https://en.wikipedia.org/wiki/Dagobert_Sigmund_von_Wurmser,True,high,WURMSER,1,1,1,1.0,1.0,1796,1796
+Q78695,Paul Kray,https://www.wikidata.org/wiki/Q78695,Q78695,https://en.wikipedia.org/wiki/Paul_Kray,True,high,KRAY,1,1,1,1.0,1.0,1800,1800
+Q78781,Viktor Dankl von Krasnik,https://www.wikidata.org/wiki/Q78781,Q78781,https://en.wikipedia.org/wiki/Viktor_Dankl_von_Krasnik,True,high,GEN DANKL,1,1,1,1.0,1.0,1914,1914
+Q78790,Moritz von Auffenberg,https://www.wikidata.org/wiki/Q78790,Q78790,https://en.wikipedia.org/wiki/Moritz_von_Auffenberg,True,high,GEN AUFFENBERG,1,1,1,1.0,1.0,1914,1914
+Q791344,Avraham Yoffe,https://www.wikidata.org/wiki/Q791344,Q791344,https://en.wikipedia.org/wiki/Avraham_Yoffe,True,high,BG YOFFE,4,4,4,4.0,4.0,1967,1967
+Q8017877,William Ruthven Smith,https://www.wikidata.org/wiki/Q8017877,Q8017877,https://en.wikipedia.org/wiki/William_Ruthven_Smith,True,medium,MG SMITH,1,1,1,1.0,1.0,1918,1918
+Q8029779,Wolf-Günther Trierenberg,https://www.wikidata.org/wiki/Q8029779,Q8029779,https://en.wikipedia.org/wiki/Wolf-G%C3%BCnther_Trierenberg,True,high,LG TRIERENBERG,1,0,0,1.0,0.0,1943,1943
+Q81042,Michel-Joseph Maunoury,https://www.wikidata.org/wiki/Q81042,Q81042,https://en.wikipedia.org/wiki/Michel-Joseph_Maunoury,True,high,GEN MAUNOURY; GEN MOUNOURY,2,2,2,2.0,2.0,1914,1914
+Q81184,Émile Fayolle,https://www.wikidata.org/wiki/Q81184,Q81184,https://en.wikipedia.org/wiki/%C3%89mile_Fayolle,True,high,GEN FAYOLLE,1,1,1,0.5,0.5,1916,1916
+Q81506,Charles I of England,https://www.wikidata.org/wiki/Q81506,Q81506,https://en.wikipedia.org/wiki/Charles_I_of_England,True,high,CHARLES I,3,3,3,3.0,3.0,1642,1645
+Q81518,François Achille Bazaine,https://www.wikidata.org/wiki/Q81518,Q81518,https://en.wikipedia.org/wiki/Fran%C3%A7ois_Achille_Bazaine,True,high,BAZAINE,2,2,2,2.0,2.0,1870,1870
+Q817488,Benjamin Franklin Butler,https://www.wikidata.org/wiki/Q817488,Q817488,https://en.wikipedia.org/wiki/Benjamin_Butler,True,high,BUTLER,1,1,1,1.0,1.0,1864,1864
+Q821183,Leland Hobbs,https://www.wikidata.org/wiki/Q821183,Q821183,https://en.wikipedia.org/wiki/Leland_Hobbs,True,high,MG HOBBS,1,1,1,1.0,1.0,1944,1944
+Q836183,Waldemar von Wrangel,https://www.wikidata.org/wiki/Q836183,Q836183,https://en.wikipedia.org/wiki/Waldemar_von_Wrangel,True,high,WRANGEL,1,1,1,1.0,1.0,1675,1675
+Q84201,"Archduke Charles, Duke of Teschen",https://www.wikidata.org/wiki/Q84201,Q84201,"https://en.wikipedia.org/wiki/Archduke_Charles,_Duke_of_Teschen",True,high,ARCHDUKE CHARLES,7,7,7,7.0,7.0,1796,1809
+Q8479,Peter the Great,https://www.wikidata.org/wiki/Q8479,Q8479,https://en.wikipedia.org/wiki/Peter_the_Great,True,high,PETER THE GREAT,1,1,1,1.0,1.0,1709,1709
+Q855,Joseph Stalin,https://www.wikidata.org/wiki/Q855,Q855,https://en.wikipedia.org/wiki/Joseph_Stalin,True,medium,MARSHAL STALIN,2,2,2,2.0,2.0,1941,1941
+Q8605,Simón Bolívar,https://www.wikidata.org/wiki/Q8605,Q8605,https://en.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar,True,high,BOLIVAR,4,4,4,4.0,4.0,1819,1824
+Q875270,Johann Rall,https://www.wikidata.org/wiki/Q875270,Q875270,https://en.wikipedia.org/wiki/Johann_Rall,True,high,RALL,1,1,1,1.0,1.0,1776,1776
+Q885,Józef Piłsudski,https://www.wikidata.org/wiki/Q885,Q885,https://en.wikipedia.org/wiki/J%C3%B3zef_Pi%C5%82sudski,True,high,PILSUDSKI,2,2,2,2.0,2.0,1920,1920
+Q887218,Edwin Vose Sumner,https://www.wikidata.org/wiki/Q887218,Q887218,https://en.wikipedia.org/wiki/Edwin_Vose_Sumner,True,high,SUMNER,1,1,1,0.3333333333333333,0.3333333333333333,1862,1862
+Q887944,Mikhail Zasulich,https://www.wikidata.org/wiki/Q887944,Q887944,https://en.wikipedia.org/wiki/Mikhail_Zasulich,True,high,ZASULICH,1,1,1,1.0,1.0,1904,1904
+Q892818,"John Graham, 1st Viscount Dundee",https://www.wikidata.org/wiki/Q892818,Q892818,"https://en.wikipedia.org/wiki/John_Graham,_1st_Viscount_Dundee",True,high,DUNDEE,1,1,1,1.0,1.0,1689,1689
+Q896755,Josias von Rantzou,https://www.wikidata.org/wiki/Q896755,Q896755,https://en.wikipedia.org/wiki/Josias_von_Rantzau,True,high,RANTZAU,1,1,1,1.0,1.0,1643,1643
+Q92327,Gustav Heistermann von Ziehlberg,https://www.wikidata.org/wiki/Q92327,Q92327,https://en.wikipedia.org/wiki/Gustav_Heistermann_von_Ziehlberg,True,low,MG ZIEHLBERG,3,3,3,3.0,3.0,1944,1944
+Q923522,James Shields,https://www.wikidata.org/wiki/Q923522,Q923522,"https://en.wikipedia.org/wiki/James_Shields_(politician,_born_1806)",True,high,SHIELDS,1,1,1,1.0,1.0,1862,1862
+Q930250,Karl Bülowius,https://www.wikidata.org/wiki/Q930250,Q930250,https://en.wikipedia.org/wiki/Karl_B%C3%BClowius,True,medium,LG BULOVIUS,1,1,1,1.0,1.0,1943,1943
+Q93363,Svetozar Boroević,https://www.wikidata.org/wiki/Q93363,Q93363,https://en.wikipedia.org/wiki/Svetozar_Boroevi%C4%87,True,high,GEN BOROJEVIC,8,8,8,8.0,8.0,1915,1917
+Q93364,Oskar Potiorek,https://www.wikidata.org/wiki/Q93364,Q93364,https://en.wikipedia.org/wiki/Oskar_Potiorek,True,high,GEN POTIAREK; GEN POTIOREK,2,2,2,2.0,2.0,1914,1914
+Q93365,Leopold Joseph von Daun,https://www.wikidata.org/wiki/Q93365,Q93365,https://en.wikipedia.org/wiki/Leopold_Joseph_von_Daun,True,high,DAUN,5,5,5,4.5,4.5,1757,1760
+Q93427,Archduke John of Austria,https://www.wikidata.org/wiki/Q93427,Q93427,https://en.wikipedia.org/wiki/Archduke_John_of_Austria,True,high,ARCHDUKE JOHN; JOHN,2,2,2,2.0,2.0,1800,1809
+Q940480,Gaston Billotte,https://www.wikidata.org/wiki/Q940480,Q940480,https://en.wikipedia.org/wiki/Gaston_Billotte,True,medium,GEN BILLOTTE,1,1,1,1.0,1.0,1940,1940
+Q94532747,Robert W. Hasbrouck,https://www.wikidata.org/wiki/Q94532747,Q94532747,https://en.wikipedia.org/wiki/Robert_W._Hasbrouck,True,medium,BG HASBROUCK,1,1,1,1.0,1.0,1944,1944
+Q95191,Friedrich Freiherr von Broich,https://www.wikidata.org/wiki/Q95191,Q95191,https://en.wikipedia.org/wiki/Friedrich_Freiherr_von_Broich,True,high; medium,COL BROICH; GEN BROICH,2,2,2,2.0,2.0,1942,1943
+Q953245,Nikolai Lyashchenko,https://www.wikidata.org/wiki/Q953245,Q953245,https://en.wikipedia.org/wiki/Nikolai_Lyashchenko,True,high,GEN LYASHCHENKO,2,2,2,2.0,2.0,1945,1945
+Q958348,"Henry Rawlinson, 1st Baron Rawlinson",https://www.wikidata.org/wiki/Q958348,Q958348,"https://en.wikipedia.org/wiki/Henry_Rawlinson,_1st_Baron_Rawlinson",True,high,GEN RAWLINSON,3,1,1,2.5,0.5,1916,1916
+Q958368,Avigdor Ben-Gal,https://www.wikidata.org/wiki/Q958368,Q958368,https://en.wikipedia.org/wiki/Avigdor_Ben-Gal,True,high,COL BEN GAL,3,3,3,3.0,3.0,1973,1973
+Q968012,Oku Yasukata,https://www.wikidata.org/wiki/Q968012,Q968012,https://en.wikipedia.org/wiki/Oku_Yasukata,True,high,OKU,1,1,1,1.0,1.0,1904,1904
+Q96893,Eberhard Rodt,https://www.wikidata.org/wiki/Q96893,Q96893,https://en.wikipedia.org/wiki/Eberhard_Rodt,True,high; medium,GEN RODT; MG RODT,14,14,14,14.0,14.0,1943,1944
+Q979180,"James Graham, 1st Marquess of Montrose",https://www.wikidata.org/wiki/Q979180,Q979180,"https://en.wikipedia.org/wiki/James_Graham,_1st_Marquess_of_Montrose",True,high,MONTROSE,2,2,2,2.0,2.0,1644,1644
+Q982721,Sakallı Nureddin Paşa,https://www.wikidata.org/wiki/Q982721,Q982721,https://en.wikipedia.org/wiki/Nureddin_Pasha,True,high; medium,NUR-UD-DIN PASHA,3,3,3,3.0,3.0,1915,1917
+Q996047,John Schofield,https://www.wikidata.org/wiki/Q996047,Q996047,https://en.wikipedia.org/wiki/John_Schofield,True,high,SCHOFIELD,1,1,1,1.0,1.0,1864,1864
+unlinked_abrash,Abrash,,,,False,,BG ABRASH,2,2,2,2.0,2.0,1973,1973
+unlinked_adams,Adams,,,,False,,LCOL ADAMS,1,1,1,1.0,1.0,1918,1918
+unlinked_amir,Amir,,,,False,,COL AMIR,2,2,2,2.0,2.0,1967,1967
+unlinked_aoyanagi,Aoyanagi,,,,False,,LCOL AOYANAGI,2,2,2,2.0,2.0,1945,1945
+unlinked_arnold,Arnold,,,,False,,LCOL ARNOLD,1,0,0,1.0,0.0,1918,1918
+unlinked_ata_al,Ata Al,,,,False,,BG ATA AL,1,1,1,1.0,1.0,1967,1967
+unlinked_babcock,Babcock,,,,False,,COL BABCOCK,1,1,1,1.0,1.0,1918,1918
+unlinked_baron_von_toll,Baron Von Toll,,,,False,,BARON VON TOLL,1,0,0,1.0,0.0,1918,1918
+unlinked_berakdar,Berakdar,,,,False,,BG BERAKDAR,1,1,1,1.0,1.0,1973,1973
+unlinked_berry,Berry,,,,False,,MAJ BERRY,1,1,1,1.0,1.0,1918,1918
+unlinked_birks,Birks,,,,False,,COL BIRKS,1,0,0,1.0,0.0,1944,1944
+unlinked_bischoff,Bischoff,,,,False,,MAJ BISCHOFF,1,1,1,1.0,1.0,1918,1918
+unlinked_boos,Boos,,,,False,,COL BOOS,1,1,1,1.0,1.0,1944,1944
+unlinked_bourquin,Bourquin,,,,False,,LG BOURQUIN,1,1,1,1.0,1.0,1944,1944
+unlinked_bouton,Bouton,,,,False,,MAJ BOUTON,1,0,0,1.0,0.0,1918,1918
+unlinked_brown,Brown,,,,False,,COL BROWN,1,1,1,1.0,1.0,1944,1944
+unlinked_bruns,Bruns,,,,False,,MAJ BRUNS,1,0,0,1.0,0.0,1918,1918
+unlinked_buchholtz,Buchholtz,,,,False,,COL BUCHHOLTZ,1,1,1,1.0,1.0,1918,1918
+unlinked_bykov,Bykov,,,,False,,MAJ BYKOV,1,1,1,1.0,1.0,1939,1939
+unlinked_carl,Carl,,,,False,,COL CARL,1,1,1,1.0,1.0,1918,1918
+unlinked_cavender,Cavender,,,,False,,COL CAVENDER,1,1,1,1.0,1.0,1944,1944
+unlinked_coppock,Coppock,,,,False,,LCOL COPPOCK,1,0,0,1.0,0.0,1918,1918
+unlinked_deschenneux,Deschenneux,,,,False,,COL DESCHENNEUX,1,1,1,1.0,1.0,1944,1944
+unlinked_devine,Devine,,,,False,,COL DEVINE,1,1,1,1.0,1.0,1944,1944
+unlinked_doerstling,Doerstling,,,,False,,MAJ DOERSTLING,2,0,0,2.0,0.0,1918,1918
+unlinked_dulaney,Dulaney,,,,False,,COL DULANEY,1,1,1,1.0,1.0,1944,1944
+unlinked_el_khalidi,El Khalidi,,,,False,,LCOL EL KHALIDI,4,4,4,4.0,4.0,1967,1967
+unlinked_el_majali,El Majali,,,,False,,BG EL MAJALI,1,1,1,1.0,1.0,1973,1973
+unlinked_elliot,Elliot,,,,False,,MAJ ELLIOT,1,0,0,1.0,0.0,1918,1918
+unlinked_erickson,Erickson,,,,False,,COL ERICKSON,2,0,0,2.0,0.0,1918,1918
+unlinked_frederichs,Frederichs,,,,False,,COL FREDERICHS,1,1,1,1.0,1.0,1918,1918
+unlinked_gackenholz,Gackenholz,,,,False,,CPT GACKENHOLZ,1,0,0,1.0,0.0,1918,1918
+unlinked_gerlach,Gerlach,,,,False,,CPT GERLACH,1,0,0,1.0,0.0,1918,1918
+unlinked_ghoul,Ghoul,,,,False,,MG GHOUL,2,2,2,2.0,2.0,1967,1967
+unlinked_grothe,Grothe,,,,False,,MAJ GROTHE,1,1,1,1.0,1.0,1918,1918
+unlinked_grundell,Grundell,,,,False,,MAJ GRUNDELL,1,0,0,1.0,0.0,1918,1918
+unlinked_hanstein,Hanstein,,,,False,,GEN HANSTEIN,1,0,0,1.0,0.0,1918,1918
+unlinked_harrel,Harrel,,,,False,,COL HARREL,1,0,0,1.0,0.0,1918,1918
+unlinked_hartlieb,Hartlieb,,,,False,,MAJ HARTLIEB,3,3,3,3.0,3.0,1918,1918
+unlinked_hasni,Hasni,,,,False,,MG HASNI,1,1,1,1.0,1.0,1967,1967
+unlinked_hassan,Hassan,,,,False,,MG HASSAN,1,1,1,1.0,1.0,1967,1967
+unlinked_hunt,Hunt,,,,False,,COL HUNT,3,0,0,3.0,0.0,1918,1918
+unlinked_hussein_pasha,Hussein Pasha,,,,False,,HUSSEIN PASHA,1,1,1,1.0,1.0,1673,1673
+unlinked_ihlenfeld,Ihlenfeld,,,,False,,LCOL IHLENFELD,1,0,0,1.0,0.0,1918,1918
+unlinked_johnson,Johnson,,,,False,,COL JOHNSON,1,0,0,1.0,0.0,1944,1944
+unlinked_juhni,Juhni,,,,False,,COL JUHNI,2,2,2,2.0,2.0,1973,1973
+unlinked_kaesbach,Kaesbach,,,,False,,CPT KAESBACH,1,0,0,1.0,0.0,1918,1918
+unlinked_kammerer,Kammerer,,,,False,,COL KAMMERER,1,1,1,1.0,1.0,1944,1944
+unlinked_kara_said_pasha,Kara Said Pasha,,,,False,,KARA SAID PASHA,1,1,1,1.0,1.0,1912,1912
+unlinked_karlberg,Karlberg,,,,False,,CPT KARLBERG,2,2,2,2.0,2.0,1918,1918
+unlinked_krause,Krause,,,,False,,MAJ KRAUSE,1,0,0,1.0,0.0,1918,1918
+unlinked_lafta,Lafta,,,,False,,BG LAFTA,2,2,2,2.0,2.0,1973,1973
+unlinked_martin,Martin,,,,False,,COL MARTIN,2,2,2,2.0,2.0,1944,1944
+unlinked_mavumengwana,Mavumengwana,,,,False,,MAVUMENGWANA,1,1,1,0.5,0.5,1879,1879
+unlinked_mcquillion,Mcquillion,,,,False,,BG MCQUILLION,1,1,1,1.0,1.0,1943,1943
+unlinked_naguib,Naguib,,,,False,,MG NAGUIB,1,1,1,1.0,1.0,1967,1967
+unlinked_nasser,Nasser,,,,False,,MG NASSER,2,2,2,2.0,2.0,1967,1967
+unlinked_nelson,Nelson,,,,False,,COL NELSON,1,1,1,1.0,1.0,1944,1944
+unlinked_otto,Otto,,,,False,,COL OTTO,1,0,0,1.0,0.0,1918,1918
+unlinked_peterson,Peterson,,,,False,,COL PETERSON,1,1,1,1.0,1.0,1944,1944
+unlinked_plehwe,Plehwe,,,,False,,MAJ PLEHWE,1,0,0,1.0,0.0,1918,1918
+unlinked_ram,Ram,,,,False,,COL RAM,2,2,2,2.0,2.0,1967,1967
+unlinked_reid,Reid,,,,False,,COL REID,1,1,1,1.0,1.0,1944,1944
+unlinked_rotenbucher,Rotenbucher,,,,False,,LCOL ROTENBUCHER,1,1,1,1.0,1.0,1918,1918
+unlinked_schonstadt,Schonstadt,,,,False,,COL SCHONSTADT,1,0,0,1.0,0.0,1918,1918
+unlinked_seely,Seely,,,,False,,COL SEELY,1,1,1,1.0,1.0,1944,1944
+unlinked_selichi,Selichi,,,,False,,GEN SELICHI,1,1,1,1.0,1.0,1945,1945
+unlinked_smith,Smith,,,,False,,COL SMITH,1,1,1,1.0,1.0,1918,1918
+unlinked_soliman,Soliman,,,,False,,MG SOLIMAN,2,2,2,2.0,2.0,1967,1967
+unlinked_stark,Stark,,,,False,,COL STARK,1,1,1,1.0,1.0,1943,1943
+unlinked_stengel,Stengel,,,,False,,COL STENGEL,1,1,1,1.0,1.0,1918,1918
+unlinked_stockmar,Stockmar,,,,False,,CPT STOCKMAR,1,1,1,1.0,1.0,1918,1918
+unlinked_tayan,Tayan,,,,False,,BG TAYAN,1,1,1,1.0,1.0,1967,1967
+unlinked_tuttle,Tuttle,,,,False,,COL TUTTLE,1,1,1,1.0,1.0,1944,1944
+unlinked_upton,Upton,,,,False,,COL UPTON,1,1,1,1.0,1.0,1918,1918
+unlinked_waddill,Waddill,,,,False,,MAJ WADDILL,1,1,1,1.0,1.0,1918,1918
+unlinked_webendoerfer,Webendoerfer,,,,False,,MAJ WEBENDOERFER,1,0,0,1.0,0.0,1918,1918
+unlinked_wise,Wise,,,,False,,MAJ WISE,2,2,2,2.0,2.0,1918,1918
+unlinked_wyatt,Wyatt,,,,False,,COL WYATT,2,2,2,2.0,2.0,1944,1944
+unlinked_yoshida,Yoshida,,,,False,,LCOL YOSHIDA,3,3,3,3.0,3.0,1945,1945
+unlinked_zalizyuk,Zalizyuk,,,,False,,MG ZALIZYUK,1,1,1,1.0,1.0,1945,1945

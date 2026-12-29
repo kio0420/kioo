@@ -1,0 +1,141 @@
+{
+  "commander_id": "Q527156",
+  "name_en": "Alexei Kuropatkin",
+  "name_zh": "亞歷克塞·庫羅帕特金",
+  "birth_year": 1848,
+  "death_year": 1925,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "俄羅斯帝國",
+    "俄國臨時政府（1917年短暫效忠）"
+  ],
+  "allegiance_source_id": "S2",
+  "region_group": "Europe / Eurasia",
+  "command_level_note": "戰區軍團最高統帥兼帝國陸軍大臣（日俄戰爭俄國滿洲軍總司令官、步兵上將）",
+  "military_education": {
+    "summary": "聖彼得堡第一軍校預備團（Cadet Corps）、巴甫洛夫斯克軍事學校（Pavel Military School，1864年入伍）；1871–1874年就讀尼古拉耶夫參謀學院（Nicholas General Staff Academy，首席畢業），隨後赴柏林、巴黎及法屬阿爾及利亞研習軍事。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "第1突厥斯坦步兵營軍官、布哈拉／撒馬爾罕／浩罕遠征參戰軍官；第16步兵師參謀長（1877–1878俄土戰爭）；突厥斯坦狙擊步兵旅旅長（1879–1883，參與格奧克捷佩戰役）",
+      "period": "1866–1883",
+      "source_id": "S2"
+    },
+    {
+      "title": "外裡海省（Transcaspian Region）省長暨軍區司令官（駐阿什哈巴德；1890年晉中將）",
+      "period": "1890–1898",
+      "source_id": "S2"
+    },
+    {
+      "title": "俄羅斯帝國陸軍大臣（1900年晉步兵上將、1902年任侍從上將）",
+      "period": "1898–1904",
+      "source_id": "S1"
+    },
+    {
+      "title": "俄國滿洲軍／遠東陸軍總司令官（日俄戰爭，奉天戰敗後降任第1滿洲軍團司令官）",
+      "period": "1904–1905",
+      "source_id": "S2"
+    },
+    {
+      "title": "俄羅斯帝國國務會議成員（1906；1907年退隱鄉間著書）",
+      "period": "1906–1907",
+      "source_id": "S2"
+    },
+    {
+      "title": "擲彈兵軍軍長（1915.10）、第5軍團司令（1916.01）、北方面軍總司令（1916.02–07，一次大戰東線）",
+      "period": "1915–1916",
+      "source_id": "S2"
+    },
+    {
+      "title": "突厥斯坦總督兼突厥斯坦軍區司令、七河哥薩克阿塔曼（鎮壓1916年中亞起義；1917年二月革命後短暫獲臨時政府留任旋即遭塔什干蘇維埃逮捕押回彼得格勒）",
+      "period": "1916–1917",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "從政",
+      "退役",
+      "入獄",
+      "寫回憶錄"
+    ],
+    "summary": "日俄戰爭戰敗後於1906年任帝國國務會議成員，1907年退居鄉間並撰寫為己辯護之戰史回憶錄（一度遭俄國政府查禁沒收，1909年於海外多語出版）。一次大戰期間復出任職，1916年北方面軍進攻失利遭解職改任突厥斯坦總督鎮壓中亞起義。1917年二月革命時宣誓效忠臨時政府，隨後遭塔什干布爾什維克兵工代表蘇維埃逮捕押返彼得格勒關押，獲臨時政府下令釋放後返鄉隱居；十月革命後在自己創辦的農業學校任教並拉小提琴度過晚年，1925年1月16日逝世。",
+    "wrote_memoirs": true,
+    "memoir_note": "1907年退隱後撰寫戰後辯護回憶錄與戰史評論，據報曾遭沙俄政府沒收查禁，1909年英譯為兩卷本《俄國軍隊與日本戰爭》（The Russian Army and the Japanese War）於倫敦／紐約出版；另有早年《阿爾及利亞》（1877）、《喀什噶爾》（1879／1882）及格奧克捷佩戰史論著。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "沙俄官方戰報、議會質詢紀錄、人口統計與主流史學研究",
+    "summary": "未曾受國際軍事法庭定罪，但官方檔案與主流史學明確記載其深度參與或主導兩起中亞大規模屠殺與鎮壓事件，以及日俄戰爭敗績與種族輕視爭議：其一為1881年格奧克捷佩戰役擔任主力突擊指揮官，俄軍攻破要塞後對逃亡者及平民展開無差別追殺；其二為1916年出任突厥斯坦總督期間設立軍事法庭並調兵與殖民武裝殘酷鎮壓中亞反徵兵起義，造成數萬至數十萬吉爾吉斯與哈薩克等中亞住民死亡與流亡，2016年吉爾吉斯民間調查委員會將該鎮壓定性為「種族滅絕」（俄國杜馬否認）；另於日俄戰爭因優柔寡斷與種族偏見導致遼陽、奉天等役大敗。",
+    "items": [
+      {
+        "event": "格奧克捷佩戰役攻城主攻與無差別追擊屠殺（1881年1月24日）",
+        "detail": "1880–1881年隨斯科別列夫遠征土庫曼，庫羅帕特金率5個連橫越500英里沙漠會師並於1881年1月24日親自指揮主攻爆破缺口攻入格奧克捷佩要塞。俄軍殺害所有未能逃出要塞的土庫曼男性（僅留約5,000名婦孺），斯科別列夫官方戰報自承城內掩埋6,500具遺體、龍騎兵與哥薩克騎兵於16公里追擊中「不分性別殺死8,000人」（土庫曼鐵克部落總損失估計達20,000人）；斯科別列夫事後疑因過度屠殺平民遭解除指揮權，而庫羅帕特金憑此戰獲頒三等聖喬治勳章。",
+        "basis": "俄軍官方戰報與主流史學記載",
+        "source_id": "S4"
+      },
+      {
+        "event": "殘酷鎮壓1916年中亞起義（Urkun／七河起義，1916–1917年）",
+        "detail": "1916年7月俄國強制徵召中亞穆斯林服戰時勞役引發起義（初期起義者亦襲擊俄國移民村落並造成逾2,300至3,400餘名俄籍移民死亡或失蹤）。7月底庫羅帕特金獲任突厥斯坦總督兼軍區司令與七河哥薩克阿塔曼，雖一度奏請沙皇延後徵兵未果，隨即從東線調集約3萬配備機槍火砲的部隊並結合哥薩克與移民民兵實施武力鎮壓，下令各區設立軍事法庭對起義參與者判處死刑，沙俄軍隊與移民對吉爾吉斯、哈薩克民眾與村莊展開集體屠殺、毀壞灌溉水渠與驅逐，迫使數以萬計中亞人翻越3,000公尺以上天山山口逃往中國途中凍餓而死。1916年12月克倫斯基在俄國國家杜馬公開譴責當局暴政；2016年吉爾吉斯民間委員會認定該鎮壓構成「種族滅絕」（俄國杜馬主席納雷什金否認）。",
+        "basis": "沙俄檔案、克倫斯基議會演說與現代中亞史研究",
+        "source_id": "S3"
+      },
+      {
+        "event": "日俄戰爭敗績責任與對亞洲人種族偏見言論（1904–1905年）",
+        "detail": "戰前雖曾赴日考察並反對對日開戰，然接任滿洲軍總司令後戰略雖構想依賴西伯利亞鐵路增援並打消耗戰，實戰中卻因過度謹慎、猶豫不決與大規模作戰協調失當導致遼陽、沙河、黑溝台及奉天會戰接連敗北並遭撤換；史料亦記其受對亞洲人種族偏見影響，據報曾向沙皇尼古拉二世表示「每三個日本兵只需兩個俄國兵」即可應對。另於1915年一次大戰期間沿用1904年對日探照燈夜襲戰法進攻德軍，反令俄軍暴露輪廓造成數千人傷亡。",
+        "basis": "軍事史研究與當代文獻記載",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S3"
+  },
+  "contradictions": [
+    {
+      "topic": "1916年中亞起義鎮壓死亡人數估計分歧",
+      "accounts": [
+        "吉爾吉斯史學家 Shayyrkul Batyrbaeva 依人口統計推估死亡約40,000人；Edward Dennis Sokol（1954）據《紅檔》估計約270,000名中亞各族民眾死於俄軍暴力、饑荒與疾病（吉爾吉斯方面統計多列10萬至27萬人，佔吉爾吉斯族人口約40%）。",
+        "Arnold J. Toynbee 與 R. J. Rummel 引述推估高達500,000人（Toynbee 承認屬推測性質）；另據俄國官方記載起義初期有2,325名（或據庫羅帕特金電報單一地區損失3,478人）俄籍移民喪生、1,384人失蹤。"
+      ],
+      "source_id": "S3"
+    },
+    {
+      "topic": "出生日期曆法差異（儒略曆3月17日 vs 格里高利曆3月29日）",
+      "accounts": [
+        "Wikidata P569 標註為「+1848-03-17」（俄國舊曆／儒略曆），而英語與日語維基百科皆記為新曆1848年3月29日（中文維基百科並列「1848年3月29日（舊曆3月17日）」）。"
+      ],
+      "source_id": "S1"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q527156 (Alexei Kuropatkin)",
+      "url": "https://www.wikidata.org/wiki/Q527156",
+      "accessed_date": "2026-12-29",
+      "location": "Special:EntityData/Q527156.json: P569 (birth), P570 (death), P27, P241, P410, P69, P39, P607"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: Aleksey Kuropatkin",
+      "url": "https://en.wikipedia.org/wiki/Aleksey_Kuropatkin",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Biography (Early years; Minister of War; Russo-Japanese War; World War I; Post-Revolution); Writings"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia: Central Asian revolt of 1916",
+      "url": "https://en.wikipedia.org/wiki/Central_Asian_revolt_of_1916",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; The revolt; Massacres by the rebels; Suppression of the revolt; Massacre and expulsion of Kyrgyz people; Deaths; Legacy"
+    },
+    {
+      "source_id": "S4",
+      "title": "Wikipedia: Battle of Geok Tepe",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Geok_Tepe",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Campaign and siege; Battle; Aftermath"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "commander_id": "Q23",
+  "name_en": "George Washington",
+  "name_zh": "喬治·華盛頓",
+  "birth_year": 1732,
+  "death_year": 1799,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "大不列顛王國（維吉尼亞殖民地民兵，至1776年）",
+    "美國（大陸軍／美國陸軍）"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "North America",
+  "command_level_note": "大陸軍與美國陸軍總司令（國家級最高統帥）",
+  "military_education": {
+    "summary": "未曾就讀正規軍事學院；早年於維吉尼亞哈特菲爾德教會學校（Lower Church School）就學並自學數學與土地測量，1749年取得威廉與瑪麗學院測量員執照；軍事素養主要來自維吉尼亞民兵服役、七年戰爭（隨布雷多克及福布斯遠征）實戰與閱讀英軍教範。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "維吉尼亞民兵少校、維吉尼亞團中校與上校團長、準將銜旅長（福布斯遠征）",
+      "period": "1752–1758",
+      "source_id": "S2"
+    },
+    {
+      "title": "維吉尼亞殖民地議會議員（House of Burgesses）",
+      "period": "1758–1776",
+      "source_id": "S1"
+    },
+    {
+      "title": "大陸軍總司令",
+      "period": "1775–1783",
+      "source_id": "S1"
+    },
+    {
+      "title": "美國制憲會議主席",
+      "period": "1787",
+      "source_id": "S1"
+    },
+    {
+      "title": "美國第1任總統",
+      "period": "1789–1797",
+      "source_id": "S1"
+    },
+    {
+      "title": "美國陸軍總司令（中將，美法準戰爭危機期間復任；1976年追授合眾國六星上將）",
+      "period": "1798–1799",
+      "source_id": "S1"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "退役",
+      "從政"
+    ],
+    "summary": "1783年12月主動辭去大陸軍總司令返維農山莊務農；1787年主持費城制憲會議，1789年至1797年兩度全票當選美國總統並樹立兩任後和平卸任之憲政先例。卸任後返莊園經營農作與威士忌蒸餾廠，1798年因應美法準戰爭短暫復任美國陸軍總司令（實務交予漢密爾頓），1799年12月14日因喉部急性發炎（現代醫學推斷為急性會厭炎）併發大量放血療程後病逝。生前未撰寫戰爭回憶錄。",
+    "wrote_memoirs": false,
+    "memoir_note": null,
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "親筆軍令文獻、莊園帳冊、遺囑與主流史學研究",
+    "summary": "雖未受任何軍事法庭審判，但原始軍令檔案、遺囑與主流史學明確記錄其終身大規模蓄奴，並於美國獨立戰爭期間下令對效忠英軍之易洛魁（豪德諾索尼）原住民部落執行系統性焦土毀滅（1779年沙利文遠征），導致數十座村莊被焚與大量平民流離餓死；此外任總統前後之原住民土地擴張與武力衝突，以及七年戰爭初期之朱蒙維爾事件，亦為史學界重要爭議焦點。",
+    "items": [
+      {
+        "event": "下令1779年沙利文遠征（Sullivan Expedition）對易洛魁部落實施焦土毀滅",
+        "detail": "1779年5月31日華盛頓致函約翰·沙利文少將，明確指示目標為『徹底摧毀並蹂躪』敵對六國聯盟部落之聚落，『毀壞現有農作並防止再度耕種』，並下令在完全毀滅聚落前『絕不聽取任何求和提議』。美軍焚毀至少40座易洛魁村落、約16萬蒲式耳玉米與果園，迫使逾5,000名原住民逃往尼亞加拉堡避難並於1779–1780年嚴冬大量死於飢荒、低溫與疾病，易洛魁人遂稱其為『毀城者』（Town Destroyer）。部分當代學者將該行動定性為種族滅絕或族群清洗，另有學者就『種族滅絕』定義與華盛頓動機存有爭論。",
+        "basis": "華盛頓親筆命令與主流史學",
+        "source_id": "S3"
+      },
+      {
+        "event": "終身蓄奴與維農山莊奴隸勞役（1743–1799）",
+        "detail": "11歲繼承父親10名奴隸，終身保有蓄奴身分；其一生中維農山莊至少有577名受奴役者工作生活，1799年逝世時莊園仍有317名奴隸（其中124人屬華盛頓本人所有，其餘多為瑪莎家族嫁妝奴隸與租賃奴隸）。雖自1760年代起在私下書信流露對奴隸制效率與道德之疑慮，並於遺囑規定瑪莎逝世後解放其個人名下奴隸（瑪莎於1801年執行），但總統任內對廢奴立法保持公開沉默、曾追捕逃奴且仍仰賴奴隸勞動維持莊園與蒸餾酒廠運作。",
+        "basis": "莊園檔案、私人書信與遺囑",
+        "source_id": "S4"
+      },
+      {
+        "event": "朱蒙維爾峽谷伏擊與法文降書『暗殺』爭議（1754年5–7月）",
+        "detail": "法印戰爭前夕率維吉尼亞民兵與原住民盟友伏擊攜外交信函之法軍分遣隊，擊斃指揮官朱蒙維爾等人（法方發現遺體遭剝頭皮）；隨後華盛頓於尼塞西蒂堡戰敗投降時簽署法文降書，文中承認對『暗殺』朱蒙維爾負責，華盛頓事後歸咎於己方譯員翻譯失準。",
+        "basis": "殖民地文獻與主流史學",
+        "source_id": "S2"
+      },
+      {
+        "event": "對北美原住民之土地政策與西北印第安戰爭（1789–1797）",
+        "detail": "歷史學者 Colin G. Calloway 指出華盛頓終其一生執著於為個人及國家取得印第安土地，若遭原住民抵抗便認為別無選擇只能『根除』（extirpate）或武力驅離，並在總統任內展開西北印第安戰爭（1794年倒木戰役）；相對地，傳記學者 Ron Chernow 主張華盛頓試圖以較公正的農業同化及條約購地方式對待原住民，未曾主張無條件沒收部落土地。",
+        "basis": "主流史學研究",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S3"
+  },
+  "contradictions": [
+    "出生日期曆法差異：採用英國舊曆（儒略曆）為 1731年2月11日，轉換新曆（格里曆）為 1732年2月22日。",
+    "沙利文遠征與聯邦原住民政策定位爭議：Rhiannon Koehler、Barbara Alice Mann 等學者認定 1779年沙利文遠征具奪取土地與種族滅絕意圖，Colin G. Calloway 亦指華盛頓長期執著於奪取印第安土地；而 Joseph Fischer、David Dixon、Jeffrey Ostler 與 Ron Chernow 則對『種族滅絕』定性及土地奪取為唯一動機之說法提出保留或反駁。",
+    "死因醫學判讀差異：1799年主治醫師 Craik 與 Brown 診斷為『cynanche trachealis』（含扁桃體周圍膿瘍之重度上呼吸道發炎），第三位醫師 Elisha Dick 則研判為更嚴重之喉膜發炎；現代醫學研究多認為係急性會厭炎併發五品脫大量放血與甘汞療程所致之低血容性休克。"
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q23 (George Washington)",
+      "url": "https://www.wikidata.org/wiki/Q23",
+      "accessed_date": "2026-12-29",
+      "location": "Special:EntityData/Q23.json: P569 (birth), P570 (death), P27, P241, P410, P39"
+    },
+    {
+      "source_id": "S2",
+      "title": "George Washington — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/George_Washington",
+      "accessed_date": "2026-12-29",
+      "location": "Early life; Colonial military career (French and Indian War); Commander in chief; Presidency; Death; Beliefs (Slavery); Legacy"
+    },
+    {
+      "source_id": "S3",
+      "title": "Sullivan Expedition — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sullivan_Expedition",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Overview; Background (Washington's May 31, 1779 orders); Aftermath; Legacy (Genocide debate)"
+    },
+    {
+      "source_id": "S4",
+      "title": "George Washington and slavery — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/George_Washington_and_slavery",
+      "accessed_date": "2026-12-29",
+      "location": "Lead (577 total slaves, 317 in 1799, 124 personally owned)"
+    }
+  ]
+}
