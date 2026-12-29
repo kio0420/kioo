@@ -1,4 +1,6 @@
 import './styles/main.css';
+import './styles/historian.css';
+import './styles/patterns.css';
 import {
   DEFAULT_BATTLE_ID,
   isSupportedBattleId,
@@ -6,6 +8,15 @@ import {
   type BattleDataset,
   type BattleId,
 } from './data/loadBattle';
+import {
+  createInitialHistorianState,
+  loadHistorianCases,
+  resetHistorianCase,
+  revealHistorianAnswer,
+  revealNextClue,
+  selectHistorianCase,
+  updateHistorianEstimate,
+} from './domain/historianScoring';
 import { buildBattleReadingModel, type BattleReadingModel } from './ui/model';
 import {
   renderApp,
@@ -27,16 +38,20 @@ function readBattleIdFromUrl(): BattleId {
 
 function readViewModeFromUrl(): ViewMode {
   const params = new URLSearchParams(window.location.search);
-  return params.get('view') === 'discrepancy' ? 'discrepancy' : 'reading';
+  const view = params.get('view');
+  if (view === 'discrepancy' || view === 'historian' || view === 'patterns') {
+    return view;
+  }
+  return 'reading';
 }
 
 function syncUrlQuery(battleId: BattleId, viewMode: ViewMode, mode: 'push' | 'replace'): void {
   const url = new URL(window.location.href);
   url.searchParams.set('battle', battleId);
-  if (viewMode === 'discrepancy') {
-    url.searchParams.set('view', 'discrepancy');
-  } else {
+  if (viewMode === 'reading') {
     url.searchParams.delete('view');
+  } else {
+    url.searchParams.set('view', viewMode);
   }
   if (mode === 'push') {
     window.history.pushState({ battleId, viewMode }, '', url.toString());
@@ -49,6 +64,7 @@ if (app) {
   let currentBattleId: BattleId = readBattleIdFromUrl();
   let dataset: BattleDataset = loadBattleById(currentBattleId);
   let model: BattleReadingModel = buildBattleReadingModel(dataset);
+  const historianCases = loadHistorianCases();
 
   const state: AppUiState = {
     viewMode: readViewModeFromUrl(),
@@ -56,11 +72,18 @@ if (app) {
     showAssessments: false,
     activeEventId: model.rows[0]?.event.id ?? null,
     selectedClaimId: null,
+    historianCases,
+    historianState: createInitialHistorianState(historianCases),
   };
 
   function syncDocumentTitle(): void {
-    const suffix =
-      state.viewMode === 'discrepancy' ? '落差表與膨脹倍數' : '雙邊檔案並排對照';
+    const suffixMap: Record<ViewMode, string> = {
+      reading: '雙邊檔案並排對照',
+      discrepancy: '落差表與膨脹倍數',
+      historian: '史家模式',
+      patterns: '誇大原因與膨脹規律',
+    };
+    const suffix = suffixMap[state.viewMode ?? 'reading'];
     document.title = `戰史羅生門｜${dataset.battle.title}${suffix}`;
   }
 
@@ -104,11 +127,22 @@ if (app) {
     });
   }
 
+  app.addEventListener('change', (event) => {
+    const target = event.target as HTMLInputElement | null;
+    if (!target || !target.dataset.historianInput || !state.historianState) return;
+
+    const minInput = app.querySelector<HTMLInputElement>('[data-historian-input="min"]');
+    const maxInput = app.querySelector<HTMLInputElement>('[data-historian-input="max"]');
+    const minVal = Number(minInput?.value ?? state.historianState.estimate.min);
+    const maxVal = Number(maxInput?.value ?? state.historianState.estimate.max);
+    state.historianState = updateHistorianEstimate(state.historianState, minVal, maxVal);
+    render();
+  });
+
   app.addEventListener('click', (event) => {
     const target = event.target as HTMLElement | null;
     if (!target) return;
 
-    // Open or switch claim in drawer
     const claimBtn = target.closest<HTMLElement>('[data-claim-id]');
     if (claimBtn && claimBtn.dataset.claimId) {
       const claimId = claimBtn.dataset.claimId;
@@ -140,6 +174,49 @@ if (app) {
         syncUrlQuery(currentBattleId, view, 'push');
         render();
       }
+      return;
+    }
+
+    if (action === 'jump-battle-discrepancy') {
+      const battleId = actionEl.dataset.battleId;
+      if (battleId && isSupportedBattleId(battleId)) {
+        currentBattleId = battleId;
+        dataset = loadBattleById(currentBattleId);
+        model = buildBattleReadingModel(dataset);
+        state.selectedClaimId = null;
+        state.activeEventId = model.rows[0]?.event.id ?? null;
+        state.viewMode = 'discrepancy';
+        syncUrlQuery(currentBattleId, 'discrepancy', 'push');
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    if (action === 'historian-select-case' && state.historianState) {
+      const caseId = actionEl.dataset.caseId;
+      if (caseId) {
+        state.historianState = selectHistorianCase(state.historianState, caseId, historianCases);
+        render();
+      }
+      return;
+    }
+
+    if (action === 'historian-next-clue' && state.historianState) {
+      state.historianState = revealNextClue(state.historianState, historianCases);
+      render();
+      return;
+    }
+
+    if (action === 'historian-reveal' && state.historianState) {
+      state.historianState = revealHistorianAnswer(state.historianState, historianCases);
+      render();
+      return;
+    }
+
+    if (action === 'historian-reset' && state.historianState) {
+      state.historianState = resetHistorianCase(state.historianState, historianCases);
+      render();
       return;
     }
 
