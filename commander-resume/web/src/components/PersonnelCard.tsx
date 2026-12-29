@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import type { BundleMeta, CommanderRecord } from "../types/bundle";
 import { getRegionZhLabel } from "../lib/filters.js";
 import {
@@ -7,10 +7,13 @@ import {
   formatOutcomeLabel,
   formatProbabilityPct,
   formatSignedPct,
+  getDefaultAssumptions,
+  recomputeCommanderWithAssumptions,
 } from "../lib/model.js";
 import { Silhouette } from "./Silhouette";
 import { IntervalBar } from "./IntervalBar";
 import { BattleScatterPlot } from "./BattleScatterPlot";
+import { AssumptionSliders } from "./AssumptionSliders";
 
 interface PersonnelCardProps {
   commander: CommanderRecord;
@@ -25,9 +28,20 @@ export const PersonnelCard: React.FC<PersonnelCardProps> = ({
   onBack,
   onCompareWith,
 }) => {
+  const [assumptions, setAssumptions] = useState(() => getDefaultAssumptions(meta));
+
+  useEffect(() => {
+    setAssumptions(getDefaultAssumptions(meta));
+  }, [commander.commander_id, meta]);
+
+  const adjusted = useMemo(
+    () => recomputeCommanderWithAssumptions(commander, meta, assumptions, "full"),
+    [commander, meta, assumptions]
+  );
+
   const sourceMap = new Map(commander.sources.map((s) => [s.source_id, s]));
-  const eligibleCount = commander.battles.filter((b) => b.model_eligible).length;
-  const underdogBattles = commander.battles.filter((b) => b.model_eligible && b.side_force_ratio < 1);
+  const eligibleCount = adjusted.battles.filter((b) => b.model_eligible).length;
+  const underdogBattles = adjusted.battles.filter((b) => b.model_eligible && b.side_force_ratio < 1);
   const underdogWins = underdogBattles.filter((b) => b.side_score === 1).length;
 
   return (
@@ -109,48 +123,59 @@ export const PersonnelCard: React.FC<PersonnelCardProps> = ({
         </div>
       </div>
 
-      {/* Section 2: Statistical Interval (Never single score alone) */}
+      {/* Section 2: Statistical Interval + Live Assumption Sliders */}
       <div className="dossier-section">
-        <h3 className="section-heading">二、超出期望表現與 95% 不確定範圍</h3>
-        <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "#525951" }}>
-          以 Empirical Bayes 縮減參數 <span className="mono">k = {meta.shrinkage.k.toFixed(2)}</span> 向全體平均（0%）拉回。
-          原始平均 <span className="mono">{formatSignedPct(commander.raw_mean)}</span> → 修正後{" "}
-          <strong className="mono">{formatSignedPct(commander.shrunk_mean)}</strong>，95% 不確定範圍為{" "}
-          <strong className="mono">
-            [{formatSignedPct(commander.ci_low)}, {formatSignedPct(commander.ci_high)}]
-          </strong>
-          。
-          {commander.ci_low <= 0 && commander.ci_high >= 0
-            ? "（橫線跨過 0%，資料不足以認定其顯著高於或低於一般基準。）"
-            : commander.ci_low > 0
-              ? "（整條橫線大於 0%，但與其他橫線重疊者仍不可排高低。）"
-              : "（整條橫線低於 0%。）"}
-        </p>
+        <h3 className="section-heading">二、超出期望表現、95% 不確定範圍與假設滑桿</h3>
+        <div className="scatter-wrap">
+          <div>
+            <p style={{ margin: "0 0 10px", fontSize: "0.88rem", color: "#525951" }}>
+              以 Empirical Bayes 縮減參數 <span className="mono">k = {assumptions.shrinkageK.toFixed(2)}</span> 向全體平均（0%）拉回。
+              原始平均 <span className="mono">{formatSignedPct(adjusted.raw_mean)}</span> → 修正後{" "}
+              <strong className="mono">{formatSignedPct(adjusted.shrunk_mean)}</strong>，95% 不確定範圍為{" "}
+              <strong className="mono">
+                [{formatSignedPct(adjusted.ci_low)}, {formatSignedPct(adjusted.ci_high)}]
+              </strong>
+              。
+              {adjusted.ci_low <= 0 && adjusted.ci_high >= 0
+                ? "（橫線跨過 0%，資料不足以認定其顯著高於或低於一般基準。）"
+                : adjusted.ci_low > 0
+                  ? "（整條橫線大於 0%，但與其他橫線重疊者仍不可排高低。）"
+                  : "（整條橫線低於 0%。）"}
+            </p>
 
-        <IntervalBar
-          rows={[
-            {
-              id: commander.commander_id,
-              label: commander.name_zh,
-              n: commander.effective_battles,
-              shrunk: commander.shrunk_mean,
-              ciLow: commander.ci_low,
-              ciHigh: commander.ci_high,
-            },
-          ]}
-        />
+            <IntervalBar
+              rows={[
+                {
+                  id: adjusted.commander_id,
+                  label: adjusted.name_zh,
+                  n: adjusted.effective_battles,
+                  shrunk: adjusted.shrunk_mean,
+                  ciLow: adjusted.ci_low,
+                  ciHigh: adjusted.ci_high,
+                },
+              ]}
+            />
 
-        <div className="bias-footer">
-          依據 {eligibleCount} 場（有效權重 n = {formatBattleCount(commander.effective_battles)}）戰役，其中兵力劣勢戰役{" "}
-          {underdogBattles.length} 場（勝 {underdogWins} 場）；資料偏重 {meta.dataset_summary.western_theater_pct}% 歐美戰區、
-          {meta.dataset_summary.ww1_ww2_pct}% 一二戰。
+            <div className="bias-footer">
+              依據 {eligibleCount} 場（有效權重 n = {formatBattleCount(adjusted.effective_battles)}）戰役，其中兵力劣勢戰役{" "}
+              {underdogBattles.length} 場（勝 {underdogWins} 場）；資料偏重 {meta.dataset_summary.western_theater_pct}% 歐美戰區、
+              {meta.dataset_summary.ww1_ww2_pct}% 一二戰。
+            </div>
+          </div>
+
+          <AssumptionSliders
+            value={assumptions}
+            defaultK={meta.shrinkage.k}
+            onChange={setAssumptions}
+            onReset={() => setAssumptions(getDefaultAssumptions(meta))}
+          />
         </div>
       </div>
 
       {/* Section 3: Battle Scatter Plot + Table */}
       <div className="dossier-section">
         <h3 className="section-heading">三、戰役點圖（橫軸兵力比 × 縱軸結果）</h3>
-        <BattleScatterPlot battles={commander.battles} />
+        <BattleScatterPlot battles={adjusted.battles} />
 
         <div className="battle-table-wrap">
           <table className="battle-table">
@@ -166,7 +191,7 @@ export const PersonnelCard: React.FC<PersonnelCardProps> = ({
               </tr>
             </thead>
             <tbody>
-              {commander.battles.map((b) => (
+              {adjusted.battles.map((b) => (
                 <tr key={`${b.isqno}-${b.role}`}>
                   <td className="mono">{b.year}</td>
                   <td>
