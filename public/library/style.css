@@ -15,19 +15,28 @@ h1{margin:0;font:900 clamp(60px,15vw,208px)/1.12 var(--serif)}
 .intro{display:flex;align-items:center;gap:12px 32px;padding-block:14px;border-bottom:1px solid}
 .intro p{margin:0;text-wrap:pretty}
 .intro .fuel{margin-left:auto;font-size:14px;color:var(--mute)}.fuel strong{color:var(--ink)}
-.intro .pick{flex:none}
+.intro .pick,.intro .quiet{flex:none}
 button,.solid{font:700 15px/1.2 var(--sans);min-height:44px;padding:8px 16px;border-radius:0;border:1px solid transparent;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .solid{background:var(--ink);color:var(--page)}.solid:hover{text-decoration:underline}
 .quiet,.pick{background:none;color:inherit;border-color:currentColor}
 .quiet:hover,.pick:hover{text-decoration:underline}
+.burn{background:var(--flame);color:#000;border-color:var(--flame)}.burn:hover{text-decoration:underline}
+button:disabled{opacity:.45;cursor:not-allowed}
 .pick[aria-pressed=true]{background:var(--ink);color:var(--page);border-color:var(--ink)}
 .error{padding:12px 16px;border:1px solid}
+.ashes{margin:0;padding:56px 0;text-align:center;color:var(--mute);font:600 22px/1.5 var(--serif)}
 
 /* 目次：小封面在左，文字在右；前四本在下面放大 */
 .shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
 .slot{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;padding-block:20px;border-bottom:1px solid var(--line)}
+.slot.burning{animation:burn-away .55s ease-in forwards;pointer-events:none}
+@keyframes burn-away{
+  0%{opacity:1;transform:none;filter:none}
+  35%{opacity:1;transform:translateY(-6px) scale(1.01);filter:sepia(1) saturate(4) hue-rotate(-20deg) brightness(1.15)}
+  100%{opacity:0;transform:translateY(-24px) scale(.94);filter:sepia(1) saturate(6) hue-rotate(-30deg) brightness(.35) blur(2px)}
+}
 .cover{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;aspect-ratio:200/290;cursor:pointer;container-type:inline-size;transition:transform .2s}
 .cover:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .cover img{display:block;width:100%;height:100%}
@@ -59,7 +68,9 @@ button,.solid{font:700 15px/1.2 var(--sans);min-height:44px;padding:8px 16px;bor
   .slot:nth-child(n+2):nth-child(-n+4) .label strong{font-size:30px}
 }
 
-#fire{transform-origin:100px 236px;transform:scale(calc(.55 + var(--n,0)*.09));transition:transform .5s}
+#fire{transform-origin:100px 236px;transform:scale(calc(.55 + var(--n,0)*.09));transition:transform .5s,opacity .4s}
+#fire.flare{transform:scale(1.18)}
+#fire.out{transform:scale(0);opacity:0}
 #fire path{transform-box:fill-box;transform-origin:50% 100%;animation:lick 1.3s ease-in-out infinite alternate}
 #fire .f2{animation-duration:.9s}#fire .f3{animation-duration:.7s}
 @keyframes lick{from{transform:scale(1,.92) skewX(-3deg)}to{transform:scale(.96,1.06) skewX(4deg)}}

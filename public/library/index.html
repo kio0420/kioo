@@ -28,14 +28,16 @@
     </svg>
   </div>
   <div class="intro">
-    <p>等著開工的專案，一本一份設計書。翻開來讀，選幾本，丟給 Claude Code 燒。</p>
-    <p class="fuel"><strong id="fire-note">爐火還小</strong> 選越多本，火越旺。</p>
+    <p>等著開工的專案，一本一份設計書。翻開來讀，選幾本，丟給 Claude Code 燒，或直接在這裡燒掉。</p>
+    <p class="fuel" aria-live="polite"><strong id="fire-note">爐火還小</strong> <span id="fuel-sub">選越多本，火越旺。</span></p>
+    <button id="restore" type="button" class="quiet" hidden>還原書架</button>
     <button id="all" type="button" class="pick">全部選取</button>
   </div>
 </header>
 
 <main>
   <p id="error" class="error" hidden>書單載入失敗，請重新整理再試一次。</p>
+  <p id="ashes" class="ashes" hidden>書架已燒光，只剩灰燼。</p>
   <ul id="shelf" class="shelf" aria-label="專案設計書"></ul>
   <noscript>
     <ul class="plain">
@@ -75,6 +77,7 @@
   <svg viewBox="65 176 70 60" aria-hidden="true" focusable="false"><use href="#fire"/></svg>
   <p id="tray-text" aria-live="polite"></p>
   <button id="clear" type="button" class="quiet">清除</button>
+  <button id="burn" type="button" class="burn">燒掉</button>
   <button id="get" type="button" class="solid">下載</button>
 </div>
 
