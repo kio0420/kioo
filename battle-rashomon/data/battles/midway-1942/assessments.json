@@ -1,0 +1,192 @@
+[
+  {
+    "id": "AS-MIDWAY-001",
+    "battle_id": "midway-1942",
+    "comparison_group_id": "CG-MIDWAY-US-FORCE-CV",
+    "topic": "force_deployed_ships",
+    "subject": "side_a",
+    "value": { "min": 3, "max": 3 },
+    "unit": "carriers",
+    "scope": {
+      "time_window_utc": "1942-05-27T00:00Z/1942-06-05T15:00Z",
+      "qualifier": "deployed",
+      "includes": ["fleet_carriers"],
+      "excludes": ["auxiliary_carriers"],
+      "note": "開戰前後投入夏威夷／中途島戰區之美軍正規航空母艦數（不含護航航母）"
+    },
+    "source_ids": ["SRC-MIDWAY-STUDY-001", "SRC-MIDWAY-USN-001"],
+    "reasoning": "美日雙邊戰史一致確認美軍僅部署企業號、大黃蜂號與經過珍珠港緊急搶修的約克鎮號共 3 艘正規航母。日軍開戰前誤以為約克鎮號已於珊瑚海沉沒或重創無法出戰，戰中又因偵察混亂與重複辨識，於 6 月 5 日晚間誤報美軍有 5 艘航母。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-MIDWAY-002",
+    "battle_id": "midway-1942",
+    "comparison_group_id": "CG-MIDWAY-B17-HITS",
+    "topic": "ship_damaged",
+    "subject": "side_b",
+    "value": { "min": 0, "max": 0 },
+    "unit": "ships",
+    "scope": {
+      "time_window_utc": "1942-06-04T00:00Z/1942-06-06T23:59Z",
+      "qualifier": "damaged",
+      "includes": ["b17_horizontal_bombing"],
+      "excludes": ["dive_bombing", "torpedo_attacks"],
+      "note": "美軍陸軍 B-17 高空水平轟炸實際直接命中之日軍艦艇數"
+    },
+    "source_ids": ["SRC-MIDWAY-STUDY-001", "SRC-MIDWAY-IJN-003"],
+    "reasoning": "綜合日軍各艦戰鬥詳報、USSBS 戰後審訊及 Parshall & Tully 考證，中途島起飛的 B-17 高空水平轟炸機在 62 架次攻擊中未曾直接命中任何日軍艦船；高速機動中的水面艦艇使高空水平投彈極難命中，6 月 6 日宣稱擊沉的「巡洋艦」更經查實為緊急下潛之美軍潛艦。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-MIDWAY-003",
+    "battle_id": "midway-1942",
+    "comparison_group_id": "CG-MIDWAY-RAID-IJN-AC-LOST",
+    "topic": "aircraft_lost",
+    "subject": "side_b",
+    "value": { "min": 11, "max": 11 },
+    "unit": "aircraft",
+    "scope": {
+      "time_window_utc": "1942-06-04T18:00Z/1942-06-04T19:30Z",
+      "qualifier": "destroyed",
+      "includes": ["midway_raid_attackers", "fighter_and_aa_combined"],
+      "excludes": ["damaged"],
+      "note": "6 月 4 日上午日軍 108 機空襲中途島之實際全損機數（含當場擊落及重傷迫降損毀者）"
+    },
+    "source_ids": ["SRC-MIDWAY-STUDY-001", "SRC-MIDWAY-STUDY-002"],
+    "reasoning": "現代雙邊研究核對第一航空艦隊四艘航母損失名冊與美軍陸戰隊紀錄，確認日軍中途島空襲隊實際全損 11 架（另 14 架重傷、29 架輕傷）。美軍當時宣稱擊落 43 至 53 架，主因空戰混亂下多名飛行員與地面防空砲手對同一架冒煙或俯衝脫離的日機重複計功。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-MIDWAY-004",
+    "battle_id": "midway-1942",
+    "comparison_group_id": "CG-MIDWAY-RAID-US-AC-LOST",
+    "topic": "aircraft_lost",
+    "subject": "side_a",
+    "value": { "min": 15, "max": 16 },
+    "unit": "aircraft",
+    "scope": {
+      "time_window_utc": "1942-06-04T18:00Z/1942-06-04T19:30Z",
+      "qualifier": "destroyed",
+      "includes": ["midway_defenders_definite"],
+      "excludes": ["probables", "damaged"],
+      "note": "6 月 4 日上午中途島空戰中美軍 VMF-221 實際遭擊落之戰鬥機數（不含返場後報廢機）"
+    },
+    "source_ids": ["SRC-MIDWAY-STUDY-001", "SRC-MIDWAY-USN-004"],
+    "reasoning": "VMF-221 當日實際升空迎敵僅 25 至 27 架戰鬥機，當場遭擊落 15 至 16 架（13 架 F2A-3、2 至 3 架 F4F-3），其餘多架重傷返場致僅 2 架維持可飛狀態。日軍詳報宣稱確認擊落 45 架（含戰鬥機 41 架）已遠超過現場全部美軍升空戰鬥機總數，屬典型多機重複宣稱。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-MIDWAY-005",
+    "battle_id": "midway-1942",
+    "comparison_group_id": "CG-MIDWAY-MORNING-CV-SUNK",
+    "topic": "carrier_sunk",
+    "subject": "side_b",
+    "value": { "min": 3, "max": 3 },
+    "unit": "carriers",
+    "scope": {
+      "time_window_utc": "1942-06-04T22:15Z/1942-06-04T22:45Z",
+      "qualifier": "sunk",
+      "includes": ["morning_dive_bomber_attack_fatal_hits"],
+      "excludes": ["hiryu_afternoon_attack"],
+      "note": "6 月 4 日上午（日方 6 月 5 日）遭美軍俯衝轟炸機致命重創並沉沒之日軍航母數"
+    },
+    "source_ids": ["SRC-MIDWAY-STUDY-001", "SRC-MIDWAY-STUDY-002"],
+    "reasoning": "赤城、加賀、蒼龍三艦確實於數分鐘內遭美軍 SBD 俯衝轟炸機致命重創；但 Parshall & Tully 與《戰史叢書》核對航母飛行作業紀錄後，推翻淵田美津雄戰後回憶錄「飛行甲板滿載攻擊機、距起飛僅差五分鐘」的說法，證實當時攻擊機均在機庫內整備換彈，飛行甲板上僅有負責防空巡邏起降之零戰。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-MIDWAY-006",
+    "battle_id": "midway-1942",
+    "comparison_group_id": "CG-MIDWAY-US-CV-SUNK",
+    "topic": "carrier_sunk",
+    "subject": "side_a",
+    "value": { "min": 1, "max": 1 },
+    "unit": "carriers",
+    "scope": {
+      "time_window_utc": "1942-06-04T00:00Z/1942-06-07T18:00Z",
+      "qualifier": "sunk",
+      "includes": ["fleet_carriers"],
+      "excludes": ["damaged_only"],
+      "note": "全戰役期間實際沉沒之美軍正規航空母艦數"
+    },
+    "source_ids": ["SRC-MIDWAY-STUDY-001", "SRC-MIDWAY-STUDY-002"],
+    "reasoning": "美軍全役僅損失約克鎮號（CV-5）1 艘航母（6 月 4 日遭飛龍兩波空襲重創，6 月 6 日再遭伊-168 潛艦魚雷命中，6 月 7 日清晨沉沒）。日軍因美軍損管迅速滅火，誤將兩波攻擊目標計為 2 艘不同美軍航母；美方則基於戰時保密考量延至 9 月 16 日才對外公開沉沒消息。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-MIDWAY-007",
+    "battle_id": "midway-1942",
+    "comparison_group_id": "CG-MIDWAY-IJN-CV-SUNK",
+    "topic": "carrier_sunk",
+    "subject": "side_b",
+    "value": { "min": 4, "max": 4 },
+    "unit": "carriers",
+    "scope": {
+      "time_window_utc": "1942-06-04T00:00Z/1942-06-07T18:00Z",
+      "qualifier": "sunk",
+      "includes": ["fleet_carriers"],
+      "excludes": ["damaged_only"],
+      "note": "全戰役期間實際沉沒之日軍正規航空母艦數"
+    },
+    "source_ids": ["SRC-MIDWAY-STUDY-001", "SRC-MIDWAY-STUDY-002"],
+    "reasoning": "日軍第一航空艦隊所屬赤城、加賀、蒼龍、飛龍四艘主力航母全數沉沒或遭己方驅逐艦雷擊處分。美軍 6 月 6 日公開公報初期僅保守宣稱 2 至 3 艘（低報），至 6 月 28 日內部報告始確認為 4 艘；日本大本營 6 月 10 日對外發表僅公布 1 艘喪失、1 艘大破，未公開其餘三艘航母沉沒事實。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-MIDWAY-008",
+    "battle_id": "midway-1942",
+    "comparison_group_id": "CG-MIDWAY-IJN-BB-DAMAGED",
+    "topic": "ship_damaged",
+    "subject": "side_b",
+    "value": { "min": 0, "max": 0 },
+    "unit": "battleships",
+    "scope": {
+      "time_window_utc": "1942-06-04T00:00Z/1942-06-07T06:00Z",
+      "qualifier": "damaged",
+      "includes": ["battleships"],
+      "excludes": ["heavy_cruisers", "near_misses_without_damage"],
+      "note": "全戰役期間實際遭命中並喪失或減損作戰力之日軍戰艦數"
+    },
+    "source_ids": ["SRC-MIDWAY-STUDY-001", "SRC-MIDWAY-STUDY-002"],
+    "reasoning": "美軍 6 月 6 日公報宣稱擊傷 3 艘日軍戰艦，實為美軍偵察機與轟炸機在追擊戰中將碰撞受損落單的重巡洋艦三隈（後沉沒）與最上（重創）誤判為戰艦，並將對榛名、霧島的近失彈誤判為直接命中。日軍參戰戰艦於此役均無實質戰損。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-MIDWAY-009",
+    "battle_id": "midway-1942",
+    "comparison_group_id": "CG-MIDWAY-IJN-AC-TOTAL",
+    "topic": "aircraft_lost",
+    "subject": "side_b",
+    "value": { "min": 248, "max": 258 },
+    "unit": "aircraft",
+    "scope": {
+      "time_window_utc": "1942-06-03T18:00Z/1942-06-07T18:00Z",
+      "qualifier": "destroyed",
+      "includes": ["carrier_aircraft"],
+      "excludes": ["floatplanes", "damaged"],
+      "note": "全戰役期間日軍損失之艦載機總數（Parshall & Tully 核計機動部隊艦載機 248 架全損；若計入水上機與備用機則略高）"
+    },
+    "source_ids": ["SRC-MIDWAY-STUDY-001", "SRC-MIDWAY-STUDY-002"],
+    "reasoning": "Parshall & Tully 逐艦核對第一航空艦隊搭載清單，確認南雲機動部隊四艦共搭載 248 架艦載機並全數損失（另含重巡洋艦水上機等總計約 253–258 架；日方《戰史叢書》如納入運輸用零戰與所有配屬機則可達 289 架左右）。大本營 6 月 10 日對外發表僅計「未歸還機 35 架」，未納入隨四艘沉沒航母損失的艦載機。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-MIDWAY-010",
+    "battle_id": "midway-1942",
+    "comparison_group_id": "CG-MIDWAY-IJN-PERSONNEL-KIA",
+    "topic": "personnel_kia",
+    "subject": "side_b",
+    "value": { "min": 3057, "max": 3057 },
+    "unit": "personnel",
+    "scope": {
+      "time_window_utc": "1942-06-03T18:00Z/1942-06-07T18:00Z",
+      "qualifier": "kia",
+      "includes": ["all_ijn_midway_forces"],
+      "excludes": ["wia", "pow"],
+      "note": "全戰役期間日軍確認陣亡官兵總數（含四航母 2,181 人、三隈 700 人、最上 92 人及其他艦艇）"
+    },
+    "source_ids": ["SRC-MIDWAY-STUDY-001", "SRC-MIDWAY-STUDY-002"],
+    "reasoning": "Parshall & Tully 依據戰後日本官方名冊精確核計日軍全役陣亡 3,057 人，其中四艘航母合計 2,181 人（赤城 267、加賀 811、蒼龍 711、飛龍 392），重巡三隈 700 人、最上 92 人，其餘艦艇與機組 84 人；而飛行員實際陣亡約 110 人，較早期英文通俗戰史常稱「精銳飛行員全滅」為低，真正不可替代的重大打擊在於大批資深機務、整備與艦艇輪機官兵隨艦陣亡。",
+    "scholarly_consensus": "strong"
+  }
+]

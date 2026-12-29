@@ -1,0 +1,152 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://battle-rashomon.local/schemas/assessments.schema.json",
+  "title": "Modern Historiographical Assessments",
+  "description": "Later scholarly research conclusions separated from contemporaneous claims (data/battles/<battle_id>/assessments.json)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "battle_id",
+      "comparison_group_id",
+      "topic",
+      "subject",
+      "value",
+      "unit",
+      "scope",
+      "source_ids",
+      "reasoning",
+      "scholarly_consensus"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^AS-[A-Z0-9]+-[0-9]{3}$"
+      },
+      "battle_id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]{4}$"
+      },
+      "comparison_group_id": {
+        "type": "string",
+        "pattern": "^CG-[A-Z0-9]+-[A-Z0-9-]+$"
+      },
+      "topic": {
+        "type": "string",
+        "not": { "pattern": "^own_" },
+        "enum": [
+          "aircraft_lost",
+          "aircraft_damaged",
+          "aircraft_lost_or_damaged",
+          "ship_sunk",
+          "ship_damaged",
+          "ship_sunk_or_damaged",
+          "carrier_sunk",
+          "carrier_damaged",
+          "personnel_kia",
+          "personnel_mia",
+          "personnel_wia",
+          "personnel_pow",
+          "personnel_casualties_total",
+          "force_deployed_ships",
+          "force_deployed_aircraft",
+          "force_deployed_personnel",
+          "tanks_destroyed",
+          "artillery_destroyed"
+        ]
+      },
+      "subject": {
+        "type": "string",
+        "enum": ["side_a", "side_b"]
+      },
+      "value": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["min", "max"],
+        "properties": {
+          "min": {
+            "type": "number",
+            "minimum": 0
+          },
+          "max": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "unit": {
+        "type": "string",
+        "minLength": 1
+      },
+      "scope": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "time_window_utc",
+          "qualifier",
+          "includes",
+          "excludes",
+          "note"
+        ],
+        "properties": {
+          "time_window_utc": {
+            "type": "string",
+            "minLength": 1
+          },
+          "qualifier": {
+            "type": "string",
+            "enum": [
+              "destroyed",
+              "damaged",
+              "destroyed_or_damaged",
+              "kia",
+              "kia_and_mia",
+              "total_casualties",
+              "pow",
+              "deployed",
+              "sunk",
+              "sunk_or_damaged"
+            ]
+          },
+          "includes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "excludes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "source_ids": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^SRC-[A-Z0-9]+-[A-Z0-9]+-[0-9]{3}$"
+        }
+      },
+      "reasoning": {
+        "type": "string",
+        "minLength": 1
+      },
+      "scholarly_consensus": {
+        "type": "string",
+        "enum": ["strong", "moderate", "disputed"]
+      }
+    }
+  }
+}

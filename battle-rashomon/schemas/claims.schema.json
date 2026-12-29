@@ -1,0 +1,196 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://battle-rashomon.local/schemas/claims.schema.json",
+  "title": "Contemporaneous Claims",
+  "description": "Contemporaneous numerical claims from battle reports (data/battles/<battle_id>/claims.json)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "battle_id",
+      "event_id",
+      "topic",
+      "subject",
+      "claimed_by",
+      "value",
+      "unit",
+      "scope",
+      "comparison_group_id",
+      "made_on",
+      "doc_type",
+      "purpose",
+      "revision_status",
+      "verifiability",
+      "author_stake",
+      "source_id",
+      "excerpt_id",
+      "notes"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^CL-[A-Z0-9]+-[0-9]{4}$"
+      },
+      "battle_id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]{4}$"
+      },
+      "event_id": {
+        "anyOf": [
+          { "type": "string", "pattern": "^EV-[A-Z0-9]+-[0-9]{2}$" },
+          { "type": "null" }
+        ]
+      },
+      "topic": {
+        "type": "string",
+        "not": { "pattern": "^own_" },
+        "enum": [
+          "aircraft_lost",
+          "aircraft_damaged",
+          "aircraft_lost_or_damaged",
+          "ship_sunk",
+          "ship_damaged",
+          "ship_sunk_or_damaged",
+          "carrier_sunk",
+          "carrier_damaged",
+          "personnel_kia",
+          "personnel_mia",
+          "personnel_wia",
+          "personnel_pow",
+          "personnel_casualties_total",
+          "force_deployed_ships",
+          "force_deployed_aircraft",
+          "force_deployed_personnel",
+          "tanks_destroyed",
+          "artillery_destroyed"
+        ]
+      },
+      "subject": {
+        "type": "string",
+        "enum": ["side_a", "side_b"]
+      },
+      "claimed_by": {
+        "type": "string",
+        "enum": ["side_a", "side_b"]
+      },
+      "value": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["min", "max"],
+        "properties": {
+          "min": {
+            "anyOf": [
+              { "type": "number", "minimum": 0 },
+              { "type": "null" }
+            ]
+          },
+          "max": {
+            "anyOf": [
+              { "type": "number", "minimum": 0 },
+              { "type": "null" }
+            ]
+          }
+        }
+      },
+      "unit": {
+        "type": "string",
+        "minLength": 1
+      },
+      "scope": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "time_window_utc",
+          "qualifier",
+          "includes",
+          "excludes",
+          "note"
+        ],
+        "properties": {
+          "time_window_utc": {
+            "type": "string",
+            "minLength": 1
+          },
+          "qualifier": {
+            "type": "string",
+            "enum": [
+              "destroyed",
+              "damaged",
+              "destroyed_or_damaged",
+              "kia",
+              "kia_and_mia",
+              "total_casualties",
+              "pow",
+              "deployed",
+              "sunk",
+              "sunk_or_damaged"
+            ]
+          },
+          "includes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "excludes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "comparison_group_id": {
+        "anyOf": [
+          { "type": "string", "pattern": "^CG-[A-Z0-9]+-[A-Z0-9-]+$" },
+          { "type": "null" }
+        ]
+      },
+      "made_on": {
+        "type": "string",
+        "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+      },
+      "doc_type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "purpose": {
+        "type": "string",
+        "enum": ["internal", "public"]
+      },
+      "revision_status": {
+        "type": "string",
+        "enum": ["initial", "revised", "final"]
+      },
+      "verifiability": {
+        "type": "string",
+        "enum": ["high", "medium", "low"]
+      },
+      "author_stake": {
+        "type": "string",
+        "enum": ["high", "medium", "low"]
+      },
+      "source_id": {
+        "type": "string",
+        "pattern": "^SRC-[A-Z0-9]+-[A-Z0-9]+-[0-9]{3}$"
+      },
+      "excerpt_id": {
+        "anyOf": [
+          { "type": "string", "pattern": "^EX-[A-Z0-9]+-[AB]-[0-9]{3}$" },
+          { "type": "null" }
+        ]
+      },
+      "notes": {
+        "type": "string"
+      }
+    }
+  }
+}

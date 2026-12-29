@@ -1,0 +1,154 @@
+[
+  {
+    "id": "AS-NOMONHAN-001",
+    "battle_id": "nomonhan-1939",
+    "comparison_group_id": "CG-NOMONHAN-USSR-FORCE-AUG",
+    "topic": "force_deployed_personnel",
+    "subject": "side_b",
+    "value": { "min": 57000, "max": 61860 },
+    "unit": "personnel",
+    "scope": {
+      "time_window_utc": "1939-08-19T21:45Z/1939-08-31T16:00Z",
+      "qualifier": "deployed",
+      "includes": ["soviet_first_army_group", "mongolian_cavalry_units"],
+      "excludes": ["rear_railhead_logistics"],
+      "note": "8 月下旬總反攻階段蘇軍第 1 集團軍群與蒙古軍前線投入總兵力（不含後方鐵路兵站）"
+    },
+    "source_ids": ["SRC-NOMONHAN-STUDY-001", "SRC-NOMONHAN-STUDY-003"],
+    "reasoning": "綜合俄國解禁檔案與 Coox、Goldman 研究，8 月 20 日發起反攻時蘇軍前線部署約 57,000 人，連同蒙古人民革命軍約 4,860 人合計約 61,860 人（全役輪調累計投入約 69,000–74,000 人），遠高於日軍關東軍開戰前之兵力預估。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-NOMONHAN-002",
+    "battle_id": "nomonhan-1939",
+    "comparison_group_id": "CG-NOMONHAN-IJA-FORCE-AUG",
+    "topic": "force_deployed_personnel",
+    "subject": "side_a",
+    "value": { "min": 25000, "max": 30000 },
+    "unit": "personnel",
+    "scope": {
+      "time_window_utc": "1939-08-19T21:45Z/1939-08-31T16:00Z",
+      "qualifier": "deployed",
+      "includes": ["ija_6th_army_frontline", "manchukuo_attached_units"],
+      "excludes": ["kwantung_army_rear_reserves"],
+      "note": "8 月下旬蘇軍反攻時前線日軍第 6 軍（以第 23 師團為核心）與配屬滿洲國軍兵力"
+    },
+    "source_ids": ["SRC-NOMONHAN-STUDY-001", "SRC-NOMONHAN-STUDY-003", "SRC-NOMONHAN-STUDY-004"],
+    "reasoning": "Coox 與 Goldman 核對日軍檔案指出，8 月 20 日當下日軍第 6 軍前線實際兵力約 25,000 人（含配屬滿洲國軍約 25,000–30,000 人；全役累計投入約 30,000–38,000 人，戰史叢書計含後方支援最高達 58,000–76,000 人），在兵力與火力上均明顯劣於蘇軍。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-NOMONHAN-003",
+    "battle_id": "nomonhan-1939",
+    "comparison_group_id": "CG-NOMONHAN-TOTAL-AIR-USSR-LOST",
+    "topic": "aircraft_lost",
+    "subject": "side_b",
+    "value": { "min": 208, "max": 208 },
+    "unit": "aircraft",
+    "scope": {
+      "time_window_utc": "1939-05-11T00:00Z/1939-09-16T04:10Z",
+      "qualifier": "destroyed",
+      "includes": ["fighters", "bombers", "reconnaissance"],
+      "excludes": ["operational_losses", "damaged"],
+      "note": "全役蘇軍航空隊戰鬥損失（擊落、戰傷報廢及地面摧毀，不含 42 架非戰鬥事故損耗與可修復戰傷機）"
+    },
+    "source_ids": ["SRC-NOMONHAN-STUDY-001", "SRC-NOMONHAN-STUDY-003"],
+    "reasoning": "依據冷戰後解禁之蘇聯空軍檔案，全役蘇軍作戰機戰鬥損失為 208 架（163 架戰鬥機、44 架轟炸機、1 架偵察機），另加 42 架非戰鬥損耗合計 250 架；日軍戰時公開宣稱擊落逾 1,200 架，與解禁檔案相差約近 6 倍。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-NOMONHAN-004",
+    "battle_id": "nomonhan-1939",
+    "comparison_group_id": "CG-NOMONHAN-TOTAL-AIR-IJA-LOST",
+    "topic": "aircraft_lost",
+    "subject": "side_a",
+    "value": { "min": 162, "max": 163 },
+    "unit": "aircraft",
+    "scope": {
+      "time_window_utc": "1939-05-11T00:00Z/1939-09-16T04:10Z",
+      "qualifier": "destroyed",
+      "includes": ["fighters", "bombers", "reconnaissance"],
+      "excludes": ["operational_losses", "damaged"],
+      "note": "全役日軍陸軍航空隊戰鬥損失（不含僅受損可修復機）"
+    },
+    "source_ids": ["SRC-NOMONHAN-STUDY-001", "SRC-NOMONHAN-STUDY-003"],
+    "reasoning": "Coox 根據日軍內部紀錄統計全役日軍戰鬥損失作戰機 162 架（另有細目合計 97 戰鬥機、25 轟炸機、41 其他機共 163 架，並有 220 架受損需修復）。蘇方累計宣稱擊落 586 架約為內部紀錄之 3.6 倍，而日方對外公報僅公布「不足 50 架」，與內部紀錄相差逾三倍。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-NOMONHAN-005",
+    "battle_id": "nomonhan-1939",
+    "comparison_group_id": "CG-NOMONHAN-TOTAL-USSR-TANKS",
+    "topic": "tanks_destroyed",
+    "subject": "side_b",
+    "value": { "min": 253, "max": 253 },
+    "unit": "tanks",
+    "scope": {
+      "time_window_utc": "1939-05-11T00:00Z/1939-09-16T04:10Z",
+      "qualifier": "destroyed",
+      "includes": ["bt_series_tanks", "t26_and_flamethrower_tanks", "t37_amphibious_tanks"],
+      "excludes": ["armored_cars", "lightly_damaged_repaired"],
+      "note": "全役蘇軍不可修復或重毀之戰車損失（不含 133 輛裝甲車與輕中度受損可修復車輛）"
+    },
+    "source_ids": ["SRC-NOMONHAN-STUDY-002", "SRC-NOMONHAN-STUDY-003"],
+    "reasoning": "俄國解禁檔案統計蘇軍全役不可恢復戰車損失為 253 輛（其中 BT-5 佔 157 輛、BT-7 系列 59 輛、T-26／噴火戰車 20 輛、T-37 17 輛），75–80% 係遭日軍 37mm 速射砲擊毀；另損失 133 輛裝甲車。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-NOMONHAN-006",
+    "battle_id": "nomonhan-1939",
+    "comparison_group_id": "CG-NOMONHAN-TOTAL-IJA-TANKS",
+    "topic": "tanks_destroyed",
+    "subject": "side_a",
+    "value": { "min": 13, "max": 29 },
+    "unit": "tanks",
+    "scope": {
+      "time_window_utc": "1939-05-11T00:00Z/1939-09-16T04:10Z",
+      "qualifier": "destroyed",
+      "includes": ["medium_and_light_tanks"],
+      "excludes": ["tankettes", "repaired_and_redeployed"],
+      "note": "全役日軍永久損失或無法立即修復之戰車數（不含輕裝甲車與修復後重返建制之車輛）"
+    },
+    "source_ids": ["SRC-NOMONHAN-STUDY-001", "SRC-NOMONHAN-STUDY-004"],
+    "reasoning": "Coox 與 Drea 指出，日軍安岡支隊 7 月投入 73 輛戰車，共 42 輛遭擊傷失效，其中 29 輛經修復重返部隊、僅 13 輛完全報廢（另有統計計為 29 輛重毀或報廢、外加 7 輛豆戰車）；是否將修復車輛計入導致各來源數字差異顯著。",
+    "scholarly_consensus": "moderate"
+  },
+  {
+    "id": "AS-NOMONHAN-007",
+    "battle_id": "nomonhan-1939",
+    "comparison_group_id": "CG-NOMONHAN-IJA-CASUALTIES-TOTAL",
+    "topic": "personnel_casualties_total",
+    "subject": "side_a",
+    "value": { "min": 17206, "max": 20000 },
+    "unit": "personnel",
+    "scope": {
+      "time_window_utc": "1939-05-11T00:00Z/1939-09-16T04:10Z",
+      "qualifier": "total_casualties",
+      "includes": ["kia", "mia", "wia", "non_combat_sick_and_injured"],
+      "excludes": ["manchukuo_separate_tallies"],
+      "note": "全役日軍人員總傷亡（戰鬥傷亡 17,206–17,716 人，計入非戰鬥傷病約 19,700–20,000 人）"
+    },
+    "source_ids": ["SRC-NOMONHAN-STUDY-001", "SRC-NOMONHAN-STUDY-003", "SRC-NOMONHAN-STUDY-004"],
+    "reasoning": "Coox 根據日本防衛廳與關東軍內部檔案考證，日軍戰鬥傷亡約 17,206 人（8,440 戰死、8,766 負傷；關東軍另一統計為 8,629 死、9,087 傷計 17,716 人），計入約 2,350 名非戰鬥傷病則近 20,000 人。蘇方戰時宣稱 60,000 人傷亡誇大約 3 倍。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-NOMONHAN-008",
+    "battle_id": "nomonhan-1939",
+    "comparison_group_id": "CG-NOMONHAN-USSR-CASUALTIES-TOTAL",
+    "topic": "personnel_casualties_total",
+    "subject": "side_b",
+    "value": { "min": 25655, "max": 27880 },
+    "unit": "personnel",
+    "scope": {
+      "time_window_utc": "1939-05-11T00:00Z/1939-09-16T04:10Z",
+      "qualifier": "total_casualties",
+      "includes": ["kia", "mia", "wia", "sick_hospitalized"],
+      "excludes": ["mongolian_army_casualties"],
+      "note": "全役蘇聯紅軍人員總傷亡（含陣亡、失蹤、負傷及住院病員，不含蒙古軍 556–990 人傷亡）"
+    },
+    "source_ids": ["SRC-NOMONHAN-STUDY-002", "SRC-NOMONHAN-STUDY-003"],
+    "reasoning": "冷戰時期長期流傳之蘇軍傷亡 9,284 人實為朱可夫僅計 8 月 20 日後攻勢之階段數字。Krivosheev 1993 年依據俄國防部檔案首揭全役陣亡 7,974、負傷 15,251（共 23,225 人）；2001 年修訂版進一步修正為陣亡與失蹤 9,703 人、負傷 15,251–15,952 人、病員 701–2,225 人，合計 25,655–27,880 人。",
+    "scholarly_consensus": "strong"
+  }
+]

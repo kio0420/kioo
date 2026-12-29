@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://battle-rashomon.local/schemas/sources.schema.json",
+  "title": "Historical Sources List",
+  "description": "List of historical sources for a battle (data/battles/<battle_id>/sources.json)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "battle_id",
+      "source_tier",
+      "side",
+      "title",
+      "author_or_org",
+      "doc_type",
+      "purpose",
+      "date_written",
+      "language",
+      "url",
+      "accessed_on",
+      "citation_location",
+      "license_or_access"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^SRC-[A-Z0-9]+-[A-Z0-9]+-[0-9]{3}$",
+        "description": "Cross-project source_id format: SRC-<BATTLE>-<GROUP>-<NNN>"
+      },
+      "battle_id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]{4}$"
+      },
+      "source_tier": {
+        "type": "string",
+        "enum": ["primary", "secondary_quoted", "historiography"]
+      },
+      "side": {
+        "type": "string",
+        "enum": ["side_a", "side_b", "neutral"]
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "author_or_org": {
+        "type": "string",
+        "minLength": 1
+      },
+      "doc_type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "purpose": {
+        "type": "string",
+        "enum": ["internal", "public", "scholarly"]
+      },
+      "date_written": {
+        "type": "string",
+        "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+      },
+      "language": {
+        "type": "string",
+        "minLength": 1
+      },
+      "url": {
+        "anyOf": [
+          { "type": "string", "format": "uri" },
+          { "type": "null" }
+        ]
+      },
+      "accessed_on": {
+        "anyOf": [
+          { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          { "type": "null" }
+        ]
+      },
+      "citation_location": {
+        "type": "string",
+        "minLength": 1
+      },
+      "license_or_access": {
+        "type": "string",
+        "minLength": 1
+      },
+      "original_document_ref": {
+        "anyOf": [
+          { "type": "string", "minLength": 1 },
+          { "type": "null" }
+        ]
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "if": {
+      "properties": {
+        "source_tier": { "const": "secondary_quoted" }
+      },
+      "required": ["source_tier"]
+    },
+    "then": {
+      "required": ["original_document_ref"],
+      "properties": {
+        "original_document_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
