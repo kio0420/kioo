@@ -119,11 +119,19 @@ RECORDED = {
     "集集線": (["jiji-ershui-zhuoshui", "jiji-zhuoshui-jiji", "jiji-jiji-checheng"], 29.7),
     "淡水線": (["tamsui-taipei-tamsui"], 21.2), "新店線": (["xindian-wanhua-gongguan", "xindian-gongguan-xindian"], 10.4),
     "中和線": (["zhonghe-banqiao-zhonghe"], 6.5), "東勢線": (["dongshi-fengyuan-dongshi"], 14.1),
+    # 公路：S1103、S1251、S1256、S1281、S1159、S1206、S1303
+    "國5 南港—頭城": (["freeway-5-nangang-shiding", "freeway-5-shiding-toucheng"], 31),
+    "國5 頭城—蘇澳": (["freeway-5-toucheng-suao"], 24),
+    "南橫梅山口—天池": (["prov-20-meishankou-tianchi"], 25),
+    "蘇花改": (["prov-9-suhua-suaogai-dongaogai", "prov-9-suhua-nanaogai-hepinggai", "prov-9-suhua-hezhonggai-daqingshuigai"], 38.8),
+    "台14甲": (["prov-14a-wushe-dayuling"], 41.7), "台62": (["expwy-62-anle-ruibin"], 18.76),
+    "台1線": (["prov-1-taipei-xizhou", "prov-1-xizhou-xiluoxin", "prov-1-xiluo-daliao", "prov-1-daliao-pingtung", "prov-1-pingtung-fenggang"], 461.081),
+    "台61 白沙屯—通霄": (["expwy-61-baishatun-tongxiao"], 9.5),
 }
 
 
 @pytest.mark.parametrize("name", RECORDED)
-def test_m1_lengths_match_recorded_mileage(name):
+def test_lengths_match_recorded_mileage(name):
     ids, recorded = RECORDED[name]
     assert sum(length(LINES[i]) for i in ids) == pytest.approx(recorded, rel=0.05)
 

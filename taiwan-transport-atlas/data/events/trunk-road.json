@@ -93,7 +93,7 @@
     "events": [
       {"type": "construction_start", "date": "1935", "precision": "year", "source_ids": ["S1310"], "note": "來源稱昭和10年9月。"},
       {"type": "opened", "date": "1938", "precision": "year", "source_ids": ["S1310"], "note": "公路橋通車年。通車前此處如何渡河（汽車）查無資料。1978-10-31第二代橋通車（S1315）。"},
-      {"type": "suspended", "date": "2000-08-27", "precision": "day", "source_ids": ["S1310", "S1313"], "note": "橋墩遭溪水沖毀、橋面塌陷，中斷跨年（D19）。"},
+      {"type": "suspended", "date": "2000-08-27", "precision": "day", "source_ids": ["S1310", "S1313"], "note": "橋墩遭溪水沖毀、橋面塌陷，中斷跨年。"},
       {"type": "opened", "date": "2001-03-31", "precision": "day", "source_ids": ["S1310"], "note": "修復後恢復通車。"}
     ],
     "dossier_id": "D050"

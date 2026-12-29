@@ -42,3 +42,11 @@ def test_quote_matching_ignores_spacing_and_splits_on_ellipsis():
 
     assert quotes("第 1 頁：『台北－竹南…1935』、說明") == ["台北－竹南", "1935"]
     assert norm("台 北－竹南") == norm("臺北竹南")
+
+
+def test_first_load_stays_small():
+    """SPEC T19：首次載入 3 MB 以內。地圖程式庫約 1.4 MB，留給資料（未壓縮）的上限是 2 MB。"""
+    data = Path(__file__).resolve().parent.parent / "data"
+    files = [p for d in ("events", "sources", "dossiers") for p in (data / d).glob("*.json")]
+    files += [p for d in ("traced", "ogdl", "osm") for p in (data / d).glob("*-*-*.geojson")]
+    assert sum(p.stat().st_size for p in files) < 2_000_000

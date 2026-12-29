@@ -14,7 +14,7 @@
 | `metro-lines.geojson` | 已產生 | 捷運路線，413 筆，WGS84；不含輕軌 |
 | `metro-stations.geojson` | 已產生 | 捷運車站出入口與站點，804 筆，WGS84 |
 | `topo-tunnels.geojson` | 已產生 | 隧道（地形圖），800 筆，WGS84；補鐵路圖層在隧道的缺段，含公路隧道 |
-| `roads.geojson` | 已產生 | 國道與 D16 收錄的省道中線，4,392 筆，WGS84；不含匝道，簡化到約 5 公尺 |
+| `roads.geojson` | 已產生 | 國道與 D16 收錄的省道中線，4,432 筆，WGS84；不含匝道，簡化到約 5 公尺 |
 | `road-junctions.geojson` | 已產生 | 交流道位置（同名匝道範圍的中心），供切線段用 |
 | 其他 `<線段 id>.geojson` | 已產生 | 由 `etl/cut_lines.py` 從上列檔案切出的線段。多數是 A 級，等級與依據見 `data/events/` |
 | `basemap.geojson` | 已產生 | 網頁底圖：現代海岸線（本島，簡化到約 100 公尺）與 16 個現代地名，由 `etl/build_basemap.py` 產生 |
@@ -55,7 +55,7 @@ python3 -I taiwan-transport-atlas/etl/convert_ogdl.py stations <車站 zip 路�
 - 下載網址：https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/03D452C9-B893-4C58-A872-A9D73B58F27F/resource/36B0295C-2568-47BB-941D-B80DC5FBDE1E/download
 - 下載日期：2026-12-29；原檔內檔名：`ROAD_國省道(含快速公路)_1151110`（SHP，EPSG:3826）
 - zip 的 sha256：`3ef1ce96d3fe1bfa75d343c4b5bc0ae3a47ccc14b7a969f8555be192436f29b9`
-- 筆數：原檔 58,339 筆，採用 19,879 筆，依編號、別名、橋隧名合併成 4,392 筆
+- 筆數：原檔 58,339 筆，採用 19,950 筆，依編號、別名、橋隧名合併成 4,432 筆
 - 欄位：`num`（公路編號）、`num1`（共線的第二編號）、`alias`（公路別名）、`bridge`（橋梁或隧道名）
 
 ```bash
