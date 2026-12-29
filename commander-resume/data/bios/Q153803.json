@@ -1,0 +1,133 @@
+{
+  "commander_id": "Q153803",
+  "name_en": "John Churchill, 1st Duke of Marlborough",
+  "name_zh": "馬爾伯勒公爵（約翰·丘吉爾）",
+  "birth_year": 1650,
+  "death_year": 1722,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "英格蘭王國（1707年前）",
+    "大不列顛王國（1707年後）",
+    "法蘭西王國（1672–1675年英法同盟外派團時期）"
+  ],
+  "allegiance_source_id": "S2",
+  "region_group": "Europe",
+  "command_level_note": "聯軍總司令（會戰層級，西班牙王位繼承戰爭期間常與歐根親王共同指揮並受荷蘭戰地代表掣肘）",
+  "military_education": {
+    "summary": "曾就讀倫敦聖保祿學校（St Paul's School），無正規軍校學歷；1665年任約克公爵（後為詹姆斯二世）侍從，1667年授近衛步兵團少尉；1672–1675年英法同盟期間擔任法軍外派團上校，追隨法國蒂雷納元帥參與荷蘭戰役及萊茵河戰事（辛斯海姆、恩茨海姆等役）累積實戰經驗。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "近衛步兵團少尉至中將（1688）、英國下議院議員（1679）",
+      "period": "1667–1688",
+      "source_id": "S2"
+    },
+    {
+      "title": "馬爾伯勒伯爵（1689）與公爵（1702）、樞密院顧問、英軍荷蘭駐軍司令",
+      "period": "1689–1701",
+      "source_id": "S2"
+    },
+    {
+      "title": "英國陸軍總司令（Captain-General）、軍械總管（Master-General of the Ordnance）、大聯盟英荷聯軍最高指揮官",
+      "period": "1702–1711",
+      "source_id": "S2"
+    },
+    {
+      "title": "復任英國陸軍總司令與軍械總管、上議院議員",
+      "period": "1714–1722",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "流亡",
+      "從政",
+      "退役"
+    ],
+    "summary": "1711年12月遭英國國會指控貪腐並被安妮女王免除所有軍政職務，1712年12月起赴歐陸自願流亡至1714年8月喬治一世即位返國復職；1716年兩度中風結束現役軍事生涯，此後偶出席上議院議政並居於布倫亨宮，1722年6月16日（舊曆）再發中風逝世。",
+    "wrote_memoirs": false,
+    "memoir_note": "未撰寫個人回憶錄；戰時信函與戰報公文於身後由喬治·默里爵士編纂出版（The Letters and Dispatches of John Churchill, First Duke of Marlborough, from 1702–1712）。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "主流史學記載、英國國會調查紀錄與戰時書信",
+    "summary": "主流史學與官方紀錄顯示馬爾伯勒雖以戰術與後勤著稱，但存在重大戰時暴行與政治貪腐爭議：1704年為逼迫巴伐利亞倒戈而下令大規模焚毀鄉鎮農作；1711年遭英國下議院認定非法收取軍糧商回扣及扣留外籍僱傭兵軍餉；此外亦有臨陣倒戈、涉嫌暗通流亡王室及縱容士兵暴行等爭議。",
+    "items": [
+      {
+        "event": "巴伐利亞系統性焦土毀滅行動（1704年7–8月）",
+        "detail": "謝倫貝格戰役奪取多瑙沃特橋頭堡後，馬爾伯勒為迫使巴伐利亞選帝侯脫離法國或摧毀其作為反攻維也納的補給基地，派軍在多瑙河南岸展開廣泛劫掠與焦土破壞，焚燒城鎮村莊與莊稼。親歷英軍士兵記載聯軍「不放過任何東西，能帶走便搶走，帶不走則殺戮、焚毀或破壞」；馬爾伯勒致荷蘭大議長海因修斯信中直言「我們正推進至巴伐利亞心臟地帶摧毀該國」。此舉連盟友巴登親王、奧皇利奧波德一世及歐根親王均表示抗議或不齒，上巴伐利亞多座教堂至今保留1704年焚掠紀錄；史家大衛·錢德勒指出馬爾伯勒須對此負全責。",
+        "basis": "主流史學、戰時書信與巴伐利亞地方教會紀錄",
+        "source_id": "S3"
+      },
+      {
+        "event": "英國下議院貪腐調查與免職案（1711年）",
+        "detail": "1711年托利黨主導的英國下議院對馬爾伯勒提出兩項貪腐指控：九年間自荷蘭麵包與運輸承包商處非法收受逾63,000英鎊，以及自英國僱傭的外籍部隊軍餉中抽取2.5%（總計280,000英鎊）。馬爾伯勒雖提出安妮女王1702年密費授權令與舊例抗辯，下議院仍以多數表決認定其收取承包商款項「無正當理由且違法」、2.5%扣款屬應繳回交代之公款；安妮女王於1711年12月29日將其免職。",
+        "basis": "英國國會調查決議與王室免職令",
+        "source_id": "S2"
+      },
+      {
+        "event": "軍事背叛、雙面通敵與「卡馬雷灣密信」疑案（1688–1694年）",
+        "detail": "1688年光榮革命時，受詹姆斯二世長期提拔的丘吉爾率約400名官兵臨陣叛變投靠奧蘭治的威廉（史家錢德勒評其「難以洗刷冷酷、忘恩、陰謀與背叛」）。1691年起他又秘密與流亡法國聖日耳曼的詹姆斯二世通信「買保險」；1692年因偽造密信案短暫關押倫敦塔，1694年英荷襲擊法國布雷斯特（卡馬雷灣）因情報外洩慘敗，政敵與部分史家指控馬爾伯勒於1694年5月3日密信洩密導致指揮官托勒馬什喪命。",
+        "basis": "主流史學爭議與當代政治文獻",
+        "source_id": "S2"
+      },
+      {
+        "event": "馬爾普拉凱慘重傷亡與軍紀放縱批評（1709年）",
+        "detail": "1709年馬爾普拉凱戰役成為西班牙王位繼承戰爭最血腥一役，聯軍傷亡約為法軍兩倍，反戰派據此抨擊馬爾伯勒為私利蓄意拖延戰事；曾與其共事的荷蘭戰地代表戈斯林加（Sicco van Goslinga）亦指控馬爾伯勒虛偽貪婪，且「對軍紀所知甚少，過於放縱士兵，致使他們犯下駭人暴行（horrible excesses）」。",
+        "basis": "當代荷蘭戰地代表紀錄與主流史學",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S3"
+  },
+  "contradictions": [
+    {
+      "topic": "1694年「卡馬雷灣密信」是否通敵叛國",
+      "accounts": [
+        "19世紀輝格派史家麥考利（Macaulay）認定馬爾伯勒確實於1694年5月3日致信詹姆斯二世出賣布雷斯特登陸計畫，藉以剷除政敵托勒馬什。",
+        "帕吉特（Paget）與阿特金森（Atkinson）認為信件即使存在亦在法軍早已強化防務後始寄達，無實際軍事效用；理查·霍姆斯認為現存已無原信且證據薄弱；大衛·錢德勒則結論全案過於晦暗尚無從定論。"
+      ],
+      "source_id": "S2"
+    },
+    {
+      "topic": "「不敗名將」軍事地位之史學評價分歧",
+      "accounts": [
+        "溫斯頓·丘吉爾（其後代）及英國軍事史家大衛·錢德勒、理查·霍姆斯等推崇其為英國史上最偉大將領之一，稱其十次戰役未嘗敗績、攻城必克。",
+        "19世紀荷蘭史家克諾普（W. J. Knoop）與當代美國史家諾蘭（Cathal Nolan）則認為其名聲被高估，勝利主因在於荷蘭與英國精銳部隊、財政支持、能幹部屬及奧地利歐根親王的共同指揮。"
+      ],
+      "source_id": "S2"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q153803 (John Churchill, 1st Duke of Marlborough)",
+      "url": "https://www.wikidata.org/wiki/Q153803",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27 (citizenship), P241 (military branch), P69 (educated at), P39 (positions held), P410 (military rank)"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: John Churchill, 1st Duke of Marlborough",
+      "url": "https://en.wikipedia.org/wiki/John_Churchill,_1st_Duke_of_Marlborough",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Early life (Family, Army entry); Early service (Revolution); William's general (Dismissal and disgrace, High treason); War of the Spanish Succession (Oudenaarde and Malplaquet, Dismissal); Later life; Legacy (Assessment)"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia: Battle of Schellenberg",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Schellenberg",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Aftermath (Devastation of Bavaria)"
+    },
+    {
+      "source_id": "S4",
+      "title": "Wikipedia: Battle of Blenheim",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Blenheim",
+      "accessed_date": "2026-12-29",
+      "location": "Prelude (Strategy)"
+    }
+  ]
+}

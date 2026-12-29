@@ -1,0 +1,101 @@
+{
+  "commander_id": "Q44205",
+  "name_en": "Helmuth von Moltke the Elder",
+  "name_zh": "老赫爾穆特·馮·毛奇（老毛奇）",
+  "birth_year": 1800,
+  "death_year": 1891,
+  "birth_death_source_id": "S1",
+  "allegiance": ["丹麥王國", "普魯士王國", "德意志帝國"],
+  "allegiance_source_id": "S2",
+  "region_group": "Europe",
+  "command_level_note": "普魯士暨德意志帝國大總參謀長（最高戰略與參謀統帥層級）",
+  "military_education": {
+    "summary": "丹麥哥本哈根皇家軍校（約1812–1818年）；普魯士普通戰爭學院／軍事學院（Prussian Military Academy，1823–1826年）",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "丹麥奧爾登堡步兵團少尉",
+      "period": "1818–1822",
+      "source_id": "S2"
+    },
+    {
+      "title": "普魯士參謀本部軍官暨鄂圖曼帝國軍事顧問",
+      "period": "1832–1839",
+      "source_id": "S2"
+    },
+    {
+      "title": "普魯士第4軍團參謀長",
+      "period": "1848–1855",
+      "source_id": "S2"
+    },
+    {
+      "title": "普魯士總參謀長／德意志帝國大總參謀長（1871年晉升陸軍元帥）",
+      "period": "1857–1888",
+      "source_id": "S2"
+    },
+    {
+      "title": "北德意志邦聯暨德意志帝國議會議員、普魯士貴族院終身議員、國防委員會主席",
+      "period": "1867–1891",
+      "source_id": "S3"
+    }
+  ],
+  "post_war_fate": {
+    "categories": ["從政", "退役", "寫回憶錄"],
+    "summary": "普法戰爭後晉升陸軍元帥並封伯爵，續任大總參謀長至1888年8月正式退役（由瓦德西接任），同時擔任帝國議會議員（1871–1891）、普魯士貴族院議員（1872年起）及國防委員會主席；亦督導總參謀部編纂戰史並留有大量書簡、戰爭史述與身後彙編之回憶錄。1891年4月24日病逝柏林，享壽90歲。",
+    "wrote_memoirs": true,
+    "memoir_note": "著有《關於1835至1839年土耳其狀況與事件書簡》（1841）、《俄國書簡》（1877）、《1870–71年德法戰爭史》（1891），身後彙編出版八卷本《全集與回憶錄》（Gesammelte Schriften und Denkwürdigkeiten，1891–1893，含自述生平與回憶，英譯選集為 Essays, Speeches, and Memoirs）。",
+    "source_id": "S3"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": false,
+    "severity_basis": "主流史學記載與戰時文獻",
+    "summary": "目前查無經法庭認定或主流史學記載針對毛奇個人之重大戰爭罪行紀錄。惟在普法戰爭（1870–1871）期間，德軍對巴黎實施長期圍城封鎖（造成城內物資匱乏），且德軍曾以非正規作戰人員身分處決法方游擊隊「義勇軍」（francs-tireurs）；另毛奇因強調軍事自主性與俾斯麥屢有衝突，並於巴黎圍城期間與布盧門塔爾反對砲擊巴黎市區（顧及平民傷亡與國際法），後於1871年1月25日遭普王威廉一世推翻其意見並由俾斯麥下令砲擊。",
+    "items": [],
+    "source_id": "S4"
+  },
+  "contradictions": [
+    {
+      "topic": "1870年格拉沃洛特戰役（Battle of Gravelotte）最後強攻責任",
+      "details": "部分評論歸咎毛奇於戰局已佔優勢下仍發動代價高昂的最後進攻，惟史料考證指出該道攻擊實由普王威廉一世直接下令，毛奇事後自責未能動用影響力予以勸阻。",
+      "source_ids": ["S2"]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q44205 (Helmuth von Moltke the Elder)",
+      "url": "https://www.wikidata.org/wiki/Q44205",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27, P69, P39, P410"
+    },
+    {
+      "source_id": "S2",
+      "title": "Helmuth von Moltke the Elder - Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/Helmuth_von_Moltke_the_Elder",
+      "accessed_date": "2026-12-29",
+      "location": "Early life; Military career; Later life; Primary sources"
+    },
+    {
+      "source_id": "S3",
+      "title": "Helmuth von Moltke (Generalfeldmarschall) - Wikipedia (de)",
+      "url": "https://de.wikipedia.org/wiki/Helmuth_von_Moltke_(Generalfeldmarschall)",
+      "accessed_date": "2026-12-29",
+      "location": "Leben; Schriften (Gesammelte Schriften und Denkwürdigkeiten)"
+    },
+    {
+      "source_id": "S4",
+      "title": "Siege of Paris (1870–1871) - Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Paris_(1870%E2%80%931871)",
+      "accessed_date": "2026-12-29",
+      "location": "Bombardment"
+    },
+    {
+      "source_id": "S5",
+      "title": "Francs-tireurs - Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/Francs-tireurs",
+      "accessed_date": "2026-12-29",
+      "location": "Franco-Prussian War executions"
+    }
+  ]
+}

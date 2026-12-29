@@ -1,0 +1,1222 @@
+{
+  "specs": {
+    "baseline_full": {
+      "label": "主規格（完整模型，621 場頂層戰役，實測 k）",
+      "n_battles": 621,
+      "shrinkage": {
+        "sigma2_within": 0.162744,
+        "tau2_between_estimated": 0.048124,
+        "k_estimated": 3.3817,
+        "k_used": 3.3817
+      },
+      "curated_scores": {
+        "Q591879": {
+          "n": 2.5,
+          "raw_mean": 0.21774,
+          "shrunk_mean": 0.092549,
+          "ci_low": -0.233474,
+          "ci_high": 0.418572
+        },
+        "Q23": {
+          "n": 5.0,
+          "raw_mean": -0.063825,
+          "shrunk_mean": -0.038074,
+          "ci_low": -0.311181,
+          "ci_high": 0.235034
+        },
+        "Q8605": {
+          "n": 4.0,
+          "raw_mean": 0.506436,
+          "shrunk_mean": 0.274426,
+          "ci_low": -0.016593,
+          "ci_high": 0.565445
+        },
+        "Q188936": {
+          "n": 2.0,
+          "raw_mean": -0.028894,
+          "shrunk_mean": -0.010738,
+          "ci_low": -0.351569,
+          "ci_high": 0.330093
+        },
+        "Q216124": {
+          "n": 5.0,
+          "raw_mean": 0.207023,
+          "shrunk_mean": 0.123497,
+          "ci_low": -0.149611,
+          "ci_high": 0.396604
+        },
+        "Q33550": {
+          "n": 14.0,
+          "raw_mean": 0.267581,
+          "shrunk_mean": 0.215522,
+          "ci_low": 0.025871,
+          "ci_high": 0.405172
+        },
+        "Q297013": {
+          "n": 3.0,
+          "raw_mean": -0.297596,
+          "shrunk_mean": -0.139897,
+          "ci_low": -0.452888,
+          "ci_high": 0.173093
+        },
+        "Q52938": {
+          "n": 4.0,
+          "raw_mean": 0.178264,
+          "shrunk_mean": 0.096597,
+          "ci_low": -0.194422,
+          "ci_high": 0.387616
+        },
+        "Q1050388": {
+          "n": 6.0,
+          "raw_mean": -0.183251,
+          "shrunk_mean": -0.117196,
+          "ci_low": -0.375339,
+          "ci_high": 0.140946
+        },
+        "Q34836": {
+          "n": 8.0,
+          "raw_mean": 0.096005,
+          "shrunk_mean": 0.06748,
+          "ci_low": -0.166887,
+          "ci_high": 0.301847
+        },
+        "Q333809": {
+          "n": 10.0,
+          "raw_mean": -0.225528,
+          "shrunk_mean": -0.168534,
+          "ci_low": -0.384679,
+          "ci_high": 0.047611
+        },
+        "Q14060": {
+          "n": 3.0,
+          "raw_mean": -0.188032,
+          "shrunk_mean": -0.088392,
+          "ci_low": -0.401383,
+          "ci_high": 0.224598
+        },
+        "Q2821420": {
+          "n": 8.0,
+          "raw_mean": -0.176652,
+          "shrunk_mean": -0.124165,
+          "ci_low": -0.358532,
+          "ci_high": 0.110202
+        },
+        "Q58579": {
+          "n": 4.0,
+          "raw_mean": 0.063914,
+          "shrunk_mean": 0.034633,
+          "ci_low": -0.256386,
+          "ci_high": 0.325652
+        },
+        "Q44205": {
+          "n": 4.0,
+          "raw_mean": 0.497371,
+          "shrunk_mean": 0.269514,
+          "ci_low": -0.021505,
+          "ci_high": 0.560533
+        },
+        "Q303216": {
+          "n": 6.5,
+          "raw_mean": 0.146275,
+          "shrunk_mean": 0.096217,
+          "ci_low": -0.15531,
+          "ci_high": 0.347744
+        },
+        "Q359819": {
+          "n": 4.0,
+          "raw_mean": 0.523653,
+          "shrunk_mean": 0.283756,
+          "ci_low": -0.007263,
+          "ci_high": 0.574775
+        },
+        "Q158778": {
+          "n": 1.0,
+          "raw_mean": 0.578115,
+          "shrunk_mean": 0.131937,
+          "ci_low": -0.245789,
+          "ci_high": 0.509664
+        },
+        "Q517": {
+          "n": 25.0,
+          "raw_mean": 0.242569,
+          "shrunk_mean": 0.213666,
+          "ci_low": 0.06525,
+          "ci_high": 0.362083
+        },
+        "Q63972946": {
+          "n": 10.0,
+          "raw_mean": -0.067948,
+          "shrunk_mean": -0.050777,
+          "ci_low": -0.266921,
+          "ci_high": 0.165368
+        },
+        "Q189145": {
+          "n": 6.0,
+          "raw_mean": -0.58773,
+          "shrunk_mean": -0.375877,
+          "ci_low": -0.634019,
+          "ci_high": -0.117735
+        },
+        "Q165557": {
+          "n": 12.0,
+          "raw_mean": 0.107246,
+          "shrunk_mean": 0.083668,
+          "ci_low": -0.117936,
+          "ci_high": 0.285271
+        },
+        "Q2624233": {
+          "n": 7.0,
+          "raw_mean": 0.159735,
+          "shrunk_mean": 0.107703,
+          "ci_low": -0.137692,
+          "ci_high": 0.353098
+        },
+        "Q124617": {
+          "n": 2.0,
+          "raw_mean": 0.311565,
+          "shrunk_mean": 0.115786,
+          "ci_low": -0.225045,
+          "ci_high": 0.456618
+        },
+        "Q312564": {
+          "n": 10.0,
+          "raw_mean": -0.278713,
+          "shrunk_mean": -0.208279,
+          "ci_low": -0.424423,
+          "ci_high": 0.007866
+        },
+        "Q60206": {
+          "n": 4.0,
+          "raw_mean": 0.15923,
+          "shrunk_mean": 0.086284,
+          "ci_low": -0.204736,
+          "ci_high": 0.377303
+        },
+        "Q152025": {
+          "n": 2.0,
+          "raw_mean": 0.466475,
+          "shrunk_mean": 0.173355,
+          "ci_low": -0.167476,
+          "ci_high": 0.514186
+        },
+        "Q527156": {
+          "n": 3.0,
+          "raw_mean": -0.486312,
+          "shrunk_mean": -0.228611,
+          "ci_low": -0.541602,
+          "ci_high": 0.08438
+        },
+        "Q153803": {
+          "n": 2.5,
+          "raw_mean": 0.339809,
+          "shrunk_mean": 0.144434,
+          "ci_low": -0.181589,
+          "ci_high": 0.470457
+        },
+        "Q131691": {
+          "n": 7.0,
+          "raw_mean": 0.479125,
+          "shrunk_mean": 0.323055,
+          "ci_low": 0.077661,
+          "ci_high": 0.56845
+        }
+      }
+    },
+    "simple_force_ratio": {
+      "label": "只看兵力比（Simple Baseline）",
+      "n_battles": 621,
+      "shrinkage": {
+        "sigma2_within": 0.166112,
+        "tau2_between_estimated": 0.047795,
+        "k_estimated": 3.4755,
+        "k_used": 3.4755
+      },
+      "curated_scores": {
+        "Q591879": {
+          "n": 2.5,
+          "raw_mean": 0.269287,
+          "shrunk_mean": 0.112663,
+          "ci_low": -0.214121,
+          "ci_high": 0.439447
+        },
+        "Q23": {
+          "n": 5.0,
+          "raw_mean": -0.052035,
+          "shrunk_mean": -0.030697,
+          "ci_low": -0.305086,
+          "ci_high": 0.243691
+        },
+        "Q8605": {
+          "n": 4.0,
+          "raw_mean": 0.412685,
+          "shrunk_mean": 0.22082,
+          "ci_low": -0.071345,
+          "ci_high": 0.512985
+        },
+        "Q188936": {
+          "n": 2.0,
+          "raw_mean": -0.034866,
+          "shrunk_mean": -0.012735,
+          "ci_low": -0.354114,
+          "ci_high": 0.328643
+        },
+        "Q216124": {
+          "n": 5.0,
+          "raw_mean": 0.161631,
+          "shrunk_mean": 0.095352,
+          "ci_low": -0.179037,
+          "ci_high": 0.36974
+        },
+        "Q33550": {
+          "n": 14.0,
+          "raw_mean": 0.287905,
+          "shrunk_mean": 0.230647,
+          "ci_low": 0.039559,
+          "ci_high": 0.421735
+        },
+        "Q297013": {
+          "n": 3.0,
+          "raw_mean": -0.303838,
+          "shrunk_mean": -0.140763,
+          "ci_low": -0.454678,
+          "ci_high": 0.173151
+        },
+        "Q52938": {
+          "n": 4.0,
+          "raw_mean": 0.207323,
+          "shrunk_mean": 0.110934,
+          "ci_low": -0.18123,
+          "ci_high": 0.403099
+        },
+        "Q1050388": {
+          "n": 6.0,
+          "raw_mean": -0.190357,
+          "shrunk_mean": -0.120536,
+          "ci_low": -0.380042,
+          "ci_high": 0.138969
+        },
+        "Q34836": {
+          "n": 8.0,
+          "raw_mean": 0.048349,
+          "shrunk_mean": 0.033706,
+          "ci_low": -0.202104,
+          "ci_high": 0.269516
+        },
+        "Q333809": {
+          "n": 10.0,
+          "raw_mean": -0.219861,
+          "shrunk_mean": -0.163156,
+          "ci_low": -0.380765,
+          "ci_high": 0.054452
+        },
+        "Q14060": {
+          "n": 3.0,
+          "raw_mean": -0.182603,
+          "shrunk_mean": -0.084597,
+          "ci_low": -0.398512,
+          "ci_high": 0.229317
+        },
+        "Q2821420": {
+          "n": 8.0,
+          "raw_mean": -0.181001,
+          "shrunk_mean": -0.126183,
+          "ci_low": -0.361993,
+          "ci_high": 0.109627
+        },
+        "Q58579": {
+          "n": 4.0,
+          "raw_mean": 0.068283,
+          "shrunk_mean": 0.036537,
+          "ci_low": -0.255628,
+          "ci_high": 0.328702
+        },
+        "Q44205": {
+          "n": 4.0,
+          "raw_mean": 0.4027,
+          "shrunk_mean": 0.215477,
+          "ci_low": -0.076688,
+          "ci_high": 0.507642
+        },
+        "Q303216": {
+          "n": 6.5,
+          "raw_mean": 0.193597,
+          "shrunk_mean": 0.126147,
+          "ci_low": -0.126771,
+          "ci_high": 0.379066
+        },
+        "Q359819": {
+          "n": 4.0,
+          "raw_mean": 0.519816,
+          "shrunk_mean": 0.278144,
+          "ci_low": -0.014021,
+          "ci_high": 0.570309
+        },
+        "Q158778": {
+          "n": 1.0,
+          "raw_mean": 0.666279,
+          "shrunk_mean": 0.148872,
+          "ci_low": -0.228724,
+          "ci_high": 0.526468
+        },
+        "Q517": {
+          "n": 25.0,
+          "raw_mean": 0.244363,
+          "shrunk_mean": 0.214538,
+          "ci_low": 0.064841,
+          "ci_high": 0.364235
+        },
+        "Q63972946": {
+          "n": 10.0,
+          "raw_mean": -0.070803,
+          "shrunk_mean": -0.052542,
+          "ci_low": -0.270151,
+          "ci_high": 0.165066
+        },
+        "Q189145": {
+          "n": 6.0,
+          "raw_mean": -0.514116,
+          "shrunk_mean": -0.325544,
+          "ci_low": -0.58505,
+          "ci_high": -0.066039
+        },
+        "Q165557": {
+          "n": 12.0,
+          "raw_mean": 0.123319,
+          "shrunk_mean": 0.095624,
+          "ci_low": -0.107437,
+          "ci_high": 0.298684
+        },
+        "Q2624233": {
+          "n": 7.0,
+          "raw_mean": 0.175528,
+          "shrunk_mean": 0.117293,
+          "ci_low": -0.129516,
+          "ci_high": 0.364102
+        },
+        "Q124617": {
+          "n": 2.0,
+          "raw_mean": 0.321443,
+          "shrunk_mean": 0.117411,
+          "ci_low": -0.223967,
+          "ci_high": 0.45879
+        },
+        "Q312564": {
+          "n": 10.0,
+          "raw_mean": -0.274675,
+          "shrunk_mean": -0.203833,
+          "ci_low": -0.421441,
+          "ci_high": 0.013776
+        },
+        "Q60206": {
+          "n": 4.0,
+          "raw_mean": 0.177071,
+          "shrunk_mean": 0.094747,
+          "ci_low": -0.197418,
+          "ci_high": 0.386912
+        },
+        "Q152025": {
+          "n": 2.0,
+          "raw_mean": 0.467131,
+          "shrunk_mean": 0.170626,
+          "ci_low": -0.170753,
+          "ci_high": 0.512005
+        },
+        "Q527156": {
+          "n": 3.0,
+          "raw_mean": -0.48564,
+          "shrunk_mean": -0.224989,
+          "ci_low": -0.538904,
+          "ci_high": 0.088925
+        },
+        "Q153803": {
+          "n": 2.5,
+          "raw_mean": 0.408161,
+          "shrunk_mean": 0.170764,
+          "ci_low": -0.15602,
+          "ci_high": 0.497548
+        },
+        "Q131691": {
+          "n": 7.0,
+          "raw_mean": 0.525817,
+          "shrunk_mean": 0.351364,
+          "ci_low": 0.104556,
+          "ci_high": 0.598173
+        }
+      }
+    },
+    "exclude_crit_2": {
+      "label": "排除判準不明確戰役（crit = 2）",
+      "n_battles": 499,
+      "shrinkage": {
+        "sigma2_within": 0.151525,
+        "tau2_between_estimated": 0.067324,
+        "k_estimated": 2.2507,
+        "k_used": 2.2507
+      },
+      "curated_scores": {
+        "Q591879": {
+          "n": 1.5,
+          "raw_mean": 0.241948,
+          "shrunk_mean": 0.096761,
+          "ci_low": -0.297183,
+          "ci_high": 0.490705
+        },
+        "Q23": {
+          "n": 4.0,
+          "raw_mean": -0.138506,
+          "shrunk_mean": -0.088634,
+          "ci_low": -0.393794,
+          "ci_high": 0.216525
+        },
+        "Q8605": {
+          "n": 3.0,
+          "raw_mean": 0.452982,
+          "shrunk_mean": 0.258813,
+          "ci_low": -0.07414,
+          "ci_high": 0.591765
+        },
+        "Q188936": {
+          "n": 2.0,
+          "raw_mean": -0.021225,
+          "shrunk_mean": -0.009987,
+          "ci_low": -0.380037,
+          "ci_high": 0.360064
+        },
+        "Q216124": {
+          "n": 5.0,
+          "raw_mean": 0.170411,
+          "shrunk_mean": 0.117513,
+          "ci_low": -0.165822,
+          "ci_high": 0.400849
+        },
+        "Q33550": {
+          "n": 13.0,
+          "raw_mean": 0.261606,
+          "shrunk_mean": 0.222999,
+          "ci_low": 0.027634,
+          "ci_high": 0.418363
+        },
+        "Q297013": {
+          "n": 3.0,
+          "raw_mean": -0.272264,
+          "shrunk_mean": -0.155559,
+          "ci_low": -0.488511,
+          "ci_high": 0.177394
+        },
+        "Q52938": {
+          "n": 4.0,
+          "raw_mean": 0.180629,
+          "shrunk_mean": 0.115589,
+          "ci_low": -0.18957,
+          "ci_high": 0.420749
+        },
+        "Q1050388": {
+          "n": 5.0,
+          "raw_mean": -0.236184,
+          "shrunk_mean": -0.16287,
+          "ci_low": -0.446205,
+          "ci_high": 0.120466
+        },
+        "Q34836": {
+          "n": 4.0,
+          "raw_mean": 0.203754,
+          "shrunk_mean": 0.130388,
+          "ci_low": -0.174771,
+          "ci_high": 0.435548
+        },
+        "Q333809": {
+          "n": 7.0,
+          "raw_mean": -0.348124,
+          "shrunk_mean": -0.263425,
+          "ci_low": -0.514269,
+          "ci_high": -0.012581
+        },
+        "Q14060": {
+          "n": 3.0,
+          "raw_mean": -0.198517,
+          "shrunk_mean": -0.113423,
+          "ci_low": -0.446376,
+          "ci_high": 0.219529
+        },
+        "Q2821420": {
+          "n": 8.0,
+          "raw_mean": -0.173266,
+          "shrunk_mean": -0.135223,
+          "ci_low": -0.373518,
+          "ci_high": 0.103071
+        },
+        "Q58579": {
+          "n": 2.0,
+          "raw_mean": 0.342619,
+          "shrunk_mean": 0.161206,
+          "ci_low": -0.208844,
+          "ci_high": 0.531256
+        },
+        "Q44205": {
+          "n": 4.0,
+          "raw_mean": 0.451172,
+          "shrunk_mean": 0.288718,
+          "ci_low": -0.016441,
+          "ci_high": 0.593877
+        },
+        "Q303216": {
+          "n": 5.5,
+          "raw_mean": 0.181153,
+          "shrunk_mean": 0.128549,
+          "ci_low": -0.145495,
+          "ci_high": 0.402593
+        },
+        "Q359819": {
+          "n": 4.0,
+          "raw_mean": 0.53314,
+          "shrunk_mean": 0.341171,
+          "ci_low": 0.036012,
+          "ci_high": 0.646331
+        },
+        "Q158778": {
+          "n": 1.0,
+          "raw_mean": 0.635405,
+          "shrunk_mean": 0.195468,
+          "ci_low": -0.22769,
+          "ci_high": 0.618626
+        },
+        "Q517": {
+          "n": 23.0,
+          "raw_mean": 0.278727,
+          "shrunk_mean": 0.253883,
+          "ci_low": 0.102055,
+          "ci_high": 0.405712
+        },
+        "Q63972946": {
+          "n": 4.0,
+          "raw_mean": -0.327264,
+          "shrunk_mean": -0.209426,
+          "ci_low": -0.514585,
+          "ci_high": 0.095734
+        },
+        "Q189145": {
+          "n": 6.0,
+          "raw_mean": -0.589795,
+          "shrunk_mean": -0.428906,
+          "ci_low": -0.694516,
+          "ci_high": -0.163295
+        },
+        "Q165557": {
+          "n": 6.0,
+          "raw_mean": 0.206127,
+          "shrunk_mean": 0.149898,
+          "ci_low": -0.115712,
+          "ci_high": 0.415509
+        },
+        "Q2624233": {
+          "n": 7.0,
+          "raw_mean": 0.128755,
+          "shrunk_mean": 0.097429,
+          "ci_low": -0.153415,
+          "ci_high": 0.348273
+        },
+        "Q124617": {
+          "n": 2.0,
+          "raw_mean": 0.28722,
+          "shrunk_mean": 0.13514,
+          "ci_low": -0.23491,
+          "ci_high": 0.505191
+        },
+        "Q312564": {
+          "n": 4.0,
+          "raw_mean": 0.008166,
+          "shrunk_mean": 0.005225,
+          "ci_low": -0.299934,
+          "ci_high": 0.310385
+        },
+        "Q60206": {
+          "n": 4.0,
+          "raw_mean": 0.130045,
+          "shrunk_mean": 0.083219,
+          "ci_low": -0.22194,
+          "ci_high": 0.388378
+        },
+        "Q152025": {
+          "n": 2.0,
+          "raw_mean": 0.461488,
+          "shrunk_mean": 0.217135,
+          "ci_low": -0.152915,
+          "ci_high": 0.587186
+        },
+        "Q527156": {
+          "n": 3.0,
+          "raw_mean": -0.493447,
+          "shrunk_mean": -0.281933,
+          "ci_low": -0.614885,
+          "ci_high": 0.05102
+        },
+        "Q153803": {
+          "n": 2.5,
+          "raw_mean": 0.322802,
+          "shrunk_mean": 0.169871,
+          "ci_low": -0.180165,
+          "ci_high": 0.519906
+        },
+        "Q131691": {
+          "n": 3.5,
+          "raw_mean": 0.448456,
+          "shrunk_mean": 0.27294,
+          "ci_low": -0.045209,
+          "ci_high": 0.591089
+        }
+      }
+    },
+    "include_sub_battles": {
+      "label": "納入 36 場子戰役（含 parent 非空）",
+      "n_battles": 657,
+      "shrinkage": {
+        "sigma2_within": 0.15963,
+        "tau2_between_estimated": 0.046924,
+        "k_estimated": 3.4019,
+        "k_used": 3.4019
+      },
+      "curated_scores": {
+        "Q591879": {
+          "n": 2.5,
+          "raw_mean": 0.232243,
+          "shrunk_mean": 0.098376,
+          "ci_low": -0.22396,
+          "ci_high": 0.420713
+        },
+        "Q23": {
+          "n": 5.0,
+          "raw_mean": -0.064046,
+          "shrunk_mean": -0.038114,
+          "ci_low": -0.308271,
+          "ci_high": 0.232044
+        },
+        "Q8605": {
+          "n": 4.0,
+          "raw_mean": 0.51274,
+          "shrunk_mean": 0.277085,
+          "ci_low": -0.010743,
+          "ci_high": 0.564914
+        },
+        "Q188936": {
+          "n": 2.0,
+          "raw_mean": -0.040892,
+          "shrunk_mean": -0.01514,
+          "ci_low": -0.352064,
+          "ci_high": 0.321784
+        },
+        "Q216124": {
+          "n": 5.0,
+          "raw_mean": 0.207285,
+          "shrunk_mean": 0.123356,
+          "ci_low": -0.146801,
+          "ci_high": 0.393513
+        },
+        "Q33550": {
+          "n": 14.0,
+          "raw_mean": 0.267933,
+          "shrunk_mean": 0.215554,
+          "ci_low": 0.027836,
+          "ci_high": 0.403273
+        },
+        "Q297013": {
+          "n": 3.0,
+          "raw_mean": -0.278244,
+          "shrunk_mean": -0.130388,
+          "ci_low": -0.439881,
+          "ci_high": 0.179105
+        },
+        "Q52938": {
+          "n": 4.0,
+          "raw_mean": 0.170245,
+          "shrunk_mean": 0.092,
+          "ci_low": -0.195828,
+          "ci_high": 0.379829
+        },
+        "Q1050388": {
+          "n": 6.0,
+          "raw_mean": -0.164005,
+          "shrunk_mean": -0.104663,
+          "ci_low": -0.360049,
+          "ci_high": 0.150724
+        },
+        "Q34836": {
+          "n": 8.0,
+          "raw_mean": 0.092624,
+          "shrunk_mean": 0.064988,
+          "ci_low": -0.166921,
+          "ci_high": 0.296897
+        },
+        "Q333809": {
+          "n": 10.0,
+          "raw_mean": -0.239705,
+          "shrunk_mean": -0.178859,
+          "ci_low": -0.392764,
+          "ci_high": 0.035047
+        },
+        "Q14060": {
+          "n": 5.0,
+          "raw_mean": -0.23752,
+          "shrunk_mean": -0.141349,
+          "ci_low": -0.411506,
+          "ci_high": 0.128809
+        },
+        "Q2821420": {
+          "n": 8.0,
+          "raw_mean": -0.181039,
+          "shrunk_mean": -0.127024,
+          "ci_low": -0.358932,
+          "ci_high": 0.104885
+        },
+        "Q58579": {
+          "n": 4.0,
+          "raw_mean": 0.054987,
+          "shrunk_mean": 0.029715,
+          "ci_low": -0.258114,
+          "ci_high": 0.317544
+        },
+        "Q44205": {
+          "n": 4.0,
+          "raw_mean": 0.502073,
+          "shrunk_mean": 0.271321,
+          "ci_low": -0.016508,
+          "ci_high": 0.559149
+        },
+        "Q303216": {
+          "n": 6.5,
+          "raw_mean": 0.147128,
+          "shrunk_mean": 0.09658,
+          "ci_low": -0.152275,
+          "ci_high": 0.345435
+        },
+        "Q359819": {
+          "n": 4.0,
+          "raw_mean": 0.518687,
+          "shrunk_mean": 0.280299,
+          "ci_low": -0.00753,
+          "ci_high": 0.568127
+        },
+        "Q158778": {
+          "n": 1.0,
+          "raw_mean": 0.575533,
+          "shrunk_mean": 0.130746,
+          "ci_low": -0.242491,
+          "ci_high": 0.503983
+        },
+        "Q517": {
+          "n": 25.0,
+          "raw_mean": 0.243688,
+          "shrunk_mean": 0.2145,
+          "ci_low": 0.067563,
+          "ci_high": 0.361437
+        },
+        "Q63972946": {
+          "n": 10.0,
+          "raw_mean": -0.051451,
+          "shrunk_mean": -0.038391,
+          "ci_low": -0.252296,
+          "ci_high": 0.175515
+        },
+        "Q189145": {
+          "n": 6.0,
+          "raw_mean": -0.580324,
+          "shrunk_mean": -0.370344,
+          "ci_low": -0.625731,
+          "ci_high": -0.114958
+        },
+        "Q165557": {
+          "n": 12.0,
+          "raw_mean": 0.110875,
+          "shrunk_mean": 0.086385,
+          "ci_low": -0.11315,
+          "ci_high": 0.28592
+        },
+        "Q2624233": {
+          "n": 7.0,
+          "raw_mean": 0.162427,
+          "shrunk_mean": 0.109306,
+          "ci_low": -0.133494,
+          "ci_high": 0.352106
+        },
+        "Q124617": {
+          "n": 2.0,
+          "raw_mean": 0.293599,
+          "shrunk_mean": 0.108702,
+          "ci_low": -0.228222,
+          "ci_high": 0.445626
+        },
+        "Q312564": {
+          "n": 11.0,
+          "raw_mean": -0.231097,
+          "shrunk_mean": -0.176509,
+          "ci_low": -0.382855,
+          "ci_high": 0.029837
+        },
+        "Q60206": {
+          "n": 4.0,
+          "raw_mean": 0.15799,
+          "shrunk_mean": 0.085378,
+          "ci_low": -0.202451,
+          "ci_high": 0.373206
+        },
+        "Q152025": {
+          "n": 5.0,
+          "raw_mean": 0.374248,
+          "shrunk_mean": 0.222716,
+          "ci_low": -0.047442,
+          "ci_high": 0.492873
+        },
+        "Q527156": {
+          "n": 3.0,
+          "raw_mean": -0.474485,
+          "shrunk_mean": -0.222348,
+          "ci_low": -0.531841,
+          "ci_high": 0.087145
+        },
+        "Q153803": {
+          "n": 2.5,
+          "raw_mean": 0.339916,
+          "shrunk_mean": 0.143985,
+          "ci_low": -0.178351,
+          "ci_high": 0.466322
+        },
+        "Q131691": {
+          "n": 7.0,
+          "raw_mean": 0.484557,
+          "shrunk_mean": 0.326084,
+          "ci_low": 0.083284,
+          "ci_high": 0.568884
+        }
+      }
+    },
+    "conservative_k_8": {
+      "label": "較保守樣本縮減（固定 k = 8.0）",
+      "n_battles": 621,
+      "shrinkage": {
+        "sigma2_within": 0.162744,
+        "tau2_between_estimated": 0.048124,
+        "k_estimated": 3.3817,
+        "k_used": 8.0
+      },
+      "curated_scores": {
+        "Q591879": {
+          "n": 2.5,
+          "raw_mean": 0.21774,
+          "shrunk_mean": 0.051843,
+          "ci_low": -0.192166,
+          "ci_high": 0.295852
+        },
+        "Q23": {
+          "n": 5.0,
+          "raw_mean": -0.063825,
+          "shrunk_mean": -0.024548,
+          "ci_low": -0.243843,
+          "ci_high": 0.194747
+        },
+        "Q8605": {
+          "n": 4.0,
+          "raw_mean": 0.506436,
+          "shrunk_mean": 0.168812,
+          "ci_low": -0.059438,
+          "ci_high": 0.397061
+        },
+        "Q188936": {
+          "n": 2.0,
+          "raw_mean": -0.028894,
+          "shrunk_mean": -0.005779,
+          "ci_low": -0.255814,
+          "ci_high": 0.244256
+        },
+        "Q216124": {
+          "n": 5.0,
+          "raw_mean": 0.207023,
+          "shrunk_mean": 0.079624,
+          "ci_low": -0.139671,
+          "ci_high": 0.298919
+        },
+        "Q33550": {
+          "n": 14.0,
+          "raw_mean": 0.267581,
+          "shrunk_mean": 0.170279,
+          "ci_low": 0.001706,
+          "ci_high": 0.338853
+        },
+        "Q297013": {
+          "n": 3.0,
+          "raw_mean": -0.297596,
+          "shrunk_mean": -0.081163,
+          "ci_low": -0.319561,
+          "ci_high": 0.157236
+        },
+        "Q52938": {
+          "n": 4.0,
+          "raw_mean": 0.178264,
+          "shrunk_mean": 0.059421,
+          "ci_low": -0.168828,
+          "ci_high": 0.287671
+        },
+        "Q1050388": {
+          "n": 6.0,
+          "raw_mean": -0.183251,
+          "shrunk_mean": -0.078536,
+          "ci_low": -0.289854,
+          "ci_high": 0.132782
+        },
+        "Q34836": {
+          "n": 8.0,
+          "raw_mean": 0.096005,
+          "shrunk_mean": 0.048002,
+          "ci_low": -0.149668,
+          "ci_high": 0.245672
+        },
+        "Q333809": {
+          "n": 10.0,
+          "raw_mean": -0.225528,
+          "shrunk_mean": -0.125293,
+          "ci_low": -0.311658,
+          "ci_high": 0.061072
+        },
+        "Q14060": {
+          "n": 3.0,
+          "raw_mean": -0.188032,
+          "shrunk_mean": -0.051281,
+          "ci_low": -0.28968,
+          "ci_high": 0.187117
+        },
+        "Q2821420": {
+          "n": 8.0,
+          "raw_mean": -0.176652,
+          "shrunk_mean": -0.088326,
+          "ci_low": -0.285996,
+          "ci_high": 0.109344
+        },
+        "Q58579": {
+          "n": 4.0,
+          "raw_mean": 0.063914,
+          "shrunk_mean": 0.021305,
+          "ci_low": -0.206945,
+          "ci_high": 0.249554
+        },
+        "Q44205": {
+          "n": 4.0,
+          "raw_mean": 0.497371,
+          "shrunk_mean": 0.16579,
+          "ci_low": -0.062459,
+          "ci_high": 0.39404
+        },
+        "Q303216": {
+          "n": 6.5,
+          "raw_mean": 0.146275,
+          "shrunk_mean": 0.065572,
+          "ci_low": -0.142071,
+          "ci_high": 0.273214
+        },
+        "Q359819": {
+          "n": 4.0,
+          "raw_mean": 0.523653,
+          "shrunk_mean": 0.174551,
+          "ci_low": -0.053699,
+          "ci_high": 0.4028
+        },
+        "Q158778": {
+          "n": 1.0,
+          "raw_mean": 0.578115,
+          "shrunk_mean": 0.064235,
+          "ci_low": -0.199325,
+          "ci_high": 0.327795
+        },
+        "Q517": {
+          "n": 25.0,
+          "raw_mean": 0.242569,
+          "shrunk_mean": 0.183764,
+          "ci_low": 0.046125,
+          "ci_high": 0.321404
+        },
+        "Q63972946": {
+          "n": 10.0,
+          "raw_mean": -0.067948,
+          "shrunk_mean": -0.037749,
+          "ci_low": -0.224114,
+          "ci_high": 0.148616
+        },
+        "Q189145": {
+          "n": 6.0,
+          "raw_mean": -0.58773,
+          "shrunk_mean": -0.251884,
+          "ci_low": -0.463202,
+          "ci_high": -0.040566
+        },
+        "Q165557": {
+          "n": 12.0,
+          "raw_mean": 0.107246,
+          "shrunk_mean": 0.064348,
+          "ci_low": -0.112454,
+          "ci_high": 0.241149
+        },
+        "Q2624233": {
+          "n": 7.0,
+          "raw_mean": 0.159735,
+          "shrunk_mean": 0.074543,
+          "ci_low": -0.12961,
+          "ci_high": 0.278696
+        },
+        "Q124617": {
+          "n": 2.0,
+          "raw_mean": 0.311565,
+          "shrunk_mean": 0.062313,
+          "ci_low": -0.187722,
+          "ci_high": 0.312348
+        },
+        "Q312564": {
+          "n": 10.0,
+          "raw_mean": -0.278713,
+          "shrunk_mean": -0.154841,
+          "ci_low": -0.341206,
+          "ci_high": 0.031524
+        },
+        "Q60206": {
+          "n": 4.0,
+          "raw_mean": 0.15923,
+          "shrunk_mean": 0.053077,
+          "ci_low": -0.175173,
+          "ci_high": 0.281326
+        },
+        "Q152025": {
+          "n": 2.0,
+          "raw_mean": 0.466475,
+          "shrunk_mean": 0.093295,
+          "ci_low": -0.15674,
+          "ci_high": 0.34333
+        },
+        "Q527156": {
+          "n": 3.0,
+          "raw_mean": -0.486312,
+          "shrunk_mean": -0.13263,
+          "ci_low": -0.371029,
+          "ci_high": 0.105768
+        },
+        "Q153803": {
+          "n": 2.5,
+          "raw_mean": 0.339809,
+          "shrunk_mean": 0.080907,
+          "ci_low": -0.163102,
+          "ci_high": 0.324916
+        },
+        "Q131691": {
+          "n": 7.0,
+          "raw_mean": 0.479125,
+          "shrunk_mean": 0.223592,
+          "ci_low": 0.019439,
+          "ci_high": 0.427744
+        }
+      }
+    }
+  },
+  "summary": {
+    "curated_commanders_tested": 30,
+    "comparable_pairs_tested": 81,
+    "sign_flip_count": 3,
+    "pair_flip_count": 2
+  },
+  "sign_flips": [
+    {
+      "commander_id": "Q333809",
+      "name_zh": "路易吉·卡多爾納",
+      "baseline_class": "crosses_zero",
+      "baseline_ci": [
+        -0.384679,
+        0.047611
+      ],
+      "changes": [
+        {
+          "spec": "exclude_crit_2",
+          "label": "排除判準不明確戰役（crit = 2）",
+          "new_class": "below_zero",
+          "shrunk_mean": -0.263425,
+          "ci_low": -0.514269,
+          "ci_high": -0.012581
+        }
+      ]
+    },
+    {
+      "commander_id": "Q359819",
+      "name_zh": "大山巖",
+      "baseline_class": "crosses_zero",
+      "baseline_ci": [
+        -0.007263,
+        0.574775
+      ],
+      "changes": [
+        {
+          "spec": "exclude_crit_2",
+          "label": "排除判準不明確戰役（crit = 2）",
+          "new_class": "above_zero",
+          "shrunk_mean": 0.341171,
+          "ci_low": 0.036012,
+          "ci_high": 0.646331
+        }
+      ]
+    },
+    {
+      "commander_id": "Q131691",
+      "name_zh": "威靈頓公爵（阿瑟·韋爾斯利）",
+      "baseline_class": "above_zero",
+      "baseline_ci": [
+        0.077661,
+        0.56845
+      ],
+      "changes": [
+        {
+          "spec": "exclude_crit_2",
+          "label": "排除判準不明確戰役（crit = 2）",
+          "new_class": "crosses_zero",
+          "shrunk_mean": 0.27294,
+          "ci_low": -0.045209,
+          "ci_high": 0.591089
+        }
+      ]
+    }
+  ],
+  "pair_flips": [
+    {
+      "pair": [
+        "西蒙·玻利瓦爾",
+        "安東尼奧·洛佩斯·德·桑塔·安納"
+      ],
+      "ids": [
+        "Q8605",
+        "Q189145"
+      ],
+      "baseline_separated": true,
+      "changes": [
+        {
+          "spec": "simple_force_ratio",
+          "label": "只看兵力比（Simple Baseline）",
+          "separated": false
+        },
+        {
+          "spec": "conservative_k_8",
+          "label": "較保守樣本縮減（固定 k = 8.0）",
+          "separated": false
+        }
+      ]
+    },
+    {
+      "pair": [
+        "大山巖",
+        "安東尼奧·洛佩斯·德·桑塔·安納"
+      ],
+      "ids": [
+        "Q359819",
+        "Q189145"
+      ],
+      "baseline_separated": true,
+      "changes": [
+        {
+          "spec": "conservative_k_8",
+          "label": "較保守樣本縮減（固定 k = 8.0）",
+          "separated": false
+        }
+      ]
+    }
+  ]
+}

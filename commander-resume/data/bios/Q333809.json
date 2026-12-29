@@ -1,0 +1,116 @@
+{
+  "commander_id": "Q333809",
+  "name_en": "Luigi Cadorna",
+  "name_zh": "路易吉·卡多爾納",
+  "birth_year": 1850,
+  "death_year": 1928,
+  "birth_death_source_id": "S2",
+  "allegiance": ["義大利王國"],
+  "allegiance_source_id": "S1",
+  "region_group": "Europe",
+  "command_level_note": "義大利皇家陸軍參謀總長（一戰義大利前線最高統帥）暨義大利元帥",
+  "military_education": {
+    "summary": "米蘭「特烏利耶」軍事學校（Scuola Militare Teuliè，1860–1865年）；都靈皇家軍事學院（Reale Accademia di Torino，1865–1868年，砲兵科任官）",
+    "source_id": "S1"
+  },
+  "positions": [
+    {
+      "title": "義大利皇家陸軍砲兵軍官、第10神槍手團團長、師長暨軍長",
+      "period": "1868–1914",
+      "source_id": "S2"
+    },
+    {
+      "title": "義大利王國參議員",
+      "period": "1913–1928",
+      "source_id": "S3"
+    },
+    {
+      "title": "義大利皇家陸軍參謀總長（1917年11月卡波雷托戰敗後遭解職）",
+      "period": "1914–1917",
+      "source_id": "S2"
+    },
+    {
+      "title": "凡爾賽協約國最高戰爭委員會義大利代表",
+      "period": "1917–1918",
+      "source_id": "S2"
+    },
+    {
+      "title": "義大利元帥（Maresciallo d'Italia，1924年授銜）",
+      "period": "1924–1928",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": ["退役", "從政", "寫回憶錄"],
+    "summary": "1917年11月因卡波雷托大敗被免除參謀總長職務，轉任凡爾賽協約國最高戰爭委員會代表；1919年義大利政府卡波雷托戰敗調查委員會報告對其嚴厲究責。戰後續任王國參議員至逝世（未加入法西斯黨），並出版兩卷本回憶錄自我辯護；1924年獲墨索里尼政府授封義大利元帥並獲名譽平反，1928年12月21日病逝於博爾迪蓋拉。",
+    "wrote_memoirs": true,
+    "memoir_note": "著有兩卷本戰爭回憶錄《義大利前線之戰》（La guerra alla fronte italiana，1921年出版），系統性為其於伊松佐河歷次攻勢、軍紀處置及卡波雷托戰役之決策辯護。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "義大利政府1919年卡波雷托調查委員會報告、軍事法庭紀錄與主流史學記載",
+    "summary": "卡多爾納於一戰期間推行主要參戰國中最嚴酷的軍法鎮壓與懲戒制度，包含鼓勵軍事法庭速審速決、授權即決槍決與疑似「十抽一」處決（全戰約750名義軍士兵遭處決，比例與人數皆居一戰各國之最），並向政府施壓拒絕向被俘義軍戰俘提供公費糧食援助；同時因伊松佐河十一次消耗戰及1917年卡波雷托潰敗遭戰後官方調查嚴厲究責。",
+    "items": [
+      {
+        "event": "軍事法庭大規模處決、即決槍決與「十抽一」（Decimation）爭議（1915–1917）",
+        "detail": "卡多爾納於戰時頻密撤換217名軍官，並發出通令要求軍事法庭切勿「浪費時間於繁瑣法律解釋」，同時授權指揮官對撤退或表現不佳部隊實施即決槍決及疑似古羅馬式「十抽一」（抽取十分之一士兵處決）。其任內約6%義軍官兵遭紀律起訴（定罪率達61%），約750人遭處決，為一戰參戰各國軍隊最高紀錄。",
+        "basis": "軍事法庭紀錄與主流史學記載",
+        "source_id": "S2"
+      },
+      {
+        "event": "施壓政府禁止向義軍戰俘提供公費糧食援助（1915–1918）",
+        "detail": "卡多爾納視被俘為接近叛國或怯懦之舉，為嚇阻士兵投降而強烈施壓義大利政府停止對關押於奧匈與德國戰俘營的義軍戰俘發放官方糧食援助；卡波雷托戰役近30萬義軍被俘後，最高統帥部更收緊通信與物資限制，使戰俘僅能仰賴家屬有限寄送，導致大批人員於俘虜營飢餓病亡。",
+        "basis": "戰時公文與主流史學記載",
+        "source_id": "S3"
+      },
+      {
+        "event": "伊松佐河消耗戰高傷亡與1919年卡波雷托官方調查究責（1915–1919）",
+        "detail": "於阿爾卑斯與伊松佐河山地發動十一次大規模消耗攻勢造成巨額傷亡，且在1917年10月卡波雷托戰役前過度前推兵力、欠缺防禦縱深，致德奧聯軍突破防線、約27.5萬義軍被俘。戰後1919年義大利政府調查委員會對其指揮提出嚴厲譴責，亦有人指控其於10月28日戰報中將潰敗歸咎於前線官兵「怯懦」（另有史料指出該戰報實由內閣閣員起草、僅點名第二軍團個別部隊）。",
+        "basis": "官方調查報告與主流史學",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S2"
+  },
+  "contradictions": [
+    {
+      "topic": "逝世日期差異",
+      "details": "Wikidata（P570）同時列有「1928-12-21」（preferred）與「1928-12-23」（normal）兩個卒日；英文與義大利文維基百科均一致記載逝於1928年12月21日（博爾迪蓋拉）。",
+      "source_ids": ["S1", "S2", "S3"]
+    },
+    {
+      "topic": "Wikidata 所屬軍種誤標",
+      "details": "Wikidata（P241）誤將卡多爾納標註為「義大利皇家空軍」（Q1517242），惟英文及義大利文維基百科均確認其終生服役於「義大利皇家陸軍」（Regio Esercito）。",
+      "source_ids": ["S1", "S2", "S3"]
+    },
+    {
+      "topic": "「十抽一」執行性質與統帥評價分歧",
+      "details": "義大利文維基百科與部分史料指其通令明確鼓勵「十抽一」集體處決，惟英國軍事史家約翰·基根（John Keegan）認為其「司法野蠻」實務上多屬對個別潰退掉隊士兵的即決槍決，而非制度化對整支分遣隊抽籤；對其戰場能力亦存分歧，大衛·史蒂文森斥其為一戰最冷酷無能將領之一，喬治·羅夏（Giorgio Rochat）則認為其具備後勤能力且傷亡反映壕溝戰結構現實。",
+      "source_ids": ["S2", "S3"]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q333809 (Luigi Cadorna)",
+      "url": "https://www.wikidata.org/wiki/Q333809",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27, P69, P241, P39, P410"
+    },
+    {
+      "source_id": "S2",
+      "title": "Luigi Cadorna - Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/Luigi_Cadorna",
+      "accessed_date": "2026-12-29",
+      "location": "Early career; First World War; Post-war; Historiography"
+    },
+    {
+      "source_id": "S3",
+      "title": "Luigi Cadorna - Wikipedia (it)",
+      "url": "https://it.wikipedia.org/wiki/Luigi_Cadorna",
+      "accessed_date": "2026-12-29",
+      "location": "Dopoguerra; Convinzioni tattico-strategiche; Negare aiuti alimentari ai prigionieri"
+    }
+  ]
+}

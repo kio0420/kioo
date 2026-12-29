@@ -1,0 +1,136 @@
+{
+  "commander_id": "Q591879",
+  "name_en": "Piet Cronjé",
+  "name_zh": "皮特·克龍耶",
+  "birth_year": 1836,
+  "death_year": 1911,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "川斯瓦共和國（南非共和國，Zuid-Afrikaansche Republiek）"
+  ],
+  "allegiance_source_id": "S3",
+  "region_group": "Sub-Saharan Africa",
+  "command_level_note": "戰區主力統帥（第一次波耳戰爭突擊隊司令；第二次波耳戰爭西線波耳軍總司令，將軍銜）",
+  "military_education": {
+    "summary": "未曾受過正規軍事學院教育；1836年生於開普殖民地，隨父母「大遷徙」（Great Trek）移居川斯瓦波切夫斯特魯姆附近務農，12歲即隨軍在場經歷1848年布姆普拉茨戰役（Slag van Boomplaats）。當時波耳共和國並無常備正規軍，地方公民遇戰時自行攜帶獵槍與馬匹組成民兵突擊隊（commandos）並推舉指揮官，於邊境實戰中養成騎射與掩蔽作戰經驗。",
+    "source_id": "S3"
+  },
+  "positions": [
+    {
+      "title": "川斯瓦波耳突擊隊（Commando）指揮官／將軍（參與1880年貝佐伊登豪特奪車事件及第一次波耳戰爭圍攻波切夫斯特魯姆英軍駐軍）",
+      "period": "1880–1881",
+      "source_id": "S5"
+    },
+    {
+      "title": "川斯瓦共和國指揮官（1896年1月2日於多恩科普圍捕「詹姆森襲擊」部隊）",
+      "period": "1896",
+      "source_id": "S2"
+    },
+    {
+      "title": "第二次波耳戰爭西線波耳軍總司令（發起金伯利與梅富根圍城戰；參與莫德爾河、馬格斯方丹戰役，1900年2月27日於帕德伯格戰役率部投降被俘）",
+      "period": "1899–1900",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "入獄",
+      "流亡",
+      "退役"
+    ],
+    "summary": "1900年2月27日於帕德伯格率4,000餘名部眾向英軍羅伯茨勳爵投降後，與妻子海絲特（Hester）一同被英軍押送至南大西洋聖赫勒拿島戰俘營囚禁至1902年和談結束。因戰敗致波耳全軍士氣重挫（布隆泉隨後不戰而降），克龍耶遭其他波耳將領排斥且未獲邀參與《弗里尼欣和約》談判，報界亦大加嘲諷。1904年受馬戲經紀人法蘭克·菲利斯（Frank Fillis）招募赴美，在聖路易世界博覽會「波耳戰爭馬戲團」（Boer War Circus）重演帕德伯格戰敗投降橋段，遭南非媒體諷為「馬戲團將軍」（circus general）；博覽會結束後未即返國，續赴紐約布魯克林科尼島演出，晚年方返回南非，1911年2月4日病逝。",
+    "wrote_memoirs": false,
+    "memoir_note": "經查核 Wikidata（Q591879）及英語、南非語、荷蘭語維基百科等公開來源，未見克龍耶撰寫或出版個人回憶錄之記載。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "主流史學與維基百科傳記記載（無軍事法庭定罪或屠殺紀錄，惟含違反停戰慣例指控及重大軍事指揮爭議）",
+    "summary": "目前查無經法庭認定或主流史學記載針對克龍耶之屠殺或戰爭罪行定罪紀錄；惟英語維基百科明確記載其於1881年第一次波耳戰爭波切夫斯特魯姆圍城戰期間，曾遭指控刻意對受困英軍隱匿全面停戰協定以迫使其投降；此外其在第二次波耳戰爭中於帕德伯格剛愎固守牛車營盤致全軍十分之一兵力被圍投降，以及戰後赴美商業馬戲團重演投降情節，亦引發南非史界與輿論長期譴責與爭議。",
+    "items": [
+      {
+        "event": "波切夫斯特魯姆圍城戰隱匿停戰協定指控（1881年3月）",
+        "detail": "第一次波耳戰爭期間，克龍耶率波耳部隊長期圍攻波切夫斯特魯姆（Potchefstroom）英軍駐軍（英語《First Boer War》另記全線多處圍城唯獨波切夫斯特魯姆因零星交火造成英方24人陣亡）。由於在1881年3月6日全面停戰協定簽署前仍未能迫使英軍投降，英語維基《Piet Cronjé》記載克龍耶當時遭指控向受圍英軍守軍刻意隱匿該全面停戰協定之消息，藉以迫使守軍投降。",
+        "basis": "主流史學記載（維基百科傳記條目）",
+        "source_id": "S2"
+      },
+      {
+        "event": "帕德伯格戰役指揮過失與戰後「馬戲團將軍」名譽爭議（1900–1904年）",
+        "detail": "第二次波耳戰爭期間，帕德伯格戰役中克龍耶縱使獲得德韋特（Christiaan de Wet）突圍救援契機，仍拒絕棄守緩慢的牛車與輜重營盤（laager），最終在40,000名英軍圍困與猛烈砲擊下於1900年2月27日率逾4,000名戰士投降（佔波耳總兵力近一成），遭波耳同袍抨擊判斷失當；1904年赴美國聖路易世界博覽會及科尼島馬戲團商業重演帕德伯格投降，更遭南非報界嚴厲譏諷為「馬戲團將軍」。",
+        "basis": "南非官方戰史與主流史學",
+        "source_id": "S6"
+      }
+    ],
+    "source_id": "S2"
+  },
+  "contradictions": [
+    {
+      "topic": "1911 年逝世地點差異（克萊克斯多普 vs. 波切夫斯特魯姆）",
+      "accounts": [
+        "英語維基百科《Piet Cronjé》記載克龍耶最終返抵南非並逝世於克萊克斯多普（Klerksdorp）。",
+        "南非語維基百科《Piet Cronjé》則明載其於 1911 年 2 月 4 日逝世於南非聯邦波切夫斯特魯姆（Potchefstroom）。"
+      ],
+      "source_id": "S3"
+    },
+    {
+      "topic": "1900 年帕德伯格戰役投降人數統計差異",
+      "accounts": [
+        "英語維基《Piet Cronjé》記其率 4,150 名突擊隊員投降。",
+        "英語維基《Battle of Paardeberg》記為「約 4,019 名男子與 50 名婦女」；南非語與荷蘭語維基條目均記為「約 4,000 名戰士（4 000 man / vierduizend strijders）」。"
+      ],
+      "source_id": "S6"
+    },
+    {
+      "topic": "莫德爾河與馬格斯方丹戰術功過歸屬",
+      "accounts": [
+        "南非語維基《Piet Cronjé》稱克龍耶於馬格斯方丹成功擊退英軍、阻滯英軍北進兩個月。",
+        "英語及荷蘭語維基條目則指出：於山腳築壕發揮步槍平直彈道之戰術實為德拉雷（Koos de la Rey）與總統史坦（M. T. Steyn）力勸採行，克龍耶在馬格斯方丹原擬撤往 Spytfontein、戰時亦留營未動，且於莫德爾河因砲兵部署失當與過早開火而未能重創英軍。"
+      ],
+      "source_id": "S2"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q591879 (Piet Cronjé)",
+      "url": "https://www.wikidata.org/wiki/Q591879",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27 (citizenship), P410 (general)"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: Piet Cronjé (en)",
+      "url": "https://en.wikipedia.org/wiki/Piet_Cronj%C3%A9",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Biography (full article text)"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia: Piet Cronjé (af)",
+      "url": "https://af.wikipedia.org/wiki/Piet_Cronj%C3%A9",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Vroeë lewe; Eerste Vryheidsoorlog; Tweede Vryheidsoorlog; Later jare"
+    },
+    {
+      "source_id": "S4",
+      "title": "Wikipedia: Piet Cronjé (nl)",
+      "url": "https://nl.wikipedia.org/wiki/Piet_Cronj%C3%A9",
+      "accessed_date": "2026-12-29",
+      "location": "Vroegere leven; Eerste Boerenoorlog; Tweede Boerenoorlog"
+    },
+    {
+      "source_id": "S5",
+      "title": "Wikipedia: First Boer War (en)",
+      "url": "https://en.wikipedia.org/wiki/First_Boer_War",
+      "accessed_date": "2026-12-29",
+      "location": "1880–1881 war; Majuba Hill"
+    },
+    {
+      "source_id": "S6",
+      "title": "Wikipedia: Battle of Paardeberg (en)",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Paardeberg",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Cronjé's move to Paardeberg; Boer surrender"
+    }
+  ]
+}

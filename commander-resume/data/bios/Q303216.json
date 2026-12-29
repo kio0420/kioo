@@ -1,0 +1,131 @@
+{
+  "commander_id": "Q303216",
+  "name_en": "Vicomte de Turenne",
+  "name_zh": "蒂雷納子爵（亨利·德·拉圖爾·多韋涅）",
+  "birth_year": 1611,
+  "death_year": 1675,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "荷蘭共和國（1625–1630年早期服役）",
+    "法蘭西王國"
+  ],
+  "allegiance_source_id": "S2",
+  "region_group": "Europe",
+  "command_level_note": "戰區／王室野戰軍統帥（會戰層級，含與大孔代等共同指揮）",
+  "military_education": {
+    "summary": "未就讀正規軍校；幼年於色當公國接受胡格諾派貴族教育並研讀亞歷山大與凱撒戰史；14歲赴荷蘭共和國在舅父拿騷的莫里斯（Maurice of Nassau）與奧蘭治親王弗雷德里克·亨德里克（Frederick Henry）營中從普通衛兵做起，在八十年戰爭多次圍城戰中實地學習築城、警戒與砲兵偵察。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "荷蘭國家軍隊步兵上尉（1626年授職）",
+      "period": "1625–1630",
+      "source_id": "S2"
+    },
+    {
+      "title": "法軍步兵團上校（1630）、野戰軍元帥（Maréchal de camp，1634／1635）、中將（Lieutenant-general，1640／1642）",
+      "period": "1630–1643",
+      "source_id": "S2"
+    },
+    {
+      "title": "法國元帥（Marshal of France）",
+      "period": "1643–1660",
+      "source_id": "S1"
+    },
+    {
+      "title": "法國大元帥（Marshal General of France）暨法王軍隊最高統帥",
+      "period": "1660–1675",
+      "source_id": "S1"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "陣亡",
+      "寫回憶錄"
+    ],
+    "summary": "持續領軍征戰至1675年法荷戰爭夏季萊茵河戰役；1675年7月27日於薩爾茨巴赫（Salzbach／Sasbach）戰役親自偵察敵軍陣地時遭神聖羅馬帝國砲彈擊中當場陣亡，獲路易十四賜葬於聖但尼聖殿（法國大革命後於1800年由拿破崙移葬巴黎榮軍院）。",
+    "wrote_memoirs": true,
+    "memoir_note": "生前親筆撰寫涵蓋1643–1659年戰役的軍事回憶錄（《蒂雷納元帥回憶錄》Mémoires du maréchal de Turenne，後世據親筆手稿整理出版為兩卷），英文維基亦提及他在自述戰史（如1639年基耶爾後衛戰）中往往低調記述自身功績。",
+    "source_id": "S3"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "主流史學記載與戰時文獻",
+    "summary": "主流史學記載蒂雷納雖素以治軍簡樸與戰略審慎著稱，但在三十年戰爭與法荷戰爭期間曾多次執行或下令大規模焦土摧毀與縱兵劫掠平民城鎮，最著名者為1674年普法爾茨焦土政策、1646–1648年對巴伐利亞的「火與劍」破壞，以及1675年報復性洗劫蒂爾克海姆。",
+    "items": [
+      {
+        "event": "普法爾茨選侯國系統性焦土摧毀（1674年7月）",
+        "detail": "法荷戰爭期間，蒂雷納於1674年6月16日在辛斯海姆（Sinsheim）擊敗帝國軍隊（該城完全毀滅），一個月後奉巴黎（路易十四政府）命令渡過萊茵河對普法爾茨選侯國（Electorate of the Palatinate）實施大範圍焦土破壞，焚毀城鎮鄉村與物資，藉以剝奪反法聯軍進攻亞爾薩斯的補給基礎。法文維基亦記載「一個月後，他下令蹂躪普法爾茨（il ordonne le ravage du Palatinat）」。",
+        "basis": "主流史學記載",
+        "source_id": "S4"
+      },
+      {
+        "event": "三十年戰爭末期巴伐利亞「火與劍」焦土劫掠（1646–1648年）",
+        "detail": "1646年蒂雷納與瑞典弗蘭格爾（Wrangel）聯軍入侵巴伐利亞，沿途劫掠逼使巴伐利亞暫時停戰；1648年5月17日楚斯馬斯豪森（Zusmarshausen）戰役擊敗帝國－巴伐利亞聯軍後，其部隊再度以「火與劍（fire and sword）」大肆摧殘巴伐利亞各地直至迫使其徹底屈服，現代史學界多對此提出批判。",
+        "basis": "主流史學記載",
+        "source_id": "S2"
+      },
+      {
+        "event": "蒂爾克海姆戰役後縱兵劫掠報復平民（1675年1月）",
+        "detail": "1675年1月5日蒂雷納完成冬季翻越孚日山脈的奇襲並於蒂爾克海姆（Turckheim）重創帝國聯軍後，為報復當地市民先前積極抵抗法軍，縱容部下士兵洗劫該城。",
+        "basis": "主流史學記載",
+        "source_id": "S2"
+      },
+      {
+        "event": "投石黨運動叛離王室並引進西班牙軍隊（1650–1651年）",
+        "detail": "第二次投石黨內戰期間，蒂雷納為免遭馬薩林逮捕而投向親王派（Frondeurs），並主動尋求西班牙敵軍援助對抗法王軍隊（於1650年12月勒泰勒戰敗），至1651年5月方與宮廷和解復職。",
+        "basis": "主流史學記載",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S2"
+  },
+  "contradictions": [
+    {
+      "topic": "晉升法國元帥日期分歧",
+      "accounts": [
+        "Wikidata（P39）與英文維基百科記載蒂雷納於「1643年5月16日」晉升法國元帥。",
+        "法文維基百科記載係於路易十三逝世後，由攝政太后奧地利的安娜於「1643年12月19日」冊封其為法國元帥。"
+      ],
+      "source_id": "S3"
+    },
+    {
+      "topic": "1648年巴伐利亞焦土責任之史學評價張力",
+      "accounts": [
+        "英文維基百科「Marshal of France」節指出許多現代史學家批評蒂雷納1648年對巴伐利亞的摧殘。",
+        "該條目同時引自1911年大英百科全書舊評，辯稱該破壞「未較當時戰時風氣與情勢所容許者更為嚴酷」。"
+      ],
+      "source_id": "S2"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q303216 (Henri de la Tour d'Auvergne, Vicomte de Turenne)",
+      "url": "https://www.wikidata.org/wiki/Q303216",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27 (citizenship), P241 (military branch), P39 (Marshal of France), P410 (Marshal General of France)"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: Henri de La Tour d'Auvergne, Viscount of Turenne",
+      "url": "https://en.wikipedia.org/wiki/Henri_de_La_Tour_d%27Auvergne,_Viscount_of_Turenne",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Background and early career; Marshal of France; The Fronde and the early reign of Louis XIV; The Dutch War; Legacy"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipédia (FR): Henri de La Tour d'Auvergne (1611-1675)",
+      "url": "https://fr.wikipedia.org/wiki/Henri_de_La_Tour_d%27Auvergne_(1611-1675)",
+      "accessed_date": "2026-12-29",
+      "location": "Guerre de Trente Ans; Guerres de Louis XIV; Postérité; Bibliographie (Mémoires du maréchal de Turenne)"
+    },
+    {
+      "source_id": "S4",
+      "title": "Wikipedia: Battle of Sinsheim",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Sinsheim",
+      "accessed_date": "2026-12-29",
+      "location": "Battle; Aftermath"
+    }
+  ]
+}

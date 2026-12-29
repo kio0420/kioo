@@ -1,0 +1,104 @@
+{
+  "commander_id": "Q2821420",
+  "name_en": "Abdul Munim Wassel",
+  "name_zh": "阿卜杜勒·穆尼姆·瓦塞爾",
+  "birth_year": 1927,
+  "death_year": 2002,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "埃及王國",
+    "埃及共和國／阿拉伯聯合共和國／阿拉伯埃及共和國"
+  ],
+  "allegiance_source_id": "S3",
+  "region_group": "Middle East / North Africa",
+  "command_level_note": "軍團最高統帥（1973年十月／贖罪日戰爭埃及第三野戰軍團司令，少將／中將銜）",
+  "military_education": {
+    "summary": "阿拉伯語維基百科記載其先於開羅大學商學院（كلية التجارة جامعة القاهرة，亦見於 Wikidata P69）取得學士學位，後進入埃及軍事學院（الكلية الحربية，阿拉伯語維基誤記或記為「1940年」入校，詳見矛盾欄），並曾先後赴蘇聯、英國及美國進修多項軍事課程。",
+    "source_id": "S3"
+  },
+  "positions": [
+    {
+      "title": "埃及陸軍軍官與裝甲編隊指揮官（阿拉伯語維基記載其曾參與第二次世界大戰、1948年巴勒斯坦戰爭及1956年蘇伊士戰爭）",
+      "period": "1940年代–1956",
+      "source_id": "S3"
+    },
+    {
+      "title": "第14裝甲旅（اللواء 14 مدرع）旅長（准將銜，參與1967年六日戰爭西奈烏姆卡特夫與吉貝爾·利布尼戰鬥）",
+      "period": "1967",
+      "source_id": "S3"
+    },
+    {
+      "title": "埃及第三野戰軍團（Third Field Army）司令（1973年十月／贖罪日戰爭期間指揮強渡蘇伊士運河南部防線及應對德維索瓦爾突出部反擊，少將／中將銜）",
+      "period": "1973",
+      "source_id": "S2"
+    },
+    {
+      "title": "埃及戰爭部部長助理（مساعدا لوزير الحربية）",
+      "period": "1973年12月起",
+      "source_id": "S3"
+    },
+    {
+      "title": "索哈傑省省長（محافظ سوهاج，1974年3月27日就任）暨東部省省長（محافظ الشرقية，1976年12月12日–1978年11月）",
+      "period": "1974–1978",
+      "source_id": "S3"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "退役",
+      "從政"
+    ],
+    "summary": "1973年十月戰爭結束後於同年12月出任埃及戰爭部部長助理，隨後轉任地方政務，1974年3月獲任索哈傑省省長，1976年12月至1978年11月出任東部省省長。2002年5月17日病逝，埃及總統穆巴拉克發表悼辭並為其舉行軍禮國葬。",
+    "wrote_memoirs": false,
+    "memoir_note": "經查核 Wikidata（Q2821420）及英語、阿拉伯語維基百科等公開來源，未見其出版正式個人軍事回憶錄之記載（僅阿拉伯語維基百科轉引其關於1973年渡河作戰之戰後訪談與口述片段）。",
+    "source_id": "S3"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": false,
+    "severity_basis": "Wikidata 及英語、阿拉伯語維基百科公開文獻查核（未見戰爭罪行紀錄）",
+    "summary": "目前查無經法庭認定、官方調查或主流史學記載針對瓦塞爾之重大戰爭罪行紀錄。阿拉伯語維基百科記載其於1973年十月戰爭期間曾向所屬官兵下達明確訓令，要求無論任何情況皆不得傷害以色列戰俘，須依國際戰爭法、人道法及日內瓦公約予以人道對待；與其相關之軍事討論主要集中於1973年戰爭末期以軍渡河包圍其所轄第三野戰軍團補給線之戰局處境。",
+    "items": [],
+    "source_id": "S3"
+  },
+  "contradictions": [
+    {
+      "topic": "出生年份與入讀軍校年份及二戰參戰之時序衝突",
+      "accounts": [
+        "Wikidata（P569）同時列有 `1927-12-30` 與年份預設 `1927-01-01`；英語及阿拉伯語維基百科均明載其出生於 1927 年 12 月 30 日。",
+        "阿拉伯語維基百科「النشأة（成長）」一節同時記載其於開羅大學商學院取得學士學位後於「1940 年」進入埃及軍事學院並參加第二次世界大戰；按 1927 年底出生推算，1940 年時僅 12 歲餘，與大學畢業後入軍校之敘述存在明顯年代衝突（可能為原條目年份筆誤，惟目前無其他已查證來源可資訂正，予以並陳）。"
+      ],
+      "source_id": "S3"
+    },
+    {
+      "topic": "軍階稱謂差異",
+      "accounts": [
+        "英語維基百科《Abdul Munim Wassel》稱其為少將（Major General）。",
+        "阿拉伯語維基百科《عبد المنعم واصل》內文則同時使用中將（الفريق，見於1973年渡河回憶與總統訃聞頭銜）及少將（اللواء）稱謂。"
+      ],
+      "source_id": "S2"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q2821420 (Abdul Munim Wassel)",
+      "url": "https://www.wikidata.org/wiki/Q2821420",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27 (citizenship), P69 (educated at: Cairo University), P410 (military rank)"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: Abdul Munim Wassel (en)",
+      "url": "https://en.wikipedia.org/wiki/Abdul_Munim_Wassel",
+      "accessed_date": "2026-12-29",
+      "location": "Lead (full article text)"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia: عبد المنعم واصل (ar)",
+      "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%85%D9%86%D8%B9%D9%85_%D9%88%D8%A7%D8%B5%D9%84",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; النشأة; حرب 1967; حرب أكتوبر 1973; تكريمات وأوسمة; وفاته"
+    }
+  ]
+}

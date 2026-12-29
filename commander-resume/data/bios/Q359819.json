@@ -1,0 +1,136 @@
+{
+  "commander_id": "Q359819",
+  "name_en": "Ōyama Iwao",
+  "name_zh": "大山巖",
+  "birth_year": 1842,
+  "death_year": 1916,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "薩摩藩",
+    "大日本帝國（大日本帝國陸軍）"
+  ],
+  "allegiance_source_id": "S2",
+  "region_group": "East Asia",
+  "command_level_note": "戰區最高統帥（日清戰爭第2軍司令官、日俄戰爭滿洲軍總司令官，元帥陸軍大將）",
+  "military_education": {
+    "summary": "早年於江川英龍塾學習西方砲術；1870年8月至1871年3月奉派赴法國聖西爾軍校（École spéciale militaire de Saint-Cyr）留學並任普法戰爭日本官方軍事觀察員；1871–1874年赴瑞士日內瓦研習外語，後再赴法國深造。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "薩摩藩砲兵隊長／別働第1旅團指揮官（參與戊辰戰爭、鳥羽伏見之戰與會津戰爭；設計「彌助砲」）",
+      "period": "1868–1869",
+      "source_id": "S2"
+    },
+    {
+      "title": "大警視／警視總監、政府軍攻城砲隊司令官（鎮壓西南戰爭）",
+      "period": "1877–1880",
+      "source_id": "S1"
+    },
+    {
+      "title": "陸軍卿（1880–1885）暨第1、3代陸軍大臣（1885–1891、1892–1896，1889年短暫兼任臨時文部大臣）",
+      "period": "1880–1896",
+      "source_id": "S1"
+    },
+    {
+      "title": "第2軍司令官（甲午戰爭／日清戰爭，指揮旅順與威海衛攻略戰）",
+      "period": "1894–1895",
+      "source_id": "S2"
+    },
+    {
+      "title": "參謀總長（1882–1884、1899–1904、1905–1906；1898年列席元帥）",
+      "period": "1882–1906",
+      "source_id": "S1"
+    },
+    {
+      "title": "滿洲軍總司令官（日俄戰爭，指揮遼陽、沙河、黑溝台及奉天會戰）",
+      "period": "1904–1905",
+      "source_id": "S2"
+    },
+    {
+      "title": "元老、貴族院議員（公爵）、第4代內大臣",
+      "period": "1907–1916",
+      "source_id": "S3"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "從政",
+      "任內病逝"
+    ],
+    "summary": "日俄戰爭凱旋後於1905–1906年續任參謀總長，1907年晉封公爵（華族最高爵位），1912年列為元老；雖掌握陸軍元老重望但鮮少涉入政黨角力並屢避出任首相。1915年4月就任內大臣（宮中重臣）並參與大正天皇即位禮，1916年陪同天皇參観福岡陸軍特別大演習返程途中因胃病併發膽囊炎倒下，於1916年12月10日內大臣任內病逝（享年75歲；國葬）。未寫過個人回憶錄（查無回憶錄著作紀錄，僅存公刊傳記及憲政資料室書信文書）。",
+    "wrote_memoirs": false,
+    "memoir_note": null,
+    "source_id": "S3"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "外國隨軍記者目擊報告、外交檔案、日軍官兵日記與主流史學研究",
+    "summary": "未曾受軍事法庭起訴或定罪，但於甲午戰爭擔任第2軍司令官期間，其轄下部隊（以山地元治中將第1師團及混成第12旅團為主）於1894年11月攻陷旅順後發生震驚國際的「旅順大屠殺」，導致數千至逾萬名清國平民與戰俘遭殺害；美國記者 Trumbull White 及隨軍外媒批評大山巖未能約束部下暴行，且第2軍司令部延至11月24日後始發放民間安全憑證，事後明治政府因外交與戰勝考量未對第2軍任何人施以懲處。",
+    "items": [
+      {
+        "event": "甲午戰爭旅順大屠殺之最高指揮官責任爭議（1894年11月21日–25日）",
+        "detail": "1894年11月21日大山巖率領之日本第2軍攻佔遼東旅順後，因先前土城子戰鬥日軍傷兵遺體遭清軍殘虐，第1師團（師團長山地元治）與混成第12旅團在市內外展開數日掃蕩與報復性屠殺，大批平民（含婦孺）與已繳械人員遭射殺、刺殺及肢解。隨軍美國《紐約世界報》記者 James Creelman、英國《泰晤士報》記者 Thomas Cowan 及畫家 Frederic Villiers 均目擊並向歐美報導；美方記者 Trumbull White 戰後公開批評大山巖身為第2軍司令未能約束部下。大山巖曾訓令「我軍以仁義而動、依文明而戰」，然第2軍司令部遲至11月24日後才逐戶發放免殺紙布憑證；事後伊藤博文與陸奧宗光為免妨礙對美修約及動搖勝戰士氣，決定對第2軍「不問」並發動對外宣傳辯護，無任何官兵受罰。",
+        "basis": "外交公文、外籍記者目擊紀錄、日方軍人日記（如《征清從軍日記》）與主流史學研究",
+        "source_id": "S4"
+      }
+    ],
+    "source_id": "S4"
+  },
+  "contradictions": [
+    {
+      "topic": "逝世日期紀錄分歧（1916年12月10日 vs 12月12日）",
+      "accounts": [
+        "英語、日語及中文維基百科條目與日語版《位階》追贈紀錄（從一位，大正5年12月10日沒時陞叙）皆載大山巖於1916年12月10日逝世。",
+        "Wikidata P570 欄位同時收錄「+1916-12-10」與「+1916-12-12」兩個數值。"
+      ],
+      "source_id": "S1"
+    },
+    {
+      "topic": "旅順大屠殺死亡人數與規模之重大分歧",
+      "accounts": [
+        "清方劉含芳稟報李鴻章稱城內平民被殺約2,600至2,700人（不含山區及軍人）；1948年中國重建「萬忠墓」定為20,000人（含陣亡與換裝逃亡清兵）；《紐約世界報》記者 Creelman 報導多達60,000人遇害僅36人倖免（惟歷史學者 Stewart Lone 於1994年質疑6萬人說法）。",
+        "日方當時材料稱旅順戰後中國行政長官向大山巖報告含便衣兵共1,500–1,600具遺體，國際法顧問有賀長雄稱非法殺害者約500人；而《紐約先驅報》記者 Amédée Baillot de Guerville 最初否認屠殺，十年後改稱僅約120名平民被殺；日本現代史家大江志乃夫則推估死者過半數逾6,000人為無辜平民。"
+      ],
+      "source_id": "S4"
+    },
+    {
+      "topic": "日本國歌《君之代》歌詞選定傳聞",
+      "accounts": [
+        "英語維基百科記載1869年英籍軍樂教官 John William Fenton 建議制定國歌時，軍樂隊請大山巖挑選詞句並由其選定《君之代》。",
+        "日語維基百科指出大山曾孫大山格稱家傳中全無此說，並引述大山本人談話稱當時僅曾提議薩摩琵琶曲《蓬萊山》而不清楚後來《君之代》如何定案，亦有說法指實為靜岡藩士乙骨太郎乙所提議。"
+      ],
+      "source_id": "S3"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q359819 (Ōyama Iwao)",
+      "url": "https://www.wikidata.org/wiki/Q359819",
+      "accessed_date": "2026-12-29",
+      "location": "Special:EntityData/Q359819.json: P569 (birth), P570 (death), P27, P241, P410, P69, P39, P607"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: Ōyama Iwao",
+      "url": "https://en.wikipedia.org/wiki/%C5%8Cyama_Iwao",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Early life; Military career; Political career and death; Kimigayo"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia (ja): 大山巌",
+      "url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E5%B1%B1%E5%B7%8C",
+      "accessed_date": "2026-12-29",
+      "location": "生涯（戊辰戦争、留学、日清日露戦争、元老、薨去）; 人物・逸話（君が代）"
+    },
+    {
+      "source_id": "S4",
+      "title": "Wikipedia: Port Arthur massacre (China) & 旅順虐殺事件",
+      "url": "https://en.wikipedia.org/wiki/Port_Arthur_massacre_(China)",
+      "accessed_date": "2026-12-29",
+      "location": "Background; Massacre; Death toll; Aftermath (cross-checked with https://ja.wikipedia.org/wiki/%E6%97%85%E9%A0%86%E8%99%90%E6%AE%BA%E4%BA%8B%E4%BB%B6)"
+    }
+  ]
+}

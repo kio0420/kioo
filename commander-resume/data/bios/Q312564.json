@@ -1,0 +1,116 @@
+{
+  "commander_id": "Q312564",
+  "name_en": "Douglas Haig, 1st Earl Haig",
+  "name_zh": "道格拉斯·黑格（第一代黑格伯爵）",
+  "birth_year": 1861,
+  "death_year": 1928,
+  "birth_death_source_id": "S1",
+  "allegiance": ["大英帝國（英國）"],
+  "allegiance_source_id": "S1",
+  "region_group": "Europe",
+  "command_level_note": "英國遠征軍（BEF）總司令（西線戰區最高指揮官）暨英國陸軍元帥",
+  "military_education": {
+    "summary": "牛津大學布雷齊諾斯學院（1880–1883，通過期末考但因病缺課未獲學位）；桑德赫斯特皇家軍事學院（1884年入學，第一名畢業）；坎伯利參謀學院（Staff College, Camberley，1896–1897）",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "第17槍騎兵團指揮官、駐印度騎兵總監",
+      "period": "1901–1906",
+      "source_id": "S2"
+    },
+    {
+      "title": "英國戰爭部軍事訓練局長、參謀勤務局長",
+      "period": "1906–1909",
+      "source_id": "S2"
+    },
+    {
+      "title": "駐印度陸軍參謀長、奧爾德肖特軍區司令",
+      "period": "1909–1914",
+      "source_id": "S2"
+    },
+    {
+      "title": "英國遠征軍第一軍司令暨第一軍團司令",
+      "period": "1914–1915",
+      "source_id": "S2"
+    },
+    {
+      "title": "英國遠征軍（BEF）總司令（1917年1月晉升陸軍元帥）",
+      "period": "1915–1918",
+      "source_id": "S2"
+    },
+    {
+      "title": "英國本土軍總司令（1919–1920）、上議院議員（黑格伯爵）暨英國退伍軍人協會創會會長（1921–1928）",
+      "period": "1919–1928",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": ["退役", "從政"],
+    "summary": "戰後獲封第一代黑格伯爵並獲國會頒贈10萬英鎊獎金；1919年任本土軍總司令，1920年1月退役後進入上議院並全力投入退伍軍人福利，於1921年促成成立英國退伍軍人協會（British Legion）並任會長直至1928年1月29日因心臟病逝世於倫敦，同時於1922–1928年任聖安德魯斯大學校監。",
+    "wrote_memoirs": false,
+    "memoir_note": "未撰寫系統性個人戰後回憶錄；惟於一戰期間逐日撰寫日記（學界對其打字本是否經事後潤飾存有爭論），並於1922年整理出版官方《戰報集》（Despatches），其私人文件與戰時日記選編則於身後1952年出版（The Private Papers of Douglas Haig, 1914–1919）。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "戰時軍法執行檔案、英國國會2006年《武裝部隊法》赦免紀錄與主流史學記載",
+    "summary": "黑格雖未曾受戰爭罪行審判，但其軍旅生涯伴隨三項重大爭議：(1) 一次大戰擔任英國遠征軍總司令期間，依軍法最終簽署核准逾250名英軍及帝國士兵之死刑執行令（多數涉逃兵或怯懦罪）；(2) 西線索姆河與帕斯尚爾等消耗戰役導致約200萬英軍傷亡，被批評者稱為「索姆河屠夫」；(3) 第二次波耳戰爭期間執行焦土政策並將波耳婦孺押送至拘留營（concentration camps）。",
+    "items": [
+      {
+        "event": "一次大戰軍事法庭死刑判決最終核准與執行（1915–1918）",
+        "detail": "一戰期間英軍各戰區戰地軍事法庭共判處3,080人死刑，實際處決346人（其中266人為逃兵、37人為謀殺、18人為怯懦），當中逾250起處決發生於黑格擔任BEF總司令任內；除澳軍由澳洲總督核定外，所有死刑執行令須由黑格最終簽署（部分原可減刑卻未獲赦免者紀錄已不完整）。現代史學指出許多被處決者實受砲彈休克症（PTSD）困擾且審判辯護不足；英國國會遂於2006年通過《武裝部隊法》（2007年生效），對309名非謀殺罪遭處決士兵追頒死後赦免（僅承認其為戰爭受害者而不推翻原法律定罪）。",
+        "basis": "軍事法庭檔案與英國國會立法紀錄",
+        "source_id": "S3"
+      },
+      {
+        "event": "西線消耗戰與鉅額傷亡爭議（1916–1918）",
+        "detail": "1916年索姆河戰役首日英軍與自治領部隊傷亡逾57,000人，1917年帕斯尚爾（第三次伊珀爾）戰役再度蒙受重創，整個任內英軍總傷亡約200萬人。前首相勞合喬治於戰後回憶錄、李德哈特（Liddell Hart）及1960年代起之批判史學指控其墨守成規、輕忽砲兵火力與戰場泥濘而盲目追求騎兵突破；相對地，約翰·泰蘭（John Terraine）及加里·謝菲爾德（Gary Sheffield）等學者則主張黑格積極推動坦克、空中偵察與步砲協同革新，並在1918年百日攻勢率軍取得英軍史上最大規模勝利，傷亡率亦與同期法、德軍相當。",
+        "basis": "主流史學與戰時文獻",
+        "source_id": "S2"
+      },
+      {
+        "event": "第二次波耳戰爭焦土政策與拘留營清鄉（1901–1902）",
+        "detail": "1901年1月起黑格於開普殖民地指揮2,500人縱隊追擊波耳游擊隊期間，奉基欽納勳爵（Lord Kitchener）總體戰命令執行焦土政策，包含焚毀波耳農莊並將波耳婦女與兒童集中押送至拘留營（concentration camps）。",
+        "basis": "主流史學記載",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S2"
+  },
+  "contradictions": [
+    {
+      "topic": "西線戰術能力與「屠夫」形象評價兩極",
+      "details": "批判學派（勞合喬治、李德哈特、艾倫·克拉克、丹尼斯·溫特）認為其剛愎自用、罔顧官兵生命且過度依賴過時騎兵思維；修正學派（約翰·泰蘭、約翰·伯恩、加里·謝菲爾德）則認為英軍在1918年成為高度機械化與諸兵種協同的現代軍隊，傷亡主因在於西線德軍主力正面交鋒與工業化火力條件。",
+      "source_ids": ["S2"]
+    },
+    {
+      "topic": "戰時日記與官方戰史篡改指控",
+      "details": "丹尼斯·溫特（Denis Winter）指控黑格事後改寫日記並與官方史家埃德蒙茲（James Edmonds）合謀美化形象；約翰·伯恩、羅賓·普賴爾及科雷利·巴內特等史家反駁稱溫特錯置文獻年份且誤引檔案，並指出現存日記內容本身即包含大量不利於黑格的證據（僅1914年8月與1918年3月個別會議紀錄存在事後追述誤差）。",
+      "source_ids": ["S2"]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q312564 (Douglas Haig, 1st Earl Haig)",
+      "url": "https://www.wikidata.org/wiki/Q312564",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27, P69, P39, P410"
+    },
+    {
+      "source_id": "S2",
+      "title": "Douglas Haig, 1st Earl Haig - Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/Douglas_Haig,_1st_Earl_Haig",
+      "accessed_date": "2026-12-29",
+      "location": "Early life; Second Boer War; First World War; Executions; Later life; Reputation"
+    },
+    {
+      "source_id": "S3",
+      "title": "Shot at Dawn Memorial - Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/Shot_at_Dawn_Memorial",
+      "accessed_date": "2026-12-29",
+      "location": "Background (346 executions, 2006 Armed Forces Act pardons)"
+    }
+  ]
+}

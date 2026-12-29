@@ -1,0 +1,319 @@
+{
+  "source_dataset": {
+    "name": "CDB90 (CDB13)",
+    "version": "10.8.0",
+    "raw_dir": "data/raw/cdb13/data/relational"
+  },
+  "transformation_rules": {
+    "is_top_level": "True when battles.parent is empty/null, else False.",
+    "year": "Parsed from battle_durations.datetime[:4] as integer.",
+    "century": "(year // 100) + 1 (e.g., 1600-1699 -> 17, 1900-1982 -> 20).",
+    "attacker_score": {
+      "1": 1.0,
+      "0": 0.5,
+      "-1": 0.0,
+      "missing": null
+    },
+    "side_score": "attacker receives attacker_score; defender receives 1.0 - attacker_score (NaN when missing).",
+    "force_ratio": "attacker_str / defender_str (NaN when either strength is missing or <= 0).",
+    "log_force_ratio": "ln(force_ratio).",
+    "has_fortification": {
+      "rule": "Derived from battles.post1 primary defensive posture.",
+      "true_codes": [
+        "FD",
+        "PD"
+      ],
+      "false_codes": [
+        "DL",
+        "HD",
+        "WD"
+      ],
+      "missing_value": null,
+      "rationale": "FD (Fortified defense) and PD (Prepared defense) denote fortified/prepared field defenses; HD (Hasty defense), DL (Delaying action), and WD (Withdrawal) denote hasty or non-fortified postures."
+    },
+    "terrain_and_weather": "Primary records selected from terrain.csv (terrano == 1) for terra1/terra2 and weather.csv (wxno == 1) for wx1/wx2.",
+    "theater_region": {
+      "rule": "Deterministic mapping of all 99 CDB90 battles.locn values verified against battle_coordinates.csv and docs/DATA_AUDIT.md.",
+      "regions": {
+        "Europe": [
+          "ANHALT",
+          "AUSTRIA",
+          "AUSTRIA AND ITALY",
+          "AUSTRIAN GALICIA",
+          "AUSTRIAN NETHERLANDS",
+          "BAVARIA",
+          "BELGIUM",
+          "BOHEMIA",
+          "BRANDENBURG",
+          "BRUNSWICK",
+          "ENGLAND",
+          "EUROPEAN TURKEY",
+          "FINLAND",
+          "FRANCE",
+          "FRANCONIA",
+          "GERMANY",
+          "GERMANY AND FRANCE",
+          "GERMANY AND RUSSIAN POLAND",
+          "HESSE",
+          "HONAOVER",
+          "HUNGARY",
+          "IRELAND",
+          "ITALY",
+          "KINGDOM OF HUNGARY",
+          "LOMBARDY",
+          "LUXEMBOURG",
+          "MORAVIA",
+          "NETHERLANDS",
+          "NORTH ITALY",
+          "NORTHWEST EUROPE",
+          "PALATINATE",
+          "PIEDMONT",
+          "POLAND",
+          "PORTUGAL",
+          "PRUSSIA",
+          "RHINELAND",
+          "RUSSIA",
+          "RUSSIAN POLAND",
+          "SAXONY",
+          "SCOTLAND",
+          "SERBIA",
+          "SILESIA",
+          "SOVIET UNION",
+          "SPAIN",
+          "SPANISH FLANDERS",
+          "SPANISH NETHERLANDS",
+          "SWABIA",
+          "SWITZERLAND",
+          "THE CRIMEA",
+          "USSR",
+          "VENETIA",
+          "WESTPHALIA",
+          "WUERTTEMBERG"
+        ],
+        "Middle East & North Africa": [
+          "EGYPT",
+          "GOLAN",
+          "JORDAN",
+          "LEBANON",
+          "MESOPOTAMIA",
+          "PALESTINE",
+          "SINAI",
+          "SYRIA",
+          "TUNISIA",
+          "TURKEY",
+          "WEST BANK"
+        ],
+        "North America": [
+          "ALABAMA",
+          "CANADA",
+          "GEORGIA",
+          "KENTUCKY",
+          "LOUISIANA",
+          "MARYLAND",
+          "MASSACHUSETTS",
+          "MISSISSIPPI",
+          "MISSOURI",
+          "NEW JERSEY",
+          "NEW YORK",
+          "NORTH CAROLINA",
+          "PENNSYLVANIA",
+          "SOUTH CAROLINA",
+          "TENNESSEE",
+          "TEXAS",
+          "VIRGINIA"
+        ],
+        "Asia-Pacific": [
+          "BENGAL",
+          "JAPAN",
+          "KOREA",
+          "MALAYA",
+          "MANCHURIA",
+          "OKINAWA",
+          "VIET NAM"
+        ],
+        "Latin America & Caribbean": [
+          "COLUMBIA",
+          "CUBA",
+          "MEXICO",
+          "PERU",
+          "QUITO",
+          "VENEZUELA"
+        ],
+        "Sub-Saharan Africa": [
+          "ETHIOPIA",
+          "SOUTH AFRICA",
+          "THE SUDAN",
+          "TRANSVAAL",
+          "ZULULAND"
+        ]
+      }
+    },
+    "is_western_theater": {
+      "western_regions": [
+        "Europe",
+        "North America"
+      ],
+      "rule": "True if theater_region in {'Europe', 'North America'}, else False."
+    },
+    "model_eligible": "is_top_level == True AND attacker_score is not NaN AND attacker_str > 0 AND defender_str > 0.",
+    "commander_disambiguation": {
+      "source": "Strictly commander_links.csv joined on (isqno, attacker, commanders). commanders.uri is NEVER read or used.",
+      "linked_id": "wikidata_id (e.g., Q152025); link_uri = https://www.wikidata.org/wiki/{wikidata_id}.",
+      "linked_name": "wikidata_label when non-empty; fallback to rank-stripped title-cased name when wikidata_label is empty.",
+      "unlinked_id": "unlinked_<slug> derived deterministically from rank-stripped title-cased name; link_uri = null."
+    },
+    "joint_command_weighting": "For m non-empty commanders on the same (isqno, role), co_commander_count = m, battle_weight = 1.0 / m, is_joint_command = (m > 1)."
+  },
+  "battle_audit": {
+    "total_battles": 660,
+    "top_level_battles": 624,
+    "sub_battles_excluded_non_top_level": {
+      "count": 36,
+      "isqnos": [
+        305,
+        306,
+        307,
+        308,
+        348,
+        349,
+        360,
+        361,
+        365,
+        368,
+        369,
+        370,
+        371,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        382,
+        383,
+        388,
+        389,
+        390,
+        463,
+        471,
+        472,
+        474,
+        476,
+        477,
+        478,
+        482,
+        499,
+        612,
+        613
+      ]
+    },
+    "missing_wina_excluded": {
+      "count": 2,
+      "isqnos": [
+        640,
+        656
+      ]
+    },
+    "missing_strength_excluded": {
+      "count": 1,
+      "isqnos": [
+        657
+      ]
+    },
+    "total_excluded_from_model": 39,
+    "model_eligible_battles": 621,
+    "wina_raw_distribution": {
+      "1": 398,
+      "-1": 217,
+      "0": 43,
+      "null": 2
+    },
+    "crit_distribution": {
+      "0": 59,
+      "1": 465,
+      "2": 136
+    },
+    "has_fortification_distribution": {
+      "True": 343,
+      "False": 315,
+      "null": 2
+    },
+    "theater_region_distribution": {
+      "Europe": 413,
+      "Middle East & North Africa": 95,
+      "North America": 71,
+      "Asia-Pacific": 58,
+      "Latin America & Caribbean": 13,
+      "Sub-Saharan Africa": 10
+    },
+    "is_western_theater_distribution": {
+      "True": 484,
+      "False": 176
+    },
+    "missing_values_per_column": {
+      "isqno": 0,
+      "name": 0,
+      "war": 0,
+      "year": 0,
+      "century": 0,
+      "is_top_level": 0,
+      "parent": 624,
+      "wina_raw": 2,
+      "attacker_score": 2,
+      "crit": 0,
+      "attacker_str": 1,
+      "defender_str": 1,
+      "force_ratio": 1,
+      "log_force_ratio": 1,
+      "post1": 2,
+      "fortsa": 35,
+      "has_fortification": 2,
+      "terra1": 16,
+      "terra2": 20,
+      "wx1": 1,
+      "wx2": 78,
+      "locn": 0,
+      "theater_region": 0,
+      "is_western_theater": 0,
+      "model_eligible": 0
+    }
+  },
+  "commander_disambiguation": {
+    "raw_commanders_rows": 1358,
+    "empty_placeholder_rows_excluded": 95,
+    "non_empty_commander_battle_rows": 1263,
+    "linked_rows": 1158,
+    "unlinked_rows": 105,
+    "row_coverage_rate": 0.916865,
+    "unique_commanders_total": 634,
+    "unique_linked_commanders": 553,
+    "unique_unlinked_commanders": 81,
+    "unique_commander_coverage_rate": 0.87224,
+    "wikidata_labels_missing_fallback_rows": 2,
+    "wikipedia_urls_missing_in_links_rows": 48,
+    "confidence_distribution_rows": {
+      "high": 1036,
+      "medium": 109,
+      "low": 13
+    }
+  },
+  "joint_command_stats": {
+    "total_battle_sides": 1320,
+    "sides_with_zero_commanders": 95,
+    "sides_with_at_least_one_commander": 1225,
+    "co_commander_count_distribution_sides": {
+      "1": 1189,
+      "2": 34,
+      "3": 2
+    },
+    "joint_command_sides": 36,
+    "battles_with_any_joint_command": 31,
+    "sum_battle_weight_all": 1225.0,
+    "sum_battle_weight_model_eligible": 1157.0
+  },
+  "forbidden_columns_audit": {
+    "commanders_uri_read": false,
+    "commanders_uri_used": false
+  }
+}

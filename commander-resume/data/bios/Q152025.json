@@ -1,0 +1,131 @@
+{
+  "commander_id": "Q152025",
+  "name_en": "Bernard Montgomery",
+  "name_zh": "伯納德·蒙哥馬利",
+  "birth_year": 1887,
+  "death_year": 1976,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "英國（英國陸軍）"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "Europe",
+  "command_level_note": "軍團／集團軍群級統帥（戰區地面部隊與會戰層級）",
+  "military_education": {
+    "summary": "桑德赫斯特皇家軍事學院（1908年畢業）；坎伯利參謀學院（Staff College, Camberley）；曾就讀並受薦留任英屬印度奎達陸軍指揮參謀學院教官。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "英國第17步兵旅旅參謀長（愛爾蘭獨立戰爭駐科克郡）",
+      "period": "1921–1922",
+      "source_id": "S2"
+    },
+    {
+      "title": "第8步兵師少將師長（巴勒斯坦託管地）、第3步兵師師長、第5軍與第12軍軍長",
+      "period": "1938–1941",
+      "source_id": "S2"
+    },
+    {
+      "title": "東南軍區司令",
+      "period": "1941–1942",
+      "source_id": "S2"
+    },
+    {
+      "title": "英國第8軍團司令（北非、西西里與義大利戰場）",
+      "period": "1942–1943",
+      "source_id": "S2"
+    },
+    {
+      "title": "第21集團軍群司令兼諾曼第登陸盟軍地面部隊總司令（1944年6月至9月）",
+      "period": "1944–1945",
+      "source_id": "S2"
+    },
+    {
+      "title": "英國萊茵軍團（BAOR）總司令暨盟國管制委員會英方代表、帝國總參謀長（CIGS）",
+      "period": "1945–1948",
+      "source_id": "S2"
+    },
+    {
+      "title": "西方聯盟國防組織總司令委員會主席、北約歐洲盟軍副最高司令（DSACEUR）",
+      "period": "1948–1958",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "退役",
+      "寫回憶錄"
+    ],
+    "summary": "戰後於1946年受封為第一代阿拉曼的蒙哥馬利子爵（兼任英國上議院議員與樞密院委員），歷任英國萊茵軍團總司令、帝國總參謀長（1946–1948）、西方聯盟國防組織總司令委員會主席（1948–1951）及北約歐洲盟軍副最高司令，至1958年近71歲退役；同年出版回憶錄引發廣泛爭議，晚年居於漢普郡伊斯靈頓磨坊，1976年3月24日因病逝世。",
+    "wrote_memoirs": true,
+    "memoir_note": "1958年出版《蒙哥馬利元帥回憶錄》（The Memoirs of Field Marshal Montgomery），嚴詞批評艾森豪與奧金萊克等盟軍同僚，並因暗示奧金萊克原擬自阿拉曼撤退而遭對方威脅採取法律行動，迫使蒙哥馬利於1958年11月20日透過BBC廣播致謝澄清（1960年平裝版並附出版社說明）；另因批評艾森豪遭阿拉巴馬州蒙哥馬利市撤銷榮譽市民，書中對諾曼第『總體計畫』的自我敘事亦長期引發英美戰史論戰。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "解密政府檔案、個人書信與主流史學研究",
+    "summary": "未有軍事法庭定罪紀錄，但解密檔案、個人書信與主流史學記載其在愛爾蘭獨立戰爭與巴勒斯坦託管地鎮壓阿拉伯起義期間參與或督導嚴厲反游擊與集體懲罰行動；二戰諾曼第戰役期間下令對卡昂實施大規模地毯式轟炸造成法國平民傷亡與城市毀滅；戰後任帝國總參謀長期間亦曾提出具種族主義色彩的非洲殖民開發密報並於退休後公開支持南非種族隔離政策。",
+    "items": [
+      {
+        "event": "愛爾蘭獨立戰爭反游擊與焚屋言論（1921–1922）",
+        "detail": "駐愛爾蘭科克郡期間擔任第17步兵旅旅參謀長執行反游擊作戰；1923年致亞瑟·珀西瓦爾上校信函中自述『完全不在乎燒毀多少房屋』、『將所有平民皆視為新芬黨份子且不與之往來』，主張鎮壓此類叛亂必須『毫不留情』。",
+        "basis": "個人書信與主流史學",
+        "source_id": "S2"
+      },
+      {
+        "event": "巴勒斯坦託管地鎮壓阿拉伯大起義（1938–1939）",
+        "detail": "1938年10月起出任第8步兵師少將師長駐防巴勒斯坦，參與鎮壓反對猶太移民與英國統治的阿拉伯大起義；1939年4月報告稱『在許多方面很遺憾要離開巴勒斯坦，因為我很享受這裡的戰爭』。主流史學指出英軍於1936–1939年鎮壓期間廣泛執行拆毀村落民宅、集體罰款、無償強徵勞役、行政拘留、刑求與法外處決，並強迫阿拉伯平民綁在軍車車頭與火車前充當人肉盾牌。",
+        "basis": "官方報告與主流史學",
+        "source_id": "S3"
+      },
+      {
+        "event": "諾曼第卡昂戰役地毯式轟炸與平民傷亡（1944年7月）",
+        "detail": "1944年7月7日發動『查恩伍德行動』出動467架轟炸機向卡昂投擲逾2,000長噸炸彈（隨後『古德伍德行動』再度大規模轟炸），導致卡昂舊城五分之四化為廢墟、約300至400名法國平民喪生；多名軍事史家批評該次轟炸不僅軍事效益有限，反因瓦礫堆阻礙盟軍裝甲部隊推進。",
+        "basis": "主流史學與戰後評估",
+        "source_id": "S4"
+      },
+      {
+        "event": "非洲殖民開發密報與公開支持種族隔離（1947–1962）",
+        "detail": "1948年任帝國總參謀長期間向首相艾德禮政府呈交秘密報告，主張整合英屬非洲領地、開採原料並強化白人統治以對抗亞洲勢力喪失與共產主義，並在報告中稱非洲人為『徹頭徹尾的野蠻人，完全無力自行開發國家』（該報告於1999年公開後引發嚴重爭議）；1962年訪問南非後亦公開支持種族隔離政策。",
+        "basis": "解密政府檔案與公開言論",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S2"
+  },
+  "contradictions": [
+    "諾曼第卡昂戰役『總體計畫』（Master Plan）史學爭議：戰後英國學派（支持蒙哥馬利回憶錄說法）主張蒙氏自始計畫將德軍裝甲主力吸引至卡昂一線以掩護美軍突破；美國學派及艾森豪當時書信與史家（如 D'Este、Power、Keegan）則指出蒙哥馬利最初原擬立即攻占卡昂並向南突破，受挫後才改採牽制消耗策略並於事後追溯包裝為既定總體計畫。",
+    "1944年7月7日查恩伍德行動空襲卡昂之法國平民死亡人數：英方初期曾宣稱約6,000人、駐第21集團軍群蘇聯戰地記者克拉米諾夫曾報稱高達22,000人，惟戰後核實約為300至400人。"
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q152025 (Bernard Montgomery)",
+      "url": "https://www.wikidata.org/wiki/Q152025",
+      "accessed_date": "2026-12-29",
+      "location": "Special:EntityData/Q152025.json: P569 (birth), P570 (death), P27, P241, P410, P69, P39"
+    },
+    {
+      "source_id": "S2",
+      "title": "Bernard Montgomery — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bernard_Montgomery",
+      "accessed_date": "2026-12-29",
+      "location": "Early life; Between the world wars (1920s and Ireland; 1930s); Second World War (Normandy); Later life (Post-war military career; Memoirs; Social opinions); Death"
+    },
+    {
+      "source_id": "S3",
+      "title": "1936–1939 Arab revolt in Palestine — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1936%E2%80%931939_Arab_revolt_in_Palestine",
+      "accessed_date": "2026-12-29",
+      "location": "Response -> Role of the Mandate Government and the British Army; Impact on the British Empire; Historiography"
+    },
+    {
+      "source_id": "S4",
+      "title": "Operation Charnwood — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Operation_Charnwood",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Attack on Caen; Analysis -> Bombing"
+    }
+  ]
+}
