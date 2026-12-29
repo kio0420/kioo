@@ -47,5 +47,5 @@ export default defineConfig({
     },
   ],
   build: { rolldownOptions: { input } },
-  test: { include: ['src/**/*.test.ts', 'government-sim/tests/**/*.test.{ts,mjs}', 'mod-workbench/tests/**/*.test.ts', 'taiwan-transport-atlas/tests/**/*.test.ts', 'battle-rashomon/tests/comparability.test.ts', 'battle-rashomon/tests/ui-model.test.ts'] },
+  test: { include: ['src/**/*.test.ts', 'government-sim/tests/**/*.test.{ts,mjs}', 'mod-workbench/tests/**/*.test.ts', 'taiwan-transport-atlas/tests/**/*.test.ts', 'battle-rashomon/tests/comparability.test.ts', 'battle-rashomon/tests/ui-model.test.ts', 'battle-rashomon/tests/historian.test.ts', 'battle-rashomon/tests/patterns.test.ts'] },
 });

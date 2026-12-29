@@ -19,11 +19,20 @@ import {
   type AlignedEventRow,
   type BattleReadingModel,
 } from './model';
+import {
+  loadHistorianCases,
+  createInitialHistorianState,
+  type HistorianCase,
+  type HistorianSessionState,
+} from '../domain/historianScoring';
+import { loadAllBattles } from '../data/loadBattle';
 import { renderDiscrepancyView } from './renderDiscrepancy';
 import { renderInspectionDrawer } from './renderDrawer';
+import { renderHistorianView } from './renderHistorian';
+import { renderPatternsView } from './renderPatterns';
 
 export type DisplayMode = 'bilingual' | 'zh_only';
-export type ViewMode = 'reading' | 'discrepancy';
+export type ViewMode = 'reading' | 'discrepancy' | 'historian' | 'patterns';
 
 export interface AppUiState {
   viewMode?: ViewMode;
@@ -31,6 +40,8 @@ export interface AppUiState {
   showAssessments: boolean;
   activeEventId: string | null;
   selectedClaimId: string | null;
+  historianState?: HistorianSessionState;
+  historianCases?: HistorianCase[];
 }
 
 function renderBattleTabs(
@@ -431,13 +442,33 @@ export function renderApp(
           }
         </div>
       `
-      : `
-        <div class="control-bar__discrepancy-hint">
-          <span class="mono">${escapeHtml(sideA.short_name ?? sideA.name)} vs ${escapeHtml(sideB.short_name ?? sideB.name)}</span>
-          <span>・</span>
-          <span>單一戰役共 ${discrepancyRows.length} 個對照群組（點擊任一數字可開史料抽屜）</span>
-        </div>
-      `;
+      : viewMode === 'discrepancy'
+        ? `
+          <div class="control-bar__discrepancy-hint">
+            <span class="mono">${escapeHtml(sideA.short_name ?? sideA.name)} vs ${escapeHtml(sideB.short_name ?? sideB.name)}</span>
+            <span>・</span>
+            <span>單一戰役共 ${discrepancyRows.length} 個對照群組（點擊任一數字可開史料抽屜）</span>
+          </div>
+        `
+        : viewMode === 'historian'
+          ? `
+            <div class="control-bar__discrepancy-hint">
+              <span class="mono">HISTORIAN MODE</span>
+              <span>・</span>
+              <span>循序翻開線索並校準你的區間估計</span>
+            </div>
+          `
+          : `
+            <div class="control-bar__discrepancy-hint">
+              <span class="mono">PATTERNS V1.0</span>
+              <span>・</span>
+              <span>依事件與指標類型歸納（不做國家統計）</span>
+            </div>
+          `;
+
+  const historianCases = state.historianCases ?? loadHistorianCases();
+  const historianState =
+    state.historianState ?? createInitialHistorianState(historianCases);
 
   const mainContentHtml =
     viewMode === 'reading'
@@ -466,7 +497,11 @@ export function renderApp(
 
         ${renderOrphanSection(model, dataset, state.displayMode)}
       `
-      : renderDiscrepancyView(discrepancyRows, dataset, state.selectedClaimId);
+      : viewMode === 'discrepancy'
+        ? renderDiscrepancyView(discrepancyRows, dataset, state.selectedClaimId)
+        : viewMode === 'historian'
+          ? renderHistorianView(historianState, historianCases)
+          : renderPatternsView(loadAllBattles());
 
   return `
     <div class="archive-shell">
@@ -518,6 +553,24 @@ export function renderApp(
                 aria-pressed="${viewMode === 'discrepancy' ? 'true' : 'false'}"
               >
                 落差表與膨脹倍數
+              </button>
+              <button
+                type="button"
+                class="segmented-btn segmented-btn--view ${viewMode === 'historian' ? 'is-active' : ''}"
+                data-action="set-view-mode"
+                data-view="historian"
+                aria-pressed="${viewMode === 'historian' ? 'true' : 'false'}"
+              >
+                史家模式
+              </button>
+              <button
+                type="button"
+                class="segmented-btn segmented-btn--view ${viewMode === 'patterns' ? 'is-active' : ''}"
+                data-action="set-view-mode"
+                data-view="patterns"
+                aria-pressed="${viewMode === 'patterns' ? 'true' : 'false'}"
+              >
+                誇大原因與規律
               </button>
             </div>
           </div>
