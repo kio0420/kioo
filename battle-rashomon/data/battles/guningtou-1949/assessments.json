@@ -1,0 +1,135 @@
+[
+  {
+    "id": "AS-GUNINGTOU-001",
+    "battle_id": "guningtou-1949",
+    "comparison_group_id": "CG-GUNINGTOU-ROC-GARRISON",
+    "topic": "force_deployed_personnel",
+    "subject": "side_a",
+    "value": { "min": 38000, "max": 40000 },
+    "unit": "personnel",
+    "scope": {
+      "time_window_utc": "1949-10-17T00:00Z/1949-10-24T12:00Z",
+      "qualifier": "deployed",
+      "includes": ["kinmen_island_garrison"],
+      "excludes": ["offshore_naval_crews"],
+      "note": "開戰前夕金門島上國軍陸軍守軍總兵力（含原駐第 22 兵團與增援抵金之第 12 兵團部隊）"
+    },
+    "source_ids": ["SRC-GUNINGTOU-STUDY-001", "SRC-GUNINGTOU-ROC-001", "SRC-GUNINGTOU-PLA-002"],
+    "reasoning": "綜合兩岸戰史與《海軍學術雙月刊》兵力對照表，金門原由李良榮第 22 兵團駐守約 2 萬人，但戰前胡璉第 12 兵團第 18 軍（含第 118 師、第 11 師等）與第 19 軍已陸續海運增援抵金，使守軍總兵力增至約 4 萬人。共軍第十兵團因情報失靈仍誤判僅約 1.2 萬至 2 萬餘人；而 1959 年《新金門志》所稱國軍僅 1.5 萬人則屬事後地方志強調「以寡擊眾」之低報。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-GUNINGTOU-002",
+    "battle_id": "guningtou-1949",
+    "comparison_group_id": "CG-GUNINGTOU-PLA-LANDING-FORCE",
+    "topic": "force_deployed_personnel",
+    "subject": "side_b",
+    "value": { "min": 9086, "max": 9086 },
+    "unit": "personnel",
+    "scope": {
+      "time_window_utc": "1949-10-24T12:00Z/1949-10-27T10:00Z",
+      "qualifier": "deployed",
+      "includes": ["first_echelon_3_regiments", "second_echelon_4_companies", "civilian_boatmen_and_porters"],
+      "excludes": [],
+      "note": "全役共軍實際渡海登島總人數（含正規軍人 8,736 人與船工民夫 350 人）"
+    },
+    "source_ids": ["SRC-GUNINGTOU-STUDY-001", "SRC-GUNINGTOU-STUDY-002", "SRC-GUNINGTOU-PLA-003"],
+    "reasoning": "兩岸當代軍事史學界（含國防部古寧頭戰史館展板、《海軍學術雙月刊》與徐焰《金門之戰》）已普遍採信共軍內部名冊統計：全役兩批實際登島為三個團另四個連，合計 9,086 人（其中正規戰鬥員 8,736 人、徵集船工與民夫 350 人）。1949 年 10 月 27 日官報所稱「兩萬人」、1957 年《金門戰役》「15,000 人」及 1959 年《新金門志》「28,000 餘人」，均屬戰時情報未明或公開宣傳高估；胡璉與高魁元晚年回憶亦均修正為「一萬餘人」。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-GUNINGTOU-003",
+    "battle_id": "guningtou-1949",
+    "comparison_group_id": "CG-GUNINGTOU-PLA-BOATS-LOST",
+    "topic": "ship_sunk_or_damaged",
+    "subject": "side_b",
+    "value": { "min": 200, "max": 200 },
+    "unit": "vessels",
+    "scope": {
+      "time_window_utc": "1949-10-24T21:00Z/1949-10-25T22:00Z",
+      "qualifier": "sunk_or_damaged",
+      "includes": ["stranded_and_destroyed_junks"],
+      "excludes": ["returned_vessels"],
+      "note": "10 月 25 日共軍第一梯隊渡海船隻因退潮擱淺與遭海空轟炸全數損失之艘數"
+    },
+    "source_ids": ["SRC-GUNINGTOU-STUDY-001", "SRC-GUNINGTOU-ROC-001", "SRC-GUNINGTOU-PLA-002"],
+    "reasoning": "國軍檔案管理局《金門戡亂戰役案》潮汐與檢討檔案、共軍《葉飛回憶錄》及《海軍學術雙月刊》雙邊對照完全一致：共軍第一梯隊約 200 艘民用木帆船與機帆船於 10 月 25 日凌晨搶灘後因未設返航指揮且遇落潮擱淺，白天遭國軍海軍艦艇砲擊與空軍轟炸全數毀損，無一返航，成為第二梯隊無法渡海的直接關鍵。",
+    "scholarly_consensus": "strong"
+  },
+  {
+    "id": "AS-GUNINGTOU-004",
+    "battle_id": "guningtou-1949",
+    "comparison_group_id": "CG-GUNINGTOU-PLA-REINFORCEMENT",
+    "topic": "force_deployed_personnel",
+    "subject": "side_b",
+    "value": { "min": 300, "max": 400 },
+    "unit": "personnel",
+    "scope": {
+      "time_window_utc": "1949-10-25T16:00Z/1949-10-25T22:00Z",
+      "qualifier": "deployed",
+      "includes": ["second_echelon_4_companies"],
+      "excludes": ["first_echelon_3_regiments"],
+      "note": "10 月 26 日凌晨共軍第二梯隊實際渡海登島之增援兵力（第 246 團兩個連與第 85 師兩個連）"
+    },
+    "source_ids": ["SRC-GUNINGTOU-STUDY-001", "SRC-GUNINGTOU-PLA-003"],
+    "reasoning": "共軍戰史與《海軍學術雙月刊》均確認 10 月 26 日凌晨共軍因無船可用，僅緊急湊得裝載 4 個連（第 246 團兩個連與第 85 師兩個連，約 300 至 400 人；另 27 日凌晨有 30 餘人零星登岸）之船隻增援古寧頭。國軍於 27 日在古寧頭北岸沙灘包圍 1,300 餘人並誤判其主要為 26 日夜增援部隊，實則多數為第一梯隊各團突圍匯聚之殘部。",
+    "scholarly_consensus": "moderate"
+  },
+  {
+    "id": "AS-GUNINGTOU-005",
+    "battle_id": "guningtou-1949",
+    "comparison_group_id": "CG-GUNINGTOU-PLA-POW",
+    "topic": "personnel_pow",
+    "subject": "side_b",
+    "value": { "min": 3900, "max": 5175 },
+    "unit": "personnel",
+    "scope": {
+      "time_window_utc": "1949-10-24T12:00Z/1949-10-27T10:00Z",
+      "qualifier": "pow",
+      "includes": ["all_captured_on_kinmen"],
+      "excludes": [],
+      "note": "全役共軍於金門被俘總人數（含後送臺灣者及於金門現場被編回國軍之原國軍士兵）"
+    },
+    "source_ids": ["SRC-GUNINGTOU-STUDY-001", "SRC-GUNINGTOU-STUDY-002", "SRC-GUNINGTOU-ROC-003"],
+    "reasoning": "被俘總數為本戰役最核心之未決爭議之一：1949 年 10 月 31 日《中華民國三十八年年鑑》明確記載後送運抵基隆戰俘 3,719 人，與共軍推估之 3,000 至 3,900 餘人最接近；然田興柱與王先正考證指出，共軍登島部隊中混有大量原國軍起義或被俘士兵，在金門戰場就地歸隊或未列戰俘名冊後送，故實際在金門被俘總人數應高於 3,719 人而落於約 3,900 至國軍修訂戰史之 5,175 人之間；至於早期各師彙報之 7,059 至 7,364 人則極可能存在跨部隊移交重複計算。",
+    "scholarly_consensus": "disputed"
+  },
+  {
+    "id": "AS-GUNINGTOU-006",
+    "battle_id": "guningtou-1949",
+    "comparison_group_id": "CG-GUNINGTOU-PLA-KIA",
+    "topic": "personnel_kia",
+    "subject": "side_b",
+    "value": { "min": 3873, "max": 5186 },
+    "unit": "personnel",
+    "scope": {
+      "time_window_utc": "1949-10-24T12:00Z/1949-10-27T10:00Z",
+      "qualifier": "kia",
+      "includes": ["combat_kia", "drowned_at_sea"],
+      "excludes": ["pow"],
+      "note": "全役共軍陣亡與渡海溺斃總人數（隨被俘人數口徑呈互補區間）"
+    },
+    "source_ids": ["SRC-GUNINGTOU-STUDY-001", "SRC-GUNINGTOU-STUDY-002", "SRC-GUNINGTOU-PLA-003"],
+    "reasoning": "因登島 9,086 人幾乎無一返航，共軍陣亡人數與被俘人數呈嚴格互補關係：若採國軍修訂戰史被俘 5,175 人，則陣亡約 3,873 至 3,911 人；若採共軍估算被俘約 3,900 人，則陣亡及海上溺斃約 5,100 至 5,186 人。早期官報宣稱「擊斃投海近萬」與 1957 年《金門戰役》「7,659 人」皆已為現代雙邊研究排除。",
+    "scholarly_consensus": "disputed"
+  },
+  {
+    "id": "AS-GUNINGTOU-007",
+    "battle_id": "guningtou-1949",
+    "comparison_group_id": "CG-GUNINGTOU-ROC-CASUALTIES",
+    "topic": "personnel_casualties_total",
+    "subject": "side_a",
+    "value": { "min": 3249, "max": 3249 },
+    "unit": "personnel",
+    "scope": {
+      "time_window_utc": "1949-10-24T12:00Z/1949-10-27T10:00Z",
+      "qualifier": "total_casualties",
+      "includes": ["kia", "mia", "wia"],
+      "excludes": [],
+      "note": "全役國軍總傷亡人數（陣亡及失蹤 1,267 人＋負傷 1,982 人）"
+    },
+    "source_ids": ["SRC-GUNINGTOU-STUDY-001", "SRC-GUNINGTOU-ROC-004"],
+    "reasoning": "國軍掌握戰場與自身兵籍名冊，其內部戰史統計之陣亡及失蹤 1,267 人、負傷 1,982 人（總傷亡 3,249 人）具較高可核對性，並為現代雙邊研究普遍引用。共軍戰史宣稱斃傷國軍 6,000 餘人乃至 9,000 餘人，因登島部隊未能佔領戰場且全損，缺乏實地清點依據，屬明顯高估；同時引用國軍數據時亦須避免誤將「陣亡及失蹤 1,267 人」單獨與「總傷亡」混比。",
+    "scholarly_consensus": "strong"
+  }
+]

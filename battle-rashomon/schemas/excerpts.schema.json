@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://battle-rashomon.local/schemas/excerpts.schema.json",
+  "title": "Battle Report Excerpts",
+  "description": "Short primary/quoted report excerpts with translations (data/battles/<battle_id>/excerpts.json)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "battle_id",
+      "side",
+      "source_id",
+      "event_ids",
+      "original_text",
+      "original_lang",
+      "translation_zh",
+      "translator_note",
+      "made_on",
+      "doc_type",
+      "purpose",
+      "citation_location"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^EX-[A-Z0-9]+-[AB]-[0-9]{3}$"
+      },
+      "battle_id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]{4}$"
+      },
+      "side": {
+        "type": "string",
+        "enum": ["side_a", "side_b"]
+      },
+      "source_id": {
+        "type": "string",
+        "pattern": "^SRC-[A-Z0-9]+-[A-Z0-9]+-[0-9]{3}$"
+      },
+      "event_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^EV-[A-Z0-9]+-[0-9]{2}$"
+        },
+        "uniqueItems": true
+      },
+      "original_text": {
+        "type": "string",
+        "minLength": 1
+      },
+      "original_lang": {
+        "type": "string",
+        "minLength": 1
+      },
+      "translation_zh": {
+        "type": "string",
+        "minLength": 1
+      },
+      "translator_note": {
+        "type": "string",
+        "minLength": 1
+      },
+      "made_on": {
+        "type": "string",
+        "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+      },
+      "doc_type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "purpose": {
+        "type": "string",
+        "enum": ["internal", "public"]
+      },
+      "citation_location": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
