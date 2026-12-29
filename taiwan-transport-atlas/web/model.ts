@@ -70,10 +70,63 @@ export const LINE_GROUPS: readonly { name: string; lines: readonly { id: string;
       { id: 'krtc-c', name: '高雄環狀輕軌' },
     ],
   },
+  {
+    name: '國道',
+    lines: [
+      { id: 'freeway-1', name: '國道1號' },
+      { id: 'freeway-1h', name: '國道1號高架（汐止—楊梅）' },
+      { id: 'freeway-2', name: '國道2號' },
+      { id: 'freeway-2a', name: '國道2號甲線' },
+      { id: 'freeway-3', name: '國道3號' },
+      { id: 'freeway-3a', name: '國道3號甲線' },
+      { id: 'freeway-4', name: '國道4號' },
+      { id: 'freeway-5', name: '國道5號' },
+      { id: 'freeway-6', name: '國道6號' },
+      { id: 'freeway-8', name: '國道8號' },
+      { id: 'freeway-10', name: '國道10號' },
+    ],
+  },
+  {
+    name: '快速公路',
+    lines: [
+      { id: 'expwy-61', name: '台61線（西濱）' },
+      { id: 'expwy-61b', name: '台61乙線' },
+      { id: 'expwy-62', name: '台62線' },
+      { id: 'expwy-62a', name: '台62甲線' },
+      { id: 'expwy-63', name: '台63線（中投）' },
+      { id: 'expwy-63a', name: '台63甲線' },
+      { id: 'expwy-64', name: '台64線' },
+      { id: 'expwy-65', name: '台65線' },
+      { id: 'expwy-66', name: '台66線' },
+      { id: 'expwy-68', name: '台68線' },
+      { id: 'expwy-72', name: '台72線' },
+      { id: 'expwy-74', name: '台74線' },
+      { id: 'expwy-74a', name: '台74甲線' },
+      { id: 'expwy-76', name: '台76線' },
+      { id: 'expwy-78', name: '台78線' },
+      { id: 'expwy-82', name: '台82線' },
+      { id: 'expwy-84', name: '台84線' },
+      { id: 'expwy-86', name: '台86線' },
+      { id: 'expwy-88', name: '台88線' },
+    ],
+  },
+  {
+    name: '縱貫、橫貫與東部公路',
+    lines: [
+      { id: 'prov-1', name: '縱貫公路（台1線）' },
+      { id: 'prov-7', name: '北橫公路（台7線）' },
+      { id: 'prov-7a', name: '中橫宜蘭支線（台7甲線）' },
+      { id: 'prov-8', name: '中橫公路（台8線）' },
+      { id: 'prov-14a', name: '中橫霧社支線（台14甲線）' },
+      { id: 'prov-20', name: '南橫公路（台20線）' },
+      { id: 'prov-9-suhua', name: '蘇花公路（台9線、台9丁線）' },
+      { id: 'prov-9-nanhui', name: '南迴公路（台9線、台9戊線）' },
+    ],
+  },
 ];
 export const LINES = LINE_GROUPS.flatMap((g) => g.lines);
 
-export const STATUS_LABEL: Record<Status, string> = {
+const STATUS_LABEL: Record<Status, string> = {
   not_yet: '尚未興建',
   planned: '規劃中',
   under_construction: '施工中',
@@ -82,6 +135,14 @@ export const STATUS_LABEL: Record<Status, string> = {
   gone: '已消失',
   cancelled: '未興建',
 };
+
+export function statusLabel(segment: AtlasSegment, value: Status): string {
+  if (segment.mode === 'road') {
+    if (value === 'operating') return '通車中';
+    if (value === 'suspended') return '中斷';
+  }
+  return STATUS_LABEL[value];
+}
 
 export const EVENT_LABEL: Record<EventType, string> = {
   planned: '規劃',
@@ -98,11 +159,13 @@ export const EVENT_LABEL: Record<EventType, string> = {
   cancelled: '取消',
 };
 
-/** 停駛後再通車寫「恢復行駛」。 */
+/** 停駛後再通車寫「恢復行駛」；公路用「中斷」與「恢復通行」。 */
 export function eventLabel(segment: AtlasSegment, event: SegmentEvent): string {
   const before = event.date === null ? [] : orderedEvents(segment.events);
   const resumed = event.type === 'opened' && before.slice(0, before.indexOf(event)).some((e) => e.type === 'suspended');
-  return resumed ? '恢復行駛' : EVENT_LABEL[event.type];
+  const road = segment.mode === 'road';
+  if (resumed) return road ? '恢復通行' : '恢復行駛';
+  return road && event.type === 'suspended' ? '中斷' : EVENT_LABEL[event.type];
 }
 
 const PLACE: Record<string, string> = {
@@ -134,15 +197,41 @@ const PLACE: Record<string, string> = {
   daliao: '大寮', lizinei: '籬仔內', kaixuanzhonghua: '凱旋中華', gaoxiongzhanlanguan: '高雄展覽館', boerdayi: '駁二大義', hamaxing: '哈瑪星',
   gushanqugongsuo: '鼓山區公所', taitiemeishuguan: '臺鐵美術館', aihezhixin: '愛河之心', kaixuangongyuan: '凱旋公園',
   beitunzongzhan: '北屯總站', gaotietaizhongzhan: '高鐵臺中站',
+  // 公路
+  neihu: '內湖', yuanshan: '圓山', sanchong: '三重', taichung: '臺中', wangtian: '王田', dingti: '堤頂', wugu: '五股', jichang: '機場', jichangxitong: '機場系統',
+  yingge: '鶯歌', zhentou: '圳頭', dayuan: '大園', jijin: '基金', muzha: '木柵', tucheng: '土城', sanying: '三鶯', houlong: '後龍', longjing: '龍井',
+  kuaiguan: '快官', caotun: '草屯', xinhua: '新化', guanmiao: '關廟', yanchao: '燕巢', jiuru: '九如', linluo: '麟洛', dapengwan: '大鵬灣', taibei: '臺北',
+  shenkeng: '深坑', houfeng: '后豐', fengshi: '豐勢', tanzixitong: '潭子系統', shiding: '石碇', wufeng: '霧峰', dongcaotun: '東草屯', ailan: '愛蘭', puli: '埔里',
+  qishan: '旗山', bali: '八里', luzhu: '蘆竹', guanyin: '觀音', yongan: '永安', xinfeng: '新豐', fengbi: '鳳鼻隧道', jinshuiqiao: '浸水橋', baishatun: '白沙屯',
+  tongxiao: '通霄', fangli: '房裡', xianxi: '線西', fuxing: '福興', wanggong: '王功', fangyuan: '芳苑', dacheng: '大城', xibinbei: '西濱大橋北端', xibinnan: '西濱大橋南端',
+  qiaotou: '橋頭', huzinei: '湖仔內', wutiaogang: '五條港', kouhu: '口湖', shuijing: '水井', budaiyi: '布袋一', budaier: '布袋二', nankunshen: '南鯤鯓', beimen: '北門',
+  jiangjun: '將軍', qigu: '七股', shifen: '十份', hemei: '和美', anle: '安樂', ruibin: '瑞濱', xiaodong: '孝東', zhongtou: '中投公路', xiulang: '秀朗橋',
+  xinzhuang: '新莊', daxi: '大溪', nanliao: '南寮', rongbin: '榮濱路', shitan: '獅潭', zhongqing: '中清', songzhu: '松竹', zhanghua: '彰化', huatan: '花壇',
+  wenjin: '文津', xizhuang: '西庄', puyan: '埔鹽', linchu: '林厝', zhongxing: '中興系統', taixi: '台西', gukeng: '古坑', puzi: '朴子', shuishang: '水上',
+  xuejia: '學甲', xiaying: '下營系統', madou: '麻豆', taiyixian: '台1線', yujing: '玉井', wanli: '灣裡', wujia: '五甲', zhutian: '竹田', qilan: '棲蘭',
+  lishan: '梨山', guguan: '谷關', deji: '德基', taroko: '太魯閣', wushe: '霧社', dayuling: '大禹嶺', meishankou: '梅山口', tianchi: '天池', xiangyang: '向陽',
+  haiduan: '海端', heren: '和仁', daqingshui: '大清水', suaogai: '蘇澳', dongaogai: '東澳', nanaogai: '南澳', hepinggai: '和平', hezhonggai: '和中', daqingshuigai: '大清水',
+  fenggang: '楓港', caopu: '草埔', anshuo: '安朔', dawu: '大武', caopugai: '草埔', anshuogai: '安朔', xizhou: '溪州', xiluo: '西螺', xiluoxin: '西螺',
 };
 
 // 同起訖的新舊線位，用 id 的最後一節或整個 id 區分
 const VARIANT: Record<string, string> = {
   'trunk-north-taipei-taoyuan': '舊線', 'trunk-north-yangmei-hsinchu': '舊線',
   old: '舊線', 1067: '1067 公釐軌距', 1997: '1997 年新線', 2013: '2013 年改線', ziqiang: '自強隧道',
+  'prov-9-suhua-suaogai-dongaogai': '蘇花改', 'prov-9-suhua-nanaogai-hepinggai': '蘇花改', 'prov-9-suhua-hezhonggai-daqingshuigai': '蘇花改',
+  'prov-9-nanhui-caopugai-anshuogai': '南迴改', 'prov-1-xizhou-xiluo': '西螺大橋', 'prov-1-xizhou-xiluoxin': '溪州大橋',
+};
+
+/** 拼音和鐵路站名撞在一起的線段。 */
+const LABEL: Record<string, string> = {
+  'freeway-3-xinzhu-xiangshan': '新竹系統—香山', 'freeway-3-xiangshan-zhunan': '香山—竹南',
+  'freeway-3-houlong-zhonggang': '後龍—中港系統', 'freeway-3-zhonggang-longjing': '中港系統—龍井',
+  'expwy-61-jinshuiqiao-xiangshan': '浸水橋—香山', 'expwy-61-xiangshan-baishatun': '香山—白沙屯',
+  'expwy-61b-shengang-hemei': '伸港—和美', 'expwy-82-dongshi-puzi': '東石—朴子',
 };
 
 export function segmentLabel(id: string): string {
+  if (LABEL[id]) return LABEL[id];
   const parts = id.split('-');
   const variant = VARIANT[parts.at(-1)!];
   if (variant) parts.pop();
@@ -177,24 +266,33 @@ export function lengthKm(coords: readonly Point[]): number {
   return km;
 }
 
+export const LAYERS = [
+  { id: 'rail', name: '鐵路' }, { id: 'hsr', name: '高鐵' }, { id: 'metro', name: '捷運、輕軌' }, { id: 'road', name: '公路' },
+] as const;
+export type Layer = (typeof LAYERS)[number]['id'];
+
+export const layerOf = (s: AtlasSegment): Layer => (s.mode === 'light_rail' ? 'metro' : s.mode);
+
 export interface YearRow {
   year: number;
+  /** 軌道合計，不含公路（D20） */
   km: number;
   rail: number;
   hsr: number;
   /** 捷運與輕軌 */
   metro: number;
+  road: number;
 }
 
 /** 各年底營運中的里程（由圖上線段量得，為約數）。 */
 export function yearlyKm(segments: readonly AtlasSegment[]): YearRow[] {
   const lengths = segments.map((s) => lengthKm(s.coords));
   return Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => {
-    const row: YearRow = { year: FIRST_YEAR + i, km: 0, rail: 0, hsr: 0, metro: 0 };
+    const row: YearRow = { year: FIRST_YEAR + i, km: 0, rail: 0, hsr: 0, metro: 0, road: 0 };
     segments.forEach((s, j) => {
       if (status(s, row.year).status !== 'operating') return;
-      row[s.mode === 'light_rail' ? 'metro' : s.mode] += lengths[j]!;
-      row.km += lengths[j]!;
+      row[layerOf(s)] += lengths[j]!;
+      if (s.mode !== 'road') row.km += lengths[j]!;
     });
     return row;
   });
@@ -217,21 +315,26 @@ export interface View {
   year: number;
   line: string | null;
   seg: string | null;
+  /** 不顯示的運具 */
+  hide: readonly Layer[];
 }
 
 export function parseHash(hash: string, segments: readonly AtlasSegment[]): View {
   const q = new URLSearchParams(hash.replace(/^#/, ''));
   const raw = Number(q.get('year') || NaN);
   const year = Number.isFinite(raw) ? Math.min(LAST_YEAR, Math.max(FIRST_YEAR, Math.round(raw))) : LAST_YEAR;
+  const off = (q.get('hide') ?? '').split(',');
+  const hide = LAYERS.map((l) => l.id).filter((id) => off.includes(id));
   const seg = segments.find((s) => s.id === q.get('seg'));
-  if (seg) return { year, line: seg.line_id, seg: seg.id };
+  if (seg) return { year, line: seg.line_id, seg: seg.id, hide };
   const line = LINES.find((l) => l.id === q.get('line'));
-  return { year, line: line?.id ?? null, seg: null };
+  return { year, line: line?.id ?? null, seg: null, hide };
 }
 
 export function formatHash(view: View): string {
   const q = new URLSearchParams({ year: String(view.year) });
   if (view.line) q.set('line', view.line);
   if (view.seg) q.set('seg', view.seg);
+  if (view.hide.length) q.set('hide', view.hide.join(','));
   return `#${q}`;
 }

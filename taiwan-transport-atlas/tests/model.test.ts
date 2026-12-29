@@ -8,7 +8,7 @@ const seg = (id: string) => segments.find((s) => s.id === id)!;
 
 describe('資料載入', () => {
   it('每個線段都有幾何、所屬路線、中文名稱與政策檔案', () => {
-    expect(segments).toHaveLength(163);
+    expect(segments).toHaveLength(314);
     for (const s of segments) {
       expect(s.coords.length, s.id).toBeGreaterThan(1);
       expect(LINES.map((l) => l.id)).toContain(s.line_id);
@@ -84,14 +84,14 @@ describe('名稱與日期', () => {
 describe('網址', () => {
   it('來回轉換不變', () => {
     for (const v of [
-      { year: 1902, line: null, seg: null },
-      { year: 1922, line: 'coast', seg: null },
-      { year: 1893, line: 'trunk-qing', seg: 'trunk-qing-yangmei-hsinchu' },
+      { year: 1902, line: null, seg: null, hide: [] },
+      { year: 1922, line: 'coast', seg: null, hide: ['hsr', 'road'] as const },
+      { year: 1893, line: 'trunk-qing', seg: 'trunk-qing-yangmei-hsinchu', hide: [] },
     ]) expect(parseHash(formatHash(v), segments)).toEqual(v);
   });
   it('錯誤或超出範圍的值不會壞掉', () => {
-    expect(parseHash('', segments)).toEqual({ year: LAST_YEAR, line: null, seg: null });
-    expect(parseHash('#year=abc&line=x&seg=<b>', segments)).toEqual({ year: LAST_YEAR, line: null, seg: null });
+    expect(parseHash('', segments)).toEqual({ year: LAST_YEAR, line: null, seg: null, hide: [] });
+    expect(parseHash('#year=abc&line=x&seg=<b>&hide=x', segments)).toEqual({ year: LAST_YEAR, line: null, seg: null, hide: [] });
     expect(parseHash('#year=1500', segments).year).toBe(FIRST_YEAR);
     expect(parseHash('#year=2100', segments).year).toBe(LAST_YEAR);
   });

@@ -1,0 +1,117 @@
+[
+  {
+    "id": "prov-1-taipei-xizhou",
+    "mode": "road",
+    "line_id": "prov-1",
+    "names": [
+      {"from": "1916", "to": null, "name": "縱貫道", "source_ids": ["S1302"]},
+      {"from": null, "to": null, "name": "台1線（縱貫公路）", "source_ids": ["S1303", "S1304"]}
+    ],
+    "geometry_ref": "ogdl/prov-1-taipei-xizhou.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依今日路線推估：國土測繪中心道路中線（data.gov.tw 73232）；日治時期的線位沒有查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1926", "precision": "year", "source_ids": ["S1301"], "note": "以國庫直轄工程改修的起始年度。"},
+      {"type": "opened", "date": "1935", "precision": "approx", "source_ids": ["S1301"], "note": "研究論文引臺灣總督府《臺灣の道路》（1941）：到1935年底，除濁水溪、下淡水溪外全線可通行汽車（S1301頁53），日期取這個時點，實際可能更早。1916年是總督府把這條碎石路定名「縱貫道」的年份（S1302），不是通車年；1919至1925年度改修過一次，但各地河川仍遮斷道路。大安溪公路橋（與鐵路共構）1934年完工，1975年改走下游的新大安橋（S1309），位移小，未另切段。"}
+    ],
+    "dossier_id": "D050"
+  },
+  {
+    "id": "prov-1-xizhou-xiluo",
+    "mode": "road",
+    "line_id": "prov-1",
+    "names": [
+      {"from": "1953", "to": null, "name": "西螺大橋", "source_ids": ["S1305", "S1308"]},
+      {"from": "1953", "to": "1994", "name": "台1線", "source_ids": ["S1311", "S1312"]}
+    ],
+    "geometry_ref": "osm/prov-1-xizhou-xiluo.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OSM 的西螺大橋",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1937", "precision": "year", "source_ids": ["S1305"], "note": "1941年完成32座橋墩後停工。"},
+      {
+        "type": "opened",
+        "date": "1953-01-28",
+        "precision": "day",
+        "source_ids": ["S1305"],
+        "related_dates": [
+          {"label": "完工", "date": "1952-12-25", "precision": "day", "source_ids": ["S1305"]}
+        ],
+        "note": "通車前以竹筏渡溪或改搭火車（S1306）。1994年溪州大橋通車後舊橋仍通行，故不寫 replaced。台1線名稱的訖年依1994年後台1線走溪州大橋推定。"
+      }
+    ],
+    "dossier_id": "D051"
+  },
+  {
+    "id": "prov-1-xizhou-xiluoxin",
+    "mode": "road",
+    "line_id": "prov-1",
+    "names": [
+      {"from": "1994", "to": null, "name": "台1線溪州大橋", "source_ids": ["S1311", "S1312"]}
+    ],
+    "geometry_ref": "ogdl/prov-1-xizhou-xiluoxin.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；歷年局部改線沒有逐一查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "1994", "precision": "year", "source_ids": ["S1312"], "note": "S1312寫作「溪洲大橋」。"}
+    ],
+    "dossier_id": "D051"
+  },
+  {
+    "id": "prov-1-xiluo-daliao",
+    "mode": "road",
+    "line_id": "prov-1",
+    "names": [
+      {"from": "1916", "to": null, "name": "縱貫道", "source_ids": ["S1302"]},
+      {"from": null, "to": null, "name": "台1線（縱貫公路）", "source_ids": ["S1303", "S1304"]}
+    ],
+    "geometry_ref": "ogdl/prov-1-xiluo-daliao.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依今日路線推估：國土測繪中心道路中線（data.gov.tw 73232）；日治時期的線位沒有查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1926", "precision": "year", "source_ids": ["S1301"], "note": "以國庫直轄工程改修的起始年度。"},
+      {"type": "opened", "date": "1935", "precision": "approx", "source_ids": ["S1301"], "note": "研究論文引臺灣總督府《臺灣の道路》（1941）：到1935年底，除濁水溪、下淡水溪外全線可通行汽車（S1301頁53），日期取這個時點，實際可能更早。1916年是總督府把這條碎石路定名「縱貫道」的年份（S1302），不是通車年；1919至1925年度改修過一次，但各地河川仍遮斷道路。"}
+    ],
+    "dossier_id": "D050"
+  },
+  {
+    "id": "prov-1-daliao-pingtung",
+    "mode": "road",
+    "line_id": "prov-1",
+    "names": [
+      {"from": "1938", "to": null, "name": "下淡水溪橋（今高屏大橋）", "source_ids": ["S1310", "S1315"]},
+      {"from": null, "to": null, "name": "台1線高屏大橋", "source_ids": ["S1314"]}
+    ],
+    "geometry_ref": "ogdl/prov-1-daliao-pingtung.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依今日路線推估：國土測繪中心道路中線（data.gov.tw 73232）；日治時期的線位沒有查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1935", "precision": "year", "source_ids": ["S1310"], "note": "來源稱昭和10年9月。"},
+      {"type": "opened", "date": "1938", "precision": "year", "source_ids": ["S1310"], "note": "公路橋通車年。通車前此處如何渡河（汽車）查無資料。1978-10-31第二代橋通車（S1315）。"},
+      {"type": "suspended", "date": "2000-08-27", "precision": "day", "source_ids": ["S1310", "S1313"], "note": "橋墩遭溪水沖毀、橋面塌陷，中斷跨年（D19）。"},
+      {"type": "opened", "date": "2001-03-31", "precision": "day", "source_ids": ["S1310"], "note": "修復後恢復通車。"}
+    ],
+    "dossier_id": "D050"
+  },
+  {
+    "id": "prov-1-pingtung-fenggang",
+    "mode": "road",
+    "line_id": "prov-1",
+    "names": [
+      {"from": null, "to": null, "name": "台1線（屏東—枋寮—楓港）", "source_ids": ["S1303"]}
+    ],
+    "geometry_ref": "ogdl/prov-1-pingtung-fenggang.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依今日路線推估：國土測繪中心道路中線（data.gov.tw 73232）；日治時期的線位沒有查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "1939", "precision": "approx", "source_ids": ["S1301"], "note": "採最晚界限：楓港—呂家溪道路1939年6月完工後，汽車可由高雄直達臺東（S1301頁54），屏東—楓港當時必已可通汽車。本段自己的通車年查無資料。"}
+    ],
+    "dossier_id": "D050"
+  }
+]

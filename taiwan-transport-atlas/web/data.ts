@@ -5,7 +5,7 @@ import type { Segment } from './status';
 export type Point = [number, number];
 
 export interface AtlasSegment extends Segment {
-  mode: 'rail' | 'hsr' | 'metro' | 'light_rail';
+  mode: 'rail' | 'hsr' | 'metro' | 'light_rail' | 'road';
   line_id: string;
   names: readonly { from: string | null; to: string | null; name: string; source_ids: readonly string[] }[];
   geometry_ref: string;

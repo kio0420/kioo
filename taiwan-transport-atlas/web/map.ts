@@ -11,7 +11,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { AtlasSegment, Basemap } from './data';
 import { h } from './dom';
-import { segmentLabel, type View } from './model';
+import { layerOf, segmentLabel, type View } from './model';
 import { status } from './status';
 
 setWorkerUrl(workerUrl);
@@ -29,12 +29,12 @@ const boundsOf = (segments: readonly AtlasSegment[]): LngLatBoundsLike => {
 function lines(segments: readonly AtlasSegment[], view: View): Features {
   return {
     type: 'FeatureCollection',
-    features: segments.map((s) => ({
+    features: segments.filter((s) => !view.hide.includes(layerOf(s))).map((s) => ({
       type: 'Feature',
       properties: {
         id: s.id,
         grade: s.geometry_grade,
-        mode: s.mode === 'light_rail' ? 'metro' : s.mode,
+        mode: layerOf(s),
         status: status(s, view.year).status,
         selected: view.seg ? s.id === view.seg : s.line_id === view.line,
       },
@@ -53,14 +53,14 @@ function style(basemap: Basemap, data: Features): StyleSpecification {
     type: 'line',
     source: 'lines',
     filter,
-    layout: { 'line-join': 'round', 'line-cap': round ? 'round' : 'butt' },
+    layout: { 'line-join': 'round', 'line-cap': round ? 'round' : 'butt', 'line-sort-key': ['match', ['get', 'mode'], 'road', 0, 1] },
     paint,
   });
-  // 顏色分運具；高鐵另加白心雙線、捷運較細，不單靠顏色
-  const railOrMetro = ['match', ['get', 'mode'], 'metro', color('metro'), color('rail')];
+  // 顏色分運具；高鐵另加白心雙線、捷運與公路較細，不單靠顏色
+  const modeColor = ['match', ['get', 'mode'], 'metro', color('metro'), 'road', color('road'), color('rail')];
   const isHsr = ['==', ['get', 'mode'], 'hsr'];
   const lineWidth = (['interpolate', ['linear'], ['zoom'], ...[[6, 0.7], [9, 1], [14, 2]].flatMap(([z, k]) =>
-    [z, ['match', ['get', 'mode'], 'metro', 2.8 * k!, 4 * k!]])]);
+    [z, ['match', ['get', 'mode'], 'metro', 2.8 * k!, 'road', 2.2 * k!, 4 * k!]])]);
   const shown = ['any', is('operating'), is('suspended')];
   return {
     version: 8,
@@ -80,8 +80,8 @@ function style(basemap: Basemap, data: Features): StyleSpecification {
       line('suspended', is('suspended'), { 'line-color': color('gone'), 'line-width': width(4) }, true),
       line('hsr', ['all', is('operating'), isHsr], { 'line-color': color('hsr'), 'line-width': width(5) }, true),
       line('hsr-core', ['all', is('operating'), isHsr], { 'line-color': color('land'), 'line-width': width(1.6) }, true),
-      line('operating', ['all', is('operating'), ['!=', ['get', 'grade'], 'C'], ['!', isHsr]], { 'line-color': railOrMetro, 'line-width': lineWidth }, true),
-      line('operating-c', ['all', is('operating'), ['==', ['get', 'grade'], 'C']], { 'line-color': railOrMetro, 'line-width': lineWidth, 'line-dasharray': [2.4, 1] }),
+      line('operating', ['all', is('operating'), ['!=', ['get', 'grade'], 'C'], ['!', isHsr]], { 'line-color': modeColor, 'line-width': lineWidth }, true),
+      line('operating-c', ['all', is('operating'), ['==', ['get', 'grade'], 'C']], { 'line-color': modeColor, 'line-width': lineWidth, 'line-dasharray': [2.4, 1] }),
     ],
   } as unknown as StyleSpecification;
 }
@@ -160,7 +160,7 @@ export function createMap(
     (map.getSource('lines') as GeoJSONSource | undefined)?.setData(lines(segments, view));
     for (const { el, s } of flags) {
       const now = status(s, view.year);
-      el.hidden = !now.disputed || now.status === 'not_yet' || (now.status === 'gone' && !gone);
+      el.hidden = view.hide.includes(layerOf(s)) || !now.disputed || now.status === 'not_yet' || (now.status === 'gone' && !gone);
     }
   }
   refresh();

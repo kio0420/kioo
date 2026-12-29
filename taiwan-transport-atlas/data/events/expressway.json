@@ -1,0 +1,1119 @@
+[
+  {
+    "id": "expwy-61-tamsui-bali",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1157", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-tamsui-bali.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；含淡江大橋至八里交流道間的連絡段，該段開放年沒有查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2026-05-12", "precision": "day", "source_ids": ["S1157"], "note": "淡江大橋段通車；橋上另設機車、慢車與人行道。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-bali-linkou",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-bali-linkou.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2008", "precision": "year", "source_ids": ["S1151"], "note": "來源寫民國97年八里交流道至林口交流道。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-linkou-luzhu",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1152", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-linkou-luzhu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2007", "precision": "approx", "source_ids": ["S1152"], "note": "採最晚界限：公路總局列八里—觀音為第一期（1992至2007年）通車路段，本段實際通車年查無可引用來源，可能更早。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-luzhu-dayuan",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-luzhu-dayuan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；大園端以沙崙交流道推估",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2005", "precision": "year", "source_ids": ["S1151"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-dayuan-guanyin",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-dayuan-guanyin.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；大園端以沙崙交流道推估",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2006", "precision": "year", "source_ids": ["S1151"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-guanyin-yongan",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-guanyin-yongan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2017-12-05", "precision": "day", "source_ids": ["S1154", "S1151"], "note": "主線高架通車。S1151另記民國96年觀音至永安側車道通車。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-yongan-xinfeng",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-yongan-xinfeng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2018", "precision": "year", "source_ids": ["S1151"], "note": "S1151另記民國97年永安至鳳鼻隧道側車道通車。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-xinfeng-fengbi",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1152", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-xinfeng-fengbi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2020-01-22", "precision": "day", "source_ids": ["S1203"], "note": "新豐—鳳鼻主線。S1159列鳳鼻隧道南端至鳳山溪橋在103年9月已屬通車範圍。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-jinshuiqiao-xiangshan",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-jinshuiqiao-xiangshan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "1995", "precision": "year", "source_ids": ["S1151"], "note": "新竹浸水橋至香山聯絡道平交路口。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-xiangshan-baishatun",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1152", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-xiangshan-baishatun.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2007", "precision": "approx", "source_ids": ["S1152"], "note": "採最晚界限：公路總局列香山—白沙屯為第一期（1992至2007年）通車路段，本段實際通車年查無可引用來源，可能更早。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-baishatun-tongxiao",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-baishatun-tongxiao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2018-06-02", "precision": "day", "source_ids": ["S1206", "S1152"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-tongxiao-fangli",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1152", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-tongxiao-fangli.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2007", "precision": "approx", "source_ids": ["S1152"], "note": "採最晚界限：公路總局列通霄—福興為第一期（1992至2007年）通車路段，本段實際通車年查無可引用來源，可能更早。S1208顯示苑裡苑港段高架橋在2005年6月仍在施工。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-fangli-xianxi",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159", "S1155"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-fangli-xianxi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2000", "precision": "year", "source_ids": ["S1151"], "note": "房裡至大甲主線後來增建高架，2018-03-31舉行通車典禮（S1155），屬改善工程，不另列事件。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-xianxi-fuxing",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-xianxi-fuxing.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2004", "precision": "year", "source_ids": ["S1151"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-fuxing-wanggong",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-fuxing-wanggong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2013", "precision": "year", "source_ids": ["S1151", "S1153"], "note": "福興至漢寶、漢寶至王功兩段同在民國102年。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-wanggong-fangyuan",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-wanggong-fangyuan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2017-12-19", "precision": "day", "source_ids": ["S1205"], "note": "S1153寫民國106年12月通車。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-fangyuan-dacheng",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1153", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-fangyuan-dacheng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2019-12-27", "precision": "day", "source_ids": ["S1153", "S1151"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-dacheng-xibinbei",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-dacheng-xibinbei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2013", "precision": "year", "source_ids": ["S1151", "S1153"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-xibinbei-xibinnan",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西濱大橋", "source_ids": ["S1151"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-xibinbei-xibinnan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "1991", "precision": "year", "source_ids": ["S1151"], "note": "西濱大橋，日期為橋梁通車年；1992年才提高為快速公路（S1151）。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-xibinnan-qiaotou",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-xibinnan-qiaotou.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2005", "precision": "year", "source_ids": ["S1151"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-qiaotou-huzinei",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-qiaotou-huzinei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2013", "precision": "year", "source_ids": ["S1151"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-huzinei-wutiaogang",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-huzinei-wutiaogang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2003", "precision": "year", "source_ids": ["S1151"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-wutiaogang-kouhu",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-wutiaogang-kouhu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2006", "precision": "year", "source_ids": ["S1151"], "note": "來源原文寫五港交流道。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-kouhu-shuijing",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-kouhu-shuijing.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2004", "precision": "year", "source_ids": ["S1151"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-shuijing-budaiyi",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-shuijing-budaiyi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2004", "precision": "year", "source_ids": ["S1151"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-budaiyi-budaier",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-budaiyi-budaier.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2011", "precision": "year", "source_ids": ["S1151"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-budaier-nankunshen",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-budaier-nankunshen.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2003", "precision": "year", "source_ids": ["S1151"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-nankunshen-beimen",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-nankunshen-beimen.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2004", "precision": "year", "source_ids": ["S1151"]}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-beimen-jiangjun",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-beimen-jiangjun.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2007", "precision": "year", "source_ids": ["S1151"], "note": "來源寫北門交流道至七股交流道；其中將軍至七股另有2015年說法，獨立成段。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-jiangjun-qigu",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1151", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-jiangjun-qigu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "2015-06-27",
+        "precision": "day",
+        "source_ids": ["S1204"],
+        "claims": [
+          {"date": "2007", "precision": "year", "source_ids": ["S1151"], "as_stated": "民國96年北門交流道至七股交流道"},
+          {"date": "2015-06-27", "precision": "day", "source_ids": ["S1204"], "as_stated": "將於27日下午5時開放通車了（2015-06-25報導）"}
+        ],
+        "note": "S1151同時列民國96年與104年兩條重疊範圍；可能一為平面段、一為高架段，未查證。2015日期依通車前報導。"
+      }
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61-qigu-shifen",
+    "mode": "road",
+    "line_id": "expwy-61",
+    "names": [
+      {"from": null, "to": null, "name": "西部濱海快速公路", "source_ids": ["S1156", "S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61-qigu-shifen.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2017-11-11", "precision": "day", "source_ids": ["S1207", "S1156"], "note": "S1151另記民國96年七股至十份側車道通車。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-61b-shengang-hemei",
+    "mode": "road",
+    "line_id": "expwy-61b",
+    "names": [
+      {"from": null, "to": null, "name": "台61乙線彰濱聯絡道", "source_ids": ["S1158"]}
+    ],
+    "geometry_ref": "ogdl/expwy-61b-shengang-hemei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2011-10-15", "precision": "day", "source_ids": ["S1158"], "note": "2011-10-16報導稱「昨天」剪綵通車。起訖（伸港—和美）未在該報導中寫明。"}
+    ],
+    "dossier_id": "D037"
+  },
+  {
+    "id": "expwy-62-anle-ruibin",
+    "mode": "road",
+    "line_id": "expwy-62",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路萬里瑞濱線", "source_ids": ["S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-62-anle-ruibin.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2007", "precision": "year", "source_ids": ["S1195"], "note": "本段實際通車日查無，採全線通車年。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-62a-keelung-xiaodong",
+    "mode": "road",
+    "line_id": "expwy-62a",
+    "names": [
+      {"from": null, "to": null, "name": "快速公路基隆瑞芳線（基隆港東岸聯外道路）", "source_ids": ["S1159", "S1165", "S1166"]}
+    ],
+    "geometry_ref": "ogdl/expwy-62a-keelung-xiaodong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2013-12-19", "precision": "day", "source_ids": ["S1166"]}
+    ],
+    "dossier_id": "D039"
+  },
+  {
+    "id": "expwy-62a-xiaodong-sijiaoting",
+    "mode": "road",
+    "line_id": "expwy-62a",
+    "names": [
+      {"from": null, "to": null, "name": "快速公路基隆瑞芳線（基隆港東岸聯外道路）", "source_ids": ["S1159", "S1165"]}
+    ],
+    "geometry_ref": "ogdl/expwy-62a-xiaodong-sijiaoting.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2013-02-05", "precision": "day", "source_ids": ["S1165"]}
+    ],
+    "dossier_id": "D039"
+  },
+  {
+    "id": "expwy-63-taichung-caotun",
+    "mode": "road",
+    "line_id": "expwy-63",
+    "names": [
+      {"from": null, "to": null, "name": "中投公路", "source_ids": ["S1177"]}
+    ],
+    "geometry_ref": "ogdl/expwy-63-taichung-caotun.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "1998", "precision": "year", "source_ids": ["S1177"], "note": "圖資列為快速公路故收。爭議：S1177（2007年）稱該路並非一般所謂的快速道路；S1159（103年通車範圍表）未列台63。"}
+    ],
+    "dossier_id": "D040"
+  },
+  {
+    "id": "expwy-63a-zhongtou-caotun",
+    "mode": "road",
+    "line_id": "expwy-63a",
+    "names": [
+      {"from": null, "to": null, "name": "台63甲線", "source_ids": ["S1201"]}
+    ],
+    "geometry_ref": "ogdl/expwy-63a-zhongtou-caotun.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": null, "precision": "approx", "source_ids": [], "note": "通車日查無資料。S1201寫草屯鎮新豐路為台63甲線0K至2K+145右側。"}
+    ],
+    "dossier_id": "D040"
+  },
+  {
+    "id": "expwy-64-bali-wugu",
+    "mode": "road",
+    "line_id": "expwy-64",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路八里新店線", "source_ids": ["S1159", "S1161"]}
+    ],
+    "geometry_ref": "ogdl/expwy-64-bali-wugu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2009-01-12", "precision": "day", "source_ids": ["S1161", "S1103"], "note": "觀音山交流道（2009-04-03）、五股一交流道（2009-09-19）後續開放（S1103），屬增設交流道。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-64-wugu-xiulang",
+    "mode": "road",
+    "line_id": "expwy-64",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路八里新店線", "source_ids": ["S1159", "S1162", "S1164"]}
+    ],
+    "geometry_ref": "ogdl/expwy-64-wugu-xiulang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2009", "precision": "year", "source_ids": ["S1162"], "note": "本段實際通車日查無，採全線通車年。S1164顯示板橋台一線高架第一標（3.1公里）於2003年10月舉行通車典禮。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-65-wugu-xinzhuang",
+    "mode": "road",
+    "line_id": "expwy-65",
+    "names": [
+      {"from": null, "to": null, "name": "快速公路五股土城線（新北市特二號道路）", "source_ids": ["S1159", "S1167"]}
+    ],
+    "geometry_ref": "ogdl/expwy-65-wugu-xinzhuang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；分界以新莊一交流道推估",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2010", "precision": "year", "source_ids": ["S1167"], "note": "來源寫99年12月。"}
+    ],
+    "dossier_id": "D041"
+  },
+  {
+    "id": "expwy-65-xinzhuang-banqiao",
+    "mode": "road",
+    "line_id": "expwy-65",
+    "names": [
+      {"from": null, "to": null, "name": "快速公路五股土城線（新北市特二號道路）", "source_ids": ["S1159", "S1168"]}
+    ],
+    "geometry_ref": "ogdl/expwy-65-xinzhuang-banqiao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；分界以新莊一、板橋二交流道推估",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2013-01-31", "precision": "day", "source_ids": ["S1168", "S1169"]}
+    ],
+    "dossier_id": "D041"
+  },
+  {
+    "id": "expwy-65-banqiao-tucheng",
+    "mode": "road",
+    "line_id": "expwy-65",
+    "names": [
+      {"from": null, "to": null, "name": "快速公路五股土城線（新北市特二號道路）", "source_ids": ["S1159", "S1167"]}
+    ],
+    "geometry_ref": "ogdl/expwy-65-banqiao-tucheng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；分界以板橋二交流道推估",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2011", "precision": "year", "source_ids": ["S1167"], "note": "來源寫100年10月。"}
+    ],
+    "dossier_id": "D041"
+  },
+  {
+    "id": "expwy-66-guanyin-daxi",
+    "mode": "road",
+    "line_id": "expwy-66",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路觀音大溪線", "source_ids": ["S1159", "S1188"]}
+    ],
+    "geometry_ref": "ogdl/expwy-66-guanyin-daxi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2001", "precision": "year", "source_ids": ["S1188"], "note": "單一來源的概述句，未分段；西段是否較晚通車未查證。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-68-nanliao-rongbin",
+    "mode": "road",
+    "line_id": "expwy-68",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路南寮竹東線", "source_ids": ["S1159", "S1189"]}
+    ],
+    "geometry_ref": "ogdl/expwy-68-nanliao-rongbin.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；與次段的分界以台61線交會處推估",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2016-07-28", "precision": "day", "source_ids": ["S1210", "S1189"], "note": "南寮端高架橋段與榮濱路支線段。日期依通車前報導的預告，未讀到事後報導。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-68-rongbin-zhudong",
+    "mode": "road",
+    "line_id": "expwy-68",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路南寮竹東線", "source_ids": ["S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-68-rongbin-zhudong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；與前段的分界以台61線交會處推估",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2002", "precision": "approx", "source_ids": ["S1189"], "note": "由2016年報導「斷頭14年」回推，不是直接記載的通車年。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-72-houlong-shitan",
+    "mode": "road",
+    "line_id": "expwy-72",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路後龍汶水線", "source_ids": ["S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-72-houlong-shitan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2005", "precision": "year", "source_ids": ["S1211"], "note": "採全線通車年；原文稱2001年起分段通車。唯一可引用的來源是公路專題部落格，未找到官方或報紙資料。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-74-kuaiguan-zhongqing",
+    "mode": "road",
+    "line_id": "expwy-74",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路快官霧峰線（中彰快速道路）", "source_ids": ["S1159", "S1174"]}
+    ],
+    "geometry_ref": "ogdl/expwy-74-kuaiguan-zhongqing.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；中清端由相鄰路段長度推估",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "2004-01-11",
+        "precision": "day",
+        "source_ids": ["S1103"],
+        "claims": [
+          {"date": "2004-01-11", "precision": "day", "source_ids": ["S1103"], "as_stated": "93.01.11 代辦內政部營建署東西向快速公路工程計畫彰濱臺中線開放通車"},
+          {"date": "2002-05-05", "precision": "day", "source_ids": ["S1194"], "as_stated": "廣福路至松竹路段將在五月五日淩晨開放通車，屆時中彰快速道路即完成全線通車"}
+        ],
+        "note": "兩則紀錄不同：臺中市政府2002年預告中清路段開放後「全線通車」，但國工局記載彰濱臺中線2004年才開放；本段含接國道3號的快官端，採較晚者。S1174（2013年）寫國道3號至中清地下道段已先完工。"
+      }
+    ],
+    "dossier_id": "D042"
+  },
+  {
+    "id": "expwy-74-zhongqing-tanzi",
+    "mode": "road",
+    "line_id": "expwy-74",
+    "names": [
+      {"from": null, "to": null, "name": "臺中生活圈2號線環中路高架橋", "source_ids": ["S1174", "S1175"]}
+    ],
+    "geometry_ref": "ogdl/expwy-74-zhongqing-tanzi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；中清端由公告長度4.5公里推估",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2013-12-31", "precision": "day", "source_ids": ["S1174", "S1175"], "note": "中清地下道終點至臺3線，4.5公里。"}
+    ],
+    "dossier_id": "D042"
+  },
+  {
+    "id": "expwy-74-tanzi-songzhu",
+    "mode": "road",
+    "line_id": "expwy-74",
+    "names": [
+      {"from": null, "to": null, "name": "臺中生活圈4號線", "source_ids": ["S1173", "S1174"]}
+    ],
+    "geometry_ref": "ogdl/expwy-74-tanzi-songzhu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2013", "precision": "year", "source_ids": ["S1174"], "note": "來源寫「今年完工通車的臺74線（霧峰至潭子段）」；本段確切月日查無資料。"}
+    ],
+    "dossier_id": "D042"
+  },
+  {
+    "id": "expwy-74-songzhu-wufeng",
+    "mode": "road",
+    "line_id": "expwy-74",
+    "names": [
+      {"from": null, "to": null, "name": "臺中生活圈4號線", "source_ids": ["S1173"]}
+    ],
+    "geometry_ref": "ogdl/expwy-74-songzhu-wufeng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2011-12-31", "precision": "day", "source_ids": ["S1173"], "note": "日期依2011-12-28報導的預告。S1174的「2013年完工通車霧峰至潭子段」是整體說法，不列為矛盾。"}
+    ],
+    "dossier_id": "D042"
+  },
+  {
+    "id": "expwy-74a-zhanghua-huatan",
+    "mode": "road",
+    "line_id": "expwy-74a",
+    "names": [
+      {"from": null, "to": null, "name": "台74甲線（彰化市東外環道，中彰快速道路）", "source_ids": ["S1199", "S1200"]}
+    ],
+    "geometry_ref": "ogdl/expwy-74a-zhanghua-huatan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2004", "precision": "approx", "source_ids": ["S1199"], "note": "原文「國道三號中二高與台七四甲線彰化市東外環道九十二、九十三年相繼通車」，未逐一指明年份。台14線路口高架主線2011-06-03通車（S1200），屬立體化工程，不另列事件。"}
+    ],
+    "dossier_id": "D042"
+  },
+  {
+    "id": "expwy-76-fangyuan-wenjin",
+    "mode": "road",
+    "line_id": "expwy-76",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路漢寶草屯線", "source_ids": ["S1159", "S1192"]}
+    ],
+    "geometry_ref": "ogdl/expwy-76-fangyuan-wenjin.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；文津路分界點為推估",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2022", "precision": "year", "source_ids": ["S1179"], "note": "第一標永興至文津路堤平面段，來源寫111年9月。平面路堤段開放一般車輛通行即算通車，故分段。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-76-wenjin-xizhuang",
+    "mode": "road",
+    "line_id": "expwy-76",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路漢寶草屯線", "source_ids": ["S1159", "S1192"]}
+    ],
+    "geometry_ref": "ogdl/expwy-76-wenjin-xizhuang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；文津路分界點為推估",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2024", "precision": "year", "source_ids": ["S1179"], "note": "第二標文津至西庄路堤平面段，來源寫113年1月。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-76-xizhuang-puyan",
+    "mode": "road",
+    "line_id": "expwy-76",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路漢寶草屯線", "source_ids": ["S1159", "S1192"]}
+    ],
+    "geometry_ref": "ogdl/expwy-76-xizhuang-puyan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "2026-11-08",
+        "precision": "day",
+        "source_ids": ["S1180", "S1179"],
+        "related_dates": [
+          {"label": "全線通車典禮", "date": "2026-11-07", "precision": "day", "source_ids": ["S1179"]}
+        ],
+        "note": "西庄至西湖段橋下側車道115年2月先行開放（S1179）。"
+      }
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-76-puyan-linchu",
+    "mode": "road",
+    "line_id": "expwy-76",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路漢寶草屯線", "source_ids": ["S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-76-puyan-linchu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2005", "precision": "year", "source_ids": ["S1179"], "note": "來源寫「民國94年台76線通車時僅闢建至埔鹽」；本段內是否有更早通車的小段未查證。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-76-linchu-zhongxing",
+    "mode": "road",
+    "line_id": "expwy-76",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路漢寶草屯線", "source_ids": ["S1159", "S1178"]}
+    ],
+    "geometry_ref": "ogdl/expwy-76-linchu-zhongxing.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2005-04-29", "precision": "day", "source_ids": ["S1178", "S1209"], "note": "八卦山隧道段。日期依通車前兩日中央社的預告（當天18時開放）；S1209事後寫2005年4月通車。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-78-taixi-gukeng",
+    "mode": "road",
+    "line_id": "expwy-78",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路台西古坑線", "source_ids": ["S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-78-taixi-gukeng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2006", "precision": "year", "source_ids": ["S1212"], "note": "採全線通車年；國1至國3之間較早通車，年份查無可引用來源。唯一可引用的來源是公路專題部落格，未找到官方或報紙資料。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-82-dongshi-puzi",
+    "mode": "road",
+    "line_id": "expwy-82",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路東石嘉義線", "source_ids": ["S1159", "S1187"]}
+    ],
+    "geometry_ref": "ogdl/expwy-82-dongshi-puzi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2012-11-23", "precision": "day", "source_ids": ["S1187"], "note": "東石段最後6公里，當日17時開放（當日報導的預告）。多為平面道路。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-82-puzi-shuishang",
+    "mode": "road",
+    "line_id": "expwy-82",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路東石嘉義線", "source_ids": ["S1159", "S1187"]}
+    ],
+    "geometry_ref": "ogdl/expwy-82-puzi-shuishang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2012", "precision": "year", "source_ids": ["S1187", "S1170"], "note": "本段實際通車日查無，採全線通車年。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-84-beimen-xuejia",
+    "mode": "road",
+    "line_id": "expwy-84",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路北門玉井線", "source_ids": ["S1159", "S1182"]}
+    ],
+    "geometry_ref": "ogdl/expwy-84-beimen-xuejia.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2014-09-27", "precision": "day", "source_ids": ["S1182"]}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-84-xuejia-xiaying",
+    "mode": "road",
+    "line_id": "expwy-84",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路北門玉井線", "source_ids": ["S1159", "S1185"]}
+    ],
+    "geometry_ref": "ogdl/expwy-84-xuejia-xiaying.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2013-10-20", "precision": "day", "source_ids": ["S1185", "S1182"]}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-84-xiaying-madou",
+    "mode": "road",
+    "line_id": "expwy-84",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路北門玉井線", "source_ids": ["S1159", "S1184"]}
+    ],
+    "geometry_ref": "ogdl/expwy-84-xiaying-madou.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2011-10-02", "precision": "day", "source_ids": ["S1184"], "note": "台19甲以西至國道1號下營系統交流道。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-84-madou-xizhuang",
+    "mode": "road",
+    "line_id": "expwy-84",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路北門玉井線", "source_ids": ["S1159", "S1183"]}
+    ],
+    "geometry_ref": "ogdl/expwy-84-madou-xizhuang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2010-08-02", "precision": "day", "source_ids": ["S1183", "S1160"]}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-84-xizhuang-taiyixian",
+    "mode": "road",
+    "line_id": "expwy-84",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路北門玉井線", "source_ids": ["S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-84-xizhuang-taiyixian.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2007", "precision": "year", "source_ids": ["S1184"], "note": "原文「九十六年台一線到西庄段通車」。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-84-taiyixian-yujing",
+    "mode": "road",
+    "line_id": "expwy-84",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路北門玉井線", "source_ids": ["S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-84-taiyixian-yujing.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "1998", "precision": "year", "source_ids": ["S1184", "S1198"], "note": "原文「玉井到台一線段民國八十七年通車」。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-86-tainan-wanli",
+    "mode": "road",
+    "line_id": "expwy-86",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路臺南關廟線", "source_ids": ["S1159", "S1181"]}
+    ],
+    "geometry_ref": "ogdl/expwy-86-tainan-wanli.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2013-12-14", "precision": "day", "source_ids": ["S1181"], "note": "台17線至灣裡交流道，日期為通車典禮日。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-86-wanli-guanmiao",
+    "mode": "road",
+    "line_id": "expwy-86",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路臺南關廟線", "source_ids": ["S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-86-wanli-guanmiao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2013", "precision": "year", "source_ids": ["S1182"], "note": "本段實際通車日查無，採全線通車年（S1182稱102年通車的臺17至灣裡段是臺86線最後一段）。"}
+    ],
+    "dossier_id": "D038"
+  },
+  {
+    "id": "expwy-88-wujia-zhutian",
+    "mode": "road",
+    "line_id": "expwy-88",
+    "names": [
+      {"from": null, "to": null, "name": "東西向快速公路高雄潮州線", "source_ids": ["S1159"]}
+    ],
+    "geometry_ref": "ogdl/expwy-88-wujia-zhutian.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2004", "precision": "year", "source_ids": ["S1213"], "note": "採全線通車年；原文「2004年即能由五甲系統一路通至竹田端」，部分路段可能較早。唯一可引用的來源是公路專題部落格，未找到官方或報紙資料。"}
+    ],
+    "dossier_id": "D038"
+  }
+]

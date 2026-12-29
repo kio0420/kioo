@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-KEEP = ("name", "railway", "abandoned:railway", "disused:railway", "razed:railway", "historic:railway", "usage", "service", "gauge")
+KEEP = ("name", "railway", "abandoned:railway", "disused:railway", "razed:railway", "historic:railway", "usage", "service", "gauge", "highway", "ref", "old_ref")
 
 
 def convert(data):

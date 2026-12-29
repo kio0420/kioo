@@ -10,6 +10,7 @@
   --rail: #1f5fa8;
   --hsr: #a8123c;
   --metro: #2a9d63;
+  --road: #b38600;
   --build: #c2560c;
   --gone: #7d868d;
   --mark: #f3cf62;
@@ -28,6 +29,7 @@
     --rail: #4a90d9;
     --hsr: #ce3854;
     --metro: #45b578;
+    --road: #b88d10;
     --build: #d4702a;
     --gone: #8a949b;
     --mark: #6b5718;
@@ -137,6 +139,46 @@ button.flag {
   cursor: pointer;
 }
 
+/* 運具切換，在縮放鈕右邊 */
+.filter {
+  position: absolute;
+  top: 10px;
+  left: 56px;
+  right: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.filter button {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.filter .key {
+  width: 14px;
+}
+
+.filter [aria-pressed="false"] {
+  color: var(--soft);
+  text-decoration: line-through;
+}
+
+.filter [aria-pressed="false"] .key {
+  opacity: 0.25;
+}
+
 .legend {
   position: absolute;
   top: 86px;
@@ -185,6 +227,10 @@ button.flag {
 
 .key.metro {
   border-top: 3px solid var(--metro);
+}
+
+.key.road {
+  border-top: 2.5px solid var(--road);
 }
 
 .key.suspended {
@@ -449,6 +495,13 @@ td {
   cursor: pointer;
 }
 
+.caption {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
 .bars {
   display: flex;
   align-items: flex-end;
@@ -470,6 +523,10 @@ td {
   border-radius: 2px 2px 0 0;
   background: var(--rail);
   opacity: 0.45;
+}
+
+.bars .road i {
+  background: var(--road);
 }
 
 .bars .on i,

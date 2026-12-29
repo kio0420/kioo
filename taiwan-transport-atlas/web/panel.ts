@@ -1,7 +1,7 @@
 import { DOSSIER_FIELDS, type AtlasSegment, type Dossier, type Source } from './data';
 import { h } from './dom';
 import {
-  dateLabel, EVENT_LABEL, eventLabel, eventsIn, LAST_YEAR, lengthKm, LINE_GROUPS, LINES, nameAt, segmentLabel, STATUS_LABEL, type View, type YearRow,
+  dateLabel, EVENT_LABEL, eventLabel, eventsIn, LAST_YEAR, layerOf, lengthKm, LINE_GROUPS, LINES, nameAt, segmentLabel, statusLabel, type View, type YearRow,
 } from './model';
 import { orderedEvents, status, type SegmentEvent } from './status';
 
@@ -15,7 +15,7 @@ const FIELD_LABEL: Record<(typeof DOSSIER_FIELDS)[number], string> = {
 };
 const GRADE = {
   A: '位置取自現代官方圖資',
-  B: '位置依大比例尺老地圖描繪',
+  B: '位置依大比例尺老地圖描繪，或取自今天的官方圖資但局部改線未查證',
   C: '位置有一部分是推估，地圖上畫虛線',
 };
 const TABS = ['路段', '政策與爭議', '來源'] as const;
@@ -43,7 +43,7 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
       const now = status(s, year);
       el.dataset.status = now.status;
       el.textContent =
-        STATUS_LABEL[now.status] +
+        statusLabel(s, now.status) +
         (now.disputed ? '・年份有爭議' : '') +
         (now.undated.length ? `・${now.undated.map((t) => EVENT_LABEL[t]).join('、')}日期不明` : '');
     });
@@ -125,15 +125,17 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
         const info = h('span', { class: 'status' });
         live.push((year) => {
           const km = own.reduce((sum, s) => sum + (status(s, year).status === 'operating' ? lengthKm(s.coords) : 0), 0);
-          info.textContent = km ? `營運約 ${Math.round(km)} 公里` : '沒有營運路段';
+          const road = own[0] && layerOf(own[0]) === 'road';
+          info.textContent = km ? `${road ? '通車' : '營運'}約 ${Math.round(km)} 公里` : `沒有${road ? '通車' : '營運'}路段`;
         });
         return h('li', {}, h('button', { type: 'button', class: 'row', click: () => select(l.id, null) }, h('span', {}, l.name), info));
       }))]),
-      h('details', {}, h('summary', {}, '各年底營運里程'),
-        h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '年'), h('th', { scope: 'col' }, '臺鐵與民營鐵路'), h('th', { scope: 'col' }, '高鐵'), h('th', { scope: 'col' }, '捷運與輕軌'), h('th', { scope: 'col' }, '合計（約）'))),
-          h('tbody', {}, ...data.yearly.map((r) => h('tr', {}, h('td', {}, String(r.year)), ...[r.rail, r.hsr, r.metro, r.km].map((v) => h('td', {}, String(Math.round(v))))))))),
+      h('details', {}, h('summary', {}, '各年底里程'),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '年'), h('th', { scope: 'col' }, '臺鐵與民營鐵路'), h('th', { scope: 'col' }, '高鐵'), h('th', { scope: 'col' }, '捷運與輕軌'), h('th', { scope: 'col' }, '軌道合計（約）'), h('th', { scope: 'col' }, '公路'))),
+          h('tbody', {}, ...data.yearly.map((r) => h('tr', {}, h('td', {}, String(r.year)), ...[r.rail, r.hsr, r.metro, r.km, r.road].map((v) => h('td', {}, String(Math.round(v))))))))),
       h('details', {}, h('summary', {}, '收錄範圍與資料來源'),
-        h('p', {}, `收錄 ${LAST_YEAR} 年以前通車的臺鐵、高鐵、捷運與輕軌，以及新店線。糖業、林業、鹽業鐵路和公路還沒有資料；施工中的新路線不收。`),
+        h('p', {}, `收錄 ${LAST_YEAR} 年以前通車的臺鐵、高鐵、捷運與輕軌，以及新店線。糖業、林業、鹽業鐵路還沒有資料；施工中的新路線不收。`),
+        h('p', {}, '公路只收國道、快速公路、縱貫公路（台1線）、北橫、中橫、南橫、蘇花與南迴。編號以今天為準，舊編號寫在各路段的名稱裡。公路與軌道的里程分開計算。'),
         h('p', {}, '狀態以每年 12 月 31 日為準。里程由圖上線段量得，是約數；同一段路有兩條線經過時會各算一次。'),
         h('p', {}, '海岸線與地名是現代的，只供對照位置。海岸線、車站與現代路線：內政部國土測繪中心（政府資料開放授權條款第 1 版），現代輕軌與多數已拆除路線：© OpenStreetMap 貢獻者（ODbL），海岸線經 taiwan-atlas（MIT）整理。'),
         h('p', {}, '早期路線與部分已拆除路線依中央研究院人社中心 GIS 專題中心的老地圖描繪（CC BY-NC，姓名標示、非商業）。地圖程式：MapLibre GL JS（BSD-3-Clause）。')),

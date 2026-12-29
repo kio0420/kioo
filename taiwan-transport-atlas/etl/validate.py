@@ -99,6 +99,9 @@ def segment_errors(seg):
             errors.append(f"{e['type']}: source_ids 含有不支持採用日期的來源")
         if e["date"] and e["date"][:4] != max(c["date"][:4] for c in claims) and "date_basis" not in e:
             errors.append(f"{e['type']}: 未採用最晚的說法，必須寫 date_basis（D4）")
+    if seg["mode"] == "road":
+        errors += [f"{e['type']}: 公路不用這個類型（D21）" for e in seg["events"]
+                   if e["type"] in ("electrified", "double_tracked", "underground")]
     return [f"{seg['id']}: {m}" for m in errors]
 
 

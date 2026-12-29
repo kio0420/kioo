@@ -1,0 +1,1021 @@
+[
+  {
+    "id": "freeway-1-keelung-neihu",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1964", "to": "1977", "name": "麥克阿瑟公路（麥帥公路，改建前路段）", "source_ids": ["S1101"]},
+      {"from": "1977", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-keelung-neihu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "1977-07-10", "precision": "day", "source_ids": ["S1101", "S1102"], "note": "由麥帥公路改建（原公路1964-05-02完工）；本線段自改建為高速公路通車起算。"}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1-neihu-yuanshan",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1977", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-neihu-yuanshan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1971-08-14", "precision": "day", "source_ids": ["S1101", "S1108"], "note": "中山高整體工程開工日，非本段個別開工日。"},
+      {"type": "opened", "date": "1977-07-01", "precision": "day", "source_ids": ["S1101", "S1102"]}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1-yuanshan-taipei",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1977", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-yuanshan-taipei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1971-08-14", "precision": "day", "source_ids": ["S1101", "S1108"], "note": "中山高整體工程開工日，非本段個別開工日。"},
+      {"type": "opened", "date": "1977-12-31", "precision": "day", "source_ids": ["S1101", "S1102"]}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1-taipei-sanchong",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1976", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-taipei-sanchong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1971-08-14", "precision": "day", "source_ids": ["S1101", "S1108"], "note": "中山高整體工程開工日，非本段個別開工日。"},
+      {"type": "opened", "date": "1976-10-10", "precision": "day", "source_ids": ["S1101"]}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1-sanchong-zhongli",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1974", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-sanchong-zhongli.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1971-08-14", "precision": "day", "source_ids": ["S1101", "S1108"], "note": "中山高整體工程開工日，非本段個別開工日。"},
+      {"type": "opened", "date": "1974-07-29", "precision": "day", "source_ids": ["S1101", "S1102"]}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1-zhongli-yangmei",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1975", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-zhongli-yangmei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1971-08-14", "precision": "day", "source_ids": ["S1101", "S1108"], "note": "中山高整體工程開工日，非本段個別開工日。"},
+      {"type": "opened", "date": "1975-11-10", "precision": "day", "source_ids": ["S1101"]}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1-yangmei-hsinchu",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1977", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-yangmei-hsinchu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1971-08-14", "precision": "day", "source_ids": ["S1101", "S1108"], "note": "中山高整體工程開工日，非本段個別開工日。"},
+      {"type": "opened", "date": "1977-12-31", "precision": "day", "source_ids": ["S1101", "S1102"]}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1-hsinchu-fengyuan",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1978", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-hsinchu-fengyuan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1971-08-14", "precision": "day", "source_ids": ["S1101", "S1108"], "note": "中山高整體工程開工日，非本段個別開工日。"},
+      {"type": "opened", "date": "1978-07-01", "precision": "day", "source_ids": ["S1101", "S1102"]}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1-fengyuan-taichung",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1977", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-fengyuan-taichung.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1971-08-14", "precision": "day", "source_ids": ["S1101", "S1108"], "note": "中山高整體工程開工日，非本段個別開工日。"},
+      {"type": "opened", "date": "1977-12-31", "precision": "day", "source_ids": ["S1101", "S1102"]}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1-taichung-wangtian",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1978", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-taichung-wangtian.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1971-08-14", "precision": "day", "source_ids": ["S1101", "S1108"], "note": "中山高整體工程開工日，非本段個別開工日。"},
+      {"type": "opened", "date": "1978-07-01", "precision": "day", "source_ids": ["S1101", "S1102"]}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1-wangtian-chiayi",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1978", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-wangtian-chiayi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1971-08-14", "precision": "day", "source_ids": ["S1101", "S1108"], "note": "中山高整體工程開工日，非本段個別開工日。"},
+      {"type": "opened", "date": "1978-10-31", "precision": "day", "source_ids": ["S1101", "S1108"]}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1-chiayi-tainan",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1978", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-chiayi-tainan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1971-08-14", "precision": "day", "source_ids": ["S1101", "S1108"], "note": "中山高整體工程開工日，非本段個別開工日。"},
+      {"type": "opened", "date": "1978-09-01", "precision": "day", "source_ids": ["S1101", "S1102"], "note": "當時的台南交流道即今仁德交流道（S1110）。"}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1-tainan-gaoxiong",
+    "mode": "road",
+    "line_id": "freeway-1",
+    "names": [
+      {"from": "1977", "to": "1979", "name": "南北高速公路", "source_ids": ["S1101"]},
+      {"from": "1979", "to": null, "name": "中山高速公路", "source_ids": ["S1101", "S1108"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1-tainan-gaoxiong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1971-08-14", "precision": "day", "source_ids": ["S1101", "S1108"], "note": "中山高整體工程開工日，非本段個別開工日。"},
+      {"type": "opened", "date": "1977-07-01", "precision": "day", "source_ids": ["S1101", "S1102"], "note": "當時的台南交流道即今仁德交流道（S1110）。"}
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "freeway-1h-xizhi-dingti",
+    "mode": "road",
+    "line_id": "freeway-1h",
+    "names": [
+      {"from": "1997", "to": null, "name": "國道1號汐止至五股段高架（汐止—堤頂）", "source_ids": ["S1106"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1h-xizhi-dingti.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1991-08-10", "precision": "day", "source_ids": ["S1106"], "note": "汐五高架整體最早開工標（第27標洩洪橋段），非本段個別開工日。"},
+      {"type": "opened", "date": "1997-10-30", "precision": "day", "source_ids": ["S1106"], "note": "北上線1997-07-25先通車，南下線1997-10-30通車，依D18採雙向通車日。"}
+    ],
+    "dossier_id": "D030"
+  },
+  {
+    "id": "freeway-1h-dingti-huanbei",
+    "mode": "road",
+    "line_id": "freeway-1h",
+    "names": [
+      {"from": "1995", "to": null, "name": "國道1號汐止至五股段高架（堤頂—環北）", "source_ids": ["S1106"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1h-dingti-huanbei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1991-08-10", "precision": "day", "source_ids": ["S1106"], "note": "汐五高架整體最早開工標，非本段個別開工日。"},
+      {"type": "opened", "date": "1995-06-23", "precision": "day", "source_ids": ["S1106"], "note": "原文稱『第二階段』：堤頂交流道以南至淡水河橋段以北；日期早於原文的『第一階段』（1996-08-03），照原文抄錄。"}
+    ],
+    "dossier_id": "D030"
+  },
+  {
+    "id": "freeway-1h-huanbei-wugu",
+    "mode": "road",
+    "line_id": "freeway-1h",
+    "names": [
+      {"from": "1996", "to": null, "name": "國道1號汐止至五股段高架（環北—五股）", "source_ids": ["S1106"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1h-huanbei-wugu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1991-08-10", "precision": "day", "source_ids": ["S1106"], "note": "汐五高架整體最早開工標，非本段個別開工日。"},
+      {"type": "opened", "date": "1996-08-03", "precision": "day", "source_ids": ["S1106"], "note": "原文：環河北路淡水橋以南至五股交流道以北（25K+240～33K+020）。"}
+    ],
+    "dossier_id": "D030"
+  },
+  {
+    "id": "freeway-1h-wugu-zhongli",
+    "mode": "road",
+    "line_id": "freeway-1h",
+    "names": [
+      {"from": "2013", "to": null, "name": "五楊高架（五股—中壢）", "source_ids": ["S1105", "S1111"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1h-wugu-zhongli.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2009-11-21",
+        "precision": "day",
+        "source_ids": ["S1111"],
+        "claims": [
+          {"date": "2009-10-28", "precision": "day", "source_ids": ["S1104"], "as_stated": "98.10.28"},
+          {"date": "2009-11-21", "precision": "day", "source_ids": ["S1111"]}
+        ]
+      },
+      {"type": "opened", "date": "2013-04-20", "precision": "day", "source_ids": ["S1103", "S1104", "S1105", "S1111"]}
+    ],
+    "dossier_id": "D030"
+  },
+  {
+    "id": "freeway-1h-zhongli-yangmei",
+    "mode": "road",
+    "line_id": "freeway-1h",
+    "names": [
+      {"from": "2012", "to": null, "name": "五楊高架（中壢—楊梅）", "source_ids": ["S1105", "S1111"]}
+    ],
+    "geometry_ref": "ogdl/freeway-1h-zhongli-yangmei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；中壢轉接道一帶圖資缺約 1.3 公里，以直線連接",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2009-11-21",
+        "precision": "day",
+        "source_ids": ["S1111"],
+        "claims": [
+          {"date": "2009-10-28", "precision": "day", "source_ids": ["S1104"], "as_stated": "98.10.28"},
+          {"date": "2009-11-21", "precision": "day", "source_ids": ["S1111"]}
+        ]
+      },
+      {"type": "opened", "date": "2012-12-16", "precision": "day", "source_ids": ["S1103", "S1104", "S1105", "S1111"]}
+    ],
+    "dossier_id": "D030"
+  },
+  {
+    "id": "freeway-2-jichang-jichangxitong",
+    "mode": "road",
+    "line_id": "freeway-2",
+    "names": [
+      {"from": null, "to": null, "name": "國道2號機場支線", "source_ids": ["S1107"]}
+    ],
+    "geometry_ref": "ogdl/freeway-2-jichang-jichangxitong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": null, "precision": "approx", "source_ids": [], "note": "查無可引用的通車日期來源。"}
+    ],
+    "dossier_id": "D031"
+  },
+  {
+    "id": "freeway-2-jichangxitong-yingge",
+    "mode": "road",
+    "line_id": "freeway-2",
+    "names": [
+      {"from": "1997", "to": null, "name": "國道2號桃園內環線", "source_ids": ["S1101", "S1107", "S1117"]}
+    ],
+    "geometry_ref": "ogdl/freeway-2-jichangxitong-yingge.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1993-02-05", "precision": "day", "source_ids": ["S1104"], "note": "資料集內環線列。"},
+      {"type": "opened", "date": "1997-08-24", "precision": "day", "source_ids": ["S1101", "S1104"]}
+    ],
+    "dossier_id": "D031"
+  },
+  {
+    "id": "freeway-2a-zhentou-dayuan",
+    "mode": "road",
+    "line_id": "freeway-2a",
+    "names": [
+      {"from": "2023", "to": null, "name": "國道2號甲線", "source_ids": ["S1105", "S1107"]}
+    ],
+    "geometry_ref": "ogdl/freeway-2a-zhentou-dayuan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "2023-01-09", "precision": "day", "source_ids": ["S1105", "S1107"]}
+    ],
+    "dossier_id": "D031"
+  },
+  {
+    "id": "freeway-3-jijin-xizhi",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2000", "to": "2004", "name": "第二高速公路（基汐段）", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-jijin-xizhi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1994-08-15", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2000-08-01", "precision": "day", "source_ids": ["S1104"], "note": "南下線2000-01-31先通車（S1103、S1104），北上線2000-08-01通車，依D18採雙向通車日。北上日期只有資料集一筆。"}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-xizhi-muzha",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "1996", "to": "2004", "name": "北部第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-xizhi-muzha.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1989-04-27", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "1996-03-21", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-muzha-zhonghe",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "1997", "to": "2004", "name": "北部第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-muzha-zhonghe.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1989-04-27", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "1997-08-24", "precision": "day", "source_ids": ["S1103", "S1101", "S1104"], "note": "北二高全線通車日，本段為最後開通的區間。"}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-zhonghe-tucheng",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "1993", "to": "2004", "name": "北部第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-zhonghe-tucheng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1987-06-25", "precision": "day", "source_ids": ["S1101", "S1104"]},
+      {"type": "opened", "date": "1993-08-28", "precision": "day", "source_ids": ["S1103", "S1104"], "note": "官方條目為『中和新竹段』；土城—三鶯已先通車，故中和新竹段拆成兩個線段。"}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-tucheng-sanying",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "1993", "to": "2004", "name": "北部第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-tucheng-sanying.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1987-06-25", "precision": "day", "source_ids": ["S1101"], "note": "北二高整體開工日。"},
+      {"type": "opened", "date": "1993-01-19", "precision": "day", "source_ids": ["S1103"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-sanying-xinzhu",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "1993", "to": "2004", "name": "北部第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-sanying-xinzhu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1987-06-25", "precision": "day", "source_ids": ["S1101", "S1104"]},
+      {"type": "opened", "date": "1993-08-28", "precision": "day", "source_ids": ["S1103", "S1104"], "note": "官方條目為『中和新竹段』。"}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-xinzhu-xiangshan",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "1996", "to": "2004", "name": "北部第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-xinzhu-xiangshan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1993-02-20", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "1996-02-14", "precision": "day", "source_ids": ["S1103", "S1104"], "note": "大事紀寫『新竹竹南段』，但2001-12-27另有『香山竹南段通車』，故本段訖點定為香山。"}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-xiangshan-zhunan",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2001", "to": "2004", "name": "第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-xiangshan-zhunan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1998-06-01", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2001-12-27", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-zhunan-houlong",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2002", "to": "2004", "name": "第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-zhunan-houlong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1998-06-01", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2002-05-04", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-houlong-zhonggang",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2003", "to": "2004", "name": "第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-houlong-zhonggang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1998-09-01", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2003-01-17", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-zhonggang-longjing",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2002", "to": "2004", "name": "第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-zhonggang-longjing.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1999-05-01", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2002-10-11", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-longjing-kuaiguan",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-longjing-kuaiguan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1999-10-30", "precision": "day", "source_ids": ["S1104"]},
+      {
+        "type": "opened",
+        "date": "2004-01-11",
+        "precision": "day",
+        "source_ids": ["S1103"],
+        "claims": [
+          {"date": "2004-01-10", "precision": "day", "source_ids": ["S1104"], "as_stated": "龍井快官段，19.3 公里，93.01.10"},
+          {"date": "2004-01-11", "precision": "day", "source_ids": ["S1103"], "as_stated": "93.01.11 基隆至林邊段主線及各環支線全線開放通車"}
+        ]
+      }
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-kuaiguan-caotun",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2003", "to": "2004", "name": "第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-kuaiguan-caotun.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1999-01-01", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2003-01-17", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-caotun-douliu",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2002", "to": "2004", "name": "第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-caotun-douliu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1997-07-28", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2002-06-07", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-douliu-xinhua",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2001", "to": "2004", "name": "第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-douliu-xinhua.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1996-12-31", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2001-11-27", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-xinhua-guanmiao",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "1999", "to": "2004", "name": "第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-xinhua-guanmiao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1994-12-15", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "1999-12-30", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-guanmiao-yanchao",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2000", "to": "2004", "name": "第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-guanmiao-yanchao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1995-01-23", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2000-02-02", "precision": "day", "source_ids": ["S1103", "S1104"], "note": "大事紀寫『新化九如段通車』；新化—關廟、燕巢—九如已於1999-12-30通車，本段是中間區間。"}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-yanchao-jiuru",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "1999", "to": "2004", "name": "第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-yanchao-jiuru.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1995-12-22", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "1999-12-30", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-jiuru-linluo",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2003", "to": "2004", "name": "第二高速公路", "source_ids": ["S1103"]},
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-jiuru-linluo.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1999-12-12", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2003-09-30", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-linluo-linbian",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2004", "to": null, "name": "福爾摩沙高速公路", "source_ids": ["S1101"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-linluo-linbian.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1999-12-12", "precision": "day", "source_ids": ["S1104"]},
+      {
+        "type": "opened",
+        "date": "2004-01-11",
+        "precision": "day",
+        "source_ids": ["S1104"],
+        "claims": [
+          {"date": "2004-01-10", "precision": "day", "source_ids": ["S1103"], "as_stated": "93.01.10"},
+          {"date": "2004-01-11", "precision": "day", "source_ids": ["S1104"], "as_stated": "93.01.11"}
+        ]
+      }
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3-linbian-dapengwan",
+    "mode": "road",
+    "line_id": "freeway-3",
+    "names": [
+      {"from": "2008", "to": null, "name": "福爾摩沙高速公路（林邊延伸段）", "source_ids": ["S1104", "S1105"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3-linbian-dapengwan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2003-10-14", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2008-02-25", "precision": "day", "source_ids": ["S1103", "S1104", "S1105"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-3a-taibei-shenkeng",
+    "mode": "road",
+    "line_id": "freeway-3a",
+    "names": [
+      {"from": "1996", "to": null, "name": "國道3號甲線（臺北聯絡線）", "source_ids": ["S1103"]}
+    ],
+    "geometry_ref": "ogdl/freeway-3a-taibei-shenkeng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1989-04-27", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "1996-03-21", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D032"
+  },
+  {
+    "id": "freeway-4-qingshui-houfeng",
+    "mode": "road",
+    "line_id": "freeway-4",
+    "names": [
+      {"from": "2001", "to": null, "name": "國道4號臺中環線", "source_ids": ["S1103"]}
+    ],
+    "geometry_ref": "ogdl/freeway-4-qingshui-houfeng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1997-04-09", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2001-11-16", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D033"
+  },
+  {
+    "id": "freeway-4-houfeng-fengshi",
+    "mode": "road",
+    "line_id": "freeway-4",
+    "names": [
+      {"from": "2001", "to": null, "name": "國道4號臺中環線", "source_ids": ["S1103"]}
+    ],
+    "geometry_ref": "ogdl/freeway-4-houfeng-fengshi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1997-04-09", "precision": "day", "source_ids": ["S1104"]},
+      {
+        "type": "opened",
+        "date": "2001-12-31",
+        "precision": "day",
+        "source_ids": ["S1103", "S1104"],
+        "claims": [
+          {"date": "2001-11-16", "precision": "day", "source_ids": ["S1103"], "as_stated": "90.11.16 國道4號臺中環線全線通車"},
+          {"date": "2001-12-31", "precision": "day", "source_ids": ["S1103", "S1104"], "as_stated": "后豐豐勢段 90.12.31，國道4號全線通車"}
+        ]
+      }
+    ],
+    "dossier_id": "D033"
+  },
+  {
+    "id": "freeway-4-fengshi-tanzi",
+    "mode": "road",
+    "line_id": "freeway-4",
+    "names": [
+      {"from": "2023", "to": null, "name": "國道4號臺中環線豐原潭子段", "source_ids": ["S1115", "S1116"]}
+    ],
+    "geometry_ref": "ogdl/freeway-4-fengshi-tanzi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2017-03-16", "precision": "day", "source_ids": ["S1115"], "note": "豐潭段最早開工的土木標（C712），非本段個別開工日。"},
+      {"type": "opened", "date": "2023-01-16", "precision": "day", "source_ids": ["S1105", "S1116"]}
+    ],
+    "dossier_id": "D033"
+  },
+  {
+    "id": "freeway-4-tanzi-tanzixitong",
+    "mode": "road",
+    "line_id": "freeway-4",
+    "names": [
+      {"from": "2022", "to": null, "name": "國道4號臺中環線豐原潭子段", "source_ids": ["S1105", "S1115"]}
+    ],
+    "geometry_ref": "ogdl/freeway-4-tanzi-tanzixitong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2017-03-16", "precision": "day", "source_ids": ["S1115"], "note": "豐潭段最早開工的土木標（C712），非本段個別開工日。"},
+      {"type": "opened", "date": "2022-01-22", "precision": "day", "source_ids": ["S1105"]}
+    ],
+    "dossier_id": "D033"
+  },
+  {
+    "id": "freeway-5-nangang-shiding",
+    "mode": "road",
+    "line_id": "freeway-5",
+    "names": [
+      {"from": "2000", "to": null, "name": "國道5號（北宜高速公路）", "source_ids": ["S1101", "S1103"]}
+    ],
+    "geometry_ref": "ogdl/freeway-5-nangang-shiding.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1991-07-15", "precision": "day", "source_ids": ["S1101", "S1104"]},
+      {"type": "opened", "date": "2000-01-27", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D034"
+  },
+  {
+    "id": "freeway-5-shiding-toucheng",
+    "mode": "road",
+    "line_id": "freeway-5",
+    "names": [
+      {"from": "2006", "to": null, "name": "國道5號（北宜高速公路，含雪山隧道）", "source_ids": ["S1103", "S1122"]}
+    ],
+    "geometry_ref": "ogdl/freeway-5-shiding-toucheng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1991-07-15", "precision": "day", "source_ids": ["S1101", "S1104", "S1124"]},
+      {
+        "type": "opened",
+        "date": "2006-06-16",
+        "precision": "day",
+        "source_ids": ["S1103", "S1104", "S1122", "S1125"],
+        "claims": [
+          {"date": "2005-03-14", "precision": "day", "source_ids": ["S1103", "S1104"], "as_stated": "94.03.14 石碇坪林段開放限制性通車"},
+          {"date": "2006-06-16", "precision": "day", "source_ids": ["S1103", "S1104", "S1122", "S1125"], "as_stated": "95.06.16"}
+        ],
+        "note": "2005-03-14只涉及石碇—坪林，大事紀寫『限制性通車』，當時須持通行證（S1109），依D18不算通車。2006-06-16起開放小型車；2007-11-15起開放大客車；大貨車不開放。"
+      }
+    ],
+    "dossier_id": "D034"
+  },
+  {
+    "id": "freeway-5-toucheng-suao",
+    "mode": "road",
+    "line_id": "freeway-5",
+    "names": [
+      {"from": "2006", "to": null, "name": "國道5號（北宜高速公路頭城蘇澳段）", "source_ids": ["S1103", "S1104"]}
+    ],
+    "geometry_ref": "ogdl/freeway-5-toucheng-suao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2001-07-20", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2006-01-22", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D034"
+  },
+  {
+    "id": "freeway-6-wufeng-dongcaotun",
+    "mode": "road",
+    "line_id": "freeway-6",
+    "names": [
+      {"from": "2008", "to": null, "name": "國道6號南投段", "source_ids": ["S1103"]}
+    ],
+    "geometry_ref": "ogdl/freeway-6-wufeng-dongcaotun.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2004-03-12", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2008-12-27", "precision": "day", "source_ids": ["S1103", "S1104", "S1105"]}
+    ],
+    "dossier_id": "D035"
+  },
+  {
+    "id": "freeway-6-dongcaotun-ailan",
+    "mode": "road",
+    "line_id": "freeway-6",
+    "names": [
+      {"from": "2009", "to": null, "name": "國道6號南投段", "source_ids": ["S1103"]}
+    ],
+    "geometry_ref": "ogdl/freeway-6-dongcaotun-ailan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2004-03-12", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2009-03-21", "precision": "day", "source_ids": ["S1103", "S1104", "S1105"]}
+    ],
+    "dossier_id": "D035"
+  },
+  {
+    "id": "freeway-6-ailan-puli",
+    "mode": "road",
+    "line_id": "freeway-6",
+    "names": [
+      {"from": "2008", "to": null, "name": "國道6號南投段", "source_ids": ["S1103"]}
+    ],
+    "geometry_ref": "ogdl/freeway-6-ailan-puli.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2004-03-12", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "2008-01-27", "precision": "day", "source_ids": ["S1103", "S1104", "S1105"]}
+    ],
+    "dossier_id": "D035"
+  },
+  {
+    "id": "freeway-8-tainan-xinhua",
+    "mode": "road",
+    "line_id": "freeway-8",
+    "names": [
+      {"from": "1999", "to": null, "name": "國道8號臺南支線", "source_ids": ["S1103"]}
+    ],
+    "geometry_ref": "ogdl/freeway-8-tainan-xinhua.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1993-10-01", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "1999-08-16", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D036"
+  },
+  {
+    "id": "freeway-10-zuoying-qishan",
+    "mode": "road",
+    "line_id": "freeway-10",
+    "names": [
+      {"from": "1999", "to": null, "name": "國道10號高雄支線", "source_ids": ["S1103"]}
+    ],
+    "geometry_ref": "ogdl/freeway-10-zuoying-qishan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1993-07-01", "precision": "day", "source_ids": ["S1104"]},
+      {"type": "opened", "date": "1999-11-14", "precision": "day", "source_ids": ["S1103", "S1104"]}
+    ],
+    "dossier_id": "D036"
+  }
+]

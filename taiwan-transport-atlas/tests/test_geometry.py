@@ -52,6 +52,7 @@ def feature(seg):
 
 
 GRADES = {s["id"]: s["geometry_grade"] for s in SEGMENTS}
+ROADS = {s["id"] for s in SEGMENTS if s["mode"] == "road"}
 LINES = {s["id"]: feature(s)["geometry"]["coordinates"] for s in SEGMENTS if s["geometry_ref"]}
 
 
@@ -77,7 +78,8 @@ def test_line_is_plausible(seg):
     assert len(line) >= 2
     assert all(120 < x < 122.1 and 21.9 < y < 25.3 for x, y in line)
     # 直的長隧道只有兩個點；C 級可以有推估的長直線
-    limit = 6 if GRADES[seg] == "C" else 4
+    # 公路中線化簡過，長直線只留兩端，位置由 test_road_lines_follow_the_official_centrelines 檢查
+    limit = 10 if seg in ROADS else 6 if GRADES[seg] == "C" else 4
     assert all(0 < km(a, b) < limit for a, b in zip(line, line[1:]))
     # 沒有折返尖角（描點順序錯誤）；圖幅接縫處有 80 公尺內的小折，不算
     for a, b, c in zip(line, line[1:], line[2:]):
@@ -134,12 +136,33 @@ def test_grade_a_vertices_come_from_the_official_files():
             for line in [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]:
                 official |= {tuple(p[:2]) for p in line}
     for s in SEGMENTS:
-        if s["geometry_grade"] == "A":
+        if s["geometry_grade"] == "A" and s["id"] not in ROADS:
             assert s["geometry_ref"].startswith("ogdl/"), s["id"]
             assert all(tuple(p) in official for p in LINES[s["id"]]), s["id"]
 
 
+def along(line, step=0.05):
+    for a, b in zip(line, line[1:]):
+        n = math.ceil(km(a, b) / step) or 1
+        yield from ((a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n))
+
+
+def test_road_lines_follow_the_official_centrelines():
+    """國道、快速公路與省道沿線每 50 公尺取一點，都要在官方中線（或 OSM 舊線）約 200 公尺內。"""
+    near = set()
+    for name in ("ogdl/roads", "osm/disused-road"):
+        for f in json.loads((DATA / f"{name}.geojson").read_text(encoding="utf-8"))["features"]:
+            for x, y in along(f["geometry"]["coordinates"]):
+                cx, cy = round(x * 1000), round(y * 1000)
+                near |= {(cx + i, cy + j) for i in (-1, 0, 1) for j in (-1, 0, 1)}
+    for s in SEGMENTS:
+        if s["id"] in ROADS:
+            assert s["geometry_ref"].split("/")[0] in (("ogdl",) if s["geometry_grade"] == "A" else ("ogdl", "osm")), s["id"]
+            off = [p for p in along(LINES[s["id"]]) if (round(p[0] * 1000), round(p[1] * 1000)) not in near]
+            assert len(off) * 0.05 < (1.5 if "以直線連接" in s["geometry_basis"] else 0.3), (s["id"], off[0])
+
+
 def test_osm_geometry_stays_in_its_own_folder():
     """ODbL 的線段只放 data/osm，且不得列 A。"""
-    files = {f"osm/{p.name}" for p in (DATA / "osm").glob("*.geojson")} - {f"osm/{n}.geojson" for n in ("disused-rail", "nanhui-rail", "light-rail")}
+    files = {f"osm/{p.name}" for p in (DATA / "osm").glob("*.geojson")} - {f"osm/{n}.geojson" for n in ("disused-rail", "nanhui-rail", "light-rail", "disused-road")}
     assert files == {s["geometry_ref"] for s in SEGMENTS if s["geometry_ref"].startswith("osm/")}
