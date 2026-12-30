@@ -66,6 +66,7 @@ export const SITES: Site[] = [
     ],
   },
   { href: 'https://github.com/kio0420/parallel-taipei', key: 'ParallelTaipei', cat: 'transit', img: 'paralleltaipei', out: 'repo', tags: ['合成市民|Synthetic citizens', '運具選擇|Mode choice', '路網|Networks'] },
+  { href: 'zhuyin-rescue/', key: 'ZhuyinRescue', cat: 'tools', img: 'zhuyinrescue', tags: ['大千注音|Daqian Zhuyin', '亂碼還原|Garbled text', '離線詞庫|Offline dict'] },
   { href: 'mod-workbench/', key: 'ModWb', cat: 'tools', img: 'modwb', tags: ['鋼鐵雄心4|HOI4', '地圖編輯|Map editor', '匯出 mod|Mod export'], beta: true },
   { href: 'https://github.com/kio0420/coderedact', key: 'Coderedact', cat: 'tools', img: 'coderedact', out: 'repo', tags: ['Python', '去識別化|Redaction', '命令列|CLI'] },
   { href: 'ui-reference/', key: 'UiRef', cat: 'design', img: 'uiref', tags: ['設計系統|Design systems', '元件庫|Components', '動態特效|Motion'] },
