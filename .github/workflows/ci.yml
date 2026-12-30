@@ -41,6 +41,11 @@ jobs:
           node --test china-1948/engine/tests/*.test.ts
       - name: Build
         run: npm run build
+      - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build
+        run: |
+          npm --prefix zhuyin-rescue ci --ignore-scripts
+          npm --prefix zhuyin-rescue test
+          npm --prefix zhuyin-rescue run build
 
   # The other sites are plain files with no build step: check their syntax and that the
   # generated copies are in sync with their sources.
