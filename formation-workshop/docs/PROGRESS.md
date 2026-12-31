@@ -6,11 +6,11 @@
 |---|---|---|
 | T01 能力定義、公式、等級標準與資料結構 | 完成（2026-12-25 kioo 確認） | docs/MODEL.md；兩人評分 85/90 相同、其餘差一級 |
 | T02 四種營級編制的公開資料 | 初稿完成 | docs/research/T02-battalions.md；抽查 10 個來源，內容都對得上。人數多為 null；ATP 7-100.3 圖 2-10 至 2-12 未讀到 |
-| T03 repo 與 CI、schema 檔 | 完成，待合併 | schema/、tools/、tests/；CI 在 .github/workflows/ci.yml 的 static job |
-| T04 編制計算 | 未開始 | |
-| T05 72 小時模擬 | 未開始 | 注意 MODEL.md 8.2 第 3 點：彈藥共用存量的分配順序 |
-| T06 兩個情境 | 未開始 | 城鎮固守草案在 content/scenarios/city-hold.json |
-| T07 審查連鎖效果 | 未開始 | |
+| T03 repo 與 CI、schema 檔 | 完成（PR #196，2026-12-25 合併） | schema/、tools/、tests/；CI 在 .github/workflows/ci.yml 的 static job |
+| T04 編制計算 | 完成 | core/formation.ts；tests/formation.test.ts 17 個測試（範圍值、null、缺員、層級）；CI 在 test job |
+| T05 72 小時模擬 | 完成 | core/sim.ts；tests/sim.test.ts 10 個測試（固定種子、範圍值、借用、exposure 優先分配、與 MODEL.md 7.2 吻合） |
+| T06 兩個情境 | 完成 | content/scenarios/city-hold.json（final）與 long-march.json（final，長距離機動）；通過 validate.mjs 與地名檢查 |
+| T07 審查連鎖效果 | 完成 | docs/REVIEW-T07.md 與 tests/sim.test.ts；全戰車、全步兵、什麼都帶在雙情境皆各有明顯弱點 |
 
 ## 待決定（T02 留下的）
 

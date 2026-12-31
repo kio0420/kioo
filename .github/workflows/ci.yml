@@ -39,6 +39,10 @@ jobs:
         run: |
           npx tsc -p china-1948/tsconfig.json
           node --test china-1948/engine/tests/*.test.ts
+      - name: 編制工坊 core type check and tests
+        run: |
+          npx tsc -p formation-workshop/tsconfig.json
+          node --test formation-workshop/tests/*.test.ts
       - name: Build
         run: npm run build
       - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build
