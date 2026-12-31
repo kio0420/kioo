@@ -1,5 +1,5 @@
 {
-  "note": "兩岸名稱對照（T06）。遊戲畫面上出現的專有名詞都要在這裡（tests/names.test.ts）。roc 是中華民國方的稱呼，prc 是中共方的稱呼；兩邊相同就寫同一個詞。sources 是 research/ 裡記載該稱呼的 claim_id；地名兩邊寫法相同、沒有另外查證的，sources 填 null。",
+  "note": "兩岸名稱對照（T06）。遊戲畫面上出現的專有名詞都要在這裡（tests/names.test.ts）。roc 是中華民國方的稱呼，prc 是中共方的稱呼；兩邊相同就寫同一個詞。sources 是 research/ 裡記載該稱呼的 claim_id；地名兩邊寫法相同、沒有另外查證的，sources 填 null。 people 是人名的不同寫法（T14）：遊戲與百科提到的人物都要在這裡，每種寫法都要有 research/ 的出處。",
   "battles": [
     { "id": "NE", "roc": ["遼西會戰", "錦瀋會戰", "瀋錦會戰"], "prc": ["遼瀋戰役"], "sources": ["C-TL-001", "C-TL-002", "C-TL-003", "C-TL-004", "C-DC-083", "C-ST-001"] },
     { "id": "HH", "roc": ["徐蚌會戰"], "prc": ["淮海戰役"], "sources": ["C-DC-085", "C-HH-154", "C-HH-155", "C-HH-156"] },
@@ -50,5 +50,28 @@
     { "id": "sea", "roc": ["由海上撤運"], "prc": ["由海上逃走"], "sources": ["C-PJ-158", "C-PJ-164"] },
     { "id": "X7", "roc": ["第7兵團", "第7軍團"], "prc": ["第7兵團"], "sources": ["C-HH-172", "C-HH-177"] },
     { "id": "commander-X7", "roc": ["黃百韜", "黃伯韜"], "prc": ["黃百韜"], "sources": ["C-HH-171", "C-HH-176"] }
+  ],
+  "people": [
+    { "name": "衛立煌", "variants": [], "sources": ["C-DC-001", "C-DC-002", "C-DC-003", "C-DC-004"] },
+    { "name": "范漢傑", "variants": [], "sources": ["C-DC-012", "C-DC-013", "C-DC-072", "C-DC-076"] },
+    { "name": "鄭洞國", "variants": [], "sources": ["C-DC-031", "C-DC-033", "C-DC-034", "C-DC-035"] },
+    { "name": "廖耀湘", "variants": [], "sources": ["C-DC-005", "C-DC-007", "C-DC-008", "C-DC-014"] },
+    { "name": "杜聿明", "variants": [], "sources": ["C-DC-011", "C-DC-019", "C-DC-020", "C-DC-024"] },
+    { "name": "劉峙", "variants": [], "sources": ["C-HH-048", "C-HH-116", "C-HH-129", "C-HH-132"] },
+    { "name": "黃百韜", "variants": ["黃伯韜"], "sources": ["C-DC-068", "C-HH-013", "C-HH-015", "C-HH-016", "C-HH-053", "C-HH-084", "C-HH-120", "C-HH-144"] },
+    { "name": "黃維", "variants": [], "sources": ["C-HH-019", "C-HH-022", "C-HH-025", "C-HH-026"] },
+    { "name": "白崇禧", "variants": [], "sources": ["C-DC-039", "C-DC-066", "C-HH-123", "C-HH-125"] },
+    { "name": "邱清泉", "variants": [], "sources": ["C-HH-036", "C-HH-040", "C-HH-041", "C-HH-058"] },
+    { "name": "李彌", "variants": [], "sources": ["C-HH-036", "C-HH-041", "C-HH-058", "C-HH-115"] },
+    { "name": "孫元良", "variants": [], "sources": ["C-DC-068", "C-HH-034", "C-HH-058", "C-HH-064"] },
+    { "name": "何基灃", "variants": ["何基澧"], "sources": ["C-DC-045", "C-DC-092", "C-DC-093", "C-HH-007", "C-HH-008", "C-HH-010", "C-HH-152"] },
+    { "name": "張克俠", "variants": [], "sources": ["C-DC-045", "C-DC-092", "C-DC-093", "C-HH-007"] },
+    { "name": "廖運周", "variants": [], "sources": ["C-HH-021", "C-HH-146", "C-HH-161", "C-HH-162"] },
+    { "name": "傅作義", "variants": [], "sources": ["C-DC-037", "C-DC-040", "C-DC-041", "C-DC-077"] },
+    { "name": "陳長捷", "variants": [], "sources": ["C-PJ-016", "C-PJ-086", "C-PJ-113", "C-PJ-114"] },
+    { "name": "侯鏡如", "variants": [], "sources": ["C-DC-015", "C-DC-016", "C-DC-053", "C-DC-054"] },
+    { "name": "曾澤生", "variants": [], "sources": ["C-DC-032", "C-DC-033", "C-DC-088", "C-DC-089"] },
+    { "name": "郭汝瑰", "variants": [], "sources": ["C-DC-039", "C-DC-042", "C-DC-045", "C-DC-057"] },
+    { "name": "劉斐", "variants": [], "sources": ["C-DC-037", "C-DC-046", "C-DC-057", "C-DC-062"] }
   ]
 }
