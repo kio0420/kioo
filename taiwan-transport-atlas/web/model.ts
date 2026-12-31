@@ -15,7 +15,7 @@ export const LINES: readonly { id: string; name: string; mode: Mode }[] = (
       'trunk-qing': '清代鐵路', trunk: '縱貫線', coast: '海線', chengzhui: '成追線', yilan: '宜蘭線', northlink: '北迴線', taitung: '臺東線',
       southlink: '南迴線', pingtung: '屏東線', tamsui: '淡水線', xinbeitou: '新北投支線（臺鐵）', xindian: '新店線（臺鐵）', zhonghe: '中和線', linkou: '林口線',
       pingxi: '平溪線', shenao: '深澳線', neiwan: '內灣線', liujia: '六家線', dongshi: '東勢線', shengang: '神岡線',
-      'taichung-port': '臺中港線', jiji: '集集線', shalun: '沙崙線', donggang: '東港線', 'hualien-harbor': '花蓮臨港線', 'taitung-coast': '臺東海岸線',
+      'taichung-port': '臺中港線', jiji: '集集線', shalun: '沙崙線', donggang: '東港線', 'keelung-harbor': '基隆臨港線', 'kaohsiung-harbor': '高雄臨港線', 'hualien-harbor': '花蓮臨港線', 'taitung-coast': '臺東海岸線',
     }],
     ['hsr', { hsr: '台灣高鐵' }],
     ['metro', {
@@ -60,6 +60,7 @@ const PLACE: Record<string, string> = {
   ruifang: '瑞芳', houtong: '猴硐', sandiaoling: '三貂嶺', mudan: '牡丹', shuangxi: '雙溪', fulong: '福隆', shicheng: '石城', dali: '大里', toucheng: '頭城', jiaoxi: '礁溪', yilan: '宜蘭', suao: '蘇澳', jingtong: '菁桐', haikeguan: '海科館', badouzi: '八斗子', shenao: '深澳', haibin: '海濱', liandong: '濂洞',
   suaoxin: '蘇澳新', wuta: '武塔', hanben: '漢本', heping: '和平', xincheng: '新城', beipu: '北埔', hualien: '花蓮', nanbin: '南濱', hualiengang: '花蓮港',
   tianpu: '田浦', shoufeng: '壽豐', nanping: '南平', fenglin: '鳳林', wanrong: '萬榮', guangfu: '光復', ruisui: '瑞穗', sanmin: '三民', yuli: '玉里', dongli: '東里', chishang: '池上', guanshan: '關山', ruihe: '瑞和', shanli: '山里', taitung: '臺東', taitungold: '臺東舊站', taitungcoast: '臺東海岸',
+  xi4: '西4碼頭', xiandong: '仙洞', niuchougang: '牛稠港', waigang: '基隆外港', qianzhenyard: '前鎮車場', kaohsiunggang: '高雄港', qianzhen: '前鎮', chenggongroad: '成功路口', container3: '第三貨櫃中心',
   kaohsiung: '高雄', fengshan: '鳳山', jiuqutang: '九曲堂', pingtung: '屏東', chaozhou: '潮州', nanzhou: '南州', zhenan: '鎮安', linbian: '林邊', fangliao: '枋寮', donggang: '東港', taimali: '太麻里', zhiben: '知本',
   nangang: '南港', zuoying: '左營', zhongshanjuniorhighschool: '中山國中', taipeizoo: '動物園', taipeinangangexhibitioncenter: '南港展覽館', zhongshan: '中山', taipeimainstation: '台北車站', chiangkaishekmemorialhall: '中正紀念堂', guangcifengtiantemple: '廣慈／奉天宮', guting: '古亭', ximen: '西門', songshan: '松山', qizhang: '七張', xiaobitan: '小碧潭', nanshijiao: '南勢角', luzhou: '蘆洲', zhongxiaoxinsheng: '忠孝新生', daqiaotou: '大橋頭', fujenuniversity: '輔大', huilong: '迴龍', longshantemple: '龍山寺', taipeicityhall: '市政府', xinpu: '新埔', kunyang: '昆陽', yongning: '永寧', dingpu: '頂埔', newtaipeiindustrialpark: '新北產業園區', dapinglin: '大坪林', jiannanroad: '劍南路', juguang: '莒光', donghu: '東湖', kanding: '崁頂', hongshulin: '紅樹林', tamsuifishermanswharf: '淡水漁人碼頭', binhaishalun: '濱海沙崙', shuangcheng: '雙城', shisizhang: '十四張', yingtaofude: '鶯桃福德',
   taipeimain: '台北車站', huanbei: '環北', laojieriver: '老街溪', jiandexingfeng: '八德（建德路）', kengkou: '坑口', beitunmain: '北屯總站', hsrtaichung: '高鐵臺中站', xinjianguomarket: '新建國市場', ciaotoustation: '橋頭火車站', siaogang: '小港', sizihwan: '西子灣', daliao: '大寮', gangshansouth: '岡山高醫（南岡山）', gangshan: '岡山車站', southluzhu: '路竹', linyuanindustrialpark: '林園',

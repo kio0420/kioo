@@ -46,6 +46,8 @@ CHAINS = {
         "pingtung-chaozhou-nanzhou", "pingtung-nanzhou-zhenan", "pingtung-zhenan-linbian", "pingtung-linbian-fangliao",
         "southlink-fangliao-taimali", "southlink-taimali-zhiben", "southlink-zhiben-taitung"],
     "高鐵": ["hsr-nangang-taipei", "hsr-taipei-banqiao", "hsr-banqiao-zuoying"],
+    "高雄第一臨港線": ["-kaohsiung-harbor-chenggongroad-kaohsiunggang", "-kaohsiung-harbor-qianzhenyard-chenggongroad", "kaohsiung-harbor-qianzhenyard-kaohsiung"],
+    "基隆臨港線": ["keelung-harbor-keelung-xi4", "keelung-harbor-xi4-xiandong"],
     "深澳線": ["shenao-ruifang-haikeguan", "shenao-haikeguan-badouzi", "shenao-badouzi-shenao", "shenao-shenao-haibin", "shenao-haibin-liandong"],
 }
 
@@ -159,6 +161,8 @@ RECORDED = {
     "花蓮—玉里（窄軌）": (87.1, "taitung-ng-hualien-tianpu taitung-ng-tianpu-shoufeng taitung-ng-shoufeng-fenglin taitung-ng-fenglin-guangfu taitung-ng-guangfu-yuli"),
     "甲南—臺中港": (7.8, "taichung-port-jianan-taichungport"),
     "竹南—彰化（海線）": (91.2, "coast-zhunan-qingshui coast-qingshui-zhuifen coast-zhuifen-changhua"),
+    # 臺鐵里程檔 https://data.gov.tw/dataset/6999
+    "高雄—前鎮車場": (5.2, "kaohsiung-harbor-qianzhenyard-kaohsiung"),
     "成功—追分": (2.2, "coast-chenggong-zhuifen"),
 }
 

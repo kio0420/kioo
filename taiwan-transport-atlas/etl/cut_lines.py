@@ -81,6 +81,7 @@ SEGMENTS = {
     "taitung-tianpu-shoufeng": ((121.592, 23.9746), "壽豐"),
     "taichung-port-jianan-taichungport": ("臺中港", (120.537523, 24.28465)),
     "shalun-zhongzhou-shalun": ("中洲", "沙崙"),
+    "kaohsiung-harbor-qianzhen-container3": ((120.316734, 22.596581), (120.324615, 22.561987)),
     "hualien-harbor-hualien-hualiengang": ("花蓮", "花蓮港"),
     "danhai-kanding-hongshulin": ((121.4315, 25.2020), (121.4610, 25.1550)),
     "danhai-tamsuifishermanswharf-binhaishalun": ((121.4168, 25.1822), (121.4311, 25.1920)),

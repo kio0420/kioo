@@ -1,0 +1,533 @@
+[
+  {
+    "id": "kaohsiung-harbor-qianzhenyard-kaohsiung",
+    "mode": "rail",
+    "line_id": "kaohsiung-harbor",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "第一臨港線（東段）",
+        "source_ids": [
+          "S0926",
+          "S0106"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/kaohsiung-harbor-qianzhenyard-kaohsiung.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "前鎮車場至師範學院附近沿用官方現代圖資（現由輕軌使用同一路廊），以北到高雄車站依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1967",
+        "precision": "year",
+        "source_ids": [
+          "S0926"
+        ],
+        "claims": [
+          {
+            "date": "1941",
+            "precision": "year",
+            "source_ids": [
+              "S0926"
+            ],
+            "as_stated": "1941年第一臨港線東西兩段已分別通車"
+          },
+          {
+            "date": "1967",
+            "precision": "year",
+            "source_ids": [
+              "S0926"
+            ],
+            "as_stated": "第一臨港線高雄港至高雄間，民國56年通車"
+          }
+        ],
+        "date_basis": "同一篇報導有兩個年份。1955 年的地圖上，凱旋路一帶還沒有鐵路，所以東段採 1967 年；戰時是否曾短暫通車，查無其他資料。",
+        "related_dates": [
+          {
+            "label": "地圖上凱旋路一帶還沒有鐵路",
+            "date": "1955",
+            "precision": "year",
+            "source_ids": [
+              "S0932"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "2018-09-28",
+        "precision": "day",
+        "source_ids": [
+          "S0928"
+        ],
+        "claims": [
+          {
+            "date": "2008",
+            "precision": "year",
+            "source_ids": [
+              "S0926"
+            ],
+            "as_stated": "兩條路線分別於97年、100年裁撤"
+          },
+          {
+            "date": "2018-09-28",
+            "precision": "day",
+            "source_ids": [
+              "S0928"
+            ],
+            "as_stated": "9月28號斷軌停駛"
+          }
+        ],
+        "note": "2008 年後只剩高雄車站到高雄機廠約 5 公里，供列車進廠維修。正式公告廢止的日期查無資料。"
+      }
+    ],
+    "dossier_id": "D028"
+  },
+  {
+    "id": "kaohsiung-harbor-qianzhenyard-chenggongroad",
+    "mode": "rail",
+    "line_id": "kaohsiung-harbor",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "第一臨港線（西段）",
+        "source_ids": [
+          "S0926",
+          "S0106"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/kaohsiung-harbor-qianzhenyard-chenggongroad.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "沿用官方現代圖資（現由輕軌使用同一路廊），與臺灣經建1版地形圖（1989，1:25,000）的鐵路重合。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1967",
+        "precision": "year",
+        "source_ids": [
+          "S0926"
+        ],
+        "claims": [
+          {
+            "date": "1941",
+            "precision": "year",
+            "source_ids": [
+              "S0926"
+            ],
+            "as_stated": "1941年第一臨港線東西兩段已分別通車"
+          },
+          {
+            "date": "1967",
+            "precision": "year",
+            "source_ids": [
+              "S0926"
+            ],
+            "as_stated": "第一臨港線高雄港至高雄間，民國56年通車"
+          }
+        ],
+        "date_basis": "同一篇報導有兩個年份。1955 年的地圖上，這一段還沒有鐵路，所以採 1967 年。",
+        "related_dates": [
+          {
+            "label": "地圖上這一段還沒有鐵路",
+            "date": "1955",
+            "precision": "year",
+            "source_ids": [
+              "S0932"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "2008-11-19",
+        "precision": "day",
+        "source_ids": [
+          "S0552",
+          "S0926"
+        ],
+        "note": "臺鐵大事紀：當日 0 時 01 分起停用拆除第一臨港線西段（前鎮車場—高雄港），以及高雄港—鼓山間路線。"
+      }
+    ],
+    "dossier_id": "D028"
+  },
+  {
+    "id": "kaohsiung-harbor-chenggongroad-kaohsiunggang",
+    "mode": "rail",
+    "line_id": "kaohsiung-harbor",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "第一臨港線（西段）",
+        "source_ids": [
+          "S0926",
+          "S0106"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/kaohsiung-harbor-chenggongroad-kaohsiunggang.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "成功路、苓雅寮、愛河口到高雄港站依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。成功路口的連接彎道與愛河西岸約 100 公尺是推估；終點畫到高雄港站北端道岔。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1941",
+        "precision": "year",
+        "source_ids": [
+          "S0926"
+        ],
+        "claims": [
+          {
+            "date": "1941",
+            "precision": "year",
+            "source_ids": [
+              "S0926"
+            ],
+            "as_stated": "1941年第一臨港線東西兩段已分別通車"
+          },
+          {
+            "date": "1967",
+            "precision": "year",
+            "source_ids": [
+              "S0926"
+            ],
+            "as_stated": "第一臨港線高雄港至高雄間，民國56年通車"
+          }
+        ],
+        "date_basis": "S0106 記臨港線在二次大戰期間陸續完成，1955 年的地圖也已畫出這段鐵路，所以西段採 1941 年；1967 年是全線通車的說法。",
+        "related_dates": [
+          {
+            "label": "愛河鐵橋（苓雅寮大橋）完成",
+            "date": "1943",
+            "precision": "year",
+            "source_ids": [
+              "S0927"
+            ]
+          }
+        ],
+        "note": "愛河鐵橋若到 1943 年才完成，1941 年通車時應該還沒有跨過愛河，來源沒有說明。"
+      },
+      {
+        "type": "closed",
+        "date": "2008-11-19",
+        "precision": "day",
+        "source_ids": [
+          "S0552",
+          "S0926"
+        ],
+        "note": "臺鐵大事紀：當日 0 時 01 分起停用拆除第一臨港線西段（前鎮車場—高雄港），以及高雄港—鼓山間路線。"
+      }
+    ],
+    "dossier_id": "D028"
+  },
+  {
+    "id": "kaohsiung-harbor-qianzhen-container3",
+    "mode": "rail",
+    "line_id": "kaohsiung-harbor",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "第二臨港線",
+        "source_ids": [
+          "S0926",
+          "S0106"
+        ]
+      }
+    ],
+    "geometry_ref": "ogdl/kaohsiung-harbor-qianzhen-container3.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），與臺灣經建1版地形圖（1989）的鐵路重合。起點是與第一臨港線的分岔處，不是前鎮車場；終點在第三貨櫃中心一帶，由位置判斷。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1977",
+        "precision": "year",
+        "source_ids": [
+          "S0926"
+        ],
+        "note": "來源寫的範圍是前鎮車場到中鋼公司；往中鋼的末段沒有圖資，沒有畫出來。"
+      },
+      {
+        "type": "closed",
+        "date": "2011",
+        "precision": "year",
+        "source_ids": [
+          "S0926",
+          "S0106"
+        ]
+      }
+    ],
+    "dossier_id": "D028"
+  },
+  {
+    "id": "keelung-harbor-keelung-xi4",
+    "mode": "rail",
+    "line_id": "keelung-harbor",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "基隆臨港線",
+        "source_ids": [
+          "S0934"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/keelung-harbor-keelung-xi4.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。西4碼頭的位置依報導「約三、四百公尺」推定。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1930",
+        "precision": "approx",
+        "source_ids": [
+          "S0936"
+        ],
+        "claims": [
+          {
+            "date": "1917",
+            "precision": "year",
+            "source_ids": [
+              "S0935"
+            ],
+            "as_stated": "仙洞隧道興建於大正6年(1917年)"
+          },
+          {
+            "date": "1930",
+            "precision": "approx",
+            "source_ids": [
+              "S0936"
+            ],
+            "as_stated": "推斷隧道完成的時間為1925-1930年"
+          }
+        ],
+        "date_basis": "查不到通車日期，用沿線仙洞隧道的完成時間代替，並採較晚的說法。1925 年度的築港預算書裡還有隧道設計圖，所以 1917 年的說法存疑；1955 年的地圖已畫出這段鐵路。",
+        "note": "S0934 說穿越牛稠港、直達仙洞的路線到戰後初期仍未興建，之後臨港各線才陸續建成，和上述年份不合。",
+        "related_dates": [
+          {
+            "label": "地圖上已畫出這段鐵路",
+            "date": "1955",
+            "precision": "year",
+            "source_ids": [
+              "S0933"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "2015-06-29",
+        "precision": "day",
+        "source_ids": [
+          "S0934"
+        ],
+        "note": "基隆新車站啟用，最後連到西4碼頭的路線同時廢除。",
+        "related_dates": [
+          {
+            "label": "國防部同意廢除戰備鐵路（報導日）",
+            "date": "2013-10-16",
+            "precision": "day",
+            "source_ids": [
+              "S0939"
+            ]
+          }
+        ]
+      }
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "keelung-harbor-xi4-xiandong",
+    "mode": "rail",
+    "line_id": "keelung-harbor",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "基隆臨港線",
+        "source_ids": [
+          "S0934"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/keelung-harbor-xi4-xiandong.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。仙洞碼頭以北到外港的連接線沒有收錄。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1930",
+        "precision": "approx",
+        "source_ids": [
+          "S0936"
+        ],
+        "claims": [
+          {
+            "date": "1917",
+            "precision": "year",
+            "source_ids": [
+              "S0935"
+            ],
+            "as_stated": "仙洞隧道興建於大正6年(1917年)"
+          },
+          {
+            "date": "1930",
+            "precision": "approx",
+            "source_ids": [
+              "S0936"
+            ],
+            "as_stated": "推斷隧道完成的時間為1925-1930年"
+          }
+        ],
+        "date_basis": "查不到通車日期，用沿線仙洞隧道的完成時間代替，並採較晚的說法。1925 年度的築港預算書裡還有隧道設計圖，所以 1917 年的說法存疑；1955 年的地圖已畫出這段鐵路。",
+        "note": "S0934 說穿越牛稠港、直達仙洞的路線到戰後初期仍未興建，之後臨港各線才陸續建成，和上述年份不合。",
+        "related_dates": [
+          {
+            "label": "地圖上已畫出這段鐵路",
+            "date": "1955",
+            "precision": "year",
+            "source_ids": [
+              "S0933"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "2003-12-04",
+        "precision": "day",
+        "source_ids": [
+          "S0934"
+        ],
+        "claims": [
+          {
+            "date": "2003-12-03",
+            "precision": "day",
+            "source_ids": [
+              "S0935"
+            ],
+            "as_stated": "2003年12月3日，因基隆臨港線停止使用而拆除鐵軌"
+          },
+          {
+            "date": "2003-12-04",
+            "precision": "day",
+            "source_ids": [
+              "S0934"
+            ],
+            "as_stated": "同年12月4日基隆港西6碼頭以後的路線一併停用"
+          },
+          {
+            "date": "2004",
+            "precision": "year",
+            "source_ids": [
+              "S0936"
+            ],
+            "as_stated": "隨著基隆臨港線廢線而在2004年停用"
+          }
+        ],
+        "date_basis": "12 月 3 日是最後一班車，12 月 4 日起停用；2004 年只見於部落格概述。",
+        "note": "西4到西6碼頭之間仍留作調車用，到 2011 年 9 月才拆除。",
+        "related_dates": [
+          {
+            "label": "西岸臨港線停用（只寫年底）",
+            "date": "2003",
+            "precision": "year",
+            "source_ids": [
+              "S0939"
+            ]
+          }
+        ]
+      }
+    ],
+    "dossier_id": "D029"
+  },
+  {
+    "id": "keelung-harbor-niuchougang-waigang",
+    "mode": "rail",
+    "line_id": "keelung-harbor",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "基隆臨港線（復興隧道與外港）",
+        "source_ids": [
+          "S0934",
+          "S0937"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/keelung-harbor-niuchougang-waigang.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。復興隧道段依圖上的隧道符號連接兩端洞口。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1956",
+        "precision": "year",
+        "source_ids": [
+          "S0937"
+        ],
+        "note": "1956 年是復興隧道落成的年份，外港鐵路的通車日期查無資料。"
+      },
+      {
+        "type": "closed",
+        "date": "2003-12-04",
+        "precision": "day",
+        "source_ids": [
+          "S0934"
+        ],
+        "claims": [
+          {
+            "date": "2003-12-03",
+            "precision": "day",
+            "source_ids": [
+              "S0935"
+            ],
+            "as_stated": "2003年12月3日，因基隆臨港線停止使用而拆除鐵軌"
+          },
+          {
+            "date": "2003-12-04",
+            "precision": "day",
+            "source_ids": [
+              "S0934"
+            ],
+            "as_stated": "同年12月4日基隆港西6碼頭以後的路線一併停用"
+          },
+          {
+            "date": "2004",
+            "precision": "year",
+            "source_ids": [
+              "S0936"
+            ],
+            "as_stated": "隨著基隆臨港線廢線而在2004年停用"
+          }
+        ],
+        "date_basis": "12 月 3 日是最後一班車，12 月 4 日起停用；2004 年只見於部落格概述。",
+        "related_dates": [
+          {
+            "label": "西岸臨港線停用（只寫年底）",
+            "date": "2003",
+            "precision": "year",
+            "source_ids": [
+              "S0939"
+            ]
+          }
+        ]
+      }
+    ],
+    "dossier_id": "D029"
+  }
+]
