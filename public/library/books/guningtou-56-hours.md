@@ -54,17 +54,18 @@
 ```json
 {
   "id": "E-1025-0100",
+  "event_ref": "EV-GUNINGTOU-01",
   "time": "1949-10-25T01:00+08:00",
   "precision": "approx_30min",
   "side": "roc",
   "what": "哨兵發現船團",
   "where": { "name": "古寧頭以東海岸", "grade": "C" },
-  "source_ids": ["S004"],
+  "source_ids": ["SRC-GUNINGTOU-ROC-004"],
   "conflicts_with": []
 }
 ```
 
-- 時間精度與位置精度都要標示。
+- 時間精度與位置精度都要標示；`source_ids` 與 `event_ref` 直接沿用《戰史羅生門》的跨專案編號格式。
 - 當年可能使用不同時制，T02 必須確認後統一。
 - 有衝突的事件同時存在，畫面以分岔線呈現。
 
@@ -92,11 +93,13 @@
 - 地圖上方是**潮位曲線**，與時間軸合一。水位下降時，船隻逐艘變成擱淺圖示。
 - 三個按鈕：守軍、登陸方、全知。
 - 夜間地圖是暗的，只有火光與照明彈附近看得到。
-- 村落有名字，居民的紀錄以不同顏色標示。
+- 村落有名字，居民的紀錄以不同顏色標示；點擊任何史料出處可直接連往《戰史羅生門》（`/kioo/battle-rashomon/`）古寧頭雙邊戰報對照頁。
 
-## 5. 技術
+## 5. 技術（史料格式併入《戰史羅生門》）
 
-靜態網站，MapLibre 或自繪 SVG 地圖。潮汐以 Python 預先計算，輸出每 10 分鐘水位。地圖資料查明授權後使用。
+- 靜態網站，MapLibre 或自繪 SVG 地圖。潮汐以 Python 預先計算，輸出每 10 分鐘水位。地圖資料查明授權後使用。
+- **共用史料 schema**：直接沿用已上線《戰史羅生門》的 `battle-rashomon/schemas/sources.schema.json`（`SRC-GUNINGTOU-<GROUP>-<NNN>`）與 `events.schema.json`（`EV-GUNINGTOU-<NN>`）。站內 `battle-rashomon/data/battles/guningtou-1949/` 已有 10 筆史料與 8 個事件錨點，開工時直接引用並擴充，不另起一套 `S001` 編號。
+- **站內互連**：與《戰史羅生門》及《中途島五分鐘》共用來源編號規範，重建頁與說明頁互相導流。
 
 ## 6. 里程碑與任務
 
@@ -105,8 +108,8 @@
 | 編號 | 任務 | 負責 | 完成條件 |
 |---|---|---|---|
 | T01 | 事件格式、衝突處理、史料分級 | **Opus 必做** | 10 個矛盾案例都有處理方式 |
-| T02 | 兩軍時間軸與時制查證 | Sonnet（researcher） | 兩岸來源都有，精度標示 |
-| T03 | repo、CI、schema | Haiku | CI 通過 |
+| T02 | 兩軍時間軸與時制查證（沿用 `guningtou-1949` 既有史料並補齊） | Sonnet（researcher） | 兩岸來源都有，符合 `sources.schema.json` 且標示精度 |
+| T03 | repo、CI、schema（掛接《戰史羅生門》史料驗證） | Haiku | CI 通過，`SRC-GUNINGTOU-*` 編號驗證無誤 |
 | T04 | 潮汐回推 | Sonnet | 與已知現代潮汐表核對，方法可重現 |
 | T05 | 1949 年海岸線與村落底圖 | Sonnet，**你目視修正** | 依據的舊地圖有註明 |
 | T06 | 時間軸與地圖播放 | Sonnet | 手機流暢 |
@@ -248,7 +251,7 @@ Opus 每次派工都要寫清楚下列五項，缺一項就不派：
 - 先讀 SPEC.md、docs/RULES.md、docs/DECISIONS.md、docs/PROGRESS.md。
 - 你是總負責。標「Opus 必做」的自己做，其餘依第 7 節派工。
 - 一次只做一個里程碑，完成後停下來等我確認。
-- 史實都要有 source_id；查不到就填 null，不可憑記憶補。
+- 史實都要有 source_id，一律沿用《戰史羅生門》的 `SRC-GUNINGTOU-<GROUP>-<NNN>` 與 `sources.schema.json` 格式；查不到就填 null，不可憑記憶補。
 - 來源互相矛盾時全部保留，不取平均，也不只留一個。
 - 不為歷史人物編造發言。
 - 核心禁止系統時間與 Math.random，相同種子與決策必須得到相同結果。
