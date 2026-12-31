@@ -22,7 +22,7 @@ export function scriptedGame(seed: number): { game: Game; views: unknown[] } {
     if (t === 21) game.huntLeak('徐州剿總參謀部門');
     if (t === 24) game.recon('NZ');
     if (t === 26) game.order({ unit: 'X2', kind: 'move', to: 'CGZ', direct: true });
-    if (t === 30) game.order({ unit: 'HB', kind: 'evac' });
+    if (t === 30 && game.view().forces.some((f) => f.unit === 'HB' && f.node === 'TG')) game.order({ unit: 'HB', kind: 'evac' });
     if (t >= 30 && t <= 35) game.airdrop('SDJ', 2, 'ammo');
     if (t === 40) game.order({ unit: 'BP', kind: 'airlift', to: 'OUT', amount: 1 });
     views.push(game.endTurn());

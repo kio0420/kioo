@@ -74,7 +74,7 @@ export function play3(strategy: Strategy3, seed: number, tuning: Tuning = TUNING
   const e = a.ending;
   const th = (id: string) => e.theatres.find((x) => x.id === id)?.lost ?? 0;
   return {
-    held: ['JZ', 'CC', 'SY', 'XZ'].filter((n) => a.states.at(-1)?.units.some((u) => u.node === n && !u.lost)),
+    held: ['JZ', 'CC', 'SY', 'XZ', 'TJ', 'BP'].filter((n) => a.states.at(-1)?.units.some((u) => u.node === n && !u.lost)),
     strategy, seed, preserved: e.kept + e.evacuated, kept: e.kept, evacuated: e.evacuated,
     lostNE: th('NE'), lostHH: th('HH'), lostPJ: th('PJ'), stormed: e.stormed.length, abandoned: e.abandoned.length,
     siegeTurns: Object.values(e.siegeTurns).reduce((x, y) => x + y, 0), civilDeath: e.civil === '大量死亡',
@@ -103,7 +103,8 @@ export function summary3(games: number, tuning: Tuning = TUNING) {
       長春大量死亡: share(rs, (r) => r.civilDeath),
       天津失陷: share(rs, (r) => r.tianjin === 'fallen'),
       北平改編: share(rs, (r) => r.peiping === 'reorg'),
-      守住錦州長春瀋陽徐州任一: share(rs, (r) => r.held.length > 0),
+      '結束時還守住的城市（六座中）': dist(rs.map((r) => r.held.length)),
+      守住錦州長春瀋陽徐州任一: share(rs, (r) => r.held.some((n) => ['JZ', 'CC', 'SY', 'XZ'].includes(n))),
       東野入關回合: dist(rs.map((r) => r.arrival)),
       指揮體系: dist(rs.map((r) => r.C)),
     };

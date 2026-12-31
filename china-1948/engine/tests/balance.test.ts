@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Game, TUNING } from '../index.ts';
-import { M0_TURNS, play, type Strategy } from '../tools/sim.ts';
+import { CC_TURNS, play, type Strategy } from '../tools/sim.ts';
 
 test('下令也花注意力點，和查證共用', () => {
   const g = new Game(3);
@@ -34,10 +34,10 @@ test('查證有用：判斷錦州危急的正確率明顯提高，估計誤差�
   assert.ok(avg('verify', (r) => r.errVerified) < 0.5 * avg('passive', (r) => r.errReport));
 });
 
-test('查證有代價：每回合空偵兩處，長春撐到最後的機會大跌', () => {
-  const held = (st: Strategy) => avg(st, (r) => (r.ccLost > M0_TURNS ? 1 : 0));
+test('查證有代價：每回合空偵兩處，長春撐過錦州失陷前的機會大跌', () => {
+  const held = (st: Strategy) => avg(st, (r) => (r.ccLost > CC_TURNS ? 1 : 0)); // 錦州失陷前
   assert.ok(held('verify') >= 0.9, '每回合查一處還付得起');
-  assert.ok(held('verifyHeavy') <= 0.3, '查兩處就要拿長春的空投來換');
+  assert.ok(held('verifyHeavy') <= 0.6, '查兩處就要拿長春的空投來換');
 });
 
 test('越級有代價：之後連帶讓其他命令更難執行', () => {

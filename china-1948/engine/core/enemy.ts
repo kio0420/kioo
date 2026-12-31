@@ -2,7 +2,7 @@
 // 敵方只讀「敵方情報」（EnemyIntel）與自己的記憶（EnemyMemory），讀不到我軍的帳面、士氣、彈藥、糧與指揮關係。
 // 這個檔案不匯入 game.ts，所以拿不到真實狀態（tests/enemy.test.ts）。
 import type { Mode } from './rules.ts';
-import { BLOCK_SIZE, ENEMY_PLAN, NE_AFTER_JZ, NODES, PLANS, type NodeId, type TheatreId } from './scenario.ts';
+import { BLOCK_SIZE, ENEMY_PLAN, NE_AFTER_JZ, NODES, PLANS, RESERVES, type NodeId, type TheatreId } from './scenario.ts';
 
 /** 敵方對我軍一支部隊所知的一切 */
 export type IntelUnit = { id: string; hq: string; node: NodeId; size: number; fort: number; next: NodeId | null };
@@ -87,15 +87,36 @@ function byTarget(intel: EnemyIntel): Force[] {
       const hostStep = host && stepOf(host);
       if (hostStep && rank(hostStep.mode) < rank(mode)) mode = hostStep.mode;
     }
-    out.push({ id: p.id, theatre: p.theatre, node: target.node, size: step.size, mode });
+    out.push({ id: p.id, theatre: p.theatre, node: target.node, size: step.size, mode, target: target.id } as Force & { target: string });
   }
-  return out;
+  // 同一地有兩支被計畫盯上的部隊：照較大那支（當地主力）的計畫打（例如第 35 軍留在北平，就跟著北平「只圍不攻」）
+  for (const f of out as (Force & { target: string })[]) {
+    const here = (out as (Force & { target: string })[]).filter((g) => g.node === f.node && g !== f);
+    const mine = intel.units.find((u) => u.id === f.target)?.size ?? 0;
+    for (const g of here) {
+      const theirs = intel.units.find((u) => u.id === g.target)?.size ?? 0;
+      if (theirs > mine && rank(g.mode) < rank(f.mode)) f.mode = g.mode;
+    }
+  }
+  return out.map(({ id, theatre, node, size, mode }) => ({ id, theatre, node, size, mode }));
 }
 
 /** 這一回合敵軍在哪、多少、多強。純函數：同樣的情報與記憶，一定得到同樣的結果。 */
 export function decideForces(intel: EnemyIntel, mem: EnemyMemory): Force[] {
   const forces = [...northeast(intel, mem), ...byTarget(intel)];
   for (const [n, size] of Object.entries(mem.blocks)) forces.push({ id: `BLK-${n}`, theatre: NODES[n].theatre, node: n, size, mode: 'p' });
+  // 條件 5（19.3，v0.5）：徐蚌與平津的預備隊掃蕩計畫沒圍住的小股守軍（敵方估計不到預備隊一半的據點）
+  const sweepFrom: Record<string, number | null> = { HH: 22, PJ: intel.arrival };
+  for (const th of ['HH', 'PJ'] as TheatreId[]) {
+    const from = sweepFrom[th];
+    const reserve = RESERVES[th] - (mem.damage[`SWEEP-${th}`] ?? 0); // 掃蕩用的是二線部隊，不和阻擊共用預備隊（設定值）
+    if (from === null || from === undefined || intel.turn < from || reserve <= 0) continue;
+    const covered = new Set(forces.filter((f) => f.mode !== 'p').map((f) => f.node));
+    const byNode = new Map<NodeId, number>();
+    for (const u of intel.units) if (NODES[u.node].theatre === th && !covered.has(u.node)) byNode.set(u.node, (byNode.get(u.node) ?? 0) + u.size);
+    const target = [...byNode].filter(([, size]) => size <= reserve / 2).sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : 1))[0];
+    if (target) forces.push({ id: `SWEEP-${th}`, theatre: th, node: target[0], size: reserve + (mem.damage[`SWEEP-${th}`] ?? 0), mode: 'a' });
+  }
   for (const f of forces) f.size = Math.max(0, f.size - (mem.damage[f.id] ?? 0));
   const seen = (n: NodeId) => intel.units.filter((u) => u.node === n);
   // 條件 2（19.3）：目標當地我軍（敵方估計）超過敵軍兩倍，從同戰場另一個目標抽 3 萬

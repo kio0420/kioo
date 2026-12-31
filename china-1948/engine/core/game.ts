@@ -661,6 +661,8 @@ export class Referee {
       const fell = Object.values(s.units).some((u) => u.lost && u.lostTurn === t && u.node === n && u.fate !== 'out');
       if (!had || fell || this.unitsAt(n).length || s.abandoned.some((x) => x.node === n)) continue;
       s.abandoned.push({ node: n, turn: t });
+      if (n === 'JZ' && !s.jzLostTurn) s.jzLostTurn = t; // 敵方照錦州失陷之後的計畫走（19.2）
+      if (n === 'TJ' && !s.tjLostTurn) s.tjLostTurn = t;
       s.inflation = round2(s.inflation + 0.1);
       for (const u of this.alive()) if (this.theatreOf(u.node) === this.theatreOf(n)) u.morale = Math.max(0.5, u.morale - 0.03);
       s.events.push({ turn: t, text: `國軍撤出${NODES[n].name}`, sources: [] });

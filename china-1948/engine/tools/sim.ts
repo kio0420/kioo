@@ -16,6 +16,8 @@ export const TUNING_V02: Tuning = {
 
 /** 東北的指標只算到第 17 回合（M0 的範圍），才能和 REVIEW-T05 比 */
 export const M0_TURNS = 17;
+/** 長春看到第 12 回合（錦州失陷前）：v0.5 起錦州失陷後長春成為孤城，空投也撐不久（RULES 20.2） */
+export const CC_TURNS = 12;
 
 const BANDS: [RegExp, number][] = [[/敵軍無/, 0], [/少於3萬/, 1.5], [/3–8萬/, 5.5], [/8–15萬/, 11.5], [/15萬以上/, 20]];
 
@@ -105,7 +107,7 @@ export function summary(games: number, tuning: Tuning = TUNING) {
       錦州失陷回合: avg((r) => r.jzLost),
       塔山進攻平均E: r2(rs.flatMap((r) => r.attackE).reduce((x, e) => x + e, 0) / Math.max(1, rs.flatMap((r) => r.attackE).length)),
       塔山真的進攻: r2(rs.flatMap((r) => r.attackE).filter((e) => e >= 0.5).length / Math.max(1, rs.flatMap((r) => r.attackE).length)),
-      長春撐到第17回合: avg((r) => (r.ccLost > M0_TURNS ? 1 : 0)),
+      長春撐過第12回合: avg((r) => (r.ccLost > CC_TURNS ? 1 : 0)),
       保存兵力萬: avg((r) => r.kept),
       報告誤差萬: avg((r) => r.errReport),
       查證後誤差萬: avg((r) => r.errVerified),
