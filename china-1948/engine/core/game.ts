@@ -8,7 +8,7 @@ import {
   round2, situationLevel, type Band, type Bias, type Mode,
 } from './rules.ts';
 import {
-  AIRFIELDS, CONCERNS, CUT_FROM, DEFECTION, EDGES, EVAC, FIELD_HQ, HQS, LAST_TURN, NODES, RESERVES, SNOW, TUNING, UNITS,
+  AIRFIELDS, CITIES, CONCERNS, CUT_FROM, HISTORY, DEFECTION, EDGES, EVAC, FIELD_HQ, HQS, LAST_TURN, NODES, RESERVES, SNOW, TUNING, UNITS,
   THEATRE_START, arrivalTurn, type HqDef, type NodeId, type TheatreId, type Tuning,
 } from './scenario.ts';
 import type { EnemyMemory } from './enemy.ts';
@@ -30,9 +30,11 @@ type Unit = {
   id: string; name: string; hq: string; node: NodeId; paper: number; k: number; actual: number; morale: number;
   ammo: number; ammoMax: number; food: number; fort: number; lost: boolean; lostTurn: number; fate: Fate | null; mergedInto: string | null;
   lostActual: number; ammoOut: boolean; air: boolean; turnLoss: number; ammoUsed: number; combat: Mode | null; attacked: boolean; appears: number;
+  /** 開局所在的戰場（結算用）；分出去的部隊照母部隊 */
+  home: TheatreId; start: number;
 };
 type Hq = HqDef & { trust: number; inspect: number; direct: number; base: number; lastSent: number };
-type Move = { order: string; unit: string; route: NodeId[]; attack: NodeId | null; sea: number; land: NodeId | null; startTurn: number; feint: boolean };
+type Move = { order: string; unit: string; route: NodeId[]; attack: NodeId | null; sea: number; land: NodeId | null; startTurn: number; feint: boolean; loaded?: boolean };
 export type OrderKind = 'move' | 'attack' | 'hold' | 'sea' | 'airlift' | 'evac';
 export type OrderInput = { unit: string; kind: OrderKind; to?: NodeId; amount?: number; direct?: boolean };
 type PendingOrder = OrderInput & { id: string; judgeTurn: number; standing?: string };
@@ -53,7 +55,7 @@ export type Truth = {
   leak: { level: '低' | '中' | '高'; p: number }; C: number; inflation: number;
   civil: number; civilIdle: number; civilMeasure: boolean;
   enemy: EnemyMemory; forces: Force[]; turnDamage: Record<string, number>; besieged: Record<number, NodeId[]>;
-  jzLostTurn: number; neEnd: number; tjLostTurn: number;
+  jzLostTurn: number; neEnd: number; tjLostTurn: number; stormed: { node: NodeId; turn: number }[]; abandoned: { node: NodeId; turn: number }[];
   queue: ArchiveReport[]; reports: ArchiveReport[]; delivered: ArchiveReport[]; inbox: ArchiveReport[]; superseded: string[]; quiet: string[];
   orders: OrderRecord[]; pending: PendingOrder[]; moves: Move[]; seq: number; standingDone: string[];
   airlifts: { unit: string; amount: number; turn: number; to: NodeId }[];
@@ -112,7 +114,7 @@ export class Referee {
       units[u.id] = {
         id: u.id, name: u.name, hq: u.hq, node: u.node, paper: u.paper, k, actual: u.paper / k, morale: u.morale, ammo: u.ammo, ammoMax: u.ammo,
         food: u.food, fort: u.fort, lost: false, lostTurn: 0, fate: null, mergedInto: null, lostActual: 0, ammoOut: false, air: false,
-        turnLoss: 0, ammoUsed: 0, combat: null, attacked: false, appears: u.appears ?? 1,
+        turnLoss: 0, ammoUsed: 0, combat: null, attacked: false, appears: u.appears ?? 1, home: NODES[u.node].theatre, start: u.paper / k,
       };
     }
     const hqs: Record<string, Hq> = {};
@@ -120,7 +122,7 @@ export class Referee {
     this.s = {
       seed, turn: 1, units, hqs, leak: leakOf(this.rng.d20()), C: 1, inflation: 1, civil: 1, civilIdle: 0, civilMeasure: false,
       enemy: { damage: {}, blocks: {}, reserve: { ...RESERVES }, jzDelay: false, jxReinforced: false }, forces: [], turnDamage: {}, besieged: {},
-      jzLostTurn: 0, neEnd: 0, tjLostTurn: 0,
+      jzLostTurn: 0, neEnd: 0, tjLostTurn: 0, stormed: [], abandoned: [],
       queue: [], reports: [], delivered: [], inbox: [], superseded: [], quiet: [], orders: [], pending: [], moves: [], seq: 0, standingDone: [], airlifts: [],
       hist: {}, enemySnap: { 0: {} }, ownSnap: { 0: Object.values(units).filter((u) => u.appears <= 1).map((u) => u.node) },
       snapshots: [], notices: [], pendingNotices: [], events: [],
@@ -379,7 +381,7 @@ export class Referee {
     const late = band === '部分' && o.kind !== 'attack' ? 1 : 0;
     const share = band === '變更' || (band === '部分' && o.kind === 'attack') ? 0.5 : 1;
     if (o.kind === 'airlift') { s.airlifts.push({ unit: o.unit, amount: amount * share, turn: s.turn + late, to: o.to ?? 'JZ' }); return; }
-    const det = this.detach(u, (o.kind === 'evac' ? Math.min(EVAC.perOrder, amount) : amount) * share);
+    const det = this.detach(u, (o.kind === 'evac' ? Math.min(EVAC.perPort, amount) : amount) * share);
     if (o.kind === 'evac') { s.moves.push({ order: o.id, unit: det.id, route: ['OUT'], attack: null, sea: EVAC.turns, land: null, startTurn: s.turn + 1 + late, feint: false }); return; }
     if (o.kind === 'sea') {
       // M0：塘沽出發、沒寫目的地，就在葫蘆島登陸再往錦西
@@ -402,7 +404,7 @@ export class Referee {
     const s = this.s;
     const f = amount / u.actual;
     const id = `${u.id}-${++s.seq}`;
-    const d: Unit = { ...u, id, actual: amount, paper: u.paper * f, ammo: u.ammo * f, ammoMax: u.ammoMax * f, air: false, turnLoss: 0, ammoUsed: 0, combat: null, attacked: false };
+    const d: Unit = { ...u, id, start: 0, actual: amount, paper: u.paper * f, ammo: u.ammo * f, ammoMax: u.ammoMax * f, air: false, turnLoss: 0, ammoUsed: 0, combat: null, attacked: false };
     u.actual -= amount; u.paper -= d.paper; u.ammo -= d.ammo; u.ammoMax -= d.ammoMax;
     if (u.hq === 'SY') {
       d.hq = 'XJ';
@@ -502,10 +504,17 @@ export class Referee {
 
   private runMoves(t: number): void {
     const s = this.s;
+    const shipped: Record<NodeId, number> = {};
     for (const m of s.moves.filter((x) => x.startTurn <= t && (x.route.length || x.sea))) {
       const u = s.units[m.unit];
       if (!u || u.lost) { m.route = []; m.sea = 0; continue; }
       if (m.sea) {
+        // 17.2：撤出每回合每港最多 3 萬人，裝不下的排下一回合
+        if (m.route[0] === 'OUT' && !m.loaded) {
+          const used = (shipped[u.node] ?? 0);
+          if (used > 0 && used + u.actual > EVAC.perPort + 1e-9) continue;
+          shipped[u.node] = used + u.actual; m.loaded = true;
+        }
         m.sea--;
         if (m.sea > 0) continue;
         if (m.route[0] === 'OUT') { this.leave(u, t, 'out'); m.route = []; continue; }
@@ -611,7 +620,7 @@ export class Referee {
         u.ammo = Math.max(0, u.ammo - need); u.ammoUsed += need;
         if (mode === 'f' || mode === 'a') u.morale = Math.max(0.5, u.morale - 0.05);
       }
-      if (mode === 'a' && chk && this.rng.d20() <= chk) { for (const u of here) this.fall(u, t); continue; }
+      if (mode === 'a' && chk && this.rng.d20() <= chk) { for (const u of here) this.fall(u, t); if (CITIES.includes(n)) this.s.stormed.push({ node: n, turn: t }); continue; }
       for (const u of here) if (u.ammo <= 0 && (mode === 'f' || mode === 'a')) u.ammoOut = true;
     }
   }
@@ -646,6 +655,16 @@ export class Referee {
       s.inflation = round2(s.inflation + 0.1);
       s.events.push({ turn: t, text: '北平守軍出城接受改編（中共稱「北平和平解放」，中華民國方有「局部和平」「北平易幟」「投共」等說法）', sources: ['C-PJ-038', 'C-PJ-040', 'C-PJ-151', 'C-PJ-152'] });
     }
+    // 20 節（v0.5）：自己撤出有平民的城市，和失陷一樣影響通膨，該戰場士氣 −0.03
+    for (const n of CITIES) {
+      const had = (s.ownSnap[t - 1] ?? []).includes(n);
+      const fell = Object.values(s.units).some((u) => u.lost && u.lostTurn === t && u.node === n && u.fate !== 'out');
+      if (!had || fell || this.unitsAt(n).length || s.abandoned.some((x) => x.node === n)) continue;
+      s.abandoned.push({ node: n, turn: t });
+      s.inflation = round2(s.inflation + 0.1);
+      for (const u of this.alive()) if (this.theatreOf(u.node) === this.theatreOf(n)) u.morale = Math.max(0.5, u.morale - 0.03);
+      s.events.push({ turn: t, text: `國軍撤出${NODES[n].name}`, sources: [] });
+    }
     if (!s.neEnd && (s.units.SY.lost || !this.unitsAt('SY').length)) s.neEnd = t;
     for (const e of s.events.filter((x) => x.turn === t)) s.pendingNotices.push({ turn: t + 1, text: e.text });
   }
@@ -660,7 +679,10 @@ export class Referee {
     if (s.civilMeasure) s.civilIdle = 0;
     else if (++s.civilIdle >= 2) { s.civil = Math.min(2, s.civil + 1); s.civilIdle = 0; }
     const cc = s.units.CC;
-    if (!cc.lost && cc.morale <= 0.6 && cc.food <= 0 && s.jzLostTurn && this.rng.d20() <= 10) {
+    // 20 節（v0.5）：錦州失陷後長春成為孤城，士氣每回合 −0.05；三回合後，糧食空投也撐不住（C-TL-061、C-TL-062）
+    if (!cc.lost && s.jzLostTurn) cc.morale = Math.max(0.5, cc.morale - 0.05);
+    const starving = cc.food <= 0 || (s.jzLostTurn > 0 && t >= s.jzLostTurn + 3);
+    if (!cc.lost && cc.morale <= 0.6 && starving && s.jzLostTurn && this.rng.d20() <= 10) {
       this.leave(cc, t, 'collapse'); // 孤城瓦解；稱呼並列見 RULES 第 9 節
     }
     for (const u of this.alive()) {
@@ -761,15 +783,31 @@ export class Referee {
     }
   }
 
-  /** 第 20 節：結算（M1 暫定，T12 定案） */
+  /** 第 20 節：結算三件事（保存有生力量、平民、留給下一階段），與史實並列（T12） */
   ending() {
     const s = this.s;
     const units = Object.values(s.units).filter((u) => u.lostTurn !== -1);
+    const all = Object.values(s.units);
     const fates: Record<string, number> = {};
     for (const u of units) if (u.fate) fates[u.fate] = round2((fates[u.fate] ?? 0) + u.lostActual);
+    const theatres = (['NE', 'HH', 'PJ'] as TheatreId[]).map((id) => {
+      const start = all.filter((u) => u.home === id).reduce((a, u) => a + u.start, 0);
+      const kept = units.filter((u) => u.home === id && !u.lost).reduce((a, u) => a + u.actual, 0);
+      const out = units.filter((u) => u.home === id && u.fate === 'out').reduce((a, u) => a + u.lostActual, 0);
+      return { id, start: round2(start), kept: round2(kept), evacuated: round2(out), lost: round2(start - kept - out), history: HISTORY.losses[id] };
+    });
+    const sieged: Record<string, number> = {};
+    for (const [t, list] of Object.entries(s.besieged)) for (const n of list) {
+      if (!CITIES.includes(n)) continue;
+      const held = s.snapshots.find((x) => x.turn === Number(t))?.units.some((u) => u.node === n && !u.lost) ?? false;
+      if (held) sieged[n] = (sieged[n] ?? 0) + 1;
+    }
+    const ports = Object.keys(NODES).filter((n) => NODES[n].port && this.unitsAt(n).length);
     return {
-      kept: round2(units.filter((u) => !u.lost).reduce((a, u) => a + u.actual, 0)), evacuated: fates.out ?? 0, fates, civil: CIVIL[s.civil],
-      peiping: s.units.BP.fate, tianjin: s.units.TJ.fate, neEnd: s.neEnd, arrival: this.arrival(), events: s.events,
+      kept: round2(units.filter((u) => !u.lost).reduce((a, u) => a + u.actual, 0)), evacuated: fates.out ?? 0, fates, theatres,
+      civil: CIVIL[s.civil], siegeTurns: sieged, stormed: s.stormed.map((x) => ({ ...x, name: NODES[x.node].name })),
+      abandoned: s.abandoned.map((x) => ({ ...x, name: NODES[x.node].name })), ports,
+      peiping: s.units.BP.fate, tianjin: s.units.TJ.fate, neEnd: s.neEnd, arrival: this.arrival(), events: s.events, history: HISTORY,
     };
   }
 }
