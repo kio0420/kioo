@@ -2,6 +2,8 @@
 import { MAP, TUNING, type Game, type HuntChannel, type NodeId, type OrderInput, type PlayerReport } from '../engine/index.ts';
 import { ownByNode, projector, theatreBox, VIEW } from './map.ts';
 import { paperOf, parseSave, replay, Session, type Action, type Marker } from './session.ts';
+import outcomes from '../content/outcomes.json' with { type: 'json' };
+import encyclopedia from '../content/encyclopedia.json' with { type: 'json' };
 
 const KEY = 'china-1948-save';
 const SVG = 'http://www.w3.org/2000/svg';
@@ -25,7 +27,7 @@ const newSeed = (): number => crypto.getRandomValues(new Uint32Array(1))[0] & 0x
 let session: Session;
 let read = new Set<string>();
 let filed = new Set<string>();
-type Tab = 'reports' | 'map' | 'actions' | 'commands' | 'archive';
+type Tab = 'reports' | 'map' | 'actions' | 'commands' | 'encyclopedia' | 'archive';
 let tab: Tab = 'reports';
 let dossier = false;
 let selNode: NodeId | null = null;
@@ -64,6 +66,7 @@ const THEATRE = Object.fromEntries(MAP.theatres.map((t) => [t.id, t]));
 const project = projector(MAP.nodes);
 const BIAS: Record<string, string> = { honest: '誠實', optimistic: '粉飾', alarmist: '恐慌' };
 const FATE: Record<string, string> = { fallen: '失陷', merged: '併入他部', out: '撤出戰場', defected: '脫離國軍', reorg: '接受改編', collapse: '孤城瓦解' };
+const STRATEGY: Record<string, string> = { report: '照戰報下令', verify: '加上查證', leap: '越級指揮', withdraw: '早撤' };
 const KINDS: [OrderInput['kind'], string][] = [['move', '移動'], ['attack', '出擊'], ['hold', '固守'], ['sea', '海運（港口到港口）'], ['airlift', '空運（機場）'], ['evac', '撤出戰場（港口）']];
 const VERIFY: [string, string, ('node' | 'hq' | 'chan')[]][] = [
   ['recon', '空中偵察（1 查證點＋1 空軍點）', ['node']],
@@ -327,6 +330,34 @@ function commandsPanel(): HTMLElement {
         c.standing ? h('dt', {}, '沒有命令時') : null, c.standing ? h('dd', {}, c.standing) : null)))));
 }
 
+// ---------- 百科（T13）：只根據 research/ 的史料說法，爭議並列，不下定論 ----------
+const STANCE: Record<string, string> = { roc: '中華民國方', prc: '中共方', third_party: '第三方' };
+const KIND: [string, string][] = [['battle', '戰役'], ['topic', '主題'], ['person', '人物'], ['place', '地點']];
+let encQuery = '';
+function encyclopediaPanel(): HTMLElement {
+  const q = encQuery.trim();
+  const entries = encyclopedia.entries.filter((e) => !q || e.title.includes(q) || e.summary.some((x) => x.text.includes(q)) || e.views.some((v) => v.question.includes(q) || v.positions.some((p) => p.text.includes(q))));
+  const cite = (ids: string[]) => h('span', { class: 'cite' }, `（${ids.join('、')}）`);
+  const entry = (e: (typeof encyclopedia.entries)[number]) => h('details', { class: 'enc-entry', id: `enc-${e.id}` },
+    h('summary', {}, e.title),
+    e.summary.length ? h('ul', { class: 'enc-summary' }, ...e.summary.map((x) => h('li', {}, x.text, cite(x.claims)))) : null,
+    ...e.views.map((v) => h('section', { class: 'enc-view' },
+      h('h4', {}, v.question),
+      'one_sided' in v && v.one_sided ? h('p', { class: 'hint' }, '目前找到的來源都屬同一方。') : null,
+      h('ul', { class: 'enc-positions' }, ...v.positions.map((p) => h('li', { class: `stance-${p.stance}` },
+        h('span', { class: 'stance' }, STANCE[p.stance] ?? p.stance), p.text, cite(p.claims)))))));
+  return h('div', {},
+    h('h2', {}, '百科'),
+    h('p', { class: 'hint' }, '這裡的每一句都對應 research/ 裡的一筆史料說法（括號裡是編號）。說法不一致的地方全部並列，不判斷誰對。'),
+    h('label', { class: 'field' }, h('span', {}, '搜尋'),
+      h('input', { type: 'search', id: 'enc-search', 'data-key': 'enc-search', value: encQuery, oninput: (ev) => { encQuery = (ev.target as HTMLInputElement).value; render(); } })),
+    ...KIND.map(([k, label]) => {
+      const list = entries.filter((e) => e.kind === k);
+      return list.length ? h('section', {}, h('h3', {}, label), ...list.map(entry)) : null;
+    }),
+    entries.length ? null : h('p', { class: 'empty' }, '沒有符合的條目。'));
+}
+
 // ---------- 真實檔案 ----------
 function archivePanel(): HTMLElement {
   const a = session.game.archive();
@@ -344,13 +375,45 @@ function archivePanel(): HTMLElement {
     return h('p', { class: 'truth' }, `真實狀態（第 ${st.turn} 回合末）：帳面 ${sum((u) => u.paper)} 萬，實際 ${sum((u) => u.actual)} 萬；所在地敵軍 ${enemy} 萬。`);
   };
   const reports = a.reports.filter((r) => r.sent_turn === archiveTurn);
+  const preserved = Math.round((e.kept + e.evacuated) * 10) / 10;
+  // 這局在 1,000 局模擬中的位置（RULES 20 節）：說明，不是評分
+  const dist = Object.entries(outcomes.strategies).map(([k, v]) => {
+    const below = v.preserved.filter((x) => x < preserved).length / v.preserved.length;
+    return `「${STRATEGY[k] ?? k}」的 ${Math.round(below * 100)}%`;
+  });
+  const nodeName = (id: string) => MAP.nodes.find((n) => n.id === id)?.name ?? id;
+  const cityRows = e.history.cities.map((c) => {
+    const st2 = e.stormed.find((x) => x.node === c.node); const ab = e.abandoned.find((x) => x.node === c.node);
+    const mine = st2 ? `第 ${st2.turn} 回合被強攻攻破` : ab ? `第 ${ab.turn} 回合國軍撤出` : a.states.at(-1)?.units.some((u) => u.node === c.node && !u.lost) ? '結束時仍在國軍手中' : '失陷（未經強攻）';
+    const sieged = e.siegeTurns[c.node] ?? 0;
+    return h('tr', {}, h('th', { scope: 'row' }, nodeName(c.node)), h('td', {}, `${mine}；被圍 ${sieged} 回合`), h('td', {}, `${c.text}（出處 ${c.sources.join('、')}）`));
+  });
   return h('div', {},
     h('h2', {}, '真實檔案'),
     h('p', { class: 'hint' }, '推演結束。這裡是裁判手上的真實狀態。戰報仍是遊戲虛構的文字，不是史料。'),
     h('h3', {}, '結算'),
+    h('p', { class: 'hint' }, '結算不給分數，只把這局和史實並列。史實數字是各方常見的估計，口徑和遊戲的兵力不同，只供對照。'),
+    h('h4', {}, '一、保存的有生力量'),
+    h('p', {}, `仍在地圖上 ${e.kept} 萬，撤出 ${e.evacuated} 萬，合計 ${preserved} 萬。`),
+    h('p', { class: 'hint' }, `在 1,000 局模擬裡，這比 ${dist.join('、')}的局數多。`),
+    h('div', { class: 'table-wrap' }, h('table', { class: 'ending-table' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '戰場'), h('th', { scope: 'col' }, '開局'), h('th', { scope: 'col' }, '仍在'), h('th', { scope: 'col' }, '撤出'), h('th', { scope: 'col' }, '損失'), h('th', { scope: 'col' }, '史實損失估計'))),
+      h('tbody', {}, ...e.theatres.map((t) => {
+        const th = MAP.theatres.find((x) => x.id === t.id);
+        return h('tr', {}, h('th', { scope: 'row' }, `${th?.name ?? t.id}（${th?.names ?? ''}）`), h('td', {}, `${t.start} 萬`), h('td', {}, `${t.kept} 萬`), h('td', {}, `${t.evacuated} 萬`), h('td', {}, `${t.lost} 萬`),
+          h('td', {}, `約 ${t.history.value} 萬（出處 ${t.history.sources.join('、')}）`));
+      })))),
+    h('h4', {}, '二、平民'),
+    h('p', {}, `長春平民：${e.civil}`),
+    h('div', { class: 'table-wrap' }, h('table', { class: 'ending-table' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '城市'), h('th', { scope: 'col' }, '這一局'), h('th', { scope: 'col' }, '史實'))),
+      h('tbody', {}, ...cityRows))),
+    h('h4', {}, '三、留給下一階段的'),
+    h('p', {}, Object.keys(e.byPort).length ? `撤出：${Object.entries(e.byPort).map(([k, v]) => `${k} ${v} 萬`).join('、')}。` : '沒有部隊撤出。'),
+    h('p', {}, `結束時仍在國軍手中的港口：${e.ports.length ? e.ports.join('、') : '沒有'}。`),
+    h('p', { class: 'hint' }, `史實：${e.history.evacuated.map((x) => `${x.text}（出處 ${x.sources.join('、')}）`).join('；')}。`),
+    h('h4', {}, '其他'),
     h('dl', { class: 'ending' },
-      h('dt', {}, '保存的有生力量'), h('dd', {}, `${e.kept} 萬`),
-      h('dt', {}, '撤出戰場'), h('dd', {}, `${e.evacuated} 萬`),
       h('dt', {}, '各種結局的兵力'), h('dd', {}, fates),
       h('dt', {}, '長春平民'), h('dd', {}, e.civil),
       h('dt', {}, '北平守軍'), h('dd', {}, e.peiping ? FATE[e.peiping] ?? e.peiping : '仍在原地'),
@@ -380,7 +443,7 @@ function archivePanel(): HTMLElement {
 function render(): void {
   const focusKey = (document.activeElement as HTMLElement | null)?.dataset?.key;
   const v = session.game.view();
-  const tabs: [Tab, string][] = [['reports', '戰報'], ['map', '地圖'], ['actions', '行動'], ['commands', '指揮系統']];
+  const tabs: [Tab, string][] = [['reports', '戰報'], ['map', '地圖'], ['actions', '行動'], ['commands', '指揮系統'], ['encyclopedia', '百科']];
   if (v.over) tabs.push(['archive', '真實檔案']);
   if (!tabs.some(([t]) => t === tab)) tab = 'reports';
   const panel = (id: Tab, body: HTMLElement) => h('section', { id: `panel-${id}`, class: `panel${tab === id ? ' active' : ''}`, role: 'tabpanel', 'aria-labelledby': `tab-${id}` }, body);
@@ -419,7 +482,8 @@ function render(): void {
         v.over ? panel('archive', archivePanel()) : null,
         panel('map', mapPanel(v.markers, v.forces, v.over)),
         panel('actions', actionsPanel(v)),
-        panel('commands', commandsPanel()))));
+        panel('commands', commandsPanel()),
+        panel('encyclopedia', encyclopediaPanel()))));
   if (focusKey) (app.querySelector(`[data-key="${CSS.escape(focusKey)}"]`) as HTMLElement | null)?.focus();
 }
 

@@ -805,10 +805,12 @@ export class Referee {
       if (held) sieged[n] = (sieged[n] ?? 0) + 1;
     }
     const ports = Object.keys(NODES).filter((n) => NODES[n].port && this.unitsAt(n).length);
+    const byPort: Record<string, number> = {};
+    for (const u of units) if (u.fate === 'out') byPort[NODES[u.node].name] = round2((byPort[NODES[u.node].name] ?? 0) + u.lostActual);
     return {
       kept: round2(units.filter((u) => !u.lost).reduce((a, u) => a + u.actual, 0)), evacuated: fates.out ?? 0, fates, theatres,
       civil: CIVIL[s.civil], siegeTurns: sieged, stormed: s.stormed.map((x) => ({ ...x, name: NODES[x.node].name })),
-      abandoned: s.abandoned.map((x) => ({ ...x, name: NODES[x.node].name })), ports,
+      abandoned: s.abandoned.map((x) => ({ ...x, name: NODES[x.node].name })), ports: ports.map((n) => NODES[n].name), byPort,
       peiping: s.units.BP.fate, tianjin: s.units.TJ.fate, neEnd: s.neEnd, arrival: this.arrival(), events: s.events, history: HISTORY,
     };
   }
