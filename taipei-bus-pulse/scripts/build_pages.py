@@ -137,9 +137,10 @@ MAIN_FILES = (*GAMMA_FILES, *MAP_PAGE_FILES, "nav.js")
 BETA_FILES = (*MAIN_FILES, *BETA_TESTING)
 ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; all copies share it
 GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
-# The planner's slow times (gamma 2026-12-18, beta 2026-12-23) and the headways behind 路線健檢,
-# 表定和實際班距 and 實際平均等車時間 (beta 2026-12-23).
-BETA_ANALYSIS = ("trip-range.json", "headway.json")
+# The planner's slow times (gamma 2026-12-18, beta 2026-12-23), the headways behind 路線健檢,
+# 表定和實際班距 and 實際平均等車時間 (beta 2026-12-23), and the daily summaries with weather
+# (daily-weather.json, from tbp-daily).
+BETA_ANALYSIS = ("trip-range.json", "headway.json", "daily-weather.json")
 GAMMA_ONLY_ANALYSIS: tuple[str, ...] = ()
 # The plain-language summary written by a local model (scripts/llm_summary.py), committed by
 # hand; the page shows nothing when it is not there.

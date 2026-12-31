@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
-      actions: read # read tbp-sample.yml's history and the previous archive
+      actions: write # read tbp-sample.yml's history and previous archive; trigger deploy.yml on main
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
@@ -57,3 +57,8 @@ jobs:
           path: taipei-bus-pulse/daily-archive
           retention-days: 90
           if-no-files-found: error
+      - name: Publish the updated daily summaries
+        if: steps.run.outputs.ran == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" -f ref=main

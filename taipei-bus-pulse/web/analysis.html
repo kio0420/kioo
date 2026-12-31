@@ -9,7 +9,7 @@
 <meta name="description" content="雙北公車資料分析：單一路線健檢、自己推算的到站預估和官方預估比較、預估誤差的來源、串車從哪一站開始。" />
 <title>資料分析 · 臺北公車脈動</title>
 <link rel="stylesheet" href="./stats.css?v=20261217" />
-<link rel="stylesheet" href="./analysis.css?v=20261223b" />
+<link rel="stylesheet" href="./analysis.css?v=20261231" />
 </head>
 <body>
 <!-- Icons: Tabler Icons 3.59.0 (MIT License, Copyright (c) 2020-2026 Paweł Kuna), same set as /ui-reference/kit/ -->
@@ -31,6 +31,7 @@
 <nav class="sections" aria-label="分析分頁">
   <div class="wrap">
     <a href="#route">路線健檢</a>
+    <a href="#daily">每日摘要與天氣</a>
     <a href="#own">自己的到站預估</a>
     <a href="#error">預估為什麼不準</a>
     <a href="#bunching">串車從哪裡開始</a>
@@ -52,6 +53,32 @@
       <datalist id="rc-list"></datalist>
     </div>
     <div id="rc-body" aria-live="polite"></div>
+  </section>
+
+  <section id="daily">
+    <h2>每日摘要與天氣</h2>
+    <p id="dw-rule" class="muted">長期保存每天的公車摘要，並對照臺北（臺北車站）與新北（板橋車站）的降雨量與氣溫。</p>
+    <div class="filters dw-filters">
+      <span class="muted">城市</span>
+      <div class="seg" id="dw-city" role="group" aria-label="城市"></div>
+      <span class="muted">時段</span>
+      <div class="seg" id="dw-period" role="group" aria-label="時段"></div>
+      <span class="muted">指標</span>
+      <div class="seg" id="dw-metric" role="group" aria-label="指標"></div>
+    </div>
+    <div id="dw-kpis" class="kpis"></div>
+    <figure class="card chart gap-top">
+      <figcaption id="dw-chart-cap">每日趨勢與降雨量、氣溫</figcaption>
+      <div id="dw-chart"></div>
+      <div class="legend-row">
+        <span><i class="b-own"></i><em id="dw-leg-metric">公車指標</em></span>
+        <span><i class="b-rain"></i>時段降雨量（mm）</span>
+        <span><i class="b-temp"></i>時段平均氣溫（°C）</span>
+        <span><i class="b-wknd"></i>假日</span>
+      </div>
+    </figure>
+    <h3>每日摘要明細</h3>
+    <div id="dw-table" class="tbl-wrap"></div>
   </section>
 
   <section id="own">
