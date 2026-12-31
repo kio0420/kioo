@@ -10,7 +10,7 @@ const plain = { map: null, alpha: 70, compare: null, story: null, step: 0 };
 
 describe('資料載入', () => {
   it('每個線段都有幾何、所屬路線、中文名稱與政策檔案', () => {
-    expect(segments).toHaveLength(321);
+    expect(segments).toHaveLength(400);
     for (const s of segments) {
       expect(s.coords.length, s.id).toBeGreaterThan(1);
       expect(LINES.map((l) => l.id)).toContain(s.line_id);
@@ -49,9 +49,17 @@ describe('里程', () => {
       expect(Math.abs(rows.get(year)! / official - 1), String(year)).toBeLessThan(0.03);
     }
   });
+  it('糖鐵客運里程與官方統計相差 10% 以內', () => {
+    // S1330 表2-1；差異來源與 1959、1960 年見 docs/DATA_GAPS.md
+    const rows = new Map(yearlyKm(segments).map((r) => [r.year, r.sugar]));
+    for (const [year, official] of [[1916, 413.7], [1930, 519.1], [1940, 498.5], [1954, 681.4], [1961, 573.2], [1967, 525.9]] as const) {
+      expect(Math.abs(rows.get(year)! / official - 1), String(year)).toBeLessThan(0.1);
+    }
+    expect([rows.get(1908), rows.get(1982)]).toEqual([0, 0]);
+  });
   it('分運具加總等於合計，高鐵與捷運從通車年開始', () => {
     const rows = new Map(yearlyKm(segments).map((r) => [r.year, r]));
-    for (const r of rows.values()) expect(r.rail + r.hsr + r.metro).toBeCloseTo(r.km, 6);
+    for (const r of rows.values()) expect(r.rail + r.sugar + r.hsr + r.metro).toBeCloseTo(r.km, 6);
     expect([rows.get(1995)!.metro, rows.get(2006)!.hsr]).toEqual([0, 0]);
     expect(rows.get(2016)!.hsr).toBeGreaterThan(rows.get(2007)!.hsr);
   });
@@ -123,7 +131,7 @@ describe('主題故事', () => {
   const parse = (hash: string) => parseHash(hash, segments, stories);
 
   it('每一段指到的路線、路段與引用來源都存在', () => {
-    expect(stories).toHaveLength(5);
+    expect(stories).toHaveLength(6);
     for (const story of stories) for (const step of story.steps) {
       const to = stepView(step, segments);
       expect(LINES.map((l) => l.id), `${story.id} ${step.heading}`).toContain(to.line);

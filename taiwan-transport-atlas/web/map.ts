@@ -58,11 +58,11 @@ function style(basemap: Basemap, data: Features): StyleSpecification {
     layout: { 'line-join': 'round', 'line-cap': round ? 'round' : 'butt', 'line-sort-key': ['match', ['get', 'mode'], 'road', 0, 1] },
     paint,
   });
-  // 顏色分運具；高鐵另加白心雙線、捷運與公路較細，不單靠顏色
-  const modeColor = ['match', ['get', 'mode'], 'metro', color('metro'), 'road', color('road'), color('rail')];
+  // 顏色分運具；高鐵另加白心雙線、捷運、糖鐵與公路較細，不單靠顏色
+  const modeColor = ['match', ['get', 'mode'], 'metro', color('metro'), 'sugar', color('sugar'), 'road', color('road'), color('rail')];
   const isHsr = ['==', ['get', 'mode'], 'hsr'];
   const lineWidth = (['interpolate', ['linear'], ['zoom'], ...[[6, 0.7], [9, 1], [14, 2]].flatMap(([z, k]) =>
-    [z, ['match', ['get', 'mode'], 'metro', 2.8 * k!, 'road', 2.2 * k!, 4 * k!]])]);
+    [z, ['match', ['get', 'mode'], 'metro', 2.8 * k!, 'sugar', 2.8 * k!, 'road', 2.2 * k!, 4 * k!]])]);
   const shown = ['any', is('operating'), is('suspended')];
   return {
     version: 8,

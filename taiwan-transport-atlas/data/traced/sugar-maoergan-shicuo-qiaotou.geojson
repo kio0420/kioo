@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"sugar-maoergan-shicuo-qiaotou","maps":[{"layer":"TM50K_1956","title":"臺灣地形圖","year":"1956","scale":50000}],"uses_official_line":false},"geometry":{"type":"LineString","coordinates":[[120.28214,23.793945],[120.2725,23.7944]]}}]}
