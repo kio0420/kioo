@@ -1,0 +1,3325 @@
+[
+ {
+  "id": "PJ-0001",
+  "name": "清代臺灣鐵路",
+  "mode": "rail",
+  "part_of": null,
+  "from": "基隆",
+  "to": "新竹",
+  "event": "opened",
+  "segment_ids": [
+   "trunk-qing-keelung-badu",
+   "trunk-qing-badu-shuifanjiao",
+   "trunk-qing-shuifanjiao-xikou",
+   "trunk-qing-xikou-dadaocheng",
+   "trunk-qing-dadaocheng-daleikeng",
+   "trunk-qing-daleikeng-taoyuan",
+   "trunk-qing-taoyuan-zhongli",
+   "trunk-qing-zhongli-yangmei",
+   "trunk-qing-yangmei-hsinchu"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 1295960,
+    "unit": "兩",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "基隆到新竹的總興建經費為官銀1,295,960兩。"
+   }
+  ],
+  "notes": [
+   {
+    "text": "繼任巡撫邵友濂以通往彰化的工程困難為由，奏請修到新竹為止，獲清廷允准。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0002",
+  "name": "縱貫線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "基隆",
+  "to": "高雄",
+  "event": "opened",
+  "segment_ids": [
+   "trunk-north-keelung-badu",
+   "trunk-north-badu-xizhi",
+   "trunk-north-xizhi-taipei",
+   "trunk-north-taipei-taoyuan",
+   "trunk-north-yangmei-hsinchu",
+   "trunk-south-takao-tainan",
+   "trunk-south-tainan-shinei",
+   "trunk-south-shinei-chiayi",
+   "trunk-south-chiayi-douliu",
+   "trunk-south-douliu-changhua",
+   "trunk-south-changhua-huludun",
+   "trunk-south-hsinchu-zhonggang",
+   "trunk-south-zhonggang-miaoli",
+   "trunk-south-miaoli-sanchahe",
+   "trunk-south-sanchahe-huludun"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 28800000,
+    "unit": "圓",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": 1899,
+    "text": "《臺灣事業公債法》核定發行3,500萬圓，其中2,880萬圓用於縱貫鐵路。另有文章寫，原提案是發行3,000萬圓鐵道公債。"
+   }
+  ],
+  "notes": [
+   {
+    "text": "最後提早一年完工，經費剩下約120餘萬圓，並用來加建淡水、鳳山兩條支線等。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0003",
+  "name": "海線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "竹南",
+  "to": "彰化",
+  "event": "opened",
+  "segment_ids": [
+   "coast-zhunan-qingshui",
+   "coast-qingshui-zhuifen",
+   "coast-zhuifen-changhua"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 10552600,
+    "unit": "圓",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": 1919,
+    "text": "1919年核定預算為1,055萬2,600圓；總建設經費為1,100多萬（來源的單位寫「元」）。"
+   },
+   {
+    "amount": 11000000,
+    "unit": "圓",
+    "approx": true,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "1919年核定預算為1,055萬2,600圓；總建設經費為1,100多萬（來源的單位寫「元」）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0004",
+  "name": "成追線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "成功",
+  "to": "追分",
+  "event": "opened",
+  "segment_ids": [
+   "coast-chenggong-zhuifen"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0005",
+  "name": "臺東線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "花蓮",
+  "to": "關山",
+  "event": "opened",
+  "segment_ids": [
+   "taitung-hualien-shoufeng",
+   "taitung-shoufeng-fenglin",
+   "taitung-fenglin-guangfu",
+   "taitung-guangfu-fuyuan",
+   "taitung-fuyuan-ruisui",
+   "taitung-ruisui-yuli",
+   "taitung-yuli-guanshan"
+  ],
+  "stages": [
+   {
+    "stage": "planned",
+    "date": "1907",
+    "precision": "year",
+    "text": "1907年，總督佐久間左馬太巡視東部後，決定優先興建花蓮港至璞石閣（今玉里）路段。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 7350000,
+    "unit": "圓",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "臺東線歷時十七年，耗資735萬日圓。"
+   },
+   {
+    "amount": 2100000,
+    "unit": "圓",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "part",
+    "year": null,
+    "text": "璞石閣至里壠段的建設經費為210萬圓；因關東大地震後日本政府財政緊縮，工期由三年延為五年。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0006",
+  "name": "臺東製糖私營鐵道",
+  "mode": "rail",
+  "part_of": null,
+  "from": "臺東",
+  "to": "關山",
+  "event": "opened",
+  "segment_ids": [
+   "taitung-guanshan-taitung"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": [
+   {
+    "text": "收購臺東至里壠私營鐵道的金額，一說95萬圓，一說948,290日圓。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0007",
+  "name": "臺東海岸線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "舊臺東站",
+  "to": "臺東海岸",
+  "event": "opened",
+  "segment_ids": [
+   "taitung-taitungjiu-taitunghaian"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0008",
+  "name": "花蓮港海岸線（南濱線）",
+  "mode": "rail",
+  "part_of": null,
+  "from": "舊花蓮站",
+  "to": "南濱",
+  "event": "opened",
+  "segment_ids": [
+   "hualien-port-hualienjiu-nanbin"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0009",
+  "name": "舊花蓮港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "舊花蓮站",
+  "to": "花蓮港",
+  "event": "opened",
+  "segment_ids": [
+   "hualien-port-hualienjiu-hualienport"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0010",
+  "name": "花蓮港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "花蓮",
+  "to": "花蓮港",
+  "event": "opened",
+  "segment_ids": [
+   "hualien-port-hualien-hualienport"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0011",
+  "name": "東線拓寬（762 改 1067 公釐）",
+  "mode": "rail",
+  "part_of": null,
+  "from": "花蓮",
+  "to": "臺東",
+  "event": "opened",
+  "segment_ids": [
+   "taitung-hualien-shoufeng-1067",
+   "taitung-shoufeng-fenglin-1067",
+   "taitung-fenglin-ruisui-1067",
+   "taitung-ruisui-sanmin-1067",
+   "taitung-sanmin-yuli-1067",
+   "taitung-yuli-guanshan-1067",
+   "taitung-guanshan-taitung-1067",
+   "taitung-taitung-taitungjiu"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0012",
+  "name": "花東線自強一號隧道改線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "瑞穗",
+  "to": "三民",
+  "event": "opened",
+  "segment_ids": [
+   "taitung-ruisui-sanmin-ziqiang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0013",
+  "name": "花東線溪口改線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "壽豐",
+  "to": "鳳林",
+  "event": "opened",
+  "segment_ids": [
+   "taitung-shoufeng-fenglin-2013"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0014",
+  "name": "花東線電氣化",
+  "mode": "rail",
+  "part_of": null,
+  "from": "花蓮",
+  "to": "臺東",
+  "event": "electrified",
+  "segment_ids": [
+   "taitung-hualien-shoufeng-1067",
+   "taitung-shoufeng-fenglin-2013",
+   "taitung-fenglin-ruisui-1067",
+   "taitung-ruisui-sanmin-ziqiang",
+   "taitung-sanmin-yuli-1067",
+   "taitung-yuli-guanshan-1067",
+   "taitung-guanshan-taitung-1067"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0015",
+  "name": "屏東線（高雄—溪州）",
+  "mode": "rail",
+  "part_of": null,
+  "from": "高雄",
+  "to": "南州（舊名溪州）",
+  "event": "opened",
+  "segment_ids": [
+   "pingtung-kaohsiung-jiuqutang",
+   "pingtung-jiuqutang-pingtung",
+   "pingtung-pingtung-chaozhou",
+   "pingtung-chaozhou-nanzhou"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": [
+   {
+    "text": "1923年通車到溪州（今南州）後，溪州以南因財政緊縮暫時中止。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0016",
+  "name": "屏東線（溪州—枋寮）",
+  "mode": "rail",
+  "part_of": null,
+  "from": "南州（舊名溪州）",
+  "to": "枋寮",
+  "event": "opened",
+  "segment_ids": [
+   "pingtung-nanzhou-linbian",
+   "pingtung-linbian-jiadong",
+   "pingtung-jiadong-fangliao"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "1936",
+    "precision": "year",
+    "text": "1936年日本帝國議會通過溪州至枋寮、溪州至東港的鐵路預算，1937年又開始施工。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 2480000,
+    "unit": "圓",
+    "approx": false,
+    "basis": "plan",
+    "scope": "wider",
+    "year": 1936,
+    "text": "1936年通過的溪州至枋寮、溪州至東港26公里鐵路預算為248萬元（兩段合計，非決算）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0017",
+  "name": "東港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "鎮安",
+  "to": "東港",
+  "event": "opened",
+  "segment_ids": [
+   "donggang-zhenan-donggang"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 2480000,
+    "unit": "圓",
+    "approx": false,
+    "basis": "plan",
+    "scope": "wider",
+    "year": 1936,
+    "text": "1936年通過的預算為248萬元，是溪州至枋寮與溪州至東港26公里的合計；東港線單獨經費查無資料。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0018",
+  "name": "高雄—屏東電氣化",
+  "mode": "rail",
+  "part_of": null,
+  "from": "高雄",
+  "to": "屏東",
+  "event": "electrified",
+  "segment_ids": [
+   "pingtung-kaohsiung-jiuqutang",
+   "pingtung-jiuqutang-pingtung"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0019",
+  "name": "高雄—屏東潮州捷運化（高架與電氣化）",
+  "mode": "rail",
+  "part_of": null,
+  "from": "屏東",
+  "to": "潮州",
+  "event": "electrified",
+  "segment_ids": [
+   "pingtung-pingtung-chaozhou"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 24565000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "unstated",
+    "year": null,
+    "text": "臺鐵高雄－屏東潮州捷運化計畫總經費為245.65億元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0020",
+  "name": "南迴線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "臺東",
+  "to": "枋寮",
+  "event": "opened",
+  "segment_ids": [
+   "nanhui-taitung-zhiben",
+   "nanhui-zhiben-taimali",
+   "nanhui-taimali-fangliao"
+  ],
+  "stages": [
+   {
+    "stage": "planned",
+    "date": "1977",
+    "precision": "year",
+    "text": "1977年南迴鐵路列入「十二項建設」。"
+   }
+  ],
+  "budget": [],
+  "notes": [
+   {
+    "text": "1992年10月5日正式通車，由臺鐵營運。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0021",
+  "name": "南迴線電氣化（臺東潮州段電氣化工程）",
+  "mode": "rail",
+  "part_of": null,
+  "from": "潮州",
+  "to": "知本",
+  "event": "electrified",
+  "segment_ids": [
+   "pingtung-chaozhou-nanzhou",
+   "pingtung-nanzhou-linbian",
+   "pingtung-linbian-jiadong",
+   "pingtung-jiadong-fangliao",
+   "nanhui-zhiben-taimali",
+   "nanhui-taimali-fangliao"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "2013",
+    "precision": "year",
+    "text": "2013年6月行政院成立臺東潮州段電氣化工程建設計畫，交由鐵道局執行。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 27613000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "電氣化工程經費說法不一：一說總經費276.13億元，一說278.94億元（均非決算）。"
+   },
+   {
+    "amount": 27894000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "電氣化工程經費說法不一：一說總經費276.13億元，一說278.94億元（均非決算）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0022",
+  "name": "宜蘭線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "八堵",
+  "to": "蘇澳",
+  "event": "opened",
+  "segment_ids": [
+   "yilan-badu-sijiaoting",
+   "yilan-sijiaoting-ruifang-old",
+   "yilan-ruifang-houtong",
+   "yilan-houtong-sandiaoling",
+   "yilan-sandiaoling-mudan-old",
+   "yilan-mudan-shuangxi",
+   "yilan-shuangxi-fulong",
+   "yilan-fulong-shicheng",
+   "yilan-shicheng-dali",
+   "yilan-dali-toucheng",
+   "yilan-toucheng-jiaoxi",
+   "yilan-jiaoxi-yilan",
+   "yilan-yilan-suao"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "1917",
+    "precision": "year",
+    "text": "鋪設預算1917年經日本帝國議會兩院通過。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 12544546,
+    "unit": "圓",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "原規劃七年度968萬4千餘圓，送帝國議會時調整為五年度707萬3878圓；工期延長後經費總額為1254萬4546圓。"
+   },
+   {
+    "amount": 12630000,
+    "unit": "圓",
+    "approx": true,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "總工費1263萬餘圓，其中用地費83萬餘圓、隧道費330萬餘圓。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0023",
+  "name": "宜蘭線四腳亭—瑞芳改線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "四腳亭",
+  "to": "瑞芳",
+  "event": "opened",
+  "segment_ids": [
+   "yilan-sijiaoting-ruifang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0024",
+  "name": "宜蘭線三貂嶺—牡丹改線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "三貂嶺",
+  "to": "牡丹",
+  "event": "opened",
+  "segment_ids": [
+   "yilan-sandiaoling-mudan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0025",
+  "name": "宜蘭線雙線化",
+  "mode": "rail",
+  "part_of": null,
+  "from": "八堵",
+  "to": "蘇澳",
+  "event": "double_tracked",
+  "segment_ids": [
+   "yilan-badu-sijiaoting",
+   "yilan-sijiaoting-ruifang",
+   "yilan-ruifang-houtong",
+   "yilan-houtong-sandiaoling",
+   "yilan-sandiaoling-mudan",
+   "yilan-mudan-shuangxi",
+   "yilan-shuangxi-fulong",
+   "yilan-fulong-shicheng",
+   "yilan-shicheng-dali",
+   "yilan-dali-toucheng",
+   "yilan-toucheng-jiaoxi",
+   "yilan-jiaoxi-yilan",
+   "yilan-yilan-suao"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0026",
+  "name": "宜蘭線電氣化",
+  "mode": "rail",
+  "part_of": null,
+  "from": "八堵",
+  "to": "蘇澳",
+  "event": "electrified",
+  "segment_ids": [
+   "yilan-badu-sijiaoting",
+   "yilan-sijiaoting-ruifang",
+   "yilan-ruifang-houtong",
+   "yilan-houtong-sandiaoling",
+   "yilan-sandiaoling-mudan",
+   "yilan-mudan-shuangxi",
+   "yilan-shuangxi-fulong",
+   "yilan-fulong-shicheng",
+   "yilan-shicheng-dali",
+   "yilan-dali-toucheng",
+   "yilan-toucheng-jiaoxi",
+   "yilan-jiaoxi-yilan",
+   "yilan-yilan-suao"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0027",
+  "name": "平溪線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "三貂嶺",
+  "to": "菁桐",
+  "event": "opened",
+  "segment_ids": [
+   "pingxi-sandiaoling-jingtong"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": [
+   {
+    "text": "1929年臺灣總督府收購石底鐵道，定名平溪線，整建後兼辦客運。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0028",
+  "name": "深澳線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "瑞芳",
+  "to": "濂洞",
+  "event": "opened",
+  "segment_ids": [
+   "shenao-ruifang-haikeguan",
+   "shenao-haikeguan-badouzi",
+   "shenao-badouzi-shenao",
+   "shenao-shenao-haibin",
+   "shenao-haibin-liandong"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0029",
+  "name": "北迴線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "蘇澳新站",
+  "to": "花蓮",
+  "event": "opened",
+  "segment_ids": [
+   "beihui-suaoxin-wuta",
+   "beihui-wuta-hanben-old",
+   "beihui-hanben-heping",
+   "beihui-heping-xincheng",
+   "beihui-xincheng-beipu",
+   "beihui-beipu-hualiangang",
+   "beihui-beipu-hualien"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "1973",
+    "precision": "year",
+    "text": "1973年10月行政院核定興建北迴線，11月蔣經國將其納入五年九大建設。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 2200000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "estimate",
+    "scope": "wider",
+    "year": 1972,
+    "text": "1972年鐵路局預估北迴鐵路興建及東部路線拓寬款項逾22億元。"
+   },
+   {
+    "amount": 7300000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "actual",
+    "scope": "project",
+    "year": null,
+    "text": "經多次追加預算，總計耗費73億元，是原估22億元的3倍以上。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0030",
+  "name": "北迴線武塔—漢本改線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "武塔",
+  "to": "漢本",
+  "event": "opened",
+  "segment_ids": [
+   "beihui-wuta-hanben"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0031",
+  "name": "北迴線電氣化（東部鐵路改善計畫）",
+  "mode": "rail",
+  "part_of": null,
+  "from": "蘇澳新站",
+  "to": "花蓮",
+  "event": "electrified",
+  "segment_ids": [
+   "beihui-suaoxin-wuta",
+   "beihui-wuta-hanben",
+   "beihui-hanben-heping",
+   "beihui-heping-xincheng",
+   "beihui-xincheng-beipu",
+   "beihui-beipu-hualien"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 48647000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "wider",
+    "year": null,
+    "text": "東部鐵路改善計畫（範圍不只北迴線）經費，一說四百多億元，一說486億4700萬元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0032",
+  "name": "臺鐵淡水線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "臺北",
+  "to": "淡水",
+  "event": "opened",
+  "segment_ids": [
+   "tamsui-taipei-tamsui"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0033",
+  "name": "臺鐵新北投支線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "北投",
+  "to": "新北投",
+  "event": "opened",
+  "segment_ids": [
+   "xinbeitou-beitou-xinbeitou"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0034",
+  "name": "新店線（萬新鐵路）",
+  "mode": "rail",
+  "part_of": null,
+  "from": "萬華",
+  "to": "新店",
+  "event": "opened",
+  "segment_ids": [
+   "xindian-wanhua-gongguan",
+   "xindian-gongguan-xindian"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0035",
+  "name": "中和線（臺鐵）",
+  "mode": "rail",
+  "part_of": null,
+  "from": "板橋",
+  "to": "中和",
+  "event": "opened",
+  "segment_ids": [
+   "zhonghe-banqiao-zhonghe"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0036",
+  "name": "林口線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "桃園",
+  "to": "林口",
+  "event": "opened",
+  "segment_ids": [
+   "linkou-taoyuan-linkou"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0037",
+  "name": "內灣線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "新竹",
+  "to": "內灣",
+  "event": "opened",
+  "segment_ids": [
+   "neiwan-xinzhu-zhudong",
+   "neiwan-zhudong-hexing",
+   "neiwan-hexing-neiwan"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 1000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "part",
+    "year": 1951,
+    "text": "內灣段1951年2月復工時，省府撥100萬元、鐵路局撥80萬元。"
+   },
+   {
+    "amount": 800000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "part",
+    "year": 1951,
+    "text": "內灣段1951年2月復工時，省府撥100萬元、鐵路局撥80萬元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0038",
+  "name": "新竹內灣支線改善計畫（六家線）",
+  "mode": "rail",
+  "part_of": null,
+  "from": "竹中",
+  "to": "六家",
+  "event": "opened",
+  "segment_ids": [
+   "liujia-zhuzhong-liujia"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 8259000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "wider",
+    "year": null,
+    "text": "改善計畫經費為82.59億元（計畫經費，非決算）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0039",
+  "name": "集集線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "二水",
+  "to": "車埕",
+  "event": "opened",
+  "segment_ids": [
+   "jiji-ershui-zhuoshui",
+   "jiji-zhuoshui-jiji",
+   "jiji-jiji-checheng"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0040",
+  "name": "神岡線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "潭子",
+  "to": "神岡",
+  "event": "opened",
+  "segment_ids": [
+   "shengang-tanzi-shengang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0041",
+  "name": "東勢線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "豐原",
+  "to": "東勢",
+  "event": "opened",
+  "segment_ids": [
+   "dongshi-fengyuan-dongshi"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0042",
+  "name": "臺中港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "甲南",
+  "to": "臺中港",
+  "event": "opened",
+  "segment_ids": [
+   "taichung-port-jianan-taichunggang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0043",
+  "name": "沙崙線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "中洲",
+  "to": "沙崙",
+  "event": "opened",
+  "segment_ids": [
+   "shalun-zhongzhou-shalun"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 5843000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "計畫經費58.43億元（中央全額負擔，含電聯車8億元；計畫經費，非決算）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0044",
+  "name": "縱貫線鶯歌改線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "臺北",
+  "to": "桃園",
+  "event": "opened",
+  "segment_ids": [
+   "trunk-taipei-taoyuan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": [
+   {
+    "text": "1922年鶯歌一帶鐵路改線，鶯歌車站遷到現址一帶，以降低坡度。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0045",
+  "name": "縱貫線崎頂改線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "新竹",
+  "to": "竹南",
+  "event": "opened",
+  "segment_ids": [
+   "trunk-hsinchu-zhunan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": [
+   {
+    "text": "縱貫線香山至竹南段原經尖筆山隧道，1928年改建西側的崎頂路線。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0046",
+  "name": "縱貫線楊梅—新竹改線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "楊梅",
+  "to": "新竹",
+  "event": "opened",
+  "segment_ids": [
+   "trunk-yangmei-hsinchu"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0047",
+  "name": "縱貫線岡山改線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "高雄",
+  "to": "臺南",
+  "event": "opened",
+  "segment_ids": [
+   "trunk-gaoxiong-tainan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": [
+   {
+    "text": "岡山車站東遷1966年決定，1993年10月切換到新站與新線。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0048",
+  "name": "山線雙軌化改線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "苗栗",
+  "to": "豐原",
+  "event": "opened",
+  "segment_ids": [
+   "trunk-miaoli-sanyi",
+   "trunk-sanyi-fengyuan-1997",
+   "trunk-sanyi-fengyuan"
+  ],
+  "stages": [
+   {
+    "stage": "construction_start",
+    "date": "1987",
+    "precision": "year",
+    "text": "臺鐵1987年開始山線雙軌化，1998年9月24日完成切換通車。"
+   }
+  ],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0049",
+  "name": "西部幹線電氣化",
+  "mode": "rail",
+  "part_of": null,
+  "from": "基隆",
+  "to": "高雄",
+  "event": "electrified",
+  "segment_ids": [
+   "trunk-taipei-taoyuan",
+   "trunk-yangmei-hsinchu",
+   "trunk-hsinchu-zhunan",
+   "trunk-south-takao-tainan",
+   "trunk-south-tainan-shinei",
+   "trunk-south-shinei-chiayi",
+   "trunk-south-chiayi-douliu",
+   "trunk-south-douliu-changhua",
+   "trunk-south-changhua-huludun",
+   "trunk-south-zhonggang-miaoli",
+   "trunk-south-miaoli-sanchahe",
+   "trunk-south-sanchahe-huludun",
+   "coast-zhunan-qingshui",
+   "coast-qingshui-zhuifen",
+   "coast-zhuifen-changhua",
+   "coast-chenggong-zhuifen",
+   "trunk-qing-taoyuan-zhongli",
+   "trunk-qing-zhongli-yangmei",
+   "trunk-north-keelung-badu",
+   "trunk-north-badu-xizhi",
+   "trunk-north-xizhi-taipei"
+  ],
+  "stages": [
+   {
+    "stage": "planned",
+    "date": "1973",
+    "precision": "year",
+    "text": "行政院長蔣經國1973年12月宣布十大建設，西部幹線電氣化為其中一項。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 6200000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "part",
+    "year": 1979,
+    "text": "1979年行政院核定發行「臺灣鐵路電化工程建設公債」62億元，分期發行。"
+   },
+   {
+    "amount": 11000000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "estimate",
+    "scope": "project",
+    "year": null,
+    "text": "電氣化經費說法不一：1977年社論記原估約110億元、石油危機後估約230億元；一篇報導記總預算逾200億元；一篇研究記建設成本217.18億元（含利息、關稅）。"
+   },
+   {
+    "amount": 23000000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "estimate",
+    "scope": "project",
+    "year": null,
+    "text": "電氣化經費說法不一：1977年社論記原估約110億元、石油危機後估約230億元；一篇報導記總預算逾200億元；一篇研究記建設成本217.18億元（含利息、關稅）。"
+   },
+   {
+    "amount": 20000000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "電氣化經費說法不一：1977年社論記原估約110億元、石油危機後估約230億元；一篇報導記總預算逾200億元；一篇研究記建設成本217.18億元（含利息、關稅）。"
+   },
+   {
+    "amount": 21718000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "actual",
+    "scope": "project",
+    "year": null,
+    "text": "電氣化經費說法不一：1977年社論記原估約110億元、石油危機後估約230億元；一篇報導記總預算逾200億元；一篇研究記建設成本217.18億元（含利息、關稅）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0050",
+  "name": "臺北市區鐵路地下化",
+  "mode": "rail",
+  "part_of": null,
+  "from": "板橋",
+  "to": "南港",
+  "event": "underground",
+  "segment_ids": [
+   "trunk-taipei-taoyuan",
+   "trunk-north-xizhi-taipei"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "1979",
+    "precision": "year",
+    "text": "臺北市區鐵路地下化計畫1979年經行政院核定，1989年9月舉行通車暨臺北新站啟用典禮。"
+   },
+   {
+    "stage": "first_open",
+    "date": "1989",
+    "precision": "year",
+    "text": "臺北市區鐵路地下化計畫1979年經行政院核定，1989年9月舉行通車暨臺北新站啟用典禮。"
+   }
+  ],
+  "budget": [],
+  "notes": [
+   {
+    "text": "臺北地下化工程後續延伸，萬華至板橋段1999年7月移入地下。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0051",
+  "name": "高雄市區鐵路地下化",
+  "mode": "rail",
+  "part_of": null,
+  "from": "左營",
+  "to": "鳳山",
+  "event": "underground",
+  "segment_ids": [
+   "pingtung-kaohsiung-jiuqutang",
+   "trunk-gaoxiong-tainan"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 99869000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "高雄市區鐵路地下化計畫（含左營及鳳山，範圍不只屏東線）經費為998.69億元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0052",
+  "name": "臺南市區鐵路地下化",
+  "mode": "rail",
+  "part_of": null,
+  "from": "臺南市區北端",
+  "to": "臺南市區南端",
+  "event": "underground",
+  "segment_ids": [],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "2009-09-09",
+    "precision": "day",
+    "text": "臺南市區鐵路地下化綜合規劃2009年9月9日經行政院核定，2016年12月29日核定修正計畫。"
+   },
+   {
+    "stage": "first_open",
+    "date": "2026-10-17",
+    "precision": "day",
+    "text": "臺南段第一階段地下鐵路2026年10月17日通車；林森站與南臺南站預定2029年及2030年啟用，仍在施工。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 29360000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "臺南段計畫經費293.6億元（中央256.9億元、臺南市36.7億元；計畫經費，非決算）。"
+   }
+  ],
+  "notes": [
+   {
+    "text": "臺南段第一階段地下鐵路2026年10月17日通車；林森站與南臺南站預定2029年及2030年啟用，仍在施工。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0053",
+  "name": "高雄臨港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "高雄",
+  "to": "高雄港",
+  "event": "opened",
+  "segment_ids": [
+   "kaohsiung-port-qianzhenyard-kaohsiung",
+   "kaohsiung-port-qianzhenyard-chenggongroad",
+   "kaohsiung-port-chenggongroad-kaohsiunggang",
+   "kaohsiung-port-qianzhen-container3"
+  ],
+  "stages": [
+   {
+    "stage": "planned",
+    "date": "1936",
+    "precision": "year",
+    "text": "1936年「大高雄都市計畫」規劃一條環繞市街的臨港線，運送高雄港工業區的原料與產品。"
+   }
+  ],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0054",
+  "name": "基隆臨港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "基隆",
+  "to": "外港",
+  "event": "opened",
+  "segment_ids": [
+   "keelung-port-keelung-xi4",
+   "keelung-port-xi4-xiandong",
+   "keelung-port-niuchougang-waigang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": [
+   {
+    "text": "興建時間沒有一致說法：文化資產資料記仙洞隧道建於1917年，部落格依築港預算書推斷為1925到1930年。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0055",
+  "name": "台灣高鐵",
+  "mode": "hsr",
+  "part_of": null,
+  "from": "臺北",
+  "to": "左營",
+  "event": "opened",
+  "segment_ids": [
+   "hsr-taipei-banqiao",
+   "hsr-banqiao-zuoying"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "1992",
+    "precision": "year",
+    "text": "1992年6月行政院核定路線與場址，並向立法院提出944億元的特別預算案，原規劃由政府興建。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 407600000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "estimate",
+    "scope": "project",
+    "year": 1997,
+    "text": "1997年投資計畫書預估工程總經費4,076億元（不含政府應辦事項1,057億元）；截至2009年6月實際興建經費約4,497億元，增加421億元。"
+   },
+   {
+    "amount": 449700000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "actual",
+    "scope": "project",
+    "year": 2009,
+    "text": "1997年投資計畫書預估工程總經費4,076億元（不含政府應辦事項1,057億元）；截至2009年6月實際興建經費約4,497億元，增加421億元。"
+   },
+   {
+    "amount": 431600000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "estimate",
+    "scope": "wider",
+    "year": null,
+    "text": "甄審時台灣高鐵聯盟所列總工程經費為4,316億元，其中民間負擔3,259億元；中華高鐵聯盟為5,286億元。兩組數字的計算範圍與上一句不同。"
+   },
+   {
+    "amount": 94400000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "estimate",
+    "scope": "unstated",
+    "year": 1992,
+    "text": "1992年6月行政院核定路線與場址，並向立法院提出944億元的特別預算案，原規劃由政府興建。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0056",
+  "name": "台灣高鐵南港延伸",
+  "mode": "hsr",
+  "part_of": null,
+  "from": "南港",
+  "to": "臺北",
+  "event": "opened",
+  "segment_ids": [
+   "hsr-nangang-taipei"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0057",
+  "name": "台灣高鐵增設苗栗、彰化、雲林三站",
+  "mode": "hsr",
+  "part_of": null,
+  "from": "苗栗",
+  "to": "雲林",
+  "event": "opened",
+  "segment_ids": [],
+  "stages": [
+   {
+    "stage": "construction_start",
+    "date": "2013",
+    "precision": "year",
+    "text": "增設的雲林、彰化、苗栗三站2013年1月動工，2015年12月1日啟用；南港站2016年7月1日啟用。"
+   },
+   {
+    "stage": "first_open",
+    "date": "2015-12-01",
+    "precision": "day",
+    "text": "增設的雲林、彰化、苗栗三站2013年1月動工，2015年12月1日啟用；南港站2016年7月1日啟用。"
+   }
+  ],
+  "budget": [],
+  "notes": [
+   {
+    "text": "增設的雲林、彰化、苗栗三站2013年1月動工，2015年12月1日啟用；南港站2016年7月1日啟用。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0058",
+  "name": "臺北捷運初期路網",
+  "mode": "metro",
+  "part_of": null,
+  "from": "臺北",
+  "to": "新北",
+  "event": "opened",
+  "segment_ids": [],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "1986-04-04",
+    "precision": "day",
+    "text": "臺北捷運建設計畫1986年4月4日奉行政院整體一次核定；另有報導寫行政院經濟建設委員會1986年正式通過捷運計畫。"
+   },
+   {
+    "stage": "construction_start",
+    "date": "1988",
+    "precision": "year",
+    "text": "1988年起陸續動工，先動工的是木柵線與淡水線。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 441768726991,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "初期路網建設計畫預算共編列4,417億6,872萬6,991元，中央補助占49.87%。"
+   },
+   {
+    "amount": 444400000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": 1986,
+    "text": "捷運局記載整體一次核定的總經費為4,444億元（核定數，非決算），該頁沒有拆出淡水線的金額。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0059",
+  "name": "臺北捷運木柵線",
+  "mode": "metro",
+  "part_of": "PJ-0058",
+  "from": "動物園",
+  "to": "中山國中",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-br-dongwuyuan-zhongshanguozhong"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0060",
+  "name": "臺北捷運淡水線",
+  "mode": "metro",
+  "part_of": "PJ-0058",
+  "from": "淡水",
+  "to": "中正紀念堂",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-r-danshui-zhongshan",
+   "trtc-r-zhongshan-taibeichezhan",
+   "trtc-r-taibeichezhan-zhongzhengjiniantang",
+   "trtc-xbt-beitou-xinbeitou"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0061",
+  "name": "臺北捷運新店線",
+  "mode": "metro",
+  "part_of": "PJ-0058",
+  "from": "中正紀念堂",
+  "to": "新店",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-g-zhongzhengjiniantang-guting",
+   "trtc-g-guting-xindian"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0062",
+  "name": "臺北捷運小南門線",
+  "mode": "metro",
+  "part_of": "PJ-0058",
+  "from": "西門",
+  "to": "中正紀念堂",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-g-ximen-zhongzhengjiniantang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0063",
+  "name": "臺北捷運小碧潭支線",
+  "mode": "metro",
+  "part_of": null,
+  "from": "七張",
+  "to": "小碧潭",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-xbl-qizhang-xiaobitan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0064",
+  "name": "臺北捷運中和線",
+  "mode": "metro",
+  "part_of": "PJ-0058",
+  "from": "古亭",
+  "to": "南勢角",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-o-guting-nanshijiao"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0065",
+  "name": "臺北捷運南港線",
+  "mode": "metro",
+  "part_of": "PJ-0058",
+  "from": "龍山寺",
+  "to": "昆陽",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-bl-longshansi-shizhengfu",
+   "trtc-bl-shizhengfu-kunyang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0066",
+  "name": "臺北捷運板橋線與土城線",
+  "mode": "metro",
+  "part_of": null,
+  "from": "龍山寺",
+  "to": "永寧",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-bl-xinpu-longshansi",
+   "trtc-bl-xinpu-yongning"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0067",
+  "name": "臺北捷運內湖線",
+  "mode": "metro",
+  "part_of": null,
+  "from": "中山國中",
+  "to": "南港展覽館",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-br-zhongshanguozhong-nangangzhanlanguan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0068",
+  "name": "臺北捷運新莊線與蘆洲線",
+  "mode": "metro",
+  "part_of": null,
+  "from": "古亭",
+  "to": "迴龍、蘆洲",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-o-zhongxiaoxinsheng-luzhou",
+   "trtc-o-daqiaotou-fuda",
+   "trtc-o-zhongxiaoxinsheng-guting",
+   "trtc-o-fuda-huilong"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 8500000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "part",
+    "year": null,
+    "text": "監察院指樂生機廠選址使預算增加85億元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0069",
+  "name": "臺北捷運信義線",
+  "mode": "metro",
+  "part_of": null,
+  "from": "中正紀念堂",
+  "to": "象山",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-r-zhongzhengjiniantang-xiangshan"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "1997",
+    "precision": "year",
+    "text": "信義線規劃報告書於1997年11月經行政院核定，當時因臺北斷層疑慮，端點設在象山站。"
+   }
+  ],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0070",
+  "name": "臺北捷運信義線東延段",
+  "mode": "metro",
+  "part_of": null,
+  "from": "象山",
+  "to": "廣慈／奉天宮",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-r-xiangshan-guangcifengtiangong"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "2010-02-12",
+    "precision": "day",
+    "text": "信義線東延段建設計畫於2010年2月12日經行政院核定。"
+   }
+  ],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0071",
+  "name": "臺北捷運松山線",
+  "mode": "metro",
+  "part_of": null,
+  "from": "西門",
+  "to": "松山",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-g-ximen-songshan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0072",
+  "name": "臺北捷運南港線東延段",
+  "mode": "metro",
+  "part_of": null,
+  "from": "昆陽",
+  "to": "南港展覽館",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-bl-kunyang-nangang",
+   "trtc-bl-nangang-nangangzhanlanguan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0073",
+  "name": "臺北捷運土城線延伸頂埔段",
+  "mode": "metro",
+  "part_of": null,
+  "from": "永寧",
+  "to": "頂埔",
+  "event": "opened",
+  "segment_ids": [
+   "trtc-bl-yongning-dingpu"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0074",
+  "name": "捷運環狀線第一階段",
+  "mode": "metro",
+  "part_of": null,
+  "from": "大坪林",
+  "to": "新北產業園區",
+  "event": "opened",
+  "segment_ids": [
+   "ntmc-y-dapinglin-xinbeichanyeyuanqu"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "2004-03-26",
+    "precision": "day",
+    "text": "行政院2004年3月26日核定環狀線第一階段綜合規劃，原定以BOT方式辦理。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 40118000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": 2008,
+    "text": "環狀線第一階段工程經費由401.18億元（2008年核定）修正為699.73億元（2015年核定），新北市負擔485.14億元。此為計畫經費。"
+   },
+   {
+    "amount": 69973000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": 2015,
+    "text": "環狀線第一階段工程經費由401.18億元（2008年核定）修正為699.73億元（2015年核定），新北市負擔485.14億元。此為計畫經費。"
+   }
+  ],
+  "notes": [
+   {
+    "text": "臺北縣（今新北市）2006年4月宣布環狀線改由政府自建，行政院2008年4月30日核定修正財務計畫。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0075",
+  "name": "捷運三鶯線",
+  "mode": "metro",
+  "part_of": null,
+  "from": "頂埔",
+  "to": "鶯桃福德",
+  "event": "opened",
+  "segment_ids": [
+   "ntmc-lb-dingpu-yingtaofude"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "2015-06-02",
+    "precision": "day",
+    "text": "行政院2012年9月3日核定三鶯線可行性研究，2015年6月2日核定綜合規劃。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 50200000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "三鶯線計畫經費502億元；新北市捷運局網頁另列修正經費554.91億元。"
+   },
+   {
+    "amount": 55491000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "三鶯線計畫經費502億元；新北市捷運局網頁另列修正經費554.91億元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0076",
+  "name": "淡海輕軌第一期",
+  "mode": "light_rail",
+  "part_of": null,
+  "from": "紅樹林",
+  "to": "崁頂、淡水漁人碼頭",
+  "event": "opened",
+  "segment_ids": [
+   "ntmc-v-hongshulin-kanding",
+   "ntmc-v-binhaishalun-danshuiyurenmatou"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 15306000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "淡海輕軌總工程計畫經費約153.06億元，安坑線計畫經費約166.32億元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0077",
+  "name": "安坑輕軌",
+  "mode": "light_rail",
+  "part_of": null,
+  "from": "雙城",
+  "to": "十四張",
+  "event": "opened",
+  "segment_ids": [
+   "ntmc-k-shuangcheng-shisizhang"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "2015-06-08",
+    "precision": "day",
+    "text": "行政院2013年7月1日核定安坑線可行性研究，2015年6月8日核定綜合規劃。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 16632000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "淡海輕軌總工程計畫經費約153.06億元，安坑線計畫經費約166.32億元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0078",
+  "name": "桃園機場捷運",
+  "mode": "metro",
+  "part_of": null,
+  "from": "臺北車站",
+  "to": "環北",
+  "event": "opened",
+  "segment_ids": [
+   "tymc-a-taibeichezhan-huanbei"
+  ],
+  "stages": [
+   {
+    "stage": "planned",
+    "date": "1996",
+    "precision": "year",
+    "text": "1996年10月交通部決定比照高鐵模式，以BOT方式興建機場捷運。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 60000000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "造價由最初的600億元增為1,138億餘元（媒體所列，未註明預算或決算）。"
+   },
+   {
+    "amount": 113800000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "造價由最初的600億元增為1,138億餘元（媒體所列，未註明預算或決算）。"
+   }
+  ],
+  "notes": [
+   {
+    "text": "2002年12月31日交通部與長生終止議約。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0079",
+  "name": "桃園機場捷運延伸老街溪",
+  "mode": "metro",
+  "part_of": null,
+  "from": "環北",
+  "to": "老街溪",
+  "event": "opened",
+  "segment_ids": [
+   "tymc-a-huanbei-laojiexi"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0080",
+  "name": "高雄捷運紅橘線",
+  "mode": "metro",
+  "part_of": null,
+  "from": "小港、西子灣",
+  "to": "橋頭火車站、大寮",
+  "event": "opened",
+  "segment_ids": [
+   "krtc-r-xiaogang-qiaotouhuochezhan",
+   "krtc-o-xiziwan-daliao"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "1995",
+    "precision": "year",
+    "text": "行政院1995年核定紅橘線由高雄市政府辦理，經費1,952億元。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 195200000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": 1995,
+    "text": "行政院1995年核定紅橘線由高雄市政府辦理，經費1,952億元。"
+   },
+   {
+    "amount": 181379000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "總建設經費說法不一：一說1,813.79億元，一說1,839.63億元。"
+   },
+   {
+    "amount": 183963000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "總建設經費說法不一：一說1,813.79億元，一說1,839.63億元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0081",
+  "name": "高雄捷運紅線延伸南岡山",
+  "mode": "metro",
+  "part_of": null,
+  "from": "橋頭火車站",
+  "to": "南岡山",
+  "event": "opened",
+  "segment_ids": [
+   "krtc-r-qiaotouhuochezhan-nangangshan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0082",
+  "name": "高雄捷運紅線延伸岡山車站",
+  "mode": "metro",
+  "part_of": null,
+  "from": "南岡山",
+  "to": "岡山車站",
+  "event": "opened",
+  "segment_ids": [
+   "krtc-r-nangangshan-gangshanchezhan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0083",
+  "name": "高雄環狀輕軌",
+  "mode": "light_rail",
+  "part_of": null,
+  "from": "籬仔內",
+  "to": "凱旋公園（環狀）",
+  "event": "opened",
+  "segment_ids": [
+   "krtc-c-lizinei-kaixuanzhonghua",
+   "krtc-c-kaixuanzhonghua-gaoxiongzhanlanguan",
+   "krtc-c-gaoxiongzhanlanguan-boerdayi",
+   "krtc-c-boerdayi-hamaxing",
+   "krtc-c-hamaxing-gushanqugongsuo",
+   "krtc-c-kaixuangongyuan-lizinei",
+   "krtc-c-gushanqugongsuo-taitiemeishuguan",
+   "krtc-c-taitiemeishuguan-aihezhixin",
+   "krtc-c-aihezhixin-kaixuangongyuan"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "2008-03-20",
+    "precision": "day",
+    "text": "行政院2008年3月20日核定總建設經費122.01億元，原依促進民間參與公共建設法辦理。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 12201000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": 2008,
+    "text": "原核定經費122.01億元中，中央補助44.09億元、市府24.97億元、民間投資52.95億元（BOT階段的計畫數）。"
+   }
+  ],
+  "notes": [
+   {
+    "text": "高雄市長韓國瑜2018年12月25日宣布二階停工。"
+   },
+   {
+    "text": "繼任市長陳其邁宣布爭議路段復工。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0084",
+  "name": "臺中捷運綠線",
+  "mode": "metro",
+  "part_of": null,
+  "from": "北屯總站",
+  "to": "高鐵臺中站",
+  "event": "opened",
+  "segment_ids": [
+   "tmrt-g-beitunzongzhan-gaotietaizhongzhan"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 59337000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "總經費593.37億元，中央負擔328.34億元、臺中市負擔265.03億元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0085",
+  "name": "中山高速公路（國道1號）",
+  "mode": "road",
+  "part_of": null,
+  "from": "基隆",
+  "to": "高雄",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-1-keelung-neihu",
+   "freeway-1-neihu-yuanshan",
+   "freeway-1-yuanshan-taipei",
+   "freeway-1-taipei-sanchong",
+   "freeway-1-sanchong-zhongli",
+   "freeway-1-zhongli-yangmei",
+   "freeway-1-yangmei-hsinchu",
+   "freeway-1-hsinchu-fengyuan",
+   "freeway-1-fengyuan-taichung",
+   "freeway-1-taichung-wangtian",
+   "freeway-1-wangtian-chiayi",
+   "freeway-1-chiayi-tainan",
+   "freeway-1-tainan-gaoxiong"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 37000000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "許俊逸稱沙烏地阿拉伯贊助1,000萬美元、貸款1,000萬美元；全路造價370幾億元，原規劃200多億元，因物價波動提高（口述數字，未註明預算或決算）。"
+   },
+   {
+    "amount": 20000000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "estimate",
+    "scope": "project",
+    "year": null,
+    "text": "許俊逸稱沙烏地阿拉伯贊助1,000萬美元、貸款1,000萬美元；全路造價370幾億元，原規劃200多億元，因物價波動提高（口述數字，未註明預算或決算）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0086",
+  "name": "國道1號汐止—五股高架",
+  "mode": "road",
+  "part_of": null,
+  "from": "汐止",
+  "to": "五股",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-1h-xizhi-dingti",
+   "freeway-1h-dingti-huanbei",
+   "freeway-1h-huanbei-wugu"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "1990-02-09",
+    "precision": "day",
+    "text": "汐止至五股段高架拓寬計畫於1990年2月9日經行政院核定，列為國家建設六年計畫之一。"
+   }
+  ],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0087",
+  "name": "國道1號五股—楊梅高架",
+  "mode": "road",
+  "part_of": null,
+  "from": "五股",
+  "to": "楊梅",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-1h-wugu-zhongli",
+   "freeway-1h-zhongli-yangmei"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 88200000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "五楊段核定計畫經費882億元，完工結算實際經費587億元。"
+   },
+   {
+    "amount": 58700000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "actual",
+    "scope": "project",
+    "year": null,
+    "text": "五楊段核定計畫經費882億元，完工結算實際經費587億元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0088",
+  "name": "北部第二高速公路",
+  "mode": "road",
+  "part_of": null,
+  "from": "汐止",
+  "to": "新竹",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-3-xizhi-muzha",
+   "freeway-3-muzha-zhonghe",
+   "freeway-3-zhonghe-tucheng",
+   "freeway-3-tucheng-sanying",
+   "freeway-3-sanying-xinzhu"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "1984",
+    "precision": "year",
+    "text": "北部第二高速公路於1984年經行政院核定闢建，1987年6月25日開工。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 150000000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "報導稱北二高耗時10年、斥資1500餘億元（未註明預算或決算）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0089",
+  "name": "國道3甲號臺北聯絡線",
+  "mode": "road",
+  "part_of": null,
+  "from": "臺北",
+  "to": "深坑",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-3a-taibei-shenkeng"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0090",
+  "name": "國道2號桃園內環線",
+  "mode": "road",
+  "part_of": "PJ-0088",
+  "from": "機場系統",
+  "to": "鶯歌",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-2-jichangxitong-yingge"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "1984",
+    "precision": "year",
+    "text": "桃園內環線屬臺灣北部區域第二高速公路路網，北二高於1984年經行政院核定闢建。"
+   }
+  ],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0091",
+  "name": "國道2號機場支線",
+  "mode": "road",
+  "part_of": null,
+  "from": "桃園機場",
+  "to": "機場系統",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-2-jichang-jichangxitong"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0092",
+  "name": "國道2甲號",
+  "mode": "road",
+  "part_of": null,
+  "from": "圳頭",
+  "to": "大園",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-2a-zhentou-dayuan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0093",
+  "name": "第二高速公路後續計畫",
+  "mode": "road",
+  "part_of": null,
+  "from": "基金",
+  "to": "大鵬灣",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-3-jijin-xizhi",
+   "freeway-3-xinzhu-xiangshan",
+   "freeway-3-xiangshan-zhunan",
+   "freeway-3-zhunan-houlong",
+   "freeway-3-houlong-zhonggang",
+   "freeway-3-zhonggang-longjing",
+   "freeway-3-longjing-kuaiguan",
+   "freeway-3-kuaiguan-caotun",
+   "freeway-3-caotun-douliu",
+   "freeway-3-douliu-xinhua",
+   "freeway-3-xinhua-guanmiao",
+   "freeway-3-guanmiao-yanchao",
+   "freeway-3-yanchao-jiuru",
+   "freeway-3-jiuru-linluo",
+   "freeway-3-linluo-linbian",
+   "freeway-3-linbian-dapengwan"
+  ],
+  "stages": [
+   {
+    "stage": "construction_start",
+    "date": "1993",
+    "precision": "year",
+    "text": "第二高速公路後續計畫1993年開工，之後分段通車，2004年1月基隆至林邊全線通車。"
+   }
+  ],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0094",
+  "name": "國道8號",
+  "mode": "road",
+  "part_of": "PJ-0093",
+  "from": "臺南",
+  "to": "新化",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-8-tainan-xinhua"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0095",
+  "name": "國道10號",
+  "mode": "road",
+  "part_of": "PJ-0093",
+  "from": "左營",
+  "to": "旗山",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-10-zuoying-qishan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0096",
+  "name": "國道4號清水—豐勢段",
+  "mode": "road",
+  "part_of": null,
+  "from": "清水",
+  "to": "豐勢",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-4-qingshui-houfeng",
+   "freeway-4-houfeng-fengshi"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0097",
+  "name": "國道4號豐原潭子段",
+  "mode": "road",
+  "part_of": null,
+  "from": "豐勢",
+  "to": "潭子系統",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-4-fengshi-tanzi",
+   "freeway-4-tanzi-tanzixitong"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 30487000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "豐原潭子段計畫總經費304.87億元（計畫數）。"
+   },
+   {
+    "amount": 30500000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "公視報導稱豐原潭子段11公里斥資近305億元。"
+   }
+  ],
+  "notes": [
+   {
+    "text": "行政院1997年同意將臺中生活圈5號線納入國道系統，2014年9月2日函覆原則支持豐原潭子段建設計畫。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0098",
+  "name": "國道5號",
+  "mode": "road",
+  "part_of": null,
+  "from": "南港",
+  "to": "蘇澳",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-5-nangang-shiding",
+   "freeway-5-shiding-toucheng",
+   "freeway-5-toucheng-suao"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 18555000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "unstated",
+    "year": null,
+    "text": "一篇報導稱總經費185億5500萬元，同文副標寫約200億元（未註明預算或決算）。"
+   },
+   {
+    "amount": 20000000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "unspecified",
+    "scope": "unstated",
+    "year": null,
+    "text": "一篇報導稱總經費185億5500萬元，同文副標寫約200億元（未註明預算或決算）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0099",
+  "name": "國道6號南投段",
+  "mode": "road",
+  "part_of": null,
+  "from": "霧峰",
+  "to": "埔里",
+  "event": "opened",
+  "segment_ids": [
+   "freeway-6-wufeng-dongcaotun",
+   "freeway-6-dongcaotun-ailan",
+   "freeway-6-ailan-puli"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 35000000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "estimate",
+    "scope": "project",
+    "year": null,
+    "text": "動工前報導的預計經費為350億元（預估數）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0100",
+  "name": "西濱快速公路（台61線）",
+  "mode": "road",
+  "part_of": null,
+  "from": "淡水",
+  "to": "臺南十份",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-61-tamsui-bali",
+   "expwy-61-bali-linkou",
+   "expwy-61-linkou-luzhu",
+   "expwy-61-luzhu-dayuan",
+   "expwy-61-dayuan-guanyin",
+   "expwy-61-guanyin-yongan",
+   "expwy-61-yongan-xinfeng",
+   "expwy-61-xinfeng-fengbi",
+   "expwy-61-jinshuiqiao-xiangshan",
+   "expwy-61-xiangshan-baishatun",
+   "expwy-61-baishatun-tongxiao",
+   "expwy-61-tongxiao-fangli",
+   "expwy-61-fangli-xianxi",
+   "expwy-61-xianxi-fuxing",
+   "expwy-61-fuxing-wanggong",
+   "expwy-61-wanggong-fangyuan",
+   "expwy-61-fangyuan-dacheng",
+   "expwy-61-dacheng-xibinbei",
+   "expwy-61-xibinbei-xibinnan",
+   "expwy-61-xibinnan-qiaotou",
+   "expwy-61-qiaotou-huzinei",
+   "expwy-61-huzinei-wutiaogang",
+   "expwy-61-wutiaogang-kouhu",
+   "expwy-61-kouhu-shuijing",
+   "expwy-61-shuijing-budaiyi",
+   "expwy-61-budaiyi-budaier",
+   "expwy-61-budaier-nankunshen",
+   "expwy-61-nankunshen-beimen",
+   "expwy-61-beimen-jiangjun",
+   "expwy-61-jiangjun-qigu",
+   "expwy-61-qigu-shifen"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 28400000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "part",
+    "year": null,
+    "text": "彰化路段約30公里，計畫總經費284億元（計畫數）。"
+   },
+   {
+    "amount": 14500000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "estimate",
+    "scope": "part",
+    "year": 2018,
+    "text": "尚未興建的鳳鼻至香山段，2018年預估經費約145億元。"
+   }
+  ],
+  "notes": [
+   {
+    "text": "行政院2009年2月核定「西濱快速公路後續建設計畫」，以接通緩辦路段。"
+   },
+   {
+    "text": "尚未興建的鳳鼻至香山段，2018年預估經費約145億元。"
+   },
+   {
+    "text": "2018年公路總局稱鳳鼻至香山段不屬後續計畫、仍在可行性評估。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0101",
+  "name": "台61乙線彰濱聯絡道",
+  "mode": "road",
+  "part_of": null,
+  "from": "伸港",
+  "to": "和美",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-61b-shengang-hemei"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0102",
+  "name": "十二條東西向快速公路建設計畫",
+  "mode": "road",
+  "part_of": null,
+  "from": "西部濱海",
+  "to": "西部內陸",
+  "event": "opened",
+  "segment_ids": [],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 179300000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "審計部所列12條東西向快速公路建設計畫總預算額度1,793億3千4百餘萬元（預算數，非決算）。"
+   }
+  ],
+  "notes": [
+   {
+    "text": "行政院2009年2月核定「東西向快速公路健全路網改善計畫」。"
+   },
+   {
+    "text": "公路總局統計稱兩項建設計畫於2007年完成，但部分緩辦路段尚未完成。"
+   },
+   {
+    "text": "交通年鑑載，東西向快速公路後續建設計畫各項工程至2011年底完工。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0103",
+  "name": "台62線萬里瑞濱線",
+  "mode": "road",
+  "part_of": "PJ-0102",
+  "from": "安樂",
+  "to": "瑞濱",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-62-anle-ruibin"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0104",
+  "name": "台64線八里新店線",
+  "mode": "road",
+  "part_of": "PJ-0102",
+  "from": "八里",
+  "to": "秀朗橋",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-64-bali-wugu",
+   "expwy-64-wugu-xiulang"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 19000000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "unspecified",
+    "scope": "part",
+    "year": null,
+    "text": "台64線八里至五股段總工程經費190餘億元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0105",
+  "name": "台66線觀音大溪線",
+  "mode": "road",
+  "part_of": "PJ-0102",
+  "from": "觀音",
+  "to": "大溪",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-66-guanyin-daxi"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0106",
+  "name": "台68線南寮竹東線",
+  "mode": "road",
+  "part_of": "PJ-0102",
+  "from": "南寮",
+  "to": "竹東",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-68-nanliao-rongbin",
+   "expwy-68-rongbin-zhudong"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0107",
+  "name": "台72線後龍汶水線",
+  "mode": "road",
+  "part_of": "PJ-0102",
+  "from": "後龍",
+  "to": "獅潭",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-72-houlong-shitan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0108",
+  "name": "台76線漢寶草屯線（埔鹽以東）",
+  "mode": "road",
+  "part_of": "PJ-0102",
+  "from": "埔鹽",
+  "to": "中興系統",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-76-puyan-linchu",
+   "expwy-76-linchu-zhongxing"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 5000000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "unspecified",
+    "scope": "part",
+    "year": null,
+    "text": "台76線八卦山隧道段耗資50餘億元，施工7年多。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0109",
+  "name": "台78線台西古坑線",
+  "mode": "road",
+  "part_of": "PJ-0102",
+  "from": "台西",
+  "to": "古坑",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-78-taixi-gukeng"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0110",
+  "name": "台82線東石嘉義線",
+  "mode": "road",
+  "part_of": "PJ-0102",
+  "from": "東石",
+  "to": "水上",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-82-dongshi-puzi",
+   "expwy-82-puzi-shuishang"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 3200000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "part",
+    "year": null,
+    "text": "台82線東石段最後6公里相關總經費32億元，含土地徵收。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0111",
+  "name": "台84線北門玉井線",
+  "mode": "road",
+  "part_of": "PJ-0102",
+  "from": "北門",
+  "to": "玉井",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-84-beimen-xuejia",
+   "expwy-84-xuejia-xiaying",
+   "expwy-84-xiaying-madou",
+   "expwy-84-madou-xizhuang",
+   "expwy-84-xizhuang-taiyixian",
+   "expwy-84-taiyixian-yujing"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0112",
+  "name": "台86線臺南關廟線",
+  "mode": "road",
+  "part_of": "PJ-0102",
+  "from": "臺南",
+  "to": "關廟",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-86-tainan-wanli",
+   "expwy-86-wanli-guanmiao"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0113",
+  "name": "台88線高雄潮州線",
+  "mode": "road",
+  "part_of": "PJ-0102",
+  "from": "五甲",
+  "to": "竹田",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-88-wujia-zhutian"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0114",
+  "name": "台76線西延工程",
+  "mode": "road",
+  "part_of": null,
+  "from": "芳苑",
+  "to": "埔鹽",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-76-fangyuan-wenjin",
+   "expwy-76-wenjin-xizhuang",
+   "expwy-76-xizhuang-puyan"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 19550000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "台76線西延工程計畫總經費195.5億元；公路總局較早的計畫頁寫139.9億元。"
+   },
+   {
+    "amount": 13990000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "台76線西延工程計畫總經費195.5億元；公路總局較早的計畫頁寫139.9億元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0115",
+  "name": "台62甲線與基隆港東岸聯外道路",
+  "mode": "road",
+  "part_of": null,
+  "from": "基隆",
+  "to": "四腳亭",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-62a-keelung-xiaodong",
+   "expwy-62a-xiaodong-sijiaoting"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 6000000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "plan",
+    "scope": "project",
+    "year": null,
+    "text": "2010年報導所載總經費約60億元（計畫數）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0116",
+  "name": "台63線中投公路",
+  "mode": "road",
+  "part_of": null,
+  "from": "臺中",
+  "to": "草屯",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-63-taichung-caotun"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0117",
+  "name": "台63甲線",
+  "mode": "road",
+  "part_of": null,
+  "from": "中投公路",
+  "to": "草屯",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-63a-zhongtou-caotun"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0118",
+  "name": "台65線（新北市特二號道路）",
+  "mode": "road",
+  "part_of": null,
+  "from": "五股",
+  "to": "土城",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-65-wugu-xinzhuang",
+   "expwy-65-xinzhuang-banqiao",
+   "expwy-65-banqiao-tucheng"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 25900000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "project",
+    "year": 2007,
+    "text": "2007年文章所載工程經費259億元（計畫數）；2013年通車報導稱總經費309億元。"
+   },
+   {
+    "amount": 30900000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": 2013,
+    "text": "2007年文章所載工程經費259億元（計畫數）；2013年通車報導稱總經費309億元。"
+   },
+   {
+    "amount": 1875700000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "part",
+    "year": 2012,
+    "text": "101年度法定預算18億7570萬元。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0119",
+  "name": "台74線中彰快速道路",
+  "mode": "road",
+  "part_of": null,
+  "from": "快官",
+  "to": "中清",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-74-kuaiguan-zhongqing"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0120",
+  "name": "台74線環中路高架橋（生活圈2號線）",
+  "mode": "road",
+  "part_of": null,
+  "from": "中清",
+  "to": "潭子",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-74-zhongqing-tanzi"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 4500000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "環中路高架橋4.5公里段工程經費約45億元；沒有查到台74線徵收規模與施工傷亡的資料。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0121",
+  "name": "台74線臺中生活圈4號線",
+  "mode": "road",
+  "part_of": null,
+  "from": "潭子",
+  "to": "霧峰",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-74-tanzi-songzhu",
+   "expwy-74-songzhu-wufeng"
+  ],
+  "stages": [
+   {
+    "stage": "approved",
+    "date": "2005",
+    "precision": "year",
+    "text": "國道4號豐原大坑段與臺中生活圈4號線建設計畫2005年8月奉行政院核定。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 47861000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "wider",
+    "year": null,
+    "text": "生活圈4號線與國道4號豐原大坑段合計工程經費478.61億元（計畫數）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0122",
+  "name": "台74甲線",
+  "mode": "road",
+  "part_of": null,
+  "from": "彰化",
+  "to": "花壇",
+  "event": "opened",
+  "segment_ids": [
+   "expwy-74a-zhanghua-huatan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0123",
+  "name": "北部橫貫公路",
+  "mode": "road",
+  "part_of": null,
+  "from": "大溪",
+  "to": "棲蘭",
+  "event": "opened",
+  "segment_ids": [
+   "prov-7-daxi-qilan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0124",
+  "name": "中部橫貫公路與宜蘭、霧社支線",
+  "mode": "road",
+  "part_of": null,
+  "from": "東勢",
+  "to": "太魯閣",
+  "event": "opened",
+  "segment_ids": [
+   "prov-14a-wushe-dayuling",
+   "prov-7-qilan-yilan",
+   "prov-7a-lishan-qilan",
+   "prov-8-dongshi-guguan",
+   "prov-8-guguan-deji",
+   "prov-8-deji-taroko"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 430000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "actual",
+    "scope": "project",
+    "year": null,
+    "text": "工程費用：公路總局刊物稱花費約4億3,000萬元，檔案管理局稱耗資四億三千餘萬元。"
+   }
+  ],
+  "notes": [
+   {
+    "text": "國家文化記憶庫稱經費逾四億元中近八成來自美援。"
+   },
+   {
+    "text": "2004年行政院函示谷關至德基段暫緩修復；2008年11月核定便道搶通計畫。"
+   },
+   {
+    "text": "2024年2月行政院核定復建可行性研究，經費205.6億元（計畫數），目標2037年通車。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0125",
+  "name": "南部橫貫公路",
+  "mode": "road",
+  "part_of": null,
+  "from": "玉井",
+  "to": "海端",
+  "event": "opened",
+  "segment_ids": [
+   "prov-20-yujing-meishankou",
+   "prov-20-meishankou-tianchi",
+   "prov-20-tianchi-xiangyang",
+   "prov-20-xiangyang-haiduan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0126",
+  "name": "蘇花臨海道路",
+  "mode": "road",
+  "part_of": null,
+  "from": "蘇澳",
+  "to": "花蓮",
+  "event": "opened",
+  "segment_ids": [
+   "prov-9-suhua-suao-heren",
+   "prov-9-suhua-heren-daqingshui",
+   "prov-9-suhua-daqingshui-hualien"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0127",
+  "name": "蘇花改（台9線蘇花公路改善計畫）",
+  "mode": "road",
+  "part_of": null,
+  "from": "蘇澳",
+  "to": "大清水",
+  "event": "opened",
+  "segment_ids": [
+   "prov-9-suhua-suaogai-dongaogai",
+   "prov-9-suhua-nanaogai-hepinggai",
+   "prov-9-suhua-hezhonggai-daqingshuigai"
+  ],
+  "stages": [
+   {
+    "stage": "planned",
+    "date": "2008",
+    "precision": "year",
+    "text": "2008年7月行政院長劉兆玄宣布建蘇花公路替代道路。"
+   }
+  ],
+  "budget": [
+   {
+    "amount": 46500000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "estimate",
+    "scope": "project",
+    "year": 2010,
+    "text": "2010年環評時總經費465億元（預估數），原預計2016年12月完工。"
+   },
+   {
+    "amount": 52800000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "國家文化記憶庫稱工程耗資528億元（未註明預算或決算）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0128",
+  "name": "南迴公路",
+  "mode": "road",
+  "part_of": null,
+  "from": "楓港",
+  "to": "臺東",
+  "event": "opened",
+  "segment_ids": [
+   "prov-9-nanhui-fenggang-caopu",
+   "prov-9-nanhui-caopu-anshuo",
+   "prov-9-nanhui-anshuo-dawu",
+   "prov-9-nanhui-dawu-taitung"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0129",
+  "name": "南迴改（草埔—安朔）",
+  "mode": "road",
+  "part_of": null,
+  "from": "草埔",
+  "to": "安朔",
+  "event": "opened",
+  "segment_ids": [
+   "prov-9-nanhui-caopugai-anshuogai"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 19039000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "plan",
+    "scope": "unstated",
+    "year": 2011,
+    "text": "2011年核定總經費190.39億元（計畫數），2016年函報增加23.2846億元。"
+   },
+   {
+    "amount": 22700000000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "unstated",
+    "year": 2019,
+    "text": "通車時行政院稱經費227億元，中央社稱約200億元（均未註明是否決算）。"
+   },
+   {
+    "amount": 20000000000,
+    "unit": "新臺幣元",
+    "approx": true,
+    "basis": "unspecified",
+    "scope": "unstated",
+    "year": 2019,
+    "text": "通車時行政院稱經費227億元，中央社稱約200億元（均未註明是否決算）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0130",
+  "name": "日治縱貫道路",
+  "mode": "road",
+  "part_of": null,
+  "from": "臺北",
+  "to": "楓港",
+  "event": "opened",
+  "segment_ids": [
+   "prov-1-taipei-xizhou",
+   "prov-1-xiluo-daliao",
+   "prov-1-daliao-pingtung",
+   "prov-1-pingtung-fenggang"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 11400000,
+    "unit": "圓",
+    "approx": true,
+    "basis": "plan",
+    "scope": "project",
+    "year": 1926,
+    "text": "1926年起的縱貫道路改良計畫總經費1,140餘萬圓，跨十五個年度（計畫預算，非決算）。"
+   }
+  ],
+  "notes": []
+ },
+ {
+  "id": "PJ-0131",
+  "name": "西螺大橋",
+  "mode": "road",
+  "part_of": null,
+  "from": "溪州",
+  "to": "西螺",
+  "event": "opened",
+  "segment_ids": [
+   "prov-1-xizhou-xiluo"
+  ],
+  "stages": [],
+  "budget": [
+   {
+    "amount": 14100000,
+    "unit": "新臺幣元",
+    "approx": false,
+    "basis": "unspecified",
+    "scope": "project",
+    "year": null,
+    "text": "總工程費新臺幣1,410萬元，省政府撥款310萬元，其餘以美援基金墊付（來源未註明是預算或決算）。"
+   }
+  ],
+  "notes": [
+   {
+    "text": "臺灣總督府1937年決定興建濁水溪橋梁，1941年完成32座橋墩，之後因鋼鐵轉作軍用而停工。"
+   }
+  ]
+ },
+ {
+  "id": "PJ-0132",
+  "name": "溪州大橋",
+  "mode": "road",
+  "part_of": null,
+  "from": "溪州",
+  "to": "西螺",
+  "event": "opened",
+  "segment_ids": [
+   "prov-1-xizhou-xiluoxin"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ }
+]
