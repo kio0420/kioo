@@ -74,3 +74,13 @@ def test_trunk_and_coast_stations_are_on_a_line(features):
               "通霄", "大甲", "清水", "追分", "成功"):
         x, y = names[f"臺鐵{n}車站"]
         assert min(((px - x) * 102) ** 2 + ((py - y) * 111) ** 2 for px, py in points) < 0.3 ** 2, n
+
+
+@pytest.mark.parametrize("name,count", [("hsr-lines", 56), ("metro-lines", 413), ("metro-stations", 804)])
+def test_m1_layers_match_source_counts(name, count):
+    layer = json.loads((ROOT / f"data/ogdl/{name}.geojson").read_text(encoding="utf-8"))["features"]
+    assert len(layer) == count
+    for f in layer:
+        g = f["geometry"]
+        parts = {"Point": lambda c: [[c]], "LineString": lambda c: [c], "MultiLineString": lambda c: c}[g["type"]](g["coordinates"])
+        assert all(LON[0] <= x <= LON[1] and LAT[0] <= y <= LAT[1] for part in parts for x, y in part)
