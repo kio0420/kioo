@@ -36,21 +36,24 @@ interface Job {
 export class SplitterClient {
   private worker: WorkerLike | null = null;
   private job: Job | null = null;
+  /** 每次取消加一；讀檔途中被取消的工作就不送出 */
+  private epoch = 0;
 
   constructor(private readonly createWorker: () => WorkerLike) {}
 
   async loadInfo(file: Blob, fileName: string): Promise<InfoResult> {
-    const fileBuffer = await file.arrayBuffer();
+    const fileBuffer = await this.read(file);
     return (await this.run({ type: 'LOAD_INFO', fileBuffer, fileName })) as InfoResult;
   }
 
   async split(file: Blob, fileName: string, config: SplitConfig, onProgress?: (p: Progress) => void): Promise<SplitResult> {
-    const fileBuffer = await file.arrayBuffer();
+    const fileBuffer = await this.read(file);
     return (await this.run({ type: 'EXECUTE_SPLIT', fileBuffer, fileName, config }, onProgress)) as SplitResult;
   }
 
   /** 中止目前的工作（若有），Worker 直接 terminate。 */
   cancel(): void {
+    this.epoch++;
     this.worker?.terminate();
     this.worker = null;
     const job = this.job;
@@ -60,6 +63,13 @@ export class SplitterClient {
 
   dispose(): void {
     this.cancel();
+  }
+
+  private async read(file: Blob): Promise<ArrayBuffer> {
+    const epoch = this.epoch;
+    const buffer = await file.arrayBuffer();
+    if (epoch !== this.epoch) throw new CancelledError();
+    return buffer;
   }
 
   private run(req: WorkerRequest, onProgress?: (p: Progress) => void): Promise<WorkerResponse> {

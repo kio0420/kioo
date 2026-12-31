@@ -83,6 +83,14 @@ describe('SplitterClient', () => {
     await expect(p2).resolves.toMatchObject({ totalPages: 1 });
   });
 
+  it('還在讀檔時取消，工作被拒絕、不會送進 Worker', async () => {
+    const { client, workers } = setup();
+    const p = client.split(blob(), 'a.pdf', { mode: 'equal', parts: 2 });
+    client.cancel();
+    await expect(p).rejects.toBeInstanceOf(CancelledError);
+    expect(workers).toHaveLength(0);
+  });
+
   it('還在跑時開新工作，舊的被取消', async () => {
     const { client, workers } = setup();
     const p1 = client.split(blob(), 'a.pdf', { mode: 'equal', parts: 2 });
