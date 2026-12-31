@@ -1,0 +1,132 @@
+{
+  "id": "regions",
+  "name": "地方權力",
+  "question": "中央和地方怎麼分？",
+  "options": [
+    {
+      "id": "regions",
+      "option": "central",
+      "name": "中央集權",
+      "benefit": "政策全國一致，推動快",
+      "cost": "地方的不同需求沒有出口",
+      "loophole": "地方不滿時，除了抗爭沒有合法管道",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "suspend_region",
+          "needs": []
+        }
+      ],
+      "bans": [
+        {
+          "actor": "regions",
+          "action": "refuse_compliance",
+          "when": []
+        }
+      ],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 2,
+        "checks": -2,
+        "specificity": 1
+      },
+      "mods": {
+        "regions_power": -1,
+        "regions_loyalty": -1
+      },
+      "source_ids": []
+    },
+    {
+      "id": "regions",
+      "option": "devolved",
+      "name": "分權",
+      "benefit": "地方可以管自己的事，中央仍能統籌",
+      "cost": "權力是中央給的，中央也能收回",
+      "loophole": "沒寫中央什麼情況下可以收回權力",
+      "grants": [
+        {
+          "actor": "majority",
+          "action": "grant_autonomy",
+          "needs": [
+            "assembly_sitting"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [
+        {
+          "actor": "executive",
+          "action": "suspend_region",
+          "when": [],
+          "question": "什麼情況下中央可以收回地方權力"
+        },
+        {
+          "actor": "regions",
+          "action": "refuse_compliance",
+          "when": [],
+          "question": "地方能不能拒絕它認為越權的命令"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 0,
+        "checks": 1,
+        "specificity": -1
+      },
+      "mods": {
+        "regions_loyalty": 1
+      },
+      "source_ids": []
+    },
+    {
+      "id": "regions",
+      "option": "federal",
+      "name": "聯邦",
+      "benefit": "地方權力寫在憲法裡，中央不能單方面拿走",
+      "cost": "全國性危機時步調不一",
+      "loophole": "沒寫中央與地方管轄重疊時誰優先",
+      "grants": [
+        {
+          "actor": "regions",
+          "action": "refuse_compliance",
+          "needs": []
+        },
+        {
+          "actor": "majority",
+          "action": "grant_autonomy",
+          "needs": [
+            "assembly_sitting"
+          ]
+        }
+      ],
+      "bans": [
+        {
+          "actor": "any",
+          "action": "suspend_region",
+          "when": []
+        }
+      ],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -2,
+        "checks": 3,
+        "specificity": 1
+      },
+      "mods": {
+        "regions_power": 2,
+        "regions_loyalty": 1,
+        "adapt": -1,
+        "supermajority": -1
+      },
+      "source_ids": []
+    }
+  ]
+}

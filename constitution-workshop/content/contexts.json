@@ -1,0 +1,84 @@
+{
+ "note": "RULES 第 13 節。每項抽 0、1、2 三級，各三分之一。",
+ "axes": {
+  "division": {
+   "name": "社會分裂",
+   "levels": [
+    "大致團結",
+    "有明顯分歧",
+    "嚴重對立"
+   ],
+   "mods": [
+    {},
+    {
+     "negotiate": -1,
+     "extreme": 1
+    },
+    {
+     "negotiate": -2,
+     "extreme": 2,
+     "regions_loyalty": -1,
+     "form_government": -1
+    }
+   ]
+  },
+  "army": {
+   "name": "軍隊傳統",
+   "levels": [
+    "軍隊不碰政治",
+    "偶爾表態",
+    "多次干政"
+   ],
+   "mods": [
+    {
+     "military_loyalty": 1
+    },
+    {},
+    {
+     "military_loyalty": -2,
+     "military_power": 1,
+     "coup": 2
+    }
+   ]
+  },
+  "economy": {
+   "name": "經濟狀況",
+   "levels": [
+    "穩定",
+    "普通",
+    "脆弱"
+   ],
+   "mods": [
+    {
+     "start_governance": 5
+    },
+    {},
+    {
+     "start_governance": -5,
+     "threat_quarters": 1,
+     "extreme": 1
+    }
+   ]
+  },
+  "old_guard": {
+   "name": "舊勢力",
+   "levels": [
+    "已經瓦解",
+    "還有影響力",
+    "仍握有資源"
+   ],
+   "mods": [
+    {
+     "old_guard_grievance": -2
+    },
+    {
+     "old_guard_power": 2
+    },
+    {
+     "old_guard_power": 4,
+     "old_guard_grievance": 2
+    }
+   ]
+  }
+ }
+}

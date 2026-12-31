@@ -1,0 +1,98 @@
+{
+  "id": "dissolve",
+  "name": "解散國會",
+  "question": "首長能不能提前改選國會？",
+  "options": [
+    {
+      "id": "dissolve",
+      "option": "none",
+      "name": "不可解散",
+      "benefit": "首長不能用改選威脅國會",
+      "cost": "僵局只能等下次選舉",
+      "loophole": "行政與國會僵持時，憲法沒有給出口",
+      "grants": [],
+      "bans": [
+        {
+          "actor": "any",
+          "action": "dissolve",
+          "when": []
+        }
+      ],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -1,
+        "checks": 2,
+        "specificity": 3
+      },
+      "mods": {},
+      "source_ids": []
+    },
+    {
+      "id": "dissolve",
+      "option": "limited",
+      "name": "有條件解散",
+      "benefit": "僵局有出口，又不能隨意使用",
+      "cost": "條件怎麼認定，容易吵起來",
+      "loophole": "首長可以故意讓預算卡住，湊齊解散的條件",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "dissolve",
+          "needs": [
+            "assembly_sitting",
+            "deadlock"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 0,
+        "checks": 1,
+        "specificity": 1
+      },
+      "mods": {},
+      "source_ids": [
+        "S-025",
+        "S-026"
+      ]
+    },
+    {
+      "id": "dissolve",
+      "option": "free",
+      "name": "首長自由決定",
+      "benefit": "僵局可以很快交給選民決定",
+      "cost": "首長可以挑對自己最有利的時間改選",
+      "loophole": "沒禁止連續解散，也沒寫國會空窗時誰來監督",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "dissolve",
+          "needs": [
+            "assembly_sitting"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 3,
+        "checks": -2,
+        "specificity": 1
+      },
+      "mods": {},
+      "source_ids": [
+        "S-025"
+      ]
+    }
+  ]
+}

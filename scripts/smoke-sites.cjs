@@ -1385,6 +1385,35 @@ async function main() {
     'china-1948: the ending lists three fronts and six cities beside the history, and the 1,000-game distribution');
   clean(p, 'china-1948');
 
+  // ---- constitution-workshop (憲法工坊): edit a clause → the power graph changes; play one game to the report
+  p = await page();
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.goto(base + 'constitution-workshop/#s=12345');
+  await p.waitForSelector('#graph .powers li');
+  const cwNarrow = () => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+  const cwEmergency = () => p.innerText('#graph li[data-action="declare_emergency"]');
+  check(await cwNarrow(), 'constitution-workshop: no sideways scrolling while writing at 390px');
+  const cwBefore = await cwEmergency();
+  await p.click('#nav-emergency');
+  await p.check('#opt-executive_alone');
+  check((await cwEmergency()) !== cwBefore && /首長可單獨宣布/.test(await cwEmergency()),
+    'constitution-workshop: changing a clause changes the power graph');
+  check(await p.evaluate(() => document.activeElement.id) === 'opt-executive_alone', 'constitution-workshop: keyboard focus stays on the chosen option');
+  check((await p.locator('.option.on dd').count()) === 3, 'constitution-workshop: the chosen option shows benefit, cost and loophole');
+  await p.click('#default');
+  check(!(await p.isDisabled('#start')), 'constitution-workshop: the default draft has enough signatures to start');
+  await p.click('#start');
+  await p.click('#step');
+  check(await p.isVisible('#play .card h3') && await cwNarrow(), 'constitution-workshop: the first crisis plays without sideways scrolling');
+  await p.click('#skip');
+  await p.click('#autopsy');
+  await p.waitForSelector('#report tbody tr', { timeout: 120000 });
+  check(/重跑後/.test(await p.innerText('#report')) && !/因為|導致/.test(await p.innerText('#report')), 'constitution-workshop: the report shows the rerun comparison without causal wording');
+  check(await cwNarrow(), 'constitution-workshop: the report has no sideways scrolling at 390px');
+  await p.click('#again');
+  check(await p.isVisible('#desk'), 'constitution-workshop: back to the editing desk');
+  clean(p, 'constitution-workshop');
+
   await browser.close();
   server.close();
   if (failures.length) {

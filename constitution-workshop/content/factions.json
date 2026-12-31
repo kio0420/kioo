@@ -1,0 +1,388 @@
+{
+ "note": "T09。分數是設定值：-3 很怕、3 很想要。每派加總後達到自己的門檻就簽字。",
+ "required": 3,
+ "factions": {
+  "old_guard": {
+   "name": "舊勢力",
+   "wants": "保留特權、追究時效",
+   "fears": "清算",
+   "actor": "old_guard",
+   "accept": 5,
+   "scores": {
+    "system": {
+     "presidential": 1,
+     "semi_presidential": 1,
+     "parliamentary": -1
+    },
+    "electoral": {
+     "smd": 1,
+     "pr": -1
+    },
+    "threshold": {
+     "none": -1,
+     "five": 1
+    },
+    "chamber": {
+     "two": 2,
+     "one": -1
+    },
+    "noconf": {
+     "none": 1,
+     "simple": -1
+    },
+    "dissolve": {
+     "free": -1
+    },
+    "term": {
+     "unlimited": 1,
+     "one": -1
+    },
+    "emergency": {
+     "executive_alone": 1,
+     "none": -1
+    },
+    "courts": {
+     "executive": 1,
+     "assembly": -1,
+     "commission": -1
+    },
+    "party_ban": {
+     "none": 2,
+     "court": 0,
+     "government": -2
+    },
+    "amend": {
+     "simple": -3,
+     "two_thirds": 2,
+     "referendum": -1
+    },
+    "entrench": {
+     "broad": 1,
+     "democracy": -1
+    },
+    "military": {
+     "autonomous": 2,
+     "civilian": -2
+    },
+    "regions": {
+     "central": 1,
+     "federal": -1
+    }
+   }
+  },
+  "military": {
+   "name": "軍方",
+   "wants": "預算、自主",
+   "fears": "文人指揮",
+   "actor": "military",
+   "accept": 4,
+   "scores": {
+    "system": {
+     "presidential": 1,
+     "parliamentary": -1
+    },
+    "noconf": {
+     "simple": -1,
+     "none": 1
+    },
+    "emergency": {
+     "executive_alone": 2,
+     "none": -2,
+     "assembly": 0
+    },
+    "courts": {
+     "commission": -1
+    },
+    "term": {
+     "one": -1
+    },
+    "party_ban": {
+     "government": 1
+    },
+    "military": {
+     "autonomous": 3,
+     "executive": 1,
+     "civilian": -3
+    },
+    "regions": {
+     "central": 2,
+     "federal": -2
+    },
+    "entrench": {
+     "broad": -1,
+     "none": 1
+    },
+    "electoral": {
+     "smd": 1,
+     "pr": -1
+    }
+   }
+  },
+  "majority": {
+   "name": "多數派",
+   "wants": "贏者全拿",
+   "fears": "否決權太多",
+   "actor": "majority",
+   "accept": 7,
+   "scores": {
+    "system": {
+     "parliamentary": 1,
+     "presidential": 0
+    },
+    "electoral": {
+     "smd": 3,
+     "pr": -3
+    },
+    "threshold": {
+     "five": 2,
+     "none": -2,
+     "three": 1
+    },
+    "chamber": {
+     "one": 2,
+     "two": -2
+    },
+    "noconf": {
+     "constructive": 1,
+     "simple": 0,
+     "none": 1
+    },
+    "dissolve": {
+     "free": 1,
+     "none": -1
+    },
+    "term": {
+     "unlimited": 1,
+     "one": -1
+    },
+    "emergency": {
+     "executive_alone": 1
+    },
+    "courts": {
+     "assembly": 2,
+     "executive": 1,
+     "commission": -2
+    },
+    "party_ban": {
+     "government": 1,
+     "none": -1
+    },
+    "amend": {
+     "simple": 3,
+     "two_thirds": -2,
+     "referendum": -1
+    },
+    "entrench": {
+     "none": 2,
+     "broad": -2
+    },
+    "military": {
+     "civilian": 1,
+     "autonomous": -2
+    },
+    "regions": {
+     "central": 1,
+     "federal": -2
+    }
+   }
+  },
+  "minority": {
+   "name": "少數族群",
+   "wants": "保障名額、地方權力",
+   "fears": "中央集權",
+   "actor": "regions",
+   "accept": 6,
+   "scores": {
+    "system": {
+     "presidential": -1,
+     "parliamentary": 1
+    },
+    "electoral": {
+     "pr": 3,
+     "smd": -2,
+     "mixed": 1
+    },
+    "threshold": {
+     "none": 2,
+     "five": -3
+    },
+    "chamber": {
+     "two": 2,
+     "one": -1
+    },
+    "emergency": {
+     "executive_alone": -2,
+     "assembly": 1
+    },
+    "courts": {
+     "commission": 1,
+     "assembly": -1,
+     "executive": -1
+    },
+    "party_ban": {
+     "none": 2,
+     "government": -3
+    },
+    "amend": {
+     "simple": -3,
+     "two_thirds": 2
+    },
+    "entrench": {
+     "broad": 2,
+     "democracy": 1,
+     "none": -1
+    },
+    "military": {
+     "civilian": 1,
+     "autonomous": -1
+    },
+    "regions": {
+     "federal": 3,
+     "devolved": 2,
+     "central": -3
+    }
+   }
+  },
+  "reformers": {
+   "name": "改革派",
+   "wants": "權利清單、獨立法院",
+   "fears": "緊急權力",
+   "actor": "public",
+   "accept": 6,
+   "scores": {
+    "electoral": {
+     "pr": 1,
+     "mixed": 1,
+     "smd": -1
+    },
+    "threshold": {
+     "three": 1
+    },
+    "noconf": {
+     "none": -1,
+     "simple": 1,
+     "constructive": 1
+    },
+    "dissolve": {
+     "free": -1,
+     "limited": 1
+    },
+    "term": {
+     "one": 1,
+     "two": 2,
+     "unlimited": -3
+    },
+    "emergency": {
+     "executive_alone": -3,
+     "assembly": 1,
+     "none": 2
+    },
+    "courts": {
+     "commission": 3,
+     "executive": -3,
+     "assembly": 0
+    },
+    "party_ban": {
+     "court": 1,
+     "government": -3
+    },
+    "amend": {
+     "simple": -1,
+     "two_thirds": 1,
+     "referendum": 1
+    },
+    "entrench": {
+     "democracy": 2,
+     "none": -1
+    },
+    "military": {
+     "civilian": 2,
+     "autonomous": -3
+    },
+    "regions": {
+     "devolved": 1,
+     "central": -1
+    }
+   }
+  }
+ },
+ "deals": {
+  "amnesty": {
+   "name": "不追訴舊勢力",
+   "gives": {
+    "old_guard": 3
+   },
+   "upsets": {
+    "reformers": -3
+   },
+   "mods": {
+    "old_guard_grievance": -3,
+    "public_loyalty": -1
+   },
+   "effect": "舊勢力反撲時力量較弱，但改革派的忠誠下降"
+  },
+  "army_budget": {
+   "name": "保障軍事預算",
+   "gives": {
+    "military": 3
+   },
+   "upsets": {
+    "reformers": -1,
+    "majority": -1
+   },
+   "mods": {
+    "military_power": 1
+   },
+   "effect": "軍方力量 +1"
+  },
+  "reserved_seats": {
+   "name": "少數保障名額",
+   "gives": {
+    "minority": 3
+   },
+   "upsets": {
+    "majority": -2
+   },
+   "mods": {
+    "regions_loyalty": 1,
+    "form_government": -1
+   },
+   "effect": "地方忠誠 +1，組成多數政府較難"
+  },
+  "rights_list": {
+   "name": "寫入權利清單",
+   "gives": {
+    "reformers": 3
+   },
+   "upsets": {
+    "old_guard": -1,
+    "military": -1
+   },
+   "mods": {
+    "public_loyalty": 1
+   },
+   "effect": "民眾忠誠 +1"
+  },
+  "winner_bonus": {
+   "name": "最大黨多給席次",
+   "gives": {
+    "majority": 3
+   },
+   "upsets": {
+    "minority": -2,
+    "reformers": -1
+   },
+   "mods": {
+    "form_government": 1,
+    "supermajority": 1
+   },
+   "effect": "較容易組成多數政府，也較容易出現三分之二"
+  }
+ },
+ "max_deals": 2,
+ "max_vague": 2,
+ "vague_deal": {
+  "name": "改寫成模糊條文",
+  "rule": "選一個欄位寫得模糊：每派對這一欄的負分變成 0，正分減 1；這一欄的明確性 −2。最多兩欄。"
+ }
+}
