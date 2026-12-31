@@ -1,7 +1,7 @@
-import { DOSSIER_FIELDS, type AtlasSegment, type Dossier, type Source } from './data';
+import { DOSSIER_FIELDS, type AtlasSegment, type Dossier, type Source, type Story } from './data';
 import { h } from './dom';
 import {
-  dateLabel, EVENT_LABEL, eventLabel, eventsIn, LAST_YEAR, layerOf, lengthKm, LINE_GROUPS, LINES, nameAt, segmentLabel, statusLabel, type View, type YearRow,
+  dateLabel, EVENT_LABEL, eventLabel, eventsIn, LAST_YEAR, layerOf, lengthKm, LINE_GROUPS, LINES, nameAt, search, segmentLabel, statusLabel, stepView, type SearchHit, type View, type YearRow,
 } from './model';
 import { orderedEvents, status, type SegmentEvent } from './status';
 
@@ -25,14 +25,25 @@ export interface PanelData {
   sources: ReadonlyMap<string, Source>;
   dossiers: ReadonlyMap<string, Dossier>;
   yearly: readonly YearRow[];
+  stories: readonly Story[];
+}
+
+export interface PanelActions {
+  select(line: string | null, seg: string | null): void;
+  openStory(id: string, step: number): void;
+  /** 目前畫面的完整網址（同時寫進網址列） */
+  link(): string;
 }
 
 export interface Panel {
   /** 選取改變時重畫；只換年份時更新狀態文字，保留捲動位置。 */
   render(view: View): void;
+  /** 換故事段落後，捲回頂端並聚焦段落標題。 */
+  focusStep(): void;
 }
 
-export function createPanel(root: HTMLElement, data: PanelData, select: (line: string | null, seg: string | null) => void): Panel {
+export function createPanel(root: HTMLElement, data: PanelData, actions: PanelActions): Panel {
+  const { select } = actions;
   let drawn: string | null = null;
   let tab = 0;
   let live: ((year: number) => void)[] = [];
@@ -96,6 +107,28 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
   const segRow = (s: AtlasSegment) =>
     h('li', {}, h('button', { type: 'button', class: 'row', click: () => select(s.line_id, s.id) }, h('span', {}, segmentLabel(s.id)), chip(s)));
 
+  // 搜尋框只建立一次，離開總覽再回來也保留輸入
+  const input = h('input', { type: 'search', autocomplete: 'off' });
+  const found = h('p', { class: 'note', role: 'status' });
+  const hits = h('ul', { class: 'rows' });
+  const searchBox = h('div', { class: 'search' }, h('label', {}, '搜尋路線、路段、故事', input), found, hits);
+  const browse = h('div', {});
+
+  function hitRow(hit: SearchHit) {
+    const seg = hit.kind === 'seg' ? data.segments.find((s) => s.id === hit.id)! : null;
+    const note = seg ? `${LINES.find((l) => l.id === seg.line_id)!.name}路段` : hit.kind === 'line' ? '路線' : '主題故事';
+    const click = () => (hit.kind === 'story' ? actions.openStory(hit.id, 0) : select(seg ? seg.line_id : hit.id, seg?.id ?? null));
+    return h('li', {}, h('button', { type: 'button', class: 'row', click }, h('span', {}, hit.label), h('span', { class: 'status' }, note)));
+  }
+  function runSearch() {
+    const all = search(input.value, data.segments, data.stories);
+    const on = !!input.value.trim();
+    browse.hidden = on;
+    found.textContent = !on ? '' : !all.length ? '找不到符合的項目。' : all.length > 20 ? `找到 ${all.length} 筆，列出前 20 筆。` : `找到 ${all.length} 筆。`;
+    hits.replaceChildren(...all.slice(0, 20).map(hitRow));
+  }
+  input.addEventListener('input', runSearch);
+
   function overview() {
     const heading = h('h2', {});
     const list = h('ul', { class: 'happened' });
@@ -117,7 +150,11 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
         ...(found.length ? [] : [h('li', {}, '這一年沒有收錄的事件。')]),
       );
     });
-    return [
+    browse.replaceChildren(
+      h('h2', {}, '主題故事'),
+      h('ul', { class: 'rows' }, ...data.stories.map((s) =>
+        h('li', {}, h('button', { type: 'button', class: 'row story', click: () => actions.openStory(s.id, 0) },
+          h('span', {}, s.title), h('span', { class: 'status' }, s.lead))))),
       heading, list,
       h('h2', {}, '路線'),
       ...LINE_GROUPS.flatMap((g) => [h('h3', {}, g.name), h('ul', { class: 'rows' }, ...g.lines.map((l) => {
@@ -139,7 +176,8 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
         h('p', {}, '狀態以每年 12 月 31 日為準。里程由圖上線段量得，是約數；同一段路有兩條線經過時會各算一次。'),
         h('p', {}, '海岸線與地名是現代的，只供對照位置。海岸線、車站與現代路線：內政部國土測繪中心（政府資料開放授權條款第 1 版），現代輕軌與多數已拆除路線：© OpenStreetMap 貢獻者（ODbL），海岸線經 taiwan-atlas（MIT）整理。'),
         h('p', {}, '早期路線與部分已拆除路線依中央研究院人社中心 GIS 專題中心的老地圖描繪（CC BY-NC，姓名標示、非商業）。地圖程式：MapLibre GL JS（BSD-3-Clause）。')),
-    ];
+    );
+    return [searchBox, browse];
   }
 
   function segmentTab(s: AtlasSegment) {
@@ -171,14 +209,61 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
   function sourceTab(own: readonly AtlasSegment[], d: Dossier | undefined) {
     // 收集這個面板引用到的所有來源（含附註文字裡提到的）
     const used = new Set(JSON.stringify([own.map(({ coords: _, ...rest }) => rest), d]).match(/S\d{4}/g));
-    return [h('ul', { class: 'sources' }, ...[...used].sort().flatMap((id) => {
+    return [sourceList(used as Set<string>)];
+  }
+
+  function sourceList(ids: Iterable<string>) {
+    return h('ul', { class: 'sources' }, ...[...ids].sort().flatMap((id) => {
       const s = data.sources.get(id);
       if (!s) return [];
       return [h('li', { 'data-source': id, tabindex: '-1' },
         h('p', {}, `[${id}] `, s.url ? h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title) : s.title),
         h('p', { class: 'note' }, [s.publisher, s.published, `查閱 ${s.accessed}`].filter(Boolean).join('，')),
         s.locator && h('p', { class: 'note' }, `原文位置：${s.locator}`))];
-    }))];
+    }));
+  }
+
+  function storyView(story: Story, index: number) {
+    const step = story.steps[index]!;
+    const total = story.steps.length;
+    const move = (text: string, to: number) =>
+      h('button', { type: 'button', class: 'action', disabled: to < 0 || to >= total, click: () => actions.openStory(story.id, to) }, text);
+    const copied = h('p', { role: 'status' });
+    const copy = async () => {
+      const url = actions.link();
+      copied.textContent = '';
+      try {
+        await navigator.clipboard.writeText(url);
+        copied.textContent = '已複製連結。';
+      } catch {
+        copied.textContent = '無法自動複製，請從瀏覽器的網址列複製連結。';
+      }
+    };
+    return [
+      h('button', { type: 'button', class: 'link back', click: () => select(null, null) }, '← 全部路線'),
+      h('h2', { class: 'title' }, story.title),
+      h('p', {}, story.lead),
+      h('p', { class: 'note' }, `第 ${index + 1} 段，共 ${total} 段`),
+      h('h3', { class: 'step', tabindex: '-1' }, `${step.year}年　${step.heading}`),
+      ...step.paragraphs.map((p) => h('p', { class: 'para' }, p.text, ' ', ...cites(p.source_ids))),
+      h('p', {}, h('button', {
+        type: 'button',
+        class: 'link back',
+        click: () => {
+          const to = stepView(step, data.segments);
+          select(to.line, to.seg);
+        },
+      }, '看這條路線的檔案')),
+      h('div', { class: 'pager' }, move('上一段', index - 1), move('下一段', index + 1)),
+      h('h3', {}, '所有段落'),
+      h('ol', { class: 'rows' }, ...story.steps.map((s, i) =>
+        h('li', {}, h('button', { type: 'button', class: 'row', ...(i === index ? { 'aria-current': 'step' } : {}), click: () => actions.openStory(story.id, i) },
+          h('span', {}, `${i + 1}. ${s.heading}`), h('span', { class: 'status' }, `${s.year}年`))))),
+      h('h3', {}, '本故事的來源'),
+      sourceList(new Set(story.steps.flatMap((s) => s.paragraphs.flatMap((p) => p.source_ids)))),
+      h('p', {}, h('button', { type: 'button', class: 'action', click: copy }, '複製這一段的連結')),
+      copied,
+    ];
   }
 
   function detail(view: View) {
@@ -211,16 +296,21 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
 
   return {
     render(view) {
-      const key = `${view.line}/${view.seg}`;
+      const story = data.stories.find((s) => s.id === view.story);
+      const key = story ? `story:${story.id}/${view.step}` : `${view.line}/${view.seg}`;
       if (key !== drawn) {
         if (view.line !== drawn?.split('/')[0]) tab = 0;
         drawn = key;
         live = [];
-        root.replaceChildren(...(view.line ? detail(view) : overview()));
-        if (view.line) showTab(tab);
+        root.replaceChildren(...(story ? storyView(story, view.step) : view.line ? detail(view) : overview()));
+        if (!story && view.line) showTab(tab);
         root.scrollTop = 0;
       }
       live.forEach((fn) => fn(view.year));
+    },
+    focusStep() {
+      root.querySelector<HTMLElement>('.step')?.focus({ preventScroll: true });
+      root.scrollTop = 0;
     },
   };
 }

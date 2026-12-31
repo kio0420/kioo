@@ -1,5 +1,6 @@
 // 不碰畫面的計算與文字。狀態一律由 status() 決定。
-import type { AtlasSegment, Point } from './data';
+import type { AtlasSegment, Point, Story, StoryStep } from './data';
+import { OLD_MAPS } from './oldmaps';
 import { orderedEvents, status, type EventType, type Precision, type SegmentEvent, type Status } from './status';
 
 export const FIRST_YEAR = 1887;
@@ -317,24 +318,85 @@ export interface View {
   seg: string | null;
   /** 不顯示的運具 */
   hide: readonly Layer[];
+  /** 疊上的老地圖 id */
+  map: string | null;
+  /** 老地圖不透明度 0–100 */
+  alpha: number;
+  /** 比較模式左邊的年份 */
+  compare: number | null;
+  /** 主題故事 id */
+  story: string | null;
+  /** 故事的第幾段，從 0 起（網址從 1 起） */
+  step: number;
 }
 
-export function parseHash(hash: string, segments: readonly AtlasSegment[]): View {
+/** 故事某一段要套用的畫面狀態。 */
+export function stepView(step: StoryStep, segments: readonly AtlasSegment[]) {
+  const seg = segments.find((s) => s.id === step.seg);
+  return { year: step.year, line: seg?.line_id ?? step.line ?? null, seg: seg?.id ?? null, compare: step.compare ?? null };
+}
+
+export const DEFAULT_ALPHA = 70;
+
+export function parseHash(hash: string, segments: readonly AtlasSegment[], stories: readonly Story[] = []): View {
   const q = new URLSearchParams(hash.replace(/^#/, ''));
-  const raw = Number(q.get('year') || NaN);
-  const year = Number.isFinite(raw) ? Math.min(LAST_YEAR, Math.max(FIRST_YEAR, Math.round(raw))) : LAST_YEAR;
+  const num = (key: string, min: number, max: number) => {
+    const raw = Number(q.get(key) || NaN);
+    return Number.isFinite(raw) ? Math.min(max, Math.max(min, Math.round(raw))) : null;
+  };
+  const story = stories.find((s) => s.id === q.get('story'));
+  const step = story ? (num('step', 1, story.steps.length) ?? 1) - 1 : 0;
+  // 故事網址沒寫的值，用該段的值
+  const base = story ? stepView(story.steps[step]!, segments) : null;
+  const year = num('year', FIRST_YEAR, LAST_YEAR) ?? base?.year ?? LAST_YEAR;
+  const rest = {
+    map: OLD_MAPS.find((m) => m.id === q.get('map'))?.id ?? null,
+    alpha: num('alpha', 0, 100) ?? DEFAULT_ALPHA,
+    compare: q.has('compare') ? num('compare', FIRST_YEAR, LAST_YEAR) : (base?.compare ?? null),
+    story: story?.id ?? null,
+    step,
+  };
   const off = (q.get('hide') ?? '').split(',');
   const hide = LAYERS.map((l) => l.id).filter((id) => off.includes(id));
   const seg = segments.find((s) => s.id === q.get('seg'));
-  if (seg) return { year, line: seg.line_id, seg: seg.id, hide };
-  const line = LINES.find((l) => l.id === q.get('line'));
-  return { year, line: line?.id ?? null, seg: null, hide };
+  if (seg) return { year, line: seg.line_id, seg: seg.id, hide, ...rest };
+  const line = LINES.find((l) => l.id === q.get('line'))?.id;
+  if (line) return { year, line, seg: null, hide, ...rest };
+  return { year, line: base?.line ?? null, seg: base?.seg ?? null, hide, ...rest };
 }
 
 export function formatHash(view: View): string {
   const q = new URLSearchParams({ year: String(view.year) });
+  if (view.story) q.set('story', view.story);
+  if (view.story && view.step) q.set('step', String(view.step + 1));
   if (view.line) q.set('line', view.line);
   if (view.seg) q.set('seg', view.seg);
   if (view.hide.length) q.set('hide', view.hide.join(','));
+  if (view.map) q.set('map', view.map);
+  if (view.map && view.alpha !== DEFAULT_ALPHA) q.set('alpha', String(view.alpha));
+  if (view.compare !== null) q.set('compare', String(view.compare));
+  else if (view.story) q.set('compare', 'off'); // 否則重新整理會套回該段的比較
   return `#${q}`;
+}
+
+export interface SearchHit {
+  kind: 'line' | 'story' | 'seg';
+  id: string;
+  label: string;
+}
+
+const fold = (text: string) => text.replace(/臺/g, '台').trim().toLowerCase();
+
+/** 路線、故事、路段（含歷年名稱）；故事排在路段前，才不會被大量路段擠掉。 */
+export function search(query: string, segments: readonly AtlasSegment[], stories: readonly Story[]): SearchHit[] {
+  const q = fold(query);
+  if (!q) return [];
+  const has = (text: string) => fold(text).includes(q);
+  return [
+    ...LINES.filter((l) => has(l.name)).map((l): SearchHit => ({ kind: 'line', id: l.id, label: l.name })),
+    ...stories.filter((s) => has(s.title)).map((s): SearchHit => ({ kind: 'story', id: s.id, label: s.title })),
+    ...segments
+      .filter((s) => has(segmentLabel(s.id)) || s.names.some((n) => has(n.name)))
+      .map((s): SearchHit => ({ kind: 'seg', id: s.id, label: segmentLabel(s.id) })),
+  ];
 }

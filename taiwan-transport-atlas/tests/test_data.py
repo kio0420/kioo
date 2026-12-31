@@ -17,8 +17,15 @@ def load(folder):
 
 def test_data_is_valid():
     segments, sources, dossiers = load("events"), load("sources"), load("dossiers")
-    assert validate(segments, sources, dossiers) == []
+    assert validate(segments, sources, dossiers, load("stories")) == []
     assert not [s["id"] for s in sources if s["id"].startswith("S9")]
+
+
+def test_story_rejects_foreign_source_and_unknown_number():
+    segments, sources, dossiers, story = load("events"), load("sources"), load("dossiers"), load("stories")[0]
+    story["steps"][0]["paragraphs"] = [{"text": "死亡987654人。", "source_ids": ["S0002"]}, {"text": "無數字。", "source_ids": ["S1001"]}]
+    errors = validate(segments, sources, dossiers, [story])
+    assert len(errors) == 2 and "987654" in errors[0] and "S1001" in errors[1]
 
 
 def test_every_source_is_used():
@@ -47,6 +54,6 @@ def test_quote_matching_ignores_spacing_and_splits_on_ellipsis():
 def test_first_load_stays_small():
     """SPEC T19：首次載入 3 MB 以內。地圖程式庫約 1.4 MB，留給資料（未壓縮）的上限是 2 MB。"""
     data = Path(__file__).resolve().parent.parent / "data"
-    files = [p for d in ("events", "sources", "dossiers") for p in (data / d).glob("*.json")]
+    files = [p for d in ("events", "sources", "dossiers", "stories") for p in (data / d).glob("*.json")]
     files += [p for d in ("traced", "ogdl", "osm") for p in (data / d).glob("*-*-*.geojson")]
     assert sum(p.stat().st_size for p in files) < 2_000_000
