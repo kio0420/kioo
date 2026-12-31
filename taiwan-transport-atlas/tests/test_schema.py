@@ -50,6 +50,7 @@ BAD = {
     "採用日期不在說法裡": ("來源日期矛盾", lambda s: s[0]["events"][1].update(date="1895")),
     "採用較早說法卻沒寫理由": ("來源日期矛盾", lambda s: s[0]["events"][1].update(
         date="1893", source_ids=["S9001"])),
+    "公路電氣化": ("停駛後復駛", lambda s: s[0].update(mode="road", gauge_mm=None)),
 }
 
 

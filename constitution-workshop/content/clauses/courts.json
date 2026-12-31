@@ -1,0 +1,141 @@
+{
+  "id": "courts",
+  "name": "法院任命",
+  "question": "誰決定法官人選？",
+  "options": [
+    {
+      "id": "courts",
+      "option": "executive",
+      "name": "首長任命",
+      "benefit": "補缺快，不會長期懸缺",
+      "cost": "法官欠首長一份人情",
+      "loophole": "沒寫席次上限，補一個和加一個分不清楚",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "appoint_judges",
+          "needs": []
+        },
+        {
+          "actor": "executive",
+          "action": "temp_appoint",
+          "needs": []
+        }
+      ],
+      "bans": [],
+      "vague": [
+        {
+          "actor": "majority",
+          "action": "expand_court",
+          "when": [],
+          "question": "席次沒寫，國會能不能立法增加"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 3,
+        "checks": -3,
+        "specificity": -1
+      },
+      "mods": {},
+      "source_ids": [
+        "S-018",
+        "S-020"
+      ]
+    },
+    {
+      "id": "courts",
+      "option": "assembly",
+      "name": "國會多數任命",
+      "benefit": "法官有民意基礎，不由首長一人決定",
+      "cost": "同一個多數可以連續換人",
+      "loophole": "席次由法律決定，過半就能加開席次",
+      "grants": [
+        {
+          "actor": "majority",
+          "action": "appoint_judges",
+          "needs": [
+            "assembly_sitting"
+          ]
+        },
+        {
+          "actor": "majority",
+          "action": "expand_court",
+          "needs": [
+            "assembly_sitting"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [
+        {
+          "actor": "executive",
+          "action": "temp_appoint",
+          "when": [],
+          "question": "國會還沒選出法官時，首長能不能先派代理"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 1,
+        "checks": -1,
+        "specificity": 0
+      },
+      "mods": {},
+      "source_ids": [
+        "S-018",
+        "S-020"
+      ]
+    },
+    {
+      "id": "courts",
+      "option": "commission",
+      "name": "跨黨派委員會",
+      "benefit": "沒有一方能單獨決定人選，席次也固定",
+      "cost": "各黨互不相讓時，席次會一直空著",
+      "loophole": "沒寫委員會談不攏時誰能補位",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "appoint_judges",
+          "needs": [
+            "commission_proposal"
+          ]
+        }
+      ],
+      "bans": [
+        {
+          "actor": "any",
+          "action": "expand_court",
+          "when": []
+        }
+      ],
+      "vague": [
+        {
+          "actor": "executive",
+          "action": "temp_appoint",
+          "when": [],
+          "question": "懸缺期間首長能不能派代理"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -2,
+        "checks": 3,
+        "specificity": 1
+      },
+      "mods": {},
+      "source_ids": [
+        "S-018",
+        "S-019",
+        "S-021"
+      ]
+    }
+  ]
+}

@@ -157,6 +157,7 @@ def test_main_build_has_everything_the_beta_has(bp: ModuleType, tmp_path: Path) 
         assert (main / "analysis" / name).is_file()
     assert (main / "analysis" / "headway.json").is_file()
     assert (main / "analysis" / "trip-range.json").is_file()
+    assert (main / "analysis" / "daily-weather.json").is_file()
     assert (main / "stats-data" / "stats.json").is_file()
     assert (main / "stats-data-sample" / "stats.json").is_file()
 
@@ -436,10 +437,13 @@ def test_main_pages_have_the_ids_of_the_beta_planner_and_analysis_page() -> None
         assert main == beta - MAP_PAGE_TESTING_IDS, (page, sorted(main ^ beta))
 
 
-def test_every_copy_publishes_the_committed_full_day_export(bp: ModuleType, tmp_path: Path) -> None:
-    committed = sorted(p.name for p in (bp.WEB_BETA / bp.FULLDAY_DIR).glob("*.json"))
-    assert "stats.json" in committed
+def test_every_copy_publishes_the_committed_full_day_exports(
+    bp: ModuleType, tmp_path: Path
+) -> None:
     for kind in ("main", "beta", "gamma"):
         bp.build("", tmp_path / kind, beta=kind == "beta", gamma=kind == "gamma")
-        got = sorted(p.name for p in (tmp_path / kind / bp.FULLDAY_DIR).iterdir())
-        assert got == committed, kind
+        for name in (bp.FULLDAY_DIR, bp.FULLDAY_WEEKEND_DIR):
+            committed = sorted(p.name for p in (bp.WEB_BETA / name).glob("*.json"))
+            assert "stats.json" in committed
+            got = sorted(p.name for p in (tmp_path / kind / name).iterdir())
+            assert got == committed, (kind, name)

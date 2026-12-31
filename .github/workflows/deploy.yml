@@ -50,6 +50,13 @@ jobs:
         run: >-
           python3 -I taipei-bus-pulse/scripts/gamma_analysis.py --fetch --out "$RUNNER_TEMP/tbp-analysis" ||
           echo "::warning::could not fetch the analysis results; publishing the committed ones"
+      - name: Latest daily summaries with weather for the analysis page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Optional: without it the committed daily-weather.json is published.
+        run: >-
+          python3 -I taipei-bus-pulse/scripts/daily_archive.py --fetch-web --out "$RUNNER_TEMP/tbp-analysis/daily-weather.json" ||
+          echo "::warning::could not fetch daily weather summaries; publishing the committed copy"
       - name: Assemble the site (council, bus map)
         env:
           TBP_STATS_DIR: ${{ runner.temp }}/tbp-stats

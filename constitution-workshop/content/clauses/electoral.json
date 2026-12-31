@@ -1,0 +1,81 @@
+{
+  "id": "electoral",
+  "name": "國會選舉",
+  "question": "選票怎麼變成席次？",
+  "options": [
+    {
+      "id": "electoral",
+      "option": "smd",
+      "name": "單一選區",
+      "benefit": "容易出現單獨過半的政黨，誰該負責很清楚",
+      "cost": "小黨和分散的少數很難選上",
+      "loophole": "選區怎麼劃沒寫，執政者可以劃對自己有利的界線",
+      "grants": [],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 2,
+        "checks": -1,
+        "specificity": 1
+      },
+      "mods": {
+        "aligned": 1,
+        "supermajority": 1,
+        "form_government": 2,
+        "extreme": -1
+      },
+      "source_ids": []
+    },
+    {
+      "id": "electoral",
+      "option": "pr",
+      "name": "比例代表",
+      "benefit": "得幾成票就有幾成席次，少數也有聲音",
+      "cost": "很少有單一政黨過半，組政府要靠協商",
+      "loophole": "名單順序由政黨決定，選民換不掉某個人",
+      "grants": [],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -1,
+        "checks": 2,
+        "specificity": 1
+      },
+      "mods": {
+        "aligned": -1,
+        "supermajority": -1,
+        "form_government": -2,
+        "extreme": 1,
+        "negotiate": 1
+      },
+      "source_ids": []
+    },
+    {
+      "id": "electoral",
+      "option": "mixed",
+      "name": "混合制",
+      "benefit": "兼顧地方代表與比例",
+      "cost": "兩種席次的算法複雜，選民不容易看懂",
+      "loophole": "兩種席次怎麼互相補足沒寫，大黨可以拆成兩個黨多拿席次",
+      "grants": [],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 0,
+        "checks": 1,
+        "specificity": -1
+      },
+      "mods": {},
+      "source_ids": []
+    }
+  ]
+}

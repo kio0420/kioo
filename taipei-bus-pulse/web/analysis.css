@@ -30,3 +30,18 @@ td.h3 { background: rgba(232, 89, 12, 0.38); }
 .rc-say li.rc-warn::marker { color: #e8590c; }
 .rc-say li.rc-ok::marker { color: #2b8a3e; }
 .bun-head .btn { margin-left: 8px; font-size: 13px; }
+/* 每日摘要與天氣 (analysis/daily-weather.json, from tbp-daily) */
+.dw-filters { flex-wrap: wrap; gap: 8px 12px; }
+.chart .b-rain { fill: rgba(34, 139, 230, 0.32); }
+.chart .ln-temp { fill: none; stroke: #e8590c; stroke-width: 1.8; stroke-dasharray: 4 3; }
+.chart .pt-metric { fill: var(--accent); }
+.chart .pt-temp { fill: #e8590c; }
+.chart .wknd { fill: rgba(138, 148, 163, 0.14); }
+.chart text.ax-r { fill: #228be6; }
+.chart text.ax-t { fill: #e8590c; }
+.legend-row i.b-rain { background: rgba(34, 139, 230, 0.45); height: 10px; width: 10px; }
+.legend-row i.b-temp { background: #e8590c; height: 2px; width: 12px; }
+.legend-row i.b-wknd { background: rgba(138, 148, 163, 0.28); height: 10px; width: 10px; }
+.legend-row em { font-style: normal; }
+td.dw-wet { color: #1971c2; font-weight: 600; }
+.dw-badge { display: inline-block; margin-left: 4px; padding: 0 4px; border-radius: 3px; font-size: 11px; background: rgba(138, 148, 163, 0.2); color: var(--muted); }

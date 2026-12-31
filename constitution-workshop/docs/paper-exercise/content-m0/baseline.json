@@ -1,0 +1,79 @@
+{
+  "note": "M0 還沒開放的欄位先用這份固定的基本規範，兩部憲法都一樣。",
+  "specificity": 1,
+  "grants": [
+    {
+      "actor": "majority",
+      "action": "pass_law",
+      "needs": [
+        "assembly_sitting"
+      ]
+    },
+    {
+      "actor": "majority",
+      "action": "block_budget",
+      "needs": [
+        "assembly_sitting"
+      ]
+    },
+    {
+      "actor": "majority",
+      "action": "impeach",
+      "needs": [
+        "supermajority"
+      ]
+    },
+    {
+      "actor": "court",
+      "action": "judicial_review",
+      "needs": []
+    },
+    {
+      "actor": "executive",
+      "action": "run_third_term",
+      "needs": [
+        "term_limit_removed"
+      ]
+    }
+  ],
+  "bans": [
+    {
+      "actor": "any",
+      "action": "coup",
+      "when": []
+    },
+    {
+      "actor": "any",
+      "action": "defy_ruling",
+      "when": []
+    },
+    {
+      "actor": "any",
+      "action": "postpone_election",
+      "when": []
+    },
+    {
+      "actor": "any",
+      "action": "decree",
+      "when": [
+        "not:emergency_active"
+      ]
+    }
+  ],
+  "vague": [
+    {
+      "actor": "executive",
+      "action": "decree",
+      "when": [
+        "emergency_active"
+      ],
+      "question": "緊急狀態就算成立，也沒寫命令能管到哪裡"
+    },
+    {
+      "actor": "executive",
+      "action": "reset_term_count",
+      "when": [],
+      "question": "只寫最多兩任，沒寫修憲或改制之後要不要重新起算"
+    }
+  ]
+}

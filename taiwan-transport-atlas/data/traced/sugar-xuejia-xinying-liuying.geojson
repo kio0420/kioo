@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"sugar-xuejia-xinying-liuying","maps":[{"layer":"TM100K_1953","title":"臺灣省交通圖","year":"1953","scale":100000}],"uses_official_line":false},"geometry":{"type":"LineString","coordinates":[[120.320334,23.301862],[120.314,23.2985],[120.309,23.2925],[120.304027,23.286647]]}}]}

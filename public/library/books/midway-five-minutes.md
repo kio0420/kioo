@@ -67,11 +67,12 @@
   "arrives": { "early_view": "07:45", "late_view": "08:00" },
   "claims": { "ships": 10, "carrier": null },
   "truth_ref": "TF16-17",
-  "source_ids": ["S003"]
+  "event_ref": "EV-MIDWAY-02",
+  "source_ids": ["SRC-MIDWAY-IJN-003"]
 }
 ```
 
-`carrier: null` 表示電報沒說有沒有航艦。畫面要清楚呈現「沒提到」，不可替玩家補上。
+`carrier: null` 表示電報沒說有沒有航艦。畫面要清楚呈現「沒提到」，不可替玩家補上。`source_ids` 與 `event_ref` 直接沿用《戰史羅生門》的跨專案編號格式。
 
 ### 玩家的六個決定
 
@@ -79,18 +80,20 @@
 
 ### 結算
 
-跑 500 個種子，顯示「你的決定」與「歷史決定」的結果分布，包括**兩邊都損失慘重**的情況。最後列出影響最大的三件事，通常不會全是玩家的決定。
+跑 500 個種子，顯示「你的決定」與「歷史決定」的結果分布，包括**兩邊都損失慘重**的情況。最後列出影響最大的三件事，通常不會全是玩家的決定，並附上連往《戰史羅生門》（`/kioo/battle-rashomon/`）中途島雙邊戰報對照頁的入口。
 
 ## 4. 介面
 
 - 主畫面是四艘航艦的甲板剖面：上層甲板，下層機庫，中間升降機。
 - 上方時間軸，下方電報紙條一張張落下，可並排比對。
-- 上帝視角用同一張時間軸，把「實際發生」和「你以為的」上下對照。
+- 上帝視角用同一張時間軸，把「實際發生」和「你以為的」上下對照，點選來源可跳轉至《戰史羅生門》對應條目。
 - 手機版一次看一艘艦，左右滑動切換。
 
-## 5. 技術
+## 5. 技術（史料格式併入《戰史羅生門》）
 
-`core/` 為純 TypeScript 離散事件模擬，`content/` 放電報、艦載機與作業時間，`web/` 用 Vite 與 SVG。純靜態，部署在 GitHub Pages。
+- `core/` 為純 TypeScript 離散事件模擬，`content/` 放電報、艦載機與作業時間，`web/` 用 Vite 與 SVG。純靜態，部署在 GitHub Pages。
+- **共用史料 schema**：直接沿用已上線《戰史羅生門》的 `battle-rashomon/schemas/sources.schema.json`（`SRC-MIDWAY-<GROUP>-<NNN>`）與 `events.schema.json`（`EV-MIDWAY-<NN>`）。站內 `battle-rashomon/data/battles/midway-1942/` 已有 10 筆史料與 9 個事件錨點，開工時直接引用並補齊，不另起一套 `S001` 編號。
+- **站內互連**：與《戰史羅生門》及《古寧頭 56 小時》共用來源編號規範，結算頁與說明頁互相導流。
 
 ## 6. 里程碑與任務
 
@@ -99,8 +102,8 @@
 | 編號 | 任務 | 負責 | 完成條件 |
 |---|---|---|---|
 | T01 | 甲板作業與電報的規則書 | **Opus 必做** | 紙筆排得出 07:15 至 08:30 的流程 |
-| T02 | 查證各項作業時間、架數、時間軸 | Sonnet（researcher） | 每筆有來源；兩派說法並列 |
-| T03 | repo、CI、schema | Haiku | CI 通過 |
+| T02 | 查證各項作業時間、架數、時間軸（沿用 `midway-1942` 既有史料並補齊） | Sonnet（researcher） | 每筆符合 `sources.schema.json`；兩派說法並列 |
+| T03 | repo、CI、schema（掛接《戰史羅生門》史料驗證） | Haiku | CI 通過，`SRC-MIDWAY-*` 編號驗證無誤 |
 | T04 | 單艦甲板模擬 | Sonnet | 任何時刻甲板只有一種狀態 |
 | T05 | 對照史實流程 | **Opus 必做** | 史實決定重跑，時間差有解釋 |
 
@@ -242,7 +245,7 @@ Opus 每次派工都要寫清楚下列五項，缺一項就不派：
 - 先讀 SPEC.md、docs/RULES.md、docs/DECISIONS.md、docs/PROGRESS.md。
 - 你是總負責。標「Opus 必做」的自己做，其餘依第 7 節派工。
 - 一次只做一個里程碑，完成後停下來等我確認。
-- 史實都要有 source_id；查不到就填 null，不可憑記憶補。
+- 史實都要有 source_id，一律沿用《戰史羅生門》的 `SRC-MIDWAY-<GROUP>-<NNN>` 與 `sources.schema.json` 格式；查不到就填 null，不可憑記憶補。
 - 來源互相矛盾時全部保留，不取平均，也不只留一個。
 - 不為歷史人物編造發言。
 - 核心禁止系統時間與 Math.random，相同種子與決策必須得到相同結果。

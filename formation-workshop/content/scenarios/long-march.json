@@ -1,0 +1,147 @@
+{
+  "id": "long-march",
+  "name": "長距離機動",
+  "echelon": "battalion",
+  "hours": 72,
+  "status": "final",
+  "phases": [
+    { "from": 0, "to": 18, "label": "集結出發" },
+    { "from": 18, "to": 42, "label": "長途行軍" },
+    { "from": 42, "to": 54, "label": "遇襲開道" },
+    { "from": 54, "to": 72, "label": "抵達展開" }
+  ],
+  "min_level": {
+    "hold": 1,
+    "assault": 2,
+    "indirect": 2,
+    "anti_armor": 2,
+    "air_def": 2,
+    "recon": 2,
+    "engineer": 2,
+    "sustain": 2,
+    "command": 3
+  },
+  "demand": {
+    "hold": [
+      { "from": 0, "to": 18, "value": 2 },
+      { "from": 18, "to": 42, "value": 2 },
+      { "from": 42, "to": 54, "value": 5 },
+      { "from": 54, "to": 72, "value": 7 }
+    ],
+    "assault": [
+      { "from": 0, "to": 18, "value": 0 },
+      { "from": 18, "to": 42, "value": 1 },
+      { "from": 42, "to": 54, "value": 7 },
+      { "from": 54, "to": 72, "value": 3 }
+    ],
+    "indirect": [
+      { "from": 0, "to": 18, "value": 0 },
+      { "from": 18, "to": 42, "value": 1 },
+      { "from": 42, "to": 54, "value": 3 },
+      { "from": 54, "to": 72, "value": 2 }
+    ],
+    "anti_armor": [
+      { "from": 0, "to": 18, "value": 0.5 },
+      { "from": 18, "to": 42, "value": 2 },
+      { "from": 42, "to": 54, "value": 4 },
+      { "from": 54, "to": 72, "value": 2 }
+    ],
+    "air_def": [
+      { "from": 0, "to": 18, "value": 1 },
+      { "from": 18, "to": 42, "value": 2 },
+      { "from": 42, "to": 54, "value": 2 },
+      { "from": 54, "to": 72, "value": 1.5 }
+    ],
+    "recon": [
+      { "from": 0, "to": 18, "value": 2 },
+      { "from": 18, "to": 42, "value": 3 },
+      { "from": 42, "to": 54, "value": 2 },
+      { "from": 54, "to": 72, "value": 2 }
+    ],
+    "engineer": [
+      { "from": 0, "to": 18, "value": 1 },
+      { "from": 18, "to": 42, "value": 2 },
+      { "from": 42, "to": 54, "value": 3 },
+      { "from": 54, "to": 72, "value": 1 }
+    ],
+    "sustain": [
+      { "from": 0, "to": 18, "value": 3.5 },
+      { "from": 18, "to": 42, "value": 5 },
+      { "from": 42, "to": 54, "value": 4.5 },
+      { "from": 54, "to": 72, "value": 4 }
+    ],
+    "command": [
+      { "from": 0, "to": 18, "value": 1.2 },
+      { "from": 18, "to": 42, "value": 1.6 },
+      { "from": 42, "to": 54, "value": 1.8 },
+      { "from": 54, "to": 72, "value": 1.4 }
+    ]
+  },
+  "demand_rationale": {
+    "hold": "行軍過程多在移動，抵達展開階段才需要守備集結區。",
+    "assault": "遇襲開道階段需要突破山口伏擊與阻絕。",
+    "indirect": "壓制伏擊陣地與掩護車隊通過山口。",
+    "anti_armor": "防範敵方機動裝甲伏擊車隊側翼。",
+    "air_def": "長縱隊在開闊道路上容易遭無人機與空中偵察襲擾。",
+    "recon": "行軍前導探路與側翼警戒是長途機動的核心安全網。",
+    "engineer": "排除路障、修補碎石路與簡易架橋集中在遇襲開道階段。",
+    "sustain": "油料加注、拋錨拖救與沿線保修全程維持高負荷。",
+    "command": "拉長行軍縱隊的通聯與節奏管制，另加編制自己的協調負擔。"
+  },
+  "infantry_required": [
+    { "from": 0, "to": 18, "value": 80 },
+    { "from": 18, "to": 42, "value": 100 },
+    { "from": 42, "to": 54, "value": 160 },
+    { "from": 54, "to": 72, "value": 180 }
+  ],
+  "weights": {
+    "hold": 0.05,
+    "assault": 0.15,
+    "indirect": 0.05,
+    "anti_armor": 0.1,
+    "air_def": 0.1,
+    "recon": 0.15,
+    "engineer": 0.1,
+    "sustain": 0.2,
+    "command": 0.1
+  },
+  "protect_weights": {
+    "recon": 0.3,
+    "air_def": 0.25,
+    "anti_armor": 0.2,
+    "assault": 0.15,
+    "indirect": 0.1
+  },
+  "spill": {
+    "assault": {
+      "recon": 0.3,
+      "engineer": 0.3,
+      "indirect": 0.2
+    },
+    "sustain": {
+      "air_def": 0.2,
+      "recon": 0.2
+    }
+  },
+  "attrition_rate": [
+    { "from": 0, "to": 18, "value": 0.0003 },
+    { "from": 18, "to": 42, "value": 0.0008 },
+    { "from": 42, "to": 54, "value": 0.0025 },
+    { "from": 54, "to": 72, "value": 0.001 }
+  ],
+  "consumption_scale": {
+    "fuel": 1.6,
+    "ammo": 0.5,
+    "maintenance": 1.5
+  },
+  "resupply": [
+    { "from": 0, "to": 24, "fuel": 8, "ammo": 3, "maintenance": 6 },
+    { "from": 24, "to": 54, "fuel": 2, "ammo": 1, "maintenance": 2 },
+    { "from": 54, "to": 72, "fuel": 5, "ammo": 2, "maintenance": 4 }
+  ],
+  "borrow": [
+    { "capability": "air_def", "amount": 1.0, "delay_hours": 4, "contention": 0.35 },
+    { "capability": "engineer", "amount": 1.5, "delay_hours": 6, "contention": 0.3 }
+  ],
+  "terrain_note": "虛構的丘陵與平原走廊，長約 180 公里，沿途有兩處狹窄山口與多段碎石路，後勤車隊隨行推進。"
+}

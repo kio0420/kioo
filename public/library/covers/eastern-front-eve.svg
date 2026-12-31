@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 290"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fae7a"/><stop offset="1" stop-color="#c9a54a"/></linearGradient></defs><rect width="200" height="290" fill="url(#g)"/>
+<path d="M0 198H200V290H0Z" fill="#4f5a34"/>
+<path d="M-6 218l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8" fill="none" stroke="#2f381e" stroke-width="4"/>
+<path d="M-6 244l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8" fill="none" stroke="#2f381e" stroke-width="4"/>
+<path d="M-6 270l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8l14 -8l14 8" fill="none" stroke="#2f381e" stroke-width="4"/>
+<rect x="20" y="96" width="68" height="72" fill="#fff8e6" opacity="0.95"/><rect x="20" y="96" width="68" height="16" fill="#b5402f"/>
+<rect x="26" y="118" width="10" height="8" fill="#e2d3a8"/><rect x="40" y="118" width="10" height="8" fill="#e2d3a8"/><rect x="54" y="118" width="10" height="8" fill="#e2d3a8"/><rect x="68" y="118" width="10" height="8" fill="#e2d3a8"/>
+<rect x="26" y="132" width="10" height="8" fill="#e2d3a8"/><rect x="40" y="132" width="10" height="8" fill="#e2d3a8"/><rect x="54" y="132" width="10" height="8" fill="#e2d3a8"/><rect x="68" y="132" width="10" height="8" fill="#e2d3a8"/>
+<path d="M26 118l10 8m0 -8l-10 8M40 118l10 8m0 -8l-10 8M54 118l10 8m0 -8l-10 8M68 118l10 8m0 -8l-10 8M26 132l10 8m0 -8l-10 8M40 132l10 8m0 -8l-10 8" fill="none" stroke="#b5402f" stroke-width="2"/>
+<circle cx="59" cy="136" r="8" fill="none" stroke="#1d2a1a" stroke-width="2.5"/>
+<path d="M24 162Q56 156 84 144" fill="none" stroke="#2f4f38" stroke-width="2.5"/><path d="M24 150Q54 152 84 160" fill="none" stroke="#b5402f" stroke-width="2.5" stroke-dasharray="3 2"/>
+<g transform="translate(88 134) scale(0.62)"><path d="M10 92H148L158 116H2Z" fill="#c9a56a"/><path d="M44 64H106L114 92H38Z" fill="#d9b77d"/><path d="M110 76H168" fill="none" stroke="#c9a56a" stroke-width="8"/><path d="M10 104H152M54 64V116M80 64V116M104 64V116" fill="none" stroke="#94703c" stroke-width="2"/><circle cx="22" cy="120" r="9" fill="#94703c"/><circle cx="50" cy="120" r="9" fill="#94703c"/><circle cx="78" cy="120" r="9" fill="#94703c"/><circle cx="106" cy="120" r="9" fill="#94703c"/><circle cx="134" cy="120" r="9" fill="#94703c"/><path d="M48 64L30 128M104 64L122 128" fill="none" stroke="#7a5a2c" stroke-width="4"/></g></svg>

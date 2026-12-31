@@ -1,0 +1,149 @@
+[
+  {
+    "id": "trunk-taipei-taoyuan",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {"from": "1922", "to": null, "name": "縱貫線", "source_ids": ["S0113"]}
+    ],
+    "geometry_ref": "ogdl/trunk-taipei-taoyuan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "events": [
+      {"type": "opened", "date": "1922", "precision": "year", "source_ids": ["S0607", "S0608", "S0609"], "note": "整段取代；實際改線在鶯歌至桃園間（鶯歌站南移、減緩坡度）。S0609 記 1922 年5月起坡度改良。改線終點來源未明寫。"},
+      {"type": "rerouted", "date": "1922", "precision": "year", "source_ids": ["S0607", "S0608", "S0609"], "replaces": ["trunk-north-taipei-taoyuan"]},
+      {"type": "double_tracked", "date": "1935", "precision": "approx", "source_ids": ["S0004"], "note": "S0004 臺北─竹南(雙線)整體工程 1927–1935。S0609 記鶯歌－桃園雙軌工程 1929 年5至11月完成。"},
+      {
+        "type": "electrified",
+        "date": "1978-02-24",
+        "precision": "day",
+        "source_ids": ["S0601"],
+        "related_dates": [
+          {"label": "第一期工程完成通電", "date": "1978-01-09", "precision": "day", "source_ids": ["S0601"]}
+        ]
+      },
+      {"type": "underground", "date": "1999-07-21", "precision": "day", "source_ids": ["S0601", "S0004"], "note": "只涵蓋臺北至板橋：華山—臺北—萬華段 1989 年先行地下化（S0601 1989-09-01 通車典禮），萬華—板橋段 1999-07-21 移入地下。板橋以南仍在地面。"}
+    ],
+    "dossier_id": "D020"
+  },
+  {
+    "id": "trunk-yangmei-hsinchu",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {"from": "1929", "to": null, "name": "縱貫線", "source_ids": ["S0113"]}
+    ],
+    "geometry_ref": "ogdl/trunk-yangmei-hsinchu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "events": [
+      {"type": "opened", "date": "1929", "precision": "year", "source_ids": ["S0605", "S0606"], "note": "整段取代；實際改線在楊梅以南經伯公岡（今富岡）、下北勢（今湖口站）一帶，取代經大湖口的舊線。改線南端的確切位置查無資料。"},
+      {"type": "rerouted", "date": "1929", "precision": "year", "source_ids": ["S0605", "S0606"], "replaces": ["trunk-north-yangmei-hsinchu"]},
+      {"type": "double_tracked", "date": "1935", "precision": "approx", "source_ids": ["S0004"], "note": "S0004 臺北─竹南(雙線)整體工程 1927–1935。S0605 記 1929 年鋪設雙軌。"},
+      {"type": "electrified", "date": "1978-02-24", "precision": "day", "source_ids": ["S0601"]}
+    ],
+    "dossier_id": "D020"
+  },
+  {
+    "id": "trunk-hsinchu-zhunan",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {"from": "1928", "to": null, "name": "縱貫線", "source_ids": ["S0113"]}
+    ],
+    "geometry_ref": "ogdl/trunk-hsinchu-zhunan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "events": [
+      {"type": "opened", "date": "1928", "precision": "year", "source_ids": ["S0603", "S0604"], "note": "整段取代；實際改線在香山至竹南（中港）間，由尖筆山隧道改走崎頂海邊。來源寫的是 1928 年興建，未寫通車日。S0604 另記 1975 年電氣化工程時崎頂隧道段再西移（小幅，未另建線段）。"},
+      {"type": "rerouted", "date": "1928", "precision": "year", "source_ids": ["S0603", "S0604"], "replaces": ["trunk-south-hsinchu-zhonggang"]},
+      {"type": "double_tracked", "date": "1935", "precision": "approx", "source_ids": ["S0004"], "note": "S0004 臺北─竹南(雙線)整體工程 1927–1935。S0603 記香山至竹南間 1931 年擴建為雙軌。"},
+      {"type": "electrified", "date": "1978-02-24", "precision": "day", "source_ids": ["S0601"]}
+    ],
+    "dossier_id": "D020"
+  },
+  {
+    "id": "trunk-miaoli-sanyi",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {"from": "1998", "to": null, "name": "臺中線（山線）", "source_ids": ["S0612"]}
+    ],
+    "geometry_ref": "ogdl/trunk-miaoli-sanyi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "events": [
+      {"type": "opened", "date": "1998", "precision": "year", "source_ids": ["S0610"], "note": "整段取代；查到日期的改線是苗栗至南勢間（功維敘隧道停用，改走苗南隧道）。銅鑼以南的線位差異，改線日期查無資料。"},
+      {"type": "rerouted", "date": "1998", "precision": "year", "source_ids": ["S0610"], "replaces": ["trunk-south-miaoli-sanchahe"]},
+      {"type": "double_tracked", "date": "1998-09-24", "precision": "day", "source_ids": ["S0601", "S0004"], "note": "本段各小段：南勢─銅鑼 1990、銅鑼─三義 1993、苗栗─南勢 1998（S0004）。日期取山線雙軌通車日。"}
+    ],
+    "dossier_id": "D020"
+  },
+  {
+    "id": "trunk-sanyi-fengyuan-1997",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {"from": "1997", "to": "1998", "name": "臺中線（山線）", "source_ids": ["S0612"]}
+    ],
+    "geometry_ref": "ogdl/trunk-sanyi-fengyuan-1997.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方圖資（經建版地形圖 1:25,000）中的舊山線（停駛），加上后里—豐原的現代路線。",
+    "gauge_mm": 1067,
+    "events": [
+      {"type": "opened", "date": "1997", "precision": "year", "source_ids": ["S0115"], "note": "整段取代；實際改線只在后里至豐原間（大甲溪橋段）。S0115 寫 1997 年10月。三義至后里仍走舊山線。"},
+      {"type": "rerouted", "date": "1997", "precision": "year", "source_ids": ["S0115"], "replaces": ["trunk-south-sanchahe-huludun"]},
+      {"type": "replaced", "date": "1998-09-24", "precision": "day", "source_ids": ["S0601"], "by": ["trunk-sanyi-fengyuan"]}
+    ],
+    "dossier_id": "D020"
+  },
+  {
+    "id": "trunk-sanyi-fengyuan",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {"from": "1998", "to": null, "name": "臺中線（山線）", "source_ids": ["S0612"]}
+    ],
+    "geometry_ref": "ogdl/trunk-sanyi-fengyuan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "events": [
+      {"type": "opened", "date": "1998-09-24", "precision": "day", "source_ids": ["S0601"], "note": "整段取代；實際改線在三義至后里間（新山線，舊山線停用）。后里至豐原段已於 1997 年改走新線。"},
+      {"type": "rerouted", "date": "1998-09-24", "precision": "day", "source_ids": ["S0601", "S0612"], "replaces": ["trunk-sanyi-fengyuan-1997"]},
+      {"type": "double_tracked", "date": "1998-09-24", "precision": "day", "source_ids": ["S0601", "S0004"], "note": "后里─豐原雙線 1997、三義─后里雙線 1998（S0004）。"}
+    ],
+    "dossier_id": "D020"
+  },
+  {
+    "id": "trunk-gaoxiong-tainan",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {"from": "1993", "to": null, "name": "縱貫線", "source_ids": ["S0113"]}
+    ],
+    "geometry_ref": "ogdl/trunk-gaoxiong-tainan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": 1067,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1993-10-29",
+        "precision": "day",
+        "source_ids": ["S0611"],
+        "related_dates": [
+          {"label": "岡山站遷站通車典禮", "date": "1993-10-31", "precision": "day", "source_ids": ["S0601"]}
+        ],
+        "note": "整段取代；實際改線只在岡山車站一帶（車站東遷、新舊鐵道切換）。打狗端與舊圖的線位差異，改線日期查無資料。"
+      },
+      {"type": "rerouted", "date": "1993-10-29", "precision": "day", "source_ids": ["S0611"], "replaces": ["trunk-south-takao-tainan"]},
+      {"type": "underground", "date": "2018-10-14", "precision": "day", "source_ids": ["S0601", "S0004"], "note": "只涵蓋高雄市區（新左營—左營—高雄，工程另延伸至鳳山）；S0004 左營─高雄 8.328 公里。"}
+    ],
+    "dossier_id": "D020"
+  }
+]

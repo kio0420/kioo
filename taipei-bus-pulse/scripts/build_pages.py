@@ -137,9 +137,10 @@ MAIN_FILES = (*GAMMA_FILES, *MAP_PAGE_FILES, "nav.js")
 BETA_FILES = (*MAIN_FILES, *BETA_TESTING)
 ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; all copies share it
 GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
-# The planner's slow times (gamma 2026-12-18, beta 2026-12-23) and the headways behind 路線健檢,
-# 表定和實際班距 and 實際平均等車時間 (beta 2026-12-23).
-BETA_ANALYSIS = ("trip-range.json", "headway.json")
+# The planner's slow times (gamma 2026-12-18, beta 2026-12-23), the headways behind 路線健檢,
+# 表定和實際班距 and 實際平均等車時間 (beta 2026-12-23), and the daily summaries with weather
+# (daily-weather.json, from tbp-daily).
+BETA_ANALYSIS = ("trip-range.json", "headway.json", "daily-weather.json")
 GAMMA_ONLY_ANALYSIS: tuple[str, ...] = ()
 # The plain-language summary written by a local model (scripts/llm_summary.py), committed by
 # hand; the page shows nothing when it is not there.
@@ -149,6 +150,7 @@ SAMPLE_DIR = "stats-data-sample"
 WEEKEND_DIR = "stats-data-weekend"
 # A committed full-day export (24 h sampling on a home PC), published as its own set.
 FULLDAY_DIR = "stats-data-fullday"
+FULLDAY_WEEKEND_DIR = "stats-data-fullday-weekend"
 MAX_STATS_FILE = 15_000_000
 MAX_ANALYSIS_FILE = 5_000_000
 STATS_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
@@ -380,9 +382,10 @@ def build(
     # stats-data/ gets the newer export (e.g. from tbp-sample.yml) when there is a valid one,
     # otherwise the committed sample as well.
     copy_stats_data(sample, out, SAMPLE_DIR)
-    fullday = WEB_BETA / FULLDAY_DIR  # 24 h sampling on a home PC, committed by hand
-    if fullday.is_dir():
-        copy_stats_data(fullday, out, FULLDAY_DIR)
+    # 24 h sampling on a home PC, committed by hand (weekdays and weekends)
+    for name in (FULLDAY_DIR, FULLDAY_WEEKEND_DIR):
+        if (WEB_BETA / name).is_dir():
+            copy_stats_data(WEB_BETA / name, out, name)
     weekday = weekend = None
     if stats_src and stats_src.is_dir():
         split = (stats_src / "weekday").is_dir() or (stats_src / "weekend").is_dir()

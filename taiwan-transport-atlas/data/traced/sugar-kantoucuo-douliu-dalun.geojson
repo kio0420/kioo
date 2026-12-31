@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"sugar-kantoucuo-douliu-dalun","maps":[{"layer":"TM100K_1953","title":"臺灣省交通圖","year":"1953","scale":100000}],"uses_official_line":false},"geometry":{"type":"LineString","coordinates":[[120.540233,23.707999],[120.538001,23.708234],[120.536799,23.70737],[120.536885,23.684499],[120.53637,23.677032]]}}]}

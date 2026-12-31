@@ -1,0 +1,143 @@
+{
+  "id": "drone-swarm",
+  "name": "無人機密集",
+  "echelon": "battalion",
+  "hours": 72,
+  "status": "final",
+  "phases": [
+    { "from": 0, "to": 16, "label": "偵察滲透" },
+    { "from": 16, "to": 44, "label": "飽和襲擾" },
+    { "from": 44, "to": 60, "label": "地面試探" },
+    { "from": 60, "to": 72, "label": "夜間重整" }
+  ],
+  "min_level": {
+    "hold": 2,
+    "assault": 2,
+    "indirect": 2,
+    "anti_armor": 2,
+    "air_def": 3,
+    "recon": 2,
+    "engineer": 1,
+    "sustain": 2,
+    "command": 3
+  },
+  "demand": {
+    "hold": [
+      { "from": 0, "to": 16, "value": 5 },
+      { "from": 16, "to": 44, "value": 7 },
+      { "from": 44, "to": 60, "value": 9 },
+      { "from": 60, "to": 72, "value": 6 }
+    ],
+    "assault": [
+      { "from": 0, "to": 16, "value": 0 },
+      { "from": 16, "to": 44, "value": 1 },
+      { "from": 44, "to": 60, "value": 2.5 },
+      { "from": 60, "to": 72, "value": 1 }
+    ],
+    "indirect": [
+      { "from": 0, "to": 16, "value": 1 },
+      { "from": 16, "to": 44, "value": 2.5 },
+      { "from": 44, "to": 60, "value": 3 },
+      { "from": 60, "to": 72, "value": 1.5 }
+    ],
+    "anti_armor": [
+      { "from": 0, "to": 16, "value": 1 },
+      { "from": 16, "to": 44, "value": 2 },
+      { "from": 44, "to": 60, "value": 3.5 },
+      { "from": 60, "to": 72, "value": 2 }
+    ],
+    "air_def": [
+      { "from": 0, "to": 16, "value": 4 },
+      { "from": 16, "to": 44, "value": 6.5 },
+      { "from": 44, "to": 60, "value": 5 },
+      { "from": 60, "to": 72, "value": 3.5 }
+    ],
+    "recon": [
+      { "from": 0, "to": 16, "value": 3.5 },
+      { "from": 16, "to": 44, "value": 4.5 },
+      { "from": 44, "to": 60, "value": 3 },
+      { "from": 60, "to": 72, "value": 3 }
+    ],
+    "engineer": [
+      { "from": 0, "to": 16, "value": 2 },
+      { "from": 16, "to": 44, "value": 1.5 },
+      { "from": 44, "to": 60, "value": 1 },
+      { "from": 60, "to": 72, "value": 2 }
+    ],
+    "sustain": [
+      { "from": 0, "to": 16, "value": 2.5 },
+      { "from": 16, "to": 44, "value": 3.5 },
+      { "from": 44, "to": 60, "value": 3.5 },
+      { "from": 60, "to": 72, "value": 3 }
+    ],
+    "command": [
+      { "from": 0, "to": 16, "value": 1.4 },
+      { "from": 16, "to": 44, "value": 2.0 },
+      { "from": 44, "to": 60, "value": 1.8 },
+      { "from": 60, "to": 72, "value": 1.4 }
+    ]
+  },
+  "demand_rationale": {
+    "hold": "分散掩蔽並維持防線完整，避免遭無人機引導滲透。",
+    "assault": "僅需小規模清除滲透據點與回收陣地。",
+    "indirect": "反制敵方無人機操作點與迫砲陣地。",
+    "anti_armor": "地面試探階段敵方搭配少量裝甲車推進。",
+    "air_def": "本情境主考題：必須達專業 3 級防空與反無人機且具備足夠編制厚度才能撐過飽和襲擾。",
+    "recon": "提早發現低空無人機與敵方觀測組，壓低被精準鎖定的風險。",
+    "engineer": "構築反無人機頂蓋、偽裝網與夜間搶修掩體。",
+    "sustain": "防空彈藥、電池與夜間分散運補負荷持續升高。",
+    "command": "電磁干擾與分散部署讓通信與防空協調負荷大增。"
+  },
+  "infantry_required": [
+    { "from": 0, "to": 16, "value": 120 },
+    { "from": 16, "to": 44, "value": 160 },
+    { "from": 44, "to": 60, "value": 180 },
+    { "from": 60, "to": 72, "value": 140 }
+  ],
+  "weights": {
+    "hold": 0.05,
+    "assault": 0.025,
+    "indirect": 0.025,
+    "anti_armor": 0.05,
+    "air_def": 0.45,
+    "recon": 0.2,
+    "engineer": 0.025,
+    "sustain": 0.05,
+    "command": 0.125
+  },
+  "protect_weights": {
+    "air_def": 0.45,
+    "recon": 0.25,
+    "hold": 0.15,
+    "command": 0.15
+  },
+  "spill": {
+    "hold": {
+      "air_def": 0.4,
+      "recon": 0.3
+    },
+    "sustain": {
+      "air_def": 0.3,
+      "recon": 0.2
+    }
+  },
+  "attrition_rate": [
+    { "from": 0, "to": 16, "value": 0.0008 },
+    { "from": 16, "to": 44, "value": 0.0028 },
+    { "from": 44, "to": 60, "value": 0.0022 },
+    { "from": 60, "to": 72, "value": 0.001 }
+  ],
+  "consumption_scale": {
+    "fuel": 0.6,
+    "ammo": 1.1,
+    "maintenance": 1.0
+  },
+  "resupply": [
+    { "from": 0, "to": 44, "fuel": 3, "ammo": 6, "maintenance": 3 },
+    { "from": 44, "to": 72, "fuel": 4, "ammo": 7, "maintenance": 4 }
+  ],
+  "borrow": [
+    { "capability": "air_def", "amount": 2.0, "delay_hours": 4, "contention": 0.4 }
+  ],
+  "terrain_note": "虛構的開闊農地與稀疏林帶，缺乏高大建築遮蔽，上空持續出現多批小型偵察與攻擊無人機。"
+}

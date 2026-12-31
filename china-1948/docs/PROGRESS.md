@@ -8,14 +8,50 @@
 | T02 | 時間軸、兵力與三種立場的史料 | 完成：101 份來源、339 筆說法；抽查 17 筆 0 錯（research/SPOTCHECK.md） |
 | T03 | repo、CI、schema | 完成：schema/、tools/validate.mjs、tests/，接上 kioo 的 CI |
 | T04 | 雙狀態引擎 | 完成：engine/，20 個測試（介面讀不到真實狀態、同種子同結果、戰報符合 schema） |
-| T05 | 推演與審查 | 未開始。待辦見 PLAYTEST-M0.md 第 4 節 |
+| T05 | 推演與審查 | 完成：四種玩法各 300 局（docs/REVIEW-T05.md），規則書改為 v0.3 |
+
+## M1：三個戰場
+
+| 編號 | 任務 | 狀態 |
+|---|---|---|
+| T06 | 徐蚌與平津資料 | 完成：徐蚌 51 份來源、178 筆，平津 50 份、164 筆；抽查超標後整批重新核對；兩岸名稱對照 research/names.json |
+| T07 | 將領執行模型 | 完成：RULES 第 18 節，職責考量全部附出處，沒有個人分數（generals.test.ts） |
+| T08 | 敵方行動 | 完成：RULES 第 19 節，敵方只讀敵方情報（enemy.test.ts） |
+| T09 | 戰報桌與手擺地圖 | 完成：index.html、web/，煙霧測試在 CI |
+| T10 | 戰報文字 120 則 | 完成：content/report-texts.json（texts.test.ts） |
+
+驗收紀錄：docs/REVIEW-M1.md。規則書 v0.4。
+
+## M2：平衡與發布
+
+| 編號 | 任務 | 狀態 |
+|---|---|---|
+| T11 | 四種玩法各 1,000 局 | 完成：docs/REVIEW-M2.md；分布存在 content/outcomes.json，結算頁會用 |
+| T12 | 平衡與結局 | 完成：RULES 第 20 節定案、第 22 節修訂；沒有一種玩法能保住一半兵力或守住四座城（endgame.test.ts） |
+| T13 | 歷史對照與百科 | 完成：content/encyclopedia.json 25 條，全部審過；爭議並列（encyclopedia.test.ts）；等 Kioo 抽查 research/SPOTCHECK.md 的 10 筆 |
+| T14 | 人名、地名、連結檢查 | 完成：engine/tools/check-names.ts 清單清空；連結在 GitHub Actions 查（tools/check-links.mjs） |
+
+首頁卡片已在 PR #246 加上（Beta），noindex 拿掉。規則書 v0.5。
+
+## M2 完成後的待辦
+
+- REVIEW-M2.md：機器人不會照查證改變決策；早撤是固定時間表。
+- 來源連結的實際檢查結果（GitHub Actions），打不開的要標 url_status。
 
 ## T04 與紙筆推演的差別
 
 - 敵方反應改成自動：大部隊離開瀋陽、或命令洩漏，敵方從瀋陽周邊預備隊調 8 萬到路線上阻擊；推演時是裁判手動判。
 - 錦州失陷後，圍城主力會追擊離錦州最近的西進部隊（RULES 第 10 節第 12 回合）。
 - 推演時發現的計算稿缺漏已修：西進部隊的報告會算路線前方的敵軍；指揮部整個失陷時由剿總轉報。
-- 執行率太低、越級沒有回頭路等平衡問題沒有動，留給 T05。
+- 執行率太低、越級沒有回頭路等平衡問題在 T05 處理（v0.3）。
+
+## M1 完成後的待辦
+
+- REVIEW-M1.md 第 5 節：機器人改成三個戰場、瀋陽太好守、第 6 與第 12 兵團會師、結局。（M2 處理了三個戰場的機器人、瀋陽與結局；第 6 與第 12 兵團會師仍未做。）
+
+## M0 完成後的待辦
+
+- REVIEW-T05.md 第 4 節：機器人不會依查證改變決策、長春與空軍點數綁太緊、攻擊堅守敵軍太難、錦州開局兵力。
 
 ## 已知缺口
 

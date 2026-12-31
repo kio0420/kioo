@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"sugar-hukou-xinzhuangzi-boluowen","maps":[{"layer":"AM50K_1944","title":"美軍五萬分一地形圖","year":"1944","scale":50000}],"uses_official_line":false},"geometry":{"type":"LineString","coordinates":[[120.978,24.8974],[120.989,24.8965],[120.9984,24.893],[121.01,24.888]]}}]}
