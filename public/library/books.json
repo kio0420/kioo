@@ -78,17 +78,17 @@
     "cover": ["雙標", "檢查器"]
   },
   {
-    "id": "fly-the-hump",
-    "title": "飛越駝峰",
-    "genre": "模擬遊戲",
-    "line": "從阿薩姆飛到昆明，算出真正送達的物資，也看 B-52 能不能幫忙。",
+    "id": "airlift-command",
+    "title": "歷史空運調度",
+    "genre": "調度模擬",
+    "line": "先越過駝峰山脈，再靠節拍器餵飽冬天的柏林；最後把 B-52 丟進來試試。",
     "style": "top",
     "tone": "#27466e",
     "text": "#f6f1e6",
-    "tasks": 17,
-    "milestones": 3,
+    "tasks": 21,
+    "milestones": 4,
     "on": "#ffffff",
-    "cover": ["飛越", "駝峰"]
+    "cover": ["歷史空運", "調度"]
   },
   {
     "id": "formation-workshop",
@@ -182,30 +182,17 @@
     "cover": ["中途島", "五分鐘"]
   },
   {
-    "id": "kursk-postponed",
-    "title": "庫斯克延期",
+    "id": "eastern-front-eve",
+    "title": "東線戰前推演",
     "genre": "策略遊戲",
-    "line": "每延一週，新戰車多一批，對面的防線也多一層。",
+    "line": "1943 賭何時動手，1944 賭讓敵人猜錯哪裡開打——勝負在開戰前就已寫下。",
     "style": "top",
-    "tone": "#d9b13b",
-    "text": "#2d2511",
-    "tasks": 13,
+    "tone": "#7d8c5a",
+    "text": "#f7f0d8",
+    "tasks": 19,
     "milestones": 3,
-    "on": "#2d2511",
-    "cover": ["庫斯克", "延期"]
-  },
-  {
-    "id": "bagration-deception",
-    "title": "巴格拉基昂騙局",
-    "genre": "欺敵遊戲",
-    "line": "用假戰車、假電台和真部隊，讓敵人自己騙自己。",
-    "style": "top",
-    "tone": "#8fae7a",
-    "text": "#1f2e1a",
-    "tasks": 13,
-    "milestones": 3,
-    "on": "#1f2e1a",
-    "cover": ["巴格拉基昂", "騙局"]
+    "on": "#ffffff",
+    "cover": ["東線戰前", "推演"]
   },
   {
     "id": "atlantic-convoy",
@@ -258,19 +245,6 @@
     "milestones": 2,
     "on": "#d9f7e6",
     "cover": ["誤報", "之夜"]
-  },
-  {
-    "id": "berlin-airlift-desk",
-    "title": "柏林空運調度台",
-    "genre": "調度模擬",
-    "line": "三條空中走廊，要在冬天前餵飽一座被封鎖的城市。",
-    "style": "top",
-    "tone": "#7d8fa3",
-    "text": "#1c2430",
-    "tasks": 12,
-    "milestones": 3,
-    "on": "#101820",
-    "cover": ["柏林空運", "調度台"]
   },
   {
     "id": "black-cat-briefing",
