@@ -1,0 +1,1651 @@
+[
+  {
+    "id": "yilan-badu-ruifang",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1919",
+        "to": null,
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0351",
+          "S0357"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1917-12-01",
+        "precision": "day",
+        "source_ids": [
+          "S0351"
+        ],
+        "claims": [
+          {
+            "date": "1917-11-22",
+            "precision": "day",
+            "source_ids": [
+              "S0351",
+              "S0356"
+            ],
+            "as_stated": "大正六年十一月二十二日起工"
+          },
+          {
+            "date": "1917-12-01",
+            "precision": "day",
+            "source_ids": [
+              "S0351"
+            ],
+            "as_stated": "自1917年12月1日起，從南北兩端分別開始進行"
+          }
+        ],
+        "note": "11 月 22 日是瑞芳街舉行的起工式。"
+      },
+      {
+        "type": "opened",
+        "date": "1919-05-05",
+        "precision": "day",
+        "source_ids": [
+          "S0352",
+          "S0351",
+          "S0361"
+        ],
+        "note": "S0352：原訂 1919-03-20 營業，因材料運輸遲滯與路線延長延後。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1984",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "S0004 分段：四腳亭至瑞芳 1977、八堵至四腳亭 1984。全線雙線完工通車日另見 S0358（1986-01-09）。"
+      },
+      {
+        "type": "electrified",
+        "date": "2000-05-02",
+        "precision": "day",
+        "source_ids": [
+          "S0367",
+          "S0368"
+        ],
+        "note": "八堵至羅東間通車典禮日。S0368 只寫到民國 89 年 5 月。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-old-ruifang-houtong",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1920",
+        "to": "1985",
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0361",
+          "S0363"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1917-12-01",
+        "precision": "day",
+        "source_ids": [
+          "S0351"
+        ],
+        "claims": [
+          {
+            "date": "1917-11-22",
+            "precision": "day",
+            "source_ids": [
+              "S0351",
+              "S0356"
+            ],
+            "as_stated": "大正六年十一月二十二日起工"
+          },
+          {
+            "date": "1917-12-01",
+            "precision": "day",
+            "source_ids": [
+              "S0351"
+            ],
+            "as_stated": "自1917年12月1日起，從南北兩端分別開始進行"
+          }
+        ],
+        "note": "八堵至猴硐間工事。"
+      },
+      {
+        "type": "opened",
+        "date": "1920-01-27",
+        "precision": "day",
+        "source_ids": [
+          "S0362",
+          "S0361"
+        ],
+        "claims": [
+          {
+            "date": "1919",
+            "precision": "year",
+            "source_ids": [
+              "S0351"
+            ],
+            "as_stated": "因此八堵猴硐間開始運輸營業"
+          },
+          {
+            "date": "1920-01-27",
+            "precision": "day",
+            "source_ids": [
+              "S0362",
+              "S0361"
+            ],
+            "as_stated": "西元1920年(大正9年)1月27日瑞芳、猴洞段鐵路開始營業"
+          }
+        ]
+      },
+      {
+        "type": "replaced",
+        "date": "1985-05-21",
+        "precision": "day",
+        "source_ids": [
+          "S0364"
+        ],
+        "by": [
+          "yilan-ruifang-houtong"
+        ],
+        "note": "雙線新線通車後，員山一至三號與猴硐隧道停用（S0361、S0363）。S0363 只寫民國 74 年。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-ruifang-houtong",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1985",
+        "to": null,
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0363"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1980",
+        "precision": "year",
+        "source_ids": [
+          "S0004",
+          "S0360"
+        ],
+        "note": "宜蘭線雙線拓寬工程開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "1985-05-21",
+        "precision": "day",
+        "source_ids": [
+          "S0364"
+        ]
+      },
+      {
+        "type": "rerouted",
+        "date": "1985-05-21",
+        "precision": "day",
+        "source_ids": [
+          "S0364"
+        ],
+        "replaces": [
+          "yilan-old-ruifang-houtong"
+        ],
+        "note": "S0361：舊隧道由山側新建的福住隧道與示德隧道取代（S0361 只寫 1980 年代）。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1985-05-21",
+        "precision": "day",
+        "source_ids": [
+          "S0364"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2000-05-02",
+        "precision": "day",
+        "source_ids": [
+          "S0367",
+          "S0368"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-houtong-sandiaoling",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1922",
+        "to": null,
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0351"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1917",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "宜蘭線整體工程開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "1922",
+        "precision": "year",
+        "source_ids": [
+          "S0351",
+          "S0370"
+        ],
+        "note": "S0351 記 1922 年 5 月通車。S0370 記三貂嶺驛 1922-05-16 開業（站的日期，未當作區間通車日）。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1968",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2000-05-02",
+        "precision": "day",
+        "source_ids": [
+          "S0367",
+          "S0368"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-old-sandiaoling-mudan",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1922",
+        "to": "1985",
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0351",
+          "S0365"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1917",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "宜蘭線整體工程開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "1922",
+        "precision": "year",
+        "source_ids": [
+          "S0351",
+          "S0365",
+          "S0366"
+        ],
+        "note": "S0351 記 1922 年 9 月通車。牡丹站舊名武丹坑。"
+      },
+      {
+        "type": "replaced",
+        "date": "1985",
+        "precision": "year",
+        "source_ids": [
+          "S0365"
+        ],
+        "by": [
+          "yilan-sandiaoling-mudan"
+        ],
+        "note": "新三貂嶺隧道通車後，舊三貂嶺隧道停用。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-sandiaoling-mudan",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1985",
+        "to": null,
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0365"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1980",
+        "precision": "year",
+        "source_ids": [
+          "S0004",
+          "S0360"
+        ],
+        "note": "宜蘭線雙線拓寬工程開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "1985",
+        "precision": "year",
+        "source_ids": [
+          "S0365",
+          "S0004"
+        ]
+      },
+      {
+        "type": "rerouted",
+        "date": "1985",
+        "precision": "year",
+        "source_ids": [
+          "S0365"
+        ],
+        "replaces": [
+          "yilan-old-sandiaoling-mudan"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "1985",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2000-05-02",
+        "precision": "day",
+        "source_ids": [
+          "S0367",
+          "S0368"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-mudan-shuangxi",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1923",
+        "to": null,
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0351",
+          "S0359"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1917",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "宜蘭線整體工程開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "1923",
+        "precision": "year",
+        "source_ids": [
+          "S0351",
+          "S0359",
+          "S0354"
+        ],
+        "note": "1923 年 10 月通車。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1978",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2000-05-02",
+        "precision": "day",
+        "source_ids": [
+          "S0367",
+          "S0368"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-shuangxi-fulong",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1924",
+        "to": null,
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0351",
+          "S0357"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1917",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "宜蘭線整體工程開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "1924-12-01",
+        "precision": "day",
+        "source_ids": [
+          "S0351",
+          "S0357",
+          "S0358"
+        ],
+        "claims": [
+          {
+            "date": "1924-11-30",
+            "precision": "day",
+            "source_ids": [
+              "S0359"
+            ],
+            "as_stated": "1924年（大正13年）11月30日通車"
+          },
+          {
+            "date": "1924-12-01",
+            "precision": "day",
+            "source_ids": [
+              "S0351",
+              "S0357",
+              "S0358"
+            ],
+            "as_stated": "1924（大正 13） 年 12 月 1 日，宜蘭線全線通車營運"
+          }
+        ],
+        "related_dates": [
+          {
+            "label": "宜蘭線全通式",
+            "date": "1924-11-30",
+            "precision": "day",
+            "source_ids": [
+              "S0351",
+              "S0354",
+              "S0389"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "1984",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2000-05-02",
+        "precision": "day",
+        "source_ids": [
+          "S0367",
+          "S0368"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-old-fulong-shicheng",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1924",
+        "to": "1985",
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0351",
+          "S0360"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1921",
+        "precision": "year",
+        "source_ids": [
+          "S0360"
+        ],
+        "note": "草嶺隧道 1921 年 12 月開工。"
+      },
+      {
+        "type": "opened",
+        "date": "1924-12-01",
+        "precision": "day",
+        "source_ids": [
+          "S0351",
+          "S0357",
+          "S0358"
+        ],
+        "claims": [
+          {
+            "date": "1924-11-30",
+            "precision": "day",
+            "source_ids": [
+              "S0359"
+            ],
+            "as_stated": "1924年（大正13年）11月30日通車"
+          },
+          {
+            "date": "1924-12-01",
+            "precision": "day",
+            "source_ids": [
+              "S0351",
+              "S0357",
+              "S0358"
+            ],
+            "as_stated": "1924（大正 13） 年 12 月 1 日，宜蘭線全線通車營運"
+          }
+        ],
+        "related_dates": [
+          {
+            "label": "草嶺隧道竣工",
+            "date": "1924-10-09",
+            "precision": "day",
+            "source_ids": [
+              "S0360"
+            ]
+          },
+          {
+            "label": "宜蘭線全通式",
+            "date": "1924-11-30",
+            "precision": "day",
+            "source_ids": [
+              "S0351",
+              "S0354",
+              "S0389"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "replaced",
+        "date": "1985",
+        "precision": "year",
+        "source_ids": [
+          "S0360"
+        ],
+        "by": [
+          "yilan-fulong-shicheng"
+        ],
+        "note": "新草嶺隧道完工通車後停用。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-fulong-shicheng",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1985",
+        "to": null,
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0360"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1980",
+        "precision": "year",
+        "source_ids": [
+          "S0004",
+          "S0360"
+        ],
+        "note": "宜蘭線雙線拓寬工程開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "1985",
+        "precision": "year",
+        "source_ids": [
+          "S0360",
+          "S0004"
+        ]
+      },
+      {
+        "type": "rerouted",
+        "date": "1985",
+        "precision": "year",
+        "source_ids": [
+          "S0360"
+        ],
+        "replaces": [
+          "yilan-old-fulong-shicheng"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "1985",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2000-05-02",
+        "precision": "day",
+        "source_ids": [
+          "S0367",
+          "S0368"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-shicheng-dali",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1924",
+        "to": null,
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0351",
+          "S0357"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1917",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "宜蘭線整體工程開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "1924-12-01",
+        "precision": "day",
+        "source_ids": [
+          "S0351",
+          "S0357",
+          "S0358"
+        ],
+        "claims": [
+          {
+            "date": "1924-11-30",
+            "precision": "day",
+            "source_ids": [
+              "S0359"
+            ],
+            "as_stated": "1924年（大正13年）11月30日通車"
+          },
+          {
+            "date": "1924-12-01",
+            "precision": "day",
+            "source_ids": [
+              "S0351",
+              "S0357",
+              "S0358"
+            ],
+            "as_stated": "1924（大正 13） 年 12 月 1 日，宜蘭線全線通車營運"
+          }
+        ],
+        "note": "南段 1920 年 12 月已通到大里簡；石城至大里依全線通車日。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1983",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2000-05-02",
+        "precision": "day",
+        "source_ids": [
+          "S0367",
+          "S0368"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-dali-toucheng",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1920",
+        "to": null,
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0352",
+          "S0351"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1917",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "宜蘭線整體工程開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "1920-12-10",
+        "precision": "day",
+        "source_ids": [
+          "S0352",
+          "S0354"
+        ],
+        "claims": [
+          {
+            "date": "1920",
+            "precision": "year",
+            "source_ids": [
+              "S0351"
+            ],
+            "as_stated": "10月頭圍大里間開通"
+          },
+          {
+            "date": "1920-12-10",
+            "precision": "day",
+            "source_ids": [
+              "S0352",
+              "S0354"
+            ],
+            "as_stated": "12月10日，大里簡鐵道開通並開始運輸營業"
+          }
+        ],
+        "related_dates": [
+          {
+            "label": "大里簡驛開通式",
+            "date": "1920-12-19",
+            "precision": "day",
+            "source_ids": [
+              "S0352"
+            ]
+          }
+        ],
+        "note": "頭城舊名頭圍，大里舊名大里簡。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1986-01-09",
+        "precision": "day",
+        "source_ids": [
+          "S0358"
+        ],
+        "note": "S0004 分段只有外澳至頭城 1982、大里至龜山 1984，缺龜山至外澳，故採全線雙線完工通車日。"
+      },
+      {
+        "type": "electrified",
+        "date": "2000-05-02",
+        "precision": "day",
+        "source_ids": [
+          "S0367",
+          "S0368"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-toucheng-jiaoxi",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1920",
+        "to": null,
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0352",
+          "S0351"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1917",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "宜蘭線整體工程開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "1920-04-24",
+        "precision": "day",
+        "source_ids": [
+          "S0352",
+          "S0351"
+        ],
+        "note": "日期為開通式日（S0352）；S0351 只寫 1920 年 4 月。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1983",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2000-05-02",
+        "precision": "day",
+        "source_ids": [
+          "S0367",
+          "S0368"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-jiaoxi-yilan",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1919",
+        "to": null,
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0352",
+          "S0357"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1917",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "宜蘭線整體工程開工年。S0352 記本區間 1919 年 6 月分段開工。"
+      },
+      {
+        "type": "opened",
+        "date": "1919-11-15",
+        "precision": "day",
+        "source_ids": [
+          "S0352",
+          "S0355"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "1984",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "S0004 分段：四城至宜蘭 1983、礁溪至四城 1984。"
+      },
+      {
+        "type": "electrified",
+        "date": "2000-05-02",
+        "precision": "day",
+        "source_ids": [
+          "S0367",
+          "S0368"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "yilan-yilan-suao",
+    "mode": "rail",
+    "line_id": "yilan",
+    "names": [
+      {
+        "from": "1919",
+        "to": null,
+        "name": "宜蘭線",
+        "source_ids": [
+          "S0355",
+          "S0357"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1917-12-01",
+        "precision": "day",
+        "source_ids": [
+          "S0351"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1919-03-24",
+        "precision": "day",
+        "source_ids": [
+          "S0355"
+        ],
+        "claims": [
+          {
+            "date": "1919-03-23",
+            "precision": "day",
+            "source_ids": [
+              "S0351"
+            ],
+            "as_stated": "同八年。三月二十三日。蘇澳宜蘭間。十四里竣功開業"
+          },
+          {
+            "date": "1919-03-24",
+            "precision": "day",
+            "source_ids": [
+              "S0355"
+            ],
+            "as_stated": "1919（大正8）年3月24日正式開始運輸營業"
+          }
+        ],
+        "related_dates": [
+          {
+            "label": "宜蘭蘇澳間開通式",
+            "date": "1919-03-23",
+            "precision": "day",
+            "source_ids": [
+              "S0353",
+              "S0355"
+            ]
+          }
+        ],
+        "note": "S0355 的 3 月 24 日寫在宜蘭驛、羅東驛條。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1985",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "S0004 分段：冬山至蘇澳新站 1977、二結至羅東與羅東至冬山 1982、宜蘭至二結 1984、蘇澳新站至蘇澳 1985。"
+      },
+      {
+        "type": "electrified",
+        "date": "2003",
+        "precision": "year",
+        "source_ids": [
+          "S0368"
+        ],
+        "note": "整段完成年。宜蘭至羅東 2000 年 5 月先完成，羅東以南 2003 年 7 月。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "pingxi-sandiaoling-jingtong",
+    "mode": "rail",
+    "line_id": "pingxi",
+    "names": [
+      {
+        "from": null,
+        "to": "1929",
+        "name": "石底鐵道",
+        "source_ids": [
+          "S0372"
+        ]
+      },
+      {
+        "from": "1929",
+        "to": null,
+        "name": "平溪線",
+        "source_ids": [
+          "S0370",
+          "S0371"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1918",
+        "precision": "year",
+        "source_ids": [
+          "S0369",
+          "S0370"
+        ],
+        "note": "臺陽礦業運煤專用鐵道。"
+      },
+      {
+        "type": "opened",
+        "date": "1929-10-01",
+        "precision": "day",
+        "source_ids": [
+          "S0370",
+          "S0371",
+          "S0369",
+          "S0004"
+        ],
+        "related_dates": [
+          {
+            "label": "運煤專用鐵道竣工啟用（非公眾營運）",
+            "date": "1921",
+            "precision": "year",
+            "source_ids": [
+              "S0369",
+              "S0370"
+            ]
+          },
+          {
+            "label": "運煤專用鐵道通車（另一說）",
+            "date": "1922",
+            "precision": "year",
+            "source_ids": [
+              "S0372"
+            ]
+          }
+        ],
+        "note": "鐵道部收購後兼辦客運。S0369、S0004 只寫年份；10 月 1 日見 S0370（十分寮驛開業）、S0371（設石底驛）。"
+      },
+      {
+        "type": "suspended",
+        "date": "2025-10-20",
+        "precision": "day",
+        "source_ids": [
+          "S0373",
+          "S0374"
+        ],
+        "note": "豪雨造成路基流失。"
+      },
+      {
+        "type": "opened",
+        "date": "2026-01-31",
+        "precision": "day",
+        "source_ids": [
+          "S0374",
+          "S0375"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "shenao-ruifang-haikeguan",
+    "mode": "rail",
+    "line_id": "shenao",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "深澳線",
+        "source_ids": [
+          "S0379",
+          "S0376"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1959",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1965-04-08",
+        "precision": "day",
+        "source_ids": [
+          "S0376"
+        ],
+        "claims": [
+          {
+            "date": "1961",
+            "precision": "year",
+            "source_ids": [
+              "S0004"
+            ],
+            "as_stated": "通車年份 1961"
+          },
+          {
+            "date": "1965-04-08",
+            "precision": "day",
+            "source_ids": [
+              "S0376"
+            ],
+            "as_stated": "民國54年4月8日，為運送煤炭至深澳火力電廠，從瑞芳至深澳6.0公里貨運先行通車"
+          }
+        ],
+        "note": "先辦貨運（運煤）。S0364 也記民國 54 年通車。"
+      },
+      {
+        "type": "suspended",
+        "date": "2007-09-28",
+        "precision": "day",
+        "source_ids": [
+          "S0377"
+        ],
+        "claims": [
+          {
+            "date": "2007-09-05",
+            "precision": "day",
+            "source_ids": [
+              "S0376"
+            ],
+            "as_stated": "深澳線的鐵道貨運，在民國96年9月5日全線停駛"
+          },
+          {
+            "date": "2007-09-28",
+            "precision": "day",
+            "source_ids": [
+              "S0377"
+            ],
+            "as_stated": "9月28日深澳線再度停駛"
+          }
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "2014-01-10",
+        "precision": "day",
+        "source_ids": [
+          "S0377"
+        ],
+        "claims": [
+          {
+            "date": "2014-01-09",
+            "precision": "day",
+            "source_ids": [
+              "S0376"
+            ],
+            "as_stated": "並於2014年1月9日起正式恢復營運"
+          },
+          {
+            "date": "2014-01-10",
+            "precision": "day",
+            "source_ids": [
+              "S0377"
+            ],
+            "as_stated": "次日開放民眾搭乘"
+          }
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "shenao-haikeguan-badouzi",
+    "mode": "rail",
+    "line_id": "shenao",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "深澳線",
+        "source_ids": [
+          "S0379",
+          "S0376"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1959",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1965-04-08",
+        "precision": "day",
+        "source_ids": [
+          "S0376"
+        ],
+        "claims": [
+          {
+            "date": "1961",
+            "precision": "year",
+            "source_ids": [
+              "S0004"
+            ],
+            "as_stated": "通車年份 1961"
+          },
+          {
+            "date": "1965-04-08",
+            "precision": "day",
+            "source_ids": [
+              "S0376"
+            ],
+            "as_stated": "民國54年4月8日，為運送煤炭至深澳火力電廠，從瑞芳至深澳6.0公里貨運先行通車"
+          }
+        ],
+        "note": "先辦貨運（運煤）。S0364 也記民國 54 年通車。"
+      },
+      {
+        "type": "suspended",
+        "date": "2007-09-28",
+        "precision": "day",
+        "source_ids": [
+          "S0377"
+        ],
+        "claims": [
+          {
+            "date": "2007-09-05",
+            "precision": "day",
+            "source_ids": [
+              "S0376"
+            ],
+            "as_stated": "深澳線的鐵道貨運，在民國96年9月5日全線停駛"
+          },
+          {
+            "date": "2007-09-28",
+            "precision": "day",
+            "source_ids": [
+              "S0377"
+            ],
+            "as_stated": "9月28日深澳線再度停駛"
+          }
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "2016-12-28",
+        "precision": "day",
+        "source_ids": [
+          "S0378",
+          "S0379"
+        ]
+      },
+      {
+        "type": "suspended",
+        "date": "2024-04-09",
+        "precision": "day",
+        "source_ids": [
+          "S0381",
+          "S0380"
+        ],
+        "note": "邊坡改善工程，深澳線截短行駛至海科館。"
+      },
+      {
+        "type": "opened",
+        "date": "2025-02-26",
+        "precision": "day",
+        "source_ids": [
+          "S0380",
+          "S0381"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "shenao-badouzi-shenao",
+    "mode": "rail",
+    "line_id": "shenao",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "深澳線",
+        "source_ids": [
+          "S0379",
+          "S0376"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1959",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1965-04-08",
+        "precision": "day",
+        "source_ids": [
+          "S0376"
+        ],
+        "claims": [
+          {
+            "date": "1961",
+            "precision": "year",
+            "source_ids": [
+              "S0004"
+            ],
+            "as_stated": "通車年份 1961"
+          },
+          {
+            "date": "1965-04-08",
+            "precision": "day",
+            "source_ids": [
+              "S0376"
+            ],
+            "as_stated": "民國54年4月8日，為運送煤炭至深澳火力電廠，從瑞芳至深澳6.0公里貨運先行通車"
+          }
+        ],
+        "note": "先辦貨運（運煤）。S0364 也記民國 54 年通車。"
+      },
+      {
+        "type": "suspended",
+        "date": "2007-09-28",
+        "precision": "day",
+        "source_ids": [
+          "S0377"
+        ],
+        "claims": [
+          {
+            "date": "2007-09-05",
+            "precision": "day",
+            "source_ids": [
+              "S0376"
+            ],
+            "as_stated": "深澳線的鐵道貨運，在民國96年9月5日全線停駛"
+          },
+          {
+            "date": "2007-09-28",
+            "precision": "day",
+            "source_ids": [
+              "S0377"
+            ],
+            "as_stated": "9月28日深澳線再度停駛"
+          }
+        ],
+        "note": "此段未復駛。國立海洋科技博物館網站另稱深澳線「全線於2007年廢止」，但同線部分區段後來復駛，未據以記廢止。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "shenao-shenao-haibin",
+    "mode": "rail",
+    "line_id": "shenao",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "深澳線",
+        "source_ids": [
+          "S0379",
+          "S0376"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1966",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1967-10-31",
+        "precision": "day",
+        "source_ids": [
+          "S0376",
+          "S0004",
+          "S0382"
+        ],
+        "note": "S0004、S0382 只寫 1967 年。"
+      },
+      {
+        "type": "suspended",
+        "date": "1990",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "claims": [
+          {
+            "date": "1989-08-21",
+            "precision": "day",
+            "source_ids": [
+              "S0379"
+            ],
+            "as_stated": "直到1989年8月21日深澳線的客貨運停止"
+          },
+          {
+            "date": "1990",
+            "precision": "year",
+            "source_ids": [
+              "S0004"
+            ],
+            "as_stated": "深澳至海濱民國79年8月停駛"
+          }
+        ],
+        "note": "S0004 記 1990 年 8 月。S0376 記客運於 1979-08-21 停駛，並說通車到停駛「將近十二年」；這是客運停駛，不當作整段停駛。"
+      },
+      {
+        "type": "closed",
+        "date": "1991",
+        "precision": "year",
+        "source_ids": [
+          "S0376"
+        ],
+        "note": "民國 80 年底拆除鐵路鋪成柏油路。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "shenao-haibin-liandong",
+    "mode": "rail",
+    "line_id": "shenao",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "深澳線",
+        "source_ids": [
+          "S0379",
+          "S0376"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1966",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1967-10-31",
+        "precision": "day",
+        "source_ids": [
+          "S0376",
+          "S0004",
+          "S0382"
+        ],
+        "note": "S0004、S0382 只寫 1967 年。"
+      },
+      {
+        "type": "suspended",
+        "date": "1977-12-01",
+        "precision": "day",
+        "seq": 1,
+        "source_ids": [
+          "S0376"
+        ],
+        "note": "配合北部濱海公路工程。停駛起點各來源不一：S0376 為海濱，S0382 為瑞濱。"
+      },
+      {
+        "type": "closed",
+        "date": "1977",
+        "precision": "year",
+        "seq": 2,
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "S0004：海濱至濂洞於民國 66 年 12 月拆除。"
+      }
+    ],
+    "dossier_id": null
+  }
+]

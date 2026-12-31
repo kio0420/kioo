@@ -1,0 +1,509 @@
+[
+  {
+    "id": "northlink-suaoxin-wuta",
+    "mode": "rail",
+    "line_id": "northlink",
+    "names": [
+      {
+        "from": "1980",
+        "to": null,
+        "name": "北迴線",
+        "source_ids": [
+          "S0385",
+          "S0384"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1973-12-25",
+        "precision": "day",
+        "source_ids": [
+          "S0384"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1980-02-02",
+        "precision": "day",
+        "source_ids": [
+          "S0385"
+        ],
+        "claims": [
+          {
+            "date": "1980-02-01",
+            "precision": "day",
+            "source_ids": [
+              "S0386",
+              "S0390"
+            ],
+            "as_stated": "2月1日正式通車營運"
+          },
+          {
+            "date": "1980-02-02",
+            "precision": "day",
+            "source_ids": [
+              "S0385"
+            ],
+            "as_stated": "北迴線自翌日起正式營運"
+          }
+        ],
+        "related_dates": [
+          {
+            "label": "北迴鐵路通車典禮（南聖湖站）",
+            "date": "1980-02-01",
+            "precision": "day",
+            "source_ids": [
+              "S0385",
+              "S0384"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2003-07-04",
+        "precision": "day",
+        "source_ids": [
+          "S0387",
+          "S0368"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "2004",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "northlink-old-wuta-hanben",
+    "mode": "rail",
+    "line_id": "northlink",
+    "names": [
+      {
+        "from": "1980",
+        "to": "2003",
+        "name": "北迴線",
+        "source_ids": [
+          "S0385",
+          "S0388"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1973-12-25",
+        "precision": "day",
+        "source_ids": [
+          "S0384"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1980-02-02",
+        "precision": "day",
+        "source_ids": [
+          "S0385"
+        ],
+        "claims": [
+          {
+            "date": "1980-02-01",
+            "precision": "day",
+            "source_ids": [
+              "S0386",
+              "S0390"
+            ],
+            "as_stated": "2月1日正式通車營運"
+          },
+          {
+            "date": "1980-02-02",
+            "precision": "day",
+            "source_ids": [
+              "S0385"
+            ],
+            "as_stated": "北迴線自翌日起正式營運"
+          }
+        ]
+      },
+      {
+        "type": "replaced",
+        "date": "2003",
+        "precision": "year",
+        "source_ids": [
+          "S0388"
+        ],
+        "by": [
+          "northlink-wuta-hanben"
+        ],
+        "note": "觀音、鼓音、谷風三隧道由新觀音隧道取代。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "northlink-wuta-hanben",
+    "mode": "rail",
+    "line_id": "northlink",
+    "names": [
+      {
+        "from": "2003",
+        "to": null,
+        "name": "北迴線",
+        "source_ids": [
+          "S0388"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1993",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "蘇澳新站至漢本雙線工程開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "2003",
+        "precision": "year",
+        "source_ids": [
+          "S0388"
+        ]
+      },
+      {
+        "type": "rerouted",
+        "date": "2003",
+        "precision": "year",
+        "source_ids": [
+          "S0388"
+        ],
+        "replaces": [
+          "northlink-old-wuta-hanben"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2003-07-04",
+        "precision": "day",
+        "source_ids": [
+          "S0387",
+          "S0368"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "2003",
+        "precision": "year",
+        "source_ids": [
+          "S0388"
+        ],
+        "note": "S0004 的蘇澳新站至漢本整段雙線年份為 2004。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "northlink-hanben-heping",
+    "mode": "rail",
+    "line_id": "northlink",
+    "names": [
+      {
+        "from": "1980",
+        "to": null,
+        "name": "北迴線",
+        "source_ids": [
+          "S0385",
+          "S0384"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1973-12-25",
+        "precision": "day",
+        "source_ids": [
+          "S0384"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1980-02-02",
+        "precision": "day",
+        "source_ids": [
+          "S0385"
+        ],
+        "claims": [
+          {
+            "date": "1980-02-01",
+            "precision": "day",
+            "source_ids": [
+              "S0386",
+              "S0390"
+            ],
+            "as_stated": "2月1日正式通車營運"
+          },
+          {
+            "date": "1980-02-02",
+            "precision": "day",
+            "source_ids": [
+              "S0385"
+            ],
+            "as_stated": "北迴線自翌日起正式營運"
+          }
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2003-07-04",
+        "precision": "day",
+        "source_ids": [
+          "S0387",
+          "S0368"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "2003",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "northlink-heping-xincheng",
+    "mode": "rail",
+    "line_id": "northlink",
+    "names": [
+      {
+        "from": "1979",
+        "to": null,
+        "name": "北迴線",
+        "source_ids": [
+          "S0385",
+          "S0384"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1973-12-25",
+        "precision": "day",
+        "source_ids": [
+          "S0384"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1979-02-08",
+        "precision": "day",
+        "source_ids": [
+          "S0385"
+        ],
+        "claims": [
+          {
+            "date": "1979-02-07",
+            "precision": "day",
+            "source_ids": [
+              "S0384"
+            ],
+            "as_stated": "隔年2月7日開放該段路線客運、貨運業務"
+          },
+          {
+            "date": "1979-02-08",
+            "precision": "day",
+            "source_ids": [
+              "S0385"
+            ],
+            "as_stated": "於1979年（民國68年）2月8日起營運"
+          }
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2003-07-04",
+        "precision": "day",
+        "source_ids": [
+          "S0387",
+          "S0368"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "2003",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "northlink-xincheng-beipu",
+    "mode": "rail",
+    "line_id": "northlink",
+    "names": [
+      {
+        "from": "1975",
+        "to": null,
+        "name": "北迴線",
+        "source_ids": [
+          "S0386",
+          "S0384"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1973-12-25",
+        "precision": "day",
+        "source_ids": [
+          "S0384"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1975-07-26",
+        "precision": "day",
+        "source_ids": [
+          "S0384",
+          "S0386",
+          "S0004"
+        ],
+        "note": "日期為通車典禮日。S0386、S0004 只寫 1975 年。"
+      },
+      {
+        "type": "electrified",
+        "date": "2003-07-04",
+        "precision": "day",
+        "source_ids": [
+          "S0387",
+          "S0368"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "2003",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "northlink-beipu-hualien",
+    "mode": "rail",
+    "line_id": "northlink",
+    "names": [
+      {
+        "from": "1979",
+        "to": null,
+        "name": "北迴線",
+        "source_ids": [
+          "S0385",
+          "S0384"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1973-12-25",
+        "precision": "day",
+        "source_ids": [
+          "S0384"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1979-02-08",
+        "precision": "day",
+        "source_ids": [
+          "S0385"
+        ],
+        "claims": [
+          {
+            "date": "1979-02-07",
+            "precision": "day",
+            "source_ids": [
+              "S0384"
+            ],
+            "as_stated": "隔年2月7日開放該段路線客運、貨運業務"
+          },
+          {
+            "date": "1979-02-08",
+            "precision": "day",
+            "source_ids": [
+              "S0385"
+            ],
+            "as_stated": "於1979年（民國68年）2月8日起營運"
+          }
+        ],
+        "note": "花蓮站當時稱花蓮新站。"
+      },
+      {
+        "type": "electrified",
+        "date": "2003-07-04",
+        "precision": "day",
+        "source_ids": [
+          "S0387",
+          "S0368"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "2003",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ]
+      }
+    ],
+    "dossier_id": null
+  }
+]

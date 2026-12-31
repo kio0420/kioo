@@ -3,21 +3,54 @@
     "id": "taitung-ng-hualien-tianpu",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": null, "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 762,
     "events": [
-      {"type": "construction_start", "date": "1910-02-01", "precision": "day", "source_ids": ["S0402"], "note": "第一期工程（花蓮港至璞石閣）開工日。S0401 只寫 1910 年 2 月。S0004 花蓮至玉里列 1909 年，為整體工程起年。"},
+      {
+        "type": "construction_start",
+        "date": "1910-02-01",
+        "precision": "day",
+        "source_ids": [
+          "S0402"
+        ],
+        "note": "第一期工程（花蓮港至璞石閣）開工日。S0401 只寫 1910 年 2 月。S0004 花蓮至玉里列 1909 年，為整體工程起年。"
+      },
       {
         "type": "opened",
         "date": "1910-12-16",
         "precision": "day",
-        "source_ids": ["S0402"],
+        "source_ids": [
+          "S0402"
+        ],
         "claims": [
-          {"date": "1910-12-15", "precision": "day", "source_ids": ["S0403"], "as_stated": "12月15日花蓮至鯉魚尾（壽豐）間鐵路通車。"},
-          {"date": "1910-12-16", "precision": "day", "source_ids": ["S0402"], "as_stated": "花蓮港驛則首設於1910年12月16日"}
+          {
+            "date": "1910-12-15",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "12月15日花蓮至鯉魚尾（壽豐）間鐵路通車。"
+          },
+          {
+            "date": "1910-12-16",
+            "precision": "day",
+            "source_ids": [
+              "S0402"
+            ],
+            "as_stated": "花蓮港驛則首設於1910年12月16日"
+          }
         ],
         "note": "本段為舊花蓮站（花蓮港驛）至田浦，屬花蓮港至鯉魚尾首段。S0402 記的是花蓮港驛設置日，不是明寫區間通車。"
       },
@@ -25,12 +58,40 @@
         "type": "replaced",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
-        "by": ["taitung-hualien-tianpu"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "by": [
+          "taitung-hualien-tianpu"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "採寬軌列車開始載客日（D5）；6 月 26 日為切換工程日，7 月 1 日為完工切換通車的說法。",
         "note": "改由花蓮新站起的新線接替。S0004 記花蓮至田浦於民國71年拆除。"
@@ -42,21 +103,53 @@
     "id": "taitung-ng-tianpu-shoufeng",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": null, "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 762,
     "events": [
-      {"type": "construction_start", "date": "1910-02-01", "precision": "day", "source_ids": ["S0402"]},
+      {
+        "type": "construction_start",
+        "date": "1910-02-01",
+        "precision": "day",
+        "source_ids": [
+          "S0402"
+        ]
+      },
       {
         "type": "opened",
         "date": "1910-12-16",
         "precision": "day",
-        "source_ids": ["S0402"],
+        "source_ids": [
+          "S0402"
+        ],
         "claims": [
-          {"date": "1910-12-15", "precision": "day", "source_ids": ["S0403"], "as_stated": "12月15日花蓮至鯉魚尾（壽豐）間鐵路通車。"},
-          {"date": "1910-12-16", "precision": "day", "source_ids": ["S0402"], "as_stated": "花蓮港驛則首設於1910年12月16日"}
+          {
+            "date": "1910-12-15",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "12月15日花蓮至鯉魚尾（壽豐）間鐵路通車。"
+          },
+          {
+            "date": "1910-12-16",
+            "precision": "day",
+            "source_ids": [
+              "S0402"
+            ],
+            "as_stated": "花蓮港驛則首設於1910年12月16日"
+          }
         ],
         "note": "壽豐舊名鯉魚尾。S0402 記的是花蓮港驛設置日。"
       },
@@ -64,12 +157,40 @@
         "type": "replaced",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
-        "by": ["taitung-tianpu-shoufeng"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "by": [
+          "taitung-tianpu-shoufeng"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
@@ -80,24 +201,78 @@
     "id": "taitung-ng-shoufeng-fenglin",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": null, "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 762,
     "events": [
-      {"type": "construction_start", "date": "1910-02-01", "precision": "day", "source_ids": ["S0402"]},
-      {"type": "opened", "date": "1912-06-21", "precision": "day", "source_ids": ["S0403", "S0419"], "note": "S0419 只寫 1912 年。"},
+      {
+        "type": "construction_start",
+        "date": "1910-02-01",
+        "precision": "day",
+        "source_ids": [
+          "S0402"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1912-06-21",
+        "precision": "day",
+        "source_ids": [
+          "S0403",
+          "S0419"
+        ],
+        "note": "S0419 只寫 1912 年。"
+      },
       {
         "type": "replaced",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
-        "by": ["taitung-old-shoufeng-nanping", "taitung-nanping-fenglin"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "by": [
+          "taitung-old-shoufeng-nanping",
+          "taitung-nanping-fenglin"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
@@ -108,24 +283,77 @@
     "id": "taitung-ng-fenglin-guangfu",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": null, "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 762,
     "events": [
-      {"type": "construction_start", "date": "1910-02-01", "precision": "day", "source_ids": ["S0402"]},
-      {"type": "opened", "date": "1913-11-20", "precision": "day", "source_ids": ["S0403"], "note": "光復舊名馬太鞍。只有一個來源有通車日。"},
+      {
+        "type": "construction_start",
+        "date": "1910-02-01",
+        "precision": "day",
+        "source_ids": [
+          "S0402"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1913-11-20",
+        "precision": "day",
+        "source_ids": [
+          "S0403"
+        ],
+        "note": "光復舊名馬太鞍。只有一個來源有通車日。"
+      },
       {
         "type": "replaced",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
-        "by": ["taitung-old-fenglin-wanrong", "taitung-old-wanrong-guangfu"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "by": [
+          "taitung-old-fenglin-wanrong",
+          "taitung-old-wanrong-guangfu"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
@@ -136,21 +364,56 @@
     "id": "taitung-ng-guangfu-yuli",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": null, "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 762,
     "events": [
-      {"type": "construction_start", "date": "1910-02-01", "precision": "day", "source_ids": ["S0402"]},
+      {
+        "type": "construction_start",
+        "date": "1910-02-01",
+        "precision": "day",
+        "source_ids": [
+          "S0402"
+        ]
+      },
       {
         "type": "opened",
         "date": "1917-11-01",
         "precision": "day",
-        "source_ids": ["S0403", "S0401", "S0405", "S0004"],
+        "source_ids": [
+          "S0403",
+          "S0401",
+          "S0405",
+          "S0004"
+        ],
         "related_dates": [
-          {"label": "水尾至璞石閣鐵路竣工", "date": "1917-05-15", "precision": "day", "source_ids": ["S0403"]},
-          {"label": "第一期工程完工", "date": "1917-05-17", "precision": "day", "source_ids": ["S0402"]}
+          {
+            "label": "水尾至璞石閣鐵路竣工",
+            "date": "1917-05-15",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ]
+          },
+          {
+            "label": "第一期工程完工",
+            "date": "1917-05-17",
+            "precision": "day",
+            "source_ids": [
+              "S0402"
+            ]
+          }
         ],
         "note": "S0403 記 11 月 1 日花蓮港至璞石閣全線正式開通；S0401、S0405、S0004 只寫年份。查無光復至玉里各小段更早的營運日。"
       },
@@ -158,12 +421,42 @@
         "type": "replaced",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
-        "by": ["taitung-guangfu-ruisui", "taitung-old-ruisui-sanmin", "taitung-sanmin-yuli"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "by": [
+          "taitung-guangfu-ruisui",
+          "taitung-old-ruisui-sanmin",
+          "taitung-sanmin-yuli"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
@@ -174,24 +467,78 @@
     "id": "taitung-ng-yuli-dongli",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": null, "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 762,
     "events": [
-      {"type": "construction_start", "date": "1921", "precision": "year", "source_ids": ["S0407", "S0004", "S0401"]},
-      {"type": "opened", "date": "1924-05-01", "precision": "day", "source_ids": ["S0408"], "note": "東里舊名大庄。來源記大庄驛設置日，未明寫區間通車；以設站日為營運首日。"},
+      {
+        "type": "construction_start",
+        "date": "1921",
+        "precision": "year",
+        "source_ids": [
+          "S0407",
+          "S0004",
+          "S0401"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1924-05-01",
+        "precision": "day",
+        "source_ids": [
+          "S0408"
+        ],
+        "note": "東里舊名大庄。來源記大庄驛設置日，未明寫區間通車；以設站日為營運首日。"
+      },
       {
         "type": "replaced",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
-        "by": ["taitung-old-yuli-dongli"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "by": [
+          "taitung-old-yuli-dongli"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
@@ -202,25 +549,77 @@
     "id": "taitung-ng-dongli-chishang",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": null, "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 762,
     "events": [
-      {"type": "construction_start", "date": "1921", "precision": "year", "source_ids": ["S0407", "S0004", "S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1921",
+        "precision": "year",
+        "source_ids": [
+          "S0407",
+          "S0004",
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1926",
         "precision": "year",
-        "source_ids": ["S0401", "S0405", "S0004"],
+        "source_ids": [
+          "S0401",
+          "S0405",
+          "S0004"
+        ],
         "claims": [
-          {"date": "1925", "precision": "year", "source_ids": ["S0419"], "as_stated": "大正14年（1925）完成玉里至里壠（關山）間鐵道。"},
-          {"date": "1926", "precision": "year", "source_ids": ["S0401", "S0405", "S0004"], "as_stated": "1926年，里壠至璞石閣間的鐵道完工通車"}
+          {
+            "date": "1925",
+            "precision": "year",
+            "source_ids": [
+              "S0419"
+            ],
+            "as_stated": "大正14年（1925）完成玉里至里壠（關山）間鐵道。"
+          },
+          {
+            "date": "1926",
+            "precision": "year",
+            "source_ids": [
+              "S0401",
+              "S0405",
+              "S0004"
+            ],
+            "as_stated": "1926年，里壠至璞石閣間的鐵道完工通車"
+          }
         ],
         "related_dates": [
-          {"label": "臺東線完工（最後路段）", "date": "1926-03-25", "precision": "day", "source_ids": ["S0403"]},
-          {"label": "玉里舉行東部鐵道全通式", "date": "1926-03-27", "precision": "day", "source_ids": ["S0401"]}
+          {
+            "label": "臺東線完工（最後路段）",
+            "date": "1926-03-25",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ]
+          },
+          {
+            "label": "玉里舉行東部鐵道全通式",
+            "date": "1926-03-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401"
+            ]
+          }
         ],
         "note": "查無大庄至公埔（富里）、公埔至新開園（池上）各自的營運首日，部分小段可能早於 1926 年。"
       },
@@ -228,12 +627,40 @@
         "type": "replaced",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
-        "by": ["taitung-dongli-guanshan"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "by": [
+          "taitung-dongli-guanshan"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
@@ -244,24 +671,78 @@
     "id": "taitung-ng-chishang-guanshan",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": null, "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 762,
     "events": [
-      {"type": "construction_start", "date": "1921", "precision": "year", "source_ids": ["S0407", "S0004", "S0401"]},
-      {"type": "opened", "date": "1924-09-01", "precision": "day", "source_ids": ["S0407"], "note": "來源記池上驛設立並開辦客貨運，未明寫池上至里壠（關山）區間通車。"},
+      {
+        "type": "construction_start",
+        "date": "1921",
+        "precision": "year",
+        "source_ids": [
+          "S0407",
+          "S0004",
+          "S0401"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1924-09-01",
+        "precision": "day",
+        "source_ids": [
+          "S0407"
+        ],
+        "note": "來源記池上驛設立並開辦客貨運，未明寫池上至里壠（關山）區間通車。"
+      },
       {
         "type": "replaced",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
-        "by": ["taitung-dongli-guanshan"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "by": [
+          "taitung-dongli-guanshan"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
@@ -273,26 +754,91 @@
     "mode": "rail",
     "line_id": "taitung",
     "names": [
-      {"from": "1919", "to": "1922", "name": "里壠線", "source_ids": ["S0406"]},
-      {"from": "1922", "to": "1926", "name": "臺東南線", "source_ids": ["S0406", "S0403"]},
-      {"from": "1926", "to": null, "name": "臺東線", "source_ids": ["S0401", "S0403"]}
+      {
+        "from": "1919",
+        "to": "1922",
+        "name": "里壠線",
+        "source_ids": [
+          "S0406"
+        ]
+      },
+      {
+        "from": "1922",
+        "to": "1926",
+        "name": "臺東南線",
+        "source_ids": [
+          "S0406",
+          "S0403"
+        ]
+      },
+      {
+        "from": "1926",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ]
+      }
     ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 762,
     "events": [
-      {"type": "opened", "date": "1919-12-06", "precision": "day", "source_ids": ["S0403", "S0401", "S0406", "S0416"], "note": "私營鐵路開業日（S0403）；S0401、S0406、S0416 只寫 1919 年。1922 年由總督府鐵道部收購（S0401 記 95 萬圓；S0004 記關山至臺東收購）。公司名稱來源不一：臺東製糖株式會社或臺東開拓會社。"},
+      {
+        "type": "opened",
+        "date": "1919-12-06",
+        "precision": "day",
+        "source_ids": [
+          "S0403",
+          "S0401",
+          "S0406",
+          "S0416"
+        ],
+        "note": "私營鐵路開業日（S0403）；S0401、S0406、S0416 只寫 1919 年。1922 年由總督府鐵道部收購（S0401 記 95 萬圓；S0004 記關山至臺東收購）。公司名稱來源不一：臺東製糖株式會社或臺東開拓會社。"
+      },
       {
         "type": "replaced",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
-        "by": ["taitung-old-guanshan-ruihe", "taitung-ruihe-shanli", "taitung-old-shanli-taitung", "taitung-taitung-taitungold"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "by": [
+          "taitung-old-guanshan-ruihe",
+          "taitung-ruihe-shanli",
+          "taitung-old-shanli-taitung",
+          "taitung-taitung-taitungold"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "採寬軌列車開始載客日（D5）。",
         "note": "鹿野以南在拓寬時大幅改線（S0401：中興改線段 14.8 公里）。"
@@ -304,28 +850,90 @@
     "id": "taitung-hualien-tianpu",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"], "note": "東線拓寬整體開工日。S0004 花蓮至田浦列 1973 至 1980 年。"},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ],
+        "note": "東線拓寬整體開工日。S0004 花蓮至田浦列 1973 至 1980 年。"
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：S0401 記 6 月 27 日首班正式寬軌列車開行；7 月 1 日另有完工切換通車的說法。",
         "note": "花蓮指花蓮新站。查無本段在拓寬前供臺東線旅客列車使用的日期。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-hualien-tianpu"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]}
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-hualien-tianpu"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -333,27 +941,88 @@
     "id": "taitung-tianpu-shoufeng",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-tianpu-shoufeng"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]}
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-tianpu-shoufeng"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -361,35 +1030,106 @@
     "id": "taitung-old-shoufeng-nanping",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-shoufeng-fenglin"]},
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-shoufeng-fenglin"
+        ]
+      },
       {
         "type": "replaced",
         "date": "2013-11-14",
         "precision": "day",
-        "source_ids": ["S0403"],
-        "by": ["taitung-shoufeng-nanping"],
+        "source_ids": [
+          "S0403"
+        ],
+        "by": [
+          "taitung-shoufeng-nanping"
+        ],
         "claims": [
-          {"date": "2013-11-13", "precision": "day", "source_ids": ["S0414"], "as_stated": "13日晚間9時30分改線後，正式廢站走入歷史。"},
-          {"date": "2013-11-14", "precision": "day", "source_ids": ["S0403"], "as_stated": "11月14日，新溪口隧道啟用"}
+          {
+            "date": "2013-11-13",
+            "precision": "day",
+            "source_ids": [
+              "S0414"
+            ],
+            "as_stated": "13日晚間9時30分改線後，正式廢站走入歷史。"
+          },
+          {
+            "date": "2013-11-14",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "11月14日，新溪口隧道啟用"
+          }
         ],
         "note": "溪口段改線。"
       }
@@ -400,7 +1140,16 @@
     "id": "taitung-shoufeng-nanping",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "2013", "to": null, "name": "臺東線", "source_ids": ["S0403"]}],
+    "names": [
+      {
+        "from": "2013",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0403"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
@@ -410,15 +1159,57 @@
         "type": "opened",
         "date": "2013-11-14",
         "precision": "day",
-        "source_ids": ["S0403"],
+        "source_ids": [
+          "S0403"
+        ],
         "claims": [
-          {"date": "2013-11-13", "precision": "day", "source_ids": ["S0414"], "as_stated": "13日晚間9時30分改線後，正式廢站走入歷史。"},
-          {"date": "2013-11-14", "precision": "day", "source_ids": ["S0403"], "as_stated": "11月14日，新溪口隧道啟用"}
+          {
+            "date": "2013-11-13",
+            "precision": "day",
+            "source_ids": [
+              "S0414"
+            ],
+            "as_stated": "13日晚間9時30分改線後，正式廢站走入歷史。"
+          },
+          {
+            "date": "2013-11-14",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "11月14日，新溪口隧道啟用"
+          }
         ]
       },
-      {"type": "rerouted", "date": "2013-11-14", "precision": "day", "source_ids": ["S0403"], "replaces": ["taitung-old-shoufeng-nanping"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]},
-      {"type": "double_tracked", "date": "2015", "precision": "year", "source_ids": ["S0004"], "note": "S0004：壽豐至南平添築雙線 2014 至 2015 年。"}
+      {
+        "type": "rerouted",
+        "date": "2013-11-14",
+        "precision": "day",
+        "source_ids": [
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-old-shoufeng-nanping"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "2015",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "S0004：壽豐至南平添築雙線 2014 至 2015 年。"
+      }
     ],
     "dossier_id": null
   },
@@ -426,27 +1217,88 @@
     "id": "taitung-nanping-fenglin",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-shoufeng-fenglin"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]}
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-shoufeng-fenglin"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -454,27 +1306,91 @@
     "id": "taitung-old-fenglin-wanrong",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-fenglin-guangfu"]},
-      {"type": "replaced", "date": "2007-01-17", "precision": "day", "source_ids": ["S0403"], "by": ["taitung-fenglin-wanrong"], "note": "只有一個來源。"}
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-fenglin-guangfu"
+        ]
+      },
+      {
+        "type": "replaced",
+        "date": "2007-01-17",
+        "precision": "day",
+        "source_ids": [
+          "S0403"
+        ],
+        "by": [
+          "taitung-fenglin-wanrong"
+        ],
+        "note": "只有一個來源。"
+      }
     ],
     "dossier_id": null
   },
@@ -482,15 +1398,50 @@
     "id": "taitung-fenglin-wanrong",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "2007", "to": null, "name": "臺東線", "source_ids": ["S0403"]}],
+    "names": [
+      {
+        "from": "2007",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0403"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": null,
     "events": [
-      {"type": "opened", "date": "2007-01-17", "precision": "day", "source_ids": ["S0403"], "note": "只有一個來源。"},
-      {"type": "rerouted", "date": "2007-01-17", "precision": "day", "source_ids": ["S0403"], "replaces": ["taitung-old-fenglin-wanrong"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]}
+      {
+        "type": "opened",
+        "date": "2007-01-17",
+        "precision": "day",
+        "source_ids": [
+          "S0403"
+        ],
+        "note": "只有一個來源。"
+      },
+      {
+        "type": "rerouted",
+        "date": "2007-01-17",
+        "precision": "day",
+        "source_ids": [
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-old-fenglin-wanrong"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -498,27 +1449,91 @@
     "id": "taitung-old-wanrong-guangfu",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-fenglin-guangfu"]},
-      {"type": "replaced", "date": "2013-10-24", "precision": "day", "source_ids": ["S0403"], "by": ["taitung-wanrong-guangfu"], "note": "馬太鞍溪河底隧道改線。"}
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-fenglin-guangfu"
+        ]
+      },
+      {
+        "type": "replaced",
+        "date": "2013-10-24",
+        "precision": "day",
+        "source_ids": [
+          "S0403"
+        ],
+        "by": [
+          "taitung-wanrong-guangfu"
+        ],
+        "note": "馬太鞍溪河底隧道改線。"
+      }
     ],
     "dossier_id": null
   },
@@ -526,15 +1541,50 @@
     "id": "taitung-wanrong-guangfu",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "2013", "to": null, "name": "臺東線", "source_ids": ["S0403"]}],
+    "names": [
+      {
+        "from": "2013",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0403"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": null,
     "events": [
-      {"type": "opened", "date": "2013-10-24", "precision": "day", "source_ids": ["S0403"], "note": "新光復隧道。日期只有一個來源；S0422 僅稱 2013 年啟用。"},
-      {"type": "rerouted", "date": "2013-10-24", "precision": "day", "source_ids": ["S0403"], "replaces": ["taitung-old-wanrong-guangfu"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]}
+      {
+        "type": "opened",
+        "date": "2013-10-24",
+        "precision": "day",
+        "source_ids": [
+          "S0403"
+        ],
+        "note": "新光復隧道。日期只有一個來源；S0422 僅稱 2013 年啟用。"
+      },
+      {
+        "type": "rerouted",
+        "date": "2013-10-24",
+        "precision": "day",
+        "source_ids": [
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-old-wanrong-guangfu"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -542,28 +1592,89 @@
     "id": "taitung-guangfu-ruisui",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。",
         "note": "2003 年 8 月富源至瑞北間另有橋梁改建與高架（S0403 記 8 月 21 日及 23 日），未拆段。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-guangfu-yuli"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]}
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-guangfu-yuli"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -571,36 +1682,109 @@
     "id": "taitung-old-ruisui-sanmin",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。",
         "note": "自強隧道未完工，暫在掃叭隧道鋪 1067mm 軌道通行（S0409）。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-guangfu-yuli"]},
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-guangfu-yuli"
+        ]
+      },
       {
         "type": "replaced",
         "date": "1985-01-01",
         "precision": "day",
-        "source_ids": ["S0403", "S0410"],
-        "by": ["taitung-old2-ruisui-sanmin"],
+        "source_ids": [
+          "S0403",
+          "S0410"
+        ],
+        "by": [
+          "taitung-old2-ruisui-sanmin"
+        ],
         "claims": [
-          {"date": "1984-12-28", "precision": "day", "source_ids": ["S0410"], "as_stated": "自強隧道也於1984年（民國73年）12月28日實施路線切換"},
-          {"date": "1985-01-01", "precision": "day", "source_ids": ["S0403", "S0410"], "as_stated": "1月1日自強一號隧道啟用通車，掃叭隧道廢棄。"}
+          {
+            "date": "1984-12-28",
+            "precision": "day",
+            "source_ids": [
+              "S0410"
+            ],
+            "as_stated": "自強隧道也於1984年（民國73年）12月28日實施路線切換"
+          },
+          {
+            "date": "1985-01-01",
+            "precision": "day",
+            "source_ids": [
+              "S0403",
+              "S0410"
+            ],
+            "as_stated": "1月1日自強一號隧道啟用通車，掃叭隧道廢棄。"
+          }
         ]
       }
     ],
@@ -610,7 +1794,16 @@
     "id": "taitung-old2-ruisui-sanmin",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1985", "to": null, "name": "臺東線", "source_ids": ["S0403"]}],
+    "names": [
+      {
+        "from": "1985",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0403"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
@@ -620,16 +1813,66 @@
         "type": "opened",
         "date": "1985-01-01",
         "precision": "day",
-        "source_ids": ["S0403", "S0410"],
+        "source_ids": [
+          "S0403",
+          "S0410"
+        ],
         "claims": [
-          {"date": "1984-12-28", "precision": "day", "source_ids": ["S0410"], "as_stated": "自強隧道也於1984年（民國73年）12月28日實施路線切換"},
-          {"date": "1985-01-01", "precision": "day", "source_ids": ["S0403", "S0410"], "as_stated": "1月1日自強一號隧道啟用通車，掃叭隧道廢棄。"}
+          {
+            "date": "1984-12-28",
+            "precision": "day",
+            "source_ids": [
+              "S0410"
+            ],
+            "as_stated": "自強隧道也於1984年（民國73年）12月28日實施路線切換"
+          },
+          {
+            "date": "1985-01-01",
+            "precision": "day",
+            "source_ids": [
+              "S0403",
+              "S0410"
+            ],
+            "as_stated": "1月1日自強一號隧道啟用通車，掃叭隧道廢棄。"
+          }
         ],
         "note": "第一代自強隧道線。"
       },
-      {"type": "rerouted", "date": "1985-01-01", "precision": "day", "source_ids": ["S0403", "S0410"], "replaces": ["taitung-old-ruisui-sanmin"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"], "note": "依花東鐵路電氣化通車日；來源未單獨記載本隧道段。"},
-      {"type": "replaced", "date": "2017-09-26", "precision": "day", "source_ids": ["S0403", "S0415", "S0423"], "by": ["taitung-ruisui-sanmin"]}
+      {
+        "type": "rerouted",
+        "date": "1985-01-01",
+        "precision": "day",
+        "source_ids": [
+          "S0403",
+          "S0410"
+        ],
+        "replaces": [
+          "taitung-old-ruisui-sanmin"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ],
+        "note": "依花東鐵路電氣化通車日；來源未單獨記載本隧道段。"
+      },
+      {
+        "type": "replaced",
+        "date": "2017-09-26",
+        "precision": "day",
+        "source_ids": [
+          "S0403",
+          "S0415",
+          "S0423"
+        ],
+        "by": [
+          "taitung-ruisui-sanmin"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -637,14 +1880,44 @@
     "id": "taitung-ruisui-sanmin",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "2017", "to": null, "name": "臺東線", "source_ids": ["S0403"]}],
+    "names": [
+      {
+        "from": "2017",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0403"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": null,
     "events": [
-      {"type": "opened", "date": "2017-09-26", "precision": "day", "source_ids": ["S0403", "S0415", "S0423"], "note": "新自強隧道與西正線啟用。東正線與雙軌化預定 2018 年完成，查無非維基來源的實際完成日。"},
-      {"type": "rerouted", "date": "2017-09-26", "precision": "day", "source_ids": ["S0403", "S0415"], "replaces": ["taitung-old2-ruisui-sanmin"]}
+      {
+        "type": "opened",
+        "date": "2017-09-26",
+        "precision": "day",
+        "source_ids": [
+          "S0403",
+          "S0415",
+          "S0423"
+        ],
+        "note": "新自強隧道與西正線啟用。東正線與雙軌化預定 2018 年完成，查無非維基來源的實際完成日。"
+      },
+      {
+        "type": "rerouted",
+        "date": "2017-09-26",
+        "precision": "day",
+        "source_ids": [
+          "S0403",
+          "S0415"
+        ],
+        "replaces": [
+          "taitung-old2-ruisui-sanmin"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -652,27 +1925,88 @@
     "id": "taitung-sanmin-yuli",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-guangfu-yuli"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]}
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-guangfu-yuli"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -680,27 +2014,92 @@
     "id": "taitung-old-yuli-dongli",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-yuli-dongli"]},
-      {"type": "replaced", "date": "2007-03-30", "precision": "day", "source_ids": ["S0403", "S0408"], "by": ["taitung-yuli-dongli"], "note": "S0408 只寫 2007 年。"}
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-yuli-dongli"
+        ]
+      },
+      {
+        "type": "replaced",
+        "date": "2007-03-30",
+        "precision": "day",
+        "source_ids": [
+          "S0403",
+          "S0408"
+        ],
+        "by": [
+          "taitung-yuli-dongli"
+        ],
+        "note": "S0408 只寫 2007 年。"
+      }
     ],
     "dossier_id": null
   },
@@ -708,16 +2107,59 @@
     "id": "taitung-yuli-dongli",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "2007", "to": null, "name": "臺東線", "source_ids": ["S0403"]}],
+    "names": [
+      {
+        "from": "2007",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0403"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": null,
     "events": [
-      {"type": "opened", "date": "2007-03-30", "precision": "day", "source_ids": ["S0403", "S0408"]},
-      {"type": "rerouted", "date": "2007-03-30", "precision": "day", "source_ids": ["S0403", "S0408"], "replaces": ["taitung-old-yuli-dongli"]},
-      {"type": "double_tracked", "date": "2007-03-30", "precision": "day", "source_ids": ["S0403"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]}
+      {
+        "type": "opened",
+        "date": "2007-03-30",
+        "precision": "day",
+        "source_ids": [
+          "S0403",
+          "S0408"
+        ]
+      },
+      {
+        "type": "rerouted",
+        "date": "2007-03-30",
+        "precision": "day",
+        "source_ids": [
+          "S0403",
+          "S0408"
+        ],
+        "replaces": [
+          "taitung-old-yuli-dongli"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "2007-03-30",
+        "precision": "day",
+        "source_ids": [
+          "S0403"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -725,27 +2167,89 @@
     "id": "taitung-dongli-guanshan",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-dongli-chishang", "taitung-ng-chishang-guanshan"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]}
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-dongli-chishang",
+          "taitung-ng-chishang-guanshan"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -753,27 +2257,93 @@
     "id": "taitung-old-guanshan-ruihe",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-guanshan-taitung"]},
-      {"type": "replaced", "date": "2013-06-27", "precision": "day", "source_ids": ["S0411", "S0412", "S0403"], "by": ["taitung-guanshan-ruihe"], "note": "月美段截彎取直。"}
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-guanshan-taitung"
+        ]
+      },
+      {
+        "type": "replaced",
+        "date": "2013-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0411",
+          "S0412",
+          "S0403"
+        ],
+        "by": [
+          "taitung-guanshan-ruihe"
+        ],
+        "note": "月美段截彎取直。"
+      }
     ],
     "dossier_id": null
   },
@@ -781,15 +2351,53 @@
     "id": "taitung-guanshan-ruihe",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "2013", "to": null, "name": "臺東線", "source_ids": ["S0403"]}],
+    "names": [
+      {
+        "from": "2013",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0403"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": null,
     "events": [
-      {"type": "opened", "date": "2013-06-27", "precision": "day", "source_ids": ["S0411", "S0412", "S0403"]},
-      {"type": "rerouted", "date": "2013-06-27", "precision": "day", "source_ids": ["S0411", "S0412", "S0403"], "replaces": ["taitung-old-guanshan-ruihe"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]}
+      {
+        "type": "opened",
+        "date": "2013-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0411",
+          "S0412",
+          "S0403"
+        ]
+      },
+      {
+        "type": "rerouted",
+        "date": "2013-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0411",
+          "S0412",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-old-guanshan-ruihe"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -797,27 +2405,88 @@
     "id": "taitung-ruihe-shanli",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-guanshan-taitung"]},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]}
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-guanshan-taitung"
+        ]
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -825,28 +2494,94 @@
     "id": "taitung-old-shanli-taitung",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。",
         "note": "臺東指今臺東站（時稱卑南站）。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-guanshan-taitung"]},
-      {"type": "replaced", "date": "2013-08-29", "precision": "day", "source_ids": ["S0403", "S0412", "S0413"], "by": ["taitung-shanli-taitung"], "note": "S0412、S0413 為事前報導的預定切換日。"}
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-guanshan-taitung"
+        ]
+      },
+      {
+        "type": "replaced",
+        "date": "2013-08-29",
+        "precision": "day",
+        "source_ids": [
+          "S0403",
+          "S0412",
+          "S0413"
+        ],
+        "by": [
+          "taitung-shanli-taitung"
+        ],
+        "note": "S0412、S0413 為事前報導的預定切換日。"
+      }
     ],
     "dossier_id": null
   },
@@ -854,16 +2589,63 @@
     "id": "taitung-shanli-taitung",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "2013", "to": null, "name": "臺東線", "source_ids": ["S0403"]}],
+    "names": [
+      {
+        "from": "2013",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0403"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": null,
     "events": [
-      {"type": "opened", "date": "2013-08-29", "precision": "day", "source_ids": ["S0403", "S0412", "S0413"], "note": "新山里隧道。"},
-      {"type": "rerouted", "date": "2013-08-29", "precision": "day", "source_ids": ["S0403", "S0412", "S0413"], "replaces": ["taitung-old-shanli-taitung"]},
-      {"type": "double_tracked", "date": "2013", "precision": "year", "source_ids": ["S0004"], "note": "S0004：山里至臺東添築雙線 2010 至 2013 年。"},
-      {"type": "electrified", "date": "2014-06-28", "precision": "day", "source_ids": ["S0416", "S0403"]}
+      {
+        "type": "opened",
+        "date": "2013-08-29",
+        "precision": "day",
+        "source_ids": [
+          "S0403",
+          "S0412",
+          "S0413"
+        ],
+        "note": "新山里隧道。"
+      },
+      {
+        "type": "rerouted",
+        "date": "2013-08-29",
+        "precision": "day",
+        "source_ids": [
+          "S0403",
+          "S0412",
+          "S0413"
+        ],
+        "replaces": [
+          "taitung-old-shanli-taitung"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "2013",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "S0004：山里至臺東添築雙線 2010 至 2013 年。"
+      },
+      {
+        "type": "electrified",
+        "date": "2014-06-28",
+        "precision": "day",
+        "source_ids": [
+          "S0416",
+          "S0403"
+        ]
+      }
     ],
     "dossier_id": null
   },
@@ -871,35 +2653,104 @@
     "id": "taitung-taitung-taitungold",
     "mode": "rail",
     "line_id": "taitung",
-    "names": [{"from": "1982", "to": null, "name": "臺東線", "source_ids": ["S0401"]}],
+    "names": [
+      {
+        "from": "1982",
+        "to": null,
+        "name": "臺東線",
+        "source_ids": [
+          "S0401"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1978-07-01", "precision": "day", "source_ids": ["S0401"]},
+      {
+        "type": "construction_start",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S0401"
+        ]
+      },
       {
         "type": "opened",
         "date": "1982-06-27",
         "precision": "day",
-        "source_ids": ["S0401", "S0403"],
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
         "claims": [
-          {"date": "1982-06-26", "precision": "day", "source_ids": ["S0403"], "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"},
-          {"date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"},
-          {"date": "1982-07-01", "precision": "day", "source_ids": ["S0401", "S0403"], "as_stated": "1982年7月1日，東拓完工順利切換通車"}
+          {
+            "date": "1982-06-26",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6 月 26 日上午，花東線鐵路切換成1067mm 軌距鐵道"
+          },
+          {
+            "date": "1982-06-27",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "6月27日清晨5時10分，首班正式行駛的寬軌列車"
+          },
+          {
+            "date": "1982-07-01",
+            "precision": "day",
+            "source_ids": [
+              "S0401",
+              "S0403"
+            ],
+            "as_stated": "1982年7月1日，東拓完工順利切換通車"
+          }
         ],
         "date_basis": "D5：採首班正式寬軌列車開行日。",
         "note": "臺東新站（卑南）至臺東舊站。"
       },
-      {"type": "rerouted", "date": "1982-06-27", "precision": "day", "source_ids": ["S0401", "S0403"], "replaces": ["taitung-ng-guanshan-taitung"]},
+      {
+        "type": "rerouted",
+        "date": "1982-06-27",
+        "precision": "day",
+        "source_ids": [
+          "S0401",
+          "S0403"
+        ],
+        "replaces": [
+          "taitung-ng-guanshan-taitung"
+        ]
+      },
       {
         "type": "closed",
         "date": "2001-06-01",
         "precision": "day",
-        "source_ids": ["S0403"],
+        "source_ids": [
+          "S0403"
+        ],
         "claims": [
-          {"date": "2001-05-31", "precision": "day", "source_ids": ["S0418"], "as_stated": "民國90年（2001）5月31日廢止"},
-          {"date": "2001-06-01", "precision": "day", "source_ids": ["S0403"], "as_stated": "6月1日，臺東舊站廢除裁撤。"}
+          {
+            "date": "2001-05-31",
+            "precision": "day",
+            "source_ids": [
+              "S0418"
+            ],
+            "as_stated": "民國90年（2001）5月31日廢止"
+          },
+          {
+            "date": "2001-06-01",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "6月1日，臺東舊站廢除裁撤。"
+          }
         ]
       }
     ],
@@ -909,7 +2760,17 @@
     "id": "taitung-coast-taitung-taitungcoast",
     "mode": "rail",
     "line_id": "taitung-coast",
-    "names": [{"from": null, "to": null, "name": "臺東海岸線", "source_ids": ["S0403", "S0004"]}],
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "臺東海岸線",
+        "source_ids": [
+          "S0403",
+          "S0004"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
@@ -919,13 +2780,38 @@
         "type": "opened",
         "date": "1929-04-01",
         "precision": "day",
-        "source_ids": ["S0403"],
+        "source_ids": [
+          "S0403"
+        ],
         "claims": [
-          {"date": "1923", "precision": "year", "source_ids": ["S0004"], "as_stated": "臺東─臺東海岸,1.3,光復前臺灣鐵道部,1923,1923"},
-          {"date": "1929-04-01", "precision": "day", "source_ids": ["S0403"], "as_stated": "4月1日，全長1.2公里的臺東海岸線鐵路通車"}
+          {
+            "date": "1923",
+            "precision": "year",
+            "source_ids": [
+              "S0004"
+            ],
+            "as_stated": "臺東─臺東海岸,1.3,光復前臺灣鐵道部,1923,1923"
+          },
+          {
+            "date": "1929-04-01",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ],
+            "as_stated": "4月1日，全長1.2公里的臺東海岸線鐵路通車"
+          }
         ]
       },
-      {"type": "closed", "date": "1982", "precision": "year", "source_ids": ["S0004", "S0403"], "note": "S0403 記 1982 年 6 月 27 日臺東海岸站裁撤；S0004 記民國71年拆除。"}
+      {
+        "type": "closed",
+        "date": "1982",
+        "precision": "year",
+        "source_ids": [
+          "S0004",
+          "S0403"
+        ],
+        "note": "S0403 記 1982 年 6 月 27 日臺東海岸站裁撤；S0004 記民國71年拆除。"
+      }
     ],
     "dossier_id": null
   },
@@ -933,14 +2819,43 @@
     "id": "hualien-harbor-ng-hualien-nanbin",
     "mode": "rail",
     "line_id": "hualien-harbor",
-    "names": [{"from": null, "to": null, "name": "花蓮港海岸線", "source_ids": ["S0403"]}],
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "花蓮港海岸線",
+        "source_ids": [
+          "S0403"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": 762,
     "events": [
-      {"type": "opened", "date": "1912-01-14", "precision": "day", "source_ids": ["S0402", "S0403", "S0417"], "note": "舊花蓮站至南濱海岸驛 1.1 公里。S0402：1911 年鋪軌，營運後無定期班次。"},
-      {"type": "closed", "date": "1941", "precision": "year", "source_ids": ["S0402", "S0404", "S0417"], "note": "廢止營運；路軌 1982 年拆除（S0404、S0417）。"}
+      {
+        "type": "opened",
+        "date": "1912-01-14",
+        "precision": "day",
+        "source_ids": [
+          "S0402",
+          "S0403",
+          "S0417"
+        ],
+        "note": "舊花蓮站至南濱海岸驛 1.1 公里。S0402：1911 年鋪軌，營運後無定期班次。"
+      },
+      {
+        "type": "closed",
+        "date": "1941",
+        "precision": "year",
+        "source_ids": [
+          "S0402",
+          "S0404",
+          "S0417"
+        ],
+        "note": "廢止營運；路軌 1982 年拆除（S0404、S0417）。"
+      }
     ],
     "dossier_id": null
   },
@@ -948,7 +2863,17 @@
     "id": "hualien-harbor-ng-hualien-hualiengang",
     "mode": "rail",
     "line_id": "hualien-harbor",
-    "names": [{"from": "1939", "to": null, "name": "臨港線", "source_ids": ["S0402", "S0404"]}],
+    "names": [
+      {
+        "from": "1939",
+        "to": null,
+        "name": "臨港線",
+        "source_ids": [
+          "S0402",
+          "S0404"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
@@ -958,11 +2883,32 @@
         "type": "opened",
         "date": "1939-09-20",
         "precision": "day",
-        "source_ids": ["S0402", "S0404", "S0417"],
-        "related_dates": [{"label": "臨港線鐵路完工（另一說法）", "date": "1939-04-12", "precision": "day", "source_ids": ["S0403"]}],
+        "source_ids": [
+          "S0402",
+          "S0404",
+          "S0417"
+        ],
+        "related_dates": [
+          {
+            "label": "臨港線鐵路完工（另一說法）",
+            "date": "1939-04-12",
+            "precision": "day",
+            "source_ids": [
+              "S0403"
+            ]
+          }
+        ],
         "note": "舊花蓮站（花蓮港驛）至東花蓮港驛（今花蓮港站）約 4 公里。"
       },
-      {"type": "closed", "date": "1982", "precision": "year", "source_ids": ["S0004"], "note": "S0004：花蓮至花蓮港（4 公里）民國71年拆除。停止客運的確切日期查無非維基來源。"}
+      {
+        "type": "closed",
+        "date": "1982",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "S0004：花蓮至花蓮港（4 公里）民國71年拆除。停止客運的確切日期查無非維基來源。"
+      }
     ],
     "dossier_id": null
   },
@@ -970,13 +2916,40 @@
     "id": "hualien-harbor-beipu-hualiengang",
     "mode": "rail",
     "line_id": "hualien-harbor",
-    "names": [{"from": "1975", "to": null, "name": "臨港線", "source_ids": ["S0402"]}],
+    "names": [
+      {
+        "from": "1975",
+        "to": null,
+        "name": "臨港線",
+        "source_ids": [
+          "S0402"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": null,
     "events": [
-      {"type": "opened", "date": "1975", "precision": "year", "source_ids": ["S0004"], "note": "S0004 的列名是新城至花蓮港（19.2 公里）；S0402 記保留花蓮港至北埔貨運鐵路。新城至北埔屬北迴線範圍，本段只收北埔以南。查無開始營運的日期。"}
+      {
+        "type": "construction_start",
+        "date": "1973-12-25",
+        "precision": "day",
+        "source_ids": [
+          "S0384"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1975-07-26",
+        "precision": "day",
+        "source_ids": [
+          "S0384",
+          "S0386",
+          "S0004"
+        ],
+        "note": "日期為通車典禮日，與新城—北埔同時通車。S0386、S0004 只寫 1975 年。S0402 記此段後來保留為貨運鐵路。"
+      }
     ],
     "dossier_id": null
   },
@@ -984,13 +2957,30 @@
     "id": "hualien-harbor-hualien-hualiengang",
     "mode": "rail",
     "line_id": "hualien-harbor",
-    "names": [{"from": "1979", "to": null, "name": "花蓮港線", "source_ids": ["S0004"]}],
+    "names": [
+      {
+        "from": "1979",
+        "to": null,
+        "name": "花蓮港線",
+        "source_ids": [
+          "S0004"
+        ]
+      }
+    ],
     "geometry_ref": null,
     "geometry_grade": null,
     "geometry_basis": null,
     "gauge_mm": null,
     "events": [
-      {"type": "opened", "date": "1979", "precision": "year", "source_ids": ["S0004"], "note": "S0004：花蓮至花蓮港 5.8 公里，1975 至 1979 年。查無現況與停用日期。"}
+      {
+        "type": "opened",
+        "date": "1979",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "S0004：花蓮至花蓮港 5.8 公里，1975 至 1979 年。查無現況與停用日期。"
+      }
     ],
     "dossier_id": null
   }
