@@ -97,7 +97,7 @@
         "note": "改由花蓮新站起的新線接替。S0004 記花蓮至田浦於民國71年拆除。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D004"
   },
   {
     "id": "taitung-ng-tianpu-shoufeng",
@@ -195,7 +195,7 @@
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D004"
   },
   {
     "id": "taitung-ng-shoufeng-fenglin",
@@ -277,7 +277,7 @@
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D004"
   },
   {
     "id": "taitung-ng-fenglin-guangfu",
@@ -358,7 +358,7 @@
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D004"
   },
   {
     "id": "taitung-ng-guangfu-yuli",
@@ -461,7 +461,7 @@
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D004"
   },
   {
     "id": "taitung-ng-yuli-dongli",
@@ -543,7 +543,7 @@
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D004"
   },
   {
     "id": "taitung-ng-dongli-chishang",
@@ -665,7 +665,7 @@
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D004"
   },
   {
     "id": "taitung-ng-chishang-guanshan",
@@ -747,7 +747,7 @@
         "date_basis": "採寬軌列車開始載客日（D5）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D004"
   },
   {
     "id": "taitung-ng-guanshan-taitung",
@@ -844,7 +844,7 @@
         "note": "鹿野以南在拓寬時大幅改線（S0401：中興改線段 14.8 公里）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D004"
   },
   {
     "id": "taitung-hualien-tianpu",
@@ -935,7 +935,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-tianpu-shoufeng",
@@ -1024,7 +1024,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-old-shoufeng-nanping",
@@ -1134,7 +1134,7 @@
         "note": "溪口段改線。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-shoufeng-nanping",
@@ -1211,7 +1211,7 @@
         "note": "S0004：壽豐至南平添築雙線 2014 至 2015 年。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-nanping-fenglin",
@@ -1300,7 +1300,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-old-fenglin-wanrong",
@@ -1392,7 +1392,7 @@
         "note": "只有一個來源。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-fenglin-wanrong",
@@ -1443,7 +1443,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-old-wanrong-guangfu",
@@ -1535,7 +1535,7 @@
         "note": "馬太鞍溪河底隧道改線。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-wanrong-guangfu",
@@ -1586,7 +1586,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-guangfu-ruisui",
@@ -1676,7 +1676,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-old-ruisui-sanmin",
@@ -1788,7 +1788,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-old2-ruisui-sanmin",
@@ -1874,7 +1874,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-ruisui-sanmin",
@@ -1919,7 +1919,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-sanmin-yuli",
@@ -2008,7 +2008,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-old-yuli-dongli",
@@ -2101,7 +2101,7 @@
         "note": "S0408 只寫 2007 年。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-yuli-dongli",
@@ -2161,7 +2161,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-dongli-guanshan",
@@ -2251,7 +2251,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-old-guanshan-ruihe",
@@ -2345,7 +2345,7 @@
         "note": "月美段截彎取直。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-guanshan-ruihe",
@@ -2399,7 +2399,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-ruihe-shanli",
@@ -2488,7 +2488,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-old-shanli-taitung",
@@ -2583,7 +2583,7 @@
         "note": "S0412、S0413 為事前報導的預定切換日。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-shanli-taitung",
@@ -2647,7 +2647,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-taitung-taitungold",
@@ -2754,7 +2754,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D008"
   },
   {
     "id": "taitung-coast-taitung-taitungcoast",
@@ -2813,7 +2813,7 @@
         "note": "S0403 記 1982 年 6 月 27 日臺東海岸站裁撤；S0004 記民國71年拆除。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D004"
   },
   {
     "id": "hualien-harbor-ng-hualien-nanbin",
@@ -2857,7 +2857,7 @@
         "note": "廢止營運；路軌 1982 年拆除（S0404、S0417）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D004"
   },
   {
     "id": "hualien-harbor-ng-hualien-hualiengang",
@@ -2910,7 +2910,7 @@
         "note": "S0004：花蓮至花蓮港（4 公里）民國71年拆除。停止客運的確切日期查無非維基來源。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D004"
   },
   {
     "id": "hualien-harbor-beipu-hualiengang",
@@ -2951,7 +2951,7 @@
         "note": "日期為通車典禮日，與新城—北埔同時通車。S0386、S0004 只寫 1975 年。S0402 記此段後來保留為貨運鐵路。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D007"
   },
   {
     "id": "hualien-harbor-hualien-hualiengang",
@@ -2982,6 +2982,6 @@
         "note": "S0004：花蓮至花蓮港 5.8 公里，1975 至 1979 年。查無現況與停用日期。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D007"
   }
 ]

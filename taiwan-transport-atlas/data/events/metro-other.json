@@ -19,7 +19,7 @@
         "note": "試營運首日。S0722：前兩週為團體試乘，後兩週才是免預約的自由試乘（中央社未寫自由試乘起日）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D022"
   },
   {
     "id": "taoyuan-airport-huanbei-laojieriver",
@@ -45,7 +45,7 @@
       },
       {"type": "opened", "date": "2023-07-31", "precision": "day", "source_ids": ["S0724"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D022"
   },
   {
     "id": "taoyuan-airport-laojieriver-zhongli",
@@ -59,7 +59,7 @@
     "events": [
       {"type": "construction_start", "date": "2018-09-15", "precision": "day", "source_ids": ["S0725"], "note": "中壢站暨鐵路地下化先導工程動土典禮。S0724（2023-07-31）記 A23 站規劃 117 年通車，尚未通車。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D022"
   },
   {
     "id": "taoyuan-green-jiandexingfeng-kengkou",
@@ -84,7 +84,7 @@
         "note": "本段含往機場捷運 A16 方向的支線。截至 2026-12-31 尚未通車：北段 7 站（G11—G15b）2026-12-17 宣布延至 2027 年上半年（https://news.ltn.com.tw/news/life/breakingnews/5676036）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D023"
   },
   {
     "id": "taoyuan-green-zhongli-jiandexingfeng",
@@ -98,7 +98,7 @@
     "events": [
       {"type": "construction_start", "date": "2026-08-26", "precision": "day", "source_ids": ["S0732"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D023"
   },
   {
     "id": "taichung-green-beitunmain-hsrtaichung",
@@ -132,7 +132,7 @@
         "note": "重新試營運首日。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D024"
   },
   {
     "id": "taichung-blue-taichungport-xinjianguomarket",
@@ -147,7 +147,7 @@
       {"type": "approved", "date": "2024-01-29", "precision": "day", "source_ids": ["S0739", "S0740"]},
       {"type": "construction_start", "date": "2025-06-26", "precision": "day", "source_ids": ["S0743"], "note": "開工典禮。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D024"
   },
   {
     "id": "kaohsiung-red-ciaotoustation-siaogang",
@@ -173,7 +173,7 @@
         "related_dates": [{"label": "收費營運", "date": "2008-04-07", "precision": "day", "source_ids": ["S0704"]}]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D025"
   },
   {
     "id": "kaohsiung-orange-sizihwan-daliao",
@@ -200,7 +200,7 @@
         "related_dates": [{"label": "全線收費營運", "date": "2008-09-22", "precision": "day", "source_ids": ["S0702"]}]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D025"
   },
   {
     "id": "kaohsiung-red-gangshansouth-ciaotoustation",
@@ -215,7 +215,7 @@
       {"type": "construction_start", "date": "2011-01-03", "precision": "day", "source_ids": ["S0703"], "note": "R24 南岡山站開工日。"},
       {"type": "opened", "date": "2012-12-23", "precision": "day", "source_ids": ["S0703", "S0702"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D025"
   },
   {
     "id": "kaohsiung-red-gangshan-gangshansouth",
@@ -230,7 +230,7 @@
       {"type": "construction_start", "date": "2018-10-22", "precision": "day", "source_ids": ["S0702"], "note": "土建統包商開工通知（NTP）日。"},
       {"type": "opened", "date": "2024-06-30", "precision": "day", "source_ids": ["S0701", "S0715"], "note": "試營運首日。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D025"
   },
   {
     "id": "kaohsiung-red-southluzhu-gangshan",
@@ -245,7 +245,7 @@
       {"type": "approved", "date": "2021-03-04", "precision": "day", "source_ids": ["S0702"]},
       {"type": "construction_start", "date": "2022-03-15", "precision": "day", "source_ids": ["S0701"], "note": "RKC02 標開工（NTP）。範圍為 RK1 以北至 RK6；2B（RK7—RK8）未收，仍在細部設計。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D025"
   },
   {
     "id": "kaohsiung-red-siaogang-linyuanindustrialpark",
@@ -267,7 +267,7 @@
         "note": "RLC01 標開工（NTP）日。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D025"
   },
   {
     "id": "kaohsiung-lrt-lizihnei-kaisyuanjhonghua",
@@ -292,7 +292,7 @@
       },
       {"type": "opened", "date": "2015-10-16", "precision": "day", "source_ids": ["S0702"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D026"
   },
   {
     "id": "kaohsiung-lrt-kaisyuanjhonghua-exhibitioncenter",
@@ -326,7 +326,7 @@
         "note": "6 月 26 日只有事前預告，沒有查到當天的事後報導。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D026"
   },
   {
     "id": "kaohsiung-lrt-exhibitioncenter-dayipier2",
@@ -350,7 +350,7 @@
       },
       {"type": "opened", "date": "2017-06-30", "precision": "day", "source_ids": ["S0712", "S0720"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D026"
   },
   {
     "id": "kaohsiung-lrt-dayipier2-hamasen",
@@ -374,7 +374,7 @@
       },
       {"type": "opened", "date": "2017-09-26", "precision": "day", "source_ids": ["S0702", "S0709"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D026"
   },
   {
     "id": "kaohsiung-lrt-hamasen-gushandistrictoffice",
@@ -399,7 +399,7 @@
       },
       {"type": "opened", "date": "2021-01-12", "precision": "day", "source_ids": ["S0702", "S0709"], "note": "試營運首日。", "related_dates": [{"label": "收費營運", "date": "2021-03-01", "precision": "day", "source_ids": ["S0702", "S0709"]}]}
     ],
-    "dossier_id": null
+    "dossier_id": "D026"
   },
   {
     "id": "kaohsiung-lrt-kaisyuanpark-lizihnei",
@@ -423,7 +423,7 @@
       },
       {"type": "opened", "date": "2021-01-12", "precision": "day", "source_ids": ["S0702", "S0709"], "note": "試營運首日。", "related_dates": [{"label": "收費營運", "date": "2021-03-01", "precision": "day", "source_ids": ["S0702", "S0709"]}]}
     ],
-    "dossier_id": null
+    "dossier_id": "D026"
   },
   {
     "id": "kaohsiung-lrt-gushandistrictoffice-tramuseumoffinearts",
@@ -447,7 +447,7 @@
       },
       {"type": "opened", "date": "2021-12-16", "precision": "day", "source_ids": ["S0702"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D026"
   },
   {
     "id": "kaohsiung-lrt-tramuseumoffinearts-heartofloveriver",
@@ -481,7 +481,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D026"
   },
   {
     "id": "kaohsiung-lrt-heartofloveriver-kaisyuanpark",
@@ -506,6 +506,6 @@
       },
       {"type": "opened", "date": "2024-01-01", "precision": "day", "source_ids": ["S0701", "S0716"], "note": "試營運首日，環狀線成圓。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D026"
   }
 ]

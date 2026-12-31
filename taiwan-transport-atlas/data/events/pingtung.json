@@ -77,7 +77,7 @@
         "note": "高雄鐵路地下化通車。S0004 只寫年份，且把範圍標為「高雄─後庄」6.975 公里。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D006"
   },
   {
     "id": "pingtung-fengshan-jiuqutang",
@@ -155,7 +155,7 @@
         "date_basis": "臺鐵公司網站記 1996-07-10 通電啟用（S0313），與 1996-09-14 通車（S0303）前後吻合；1998 年只見於年鑑對整體計畫的回顧（S0311）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D006"
   },
   {
     "id": "pingtung-jiuqutang-pingtung",
@@ -261,7 +261,7 @@
         "date_basis": "臺鐵公司網站記 1996-07-10 通電啟用（S0313），與 1996-09-14 通車（S0303）前後吻合；1998 年只見於年鑑對整體計畫的回顧（S0311）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D006"
   },
   {
     "id": "pingtung-pingtung-chaozhou",
@@ -315,7 +315,7 @@
         "note": "同時改為高架。2013-06-25 歸來至潮州段先以單線切換上高架（S0314）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D006"
   },
   {
     "id": "pingtung-chaozhou-nanzhou",
@@ -358,7 +358,7 @@
         "note": "潮州至枋寮段電氣化通車。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D006"
   },
   {
     "id": "pingtung-nanzhou-zhenan",
@@ -398,7 +398,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D006"
   },
   {
     "id": "pingtung-zhenan-linbian",
@@ -458,7 +458,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D006"
   },
   {
     "id": "pingtung-linbian-fangliao",
@@ -539,7 +539,7 @@
         ]
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D006"
   },
   {
     "id": "donggang-zhenan-donggang",
@@ -589,7 +589,7 @@
         "note": "2002 年 7 月空軍營區撤離後廢線。客運於 1991-02-28 開出最後一班（S0305），之後仍有軍事貨運，故不列停駛。S0004 另記民國84年（1995）拆除 1.15 公里。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D006"
   },
   {
     "id": "shalun-zhongzhou-shalun",
@@ -639,6 +639,6 @@
         "note": "來源寫的是通車典禮日，暫當通車日。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D027"
   }
 ]

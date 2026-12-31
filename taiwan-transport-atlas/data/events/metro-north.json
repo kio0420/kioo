@@ -20,7 +20,7 @@
         "note": "原稱木柵線（中山國中—動物園）。本檔一律採正式通車日，試乘日列於 related_dates。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-zhongshanjuniorhighschool-taipeinangangexhibitioncenter",
@@ -35,7 +35,7 @@
       {"type": "construction_start", "date": "2002", "precision": "year", "source_ids": ["S0668"], "note": "S0668 記全線最早的工程為 2002-04-11 簽約的 CB420 區段標（簽約日）。"},
       {"type": "opened", "date": "2009-07-04", "precision": "day", "source_ids": ["S0651", "S0668"], "related_dates": [{"label": "開放一般民眾免費試乘（通車前預告的日期）", "date": "2009-06-30", "precision": "day", "source_ids": ["S0687"]}], "note": "內湖段。本檔一律採正式通車日。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-tamsui-zhongshan",
@@ -59,7 +59,7 @@
       },
       {"type": "opened", "date": "1997-03-28", "precision": "day", "source_ids": ["S0651", "S0653", "S0654"], "related_dates": [{"label": "開始收費營運", "date": "1997-04-11", "precision": "day", "source_ids": ["S0654"]}], "note": "淡水線首段（淡水—中山）。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-zhongshan-taipeimainstation",
@@ -74,7 +74,7 @@
       {"type": "construction_start", "date": "1988-01-19", "precision": "day", "source_ids": ["S0652"], "note": "淡水線整線最早的工程開工日。"},
       {"type": "opened", "date": "1997-12-25", "precision": "day", "source_ids": ["S0651", "S0653"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-taipeimainstation-chiangkaishekmemorialhall",
@@ -89,7 +89,7 @@
       {"type": "construction_start", "date": "1991-03-01", "precision": "day", "source_ids": ["S0655"], "note": "本段台大醫院站開工日。新店線路線說明把臺大醫院站列在新店線北段，淡水線路線說明則記淡水線於 1998-12-24 通車至中正紀念堂。"},
       {"type": "opened", "date": "1998-12-24", "precision": "day", "source_ids": ["S0653", "S0655", "S0651"], "note": "2001 年納莉颱風後捷運部分路線停止運轉，2001-12-15 全線恢復（S0651）；未跨年底，不記停駛事件。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-chiangkaishekmemorialhall-xiangshan",
@@ -104,7 +104,7 @@
       {"type": "construction_start", "date": "2000", "precision": "year", "source_ids": ["S0661"], "note": "S0661：最早自 2000-07-27 R06 車站植栽移植標開始施工（前置工程）。"},
       {"type": "opened", "date": "2013-11-24", "precision": "day", "source_ids": ["S0651", "S0653", "S0661"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-xiangshan-guangcifengtiantemple",
@@ -119,7 +119,7 @@
       {"type": "construction_start", "date": "2016-10-17", "precision": "day", "source_ids": ["S0662"], "note": "CR580C 區段標開始施工日。"},
       {"type": "opened", "date": "2026-08-30", "precision": "day", "source_ids": ["S0651", "S0662"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-beitou-xinbeitou",
@@ -133,7 +133,7 @@
     "events": [
       {"type": "opened", "date": "1997-03-28", "precision": "day", "source_ids": ["S0654"], "related_dates": [{"label": "開始收費營運", "date": "1997-04-11", "precision": "day", "source_ids": ["S0654"]}], "note": "與淡水線首段同日通車。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-chiangkaishekmemorialhall-guting",
@@ -148,7 +148,7 @@
       {"type": "construction_start", "date": "1991-03-01", "precision": "day", "source_ids": ["S0655"], "note": "新店線整線最早的工程開工日（台大醫院站）。"},
       {"type": "opened", "date": "1998-12-24", "precision": "day", "source_ids": ["S0655", "S0651"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-guting-xindian",
@@ -163,7 +163,7 @@
       {"type": "construction_start", "date": "1991-03-01", "precision": "day", "source_ids": ["S0655"], "note": "新店線整線最早的工程開工日（台大醫院站）。"},
       {"type": "opened", "date": "1999-11-11", "precision": "day", "source_ids": ["S0651", "S0655"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-ximen-chiangkaishekmemorialhall",
@@ -178,7 +178,7 @@
       {"type": "construction_start", "date": "1991", "precision": "year", "source_ids": ["S0665"], "note": "S0665：CN251 標（含中正紀念堂—小南門—西門隧道）1991-03-04 簽約。"},
       {"type": "opened", "date": "2000-08-31", "precision": "day", "source_ids": ["S0651", "S0659"], "note": "原稱小南門線，2014-11-15 併入松山新店線。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-ximen-songshan",
@@ -193,7 +193,7 @@
       {"type": "construction_start", "date": "2006-03-29", "precision": "day", "source_ids": ["S0660"]},
       {"type": "opened", "date": "2014-11-15", "precision": "day", "source_ids": ["S0651", "S0653", "S0660"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-qizhang-xiaobitan",
@@ -208,7 +208,7 @@
       {"type": "approved", "date": "1999-09-17", "precision": "day", "source_ids": ["S0655"]},
       {"type": "opened", "date": "2004-09-29", "precision": "day", "source_ids": ["S0651", "S0655"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-guting-nanshijiao",
@@ -223,7 +223,7 @@
       {"type": "construction_start", "date": "1992", "precision": "year", "source_ids": ["S0656"], "note": "主體工程 CC560 標 1992-05-13 簽約。S0656 另記 1990-12-29 開始施工的施工用地圍籬工程。"},
       {"type": "opened", "date": "1998-12-24", "precision": "day", "source_ids": ["S0651", "S0656"], "note": "原稱中和線。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-luzhou-zhongxiaoxinsheng",
@@ -238,7 +238,7 @@
       {"type": "construction_start", "date": "2001", "precision": "year", "source_ids": ["S0657", "S0658"], "note": "蘆洲線主體工程 CL700A 標 2001-10-25 簽約開始施工；市區段屬新莊線，主體工程 CK570D 標 2001-06-29 簽約。"},
       {"type": "opened", "date": "2010-11-03", "precision": "day", "source_ids": ["S0651", "S0657", "S0658"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-zhongxiaoxinsheng-guting",
@@ -253,7 +253,7 @@
       {"type": "construction_start", "date": "2001", "precision": "year", "source_ids": ["S0658"], "note": "新莊線主體工程最早簽約施工年。"},
       {"type": "opened", "date": "2012-09-30", "precision": "day", "source_ids": ["S0651", "S0658"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-daqiaotou-fujenuniversity",
@@ -268,7 +268,7 @@
       {"type": "construction_start", "date": "2001", "precision": "year", "source_ids": ["S0658"], "note": "新莊線主體工程最早簽約施工年。"},
       {"type": "opened", "date": "2012-01-05", "precision": "day", "source_ids": ["S0651", "S0658"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-fujenuniversity-huilong",
@@ -283,7 +283,7 @@
       {"type": "construction_start", "date": "2001", "precision": "year", "source_ids": ["S0658"], "note": "新莊線主體工程最早簽約施工年。"},
       {"type": "opened", "date": "2013-06-29", "precision": "day", "source_ids": ["S0651", "S0658"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-longshantemple-taipeicityhall",
@@ -298,7 +298,7 @@
       {"type": "construction_start", "date": "1991", "precision": "year", "source_ids": ["S0665"], "note": "南港線主體工程最早簽約年。"},
       {"type": "opened", "date": "1999-12-24", "precision": "day", "source_ids": ["S0651", "S0665"], "note": "2001 年納莉颱風後捷運部分路線停止運轉，2001-12-15 全線恢復（S0651）；未跨年底，不記停駛事件。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-xinpu-longshantemple",
@@ -313,7 +313,7 @@
       {"type": "construction_start", "date": "1992", "precision": "year", "source_ids": ["S0663"], "note": "板橋線主體工程 CP263 標 1992-02-29 簽約。"},
       {"type": "opened", "date": "2000-08-31", "precision": "day", "source_ids": ["S0651", "S0663"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-taipeicityhall-kunyang",
@@ -328,7 +328,7 @@
       {"type": "construction_start", "date": "1991", "precision": "year", "source_ids": ["S0665"], "note": "南港線主體工程最早簽約年。"},
       {"type": "opened", "date": "2000-12-30", "precision": "day", "source_ids": ["S0651", "S0665"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-yongning-xinpu",
@@ -343,7 +343,7 @@
       {"type": "construction_start", "date": "1999", "precision": "year", "source_ids": ["S0664"], "note": "板橋線第二階段及土城線主體工程最早簽約日 1999-04-29。"},
       {"type": "opened", "date": "2006-05-31", "precision": "day", "source_ids": ["S0651", "S0663", "S0664"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-kunyang-nangang",
@@ -358,7 +358,7 @@
       {"type": "construction_start", "date": "2003", "precision": "year", "source_ids": ["S0666"], "note": "南港線東延段主體工程 CE730A 標 2003-11-27 簽約施工。"},
       {"type": "opened", "date": "2008-12-25", "precision": "day", "source_ids": ["S0651", "S0666"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-nangang-taipeinangangexhibitioncenter",
@@ -373,7 +373,7 @@
       {"type": "construction_start", "date": "2003", "precision": "year", "source_ids": ["S0666"], "note": "南港線東延段主體工程 CE730A 標 2003-11-27 簽約施工。"},
       {"type": "opened", "date": "2011-02-27", "precision": "day", "source_ids": ["S0651", "S0666"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-dingpu-yongning",
@@ -388,7 +388,7 @@
       {"type": "construction_start", "date": "2009-12-31", "precision": "day", "source_ids": ["S0667"], "note": "CD552 區段標開工日。"},
       {"type": "opened", "date": "2015-07-06", "precision": "day", "source_ids": ["S0651", "S0667"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D019"
   },
   {
     "id": "metro-newtaipeiindustrialpark-banqiao",
@@ -411,7 +411,7 @@
       {"type": "suspended", "date": "2024-04-03", "precision": "day", "source_ids": ["S0671"], "seq": 1, "note": "地震後環狀線一度全線停駛。"},
       {"type": "opened", "date": "2024-04-03", "precision": "day", "source_ids": ["S0672"], "seq": 2, "note": "當日 17:00 恢復板橋—新北產業園區雙向運行（單線雙向）。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D020"
   },
   {
     "id": "metro-banqiao-zhonghe",
@@ -434,7 +434,7 @@
       {"type": "suspended", "date": "2024-04-03", "precision": "day", "source_ids": ["S0671", "S0673"], "seq": 1},
       {"type": "opened", "date": "2024-12-12", "precision": "day", "source_ids": ["S0673", "S0670"], "seq": 2, "note": "中午 12 時復駛。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D020"
   },
   {
     "id": "metro-zhonghe-dapinglin",
@@ -457,7 +457,7 @@
       {"type": "suspended", "date": "2024-04-03", "precision": "day", "source_ids": ["S0671"], "seq": 1, "note": "地震後環狀線一度全線停駛。"},
       {"type": "opened", "date": "2024-04-07", "precision": "day", "source_ids": ["S0672"], "seq": 2, "note": "上午 11:00 恢復營運。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D020"
   },
   {
     "id": "metro-newtaipeiindustrialpark-jiannanroad",
@@ -472,7 +472,7 @@
       {"type": "approved", "date": "2019-05-31", "precision": "day", "source_ids": ["S0682"]},
       {"type": "construction_start", "date": "2022-03-01", "precision": "day", "source_ids": ["S0683"], "note": "北環段各區段標中最早的開工日（CF680C）。興建中。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D020"
   },
   {
     "id": "metro-dapinglin-taipeizoo",
@@ -487,7 +487,7 @@
       {"type": "approved", "date": "2019-05-31", "precision": "day", "source_ids": ["S0682"]},
       {"type": "construction_start", "date": "2023-06-13", "precision": "day", "source_ids": ["S0683"], "note": "南環段各區段標中最早的開工日（CF670A）。興建中。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D020"
   },
   {
     "id": "metro-chiangkaishekmemorialhall-juguang",
@@ -502,7 +502,7 @@
       {"type": "approved", "date": "2010-02-12", "precision": "day", "source_ids": ["S0684"]},
       {"type": "construction_start", "date": "2014-12-02", "precision": "day", "source_ids": ["S0685"], "note": "第一期各土建區段標中最早的開工日（CQ861）。興建中。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D020"
   },
   {
     "id": "metro-donghu-xizhi",
@@ -524,7 +524,7 @@
         "note": "要徑工程開工日。興建中。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D020"
   },
   {
     "id": "danhai-kanding-hongshulin",
@@ -550,7 +550,7 @@
         "note": "12 月 23 日為典禮，24 日起開放民眾免費搭乘（D5）。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D021"
   },
   {
     "id": "danhai-tamsuifishermanswharf-binhaishalun",
@@ -565,7 +565,7 @@
       {"type": "construction_start", "date": "2014-11-23", "precision": "day", "source_ids": ["S0675"], "note": "綠山線、藍海線第一期主體工程開工日。"},
       {"type": "opened", "date": "2020-11-15", "precision": "day", "source_ids": ["S0677", "S0689"]}
     ],
-    "dossier_id": null
+    "dossier_id": "D021"
   },
   {
     "id": "ankeng-shuangcheng-shisizhang",
@@ -580,7 +580,7 @@
       {"type": "construction_start", "date": "2016-04-06", "precision": "day", "source_ids": ["S0678"], "note": "主體工程開工日；先期工程 2014-11-07 開工。"},
       {"type": "opened", "date": "2023-02-10", "precision": "day", "source_ids": ["S0678", "S0679"], "note": "通車日起試營運免費搭乘。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D021"
   },
   {
     "id": "metro-yingtaofude-dingpu",
@@ -595,6 +595,6 @@
       {"type": "construction_start", "date": "2016-07-21", "precision": "day", "source_ids": ["S0680"], "note": "主體工程開工日；先期工程 2014-10-28 開工。"},
       {"type": "opened", "date": "2026-06-30", "precision": "day", "source_ids": ["S0680", "S0681"], "note": "通車當日下午起試營運，免費搭乘至 2026-08-31。聯合報 2026-07-28 報導有「7月4日三鶯線通車後，更創下單日15萬3466人次的新高」一句（S0688），文意是 7 月 4 日的運量紀錄，未當作通車日的另一說。"}
     ],
-    "dossier_id": null
+    "dossier_id": "D020"
   }
 ]
