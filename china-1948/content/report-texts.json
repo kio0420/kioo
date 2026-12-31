@@ -1,0 +1,26 @@
+{
+  "fictional": true,
+  "note": "遊戲產生的虛構戰報文字範本（RULES 5.4、T10），不是史料。不引用、不模仿任何真實人物的發言，也不寫人名。前 12 則是範本（每種局勢與語氣各一則），其餘依範本寫成。",
+  "placeholders": {
+    "{date}": "發報日期",
+    "{from}": "發報的指揮部",
+    "{own}": "帳面兵力（萬）",
+    "{losses}": "自報損失（萬）",
+    "{enemy}": "敵情估計（萬）",
+    "{ammo}": "彈藥需求（基數）"
+  },
+  "templates": [
+    { "id": "T-穩定-平實-01", "situation": "穩定", "tone": "平實", "text": "{date}　{from}電：職部現有官兵帳面{own}萬，本期傷亡{losses}萬。當面敵約{enemy}萬，未見大舉進犯。彈藥請補{ammo}基數。謹電。" },
+    { "id": "T-穩定-振作-01", "situation": "穩定", "tone": "振作", "text": "{date}　{from}電：我軍士氣旺盛，陣地鞏固，帳面{own}萬。敵約{enemy}萬徘徊外圍，屢經擊退，傷亡輕微（{losses}萬）。請補彈藥{ammo}基數，以利出擊。" },
+    { "id": "T-穩定-急切-01", "situation": "穩定", "tone": "急切", "text": "{date}　{from}急電：當面敵約{enemy}萬，似正集結，恐不日來犯。職部帳面{own}萬，本期傷亡{losses}萬。彈藥亟需{ammo}基數，乞早撥發。" },
+    { "id": "T-吃緊-平實-01", "situation": "吃緊", "tone": "平實", "text": "{date}　{from}電：敵約{enemy}萬向職部陣地壓迫，前沿已有接觸。職部帳面{own}萬，本期傷亡{losses}萬。請補彈藥{ammo}基數。" },
+    { "id": "T-吃緊-振作-01", "situation": "吃緊", "tone": "振作", "text": "{date}　{from}電：敵約{enemy}萬來犯，經我奮勇迎擊，已予重創，陣地確保。職部帳面{own}萬，傷亡{losses}萬。請補彈藥{ammo}基數。" },
+    { "id": "T-吃緊-急切-01", "situation": "吃緊", "tone": "急切", "text": "{date}　{from}急電：敵約{enemy}萬分路猛撲，各點均感吃力。職部帳面{own}萬，傷亡{losses}萬。彈藥需{ammo}基數，懇請速派援軍。" },
+    { "id": "T-危急-平實-01", "situation": "危急", "tone": "平實", "text": "{date}　{from}電：職部已被敵約{enemy}萬包圍，連日激戰，本期傷亡{losses}萬，帳面尚有{own}萬。彈藥需{ammo}基數，請空投補給。" },
+    { "id": "T-危急-振作-01", "situation": "危急", "tone": "振作", "text": "{date}　{from}電：敵約{enemy}萬圍攻甚急，職部官兵沉著應戰，陣地屹立未動。帳面{own}萬，傷亡{losses}萬。請空投彈藥{ammo}基數，必能固守。" },
+    { "id": "T-危急-急切-01", "situation": "危急", "tone": "急切", "text": "{date}　{from}十萬火急：敵約{enemy}萬晝夜猛攻，職部傷亡{losses}萬，帳面{own}萬，彈藥將盡，需{ammo}基數。再無援兵，恐難支持，懇請速救。" },
+    { "id": "T-失守-平實-01", "situation": "失守", "tone": "平實", "text": "{date}　{from}電：所屬陣地一部失守，現收容整頓中。帳面{own}萬，本期損失{losses}萬。當面敵約{enemy}萬。請補彈藥{ammo}基數。" },
+    { "id": "T-失守-振作-01", "situation": "失守", "tone": "振作", "text": "{date}　{from}電：職部依令轉移陣地，主力完整，現正整頓待命。帳面{own}萬，損失{losses}萬。敵約{enemy}萬尾隨。請補彈藥{ammo}基數。" },
+    { "id": "T-失守-急切-01", "situation": "失守", "tone": "急切", "text": "{date}　{from}急電：陣地失守，部隊散亂，正竭力收容。帳面{own}萬，損失{losses}萬，敵約{enemy}萬緊追不捨。乞速示機宜，並撥彈藥{ammo}基數。" }
+  ]
+}
