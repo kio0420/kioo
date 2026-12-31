@@ -66,7 +66,10 @@ export const SITES: Site[] = [
       { href: 'taipei-bus-pulse-gamma/', key: 'BusGamma' },
     ],
   },
-  { href: 'https://github.com/kio0420/parallel-taipei', key: 'ParallelTaipei', cat: 'transit', img: 'paralleltaipei', out: 'repo', tags: ['合成市民|Synthetic citizens', '運具選擇|Mode choice', '路網|Networks'] },
+  {
+    href: 'https://kio0420.github.io/parallel-taipei/', key: 'ParallelTaipei', cat: 'transit', img: 'paralleltaipei', out: 'site', tags: ['合成市民|Synthetic citizens', '捷運停駛|Metro closures', '設計公車|Bus design'],
+    variants: [{ href: 'https://github.com/kio0420/parallel-taipei', key: 'ParallelTaipeiRepo' }],
+  },
   { href: 'zhuyin-rescue/', key: 'ZhuyinRescue', cat: 'tools', img: 'zhuyinrescue', tags: ['大千注音|Daqian Zhuyin', '亂碼還原|Garbled text', '離線詞庫|Offline dict'] },
   { href: 'mod-workbench/', key: 'ModWb', cat: 'tools', img: 'modwb', tags: ['鋼鐵雄心4|HOI4', '地圖編輯|Map editor', '匯出 mod|Mod export'], beta: true },
   { href: 'https://github.com/kio0420/coderedact', key: 'Coderedact', cat: 'tools', img: 'coderedact', out: 'repo', tags: ['Python', '去識別化|Redaction', '命令列|CLI'] },
