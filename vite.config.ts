@@ -15,6 +15,7 @@ input['mod-workbench'] = resolve(import.meta.dirname, 'mod-workbench/index.html'
 input['taiwan-transport-atlas'] = resolve(import.meta.dirname, 'taiwan-transport-atlas/index.html');
 input['battle-rashomon'] = resolve(import.meta.dirname, 'battle-rashomon/index.html');
 input['china-1948'] = resolve(import.meta.dirname, 'china-1948/index.html');
+input['formation-workshop'] = resolve(import.meta.dirname, 'formation-workshop/index.html');
 
 // Content-Security-Policy for the built pages (GitHub Pages cannot send headers, so it is a
 // meta tag). The pages share an origin with the other sites on kio0420.github.io, so a CSP
