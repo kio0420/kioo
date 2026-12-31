@@ -1341,6 +1341,45 @@ async function main() {
   clean(p, 'mod-workbench');
   await glBrowser.close();
 
+  // ---- 1948 抉擇: report desk, hand-placed map, save by replay, phone tabs, the true archive at the end
+  p = await page();
+  await p.setViewportSize({ width: 1024, height: 768 });
+  await p.goto(base + 'china-1948/');
+  await p.waitForSelector('#end-turn');
+  check(/第 1 回合/.test(await p.innerText('.turn')), 'china-1948: starts on turn 1');
+  await p.click('#end-turn');
+  await p.waitForSelector('#panel-reports .report');
+  check(/虛構戰報/.test(await p.innerText('#panel-reports .report .fiction')), 'china-1948: every report is marked as fictional');
+  check((await p.locator('svg.map .node').count()) >= 30, 'china-1948: map draws 30+ places');
+  await p.click('svg.map .node[data-node="JZ"]');
+  await p.fill('#mark-label', '敵約 12 萬');
+  await p.click('#mark-add');
+  check((await p.locator('svg.map .marker').count()) === 1 && /敵約 12 萬/.test(await p.textContent('svg.map .marker')), 'china-1948: a placed marker shows on the map');
+  for (let i = 0; i < 4; i++) await p.click('[data-key="do-verify"]');
+  check(/查證點不夠/.test(await p.innerText('.msg.error')), 'china-1948: an engine error (no points left) is shown to the player');
+  await p.reload();
+  await p.waitForSelector('#end-turn');
+  check(/第 2 回合/.test(await p.innerText('.turn')) && (await p.locator('svg.map .marker').count()) === 1, 'china-1948: reload replays the saved actions');
+  const c1948Shot = async (name) => {
+    if (!process.env.SMOKE_SHOTS) return;
+    fs.mkdirSync(process.env.SMOKE_SHOTS, { recursive: true });
+    await p.screenshot({ path: path.join(process.env.SMOKE_SHOTS, `china-1948-${name}.png`) });
+  };
+  await c1948Shot('1024');
+  await p.setViewportSize({ width: 390, height: 844 });
+  check(await p.isVisible('.tabs'), 'china-1948: phone width shows the tabs');
+  await p.click('#tab-map');
+  check(await p.isVisible('#panel-map') && !(await p.isVisible('#panel-reports')), 'china-1948: phone tab switches to the map');
+  await p.click('#tab-commands');
+  check(await p.isVisible('#panel-commands') && /不是對人的評價/.test(await p.innerText('#panel-commands')), 'china-1948: command tab shows the duty notes');
+  await p.click('#tab-reports');
+  await c1948Shot('390');
+  for (let i = 0; i < 60 && !(await p.isDisabled('#end-turn')); i++) await p.click('#end-turn');
+  await p.waitForSelector('#panel-archive');
+  check(await p.isVisible('#panel-archive') && (await p.locator('#panel-archive svg.map .truth-own').count()) > 0 && /偏差/.test(await p.innerText('#panel-archive')),
+    'china-1948: after the last turn the true archive shows bias and the true map');
+  clean(p, 'china-1948');
+
   await browser.close();
   server.close();
   if (failures.length) {

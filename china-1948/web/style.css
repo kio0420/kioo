@@ -1,0 +1,176 @@
+/* 1948 抉擇：戰報桌。黑白雜誌排版（方角、細線、襯線標題），紙質用底色區分通訊管道。 */
+:root {
+  --canvas: #f6f3ec;
+  --surface: #ffffff;
+  --soft: #ebe6da;
+  --ink: #111111;
+  --body: #474747;
+  --hair: #cfc8b8;
+  --link: #05608f;
+  --red: #a4161a;
+  --blue: #1f4e9c;
+  --green: #1d5e2e;
+  --amber: #7a4300;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --kai: "BiauKai", "DFKai-SB", "Kaiti TC", "KaiTi", var(--serif);
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.6 var(--sans); }
+a { color: var(--link); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.25; margin: 0 0 .5rem; }
+h1 { font-size: 2.2rem; letter-spacing: .02em; }
+h2 { font-size: 1.5rem; border-bottom: 2px solid var(--ink); padding-bottom: .25rem; margin-top: .25rem; }
+h3 { font-size: 1.1rem; margin-top: 1.25rem; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+button { font: 700 .95rem/1.2 var(--sans); padding: .55rem .9rem; border: 1px solid var(--ink); border-radius: 0; background: var(--surface); color: var(--ink); cursor: pointer; }
+button:hover:not(:disabled) { background: var(--soft); }
+button.primary { background: var(--ink); color: #fff; }
+button.primary:hover:not(:disabled) { background: #333; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+input, select { font: 1rem var(--sans); border: 1px solid var(--ink); border-radius: 0; padding: .45rem .5rem; background: var(--surface); color: var(--ink); max-width: 100%; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.hint { color: var(--body); font-size: .9rem; margin: .25rem 0 .75rem; }
+.muted { color: var(--body); }
+.empty { color: var(--body); font-style: italic; }
+
+/* 頁首 */
+.masthead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem .75rem; border-bottom: 4px solid var(--ink); background: var(--surface); }
+.masthead h1 { margin: 0; }
+.lede { font-family: var(--serif); margin: .25rem 0; max-width: 46rem; }
+.disclaimer { margin: .25rem 0 0; font-size: .9rem; font-weight: 700; color: var(--red); }
+.turnbar { display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; }
+.turnbar p { margin: 0; }
+.turn { font: 700 1.05rem var(--serif); }
+.points-mini { font-size: .9rem; color: var(--body); }
+
+/* 桌面：兩欄 */
+.desk { display: grid; grid-template-columns: minmax(320px, 5fr) 6fr; gap: 1.25rem; padding: 1rem 1.25rem 2rem; align-items: start; }
+.col-left { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding-right: .5rem; }
+.col-right .panel + .panel { margin-top: 1.75rem; }
+.tabs { display: none; }
+
+/* 手機：分頁 */
+@media (max-width: 899px) {
+  .masthead { padding: .75rem; }
+  h1 { font-size: 1.7rem; }
+  .turnbar { align-items: flex-start; }
+  .tabs { display: flex; position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--ink); overflow-x: auto; }
+  .tabs button { flex: 1 0 auto; border: 0; border-bottom: 3px solid transparent; padding: .8rem .7rem; }
+  .tabs button[aria-selected="true"] { border-bottom-color: var(--ink); background: var(--soft); }
+  .desk { display: block; padding: .75rem; }
+  .col-left { position: static; max-height: none; overflow: visible; padding: 0; }
+  .panel:not(.active) { display: none; }
+  .col-right .panel + .panel { margin-top: 0; }
+  .map { min-width: 720px; }
+}
+
+/* 戰報 */
+.seg { display: flex; gap: 0; margin-bottom: .75rem; }
+.seg button + button { border-left: 0; }
+.reports { display: flex; flex-direction: column; gap: 1rem; }
+.turn-head { border-top: 1px solid var(--hair); padding-top: .5rem; color: var(--body); font-size: 1rem; }
+.report { border: 1px solid var(--hair); padding: .9rem 1rem; position: relative; }
+.report.unread { box-shadow: inset 5px 0 0 var(--ink); }
+.report-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; }
+.report-head h3 { margin: 0; flex: 1 0 100%; font-size: 1.15rem; }
+.fiction { font: 700 .8rem var(--sans); color: #fff; background: var(--red); padding: .1rem .45rem; letter-spacing: .05em; }
+.paper-label { font-size: .8rem; border: 1px solid currentColor; padding: 0 .4rem; }
+.meta { margin: 0; font-size: .85rem; color: var(--body); }
+.report-text { font-family: var(--serif); font-size: 1.02rem; margin: .6rem 0; }
+.claims { display: grid; grid-template-columns: max-content 1fr; gap: .15rem .8rem; margin: .5rem 0; font-size: .9rem; }
+.claims dt { color: var(--body); }
+.claims dd { margin: 0; font-variant-numeric: tabular-nums; }
+.report-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.report-actions button { font-size: .85rem; padding: .4rem .7rem; }
+/* 電報紙：淡黃、頂端粗線 */
+.paper-telegram { background: #fbf6d6; border-top: 4px solid var(--ink); }
+/* 轉報抄件：白紙、複寫的虛線邊 */
+.paper-relay { background: var(--surface); border: 1px dashed #6b6b6b; }
+/* 信筒或專人：牛皮紙、手寫字 */
+.paper-courier { background: #efe2c6; border-color: #9c8355; }
+.paper-courier .report-text { font-family: var(--kai); font-size: 1.08rem; }
+
+/* 地圖 */
+.map-wrap { overflow: auto; border: 1px solid var(--ink); background: var(--surface); }
+.map { display: block; width: 100%; height: auto; }
+.map .theatre { fill: none; stroke: #8a8578; stroke-width: 2; stroke-dasharray: 3 6; }
+.map .theatre-label { font: 700 22px var(--serif); fill: var(--ink); }
+.map .rail { stroke: var(--ink); stroke-width: 3; }
+.map .road { stroke: #5c5c5c; stroke-width: 2.5; stroke-dasharray: 9 7; }
+.map .node circle { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5; }
+.map .node-label { font: 22px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.map .node[role="button"] { cursor: pointer; }
+.map .node[role="button"]:hover circle { fill: var(--soft); }
+.map .node.selected circle { fill: var(--ink); }
+.map .node:focus { outline: none; }
+.map .node:focus-visible circle { stroke: var(--link); stroke-width: 5; }
+.map .port { fill: var(--blue); }
+.map .air { stroke: var(--ink); stroke-width: 3; }
+.map .marker rect { fill: #fff3a8; stroke: #6d5600; stroke-width: 1.5; }
+.map .marker text { font: 700 18px var(--sans); fill: var(--ink); }
+.map .truth-enemy circle { fill: rgba(164, 22, 26, .16); stroke: var(--red); stroke-width: 2.5; }
+.map .truth-enemy text, .map .truth-own text { font: 700 18px var(--sans); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+.map .truth-enemy text { fill: var(--red); }
+.map .truth-own rect { fill: rgba(31, 78, 156, .2); stroke: var(--blue); stroke-width: 2.5; }
+.map .truth-own text { fill: var(--blue); }
+.legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; list-style: none; padding: 0; margin: .5rem 0; font-size: .85rem; }
+.legend li { display: flex; align-items: center; gap: .35rem; }
+.legend .k { display: inline-block; width: 26px; height: 12px; text-align: center; line-height: 12px; font-weight: 700; }
+.legend .rail { border-top: 3px solid var(--ink); height: 0; }
+.legend .road { border-top: 3px dashed #5c5c5c; height: 0; }
+.legend .port { width: 10px; height: 10px; background: var(--blue); }
+.legend .marker { background: #fff3a8; border: 1px solid #6d5600; }
+.legend .truth-enemy { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--red); background: rgba(164, 22, 26, .16); }
+.legend .truth-own { width: 12px; height: 12px; transform: rotate(45deg); border: 2px solid var(--blue); background: rgba(31, 78, 156, .2); }
+.mark-editor { border: 1px solid var(--ink); background: var(--surface); padding: .75rem; margin: .75rem 0; }
+.mark-editor label { display: block; font-weight: 700; margin-bottom: .4rem; }
+.mark-editor input { flex: 1 1 12rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.chip { font-weight: 400; font-size: .85rem; padding: .3rem .6rem; }
+.marker-list { list-style: none; padding: 0; margin: 0; }
+.marker-list li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; border-bottom: 1px solid var(--hair); padding: .3rem 0; }
+.marker-list button { font-size: .8rem; padding: .25rem .6rem; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; background: var(--surface); }
+th, td { border-bottom: 1px solid var(--hair); padding: .35rem .5rem; text-align: left; }
+th { background: var(--soft); font-weight: 700; }
+td.num { font-variant-numeric: tabular-nums; text-align: right; }
+
+/* 行動 */
+.points { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 1.05rem; margin: .25rem 0; }
+.points strong { font: 700 1.6rem var(--serif); }
+.msg { border: 1px solid var(--ink); background: var(--surface); padding: .5rem .75rem; margin: .5rem 0; }
+.msg.error { border-color: var(--red); color: var(--red); font-weight: 700; }
+fieldset { border: 1px solid var(--hair); background: var(--surface); padding: .75rem; margin: 0 0 .9rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; }
+fieldset[disabled] { opacity: .6; }
+legend { font: 700 1rem var(--serif); padding: 0 .3rem; }
+.field { display: flex; flex-direction: column; gap: .2rem; font-size: .85rem; min-width: 10rem; flex: 1 1 12rem; }
+.field span { color: var(--body); }
+.check { display: flex; align-items: center; gap: .4rem; flex: 1 0 100%; }
+.check input { width: 1.2rem; height: 1.2rem; }
+fieldset .hint { flex: 1 0 100%; margin: 0; }
+.notices { padding-left: 1.2rem; margin: .25rem 0; }
+.notices li { margin: .2rem 0; }
+
+/* 指揮系統 */
+.tree { list-style: none; padding: 0; margin: 0; }
+.tree li { padding: .3rem 0; border-bottom: 1px solid var(--hair); }
+.tree li.sub { padding-left: 1.5rem; }
+.concerns { list-style: none; padding: 0; }
+.concerns li { background: var(--surface); border: 1px solid var(--hair); padding: .6rem .8rem; margin-bottom: .6rem; }
+.concerns p { margin: 0 0 .3rem; }
+.concerns dl, .ending { display: grid; grid-template-columns: max-content 1fr; gap: .15rem .8rem; margin: 0; font-size: .9rem; }
+.concerns dd, .ending dd { margin: 0; }
+.concerns dt, .ending dt { color: var(--body); }
+
+/* 真實檔案 */
+.bias { font-weight: 700; margin: .4rem 0 0; }
+.bias-honest { color: var(--green); }
+.bias-optimistic { color: var(--amber); }
+.bias-alarmist { color: var(--red); }
+.truth { margin: .2rem 0 0; font-size: .9rem; }
+input[type="range"] { width: 100%; }

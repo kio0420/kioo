@@ -54,7 +54,7 @@ test('重複的編號與過長的原文摘錄會被擋下', () => {
 const report = {
   id: 'R-0921-JZ', from: 'zone-jinzhou', sent_turn: 4, arrives_turn: 5,
   claims: { own_strength: 9, own_losses: 0.1, lost_nodes: [], enemy_strength: 4, situation: '吃緊', ammo_request: 1, orders_executed: [{ order_id: 'O-03', claimed: '完整' }], civil: null },
-  bias: 'optimistic', truth_ref: 'state@turn4', fictional: true,
+  text: '（虛構）錦州指揮所電：……', bias: 'optimistic', truth_ref: 'state@turn4', fictional: true,
 };
 
 test('戰報範例符合 schema，而且必須標明虛構', () => {
