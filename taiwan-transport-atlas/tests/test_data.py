@@ -32,8 +32,4 @@ def test_same_document_has_one_source_id():
 
 
 def test_every_segment_has_a_dossier_and_every_dossier_is_used():
-    published = ["trunk-north", "trunk-south", "coast"]
-    for name in published:  # 還沒上線的線（M1）可以暫時沒有政策檔案
-        assert all(s["dossier_id"] for s in json.loads((ROOT / f"data/events/{name}.json").read_text(encoding="utf-8"))), name
-    used = {s["dossier_id"] for s in load("events")} - {None}
-    assert used == {d["id"] for d in load("dossiers")}
+    assert {s["dossier_id"] for s in load("events")} == {d["id"] for d in load("dossiers")}

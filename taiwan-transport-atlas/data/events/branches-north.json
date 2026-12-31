@@ -100,7 +100,7 @@
         "note": "S0458 大事紀稱 1988 年「臺鐵淡水線廢線」。沒有查到官方廢止公告。S0004 另記民國 78 年（1989）5 月 8 日起拆除。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D010"
   },
   {
     "id": "xinbeitou-xinbeitou-beitou",
@@ -209,7 +209,7 @@
         "note": "S0458 大事紀稱 1988 年「臺鐵淡水線廢線，新北投車站開出最後一班列車」。S0004 另記民國 78 年（1989）5 月 8 日起拆除。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D010"
   },
   {
     "id": "xindian-wanhua-gongguan",
@@ -323,7 +323,7 @@
         "date_basis": "未採最晚的 1970：S0466 的當年報紙與照片顯示 1965 年 3 月已拆除鐵路，S0004 亦記 54 年拆除。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D011"
   },
   {
     "id": "xindian-gongguan-xindian",
@@ -478,7 +478,7 @@
         "date_basis": "未採最晚的 1970：S0466 的當年報紙與照片顯示 1965 年 3 月已拆除鐵路，S0004 亦記 54 年拆除。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D011"
   },
   {
     "id": "zhonghe-banqiao-zhonghe",
@@ -532,7 +532,7 @@
         "note": "S0468 寫「1990年左右廢止拆除」。S0004 另記民國 82 年（1993）9 月拆除。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D013"
   },
   {
     "id": "linkou-linkou-taoyuan",
@@ -633,6 +633,6 @@
         "note": "客運列車 2012-12-28 先停（S0472），貨運 12 月 31 日結束。"
       }
     ],
-    "dossier_id": null
+    "dossier_id": "D013"
   }
 ]

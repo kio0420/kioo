@@ -156,9 +156,9 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
     ];
   }
 
-  function dossierTab(d: Dossier | undefined) {
-    if (!d) return [h('p', {}, '這條線還沒有政策檔案。')];
-    return [
+  // 一條線可能有多份檔案（例如臺東線的窄軌興建與後來拓寬）
+  function dossierTab(ds: readonly Dossier[]) {
+    return ds.flatMap((d) => [
       h('h3', {}, d.title),
       ...DOSSIER_FIELDS.flatMap((f) => [
         h('h4', {}, FIELD_LABEL[f]),
@@ -167,12 +167,12 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
               h('li', {}, x.text, x.attributed_to ? `（${x.attributed_to}）` : '', ' ', ...cites(x.source_ids))))
           : h('p', {}, '查無資料。'),
       ]),
-    ];
+    ]);
   }
 
-  function sourceTab(own: readonly AtlasSegment[], d: Dossier | undefined) {
+  function sourceTab(own: readonly AtlasSegment[], ds: readonly Dossier[]) {
     // 收集這個面板引用到的所有來源（含附註文字裡提到的）
-    const used = new Set(JSON.stringify([own.map(({ coords: _, ...rest }) => rest), d]).match(/S\d{4}/g));
+    const used = new Set(JSON.stringify([own.map(({ coords: _, ...rest }) => rest), ds]).match(/S\d{4}/g));
     return [h('ul', { class: 'sources' }, ...[...used].sort().flatMap((id) => {
       const s = data.sources.get(id);
       if (!s) return [];
@@ -186,13 +186,13 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
   function detail(view: View) {
     const line = LINES.find((l) => l.id === view.line)!;
     const own = data.segments.filter((s) => (view.seg ? s.id === view.seg : s.line_id === view.line));
-    const dossier = data.dossiers.get(own[0]!.dossier_id ?? '');
+    const dossiers = [...new Set(own.map((s) => s.dossier_id))].sort().map((id) => data.dossiers.get(id)!);
     const sub = h('p', { class: 'note' });
     if (view.seg) live.push((year) => (sub.textContent = line.name + (status(own[0]!, year).status === 'not_yet' ? '' : `　當年名稱：${nameAt(own[0]!, year)}`)));
     const bodies = [
       view.seg ? segmentTab(own[0]!) : [h('ul', { class: 'rows' }, ...[...own].sort((a, b) => Number(isGone(a)) - Number(isGone(b))).map(segRow))],
-      dossierTab(dossier),
-      sourceTab(own, dossier),
+      dossierTab(dossiers),
+      sourceTab(own, dossiers),
     ];
     const tabs = h('div', { role: 'tablist', 'aria-label': '路線檔案', class: 'tabs' }, ...TABS.map((t, i) =>
       h('button', { type: 'button', role: 'tab', id: `tab-${i}`, 'aria-controls': `tabpanel-${i}`, click: () => showTab(i) }, t)));

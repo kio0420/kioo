@@ -15,7 +15,7 @@ export interface AtlasSegment extends Segment {
   geometry_ref: string | null;
   geometry_grade: 'A' | 'B' | 'C' | null;
   geometry_basis: string | null;
-  dossier_id: string | null;
+  dossier_id: string;
   /** 沒有可用圖資的線段是空陣列：不畫、不計里程，但仍列在面板。 */
   coords: Point[];
 }
