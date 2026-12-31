@@ -57,9 +57,9 @@
       { "from": 48, "to": 72, "value": 1 }
     ],
     "sustain": [
-      { "from": 0, "to": 24, "value": 4 },
-      { "from": 24, "to": 48, "value": 5 },
-      { "from": 48, "to": 72, "value": 5.5 }
+      { "from": 0, "to": 24, "value": 6 },
+      { "from": 24, "to": 48, "value": 8 },
+      { "from": 48, "to": 72, "value": 9 }
     ],
     "command": [
       { "from": 0, "to": 24, "value": 1.2 },
@@ -75,7 +75,7 @@
     "air_def": "維持基本防空警戒以保護有限存量。",
     "recon": "監控周邊動向，避免遭無預警突襲。",
     "engineer": "前 24 小時加固工事與野戰彈藥掩體。",
-    "sustain": "本情境主考題：全程零外部補給，靠自帶存量、傷患救護與內部調撥撐過 72 小時。",
+    "sustain": "本情境主考題：全程零外部補給，必須靠充裕後勤編制、自帶存量與內部調撥撐過 72 小時。",
     "command": "管制消耗與調配有限彈藥油料需要穩定指揮。"
   },
   "infantry_required": [
@@ -84,15 +84,15 @@
     { "from": 48, "to": 72, "value": 220 }
   ],
   "weights": {
-    "hold": 0.2,
-    "assault": 0.05,
-    "indirect": 0.075,
-    "anti_armor": 0.1,
-    "air_def": 0.075,
-    "recon": 0.075,
-    "engineer": 0.05,
-    "sustain": 0.3,
-    "command": 0.075
+    "hold": 0.25,
+    "assault": 0.025,
+    "indirect": 0.025,
+    "anti_armor": 0.05,
+    "air_def": 0.025,
+    "recon": 0.025,
+    "engineer": 0.025,
+    "sustain": 0.525,
+    "command": 0.05
   },
   "protect_weights": {
     "hold": 0.35,

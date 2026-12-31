@@ -21,6 +21,16 @@
 | T10 並排比較與分享網址 | 完成 | core/share.ts、tests/share.test.ts；最多 3 個同層級編制同種子並排，混用旅級擋下；網址只存零件代號與數量 |
 | T11 其餘四個情境 | 完成 | river-crossing、drone-swarm、no-resupply-72h、mission-shift 全數通過 validate.mjs（共 6 情境） |
 
+## M2：平衡與發布
+
+| 任務 | 狀態 | 說明 |
+|---|---|---|
+| T12 隨機產生 5,000 個編制跑全部情境 | 完成 | tools/bench.ts（30,000 場模擬，0 異常）；分布表見 docs/BALANCE-M2.md |
+| T13 平衡調整 | 完成 | 強化 drone-swarm、river-crossing、no-resupply-72h 主考題權重；六情境全進前 10% 由 23 組降為 0 組 |
+| T14 編制設計理由 | 完成 | content/sources.json（13 筆公開來源）、web/real-formations.ts 與「真實編制與設計理由」分頁；員額未公開者僅展示不模擬 |
+| T15 敏感度分析 | 完成 | tools/bench.ts 與 docs/BALANCE-M2.md；列出會翻轉結論的 kPair 與 theta |
+| T16 用語、連結、無障礙檢查 | 完成 | 鍵盤 tablist／stepper／aria-label、CSP 相容、validate.mjs 與全站 npm run build 通過 |
+
 ## 待決定（T02 留下的）
 
 - BTG 要不要依兩種來源做兩個版本（Finabel 與 RUSI 的組成寫法不同）。
