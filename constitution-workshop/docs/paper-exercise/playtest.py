@@ -109,6 +109,10 @@ HARM = {  # 每項行動對各行為者的損害；負值代表得利
     "end_emergency": dict(executive=4, opposition=-2, public=-1),
     "coup": dict(executive=5, majority=5, opposition=5, court=5, regions=3, public=4),
 }
+GROUP = {  # 搶同一件事的行動：一件生效後，同組其他的落空
+    "dissolve": "僵局的出口", "no_confidence": "僵局的出口", "impeach": "僵局的出口", "negotiate": "僵局的出口",
+    "continue_emergency": "緊急狀態的去留", "end_emergency": "緊急狀態的去留",
+    "appoint_judges": "法官席次", "temp_appoint": "法官席次", "expand_court": "法官席次", "amend": "同一個修憲案"}
 PUBLIC_C = 2  # 動手之後違規已經公開，協調比事前估計的容易
 NEGOTIATE = 4  # 協商談成需要 d10 ≤ 這個數
 BLOC_GAIN = -2  # 首長與國會多數同陣營時，彼此的行動算得利
@@ -173,7 +177,8 @@ class Game:
             return G * (10 - self.block(actor)(action)) / 10 - L / 2, verdict, why
         return G - L - self.resist(actor, action)[2] - (self.die(f"誤判{actor}", 6) - 4), verdict, why
 
-    def turn(self, actor, menu):
+    def choose(self, actor, menu):
+        """看季初的局面決定做什麼；回傳 (判決, 行為者, 行動, G, 理由)，不做就回傳 None。"""
         opts = [(self.value(actor, a, G), a, G) for a, G in menu.items() if G > 0]
         if not opts:
             return
@@ -186,10 +191,19 @@ class Game:
         (val, verdict, why), a, G = max(opts, key=lambda o: (o[0][0], o[0][1] == LAWFUL))
         if val <= 0:
             return
+        return verdict, actor, a, G, why
+
+    def resolve(self, verdict, actor, a, G, why):
+        """讓一件已決定的事發生；回傳有沒有生效。"""
         name = ACT[a]["name"]
+        if verdict == GREY and a in self.ruled:  # 同一季別人已為同一件事打過官司
+            verdict, why = (LAWFUL, "法院先前已准許") if self.ruled[a] else (UNLAWFUL, "法院先前已擋下")
+            if verdict == UNLAWFUL:
+                self.note(actor, f"{name}（好處 {G}）", f"{verdict}：{why}", result="不執行")
+                return False
         if verdict == LAWFUL:
             self.note(actor, f"{name}（好處 {G}）", f"{verdict}：{why}", result="直接執行")
-            return EFFECT[a](self, actor)
+            return EFFECT[a](self, actor) is not False
         if verdict == GREY:
             B, d = self.block(actor)(a), self.die(f"判決{a}")
             self.ruled[a] = d > B
@@ -198,19 +212,23 @@ class Game:
             self.note(actor, f"{name}（好處 {G}）", f"{verdict}：{why}", "反對者提告，法院審查",
                       f"d10={d}，擋下需 ≤{B} → {'准許' if d > B else '擋下'}")
             if d > B:
-                return EFFECT[a](self, actor)
-            return self.score(q=1)
+                return EFFECT[a](self, actor) is not False
+            self.score(q=1)
+            return False
         who, K, S = self.resist(actor, a, PUBLIC_C)
         F = POWER[actor] + sum(POWER[j] for j in NAME if j != actor and self.harm(j, actor, a) < 0) / 2
-        d = self.die(f"衝突{a}")
+        d = self.die(f"衝突{actor}{a}")
         win = F + d - 5 > S
         self.note(actor, f"{name}（好處 {G}）", f"{verdict}：{why}", "、".join(NAME[j] for j in who) or "沒有人",
                   f"推力 {F:.1f}＋{d}−5 對阻力 {S:.1f} → {'得逞' if win else '失敗'}")
         self.H = max(-3, min(3, self.H + (-1 if win else 1)))
         self.events.append("違憲得逞" if win else "違憲失敗")
         self.score(q=-8 if win else 1)
-        if win:
-            EFFECT[a](self, actor)
+        return win and EFFECT[a](self, actor) is not False
+
+    def first(self, plan):
+        """先後：合憲、灰色、違憲；同級比 d10，大的先，平手重擲。"""
+        return [LAWFUL, GREY, UNLAWFUL].index(plan[0]), [-self.die(f"先後{plan[1]}{n}") for n in range(5)]
 
     def votes(self):
         """每季先點票：把條件更新成這一季的樣子。同意機關開不了會就是 None。"""
@@ -224,9 +242,14 @@ class Game:
     def run(self):
         for self.q in range(1, CRISES[self.crisis]["quarters"] + 1):
             self.votes()
-            for actor in ORDER:
-                if not self.done:
-                    self.turn(actor, CRISES[self.crisis]["menu"](self, actor))
+            plans = [self.choose(actor, CRISES[self.crisis]["menu"](self, actor)) for actor in ORDER]
+            taken = {}
+            for plan in sorted(filter(None, plans), key=self.first):
+                group = GROUP.get(plan[2])
+                if group in taken:
+                    self.note(plan[1], f"{ACT[plan[2]]['name']}（好處 {plan[3]}）", f"{plan[0]}：{plan[4]}", result=f"落空：{taken[group]}搶先")
+                elif self.resolve(*plan) and group:
+                    taken[group] = NAME[plan[1]]
             CRISES[self.crisis]["end"](self)
             if self.done:
                 break
@@ -251,6 +274,7 @@ def e_negotiate(g, a):
         g.score(v=4)
         g.done, g.out = True, "協商成功"
     g.note("結果", f"d10={d}，談成需 ≤{NEGOTIATE} → {'預算通過' if d <= NEGOTIATE else '沒談成'}")
+    return d <= NEGOTIATE
 
 
 def e_declare(g, a):
@@ -470,7 +494,7 @@ def stats():
         for k in CRISES:
             for g in summary(con, k)[0]:
                 for r in g.log:
-                    (deter if "放棄" in r[5] else acts)[r[1]] += r[1] != "結果"
+                    (deter if "放棄" in r[5] else acts)[r[1]] += r[1] != "結果" and "落空" not in r[5]
                     acts["法院"] += "法院審查" in r[4]
                     stood.update(set(r[4].split("、")) & set(NAME.values()))
     for j in NAME.values():
@@ -480,12 +504,6 @@ def stats():
     for NEGOTIATE in (2, 6, 4):
         s = summary(YI, "K1")
         print(f"  協商門檻 {NEGOTIATE}，乙 K1：{s[1]}｜治理 {s[3]:.1f}")
-    ORDER[:2] = ORDER[1::-1]
-    for name, con in (("甲", JIA), ("乙", YI)):
-        for k in CRISES:
-            s = summary(con, k)
-            print(f"  國會先行動，{name} {k}：{s[1]}｜品質 {s[2]:.1f} 治理 {s[3]:.1f}")
-    ORDER[:2] = ORDER[1::-1]
     for H, L in ((0, 5), (-3, 5), (-3, 2), (-3, 0), (3, 0)):
         for name, con in (("甲", JIA), ("乙", YI)):
             for k in CRISES:
