@@ -5,7 +5,7 @@ export function scriptedGame(seed: number): { game: Game; views: unknown[] } {
   const game = new Game(seed);
   const views: unknown[] = [game.view()];
   for (let t = 1; t <= game.view().lastTurn; t++) {
-    if (t > 1 && ![5, 9, 10].includes(t)) { game.recon('JZ'); game.ledger('JZ'); }
+    if (t > 1 && ![5, 9, 10].includes(t)) { game.recon('JZ'); if (t !== 3) game.ledger('JZ'); }
     game.airdrop('CC', 4, 'food');
     if (t === 2) game.directLine('JZ');
     if (t === 3) { game.order({ unit: 'SY', kind: 'move', to: 'HS', amount: 8 }); game.order({ unit: 'HB', kind: 'sea', amount: 2 }); }

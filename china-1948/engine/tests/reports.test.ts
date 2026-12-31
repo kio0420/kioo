@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { checkSchema } from '../../../formation-workshop/tools/lib.mjs';
-import { Game } from '../index.ts';
+import { Game, TUNING } from '../index.ts';
 import { scriptedGame } from './helpers.ts';
 
 const schema = JSON.parse(readFileSync(new URL('../../schema/report.schema.json', import.meta.url), 'utf8'));
@@ -51,5 +51,5 @@ test('越級讓剿總信任掉 0.15、指揮體系掉 0.1，之後每道命令�
   assert.ok(direct);
   const later = archive.states.find((s) => s.turn === direct.turn);
   assert.ok(later && later.C <= 0.9);
-  assert.ok(later.trust.SY <= 0.6 - 0.15 + 1e-9);
+  assert.ok(later.trust.SY <= TUNING.trust.SY - 0.15 + 1e-9);
 });
