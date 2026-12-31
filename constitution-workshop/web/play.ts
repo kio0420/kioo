@@ -1,16 +1,23 @@
 // 40 年播放與驗屍報告。數字全部來自 core，這裡只排版。
+import { signatures } from '../core/convention.ts';
 import { CRISES, OUTCOME_NAMES } from '../core/crises.ts';
 import { runHistory } from '../core/history.ts';
 import { content } from './data.ts';
 import { graphSection } from './graph.ts';
 import { actionName, actorName, clauseLabel, fieldName, fieldNo, h, optionOf, yearOf } from './ui.ts';
-import type { Autopsy, Batch, CrisisRecord, History, Setup } from '../core/api.ts';
+import type { Opening } from './model.ts';
+import type { Autopsy, Batch, CrisisRecord, Faction, History, Setup } from '../core/api.ts';
 import type { Field, LogEntry } from '../core/types.ts';
 
 export type Back = (change?: { field: Field; option: string }) => void;
 
-const forcedNote = (story: History) =>
-  h('p', { class: 'forced' }, h('b', {}, '沒有談成，假設通過。'), `只有 ${story.signers.length} 派簽字。簽字的派照算，拒簽的派照樣不服。`);
+const EVERYONE = Object.keys(content.factions.factions) as Faction[];
+/** 不是照簽字結果開局時，畫面與報告都要標明；willing 是真正願意簽的派數 */
+function openingNote(opening: Opening, willing: number) {
+  if (opening === 'all') return h('p', { class: 'forced' }, h('b', {}, '開局設定：五派都接受。'), `照條件真正願意簽的是 ${willing} 派。這樣開局是為了只比條文，不是談判的結果。`);
+  return opening === 'assumed' && willing < content.factions.required
+    ? h('p', { class: 'forced' }, h('b', {}, '沒有談成，假設通過。'), `只有 ${willing} 派簽字。簽字的派照算，拒簽的派照樣不服。`) : null;
+}
 
 const AUTO_MS = 3000;
 const CAUSE: Record<string, string> = {
@@ -43,9 +50,9 @@ function meters(quality: number, governance: number, label = '') {
       h('meter', { min: 0, max: 100, value: v, 'aria-label': `${label}${name} ${Math.round(v)}／100` }))));
 }
 
-export function playView(seed: number, setup: Setup, assumed: boolean, back: Back) {
-  const story: History = runHistory(content, setup, seed);
-  const forced = assumed && story.signers.length < content.factions.required;
+export function playView(seed: number, setup: Setup, opening: Opening, back: Back) {
+  const story: History = runHistory(content, setup, seed, opening === 'all' ? EVERYONE : undefined);
+  const willing = signatures(content, setup).filter((x) => x.signs).length;
   const n = story.crises.length;
   let shown = 0;
   let timer = 0;
@@ -150,7 +157,7 @@ export function playView(seed: number, setup: Setup, assumed: boolean, back: Bac
     const button = h('button', { type: 'button', id: 'autopsy', class: 'primary', onclick: () => { button.disabled = true; runAutopsy(); } }, '看驗屍報告');
     end.append(
       h('h3', {}, ended ? `第 ${yearOf(ended.quarter)} 年，憲法停止適用：${CAUSE[ended.cause] ?? ended.cause}` : '憲法撐過了 40 年'),
-      h('p', {}, `壽命 ${ended ? `${story.lifespan} 年` : '40 年以上'}。簽字的有 ${story.signers.length} 派。活得久不等於好，下面兩個分數分開看。`),
+      h('p', {}, `壽命 ${ended ? `${story.lifespan} 年` : '40 年以上'}。${opening === 'all' ? '開局設定為五派都接受' : `簽字的有 ${willing} 派`}。活得久不等於好，下面兩個分數分開看。`),
       meters(story.quality, story.governance, '適用期間平均'),
       button);
     if (hadFocus) button.focus();
@@ -171,7 +178,7 @@ export function playView(seed: number, setup: Setup, assumed: boolean, back: Bac
         return;
       }
       worker?.terminate();
-      const node = reportView(result, story, forced, back);
+      const node = reportView(result, opening, willing, back);
       report.replaceChildren(node);
       node.focus();
     };
@@ -187,7 +194,7 @@ export function playView(seed: number, setup: Setup, assumed: boolean, back: Bac
   const node = h('section', { id: 'play', tabindex: -1, 'aria-labelledby': 'play-h' },
     h('h2', { id: 'play-h' }, '3　壓力測試：40 年'),
     h('p', { class: 'note' }, '你不能再插手。要改條文，這一局就作廢。'),
-    forced && forcedNote(story),
+    openingNote(opening, willing),
     controls = h('div', { class: 'row controls' }, next, auto, skip, h('button', { type: 'button', id: 'back', onclick: () => back() }, '回編輯桌')),
     strip, card, end, report, then,
     h('details', {}, h('summary', {}, '之前的危機'), past));
@@ -197,7 +204,7 @@ export function playView(seed: number, setup: Setup, assumed: boolean, back: Bac
 
 const percent = (x: number) => `${Math.round(x * 100)}%`;
 
-export function reportView(a: Autopsy, story: History, forced: boolean, back: Back) {
+export function reportView(a: Autopsy, opening: Opening, willing: number, back: Back) {
   const clause = (f: keyof Setup['constitution'], option: string) => {
     const o = optionOf(f, option);
     return h('li', {}, h('b', {}, `第 ${fieldNo(f)} 條「${fieldName(f)}：${o.name}」`), h('br'), `漏洞：${o.loophole}`);
@@ -232,7 +239,7 @@ export function reportView(a: Autopsy, story: History, forced: boolean, back: Ba
     h('caption', {}, `同樣的 ${a.original.games} 個種子、同一國情、同一組簽字與交換條件`),
     h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '條文版本'), ...cols.map((c) => h('th', { scope: 'col' }, c)))),
     h('tbody', {},
-      row('原條文', a.original, story.signers.length, 'original'),
+      row('原條文', a.original, willing, 'original'),
       ...a.counterfactuals.map((c) => {
         const change = `第 ${fieldNo(c.field)} 條改成「${optionOf(c.field, c.to).name}」`;
         return row(`${change}重跑後`, c.batch, c.signers, '', h('button', {
@@ -243,7 +250,7 @@ export function reportView(a: Autopsy, story: History, forced: boolean, back: Ba
 
   return h('section', { id: 'report', tabindex: -1, 'aria-labelledby': 'report-h' },
     h('h2', { id: 'report-h' }, '4　驗屍報告'),
-    forced && forcedNote(story),
+    openingNote(opening, willing),
     h('h3', {}, t?.kind === 'ended' ? '停止適用' : '最後一個和條文有關的壞結局'), ...turning,
     h('h3', {}, '條文擋住事情的時刻'), saves,
     h('h3', {}, '換一條，重跑看看'),

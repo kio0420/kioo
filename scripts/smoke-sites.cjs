@@ -1427,12 +1427,16 @@ async function main() {
   check(/條號：.*第/.test(await p.innerText('#origin')) && await cwNarrow(), 'constitution-workshop: a preset shows its article numbers without sideways scrolling');
   await p.selectOption('#axis-army', '2');
   await p.check('#deal-amnesty');
+  check(await p.isDisabled('#start'), 'constitution-workshop: a preset without three signatures cannot start as is');
+  await p.selectOption('#opening', 'all');
   const cwState = (q) => q.evaluate(() => [...document.querySelectorAll('.fieldnav button, select, .deals input, #signed')]
     .map((e) => (e.type === 'checkbox' ? String(e.checked) : e.tagName === 'SELECT' ? e.value : e.textContent)).join('|'));
   const cwShared = await page();
   await cwShared.goto(p.url());
   await cwShared.waitForSelector('#origin');
   check((await cwState(cwShared)) === (await cwState(p)), 'constitution-workshop: the shared link restores clauses, country, deals and preset');
+  await cwShared.click('#start');
+  check(/開局設定：五派都接受/.test(await cwShared.innerText('#play')), 'constitution-workshop: the all-accept opening starts and is labelled');
   clean(cwShared, 'constitution-workshop shared link');
   clean(p, 'constitution-workshop');
 

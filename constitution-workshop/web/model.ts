@@ -21,6 +21,9 @@ export const DEFAULT: Constitution = {
   amend: 'two_thirds', entrench: 'democracy', military: 'civilian', regions: 'devolved',
 };
 
+/** 開局方式：照簽字結果；不足三派仍假設通過；五派都接受（只比條文） */
+export type Opening = 'signed' | 'assumed' | 'all';
+
 export interface Draft {
   seed: number;
   constitution: Constitution;
@@ -30,8 +33,7 @@ export interface Draft {
   context: Context | null;
   /** 從哪一部預設憲法開始 */
   preset: string | null;
-  /** 假設已經通過：簽字不足三派也能跑 */
-  forced: boolean;
+  opening: Opening;
 }
 
 export const contextOf = (seed: number): Context =>
@@ -47,7 +49,7 @@ export function encodeHash(content: Content, d: Draft): string {
     + (d.deals.length ? `&d=${d.deals.join(',')}` : '')
     + (d.vague.length ? `&v=${d.vague.join(',')}` : '')
     + (d.preset ? `&p=${d.preset}` : '')
-    + (d.forced ? '&f=1' : '');
+    + (d.opening === 'signed' ? '' : `&f=${d.opening === 'assumed' ? 1 : 2}`);
 }
 
 /** 網址是別人給的：任何一段不合法就用那一段的預設。 */
@@ -65,7 +67,7 @@ export function decodeHash(content: Content, hash: string, fallbackSeed: number,
   const x = q.get('x') ?? '';
   const context = /^[0-2]{4}$/.test(x) ? (Object.fromEntries(AXES.map((a, i) => [a, Number(x[i])])) as Context) : null;
   const p = q.get('p') ?? '';
-  return { seed, constitution, deals: list('d', DEALS), vague: list('v', UI_FIELDS), context, preset: presetIds.includes(p) ? p : null, forced: q.get('f') === '1' };
+  return { seed, constitution, deals: list('d', DEALS), vague: list('v', UI_FIELDS), context, preset: presetIds.includes(p) ? p : null, opening: q.get('f') === '1' ? 'assumed' : q.get('f') === '2' ? 'all' : 'signed' };
 }
 
 export function randomConstitution(content: Content, rand: () => number): Constitution {

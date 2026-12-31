@@ -44,7 +44,7 @@ function update(change: Partial<Draft>) {
 
 function start() {
   history.replaceState(null, '', encodeHash(content, draft));
-  const view = playView(draft.seed, setupOf(draft), draft.forced, (change) => {
+  const view = playView(draft.seed, setupOf(draft), draft.opening, (change) => {
     leave?.();
     leave = null;
     if (change) {

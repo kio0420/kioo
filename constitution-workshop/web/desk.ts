@@ -42,7 +42,7 @@ function presetPicker(draft: Draft, act: DeskActions, signed: number) {
     const p = presets.find((x) => x.id === (e.target as HTMLSelectElement).value);
     if (!p) return act.update({ preset: null });
     const constitution = Object.fromEntries(UI_FIELDS.map((f) => [f, p.fields[f].option])) as Draft['constitution'];
-    act.update({ preset: p.id, constitution, deals: [], vague: [], forced: false });
+    act.update({ preset: p.id, constitution, deals: [], vague: [], opening: draft.opening === 'all' ? 'all' : 'signed' });
   };
   return h('div', { class: 'preset' },
     h('label', {}, h('span', {}, '從真實憲法開始'),
@@ -58,7 +58,7 @@ function presetNotes(p: Preset, signed: number) {
     h('p', { class: 'note' }, `採用版本：${p.version}`),
     h('p', { class: 'note' }, p.disclaimer),
     h('p', { class: 'note' }, '這不是歷史重演。五派是虛構的，模型算出的壽命和真實歷史差很多，不能用來評價這部憲法。'),
-    signed < text.factions.required && h('p', {}, `現在只有 ${signed} 派肯簽。可以用交換條件或模糊條文湊，或在下面勾「假設已經通過」。`),
+    signed < text.factions.required && h('p', {}, `現在只有 ${signed} 派肯簽。可以用交換條件或模糊條文湊，或在底部改「開局方式」。`),
     h('details', { id: 'unmodeled' }, h('summary', {}, `模型沒有處理（${p.unmodeled.length}）`), h('ul', {}, ...p.unmodeled.map((x) => h('li', {}, x)))),
     h('details', { id: 'sources' }, h('summary', {}, `資料來源（${p.sources.length}）`),
       h('ul', {}, ...p.sources.map((x) => h('li', {}, link(x.url, x.name), `（${x.language}，查閱日 ${x.accessed}）`)))));
@@ -140,7 +140,8 @@ export function deskSection(draft: Draft, act: DeskActions) {
   const signed = sigs.filter((x) => x.signs).length;
   const need = text.factions.required;
   const preset = presetOf(draft);
-  const forced = draft.forced && signed < need;
+  const all = draft.opening === 'all';
+  const assumed = draft.opening === 'assumed' && signed < need;
 
   const nav = h('ol', { class: 'fieldnav', 'aria-label': '十四條' }, ...UI_FIELDS.map((f) =>
     h('li', {}, h('button', { type: 'button', id: `nav-${f}`, 'aria-current': f === field ? 'true' : undefined, onclick: () => act.show(f) },
@@ -192,17 +193,19 @@ export function deskSection(draft: Draft, act: DeskActions) {
     h('h2', { id: 'desk-h' }, '2　編輯桌'),
     presetPicker(draft, act, signed),
     h('div', { class: 'row' },
-      h('button', { type: 'button', id: 'default', onclick: () => act.update({ constitution: { ...DEFAULT }, vague: [], deals: [], preset: null, forced: false }) }, '回預設草案'),
+      h('button', { type: 'button', id: 'default', onclick: () => act.update({ constitution: { ...DEFAULT }, vague: [], deals: [], preset: null, opening: 'signed' }) }, '回預設草案'),
       h('button', { type: 'button', id: 'random', onclick: () => act.update({ constitution: randomConstitution(content, Math.random), vague: [], preset: null }) }, '隨機')),
     shareRow(draft),
     h('div', { class: 'desk' },
       h('div', {}, nav, editor, deals),
       h('div', { class: 'table', id: 'factions' }, h('h3', {}, '簽字桌'), seats(sigs), h('h3', {}, '五派的反應'), factionTable(sigs)(draft))),
     h('div', { class: 'signbar' },
-      h('p', { role: 'status', id: 'signed' }, h('b', {}, `簽字 ${signed}／5`), h('small', {}, signed >= need ? '可以開始' : forced ? '沒有談成，假設通過' : `至少要 ${need} 派`)),
+      h('p', { role: 'status', id: 'signed' }, h('b', {}, `簽字 ${signed}／5`), h('small', {}, all ? '開局設定：五派都接受' : signed >= need ? '可以開始' : assumed ? '沒有談成，假設通過' : `至少要 ${need} 派`)),
       h('a', { href: '#factions', class: 'button', onclick: (e: Event) => { e.preventDefault(); document.getElementById('factions')!.scrollIntoView(); } }, '看各派'),
-      h('button', { type: 'button', id: 'start', class: 'primary', disabled: signed < need && !forced, onclick: act.start }, '開始 40 年'),
-      signed < need && h('label', { class: 'check' },
-        h('input', { type: 'checkbox', id: 'forced', checked: forced, onchange: () => act.update({ forced: !draft.forced }) }),
-        h('span', {}, '假設已經通過（沒簽的派照樣不服）'))));
+      h('button', { type: 'button', id: 'start', class: 'primary', disabled: signed < need && !assumed && !all, onclick: act.start }, '開始 40 年'),
+      h('label', { class: 'opening' }, h('span', {}, '開局方式'),
+        h('select', { id: 'opening', onchange: (e: Event) => act.update({ opening: (e.target as HTMLSelectElement).value as Draft['opening'] }) },
+          h('option', { value: 'signed' }, '照簽字結果'),
+          signed < need && h('option', { value: 'assumed', selected: assumed }, '假設通過，沒簽的派不服'),
+          h('option', { value: 'all', selected: all }, '五派都接受，只比條文')))));
 }
