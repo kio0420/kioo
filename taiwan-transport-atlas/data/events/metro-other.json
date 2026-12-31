@@ -1,0 +1,511 @@
+[
+  {
+    "id": "taoyuan-airport-taipeimain-huanbei",
+    "mode": "metro",
+    "line_id": "taoyuan-airport",
+    "names": [{"from": "2017", "to": null, "name": "臺灣桃園國際機場聯外捷運系統（機場捷運）", "source_ids": ["S0721"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2006-02-27", "precision": "day", "source_ids": ["S0726"], "note": "三重—桃園機場—中壢段工程及機電系統開工日。S0726：三重—台北車站段另於 2006-09-25 開工。"},
+      {
+        "type": "opened",
+        "date": "2017-02-02",
+        "precision": "day",
+        "source_ids": ["S0721", "S0722"],
+        "related_dates": [{"label": "正式營運", "date": "2017-03-02", "precision": "day", "source_ids": ["S0721", "S0722"]}],
+        "note": "試營運首日。S0722：前兩週為團體試乘，後兩週才是免預約的自由試乘（中央社未寫自由試乘起日）。是否以自由試乘起日算通車，請總負責裁定。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "taoyuan-airport-huanbei-laojieriver",
+    "mode": "metro",
+    "line_id": "taoyuan-airport",
+    "names": [{"from": "2023", "to": null, "name": "機場捷運延伸線", "source_ids": ["S0724"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2013",
+        "precision": "year",
+        "source_ids": ["S0724"],
+        "claims": [
+          {"date": "2013", "precision": "year", "source_ids": ["S0724"], "as_stated": "A22站自102年12月開工"},
+          {"date": "2019-10-15", "precision": "day", "source_ids": ["S0727"], "as_stated": "108年7月第15次招標後順利決標，並於同年10月15日開工"}
+        ],
+        "date_basis": "交通部（鐵道局）通車新聞稿明載 A22 站自 102 年 12 月開工；S0727 所記 108 年 10 月開工是第 15 次招標決標後的標案，不是本段最早開工。",
+        "note": "官方來源寫到月份：2013 年 12 月。"
+      },
+      {"type": "opened", "date": "2023-07-31", "precision": "day", "source_ids": ["S0724"]}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "taoyuan-airport-laojieriver-zhongli",
+    "mode": "metro",
+    "line_id": "taoyuan-airport",
+    "names": [{"from": "2018", "to": null, "name": "機場捷運延伸線", "source_ids": ["S0724", "S0725"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2018-09-15", "precision": "day", "source_ids": ["S0725"], "note": "中壢站暨鐵路地下化先導工程動土典禮。S0724（2023-07-31）記 A23 站規劃 117 年通車，尚未通車。"}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "taoyuan-green-jiandexingfeng-kengkou",
+    "mode": "metro",
+    "line_id": "taoyuan-green",
+    "names": [{"from": "2016", "to": null, "name": "桃園捷運綠線（航空城捷運線）", "source_ids": ["S0734"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "approved", "date": "2016-04-20", "precision": "day", "source_ids": ["S0734"], "note": "綜合規劃核定。"},
+      {
+        "type": "construction_start",
+        "date": "2018-10-15",
+        "precision": "day",
+        "source_ids": ["S0731"],
+        "claims": [
+          {"date": "2018-08-28", "precision": "day", "source_ids": ["S0734"], "as_stated": "107年8月28日開工(NTP)"},
+          {"date": "2018-10-15", "precision": "day", "source_ids": ["S0731"], "as_stated": "15日舉行開工祈福典禮"}
+        ],
+        "note": "本段含往機場捷運 A16 方向的支線。截至 2026-12-31 尚未通車：北段 7 站（G11—G15b）2026-12-17 宣布延至 2027 年上半年（https://news.ltn.com.tw/news/life/breakingnews/5676036）。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "taoyuan-green-zhongli-jiandexingfeng",
+    "mode": "metro",
+    "line_id": "taoyuan-green",
+    "names": [{"from": "2026", "to": null, "name": "桃園捷運綠線延伸中壢", "source_ids": ["S0732"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2026-08-26", "precision": "day", "source_ids": ["S0732"]}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "taichung-green-beitunmain-hsrtaichung",
+    "mode": "metro",
+    "line_id": "taichung-green",
+    "names": [{"from": "2020", "to": null, "name": "臺中捷運綠線（烏日文心北屯線）", "source_ids": ["S0739", "S0736"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2009-10-08", "precision": "day", "source_ids": ["S0741"], "note": "動土典禮。中央社大事紀（S0737）只寫到 98 年 10 月，與此相容。"},
+      {"type": "opened", "date": "2020-11-16", "precision": "day", "source_ids": ["S0736", "S0742", "S0737"], "note": "試營運首日。"},
+      {
+        "type": "suspended",
+        "date": "2020-11-21",
+        "precision": "day",
+        "source_ids": ["S0736", "S0742"],
+        "claims": [
+          {"date": "2020-11-21", "precision": "day", "source_ids": ["S0736", "S0742"], "as_stated": "11月21日發生電聯車…聯結器…軸心斷裂，當日晚間九時起暫停試營運"},
+          {"date": "2020-11-22", "precision": "day", "source_ids": ["S0737"], "as_stated": "109年11月22日，發生列車異常事件，晚間結束試營運"}
+        ],
+        "date_basis": "臺中市政府與臺中捷運公司的專案報告、交通年鑑都記 11 月 21 日；22 日只見於中央社事後整理的大事紀。"
+      },
+      {
+        "type": "opened",
+        "date": "2021-03-25",
+        "precision": "day",
+        "source_ids": ["S0742", "S0738", "S0737"],
+        "related_dates": [{"label": "正式營運", "date": "2021-04-25", "precision": "day", "source_ids": ["S0739", "S0742"]}],
+        "note": "重新試營運首日。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "taichung-blue-taichungport-xinjianguomarket",
+    "mode": "metro",
+    "line_id": "taichung-blue",
+    "names": [{"from": "2024", "to": null, "name": "臺中捷運藍線", "source_ids": ["S0739"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "approved", "date": "2024-01-29", "precision": "day", "source_ids": ["S0739", "S0740"]},
+      {"type": "construction_start", "date": "2025-06-26", "precision": "day", "source_ids": ["S0743"], "note": "開工典禮。"}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-red-ciaotoustation-siaogang",
+    "mode": "metro",
+    "line_id": "kaohsiung-red",
+    "names": [{"from": "2008", "to": null, "name": "高雄捷運紅線", "source_ids": ["S0706", "S0702"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2001-10-24", "precision": "day", "source_ids": ["S0704"], "note": "紅橘線路網整體開工日。"},
+      {
+        "type": "opened",
+        "date": "2008-03-09",
+        "precision": "day",
+        "source_ids": ["S0705", "S0706"],
+        "claims": [
+          {"date": "2008-03-09", "precision": "day", "source_ids": ["S0705", "S0706"], "as_stated": "紅線終於在今天通車"},
+          {"date": "2008-04-07", "precision": "day", "source_ids": ["S0704"], "as_stated": "民國97年4月7日完成南北向之高雄捷運紅線通車營運"}
+        ],
+        "date_basis": "D5：3 月 9 日起開放民眾免費搭乘即算通車；4 月 7 日是收費營運日。",
+        "related_dates": [{"label": "收費營運", "date": "2008-04-07", "precision": "day", "source_ids": ["S0704"]}]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-orange-sizihwan-daliao",
+    "mode": "metro",
+    "line_id": "kaohsiung-orange",
+    "names": [{"from": "2008", "to": null, "name": "高雄捷運橘線", "source_ids": ["S0707", "S0702"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2001-10-24", "precision": "day", "source_ids": ["S0704"], "note": "紅橘線路網整體開工日。"},
+      {
+        "type": "opened",
+        "date": "2008-09-14",
+        "precision": "day",
+        "source_ids": ["S0707"],
+        "claims": [
+          {"date": "2008-09-14", "precision": "day", "source_ids": ["S0707"], "as_stated": "東西向的橘線於2008年9月14日通車"},
+          {"date": "2008-09-21", "precision": "day", "source_ids": ["S0708"], "as_stated": "從９月21日起，橘線也加入營運行列"},
+          {"date": "2008-09-22", "precision": "day", "source_ids": ["S0704"], "as_stated": "橘線亦於97年9月22日通車營運"}
+        ],
+        "date_basis": "D5：取最早開放民眾搭乘日。S0702 記 9 月 22 日為全線收費營運日，S0704、S0708 的日期應指典禮或收費起日。支持 9 月 14 日的只有一篇 2025 年回顧報導，請總負責裁定。",
+        "related_dates": [{"label": "全線收費營運", "date": "2008-09-22", "precision": "day", "source_ids": ["S0702"]}]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-red-gangshansouth-ciaotoustation",
+    "mode": "metro",
+    "line_id": "kaohsiung-red",
+    "names": [{"from": "2012", "to": null, "name": "高雄捷運紅線", "source_ids": ["S0702", "S0703"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2011-01-03", "precision": "day", "source_ids": ["S0703"], "note": "R24 南岡山站開工日。"},
+      {"type": "opened", "date": "2012-12-23", "precision": "day", "source_ids": ["S0703", "S0702"]}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-red-gangshan-gangshansouth",
+    "mode": "metro",
+    "line_id": "kaohsiung-red",
+    "names": [{"from": "2024", "to": null, "name": "高雄捷運紅線（岡山路竹延伸線第一階段）", "source_ids": ["S0702", "S0715"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2018-10-22", "precision": "day", "source_ids": ["S0702"], "note": "土建統包商開工通知（NTP）日。"},
+      {"type": "opened", "date": "2024-06-30", "precision": "day", "source_ids": ["S0701", "S0715"], "note": "試營運首日。"}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-red-southluzhu-gangshan",
+    "mode": "metro",
+    "line_id": "kaohsiung-red",
+    "names": [{"from": "2021", "to": null, "name": "岡山路竹延伸線第二A階段", "source_ids": ["S0702"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "approved", "date": "2021-03-04", "precision": "day", "source_ids": ["S0702"]},
+      {"type": "construction_start", "date": "2022-03-15", "precision": "day", "source_ids": ["S0701"], "note": "RKC02 標開工（NTP）。範圍為 RK1 以北至 RK6；2B（RK7—RK8）未收，仍在細部設計。"}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-red-siaogang-linyuanindustrialpark",
+    "mode": "metro",
+    "line_id": "kaohsiung-red",
+    "names": [{"from": "2022", "to": null, "name": "小港林園線", "source_ids": ["S0701"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "approved", "date": "2022-09-23", "precision": "day", "source_ids": ["S0701"]},
+      {
+        "type": "construction_start",
+        "date": "2024-02-15",
+        "precision": "day",
+        "source_ids": ["S0716"],
+        "related_dates": [{"label": "RLC02 標動土典禮（最後一個工程標）", "date": "2026-10-22", "precision": "day", "source_ids": ["S0717"]}],
+        "note": "RLC01 標開工（NTP）日。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-lrt-lizihnei-kaisyuanjhonghua",
+    "mode": "light_rail",
+    "line_id": "kaohsiung-lrt",
+    "names": [{"from": "2015", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0702"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2013-06-04",
+        "precision": "day",
+        "source_ids": ["S0718"],
+        "claims": [
+          {"date": "2013-02-18", "precision": "day", "source_ids": ["S0718"], "as_stated": "102年2月18日函文通知統包商開始辦理"},
+          {"date": "2013-06-04", "precision": "day", "source_ids": ["S0718"], "as_stated": "102年6月4日舉行開工動土典禮"}
+        ],
+        "note": "第一階段整體開工。"
+      },
+      {"type": "opened", "date": "2015-10-16", "precision": "day", "source_ids": ["S0702"]}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-lrt-kaisyuanjhonghua-exhibitioncenter",
+    "mode": "light_rail",
+    "line_id": "kaohsiung-lrt",
+    "names": [{"from": "2016", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0711"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2013-06-04",
+        "precision": "day",
+        "source_ids": ["S0718"],
+        "claims": [
+          {"date": "2013-02-18", "precision": "day", "source_ids": ["S0718"], "as_stated": "102年2月18日函文通知統包商開始辦理"},
+          {"date": "2013-06-04", "precision": "day", "source_ids": ["S0718"], "as_stated": "102年6月4日舉行開工動土典禮"}
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "2016-07-04",
+        "precision": "day",
+        "source_ids": ["S0711", "S0719"],
+        "claims": [
+          {"date": "2016-06-26", "precision": "day", "source_ids": ["S0710"], "as_stated": "將於6月26日（本週日）通車到C8站"},
+          {"date": "2016-07-04", "precision": "day", "source_ids": ["S0711", "S0719"], "as_stated": "4日起可直接通達至C8高雄展覽館站"}
+        ],
+        "note": "6 月 26 日只有事前預告，沒有查到當天的事後報導。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-lrt-exhibitioncenter-dayipier2",
+    "mode": "light_rail",
+    "line_id": "kaohsiung-lrt",
+    "names": [{"from": "2017", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0712"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2013-06-04",
+        "precision": "day",
+        "source_ids": ["S0718"],
+        "claims": [
+          {"date": "2013-02-18", "precision": "day", "source_ids": ["S0718"], "as_stated": "102年2月18日函文通知統包商開始辦理"},
+          {"date": "2013-06-04", "precision": "day", "source_ids": ["S0718"], "as_stated": "102年6月4日舉行開工動土典禮"}
+        ]
+      },
+      {"type": "opened", "date": "2017-06-30", "precision": "day", "source_ids": ["S0712", "S0720"]}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-lrt-dayipier2-hamasen",
+    "mode": "light_rail",
+    "line_id": "kaohsiung-lrt",
+    "names": [{"from": "2017", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0702"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2013-06-04",
+        "precision": "day",
+        "source_ids": ["S0718"],
+        "claims": [
+          {"date": "2013-02-18", "precision": "day", "source_ids": ["S0718"], "as_stated": "102年2月18日函文通知統包商開始辦理"},
+          {"date": "2013-06-04", "precision": "day", "source_ids": ["S0718"], "as_stated": "102年6月4日舉行開工動土典禮"}
+        ]
+      },
+      {"type": "opened", "date": "2017-09-26", "precision": "day", "source_ids": ["S0702", "S0709"]}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-lrt-hamasen-gushandistrictoffice",
+    "mode": "light_rail",
+    "line_id": "kaohsiung-lrt",
+    "names": [{"from": "2021", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0702"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2017-02-09",
+        "precision": "day",
+        "source_ids": ["S0713"],
+        "claims": [
+          {"date": "2016-10-11", "precision": "day", "source_ids": ["S0702"], "as_stated": "10月11日函文通知辦理本工程"},
+          {"date": "2017-02-09", "precision": "day", "source_ids": ["S0713"], "as_stated": "第2階段工程9日舉行動土典禮"}
+        ],
+        "note": "第二階段整體動土。"
+      },
+      {"type": "opened", "date": "2021-01-12", "precision": "day", "source_ids": ["S0702", "S0709"], "note": "試營運首日。", "related_dates": [{"label": "收費營運", "date": "2021-03-01", "precision": "day", "source_ids": ["S0702", "S0709"]}]}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-lrt-kaisyuanpark-lizihnei",
+    "mode": "light_rail",
+    "line_id": "kaohsiung-lrt",
+    "names": [{"from": "2021", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0702"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2017-02-09",
+        "precision": "day",
+        "source_ids": ["S0713"],
+        "claims": [
+          {"date": "2016-10-11", "precision": "day", "source_ids": ["S0702"], "as_stated": "10月11日函文通知辦理本工程"},
+          {"date": "2017-02-09", "precision": "day", "source_ids": ["S0713"], "as_stated": "第2階段工程9日舉行動土典禮"}
+        ]
+      },
+      {"type": "opened", "date": "2021-01-12", "precision": "day", "source_ids": ["S0702", "S0709"], "note": "試營運首日。", "related_dates": [{"label": "收費營運", "date": "2021-03-01", "precision": "day", "source_ids": ["S0702", "S0709"]}]}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-lrt-gushandistrictoffice-tramuseumoffinearts",
+    "mode": "light_rail",
+    "line_id": "kaohsiung-lrt",
+    "names": [{"from": "2021", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0702"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2017-02-09",
+        "precision": "day",
+        "source_ids": ["S0713"],
+        "claims": [
+          {"date": "2016-10-11", "precision": "day", "source_ids": ["S0702"], "as_stated": "10月11日函文通知辦理本工程"},
+          {"date": "2017-02-09", "precision": "day", "source_ids": ["S0713"], "as_stated": "第2階段工程9日舉行動土典禮"}
+        ]
+      },
+      {"type": "opened", "date": "2021-12-16", "precision": "day", "source_ids": ["S0702"]}
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-lrt-tramuseumoffinearts-heartofloveriver",
+    "mode": "light_rail",
+    "line_id": "kaohsiung-lrt",
+    "names": [{"from": "2022", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0702", "S0714"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2017-02-09",
+        "precision": "day",
+        "source_ids": ["S0713"],
+        "claims": [
+          {"date": "2016-10-11", "precision": "day", "source_ids": ["S0702"], "as_stated": "10月11日函文通知辦理本工程"},
+          {"date": "2017-02-09", "precision": "day", "source_ids": ["S0713"], "as_stated": "第2階段工程9日舉行動土典禮"}
+        ],
+        "note": "本段曾停工後復工（S0702），停工起訖日未查。"
+      },
+      {
+        "type": "opened",
+        "date": "2022-10-05",
+        "precision": "day",
+        "source_ids": ["S0714", "S0702"],
+        "claims": [
+          {"date": "2022-10-03", "precision": "day", "source_ids": ["S0702"], "as_stated": "C20-C24路段於111年10月3日通車營運"},
+          {"date": "2022-10-05", "precision": "day", "source_ids": ["S0714", "S0702"], "as_stated": "自下午5時起試營運，開放民眾搭乘"}
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "kaohsiung-lrt-heartofloveriver-kaisyuanpark",
+    "mode": "light_rail",
+    "line_id": "kaohsiung-lrt",
+    "names": [{"from": "2024", "to": null, "name": "高雄環狀輕軌", "source_ids": ["S0701"]}],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2017-02-09",
+        "precision": "day",
+        "source_ids": ["S0713"],
+        "claims": [
+          {"date": "2016-10-11", "precision": "day", "source_ids": ["S0702"], "as_stated": "10月11日函文通知辦理本工程"},
+          {"date": "2017-02-09", "precision": "day", "source_ids": ["S0713"], "as_stated": "第2階段工程9日舉行動土典禮"}
+        ],
+        "note": "第二階段整體動土日；大順路段實際施工較晚，曾停工後復工（S0702），停工起訖日未查。"
+      },
+      {"type": "opened", "date": "2024-01-01", "precision": "day", "source_ids": ["S0701", "S0716"], "note": "試營運首日，環狀線成圓。"}
+    ],
+    "dossier_id": null
+  }
+]

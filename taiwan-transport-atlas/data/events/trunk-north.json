@@ -4,17 +4,67 @@
     "mode": "rail",
     "line_id": "trunk-qing",
     "names": [
-      {"from": null, "to": null, "name": "清代鐵路（基隆—臺北段）", "source_ids": ["S0001", "S0002"]}
+      {
+        "from": null,
+        "to": null,
+        "name": "清代鐵路（基隆—臺北段）",
+        "source_ids": [
+          "S0001",
+          "S0002"
+        ]
+      }
     ],
     "geometry_ref": "traced/trunk-qing-keelung-badu.geojson",
     "geometry_grade": "B",
     "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）描繪：獅球嶺隧道與兩側舊路基當時已是道路。走向與 S0001 逐段描述（崇德路、獅球嶺隧道、八德路、大華橋）一致。八堵票房採 S0001 的位置（舊七堵前站），不是今八堵站。基隆港邊起點為推估。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"], "note": "劉銘傳上奏後清廷准行。S0013 寫「隔年4月28日清廷允准建置」（前句為1886年奏議），未註明曆法，故只記年。S0002 寫上奏日為「光緒13（1887）年3月20日」，與 S0013 的奏議年份（1886）不同。"},
-      {"type": "construction_start", "date": "1887", "precision": "year", "source_ids": ["S0001", "S0002", "S0011"], "note": "大稻埕往基隆整段的開工年，非本分段個別開工日。月份各說不一：S0001 作2月，S0011 作4月。"},
-      {"type": "opened", "date": "1891", "precision": "year", "source_ids": ["S0001", "S0002"], "note": "S0001 作1891年10月（大稻埕至基隆全線竣工通車）。臺鐵表（S0004）基隆─臺北列建築1887、通車1891。"},
-      {"type": "replaced", "date": "1898-02-13", "precision": "day", "source_ids": ["S0007", "S0002", "S0013"], "by": ["trunk-north-keelung-badu"], "note": "獅球嶺舊隧道段改走竹仔寮隧道。分段界點八堵為本資料的切分，來源僅指明隧道段。"}
+      {
+        "type": "approved",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0002",
+          "S0011",
+          "S0013"
+        ],
+        "note": "劉銘傳上奏後清廷准行。S0013 寫「隔年4月28日清廷允准建置」（前句為1886年奏議），未註明曆法，故只記年。S0002 寫上奏日為「光緒13（1887）年3月20日」，與 S0013 的奏議年份（1886）不同。"
+      },
+      {
+        "type": "construction_start",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0001",
+          "S0002",
+          "S0011"
+        ],
+        "note": "大稻埕往基隆整段的開工年，非本分段個別開工日。月份各說不一：S0001 作2月，S0011 作4月。"
+      },
+      {
+        "type": "opened",
+        "date": "1891",
+        "precision": "year",
+        "source_ids": [
+          "S0001",
+          "S0002"
+        ],
+        "note": "S0001 作1891年10月（大稻埕至基隆全線竣工通車）。臺鐵表（S0004）基隆─臺北列建築1887、通車1891。"
+      },
+      {
+        "type": "replaced",
+        "date": "1898-02-13",
+        "precision": "day",
+        "source_ids": [
+          "S0007",
+          "S0002",
+          "S0013"
+        ],
+        "by": [
+          "trunk-north-keelung-badu"
+        ],
+        "note": "獅球嶺舊隧道段改走竹仔寮隧道。分段界點八堵為本資料的切分，來源僅指明隧道段。"
+      }
     ],
     "dossier_id": "D001"
   },
@@ -23,17 +73,65 @@
     "mode": "rail",
     "line_id": "trunk-qing",
     "names": [
-      {"from": null, "to": null, "name": "清代鐵路（基隆—臺北段）", "source_ids": ["S0001", "S0002"]}
+      {
+        "from": null,
+        "to": null,
+        "name": "清代鐵路（基隆—臺北段）",
+        "source_ids": [
+          "S0001",
+          "S0002"
+        ]
+      }
     ],
     "geometry_ref": "traced/trunk-qing-badu-shuifanjiao.geojson",
     "geometry_grade": "C",
     "geometry_basis": "五堵以東沿臺灣堡圖（明治版，1904，1:20,000）的鐵路。五堵至水返腳採同圖上翻越山口、經保長坑的道路，屬推估：S0005 說改線廢掉 1/20 陡坡與半徑 70 公尺的彎道，S0001 說清代以平均 1/21 爬坡，都與這條路相符；S0013 第16頁引《臺灣鐵道史》，寫明 7 哩 14 鎖渡保長坑鐵橋後以 1/21 爬坡，圖上過保長坑溪的位置與這個哩程相差約 0.3 公里。假製二十萬分一圖（1897，1:200,000）畫得較北，不採用。S0013 的哩程換算本段約 8.2 公里，圖上只有約 7.2 公里，表示舊線更彎，細部位置仍是推估。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
-      {"type": "construction_start", "date": "1887", "precision": "year", "source_ids": ["S0001", "S0002", "S0011"], "note": "大稻埕往基隆整段的開工年。"},
-      {"type": "opened", "date": "1891", "precision": "year", "source_ids": ["S0001", "S0002"], "note": "S0001 作1891年10月全線竣工通車。"},
-      {"type": "replaced", "date": "1900", "precision": "year", "source_ids": ["S0002", "S0005"], "by": ["trunk-north-badu-xizhi"], "note": "來源指明改線處在五堵一帶；以八堵、水返腳為界是本資料的切分。"}
+      {
+        "type": "approved",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0002",
+          "S0011",
+          "S0013"
+        ]
+      },
+      {
+        "type": "construction_start",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0001",
+          "S0002",
+          "S0011"
+        ],
+        "note": "大稻埕往基隆整段的開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "1891",
+        "precision": "year",
+        "source_ids": [
+          "S0001",
+          "S0002"
+        ],
+        "note": "S0001 作1891年10月全線竣工通車。"
+      },
+      {
+        "type": "replaced",
+        "date": "1900",
+        "precision": "year",
+        "source_ids": [
+          "S0002",
+          "S0005"
+        ],
+        "by": [
+          "trunk-north-badu-xizhi"
+        ],
+        "note": "來源指明改線處在五堵一帶；以八堵、水返腳為界是本資料的切分。"
+      }
     ],
     "dossier_id": "D001"
   },
@@ -42,17 +140,64 @@
     "mode": "rail",
     "line_id": "trunk-qing",
     "names": [
-      {"from": null, "to": null, "name": "清代鐵路（基隆—臺北段）", "source_ids": ["S0001", "S0002"]}
+      {
+        "from": null,
+        "to": null,
+        "name": "清代鐵路（基隆—臺北段）",
+        "source_ids": [
+          "S0001",
+          "S0002"
+        ]
+      }
     ],
     "geometry_ref": "traced/trunk-qing-shuifanjiao-xikou.geojson",
     "geometry_grade": "C",
     "geometry_basis": "以臺灣堡圖（明治版，1904，1:20,000）上改良後的鐵路代替，走向與假製二十萬分一圖（1897，1:200,000）大致相同。S0005 說錫口附近曾廢掉彎曲的舊線，舊線確實位置查不到。S0013 第16頁說水返腳至南港「路線彎曲多」，南港以西為直線；全線只有獅球嶺一座隧道，而堡圖上的鐵路在南港一帶已是 1896 年隧道完工後的線位。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
-      {"type": "construction_start", "date": "1887", "precision": "year", "source_ids": ["S0001", "S0002", "S0011"], "note": "大稻埕往基隆整段的開工年。"},
-      {"type": "opened", "date": "1889", "precision": "year", "source_ids": ["S0002"], "note": "S0002：1889年4月底營業至水返腳。S0001 只寫1889年東築至水返腳。"},
-      {"type": "replaced", "date": "1902", "precision": "approx", "source_ids": ["S0005", "S0006"], "by": ["trunk-north-xizhi-taipei"], "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別切換日查無資料。"}
+      {
+        "type": "approved",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0002",
+          "S0011",
+          "S0013"
+        ]
+      },
+      {
+        "type": "construction_start",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0001",
+          "S0002",
+          "S0011"
+        ],
+        "note": "大稻埕往基隆整段的開工年。"
+      },
+      {
+        "type": "opened",
+        "date": "1889",
+        "precision": "year",
+        "source_ids": [
+          "S0002"
+        ],
+        "note": "S0002：1889年4月底營業至水返腳。S0001 只寫1889年東築至水返腳。"
+      },
+      {
+        "type": "replaced",
+        "date": "1902",
+        "precision": "approx",
+        "source_ids": [
+          "S0005",
+          "S0006"
+        ],
+        "by": [
+          "trunk-north-xizhi-taipei"
+        ],
+        "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別切換日查無資料。"
+      }
     ],
     "dossier_id": "D001"
   },
@@ -61,17 +206,63 @@
     "mode": "rail",
     "line_id": "trunk-qing",
     "names": [
-      {"from": null, "to": null, "name": "清代鐵路（基隆—臺北段）", "source_ids": ["S0001", "S0002"]}
+      {
+        "from": null,
+        "to": null,
+        "name": "清代鐵路（基隆—臺北段）",
+        "source_ids": [
+          "S0001",
+          "S0002"
+        ]
+      }
     ],
     "geometry_ref": "traced/trunk-qing-xikou-dadaocheng.geojson",
     "geometry_grade": "C",
     "geometry_basis": "以臺灣堡圖（明治版，1904，1:20,000）上改良後的鐵路代替，西端接往大稻埕的支線；假製二十萬分一圖（1897，1:200,000）畫的位置相近。大稻埕票房採 S0001 的位置（今臺北中興醫院一帶）。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
-      {"type": "construction_start", "date": "1887", "precision": "year", "source_ids": ["S0001", "S0002", "S0011"]},
-      {"type": "opened", "date": "1888", "precision": "year", "source_ids": ["S0002"], "note": "S0002 註1作光緒14年（1888）秋至錫口。S0001 只寫1888年完成大稻埕至錫口間路線。"},
-      {"type": "replaced", "date": "1902", "precision": "approx", "source_ids": ["S0005", "S0006"], "by": ["trunk-north-xizhi-taipei"], "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別切換日查無資料。"}
+      {
+        "type": "approved",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0002",
+          "S0011",
+          "S0013"
+        ]
+      },
+      {
+        "type": "construction_start",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0001",
+          "S0002",
+          "S0011"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1888",
+        "precision": "year",
+        "source_ids": [
+          "S0002"
+        ],
+        "note": "S0002 註1作光緒14年（1888）秋至錫口。S0001 只寫1888年完成大稻埕至錫口間路線。"
+      },
+      {
+        "type": "replaced",
+        "date": "1902",
+        "precision": "approx",
+        "source_ids": [
+          "S0005",
+          "S0006"
+        ],
+        "by": [
+          "trunk-north-xizhi-taipei"
+        ],
+        "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別切換日查無資料。"
+      }
     ],
     "dossier_id": "D001"
   },
@@ -80,27 +271,82 @@
     "mode": "rail",
     "line_id": "trunk-qing",
     "names": [
-      {"from": null, "to": null, "name": "清代鐵路（臺北—新竹段）", "source_ids": ["S0001", "S0002"]}
+      {
+        "from": null,
+        "to": null,
+        "name": "清代鐵路（臺北—新竹段）",
+        "source_ids": [
+          "S0001",
+          "S0002"
+        ]
+      }
     ],
     "geometry_ref": "traced/trunk-qing-dadaocheng-daleikeng.geojson",
     "geometry_grade": "B",
     "geometry_basis": "過河後依臺灣堡圖（明治版，1904，1:20,000）上的縱貫道路描繪；S0001 說清代路線廢線後大部分路基改為縱貫道路。大稻埕票房至淡水河邊依 S0013 描繪：第22頁說離票房 36 鎖（約 0.7 公里）處分岐往西北，第18頁附有配置圖；弧線沿同圖街邊小路，細部位置是推估。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
+      {
+        "type": "approved",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0002",
+          "S0011",
+          "S0013"
+        ]
+      },
       {
         "type": "construction_start",
         "date": "1888",
         "precision": "year",
-        "source_ids": ["S0002"],
+        "source_ids": [
+          "S0002"
+        ],
         "claims": [
-          {"date": "1887", "precision": "year", "source_ids": ["S0001", "S0013"], "as_stated": "臺北大稻埕以南的線路也於1887年6月間興築"},
-          {"date": "1888", "precision": "year", "source_ids": ["S0002"], "as_stated": "南下鐵路始建於光緒 14 年（1888）"}
+          {
+            "date": "1887",
+            "precision": "year",
+            "source_ids": [
+              "S0001",
+              "S0013"
+            ],
+            "as_stated": "臺北大稻埕以南的線路也於1887年6月間興築"
+          },
+          {
+            "date": "1888",
+            "precision": "year",
+            "source_ids": [
+              "S0002"
+            ],
+            "as_stated": "南下鐵路始建於光緒 14 年（1888）"
+          }
         ],
         "note": "大稻埕以南整段的開工年。"
       },
-      {"type": "opened", "date": "1889", "precision": "year", "source_ids": ["S0001", "S0013"], "note": "1889年底大稻埕至打類坑通車。S0001 與 S0013 文句近同，非獨立來源。"},
-      {"type": "replaced", "date": "1901-08-25", "precision": "day", "source_ids": ["S0013", "S0008"], "by": ["trunk-north-taipei-taoyuan"]}
+      {
+        "type": "opened",
+        "date": "1889",
+        "precision": "year",
+        "source_ids": [
+          "S0001",
+          "S0013"
+        ],
+        "note": "1889年底大稻埕至打類坑通車。S0001 與 S0013 文句近同，非獨立來源。"
+      },
+      {
+        "type": "replaced",
+        "date": "1901-08-25",
+        "precision": "day",
+        "source_ids": [
+          "S0013",
+          "S0008"
+        ],
+        "by": [
+          "trunk-north-taipei-yingge",
+          "trunk-old-yingge-taoyuan"
+        ]
+      }
     ],
     "dossier_id": "D001"
   },
@@ -109,27 +355,82 @@
     "mode": "rail",
     "line_id": "trunk-qing",
     "names": [
-      {"from": null, "to": null, "name": "清代鐵路（臺北—新竹段）", "source_ids": ["S0001", "S0002"]}
+      {
+        "from": null,
+        "to": null,
+        "name": "清代鐵路（臺北—新竹段）",
+        "source_ids": [
+          "S0001",
+          "S0002"
+        ]
+      }
     ],
     "geometry_ref": "traced/trunk-qing-daleikeng-taoyuan.geojson",
     "geometry_grade": "B",
     "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）上翻越龜崙嶺的縱貫道路描繪，走向與 S0001（塔寮坑溪、龜崙嶺頂、新路坑、大樹林）及假製二十萬分一圖（1897，1:200,000）一致。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
+      {
+        "type": "approved",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0002",
+          "S0011",
+          "S0013"
+        ]
+      },
       {
         "type": "construction_start",
         "date": "1888",
         "precision": "year",
-        "source_ids": ["S0002"],
+        "source_ids": [
+          "S0002"
+        ],
         "claims": [
-          {"date": "1887", "precision": "year", "source_ids": ["S0001", "S0013"], "as_stated": "臺北大稻埕以南的線路也於1887年6月間興築"},
-          {"date": "1888", "precision": "year", "source_ids": ["S0002"], "as_stated": "南下鐵路始建於光緒 14 年（1888）"}
+          {
+            "date": "1887",
+            "precision": "year",
+            "source_ids": [
+              "S0001",
+              "S0013"
+            ],
+            "as_stated": "臺北大稻埕以南的線路也於1887年6月間興築"
+          },
+          {
+            "date": "1888",
+            "precision": "year",
+            "source_ids": [
+              "S0002"
+            ],
+            "as_stated": "南下鐵路始建於光緒 14 年（1888）"
+          }
         ],
         "note": "大稻埕以南整段的開工年，非本分段個別開工日。"
       },
-      {"type": "opened", "date": "1891", "precision": "year", "source_ids": ["S0001", "S0013"], "note": "1891年經龜崙嶺至桃仔園。"},
-      {"type": "replaced", "date": "1901-08-25", "precision": "day", "source_ids": ["S0013", "S0008"], "by": ["trunk-north-taipei-taoyuan"]}
+      {
+        "type": "opened",
+        "date": "1891",
+        "precision": "year",
+        "source_ids": [
+          "S0001",
+          "S0013"
+        ],
+        "note": "1891年經龜崙嶺至桃仔園。"
+      },
+      {
+        "type": "replaced",
+        "date": "1901-08-25",
+        "precision": "day",
+        "source_ids": [
+          "S0013",
+          "S0008"
+        ],
+        "by": [
+          "trunk-north-taipei-yingge",
+          "trunk-old-yingge-taoyuan"
+        ]
+      }
     ],
     "dossier_id": "D001"
   },
@@ -138,50 +439,145 @@
     "mode": "rail",
     "line_id": "trunk-qing",
     "names": [
-      {"from": null, "to": null, "name": "清代鐵路（臺北—新竹段）", "source_ids": ["S0001", "S0002"]}
+      {
+        "from": null,
+        "to": null,
+        "name": "清代鐵路（臺北—新竹段）",
+        "source_ids": [
+          "S0001",
+          "S0002"
+        ]
+      }
     ],
     "geometry_ref": "traced/trunk-qing-taoyuan-zhongli.geojson",
     "geometry_grade": "C",
     "geometry_basis": "以臺灣堡圖（明治版，1904，1:20,000）上的鐵路代替。假製二十萬分一圖（1897，1:200,000）的鐵路走向相同，沒有看到大幅改線；是否有小改線，來源說法不一（S0001、S0005）。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
+      {
+        "type": "approved",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0002",
+          "S0011",
+          "S0013"
+        ]
+      },
       {
         "type": "construction_start",
         "date": "1888",
         "precision": "year",
-        "source_ids": ["S0002"],
+        "source_ids": [
+          "S0002"
+        ],
         "claims": [
-          {"date": "1887", "precision": "year", "source_ids": ["S0001", "S0013"], "as_stated": "臺北大稻埕以南的線路也於1887年6月間興築"},
-          {"date": "1888", "precision": "year", "source_ids": ["S0002"], "as_stated": "南下鐵路始建於光緒 14 年（1888）"}
+          {
+            "date": "1887",
+            "precision": "year",
+            "source_ids": [
+              "S0001",
+              "S0013"
+            ],
+            "as_stated": "臺北大稻埕以南的線路也於1887年6月間興築"
+          },
+          {
+            "date": "1888",
+            "precision": "year",
+            "source_ids": [
+              "S0002"
+            ],
+            "as_stated": "南下鐵路始建於光緒 14 年（1888）"
+          }
         ],
         "note": "大稻埕以南整段的開工年，非本分段個別開工日。"
       },
-      {"type": "opened", "date": "1892", "precision": "year", "source_ids": ["S0001", "S0013"], "note": "S0001：「隔年再通至中壢」（承前句1891年）。本段是否改線來源不一：S0001 稱大致沿用清代路線，S0005 表1稱桃仔園、新車間亦採新線；本資料未設 replaced。"}
+      {
+        "type": "opened",
+        "date": "1892",
+        "precision": "year",
+        "source_ids": [
+          "S0001",
+          "S0013"
+        ],
+        "note": "S0001：「隔年再通至中壢」（承前句1891年）。本段是否改線來源不一：S0001 稱大致沿用清代路線，S0005 表1稱桃仔園、新車間亦採新線；本資料未設 replaced。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1935",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "臺北─竹南(雙線) 1927–1935 整段完成年。"
+      },
+      {
+        "type": "electrified",
+        "date": "1978-02-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552",
+          "S0313"
+        ]
+      }
     ],
     "dossier_id": "D001"
   },
   {
-    "id": "trunk-qing-zhongli-yangmei",
+    "id": "trunk-qing-zhongli-puxin",
     "mode": "rail",
     "line_id": "trunk-qing",
     "names": [
-      {"from": null, "to": null, "name": "清代鐵路（臺北—新竹段）", "source_ids": ["S0001", "S0002"]}
+      {
+        "from": null,
+        "to": null,
+        "name": "清代鐵路（臺北—新竹段）",
+        "source_ids": [
+          "S0001",
+          "S0002"
+        ]
+      }
     ],
-    "geometry_ref": "traced/trunk-qing-zhongli-yangmei.geojson",
+    "geometry_ref": "traced/trunk-qing-zhongli-puxin.geojson",
     "geometry_grade": "C",
     "geometry_basis": "以臺灣堡圖（明治版，1904，1:20,000）上的鐵路代替。假製二十萬分一圖（1897，1:200,000）的鐵路走向相同，沒有看到大幅改線；是否有小改線，來源說法不一（S0001、S0005）。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
+      {
+        "type": "approved",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0002",
+          "S0011",
+          "S0013"
+        ]
+      },
       {
         "type": "construction_start",
         "date": "1888",
         "precision": "year",
-        "source_ids": ["S0002"],
+        "source_ids": [
+          "S0002"
+        ],
         "claims": [
-          {"date": "1887", "precision": "year", "source_ids": ["S0001", "S0013"], "as_stated": "臺北大稻埕以南的線路也於1887年6月間興築"},
-          {"date": "1888", "precision": "year", "source_ids": ["S0002"], "as_stated": "南下鐵路始建於光緒 14 年（1888）"}
+          {
+            "date": "1887",
+            "precision": "year",
+            "source_ids": [
+              "S0001",
+              "S0013"
+            ],
+            "as_stated": "臺北大稻埕以南的線路也於1887年6月間興築"
+          },
+          {
+            "date": "1888",
+            "precision": "year",
+            "source_ids": [
+              "S0002"
+            ],
+            "as_stated": "南下鐵路始建於光緒 14 年（1888）"
+          }
         ],
         "note": "大稻埕以南整段的開工年，非本分段個別開工日。"
       },
@@ -189,13 +585,165 @@
         "type": "opened",
         "date": "1893",
         "precision": "year",
-        "source_ids": ["S0001", "S0002", "S0003", "S0004", "S0013"],
+        "source_ids": [
+          "S0001",
+          "S0002",
+          "S0003",
+          "S0004",
+          "S0013"
+        ],
         "claims": [
-          {"date": "1893", "precision": "year", "source_ids": ["S0001", "S0002", "S0003", "S0004", "S0013"], "as_stated": "光緒 19 年（1893）"},
-          {"date": "1894", "precision": "year", "source_ids": ["S0010"], "as_stated": "1894年基隆到新竹段通車"}
+          {
+            "date": "1893",
+            "precision": "year",
+            "source_ids": [
+              "S0001",
+              "S0002",
+              "S0003",
+              "S0004",
+              "S0013"
+            ],
+            "as_stated": "光緒 19 年（1893）"
+          },
+          {
+            "date": "1894",
+            "precision": "year",
+            "source_ids": [
+              "S0010"
+            ],
+            "as_stated": "1894年基隆到新竹段通車"
+          }
         ],
         "note": "S0001 作1893年11月全線竣工。本段是否改線來源不一：S0001 稱大致沿用清代路線，S0005 表1稱桃仔園、新車間亦採新線；本資料未設 replaced。",
         "date_basis": "1893 年有多個來源，包含三篇學術著作與臺鐵公司的沿革表；1894 年只見於一篇報紙專題（S0010），未說明依據。由總負責於 2026-12-24 裁定。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1935",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "臺北─竹南(雙線) 1927–1935 整段完成年。"
+      },
+      {
+        "type": "electrified",
+        "date": "1978-02-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552",
+          "S0313"
+        ]
+      }
+    ],
+    "dossier_id": "D001"
+  },
+  {
+    "id": "trunk-qing-puxin-yangmei",
+    "mode": "rail",
+    "line_id": "trunk-qing",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "清代鐵路（臺北—新竹段）",
+        "source_ids": [
+          "S0001",
+          "S0002"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/trunk-qing-puxin-yangmei.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "以臺灣堡圖（明治版，1904，1:20,000）上的鐵路代替。假製二十萬分一圖（1897，1:200,000）的鐵路走向相同，沒有看到大幅改線；是否有小改線，來源說法不一（S0001、S0005）。",
+    "gauge_mm": 1067,
+    "events": [
+      {
+        "type": "approved",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0002",
+          "S0011",
+          "S0013"
+        ]
+      },
+      {
+        "type": "construction_start",
+        "date": "1888",
+        "precision": "year",
+        "source_ids": [
+          "S0002"
+        ],
+        "claims": [
+          {
+            "date": "1887",
+            "precision": "year",
+            "source_ids": [
+              "S0001",
+              "S0013"
+            ],
+            "as_stated": "臺北大稻埕以南的線路也於1887年6月間興築"
+          },
+          {
+            "date": "1888",
+            "precision": "year",
+            "source_ids": [
+              "S0002"
+            ],
+            "as_stated": "南下鐵路始建於光緒 14 年（1888）"
+          }
+        ],
+        "note": "大稻埕以南整段的開工年，非本分段個別開工日。"
+      },
+      {
+        "type": "opened",
+        "date": "1893",
+        "precision": "year",
+        "source_ids": [
+          "S0001",
+          "S0002",
+          "S0003",
+          "S0004",
+          "S0013"
+        ],
+        "claims": [
+          {
+            "date": "1893",
+            "precision": "year",
+            "source_ids": [
+              "S0001",
+              "S0002",
+              "S0003",
+              "S0004",
+              "S0013"
+            ],
+            "as_stated": "光緒 19 年（1893）"
+          },
+          {
+            "date": "1894",
+            "precision": "year",
+            "source_ids": [
+              "S0010"
+            ],
+            "as_stated": "1894年基隆到新竹段通車"
+          }
+        ],
+        "note": "S0001 作1893年11月全線竣工。本段是否改線來源不一：S0001 稱大致沿用清代路線，S0005 表1稱桃仔園、新車間亦採新線；本資料未設 replaced。",
+        "date_basis": "1893 年有多個來源，包含三篇學術著作與臺鐵公司的沿革表；1894 年只見於一篇報紙專題（S0010），未說明依據。由總負責於 2026-12-24 裁定。"
+      },
+      {
+        "type": "replaced",
+        "date": "1929",
+        "precision": "year",
+        "source_ids": [
+          "S0555",
+          "S0556"
+        ],
+        "by": [
+          "trunk-puxin-zhubei"
+        ],
+        "note": "切點由當年地圖的線形與今日官方路線分開的位置判定，來源沒有寫改線的起訖點。來源只寫湖口一帶改線；楊梅附近同時移位（最遠約 0.7 公里）是依疊圖推定。"
       }
     ],
     "dossier_id": "D001"
@@ -205,22 +753,56 @@
     "mode": "rail",
     "line_id": "trunk-qing",
     "names": [
-      {"from": null, "to": null, "name": "清代鐵路（臺北—新竹段）", "source_ids": ["S0001", "S0002"]}
+      {
+        "from": null,
+        "to": null,
+        "name": "清代鐵路（臺北—新竹段）",
+        "source_ids": [
+          "S0001",
+          "S0002"
+        ]
+      }
     ],
     "geometry_ref": "traced/trunk-qing-yangmei-hsinchu.geojson",
     "geometry_grade": "C",
     "geometry_basis": "楊梅至大湖口以臺灣堡圖（明治版，1904，1:20,000）的鐵路代替；大湖口至鳳山溪採同圖上直下鳳山崎的道路，與假製二十萬分一圖（1897，1:200,000）的鐵路及 S0001 相符；鳳山溪以南採緊鄰鐵路東側的小路，屬推估。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "approved", "date": "1887", "precision": "year", "source_ids": ["S0002", "S0011", "S0013"]},
+      {
+        "type": "approved",
+        "date": "1887",
+        "precision": "year",
+        "source_ids": [
+          "S0002",
+          "S0011",
+          "S0013"
+        ]
+      },
       {
         "type": "construction_start",
         "date": "1888",
         "precision": "year",
-        "source_ids": ["S0002"],
+        "source_ids": [
+          "S0002"
+        ],
         "claims": [
-          {"date": "1887", "precision": "year", "source_ids": ["S0001", "S0013"], "as_stated": "臺北大稻埕以南的線路也於1887年6月間興築"},
-          {"date": "1888", "precision": "year", "source_ids": ["S0002"], "as_stated": "南下鐵路始建於光緒 14 年（1888）"}
+          {
+            "date": "1887",
+            "precision": "year",
+            "source_ids": [
+              "S0001",
+              "S0013"
+            ],
+            "as_stated": "臺北大稻埕以南的線路也於1887年6月間興築"
+          },
+          {
+            "date": "1888",
+            "precision": "year",
+            "source_ids": [
+              "S0002"
+            ],
+            "as_stated": "南下鐵路始建於光緒 14 年（1888）"
+          }
         ],
         "note": "大稻埕以南整段的開工年，非本分段個別開工日。"
       },
@@ -228,15 +810,53 @@
         "type": "opened",
         "date": "1893",
         "precision": "year",
-        "source_ids": ["S0001", "S0002", "S0003", "S0004", "S0013"],
+        "source_ids": [
+          "S0001",
+          "S0002",
+          "S0003",
+          "S0004",
+          "S0013"
+        ],
         "claims": [
-          {"date": "1893", "precision": "year", "source_ids": ["S0001", "S0002", "S0003", "S0004", "S0013"], "as_stated": "光緒 19 年（1893）"},
-          {"date": "1894", "precision": "year", "source_ids": ["S0010"], "as_stated": "1894年基隆到新竹段通車"}
+          {
+            "date": "1893",
+            "precision": "year",
+            "source_ids": [
+              "S0001",
+              "S0002",
+              "S0003",
+              "S0004",
+              "S0013"
+            ],
+            "as_stated": "光緒 19 年（1893）"
+          },
+          {
+            "date": "1894",
+            "precision": "year",
+            "source_ids": [
+              "S0010"
+            ],
+            "as_stated": "1894年基隆到新竹段通車"
+          }
         ],
         "note": "S0001 作1893年11月全線竣工。臺鐵表（S0004）臺北─新竹列建築1888、通車1893。",
         "date_basis": "1893 年有多個來源，包含三篇學術著作與臺鐵公司的沿革表；1894 年只見於一篇報紙專題（S0010），未說明依據。由總負責於 2026-12-24 裁定。"
       },
-      {"type": "replaced", "date": "1902", "precision": "approx", "source_ids": ["S0006", "S0001", "S0005"], "by": ["trunk-north-yangmei-hsinchu"], "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。"}
+      {
+        "type": "replaced",
+        "date": "1902",
+        "precision": "approx",
+        "source_ids": [
+          "S0006",
+          "S0001",
+          "S0005"
+        ],
+        "by": [
+          "trunk-old-yangmei-zhubei",
+          "trunk-north-zhubei-hsinchu"
+        ],
+        "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。"
+      }
     ],
     "dossier_id": "D001"
   },
@@ -245,18 +865,89 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "北部改良線", "source_ids": ["S0005"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
+      {
+        "from": null,
+        "to": "1908",
+        "name": "北部改良線",
+        "source_ids": [
+          "S0005"
+        ]
+      },
+      {
+        "from": "1908",
+        "to": null,
+        "name": "縱貫線",
+        "source_ids": [
+          "S0002",
+          "S0113"
+        ]
+      }
     ],
     "geometry_ref": "traced/trunk-north-keelung-badu.geojson",
     "geometry_grade": "B",
     "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）的鐵路描繪（竹仔寮隧道）。為了與清代線段相接，終點畫到清代八堵票房（舊七堵前站），超過今八堵站約 2 公里。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1896", "precision": "year", "source_ids": ["S0007"], "note": "竹仔寮隧道，1896年5月開工。"},
-      {"type": "opened", "date": "1898-02-13", "precision": "day", "source_ids": ["S0007", "S0002"], "note": "開通儀式當日宣告通車。S0002、S0013 另記隧道1898年2月竣工。"},
-      {"type": "rerouted", "date": "1898-02-13", "precision": "day", "source_ids": ["S0007", "S0002", "S0013"], "replaces": ["trunk-qing-keelung-badu"]},
-      {"type": "double_tracked", "date": "1919", "precision": "approx", "source_ids": ["S0004"], "note": "臺鐵表的基隆—臺北全段雙線完成年（建築1912、通車1919），非本分段個別啟用日。S0007 稱竹仔寮第2代雙線隧道1923年另建，本段雙線完成年可能晚於1919。"}
+      {
+        "type": "construction_start",
+        "date": "1896",
+        "precision": "year",
+        "source_ids": [
+          "S0007"
+        ],
+        "note": "竹仔寮隧道，1896年5月開工。"
+      },
+      {
+        "type": "opened",
+        "date": "1898-02-13",
+        "precision": "day",
+        "source_ids": [
+          "S0007",
+          "S0002"
+        ],
+        "note": "開通儀式當日宣告通車。S0002、S0013 另記隧道1898年2月竣工。"
+      },
+      {
+        "type": "rerouted",
+        "date": "1898-02-13",
+        "precision": "day",
+        "source_ids": [
+          "S0007",
+          "S0002",
+          "S0013"
+        ],
+        "replaces": [
+          "trunk-qing-keelung-badu"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "1919",
+        "precision": "approx",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "臺鐵表的基隆—臺北全段雙線完成年（建築1912、通車1919），非本分段個別啟用日。S0007 稱竹仔寮第2代雙線隧道1923年另建，本段雙線完成年可能晚於1919。"
+      },
+      {
+        "type": "electrified",
+        "date": "1978-02-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552",
+          "S0313"
+        ],
+        "related_dates": [
+          {
+            "label": "第一期工程完成通電",
+            "date": "1978-01-09",
+            "precision": "day",
+            "source_ids": [
+              "S0552"
+            ]
+          }
+        ]
+      }
     ],
     "dossier_id": "D002"
   },
@@ -265,27 +956,87 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "北部改良線", "source_ids": ["S0005"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
+      {
+        "from": null,
+        "to": "1908",
+        "name": "北部改良線",
+        "source_ids": [
+          "S0005"
+        ]
+      },
+      {
+        "from": "1908",
+        "to": null,
+        "name": "縱貫線",
+        "source_ids": [
+          "S0002",
+          "S0113"
+        ]
+      }
     ],
     "geometry_ref": "traced/trunk-north-badu-xizhi.geojson",
     "geometry_grade": "B",
     "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）的鐵路描繪（五堵隧道）。起點為清代八堵票房（舊七堵前站）。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "construction_start", "date": "1899-05-20", "precision": "day", "source_ids": ["S0002"], "note": "五堵隧道開工日。"},
+      {
+        "type": "construction_start",
+        "date": "1899-05-20",
+        "precision": "day",
+        "source_ids": [
+          "S0002"
+        ],
+        "note": "五堵隧道開工日。"
+      },
       {
         "type": "opened",
         "date": "1900",
         "precision": "year",
-        "source_ids": ["S0002"],
+        "source_ids": [
+          "S0002"
+        ],
         "note": "S0002：明治33年7月通車（五堵隧道）。S0013 另記六堵隧道1897年7月竣工、五堵隧道1899年12月竣工。",
         "related_dates": [
-          {"label": "五堵隧道竣工（12月）", "date": "1899", "precision": "year", "source_ids": ["S0013"]}
+          {
+            "label": "五堵隧道竣工（12月）",
+            "date": "1899",
+            "precision": "year",
+            "source_ids": [
+              "S0013"
+            ]
+          }
         ]
       },
-      {"type": "rerouted", "date": "1900", "precision": "year", "source_ids": ["S0002", "S0005"], "replaces": ["trunk-qing-badu-shuifanjiao"]},
-      {"type": "double_tracked", "date": "1919", "precision": "approx", "source_ids": ["S0004"], "note": "臺鐵表的基隆—臺北全段雙線完成年，非本分段個別啟用日。"}
+      {
+        "type": "rerouted",
+        "date": "1900",
+        "precision": "year",
+        "source_ids": [
+          "S0002",
+          "S0005"
+        ],
+        "replaces": [
+          "trunk-qing-badu-shuifanjiao"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "1919",
+        "precision": "approx",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "臺鐵表的基隆—臺北全段雙線完成年，非本分段個別啟用日。"
+      },
+      {
+        "type": "electrified",
+        "date": "1978-02-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552",
+          "S0313"
+        ]
+      }
     ],
     "dossier_id": "D002"
   },
@@ -294,53 +1045,407 @@
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "北部改良線", "source_ids": ["S0005"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
+      {
+        "from": null,
+        "to": "1908",
+        "name": "北部改良線",
+        "source_ids": [
+          "S0005"
+        ]
+      },
+      {
+        "from": "1908",
+        "to": null,
+        "name": "縱貫線",
+        "source_ids": [
+          "S0002",
+          "S0113"
+        ]
+      }
     ],
     "geometry_ref": "traced/trunk-north-xizhi-taipei.geojson",
     "geometry_grade": "B",
     "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）的鐵路描繪。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "opened", "date": "1902", "precision": "approx", "source_ids": ["S0006"], "note": "基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。S0013 另記南港隧道1896年6月竣工。"},
-      {"type": "rerouted", "date": "1902", "precision": "approx", "source_ids": ["S0005", "S0006"], "replaces": ["trunk-qing-shuifanjiao-xikou", "trunk-qing-xikou-dadaocheng"]},
-      {"type": "double_tracked", "date": "1919", "precision": "approx", "source_ids": ["S0004"], "note": "臺鐵表的基隆—臺北全段雙線完成年，非本分段個別啟用日。"}
+      {
+        "type": "opened",
+        "date": "1902",
+        "precision": "approx",
+        "source_ids": [
+          "S0006"
+        ],
+        "note": "基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。S0013 另記南港隧道1896年6月竣工。"
+      },
+      {
+        "type": "rerouted",
+        "date": "1902",
+        "precision": "approx",
+        "source_ids": [
+          "S0005",
+          "S0006"
+        ],
+        "replaces": [
+          "trunk-qing-shuifanjiao-xikou",
+          "trunk-qing-xikou-dadaocheng"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "1919",
+        "precision": "approx",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "臺鐵表的基隆—臺北全段雙線完成年，非本分段個別啟用日。"
+      },
+      {
+        "type": "electrified",
+        "date": "1978-02-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552",
+          "S0313"
+        ]
+      },
+      {
+        "type": "underground",
+        "date": "2008-09-21",
+        "precision": "day",
+        "source_ids": [
+          "S0551",
+          "S0552"
+        ],
+        "note": "南港專案啟用，臺北至南港全部地下化；汐止一帶仍在地面或高架。",
+        "related_dates": [
+          {
+            "label": "臺北車站一帶地下化啟用",
+            "date": "1989-09-02",
+            "precision": "day",
+            "source_ids": [
+              "S0561"
+            ]
+          },
+          {
+            "label": "松山專案南隧道通車典禮",
+            "date": "1992-08-03",
+            "precision": "day",
+            "source_ids": [
+              "S0552"
+            ]
+          }
+        ]
+      }
     ],
     "dossier_id": "D002"
   },
   {
-    "id": "trunk-north-taipei-taoyuan",
+    "id": "trunk-north-taipei-yingge",
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "北部改良線", "source_ids": ["S0005"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
+      {
+        "from": null,
+        "to": "1908",
+        "name": "北部改良線",
+        "source_ids": [
+          "S0005"
+        ]
+      },
+      {
+        "from": "1908",
+        "to": null,
+        "name": "縱貫線",
+        "source_ids": [
+          "S0002",
+          "S0113"
+        ]
+      }
     ],
-    "geometry_ref": "traced/trunk-north-taipei-taoyuan.geojson",
+    "geometry_ref": "traced/trunk-north-taipei-yingge.geojson",
     "geometry_grade": "B",
     "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）的鐵路描繪。鶯歌至桃園與現代路線不同。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "opened", "date": "1901-08-25", "precision": "day", "source_ids": ["S0013", "S0008", "S0009"], "note": "S0009 只寫1901年。經艋舺、枋橋、樹林、山仔腳、鶯歌石至桃仔園。"},
-      {"type": "rerouted", "date": "1901-08-25", "precision": "day", "source_ids": ["S0013", "S0008", "S0003", "S0001"], "replaces": ["trunk-qing-dadaocheng-daleikeng", "trunk-qing-daleikeng-taoyuan"]}
+      {
+        "type": "opened",
+        "date": "1901-08-25",
+        "precision": "day",
+        "source_ids": [
+          "S0013",
+          "S0008",
+          "S0009"
+        ],
+        "note": "S0009 只寫1901年。經艋舺、枋橋、樹林、山仔腳、鶯歌石至桃仔園。"
+      },
+      {
+        "type": "rerouted",
+        "date": "1901-08-25",
+        "precision": "day",
+        "source_ids": [
+          "S0013",
+          "S0008",
+          "S0003",
+          "S0001"
+        ],
+        "replaces": [
+          "trunk-qing-dadaocheng-daleikeng",
+          "trunk-qing-daleikeng-taoyuan"
+        ]
+      },
+      {
+        "type": "double_tracked",
+        "date": "1935",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "臺北─竹南(雙線) 1927–1935 整段完成年。"
+      },
+      {
+        "type": "electrified",
+        "date": "1978-02-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552",
+          "S0313"
+        ]
+      },
+      {
+        "type": "underground",
+        "date": "1999-07-21",
+        "precision": "day",
+        "source_ids": [
+          "S0552"
+        ],
+        "related_dates": [
+          {
+            "label": "臺北—萬華地下化啟用",
+            "date": "1989-09-02",
+            "precision": "day",
+            "source_ids": [
+              "S0561"
+            ]
+          },
+          {
+            "label": "萬華—板橋通車紀念典禮",
+            "date": "1999-07-20",
+            "precision": "day",
+            "source_ids": [
+              "S0565"
+            ]
+          }
+        ],
+        "note": "只有臺北至板橋地下化，板橋以西仍在地面。"
+      }
     ],
     "dossier_id": "D002"
   },
   {
-    "id": "trunk-north-yangmei-hsinchu",
+    "id": "trunk-old-yingge-taoyuan",
     "mode": "rail",
     "line_id": "trunk",
     "names": [
-      {"from": null, "to": "1908", "name": "北部改良線", "source_ids": ["S0005"]},
-      {"from": "1908", "to": null, "name": "縱貫線", "source_ids": ["S0002", "S0113"]}
+      {
+        "from": null,
+        "to": "1908",
+        "name": "北部改良線",
+        "source_ids": [
+          "S0005"
+        ]
+      },
+      {
+        "from": "1908",
+        "to": null,
+        "name": "縱貫線",
+        "source_ids": [
+          "S0002",
+          "S0113"
+        ]
+      }
     ],
-    "geometry_ref": "traced/trunk-north-yangmei-hsinchu.geojson",
+    "geometry_ref": "traced/trunk-old-yingge-taoyuan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）的鐵路描繪。鶯歌至桃園與現代路線不同。",
+    "gauge_mm": 1067,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1901-08-25",
+        "precision": "day",
+        "source_ids": [
+          "S0013",
+          "S0008",
+          "S0009"
+        ],
+        "note": "S0009 只寫1901年。經艋舺、枋橋、樹林、山仔腳、鶯歌石至桃仔園。"
+      },
+      {
+        "type": "rerouted",
+        "date": "1901-08-25",
+        "precision": "day",
+        "source_ids": [
+          "S0013",
+          "S0008",
+          "S0003",
+          "S0001"
+        ],
+        "replaces": [
+          "trunk-qing-dadaocheng-daleikeng",
+          "trunk-qing-daleikeng-taoyuan"
+        ]
+      },
+      {
+        "type": "replaced",
+        "date": "1922",
+        "precision": "year",
+        "source_ids": [
+          "S0557"
+        ],
+        "by": [
+          "trunk-yingge-taoyuan"
+        ],
+        "note": "切點由當年地圖的線形與今日官方路線分開的位置判定，來源沒有寫改線的起訖點。"
+      }
+    ],
+    "dossier_id": "D002"
+  },
+  {
+    "id": "trunk-old-yangmei-zhubei",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {
+        "from": null,
+        "to": "1908",
+        "name": "北部改良線",
+        "source_ids": [
+          "S0005"
+        ]
+      },
+      {
+        "from": "1908",
+        "to": null,
+        "name": "縱貫線",
+        "source_ids": [
+          "S0002",
+          "S0113"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/trunk-old-yangmei-zhubei.geojson",
     "geometry_grade": "B",
     "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）的鐵路描繪（經大湖口）。與現代路線不同，最遠相距約 4.8 公里。",
     "gauge_mm": 1067,
     "events": [
-      {"type": "opened", "date": "1902", "precision": "approx", "source_ids": ["S0006"], "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。"},
-      {"type": "rerouted", "date": "1902", "precision": "approx", "source_ids": ["S0006", "S0001", "S0005"], "replaces": ["trunk-qing-yangmei-hsinchu"], "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。"}
+      {
+        "type": "opened",
+        "date": "1902",
+        "precision": "approx",
+        "source_ids": [
+          "S0006"
+        ],
+        "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。"
+      },
+      {
+        "type": "rerouted",
+        "date": "1902",
+        "precision": "approx",
+        "source_ids": [
+          "S0006",
+          "S0001",
+          "S0005"
+        ],
+        "replaces": [
+          "trunk-qing-yangmei-hsinchu"
+        ],
+        "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。"
+      },
+      {
+        "type": "replaced",
+        "date": "1929",
+        "precision": "year",
+        "source_ids": [
+          "S0555",
+          "S0556"
+        ],
+        "by": [
+          "trunk-puxin-zhubei"
+        ],
+        "note": "切點由當年地圖的線形與今日官方路線分開的位置判定，來源沒有寫改線的起訖點。"
+      }
+    ],
+    "dossier_id": "D002"
+  },
+  {
+    "id": "trunk-north-zhubei-hsinchu",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {
+        "from": null,
+        "to": "1908",
+        "name": "北部改良線",
+        "source_ids": [
+          "S0005"
+        ]
+      },
+      {
+        "from": "1908",
+        "to": null,
+        "name": "縱貫線",
+        "source_ids": [
+          "S0002",
+          "S0113"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/trunk-north-zhubei-hsinchu.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣堡圖（明治版，1904，1:20,000）的鐵路描繪（經大湖口）。與現代路線不同，最遠相距約 4.8 公里。",
+    "gauge_mm": 1067,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1902",
+        "precision": "approx",
+        "source_ids": [
+          "S0006"
+        ],
+        "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。"
+      },
+      {
+        "type": "rerouted",
+        "date": "1902",
+        "precision": "approx",
+        "source_ids": [
+          "S0006",
+          "S0001",
+          "S0005"
+        ],
+        "replaces": [
+          "trunk-qing-yangmei-hsinchu"
+        ],
+        "note": "1902 為基隆—新竹改良線整體完工年度，本分段個別啟用日查無資料。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1935",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "臺北─竹南(雙線) 1927–1935 整段完成年。"
+      },
+      {
+        "type": "electrified",
+        "date": "1978-02-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552",
+          "S0313"
+        ]
+      }
     ],
     "dossier_id": "D002"
   }

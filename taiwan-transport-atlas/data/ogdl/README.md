@@ -12,7 +12,8 @@
 | `hsr-lines.geojson` | 已產生 | 高鐵，56 筆，南港至左營，WGS84。來源與下方「鐵路線」相同的七份地形圖，圖層 `HSRrdL` |
 | `metro-lines.geojson` | 已產生 | 捷運路線，413 筆，WGS84。含聯絡線、機廠線、貓空纜車與興建中的桃園綠線（`STATUS` 為 1），使用時要篩選；沒有淡海、安坑與高雄輕軌 |
 | `metro-stations.geojson` | 已產生 | 捷運車站與出入口標記，804 筆，WGS84 |
-| `trunk-south-*.geojson`、`coast-*.geojson` | 已產生 | 7 個沿線未見改線的線段，由 `etl/cut_lines.py` 從 `tra-lines.geojson` 切出（A 級） |
+| `tra-gaps.geojson` | 已產生 | 補足 `tra-lines.geojson` 的 193 筆：各年度圖的 `TunnelL`（隧道）圖層中的鐵路隧道，以及兩個新版漏畫鐵路的圖幅（95182SE、95174NW）的 108 年版。由 `etl/fill_gaps.py` 產生 |
+| 其餘 `<線段 id>.geojson` | 已產生 | 由 `etl/cut_lines.py` 從 `tra-lines.geojson` 與 `tra-gaps.geojson` 切出，頂點都是官方圖資原值 |
 | `basemap.geojson` | 已產生 | 網頁底圖：現代海岸線（本島，簡化到約 100 公尺）與 16 個現代地名，由 `etl/build_basemap.py` 產生 |
 
 ## 來源：海岸線
@@ -80,6 +81,8 @@ python3 -I taiwan-transport-atlas/etl/convert_topo.py taiwan-transport-atlas/dat
 
 ```bash
 python3 -I taiwan-transport-atlas/etl/convert_topo.py --layer HSRrdL taiwan-transport-atlas/data/ogdl/hsr-lines.geojson 115-1=<zip> …（同上）
+python3 -I taiwan-transport-atlas/etl/fill_gaps.py taiwan-transport-atlas/data/ogdl/tra-gaps.geojson 115=<115-1 的 zip> 114-2=<zip> …（同上，115 年第 1 期寫成 115）
+python3 -I taiwan-transport-atlas/etl/cut_lines.py taiwan-transport-atlas/data/ogdl
 ```
 
 ## 來源：捷運

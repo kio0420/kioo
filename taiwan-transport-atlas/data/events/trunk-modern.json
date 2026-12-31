@@ -1,0 +1,291 @@
+[
+  {
+    "id": "trunk-yingge-taoyuan",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {
+        "from": "1922",
+        "to": null,
+        "name": "縱貫線",
+        "source_ids": [
+          "S0002",
+          "S0113"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1922",
+        "precision": "year",
+        "source_ids": [
+          "S0557"
+        ],
+        "note": "S0557：大正十一年（1922）五月先完成斜坡坡度改良為百分之一。實際範圍是鶯歌至桃園間的改良段，只取代 原縱貫線的一部分，改線起訖點與長度查無可引用的資料。"
+      },
+      {
+        "type": "rerouted",
+        "date": "1922",
+        "precision": "year",
+        "source_ids": [
+          "S0557"
+        ],
+        "replaces": [
+          "trunk-old-yingge-taoyuan"
+        ],
+        "note": "只取代鶯歌至桃園間的一部分。S0557 另記 1925 年著手茶山隧道附近改良工程、次年竣工，範圍不明，未另拆線段。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1929",
+        "precision": "year",
+        "source_ids": [
+          "S0557"
+        ],
+        "note": "S0557：1929 年 5 月至 11 月完成鶯歌－桃園間雙軌工程。"
+      },
+      {
+        "type": "electrified",
+        "date": "1978-02-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552",
+          "S0313"
+        ],
+        "note": "基隆至竹南電化通車。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "trunk-puxin-zhubei",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {
+        "from": "1929",
+        "to": null,
+        "name": "縱貫線",
+        "source_ids": [
+          "S0002",
+          "S0113"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1929",
+        "precision": "year",
+        "source_ids": [
+          "S0555",
+          "S0556"
+        ],
+        "note": "S0555 記湖口車站由大湖口遷到下北勢，S0556 記展開改線工程、車站遷到新湖口。月日查無可引用的來源。改線的實際起訖點（楊梅至新竹間的哪一段）查無可引用的資料。"
+      },
+      {
+        "type": "rerouted",
+        "date": "1929",
+        "precision": "year",
+        "source_ids": [
+          "S0555",
+          "S0556"
+        ],
+        "replaces": [
+          "trunk-qing-puxin-yangmei",
+          "trunk-old-yangmei-zhubei"
+        ],
+        "note": "只取代 原縱貫線中經大湖口的一段；其餘部分沿用。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1935",
+        "precision": "year",
+        "source_ids": [
+          "S0004"
+        ],
+        "note": "臺鐵沿革表臺北─竹南(雙線) 1927–1935，取整段完成年，非本段個別啟用日。"
+      },
+      {
+        "type": "electrified",
+        "date": "1978-02-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552",
+          "S0313"
+        ],
+        "note": "基隆至竹南電化通車。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "trunk-xiangshan-zhunan",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {
+        "from": "1928",
+        "to": null,
+        "name": "縱貫線",
+        "source_ids": [
+          "S0002",
+          "S0113"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1928",
+        "precision": "year",
+        "source_ids": [
+          "S0558",
+          "S0559"
+        ],
+        "note": "香山至竹南間改走崎頂海邊。來源寫的是改道與隧道興建年份，沒有寫通車日。"
+      },
+      {
+        "type": "rerouted",
+        "date": "1928",
+        "precision": "year",
+        "source_ids": [
+          "S0558",
+          "S0559"
+        ],
+        "replaces": [
+          "trunk-old-xiangshan-zhonggang"
+        ],
+        "note": "只取代 原縱貫線的香山至中港（今竹南）段。1970 年代電氣化時崎頂一帶又向西移、舊隧道停用（S0559 作 1973、S0560 作 1975），屬小改線，未拆段。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1931",
+        "precision": "year",
+        "source_ids": [
+          "S0558"
+        ],
+        "note": "S0558：香山至竹南間於昭和6（1931）年擴建為雙軌。臺鐵沿革表臺北─竹南(雙線) 1927–1935 為整段起訖年。"
+      },
+      {
+        "type": "electrified",
+        "date": "1978-02-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552",
+          "S0313"
+        ],
+        "note": "基隆至竹南電化通車。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "trunk-sanyi-fengyuan",
+    "mode": "rail",
+    "line_id": "trunk",
+    "names": [
+      {
+        "from": "1998",
+        "to": null,
+        "name": "臺中線（新山線）",
+        "source_ids": [
+          "S0554"
+        ]
+      }
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1993",
+        "precision": "year",
+        "source_ids": [
+          "S0553"
+        ],
+        "claims": [
+          {
+            "date": "1987",
+            "precision": "year",
+            "source_ids": [
+              "S0004"
+            ],
+            "as_stated": "三義─后里(雙線) 建築年份1987"
+          },
+          {
+            "date": "1993",
+            "precision": "year",
+            "source_ids": [
+              "S0553"
+            ],
+            "as_stated": "新山線雙軌工程於1993年開始興建"
+          }
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1998-09-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552"
+        ],
+        "claims": [
+          {
+            "date": "1998-09-23",
+            "precision": "day",
+            "source_ids": [
+              "S0554"
+            ],
+            "as_stated": "於民國87（1998）年9月23日完工通車"
+          },
+          {
+            "date": "1998-09-24",
+            "precision": "day",
+            "source_ids": [
+              "S0552"
+            ],
+            "as_stated": "87.09.24 山線切換新線作業完成，山線雙軌通車。"
+          }
+        ],
+        "note": "三義至豐原。含后里至豐原的后豐隧道與新大甲溪橋（S0554）。"
+      },
+      {
+        "type": "rerouted",
+        "date": "1998-09-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552"
+        ],
+        "replaces": [
+          "trunk-south-sanchahe-huludun"
+        ],
+        "note": "S0554：原線在雙軌化工程中大多改線。"
+      },
+      {
+        "type": "double_tracked",
+        "date": "1998-09-24",
+        "precision": "day",
+        "source_ids": [
+          "S0552"
+        ]
+      }
+    ],
+    "dossier_id": null
+  }
+]

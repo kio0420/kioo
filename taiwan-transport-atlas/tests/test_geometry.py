@@ -11,13 +11,15 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 PUBLISHED = re.findall(r"'\.\./data/events/([a-z-]+)\.json'", (DATA.parent / "web/data.ts").read_text(encoding="utf-8"))
 SEGMENTS = [s for n in PUBLISHED for s in json.loads((DATA / f"events/{n}.json").read_text(encoding="utf-8"))]
 QING = ["keelung-badu", "badu-shuifanjiao", "shuifanjiao-xikou", "xikou-dadaocheng", "dadaocheng-daleikeng",
-        "daleikeng-taoyuan", "taoyuan-zhongli", "zhongli-yangmei", "yangmei-hsinchu"]
+        "daleikeng-taoyuan", "taoyuan-zhongli", "zhongli-puxin", "puxin-yangmei", "yangmei-hsinchu"]
 CHAINS = {
     "清代": [f"trunk-qing-{s}" for s in QING],
     "1908 縱貫線": [
-        "trunk-north-keelung-badu", "trunk-north-badu-xizhi", "trunk-north-xizhi-taipei", "trunk-north-taipei-taoyuan",
-        "trunk-qing-taoyuan-zhongli", "trunk-qing-zhongli-yangmei", "trunk-north-yangmei-hsinchu",
-        "trunk-south-hsinchu-zhonggang", "trunk-south-zhonggang-miaoli", "trunk-south-miaoli-sanchahe",
+        "trunk-north-keelung-badu", "trunk-north-badu-xizhi", "trunk-north-xizhi-taipei", "trunk-north-taipei-yingge",
+        "trunk-old-yingge-taoyuan",
+        "trunk-qing-taoyuan-zhongli", "trunk-qing-zhongli-puxin", "trunk-qing-puxin-yangmei",
+        "trunk-old-yangmei-zhubei", "trunk-north-zhubei-hsinchu",
+        "trunk-south-hsinchu-xiangshan", "trunk-old-xiangshan-zhonggang", "trunk-south-zhonggang-miaoli", "trunk-south-miaoli-sanchahe",
         "trunk-south-sanchahe-huludun", "-trunk-south-changhua-huludun", "-trunk-south-douliu-changhua",
         "-trunk-south-chiayi-douliu", "-trunk-south-shinei-chiayi", "-trunk-south-tainan-shinei", "-trunk-south-takao-tainan"],
     "海線": ["coast-zhunan-qingshui", "coast-qingshui-zhuifen", "coast-zhuifen-changhua"],
