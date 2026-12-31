@@ -114,7 +114,7 @@ export const UNITS: UnitDef[] = [
   { id: 'JX', name: '錦西守軍', hq: 'JX', node: 'JX', paper: 3, morale: 0.9, ammo: 1.5, food: 6, fort: 1.5 }, // C-ST-044
   { id: 'CC', name: '長春守軍', hq: 'CC', node: 'CC', paper: 10, morale: 0.75, ammo: 0.8, food: 2, fort: 1.5 }, // C-ST-020～024
   { id: 'HB', name: '華北部隊', hq: 'HB', node: 'TG', paper: 5, morale: 0.9, ammo: 2, food: 9, fort: 1 }, // C-ST-044；塘沽 5 萬：C-PJ-020
-  // 徐蚌（17.4 節）
+  // 徐蚌（17.5 節）
   { id: 'X2', name: '第2兵團', hq: 'XZZ', node: 'XZ', paper: 12, morale: 0.9, ammo: 3, food: 9, fort: 1.5 }, // 三兵團約 25 萬：C-HH-059；分配是設定值
   { id: 'X13', name: '第13兵團', hq: 'XZZ', node: 'XZ', paper: 8, morale: 0.85, ammo: 2.5, food: 9, fort: 1.5 },
   { id: 'X16', name: '第16兵團', hq: 'XZZ', node: 'XZ', paper: 5, morale: 0.85, ammo: 2, food: 9, fort: 1.5 }, // C-HH-064、C-HH-065
@@ -123,7 +123,7 @@ export const UNITS: UnitDef[] = [
   { id: 'X9', name: '第9綏靖區與第44軍', hq: 'X9', node: 'HZ', paper: 3, morale: 0.85, ammo: 1.5, food: 6, fort: 1 },
   { id: 'X6', name: '第6、第8兵團', hq: 'X6', node: 'BB', paper: 8, morale: 0.85, ammo: 2, food: 9, fort: 1.5 },
   { id: 'X12', name: '第12兵團', hq: 'X12', node: 'FY', paper: 12, morale: 0.9, ammo: 2.5, food: 6, fort: 1, appears: 19 }, // C-HH-057、C-HH-056
-  // 平津（17.4 節）
+  // 平津（17.5 節）
   { id: 'BP', name: '北平守軍', hq: 'HB', node: 'BP', paper: 20, morale: 0.85, ammo: 3, food: 9, fort: 1.5 }, // C-PJ-061、C-PJ-062
   { id: 'B35', name: '第35軍', hq: 'HB', node: 'BP', paper: 2, morale: 0.9, ammo: 2, food: 6, fort: 1 }, // C-PJ-071
   { id: 'ZJK', name: '第11兵團', hq: 'ZJK', node: 'ZJK', paper: 5.4, morale: 0.85, ammo: 2, food: 6, fort: 1.5 }, // C-PJ-012
@@ -131,7 +131,7 @@ export const UNITS: UnitDef[] = [
   { id: 'TS', name: '唐山守軍', hq: 'TS', node: 'TS', paper: 4, morale: 0.85, ammo: 2, food: 6, fort: 1 },
 ];
 
-/** 補給線切斷的回合（之後糧不再補、彈藥不再補）。徐蚌與平津改看是否被圍（RULES 19.4）。 */
+/** 補給線切斷的回合（之後糧不再補、彈藥不再補）。徐蚌與平津改看是否被圍（RULES 19.5）。 */
 export const CUT_FROM: Partial<Record<NodeId, number>> = { CC: 1, YX: 2, XC: 6, JZ: 6 };
 /** 機場：halfFrom 起空運減半，closedFrom 起封鎖（C-TL-019、C-TL-020、C-PJ-092） */
 export const AIRFIELDS: Record<NodeId, { halfFrom?: number; closedFrom?: number }> = {

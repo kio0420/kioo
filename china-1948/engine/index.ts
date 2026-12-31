@@ -1,6 +1,7 @@
 // 1948 抉擇 引擎的對外介面。介面層只能匯入這個檔案。
 // 真實狀態放在私有欄位 #ref，回傳給介面的一律是複本，而且只有玩家看得到的欄位。
 import { Referee, turnDates, lastTurn, CIVIL, type ArchiveReport, type Claims, type OrderInput } from './core/game.ts';
+import names from '../research/names.json' with { type: 'json' };
 import { CONCERNS, EDGES, HQS, FIELD_HQ, NODES, THEATRES, THEATRE_START, TUNING, type NodeId, type TheatreId, type Tuning } from './core/scenario.ts';
 
 export type { NodeId, OrderInput, TheatreId, Tuning };
@@ -19,7 +20,8 @@ export type HuntChannel = '統帥部作戰部門' | '剿總參謀部門' | '東�
 /** 地圖、指揮系統與職責考量：這些是規則書寫明的公開資訊，不是真實狀態 */
 export const MAP = {
   theatres: Object.entries(THEATRES).map(([id, t]) => ({ id: id as TheatreId, ...t, starts: THEATRE_START[id as TheatreId] })),
-  nodes: Object.entries(NODES).map(([id, n]) => ({ id, ...n })),
+  /** alt 是中共方不同的寫法（research/names.json），地圖上並列 */
+  nodes: Object.entries(NODES).map(([id, n]) => ({ id, ...n, alt: names.places.find((p) => p.id === id)?.prc.find((x) => !names.places.find((p) => p.id === id)?.roc.includes(x)) ?? null })),
   edges: EDGES.map(([a, b, rail]) => ({ a, b, rail })),
   commands: [...HQS, FIELD_HQ].map((h) => ({ id: h.id, name: h.name, theatre: h.theatre, parent: h.parent, commander: h.commander?.name ?? null, offmap: !!h.offmap })),
   concerns: CONCERNS.map((c) => ({ ...c, sources: [...c.sources] })),

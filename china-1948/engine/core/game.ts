@@ -159,7 +159,7 @@ export class Referee {
 
   enemyAt(n: NodeId): [number, Mode] { return forceAt(this.s.forces, this.s.turnDamage, n); }
   private besieged(n: NodeId): boolean { const [e, m] = this.enemyAt(n); return e > 0 && (m === 's' || m === 'f' || m === 'a'); }
-  /** 補給線斷了沒：東北照第 3 節的時間表，徐蚌與平津看是否被圍（19.4） */
+  /** 補給線斷了沒：東北照第 3 節的時間表，徐蚌與平津看是否被圍（19.5） */
   private isCut(n: NodeId, t: number): boolean {
     const cut = CUT_FROM[n];
     if (cut && t >= cut) return true;
@@ -272,7 +272,7 @@ export class Referee {
   airdrop(n: NodeId, points: number, what: 'ammo' | 'food'): string {
     const name = this.node(n);
     const t = this.s.turn;
-    if (this.theatreOf(n) === SNOW.theatre && t >= SNOW.from && t <= SNOW.to) return this.note(`空投 ${name}：大雪，飛機停飛`); // 19.4，不扣點數
+    if (this.theatreOf(n) === SNOW.theatre && t >= SNOW.from && t <= SNOW.to) return this.note(`空投 ${name}：大雪，飛機停飛`); // 19.5，不扣點數
     this.spendAir(points);
     const u = this.unitAt(n);
     if (!u) return this.note(`空投 ${name}：沒有守軍可接收`);
@@ -462,7 +462,7 @@ export class Referee {
     s.vp = this.tuning.attention; s.air = this.tuning.airPoints; s.civilMeasure = false; s.touched = [];
     s.notices = s.pendingNotices.filter((n) => n.turn === s.turn).map((n) => n.text);
     s.pendingNotices = s.pendingNotices.filter((n) => n.turn !== s.turn);
-    // 17.5：有戰事的報告先送，沒事的報告排後面
+    // 17.3：有戰事的報告先送，沒事的報告排後面
     const q = (r: ArchiveReport) => (s.quiet.includes(r.id) ? 1 : 0);
     const ready = s.queue.filter((r) => r.arrives_turn <= s.turn).sort((a, b) => q(a) - q(b) || a.arrives_turn - b.arrives_turn || a.sent_turn - b.sent_turn);
     s.inbox = ready.slice(0, 6);
@@ -513,7 +513,7 @@ export class Referee {
         if (!m.route.length) { const host = this.hostFor(u); if (host) this.merge(u, host); continue; }
       }
       let steps = 2;
-      // 19.5 突圍：從被圍的節點出發，要先打出去；打不出去就留在原地
+      // 19.4 突圍：從被圍的節點出發，要先打出去；打不出去就留在原地
       if (m.route.length && this.besieged(u.node) && !this.breakOut(u)) continue;
       if (u.lost) continue;
       while (steps > 0 && m.route.length) {
@@ -562,7 +562,7 @@ export class Referee {
     }
   }
 
-  /** 19.5 突圍：照 9.1 進攻結算，戰力比到 1 才打得出去，打出去也用掉這一回合的移動力的一半 */
+  /** 19.4 突圍：照 9.1 進攻結算，戰力比到 1 才打得出去；打出去後，離開有敵軍的節點這回合只走得了一個節點 */
   private breakOut(u: Unit): boolean {
     const [e] = this.enemyAt(u.node);
     const use = 0.5;
@@ -693,7 +693,7 @@ export class Referee {
     return null;
   }
 
-  /** 第 5 節：每個有通訊的指揮部寫一份報告。17.5：沒事的指揮部三回合寫一次；新報告取代還沒送到的舊報告。 */
+  /** 第 5 節：每個有通訊的指揮部寫一份報告。17.3：沒事的指揮部三回合寫一次；新報告取代還沒送到的舊報告。 */
   private writeReports(t: number): void {
     const s = this.s;
     for (const h of Object.values(s.hqs)) {
@@ -752,7 +752,7 @@ export class Referee {
         id: `R-T${String(t).padStart(2, '0')}-${h.id}`, from: h.name, sent_turn: t, arrives_turn: t + h.delay - direct,
         claims, text, bias, truth_ref: `state@turn${t}`, fictional: true,
       };
-      // 17.5：同一指揮部的舊報告已經過了送達回合還在排隊，就由新報告取代
+      // 17.3：同一指揮部的舊報告已經過了送達回合還在排隊，就由新報告取代
       const stale = s.queue.filter((r) => r.from === h.name && r.arrives_turn <= t);
       s.superseded.push(...stale.map((r) => r.id));
       s.queue = s.queue.filter((r) => !stale.includes(r));

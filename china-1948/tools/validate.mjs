@@ -9,7 +9,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 export const loadSchema = (name) => readJson(join(ROOT, 'schema', `${name}.schema.json`));
 export const loadResearch = () =>
-  readdirSync(join(ROOT, 'research')).filter((f) => f.endsWith('.json')).sort()
+  readdirSync(join(ROOT, 'research')).filter((f) => f.endsWith('.json') && f !== 'names.json').sort() // names.json 是對照表，由 engine/tests/names.test.ts 檢查
     .map((f) => ({ file: `research/${f}`, data: readJson(join(ROOT, 'research', f)) }));
 
 const EXCERPT_MAX = 80; // 原文短摘只能是片段，不能整段抄
