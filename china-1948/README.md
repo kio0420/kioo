@@ -2,7 +2,7 @@
 
 1948 年秋，東北、徐蚌、平津同時告急。玩家坐在南京的統帥部，手上是一疊戰報，但不是每一張都是真的。規格見 [SPEC.md](SPEC.md)。
 
-目前做到 M0 的 T04：規則書、史料、資料檢查，以及照規則書跑的雙狀態引擎。還沒有介面。
+M0（東北 50 天）已完成：規則書 v0.3、史料、資料檢查、雙狀態引擎與平衡審查。還沒有介面。
 
 | 路徑 | 內容 |
 |---|---|
@@ -13,7 +13,9 @@
 | `tools/validate.mjs` | CI 用的史料檢查，缺立場欄位就失敗 |
 | `engine/index.ts` | 引擎對外介面（T04）。介面層只能匯入這個檔案，拿到的只有玩家看得到的東西 |
 | `engine/core/` | 裁判：真實狀態、戰報失真、查證、命令執行、戰鬥。只有 `engine/index.ts` 能匯入 |
-| `engine/tests/` | 介面讀不到真實狀態、相同種子相同結果、戰報符合 schema 等測試 |
+| `engine/tests/` | 介面讀不到真實狀態、相同種子相同結果、戰報符合 schema、平衡等測試 |
+| `engine/tools/sim.ts` | 四種玩法各跑多局，比較查證與越級的效果（T05，`node china-1948/engine/tools/sim.ts 300`） |
+| `docs/REVIEW-T05.md` | T05 審查紀錄 |
 
 ```ts
 import { Game } from './engine/index.ts';

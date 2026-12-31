@@ -6,7 +6,7 @@ import {
   round2, situationLevel, type Band, type Bias, type Mode,
 } from './rules.ts';
 import {
-  AIRFIELD, BLOCK_SIZE, CUT_FROM, EDGES, ENEMY_PLAN, ENEMY_RESERVE, FIELD_HQ, HQS, LAST_TURN, NODES, UNITS, type HqDef, type NodeId,
+  AIRFIELD, BLOCK_SIZE, CUT_FROM, EDGES, ENEMY_PLAN, ENEMY_RESERVE, FIELD_HQ, HQS, LAST_TURN, NODES, TUNING, UNITS, type HqDef, type NodeId, type Tuning,
 } from './scenario.ts';
 
 export type Claims = {
@@ -24,7 +24,7 @@ type Unit = {
   ammo: number; ammoMax: number; food: number; fort: number; lost: boolean; lostTurn: number;
   lostActual: number; ammoOut: boolean; air: boolean; turnLoss: number; ammoUsed: number; combat: Mode | null; attacked: boolean;
 };
-type Hq = HqDef & { inspect: number; direct: number };
+type Hq = HqDef & { inspect: number; direct: number; base: number };
 type Move = { order: string; unit: string; route: NodeId[]; attack: NodeId | null; sea: number; startTurn: number; feint: boolean };
 export type OrderKind = 'move' | 'attack' | 'hold' | 'sea' | 'airlift';
 export type OrderInput = { unit: string; kind: OrderKind; to?: NodeId; amount?: number; direct?: boolean };
@@ -51,7 +51,7 @@ export type Truth = {
   hist: Record<number, Record<string, { ammo: number; loss: number; node: NodeId }>>;
   enemySnap: Record<number, Partial<Record<NodeId, number>>>; ownSnap: Record<number, NodeId[]>;
   snapshots: Snapshot[]; notices: string[]; pendingNotices: { turn: number; text: string }[];
-  vp: number; air: number; hunt: { channel: string; turns: number } | null; markers: { node: NodeId; label: string }[];
+  vp: number; air: number; touched: string[]; hunt: { channel: string; turns: number } | null; markers: { node: NodeId; label: string }[];
 };
 
 const NEIGHBORS: Record<string, { to: NodeId; rail: boolean }[]> = {};
@@ -90,7 +90,10 @@ export class Referee {
   s: Truth;
   rng: Rng;
 
-  constructor(seed: number) {
+  tuning: Tuning;
+
+  constructor(seed: number, tuning: Tuning = TUNING) {
+    this.tuning = tuning;
     this.rng = makeRng(seed);
     const units: Record<string, Unit> = {};
     const kByHq: Record<string, number> = {};
@@ -102,13 +105,13 @@ export class Referee {
       };
     }
     const hqs: Record<string, Hq> = {};
-    for (const h of HQS) hqs[h.id] = { ...h, inspect: 0, direct: 0 };
+    for (const h of HQS) { const trust = tuning.trust[h.id] ?? h.trust; hqs[h.id] = { ...h, trust, base: trust, inspect: 0, direct: 0 }; }
     this.s = {
       seed, turn: 1, units, hqs, leak: leakOf(this.rng.d20()), C: 1, inflation: 1, civil: 1, civilIdle: 0, civilMeasure: false,
       enemyDamage: {}, blocks: {}, reserve: ENEMY_RESERVE, jzDelay: false, jxReinforced: false, jzLostTurn: 0,
       queue: [], reports: [], delivered: [], inbox: [], orders: [], pending: [], moves: [], seq: 0,
       hist: {}, enemySnap: { 0: {} }, ownSnap: { 0: Object.values(units).map((u) => u.node) }, snapshots: [], notices: [], pendingNotices: [],
-      vp: 3, air: 6, hunt: null, markers: [],
+      vp: tuning.attention, air: tuning.airPoints, touched: [], hunt: null, markers: [],
     };
   }
 
@@ -183,7 +186,7 @@ export class Referee {
   inspect(hq: string): string {
     this.spendVp(2);
     const h = this.s.hqs[hq];
-    h.inspect = 2; h.trust = clamp01(h.trust - 0.1);
+    h.inspect = 2; h.trust = clamp01(h.trust - 0.1); this.s.touched.push(hq);
     const units = this.alive().filter((u) => u.hq === hq);
     const actual = units.reduce((a, u) => a + u.actual, 0);
     const paper = units.reduce((a, u) => a + u.paper, 0);
@@ -205,7 +208,7 @@ export class Referee {
   directLine(hq: string): string {
     this.spendVp(1);
     this.s.hqs[hq].direct = 2;
-    this.s.hqs.SY.trust = clamp01(this.s.hqs.SY.trust - 0.05);
+    this.s.hqs.SY.trust = clamp01(this.s.hqs.SY.trust - 0.05); this.s.touched.push('SY');
     return this.note(`${this.s.hqs[hq].name}改直報兩回合`);
   }
 
@@ -261,6 +264,7 @@ export class Referee {
     const s = this.s;
     const u = s.units[o.unit];
     if (!u || u.lost) throw new Error(`沒有這個部隊：${o.unit}`);
+    this.spendVp(this.tuning.orderCost);
     const id = `O-${String(++s.seq).padStart(2, '0')}`;
     const viaChain = !o.direct && u.hq !== 'SY' && u.hq !== 'HB';
     if (viaChain) s.pending.push({ ...o, id, judgeTurn: s.turn + 1 });
@@ -301,7 +305,7 @@ export class Referee {
     const claimed: Band = band === '完整' ? band : this.rng.d20() >= 11 ? '完整' : band;
     let leaked = false;
     if (amount >= 3 && o.kind !== 'hold') leaked = this.rng.d20() <= 20 * s.leak.p;
-    if (leap) { sy.trust = clamp01(sy.trust - 0.15); s.C = round2(s.C - 0.1); }
+    if (leap) { sy.trust = clamp01(sy.trust - 0.15); s.C = round2(s.C - 0.1); s.touched.push('SY'); }
     const desc = `${hq.name}：${o.kind}${o.to ? ' → ' + NODES[o.to].name : ''}${o.amount ? ` ${o.amount} 萬` : ''}${leap ? '（越級）' : ''}`;
     s.orders.push({ id: o.id, turn: s.turn, desc, E: round2(E), band, claimed, leaked, trust, feasibility: F, supply, friction: round2(friction), d20, hq: u.hq, reported: false });
     if (band === '拖延' || o.kind === 'hold') return;
@@ -330,7 +334,8 @@ export class Referee {
     u.actual -= amount; u.paper -= d.paper; u.ammo -= d.ammo; u.ammoMax -= d.ammoMax;
     if (u.hq === 'SY') {
       d.hq = 'XJ';
-      s.hqs.XJ ??= { ...FIELD_HQ, inspect: 0, direct: 0 };
+      const trust = this.tuning.trust.XJ ?? FIELD_HQ.trust;
+      s.hqs.XJ ??= { ...FIELD_HQ, trust, base: trust, inspect: 0, direct: 0 };
     }
     s.units[id] = d;
     return d;
@@ -359,7 +364,11 @@ export class Referee {
     this.enemyReacts(t);
     this.snapshot(t);
     this.writeReports(t);
-    for (const h of Object.values(s.hqs)) { if (h.inspect) h.inspect--; if (h.direct) h.direct--; }
+    for (const h of Object.values(s.hqs)) {
+      if (h.inspect) h.inspect--;
+      if (h.direct) h.direct--;
+      if (!s.touched.includes(h.id)) h.trust = round2(Math.min(h.base, h.trust + this.tuning.trustRecovery)); // 越級的傷害會慢慢好，指揮體系完整度 C 不會
+    }
     for (const u of Object.values(s.units)) { u.air = false; u.turnLoss = 0; u.ammoUsed = 0; u.combat = null; u.attacked = false; }
     s.turn = t + 1;
     this.beginTurn();
@@ -367,7 +376,7 @@ export class Referee {
 
   beginTurn(): void {
     const s = this.s;
-    s.vp = 3; s.air = 6; s.civilMeasure = false;
+    s.vp = this.tuning.attention; s.air = this.tuning.airPoints; s.civilMeasure = false; s.touched = [];
     s.notices = s.pendingNotices.filter((n) => n.turn === s.turn).map((n) => n.text);
     s.pendingNotices = s.pendingNotices.filter((n) => n.turn !== s.turn);
     const ready = s.queue.filter((r) => r.arrives_turn <= s.turn).sort((a, b) => a.arrives_turn - b.arrives_turn || a.sent_turn - b.sent_turn);
