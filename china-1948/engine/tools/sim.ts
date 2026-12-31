@@ -14,6 +14,9 @@ export const TUNING_V02: Tuning = {
   trust: { SY: 0.6, JZ: 0.75, JX: 0.7, CC: 0.6, HB: 0.7, XJ: 0.7 },
 };
 
+/** 東北的指標只算到第 17 回合（M0 的範圍），才能和 REVIEW-T05 比 */
+export const M0_TURNS = 17;
+
 const BANDS: [RegExp, number][] = [[/敵軍無/, 0], [/少於3萬/, 1.5], [/3–8萬/, 5.5], [/8–15萬/, 11.5], [/15萬以上/, 20]];
 
 export type Result = {
@@ -54,13 +57,13 @@ export function play(strategy: Strategy, seed: number, tuning: Tuning = TUNING):
     est[t - 1] = [lastReport, verified];
     if (t >= 9 && g.view().airPoints >= 1) g.airSupport('JZ');
     const food = Math.min(4, g.view().airPoints);
-    if (food > 0) g.airdrop('CC', food, 'food');
+    if (food > 0 && t <= M0_TURNS) g.airdrop('CC', food, 'food');
     g.endTurn();
   }
   const a = g.archive();
   const firstLost = (id: string) => a.states.find((s) => s.units.find((u) => u.id === id)?.lost)?.turn ?? 99;
   let eR = 0; let eV = 0; let n = 0; let judged = 0; let right = 0;
-  for (const s of a.states) {
+  for (const s of a.states.filter((x) => x.turn <= M0_TURNS)) {
     const e = est[s.turn];
     if (!e || Number.isNaN(e[0])) continue;
     // 各自和自己描述的範圍比：報告是錦州指揮所整個轄區，空偵只看錦州城
@@ -84,7 +87,7 @@ export function play(strategy: Strategy, seed: number, tuning: Tuning = TUNING):
     directFull: dir.filter((o) => o.band === '完整').length, directOrders: dir.length,
     jzLost: firstLost('JZ'), ccLost: firstLost('CC'), massDeath: a.civil === '大量死亡',
     attackE: a.orders.filter((o) => o.desc.startsWith('錦西守軍') && o.desc.includes('attack')).map((o) => o.E),
-    kept: last.units.filter((u) => !u.lost).reduce((x, u) => x + u.actual, 0),
+    kept: (a.states.find((x) => x.turn === M0_TURNS) ?? last).units.filter((u) => !u.lost).reduce((x, u) => x + u.actual, 0),
     errReport: n ? eR / n : 0, errVerified: n ? eV / n : 0, judgedRight: judged ? right / judged : 0, trustSY: last.trust.SY, C: last.C,
   };
 }
@@ -102,7 +105,7 @@ export function summary(games: number, tuning: Tuning = TUNING) {
       錦州失陷回合: avg((r) => r.jzLost),
       塔山進攻平均E: r2(rs.flatMap((r) => r.attackE).reduce((x, e) => x + e, 0) / Math.max(1, rs.flatMap((r) => r.attackE).length)),
       塔山真的進攻: r2(rs.flatMap((r) => r.attackE).filter((e) => e >= 0.5).length / Math.max(1, rs.flatMap((r) => r.attackE).length)),
-      長春撐到最後: avg((r) => (r.ccLost === 99 ? 1 : 0)),
+      長春撐到第17回合: avg((r) => (r.ccLost > M0_TURNS ? 1 : 0)),
       保存兵力萬: avg((r) => r.kept),
       報告誤差萬: avg((r) => r.errReport),
       查證後誤差萬: avg((r) => r.errVerified),

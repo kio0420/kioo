@@ -2,7 +2,7 @@
 
 1948 年秋，東北、徐蚌、平津同時告急。玩家坐在南京的統帥部，手上是一疊戰報，但不是每一張都是真的。規格見 [SPEC.md](SPEC.md)。
 
-M0（東北 50 天）已完成：規則書 v0.3、史料、資料檢查、雙狀態引擎與平衡審查。還沒有介面。
+M0（東北 50 天）與 M1（三個戰場、48 回合）已完成：規則書 v0.4、三個戰場的史料、將領執行模型、只用情報的敵方、戰報文字 120 則，以及戰報桌與手擺地圖的網頁（`index.html`）。
 
 | 路徑 | 內容 |
 |---|---|
@@ -16,6 +16,10 @@ M0（東北 50 天）已完成：規則書 v0.3、史料、資料檢查、雙狀
 | `engine/tests/` | 介面讀不到真實狀態、相同種子相同結果、戰報符合 schema、平衡等測試 |
 | `engine/tools/sim.ts` | 四種玩法各跑多局，比較查證與越級的效果（T05，`node china-1948/engine/tools/sim.ts 300`） |
 | `docs/REVIEW-T05.md` | T05 審查紀錄 |
+| `docs/REVIEW-M1.md` | M1 驗收紀錄：沒下令時的走向與史實對照 |
+| `research/names.json` | 兩岸名稱對照（T06） |
+| `content/report-texts.json` | 虛構戰報的文字範本 120 則（T10） |
+| `index.html`、`web/` | 戰報桌與手擺地圖（T09） |
 
 ```ts
 import { Game } from './engine/index.ts';
@@ -23,7 +27,7 @@ const g = new Game(1948);           // 種子決定吃空缺、洩密程度與�
 g.ledger('JZ');                      // 查證：聯勤帳目
 g.order({ unit: 'SY', kind: 'move', to: 'HS', amount: 8 });
 const view = g.endTurn();            // 下一回合收到的戰報在 view.inbox
-// 17 回合結束後 g.archive() 才打得開真實檔案
+// 48 回合結束後 g.archive() 才打得開真實檔案
 ```
 
 推演中的戰報全部是虛構的。史料裡關於洩密的說法一律寫成「某來源主張」，不裁定任何真實人物。
