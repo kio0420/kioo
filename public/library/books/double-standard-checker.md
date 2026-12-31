@@ -1,6 +1,6 @@
 # 雙標檢查器：設計書
 
-> 建議位置：`kioo` 的 `double-standard/`，與十二向度並列，可互相連結
+> 建議位置：直接併入 `kioo` 既有的「十二向度」程式碼庫（入口 `double-standard.html`、邏輯 `src/double-standard/`、題庫 `data/double-standard-pairs.json`）
 > 用途：交給 Claude Code 分階段實作
 > 原則：成品不含 AI 或 LLM。題目、計分與說明全部公開。
 > 模型分工：Opus 規劃並總負責，雜務交給 Sonnet 與 Haiku 子代理，見第 9 節
@@ -135,12 +135,15 @@
 
 ---
 
-## 7. 技術
+## 7. 技術（併入「十二向度」程式碼庫）
 
-- Vite 與 TypeScript，沿用 `kioo` 現有的建置與測試方式。
-- `core/` 只放抽題與計分，不碰畫面。
-- 題庫為 `data/pairs.json`，CI 檢查對稱性與欄位。
-- 十二向度的結果頁可加一個連結，但兩個測驗**不交換資料**。
+本專案不另起獨立 repo 或獨立建置管線，直接併入 `kioo` 既有的「十二向度」Vite + TypeScript 程式碼庫：
+
+- **入口頁**：於根目錄新增 `double-standard.html`，加入 `vite.config.ts` 的 `pages` 清單，共用全站 CSP meta 與打包設定。
+- **核心邏輯**：`src/double-standard/` 只放抽題與計分，不碰畫面；單元測試直接納入根目錄 `npm test`（Vitest）。
+- **共用測驗元件與樣式**：直接複用 `src/ui/` 既有模組（`layout.ts`、`dom.ts`、`share-card.ts`、`download.ts` 等）與 `src/styles.css`、`src/axes-ui.css` 的設計變數，只新增雙標揭曉頁專屬元件。
+- **題庫與檢查**：題庫放在 `data/double-standard-pairs.json`，掛進 `scripts/` 既有資料驗證腳本，由 CI 檢查對稱性與欄位。
+- **隱私與狀態隔離**：在十二向度結果頁（`result.html`）與雙標結果頁之間互相連結導流，但**不改動 `src/engine/`、不交換作答資料、不共用 `localStorage` key**。
 
 ---
 
@@ -151,7 +154,7 @@
 | 編號 | 任務 | 負責 | 完成條件 |
 |---|---|---|---|
 | T01 | 題目撰寫規範與 12 對範本 | **Opus 必做** | 每對說明為何兩個主角可以互換 |
-| T02 | 建目錄、schema、CI | Haiku | CI 通過 |
+| T02 | 接入 `kioo`（`double-standard.html`、`src/double-standard/`、schema、`vite.config.ts`） | Haiku | `npm test` 與 CI 通過，不影響十二向度既有測試 |
 | T03 | 抽題與排序 | Sonnet | 間隔、數量、種子重現都有測試 |
 | T04 | 計分 | Sonnet | 跳題、全同、全反、題數不足都有測試 |
 | T05 | 依範本擴充到 48 對、對照 12 對、填充 24 題 | Sonnet | 通過 schema |
@@ -164,12 +167,12 @@ T07 的虛擬作答者是亂數規則：完全一致但會飄移、輕微偏袒�
 
 | 編號 | 任務 | 負責 | 完成條件 |
 |---|---|---|---|
-| T08 | 作答頁 | Sonnet | 鍵盤與手機可用，可返回上一題 |
+| T08 | 作答頁（複用 `src/ui/` 版面與測驗樣式） | Sonnet | 鍵盤與手機可用，可返回上一題 |
 | T09 | 揭曉頁與文案 | **Opus 必做文案**，Sonnet 實作 | 找三位朋友試玩，沒有人覺得被罵 |
-| T10 | 結果卡與分享 | Sonnet | 網址還原不出答案 |
+| T10 | 結果卡與分享（複用 `share-card.ts`／`download.ts`） | Sonnet | 網址還原不出答案，並加上與十二向度互連入口 |
 | T11 | 方法說明頁 | Sonnet 初稿，**Opus 審查** | 清楚寫出限制 |
 | T12 | 錯字、用語、無障礙檢查 | Haiku | 清單清空 |
-| T13 | 站台總覽、README 與冒煙測試 | Haiku | 全站測試通過 |
+| T13 | 站台總覽（`src/ui/sites.ts`）、README 與冒煙測試 | Haiku | 全站測試通過 |
 
 ---
 
@@ -296,9 +299,10 @@ Opus 每次派工都要寫清楚下列五項，缺一項就不派：
 # 工作規則（double-standard）
 - 先讀 SPEC.md、docs/DECISIONS.md、docs/PROGRESS.md。
 - 你是總負責。標「Opus 必做」的自己做，其餘依第 9 節派工。
+- 直接沿用 kioo 的 Vite/TS 建置與 src/ui/ 共用元件，不得改動十二向度既有引擎（src/engine/）。
 - 配對的兩個版本只能有主角不同，由程式從 template 產生，禁止手寫兩份。
 - 不得加入真實人物的發言或真實新聞事件。
-- 答案不得離開瀏覽器，也不得放進網址。
+- 答案不得離開瀏覽器，也不得放進網址，且不得與十二向度共用 localStorage key 或交換資料。
 - 沒有經過我確認的題目不得上線。
 ```
 
