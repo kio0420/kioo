@@ -26,8 +26,10 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -38,7 +40,31 @@ ARCHIVE = "tbp-daily"  # the artifact tbp-daily.yml uploads
 PATH_RE = re.compile(
     r"^(?:index\.json|\d{4}-\d{2}-\d{2}/(?:summary\.json|routes\.parquet|segments\.parquet|dwell\.parquet|weather\.json))$"
 )
+WEB_PATH_RE = re.compile(r"^(?:index\.json|\d{4}-\d{2}-\d{2}/(?:summary\.json|weather\.json))$")
 DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+PERIOD_ORDER = ("am", "noon", "pm")
+WEB_COLUMNS = [
+    "date",
+    "kind",
+    "city",
+    "period",
+    "buses",
+    "arrivals",
+    "mean_min",
+    "wait_min",
+    "bunched_pct",
+    "posted_ratio",
+    "gap_pct",
+    "eta5_mae_s",
+    "p50_kmh",
+    "p10_kmh",
+    "rain_mm",
+    "wet_hours",
+    "temp_c",
+    "day_rain_mm",
+    "day_temp_min",
+    "day_temp_max",
+]
 
 
 def is_new(history: dict[str, object], archive: dict[str, object] | None) -> bool:
@@ -50,6 +76,165 @@ def is_new(history: dict[str, object], archive: dict[str, object] | None) -> boo
 
 def kept_days(out: Path) -> set[str]:
     return {p.name for p in out.iterdir() if p.is_dir() and DAY_RE.match(p.name)}
+
+
+def _index_rows(cols: list[str], rows: list[list[Any]]) -> dict[tuple[str, str], dict[str, Any]]:
+    out: dict[tuple[str, str], dict[str, Any]] = {}
+    for r in rows:
+        item = dict(zip(cols, r, strict=False))
+        city, period = item.get("city"), item.get("period")
+        if isinstance(city, str) and isinstance(period, str):
+            out[(city, period)] = item
+    return out
+
+
+def build_web_payload(archive_dir: Path) -> dict[str, Any]:
+    """Build a compact analysis/daily-weather.json payload from a daily archive directory."""
+    days: list[str] = []
+    rows: list[list[Any]] = []
+    periods_meta: dict[str, str] = {
+        "am": "早上 07:00–09:30",
+        "noon": "中午 12:00–13:00",
+        "pm": "傍晚 17:00–19:30",
+    }
+    generated_at = ""
+    source = day_weather.SOURCE
+    idx_file = archive_dir / "index.json"
+    if idx_file.is_file():
+        try:
+            idx = json.loads(idx_file.read_text(encoding="utf-8"))
+            if isinstance(idx, dict) and isinstance(idx.get("updated_at"), str):
+                generated_at = idx["updated_at"]
+        except (OSError, ValueError):
+            pass
+
+    for day_name in sorted(kept_days(archive_dir)):
+        sum_file = archive_dir / day_name / "summary.json"
+        if not sum_file.is_file():
+            continue
+        try:
+            s = json.loads(sum_file.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(s, dict) or s.get("version") != 1:
+            continue
+        days.append(day_name)
+        if isinstance(s.get("periods"), dict) and s["periods"]:
+            periods_meta = {str(k): str(v) for k, v in s["periods"].items()}
+        if not generated_at and isinstance(s.get("generated_at"), str):
+            generated_at = s["generated_at"]
+
+        cols = s.get("columns") or {}
+        cov = _index_rows(cols.get("coverage") or [], s.get("coverage") or [])
+        hw = _index_rows(cols.get("headway") or [], s.get("headway") or [])
+        spd = _index_rows(cols.get("speed") or [], s.get("speed") or [])
+        eta5: dict[tuple[str, str], dict[str, Any]] = {}
+        eta_cols = cols.get("eta") or []
+        for r in s.get("eta") or []:
+            item = dict(zip(eta_cols, r, strict=False))
+            if (
+                item.get("h") == 5
+                and isinstance(item.get("city"), str)
+                and isinstance(item.get("period"), str)
+            ):
+                eta5[(item["city"], item["period"])] = item
+
+        weather_cities: dict[str, Any] = {}
+        w_file = archive_dir / day_name / "weather.json"
+        if w_file.is_file():
+            try:
+                w = json.loads(w_file.read_text(encoding="utf-8"))
+                if isinstance(w, dict) and isinstance(w.get("cities"), dict):
+                    weather_cities = w["cities"]
+                    if isinstance(w.get("source"), str) and w["source"]:
+                        source = w["source"]
+            except (OSError, ValueError):
+                pass
+
+        kind = str(s.get("kind") or "")
+        cities = sorted({c for c, _ in (*cov, *hw, *spd, *eta5)})
+        for city in cities:
+            wc = weather_cities.get(city) if isinstance(weather_cities.get(city), dict) else {}
+            w_periods = wc.get("periods") if isinstance(wc.get("periods"), dict) else {}
+            hourly = wc.get("hourly") if isinstance(wc.get("hourly"), list) else []
+            temps = [
+                float(h[1])
+                for h in hourly
+                if isinstance(h, list) and len(h) > 1 and isinstance(h[1], int | float)
+            ]
+            day_t_min = round(min(temps), 1) if temps else None
+            day_t_max = round(max(temps), 1) if temps else None
+            day_rain = wc.get("rain_mm")
+
+            for period in PERIOD_ORDER:
+                key = (city, period)
+                if key not in cov and key not in hw and key not in spd and key not in eta5:
+                    continue
+                c_row = cov.get(key, {})
+                h_row = hw.get(key, {})
+                s_row = spd.get(key, {})
+                e_row = eta5.get(key, {})
+                wp = w_periods.get(period) if isinstance(w_periods.get(period), dict) else {}
+                rows.append(
+                    [
+                        day_name,
+                        kind,
+                        city,
+                        period,
+                        c_row.get("buses"),
+                        c_row.get("arrivals"),
+                        h_row.get("mean_min"),
+                        h_row.get("wait_min"),
+                        h_row.get("bunched_pct"),
+                        h_row.get("posted_ratio"),
+                        h_row.get("gap_pct"),
+                        e_row.get("mae_s"),
+                        s_row.get("p50_kmh"),
+                        s_row.get("p10_kmh"),
+                        wp.get("rain_mm"),
+                        wp.get("wet_hours"),
+                        wp.get("temp_c"),
+                        day_rain,
+                        day_t_min,
+                        day_t_max,
+                    ]
+                )
+
+    return {
+        "version": 1,
+        "generated_at": generated_at,
+        "source": source,
+        "wet_mm": day_weather.WET_MM,
+        "periods": periods_meta,
+        "days": days,
+        "columns": WEB_COLUMNS,
+        "rows": rows,
+    }
+
+
+def write_web_payload(archive_dir: Path, out_file: Path) -> dict[str, Any]:
+    payload = build_web_payload(archive_dir)
+    if not payload["days"]:
+        raise ValueError(f"no daily summaries found in {archive_dir}")
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_file.with_suffix(out_file.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    tmp.replace(out_file)
+    print(f"daily-weather: {len(payload['days'])} days, {len(payload['rows'])} rows -> {out_file}")
+    return payload
+
+
+def fetch_web(repo: str, out_file: Path) -> bool:
+    """Download the newest main tbp-daily artifact (JSONs only) and export daily-weather.json."""
+    art = a.newest(a.usable(a.list_artifacts(repo, ARCHIVE)), ARCHIVE)
+    if art is None:
+        print("no tbp-daily artifact on main yet; committed copy stays")
+        return False
+    with tempfile.TemporaryDirectory(prefix="tbp-daily-") as tmp:
+        dest = Path(tmp)
+        a.download(repo, art, dest, flat_re=WEB_PATH_RE)
+        write_web_payload(dest, out_file)
+    return True
 
 
 def add_weather(out: Path, get: day_weather.Get | None = None) -> tuple[int, list[str]]:
@@ -80,9 +265,18 @@ def main() -> None:
     p.add_argument("--lake", default="data/lake")
     p.add_argument("--out", required=True)
     p.add_argument("--only-if-new", action="store_true")
+    p.add_argument("--fetch-web", action="store_true")
+    p.add_argument("--export-web", default="")
     args = p.parse_args()
-    repo = os.environ["GITHUB_REPOSITORY"]
     out = Path(args.out)
+
+    if args.export_web:
+        write_web_payload(Path(args.export_web), out)
+        return
+    repo = os.environ["GITHUB_REPOSITORY"]
+    if args.fetch_web:
+        fetch_web(repo, out)
+        return
 
     hist = a.newest(a.usable(a.list_artifacts(repo, a.HISTORY)), a.HISTORY)
     if hist is None:

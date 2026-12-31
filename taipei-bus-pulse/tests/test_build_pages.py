@@ -157,6 +157,7 @@ def test_main_build_has_everything_the_beta_has(bp: ModuleType, tmp_path: Path) 
         assert (main / "analysis" / name).is_file()
     assert (main / "analysis" / "headway.json").is_file()
     assert (main / "analysis" / "trip-range.json").is_file()
+    assert (main / "analysis" / "daily-weather.json").is_file()
     assert (main / "stats-data" / "stats.json").is_file()
     assert (main / "stats-data-sample" / "stats.json").is_file()
 

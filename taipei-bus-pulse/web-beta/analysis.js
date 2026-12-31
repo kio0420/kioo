@@ -490,6 +490,210 @@ async function drawSummary(meta) {
   el.hidden = false;
 }
 
+// ------------------------------------------------------------------ 每日摘要與天氣 (tbp-daily)
+const DW_METRICS = [
+  { key: "p50_kmh", label: "車速中位數", unit: " km/h", fmt: (v) => (v == null ? "—" : `${Number(v).toFixed(1)}`) },
+  { key: "wait_min", label: "平均等車", unit: " 分", fmt: (v) => (v == null ? "—" : `${Number(v).toFixed(1)}`) },
+  { key: "bunched_pct", label: "串車比例", unit: "%", fmt: (v) => (v == null ? "—" : `${Number(v).toFixed(1)}`) },
+  { key: "eta5_mae_s", label: "5 分預估誤差", unit: " 秒", fmt: (v) => (v == null ? "—" : `${Math.round(v)}`) },
+];
+
+function dailyWeatherChart(rows, metric) {
+  if (!rows.length) return `<p class="empty">這個篩選條件目前沒有資料</p>`;
+  const W = 720;
+  const H = 250;
+  const L = 46;
+  const R = 48;
+  const T = 18;
+  const B = 32;
+  const plotW = W - L - R;
+  const plotH = H - T - B;
+  const n = rows.length;
+  const stepX = plotW / Math.max(1, n);
+  const cx = (i) => L + stepX * (i + 0.5);
+
+  const mVals = rows.map((r) => r[metric.key]).filter((v) => v != null);
+  const mMinRaw = mVals.length ? Math.min(...mVals) : 0;
+  const mMaxRaw = mVals.length ? Math.max(...mVals) : 10;
+  const mPad = Math.max(1, (mMaxRaw - mMinRaw) * 0.18);
+  const mLo = Math.max(0, Math.floor((mMinRaw - mPad) * 10) / 10);
+  const mHi = Math.ceil((mMaxRaw + mPad) * 10) / 10 || 10;
+  const ym = (v) => T + plotH * (1 - (v - mLo) / Math.max(0.1, mHi - mLo));
+
+  const tVals = rows.map((r) => r.temp_c).filter((v) => v != null);
+  const tLo = tVals.length ? Math.floor(Math.min(...tVals) - 2) : 10;
+  const tHi = tVals.length ? Math.ceil(Math.max(...tVals) + 2) : 30;
+  const yt = (v) => T + plotH * (1 - (v - tLo) / Math.max(1, tHi - tLo));
+
+  const maxRain = Math.max(2, ...rows.map((r) => r.rain_mm ?? 0));
+  const rainH = (mm) => (plotH * 0.45 * Math.max(0, mm)) / maxRain;
+
+  let out = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="每日${esc(metric.label)}與降雨量、氣溫趨勢圖">`;
+
+  // Weekend background columns
+  rows.forEach((r, i) => {
+    if (r.kind === "weekend") {
+      out += `<rect class="wknd" x="${(L + stepX * i).toFixed(1)}" y="${T}" width="${stepX.toFixed(1)}" height="${plotH}"></rect>`;
+    }
+  });
+
+  // Horizontal grid + left/right axes
+  for (let k = 0; k <= 4; k++) {
+    const frac = k / 4;
+    const y = T + plotH * (1 - frac);
+    const mv = mLo + (mHi - mLo) * frac;
+    const tv = tLo + (tHi - tLo) * frac;
+    out += `<line class="gridline" x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"></line>`;
+    out += `<text x="${L - 5}" y="${(y + 4).toFixed(1)}" text-anchor="end">${mv.toFixed(metric.key === "eta5_mae_s" ? 0 : 1)}</text>`;
+    if (tVals.length) {
+      out += `<text class="ax-t" x="${W - R + 5}" y="${(y + 4).toFixed(1)}" text-anchor="start">${tv.toFixed(0)}°</text>`;
+    }
+  }
+
+  // Rainfall bars
+  const bw = Math.max(4, Math.min(18, stepX * 0.56));
+  rows.forEach((r, i) => {
+    if (r.rain_mm != null && r.rain_mm > 0) {
+      const h = Math.max(2, rainH(r.rain_mm));
+      const x = cx(i) - bw / 2;
+      const y = T + plotH - h;
+      out += `<rect class="b-rain" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2"><title>${esc(r.date)} 降雨 ${r.rain_mm} mm</title></rect>`;
+      if (r.rain_mm >= 0.5) {
+        out += `<text class="ax-r" x="${cx(i).toFixed(1)}" y="${Math.max(T + 10, y - 3).toFixed(1)}" text-anchor="middle">${r.rain_mm}</text>`;
+      }
+    }
+  });
+
+  // Temperature line (dashed orange)
+  const tempPath = rows
+    .map((r, i) => (r.temp_c == null ? null : `${cx(i).toFixed(1)},${yt(r.temp_c).toFixed(1)}`))
+    .reduce((acc, pt) => {
+      if (!pt) return { d: acc.d, open: false };
+      return { d: `${acc.d}${acc.open ? "L" : "M"}${pt}`, open: true };
+    }, { d: "", open: false }).d;
+  if (tempPath) out += `<path class="ln-temp" d="${tempPath}"></path>`;
+
+  // Metric line (solid accent)
+  const metricPath = rows
+    .map((r, i) => (r[metric.key] == null ? null : `${cx(i).toFixed(1)},${ym(r[metric.key]).toFixed(1)}`))
+    .reduce((acc, pt) => {
+      if (!pt) return { d: acc.d, open: false };
+      return { d: `${acc.d}${acc.open ? "L" : "M"}${pt}`, open: true };
+    }, { d: "", open: false }).d;
+  if (metricPath) out += `<path class="ln" d="${metricPath}"></path>`;
+
+  // Dots + tooltips
+  rows.forEach((r, i) => {
+    const tip = `${r.date}（${KIND[r.kind] ?? r.kind}）｜${metric.label}：${metric.fmt(r[metric.key])}${metric.unit}｜降雨：${r.rain_mm == null ? "—" : `${r.rain_mm} mm`}｜氣溫：${r.temp_c == null ? "—" : `${r.temp_c}°C`}`;
+    if (r.temp_c != null) {
+      out += `<circle class="pt-temp" cx="${cx(i).toFixed(1)}" cy="${yt(r.temp_c).toFixed(1)}" r="2.5"><title>${esc(tip)}</title></circle>`;
+    }
+    if (r[metric.key] != null) {
+      out += `<circle class="pt-metric" cx="${cx(i).toFixed(1)}" cy="${ym(r[metric.key]).toFixed(1)}" r="3.2"><title>${esc(tip)}</title></circle>`;
+    }
+  });
+
+  // X axis date labels
+  const labelEvery = Math.max(1, Math.ceil(n / 12));
+  rows.forEach((r, i) => {
+    if (i % labelEvery === 0 || i === n - 1) {
+      out += `<text x="${cx(i).toFixed(1)}" y="${H - 10}" text-anchor="middle">${esc(r.date.slice(5))}</text>`;
+    }
+  });
+
+  return `${out}</svg>`;
+}
+
+function drawDailyWeather(d) {
+  const rowsAll = objs(d.columns, d.rows);
+  if (!rowsAll.length) {
+    $("dw-rule").textContent = "目前還沒有每日摘要資料。";
+    return;
+  }
+  const wetMm = d.wet_mm ?? 0.1;
+  const days = d.days ?? [];
+  $("dw-rule").textContent =
+    `長期保存 ${days[0] ?? ""} 到 ${days.at(-1) ?? ""}，共 ${days.length} 天的公車摘要（來自 tbp-daily 封存，不受兩週滾動歷史限制）。` +
+    `天氣來源：${d.source ?? "Open-Meteo 歷史預報"}；時段雨量 ≥ ${wetMm} mm 視為有雨。`;
+
+  const cities = ["TPE", "NTPC"].filter((c) => rowsAll.some((r) => r.city === c));
+  const periods = ["am", "noon", "pm"].filter((p) => rowsAll.some((r) => r.period === p));
+  let curCity = cities[0] ?? "TPE";
+  let curPeriod = periods[0] ?? "am";
+  let curMetric = DW_METRICS[0];
+
+  const avg = (list) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : null);
+  const render = () => {
+    const sub = rowsAll
+      .filter((r) => r.city === curCity && r.period === curPeriod)
+      .sort((a, b) => a.date.localeCompare(b.date));
+    const wkday = sub.filter((r) => r.kind === "weekday").length;
+    const wknd = sub.filter((r) => r.kind === "weekend").length;
+    const wet = sub.filter((r) => r.rain_mm != null && r.rain_mm >= wetMm && r[curMetric.key] != null);
+    const dry = sub.filter((r) => r.rain_mm != null && r.rain_mm < wetMm && r[curMetric.key] != null);
+    const wetAvg = avg(wet.map((r) => r[curMetric.key]));
+    const dryAvg = avg(dry.map((r) => r[curMetric.key]));
+    const temps = sub.map((r) => r.temp_c).filter((v) => v != null);
+    const rains = sub.filter((r) => r.rain_mm != null);
+    const maxRainRow = rains.reduce((best, r) => (!best || r.rain_mm > best.rain_mm ? r : best), null);
+
+    const fmtAvg = (v) => (v == null ? "—" : `${curMetric.fmt(v)}${curMetric.unit}`);
+    $("dw-kpis").innerHTML =
+      `<div class="kpi"><div class="k">已保存天數</div><div class="v">${sub.length} <small>天</small></div><div class="s">平日 ${wkday} 天、假日 ${wknd} 天</div></div>` +
+      `<div class="kpi"><div class="k">有雨時段 ${esc(curMetric.label)}</div><div class="v">${esc(fmtAvg(wetAvg))}</div><div class="s">${wet.length} 個有雨時段（≥ ${wetMm} mm）</div></div>` +
+      `<div class="kpi"><div class="k">無雨時段 ${esc(curMetric.label)}</div><div class="v">${esc(fmtAvg(dryAvg))}</div><div class="s">${dry.length} 個無雨時段</div></div>` +
+      `<div class="kpi"><div class="k">時段氣溫／最高雨量</div><div class="v">${temps.length ? `${Math.min(...temps).toFixed(1)}–${Math.max(...temps).toFixed(1)} <small>°C</small>` : "—"}</div><div class="s">${maxRainRow && maxRainRow.rain_mm > 0 ? `最高時段雨量 ${maxRainRow.rain_mm} mm（${esc(maxRainRow.date.slice(5))}）` : "目前這批日子此時段無明顯降雨"}</div></div>`;
+
+    $("dw-chart-cap").textContent = `${CITY[curCity] ?? curCity} · ${d.periods?.[curPeriod] ?? PERIOD[curPeriod] ?? curPeriod} · ${curMetric.label}與降雨量、氣溫`;
+    $("dw-leg-metric").textContent = `${curMetric.label}（${curMetric.unit.trim()}）`;
+    $("dw-chart").innerHTML = dailyWeatherChart(sub, curMetric);
+
+    const tblRows = [...sub].reverse().map((r) => {
+      const wetFlag = r.rain_mm != null && r.rain_mm >= wetMm;
+      const dayTemp =
+        r.day_temp_min != null && r.day_temp_max != null
+          ? `${Number(r.day_temp_min).toFixed(1)}–${Number(r.day_temp_max).toFixed(1)}°C`
+          : "—";
+      return [
+        { html: `${esc(r.date)}${r.kind === "weekend" ? '<span class="dw-badge">假</span>' : ""}` },
+        { text: r.rain_mm == null ? "—" : `${Number(r.rain_mm).toFixed(1)} mm`, cls: wetFlag ? "dw-wet" : "" },
+        r.day_rain_mm == null ? "—" : `${Number(r.day_rain_mm).toFixed(1)} mm`,
+        r.temp_c == null ? "—" : `${Number(r.temp_c).toFixed(1)}°C`,
+        dayTemp,
+        r.p50_kmh == null ? "—" : `${Number(r.p50_kmh).toFixed(1)}`,
+        r.wait_min == null ? "—" : `${Number(r.wait_min).toFixed(1)} 分`,
+        pct(r.bunched_pct),
+        sec(r.eta5_mae_s),
+        num(r.buses),
+      ];
+    });
+    $("dw-table").innerHTML = table(
+      ["日期", "時段雨量", "全天雨量", "時段氣溫", "全天氣溫", "車速 (km/h)", "平均等車", "串車", "5 分預估誤差", "在線車輛"],
+      tblRows,
+      { numeric: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+    );
+  };
+
+  const wire = (el, items, current, onPick) => {
+    el.innerHTML = items
+      .map(([val, text]) => `<button type="button" data-v="${esc(val)}" aria-pressed="${val === current}">${esc(text)}</button>`)
+      .join("");
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-v]");
+      if (!b) return;
+      for (const x of el.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+      onPick(b.dataset.v);
+      render();
+    });
+  };
+  wire($("dw-city"), cities.map((c) => [c, CITY[c] ?? c]), curCity, (v) => { curCity = v; });
+  wire($("dw-period"), periods.map((p) => [p, PERIOD[p] ?? p]), curPeriod, (v) => { curPeriod = v; });
+  wire($("dw-metric"), DW_METRICS.map((m) => [m.key, m.label]), curMetric.key, (v) => {
+    curMetric = DW_METRICS.find((m) => m.key === v) ?? DW_METRICS[0];
+  });
+  render();
+}
+
 // ------------------------------------------------------------------ main
 async function main() {
   const tasks = [
@@ -500,6 +704,7 @@ async function main() {
       drawHeadway(d);
       drawWait(d);
     }],
+    ["daily-weather.json", drawDailyWeather],
     ["trip-range.json", () => {}], // only for 路線健檢
   ];
   const files = {};
@@ -510,7 +715,7 @@ async function main() {
       try {
         const d = await load(name);
         files[name] = d;
-        meta ??= d;
+        if (name !== "daily-weather.json") meta ??= d;
         draw(d);
       } catch (err) {
         errors.push(err.message);
