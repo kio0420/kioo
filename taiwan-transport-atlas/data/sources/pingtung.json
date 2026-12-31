@@ -168,5 +168,25 @@
     "url": "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2001.008.0081.0054",
     "accessed": "2026-12-31",
     "locator": "藏品說明：『大正3（1914）年正式通車』、『鐵路局在另一旁興建預力混凝土丁字樑雙線橋』（該句年份 1987）"
+  },
+  {
+    "id": "S0348",
+    "title": "100年交通年鑑 第三篇第二章第六節 臺南沙崙支線計畫",
+    "publisher": "交通部",
+    "published": null,
+    "kind": "official",
+    "url": "https://www.motc.gov.tw/ch/app/yearbook/doc?id=21&year=100&module=directory&detailNo=2&serno=5143&type=s",
+    "accessed": "2026-12-31",
+    "locator": "『本計畫於 93 年 11 月 5 日核定』、『計畫經費：58.43 億元（中央全額負擔，含電聯車 8 億元）』、『已於 100 年元月 2 日完工通車啟用典禮』"
+  },
+  {
+    "id": "S0349",
+    "title": "台鐵台南沙崙支線 歡喜通車",
+    "publisher": "中國時報",
+    "published": "2011-01-03",
+    "kind": "newspaper",
+    "url": "https://www.chinatimes.com/newspapers/20110103000452-260102",
+    "accessed": "2026-12-31",
+    "locator": "內文：『馬英九總統二日主持台鐵台南沙崙線完工通車典禮』、『民國九十四年至一百年二月完工，經費五八點四三億元』"
   }
 ]

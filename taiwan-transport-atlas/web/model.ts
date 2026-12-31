@@ -15,7 +15,7 @@ export const LINES: readonly { id: string; name: string; mode: Mode }[] = (
       'trunk-qing': '清代鐵路', trunk: '縱貫線', coast: '海線', chengzhui: '成追線', yilan: '宜蘭線', northlink: '北迴線', taitung: '臺東線',
       southlink: '南迴線', pingtung: '屏東線', tamsui: '淡水線', xinbeitou: '新北投支線（臺鐵）', xindian: '新店線（臺鐵）', zhonghe: '中和線', linkou: '林口線',
       pingxi: '平溪線', shenao: '深澳線', neiwan: '內灣線', liujia: '六家線', dongshi: '東勢線', shengang: '神岡線',
-      'taichung-port': '臺中港線', jiji: '集集線', donggang: '東港線', 'hualien-harbor': '花蓮臨港線', 'taitung-coast': '臺東海岸線',
+      'taichung-port': '臺中港線', jiji: '集集線', shalun: '沙崙線', donggang: '東港線', 'hualien-harbor': '花蓮臨港線', 'taitung-coast': '臺東海岸線',
     }],
     ['hsr', { hsr: '台灣高鐵' }],
     ['metro', {
@@ -55,7 +55,7 @@ export const EVENT_LABEL: Record<EventType, string> = {
 const PLACE: Record<string, string> = {
   keelung: '基隆', badu: '八堵', shuifanjiao: '水返腳（汐止）', xizhi: '汐止', xikou: '錫口（松山）', dadaocheng: '大稻埕', daleikeng: '打類坑（迴龍）', taipei: '臺北', taoyuan: '桃園', zhongli: '中壢', puxin: '埔心', yangmei: '楊梅', zhubei: '竹北', yingge: '鶯歌',
   hsinchu: '新竹', xiangshan: '香山', zhonggang: '中港（竹南）', miaoli: '苗栗', sanchahe: '三叉河（三義）', sanyi: '三義', huludun: '葫蘆墩（豐原）', fengyuan: '豐原', changhua: '彰化', douliu: '斗六', chiayi: '嘉義', shinei: '新營', tainan: '臺南', takao: '打狗（高雄）', zhunan: '竹南', qingshui: '清水', zhuifen: '追分', chenggong: '成功',
-  zhudong: '竹東', hexing: '合興', neiwan: '內灣', zhuzhong: '竹中', liujia: '六家', ershui: '二水', zhuoshui: '濁水', jiji: '集集', checheng: '車埕', dongshi: '東勢', tanzi: '潭子', shengang: '神岡', jianan: '甲南', taichungport: '臺中港',
+  zhudong: '竹東', hexing: '合興', neiwan: '內灣', zhuzhong: '竹中', liujia: '六家', ershui: '二水', zhuoshui: '濁水', jiji: '集集', checheng: '車埕', dongshi: '東勢', tanzi: '潭子', shengang: '神岡', zhongzhou: '中洲', shalun: '沙崙', jianan: '甲南', taichungport: '臺中港',
   tamsui: '淡水', xinbeitou: '新北投', beitou: '北投', wanhua: '萬華', gongguan: '公館', xindian: '新店', banqiao: '板橋', zhonghe: '中和', linkou: '林口',
   ruifang: '瑞芳', houtong: '猴硐', sandiaoling: '三貂嶺', mudan: '牡丹', shuangxi: '雙溪', fulong: '福隆', shicheng: '石城', dali: '大里', toucheng: '頭城', jiaoxi: '礁溪', yilan: '宜蘭', suao: '蘇澳', jingtong: '菁桐', haikeguan: '海科館', badouzi: '八斗子', shenao: '深澳', haibin: '海濱', liandong: '濂洞',
   suaoxin: '蘇澳新', wuta: '武塔', hanben: '漢本', heping: '和平', xincheng: '新城', beipu: '北埔', hualien: '花蓮', nanbin: '南濱', hualiengang: '花蓮港',

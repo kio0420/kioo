@@ -822,7 +822,7 @@
     ],
     "geometry_ref": "ogdl/taichung-port-jianan-taichungport.geojson",
     "geometry_grade": "A",
-    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。終點依臺鐵沿革表的 7.8 公里（S0004）截取，再過去是港區內的軌道。",
     "gauge_mm": null,
     "events": [
       {

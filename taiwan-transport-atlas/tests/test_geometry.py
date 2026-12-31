@@ -122,6 +122,54 @@ def test_qing_segments_match_recorded_mileposts(i):
     assert length(LINES[f"trunk-qing-{QING[i]}"]) == pytest.approx(recorded, rel=0.13 if i == 1 else 0.07)
 
 
+# S0004（臺鐵路線修築沿革）逐段登載的里程，公里
+RECORDED = {
+    "淡水—臺北": (21.2, "tamsui-tamsui-taipei"),
+    "新北投": (1.2, "xinbeitou-xinbeitou-beitou"),
+    "新竹—竹東": (16.6, "neiwan-hsinchu-zhudong"),
+    "竹東—合興": (7.7, "neiwan-zhudong-hexing"),
+    "合興—內灣": (3.6, "neiwan-hexing-neiwan"),
+    "萬華—新店": (10.4, "xindian-wanhua-gongguan xindian-gongguan-xindian"),
+    "潭子—神岡": (8.7, "shengang-tanzi-shengang"),
+    "豐原—東勢": (14.1, "dongshi-fengyuan-dongshi"),
+    "瑞芳—深澳": (6.3, "shenao-ruifang-haikeguan shenao-haikeguan-badouzi shenao-badouzi-shenao"),
+    "深澳—濂洞": (6, "shenao-shenao-haibin shenao-haibin-liandong"),
+    "海濱—濂洞": (3.7, "shenao-haibin-liandong"),
+    "板橋—中和": (6.5, "zhonghe-banqiao-zhonghe"),
+    "桃園—林口": (19.2, "linkou-linkou-taoyuan"),
+    "三貂嶺—菁桐": (12.9, "pingxi-sandiaoling-jingtong"),
+    "二水—車埕": (29.7, "jiji-ershui-zhuoshui jiji-zhuoshui-jiji jiji-jiji-checheng"),
+    "竹中—六家": (3.1, "liujia-zhuzhong-liujia"),
+    "花蓮—花蓮港（窄軌）": (4, "hualien-harbor-ng-hualien-hualiengang"),
+    "花蓮港線（1979）": (5.8, "hualien-harbor-hualien-hualiengang"),
+    "鎮安—東港": (6.2, "donggang-zhenan-donggang"),
+    "臺東—臺東海岸": (1.3, "taitung-coast-taitung-taitungcoast"),
+    "屏東—南州": (22.4, "pingtung-pingtung-chaozhou pingtung-chaozhou-nanzhou"),
+    "南州—枋寮": (18, "pingtung-nanzhou-zhenan pingtung-zhenan-linbian pingtung-linbian-fangliao"),
+    "林邊—枋寮": (11.2, "pingtung-linbian-fangliao"),
+    "九曲堂—屏東": (7.2, "pingtung-jiuqutang-pingtung"),
+    "八堵—蘇澳（1924）": (95, "yilan-badu-ruifang yilan-old-ruifang-houtong yilan-houtong-sandiaoling yilan-old-sandiaoling-mudan yilan-mudan-shuangxi yilan-shuangxi-fulong yilan-old-fulong-shicheng yilan-shicheng-dali yilan-dali-toucheng yilan-toucheng-jiaoxi yilan-jiaoxi-yilan yilan-yilan-suao"),
+    "花蓮—和平": (39.4, "northlink-beipu-hualien northlink-xincheng-beipu northlink-heping-xincheng"),
+    "和平—蘇澳新": (39.8, "northlink-suaoxin-wuta northlink-old-wuta-hanben northlink-hanben-heping"),
+    "臺東—知本": (12.7, "southlink-zhiben-taitung"),
+    "知本—太麻里": (11.8, "southlink-taimali-zhiben"),
+    "太麻里—枋寮": (73.7, "southlink-fangliao-taimali"),
+    "玉里—關山（窄軌）": (41.4, "taitung-ng-yuli-dongli taitung-ng-dongli-chishang taitung-ng-chishang-guanshan"),
+    "關山—臺東（窄軌）": (41.9, "taitung-ng-guanshan-taitung"),
+    "花蓮—玉里（窄軌）": (87.1, "taitung-ng-hualien-tianpu taitung-ng-tianpu-shoufeng taitung-ng-shoufeng-fenglin taitung-ng-fenglin-guangfu taitung-ng-guangfu-yuli"),
+    "甲南—臺中港": (7.8, "taichung-port-jianan-taichungport"),
+    "竹南—彰化（海線）": (91.2, "coast-zhunan-qingshui coast-qingshui-zhuifen coast-zhuifen-changhua"),
+    "成功—追分": (2.2, "coast-chenggong-zhuifen"),
+}
+
+
+@pytest.mark.parametrize("name", RECORDED)
+def test_length_matches_railway_records(name):
+    recorded, ids = RECORDED[name]
+    # 起訖點在車站的哪一端、終點推估與手工描點，合計容許 1.1 公里或 4%
+    assert sum(length(LINES[i]) for i in ids.split()) == pytest.approx(recorded, abs=max(1.1, recorded * 0.04))
+
+
 def test_grade_a_vertices_come_from_the_official_file():
     official = set()
     for name in ("tra-lines", "tra-gaps", "hsr-lines", "metro-lines"):

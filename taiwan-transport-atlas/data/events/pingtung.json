@@ -590,5 +590,55 @@
       }
     ],
     "dossier_id": null
+  },
+  {
+    "id": "shalun-zhongzhou-shalun",
+    "mode": "rail",
+    "line_id": "shalun",
+    "names": [
+      {
+        "from": "2011",
+        "to": null,
+        "name": "沙崙線",
+        "source_ids": [
+          "S0348",
+          "S0349"
+        ]
+      }
+    ],
+    "geometry_ref": "ogdl/shalun-zhongzhou-shalun.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。2011 年通車，沒有查到通車後改線的記載。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "approved",
+        "date": "2004-11-05",
+        "precision": "day",
+        "source_ids": [
+          "S0348"
+        ]
+      },
+      {
+        "type": "construction_start",
+        "date": "2005",
+        "precision": "year",
+        "source_ids": [
+          "S0349"
+        ],
+        "note": "來源寫的是工程期間「民國九十四年」起，沒有確切開工日。"
+      },
+      {
+        "type": "opened",
+        "date": "2011-01-02",
+        "precision": "day",
+        "source_ids": [
+          "S0348",
+          "S0349"
+        ],
+        "note": "來源寫的是通車典禮日，暫當通車日。"
+      }
+    ],
+    "dossier_id": null
   }
 ]
