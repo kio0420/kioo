@@ -53,3 +53,9 @@ npm --prefix zhuyin-rescue ci --ignore-scripts
 npm --prefix zhuyin-rescue run build
 rm -rf dist/zhuyin-rescue
 cp -r zhuyin-rescue/dist dist/zhuyin-rescue
+
+# LocalSplit PDF：獨立 Vite + React 子站，打包至 dist/local-split-pdf/（未列在網站首頁）
+npm --prefix local-split-pdf ci --ignore-scripts
+npm --prefix local-split-pdf run build
+rm -rf dist/local-split-pdf
+cp -r local-split-pdf/dist dist/local-split-pdf
