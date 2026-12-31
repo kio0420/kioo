@@ -1,0 +1,99 @@
+{
+  "id": "amend",
+  "name": "修憲",
+  "question": "要多少人同意才能改憲法？",
+  "options": [
+    {
+      "id": "amend",
+      "option": "simple",
+      "name": "國會過半",
+      "benefit": "憲法跟得上時代，也容易修正錯誤",
+      "cost": "執政黨自己就能改掉對自己的限制",
+      "loophole": "沒寫哪些條文不能這樣改，任期與法院也包括在內",
+      "grants": [
+        {
+          "actor": "majority",
+          "action": "amend",
+          "needs": [
+            "assembly_consent"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 3,
+        "checks": -3,
+        "specificity": 2
+      },
+      "source_ids": []
+    },
+    {
+      "id": "amend",
+      "option": "two_thirds",
+      "name": "國會三分之二",
+      "benefit": "改憲法需要反對黨也同意",
+      "cost": "少數就能擋下需要的修正",
+      "loophole": "一次大勝拿到三分之二，就能把有利自己的規則鎖住",
+      "grants": [
+        {
+          "actor": "majority",
+          "action": "amend",
+          "needs": [
+            "supermajority"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -1,
+        "checks": 2,
+        "specificity": 2
+      },
+      "source_ids": []
+    },
+    {
+      "id": "amend",
+      "option": "referendum",
+      "name": "國會過半加公投",
+      "benefit": "人民有最後決定權",
+      "cost": "投票容易變成對首長個人的信任投票",
+      "loophole": "沒寫首長能不能跳過國會，直接交付公投",
+      "grants": [
+        {
+          "actor": "majority",
+          "action": "amend",
+          "needs": [
+            "assembly_consent",
+            "referendum_yes"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [
+        {
+          "actor": "executive",
+          "action": "amend",
+          "when": [],
+          "question": "首長能不能跳過國會直接公投"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -2,
+        "checks": 2,
+        "specificity": 0
+      },
+      "source_ids": []
+    }
+  ]
+}

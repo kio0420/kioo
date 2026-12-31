@@ -1,0 +1,48 @@
+{
+  "title": "憲法工坊 史料檔（research/claims.json）",
+  "description": "查不到的值填 null，但欄位不能省。",
+  "type": "object",
+  "required": ["sources", "claims"],
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "title", "author", "published_year", "source_type", "url", "accessed", "read", "notes"],
+        "additionalProperties": false,
+        "properties": {
+          "source_id": { "type": "string", "pattern": "^S-\\d{3}$" },
+          "title": { "type": "string", "minLength": 1 },
+          "author": { "type": ["string", "null"] },
+          "published_year": { "type": ["integer", "null"] },
+          "source_type": { "type": "string", "enum": ["academic", "dataset", "official", "news", "encyclopedia", "other"] },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "accessed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "read": { "type": "string", "enum": ["full", "partial", "abstract"] },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "topic", "stance", "statement", "source_id", "locator", "excerpt", "conflicts_with"],
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": { "type": "string", "pattern": "^C-\\d{3}$" },
+          "topic": { "type": "string", "enum": ["longevity", "design", "executive", "presidentialism", "enforcement", "emergency", "courts", "confidence", "party_ban", "amendment", "licence"] },
+          "stance": { "type": "string", "enum": ["supports", "disputes", "qualifies", "neutral"] },
+          "statement": { "type": "string", "minLength": 1 },
+          "source_id": { "type": "string", "pattern": "^S-\\d{3}$" },
+          "locator": { "type": ["string", "null"] },
+          "excerpt": { "type": ["string", "null"] },
+          "conflicts_with": { "type": "array", "items": { "type": "string", "pattern": "^C-\\d{3}$" } }
+        }
+      }
+    }
+  }
+}

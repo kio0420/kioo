@@ -1,0 +1,88 @@
+{
+  "title": "憲法工坊 條文檔（content/clauses/*.json）",
+  "description": "每個檔對應一個條文欄位。每個選項都必須有 benefit、cost、loophole。查不到或不適用的值填 null，但欄位不能省。",
+  "type": "object",
+  "required": ["id", "name", "question", "options"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "question": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "option", "name", "benefit", "cost", "loophole", "grants", "bans", "vague", "limits", "traits", "source_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "option": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1, "pattern": "\\S" },
+          "benefit": { "type": "string", "minLength": 1, "pattern": "\\S" },
+          "cost": { "type": "string", "minLength": 1, "pattern": "\\S" },
+          "loophole": { "type": "string", "minLength": 1, "pattern": "\\S" },
+          "grants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["actor", "action", "needs"],
+              "additionalProperties": false,
+              "properties": {
+                "actor": { "type": "string", "minLength": 1 },
+                "action": { "type": "string", "minLength": 1 },
+                "needs": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+              }
+            }
+          },
+          "bans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["actor", "action", "when"],
+              "additionalProperties": false,
+              "properties": {
+                "actor": { "type": "string", "minLength": 1 },
+                "action": { "type": "string", "minLength": 1 },
+                "when": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+              }
+            }
+          },
+          "vague": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["actor", "action", "when", "question"],
+              "additionalProperties": false,
+              "properties": {
+                "actor": { "type": "string", "minLength": 1 },
+                "action": { "type": "string", "minLength": 1 },
+                "when": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+                "question": { "type": "string", "minLength": 1, "pattern": "\\S" }
+              }
+            }
+          },
+          "limits": {
+            "type": "object",
+            "required": ["max_months"],
+            "additionalProperties": false,
+            "properties": {
+              "max_months": { "type": ["integer", "null"], "minimum": 1 }
+            }
+          },
+          "traits": {
+            "type": "object",
+            "required": ["speed", "checks", "specificity"],
+            "additionalProperties": false,
+            "properties": {
+              "speed": { "type": "integer", "minimum": -3, "maximum": 3 },
+              "checks": { "type": "integer", "minimum": -3, "maximum": 3 },
+              "specificity": { "type": "integer", "minimum": -3, "maximum": 3 }
+            }
+          },
+          "source_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    }
+  }
+}
