@@ -1,0 +1,553 @@
+[
+  {
+    "id": "prov-7-daxi-qilan",
+    "mode": "road",
+    "line_id": "prov-7",
+    "names": [
+      {"from": "1966", "to": null, "name": "北部橫貫公路（台7線）", "source_ids": ["S1231", "S1282"]}
+    ],
+    "geometry_ref": "ogdl/prov-7-daxi-qilan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；歷年局部改線沒有逐一查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1963-05-01", "precision": "day", "source_ids": ["S1231", "S1232"]},
+      {
+        "type": "opened",
+        "date": "1966-05-28",
+        "precision": "day",
+        "source_ids": ["S1232"],
+        "claims": [
+          {"date": "1965", "precision": "year", "source_ids": ["S1231"], "as_stated": "民國五十四年初全部竣工，隨後開放通車"},
+          {"date": "1966-05-28", "precision": "day", "source_ids": ["S1232"], "as_stated": "民國55年5月28日完工通車"}
+        ],
+        "note": "5月28日也是完工通車典禮日（S1231）。大溪至復興一段在北橫開工前已有道路，其通車年查無資料，併入本段。柏油路面1971年8月15日全線完工（S1232），不是事件。"
+      }
+    ],
+    "dossier_id": "D043"
+  },
+  {
+    "id": "prov-7-qilan-yilan",
+    "mode": "road",
+    "line_id": "prov-7",
+    "names": [
+      {"from": "1960", "to": null, "name": "中部橫貫公路宜蘭支線", "source_ids": ["S1235", "S1237"]},
+      {"from": null, "to": null, "name": "台7線", "source_ids": ["S1282"]}
+    ],
+    "geometry_ref": "ogdl/prov-7-qilan-yilan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；歷年局部改線沒有逐一查證",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1955",
+        "precision": "year",
+        "source_ids": ["S1237"],
+        "date_basis": "S1237 是這條支線的工程紀念碑，專指支線；S1235 的日期是整個橫貫公路工程動工日",
+        "claims": [
+          {"date": "1955", "precision": "year", "source_ids": ["S1237"], "as_stated": "興工於1955年1月"},
+          {"date": "1956-07-07", "precision": "day", "source_ids": ["S1235"], "as_stated": "民國45年7月7日動工"}
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1960-05-09",
+        "precision": "day",
+        "source_ids": ["S1235"],
+        "claims": [
+          {"date": "1959", "precision": "year", "source_ids": ["S1237"], "as_stated": "1959年3月竣工"},
+          {"date": "1960-05-09", "precision": "day", "source_ids": ["S1235"], "as_stated": "民國49年5月9日正式通車"}
+        ],
+        "note": "1959年的說法是支線竣工，不是開放通車。"
+      }
+    ],
+    "dossier_id": "D044"
+  },
+  {
+    "id": "prov-7a-lishan-qilan",
+    "mode": "road",
+    "line_id": "prov-7a",
+    "names": [
+      {"from": "1960", "to": null, "name": "中部橫貫公路宜蘭支線（台7甲線）", "source_ids": ["S1280"]}
+    ],
+    "geometry_ref": "ogdl/prov-7a-lishan-qilan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；歷年局部改線沒有逐一查證",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1955",
+        "precision": "year",
+        "source_ids": ["S1237"],
+        "date_basis": "S1237 是這條支線的工程紀念碑，專指支線；S1235 的日期是整個橫貫公路工程動工日",
+        "claims": [
+          {"date": "1955", "precision": "year", "source_ids": ["S1237"], "as_stated": "興工於1955年1月"},
+          {"date": "1956-07-07", "precision": "day", "source_ids": ["S1235"], "as_stated": "民國45年7月7日動工"}
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1960-05-09",
+        "precision": "day",
+        "source_ids": ["S1235"],
+        "claims": [
+          {"date": "1959", "precision": "year", "source_ids": ["S1237"], "as_stated": "1959年3月竣工"},
+          {"date": "1960-05-09", "precision": "day", "source_ids": ["S1235"], "as_stated": "民國49年5月9日正式通車"}
+        ]
+      }
+    ],
+    "dossier_id": "D044"
+  },
+  {
+    "id": "prov-8-dongshi-guguan",
+    "mode": "road",
+    "line_id": "prov-8",
+    "names": [
+      {"from": "1960", "to": null, "name": "中部橫貫公路（台8線）", "source_ids": ["S1236"]}
+    ],
+    "geometry_ref": "ogdl/prov-8-dongshi-guguan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；歷年局部改線沒有逐一查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1956-07-07", "precision": "day", "source_ids": ["S1235", "S1236"]},
+      {"type": "opened", "date": "1960-05-09", "precision": "day", "source_ids": ["S1234", "S1235"]}
+    ],
+    "dossier_id": "D044"
+  },
+  {
+    "id": "prov-8-guguan-deji",
+    "mode": "road",
+    "line_id": "prov-8",
+    "names": [
+      {"from": "1960", "to": null, "name": "中部橫貫公路（台8線）", "source_ids": ["S1236"]}
+    ],
+    "geometry_ref": "osm/prov-8-guguan-deji.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）已不含封閉的青山上線，缺段取自 OSM；歷年局部改線沒有逐一查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1956-07-07", "precision": "day", "source_ids": ["S1235", "S1236"]},
+      {"type": "opened", "date": "1960-05-09", "precision": "day", "source_ids": ["S1234", "S1235"]},
+      {"type": "suspended", "date": "1999-09-21", "precision": "day", "source_ids": ["S1238", "S1241"], "note": "921地震中斷。2004年敏督利颱風（七二水災）再度受創，行政院函示暫緩修復。2012年5月台8臨37便道搶通，僅限梨山居民、工程、急難救助、學術研究、公務等管制通行，2018年11月16日起通行中巴；便道管制通行不算通車，本段仍為中斷（S1238）。"}
+    ],
+    "dossier_id": "D044"
+  },
+  {
+    "id": "prov-8-deji-taroko",
+    "mode": "road",
+    "line_id": "prov-8",
+    "names": [
+      {"from": "1960", "to": null, "name": "中部橫貫公路（台8線）", "source_ids": ["S1236"]}
+    ],
+    "geometry_ref": "ogdl/prov-8-deji-taroko.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；歷年局部改線沒有逐一查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1956-07-07", "precision": "day", "source_ids": ["S1235", "S1236"]},
+      {"type": "opened", "date": "1960-05-09", "precision": "day", "source_ids": ["S1234", "S1235"], "note": "2024年0403地震後東段管制放行，4月8日起開放通行（S1279），未跨年全面中斷，不寫停駛。"}
+    ],
+    "dossier_id": "D044"
+  },
+  {
+    "id": "prov-14a-wushe-dayuling",
+    "mode": "road",
+    "line_id": "prov-14a",
+    "names": [
+      {"from": "1960", "to": null, "name": "中部橫貫公路霧社支線（供應線）", "source_ids": ["S1235"]},
+      {"from": null, "to": null, "name": "台14甲線", "source_ids": ["S1281"]}
+    ],
+    "geometry_ref": "ogdl/prov-14a-wushe-dayuling.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；歷年局部改線沒有逐一查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "opened", "date": "1960-05-09", "precision": "day", "source_ids": ["S1235"], "note": "採中橫主線、支線、供應線一併通車日。供應線本身是否在此之前已開放通車，沒有讀到可引用的來源。"}
+    ],
+    "dossier_id": "D044"
+  },
+  {
+    "id": "prov-20-yujing-meishankou",
+    "mode": "road",
+    "line_id": "prov-20",
+    "names": [
+      {"from": "1972", "to": null, "name": "南部橫貫公路（台20線）", "source_ids": ["S1248", "S1250"]}
+    ],
+    "geometry_ref": "ogdl/prov-20-yujing-meishankou.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；歷年局部改線沒有逐一查證",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "1968-07-11",
+        "precision": "day",
+        "source_ids": ["S1248"],
+        "claims": [
+          {"date": "1968", "precision": "year", "source_ids": ["S1249"], "as_stated": "民國57年6月動工"},
+          {"date": "1968-07-11", "precision": "day", "source_ids": ["S1248"], "as_stated": "民國57年7月11日開工典禮"}
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1972-12-01",
+        "precision": "day",
+        "source_ids": ["S1250"],
+        "claims": [
+          {"date": "1972-10-31", "precision": "day", "source_ids": ["S1249", "S1250"], "as_stated": "61年10月31日完工通車"},
+          {"date": "1972-12-01", "precision": "day", "source_ids": ["S1250"], "as_stated": "12月1日正式開放通車"}
+        ],
+        "note": "2009年莫拉克風災後本段亦受災，寶來至桃源2015年、勤和至復興2017年完成修復（S1251）；期間以便道分段搶通（S1248）。2021年8月明霸克露橋沖毀，2022年2月短期鋼便橋開放（S1248）。"
+      }
+    ],
+    "dossier_id": "D045"
+  },
+  {
+    "id": "prov-20-meishankou-tianchi",
+    "mode": "road",
+    "line_id": "prov-20",
+    "names": [
+      {"from": "1972", "to": null, "name": "南部橫貫公路（台20線）", "source_ids": ["S1248", "S1250"]}
+    ],
+    "geometry_ref": "ogdl/prov-20-meishankou-tianchi.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；歷年局部改線沒有逐一查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1968-07-11", "precision": "day", "source_ids": ["S1248"]},
+      {
+        "type": "opened",
+        "date": "1972-12-01",
+        "precision": "day",
+        "source_ids": ["S1250"],
+        "claims": [
+          {"date": "1972-10-31", "precision": "day", "source_ids": ["S1249", "S1250"], "as_stated": "61年10月31日完工通車"},
+          {"date": "1972-12-01", "precision": "day", "source_ids": ["S1250"], "as_stated": "12月1日正式開放通車"}
+        ]
+      },
+      {"type": "suspended", "date": "2009", "precision": "year", "source_ids": ["S1248", "S1251"], "note": "莫拉克風災。"},
+      {"type": "opened", "date": "2020-01-13", "precision": "day", "source_ids": ["S1248", "S1251"], "note": "有條件、分時段開放通行。"}
+    ],
+    "dossier_id": "D045"
+  },
+  {
+    "id": "prov-20-tianchi-xiangyang",
+    "mode": "road",
+    "line_id": "prov-20",
+    "names": [
+      {"from": "1972", "to": null, "name": "南部橫貫公路（台20線）", "source_ids": ["S1248", "S1250"]}
+    ],
+    "geometry_ref": "ogdl/prov-20-tianchi-xiangyang.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；歷年局部改線沒有逐一查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1968-07-11", "precision": "day", "source_ids": ["S1248"]},
+      {
+        "type": "opened",
+        "date": "1972-12-01",
+        "precision": "day",
+        "source_ids": ["S1250"],
+        "claims": [
+          {"date": "1972-10-31", "precision": "day", "source_ids": ["S1249", "S1250"], "as_stated": "61年10月31日完工通車"},
+          {"date": "1972-12-01", "precision": "day", "source_ids": ["S1250"], "as_stated": "12月1日正式開放通車"}
+        ]
+      },
+      {"type": "suspended", "date": "2009", "precision": "year", "source_ids": ["S1248", "S1251"], "note": "莫拉克風災。"},
+      {"type": "opened", "date": "2022-05-01", "precision": "day", "source_ids": ["S1248", "S1251", "S1252"], "note": "有條件通車：週二、四不開放，其餘日限時段與車種（S1252）。4月30日舉行典禮。"}
+    ],
+    "dossier_id": "D045"
+  },
+  {
+    "id": "prov-20-xiangyang-haiduan",
+    "mode": "road",
+    "line_id": "prov-20",
+    "names": [
+      {"from": "1972", "to": null, "name": "南部橫貫公路（台20線）", "source_ids": ["S1248", "S1250"]}
+    ],
+    "geometry_ref": "ogdl/prov-20-xiangyang-haiduan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）；歷年局部改線沒有逐一查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1968-07-11", "precision": "day", "source_ids": ["S1248"], "note": "東段1969年7月開工（S1248）。"},
+      {
+        "type": "opened",
+        "date": "1972-12-01",
+        "precision": "day",
+        "source_ids": ["S1250"],
+        "claims": [
+          {"date": "1972-10-31", "precision": "day", "source_ids": ["S1249", "S1250"], "as_stated": "61年10月31日完工通車"},
+          {"date": "1972-12-01", "precision": "day", "source_ids": ["S1250"], "as_stated": "12月1日正式開放通車"}
+        ],
+        "note": "2009年後分段搶通，2012年610豪雨再度毀損，同年修復後東端可通行至向陽（S1248）。"
+      }
+    ],
+    "dossier_id": "D045"
+  },
+  {
+    "id": "prov-9-suhua-suao-heren",
+    "mode": "road",
+    "line_id": "prov-9-suhua",
+    "names": [
+      {"from": "1932", "to": "1945", "name": "臨海道路", "source_ids": ["S1253", "S1254"]},
+      {"from": "1945", "to": null, "name": "蘇花公路", "source_ids": ["S1254"]},
+      {"from": "2020", "to": null, "name": "台9丁線（部分與台9線共線）", "source_ids": ["S1254", "S1257"]}
+    ],
+    "geometry_ref": "ogdl/prov-9-suhua-suao-heren.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依今日路線推估：國土測繪中心道路中線（data.gov.tw 73232）；日治時期的線位沒有查證",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1932",
+        "precision": "year",
+        "source_ids": ["S1253", "S1254", "S1255", "S1301"],
+        "claims": [
+          {"date": "1931", "precision": "year", "source_ids": ["S1253", "S1301"], "as_stated": "1931年開通後以單向管制行駛巴士；1931年4月起開始公車營運（S1301）"},
+          {"date": "1932", "precision": "year", "source_ids": ["S1253", "S1254", "S1255", "S1301"], "as_stated": "1932年通車（S1255寫5月）"}
+        ],
+        "note": "通車後長期單向管制放行，1990年10月25日解除（S1253），不是事件。蘇花改通車後舊線仍開放。"
+      }
+    ],
+    "dossier_id": "D046"
+  },
+  {
+    "id": "prov-9-suhua-heren-daqingshui",
+    "mode": "road",
+    "line_id": "prov-9-suhua",
+    "names": [
+      {"from": "1932", "to": "1945", "name": "臨海道路", "source_ids": ["S1253", "S1254"]},
+      {"from": "1945", "to": null, "name": "蘇花公路", "source_ids": ["S1254"]},
+      {"from": "2020", "to": "2026", "name": "台9丁線", "source_ids": ["S1254", "S1258"]}
+    ],
+    "geometry_ref": "osm/prov-9-suhua-heren-daqingshui.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依廢止前的台9丁線推估：國土測繪中心道路中線（data.gov.tw 73232）加上 OSM 的舊蘇花公路；1932 年的線位沒有查證",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1932",
+        "precision": "year",
+        "source_ids": ["S1253", "S1254", "S1255", "S1301"],
+        "claims": [
+          {"date": "1931", "precision": "year", "source_ids": ["S1253", "S1301"], "as_stated": "1931年開通後以單向管制行駛巴士；1931年4月起開始公車營運（S1301）"},
+          {"date": "1932", "precision": "year", "source_ids": ["S1253", "S1254", "S1255", "S1301"], "as_stated": "1932年通車"}
+        ]
+      },
+      {"type": "suspended", "date": "2024-04-03", "precision": "day", "source_ids": ["S1258"], "note": "0403地震後封閉迄廢線（S1258）。另有2024-04-06中央社稱本段已搶通單線、因落石建議改走仁水隧道（S1260），兩說並列。"},
+      {"type": "closed", "date": "2026-01-12", "precision": "day", "source_ids": ["S1258", "S1259"], "note": "行政院公告解編台9丁線64K+262至69K+119。由蘇花改和中—大清水段替代。"}
+    ],
+    "dossier_id": "D046"
+  },
+  {
+    "id": "prov-9-suhua-daqingshui-hualien",
+    "mode": "road",
+    "line_id": "prov-9-suhua",
+    "names": [
+      {"from": "1932", "to": "1945", "name": "臨海道路", "source_ids": ["S1253", "S1254"]},
+      {"from": "1945", "to": null, "name": "蘇花公路（台9線）", "source_ids": ["S1254", "S1257"]}
+    ],
+    "geometry_ref": "ogdl/prov-9-suhua-daqingshui-hualien.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依今日路線推估：國土測繪中心道路中線（data.gov.tw 73232）；日治時期的線位沒有查證",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1932",
+        "precision": "year",
+        "source_ids": ["S1253", "S1254", "S1255", "S1301"],
+        "claims": [
+          {"date": "1931", "precision": "year", "source_ids": ["S1253", "S1301"], "as_stated": "1931年開通後以單向管制行駛巴士；1931年4月起開始公車營運（S1301）"},
+          {"date": "1932", "precision": "year", "source_ids": ["S1253", "S1254", "S1255", "S1301"], "as_stated": "1932年通車"}
+        ]
+      }
+    ],
+    "dossier_id": "D046"
+  },
+  {
+    "id": "prov-9-suhua-suaogai-dongaogai",
+    "mode": "road",
+    "line_id": "prov-9-suhua",
+    "names": [
+      {"from": "2018", "to": null, "name": "台9線蘇花改（蘇澳—東澳段）", "source_ids": ["S1254", "S1256"]}
+    ],
+    "geometry_ref": "ogdl/prov-9-suhua-suaogai-dongaogai.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2011", "precision": "year", "source_ids": ["S1255"]},
+      {"type": "opened", "date": "2018-02-05", "precision": "day", "source_ids": ["S1254", "S1255"]}
+    ],
+    "dossier_id": "D047"
+  },
+  {
+    "id": "prov-9-suhua-nanaogai-hepinggai",
+    "mode": "road",
+    "line_id": "prov-9-suhua",
+    "names": [
+      {"from": "2020", "to": null, "name": "台9線蘇花改（南澳—和平段）", "source_ids": ["S1254", "S1256"]}
+    ],
+    "geometry_ref": "ogdl/prov-9-suhua-nanaogai-hepinggai.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2011", "precision": "year", "source_ids": ["S1255"]},
+      {"type": "opened", "date": "2020-01-06", "precision": "day", "source_ids": ["S1254", "S1256"]}
+    ],
+    "dossier_id": "D047"
+  },
+  {
+    "id": "prov-9-suhua-hezhonggai-daqingshuigai",
+    "mode": "road",
+    "line_id": "prov-9-suhua",
+    "names": [
+      {"from": "2020", "to": null, "name": "台9線蘇花改（和中—大清水段）", "source_ids": ["S1254", "S1256"]}
+    ],
+    "geometry_ref": "ogdl/prov-9-suhua-hezhonggai-daqingshuigai.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2011", "precision": "year", "source_ids": ["S1255"]},
+      {"type": "opened", "date": "2020-01-06", "precision": "day", "source_ids": ["S1254", "S1256"]}
+    ],
+    "dossier_id": "D047"
+  },
+  {
+    "id": "prov-9-nanhui-fenggang-caopu",
+    "mode": "road",
+    "line_id": "prov-9-nanhui",
+    "names": [
+      {"from": "1939", "to": "1945", "name": "臺東—楓港道", "source_ids": ["S1268"]},
+      {"from": "1945", "to": null, "name": "南迴公路（台9線）", "source_ids": ["S1269"]}
+    ],
+    "geometry_ref": "ogdl/prov-9-nanhui-fenggang-caopu.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依今日路線推估：國土測繪中心道路中線（data.gov.tw 73232）；日治時期的線位沒有查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1933", "precision": "year", "source_ids": ["S1269"]},
+      {
+        "type": "opened",
+        "date": "1939-06-01",
+        "precision": "day",
+        "source_ids": ["S1269"],
+        "claims": [
+          {"date": "1935", "precision": "year", "source_ids": ["S1270"], "as_stated": "1935年南迴公路開通"},
+          {"date": "1939-06-01", "precision": "day", "source_ids": ["S1269"], "as_stated": "1939年6月1日開通楓港－巴塱衛道路"}
+        ]
+      }
+    ],
+    "dossier_id": "D048"
+  },
+  {
+    "id": "prov-9-nanhui-caopu-anshuo",
+    "mode": "road",
+    "line_id": "prov-9-nanhui",
+    "names": [
+      {"from": "1939", "to": "1945", "name": "臺東—楓港道", "source_ids": ["S1268"]},
+      {"from": "1945", "to": null, "name": "南迴公路", "source_ids": ["S1269"]},
+      {"from": "2019", "to": null, "name": "台9戊線", "source_ids": ["S1273"]}
+    ],
+    "geometry_ref": "ogdl/prov-9-nanhui-caopu-anshuo.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依今日路線推估：國土測繪中心道路中線（data.gov.tw 73232）；日治時期的線位沒有查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1933", "precision": "year", "source_ids": ["S1269"]},
+      {
+        "type": "opened",
+        "date": "1939-06-01",
+        "precision": "day",
+        "source_ids": ["S1269"],
+        "claims": [
+          {"date": "1935", "precision": "year", "source_ids": ["S1270"], "as_stated": "1935年南迴公路開通"},
+          {"date": "1939-06-01", "precision": "day", "source_ids": ["S1269"], "as_stated": "1939年6月1日開通楓港－巴塱衛道路"}
+        ],
+        "note": "南迴改新線通車後舊線仍通行（S1273）。"
+      }
+    ],
+    "dossier_id": "D048"
+  },
+  {
+    "id": "prov-9-nanhui-anshuo-dawu",
+    "mode": "road",
+    "line_id": "prov-9-nanhui",
+    "names": [
+      {"from": "1939", "to": "1945", "name": "臺東—楓港道", "source_ids": ["S1268"]},
+      {"from": "1945", "to": null, "name": "南迴公路（台9線）", "source_ids": ["S1269"]}
+    ],
+    "geometry_ref": "ogdl/prov-9-nanhui-anshuo-dawu.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依今日路線推估：國土測繪中心道路中線（data.gov.tw 73232）；日治時期的線位沒有查證",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1933", "precision": "year", "source_ids": ["S1269"]},
+      {
+        "type": "opened",
+        "date": "1939-06-01",
+        "precision": "day",
+        "source_ids": ["S1269"],
+        "claims": [
+          {"date": "1935", "precision": "year", "source_ids": ["S1270"], "as_stated": "1935年南迴公路開通"},
+          {"date": "1939-06-01", "precision": "day", "source_ids": ["S1269"], "as_stated": "1939年6月1日開通楓港－巴塱衛道路"}
+        ]
+      }
+    ],
+    "dossier_id": "D048"
+  },
+  {
+    "id": "prov-9-nanhui-dawu-taitung",
+    "mode": "road",
+    "line_id": "prov-9-nanhui",
+    "names": [
+      {"from": "1939", "to": "1945", "name": "臺東—楓港道", "source_ids": ["S1268"]},
+      {"from": "1945", "to": null, "name": "南迴公路（台9線）", "source_ids": ["S1269"]}
+    ],
+    "geometry_ref": "ogdl/prov-9-nanhui-dawu-taitung.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依今日路線推估：國土測繪中心道路中線（data.gov.tw 73232）；日治時期的線位沒有查證",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1939",
+        "precision": "year",
+        "source_ids": ["S1268", "S1301"],
+        "claims": [
+          {"date": "1935", "precision": "year", "source_ids": ["S1270"], "as_stated": "1935年南迴公路開通"},
+          {"date": "1939", "precision": "year", "source_ids": ["S1268", "S1301"], "as_stated": "昭和14年（1939）成為汽車道路"}
+        ],
+        "note": "各分段是否更早已可通車，查無資料。"
+      }
+    ],
+    "dossier_id": "D048"
+  },
+  {
+    "id": "prov-9-nanhui-caopugai-anshuogai",
+    "mode": "road",
+    "line_id": "prov-9-nanhui",
+    "names": [
+      {"from": "2019", "to": null, "name": "台9線南迴改（草埔—安朔隧道與高架段）", "source_ids": ["S1271", "S1273"]}
+    ],
+    "geometry_ref": "ogdl/prov-9-nanhui-caopugai-anshuogai.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "國土測繪中心道路中線（data.gov.tw 73232）",
+    "gauge_mm": null,
+    "events": [
+      {"type": "approved", "date": "2011-07-27", "precision": "day", "source_ids": ["S1277"]},
+      {"type": "construction_start", "date": "2012", "precision": "year", "source_ids": ["S1271"]},
+      {"type": "opened", "date": "2019-12-23", "precision": "day", "source_ids": ["S1271", "S1272"], "note": "舊線改稱台9戊，仍通行。"}
+    ],
+    "dossier_id": "D049"
+  }
+]

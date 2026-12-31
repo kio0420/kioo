@@ -1,1 +1,0 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"taitung-coast-taitung-taitungcoast","maps":[{"layer":"TM50K_1956","title":"臺灣地形圖","year":"1956","scale":50000}],"uses_official_line":false},"geometry":{"type":"LineString","coordinates":[[121.14691,22.75192],[121.14862,22.75014],[121.15077,22.74915],[121.15292,22.74896],[121.15549,22.74955]]}}]}

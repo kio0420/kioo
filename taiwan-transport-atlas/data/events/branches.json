@@ -1,0 +1,377 @@
+[
+  {
+    "id": "tamsui-taipei-tamsui",
+    "mode": "rail",
+    "line_id": "tamsui",
+    "names": [
+      {"from": "1901", "to": null, "name": "淡水線", "source_ids": ["S0516", "S0601"]},
+      {"from": null, "to": null, "name": "北淡線", "source_ids": ["S0509"]}
+    ],
+    "geometry_ref": "ogdl/tamsui-taipei-tamsui.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "舊線已拆除，暫以沿舊路廊興建的捷運淡水信義線（官方圖資）代替。臺北車站到雙連的地下段與舊線位置不同。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1900", "precision": "year", "source_ids": ["S0004"]},
+      {"type": "opened", "date": "1901-08-25", "precision": "day", "source_ids": ["S0509", "S0516", "S0004"]},
+      {
+        "type": "closed",
+        "date": "1988-07-16",
+        "precision": "day",
+        "source_ids": ["S0601", "S0517"],
+        "claims": [
+          {"date": "1988-07-15", "precision": "day", "source_ids": ["S0509"], "as_stated": "民國77年（1988）7月15日正式停駛"},
+          {"date": "1988-07-16", "precision": "day", "source_ids": ["S0601", "S0517"], "as_stated": "77.07.16 淡水線客貨運列車停駛並停止營業"}
+        ],
+        "note": "配合臺北捷運施工停駛（S0601）。S0517 記 7 月 15 日深夜為最後營運、16 日另有紀念列車。S0004：民國78年5月8日起拆除。"
+      }
+    ],
+    "dossier_id": "D012"
+  },
+  {
+    "id": "xinbeitou-beitou-xinbeitou",
+    "mode": "rail",
+    "line_id": "xinbeitou",
+    "names": [
+      {"from": "1916", "to": null, "name": "新北投支線", "source_ids": ["S0521"]}
+    ],
+    "geometry_ref": "ogdl/xinbeitou-beitou-xinbeitou.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "舊線已拆除，暫以捷運新北投支線（官方圖資）代替。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1916", "precision": "year", "source_ids": ["S0004"]},
+      {"type": "opened", "date": "1916-04-01", "precision": "day", "source_ids": ["S0521", "S0004"]},
+      {"type": "closed", "date": "1988", "precision": "year", "source_ids": ["S0515", "S0521"], "note": "隨淡水線停駛；未讀到明寫本支線停駛日的來源。S0004：民國78年5月8日起拆除。"}
+    ],
+    "dossier_id": "D012"
+  },
+  {
+    "id": "xindian-wanhua-gongguan",
+    "mode": "rail",
+    "line_id": "xindian",
+    "names": [
+      {"from": "1921", "to": null, "name": "新店線", "source_ids": ["S0011", "S0502"]},
+      {"from": null, "to": null, "name": "萬新鐵路", "source_ids": ["S0501"]}
+    ],
+    "geometry_ref": "traced/xindian-wanhua-gongguan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依 1921 年二萬五千分一地形圖描繪。",
+    "gauge_mm": 1067,
+    "events": [
+      {"type": "opened", "date": "1921-01-22", "precision": "day", "source_ids": ["S0011"], "note": "臺北鐵道株式會社私營；臺鐵於戰後收購（S0004 民國38年）。"},
+      {
+        "type": "closed",
+        "date": "1965-03-24",
+        "precision": "day",
+        "source_ids": ["S0011"],
+        "claims": [
+          {"date": "1965-03-20", "precision": "day", "source_ids": ["S0502"], "as_stated": "1965年3月20日停止營運"},
+          {"date": "1965-03-24", "precision": "day", "source_ids": ["S0011"], "as_stated": "民國54年（1965）3月24日停止營運"}
+        ],
+        "note": "S0004 記 54 年拆除，S0502 記 1968 年拆除改建道路。"
+      }
+    ],
+    "dossier_id": "D013"
+  },
+  {
+    "id": "xindian-gongguan-xindian",
+    "mode": "rail",
+    "line_id": "xindian",
+    "names": [
+      {"from": "1921", "to": null, "name": "新店線", "source_ids": ["S0011", "S0502"]},
+      {"from": null, "to": null, "name": "萬新鐵路", "source_ids": ["S0501"]}
+    ],
+    "geometry_ref": "traced/xindian-gongguan-xindian.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依 1921 年二萬五千分一地形圖描繪。",
+    "gauge_mm": 1067,
+    "events": [
+      {"type": "opened", "date": "1921-03-25", "precision": "day", "source_ids": ["S0011", "S0502"]},
+      {
+        "type": "closed",
+        "date": "1965-03-24",
+        "precision": "day",
+        "source_ids": ["S0011"],
+        "claims": [
+          {"date": "1965-03-20", "precision": "day", "source_ids": ["S0502"], "as_stated": "1965年3月20日停止營運"},
+          {"date": "1965-03-24", "precision": "day", "source_ids": ["S0011"], "as_stated": "民國54年（1965）3月24日停止營運"}
+        ]
+      }
+    ],
+    "dossier_id": "D013"
+  },
+  {
+    "id": "zhonghe-banqiao-zhonghe",
+    "mode": "rail",
+    "line_id": "zhonghe",
+    "names": [
+      {"from": "1965", "to": null, "name": "中和線", "source_ids": ["S0503"]},
+      {"from": null, "to": null, "name": "中和支線", "source_ids": ["S0504"]}
+    ],
+    "geometry_ref": "traced/zhonghe-banqiao-zhonghe.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依 1989 年經建版二萬五千分一地形圖描繪。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1965", "precision": "year", "source_ids": ["S0004"]},
+      {"type": "opened", "date": "1965-03-05", "precision": "day", "source_ids": ["S0503", "S0004"], "note": "貨運線（S0503：專辦貨運）。"},
+      {"type": "closed", "date": "1990", "precision": "year", "source_ids": ["S0503", "S0504"], "note": "S0004：民國82年9月拆除。"}
+    ],
+    "dossier_id": "D014"
+  },
+  {
+    "id": "linkou-taoyuan-linkou",
+    "mode": "rail",
+    "line_id": "linkou",
+    "names": [
+      {"from": "1968", "to": null, "name": "林口線", "source_ids": ["S0519", "S0004"]},
+      {"from": null, "to": null, "name": "桃林鐵路", "source_ids": ["S0519"]}
+    ],
+    "geometry_ref": "osm/linkou-taoyuan-linkou.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1966", "precision": "year", "source_ids": ["S0004"]},
+      {
+        "type": "opened",
+        "date": "1968",
+        "precision": "year",
+        "source_ids": ["S0519", "S0004"],
+        "claims": [
+          {"date": "1967", "precision": "year", "source_ids": ["S0518", "S0004"], "as_stated": "林口線於一九六七年通車"},
+          {"date": "1968", "precision": "year", "source_ids": ["S0519", "S0004"], "as_stated": "於1968年通車由台鐵營運"}
+        ],
+        "note": "S0004 有兩列：「桃園─林口」通車 1967、「林口線」通車 1968。貨運線；2005 年起另開客運（S0518）。"
+      },
+      {"type": "closed", "date": "2013-01-01", "precision": "day", "source_ids": ["S0520", "S0518"], "note": "元旦停駛；最後一次運煤為 2012-12-31（S0520）。S0004：民國102年停駛。"}
+    ],
+    "dossier_id": "D015"
+  },
+  {
+    "id": "neiwan-xinzhu-zhudong",
+    "mode": "rail",
+    "line_id": "neiwan",
+    "names": [
+      {"from": "1947", "to": "1950", "name": "竹東支線", "source_ids": ["S0508"]},
+      {"from": "1950", "to": null, "name": "內灣線", "source_ids": ["S0508"]}
+    ],
+    "geometry_ref": "ogdl/neiwan-xinzhu-zhudong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1946-10-01", "precision": "day", "source_ids": ["S0508", "S0004"], "note": "S0508：其後因二二八事變停工。"},
+      {"type": "opened", "date": "1947-11-05", "precision": "day", "source_ids": ["S0508", "S0004"]},
+      {"type": "suspended", "date": "2007-03-01", "precision": "day", "source_ids": ["S0601"], "note": "內灣支線改善工程停駛，竹東—內灣維持行駛。"},
+      {"type": "opened", "date": "2011-11-11", "precision": "day", "source_ids": ["S0510"], "note": "復駛。改善工程中新竹—竹中段改建（S0510）。"}
+    ],
+    "dossier_id": "D016"
+  },
+  {
+    "id": "neiwan-zhudong-hexing",
+    "mode": "rail",
+    "line_id": "neiwan",
+    "names": [
+      {"from": "1950", "to": null, "name": "內灣線", "source_ids": ["S0508"]}
+    ],
+    "geometry_ref": "ogdl/neiwan-zhudong-hexing.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1949", "precision": "year", "source_ids": ["S0004", "S0508"], "note": "S0508：民國38年7月開工。"},
+      {
+        "type": "opened",
+        "date": "1950-12-27",
+        "precision": "day",
+        "source_ids": ["S0508", "S0004"],
+        "related_dates": [
+          {"label": "通車典禮", "date": "1950-12-26", "precision": "day", "source_ids": ["S0508"]}
+        ]
+      }
+    ],
+    "dossier_id": "D016"
+  },
+  {
+    "id": "neiwan-hexing-neiwan",
+    "mode": "rail",
+    "line_id": "neiwan",
+    "names": [
+      {"from": "1951", "to": null, "name": "內灣線", "source_ids": ["S0508"]}
+    ],
+    "geometry_ref": "ogdl/neiwan-hexing-neiwan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1950", "precision": "year", "source_ids": ["S0004"], "note": "S0508：民國40年2月復工。"},
+      {"type": "opened", "date": "1951-09-10", "precision": "day", "source_ids": ["S0508"], "note": "S0508 記 9 月 10 日舉行通車典禮，未另記開始營業日。S0004 只寫 1951。"}
+    ],
+    "dossier_id": "D016"
+  },
+  {
+    "id": "liujia-zhuzhong-liujia",
+    "mode": "rail",
+    "line_id": "liujia",
+    "names": [
+      {"from": "2011", "to": null, "name": "六家線", "source_ids": ["S0510", "S0601"]}
+    ],
+    "geometry_ref": "ogdl/liujia-zhuzhong-liujia.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "approved", "date": "2004-09-27", "precision": "day", "source_ids": ["S0510"]},
+      {"type": "construction_start", "date": "2005", "precision": "year", "source_ids": ["S0004"]},
+      {"type": "opened", "date": "2011-11-11", "precision": "day", "source_ids": ["S0510", "S0004"]}
+    ],
+    "dossier_id": "D016"
+  },
+  {
+    "id": "jiji-ershui-zhuoshui",
+    "mode": "rail",
+    "line_id": "jiji",
+    "names": [
+      {"from": "1922", "to": "1927", "name": "外車埕線", "source_ids": ["S0505"]},
+      {"from": "1927", "to": null, "name": "集集線", "source_ids": ["S0505"]}
+    ],
+    "geometry_ref": "ogdl/jiji-ershui-zhuoshui.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1919", "precision": "year", "source_ids": ["S0505", "S0522"]},
+      {"type": "opened", "date": "1922", "precision": "year", "source_ids": ["S0522"], "note": "1922 年 1 月起載客（S0522）；1921 年完工（S0505）。S0004 的 1927 是收購年。"},
+      {"type": "suspended", "date": "1999-09-21", "precision": "day", "source_ids": ["S0601"], "note": "921 地震。"},
+      {"type": "opened", "date": "2001-01-21", "precision": "day", "source_ids": ["S0513"], "note": "全線復駛典禮；未查到本段是否更早分段復駛。"}
+    ],
+    "dossier_id": "D017"
+  },
+  {
+    "id": "jiji-zhuoshui-jiji",
+    "mode": "rail",
+    "line_id": "jiji",
+    "names": [
+      {"from": "1922", "to": "1927", "name": "外車埕線", "source_ids": ["S0505"]},
+      {"from": "1927", "to": null, "name": "集集線", "source_ids": ["S0505"]}
+    ],
+    "geometry_ref": "ogdl/jiji-zhuoshui-jiji.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1919", "precision": "year", "source_ids": ["S0505", "S0522"]},
+      {"type": "opened", "date": "1922", "precision": "year", "source_ids": ["S0522"]},
+      {"type": "suspended", "date": "1999-09-21", "precision": "day", "source_ids": ["S0601"]},
+      {"type": "opened", "date": "2001-01-21", "precision": "day", "source_ids": ["S0513"]},
+      {
+        "type": "suspended",
+        "date": "2024",
+        "precision": "year",
+        "source_ids": ["S0524", "S0523"],
+        "claims": [
+          {"date": "2021", "precision": "year", "source_ids": ["S0525"], "as_stated": "濁水至車埕中斷停駛已5年（115年1月發布）"},
+          {"date": "2024", "precision": "year", "source_ids": ["S0524", "S0523"], "as_stated": "去年5月……濁水到集集停駛"}
+        ],
+        "note": "2024 年 5 月起隧道改善工程停駛。"
+      },
+      {"type": "opened", "date": "2026-01-05", "precision": "day", "source_ids": ["S0524", "S0525"]}
+    ],
+    "dossier_id": "D017"
+  },
+  {
+    "id": "jiji-jiji-checheng",
+    "mode": "rail",
+    "line_id": "jiji",
+    "names": [
+      {"from": "1922", "to": "1927", "name": "外車埕線", "source_ids": ["S0505"]},
+      {"from": "1927", "to": null, "name": "集集線", "source_ids": ["S0505"]}
+    ],
+    "geometry_ref": "ogdl/jiji-jiji-checheng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1919", "precision": "year", "source_ids": ["S0505", "S0522"]},
+      {"type": "opened", "date": "1922", "precision": "year", "source_ids": ["S0522"]},
+      {"type": "suspended", "date": "1999-09-21", "precision": "day", "source_ids": ["S0601"]},
+      {"type": "opened", "date": "2001-01-21", "precision": "day", "source_ids": ["S0513"]},
+      {"type": "suspended", "date": "2021", "precision": "year", "source_ids": ["S0527", "S0526"], "note": "2021 年 8 月豪雨邊坡坍滑、隧道受損。"},
+      {"type": "opened", "date": "2026-06-25", "precision": "day", "source_ids": ["S0526"]}
+    ],
+    "dossier_id": "D017"
+  },
+  {
+    "id": "shengang-tanzi-shengang",
+    "mode": "rail",
+    "line_id": "shengang",
+    "names": [
+      {"from": "1957", "to": null, "name": "神岡線", "source_ids": ["S0601"]}
+    ],
+    "geometry_ref": "osm/shengang-tanzi-shengang.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1956", "precision": "year", "source_ids": ["S0004"]},
+      {"type": "opened", "date": "1957", "precision": "year", "source_ids": ["S0004"]},
+      {"type": "closed", "date": "1992-07-01", "precision": "day", "source_ids": ["S0601"], "note": "改為專用側線、神岡站裁撤；專用（軍用）側線依 SPEC 第 2 節不收，故自此視為結束，不代表軌道當時拆除。"}
+    ],
+    "dossier_id": "D018"
+  },
+  {
+    "id": "dongshi-fengyuan-dongshi",
+    "mode": "rail",
+    "line_id": "dongshi",
+    "names": [
+      {"from": "1959", "to": null, "name": "東勢線", "source_ids": ["S0601", "S0004"]}
+    ],
+    "geometry_ref": "osm/dongshi-fengyuan-dongshi.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的舊鐵路或鐵馬道線形接上官方現代路線，沒有疊舊圖核對。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1958", "precision": "year", "source_ids": ["S0004"]},
+      {"type": "opened", "date": "1959", "precision": "year", "source_ids": ["S0004"]},
+      {"type": "closed", "date": "1991-09-01", "precision": "day", "source_ids": ["S0601"], "note": "各站停運裁撤。S0004：民國80年9月停運。"}
+    ],
+    "dossier_id": "D018"
+  },
+  {
+    "id": "taichung-port-jianan-taichunggang",
+    "mode": "rail",
+    "line_id": "taichung-port",
+    "names": [
+      {"from": "1974", "to": null, "name": "臺中港線", "source_ids": ["S0601", "S0004"]}
+    ],
+    "geometry_ref": "ogdl/taichung-port-jianan-taichunggang.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "官方圖資（經建版地形圖 1:25,000）的臺中港支線。終點沒有查到位置，依沿革表里程 7.8 公里推定。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1973", "precision": "year", "source_ids": ["S0004"]},
+      {"type": "opened", "date": "1974", "precision": "year", "source_ids": ["S0004"], "note": "貨運支線；公開營運日未查到，暫用沿革表通車年。"}
+    ],
+    "dossier_id": "D018"
+  },
+  {
+    "id": "shalun-zhongzhou-shalun",
+    "mode": "rail",
+    "line_id": "shalun",
+    "names": [
+      {"from": "2011", "to": null, "name": "沙崙支線", "source_ids": ["S0511", "S0512"]}
+    ],
+    "geometry_ref": "ogdl/shalun-zhongzhou-shalun.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。沒有疊舊圖核對通車當時的線位，小幅改線可能看不出來。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "approved", "date": "2004-11-05", "precision": "day", "source_ids": ["S0511"]},
+      {"type": "construction_start", "date": "2005", "precision": "year", "source_ids": ["S0512"], "note": "原文為「94年開始設計施工」，動工日未查到。"},
+      {"type": "opened", "date": "2011-01-02", "precision": "day", "source_ids": ["S0511", "S0512"]}
+    ],
+    "dossier_id": "D019"
+  }
+]

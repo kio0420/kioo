@@ -13,10 +13,8 @@ TEMPLATE = Path(__file__).resolve().parent / "review.html"
 
 
 def segments():
-    for path in sorted((DATA / "events").glob("*.json")):
+    for path in sorted((DATA / "events").glob("*.json"), key=lambda p: ["trunk-north", "trunk-south", "coast"].index(p.stem)):
         for s in json.loads(path.read_text(encoding="utf-8")):
-            if not s["geometry_ref"]:
-                continue
             line = json.loads((DATA / s["geometry_ref"]).read_text(encoding="utf-8"))["features"][0]
             yield {
                 "id": s["id"], "grade": s["geometry_grade"], "basis": s["geometry_basis"],

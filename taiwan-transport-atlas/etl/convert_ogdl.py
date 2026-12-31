@@ -1,6 +1,6 @@
 """政府資料開放（OGDL）SHP 轉 WGS84 GeoJSON（T03）。
 
-用法：python3 -I etl/convert_ogdl.py {stations|lines|metro|metro-stations} ZIP路徑 輸出路徑
+用法：python3 -I etl/convert_ogdl.py {stations|lines|metro-lines|metro-stations} ZIP路徑 輸出路徑
 
 只讀 zip 內唯一的 .shp。欄位或幾何型別不符、座標超出範圍、筆數不同時失敗，
 不產生輸出檔。輸出可重現：同一份輸入重跑，位元組相同。
@@ -28,8 +28,8 @@ SPEC = {
         "geom": {"LineString", "MultiLineString"},
         "label": "臺鐵路線",
     },
-    "metro": {
-        "required": ["MRTID", "MRTSYS", "MRTCODE", "STATUS"],
+    "metro-lines": {
+        "required": ["MRTID", "MRTSYS", "MRTCODE"],
         "geom": {"LineString", "MultiLineString"},
         "label": "捷運路線",
     },
@@ -152,7 +152,7 @@ def write(features, out_path):
 
 def main(argv):
     if len(argv) != 4 or argv[1] not in SPEC:
-        print("用法：python3 -I etl/convert_ogdl.py {stations|lines|metro|metro-stations} ZIP路徑 輸出路徑", file=sys.stderr)
+        print("用法：python3 -I etl/convert_ogdl.py {stations|lines|metro-lines|metro-stations} ZIP路徑 輸出路徑", file=sys.stderr)
         return 2
     mode, zip_path, out_path = argv[1], Path(argv[2]), Path(argv[3])
     try:

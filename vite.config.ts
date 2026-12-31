@@ -34,14 +34,19 @@ const CSP = [
   "form-action 'none'",
 ].join('; ');
 
+// 老地圖圖磚只有地圖這一頁要用
+const ATLAS_CSP = CSP
+  .replace("img-src 'self' data: https://*.wikimedia.org", "$& https://gis.sinica.edu.tw")
+  .replace("connect-src 'self'", "$& https://gis.sinica.edu.tw");
+
 export default defineConfig({
   base: './',
   plugins: [
     {
       name: 'kioo-security-meta',
       apply: 'build',
-      transformIndexHtml: () => [
-        { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' },
+      transformIndexHtml: (_html, { path }) => [
+        { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: path === '/taiwan-transport-atlas/index.html' ? ATLAS_CSP : CSP }, injectTo: 'head-prepend' },
         { tag: 'meta', attrs: { name: 'referrer', content: 'strict-origin-when-cross-origin' }, injectTo: 'head-prepend' },
       ],
     },

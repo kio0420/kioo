@@ -4,6 +4,7 @@
 """
 import datetime
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -16,6 +17,7 @@ WORKS = {"electrified", "double_tracked", "underground", "rerouted"}
 # D3：同年、日期不足以排序時的先後
 RANK = ["planned", "approved", "construction_start", "opened", "rerouted", "electrified",
         "double_tracked", "underground", "suspended", "replaced", "closed", "cancelled"]
+NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 
 def load_schema(kind):
@@ -99,6 +101,9 @@ def segment_errors(seg):
             errors.append(f"{e['type']}: source_ids 含有不支持採用日期的來源")
         if e["date"] and e["date"][:4] != max(c["date"][:4] for c in claims) and "date_basis" not in e:
             errors.append(f"{e['type']}: 未採用最晚的說法，必須寫 date_basis（D4）")
+    if seg["mode"] == "road":
+        errors += [f"{e['type']}: 公路不用這個類型（D21）" for e in seg["events"]
+                   if e["type"] in ("electrified", "double_tracked", "underground")]
     return [f"{seg['id']}: {m}" for m in errors]
 
 
@@ -111,10 +116,36 @@ def _source_ids(node):
             yield from _source_ids(v)
 
 
-def validate(segments, sources, dossiers=()):
+def story_errors(story, segments, dossiers):
+    """D23：故事只能用所列檔案與其路段已有的來源，數字也必須在引用同一來源的紀錄裡出現過。"""
+    own = [d for d in dossiers if d["id"] in story["dossier_ids"]]
+    records = [x for d in own for v in d.values() if isinstance(v, list) for x in v]
+    for seg in segments:
+        if seg["dossier_id"] in story["dossier_ids"]:
+            records += [*seg["events"], *seg["names"]]
+    errors = [f"檔案 {d} 不存在" for d in story["dossier_ids"] if d not in {x["id"] for x in own}]
+    lines, seg_ids = {s["line_id"] for s in segments}, {s["id"] for s in segments}
+    for step in story["steps"]:
+        head = step["heading"]
+        if ("line" in step and step["line"] not in lines) or ("seg" in step and step["seg"] not in seg_ids):
+            errors.append(f"{head}: 路線或路段不存在")
+        for p in step["paragraphs"]:
+            allowed = ""
+            for source in p["source_ids"]:
+                found = [r for r in records if source in set(_source_ids(r))]
+                if not found:
+                    errors.append(f"{head}: 來源 {source} 不在故事的檔案裡")
+                allowed += json.dumps(found, ensure_ascii=False)
+            known = {n.replace(",", "").lstrip("0") for n in NUMBER.findall(allowed)}
+            errors += [f"{head}: 數字 {n} 在引用的紀錄裡找不到" for n in NUMBER.findall(p["text"])
+                       if n.replace(",", "").lstrip("0") not in known]
+    return [f"{story['id']}: {m}" for m in errors]
+
+
+def validate(segments, sources, dossiers=(), stories=()):
     """回傳錯誤訊息清單；空清單表示通過。"""
     errors = []
-    for kind, items in (("segment", segments), ("source", sources), ("dossier", dossiers)):
+    for kind, items in (("segment", segments), ("source", sources), ("dossier", dossiers), ("story", stories)):
         for item in items:
             errors += schema_errors(kind, item)
         ids = [i.get("id") for i in items]
@@ -139,4 +170,5 @@ def validate(segments, sources, dossiers=()):
                     links[key].add((seg["id"], other) if key == "by" else (other, seg["id"]))
     errors += [f"{a} → {b}: 改線關係必須兩邊都寫（replaced.by 與 rerouted.replaces）"
                for a, b in sorted(links["by"] ^ links["replaces"])]
+    errors += [e for story in stories for e in story_errors(story, segments, dossiers)]
     return errors

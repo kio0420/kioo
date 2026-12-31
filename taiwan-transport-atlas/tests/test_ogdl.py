@@ -51,9 +51,10 @@ def test_removed_fields_absent(features):
             assert key not in f["properties"]
 
 
-def test_rail_lines():
-    lines = json.loads((ROOT / "data/ogdl/tra-lines.geojson").read_text(encoding="utf-8"))["features"]
-    assert len(lines) == 980
+@pytest.mark.parametrize("name, count", [("tra-lines", 980), ("hsr-lines", 56), ("metro-topo", 181), ("topo-tunnels", 800)])
+def test_topo_lines(name, count):
+    lines = json.loads((ROOT / f"data/ogdl/{name}.geojson").read_text(encoding="utf-8"))["features"]
+    assert len(lines) == count
     for f in lines:
         g = f["geometry"]
         assert g["type"] in ("LineString", "MultiLineString")
@@ -76,11 +77,12 @@ def test_trunk_and_coast_stations_are_on_a_line(features):
         assert min(((px - x) * 102) ** 2 + ((py - y) * 111) ** 2 for px, py in points) < 0.3 ** 2, n
 
 
-@pytest.mark.parametrize("name,count", [("hsr-lines", 56), ("metro-lines", 413), ("metro-stations", 804)])
-def test_m1_layers_match_source_counts(name, count):
-    layer = json.loads((ROOT / f"data/ogdl/{name}.geojson").read_text(encoding="utf-8"))["features"]
-    assert len(layer) == count
-    for f in layer:
+@pytest.mark.parametrize("name, count, field", [("metro-lines", 413, "MRTID"), ("metro-stations", 804, "MARKID")])
+def test_metro_files(name, count, field):
+    items = json.loads((ROOT / f"data/ogdl/{name}.geojson").read_text(encoding="utf-8"))["features"]
+    assert len(items) == count
+    assert all(f["properties"][field] and "ADDRESS" not in f["properties"] for f in items)
+    for f in items:
         g = f["geometry"]
         parts = {"Point": lambda c: [[c]], "LineString": lambda c: [c], "MultiLineString": lambda c: c}[g["type"]](g["coordinates"])
         assert all(LON[0] <= x <= LON[1] and LAT[0] <= y <= LAT[1] for part in parts for x, y in part)

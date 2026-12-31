@@ -143,3 +143,95 @@ def test_weather_failure_is_not_fatal(da: ModuleType, tmp_path: Path) -> None:
     assert (tmp_path / "2026-12-19" / "weather.json").read_text() == "{}"
     assert not (tmp_path / "2026-12-20" / "weather.json").exists()
     assert da.add_weather(tmp_path, fake_weather) == (1, [])
+
+
+def test_web_paths_skip_parquet(da: ModuleType) -> None:
+    for name in ("index.json", "2026-12-20/summary.json", "2026-12-20/weather.json"):
+        assert da.WEB_PATH_RE.match(name)
+    for name in (
+        "2026-12-20/routes.parquet",
+        "2026-12-20/segments.parquet",
+        "2026-12-20/dwell.parquet",
+    ):
+        assert not da.WEB_PATH_RE.match(name)
+
+
+def test_build_web_payload(da: ModuleType, tmp_path: Path) -> None:
+    import json
+
+    d = tmp_path / "2026-12-30"
+    d.mkdir()
+    (tmp_path / "index.json").write_text(json.dumps({"updated_at": "2026-12-31T01:00:00+00:00"}))
+    (d / "summary.json").write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "date": "2026-12-30",
+                "kind": "weekday",
+                "periods": {"am": "早上 07:00–09:30"},
+                "columns": {
+                    "coverage": [
+                        "city",
+                        "period",
+                        "arrivals",
+                        "buses",
+                        "route_dirs",
+                        "first",
+                        "last",
+                    ],
+                    "headway": [
+                        "city",
+                        "period",
+                        "n",
+                        "mean_min",
+                        "wait_min",
+                        "bunched_pct",
+                        "posted_n",
+                        "posted_ratio",
+                        "close_pct",
+                        "gap_pct",
+                    ],
+                    "eta": [
+                        "city",
+                        "period",
+                        "h",
+                        "n",
+                        "mae_s",
+                        "bias_s",
+                        "p90_abs_s",
+                        "within60_pct",
+                    ],
+                    "speed": ["city", "period", "n", "p50_kmh", "p10_kmh"],
+                },
+                "coverage": [["TPE", "am", 1000, 200, 50, "07:00", "09:30"]],
+                "headway": [["TPE", "am", 500, 15.0, 12.5, 4.2, 400, 1.1, 25.0, 10.0]],
+                "eta": [["TPE", "am", 5, 900, 88, -5, 190, 51.0]],
+                "speed": [["TPE", "am", 800, 24.5, 8.1]],
+            }
+        )
+    )
+    (d / "weather.json").write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "source": "Open-Meteo",
+                "cities": {
+                    "TPE": {
+                        "rain_mm": 2.4,
+                        "periods": {"am": {"rain_mm": 1.2, "wet_hours": 2, "temp_c": 18.5}},
+                        "hourly": [[0, 16.0, 0.0, 3, 5.0], [12, 22.5, 0.0, 2, 6.0]],
+                    }
+                },
+            }
+        )
+    )
+    out = tmp_path / "out" / "daily-weather.json"
+    payload = da.write_web_payload(tmp_path, out)
+    assert out.is_file()
+    assert payload["version"] == 1
+    assert payload["days"] == ["2026-12-30"]
+    row = dict(zip(payload["columns"], payload["rows"][0], strict=True))
+    assert row["city"] == "TPE" and row["period"] == "am"
+    assert row["p50_kmh"] == 24.5 and row["eta5_mae_s"] == 88
+    assert row["rain_mm"] == 1.2 and row["temp_c"] == 18.5
+    assert row["day_rain_mm"] == 2.4 and row["day_temp_min"] == 16.0 and row["day_temp_max"] == 22.5

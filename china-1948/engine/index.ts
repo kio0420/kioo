@@ -1,9 +1,10 @@
 // 1948 抉擇 引擎的對外介面。介面層只能匯入這個檔案。
 // 真實狀態放在私有欄位 #ref，回傳給介面的一律是複本，而且只有玩家看得到的欄位。
 import { Referee, turnDates, lastTurn, CIVIL, type ArchiveReport, type Claims, type OrderInput } from './core/game.ts';
-import { NODES, type NodeId } from './core/scenario.ts';
+import { NODES, TUNING, type NodeId, type Tuning } from './core/scenario.ts';
 
-export type { NodeId, OrderInput };
+export type { NodeId, OrderInput, Tuning };
+export { TUNING };
 export type PlayerReport = { id: string; from: string; sent_turn: number; arrives_turn: number; claims: Claims; fictional: true };
 export type PlayerView = {
   turn: number; dates: string; lastTurn: number; over: boolean;
@@ -21,9 +22,10 @@ const toPlayer = (r: ArchiveReport): PlayerReport => ({
 export class Game {
   #ref: Referee;
 
-  constructor(seed: number) {
+  /** tuning 只給平衡分析用（engine/tools/sim.ts）；遊戲本身用預設值 */
+  constructor(seed: number, tuning: Tuning = TUNING) {
     if (!Number.isInteger(seed)) throw new Error('種子必須是整數');
-    this.#ref = new Referee(seed);
+    this.#ref = new Referee(seed, structuredClone(tuning));
   }
 
   /** 玩家看得到的一切。每次都是新的複本。 */

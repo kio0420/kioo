@@ -72,3 +72,15 @@ export const ENEMY_PLAN: Record<number, Partial<Record<NodeId, [number, Mode]>>>
 /** 瀋陽周邊不接戰的敵軍（主力 70 萬扣掉各方向的餘數，設定值），也是阻擊用的預備隊 */
 export const ENEMY_RESERVE = 15;
 export const BLOCK_SIZE = 8;
+
+/** T05 調整後的平衡值（docs/REVIEW-T05.md）。分析工具可以整組換掉，遊戲本身用這組。 */
+export type Tuning = {
+  airPoints: number; attention: number; orderCost: number; trustRecovery: number; trust: Record<string, number>;
+};
+export const TUNING: Tuning = {
+  airPoints: 5, // v0.2 為 6；查證要和長春空投搶點數才有代價
+  attention: 3, // 每回合的注意力點，查證與下令共用
+  orderCost: 1, // v0.2 下令不花點數
+  trustRecovery: 0.03, // 沒被越級或督察的回合，信任回升，最多回到開局值
+  trust: { SY: 0.75, JZ: 0.8, JX: 0.8, CC: 0.7, HB: 0.8, XJ: 0.8 }, // v0.2 為 0.6、0.75、0.7、0.6、0.7、0.7
+};

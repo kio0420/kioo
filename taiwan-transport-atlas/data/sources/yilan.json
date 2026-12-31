@@ -1,332 +1,352 @@
 [
   {
-    "id": "S0351",
-    "title": "蘭博電子報第157期〈宜蘭鐵道建設的肇始-宜蘭縣鐵道全通式(二)〉",
-    "publisher": "宜蘭縣立蘭陽博物館",
-    "published": null,
-    "kind": "official",
-    "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/b47da96d-5374-11ee-93d9-2760f1289ae7/",
-    "accessed": "2026-12-31",
-    "locator": "編按與白勢黎吉文：『大正六年十一月二十二日起工。同八年五月五日。八堵瑞芳間開業。』『同八年。三月二十三日。蘇澳宜蘭間。十四里竣功開業。』『自1917年12月1日起，從南北兩端分別開始進行』『因此八堵猴硐間開始運輸營業。』『10月頭圍大里間開通』『1922年5月猴硐三貂嶺間開通，9月三貂嶺武丹坑間開通』『1923年10月武丹坑雙溪間開通』『1924（大正 13） 年 12 月 1 日，宜蘭線全線通車營運。』『十二月一日始開始一般營業。』；政策檔案引用：『草嶺隧道工費154萬餘圓，費時2年10個月；三貂嶺隧道工費136萬餘圓』"
-  },
-  {
-    "id": "S0352",
-    "title": "蘭博電子報第154期〈宜蘭鐵道建設的肇始-宜蘭大里簡段的興闢〉",
-    "publisher": "宜蘭縣立蘭陽博物館",
-    "published": null,
-    "kind": "official",
-    "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/c497007b-05d4-11ee-96a7-2760f1289ae7/",
-    "accessed": "2026-12-31",
-    "locator": "內文各段：『延後至5月5日方開通並舉行試乘式。』『鐵道，11月15日開通，開始一般旅客貨物的運轉。』『頭圍礁溪間鐵道在1920（大正9）年4月24日舉行開通式。』『12月10日，大里簡鐵道開通並開始運輸營業』『12月19日以大里驛為式場，舉行開通式祝賀會。』；政策檔案引用：『宜蘭青年團有數百名團員即在1920年7月25日晚間舉行提燈行列』"
-  },
-  {
-    "id": "S0353",
-    "title": "蘭博電子報第153期〈宜蘭鐵道建設的肇始-宜蘭蘇澳間開通式〉",
-    "publisher": "宜蘭縣立蘭陽博物館",
-    "published": null,
-    "kind": "official",
-    "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/17198eec-e897-11ed-96a7-2760f1289ae7/",
-    "accessed": "2026-12-31",
-    "locator": "內文開通式段：『宜蘭蘇澳間鐵道開通式經討論決定在1919（大正8）年3月23日舉行』"
-  },
-  {
-    "id": "S0354",
-    "title": "蘭博電子報第156期〈宜蘭鐵道建設的肇始-宜蘭縣鐵道全通式(一)〉",
-    "publisher": "宜蘭縣立蘭陽博物館",
-    "published": null,
-    "kind": "official",
-    "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/89426cea-375a-11ee-bc78-2760f1289ae7/",
-    "accessed": "2026-12-31",
-    "locator": "內文：『1920（大正9）年12月到大里路段先開通』『1923（大正12）年10月到頂雙溪間開始營業』『1924（大正13）年11月30日』；政策檔案引用：『有多位因公殉職者』、『在草嶺隧道工事期間因罹患黑水熱而殉職』、『用地費83萬餘圓』、『隧道費330萬餘圓』、『總工費約1263萬餘圓』"
-  },
-  {
-    "id": "S0355",
-    "title": "蘭博電子報第181期〈宜蘭鐵道建設的肇始-宜蘭線鐵道驛站概述(三)〉",
-    "publisher": "宜蘭縣立蘭陽博物館",
-    "published": "2025-10",
-    "kind": "official",
-    "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/e69cd385-975f-11f0-9d34-2760f1289ae7/",
-    "accessed": "2026-12-31",
-    "locator": "宜蘭驛、羅東驛條：『1919（大正8）年3月24日正式開始運輸營業』；蘇澳宜蘭段：『1919（大正8）年3月23日舉行宜蘭蘇澳間開通式』；礁溪驛條：『11月15日開通，開始一般旅客貨物的運轉』"
-  },
-  {
-    "id": "S0356",
-    "title": "蘭博電子報第152期〈宜蘭鐵道建設的肇始-正式闢建〉",
+    "id": "S0301",
+    "title": "宜蘭鐵道建設的肇始－正式闢建（蘭陽博物館電子報第152期）",
     "publisher": "宜蘭縣立蘭陽博物館",
     "published": null,
     "kind": "official",
     "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/0f3fba68-d4e4-11ed-96a7-2760f1289ae7/",
-    "accessed": "2026-12-31",
-    "locator": "起工段：『11月22日在瑞芳街舉行起工式』；政策檔案引用：『基隆宜蘭間與阿緱枋寮間之鐵道預算，在1917（大正6）年7月13日通過貴族院與眾議院』、『此條路線不獨可以開發蘭陽平原之富源』、『在經濟與國防上均大有裨益』、『則台灣將無須再仰賴撫順輸入之煤礦』"
+    "accessed": "2026-12-28",
+    "locator": "內文起工、決定段落：『11月22日在瑞芳街舉行起工式』、『並在12月23日舉行起工式』（瑞芳四腳亭段）、『自3月24日起開始營業』、『在1917（大正6）年7月13日通過貴族院與眾議院兩院預算審查』、『此條路線不獨可以開發蘭陽平原之富源』、『在經濟與國防上均大有裨益』；政策檔案另引：『基隆宜蘭間與阿緱枋寮間之鐵道預算』、『因工事艱難、工費甚高而決定廢線』、『更能開發瑞芳附近及三貂嶺一帶的豐富煤礦』"
   },
   {
-    "id": "S0357",
-    "title": "百年宜蘭線・轉動新世紀（通車百年特展網站）",
+    "id": "S0302",
+    "title": "宜蘭鐵道建設的肇始－宜蘭大里簡段的興闢（蘭陽博物館電子報第154期）",
+    "publisher": "宜蘭縣立蘭陽博物館",
+    "published": null,
+    "kind": "official",
+    "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/c497007b-05d4-11ee-96a7-2760f1289ae7/",
+    "accessed": "2026-12-28",
+    "locator": "內文：『至於宜蘭到頭圍間的鐵道工事，1919（大正8）年6月開始分三段進行。』、『11月15日開通，開始一般旅客貨物的運轉。』、『頭圍礁溪間鐵道在1920（大正9）年4月24日舉行開通式。』、『12月10日，大里簡鐵道開通並開始運輸營業』；政策檔案另引：『陳情，稱鐵道速成為宜蘭死活問題』、『組成鐵道速成同盟』"
+  },
+  {
+    "id": "S0303",
+    "title": "宜蘭鐵道建設的肇始－宜蘭縣鐵道全通式(一)（蘭陽博物館電子報第156期）",
+    "publisher": "宜蘭縣立蘭陽博物館",
+    "published": null,
+    "kind": "official",
+    "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/89426cea-375a-11ee-bc78-2760f1289ae7/",
+    "accessed": "2026-12-28",
+    "locator": "內文：『工事自1917（大正6）年12月8日八堵蘇澳兩端分別起工，漸次開始營業。』、『1924（大正 13） 年 12 月 1 日，宜蘭線全線通車營運。』、『11月30日宜蘭線全線開通式正式舉行』、『總工費約1263萬餘圓』、『用地費83萬餘圓，土工費220萬餘圓』、『有多位因公殉職者』、『但在草嶺隧道工事期間因罹患黑水熱而殉職』"
+  },
+  {
+    "id": "S0304",
+    "title": "宜蘭鐵道建設的肇始－宜蘭縣鐵道全通式(二)（蘭陽博物館電子報第157期）",
+    "publisher": "宜蘭縣立蘭陽博物館",
+    "published": null,
+    "kind": "official",
+    "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/b47da96d-5374-11ee-93d9-2760f1289ae7/",
+    "accessed": "2026-12-28",
+    "locator": "內文：『大正六年十一月二十二日起工。』、『南端蘇澳宜蘭間在1919（大正8）年3月開通』、『5月八堵瑞芳間開通』、『10月頭圍大里間開通』、『1922年5月猴硐三貂嶺間開通』、『9月三貂嶺武丹坑間開通』、『1923年10月武丹坑雙溪間開通』、『最困難的草嶺隧道則在1924年12月完成』、『總經費1263萬餘圓。』、『遲至1917（大正6）年第三十九議會方經兩院無異議通過』；政策檔案另引：『總經費707萬3878圓』、『經費總額1254萬4546圓』、『隧道費330萬餘圓』"
+  },
+  {
+    "id": "S0305",
+    "title": "宜蘭鐵道建設的肇始－宜蘭線鐵道驛站概述(三)（蘭陽博物館電子報第181期）",
+    "publisher": "宜蘭縣立蘭陽博物館",
+    "published": null,
+    "kind": "official",
+    "url": "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/e69cd385-975f-11f0-9d34-2760f1289ae7/",
+    "accessed": "2026-12-28",
+    "locator": "內文：『1919（大正8）年3月24日正式開始運輸營業』、『在1919（大正8）年3月23日舉行宜蘭蘇澳間開通式』、『宜蘭礁溪間長約5哩11鎖（8.3公里）的鐵道，11月15日開通』、『1920（大正9）年4月24日，頭圍礁溪間鐵道舉行開通式』（翌日4月25日開始營業）"
+  },
+  {
+    "id": "S0307",
+    "title": "百年宜蘭線・轉動新世紀（展覽網站）",
     "publisher": "宜蘭縣立蘭陽博物館",
     "published": "2024",
     "kind": "official",
     "url": "https://yilanlinerailway.lym.gov.tw/",
-    "accessed": "2026-12-31",
-    "locator": "簡介段：『宜蘭線鐵道（八堵蘇澳間）於1924年12月1日全線通車』"
+    "accessed": "2026-12-28",
+    "locator": "首頁說明：『宜蘭線鐵道（八堵蘇澳間）於1924年12月1日全線通車，作為進出宜蘭的主要交通方式』"
   },
   {
-    "id": "S0358",
+    "id": "S0308",
     "title": "宜蘭火車站月台｜國家文化記憶庫",
-    "publisher": "文化部國家文化記憶庫（建檔單位：全國教師會）",
+    "publisher": "文化部國家文化記憶庫",
     "published": null,
     "kind": "official",
     "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=127345",
-    "accessed": "2026-12-31",
-    "locator": "內文：『直到1924(大正13)年12月1日，八堵至蘇澳之間長97.6公里的鐵道才全線通車』『1986(民國75)年1月9日宜蘭線鐵路雙線完工通車。』"
+    "accessed": "2026-12-28",
+    "locator": "內文：『直到1924(大正13)年12月1日，八堵至蘇澳之間長97.6公里的鐵道才全線通車』、『1986(民國75)年1月9日宜蘭線鐵路雙線完工通車』"
   },
   {
-    "id": "S0359",
-    "title": "玉田支線鐵路｜國家文化記憶庫",
-    "publisher": "文化部國家文化記憶庫（建檔單位：雞籠文史協進會）",
-    "published": null,
-    "kind": "web",
-    "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=628058",
-    "accessed": "2026-12-31",
-    "locator": "內文：『1924年（大正13年）11月30日通車。』『1923年（大正12年）10月北端再延伸至雙溪』"
-  },
-  {
-    "id": "S0360",
+    "id": "S0309",
     "title": "草嶺隧道｜國家文化記憶庫",
-    "publisher": "文化部國家文化記憶庫（建檔單位：宜蘭縣政府文化局）",
+    "publisher": "文化部國家文化記憶庫",
     "published": null,
     "kind": "official",
     "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=512779",
-    "accessed": "2026-12-31",
-    "locator": "內文：『於1921年12月開始動工』『歷時三年於1924年10月9日竣工。』『直至1980年，宜蘭線進行雙線拓寬工程』『新草嶺隧道在1985年完工通車後，舊草嶺隧道功成身退』"
+    "accessed": "2026-12-28",
+    "locator": "內文：『於1921年12月開始動工』、『歷時三年於1924年10月9日竣工。』、『直至1980年，宜蘭線進行雙線拓寬工程，舊隧道因單線狹小而廢棄，台灣鐵路局在舊道旁另闢新草嶺隧道。』、『新草嶺隧道在1985年完工通車後，舊草嶺隧道功成身退』"
   },
   {
-    "id": "S0361",
-    "title": "尋找宜蘭線舊隧道（三）猴硐連續隧道群｜時光土場",
-    "publisher": "時光土場（方格子 vocus）",
-    "published": "2024-03",
-    "kind": "web",
-    "url": "https://vocus.cc/article/65e2dd99fd89780001e6e000",
-    "accessed": "2026-12-31",
-    "locator": "內文：『八堵瑞芳間率先於1919年5月5日通車，1920年1月27日再通車至猴硐。』『由山側新建的福住隧道與示德隧道取代。』"
-  },
-  {
-    "id": "S0362",
-    "title": "猴硐車站｜新北市觀光旅遊網",
+    "id": "S0310",
+    "title": "猴硐車站（新北市觀光旅遊網）",
     "publisher": "新北市政府觀光旅遊局",
     "published": null,
     "kind": "official",
     "url": "https://newtaipei.travel/zh-tw/attractions/detail/112146",
-    "accessed": "2026-12-31",
-    "locator": "內文：『西元1920年(大正9年)1月27日瑞芳、猴洞段鐵路開始營業』"
+    "accessed": "2026-12-28",
+    "locator": "景點介紹：『西元1920年(大正9年)1月27日瑞芳、猴洞段鐵路開始營業』"
   },
   {
-    "id": "S0363",
-    "title": "瑞猴自行車道精彩啟程 穿隧道與火車浪漫騎行",
-    "publisher": "新北市政府觀光旅遊局",
-    "published": "2024-11-28",
+    "id": "S0311",
+    "title": "第一、第二四腳亭隧道（Taine 部落格）",
+    "publisher": "Taine",
+    "published": "2016-12",
+    "kind": "web",
+    "url": "https://kotaine.blogspot.com/2016/12/blog-post_30.html",
+    "accessed": "2026-12-28",
+    "locator": "內文：『八堵瑞芳間5哩9分，於1919-04-15竣成，暖暖、四腳亭、瑞芳於1919-05-05開始營運。』、『四腳亭瑞芳間於1977-12-02完成雙軌化通車，第一四腳亭隧道、第二四腳亭隧道走入歷史。』"
+  },
+  {
+    "id": "S0312",
+    "title": "尋找宜蘭線舊隧道（四）三貂嶺隧道（時光土場）",
+    "publisher": "時光土場",
+    "published": "2024-03",
+    "kind": "web",
+    "url": "http://milkyrailway.blogspot.com/2024/03/blog-post_6.html",
+    "accessed": "2026-12-28",
+    "locator": "內文：『三貂嶺至武丹坑（今牡丹）於1922年9月21日正式通車』、『台鐵在1980年代於山側開鑿了長2076公尺的三貂嶺隧道，取代了舊有的三瓜子隧道及三貂嶺隧道。』、『隨著路線在1985年切換至新的雙線隧道』"
+  },
+  {
+    "id": "S0313",
+    "title": "礁溪車站（方格子 vocus）",
+    "publisher": "方格子 vocus",
+    "published": null,
+    "kind": "web",
+    "url": "https://vocus.cc/article/5cf4966ffd89780001bbf9c8",
+    "accessed": "2026-12-28",
+    "locator": "內文年表：『1919年11月15日，蘇澳－礁溪間鐵路開始通車。』、『1924年10月24日，宜蘭線草嶺隧道竣工』、『1983年04月01日，礁溪-頭城間雙軌化完工通車。』、『1985年06月21日，完成礁溪-宜蘭間雙軌化。』、『2000年05月03日，八堵－羅東完成電氣化工程。』"
+  },
+  {
+    "id": "S0314",
+    "title": "總統參加「東部鐵路改善計畫北迴線電氣化」通車典禮",
+    "publisher": "中華民國總統府",
+    "published": "2003-07-04",
     "kind": "official",
-    "url": "https://newtaipei.travel/zh-tw/news/detail/2990",
-    "accessed": "2026-12-31",
-    "locator": "內文：『隨著宜蘭線鐵路於民國74年完成雙軌化，舊隧道群逐漸退出歷史舞台。』"
+    "url": "https://www.president.gov.tw/NEWS/154",
+    "accessed": "2026-12-28",
+    "locator": "新聞稿內文：『北迴鐵路的電氣化今天正式完工通車』、『政府投資四百多億元進行「東部鐵路改善計畫」』"
   },
   {
-    "id": "S0364",
-    "title": "瑞芳車站｜國家文化記憶庫",
-    "publisher": "文化部國家文化記憶庫",
-    "published": null,
-    "kind": "web",
-    "url": "https://tcmb.culture.tw/zh-tw/detail?id=320153&indexCode=Culture_Place",
-    "accessed": "2026-12-31",
-    "locator": "內文：『民國54年時因深澳火力發電廠運轉，深澳線全線通車至瑞芳站』『民國74年5月21日時，瑞芳車站至猴硐車站之間開通雙軌化通車』"
+    "id": "S0315",
+    "title": "Office of the President, news release on the North-Link Railway electrification ceremony",
+    "publisher": "Office of the President, Republic of China (Taiwan)",
+    "published": "2003-07-04",
+    "kind": "official",
+    "url": "https://english.president.gov.tw/NEWS/164",
+    "accessed": "2026-12-28",
+    "locator": "內文：『the North-Link Railway between Ilan and Hualien in eastern Taiwan.』、『the transportation capacity of the 88-kilometer railway will increase by more than 30 percent』"
   },
   {
-    "id": "S0365",
-    "title": "三貂嶺生態友善隧道遊記（舊三貂嶺隧道）",
-    "publisher": "方格子 vocus（bravejim 的沙龍）",
-    "published": null,
-    "kind": "web",
-    "url": "https://vocus.cc/article/67486488fd89780001b1fa9f",
-    "accessed": "2026-12-31",
-    "locator": "內文：『這兩個隧道啟用於民國十一年(SINCE 1922)』『民國七十四年新的三貂嶺隧道通車後舊三貂嶺隧道遭停用廢棄』"
-  },
-  {
-    "id": "S0366",
-    "title": "牡丹里",
-    "publisher": "新北市雙溪區公所",
+    "id": "S0316",
+    "title": "北迴鐵路—串聯臺灣東部交通的動脈（《檔案蒔光》第198期）",
+    "publisher": "國家發展委員會檔案管理局",
     "published": null,
     "kind": "official",
-    "url": "https://www.shuangxi.ntpc.gov.tw/home.jsp?id=c5de478ccbdd4431",
-    "accessed": "2026-12-31",
-    "locator": "站名沿革段：『至日據時期大正11年宜蘭線通車時設『武丹坑驛』』"
+    "url": "https://www.archives.gov.tw/tw/arctw/69-1880.html",
+    "accessed": "2026-12-28",
+    "locator": "內文：『南段花蓮港至新城車站，在1975年7月26日舉行通車典禮，9月配合亞洲水泥廠輸運水泥外銷。』、『1978年12月完成和平至花蓮新站段鐵路，隔年2月7日開放該段路線客運、貨運業務。』、『決定12月25日起從北端宜蘭南聖湖與南端花蓮北埔同時啟動工程』、『1979年12月25日全線竣工，擇定1980年2月1日盛大舉行通車典禮』、『總計耗費73億元』；政策檔案另引：『決定先修築南迴鐵路，藉此促進東臺灣經濟發展，以及救濟社會失業問題』、『暫停南迴鐵路興建工程』、『鐵路局建議省政府可先修築經濟價值相對較高的北迴鐵路』、『指示省政府應積極規劃北迴鐵路興建工程』、『提出建造鐵路成本低於公路修築』、『款項逾22億元』、『出售臺北車站前的臺灣鐵道飯店土地』、『追加經費添購工程機械、器具』、『高達原本預估22億元的3倍以上』"
   },
   {
-    "id": "S0367",
-    "title": "行政院全球資訊網-97年前影音（蕭萬長院長參加通車典禮）",
-    "publisher": "行政院",
+    "id": "S0317",
+    "title": "花蓮新站（1979）｜國家文化記憶庫",
+    "publisher": "文化部國家文化記憶庫（建檔單位：花蓮縣文化局）",
     "published": null,
     "kind": "official",
-    "url": "https://www.ey.gov.tw/Page/85695CF8981C15BD/ac0dd85e-821f-4e54-95ff-d214fb575299",
-    "accessed": "2026-12-31",
-    "locator": "影片標題：『2000年05月02日蕭萬長院長參加宜蘭鐵路電氣化八堵至羅東間通車典禮』"
+    "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=510134",
+    "accessed": "2026-12-28",
+    "locator": "內文：『於1979年（民國68年）2月8日起營運』、『北迴線全線（自南聖湖至花蓮新站）於1980年（民國69年）2月1日竣工，當天並於南聖湖站（即今蘇澳新站）舉辦通車典禮，北迴線自翌日起正式營運。』"
   },
   {
-    "id": "S0368",
-    "title": "交通年鑑（103年）第三篇第二章第十三節",
-    "publisher": "交通部",
+    "id": "S0318",
+    "title": "連貫台灣東部的生命線 1980年北迴鐵路通車",
+    "publisher": "聯合報（udn 時光版）",
     "published": null,
-    "kind": "official",
-    "url": "https://www.motc.gov.tw/ch/app/yearbook/doc?id=21&year=103&module=directory&detailNo=2&serno=6483&type=s",
-    "accessed": "2026-12-31",
-    "locator": "PDF 第1頁首段：『89年5月八堵至羅東電氣化通車、92年7月羅東至花蓮電氣化通車』"
-  },
-  {
-    "id": "S0369",
-    "title": "蔡承豪，〈日治時期的礦業鐵路〉，《臺灣學通訊》",
-    "publisher": "國立臺灣圖書館",
-    "published": null,
-    "kind": "academic",
-    "url": "https://www.ntl.edu.tw/public/Attachment/87131646535.pdf",
-    "accessed": "2026-12-31",
-    "locator": "第16–17頁：『1918年投下巨資開闢運煤專用鐵路（平溪線前身），1921年7月竣工啟用。』『後隨總督府收購，增加客運業務』；政策檔案引用：『為了運輸基隆河上游沿線礦坑的煤產』、『修築基隆八尺門至水湳洞的鐵道（深澳線前身）』、『後來成為學生通勤與居民往返的重要交通工具』、『使沿線的聚落更為繁榮』"
-  },
-  {
-    "id": "S0370",
-    "title": "臺鐵平溪線",
-    "publisher": "BOX Notebook（udn部落格）",
-    "published": null,
-    "kind": "web",
-    "url": "https://blog.udn.com/boxkeeper/125583156",
-    "accessed": "2026-12-31",
-    "locator": "內文：『大正10年（1921）7月完工』『昭和4年（1929）臺灣總督府鐵道部收購鐵路，定名為平溪線。整建後兼辦客運』『昭和4年（1929）10月1日開業，初名十分寮驛』『大正11年（1922）5月16日三貂嶺驛開業。』；政策檔案引用：『臺鐵曾計畫廢止這條鐵道，經過地方人士積極爭取方得保留。』、『因礦業沒落於民國81年（1992）轉為觀光載客』"
-  },
-  {
-    "id": "S0371",
-    "title": "990912平溪-平溪車站、觀音巖、五坑(台誠煤礦)",
-    "publisher": "放羊的狼（部落格）",
-    "published": "2010-09",
-    "kind": "web",
-    "url": "http://ivynimay.blogspot.com/2010/09/990912.html",
-    "accessed": "2026-12-31",
-    "locator": "內文：『名稱改為「平溪線」』『並於該年10月1日設「石底驛」』；政策檔案引用：『由日本政府出資100萬日圓向顏家收購』、『日本殖民政府為貫徹鐵路國有政策』、『全長12.9公里，共耗資230萬日元』"
-  },
-  {
-    "id": "S0372",
-    "title": "【產業遺產】來自石底的煤礦：石底大斜坑與平溪線鐵道",
-    "publisher": "時光土場（部落格）",
-    "published": "2023-01",
-    "kind": "web",
-    "url": "https://milkyrailway.blogspot.com/2023/01/blog-post_30.html",
-    "accessed": "2026-12-31",
-    "locator": "內文：『好不容易才讓鐵道在1922年7月通車。』『石底鐵道則納入鐵道部旗下，成為今日的平溪線。』；政策檔案引用：『於1918年成立台北炭礦株式會社並決定使用鐵道來運輸煤礦』、『直接將煤礦運到基隆儲煤場』、『讓台陽礦業獲得周轉資金得以投資開採機械』、『鐵道龐大的先期投資與養護成本就壓得台陽礦業喘不過氣』、『煤礦初期產量不如預期，更讓財務雪上加霜』"
-  },
-  {
-    "id": "S0373",
-    "title": "台鐵平溪線今仍停駛！沿線有落石、土石滑落 6站採公路接駁",
-    "publisher": "壹蘋新聞網",
-    "published": "2025-10-21",
     "kind": "newspaper",
-    "url": "https://news.nextapple.com/life/20251021/5A589E4DB65D469825349E1D0F1AD78A",
-    "accessed": "2026-12-31",
-    "locator": "內文：『台鐵自昨（20日）起平溪線暫停列車營運。』"
+    "url": "https://time.udn.com/udntime/story/122833/6426866",
+    "accessed": "2026-12-28",
+    "locator": "引當年本報報導：『可於二月一日如期舉行通車典禮，二月二日正式開放營運。』；內文：『在1973年，因颱風侵襲造成東臺灣受創，東部交通方案再度被納入討論』"
   },
   {
-    "id": "S0374",
-    "title": "修繕完成！去年遭暴雨轟炸中斷 台鐵平溪線今起復駛",
-    "publisher": "Yahoo奇摩新聞",
-    "published": "2026-01-30",
-    "kind": "newspaper",
-    "url": "https://tw.news.yahoo.com/%E4%BF%AE%E7%B9%95%E5%AE%8C%E6%88%90-%E5%8E%BB%E5%B9%B4%E9%81%AD%E6%9A%B4%E9%9B%A8%E8%BD%9F%E7%82%B8%E4%B8%AD%E6%96%B7-%E5%8F%B0%E9%90%B5%E5%B9%B3%E6%BA%AA%E7%B7%9A%E4%BB%8A%E8%B5%B7%E5%BE%A9%E9%A7%9B-223454251.html",
-    "accessed": "2026-12-31",
-    "locator": "內文：『去（2025）年十月下旬』『台鐵平溪線多處路基流失、全線停止營運。』『今（31）天起全面恢復行駛。』；政策檔案引用：『遭遇長達一週的連續致災性豪雨轟炸』"
-  },
-  {
-    "id": "S0375",
-    "title": "停駛3個月 台鐵平溪支線1月31日復駛",
-    "publisher": "自由時報電子報",
-    "published": "2026-01-29",
-    "kind": "newspaper",
-    "url": "https://news.ltn.com.tw/news/life/breakingnews/5326367",
-    "accessed": "2026-12-31",
-    "locator": "內文：『平溪線將於1月31日復駛。』"
-  },
-  {
-    "id": "S0376",
-    "title": "深澳線 海濱深情浪漫",
-    "publisher": "trainworld.site",
-    "published": "2014-02",
-    "kind": "web",
-    "url": "https://trainworld.site/2014/02/%E6%B7%B1%E6%BE%B3%E7%B7%9A-%E6%B5%B7%E6%BF%B1%E6%B7%B1%E6%83%85%E6%B5%AA%E6%BC%AB/",
-    "accessed": "2026-12-31",
-    "locator": "內文：『從瑞芳至深澳6.0公里貨運先行通車』『同年民國56年10月31日正式通車』『民國66年12月1日，海濱到濂洞段停止營業。』『次日正式停駛客運。』『民國80年底，深澳至海濱約2.6公里鐵路，完全拆除舖成柏油路』『民國96年9月5日全線停駛』『並於2014年1月9日起正式恢復營運。』；政策檔案引用：『金礦、銅礦等礦砂輸出』、『再將原鐵道延伸經深澳、八斗子延伸至八尺門』、『政府斥資五千五百萬元整修』、『隨著北部濱海公路台2線工程的進行』"
-  },
-  {
-    "id": "S0377",
-    "title": "臺灣鐵路傳奇-2000年1月1日～現",
-    "publisher": "臺灣鐵路列車部落格（udn部落格）",
-    "published": null,
-    "kind": "web",
-    "url": "https://blog.udn.com/railwayTaiwan/18756125",
-    "accessed": "2026-12-31",
-    "locator": "2007年條：『9月28日深澳線再度停駛』；2014年條：『2014年1月9日深澳線復駛至海科館車站』『次日開放民眾搭乘』"
-  },
-  {
-    "id": "S0378",
-    "title": "台灣最美麗的鐵路支線八斗子車站啟用",
+    "id": "S0319",
+    "title": "開箱老照片》北迴鐵路通車 串聯台灣東部交通",
     "publisher": "中央社",
+    "published": "2025-01-24",
+    "kind": "newspaper",
+    "url": "https://www.cna.com.tw/news/ahel/202501245014.aspx",
+    "accessed": "2026-12-28",
+    "locator": "內文：『1980年（民國69年）2月1日：耗時6年建設的北迴鐵路，於南聖湖站（後改名為蘇澳新站）舉行竣工通車典禮。』"
+  },
+  {
+    "id": "S0320",
+    "title": "北迴鐵路通車四十週年：臺灣東部交通革命的回顧（時光土場）",
+    "publisher": "時光土場（方格子 vocus）",
+    "published": null,
+    "kind": "web",
+    "url": "https://vocus.cc/article/662601bbfd8978000153d21d",
+    "accessed": "2026-12-28",
+    "locator": "內文：『北迴線則在12月25日開工』（前句為1973年10月行政院核定）、『例如長達10307公尺的新觀音隧道便是觀音、鼓音、谷風三個隧道改線而來。』、『進行北迴線的重軌化、雙線電氣化與號誌改良，並於2003年通車。』、『造成中央山脈的開發與環境破壞』；政策檔案另引：『1973年10月行政院核定北迴線建設』、『由榮民工程處分段議價承建』、『作為亞洲水泥的運輸路線』、『很快地便不敷使用』"
+  },
+  {
+    "id": "S0321",
+    "title": "鐵支路，時光機──深澳線（海邊的故鄉，昔日的八斗子）",
+    "publisher": "海邊的故鄉，昔日的八斗子（部落格）",
+    "published": "2012-10",
+    "kind": "web",
+    "url": "http://badouzi.blogspot.com/2012/10/blog-post_16.html",
+    "accessed": "2026-12-28",
+    "locator": "內文：『深澳線起於瑞芳，終於深澳，開通於1965年4月8日，同時辦理整車貨運的業務；』、『在1967年8月25日將深澳線延伸通車至水湳洞，兼辦客、貨運』、『深澳線在2007年9月5日開出最後一輛運煤列車後，全線停駛。』；政策檔案另引：『因為有燃煤運輸的需求，台鐵另行新建由八斗子改彎向瑞芳接軌、路線較佳的深澳線』"
+  },
+  {
+    "id": "S0322",
+    "title": "台北縣瑞芳鎮舊深澳線鐵道（Joy and Tom）",
+    "publisher": "Joy and Tom（痞客邦）",
+    "published": null,
+    "kind": "web",
+    "url": "https://cjyyou.pixnet.net/blog/post/228987308",
+    "accessed": "2026-12-28",
+    "locator": "內文：『深澳線鐵路自民國 48年 8月起開始建造』、『瑞芳到深澳最早完工通車（民國 50 年 4 月 8 日）』、『10月31日，正式宣布深澳線全線通車』（民國56年）、『海濱、濂洞兩站於 1977 年 12 月 1 日停止營運』、『這段鐵路在民國 66 年 12 月 11 日北部濱海公路修築時就已經先行停駛』、『民國 67 年 1月 11 日深澳站至海濱站間復駛』、『民國 75 年 7 月 12 日濂洞站正式裁撤，路線也開始拆除』、『全線最後仍於 1989 年 8 月 21 日停止辦理客、貨運』、『直到 2009 年停駛為止』"
+  },
+  {
+    "id": "S0324",
+    "title": "深澳線（交通部觀光署景點介紹）",
+    "publisher": "交通部觀光署",
+    "published": null,
+    "kind": "official",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0027028",
+    "accessed": "2026-12-28",
+    "locator": "內文：『於1989年停止客運業務，僅保留一小段作為深澳電廠煤運專用線。』、『於2014年1月9日恢復客運』"
+  },
+  {
+    "id": "S0325",
+    "title": "公視新聞：八斗子車站復駛",
+    "publisher": "公共電視",
     "published": "2016-12-28",
     "kind": "newspaper",
-    "url": "https://www.cna.com.tw/news/ahel/201612285006.aspx",
-    "accessed": "2026-12-31",
-    "locator": "首段：『「八斗子站」，今天上午正式啟用，由海科館站延長至八斗子站後』"
+    "url": "https://news.pts.org.tw/article/345136",
+    "accessed": "2026-12-28",
+    "locator": "內文（發布時間2016/12/28 12:58）：『全台距離海邊最近的八斗子車站，從民國78年8月20號停駛之後，相距將近29年後又重新復駛。』"
   },
   {
-    "id": "S0379",
-    "title": "八斗子車站－北海岸充滿故事的美麗鐵道（電子專刊第2期）",
-    "publisher": "國立海洋科技博物館",
-    "published": "2017-04",
-    "kind": "official",
-    "url": "https://www.nmmst.gov.tw/chhtml/publication_detail/519/3/8",
-    "accessed": "2026-12-31",
-    "locator": "內文：『1967年全線開通，成為今日所稱的深澳線』『直到1989年8月21日深澳線的客貨運停止』『終於在2016年12月28日再度啟用』"
+    "id": "S0326",
+    "title": "八斗子的美麗哀愁（三）：深澳支線在山海之間",
+    "publisher": "BIOS monthly",
+    "published": null,
+    "kind": "web",
+    "url": "https://www.biosmonthly.com/article/7349",
+    "accessed": "2026-12-28",
+    "locator": "內文：『瑞芳深澳段於 1965 年通車，1967 年再延伸通車至水湳洞』、『2014 年 1 月 9 日台鐵深澳支線因應海科館落成，重新恢復它載客的任務。』"
   },
   {
-    "id": "S0380",
+    "id": "S0327",
     "title": "台鐵深澳線邊坡改善完成 2/26起全線恢復行駛",
     "publisher": "中央社",
     "published": "2025-02-25",
     "kind": "newspaper",
     "url": "https://www.cna.com.tw/news/ahel/202502250204.aspx",
-    "accessed": "2026-12-31",
-    "locator": "內文：『去年4月9日起，由鐵道局進行邊坡改善工程』『深澳線明天自4813次』『全線恢復行駛。』"
+    "accessed": "2026-12-28",
+    "locator": "內文：『去年4月9日起，由鐵道局進行邊坡改善工程』、『26日上午起全線恢復行駛』、『海科館至八斗子間路線下邊坡穩定性不佳，影響鐵路營運安全』"
   },
   {
-    "id": "S0381",
+    "id": "S0328",
     "title": "睽違10個月！全台最北台鐵站明通車 深澳線全線復駛",
     "publisher": "壹蘋新聞網",
     "published": "2025-02-25",
     "kind": "newspaper",
     "url": "https://news.nextapple.com/life/20250225/F1813B897A06327B5951D861229502EB",
-    "accessed": "2026-12-31",
-    "locator": "內文：『自去年4月9日起深澳線截短行駛』『將自明（26日）起全線恢復行駛』"
+    "accessed": "2026-12-28",
+    "locator": "內文：『自去年4月9日起深澳線截短行駛，原本預計須至今年2月28日止。』"
   },
   {
-    "id": "S0382",
-    "title": "【舊路尋跡】深澳線末段舊線跡踏查（八斗子=海濱）",
-    "publisher": "時光土場（部落格）",
-    "published": "2021-12",
-    "kind": "web",
-    "url": "http://milkyrailway.blogspot.com/2021/12/blog-post_24.html",
-    "accessed": "2026-12-31",
-    "locator": "內文：『深澳線在1967年全線通車至濂洞車站』『因此在1977年停駛瑞濱到濂洞區間』"
+    "id": "S0329",
+    "title": "菁桐礦業生活館",
+    "publisher": "新北市政府（新北市博物館）",
+    "published": null,
+    "kind": "official",
+    "url": "https://www.museum.ntpc.gov.tw/xmdoc/cont?xsmsid=0G275735901206394658&sid=0G297833792570223136",
+    "accessed": "2026-12-28",
+    "locator": "內文：『自臺陽公司修築鐵路，1921年設置了菁桐坑驛後』、『1929年菁桐站改以客貨兩用之用途後』"
   },
   {
-    "id": "S0389",
-    "title": "宜蘭線鐵道通車百年：跟著蒸汽火車看稻米、林業到水泥的產業故事",
-    "publisher": "方格子 vocus",
-    "published": "2025",
+    "id": "S0330",
+    "title": "臺鐵平溪線（BOX Notebook）",
+    "publisher": "boxkeeper（udn 部落格）",
+    "published": null,
     "kind": "web",
-    "url": "https://vocus.cc/article/677a3283fd897800015a14c8",
-    "accessed": "2026-12-31",
-    "locator": "首段：『1917年開始動工，直到1924年完工，並於該年11月30日正式行通車典禮』"
+    "url": "https://blog.udn.com/boxkeeper/125583156",
+    "accessed": "2026-12-28",
+    "locator": "內文：『大正7年（1918）3月臺陽礦業株式會社出資敷設運煤專用鐵道』、『大正10年（1921）7月完工，稱為臺陽礦業株式會社石底線』、『昭和4年（1929）臺灣總督府鐵道部收購鐵路，定名為平溪線』、『整建後兼辦客運』；政策檔案另引：『臺鐵曾計畫廢止這條鐵道，經過地方人士積極爭取方得保留』"
+  },
+  {
+    "id": "S0331",
+    "title": "台鐵平溪線全線車站導覽匯集篇",
+    "publisher": "萌芽悠遊網",
+    "published": null,
+    "kind": "web",
+    "url": "https://mnya.tw/yo/word/pingxi-line.html",
+    "accessed": "2026-12-28",
+    "locator": "內文：『1921 年（大正 10 年）7 月全線完工』、『經過整建之後開始兼辦客運』"
+  },
+  {
+    "id": "S0332",
+    "title": "【產業遺產】來自石底的煤礦：石底大斜坑與平溪線鐵道（時光土場）",
+    "publisher": "時光土場",
+    "published": "2023-01",
+    "kind": "web",
+    "url": "https://milkyrailway.blogspot.com/2023/01/blog-post_30.html",
+    "accessed": "2026-12-28",
+    "locator": "內文：『好不容易才讓鐵道在1922年7月通車』、『在1929年總督府決定出手收購石底鐵道』；政策檔案另引：『由可以直接將煤礦運到基隆儲煤場，運量大且高度機械化的鐵道獲得主事者的青睞』、『讓台陽礦業獲得周轉資金』"
+  },
+  {
+    "id": "S0333",
+    "title": "去年十月停駛至今 台鐵平溪線31日全線復駛",
+    "publisher": "客新聞 HakkaNews",
+    "published": "2026-01-30",
+    "kind": "newspaper",
+    "url": "https://hakkanews.tw/2026/01/30/257829/",
+    "accessed": "2026-12-28",
+    "locator": "內文：『去年10月22日，發現平溪線K9+820到920左側路基，因下邊坡滑落30公尺深』、『臺鐵強調，通車前已將於115年1月31日正式恢復平溪線全線營運』"
+  },
+  {
+    "id": "S0334",
+    "title": "停駛3個月 台鐵平溪支線1月31日復駛",
+    "publisher": "自由時報",
+    "published": "2026-01-29",
+    "kind": "newspaper",
+    "url": "https://news.ltn.com.tw/news/NewTaipei/breakingnews/5326367",
+    "accessed": "2026-12-28",
+    "locator": "內文：『去年10月受東北季風與風神颱風外圍環流影響持續強降雨』、『平溪線將於1月31日復駛。』"
+  },
+  {
+    "id": "S0335",
+    "title": "修繕完成！去年遭暴雨轟炸中斷 台鐵平溪線今起復駛",
+    "publisher": "LINE TODAY（轉載新聞）",
+    "published": "2026-01-30",
+    "kind": "newspaper",
+    "url": "https://today.line.me/tw/v3/article/3NeV2pM",
+    "accessed": "2026-12-28",
+    "locator": "內文：『去（2025）年十月下旬，北台灣遭遇長達一週的連續致災性豪雨轟炸，台鐵平溪線多處路基流失、全線停止營運。』、『31日正式恢復平溪線全線營運。』"
+  },
+  {
+    "id": "S0336",
+    "title": "首航列車開進八斗子 荒廢秘境車站重生",
+    "publisher": "風傳媒",
+    "published": null,
+    "kind": "newspaper",
+    "url": "https://www.storm.mg/article/206462",
+    "accessed": "2026-12-28",
+    "locator": "內文：『八斗子車站，28日上午正式啟用』、『深澳支線已於2014年1月復駛至海科館站』、『台鐵編列經費1082萬元重建八斗子車站』"
+  },
+  {
+    "id": "S0337",
+    "title": "鐵貓＝鐵道與貓的完美結合：海濱車站",
+    "publisher": "鐵貓（部落格）",
+    "published": "2016-07",
+    "kind": "web",
+    "url": "https://jp-shitman.blogspot.com/2016/07/blog-post.html",
+    "accessed": "2026-12-28",
+    "locator": "車站資料欄：『廢止時間：1989年8月21日』"
   }
 ]
