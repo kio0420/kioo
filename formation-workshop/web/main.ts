@@ -23,6 +23,10 @@ import {
   SCENARIO_MAP,
   SCENARIOS,
 } from './data.ts';
+import {
+  REAL_FORMATION_DOSSIERS,
+  SOURCES_MAP,
+} from './real-formations.ts';
 
 const CAP_LABELS: Record<Cap, string> = {
   hold: '占領與固守',
@@ -39,7 +43,7 @@ const CAP_LABELS: Record<Cap, string> = {
 const BUDGET_REF = 640;
 
 interface AppState {
-  tab: 'bench' | 'compare';
+  tab: 'bench' | 'compare' | 'real';
   counts: Record<string, number>;
   manning: number;
   scenarioId: string;
@@ -462,6 +466,44 @@ function render(): void {
     </section>
   `;
 
+  const realHtml = `
+    <section class="panel" aria-label="真實編制與設計理由">
+      <h2>真實編制與設計理由 <small>公開來源整理・員額未公開或爭議大者只展示、不模擬</small></h2>
+      <p class="terrain-note">以下四組營級編制皆整理自公開官方刊物與具名研究（見 <code>content/sources.json</code>），僅討論編制結構、想解決的問題與付出的代價，不含真實部署位置或勝負比較。</p>
+      <div class="compare-grid">
+        ${REAL_FORMATION_DOSSIERS.map((d) => {
+          const sourcesList = d.sourceIds
+            .map((sid) => {
+              const s = SOURCES_MAP.get(sid);
+              if (!s) return '';
+              return `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>（${esc(s.publisher)}，${esc(s.locator)}）</li>`;
+            })
+            .join('');
+          return `
+            <article class="panel" style="background:#fffdf9">
+              <h3 style="margin:0 0 6px;font-family:var(--serif)">${esc(d.name)}</h3>
+              <div style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);margin-bottom:8px">
+                ${esc(d.originLabel)}・${d.year} 年・${esc(d.statusLabel)}・可信度 ${esc(d.confidence)}
+              </div>
+              <p style="font-size:0.82rem;color:var(--warn);font-weight:600;margin:0 0 8px">${esc(d.personnelNote)}</p>
+              <p style="font-size:0.86rem;margin:0 0 6px"><strong>公開結構：</strong>${esc(d.structure)}</p>
+              <p style="font-size:0.86rem;margin:0 0 6px"><strong>想解決什麼：</strong>${esc(d.designIntent)}</p>
+              <p style="font-size:0.86rem;margin:0 0 8px"><strong>付出什麼代價：</strong>${esc(d.designCost)}</p>
+              <div style="font-size:0.82rem;color:var(--muted);margin-bottom:6px">
+                <strong>爭議與未定案：</strong>
+                <ul style="margin:4px 0 0;padding-left:18px">${d.controversies.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+              </div>
+              <details style="font-size:0.8rem;color:var(--muted)">
+                <summary style="cursor:pointer">公開來源（${d.sourceIds.length} 筆）</summary>
+                <ul style="margin:6px 0 0;padding-left:18px">${sourcesList}</ul>
+              </details>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    </section>
+  `;
+
   root.innerHTML = `
     <div class="shell">
       <header class="topbar">
@@ -485,10 +527,11 @@ function render(): void {
       <nav class="tabs" role="tablist" aria-label="主要功能切換">
         <button class="tab" type="button" role="tab" data-tab="bench" aria-selected="${state.tab === 'bench'}">拼裝桌與 72 小時模擬</button>
         <button class="tab" type="button" role="tab" data-tab="compare" aria-selected="${state.tab === 'compare'}">並排比較（最多 3 個）</button>
+        <button class="tab" type="button" role="tab" data-tab="real" aria-selected="${state.tab === 'real'}">真實編制與設計理由</button>
       </nav>
 
       <main>
-        ${state.tab === 'bench' ? benchHtml : compareHtml}
+        ${state.tab === 'bench' ? benchHtml : state.tab === 'compare' ? compareHtml : realHtml}
       </main>
     </div>
   `;
@@ -499,7 +542,8 @@ function render(): void {
 function bindEvents(): void {
   root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.tab = btn.dataset.tab === 'compare' ? 'compare' : 'bench';
+      const t = btn.dataset.tab;
+      state.tab = t === 'compare' ? 'compare' : t === 'real' ? 'real' : 'bench';
       state.toast = '';
       render();
     });
