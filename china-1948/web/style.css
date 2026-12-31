@@ -102,6 +102,7 @@ input, select { font: 1rem var(--sans); border: 1px solid var(--ink); border-rad
 .map .rail { stroke: var(--ink); stroke-width: 3; }
 .map .road { stroke: #5c5c5c; stroke-width: 2.5; stroke-dasharray: 9 7; }
 .map .node circle { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5; }
+.map .node-label.alt { font-size: 16px; fill: var(--body); }
 .map .node-label { font: 22px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
 .map .node[role="button"] { cursor: pointer; }
 .map .node[role="button"]:hover circle { fill: var(--soft); }

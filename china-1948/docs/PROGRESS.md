@@ -22,6 +22,22 @@
 
 驗收紀錄：docs/REVIEW-M1.md。規則書 v0.4。
 
+## M2：平衡與發布
+
+| 編號 | 任務 | 狀態 |
+|---|---|---|
+| T11 | 四種玩法各 1,000 局 | 完成：docs/REVIEW-M2.md；分布存在 content/outcomes.json，結算頁會用 |
+| T12 | 平衡與結局 | 完成：RULES 第 20 節定案、第 22 節修訂；沒有一種玩法能保住一半兵力或守住四座城（endgame.test.ts） |
+| T13 | 歷史對照與百科 | 完成：content/encyclopedia.json 25 條，全部審過；爭議並列（encyclopedia.test.ts）；等 Kioo 抽查 research/SPOTCHECK.md 的 10 筆 |
+| T14 | 人名、地名、連結檢查 | 完成：engine/tools/check-names.ts 清單清空；連結在 GitHub Actions 查（tools/check-links.mjs） |
+
+首頁卡片已在 PR #246 加上（Beta），noindex 拿掉。規則書 v0.5。
+
+## M2 完成後的待辦
+
+- REVIEW-M2.md：機器人不會照查證改變決策；早撤是固定時間表。
+- 來源連結的實際檢查結果（GitHub Actions），打不開的要標 url_status。
+
 ## T04 與紙筆推演的差別
 
 - 敵方反應改成自動：大部隊離開瀋陽、或命令洩漏，敵方從瀋陽周邊預備隊調 8 萬到路線上阻擊；推演時是裁判手動判。
@@ -31,7 +47,7 @@
 
 ## M1 完成後的待辦
 
-- REVIEW-M1.md 第 5 節：機器人改成三個戰場、瀋陽太好守、第 6 與第 12 兵團會師、結局。
+- REVIEW-M1.md 第 5 節：機器人改成三個戰場、瀋陽太好守、第 6 與第 12 兵團會師、結局。（M2 處理了三個戰場的機器人、瀋陽與結局；第 6 與第 12 兵團會師仍未做。）
 
 ## M0 完成後的待辦
 

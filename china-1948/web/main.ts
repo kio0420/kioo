@@ -1,6 +1,6 @@
 // 1948 抉擇：戰報桌與手擺地圖。只用 engine/index.ts 匯出的東西（engine/tests/boundary.test.ts）。
 import { MAP, TUNING, type Game, type HuntChannel, type NodeId, type OrderInput, type PlayerReport } from '../engine/index.ts';
-import { ownByNode, projector, theatreBox, VIEW } from './map.ts';
+import { LABEL_POS, labelLayout, ownByNode, projector, theatreBox, VIEW } from './map.ts';
 import { paperOf, parseSave, replay, Session, type Action, type Marker } from './session.ts';
 import outcomes from '../content/outcomes.json' with { type: 'json' };
 import encyclopedia from '../content/encyclopedia.json' with { type: 'json' };
@@ -144,7 +144,8 @@ function drawMap(markers: readonly Marker[], opts: { interactive: boolean; overl
   for (const t of MAP.theatres) {
     const b = theatreBox(MAP.nodes.filter((n) => n.theatre === t.id).map((n) => pts[n.id]), 28);
     svg.append(s('rect', { class: 'theatre', x: b.x, y: b.y, width: b.w, height: b.h }),
-      s('text', { class: 'theatre-label', x: b.x + 6, y: b.y - 8 }, `${t.name}｜${t.names}`));
+      // 外框太靠近畫布上緣時，標題放進框內，免得被裁掉
+      s('text', { class: 'theatre-label', x: b.x + 6, y: b.y < 40 ? b.y + 26 : b.y - 8 }, `${t.name}｜${t.names}`));
   }
   for (const e of MAP.edges) {
     const a = pts[e.a]; const b = pts[e.b];
@@ -163,7 +164,10 @@ function drawMap(markers: readonly Marker[], opts: { interactive: boolean; overl
         onclick: () => { selNode = n.id; render(); },
         onkeydown: (e) => { const k = (e as KeyboardEvent).key; if (k === 'Enter' || k === ' ') { e.preventDefault(); selNode = n.id; render(); } },
       } : {}),
-    }, s('circle', { r: 7 }), s('text', { class: 'node-label', x: 11, y: 5 }, n.alt ? `${n.name}（${n.alt}）` : n.name));
+    }, s('circle', { r: 7 }));
+    const lay = labelLayout(LABEL_POS[n.id]);
+    g.append(s('text', { class: 'node-label', x: lay.x, y: lay.y, 'text-anchor': lay.anchor }, n.name));
+    if (n.alt) g.append(s('text', { class: 'node-label alt', x: lay.x, y: lay.altY, 'text-anchor': lay.anchor }, `（${n.alt}）`));
     if (n.port) g.append(s('rect', { class: 'port', x: -16, y: -16, width: 8, height: 8 }));
     if (n.airfield) g.append(s('path', { class: 'air', d: 'M8 -17 h10 M13 -22 v10' }));
     svg.append(g);
