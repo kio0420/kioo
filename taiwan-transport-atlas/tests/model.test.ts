@@ -10,7 +10,7 @@ const plain = { map: null, alpha: 70, compare: null, story: null, step: 0 };
 
 describe('資料載入', () => {
   it('每個線段都有幾何、所屬路線、中文名稱與政策檔案', () => {
-    expect(segments).toHaveLength(314);
+    expect(segments).toHaveLength(321);
     for (const s of segments) {
       expect(s.coords.length, s.id).toBeGreaterThan(1);
       expect(LINES.map((l) => l.id)).toContain(s.line_id);

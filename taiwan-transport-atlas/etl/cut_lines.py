@@ -108,6 +108,7 @@ SEGMENTS = {
     "dongshi-fengyuan-dongshi": ("tra-lines+osm/disused-rail", "豐原", (120.804781, 24.274004), (120.832545, 24.256449)),
     "taichung-port-jianan-taichunggang": ("tra-lines", "臺中港", (120.534008, 24.276474)),
     "shalun-zhongzhou-shalun": ("tra-lines", "中洲", "沙崙"),
+    "kaohsiung-port-qianzhen-container3": ("tra-lines", (120.316734, 22.596581), (120.324615, 22.561987)),
     "hsr-nangang-taipei": ("hsr-lines", "南港", "臺北"),
     "hsr-taipei-banqiao": ("hsr-lines", "臺北", "板橋"),
     "hsr-banqiao-zuoying": ("hsr-lines", "板橋", "新左營站"),

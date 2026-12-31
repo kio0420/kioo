@@ -30,6 +30,8 @@ CHAINS = {
                  "nanhui-taitung-zhiben", "nanhui-zhiben-taimali", "nanhui-taimali-fangliao"],
     "屏東線": [f"pingtung-{s}" for s in (
         "kaohsiung-jiuqutang", "jiuqutang-pingtung", "pingtung-chaozhou", "chaozhou-nanzhou", "nanzhou-linbian", "linbian-jiadong", "jiadong-fangliao")],
+    "高雄第一臨港線": ["-kaohsiung-port-chenggongroad-kaohsiunggang", "-kaohsiung-port-qianzhenyard-chenggongroad", "kaohsiung-port-qianzhenyard-kaohsiung"],
+    "基隆臨港線": ["keelung-port-keelung-xi4", "keelung-port-xi4-xiandong"],
     "高鐵": ["hsr-nangang-taipei", "hsr-taipei-banqiao", "hsr-banqiao-zuoying"],
     "高雄輕軌（環狀）": [f"krtc-c-{s}" for s in (
         "lizinei-kaixuanzhonghua", "kaixuanzhonghua-gaoxiongzhanlanguan", "gaoxiongzhanlanguan-boerdayi", "boerdayi-hamaxing", "hamaxing-gushanqugongsuo",
@@ -119,6 +121,7 @@ RECORDED = {
     "集集線": (["jiji-ershui-zhuoshui", "jiji-zhuoshui-jiji", "jiji-jiji-checheng"], 29.7),
     "淡水線": (["tamsui-taipei-tamsui"], 21.2), "新店線": (["xindian-wanhua-gongguan", "xindian-gongguan-xindian"], 10.4),
     "中和線": (["zhonghe-banqiao-zhonghe"], 6.5), "東勢線": (["dongshi-fengyuan-dongshi"], 14.1),
+    "高雄—前鎮車場": (["kaohsiung-port-qianzhenyard-kaohsiung"], 5.2),  # 臺鐵里程檔 https://data.gov.tw/dataset/6999
     # 公路：S1103、S1251、S1256、S1281、S1159、S1206、S1303
     "國5 南港—頭城": (["freeway-5-nangang-shiding", "freeway-5-shiding-toucheng"], 31),
     "國5 頭城—蘇澳": (["freeway-5-toucheng-suao"], 24),
