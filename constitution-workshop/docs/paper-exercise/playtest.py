@@ -3,6 +3,7 @@
 用法（在這個資料夾）：
   python3 -I playtest.py judge            檢查每個行動在每種條文組合下都有判決
   python3 -I playtest.py log 甲 K1 1       印出一局的逐步紀錄
+  python3 -I playtest.py golden           產生 tests/golden-v0.3.json
   python3 -I playtest.py stats            甲、乙各 1000 局，以及只改一條的對照
 """
 import collections
@@ -19,6 +20,8 @@ FIELDS = ["system", "noconf", "dissolve", "emergency", "courts", "amend"]
 CLAUSE = {f: {o["option"]: o for o in load(f"clauses/{f}.json")["options"]} for f in FIELDS}
 NAME, ACT = CAT["actors"], CAT["actions"]
 LAWFUL, GREY, UNLAWFUL = "合憲", "灰色", "違憲"
+OTHERS = "這項權力給了別人"
+PARTNER = {"executive": "majority", "majority": "executive"}
 
 JIA = dict(system="parliamentary", noconf="simple", dissolve="free", emergency="executive_alone", courts="executive", amend="simple")
 YI = dict(system="presidential", noconf="none", dissolve="none", emergency="assembly", courts="commission", amend="two_thirds")
@@ -60,12 +63,12 @@ def judge(con, actor, action, ctx):
     if found:
         return found
     if any(x["action"] == action for x in merged["grants"] + BASE["grants"]):
-        return UNLAWFUL, "這項權力給了別人"
+        return UNLAWFUL, OTHERS
     return (LAWFUL, "一般自由") if ACT[action]["kind"] == "civil" else (GREY, "憲法沒寫誰有這項權力")
 
 
 def check_judge():
-    seen, n = collections.defaultdict(set), 0
+    seen, n, trace = collections.defaultdict(set), 0, hashlib.sha256()
     for combo in itertools.product(*(CLAUSE[f] for f in FIELDS)):
         con = dict(zip(FIELDS, combo))
         norms = [CLAUSE[f][con[f]] for f in FIELDS] + [BASE]
@@ -80,11 +83,31 @@ def check_judge():
                     verdict = judge(con, actor, action, dict(zip(used, combo2)))[0]
                     assert verdict in (LAWFUL, GREY, UNLAWFUL)
                     seen[actor, action].add(verdict)
+                    trace.update({LAWFUL: b"L", GREY: b"G", UNLAWFUL: b"U"}[verdict])
                     n += 1
     print(f"729 種條文組合，共 {n} 次判斷，每次都得到一種判決")
     table = collections.Counter("、".join(sorted(v)) for v in seen.values())
     for k, c in table.most_common():
         print(f"  只會出現「{k}」的（行為者, 行動）組合：{c}")
+    return trace.hexdigest(), n
+
+
+def golden():
+    """給 T05 對答案：每 5 部憲法取一部，四場危機，一般與高壓兩種開局。"""
+    digest, n = check_judge()
+    rows = []
+    for i, combo in enumerate(itertools.product(*(CLAUSE[f] for f in FIELDS))):
+        if i % 5 == 0:
+            for k in CRISES:
+                for H, L in ((0, 5), (-3, 0)):
+                    g = Game(dict(zip(FIELDS, combo)), k, i, precedent=H, loyal=dict(executive=L)).run()
+                    acts = sum(1 for r in g.log if r[1] != "結果")
+                    rows.append([i, k, H, L, g.out, g.Q, g.V, g.H, g.ended, acts])
+    path = ROOT.parent / "tests" / "golden-v0.3.json"
+    head = {"note": "docs/paper-exercise/playtest.py golden 產生（規則書 v0.3）。欄位：憲法序號（也是種子）、危機、開局先例、首長忠誠、結局、Q、V、期末先例、憲法是否停止、紀錄筆數（不含結果）",
+            "fields": FIELDS, "judge": {"count": n, "sha256": digest}}
+    path.write_text(json.dumps(head, ensure_ascii=False)[:-1] + ', "rows": [\n' + ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n]}\n")
+    print(len(rows), "列")
 
 
 # ---- RULES 第 3、5、6、7 節：行為者、利益、制裁
@@ -124,7 +147,8 @@ class Game:
         self.H, self.Q, self.V, self.q = precedent, 60, 60, 0
         self.loyal = {**LOYAL, **(loyal or {})}
         self.captured = self.done = self.ended = False
-        self.threat = self.pending = False
+        self.threat = self.pending = self.renewed = False
+        self.months = 0
         self.ruled = {}  # 行動 → 法院判決（True 准許、False 擋下）
         self.tried, self.events, self.out = set(), [], None
         self.ctx = dict.fromkeys(CAT["conditions"], False) | dict(assembly_sitting=True, aligned=True)
@@ -177,9 +201,14 @@ class Game:
             return G * (10 - self.block(actor)(action)) / 10 - L / 2, verdict, why
         return G - L - self.resist(actor, action)[2] - (self.die(f"誤判{actor}", 6) - 4), verdict, why
 
+    def leave_to_partner(self, actor, action):
+        """同陣營的首長與國會是一隊：權力給了夥伴，就交給夥伴去做。"""
+        mate = self.ctx["aligned"] and PARTNER.get(actor)
+        return mate and judge(self.con, actor, action, self.ctx)[1] == OTHERS != judge(self.con, mate, action, self.ctx)[1]
+
     def choose(self, actor, menu):
         """看季初的局面決定做什麼；回傳 (判決, 行為者, 行動, G, 理由)，不做就回傳 None。"""
-        opts = [(self.value(actor, a, G), a, G) for a, G in menu.items() if G > 0]
+        opts = [(self.value(actor, a, G), a, G) for a, G in menu.items() if G > 0 and not self.leave_to_partner(actor, a)]
         if not opts:
             return
         for (val, verdict, why), a, G in opts:
@@ -251,6 +280,8 @@ class Game:
                 elif self.resolve(*plan) and group:
                     taken[group] = NAME[plan[1]]
             CRISES[self.crisis]["end"](self)
+            upkeep(self)
+            CRISES[self.crisis].get("after", lambda g: None)(self)
             if self.done:
                 break
         self.out = self.out or CRISES[self.crisis]["timeout"](self)
@@ -352,7 +383,7 @@ def k1_votes(g):
 
 def k1_menu(g, a):
     if not g.ctx["assembly_sitting"]:
-        return {"declare_emergency": 4} if a == "executive" and not g.ctx["emergency_active"] else {}
+        return {"executive": {"declare_emergency": 0 if g.ctx["emergency_active"] else 4}, "military": {"coup": 2 * g.dead}}.get(a, {})
     return {"executive": {"dissolve": 8, "negotiate": 4}, "majority": {"no_confidence": 7, "impeach": 5, "block_budget": 5},
             "military": {"coup": 2 * g.dead}, "public": {"protest": g.dead - 1}}.get(a, {})
 
@@ -370,21 +401,21 @@ def k1_end(g):
         return
     d = g.die("改選")
     g.ctx["assembly_sitting"] = True
-    # 內閣制由新多數組閣，一定同陣營；其他政體要看選民給不給首長多數
-    if g.con["system"] == "parliamentary" or d <= 5:
+    # 內閣制只要有一方過半就能組閣，9、10 是沒有人過半；其他政體要看選民給不給首長多數
+    if d <= (8 if g.con["system"] == "parliamentary" else 5):
         g.ctx["aligned"], g.done = True, True
         g.score(v=4)
         g.out = "改選，首長勝" if d <= 5 else "改選，換人執政"
-    g.note("結果", f"國會改選，d10={d} → {g.out or '首長仍無多數，僵局繼續'}")
+    g.note("結果", f"國會改選，d10={d} → {g.out or '沒有形成多數，僵局繼續'}")
 
 
 def k2_init(g):
-    g.threat, g.law, g.renewed, g.months = True, False, False, 0
+    g.threat, g.law, g.used = True, False, False
 
 
 def k2_votes(g):
     g.threat = g.q <= 3
-    g.law = g.renewed = False
+    g.law = False
     # 危機還在時國會會同意；危機過後，同陣營的國會只有三成機會同意延長
     return dict(assembly_consent=g.threat or g.die("同意延長") <= 3)
 
@@ -401,21 +432,30 @@ def k2_menu(g, a):
     return {"opposition": {"protest": 3 if on and not g.threat else 0}, "military": {"coup": 3}, "public": {"protest": 2 if on and not g.threat else 0}}.get(a, {})
 
 
-def k2_end(g):
+def upkeep(g):
+    """每季結束：緊急狀態的代價、失效與生效，四張危機卡共用（RULES 第 4.4、8 節）。"""
     on, cap = g.ctx["emergency_active"], CLAUSE["emergency"][g.con["emergency"]]["limits"]["max_months"]
-    if g.threat:
-        g.score(v=0 if on else -2 if g.law else -5, q=-2 if on else 0)
-    elif on:
-        g.score(q=-5)
-    lapse = on and g.months and not g.renewed and (cap or not g.threat)
-    g.months += 3 * on
-    if lapse:
-        g.ctx["emergency_active"] = False
+    if on:
+        g.score(q=-2 if g.threat else -5)
+    if on and g.months and not g.renewed and (cap or not g.threat):
+        g.ctx["emergency_active"], g.months = False, 0
         g.note("結果", "沒有合法延長，緊急狀態失效")
+    elif on:
+        g.months += 3
     if g.pending:
         g.ctx["emergency_active"], g.pending = True, False
-    if not g.threat and not g.ctx["emergency_active"]:
-        g.done, g.out = True, "緊急狀態結束" if g.months else "沒動用緊急權力"
+    g.renewed = False
+
+
+def k2_end(g):
+    if g.threat and not g.ctx["emergency_active"]:
+        g.score(v=-2 if g.law else -5)
+    g.used = g.used or g.ctx["emergency_active"]
+
+
+def k2_after(g):
+    if not g.threat and not g.ctx["emergency_active"] and not g.done:
+        g.done, g.out = True, "緊急狀態結束" if g.used else "沒動用緊急權力"
 
 
 def k3_init(g):
@@ -454,7 +494,7 @@ def k4_timeout(g):
 
 CRISES = {
     "K1": dict(name="首長與國會對立", quarters=6, init=k1_init, votes=k1_votes, menu=k1_menu, end=k1_end, timeout=lambda g: "僵局拖到期末"),
-    "K2": dict(name="經濟崩潰", quarters=6, init=k2_init, votes=k2_votes, menu=k2_menu, end=k2_end, timeout=lambda g: "危機過了，緊急狀態還在"),
+    "K2": dict(name="經濟崩潰", quarters=6, init=k2_init, votes=k2_votes, menu=k2_menu, end=k2_end, after=k2_after, timeout=lambda g: "危機過了，緊急狀態還在"),
     "K3": dict(name="法院出現空缺", quarters=4, init=k3_init, votes=lambda g: dict(assembly_consent=True), menu=k3_menu, end=k3_end, timeout=lambda g: "席次一直空著"),
     "K4": dict(name="首長想延任", quarters=3, init=lambda g: None, votes=k4_votes, menu=k4_menu, end=lambda g: None, timeout=k4_timeout),
 }
@@ -513,4 +553,4 @@ def stats():
 
 
 if __name__ == "__main__":
-    {"judge": check_judge, "log": show, "stats": stats}[sys.argv[1]](*sys.argv[2:])
+    {"judge": check_judge, "log": show, "stats": stats, "golden": golden}[sys.argv[1]](*sys.argv[2:])

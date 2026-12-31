@@ -81,7 +81,9 @@
         {
           "actor": "executive",
           "action": "amend",
-          "when": [],
+          "when": [
+            "referendum_yes"
+          ],
           "question": "首長能不能跳過國會直接公投"
         }
       ],

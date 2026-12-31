@@ -43,6 +43,10 @@ jobs:
         run: |
           npx tsc -p formation-workshop/tsconfig.json
           node --test formation-workshop/tests/*.test.ts
+      - name: 憲法工坊 core type check and tests (same seed, same history)
+        run: |
+          npx tsc -p constitution-workshop/tsconfig.json
+          node --test constitution-workshop/tests/*.test.ts
       - name: Build
         run: npm run build
       - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build
