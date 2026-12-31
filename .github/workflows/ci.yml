@@ -46,7 +46,7 @@ jobs:
       - name: 憲法工坊 core type check and tests (same seed, same history)
         run: |
           npx tsc -p constitution-workshop/tsconfig.json
-          node --test constitution-workshop/tests/*.test.ts
+          node --test constitution-workshop/tests/*.test.ts constitution-workshop/web/*.test.ts
       - name: Build
         run: npm run build
       - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build
@@ -89,6 +89,7 @@ jobs:
       - name: 憲法工坊 clauses (every option names its loophole) and sources, and their tests
         run: |
           node constitution-workshop/tools/validate.mjs
+          node constitution-workshop/tools/check-factions.mjs
           node --test constitution-workshop/tests/*.test.mjs
       - name: 戰史羅生門 data integrity (sources, structured scope, units, cross-refs)
         run: node battle-rashomon/scripts/validate-kioo.mjs

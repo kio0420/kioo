@@ -3,7 +3,7 @@
 用法（在這個資料夾）：
   python3 -I playtest.py judge            檢查每個行動在每種條文組合下都有判決
   python3 -I playtest.py log 甲 K1 1       印出一局的逐步紀錄
-  python3 -I playtest.py golden           產生 tests/golden-v0.3.json
+  python3 -I playtest.py golden           產生 golden-v0.3.json（M0 引擎對過答案，M1 起停用）
   python3 -I playtest.py stats            甲、乙各 1000 局，以及只改一條的對照
 """
 import collections
@@ -13,7 +13,7 @@ import json
 import pathlib
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[2] / "content"
+ROOT = pathlib.Path(__file__).resolve().parent / "content-m0"  # M0 當時的條文，之後不再更新
 load = lambda p: json.loads((ROOT / p).read_text())
 CAT, BASE = load("catalog.json"), load("baseline.json")
 FIELDS = ["system", "noconf", "dissolve", "emergency", "courts", "amend"]
@@ -103,7 +103,7 @@ def golden():
                     g = Game(dict(zip(FIELDS, combo)), k, i, precedent=H, loyal=dict(executive=L)).run()
                     acts = sum(1 for r in g.log if r[1] != "結果")
                     rows.append([i, k, H, L, g.out, g.Q, g.V, g.H, g.ended, acts])
-    path = ROOT.parent / "tests" / "golden-v0.3.json"
+    path = pathlib.Path(__file__).with_name("golden-v0.3.json")
     head = {"note": "docs/paper-exercise/playtest.py golden 產生（規則書 v0.3）。欄位：憲法序號（也是種子）、危機、開局先例、首長忠誠、結局、Q、V、期末先例、憲法是否停止、紀錄筆數（不含結果）",
             "fields": FIELDS, "judge": {"count": n, "sha256": digest}}
     path.write_text(json.dumps(head, ensure_ascii=False)[:-1] + ', "rows": [\n' + ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n]}\n")

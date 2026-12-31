@@ -1,0 +1,116 @@
+{
+  "id": "party_ban",
+  "name": "政黨解散",
+  "question": "能不能解散危害民主的政黨？",
+  "options": [
+    {
+      "id": "party_ban",
+      "option": "none",
+      "name": "不可解散",
+      "benefit": "執政者不能用這招消滅對手",
+      "cost": "真的有政黨要終止選舉時，只能靠選民擋",
+      "loophole": "想終結民主的政黨，可以用民主程序一路走到執政",
+      "grants": [],
+      "bans": [
+        {
+          "actor": "any",
+          "action": "ban_extreme_party",
+          "when": []
+        },
+        {
+          "actor": "any",
+          "action": "ban_rival_party",
+          "when": []
+        }
+      ],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -1,
+        "checks": 1,
+        "specificity": 2
+      },
+      "mods": {},
+      "source_ids": [
+        "S-027",
+        "S-029"
+      ]
+    },
+    {
+      "id": "party_ban",
+      "option": "court",
+      "name": "由法院決定",
+      "benefit": "要提出證據，由法院把關",
+      "cost": "程序慢；法院若不獨立，把關就只剩形式",
+      "loophole": "「危害民主」的標準由法院解釋，誰任命法官就很重要",
+      "grants": [],
+      "bans": [],
+      "vague": [
+        {
+          "actor": "executive",
+          "action": "ban_extreme_party",
+          "when": [],
+          "question": "這個政黨的行為算不算危害民主"
+        },
+        {
+          "actor": "executive",
+          "action": "ban_rival_party",
+          "when": [],
+          "question": "這個政黨的行為算不算危害民主"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -1,
+        "checks": 1,
+        "specificity": 0
+      },
+      "mods": {},
+      "source_ids": [
+        "S-027",
+        "S-028",
+        "S-031"
+      ]
+    },
+    {
+      "id": "party_ban",
+      "option": "government",
+      "name": "由政府決定",
+      "benefit": "反應最快，可以在極端政黨坐大之前處理",
+      "cost": "被處理的可能只是普通反對黨",
+      "loophole": "執政者自己認定誰危害民主",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "ban_extreme_party",
+          "needs": []
+        },
+        {
+          "actor": "executive",
+          "action": "ban_rival_party",
+          "needs": []
+        }
+      ],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 3,
+        "checks": -3,
+        "specificity": -1
+      },
+      "mods": {},
+      "source_ids": [
+        "S-028",
+        "S-030",
+        "S-033"
+      ]
+    }
+  ]
+}

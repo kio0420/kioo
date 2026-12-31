@@ -13,7 +13,7 @@
       "minItems": 2,
       "items": {
         "type": "object",
-        "required": ["id", "option", "name", "benefit", "cost", "loophole", "grants", "bans", "vague", "limits", "traits", "source_ids"],
+        "required": ["id", "option", "name", "benefit", "cost", "loophole", "grants", "bans", "vague", "limits", "traits", "mods", "source_ids"],
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string", "minLength": 1 },
@@ -69,6 +69,10 @@
             "properties": {
               "max_months": { "type": ["integer", "null"], "minimum": 1 }
             }
+          },
+          "mods": {
+            "type": "object",
+            "description": "加減值，RULES 第 13 節。名稱要在 catalog.mods 裡，值是整數。"
           },
           "traits": {
             "type": "object",

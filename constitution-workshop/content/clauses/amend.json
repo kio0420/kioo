@@ -13,13 +13,33 @@
       "grants": [
         {
           "actor": "majority",
-          "action": "amend",
+          "action": "amend_term",
+          "needs": [
+            "assembly_consent"
+          ]
+        },
+        {
+          "actor": "majority",
+          "action": "amend_courts",
+          "needs": [
+            "assembly_consent"
+          ]
+        },
+        {
+          "actor": "majority",
+          "action": "end_elections",
           "needs": [
             "assembly_consent"
           ]
         }
       ],
-      "bans": [],
+      "bans": [
+        {
+          "actor": "executive",
+          "action": "plebiscite",
+          "when": []
+        }
+      ],
       "vague": [],
       "limits": {
         "max_months": null
@@ -29,7 +49,15 @@
         "checks": -3,
         "specificity": 2
       },
-      "source_ids": []
+      "mods": {
+        "adapt": 2
+      },
+      "source_ids": [
+        "S-001",
+        "S-034",
+        "S-035",
+        "S-036"
+      ]
     },
     {
       "id": "amend",
@@ -41,13 +69,33 @@
       "grants": [
         {
           "actor": "majority",
-          "action": "amend",
+          "action": "amend_term",
+          "needs": [
+            "supermajority"
+          ]
+        },
+        {
+          "actor": "majority",
+          "action": "amend_courts",
+          "needs": [
+            "supermajority"
+          ]
+        },
+        {
+          "actor": "majority",
+          "action": "end_elections",
           "needs": [
             "supermajority"
           ]
         }
       ],
-      "bans": [],
+      "bans": [
+        {
+          "actor": "executive",
+          "action": "plebiscite",
+          "when": []
+        }
+      ],
       "vague": [],
       "limits": {
         "max_months": null
@@ -57,7 +105,13 @@
         "checks": 2,
         "specificity": 2
       },
-      "source_ids": []
+      "mods": {},
+      "source_ids": [
+        "S-001",
+        "S-034",
+        "S-035",
+        "S-036"
+      ]
     },
     {
       "id": "amend",
@@ -69,18 +123,42 @@
       "grants": [
         {
           "actor": "majority",
-          "action": "amend",
+          "action": "amend_term",
+          "needs": [
+            "assembly_consent",
+            "referendum_yes"
+          ]
+        },
+        {
+          "actor": "majority",
+          "action": "amend_courts",
+          "needs": [
+            "assembly_consent",
+            "referendum_yes"
+          ]
+        },
+        {
+          "actor": "majority",
+          "action": "end_elections",
           "needs": [
             "assembly_consent",
             "referendum_yes"
           ]
         }
       ],
-      "bans": [],
+      "bans": [
+        {
+          "actor": "executive",
+          "action": "plebiscite",
+          "when": [
+            "not:referendum_yes"
+          ]
+        }
+      ],
       "vague": [
         {
           "actor": "executive",
-          "action": "amend",
+          "action": "plebiscite",
           "when": [
             "referendum_yes"
           ],
@@ -95,7 +173,15 @@
         "checks": 2,
         "specificity": 0
       },
-      "source_ids": []
+      "mods": {
+        "adapt": -1
+      },
+      "source_ids": [
+        "S-001",
+        "S-034",
+        "S-035",
+        "S-036"
+      ]
     }
   ]
 }

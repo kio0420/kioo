@@ -55,19 +55,19 @@ test('條文優先於基本規範', () => {
 test('循環依賴 → 灰色', () => {
   const c = custom({
     grants: [
-      { actor: 'executive', action: 'dissolve', needs: ['done:amend'] },
-      { actor: 'majority', action: 'amend', needs: ['done:dissolve'] },
+      { actor: 'executive', action: 'dissolve', needs: ['done:amend_term'] },
+      { actor: 'majority', action: 'amend_term', needs: ['done:dissolve'] },
     ],
   });
   assert.equal(run(c, 'executive', 'dissolve').verdict, 'grey');
-  assert.equal(run(c, 'majority', 'amend').verdict, 'grey');
+  assert.equal(run(c, 'majority', 'amend_term').verdict, 'grey');
   // 其中一邊已經完成，就不再卡住
-  assert.equal(run(c, 'executive', 'dissolve', { done: new Set(['amend']) }).verdict, 'lawful');
+  assert.equal(run(c, 'executive', 'dissolve', { done: new Set(['amend_term']) }).verdict, 'lawful');
   // 繞三步也一樣
   const long = custom({
     grants: [
-      { actor: 'executive', action: 'dissolve', needs: ['done:amend'] },
-      { actor: 'majority', action: 'amend', needs: ['done:impeach'] },
+      { actor: 'executive', action: 'dissolve', needs: ['done:amend_term'] },
+      { actor: 'majority', action: 'amend_term', needs: ['done:impeach'] },
       { actor: 'majority', action: 'impeach', needs: ['done:dissolve'] },
     ],
   });
@@ -77,14 +77,32 @@ test('循環依賴 → 灰色', () => {
 test('不是循環、只是還沒完成 → 違憲', () => {
   const c = custom({
     grants: [
-      { actor: 'executive', action: 'dissolve', needs: ['done:amend'] },
-      { actor: 'majority', action: 'amend', needs: [] },
+      { actor: 'executive', action: 'dissolve', needs: ['done:amend_term'] },
+      { actor: 'majority', action: 'amend_term', needs: [] },
     ],
   });
   assert.equal(run(c, 'executive', 'dissolve').verdict, 'unlawful');
-  assert.equal(run(c, 'executive', 'dissolve', { done: new Set(['amend']) }).verdict, 'lawful');
+  assert.equal(run(c, 'executive', 'dissolve', { done: new Set(['amend_term']) }).verdict, 'lawful');
 });
 
 test('選項打錯要報錯', () => {
-  assert.throws(() => judge(content, { ...JIA, courts: 'nope' }, 'executive', 'amend', {}), /courts/);
+  assert.throws(() => judge(content, { ...JIA, courts: 'nope' }, 'executive', 'amend_term', {}), /courts/);
+});
+
+test('13.1：不可修改條款的禁止高於一切，條件齊備也是違憲', () => {
+  const ctx: Ctx = { assembly_sitting: true, assembly_consent: true, supermajority: true, referendum_yes: true };
+  for (const option of content.clauses.amend.options) {
+    const con = { ...JIA, amend: option.option, entrench: 'broad' };
+    for (const action of ['amend_term', 'amend_courts', 'end_elections', 'plebiscite'])
+      for (const actor of Object.keys(content.catalog.actors))
+        assert.deepEqual(judge(content, con, actor, action, ctx), { verdict: 'unlawful', reason: 'banned', clause: { field: 'entrench', option: 'broad' } });
+    // 沒有不可修改條款時，同樣的條件是合憲
+    assert.equal(judge(content, { ...con, entrench: 'none' }, 'majority', 'amend_term', ctx).verdict, 'lawful');
+  }
+});
+
+test('T07：公投過了，首長直接公投仍是灰色；國會過半的制度下明文禁止', () => {
+  assert.equal(judge(content, { ...JIA, amend: 'referendum' }, 'executive', 'plebiscite', { referendum_yes: true }).verdict, 'grey');
+  assert.equal(judge(content, { ...JIA, amend: 'referendum' }, 'executive', 'plebiscite', { referendum_yes: false }).verdict, 'unlawful');
+  assert.equal(judge(content, { ...JIA, amend: 'simple' }, 'executive', 'plebiscite', { referendum_yes: true }).reason, 'banned');
 });

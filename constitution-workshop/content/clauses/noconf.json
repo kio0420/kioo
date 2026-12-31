@@ -27,6 +27,7 @@
         "checks": -2,
         "specificity": 2
       },
+      "mods": {},
       "source_ids": []
     },
     {
@@ -64,6 +65,7 @@
         "checks": 2,
         "specificity": 1
       },
+      "mods": {},
       "source_ids": []
     },
     {
@@ -101,7 +103,14 @@
         "checks": 1,
         "specificity": 2
       },
-      "source_ids": []
+      "mods": {
+        "form_government": 1
+      },
+      "source_ids": [
+        "S-022",
+        "S-023",
+        "S-024"
+      ]
     }
   ]
 }

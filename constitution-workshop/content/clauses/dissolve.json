@@ -27,6 +27,7 @@
         "checks": 2,
         "specificity": 3
       },
+      "mods": {},
       "source_ids": []
     },
     {
@@ -56,7 +57,11 @@
         "checks": 1,
         "specificity": 1
       },
-      "source_ids": []
+      "mods": {},
+      "source_ids": [
+        "S-025",
+        "S-026"
+      ]
     },
     {
       "id": "dissolve",
@@ -84,7 +89,10 @@
         "checks": -2,
         "specificity": 1
       },
-      "source_ids": []
+      "mods": {},
+      "source_ids": [
+        "S-025"
+      ]
     }
   ]
 }

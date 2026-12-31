@@ -20,6 +20,9 @@ export function loadContent(root = ROOT) {
     .map((f) => ({ file: `content/clauses/${f}`, data: readJson(join(c, 'clauses', f)) }));
   return {
     catalog: readJson(join(c, 'catalog.json')),
+    factions: readJson(join(c, 'factions.json')),
+    contexts: readJson(join(c, 'contexts.json')),
+    params: readJson(join(c, 'params.json')),
     baseline: { file: 'content/baseline.json', data: readJson(join(c, 'baseline.json')) },
     clauses,
   };
@@ -51,7 +54,8 @@ function checkRules(ctx, file, where, rule, clauseId) {
       if (!(kind === 'bans' && e.actor === ANY) && !Object.hasOwn(catalog.actors, e.actor))
         add(file, `${at}: actor ${e.actor} 不在 catalog.actors`);
       if (!Object.hasOwn(catalog.actions, e.action)) add(file, `${at}: action ${e.action} 不在 catalog.actions`);
-      else if (clauseId && catalog.actions[e.action].field !== clauseId)
+      // 不可修改條款管的就是修憲欄位的行動
+      else if (clauseId && catalog.actions[e.action].field !== clauseId && !(clauseId === 'entrench' && kind !== 'grants' && catalog.actions[e.action].field === 'amend'))
         add(file, `${at}: action ${e.action} 的 field 是 ${catalog.actions[e.action].field}，應為 ${clauseId}`);
       for (const c of [...(e.needs ?? []), ...(e.when ?? [])]) {
         const m = conditionError(c, catalog, clauseById);
@@ -59,6 +63,40 @@ function checkRules(ctx, file, where, rule, clauseId) {
       }
     });
   }
+}
+
+function checkMods(ctx, file, where, mods = {}) {
+  for (const [k, v] of Object.entries(mods)) {
+    if (!Object.hasOwn(ctx.catalog.mods, k)) ctx.add(file, `${where}: mods ${k} 不在 catalog.mods`);
+    if (!Number.isInteger(v)) ctx.add(file, `${where}: mods ${k} 應為整數`);
+  }
+}
+
+/** 五派、國情與參數：引用的欄位、選項、行為者、行動都要存在。 */
+function checkSetup(ctx, { factions, contexts, params }) {
+  const { add, catalog, clauseById } = ctx;
+  const F = 'content/factions.json';
+  const known = (name, where) => { if (!Object.hasOwn(factions.factions, name)) add(F, `${where}: 沒有派系 ${name}`); };
+  for (const [id, f] of Object.entries(factions.factions)) {
+    if (!Object.hasOwn(catalog.actors, f.actor)) add(F, `${id}: actor ${f.actor} 不在 catalog.actors`);
+    for (const [field, scores] of Object.entries(f.scores)) {
+      if (!clauseById.has(field)) { add(F, `${id}: 欄位 ${field} 不存在`); continue; }
+      for (const [option, n] of Object.entries(scores)) {
+        if (!optionsOf(clauseById.get(field)).some((o) => o.option === option)) add(F, `${id}: ${field} 沒有選項 ${option}`);
+        if (!Number.isInteger(n) || Math.abs(n) > 3) add(F, `${id}: ${field}=${option} 的分數應為 -3 到 3 的整數`);
+      }
+    }
+  }
+  for (const [id, d] of Object.entries(factions.deals)) {
+    [...Object.keys(d.gives), ...Object.keys(d.upsets)].forEach((n) => known(n, id));
+    checkMods(ctx, F, id, d.mods);
+  }
+  for (const [axis, a] of Object.entries(contexts.axes)) {
+    if (a.levels.length !== 3 || a.mods.length !== 3) add('content/contexts.json', `${axis}: 要剛好三級`);
+    a.mods.forEach((m, i) => checkMods(ctx, 'content/contexts.json', `${axis}[${i}]`, m));
+  }
+  for (const a of [...Object.keys(params.harm), ...Object.keys(params.groups)])
+    if (!Object.hasOwn(catalog.actions, a)) add('content/params.json', `action ${a} 不在 catalog.actions`);
 }
 
 function checkClause(ctx, file, clause) {
@@ -71,6 +109,7 @@ function checkClause(ctx, file, clause) {
     if (seen.has(o.option)) ctx.add(file, `option 重複：${o.option}`);
     seen.add(o.option);
     checkRules(ctx, file, where, o, clause.id);
+    checkMods(ctx, file, where, o.mods);
   });
 }
 
@@ -87,6 +126,7 @@ export function validateClauses(content, schema = loadSchema('clause')) {
     checkClause(ctx, file, data);
   }
   checkRules(ctx, baseline.file, 'baseline', baseline.data, null);
+  checkSetup(ctx, content);
   return errs;
 }
 
@@ -126,7 +166,14 @@ export function runChecks(root = ROOT) {
   const errs = validateClauses(loadContent(root), loadSchema('clause', root));
   const p = join(root, RESEARCH_FILE);
   if (!existsSync(p)) errs.push({ file: RESEARCH_FILE, msg: '檔案不存在（史料由 T02 交件，尚未存在）' });
-  else errs.push(...validateResearch(readJson(p), loadSchema('research', root)));
+  else {
+    const research = readJson(p);
+    errs.push(...validateResearch(research, loadSchema('research', root)));
+    const known = new Set((research.sources ?? []).map((s) => s.source_id));
+    for (const { file, data } of loadContent(root).clauses)
+      for (const o of optionsOf(data)) for (const id of o.source_ids ?? [])
+        if (!known.has(id)) errs.push({ file, msg: `${o.option}: 來源 ${id} 不在 ${RESEARCH_FILE}` });
+  }
   return errs;
 }
 

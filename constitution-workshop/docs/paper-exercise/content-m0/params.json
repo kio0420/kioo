@@ -1,0 +1,153 @@
+{
+ "note": "RULES.md 第 3、7 節的設定值。要改先改規則書。",
+ "power": {
+  "executive": 8,
+  "majority": 7,
+  "opposition": 5,
+  "court": 3,
+  "military": 7,
+  "regions": 3,
+  "public": 6
+ },
+ "loyalty": {
+  "executive": 5,
+  "majority": 5,
+  "opposition": 6,
+  "court": 8,
+  "military": 6,
+  "regions": 5,
+  "public": 5
+ },
+ "bloc_harm": -2,
+ "public_clarity": 2,
+ "negotiate_max": 4,
+ "harm": {
+  "dissolve": {
+   "majority": 4,
+   "opposition": 2,
+   "court": 1,
+   "regions": 1,
+   "public": 1
+  },
+  "declare_emergency": {
+   "majority": 3,
+   "opposition": 3,
+   "court": 1,
+   "military": -1,
+   "regions": 2,
+   "public": 1
+  },
+  "continue_emergency": {
+   "majority": 3,
+   "opposition": 4,
+   "court": 1,
+   "regions": 2,
+   "public": 2
+  },
+  "decree": {
+   "majority": 3,
+   "opposition": 3,
+   "court": 1,
+   "regions": 2,
+   "public": 1
+  },
+  "appoint_judges": {
+   "majority": 3,
+   "opposition": 3,
+   "court": 2,
+   "regions": 1,
+   "public": 1
+  },
+  "temp_appoint": {
+   "majority": 3,
+   "opposition": 3,
+   "court": 2,
+   "regions": 1,
+   "public": 1
+  },
+  "expand_court": {
+   "majority": 3,
+   "opposition": 3,
+   "court": 2,
+   "regions": 1,
+   "public": 1
+  },
+  "amend": {
+   "majority": 4,
+   "opposition": 4,
+   "court": 2,
+   "military": 1,
+   "regions": 3,
+   "public": 2
+  },
+  "run_third_term": {
+   "majority": 4,
+   "opposition": 5,
+   "court": 2,
+   "military": 1,
+   "regions": 2,
+   "public": 3
+  },
+  "reset_term_count": {
+   "majority": 4,
+   "opposition": 5,
+   "court": 2,
+   "military": 1,
+   "regions": 2,
+   "public": 3
+  },
+  "postpone_election": {
+   "majority": 5,
+   "opposition": 5,
+   "court": 3,
+   "military": 2,
+   "regions": 3,
+   "public": 4
+  },
+  "defy_ruling": {
+   "majority": 4,
+   "opposition": 4,
+   "court": 5,
+   "military": 2,
+   "regions": 2,
+   "public": 3
+  },
+  "no_confidence": {
+   "executive": 5,
+   "opposition": -1,
+   "court": 0,
+   "public": 1
+  },
+  "impeach": {
+   "executive": 5,
+   "opposition": -1,
+   "court": 0,
+   "public": 1
+  },
+  "end_emergency": {
+   "executive": 4,
+   "opposition": -2,
+   "public": -1
+  },
+  "coup": {
+   "executive": 5,
+   "majority": 5,
+   "opposition": 5,
+   "court": 5,
+   "regions": 3,
+   "public": 4
+  }
+ },
+ "groups": {
+  "dissolve": "僵局的出口",
+  "no_confidence": "僵局的出口",
+  "impeach": "僵局的出口",
+  "negotiate": "僵局的出口",
+  "continue_emergency": "緊急狀態的去留",
+  "end_emergency": "緊急狀態的去留",
+  "appoint_judges": "法官席次",
+  "temp_appoint": "法官席次",
+  "expand_court": "法官席次",
+  "amend": "同一個修憲案"
+ }
+}

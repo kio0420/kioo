@@ -1,0 +1,106 @@
+{
+  "id": "military",
+  "name": "軍隊",
+  "question": "軍隊聽誰的？",
+  "options": [
+    {
+      "id": "military",
+      "option": "civilian",
+      "name": "文人指揮",
+      "benefit": "軍隊受國會與內閣監督，不能自己做決定",
+      "cost": "軍方覺得專業意見不受尊重",
+      "loophole": "沒寫緊急時命令互相矛盾，軍隊該聽誰的",
+      "grants": [],
+      "bans": [
+        {
+          "actor": "military",
+          "action": "set_military_budget",
+          "when": []
+        }
+      ],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 0,
+        "checks": 2,
+        "specificity": 2
+      },
+      "mods": {
+        "military_power": -1,
+        "military_loyalty": -1
+      },
+      "source_ids": []
+    },
+    {
+      "id": "military",
+      "option": "executive",
+      "name": "首長直屬",
+      "benefit": "指揮清楚，反應快",
+      "cost": "首長可以繞過國會用兵",
+      "loophole": "沒寫軍隊能不能拒絕違憲的命令",
+      "grants": [],
+      "bans": [
+        {
+          "actor": "military",
+          "action": "set_military_budget",
+          "when": []
+        },
+        {
+          "actor": "military",
+          "action": "refuse_order",
+          "when": []
+        }
+      ],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 2,
+        "checks": -2,
+        "specificity": 1
+      },
+      "mods": {
+        "military_loyalty": 0
+      },
+      "source_ids": []
+    },
+    {
+      "id": "military",
+      "option": "autonomous",
+      "name": "軍方自主",
+      "benefit": "軍方安心，不必擔心被政治人物干涉",
+      "cost": "沒有人能監督軍方",
+      "loophole": "沒寫自主的範圍，軍方可以自己擴大解釋",
+      "grants": [
+        {
+          "actor": "military",
+          "action": "set_military_budget",
+          "needs": []
+        },
+        {
+          "actor": "military",
+          "action": "refuse_order",
+          "needs": []
+        }
+      ],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -1,
+        "checks": -2,
+        "specificity": -1
+      },
+      "mods": {
+        "military_power": 2,
+        "military_loyalty": 1
+      },
+      "source_ids": []
+    }
+  ]
+}

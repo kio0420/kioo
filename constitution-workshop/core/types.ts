@@ -1,11 +1,15 @@
 // 憲法工坊 core 的型別。規則見 docs/RULES.md。
+import type { Axis, Deal, Faction, HistoryCrisisId } from './api.ts';
 
-export const FIELDS = ['system', 'noconf', 'dissolve', 'emergency', 'courts', 'amend'] as const;
+export const FIELDS = [
+  'system', 'noconf', 'dissolve', 'electoral', 'threshold', 'chamber', 'term',
+  'emergency', 'courts', 'party_ban', 'amend', 'entrench', 'military', 'regions',
+] as const;
 export type Field = (typeof FIELDS)[number];
 export type Constitution = Record<Field, string>;
 
 // 固定的排列順序：出面者名單、紀錄與最後的平手都照這個排，和誰先決定無關。
-export const ACTORS = ['executive', 'majority', 'opposition', 'court', 'military', 'regions', 'public'] as const;
+export const ACTORS = ['executive', 'majority', 'opposition', 'court', 'military', 'regions', 'public', 'old_guard'] as const;
 export type Actor = (typeof ACTORS)[number];
 
 export type Verdict = 'lawful' | 'grey' | 'unlawful';
@@ -45,16 +49,29 @@ export interface ClauseOption extends Norms {
   option: string;
   limits: { max_months: number | null };
   traits: { specificity: number };
+  source_ids: string[];
+  mods: Mods;
 }
+
+export type Mods = Record<string, number>;
 
 export interface Content {
   catalog: {
     actors: Record<string, string>;
     actions: Record<string, { name: string; field: string; kind: string }>;
+    mods: Record<string, string>;
     conditions: Record<string, { name: string; body: string | null }>;
   };
   baseline: Norms & { specificity: number };
   clauses: Record<Field, { options: ClauseOption[] }>;
+  factions: {
+    required: number;
+    max_deals: number;
+    max_vague: number;
+    factions: Record<Faction, { name: string; actor: Actor; accept: number; scores: Partial<Record<Field, Record<string, number>>> }>;
+    deals: Record<Deal, { name: string; gives: Partial<Record<Faction, number>>; upsets: Partial<Record<Faction, number>>; mods: Mods }>;
+  };
+  contexts: { axes: Record<Axis, { name: string; levels: string[]; mods: Mods[] }> };
   params: {
     power: Record<Actor, number>;
     loyalty: Record<Actor, number>;
@@ -66,13 +83,10 @@ export interface Content {
   };
 }
 
-export type CrisisId = 'K1' | 'K2' | 'K3' | 'K4';
+export type CrisisId = HistoryCrisisId;
 
-export type Outcome =
-  | 'no_confidence' | 'negotiated' | 'election_executive' | 'election_turnover' | 'deadlock_timeout'
-  | 'emergency_terminated' | 'emergency_over' | 'emergency_unused' | 'emergency_lingers'
-  | 'neutral_judges' | 'court_captured' | 'seats_vacant'
-  | 'third_term' | 'third_term_lost' | 'handover' | 'election_postponed' | 'coup';
+/** 憲法停止適用的原因 */
+export type Cause = 'coup' | 'election_postponed' | 'elections_abolished' | 'replaced';
 
 export interface ActionEntry extends Judgment {
   quarter: number;
@@ -97,7 +111,10 @@ export interface ActionEntry extends Judgment {
 export interface OutcomeEntry {
   quarter: number;
   kind: 'outcome';
-  event: 'new_government' | 'negotiation' | 'election' | 'third_term' | 'emergency_lapsed';
+  event:
+    | 'new_government' | 'negotiation' | 'election' | 'third_term' | 'emergency_lapsed'
+    /** K11 總統制首長自組內閣；組閣擲骰；K5 第 3 季末選舉；K12 和舊勢力妥協的擲骰 */
+    | 'own_cabinet' | 'coalition' | 'radical_election' | 'amnesty';
   roll?: number;
   need?: number;
   success?: boolean;
@@ -105,12 +122,31 @@ export interface OutcomeEntry {
 
 export type LogEntry = ActionEntry | OutcomeEntry;
 
+/** 一部憲法整理好的規範（judge.ts 的 prepare） */
+export interface Rules {
+  content: Content;
+  con: Constitution;
+  sources: [Norms, ClauseRef][];
+  byAction: Map<string, { sources: [Norms, ClauseRef][]; base: [Norms, ClauseRef][]; override: Norm[] }>;
+}
+
 export interface Game {
   content: Content;
   con: Constitution;
+  rules: Rules;
+  /** 改寫成模糊條文的欄位 */
+  vague: readonly Field[];
+  /** 交換、國情、條文的加減值總和 */
+  mods: Mods;
+  signed: ReadonlySet<Actor>;
+  refused: ReadonlySet<Actor>;
   crisis: CrisisId;
+  /** 骰子字串的「第幾場-卡號」 */
+  key: string;
   seed: number;
   loyalty: Record<Actor, number>;
+  power: Record<Actor, number>;
+  /** 危機裡的第幾季；承平期為 0 */
   q: number;
   H: number;
   Q: number;
@@ -120,10 +156,14 @@ export interface Game {
   ruled: Record<string, boolean | undefined>;
   tried: Set<string>;
   log: LogEntry[];
-  out: Outcome | null;
+  out: string | null;
+  bad: boolean;
   done: boolean;
-  ended: boolean;
+  ended: { cause: Cause; actor: Actor; quarter: number } | null;
   captured: boolean;
+  /** 前一季有人抗議；這一季正在抗議 */
+  protested: boolean;
+  protesting: boolean;
   // 危機卡自己的狀態
   threat: boolean;
   pending: boolean;
@@ -135,4 +175,8 @@ export interface Game {
   months: number;
   dead: number;
   gap: number;
+  /** K5 是否真的要終止選舉、K7 是否真的舞弊 */
+  truth: boolean;
+  /** K5 該黨執政；K11 解散過 */
+  flag: boolean;
 }

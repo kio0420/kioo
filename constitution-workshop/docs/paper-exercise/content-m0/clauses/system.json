@@ -1,0 +1,113 @@
+{
+  "id": "system",
+  "name": "政體",
+  "question": "首長從哪裡來，向誰負責？",
+  "options": [
+    {
+      "id": "system",
+      "option": "parliamentary",
+      "name": "內閣制",
+      "benefit": "首長來自國會多數，法案與預算通常過得快",
+      "cost": "多數派同時握有行政與立法，國會不太會監督自己人",
+      "loophole": "沒寫看守政府能做多少事，也沒寫組不成政府時怎麼辦",
+      "grants": [
+        {
+          "actor": "majority",
+          "action": "appoint_cabinet",
+          "needs": [
+            "assembly_sitting"
+          ]
+        }
+      ],
+      "bans": [
+        {
+          "actor": "executive",
+          "action": "veto_law",
+          "when": []
+        }
+      ],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 2,
+        "checks": -1,
+        "specificity": 0
+      },
+      "source_ids": []
+    },
+    {
+      "id": "system",
+      "option": "presidential",
+      "name": "總統制",
+      "benefit": "首長與國會各有民意，彼此牽制，首長任期可預期",
+      "cost": "兩邊由不同陣營掌握時，誰都不必讓步",
+      "loophole": "兩邊都說自己代表人民，沒寫僵持不下時聽誰的",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "appoint_cabinet",
+          "needs": []
+        },
+        {
+          "actor": "executive",
+          "action": "veto_law",
+          "needs": []
+        }
+      ],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -1,
+        "checks": 2,
+        "specificity": 1
+      },
+      "source_ids": []
+    },
+    {
+      "id": "system",
+      "option": "semi_presidential",
+      "name": "雙首長制",
+      "benefit": "總統與總理分工，同陣營時行動快",
+      "cost": "分屬不同陣營時，權責界線會變成爭議",
+      "loophole": "總統與總理分屬不同陣營時，誰決定內閣人選沒寫清楚",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "appoint_cabinet",
+          "needs": []
+        }
+      ],
+      "bans": [
+        {
+          "actor": "executive",
+          "action": "veto_law",
+          "when": []
+        }
+      ],
+      "vague": [
+        {
+          "actor": "executive",
+          "action": "appoint_cabinet",
+          "when": [
+            "not:aligned"
+          ],
+          "question": "國會多數屬於另一陣營時，總統還能不能自己選總理"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 1,
+        "checks": 0,
+        "specificity": -1
+      },
+      "source_ids": []
+    }
+  ]
+}

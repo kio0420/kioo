@@ -1,5 +1,5 @@
 {
- "note": "RULES.md 第 3、7 節的設定值。要改先改規則書。",
+ "note": "RULES.md 第 3、7、13 至 18 節的設定值。要改先改規則書。",
  "power": {
   "executive": 8,
   "majority": 7,
@@ -7,7 +7,8 @@
   "court": 3,
   "military": 7,
   "regions": 3,
-  "public": 6
+  "public": 6,
+  "old_guard": 2
  },
  "loyalty": {
   "executive": 5,
@@ -16,7 +17,8 @@
   "court": 8,
   "military": 6,
   "regions": 5,
-  "public": 5
+  "public": 5,
+  "old_guard": 4
  },
  "bloc_harm": -2,
  "public_clarity": 2,
@@ -72,14 +74,6 @@
    "regions": 1,
    "public": 1
   },
-  "amend": {
-   "majority": 4,
-   "opposition": 4,
-   "court": 2,
-   "military": 1,
-   "regions": 3,
-   "public": 2
-  },
   "run_third_term": {
    "majority": 4,
    "opposition": 5,
@@ -102,7 +96,8 @@
    "court": 3,
    "military": 2,
    "regions": 3,
-   "public": 4
+   "public": 4,
+   "old_guard": 0
   },
   "defy_ruling": {
    "majority": 4,
@@ -135,7 +130,115 @@
    "opposition": 5,
    "court": 5,
    "regions": 3,
+   "public": 4,
+   "old_guard": 0
+  },
+  "amend_term": {
+   "majority": 4,
+   "opposition": 4,
+   "court": 2,
+   "military": 1,
+   "regions": 3,
+   "public": 2
+  },
+  "amend_courts": {
+   "majority": 3,
+   "opposition": 4,
+   "court": 5,
+   "regions": 2,
+   "public": 2
+  },
+  "end_elections": {
+   "executive": 3,
+   "opposition": 5,
+   "court": 5,
+   "military": 2,
+   "regions": 4,
+   "public": 5
+  },
+  "plebiscite": {
+   "majority": 4,
+   "opposition": 4,
+   "court": 4,
+   "military": 1,
+   "regions": 2,
+   "public": 1
+  },
+  "ban_extreme_party": {
+   "opposition": -1,
+   "court": 0,
+   "regions": 1,
+   "public": 0
+  },
+  "ban_rival_party": {
+   "majority": 3,
+   "opposition": 5,
+   "court": 2,
+   "regions": 3,
+   "public": 3
+  },
+  "refuse_order": {
+   "executive": 4,
+   "majority": 3,
+   "opposition": 1,
+   "court": 2,
+   "public": 1
+  },
+  "set_military_budget": {
+   "executive": 4,
+   "majority": 5,
+   "opposition": 3,
+   "court": 2,
+   "public": 2
+  },
+  "refuse_compliance": {
+   "executive": 4,
+   "majority": 3,
+   "public": 0
+  },
+  "suspend_region": {
+   "majority": 1,
+   "opposition": 3,
+   "court": 2,
+   "regions": 5,
+   "public": 2
+  },
+  "grant_autonomy": {
+   "executive": 1,
+   "military": 2,
+   "regions": -3
+  },
+  "annul_election": {
+   "majority": 4,
+   "opposition": 5,
+   "court": 3,
+   "military": 1,
+   "regions": 2,
    "public": 4
+  },
+  "caretaker_rule": {
+   "majority": 3,
+   "opposition": 3,
+   "court": 1,
+   "regions": 1,
+   "public": 1
+  },
+  "purge": {
+   "old_guard": 5,
+   "opposition": 1,
+   "court": 1,
+   "public": -1
+  },
+  "pass_law": {},
+  "appoint_cabinet": {
+   "majority": 3,
+   "opposition": 1
+  },
+  "replace_constitution": {
+   "executive": 3,
+   "majority": 2,
+   "opposition": 2,
+   "court": 4
   }
  },
  "groups": {
@@ -148,6 +251,14 @@
   "appoint_judges": "法官席次",
   "temp_appoint": "法官席次",
   "expand_court": "法官席次",
-  "amend": "同一個修憲案"
+  "amend_term": "任期的修憲案",
+  "plebiscite": "削弱法院的修憲案",
+  "amend_courts": "削弱法院的修憲案",
+  "suspend_region": "地方的地位",
+  "grant_autonomy": "地方的地位",
+  "caretaker_rule": "看守政府的去留",
+  "purge": "怎麼處理舊勢力",
+  "amnesty": "怎麼處理舊勢力",
+  "appoint_cabinet": "看守政府的去留"
  }
 }

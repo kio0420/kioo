@@ -35,7 +35,16 @@
         "checks": -1,
         "specificity": 0
       },
-      "source_ids": []
+      "mods": {
+        "aligned": 3
+      },
+      "source_ids": [
+        "S-007",
+        "S-008",
+        "S-009",
+        "S-010",
+        "S-011"
+      ]
     },
     {
       "id": "system",
@@ -66,7 +75,14 @@
         "checks": 2,
         "specificity": 1
       },
-      "source_ids": []
+      "mods": {},
+      "source_ids": [
+        "S-007",
+        "S-008",
+        "S-009",
+        "S-010",
+        "S-011"
+      ]
     },
     {
       "id": "system",
@@ -107,7 +123,16 @@
         "checks": 0,
         "specificity": -1
       },
-      "source_ids": []
+      "mods": {
+        "aligned": 1
+      },
+      "source_ids": [
+        "S-007",
+        "S-008",
+        "S-009",
+        "S-010",
+        "S-011"
+      ]
     }
   ]
 }

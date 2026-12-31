@@ -39,7 +39,11 @@
         "checks": -3,
         "specificity": -1
       },
-      "source_ids": []
+      "mods": {},
+      "source_ids": [
+        "S-018",
+        "S-020"
+      ]
     },
     {
       "id": "courts",
@@ -81,7 +85,11 @@
         "checks": -1,
         "specificity": 0
       },
-      "source_ids": []
+      "mods": {},
+      "source_ids": [
+        "S-018",
+        "S-020"
+      ]
     },
     {
       "id": "courts",
@@ -122,7 +130,12 @@
         "checks": 3,
         "specificity": 1
       },
-      "source_ids": []
+      "mods": {},
+      "source_ids": [
+        "S-018",
+        "S-019",
+        "S-021"
+      ]
     }
   ]
 }

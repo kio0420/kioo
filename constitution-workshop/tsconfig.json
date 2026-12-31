@@ -29,6 +29,7 @@
   },
   "include": [
     "core",
-    "tests"
+    "tests",
+    "web"
   ]
 }

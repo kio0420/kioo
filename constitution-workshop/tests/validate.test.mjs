@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { allSign, load } from '../tools/check-factions.mjs';
 import { ROOT, loadContent, runChecks, validateClauses, validateResearch } from '../tools/validate.mjs';
 
 const fresh = () => structuredClone(loadContent());
@@ -185,4 +186,23 @@ test('research/claims.json 不存在時 runChecks 只報這一個錯誤', () => 
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('加減值名稱打錯、派系分數指到不存在的選項、國情少一級都會失敗', () => {
+  const c = fresh();
+  opt(c, 'amend', 'simple').mods.ghost = 1;
+  c.factions.factions.military.scores.amend = { ghost: 1 };
+  c.contexts.axes.army.levels.pop();
+  const m = msgs(validateClauses(c));
+  assert.match(m, /mods ghost 不在 catalog.mods/);
+  assert.match(m, /military: amend 沒有選項 ghost/);
+  assert.match(m, /army: 要剛好三級/);
+});
+
+test('T09：沒有任何條文、交換、模糊寫法能讓五派都簽；門檻放低就找得到', () => {
+  const [data, options] = load();
+  assert.equal(allSign(data, options), false);
+  const easy = structuredClone(data);
+  for (const f of Object.values(easy.factions)) f.accept -= 1;
+  assert.equal(allSign(easy, options), true);
 });

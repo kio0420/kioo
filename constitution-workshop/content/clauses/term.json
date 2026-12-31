@@ -1,0 +1,106 @@
+{
+  "id": "term",
+  "name": "首長任期",
+  "question": "首長可以做多久？",
+  "options": [
+    {
+      "id": "term",
+      "option": "one",
+      "name": "一任",
+      "benefit": "首長不必為連任操弄政策",
+      "cost": "做得好也不能續任，任期後段容易失去影響力",
+      "loophole": "沒寫卸任後能不能換個職位繼續掌權",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "run_third_term",
+          "needs": [
+            "term_limit_removed"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [
+        {
+          "actor": "executive",
+          "action": "reset_term_count",
+          "when": [],
+          "question": "改制或修憲之後，之前的任期算不算"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -1,
+        "checks": 2,
+        "specificity": 2
+      },
+      "mods": {},
+      "source_ids": []
+    },
+    {
+      "id": "term",
+      "option": "two",
+      "name": "兩任",
+      "benefit": "有連任壓力，也有明確終點",
+      "cost": "第二任不必再面對選民",
+      "loophole": "只寫最多兩任，沒寫改制之後要不要重新起算",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "run_third_term",
+          "needs": [
+            "term_limit_removed"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [
+        {
+          "actor": "executive",
+          "action": "reset_term_count",
+          "when": [],
+          "question": "改制或修憲之後，要不要重新起算"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 0,
+        "checks": 1,
+        "specificity": 1
+      },
+      "mods": {},
+      "source_ids": []
+    },
+    {
+      "id": "term",
+      "option": "unlimited",
+      "name": "不限",
+      "benefit": "選民可以一直留住好的首長",
+      "cost": "在位愈久，愈容易把資源變成選舉優勢",
+      "loophole": "沒有任何條文提醒該換人",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "run_third_term",
+          "needs": []
+        }
+      ],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 1,
+        "checks": -2,
+        "specificity": 2
+      },
+      "mods": {},
+      "source_ids": []
+    }
+  ]
+}

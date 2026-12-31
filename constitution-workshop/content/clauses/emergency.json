@@ -21,7 +21,11 @@
         "checks": 1,
         "specificity": -2
       },
-      "source_ids": []
+      "mods": {},
+      "source_ids": [
+        "S-015",
+        "S-016"
+      ]
     },
     {
       "id": "emergency",
@@ -70,7 +74,12 @@
         "checks": 2,
         "specificity": 2
       },
-      "source_ids": []
+      "mods": {},
+      "source_ids": [
+        "S-015",
+        "S-016",
+        "S-017"
+      ]
     },
     {
       "id": "emergency",
@@ -116,7 +125,11 @@
         "checks": -3,
         "specificity": -1
       },
-      "source_ids": []
+      "mods": {},
+      "source_ids": [
+        "S-015",
+        "S-016"
+      ]
     }
   ]
 }

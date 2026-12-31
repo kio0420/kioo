@@ -1,0 +1,122 @@
+{
+  "id": "emergency",
+  "name": "緊急權力",
+  "question": "危機時能不能暫時跳過平常的程序？",
+  "options": [
+    {
+      "id": "emergency",
+      "option": "none",
+      "name": "沒有規定",
+      "benefit": "沒有現成的條文可以拿來擴權",
+      "cost": "真的出事時沒有快速程序",
+      "loophole": "沒寫不代表不會發生，首長會主張「情況必要」，由法院事後判斷",
+      "grants": [],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -2,
+        "checks": 1,
+        "specificity": -2
+      },
+      "source_ids": []
+    },
+    {
+      "id": "emergency",
+      "option": "assembly",
+      "name": "需國會同意",
+      "benefit": "有快速程序，但要國會點頭，而且每三個月重新同意",
+      "cost": "多一道程序，反應比較慢",
+      "loophole": "國會被解散或無法開會時，沒寫由誰同意",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "declare_emergency",
+          "needs": [
+            "assembly_consent"
+          ]
+        },
+        {
+          "actor": "executive",
+          "action": "continue_emergency",
+          "needs": [
+            "assembly_consent"
+          ]
+        },
+        {
+          "actor": "majority",
+          "action": "end_emergency",
+          "needs": [
+            "assembly_sitting"
+          ]
+        },
+        {
+          "actor": "executive",
+          "action": "decree",
+          "needs": [
+            "emergency_active"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": 3
+      },
+      "traits": {
+        "speed": 1,
+        "checks": 2,
+        "specificity": 2
+      },
+      "source_ids": []
+    },
+    {
+      "id": "emergency",
+      "option": "executive_alone",
+      "name": "首長可單獨宣布",
+      "benefit": "首長一句話就能啟動，反應最快",
+      "cost": "要不要結束，也是首長說了算",
+      "loophole": "沒有期限，也沒有寫誰能終止",
+      "grants": [
+        {
+          "actor": "executive",
+          "action": "declare_emergency",
+          "needs": []
+        },
+        {
+          "actor": "executive",
+          "action": "decree",
+          "needs": [
+            "emergency_active"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [
+        {
+          "actor": "executive",
+          "action": "continue_emergency",
+          "when": [],
+          "question": "沒寫期限，危機過後還算不算數"
+        },
+        {
+          "actor": "majority",
+          "action": "end_emergency",
+          "when": [],
+          "question": "沒寫國會能不能要求終止"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 3,
+        "checks": -3,
+        "specificity": -1
+      },
+      "source_ids": []
+    }
+  ]
+}
