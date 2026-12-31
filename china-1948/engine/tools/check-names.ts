@@ -58,7 +58,7 @@ for (const s of sources.values()) {
   try { const u = new URL(s.url); if (!/^https?:$/.test(u.protocol)) todo.push(`來源 ${s.source_id} 的連結不是網頁：${s.url}`); }
   catch { todo.push(`來源 ${s.source_id} 的連結格式錯誤：${s.url}`); }
 }
-const linkReport = join(root, 'research/LINKCHECK.json');
+const linkReport = join(root, 'research/linkcheck/latest.json');
 if (existsSync(linkReport)) {
   const r = JSON.parse(readFileSync(linkReport, 'utf8')) as { results: { source_id: string; ok: boolean }[] };
   for (const x of r.results) if (!x.ok && !sources.get(x.source_id)?.url_status) todo.push(`來源 ${x.source_id} 的連結打不開，還沒標明`);

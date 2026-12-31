@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), '../research');
 const list = [];
-for (const f of readdirSync(dir).filter((x) => x.endsWith('.json') && !['names.json', 'LINKCHECK.json'].includes(x))) {
+for (const f of readdirSync(dir).filter((x) => x.endsWith('.json') && !['names.json'].includes(x))) {
   for (const s of JSON.parse(readFileSync(join(dir, f), 'utf8')).sources) if (s.url) list.push({ source_id: s.source_id, url: s.url });
 }
 const check = async ({ source_id, url }) => {

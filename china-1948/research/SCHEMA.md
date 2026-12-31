@@ -17,6 +17,7 @@
 | url | string 或 null | 實際查閱的網址 |
 | accessed | string | 查閱日期，YYYY-MM-DD |
 | language | string | 例如 zh-Hant、zh-Hans、en |
+| url_status | string（選填） | 連結檢查打不開時才填，寫檢查日期與狀況（T14） |
 | notes | string 或 null | 例如「寫於戰後，作者為戰敗方指揮官，可能有推卸責任動機」，只寫可查證的背景 |
 
 ## claim（一筆說法）

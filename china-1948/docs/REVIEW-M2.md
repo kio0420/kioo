@@ -65,7 +65,7 @@
 ## T14：人名、地名、連結
 
 - `engine/tools/check-names.ts`（CI 會跑）：人名表（research/names.json 的 people，21 人，含黃百韜／黃伯韜、何基灃／何基澧兩種寫法）、指揮官的出處有沒有提到他、百科人物、地圖地點、結算城市、來源的連結格式與查閱日期、文件裡的相對連結。清單是空的。
-- `tools/check-links.mjs`：實際打開 202 個來源連結。這台雲端機器連不到大多數網站，所以放在 GitHub Actions 跑（`.github/workflows/china-1948-links.yml`，史料改動時或手動觸發），結果見本 PR 的檢查結果。打不開的來源會在 research/ 標明 `url_status`，check-names 會擋還沒標明的。
+- `tools/check-links.mjs`：實際打開 202 個來源連結。這台雲端機器連不到大多數網站，所以放在 GitHub Actions 跑（`.github/workflows/china-1948-links.yml`，史料改動時或手動觸發）。PR #253 的結果：ok 157、blocked 43（網站擋機器人，不算壞掉）、打不開 2：S-DC-030（湖南日報，逾時）、S-PJ-009（環球網，404）。這兩份來源已標 `url_status`，說法照原查閱日讀到的內容保留；結果存在 research/linkcheck/latest.json，check-names 會擋還沒標明的。
 
 ## 版面
 
