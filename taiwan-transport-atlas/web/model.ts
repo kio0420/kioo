@@ -4,7 +4,7 @@ import { OLD_MAPS } from './oldmaps';
 import { orderedEvents, status, type EventType, type Precision, type SegmentEvent, type Status } from './status';
 
 export const FIRST_YEAR = 1887;
-// 資料查到 2026-12-28。跨年後要重查新通車路線，再改這個年份。
+// 資料查到 2026-12-31。2027 年第一條新路線通車後才改，見 docs/DECISIONS.md 第七節。
 export const LAST_YEAR = 2026;
 
 /** 路線清單，依類別由北到南。 */
