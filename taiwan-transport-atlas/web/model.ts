@@ -42,6 +42,8 @@ export const LINE_GROUPS: readonly { name: string; lines: readonly { id: string;
       { id: 'shalun', name: '沙崙線' },
       { id: 'donggang', name: '東港線' },
       { id: 'hualien-port', name: '花蓮港線' },
+      { id: 'keelung-port', name: '基隆臨港線' },
+      { id: 'kaohsiung-port', name: '高雄臨港線' },
     ],
   },
   {
@@ -198,6 +200,8 @@ const PLACE: Record<string, string> = {
   daliao: '大寮', lizinei: '籬仔內', kaixuanzhonghua: '凱旋中華', gaoxiongzhanlanguan: '高雄展覽館', boerdayi: '駁二大義', hamaxing: '哈瑪星',
   gushanqugongsuo: '鼓山區公所', taitiemeishuguan: '臺鐵美術館', aihezhixin: '愛河之心', kaixuangongyuan: '凱旋公園',
   beitunzongzhan: '北屯總站', gaotietaizhongzhan: '高鐵臺中站',
+  xi4: '西4碼頭', xiandong: '仙洞', niuchougang: '牛稠港', waigang: '基隆外港',
+  kaohsiunggang: '高雄港', chenggongroad: '成功路口', qianzhenyard: '前鎮車場', qianzhen: '前鎮', container3: '第三貨櫃中心',
   // 公路
   neihu: '內湖', yuanshan: '圓山', sanchong: '三重', taichung: '臺中', wangtian: '王田', dingti: '堤頂', wugu: '五股', jichang: '機場', jichangxitong: '機場系統',
   yingge: '鶯歌', zhentou: '圳頭', dayuan: '大園', jijin: '基金', muzha: '木柵', tucheng: '土城', sanying: '三鶯', houlong: '後龍', longjing: '龍井',
