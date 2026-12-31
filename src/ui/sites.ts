@@ -55,6 +55,7 @@ export const SITES: Site[] = [
   { href: 'https://github.com/kio0420/code-wargame-league', key: 'Wargame', cat: 'sims', img: 'wargame', out: 'repo', tags: ['程式對戰|Bot battles', '六角格|Hex map', '重播|Replays'] },
   { href: 'https://github.com/kio0420/history-10000', key: 'History10k', cat: 'sims', img: 'history10k', out: 'repo', tags: ['模擬|Simulation', '一萬次|10,000 runs', '虛構世界|Fictional world'] },
   { href: 'commander-resume/', key: 'CommanderResume', cat: 'sims', img: 'commanderresume', tags: ['歷史統計|Historical stats', '30 位將領|30 commanders', '不確定區間|Uncertainty'] },
+  { href: 'formation-workshop/', key: 'FormationWorkshop', cat: 'sims', img: 'formationworkshop', tags: ['營級拼裝|Battalion builder', '72 小時模擬|72h simulation', '短缺時間軸|Shortage timeline'] },
   { href: 'axes.html', key: 'Axes', cat: 'quiz', img: 'axes', tags: ['12 軸|12 axes', '測驗|Quiz', '意識形態|Ideologies'] },
   { href: 'tarot/', key: 'Tarot', cat: 'quiz', img: 'tarot', tags: ['78 張牌|78 cards', '牌陣|Spreads', '每日一牌|Daily card'] },
   { href: 'horoscope/', key: 'Horoscope', cat: 'quiz', img: 'horoscope', tags: ['行星位置|Planets', '每日運勢|Daily', '星盤|Birth chart'] },
