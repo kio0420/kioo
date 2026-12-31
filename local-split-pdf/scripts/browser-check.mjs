@@ -1,7 +1,7 @@
 // 在 Chromium 裡跑 browser-check 頁：Worker 真的能切 PDF、CSP 不擋、全程沒有對外請求。
 // 用法：node local-split-pdf/scripts/browser-check.mjs local-split-pdf/dist-check
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -38,6 +38,12 @@ try {
   await page.waitForFunction(() => document.getElementById('root')?.dataset.result, null, { timeout: 60_000 });
   const r = JSON.parse(await page.$eval('#root', (el) => el.dataset.result));
   console.log(JSON.stringify(r, null, 2));
+  let downloaded = null;
+  if (!r.error) {
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#zip')]);
+    downloaded = { name: download.suggestedFilename(), size: (await stat(await download.path())).size };
+    console.log('download', downloaded);
+  }
 
   const expect = (ok, msg) => ok || failures.push(msg);
   expect(!r.error, `頁面出錯：${r.error}`);
@@ -50,7 +56,10 @@ try {
   expect(r.zipFilename === '測試_split_3parts.zip', 'ZIP 檔名不對');
   expect(['loading', 'splitting', 'zipping'].every((p) => r.phases?.includes(p)), '進度階段不完整');
   expect(r.widthsOk, '頁序不一致');
-  expect(r.zipFetchedOk, 'Blob URL 讀不到 ZIP');
+  expect(
+    downloaded?.name === r.zipFilename && downloaded.size === r.zipByteLength && r.zipByteLength > 0,
+    '點下載連結拿不到完整的 ZIP',
+  );
   expect(r.cancelled, '取消沒有拒絕工作');
   expect(r.afterCancelPages === 30, '取消後無法再次使用');
   expect(external.length === 0, `有對外請求：${external.join(', ')}`);

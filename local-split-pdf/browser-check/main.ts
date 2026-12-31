@@ -23,11 +23,13 @@ async function main() {
     widths.push(...doc.getPages().map((p) => Math.round(p.getWidth())));
   }
 
-  // Blob URL 可以下載到同樣的位元組
-  const urls = new UrlBag();
-  const zipUrl = urls.create(res.zipBytes, 'application/zip');
-  const fetched = new Uint8Array(await (await fetch(zipUrl)).arrayBuffer());
-  urls.revokeAll();
+  // 下載連結：和介面一樣用 <a download>，由檢查腳本實際點下去（CSP 不准 fetch blob:，介面也不需要）
+  const link = document.createElement('a');
+  link.id = 'zip';
+  link.href = new UrlBag().create(res.zipBytes, 'application/zip');
+  link.download = res.zipFilename;
+  link.textContent = res.zipFilename;
+  document.body.append(link);
 
   // 取消：工作被拒絕，之後還能再跑
   const pending = client.split(file, '測試.pdf', { mode: 'size', maxSizeMB: 0.5 });
@@ -42,7 +44,7 @@ async function main() {
     zipFilename: res.zipFilename,
     phases: [...phases],
     widthsOk: widths.join() === Array.from({ length: 30 }, (_, i) => 300 + i).join(),
-    zipFetchedOk: fetched.byteLength === res.zipBytes.byteLength && fetched.byteLength > 0,
+    zipByteLength: res.zipBytes.byteLength,
     cancelled,
     afterCancelPages: after.totalPages,
   };
