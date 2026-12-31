@@ -45,6 +45,10 @@ Moves between the copies (they differ only in their labels after each move):
   可及性地圖, light rail, the Airport MRT, YouBike) went into the main copy web/. Still beta
   only (BETA_TESTING): clicking a route stop on the map, the 今天表定 box and bus types, the
   捷運站資訊卡 and its station search, and the 路線健檢 link under a route's name.
+- 2026-12-26: the beta's map-page features (clicking a route stop on the map, the 今天表定 box
+  and bus types, the 捷運站資訊卡 and its station search, the 路線健檢 link under a route's name)
+  went into the main copy web/ as well; the main copy publishes web-gamma/mrt-stations.json too.
+  The beta and the main copy differ only in their labels again.
 
 With --stop-snapshots it also writes stops-<CITY>.json for each city: a compact copy of the
 stop list that the map falls back to when the live GetStop file is broken (the source has
@@ -106,14 +110,17 @@ GAMMA_FILES = (
 # Gamma only (testing). Empty since 2026-12-23, when YouBike in the trip planner went into the
 # beta; the next gamma-only feature goes here.
 GAMMA_ONLY: tuple[str, ...] = ()
-# Moved from the gamma into the beta on 2026-12-23, not yet in the main copy: the 今天表定 box
-# and bus types (bus-schedule.js; the stop click lives in app.js) and the 捷運站資訊卡
+# Moved from the gamma into the beta on 2026-12-23 and into the main copy on 2026-12-26: the
+# 今天表定 box and bus types (bus-schedule.js; the stop click lives in app.js) and the 捷運站資訊卡
 # (mrt-station.js, mrt-card.js).
-BETA_TESTING = (
+MAP_PAGE_FILES = (
     "bus-schedule.js",
     "mrt-station.js",
     "mrt-card.js",
 )
+# Beta only (testing), not yet in the main copy. Empty since 2026-12-26, when the map-page
+# features went into the main copy; the next beta-only feature goes here.
+BETA_TESTING: tuple[str, ...] = ()
 # Data that a workflow refreshes in web-gamma/ only: the beta and the gamma both publish that
 # one copy. mrt-stations.json (tbp-mrt-ridership.yml): the 捷運站資訊卡's exits and riders.
 # rail-extra.json (tbp-transit-data.yml, scripts/build_transit_extra.py): 淡海輕軌, 安坑輕軌 and
@@ -121,18 +128,19 @@ BETA_TESTING = (
 # youbike-stations.json (the same workflow): YouBike stations for the trip planner (beta since
 # 2026-12-23).
 GAMMA_DATA = ("mrt-stations.json", "rail-extra.json", "youbike-stations.json")
-# The ones the main copy publishes too (its trip planner, since 2026-12-24); the 捷運站資訊卡's
-# mrt-stations.json stays beta and gamma only.
-MAIN_DATA = ("rail-extra.json", "youbike-stations.json")
+# The main copy publishes them too: rail-extra.json and youbike-stations.json for its trip planner
+# (since 2026-12-24) and mrt-stations.json for its 捷運站資訊卡 (since 2026-12-26).
+MAIN_DATA = GAMMA_DATA
 # Since 2026-12-23 the main copy has the beta's new look; nav.js is the section links of
 # stats/analysis.
-MAIN_FILES = (*GAMMA_FILES, "nav.js")
+MAIN_FILES = (*GAMMA_FILES, *MAP_PAGE_FILES, "nav.js")
 BETA_FILES = (*MAIN_FILES, *BETA_TESTING)
 ANALYSIS_SRC = WEB_GAMMA / "analysis"  # written by tbp-analysis.yml; all copies share it
 GAMMA_ANALYSIS = ("own-eta.json", "eta-error.json", "bunching.json")
-# The planner's slow times (gamma 2026-12-18, beta 2026-12-23) and the headways behind 路線健檢,
-# 表定和實際班距 and 實際平均等車時間 (beta 2026-12-23).
-BETA_ANALYSIS = ("trip-range.json", "headway.json")
+# The planner's slow times (gamma 2026-12-18, beta 2026-12-23), the headways behind 路線健檢,
+# 表定和實際班距 and 實際平均等車時間 (beta 2026-12-23), and the daily summaries with weather
+# (daily-weather.json, from tbp-daily).
+BETA_ANALYSIS = ("trip-range.json", "headway.json", "daily-weather.json")
 GAMMA_ONLY_ANALYSIS: tuple[str, ...] = ()
 # The plain-language summary written by a local model (scripts/llm_summary.py), committed by
 # hand; the page shows nothing when it is not there.
@@ -142,6 +150,7 @@ SAMPLE_DIR = "stats-data-sample"
 WEEKEND_DIR = "stats-data-weekend"
 # A committed full-day export (24 h sampling on a home PC), published as its own set.
 FULLDAY_DIR = "stats-data-fullday"
+FULLDAY_WEEKEND_DIR = "stats-data-fullday-weekend"
 MAX_STATS_FILE = 15_000_000
 MAX_ANALYSIS_FILE = 5_000_000
 STATS_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
@@ -345,7 +354,7 @@ def build(
     api_base = api_base.strip().rstrip("/")
     out.mkdir(parents=True, exist_ok=True)
     web = WEB_GAMMA if gamma else WEB_BETA if beta else WEB
-    gamma_files = (*GAMMA_FILES, *BETA_TESTING, *GAMMA_ONLY)
+    gamma_files = (*GAMMA_FILES, *MAP_PAGE_FILES, *BETA_TESTING, *GAMMA_ONLY)
     for name in gamma_files if gamma else BETA_FILES if beta else MAIN_FILES:
         shutil.copyfile(web / name, out / name)
     for name in GAMMA_DATA if gamma or beta else MAIN_DATA:
@@ -373,9 +382,10 @@ def build(
     # stats-data/ gets the newer export (e.g. from tbp-sample.yml) when there is a valid one,
     # otherwise the committed sample as well.
     copy_stats_data(sample, out, SAMPLE_DIR)
-    fullday = WEB_BETA / FULLDAY_DIR  # 24 h sampling on a home PC, committed by hand
-    if fullday.is_dir():
-        copy_stats_data(fullday, out, FULLDAY_DIR)
+    # 24 h sampling on a home PC, committed by hand (weekdays and weekends)
+    for name in (FULLDAY_DIR, FULLDAY_WEEKEND_DIR):
+        if (WEB_BETA / name).is_dir():
+            copy_stats_data(WEB_BETA / name, out, name)
     weekday = weekend = None
     if stats_src and stats_src.is_dir():
         split = (stats_src / "weekday").is_dir() or (stats_src / "weekend").is_dir()

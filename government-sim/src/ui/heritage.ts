@@ -2,7 +2,7 @@ import { leaveLegacy, STATS } from '../engine';
 import type { GameState, Legacy } from '../engine';
 
 const KEY = 'kioo.government-sim.legacy';
-const OUTCOMES = ['complete', 'defeat', 'bankrupt', 'coup', 'revolution', 'ousted', 'surrender'];
+const OUTCOMES = ['complete', 'defeat', 'bankrupt', 'coup', 'revolution', 'ousted', 'surrender', 'breakup'];
 
 /** 一局結束時記下國家的樣子，下一局可以接手。作弊的局不留。 */
 export function keepLegacy(state: GameState): void {

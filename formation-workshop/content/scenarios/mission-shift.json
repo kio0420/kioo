@@ -1,0 +1,134 @@
+{
+  "id": "mission-shift",
+  "name": "突然換任務",
+  "echelon": "battalion",
+  "hours": 72,
+  "status": "final",
+  "phases": [
+    { "from": 0, "to": 24, "label": "機動偵察" },
+    { "from": 24, "to": 48, "label": "臨時攻堅" },
+    { "from": 48, "to": 72, "label": "就地固守" }
+  ],
+  "min_level": {
+    "hold": 2,
+    "assault": 3,
+    "indirect": 2,
+    "anti_armor": 2,
+    "air_def": 2,
+    "recon": 2,
+    "engineer": 2,
+    "sustain": 2,
+    "command": 3
+  },
+  "demand": {
+    "hold": [
+      { "from": 0, "to": 24, "value": 3 },
+      { "from": 24, "to": 48, "value": 5 },
+      { "from": 48, "to": 72, "value": 12 }
+    ],
+    "assault": [
+      { "from": 0, "to": 24, "value": 2 },
+      { "from": 24, "to": 48, "value": 8 },
+      { "from": 48, "to": 72, "value": 2 }
+    ],
+    "indirect": [
+      { "from": 0, "to": 24, "value": 1 },
+      { "from": 24, "to": 48, "value": 4 },
+      { "from": 48, "to": 72, "value": 3 }
+    ],
+    "anti_armor": [
+      { "from": 0, "to": 24, "value": 2 },
+      { "from": 24, "to": 48, "value": 4 },
+      { "from": 48, "to": 72, "value": 4 }
+    ],
+    "air_def": [
+      { "from": 0, "to": 24, "value": 1.5 },
+      { "from": 24, "to": 48, "value": 2 },
+      { "from": 48, "to": 72, "value": 1.5 }
+    ],
+    "recon": [
+      { "from": 0, "to": 24, "value": 3.5 },
+      { "from": 24, "to": 48, "value": 2 },
+      { "from": 48, "to": 72, "value": 1.5 }
+    ],
+    "engineer": [
+      { "from": 0, "to": 24, "value": 1 },
+      { "from": 24, "to": 48, "value": 3 },
+      { "from": 48, "to": 72, "value": 2 }
+    ],
+    "sustain": [
+      { "from": 0, "to": 24, "value": 3 },
+      { "from": 24, "to": 48, "value": 4 },
+      { "from": 48, "to": 72, "value": 3.5 }
+    ],
+    "command": [
+      { "from": 0, "to": 24, "value": 1.4 },
+      { "from": 24, "to": 48, "value": 2.0 },
+      { "from": 48, "to": 72, "value": 1.8 }
+    ]
+  },
+  "demand_rationale": {
+    "hold": "第三階段奪下要點後立刻轉為高強度守備。",
+    "assault": "第二階段臨時改令攻堅，需要達 3 級的突擊主力。",
+    "indirect": "攻堅階段壓制工事，固守階段打散反擊。",
+    "anti_armor": "攻守轉換期間皆需防範敵方裝甲反擊。",
+    "air_def": "全過程面臨中高度空中偵察與無人機襲擾。",
+    "recon": "第一階段機動搜索主力，找出敵方薄弱處。",
+    "engineer": "攻堅期破障、固守期緊急構工。",
+    "sustain": "任務突變使油料與彈藥需求切換，考驗後勤調度。",
+    "command": "臨時改任務最考驗參謀與指揮協調彈性。"
+  },
+  "infantry_required": [
+    { "from": 0, "to": 24, "value": 100 },
+    { "from": 24, "to": 48, "value": 220 },
+    { "from": 48, "to": 72, "value": 260 }
+  ],
+  "weights": {
+    "hold": 0.15,
+    "assault": 0.175,
+    "indirect": 0.1,
+    "anti_armor": 0.1,
+    "air_def": 0.075,
+    "recon": 0.1,
+    "engineer": 0.075,
+    "sustain": 0.075,
+    "command": 0.15
+  },
+  "protect_weights": {
+    "assault": 0.25,
+    "hold": 0.25,
+    "command": 0.2,
+    "anti_armor": 0.15,
+    "recon": 0.15
+  },
+  "spill": {
+    "assault": {
+      "recon": 0.25,
+      "engineer": 0.25,
+      "indirect": 0.25
+    },
+    "hold": {
+      "anti_armor": 0.25,
+      "indirect": 0.25,
+      "air_def": 0.2
+    }
+  },
+  "attrition_rate": [
+    { "from": 0, "to": 24, "value": 0.0008 },
+    { "from": 24, "to": 48, "value": 0.003 },
+    { "from": 48, "to": 72, "value": 0.0022 }
+  ],
+  "consumption_scale": {
+    "fuel": 1.1,
+    "ammo": 1.1,
+    "maintenance": 1.0
+  },
+  "resupply": [
+    { "from": 0, "to": 48, "fuel": 5, "ammo": 7, "maintenance": 4 },
+    { "from": 48, "to": 72, "fuel": 3, "ammo": 5, "maintenance": 3 }
+  ],
+  "borrow": [
+    { "capability": "indirect", "amount": 2.0, "delay_hours": 4, "contention": 0.3 }
+  ],
+  "terrain_note": "虛構的丘陵與小型交通節點，原定前出偵察，第 25 小時臨時改令強攻節點並於第 49 小時轉為固守。"
+}

@@ -1,0 +1,160 @@
+{
+  "commander_id": "Q124617",
+  "name_en": "Georgy Zhukov",
+  "name_zh": "格奧爾基·朱可夫",
+  "birth_year": 1896,
+  "death_year": 1974,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "俄羅斯帝國",
+    "蘇聯"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "Europe / Eurasia",
+  "command_level_note": "方面軍暨蘇軍最高副統帥級（戰略與會戰層級）",
+  "military_education": {
+    "summary": "1920年完成蘇俄騎兵軍官培訓課程；1924–1925年就讀並畢業於高等騎兵學校（Higher School of Cavalry）；1929–1930年畢業於伏龍芝軍事學院（Frunze Military Academy）。另部分回憶錄與情報報告聲稱其1920年代在蘇德軍事合作期間赴德受訓，惟史家指出此說取決於來源可靠性。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "第39騎兵團團長、第2騎兵旅旅長、第4騎兵師師長、第3與第6騎兵軍軍長",
+      "period": "1923–1938",
+      "source_id": "S2"
+    },
+    {
+      "title": "哈拉哈河（諾門罕）戰役蘇蒙軍隊指揮官",
+      "period": "1939",
+      "source_id": "S2"
+    },
+    {
+      "title": "基輔特別軍區司令、紅軍總參謀長兼國防人民委員部副人民委員",
+      "period": "1940–1941",
+      "source_id": "S2"
+    },
+    {
+      "title": "預備隊方面軍、列寧格勒方面軍、西方方面軍及烏克蘭第1方面軍司令；最高副統帥（1942年起）；蘇聯元帥（1943年1月）",
+      "period": "1941–1944",
+      "source_id": "S2"
+    },
+    {
+      "title": "白俄羅斯第1方面軍司令（維斯瓦河-奧得河攻勢與柏林戰役）",
+      "period": "1944–1945",
+      "source_id": "S2"
+    },
+    {
+      "title": "駐德蘇聯佔領區首任最高軍事長官暨軍事總督",
+      "period": "1945–1946",
+      "source_id": "S2"
+    },
+    {
+      "title": "敖德薩軍區與烏拉山軍區司令",
+      "period": "1946–1953",
+      "source_id": "S2"
+    },
+    {
+      "title": "蘇聯國防部第一副部長、國防部長（1955–1957）暨蘇共中央主席團（政治局）委員",
+      "period": "1953–1957",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "從政",
+      "退役",
+      "寫回憶錄"
+    ],
+    "summary": "戰後擔任駐德蘇聯佔領區首任軍事長官（1945–1946），因聲望過高遭史達林忌憚並涉『戰利品案』遭降調敖德薩與烏拉山軍區；1953年史達林逝世後協助赫魯雪夫逮捕貝利亞，出任國防部第一副部長並於1955年升任國防部長、1957年6月晉身蘇共中央主席團，然於同年10月遭赫魯雪夫以『波拿巴主義』、冒險外交與個人崇拜等指控免職並於61歲強迫退休。1964年後獲布里茲涅夫有限度恢復公眾禮遇，1969年出版回憶錄，1974年6月18日於莫斯科因中風逝世。",
+    "wrote_memoirs": true,
+    "memoir_note": "1958年起撰寫、1969年出版《回憶與思考》（Воспоминания и размышления / Reminiscences and Reflections）。出版期間遭蘇共首席意識形態官蘇斯洛夫嚴厲審查，被迫刪除對史達林、伏羅希洛夫、莫洛托夫及大清洗之批評，並應當局要求加入虛構的『赴南方方面軍向布里茲涅夫請教戰略』情節；未經刪節章節遲至1989年方由《真理報》公開。另有同僚如羅科索夫斯基及戰史學者指出其回憶錄誇大了自身在庫斯克會戰中的決策角色。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "蘇聯軍事命令檔案、官方調查紀錄與主流史學研究",
+    "summary": "主流史學與解密檔案記錄其於二戰期間正式簽發條例標準化蘇軍高死亡率懲戒營制度、指揮或協調多場代價極為慘重的高傷亡正面攻勢（尤以勒熱夫『火星行動』與柏林前哨澤洛高地戰役為著），且在其率軍進攻德國期間發生針對德國平民的大規模劫掠、縱火與系統性強暴；戰後亦因私自佔有德國劫掠財物涉『戰利品案』遭查處，並於1956年任蘇聯國防部長期間執行對匈牙利革命之軍事鎮壓。",
+    "items": [
+      {
+        "event": "簽署標準化紅軍懲戒營制度條例（1942年11月）",
+        "detail": "繼史達林1942年7月第227號『不准後退一步』命令後，朱可夫於1942年11月26日以最高副統帥身分簽發《現役軍隊懲戒營條例》，正式規範懲戒營與懲戒連編制；1942年9月至1945年5月計有422,700人被判入懲戒單位，常被派往雷區與最險惡戰線『以血贖罪』，並由內務人民委員部（NKVD）與『施密爾舒』（SMERSH）督戰隊阻絕擅自撤退。",
+        "basis": "蘇聯軍事命令檔案與主流史學",
+        "source_id": "S3"
+      },
+      {
+        "event": "『火星行動』（第二次勒熱夫-瑟喬夫卡攻勢）高傷亡失敗爭議（1942年11–12月）",
+        "detail": "朱可夫協調西方方面軍與卡里寧方面軍發動『火星行動』圍殲德軍第9軍團，在惡劣天候與火力準備不足下持續強攻仍未達成目標，蘇軍傷亡極為慘重（伊薩耶夫估計陣亡70,373人、負傷145,301人；格蘭茨估計陣亡10萬、負傷23.5萬），長期被稱『勒熱夫絞肉機』並於蘇聯官方戰史遭淡化。",
+        "basis": "蘇聯檔案與主流史學",
+        "source_id": "S4"
+      },
+      {
+        "event": "澤洛高地強攻高傷亡爭議（1945年4月）",
+        "detail": "1945年4月16–19日率白俄羅斯第1方面軍強攻柏林東郊澤洛高地，進攻受阻後提前投入預備隊，造成蘇軍約1萬至逾3萬人陣亡；戰後批評者指其為搶先攻入柏林而不顧代價（另有學者主張此路線最直接且避開北翼夾擊風險）。",
+        "basis": "主流史學與戰役檔案",
+        "source_id": "S5"
+      },
+      {
+        "event": "進軍德國期間蘇軍紀律與針對德國平民之劫掠、縱火與系統性強暴（1945）",
+        "detail": "擔任白俄羅斯第1方面軍司令進攻德國前曾號召官兵對德方暴行『以殘酷報復回應一切』；紅軍西進德國期間發生大規模劫掠、縱火及系統性強暴德國平民事件（史家 Naimark 指出1945年中以後蘇方始對強暴者施以逮捕乃至處決懲罰，但相關暴行持續至1947–1948年冬季）。朱可夫出任佔領區長官後於1945年5月簽署改善糧食與兒童牛奶供應決議，並下令『痛恨納粹但尊重德國人民』。",
+        "basis": "主流史學研究與佔領區檔案",
+        "source_id": "S6"
+      },
+      {
+        "event": "戰後『戰利品案』私藏德國財物與1956年鎮壓匈牙利革命（1946–1956）",
+        "detail": "1946年與1948年蘇聯當局扣押朱可夫自德國運回之7節車廂家具，並於其莫斯科住宅查獲大量自德國搜括的財物（含17枚金戒、寶石、逾4公里布料、323張毛皮、44條取自德國宮殿的地毯及55幅畫作等），朱可夫於寫給日丹諾夫的備忘錄中自承有罪。另於1956年匈牙利革命期間任蘇聯國防部長，雖一度建議避免極端鎮壓而考慮撤軍，但在匈牙利宣布退出華沙公約組織後隨蘇共主席團決議指揮蘇軍全面武力鎮壓。",
+        "basis": "蘇聯官方調查與政治檔案",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S2"
+  },
+  "contradictions": [
+    "出生日期與曆法差異：Wikidata P569 同時列有儒略曆 1896-11-19、格里曆 1896-12-01 與 1896-12-02 三種紀錄；英文維基百科採用格里曆 1896年12月1日（儒略曆 11月19日）。",
+    "1942年『火星行動』戰略定位與傷亡數字分歧：蘇聯官方傳統敘事與畢佛（Beevor）、加列耶夫（Gareyev）認為該役旨在牽制德軍以掩護史達林格勒反攻；戴維·格蘭茨（David Glantz）則主張『火星行動』原為與『天王星行動』同等之主力進攻，牽制說係為掩飾朱可夫最大敗績之戰後宣傳。傷亡估計亦存落差（伊薩耶夫估陣亡70,373、傷145,301；格蘭茨估陣亡100,000、傷235,000）。",
+    "庫斯克會戰角色爭議：朱可夫在回憶錄中自稱與華西列夫斯基同為戰役主要策畫者；中央方面軍司令羅科索夫斯基則稱計畫與決策均無朱可夫參與，指朱氏僅於戰前短暫抵達且誇大自身功績。",
+    "1941年蘇軍先發制人進攻計畫爭議：蘇沃洛夫等研究稱朱可夫與鐵木辛哥曾於1941年5月向史達林呈報對德先發制人攻擊方案；葛蘭茨、豪斯與溫伯格等主流學者則指出無證據顯示史達林批准該案且蘇軍於1941年6月並無發動預防性戰爭之意圖與準備。"
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q124617 (Georgy Zhukov)",
+      "url": "https://www.wikidata.org/wiki/Q124617",
+      "accessed_date": "2026-12-29",
+      "location": "Special:EntityData/Q124617.json: P569 (3 calendar variants), P570 (death), P27, P241, P410, P39"
+    },
+    {
+      "source_id": "S2",
+      "title": "Georgy Zhukov — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Georgy_Zhukov",
+      "accessed_date": "2026-12-29",
+      "location": "Early life and career; World War II; Post-war service (Soviet occupation zone; Decline of career); Political career; Later life; Legacy"
+    },
+    {
+      "source_id": "S3",
+      "title": "Shtrafbat — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Shtrafbat",
+      "accessed_date": "2026-12-29",
+      "location": "Organization (Zhukov's Nov 26, 1942 Status of Penal Units order); Categories; Combat service"
+    },
+    {
+      "source_id": "S4",
+      "title": "Operation Mars — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Operation_Mars",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Assessment; Casualties"
+    },
+    {
+      "source_id": "S5",
+      "title": "Battle of the Seelow Heights — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_the_Seelow_Heights",
+      "accessed_date": "2026-12-29",
+      "location": "Battle; Aftermath and assessment (Soviet casualties)"
+    },
+    {
+      "source_id": "S6",
+      "title": "Rape during the occupation of Germany — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rape_during_the_occupation_of_Germany",
+      "accessed_date": "2026-12-29",
+      "location": "Soviet Military -> Analysis (Naimark on post-mid-1945 punishments through winter 1947–48)"
+    }
+  ]
+}

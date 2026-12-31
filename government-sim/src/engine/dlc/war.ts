@@ -114,7 +114,7 @@ function escalate(state: GameState, news: News[]): void {
 function loseDistrict(state: GameState, news: News[]): void {
   const w = warOf(state);
   const politics = state.politics!;
-  const options = createNation(state.seed).filter((d) => d.kind !== 'capital' && !w.lost.includes(d.id));
+  const options = createNation(state.seed).filter((d) => d.kind !== 'capital' && !w.lost.includes(d.id) && !(state.ext?.local?.left ?? []).includes(d.id));
   if (w.gained.length > 0) {
     // 先吐回之前占來的土地。
     const back = w.gained.pop()!;
@@ -536,7 +536,7 @@ export const electionDelay = (state: GameState) => {
 export const territoryLean = (state: GameState) => {
   const w = state.ext?.war;
   if (!w || w.gained.length === 0) return 0;
-  const base = createNation(state.seed).filter((d) => !w.lost.includes(d.id)).reduce((sum, d) => sum + d.weight, 0);
+  const base = createNation(state.seed).filter((d) => !w.lost.includes(d.id) && !(state.ext?.local?.left ?? []).includes(d.id)).reduce((sum, d) => sum + d.weight, 0);
   const total = base + w.gained.reduce((sum, t) => sum + t.weight, 0);
   return w.gained.reduce((sum, t) => sum + (t.weight / total) * t.bias, 0);
 };

@@ -1,0 +1,69 @@
+{
+  "id": "chamber",
+  "name": "國會結構",
+  "question": "法律要過幾關？",
+  "options": [
+    {
+      "id": "chamber",
+      "option": "one",
+      "name": "一院",
+      "benefit": "立法快，責任清楚",
+      "cost": "沒有第二道檢查",
+      "loophole": "一次選舉的多數就能決定所有法律",
+      "grants": [
+        {
+          "actor": "majority",
+          "action": "pass_law",
+          "needs": [
+            "assembly_sitting"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 2,
+        "checks": -1,
+        "specificity": 1
+      },
+      "mods": {},
+      "source_ids": []
+    },
+    {
+      "id": "chamber",
+      "option": "two",
+      "name": "兩院",
+      "benefit": "多一道檢查，地方或少數可以有自己的代表",
+      "cost": "兩院意見不同時，法律會卡住",
+      "loophole": "沒寫兩院僵持不下時，最後聽誰的",
+      "grants": [
+        {
+          "actor": "majority",
+          "action": "pass_law",
+          "needs": [
+            "assembly_sitting",
+            "upper_consent"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -2,
+        "checks": 2,
+        "specificity": 0
+      },
+      "mods": {
+        "adapt": -1,
+        "supermajority": -1
+      },
+      "source_ids": []
+    }
+  ]
+}

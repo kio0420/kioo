@@ -35,12 +35,30 @@ jobs:
           node --test aml-sandbox/tests/*.test.ts
           node aml-sandbox/cli/aml.ts bench --seeds 3 --check
           node aml-sandbox/cli/aml.ts atlas --check
-      - name: 編制工坊 core type check and formation calculation tests
+      - name: 1948 抉擇 engine type check and tests (the interface cannot read the true state; same seed, same game)
+        run: |
+          npx tsc -p china-1948/tsconfig.json
+          node --test china-1948/engine/tests/*.test.ts
+      - name: 編制工坊 core type check and tests
         run: |
           npx tsc -p formation-workshop/tsconfig.json
           node --test formation-workshop/tests/*.test.ts
+      - name: 憲法工坊 core type check and tests (same seed, same history)
+        run: |
+          npx tsc -p constitution-workshop/tsconfig.json
+          node --test constitution-workshop/tests/*.test.ts constitution-workshop/web/*.test.ts
       - name: Build
         run: npm run build
+      - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build
+        run: |
+          npm --prefix zhuyin-rescue ci --ignore-scripts
+          npm --prefix zhuyin-rescue test
+          npm --prefix zhuyin-rescue run build
+      - name: LocalSplit PDF core tests and build
+        run: |
+          npm --prefix local-split-pdf ci --ignore-scripts
+          npm --prefix local-split-pdf test
+          npm --prefix local-split-pdf run build
 
   # The other sites are plain files with no build step: check their syntax and that the
   # generated copies are in sync with their sources.
@@ -64,6 +82,20 @@ jobs:
         run: |
           node formation-workshop/tools/validate.mjs
           node --test formation-workshop/tests/*.test.mjs
+      - name: 1948 抉擇 sources (every record has a stance) and their tests
+        run: |
+          node china-1948/tools/validate.mjs
+          node --test china-1948/tests/*.test.mjs
+          node china-1948/engine/tools/check-names.ts
+      - name: 憲法工坊 clauses (every option names its loophole) and sources, and their tests
+        run: |
+          node constitution-workshop/tools/validate.mjs
+          node constitution-workshop/tools/check-factions.mjs
+          node --test constitution-workshop/tests/*.test.mjs
+      - name: 戰史羅生門 data integrity (sources, structured scope, units, cross-refs)
+        run: node battle-rashomon/scripts/validate-kioo.mjs
+      - name: 將領履歷表（Commander Resume）frontend model, filter & comparison guardrail tests
+        run: node --test commander-resume/web/tests/*.test.mjs
       - name: Mod workbench demo map is reproducible from its script
         run: |
           node mod-workbench/tools/make-fixture.mjs
@@ -83,11 +115,11 @@ jobs:
       - name: Ancient world wars data tests
         run: node --test scripts/ancient-world-wars.test.mjs
       - name: Bus map unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
-        run: node --test taipei-bus-pulse/web/planner.test.mjs taipei-bus-pulse/web/planner-mrt.test.mjs taipei-bus-pulse/web/stats-clean.test.mjs taipei-bus-pulse/web/planner-gamma.test.mjs taipei-bus-pulse/web/extras-core.test.mjs taipei-bus-pulse/web/planner-range.test.mjs taipei-bus-pulse/web/plan-view.test.mjs taipei-bus-pulse/web/route-card.test.mjs taipei-bus-pulse/web/planner-rail-extra.test.mjs taipei-bus-pulse/web/planner-bike.test.mjs
+        run: node --test taipei-bus-pulse/web/planner.test.mjs taipei-bus-pulse/web/planner-mrt.test.mjs taipei-bus-pulse/web/stats-clean.test.mjs taipei-bus-pulse/web/planner-gamma.test.mjs taipei-bus-pulse/web/extras-core.test.mjs taipei-bus-pulse/web/planner-range.test.mjs taipei-bus-pulse/web/plan-view.test.mjs taipei-bus-pulse/web/route-card.test.mjs taipei-bus-pulse/web/planner-rail-extra.test.mjs taipei-bus-pulse/web/planner-bike.test.mjs taipei-bus-pulse/web/mrt-card.test.mjs
       - name: Bus map beta unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
-        run: node --test taipei-bus-pulse/web-beta/planner.test.mjs taipei-bus-pulse/web-beta/planner-mrt.test.mjs taipei-bus-pulse/web-beta/stats-clean.test.mjs taipei-bus-pulse/web-beta/planner-gamma.test.mjs taipei-bus-pulse/web-beta/extras-core.test.mjs taipei-bus-pulse/web-beta/planner-range.test.mjs taipei-bus-pulse/web-beta/bus-schedule.test.mjs taipei-bus-pulse/web-beta/plan-view.test.mjs taipei-bus-pulse/web-beta/route-card.test.mjs taipei-bus-pulse/web-beta/mrt-station.test.mjs taipei-bus-pulse/web-beta/planner-rail-extra.test.mjs taipei-bus-pulse/web-beta/planner-bike.test.mjs
+        run: node --test taipei-bus-pulse/web-beta/planner.test.mjs taipei-bus-pulse/web-beta/planner-mrt.test.mjs taipei-bus-pulse/web-beta/stats-clean.test.mjs taipei-bus-pulse/web-beta/planner-gamma.test.mjs taipei-bus-pulse/web-beta/extras-core.test.mjs taipei-bus-pulse/web-beta/planner-range.test.mjs taipei-bus-pulse/web-beta/bus-schedule.test.mjs taipei-bus-pulse/web-beta/plan-view.test.mjs taipei-bus-pulse/web-beta/route-card.test.mjs taipei-bus-pulse/web-beta/mrt-station.test.mjs taipei-bus-pulse/web-beta/planner-rail-extra.test.mjs taipei-bus-pulse/web-beta/planner-bike.test.mjs taipei-bus-pulse/web-beta/mrt-card.test.mjs
       - name: Bus map gamma unit tests (trip planner, metro, stats clean-up, isochrone, saved stops and alerts)
-        run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/planner-mrt.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs taipei-bus-pulse/web-gamma/planner-gamma.test.mjs taipei-bus-pulse/web-gamma/extras-core.test.mjs taipei-bus-pulse/web-gamma/planner-transit-extra.test.mjs taipei-bus-pulse/web-gamma/planner-range.test.mjs taipei-bus-pulse/web-gamma/plan-view.test.mjs taipei-bus-pulse/web-gamma/route-card.test.mjs taipei-bus-pulse/web-gamma/mrt-station.test.mjs taipei-bus-pulse/web-gamma/bus-schedule.test.mjs taipei-bus-pulse/scripts/build_access.test.mjs
+        run: node --test taipei-bus-pulse/web-gamma/planner.test.mjs taipei-bus-pulse/web-gamma/planner-mrt.test.mjs taipei-bus-pulse/web-gamma/stats-clean.test.mjs taipei-bus-pulse/web-gamma/planner-gamma.test.mjs taipei-bus-pulse/web-gamma/extras-core.test.mjs taipei-bus-pulse/web-gamma/planner-transit-extra.test.mjs taipei-bus-pulse/web-gamma/planner-range.test.mjs taipei-bus-pulse/web-gamma/plan-view.test.mjs taipei-bus-pulse/web-gamma/route-card.test.mjs taipei-bus-pulse/web-gamma/mrt-station.test.mjs taipei-bus-pulse/web-gamma/bus-schedule.test.mjs taipei-bus-pulse/web-gamma/mrt-card.test.mjs taipei-bus-pulse/scripts/build_access.test.mjs
       - name: Python syntax (council, president-map, election-map, china-map, ancient-world wars)
         run: python3 -m py_compile council/scripts/*.py president-map/*.py election-map/*.py election-map/tools/*.py china-map/tools/*.py scripts/ancient-world-wars/*.py
       - name: 立法院觀測站 parser tests and Python syntax
@@ -95,6 +127,10 @@ jobs:
           python3 -m py_compile legislative/pipeline/*.py
           python3 -I legislative/pipeline/tests/test_parser.py
           python3 -I legislative/pipeline/tests/test_compute.py
+      - name: 台灣交通百年地圖 schema and data tests
+        run: |
+          pip install --quiet -r taiwan-transport-atlas/requirements-ci.txt
+          python3 -m pytest -q taiwan-transport-atlas/tests
       - name: US election map is reproducible from its sources
         run: |
           python3 -I election-map/independents.py
@@ -121,7 +157,10 @@ jobs:
           test -f /tmp/bus-ok/route-card.js
           test -f /tmp/bus-ok/analysis/headway.json
           test -f /tmp/bus-ok/analysis/trip-range.json
-          test ! -f /tmp/bus-ok/mrt-card.js
+          test -f /tmp/bus-ok/mrt-card.js
+          test -f /tmp/bus-ok/mrt-station.js
+          test -f /tmp/bus-ok/bus-schedule.js
+          test -f /tmp/bus-ok/mrt-stations.json
           test -f /tmp/bus-ok/stats-data/stats.json
           python3 -I taipei-bus-pulse/scripts/build_pages.py "" /tmp/bus-beta --beta
           test -f /tmp/bus-beta/stats.html
@@ -169,6 +208,13 @@ jobs:
           npm install --no-save --ignore-scripts playwright@1.63.0
           npx --no-install playwright install --with-deps chromium
       - run: node scripts/smoke-sites.cjs dist
+        env:
+          SMOKE_SHOTS: ${{ runner.temp }}/smoke-shots
+      - name: LocalSplit PDF in Chromium (worker splits a PDF, cancel works, no outside requests)
+        run: |
+          npm --prefix local-split-pdf ci --ignore-scripts
+          LSP_CHECK=1 npm --prefix local-split-pdf run build -- --outDir dist-check
+          node local-split-pdf/scripts/browser-check.mjs local-split-pdf/dist-check
         env:
           SMOKE_SHOTS: ${{ runner.temp }}/smoke-shots
       - name: Review screenshots (horoscope site, president map)

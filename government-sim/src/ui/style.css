@@ -177,6 +177,7 @@ dialog::backdrop { background: rgb(4 9 24 / .75); }
 .map text { text-anchor: middle; pointer-events: none; fill: #0b1530; font-weight: 700; }
 .map-name { font-size: 13px; } .map-value { font-size: 14px; }
 .pending text, .safe text { fill: #fff; }
+.area.contested:not(.selected) path { stroke: #d9473b; stroke-dasharray: 5 3; }
 .ceded { --fill: #4a4f5c; } .ceded path { fill: #4a4f5c; opacity: .75; stroke-dasharray: 5 3; } .ceded text { fill: #c9ccd6; }
 .legend { display: flex; justify-content: center; gap: 18px; font-size: .9rem; color: var(--muted); }
 .legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--fill); margin-right: 6px; vertical-align: -2px; }
@@ -261,9 +262,10 @@ dialog::backdrop { background: rgb(4 9 24 / .75); }
 .setup .tabs { grid-template-columns: repeat(4, 1fr); } .setup .tab { padding-inline: 4px; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 14px; } fieldset:disabled { opacity: .6; }
 .options { display: grid; gap: 10px; }
+.era-head { grid-column: 1 / -1; margin: 8px 0 0; font: 700 .95rem/1.3 var(--serif); color: var(--gold); letter-spacing: .06em; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
 .option { display: grid; grid-template-columns: 88px 1fr; gap: 12px; text-align: left; padding: 0; min-height: 88px; overflow: hidden; background: var(--raised); border: 2px solid var(--line); border-radius: 10px; }
 .option .policy-art { height: 100%; } .option > span { display: grid; gap: 2px; align-content: center; padding: 10px 12px 10px 0; } .option > span > span { font-size: .92rem; color: var(--muted); }
-.option strong { font: 700 1.12rem/1.35 var(--serif); } .option b { color: var(--ink); } .option[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.option strong { font: 700 1.12rem/1.35 var(--serif); } .option .era { font-size: .8rem; color: var(--gold); letter-spacing: .04em; } .option b { color: var(--ink); } .option[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
 .factions { display: grid; gap: 10px; margin-top: 8px; } .factions li { display: grid; gap: 6px; background: var(--raised); border-left: 4px solid var(--c); border-radius: 0 8px 8px 0; padding: 10px 12px; }
 .factions li > div { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: .92rem; } .factions strong { font-size: 1.05rem; } .factions .plain { justify-self: start; border-width: 1px; padding: 0 14px; } .factions .plain:disabled { opacity: .5; }
 .goal { grid-column: 1 / -1; background: var(--raised); border: 1px solid var(--gold); border-radius: 10px; padding: 10px 14px; } .goal strong { color: var(--gold); }
@@ -395,6 +397,7 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 
 /* 封面圖層：每個 DLC 一樣會動的東西。系統設定減少動畫時全部停住。 */
 .cover-board { fill: var(--ruling); }
+.cover-dove { transform: translate(80px, 16px); }
 @media (prefers-reduced-motion: no-preference) {
   .cover-flag { animation: cover-wave 1.6s ease-in-out infinite alternate; }
   .cover-beam { animation: cover-sweep 7s ease-in-out infinite alternate; }
@@ -404,6 +407,12 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
   .cover-radar { animation: cover-spin 4s linear infinite; }
   .cover-blink { animation: cover-blink 1.4s steps(1) infinite; }
   .cover-window { animation: cover-dim 6s steps(1) infinite; }
+  .cover-turbine { animation: cover-rotate 3.2s linear infinite; }
+  .cover-stroll { animation: cover-stroll 9s ease-in-out infinite alternate; }
+  .cover-balance { animation: cover-balance 4s ease-in-out infinite alternate; }
+  .cover-dove { animation: cover-dove 16s linear infinite; }
+  .cover-flap { animation: cover-flap .5s ease-in-out infinite alternate; }
+  .cover-puff { opacity: 0; animation: cover-puff 2.8s ease-out infinite; }
 }
 @keyframes cover-wave { from { transform: skewY(-8deg) scaleX(.92); } to { transform: skewY(6deg) scaleX(1); } }
 @keyframes cover-sweep { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
@@ -411,6 +420,12 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 @keyframes cover-burst { 0% { opacity: 0; transform: scale(.2); } 15% { opacity: 1; } 45% { opacity: 0; transform: scale(1.2); } 100% { opacity: 0; } }
 @keyframes cover-colors { 0% { fill: var(--ruling); } 25% { fill: var(--ally); } 50% { fill: var(--opposition); } 75% { fill: var(--minor); } }
 @keyframes cover-spin { from { transform: scaleX(1); } 50% { transform: scaleX(-1); } to { transform: scaleX(1); } }
+@keyframes cover-rotate { to { transform: rotate(360deg); } }
+@keyframes cover-balance { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes cover-dove { 0% { transform: translate(-30px, 22px); } 50% { transform: translate(190px, 12px); } 100% { transform: translate(420px, 24px); } }
+@keyframes cover-puff { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 20% { opacity: .9; } 100% { opacity: 0; transform: translate(6px, -22px) scale(1.8); } }
+@keyframes cover-flap { from { transform: scaleY(1); } to { transform: scaleY(-.6); } }
+@keyframes cover-stroll { from { transform: translateX(-6px); } to { transform: translateX(22px); } }
 @keyframes cover-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
 @keyframes cover-dim { 0%, 85% { opacity: 1; } 86%, 92% { opacity: .2; } 93%, 100% { opacity: 1; } }
 
@@ -421,6 +436,10 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 .card .dlc-tag { justify-self: start; padding: 1px 8px; border-radius: 999px; background: #0e1a3b; color: var(--gold); font-size: .75rem; font-weight: 700; }
 .card .intel-note { color: var(--gold); font-size: .85rem; }
 .dlc-panel h3 { margin-top: 18px; }
+.bench { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; margin-top: 12px; }
+.bench li { display: grid; gap: 2px; padding: 6px 8px; border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 8px; background: var(--raised); }
+.bench li.friend { border-left-color: var(--ruling); } .bench li.foe { border-left-color: var(--opposition); } .bench li.open { border-style: dashed; opacity: .7; }
+.bench small { font-size: .78rem; color: var(--muted); }
 .dlc-panel li.chosen { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
 
 /* ---- 輸入碼：種類標籤與特效（src/ui/cheats.ts 的 EFFECTS） ---- */
@@ -463,6 +482,10 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 .fx-minority-tint { background: linear-gradient(to bottom, rgb(20 25 40 / .45), transparent 55%); }
 .fx-broke-tint { backdrop-filter: grayscale(.85); }
 .fx-chaos-tint { opacity: 0; background: linear-gradient(transparent 40%, rgb(255 0 80 / .25) 40% 43%, transparent 43% 70%, rgb(0 255 220 / .2) 70% 72%, transparent 72%); }
+.fx-repudiate-tint { box-shadow: inset 0 0 100px rgb(160 20 20 / .35); }
+.fx-oil-tint { background: linear-gradient(to top, rgb(10 8 6 / .55), transparent 22%); }
+.fx-helicopter-tint::after { content: ""; position: absolute; top: 9vh; left: -18vw; width: 120px; height: 46px; background: rgb(40 48 56 / .8);
+  clip-path: polygon(0 18%, 100% 18%, 100% 24%, 58% 24%, 58% 40%, 80% 46%, 86% 72%, 70% 86%, 40% 86%, 30% 70%, 8% 64%, 2% 52%, 30% 54%, 34% 42%, 52% 40%, 52% 24%, 0 24%); }
 .fx-populism-tint { inset: 0 -6vw; background: linear-gradient(to right, rgb(230 50 50 / .22), transparent 35% 65%, rgb(50 100 240 / .22)); }
 
 /* 飄落與飄起的小圖 */
@@ -478,6 +501,14 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 .fx-hard-bit { top: auto; bottom: -4vh; width: calc(5px * var(--s)); height: calc(5px * var(--s)); border-radius: 50%; background: #ffb14a; box-shadow: 0 0 8px #ff5a1a; }
 .fx-minority-bit { width: 1px; height: calc(24px * var(--s)); background: rgb(190 200 230 / .55); rotate: 8deg; }
 .fx-broke-bit { width: calc(20px * var(--s)); height: calc(26px * var(--s)); background: repeating-linear-gradient(to bottom, transparent 0 5px, #b9b2a3 5px 6px) #e9e4d8; clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 60% 85%, 40% 100%, 20% 85%, 0 100%); opacity: .75; }
+.fx-repudiate-bit { width: calc(26px * var(--s)); height: calc(18px * var(--s)); border: 1px solid #b9b2a3; background: radial-gradient(circle, transparent 0 36%, rgb(200 30 30 / .85) 38% 46%, transparent 48%) #f1ead8; opacity: .8; }
+.fx-oil-bit { top: auto; bottom: -4vh; width: calc(14px * var(--s)); height: calc(14px * var(--s)); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #6b6258, #141110 60%); opacity: .85; }
+.fx-marshall-bit { width: calc(34px * var(--s)); height: calc(46px * var(--s)); background:
+  linear-gradient(#8a6a3a, #6b4f27) bottom / 60% 40% no-repeat,
+  linear-gradient(to bottom right, transparent 49%, #ddd 50% 52%, transparent 53%) 30% 60% / 30% 25% no-repeat,
+  linear-gradient(to bottom left, transparent 49%, #ddd 50% 52%, transparent 53%) 70% 60% / 30% 25% no-repeat,
+  radial-gradient(ellipse at 50% 100%, #f4f1e8 0 55%, transparent 57%) top / 100% 45% no-repeat; opacity: .9; }
+.fx-helicopter-bit { width: calc(26px * var(--s)); height: calc(13px * var(--s)); border-radius: 2px; background: linear-gradient(90deg, #4c9a5b, #8fd19a 50%, #4c9a5b); opacity: .85; }
 /* 煙火只在看月報時出現 */
 .fx-fireworks-bit { width: calc(9px * var(--s)); height: calc(14px * var(--s)); background: hsl(var(--h) 90% 62%); display: none; }
 :root.fx-fireworks body:has(.voices, .shell.report) .fx-fireworks-bit { display: block; }
@@ -489,10 +520,13 @@ dialog.wide { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 3
 @media (prefers-reduced-motion: no-preference) {
   .fx-snow-bit, .fx-minority-bit { animation: fx-fall var(--t) linear var(--d) infinite; }
   .fx-rain-bit { animation: fx-fall calc(var(--t) / 6) linear var(--d) infinite; }
-  .fx-sakura-bit, .fx-leaves-bit, .fx-broke-bit, .fx-money-bit { animation: fx-fall var(--t) linear var(--d) infinite, fx-spin calc(var(--t) / 3) ease-in-out var(--d) infinite alternate; }
+  .fx-sakura-bit, .fx-leaves-bit, .fx-broke-bit, .fx-money-bit, .fx-repudiate-bit, .fx-helicopter-bit { animation: fx-fall var(--t) linear var(--d) infinite, fx-spin calc(var(--t) / 3) ease-in-out var(--d) infinite alternate; }
   .fx-money-bit { animation-duration: calc(var(--t) / 1.5), calc(var(--t) / 4); }
   .fx-fireworks-bit { animation: fx-fall calc(var(--t) / 1.6) linear var(--d) infinite, fx-spin .9s linear infinite; }
   .fx-loyal-bit, .fx-hard-bit { animation: fx-rise var(--t) linear var(--d) infinite; }
+  .fx-oil-bit { animation: fx-rise calc(var(--t) * 1.4) ease-in var(--d) infinite; }
+  .fx-marshall-bit { animation: fx-fall calc(var(--t) * 1.8) linear var(--d) infinite; }
+  .fx-helicopter-tint::after { animation: fx-fly 14s linear infinite; }
   .fx-hard-bit { animation-duration: calc(var(--t) / 2); }
   .fx-clean-bit { animation: fx-twinkle calc(var(--t) / 3) ease-in-out var(--d) infinite; }
   .fx-stars-bit { animation: fx-twinkle calc(var(--t) / 2) ease-in-out var(--d) infinite alternate; }

@@ -446,6 +446,8 @@ ul.list li.x-fav-row button.x-del { position: absolute; right: 12px; top: 10px; 
   /* grab handle look */
   #panel header::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--border-strong); margin: -4px auto 10px; }
   #panel.collapsed #panel-body, #panel.collapsed #route-head .tabs, #panel.collapsed #planner { display: none; }
+  /* the 路線健檢 link and the 今天表定 box stay out of the folded drawer, like the tabs */
+  #panel.collapsed #route-head .r-card, #panel.collapsed #route-head .route-sched { display: none; }
   #panel.pl-shrunk { max-height: 30%; }
   #panel header { padding: 12px 12px 10px; }
   #panel .sub { display: none; }
@@ -478,12 +480,28 @@ ul.list li.x-fav-row button.x-del { position: absolute; right: 12px; top: 10px; 
   .btn, .appbar a, ul.list li button { transition: background-color 0.15s, color 0.15s; }
 }
 
-/* 可及性地圖 legend (moved from the beta copy 2026-12-24) */
+/* Moved from the gamma copy (2026-12-23): a route stop clicked on the map, the 可及性地圖
+   legend and the 今天表定 box under the route name. */
+.stops li.picked { background: var(--accent-weak); box-shadow: inset 3px 0 0 var(--accent); }
 .pl-iso-sw.acc-0 { background: #fde0c5; }
 .pl-iso-sw.acc-1 { background: #facba6; }
 .pl-iso-sw.acc-2 { background: #f59e72; }
 .pl-iso-sw.acc-3 { background: #e8590c; }
 .pl-iso-sw.acc-4 { background: #a33c06; }
+.route-sched { margin-top: 8px; font-size: 13px; border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 10px; }
+.route-sched summary { cursor: pointer; color: var(--muted); }
+.route-sched .rs-row { margin: 6px 0; }
+.route-sched .rs-name { font-weight: 600; margin-bottom: 2px; }
+.route-sched .rs-time { display: inline-block; margin: 0 6px 2px 0; padding: 1px 6px; border-radius: 4px; background: var(--accent-weak); font-variant-numeric: tabular-nums; }
+.route-sched .rs-time.last { background: var(--warn-bg); color: var(--warn-text); }
+.route-sched .rs-bands { margin: 0; padding-left: 18px; font-variant-numeric: tabular-nums; }
+.route-sched .rs-bands li.now { font-weight: 600; }
+.route-sched .rs-note, .route-sched .rs-none { color: var(--muted); margin: 4px 0; }
+
+/* Moved from the gamma copy (2026-12-23, second batch). */
+/* 路線健檢 link under the route name */
+#route-head .r-card { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--accent); }
+#route-head .r-card[hidden] { display: none; }
 
 /* Route options as cards (plan-view.js); the selected one opens a timeline */
 .c-walk { --c: var(--muted); }
@@ -570,3 +588,25 @@ ul.pl-list button.tl-stop:hover, ul.pl-list button.tl-stop:focus-visible { backg
 .pl-how summary { cursor: pointer; color: var(--accent); }
 .pl-how ul { margin: 6px 0 0; padding-left: 1.2em; }
 .pl-how li { margin: 2px 0; }
+
+/* 捷運站資訊卡 (mrt-card.js) */
+.mrt-card { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.mrt-card h3 { font-size: 14px; margin: 12px 16px 4px; }
+.mrt-card p { margin: 4px 16px; font-size: 14px; }
+.mrt-card .hint { padding: 2px 16px; font-size: 12px; }
+.mrt-lines { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 16px; }
+.mrt-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.mrt-times { width: calc(100% - 32px); margin: 0 16px; border-collapse: collapse; font-size: 13px; }
+.mrt-times th, .mrt-times td { padding: 4px 2px; border-bottom: 1px solid var(--border); text-align: left; }
+.mrt-times .n { text-align: right; font-variant-numeric: tabular-nums; }
+.mrt-bars { width: calc(100% - 32px); margin: 4px 16px 0; display: block; }
+.mrt-bars rect { fill: var(--muted); opacity: 0.55; }
+.mrt-bars rect.now { fill: var(--accent); opacity: 1; }
+.mrt-bars text { font-size: 9px; fill: var(--muted); }
+.mrt-exits { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0 16px; }
+.mrt-exits .btn { padding: 2px 8px; font-size: 13px; }
+.mrt-bike-list li { display: flex; flex-direction: column; padding: 6px 16px; font-size: 13px; }
+.mrt-bike-list span { color: var(--muted); }
+.mrt-exit { background: #3d4a5c; color: #fff; font-size: 11px; line-height: 1; padding: 3px 5px; border-radius: 4px; border: 1px solid #fff; }
+.mrt-exit.acc { background: #0b6bcb; }
+#results .r-mrt { display: flex; align-items: center; gap: 6px; }

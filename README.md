@@ -27,8 +27,11 @@
 | 政府模擬器（開發中） | [/kioo/government-sim/](https://kio0420.github.io/kioo/government-sim/) | `government-sim/` | Vite + TypeScript | [government-sim/README.md](government-sim/README.md) |
 | 洗錢偵測沙盒（開發中） | [/kioo/aml-sandbox/](https://kio0420.github.io/kioo/aml-sandbox/) | `aml-sandbox/` | Vite + TypeScript（命令列用 Node 直接執行） | [aml-sandbox/README.md](aml-sandbox/README.md) |
 | 策略遊戲 Mod 工作台（開發中） | [/kioo/mod-workbench/](https://kio0420.github.io/kioo/mod-workbench/) | `mod-workbench/` | Vite + TypeScript + WebGL2 | [mod-workbench/README.md](mod-workbench/README.md) |
+| 台灣交通百年互動地圖（Beta） | [/kioo/taiwan-transport-atlas/](https://kio0420.github.io/kioo/taiwan-transport-atlas/) | `taiwan-transport-atlas/` | Vite + TypeScript + MapLibre GL JS | [taiwan-transport-atlas/SPEC.md](taiwan-transport-atlas/SPEC.md) |
 | 立法院觀測站（測試版） | [/kioo/legislative/](https://kio0420.github.io/kioo/legislative/) | `public/legislative/`（資料管線在 `legislative/`） | 純靜態 JS + Python 資料管線（GitHub Actions 每天跑） | [legislative/README.md](legislative/README.md) |
 | 燃燒書庫：等著開工的專案設計書 | [/kioo/library/](https://kio0420.github.io/kioo/library/) | `public/library/` | 純靜態 JS | [public/library/README.md](public/library/README.md) |
+
+站台總覽也列出放在其他 repo 的專案：[台灣選舉資料平台](https://kio0420.github.io/taiwan-election-lab/)（[taiwan-election-lab](https://github.com/kio0420/taiwan-election-lab)）、[平行台北](https://kio0420.github.io/parallel-taipei/)（[parallel-taipei](https://github.com/kio0420/parallel-taipei)），以及網站還沒上線、先連到原始碼的 [程式兵推聯賽](https://github.com/kio0420/code-wargame-league)、[歷史重跑一萬次](https://github.com/kio0420/history-10000) 和 [程式碼去識別化](https://github.com/kio0420/coderedact)（本機命令列工具）。這些卡片在 `src/ui/sites.ts` 標成 `out`。
 
 ## 目錄結構
 
@@ -57,7 +60,9 @@ kioo/
 ├── aml-sandbox/          洗錢偵測沙盒（Vite 入口 aml-sandbox/index.html；core/ 也給命令列用）
 ├── mod-workbench/        策略遊戲 Mod 工作台（Vite 入口 mod-workbench/index.html）
 ├── legislative/          立法院觀測站的資料管線（發布檔在 public/legislative/）
+├── taiwan-transport-atlas/  台灣交通百年互動地圖（Vite 入口 taiwan-transport-atlas/index.html）
 ├── scripts/              十二向度資料腳本、網站組裝與瀏覽器冒煙測試
+├── CLAUDE.md, .claude/skills/   Claude Code 的規則與 skill（ponytail、ponytail-review、design-md、impeccable-lite），不會發布到網站
 └── .github/              CI、部署與 Dependabot 設定
 ```
 
@@ -180,7 +185,9 @@ flowchart LR
 | 美國期中選舉地圖 | FiveThirtyEight、MIT Election Data + Science Lab 等歷屆結果；us-atlas 州界（ISC）；人口普查局 TIGER/Line 選區（公有領域）與 rgao/redistricting_tracker | 網站頁尾、`election-map/data/district-map-sources.json` |
 | 臺北公車脈動 | 臺北市公共運輸處公車動態資料（政府資料開放授權條款第 1 版）；OpenFreeMap 底圖與 OpenStreetMap 資料；MapLibre GL JS（BSD-3-Clause） | 網站頁尾、`taipei-bus-pulse/README.md` |
 | 中國行政區劃地圖 | OpenStreetMap 道路、鐵路、車站（ODbL）；OpenFreeMap 底圖；MapLibre GL JS（BSD-3-Clause）；echarts-china-counties 區縣邊界（MIT，邊界源自高德地圖，限非商業、公開免費使用）；cn-atlas 地級與省級輪廓（ISC，源自 shengshixian.com）；china-division 區劃代碼與鄉級名單（MIT，源自國家統計局）；opencc-js 繁簡轉換（建置時使用，Apache-2.0） | 網站頁尾、`china-map/README.md` |
+| 台灣交通百年地圖 | 鐵路線、車站（內政部國土測繪中心，政府資料開放授權條款第 1 版）；taiwan-atlas 海岸線（MIT）；早期路線依中研院人社中心老地圖描繪（CC BY-NC，圖磚未收錄）；MapLibre GL JS（BSD-3-Clause） | 網站「收錄範圍與資料來源」、`taiwan-transport-atlas/data/*/README.md` |
 | 古典世界歷史地圖 | aourednik/historical-basemaps 疆域（GPL-3.0，`public/ancient-world/data/polities.json` 衍生自此，依 GPL-3.0 散布）；Natural Earth 海陸輪廓（公有領域，經 world-atlas 1:50m 取得）；Leaflet（BSD-2-Clause） | 網站頁尾、`docs/ancient-world.md` |
 | 古典世界歷史地圖 | Seshat Cliopatria 疆域（Seshat Global History Databank，CC BY 4.0，簡化後併入 `public/ancient-world/data/polities.json`） | 網站頁尾、`docs/ancient-world.md` |
+| Claude Code skill（不發布） | [ponytail](https://github.com/DietrichGebert/ponytail) 5.x 的兩份 SKILL.md（MIT，commit `c018488`，未修改）；[awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 的六份設計分析（MIT，commit `990a5dc`，刪去執行外部套件的行）；[impeccable](https://github.com/pbakaus/impeccable) 的六份檢查規則（Apache-2.0，commit `6e77654`，移除引擎與 hooks 相關內容） | `.claude/skills/*/LICENSE` |
 
 字型使用 Google Fonts（SIL Open Font License），不需在頁面署名。新增第三方素材時，請把來源與授權補進上表與對應的說明位置。

@@ -1,0 +1,118 @@
+{
+  "commander_id": "Q33550",
+  "name_en": "Frederick II of Prussia",
+  "name_zh": "腓特烈大帝",
+  "birth_year": 1712,
+  "death_year": 1786,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "普魯士王國"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "Europe",
+  "command_level_note": "國家元首兼野戰軍總司令（會戰層級）",
+  "military_education": {
+    "summary": "未就讀正規軍校；幼年受父親「士兵王」腓特烈·威廉一世的軍事化管教與法語胡格諾派家庭教師（如 Jacques Duhan）培育；1730年卡特事件獲赦後被剝奪軍銜，於屈斯特林（Küstrin）接受國家行政與軍事後勤訓練；1732年復職上校後，於1734年波蘭王位繼承戰爭萊茵河戰役隨歐根親王（Prince Eugene of Savoy）實地見習，並於萊茵斯貝格組建「巴亞爾騎士團（Bayard Order）」研討戰史與兵法。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "普魯士陸軍馮·德·戈爾茨團（Regiment von der Goltz）上校",
+      "period": "1732–1740",
+      "source_id": "S2"
+    },
+    {
+      "title": "普魯士的國王（King in Prussia）、布蘭登堡藩侯暨選帝侯",
+      "period": "1740–1772",
+      "source_id": "S1"
+    },
+    {
+      "title": "普魯士國王（King of Prussia，1772年首次瓜分波蘭後自稱）",
+      "period": "1772–1786",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "任內病逝",
+      "寫回憶錄"
+    ],
+    "summary": "歷經西里西亞戰爭、七年戰爭與巴伐利亞王位繼承戰爭後持續親政至晚年，1786年8月17日於波茨坦無憂宮書房扶手椅上病逝，享年74歲。",
+    "wrote_memoirs": true,
+    "memoir_note": "親撰多部法文當代戰史、回憶錄與軍事訓令，包括死後出版的《我的時代史》（History of My Own Times）、《七年戰爭史》（History of the Seven Years' War）、《從胡貝圖斯堡和約至瓜分波蘭回憶錄》（Memoirs from the Peace of Hubertsburg to the Partition of Poland）、《布蘭登堡王室回憶錄》（Memoirs of the House of Brandenburg）及《軍事訓令》（Military Instructions）。惟後世史家指出其本人在實戰中曾屢次違背自身著作中的軍事格言。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "主流史學記載與戰時文獻",
+    "summary": "主流史學記載腓特烈二世雖以「開明專制」聞名，但在對外戰爭與領土擴張上多次違反當時國際慣例與人道原則，包含未宣戰先發制人入侵中立薩克森並強徵上萬名戰俘入伍、偽造貶值鄰國貨幣摧毀薩克森與波蘭經濟，以及主導第一次瓜分波蘭並推行歧視性日耳曼化及排猶限制政策。",
+    "items": [
+      {
+        "event": "先發制人入侵中立國薩克森與強徵戰俘入伍（1756年8–10月）",
+        "detail": "1756年8月29日腓特烈未宣戰即突襲中立的薩克森選侯國，引發七年戰爭。10月薩克森守軍於皮爾納（Pirna）圍城戰投降後，腓特烈將約18,000名薩克森戰俘強行編入普魯士軍隊服役。此舉引發國際輿論強烈譴責，連普魯士內部亦有人抗議；大批被強徵的薩克森士兵隨後於布拉格戰役期間集體逃亡並倒戈向奧軍作戰。",
+        "basis": "主流史學與戰時軍事文獻",
+        "source_id": "S3"
+      },
+      {
+        "event": "系統性貶值與偽造薩克森及波蘭貨幣（1756–1763年）",
+        "detail": "七年戰爭期間，腓特烈五度大幅貶值普魯士硬幣，並利用萊比錫鑄幣官與奪得或仿製的薩克森及波蘭鑄幣模具大量鑄造低成色劣幣，藉此支應逾兩成戰爭開支；此舉在戰區引發嚴重通貨膨脹與經濟崩潰，使長期遭普軍佔領的薩克森幾近赤貧，並為日後削弱波蘭經濟埋下伏筆。",
+        "basis": "主流史學與經濟史研究",
+        "source_id": "S2"
+      },
+      {
+        "event": "第一次瓜分波蘭與殖民式日耳曼化政策（1772年）",
+        "detail": "腓特烈早於1731年即主張吞併波蘭領土，戰後更藉炮擊維斯瓦河波蘭海關港、建堡攔截貿易及偽幣干擾削弱波蘭－立陶宛聯邦，並於1772年聯手俄、奧發動第一次瓜分波蘭，吞併皇家普魯士約38,000平方公里及60萬居民。他將波蘭居民貶稱為「邋遢的波蘭垃圾（slovenly Polish trash）」，以「開明教化」為名推行日耳曼化：沒收波蘭王室領地與天主教會財產、推行徵兵、鼓勵德意志移民並對波蘭貴族課徵重稅。",
+        "basis": "主流史學與書信文獻",
+        "source_id": "S2"
+      },
+      {
+        "event": "侵略西里西亞及宗教與族群歧視政策（1740–1786年）",
+        "detail": "1740年趁奧地利王位繼承危機，以模糊的霍亨索倫舊領權宣稱為由突襲並吞併西里西亞（首戰莫爾維茨戰役一度棄軍逃離戰場）；宗教與族群政策上雖容許新教以外教派存在，但禁止天主教徒出任高級公職，並在其《政治遺囑》（Testament politique）中稱城鎮猶太人過多且「對基督徒市民與商人有害」，主張限制猶太人口增長。",
+        "basis": "主流史學與個人著作《政治遺囑》",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S2"
+  },
+  "contradictions": [
+    {
+      "topic": "Wikidata 國籍標記與歷史國家實體差異",
+      "accounts": [
+        "Wikidata P27 同時標記「普魯士王國（Kingdom of Prussia, Q27306）」與「德國（Germany, Q183）」。",
+        "Wikipedia「Frederick the Great」指出其生卒年代（1712–1786）尚未建立統一的「德國」，當時實為普魯士王國與神聖羅馬帝國架構下之布蘭登堡等領地。"
+      ],
+      "source_id": "S1"
+    },
+    {
+      "topic": "「開明專制」形象與軍事侵略及納粹挪用之史學爭議",
+      "accounts": [
+        "19世紀德國史家（如卡萊爾）與20世紀納粹宣傳（1933–1945）將其神話為開明君主與日耳曼英雄典範，導致戰後東西德一度降低其歷史地位。",
+        "21世紀主流史學肯定其行政改革與戰術才能，但質疑「開明專制」標籤與其侵略戰爭及反波蘭、反猶言行之間存在根本矛盾。"
+      ],
+      "source_id": "S2"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q33550 (Frederick II of Prussia)",
+      "url": "https://www.wikidata.org/wiki/Q33550",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27 (citizenship), P39 (positions held)"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: Frederick the Great",
+      "url": "https://en.wikipedia.org/wiki/Frederick_the_Great",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Early life; Crown prince (Katte affair, Marriage and War of the Polish Succession); Reign (War of the Austrian Succession, Seven Years' War, First Partition of Poland); Policies (Religion); Military theory; Later years and death; Historiography and legacy; Bibliography"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia: Siege of Pirna",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Pirna",
+      "accessed_date": "2026-12-29",
+      "location": "Lead & body text"
+    }
+  ]
+}

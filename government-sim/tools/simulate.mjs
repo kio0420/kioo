@@ -6,12 +6,21 @@
 //   政黨體系 id（two、moderate、polarized、dominant）、people-加選幾種人群、split（拆分軍公教）、two-chambers、direct（公投與罷免）、
 //   dlc-DLC id（例如 dlc-diplomacy，可以重複）、領導人或劇本的 id。只給 DLC 時，其餘用預設開局。
 // 只給一種玩家時可以同時開好幾個程式，比較快。
+// 會管國庫的玩家（兼顧兩者、用心治理）欠債時會用財政急救；加 --no-fiscal 就不用。環境變數 FISCAL_ONLY=imf 之類可以只開一招，看哪一招影響最大。
+// 加 --smart-events 時事件不隨機，挑對穩定、信任、自由與人民最有利的選項，用來量歷史劇本的難度；--prefer=shock,imf 指定一定要選的選項。
 
 import { createServer } from 'vite';
 
-const games = Number(process.argv[2] ?? 300);
-const only = process.argv[3] ?? '';
-const setup = process.argv[4];
+/** 加上 --no-fiscal 時，模擬玩家不用財政急救，用來比較加入前後的數字。 */
+const fiscal = !process.argv.includes('--no-fiscal');
+/** 加上 --smart-events 時，事件挑對穩定、信任、自由與人民最有利的選項，用來量歷史劇本的難度；不加就隨機選。 */
+const smartEvents = process.argv.includes('--smart-events');
+/** --prefer=shock,imf：遇到這些 id 的選項一定選，例如比較波蘭的休克療法與保住工資。 */
+const prefer = (process.argv.find((a) => a.startsWith('--prefer=')) ?? '--prefer=').slice(9).split(',').filter(Boolean);
+const args = process.argv.slice(2).filter((a) => a !== '--no-fiscal' && a !== '--smart-events' && !a.startsWith('--prefer='));
+const games = Number(args[0] ?? 300);
+const only = args[1] ?? '';
+const setup = args[2];
 const server = await createServer({ configFile: false, logLevel: 'error', server: { middlewareMode: true, watch: null, ws: false }, optimizeDeps: { noDiscovery: true } });
 try {
   const E = await server.ssrLoadModule('/government-sim/src/engine/index.ts');
@@ -73,8 +82,26 @@ try {
   const react = (state, random) => {
     while (state.politics.events.length > 0) {
       const choices = E.eventChoices(state, state.politics.events[0], INCIDENTS);
-      state = E.resolveEvent(state, 0, choices[Math.floor(random() * choices.length)].id, INCIDENTS);
+      const score = (c) => {
+        const e = c.outcome.effects ?? {};
+        const r = c.outcome.reactions ?? {};
+        return (e.stability ?? 0) * 2 + (e.trust ?? 0) * 2 + (e.economy ?? 0) + (e.treasury ?? 0) * 0.4 + (e.liberty ?? 0) * 2 + (e.checks ?? 0) * 1.5
+          + E.groupEntries(state.groups).reduce((sum, [g, x]) => sum + (r[g] ?? 0) * x.share / 100, 0) * 2 - (c.capital ?? 0) * 1.5;
+      };
+      const pick = choices.find((c) => prefer.includes(c.id)) ?? (smartEvents ? [...choices].sort((a, b) => score(b) - score(a))[0] : choices[Math.floor(random() * choices.length)]);
+      state = E.resolveEvent(state, 0, pick.id, INCIDENTS);
     }
+    return state;
+  };
+  /** 財政急救：欠債時依序用債務重整、國際貨幣基金、出售國營事業與租稅特赦；物價高或景氣差時簽社會協議。 */
+  const rescue = (state) => {
+    const { treasury, economy } = state.stats;
+    const can = (id) => (!process.env.FISCAL_ONLY || process.env.FISCAL_ONLY === id) && !E.rescueBlock(state, id);
+    if (treasury < -45 && can('restructure')) state = E.useRescue(state, 'restructure');
+    if (can('imf')) state = E.useRescue(state, 'imf');
+    if (state.stats.treasury < 0 && can('privatize')) state = E.useRescue(state, 'privatize');
+    if (state.stats.treasury < 10 && can('amnesty')) state = E.useRescue(state, 'amnesty');
+    if ((state.politics.market.inflation > 3 || economy < 45) && can('pact')) state = E.useRescue(state, 'pact');
     return state;
   };
   /** 先安撫最不滿的派系，再替最受歡迎、但票數不夠的法案遊說。 */
@@ -122,7 +149,7 @@ try {
     const ends = [];
     let survived = 0;
     let goals = 0;
-    const outcomes = { complete: 0, defeat: 0, bankrupt: 0, coup: 0, revolution: 0, ousted: 0, surrender: 0 };
+    const outcomes = { complete: 0, defeat: 0, bankrupt: 0, coup: 0, revolution: 0, ousted: 0, surrender: 0, breakup: 0 };
     for (let seed = 1; seed <= games; seed++) {
       let rng = seed ^ 0x5bd1e995;
       const random = () => { const r = E.nextRandom(rng); rng = r.state; return r.value; };
@@ -135,6 +162,7 @@ try {
         state = E.drawProposals(state, POLICIES);
         if (choose !== players.隨機.choose) state = persuade(state);
         if (clear) state = clear(state);
+        if (clear && fiscal) state = rescue(state);
         const cards = state.proposals.map((id) => POLICY_BY_ID.get(id));
         const result = E.settleMonth(state, choose(state, cards, random).slice(0, E.CONFIG.picksPerMonth), INCIDENTS);
         state = result.state;
@@ -152,7 +180,7 @@ try {
       table[key] = { '最低 5%': at(0.05), 中位數: at(0.5), '最高 5%': at(0.95) };
     }
     const percent = (n) => `${((n / games) * 100).toFixed(1)}%`;
-    console.log(`\n${name}：贏得第一次選舉 ${percent(survived)}，結局：圓滿 ${percent(outcomes.complete)}、敗選 ${percent(outcomes.defeat)}、破產 ${percent(outcomes.bankrupt)}、政變 ${percent(outcomes.coup)}、革命 ${percent(outcomes.revolution)}${outcomes.ousted ? `、被迫下台 ${percent(outcomes.ousted)}` : ''}${outcomes.surrender ? `、戰敗投降 ${percent(outcomes.surrender)}` : ''}${options.scenario ? `、達成劇本目標 ${percent(goals)}` : ''}。結束時的數值：`);
+    console.log(`\n${name}：贏得第一次選舉 ${percent(survived)}，結局：圓滿 ${percent(outcomes.complete)}、敗選 ${percent(outcomes.defeat)}、破產 ${percent(outcomes.bankrupt)}、政變 ${percent(outcomes.coup)}、革命 ${percent(outcomes.revolution)}${outcomes.ousted ? `、被迫下台 ${percent(outcomes.ousted)}` : ''}${outcomes.surrender ? `、戰敗投降 ${percent(outcomes.surrender)}` : ''}${outcomes.breakup ? `、國家分裂 ${percent(outcomes.breakup)}` : ''}${options.scenario ? `、達成劇本目標 ${percent(goals)}` : ''}。結束時的數值：`);
     console.table(table);
   }
 } finally {

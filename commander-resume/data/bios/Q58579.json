@@ -1,0 +1,148 @@
+{
+  "commander_id": "Q58579",
+  "name_en": "Erich Ludendorff",
+  "name_zh": "埃里希·魯登道夫",
+  "birth_year": 1865,
+  "death_year": 1937,
+  "birth_death_source_id": "S1",
+  "allegiance": ["普魯士王國", "德意志帝國", "納粹德國（公民身分）"],
+  "allegiance_source_id": "S1",
+  "region_group": "Europe",
+  "command_level_note": "德國最高陸軍指揮部（OHL）第一軍需總監（實質軍政最高決策者）暨步兵上將",
+  "military_education": {
+    "summary": "普倫軍校（Cadet School at Plön）；柏林大里希特費爾德普魯士王家中央軍官學院（Hauptkadettenschule Groß-Lichterfelde，至1882年）；柏林普魯士戰爭學院（Prussian War Academy，1893–1894年）",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "普魯士大總參謀部第二處（動員暨佈署處）處長",
+      "period": "1904–1913",
+      "source_id": "S2"
+    },
+    {
+      "title": "第39燧發槍團團長、第85步兵旅旅長",
+      "period": "1913–1914",
+      "source_id": "S5"
+    },
+    {
+      "title": "德國第2軍團副參謀長（參與列日戰役）",
+      "period": "1914年8月",
+      "source_id": "S2"
+    },
+    {
+      "title": "德國第8軍團暨東線總司令部（Ober Ost）參謀長",
+      "period": "1914–1916",
+      "source_id": "S2"
+    },
+    {
+      "title": "最高陸軍指揮部（OHL）第一軍需總監（與興登堡共同主導德意志帝國軍政大權，晉升步兵上將）",
+      "period": "1916–1918",
+      "source_id": "S2"
+    },
+    {
+      "title": "威瑪共和國國會議員（國家社會主義自由運動／NSFB 代表）",
+      "period": "1924–1928",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": ["流亡", "從政", "寫回憶錄"],
+    "summary": "1918年10月26日遭德皇解職，11月持偽造證件逃亡瑞典直至1919年2月返德。返國後成為極右翼核心人物，大力宣揚「背後一刀」神話，先後參與1920年卡普政變與1923年希特勒啤酒館政變（1924年受審獲判無罪）；1924–1928年任國會議員，1925年參選總統僅獲1.1%選票，隨後創立反猶反天主教的「坦能堡同盟」並與興登堡、納粹決裂（1935年拒絕希特勒封為元帥）。1937年12月20日病逝慕尼黑，希特勒違背其遺願為其舉行國葬。",
+    "wrote_memoirs": true,
+    "memoir_note": "1918–1919年流亡瑞典期間撰寫兩卷本《我的戰爭回憶錄 1914–1918》（Meine Kriegserinnerungen 1914–1918，1919年出版；英譯 My War Memories / Ludendorff's Own Story），系統性構築「背後一刀」神話（Dolchstoßlegende），將一戰戰敗歸咎於左翼、民主派與猶太人背叛而非自己於1918年9月軍事崩潰後要求停戰之事實；另著有《1916–1918年最高陸軍指揮部文件集》（1920）、《走向統帥堂之路：1923年11月9日回憶錄》（1937）、《總體戰》（Der totale Krieg，1935）及身後出版之戰後生活回憶錄三卷。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "一戰佔領區檔案、威瑪司法與國會紀錄及主流史學記載",
+    "summary": "魯登道夫在一戰期間主導多項違反國際人道法之佔領區強迫勞動、物資掠奪與焦土撤退政策（包含強迫遣送逾12萬名比利時勞工、東線 Ober Ost 嚴酷徵發與民族殖民驅逐規劃、1917年阿爾貝里希行動焦土破壞）；戰後則蓄意散播「背後一刀」神話，兩度參與顛覆共和國之武裝政變，默許並關聯極右翼政治暗殺集團，且長期發表極端反猶與陰謀論著作。",
+    "items": [
+      {
+        "event": "強迫遣送比利時平民赴德勞動與強徵軍事苦役（1916–1918）",
+        "detail": "1916年8月出任第一軍需總監後，魯登道夫與最高陸軍指揮部（OHL）主導在德佔比利時實施大規模強制徵工；1916年10月至終戰累計強行遣送高達12萬名比利時工人赴德國本土工作（約2,500人因惡劣條件死亡），另於戰區後方強徵約6.2萬人從事軍事工程苦役。此舉引發比利時教會與中立國強烈抗議，1917年底多數被遣送者方陸續獲遣返。",
+        "basis": "佔領區行政檔案與主流史學",
+        "source_id": "S4"
+      },
+      {
+        "event": "東線佔領區（Ober Ost）嚴酷統治、強制德語化與殖民驅逐計畫（1915–1918）",
+        "detail": "主導治理面積相當於法國之東線佔領區，實施禁止跨區移動的交通管制、嚴厲徵收農民牲畜與糧食（本人亦承認重度徵收造成嚴重地方損害）、於學校推行強制德語教學，並力主戰後吞併「波蘭邊境地帶」（Polish Border Strip）及庫爾蘭等地，規劃驅逐原住民以安插德國退伍軍人殖民。",
+        "basis": "佔領區文獻與主流史學",
+        "source_id": "S3"
+      },
+      {
+        "event": "西線「阿爾貝里希行動」（Operation Alberich）焦土破壞與強制遷徙（1917）",
+        "detail": "1917年2–3月德軍主動後撤至興登堡防線前，魯登道夫下令將撤出之約20英里縱深地帶徹底毀棄為無人荒地，夷平民宅、砍伐果林、污染水井、炸毀道路橋樑並強制遷出當地法國平民（巴伐利亞皇儲魯普雷希特一度拒絕親自簽署該命令）。",
+        "basis": "戰時軍事命令與主流史學",
+        "source_id": "S2"
+      },
+      {
+        "event": "戰後「背後一刀」神話、參與武裝政變與極右翼反猶暴行關聯（1919–1937）",
+        "detail": "返德後積極宣揚德軍「未在戰場被擊敗」而遭左翼及猶太人「背後一刀」出賣之神話；直接參與1920年卡普政變與1923年希特勒啤酒館政變（1924年受審獲無罪開釋）；巴伐利亞時期與在1921–1922年犯下逾350起政治謀殺（含刺殺簽署停戰的埃茨貝格爾及猶太裔外長拉特瑙）的「領事組織」保持聯繫並公開為暗殺行動辯護；1921年起鼓吹德國「無猶化」（entjudet），創立坦能堡同盟並長期出版反猶、反共濟會與反天主教陰謀論刊物。",
+        "basis": "威瑪共和國司法檔案與主流史學",
+        "source_id": "S5"
+      }
+    ],
+    "source_id": "S2"
+  },
+  "contradictions": [
+    {
+      "topic": "威瑪國會議員任期起迄",
+      "details": "Wikidata（P39）標註魯登道夫威瑪國會議員任期為 1920-06-24 至 1928-06-13；惟英文與中文維基百科史料均記載其於1924年啤酒館政變審判後始代表國家社會主義自由運動（NSFB）當選國會議員（1924–1928年）。",
+      "source_ids": ["S1", "S2", "S5"]
+    },
+    {
+      "topic": "1933年致興登堡「預言電報」真偽",
+      "details": "流傳魯登道夫曾於1933年1月30日希特勒就任總理時電告興登堡「此惡人必將帝國推入深淵」，惟洛塔爾·格魯赫曼（Lothar Gruchmann）等史家考證該電報實為後人偽造。",
+      "source_ids": ["S2"]
+    },
+    {
+      "topic": "死因記載差異",
+      "details": "Wikidata（P509）、英文與德文維基百科一致記載1937年12月20日死因為肝癌（liver cancer / Leberkrebs）；中文維基百科則稱因膀胱疾病逝世。",
+      "source_ids": ["S1", "S2", "S5", "S6"]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q58579 (Erich Ludendorff)",
+      "url": "https://www.wikidata.org/wiki/Q58579",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27, P69, P39, P509, P1344"
+    },
+    {
+      "source_id": "S2",
+      "title": "Erich Ludendorff - Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/Erich_Ludendorff",
+      "accessed_date": "2026-12-29",
+      "location": "Early life; World War I; After the Great War; Political career; Writings"
+    },
+    {
+      "source_id": "S3",
+      "title": "Ober Ost - Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/Ober_Ost",
+      "accessed_date": "2026-12-29",
+      "location": "Policies; Communication with locals; Parallels with Nazi German policy"
+    },
+    {
+      "source_id": "S4",
+      "title": "German occupation of Belgium during World War I - Wikipedia (en)",
+      "url": "https://en.wikipedia.org/wiki/German_occupation_of_Belgium_during_World_War_I",
+      "accessed_date": "2026-12-29",
+      "location": "Deportation and forced labour"
+    },
+    {
+      "source_id": "S5",
+      "title": "埃里希·魯登道夫 - Wikipedia (zh)",
+      "url": "https://zh.wikipedia.org/wiki/%E5%9F%83%E9%87%8C%E5%B8%8C%C2%B7%E9%B2%81%E7%99%BB%E9%81%93%E5%A4%AB",
+      "accessed_date": "2026-12-29",
+      "location": "戰後生活；與納粹黨結盟到啤酒館政變；歷史遺產"
+    },
+    {
+      "source_id": "S6",
+      "title": "Erich Ludendorff - Wikipedia (de)",
+      "url": "https://de.wikipedia.org/wiki/Erich_Ludendorff",
+      "accessed_date": "2026-12-29",
+      "location": "Letzte Jahre und Tod; Schriften"
+    }
+  ]
+}

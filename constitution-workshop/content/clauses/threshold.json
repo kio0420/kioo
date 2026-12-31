@@ -1,0 +1,78 @@
+{
+  "id": "threshold",
+  "name": "進入門檻",
+  "question": "得票多少才能進國會？",
+  "options": [
+    {
+      "id": "threshold",
+      "option": "none",
+      "name": "沒有門檻",
+      "benefit": "每一票都算，新政黨容易進場",
+      "cost": "國會可能很零碎，組政府變難",
+      "loophole": "幾席的小黨也能左右誰當首長",
+      "grants": [],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -1,
+        "checks": 1,
+        "specificity": 1
+      },
+      "mods": {
+        "form_government": -1,
+        "extreme": 1,
+        "aligned": -1
+      },
+      "source_ids": []
+    },
+    {
+      "id": "threshold",
+      "option": "three",
+      "name": "3%",
+      "benefit": "擋掉極小黨，仍保留新政黨的機會",
+      "cost": "差一點過門檻的票等於白投",
+      "loophole": "沒寫政黨聯名參選要不要一起算",
+      "grants": [],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 0,
+        "checks": 0,
+        "specificity": 1
+      },
+      "mods": {},
+      "source_ids": []
+    },
+    {
+      "id": "threshold",
+      "option": "five",
+      "name": "5%",
+      "benefit": "國會比較集中，容易組成政府",
+      "cost": "浪費的選票較多，少數較難進場",
+      "loophole": "執政黨可以讓對手剛好跨不過門檻，獨占多出來的席次",
+      "grants": [],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 1,
+        "checks": -1,
+        "specificity": 1
+      },
+      "mods": {
+        "form_government": 1,
+        "extreme": -1,
+        "supermajority": 1
+      },
+      "source_ids": []
+    }
+  ]
+}

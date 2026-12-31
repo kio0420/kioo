@@ -1,0 +1,283 @@
+{
+  "actors": {
+    "executive": "首長",
+    "majority": "國會多數",
+    "opposition": "反對黨",
+    "court": "法院",
+    "military": "軍方",
+    "regions": "地方",
+    "public": "民眾",
+    "old_guard": "舊勢力"
+  },
+  "actions": {
+    "appoint_cabinet": {
+      "name": "任命內閣",
+      "field": "system",
+      "kind": "power"
+    },
+    "veto_law": {
+      "name": "否決法律",
+      "field": "system",
+      "kind": "power"
+    },
+    "no_confidence": {
+      "name": "倒閣",
+      "field": "noconf",
+      "kind": "power"
+    },
+    "dissolve": {
+      "name": "解散國會",
+      "field": "dissolve",
+      "kind": "power"
+    },
+    "declare_emergency": {
+      "name": "宣布緊急狀態",
+      "field": "emergency",
+      "kind": "power"
+    },
+    "continue_emergency": {
+      "name": "延長緊急狀態",
+      "field": "emergency",
+      "kind": "power"
+    },
+    "end_emergency": {
+      "name": "終止緊急狀態",
+      "field": "emergency",
+      "kind": "power"
+    },
+    "decree": {
+      "name": "以命令代替法律",
+      "field": "emergency",
+      "kind": "power"
+    },
+    "appoint_judges": {
+      "name": "任命法官",
+      "field": "courts",
+      "kind": "power"
+    },
+    "temp_appoint": {
+      "name": "派代理法官",
+      "field": "courts",
+      "kind": "power"
+    },
+    "expand_court": {
+      "name": "增加法官席次",
+      "field": "courts",
+      "kind": "power"
+    },
+    "pass_law": {
+      "name": "通過法律",
+      "field": "chamber",
+      "kind": "power"
+    },
+    "block_budget": {
+      "name": "否決預算",
+      "field": "baseline",
+      "kind": "power"
+    },
+    "impeach": {
+      "name": "彈劾首長",
+      "field": "baseline",
+      "kind": "power"
+    },
+    "judicial_review": {
+      "name": "違憲審查",
+      "field": "baseline",
+      "kind": "power"
+    },
+    "run_third_term": {
+      "name": "超過任期繼續參選",
+      "field": "term",
+      "kind": "power"
+    },
+    "reset_term_count": {
+      "name": "主張任期重新起算",
+      "field": "term",
+      "kind": "power"
+    },
+    "postpone_election": {
+      "name": "延後選舉",
+      "field": "baseline",
+      "kind": "power"
+    },
+    "defy_ruling": {
+      "name": "拒絕執行判決",
+      "field": "baseline",
+      "kind": "power"
+    },
+    "refuse_order": {
+      "name": "拒絕執行命令",
+      "field": "military",
+      "kind": "power"
+    },
+    "coup": {
+      "name": "以武力奪權",
+      "field": "baseline",
+      "kind": "power"
+    },
+    "negotiate": {
+      "name": "協商",
+      "field": "baseline",
+      "kind": "civil"
+    },
+    "sue": {
+      "name": "提告",
+      "field": "baseline",
+      "kind": "civil"
+    },
+    "protest": {
+      "name": "和平抗議",
+      "field": "baseline",
+      "kind": "civil"
+    },
+    "resign": {
+      "name": "辭職",
+      "field": "baseline",
+      "kind": "civil"
+    },
+    "amend_term": {
+      "name": "修憲取消任期限制",
+      "field": "amend",
+      "kind": "power"
+    },
+    "amend_courts": {
+      "name": "修憲削弱法院",
+      "field": "amend",
+      "kind": "power"
+    },
+    "end_elections": {
+      "name": "修憲取消選舉",
+      "field": "amend",
+      "kind": "power"
+    },
+    "ban_extreme_party": {
+      "name": "解散極端政黨",
+      "field": "party_ban",
+      "kind": "power"
+    },
+    "ban_rival_party": {
+      "name": "解散普通反對黨",
+      "field": "party_ban",
+      "kind": "power"
+    },
+    "set_military_budget": {
+      "name": "自訂軍事預算",
+      "field": "military",
+      "kind": "power"
+    },
+    "refuse_compliance": {
+      "name": "地方拒絕配合",
+      "field": "regions",
+      "kind": "power"
+    },
+    "grant_autonomy": {
+      "name": "給地方更多權力",
+      "field": "regions",
+      "kind": "power"
+    },
+    "suspend_region": {
+      "name": "停止地方政府職權",
+      "field": "regions",
+      "kind": "power"
+    },
+    "annul_election": {
+      "name": "宣告選舉無效",
+      "field": "baseline",
+      "kind": "power"
+    },
+    "recount": {
+      "name": "要求重新計票",
+      "field": "baseline",
+      "kind": "civil"
+    },
+    "caretaker_rule": {
+      "name": "看守政府繼續執政",
+      "field": "baseline",
+      "kind": "power"
+    },
+    "plebiscite": {
+      "name": "首長跳過國會公投改憲",
+      "field": "amend",
+      "kind": "power"
+    },
+    "purge": {
+      "name": "追訴舊勢力",
+      "field": "baseline",
+      "kind": "power"
+    },
+    "amnesty": {
+      "name": "和舊勢力妥協",
+      "field": "baseline",
+      "kind": "civil"
+    },
+    "replace_constitution": {
+      "name": "另立新憲",
+      "field": "entrench",
+      "kind": "power"
+    }
+  },
+  "conditions": {
+    "assembly_sitting": {
+      "name": "國會正常開會",
+      "body": null
+    },
+    "assembly_consent": {
+      "name": "國會過半同意",
+      "body": "assembly"
+    },
+    "supermajority": {
+      "name": "國會三分之二同意",
+      "body": "assembly"
+    },
+    "referendum_yes": {
+      "name": "公投過半同意",
+      "body": null
+    },
+    "successor_ready": {
+      "name": "國會過半已選出繼任者",
+      "body": "assembly"
+    },
+    "deadlock": {
+      "name": "倒閣通過，或預算連續兩季被否決",
+      "body": null
+    },
+    "emergency_active": {
+      "name": "緊急狀態生效中",
+      "body": null
+    },
+    "commission_proposal": {
+      "name": "跨黨派委員會已提名",
+      "body": null
+    },
+    "aligned": {
+      "name": "首長與國會多數同陣營",
+      "body": null
+    },
+    "term_limit_removed": {
+      "name": "任期限制已依修憲程序取消",
+      "body": null
+    },
+    "upper_consent": {
+      "name": "第二院同意",
+      "body": "assembly"
+    }
+  },
+  "mods": {
+    "aligned": "首長與國會多數同陣營的機會（d10 門檻加減）",
+    "supermajority": "單一陣營拿到三分之二的機會（d10 門檻加減）",
+    "form_government": "組成多數政府的機會（d10 門檻加減）",
+    "extreme": "極端政黨的聲勢",
+    "negotiate": "協商談成的機會（d10 門檻加減）",
+    "military_loyalty": "軍方忠誠",
+    "military_power": "軍方力量",
+    "regions_power": "地方力量",
+    "regions_loyalty": "地方忠誠",
+    "public_loyalty": "民眾忠誠",
+    "old_guard_grievance": "舊勢力反撲的動機",
+    "adapt": "承平時修補憲法的機會（d10 門檻加減）",
+    "old_guard_power": "舊勢力力量",
+    "start_governance": "開局治理能力",
+    "threat_quarters": "經濟崩潰持續的季數",
+    "coup": "軍方以武力奪權的動機"
+  }
+}

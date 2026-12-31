@@ -1,0 +1,136 @@
+{
+  "commander_id": "Q188936",
+  "name_en": "William Tecumseh Sherman",
+  "name_zh": "威廉·特庫姆賽·雪曼",
+  "birth_year": 1820,
+  "death_year": 1891,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "美國（美國陸軍／聯邦軍）"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "North America",
+  "command_level_note": "戰區最高指揮官暨戰後美國陸軍總司令（軍團／戰區層級）",
+  "military_education": {
+    "summary": "西點軍校（United States Military Academy，1836年入學、1840年畢業，因每年平均約150次違紀扣分使最終班級排名由第4降至第6名，獲任砲兵少尉）。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "美國第3砲兵團少尉及軍需部上尉（參與第二次塞米諾爾戰爭及美墨戰爭期間駐守加州行政職務；1853年辭職經商）",
+      "period": "1840–1853",
+      "source_id": "S2"
+    },
+    {
+      "title": "加州民兵少將（1856年舊金山戒嚴治安維持時期短暫任職）、路易斯安那州立學習與軍事學院（今路易斯安那州立大學）首任院長",
+      "period": "1856、1859–1861",
+      "source_id": "S2"
+    },
+    {
+      "title": "美國第13步兵團上校、志願軍旅長、坎伯蘭軍區司令、開羅地區司令、第5師師長、第15軍軍長及田納西軍團司令",
+      "period": "1861–1864",
+      "source_id": "S2"
+    },
+    {
+      "title": "密西西比軍區司令（西線聯邦軍最高指揮官，指揮亞特蘭大戰役、向大海進軍與卡羅來納戰役；1866年晉升陸軍中將並轄密蘇里軍區）",
+      "period": "1864–1869",
+      "source_id": "S2"
+    },
+    {
+      "title": "美國陸軍總司令（上將；1869年曾短暫兼代美國戰爭部長約一個月）",
+      "period": "1869–1883",
+      "source_id": "S1"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "退役",
+      "寫回憶錄"
+    ],
+    "summary": "內戰結束後先任密蘇里軍區司令並參與印第安和平委員會（1865–1869），1869年接替就任總統的格蘭特出任美國陸軍總司令兼上將至1883年11月卸任，1884年2月8日滿64歲屆齡退役。退役後定居紐約市，曾明確發表「若獲提名絕不接受、若當選絕不就任」（Shermanesque statement）拒絕角逐1884年共和黨總統提名，1891年2月14日因肺炎病逝於紐約市。",
+    "wrote_memoirs": true,
+    "memoir_note": "1875年出版兩卷本《威廉·T·雪曼將軍回憶錄》（Memoirs of General William T. Sherman. By Himself），為最早出版內戰回憶錄的聯邦高階將領之一；1886年推出增訂第二版（含戰後至1884年退役章節與附錄）。該書長期塑造後世對內戰西線與「嚴酷戰爭」戰略的敘事，格蘭特雖曾被他人告知書中對其不公，但閱畢後表示認可其真實性。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "美軍正式命令、官方書信電報檔案與主流史學研究",
+    "summary": "未曾受軍事法庭起訴或定罪，但官方命令、書信檔案及主流史學記載多項重大戰爭倫理與人道爭議：包括內戰期間於亞特蘭大強制平民撤離並焚毀城內設施、「向大海進軍」與卡羅來納戰役之大規模焦土破壞及聯邦軍士兵對平民婦女（尤其南卡羅來納白人與獲釋黑人女性）之性暴力、埃比尼澤溪（Ebenezer Creek）遺棄黑人難民溺斃悲劇；以及戰後指揮印第安戰爭時在電報與書信中主張對蘇族（含男女老幼）採取殲滅性報復、在莫多克戰爭指令不區分年齡性別、並鼓勵民間獵殺美洲野牛以瓦解平原原住民生存基礎。",
+    "items": [
+      {
+        "event": "亞特蘭大撤離、向大海進軍與卡羅來納戰役焦土政策（1864–1865年）",
+        "detail": "1864年9月攻佔亞特蘭大後下令幾乎全體平民撤離並焚毀軍事及政府建築（亦波及民宅商店）；11月至12月率62,000人發動「向大海進軍」深入喬治亞州，自估造成逾1億美元財產損失（摧毀約300英里鐵路、橋樑與大量糧食牲畜），1865年初在南卡羅來納破壞尤劇，2月17日佔領哥倫比亞當夜市中心大片焚毀（雪曼歸咎於邦聯撤軍點燃棉花，部分邦聯與史料指控聯邦軍蓄意縱火）。史學研究亦指出卡羅來納行軍期間聯邦軍性侵事件增加，雪曼雖在北卡羅來納懲處針對白人女性的強暴案，但對非裔獲釋婦女受害則鮮少究責。",
+        "basis": "美軍官方命令、戰後報告與主流史學研究",
+        "source_id": "S3"
+      },
+      {
+        "event": "埃比尼澤溪（Ebenezer Creek）事件（1864年12月）",
+        "detail": "「向大海進軍」行經喬治亞州薩凡納以北時，大批尋求自由的獲釋非裔難民跟隨雪曼軍隊行進；聯邦工兵在渡過埃比尼澤溪後拆除浮橋以阻隔後方追擊，導致數百名尾隨的非裔平民在試圖渡溪時溺斃。2011年喬治亞歷史學會於當地設立歷史紀念標誌記錄此悲劇。",
+        "basis": "主流史學記載與喬治亞歷史學會紀念史料",
+        "source_id": "S3"
+      },
+      {
+        "event": "印第安戰爭「殲滅」言論與莫多克戰爭指令（1866–1873年）",
+        "detail": "戰後主導西部與平原印第安戰爭期間，於1866年費特曼屠殺（Fetterman Massacre）後致電格蘭特主張須對蘇族「懷著報復決心行動，甚至予以滅絕，不分男女老幼」（even to their extermination, men, women and children）；1868年授權謝里登發動冬季戰役（含瓦希塔河戰役）。1873年莫多克戰爭（Modoc War）期間致函指出「攻擊時士兵無法停下來區分男女或年齡，只要仍有抵抗就必須處死」，並電令坎比將軍懲處莫多克人以示警效，最終導致莫多克部落幾近滅絕並遭強制遷徙。",
+        "basis": "官方軍方電報、私人信件與主流史學記載",
+        "source_id": "S2"
+      },
+      {
+        "event": "鼓勵滅絕美洲野牛以削弱平原原住民抵抗（1874–1875年）",
+        "detail": "雖未動用美軍直接實施獵殺，但雪曼公開支持民間大量獵殺美洲野牛以剝奪平原印第安人糧源與迫使同化（1875年於德州議會聯席會議發表相關言論），並於1874年協助說服總統格蘭特以口袋否決擱置國會保護野牛法案。",
+        "basis": "美國政府立法檔案與主流史學記載",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S2"
+  },
+  "contradictions": [
+    {
+      "topic": "內戰破壞行動屬於「總體戰（Total War）」或「嚴酷戰爭（Hard War）」之史學爭議",
+      "accounts": [
+        "李德哈特（Liddell Hart）、John B. Walters（1973）與 James Reston Jr.（1984）等學者視雪曼為現代「總體戰」先驅，批評其開創無差別摧毀平民維生資源之模式。",
+        "Mark Grimsley、Brian Holden-Reid、W. Todd Groce 及 Bennett Parten 等當代主流內戰史學家反對此標籤，指出「總體戰」難以精確套用於19世紀內戰，雪曼主要針對物資與基礎設施而非大規模屠殺平民（其《第120號特別戰地命令》亦規定不得擅入民宅），更貼近針對戰爭意志與經濟後勤的「嚴酷戰爭（hard war）」。"
+      ],
+      "source_id": "S3"
+    },
+    {
+      "topic": "1865年南卡羅來納州首府哥倫比亞大火責任歸屬",
+      "accounts": [
+        "部分邦聯支持者及引用第15軍軍長霍華德（O. O. Howard）1867年談話之資料指控聯邦軍蓄意縱火焚城。",
+        "雪曼在官方報告中歸咎邦聯中將韋德·漢普頓（Wade Hampton）下令焚燒街上棉花（且雪曼於回憶錄自承刻意點名漢普頓以動搖南軍士氣），主張聯邦軍並未蓄意燒城；歷史學家 James M. McPherson 總結指出各方均負有不同程度責任，多數聯邦士兵（含雪曼本人）當夜實際曾參與救火。"
+      ],
+      "source_id": "S2"
+    },
+    {
+      "topic": "種族觀點演變與《第15號特別戰地命令》評價",
+      "accounts": [
+        "內戰期間雪曼拒絕在麾下編組黑人部隊，戰前亦曾對南方農業與奴隸制度表露同情，並於1864年底反對以解放奴隸名義耽擱軍事進程，部分廢奴主義者及共和黨人批評其對非裔存有偏見。",
+        "然而1865年1月雪曼在薩凡納與20位黑人領袖會談後頒布《第15號特別戰地命令》，劃撥土地安置約4萬名獲釋奴隸（「四十英畝與一頭騾」之由來，後遭詹森總統撤銷），薩凡納黑人領袖 Garrison Frazier 當時公開讚譽其禮遇態度；1888年晚年雪曼亦撰文呼籲南方保障黑人投票權與公民平權。"
+      ],
+      "source_id": "S2"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q188936 (William Tecumseh Sherman)",
+      "url": "https://www.wikidata.org/wiki/Q188936",
+      "accessed_date": "2026-12-29",
+      "location": "Special:EntityData/Q188936.json: P569 (birth), P570 (death), P27, P241, P410, P69, P39"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: William Tecumseh Sherman",
+      "url": "https://en.wikipedia.org/wiki/William_Tecumseh_Sherman",
+      "accessed_date": "2026-12-29",
+      "location": "Early life; Civil War service; Slavery and emancipation; Strategies (Hard war); Postwar service (Indian Wars; General of the Army); Final years; Historical reputation; Publications"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia: Sherman's March to the Sea",
+      "url": "https://en.wikipedia.org/wiki/Sherman%27s_March_to_the_Sea",
+      "accessed_date": "2026-12-29",
+      "location": "Legacy (Ebenezer Creek; total war vs hard war historiography; sexual assaults and Special Field Orders No. 120)"
+    }
+  ]
+}

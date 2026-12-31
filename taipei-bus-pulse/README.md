@@ -152,11 +152,11 @@ sudo nginx -t && sudo systemctl reload nginx
 
 | 版本 | 資料夾 | 網址 | 內容 |
 |---|---|---|---|
-| 正式版 | `web/` | `taipei-bus-pulse/` | 即時地圖、路線規劃（公車與捷運，最多轉乘兩次，用實測分段車速）、等時圈、歷史統計頁、資料分析頁、常用站牌、到站提醒、異常警示 |
+| 正式版 | `web/` | `taipei-bus-pulse/` | 即時地圖（點地圖選站牌、今天表定和車型、路線健檢連結、捷運站資訊卡）、路線規劃（公車、捷運、輕軌、機場捷運、YouBike，最多轉乘兩次，用實測分段車速，含路線卡片、慢的時候、可及性地圖）、等時圈、歷史統計頁、資料分析頁（含路線健檢、班距、等車）、常用站牌、到站提醒、異常警示 |
 | 測試版 | `web-beta/` | `taipei-bus-pulse-beta/` | 目前和正式版相同 |
 | 伽瑪版 | `web-gamma/` | `taipei-bus-pulse-gamma/` | 新功能先在這裡試 |
 
-2026-12-17 把原本測試版的內容搬進正式版、伽瑪版的內容搬進測試版；2026-12-23 再把測試版（新版面、資料分析頁、等時圈、分段車速、常用站牌、到站提醒、異常警示）搬進正式版，正式版和測試版只差標題上的「測試版」字樣，資料分析頁也讀同一份 `web-gamma/analysis/`。三份檔案只差標題上的「測試版／伽瑪版」字樣（`tests/test_build_pages.py` 會檢查測試版和伽瑪版一致）。三個版本都發布同一份統計資料（`web-beta/stats-data/` 的樣本和 GitHub Actions 的自動取樣）；測試版和伽瑪版的資料分析頁都讀 `web-gamma/analysis/`（由 `.github/workflows/tbp-analysis.yml` 產生）。`scripts/build_mrt.py` 會同時寫入三份的 `mrt-trtc.json`。常用站牌和到站提醒存在瀏覽器裡，三個版本共用同一份。下面兩節記錄的是各功能當初在測試版、伽瑪版加入時的說明。
+2026-12-17 把原本測試版的內容搬進正式版、伽瑪版的內容搬進測試版；2026-12-23 再把測試版（新版面、資料分析頁、等時圈、分段車速、常用站牌、到站提醒、異常警示）搬進正式版，正式版和測試版只差標題上的「測試版」字樣，資料分析頁也讀同一份 `web-gamma/analysis/`。2026-12-24 把測試版的資料分析頁新增部分和路線規劃搬進正式版，2026-12-26 再把地圖頁那批（點地圖選站牌、今天表定和車型、捷運站資訊卡和站名搜尋、路線名稱下的路線健檢連結）搬進正式版，正式版和測試版又只差標題上的「測試版」字樣（`tests/test_build_pages.py` 會檢查）。三份檔案只差標題上的「測試版／伽瑪版」字樣（`tests/test_build_pages.py` 會檢查測試版和伽瑪版一致）。三個版本都發布同一份統計資料（`web-beta/stats-data/` 的樣本和 GitHub Actions 的自動取樣）；測試版和伽瑪版的資料分析頁都讀 `web-gamma/analysis/`（由 `.github/workflows/tbp-analysis.yml` 產生）。`scripts/build_mrt.py` 會同時寫入三份的 `mrt-trtc.json`。常用站牌和到站提醒存在瀏覽器裡，三個版本共用同一份。下面兩節記錄的是各功能當初在測試版、伽瑪版加入時的說明。
 
 ### 測試版與歷史統計頁（`web-beta/`）
 
@@ -210,7 +210,7 @@ gh api -X POST repos/kio0420/kioo/actions/workflows/tbp-sample.yml/dispatches -f
 - **原始資料不進 repo**：每段收集結果存成 workflow artifact（`tbp-raw-<日期>-<時段>`，保留 6 天）；整理後只留統計需要的表（`bus_positions`、`fetch_log`、衍生表、最新一份站牌路線）存成 `tbp-history`（保留 8 天，每天更新），約每個取樣日 100 MB。
 - 匯出的 JSON 存成 `tbp-stats` artifact；`deploy.yml` 部署時會抓最新一份（只認 main 上產生的），通過同樣的檢查後放在網站的 `stats-data/`。repo 裡的樣本（`web-beta/stats-data/`）一律另外發布在 `stats-data-sample/`：統計頁上方可以切換「GitHub 自動取樣」和「手動樣本」（`stats.html?data=sample`），測試版地圖的路線形狀則合併兩份（新的優先）。還沒有自動取樣時兩者相同，不顯示切換。
 - **平日、假日分開**：週一至週五匯出到網站的 `stats-data/`，週六、週日匯出到 `stats-data-weekend/`（`tbp export-stats --days weekday|weekend`；國定假日沒有另外區分）。統計頁上方可以在「平日取樣／假日取樣／手動樣本」之間切換（`?data=weekend`、`?data=sample`）；還沒有平日資料時，預設顯示手動樣本。
-- **全天取樣**：用自己的電腦 24 小時收集（`tbp collect` 不加 `--duration`），再 `compact`、逐日 `derive`、`export-stats --days weekday --out ...`，把匯出的 JSON 放進 `web-beta/stats-data-fullday/` commit。部署時正式版、測試版、伽瑪版都原樣發布在 `stats-data-fullday/`，統計頁多一個「全天取樣」選項（`?data=fullday`），地圖也會用它的路線形狀。目前是 2026-12-17～12-23 的平日（12/22、12/23 完整，12/17、12/21 只有部分時段）。
+- **全天取樣**：用自己的電腦 24 小時收集（`tbp collect` 不加 `--duration`），再 `compact`、逐日 `derive`、`export-stats --days weekday|weekend --out ...`，把平日的 JSON 放進 `web-beta/stats-data-fullday/`、假日的放進 `web-beta/stats-data-fullday-weekend/` commit。部署時正式版、測試版、伽瑪版都原樣發布同名資料夾，統計頁多「全天平日」（`?data=fullday`）和「全天假日」（`?data=fullday-weekend`）兩個選項，地圖也會用它們的路線形狀。目前是 2026-12-17～12-31（平日 10 天，其中 12/31 只到上午；假日 12/26、12/27）。
 - **臺北市車輛偵測器**（`.github/workflows/taipei-vd.yml`）：每次取樣開始時同時啟動，在同樣的時段保存[偵測器每 5 分鐘的車流量](https://data.gov.tw/dataset/128709)（政府資料開放授權條款第 1 版），原檔存成 artifact `taipei-vd-<日期>-<時段>`，保留 90 天。給平行台北校準用，不影響公車取樣，也不上網站。
 - 手動執行：GitHub 上 Actions →「taipei-bus-pulse daily sampling」→ Run workflow。`collect` 立刻收集指定分鐘數；`publish` 立刻重新整理，勾選 `include_today` 可以把今天已收的資料也算進去預覽（這次結果不會存進 `tbp-history`）。
 - 程式在 `scripts/actions_stats.py`（只用標準函式庫，加上 `gh` 與 `tbp`）。
@@ -376,7 +376,7 @@ uv run mypy src
 測試版地圖左上的「路線規劃」可以像 Google 地圖一樣規劃公車行程：起點和終點可以在地圖上點選、用目前位置，或輸入站名（兩城市的站名都會建議）。規劃邏輯在 `web-beta/planner.js`（純函式，`web-beta/planner.test.mjs` 用 `node --test` 測試），畫面在 `web-beta/planner-ui.js`。
 
 - 步行：直線距離 × 1.25，時速 4.8 公里；起訖點 600 公尺內的站牌（各取最近 25 站）才會被考慮。
-- 搭乘：找出同一路線、同一方向上「上車站序小於下車站序」的直達方案，以及轉乘一次（下車站到下一條路線的站牌 250 公尺內，可跨城市）的方案。乘車時間 = 站間直線距離 × 1.2 ÷ 速度 + 每個中間站 20 秒；速度用統計資料目前時段的公車平均時速，沒有就用 18 公里/小時。
+- 搭乘：找出同一路線、同一方向上「上車站序小於下車站序」的直達方案，以及轉乘一次（下車站到下一條路線的站牌 250 公尺內，可跨城市）的方案。乘車時間 = 站間直線距離 × 1.2 ÷ 速度 + 每個中間站 20 秒；速度用統計資料目前時段的公車平均時速，沒有就用 18 公里/小時。2026-12-27 起改成：每個中間站加上該路線實測的停站時間（`analysis/trip-range.json` 的 `dwell`，依平日／假日和取樣時段；沒有資料的用同城市平均，雙北約 40 秒；還沒有這個欄位時仍用 20 秒），國道上「虛擬站不停靠」的站不算停站，也不能上下車；假日缺實測車速的路段改用平日的實測車速，4 公里以上沒有實測的長路段至少以時速 45 公里計。分析頁的 `calib` 是這個模型和實際 GPS 行駛時間的對照：舊的「每站 20 秒」比實際少算約 26–35%，改用實測停站後差 3–8%。另外，雙北公車資料沒有公路客運（例如 1813、9006）和基隆市公車，起訖點在基隆一帶或直線距離 20 公里以上時，結果上方會提醒可能有更快的走法。
 - 候車：前幾名方案會抓即時預估到站（`GetEstimateTime`），有資料時標示「即時」，否則以 6 分鐘預估；轉乘候車一律預估。
 - 排序：總時間（轉乘多算 5 分鐘，所以直達優先），再比步行距離；最多列出 5 個不重複的路線組合。點選方案會把行駛路線（有軌跡時沿道路）、虛線步行和上下車站畫在地圖上。
 

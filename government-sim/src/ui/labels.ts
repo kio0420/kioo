@@ -42,7 +42,13 @@ export function blocName(parties: GameState['parties'], id: PartyId): string {
 export const STAT_NAMES: Record<StatId, string> = {
   trust: '政府信任', economy: '經濟', treasury: '國庫', liberty: '公民自由', stability: '社會穩定', checks: '權力制衡',
 };
-export const POWER_NAMES: Record<PowerId, string> = { north: '北境聯邦', ocean: '大洋聯盟', east: '東陸帝國' };
+const DEFAULT_POWER_NAMES: Record<PowerId, string> = { north: '北境聯邦', ocean: '大洋聯盟', east: '東陸帝國' };
+/** 三大強權的名字。歷史劇本換成當時的國家，換局或讀檔時由 main.ts 呼叫 setPowerNames。 */
+export const POWER_NAMES: Record<PowerId, string> = { ...DEFAULT_POWER_NAMES };
+export const setPowerNames = (names: Record<PowerId, string> | null) => { Object.assign(POWER_NAMES, names ?? DEFAULT_POWER_NAMES); };
+let calendar: { year: number; month: number } | null = null;
+/** 歷史劇本用真實年月顯示月份。 */
+export const setCalendar = (start: { year: number; month: number } | null) => { calendar = start; };
 export const SECTOR_NAMES: Record<SectorId, string> = { farm: '農漁業', factory: '製造業', tech: '科技業', service: '服務業' };
 export const SYSTEM_NAMES: Record<SystemId, string> = {
   cabinet: '內閣制', semi: '半總統制（總理總統制）', presparl: '半總統制（總統議會制）', president: '總統制',
@@ -57,7 +63,7 @@ export const ELECTORAL_NOTES: Record<ElectoralId, string> = {
   sntv: '一區選多人、每人一票，中型政黨有機會。台灣 2008 年以前。',
 };
 export const DLC_NAMES: Record<DlcId, string> = {
-  diplomacy: '外交強化', war: '對外戰爭', arms: '軍備擴張', culture: '國內文化設計工程', rivalry: '政黨對決', intel: '情報及調查局', office: '總統／總理府秘書室',
+  diplomacy: '外交強化', war: '對外戰爭', arms: '軍備擴張', culture: '國內文化設計工程', rivalry: '政黨對決', intel: '情報及調查局', office: '總統／總理府秘書室', local: '地方分權', bank: '央行貨幣', energy: '能源轉型', census: '人口移民', court: '司法憲政', rebels: '內戰和平', develop: '發展型國家', crime: '治安黑金',
 };
 export const TIER_NAMES: Record<Tier, string> = { measure: '行政措施', law: '法案', reform: '重大改革' };
 export const TONE_NAMES: Record<Tone, string> = { support: '支持', wait: '觀望', unhappy: '不滿', angry: '憤怒' };
@@ -67,9 +73,12 @@ export const SOURCE_NAMES: Record<string, string> = {
   drift: '自然回落', 'standing-laws': '施行中的法律', 'law-burden': '法規負擔', livelihood: '民生感受', 'mixed-signals': '政策打架', upkeep: '例行支出', promise: '兌現政見',
   inflation: '物價上漲', deflation: '通貨緊縮', rates: '利率', 'rate-change': '干預央行', gap: '貧富差距', interest: '國債利息', downgrade: '信評降為垃圾級',
   'new-system': '改變政體', system: '政體特性', cohabit: '共治磨擦', mayors: '地方市長', midterm: '地方選舉失利', redraw: '選區重劃', 'region-build': '地方建設', 'region-recruit': '拉攏市長',
-  industry: '產業結構', transition: '產業轉型', 'force-vote': '強行表決',
+  'dlc-merge': '跨部會整併', industry: '產業結構', transition: '產業轉型', 'force-vote': '強行表決',
   press: '媒體風向', 'trade-deal': '貿易協定', tariff: '關稅', 'refugee-workers': '難民投入工作', 'press-interview': '獨家專訪', 'press-adverts': '置入預算', 'press-pressure': '約談媒體', trolls: '網軍', duel: '黨主席選舉', 'override-failed': '覆議失敗',
   'code-money': '印鈔機', 'code-chaos': '亂世', 'code-populism': '民粹時代',
+  'fiscal-imf': '國際貨幣基金紓困', 'fiscal-imf-terms': '紓困條件的撙節', 'fiscal-restructure': '債務重整', 'fiscal-restructure-shut': '重整後借不到錢',
+  'fiscal-privatize': '出售國營事業', 'fiscal-privatize-dividend': '少了國營事業的盈餘', 'fiscal-amnesty': '租稅特赦', 'fiscal-pact': '勞資政社會協議', 'fiscal-pact-terms': '社會協議的成效',
+  'code-repudiate': '賴帳', 'code-oil': '油田', 'code-marshall': '馬歇爾計畫', 'code-helicopter': '直升機撒錢',
 };
 
 /** scene 是手牌用的插圖，名稱見 art.ts 的 SCENES */
@@ -120,6 +129,10 @@ export function leanText(axis: Axis, value: number): string {
 }
 
 export function monthText(month: number): string {
+  if (calendar) {
+    const n = calendar.month - 1 + month - 1;
+    return `${calendar.year + Math.floor(n / 12)} 年 ${(n % 12) + 1} 月`;
+  }
   return `第 ${Math.ceil(month / 12)} 年 ${((month - 1) % 12) + 1} 月`;
 }
 

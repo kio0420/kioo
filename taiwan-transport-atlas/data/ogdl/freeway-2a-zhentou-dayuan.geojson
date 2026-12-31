@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"freeway-2a-zhentou-dayuan","source":"roads.geojson"},"geometry":{"type":"LineString","coordinates":[[121.201989,25.071318],[121.201525,25.071883],[121.201112,25.072826],[121.200967,25.072729],[121.200691,25.07312],[121.200417,25.073257],[121.200177,25.073233],[121.199664,25.072972]]}}]}

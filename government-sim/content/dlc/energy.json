@@ -1,0 +1,853 @@
+[
+  {
+    "id": "dlc-energy-measure-001",
+    "title": "夏季節電獎勵",
+    "category": "environment",
+    "tier": "measure",
+    "description": "用電比去年同月少的家庭，電費打折。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "冷氣調高一度，帳單少一截。",
+      "oppose": "省下來的電，又是國庫在付。"
+    },
+    "scene": "energy",
+    "dlc": "energy",
+    "act": {
+      "powerDemand": -2
+    }
+  },
+  {
+    "id": "dlc-energy-measure-002",
+    "title": "公部門冷氣溫度管制",
+    "category": "environment",
+    "tier": "measure",
+    "description": "政府機關冷氣不低於二十七度，下班一律關燈。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": -1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "公家先做，民間才會跟。",
+      "oppose": "辦公室熱得像蒸籠。"
+    },
+    "scene": "institution",
+    "dlc": "energy",
+    "act": {
+      "powerDemand": -1
+    }
+  },
+  {
+    "id": "dlc-energy-measure-003",
+    "title": "緊急調度民間自備電廠",
+    "category": "economy",
+    "tier": "measure",
+    "description": "請工廠的自備發電機在尖峰時段併網，政府按度數收購。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "撐過這個夏天再說。",
+      "oppose": "買得越急，價格越貴。"
+    },
+    "scene": "energy",
+    "dlc": "energy",
+    "act": {
+      "standby": 5,
+      "energyNeed": "short"
+    }
+  },
+  {
+    "id": "dlc-energy-measure-004",
+    "title": "工業大戶錯峰用電",
+    "category": "economy",
+    "tier": "measure",
+    "description": "用電最多的工廠改到夜間生產，尖峰時段少用電。",
+    "implementationMonths": 0,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "business": -1,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "大家錯開，就不用限電。",
+      "oppose": "夜班多了，工人身體受不了。"
+    },
+    "scene": "labor",
+    "dlc": "energy",
+    "act": {
+      "powerDemand": -3,
+      "energyNeed": "short"
+    }
+  },
+  {
+    "id": "dlc-energy-measure-005",
+    "title": "燃料採購避險",
+    "category": "economy",
+    "tier": "measure",
+    "description": "國營電力公司用長約和期貨鎖住燃料價格。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "價格先鎖住，心裡才有底。",
+      "oppose": "萬一油價跌了，賠的是全民。"
+    },
+    "scene": "trade",
+    "dlc": "energy",
+    "act": {
+      "fuelPrice": -15,
+      "energyNeed": "fuelShock"
+    }
+  },
+  {
+    "id": "dlc-energy-measure-006",
+    "title": "電價凍漲",
+    "category": "economy",
+    "tier": "measure",
+    "description": "這一季電價一律不漲，差額由國庫補。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "至少電費不用再多付。",
+      "oppose": "補貼越多，大家越不省電。"
+    },
+    "scene": "welfare",
+    "dlc": "energy",
+    "act": {
+      "powerSubsidy": 1,
+      "energyNeed": "fuelShock"
+    }
+  },
+  {
+    "id": "dlc-energy-measure-007",
+    "title": "電價合理化",
+    "category": "economy",
+    "tier": "measure",
+    "description": "電價改成反映發電成本，國庫不再補貼。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": -1,
+      "middle": -1,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "用多少付多少，才公平。",
+      "oppose": "薪水沒漲，電費先漲。"
+    },
+    "scene": "tax",
+    "dlc": "energy",
+    "act": {
+      "powerSubsidy": -1,
+      "energyNeed": "subsidy"
+    }
+  },
+  {
+    "id": "dlc-energy-measure-008",
+    "title": "公開即時備轉容量率",
+    "category": "institution",
+    "tier": "measure",
+    "description": "每天在網站公布還剩多少備用電力，讓大家知道什麼時候該省電。",
+    "implementationMonths": 0,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "看到紅燈，大家自動少開一台冷氣。",
+      "oppose": "天天公布，只會讓人緊張。"
+    },
+    "scene": "media",
+    "dlc": "energy",
+    "act": {
+      "powerDemand": -1
+    }
+  },
+  {
+    "id": "dlc-energy-law-001",
+    "title": "再生能源發展條例",
+    "category": "environment",
+    "tier": "law",
+    "description": "太陽能與風力發的電，由電力公司用保證價格收購二十年。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "屋頂和海上都可以發電。",
+      "oppose": "保證價格，最後還是電費買單。"
+    },
+    "scene": "environment",
+    "dlc": "energy",
+    "act": {
+      "energyFlag": "feedin"
+    }
+  },
+  {
+    "id": "dlc-energy-law-002",
+    "title": "碳費徵收",
+    "category": "environment",
+    "tier": "law",
+    "description": "每排一噸碳要付費，燃煤電廠付得最多，收入撥給國庫。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": 2,
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": 2,
+      "business": -2,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "誰排碳誰付錢。",
+      "oppose": "電價和物價一起漲。"
+    },
+    "scene": "tax",
+    "dlc": "energy",
+    "act": {
+      "energyFlag": "carbonTax"
+    }
+  },
+  {
+    "id": "dlc-energy-law-003",
+    "title": "能源效率標準",
+    "category": "environment",
+    "tier": "law",
+    "description": "冷氣、冰箱與工廠馬達都要達到效率標準，舊的分年淘汰。",
+    "implementationMonths": 3,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "middle": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "一樣涼，電費少三成。",
+      "oppose": "換一台新冷氣要好幾萬。"
+    },
+    "scene": "environment",
+    "dlc": "energy",
+    "act": {
+      "energyFlag": "efficiency"
+    }
+  },
+  {
+    "id": "dlc-energy-law-004",
+    "title": "核子安全管制條例",
+    "category": "institution",
+    "tier": "law",
+    "description": "成立獨立的核安委員會，可以下令電廠停機檢查，新的核電廠審查更久。",
+    "implementationMonths": 3,
+    "effects": {
+      "checks": 1,
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "middle": 1,
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有人盯著，才能放心。",
+      "oppose": "審查拖越久，電廠越晚完工。"
+    },
+    "scene": "court",
+    "dlc": "energy",
+    "act": {
+      "energyFlag": "safety",
+      "energyNeed": "nuclear"
+    }
+  },
+  {
+    "id": "dlc-energy-law-005",
+    "title": "強韌電網計畫",
+    "category": "environment",
+    "tier": "law",
+    "description": "加裝儲能電池、分散變電所，一個地方出事不會整片停電。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不要再一個開關讓全國停電。",
+      "oppose": "花大錢買電池，平常根本用不到。"
+    },
+    "scene": "energy",
+    "dlc": "energy",
+    "act": {
+      "energyFlag": "grid"
+    }
+  },
+  {
+    "id": "dlc-energy-law-006",
+    "title": "電業法修正",
+    "category": "economy",
+    "tier": "law",
+    "description": "開放民間蓋電廠與賣電，國營電力公司只管電網。",
+    "implementationMonths": 4,
+    "effects": {
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "labor": -2,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有競爭，電廠蓋得比較快。",
+      "oppose": "民營電廠只挑賺錢的時段發電。"
+    },
+    "scene": "economy",
+    "dlc": "energy",
+    "act": {
+      "energyFlag": "market"
+    }
+  },
+  {
+    "id": "dlc-energy-law-007",
+    "title": "燃料安全存量條例",
+    "category": "defense",
+    "tier": "law",
+    "description": "天然氣與燃煤至少要存三十天，遇到斷供或封鎖也撐得住。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -1,
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "倉庫滿，晚上才睡得著。",
+      "oppose": "儲槽和碼頭都要錢。"
+    },
+    "scene": "defense",
+    "dlc": "energy",
+    "act": {
+      "energyFlag": "stockpile"
+    }
+  },
+  {
+    "id": "dlc-energy-law-008",
+    "title": "非核家園推動法",
+    "category": "environment",
+    "tier": "law",
+    "description": "核電廠到期不延役，新的核電廠一律不准蓋。",
+    "implementationMonths": 3,
+    "effects": {
+      "stability": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 2,
+      "business": -2,
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "核廢料不要留給下一代。",
+      "oppose": "少了核電，缺的電從哪裡來？"
+    },
+    "scene": "environment",
+    "dlc": "energy",
+    "act": {
+      "energyFlag": "phaseout",
+      "energyNeed": "nuclear"
+    }
+  },
+  {
+    "id": "dlc-energy-law-009",
+    "title": "燃煤電廠空污改善",
+    "category": "health",
+    "tier": "law",
+    "description": "燃煤電廠加裝脫硫脫硝設備，空污季節降載。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 2,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "孩子終於可以在操場跑步。",
+      "oppose": "設備一裝，電價又要漲。"
+    },
+    "scene": "health",
+    "dlc": "energy",
+    "act": {
+      "energyFlag": "scrubber",
+      "energyNeed": "coal"
+    }
+  },
+  {
+    "id": "dlc-energy-law-010",
+    "title": "離岸風電招標",
+    "category": "environment",
+    "tier": "law",
+    "description": "把外海劃成風場，開放廠商投標興建風力發電。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "rural": -1,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "海上的風，不用錢。",
+      "oppose": "漁民的漁場被拿走了。"
+    },
+    "scene": "environment",
+    "dlc": "energy",
+    "act": {
+      "buildPlant": "renew"
+    }
+  },
+  {
+    "id": "dlc-energy-law-011",
+    "title": "天然氣接收站",
+    "category": "economy",
+    "tier": "law",
+    "description": "在港口蓋天然氣接收站和燃氣機組，取代一部分燃煤。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "比燒煤乾淨多了。",
+      "oppose": "接收站一蓋，藻礁就沒了。"
+    },
+    "scene": "energy",
+    "dlc": "energy",
+    "act": {
+      "buildPlant": "gas"
+    }
+  },
+  {
+    "id": "dlc-energy-law-012",
+    "title": "氣候變遷因應法",
+    "category": "environment",
+    "tier": "law",
+    "description": "把減碳目標寫進法律：五年內碳排放減兩成，每年向國會報告。",
+    "implementationMonths": 4,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": 2,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "寫進法律，就不能說說而已。",
+      "oppose": "目標訂了，產業跟不上。"
+    },
+    "scene": "environment",
+    "dlc": "energy",
+    "act": {
+      "energyFlag": "climate"
+    }
+  },
+  {
+    "id": "dlc-energy-law-013",
+    "title": "屋頂型太陽能推廣",
+    "category": "environment",
+    "tier": "law",
+    "description": "公有建築與農舍屋頂裝太陽能板，政府補助一半。",
+    "implementationMonths": 3,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": 1,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "屋頂也能賺錢。",
+      "oppose": "補助一停，就沒人裝了。"
+    },
+    "scene": "energy",
+    "dlc": "energy",
+    "act": {
+      "buildPlant": "renew"
+    }
+  },
+  {
+    "id": "dlc-energy-reform-001",
+    "title": "核電廠新建計畫",
+    "category": "economy",
+    "tier": "reform",
+    "description": "蓋一座新的核電廠，八年後完工，供應全國一成多的電。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": -2,
+      "business": 2,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "穩定、便宜、不排碳。",
+      "oppose": "蓋在誰家旁邊？"
+    },
+    "scene": "energy",
+    "dlc": "energy",
+    "act": {
+      "buildPlant": "nuclear",
+      "energyNeed": "nuclearOk"
+    }
+  },
+  {
+    "id": "dlc-energy-reform-002",
+    "title": "抽蓄水力與大壩",
+    "category": "environment",
+    "tier": "reform",
+    "description": "在山區蓋水庫與抽蓄電廠，白天發電、晚上抽水。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": -2,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "山上的水，可以存起來發電。",
+      "oppose": "整個村子都要搬走。"
+    },
+    "scene": "environment",
+    "dlc": "energy",
+    "act": {
+      "buildPlant": "hydro"
+    }
+  },
+  {
+    "id": "dlc-energy-reform-003",
+    "title": "燃煤電廠全面除役",
+    "category": "environment",
+    "tier": "reform",
+    "description": "分批關掉四成的燃煤機組，改用其他電源補上。",
+    "implementationMonths": 6,
+    "effects": {
+      "stability": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": 3,
+      "labor": -2,
+      "business": -2,
+      "rural": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "天空終於藍了。",
+      "oppose": "缺電的時候，誰負責？"
+    },
+    "scene": "environment",
+    "dlc": "energy",
+    "act": {
+      "retirePlant": "coal",
+      "energyNeed": "coal"
+    }
+  },
+  {
+    "id": "dlc-energy-reform-004",
+    "title": "國家能源轉型方案",
+    "category": "environment",
+    "tier": "reform",
+    "description": "電力公司之後追加的機組一律是再生能源，工期也縮短。",
+    "implementationMonths": 8,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 1
+    },
+    "reactions": {
+      "youth": 2,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "十年後，電從太陽和風來。",
+      "oppose": "太陽下山以後呢？"
+    },
+    "scene": "environment",
+    "dlc": "energy",
+    "act": {
+      "energyFlag": "transition"
+    }
+  },
+  {
+    "id": "dlc-energy-reform-005",
+    "title": "電價全面市場化",
+    "category": "economy",
+    "tier": "reform",
+    "description": "電價補貼全部取消，電價隨燃料價格每季調整。",
+    "implementationMonths": 6,
+    "effects": {
+      "treasury": 3,
+      "stability": -2
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 2,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": -2,
+      "middle": -2,
+      "business": 2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國庫終於不用再填電費的洞。",
+      "oppose": "一個月電費漲一成，誰受得了？"
+    },
+    "scene": "tax",
+    "dlc": "energy",
+    "act": {
+      "powerSubsidy": -2,
+      "energyNeed": "subsidy"
+    }
+  }
+]

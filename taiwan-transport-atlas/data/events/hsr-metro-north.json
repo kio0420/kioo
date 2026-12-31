@@ -1,0 +1,661 @@
+[
+  {
+    "id": "hsr-nangang-taipei",
+    "mode": "hsr",
+    "line_id": "hsr",
+    "names": [
+      {"from": "2016", "to": null, "name": "台灣高鐵", "source_ids": ["S0702", "S0708"]}
+    ],
+    "geometry_ref": "ogdl/hsr-nangang-taipei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000 高速鐵路圖層）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": null, "precision": "approx", "source_ids": []},
+      {"type": "opened", "date": "2016-07-01", "precision": "day", "source_ids": ["S0708", "S0702"], "note": "南港站啟用日；S0702 只寫到7月。"}
+    ],
+    "dossier_id": "D021"
+  },
+  {
+    "id": "hsr-taipei-banqiao",
+    "mode": "hsr",
+    "line_id": "hsr",
+    "names": [
+      {"from": "2007", "to": null, "name": "台灣高鐵", "source_ids": ["S0702", "S0703"]}
+    ],
+    "geometry_ref": "ogdl/hsr-taipei-banqiao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000 高速鐵路圖層）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": null, "precision": "approx", "source_ids": []},
+      {"type": "opened", "date": "2007-03-02", "precision": "day", "source_ids": ["S0703", "S0702"], "note": "晚於板橋—左營。S0702 只寫到3月。"}
+    ],
+    "dossier_id": "D021"
+  },
+  {
+    "id": "hsr-banqiao-zuoying",
+    "mode": "hsr",
+    "line_id": "hsr",
+    "names": [
+      {"from": "2007", "to": null, "name": "台灣高鐵", "source_ids": ["S0702", "S0703"]}
+    ],
+    "geometry_ref": "ogdl/hsr-banqiao-zuoying.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000 高速鐵路圖層）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2000", "precision": "year", "source_ids": ["S0706"], "note": "89年3月；為高鐵工程整體動工，非本段專屬。"},
+      {
+        "type": "opened",
+        "date": "2007-01-05",
+        "precision": "day",
+        "source_ids": ["S0703", "S0708", "S0702"],
+        "related_dates": [
+          {"label": "全線正式通車營運（台北至左營）", "date": "2007-03-02", "precision": "day", "source_ids": ["S0703"]}
+        ],
+        "note": "S0703 稱「通車日（試營運）」，S0708 稱「正式營運通車」，日期相同。苗栗、彰化、雲林站為增設車站，不另切（D14）。"
+      }
+    ],
+    "dossier_id": "D021"
+  },
+  {
+    "id": "trtc-br-dongwuyuan-zhongshanguozhong",
+    "mode": "metro",
+    "line_id": "trtc-br",
+    "names": [
+      {"from": "1996", "to": "2009", "name": "木柵線", "source_ids": ["S0701"]},
+      {"from": "2009", "to": null, "name": "文湖線", "source_ids": ["S0705"]}
+    ],
+    "geometry_ref": "ogdl/trtc-br-dongwuyuan-zhongshanguozhong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1988", "precision": "year", "source_ids": ["S0704", "S0705"]},
+      {"type": "opened", "date": "1996-03-28", "precision": "day", "source_ids": ["S0701", "S0705"], "note": "S0705 只寫到3月。"}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-br-zhongshanguozhong-nangangzhanlanguan",
+    "mode": "metro",
+    "line_id": "trtc-br",
+    "names": [
+      {"from": "2009", "to": null, "name": "內湖線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-br-zhongshanguozhong-nangangzhanlanguan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2002-05-23", "precision": "day", "source_ids": ["S0713"], "note": "大直段 CB420 區段標開工典禮；更早另有遷建營舍等配合工程。"},
+      {"type": "opened", "date": "2009-07-04", "precision": "day", "source_ids": ["S0701", "S0705"], "note": "S0705 只寫到7月。"}
+    ],
+    "dossier_id": "D023"
+  },
+  {
+    "id": "trtc-r-danshui-zhongshan",
+    "mode": "metro",
+    "line_id": "trtc-r",
+    "names": [
+      {"from": "1997", "to": null, "name": "淡水線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-r-danshui-zhongshan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1988", "precision": "year", "source_ids": ["S0704", "S0705", "S0724"]},
+      {
+        "type": "opened",
+        "date": "1997-03-28",
+        "precision": "day",
+        "source_ids": ["S0701", "S0724"],
+        "related_dates": [
+          {"label": "正式收費營運", "date": "1997-04-11", "precision": "day", "source_ids": ["S0724"]}
+        ],
+        "note": "先開放試乘兩週。"
+      }
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-r-zhongshan-taibeichezhan",
+    "mode": "metro",
+    "line_id": "trtc-r",
+    "names": [
+      {"from": "1997", "to": null, "name": "淡水線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-r-zhongshan-taibeichezhan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1988", "precision": "year", "source_ids": ["S0704"]},
+      {"type": "opened", "date": "1997-12-25", "precision": "day", "source_ids": ["S0701", "S0705"], "note": "S0705 只寫到12月。"}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-r-taibeichezhan-zhongzhengjiniantang",
+    "mode": "metro",
+    "line_id": "trtc-r",
+    "names": [
+      {"from": "1998", "to": null, "name": "淡水線", "source_ids": ["S0704"]}
+    ],
+    "geometry_ref": "ogdl/trtc-r-taibeichezhan-zhongzhengjiniantang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1988", "precision": "year", "source_ids": ["S0704"]},
+      {"type": "opened", "date": "1998-12-24", "precision": "day", "source_ids": ["S0701"], "note": "S0701 寫「中和線及新店線北段(臺北車站-古亭站)」；本段即其中臺北車站—中正紀念堂。S0704 稱淡水線為淡水站至中正紀念堂站。"}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-r-zhongzhengjiniantang-xiangshan",
+    "mode": "metro",
+    "line_id": "trtc-r",
+    "names": [
+      {"from": "2013", "to": null, "name": "信義線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-r-zhongzhengjiniantang-xiangshan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2002-11-01", "precision": "day", "source_ids": ["S0712"], "note": "世貿中心站主體工程（CR283標）開工；CR580A 區段標 2005-04-01 開工。"},
+      {"type": "opened", "date": "2013-11-24", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D023"
+  },
+  {
+    "id": "trtc-r-xiangshan-guangcifengtiangong",
+    "mode": "metro",
+    "line_id": "trtc-r",
+    "names": [
+      {"from": "2026", "to": null, "name": "信義線東延段", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-r-xiangshan-guangcifengtiangong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2016", "precision": "year", "source_ids": ["S0729"], "note": "105年10月。"},
+      {"type": "opened", "date": "2026-08-30", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D023"
+  },
+  {
+    "id": "trtc-xbt-beitou-xinbeitou",
+    "mode": "metro",
+    "line_id": "trtc-xbt",
+    "names": [
+      {"from": "1997", "to": null, "name": "新北投支線", "source_ids": ["S0724"]}
+    ],
+    "geometry_ref": "ogdl/trtc-xbt-beitou-xinbeitou.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1988", "precision": "year", "source_ids": ["S0724"], "note": "民國77年12月開工典禮。"},
+      {"type": "opened", "date": "1997-03-28", "precision": "day", "source_ids": ["S0724"]}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-g-zhongzhengjiniantang-guting",
+    "mode": "metro",
+    "line_id": "trtc-g",
+    "names": [
+      {"from": "1998", "to": null, "name": "新店線", "source_ids": ["S0701", "S0704"]}
+    ],
+    "geometry_ref": "ogdl/trtc-g-zhongzhengjiniantang-guting.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1991", "precision": "year", "source_ids": ["S0704"]},
+      {"type": "opened", "date": "1998-12-24", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-g-guting-xindian",
+    "mode": "metro",
+    "line_id": "trtc-g",
+    "names": [
+      {"from": "1999", "to": null, "name": "新店線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-g-guting-xindian.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1991", "precision": "year", "source_ids": ["S0704"]},
+      {"type": "opened", "date": "1999-11-11", "precision": "day", "source_ids": ["S0701", "S0705"], "note": "S0705 只寫到11月。"}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-g-ximen-zhongzhengjiniantang",
+    "mode": "metro",
+    "line_id": "trtc-g",
+    "names": [
+      {"from": "2000", "to": null, "name": "小南門線", "source_ids": ["S0701", "S0704"]}
+    ],
+    "geometry_ref": "ogdl/trtc-g-ximen-zhongzhengjiniantang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1990", "precision": "year", "source_ids": ["S0704"], "note": "依「南港線(含維修線)」工期；小南門線原為維修線。"},
+      {"type": "opened", "date": "2000-08-31", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-g-ximen-songshan",
+    "mode": "metro",
+    "line_id": "trtc-g",
+    "names": [
+      {"from": "2014", "to": null, "name": "松山線", "source_ids": ["S0701", "S0714"]}
+    ],
+    "geometry_ref": "ogdl/trtc-g-ximen-songshan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2006-08-15", "precision": "day", "source_ids": ["S0714", "S0712"]},
+      {"type": "opened", "date": "2014-11-15", "precision": "day", "source_ids": ["S0701", "S0714"]}
+    ],
+    "dossier_id": "D023"
+  },
+  {
+    "id": "trtc-xbl-qizhang-xiaobitan",
+    "mode": "metro",
+    "line_id": "trtc-xbl",
+    "names": [
+      {"from": "2004", "to": null, "name": "小碧潭支線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-xbl-qizhang-xiaobitan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": null, "precision": "approx", "source_ids": []},
+      {"type": "opened", "date": "2004-09-29", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-o-guting-nanshijiao",
+    "mode": "metro",
+    "line_id": "trtc-o",
+    "names": [
+      {"from": "1998", "to": null, "name": "中和線", "source_ids": ["S0701", "S0704"]}
+    ],
+    "geometry_ref": "ogdl/trtc-o-guting-nanshijiao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1992", "precision": "year", "source_ids": ["S0704"]},
+      {"type": "opened", "date": "1998-12-24", "precision": "day", "source_ids": ["S0701", "S0705"], "note": "S0705 只寫到12月。"}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-o-zhongxiaoxinsheng-luzhou",
+    "mode": "metro",
+    "line_id": "trtc-o",
+    "names": [
+      {"from": "2010", "to": null, "name": "蘆洲線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-o-zhongxiaoxinsheng-luzhou.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2002", "precision": "year", "source_ids": ["S0712"], "note": "忠孝新生—大橋頭各區段標 2002 年 6 至 8 月開工；蘆洲支線本身的開工日未查到。"},
+      {"type": "opened", "date": "2010-11-03", "precision": "day", "source_ids": ["S0701", "S0712"]}
+    ],
+    "dossier_id": "D023"
+  },
+  {
+    "id": "trtc-o-daqiaotou-fuda",
+    "mode": "metro",
+    "line_id": "trtc-o",
+    "names": [
+      {"from": "2012", "to": null, "name": "新莊線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-o-daqiaotou-fuda.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2001-08-17", "precision": "day", "source_ids": ["S0712"], "note": "三重—新莊 CK570D 區段標開工。"},
+      {"type": "opened", "date": "2012-01-05", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D023"
+  },
+  {
+    "id": "trtc-o-zhongxiaoxinsheng-guting",
+    "mode": "metro",
+    "line_id": "trtc-o",
+    "names": [
+      {"from": "2012", "to": null, "name": "新莊線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-o-zhongxiaoxinsheng-guting.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2003-07-01", "precision": "day", "source_ids": ["S0712"], "note": "東門站及其至中正紀念堂、古亭站間隧道 CK570H 開工。"},
+      {"type": "opened", "date": "2012-09-30", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D023"
+  },
+  {
+    "id": "trtc-o-fuda-huilong",
+    "mode": "metro",
+    "line_id": "trtc-o",
+    "names": [
+      {"from": "2013", "to": null, "name": "新莊線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-o-fuda-huilong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2001-09-20", "precision": "day", "source_ids": ["S0712"], "note": "新莊—迴龍 CK570E 區段標開工。"},
+      {"type": "opened", "date": "2013-06-29", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D023"
+  },
+  {
+    "id": "trtc-bl-longshansi-shizhengfu",
+    "mode": "metro",
+    "line_id": "trtc-bl",
+    "names": [
+      {"from": "1999", "to": null, "name": "板南線", "source_ids": ["S0705"]}
+    ],
+    "geometry_ref": "ogdl/trtc-bl-longshansi-shizhengfu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1990", "precision": "year", "source_ids": ["S0704"], "note": "南港線工期起年；西門—龍山寺屬板橋線（1992起）。"},
+      {"type": "opened", "date": "1999-12-24", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-bl-xinpu-longshansi",
+    "mode": "metro",
+    "line_id": "trtc-bl",
+    "names": [
+      {"from": "2000", "to": null, "name": "板橋線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-bl-xinpu-longshansi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1992", "precision": "year", "source_ids": ["S0704"]},
+      {"type": "opened", "date": "2000-08-31", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-bl-xinpu-yongning",
+    "mode": "metro",
+    "line_id": "trtc-bl",
+    "names": [
+      {"from": "2006", "to": null, "name": "板橋線第2階段及土城線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-bl-xinpu-yongning.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1992", "precision": "year", "source_ids": ["S0704"], "note": "板橋線工期起年；土城線板橋—亞東醫院 CD550 標 1999-07-31 開工（S0713）。"},
+      {"type": "opened", "date": "2006-05-31", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-bl-shizhengfu-kunyang",
+    "mode": "metro",
+    "line_id": "trtc-bl",
+    "names": [
+      {"from": "2000", "to": null, "name": "南港線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-bl-shizhengfu-kunyang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1990", "precision": "year", "source_ids": ["S0704"]},
+      {"type": "opened", "date": "2000-12-30", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D022"
+  },
+  {
+    "id": "trtc-bl-kunyang-nangang",
+    "mode": "metro",
+    "line_id": "trtc-bl",
+    "names": [
+      {"from": "2008", "to": null, "name": "南港線東延段", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-bl-kunyang-nangang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2003-12-05", "precision": "day", "source_ids": ["S0712"]},
+      {"type": "opened", "date": "2008-12-25", "precision": "day", "source_ids": ["S0701", "S0712", "S0704"]}
+    ],
+    "dossier_id": "D023"
+  },
+  {
+    "id": "trtc-bl-nangang-nangangzhanlanguan",
+    "mode": "metro",
+    "line_id": "trtc-bl",
+    "names": [
+      {"from": "2011", "to": null, "name": "南港線東延段", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-bl-nangang-nangangzhanlanguan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2004-10-12", "precision": "day", "source_ids": ["S0712"], "note": "CE730B 區段標開工。"},
+      {"type": "opened", "date": "2011-02-27", "precision": "day", "source_ids": ["S0701", "S0712"]}
+    ],
+    "dossier_id": "D023"
+  },
+  {
+    "id": "trtc-bl-yongning-dingpu",
+    "mode": "metro",
+    "line_id": "trtc-bl",
+    "names": [
+      {"from": "2015", "to": null, "name": "板南線", "source_ids": ["S0701"]}
+    ],
+    "geometry_ref": "ogdl/trtc-bl-yongning-dingpu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2009-12-31", "precision": "day", "source_ids": ["S0712"], "note": "CD552 區段標開工。"},
+      {"type": "opened", "date": "2015-07-06", "precision": "day", "source_ids": ["S0701"]}
+    ],
+    "dossier_id": "D023"
+  },
+  {
+    "id": "ntmc-y-dapinglin-xinbeichanyeyuanqu",
+    "mode": "metro",
+    "line_id": "ntmc-y",
+    "names": [
+      {"from": "2020", "to": null, "name": "環狀線", "source_ids": ["S0701", "S0720"]}
+    ],
+    "geometry_ref": "ogdl/ntmc-y-dapinglin-xinbeichanyeyuanqu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2010-01-25", "precision": "day", "source_ids": ["S0712"], "note": "大坪林站 CF641 標開工；先期工程 2009-12-18 開工。"},
+      {
+        "type": "opened",
+        "date": "2020-01-19",
+        "precision": "day",
+        "source_ids": ["S0720"],
+        "related_dates": [
+          {"label": "通車（臺北捷運大事紀）", "date": "2020-01-31", "precision": "day", "source_ids": ["S0701"]}
+        ],
+        "note": "免費試乘首日（D5）。"
+      }
+    ],
+    "dossier_id": "D024"
+  },
+  {
+    "id": "ntmc-lb-dingpu-yingtaofude",
+    "mode": "metro",
+    "line_id": "ntmc-lb",
+    "names": [
+      {"from": "2026", "to": null, "name": "三鶯線", "source_ids": ["S0715", "S0725"]}
+    ],
+    "geometry_ref": "ogdl/ntmc-lb-dingpu-yingtaofude.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2016-07-21",
+        "precision": "day",
+        "source_ids": ["S0715", "S0717"],
+        "related_dates": [
+          {"label": "先期工程開工", "date": "2014-10-28", "precision": "day", "source_ids": ["S0715"]}
+        ],
+        "note": "採主體工程開工日。"
+      },
+      {"type": "opened", "date": "2026-06-30", "precision": "day", "source_ids": ["S0718", "S0715", "S0725"]}
+    ],
+    "dossier_id": "D024"
+  },
+  {
+    "id": "tymc-a-taibeichezhan-huanbei",
+    "mode": "metro",
+    "line_id": "tymc-a",
+    "names": [
+      {"from": "2017", "to": null, "name": "機場捷運", "source_ids": ["S0709", "S0710"]}
+    ],
+    "geometry_ref": "ogdl/tymc-a-taibeichezhan-huanbei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2006", "precision": "year", "source_ids": ["S0710"]},
+      {
+        "type": "opened",
+        "date": "2017-02-02",
+        "precision": "day",
+        "source_ids": ["S0709"],
+        "related_dates": [
+          {"label": "正式通車營運", "date": "2017-03-02", "precision": "day", "source_ids": ["S0709", "S0710", "S0723"]}
+        ],
+        "note": "試營運首日（D5）。"
+      }
+    ],
+    "dossier_id": "D025"
+  },
+  {
+    "id": "tymc-a-huanbei-laojiexi",
+    "mode": "metro",
+    "line_id": "tymc-a",
+    "names": [
+      {"from": "2023", "to": null, "name": "機場捷運延伸線", "source_ids": ["S0723"]}
+    ],
+    "geometry_ref": "ogdl/tymc-a-huanbei-laojiexi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（內政部國土測繪中心捷運圖資）。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2013", "precision": "year", "source_ids": ["S0723"], "note": "A22站102年12月開工。"},
+      {"type": "opened", "date": "2023-07-31", "precision": "day", "source_ids": ["S0709", "S0723"]}
+    ],
+    "dossier_id": "D025"
+  },
+  {
+    "id": "ntmc-v-hongshulin-kanding",
+    "mode": "light_rail",
+    "line_id": "ntmc-v",
+    "names": [
+      {"from": "2018", "to": null, "name": "淡海輕軌綠山線", "source_ids": ["S0721", "S0727"]}
+    ],
+    "geometry_ref": "osm/ntmc-v-hongshulin-kanding.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的現行路線；官方圖資的輕軌不完整。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2014", "precision": "year", "source_ids": ["S0717"], "note": "103年11月主體工程開工。"},
+      {
+        "type": "opened",
+        "date": "2018-12-24",
+        "precision": "day",
+        "source_ids": ["S0721"],
+        "related_dates": [
+          {"label": "通車典禮", "date": "2018-12-23", "precision": "day", "source_ids": ["S0721"]}
+        ],
+        "note": "開放民眾免費搭乘首日（D5）。"
+      }
+    ],
+    "dossier_id": "D024"
+  },
+  {
+    "id": "ntmc-v-binhaishalun-danshuiyurenmatou",
+    "mode": "light_rail",
+    "line_id": "ntmc-v",
+    "names": [
+      {"from": "2020", "to": null, "name": "淡海輕軌藍海線", "source_ids": ["S0722", "S0728"]}
+    ],
+    "geometry_ref": "osm/ntmc-v-binhaishalun-danshuiyurenmatou.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的現行路線；官方圖資的輕軌不完整。",
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "2014", "precision": "year", "source_ids": ["S0717"], "note": "淡海輕軌主體工程（第一期整體）開工。"},
+      {"type": "opened", "date": "2020-11-15", "precision": "day", "source_ids": ["S0728", "S0722"]}
+    ],
+    "dossier_id": "D024"
+  },
+  {
+    "id": "ntmc-k-shuangcheng-shisizhang",
+    "mode": "light_rail",
+    "line_id": "ntmc-k",
+    "names": [
+      {"from": "2023", "to": null, "name": "安坑輕軌", "source_ids": ["S0719", "S0726"]}
+    ],
+    "geometry_ref": "osm/ntmc-k-shuangcheng-shisizhang.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "OpenStreetMap 的現行路線；官方圖資的輕軌不完整。",
+    "gauge_mm": null,
+    "events": [
+      {
+        "type": "construction_start",
+        "date": "2016-04-06",
+        "precision": "day",
+        "source_ids": ["S0716", "S0717"],
+        "related_dates": [
+          {"label": "先期工程開工", "date": "2014-11-07", "precision": "day", "source_ids": ["S0716"]}
+        ],
+        "note": "採主體工程開工日。"
+      },
+      {"type": "opened", "date": "2023-02-10", "precision": "day", "source_ids": ["S0719", "S0716"]}
+    ],
+    "dossier_id": "D024"
+  }
+]

@@ -1,4 +1,4 @@
-import { AXES, calmFactions, CONFIG, createMarket, enactLaw, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, ALL_GROUPS, BLOCS, ELECTORAL_IDS, DLC_IDS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, ISSUE_IDS, LOBBY_IDS, MINISTERS, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS } from '../engine';
+import { AXES, HISTORY, calmFactions, CONFIG, createMarket, enactLaw, politicsExtras, MEDIA, POWERS, SECTORS, SYSTEMS, STORY_IDS, CRISIS_IDS, FACTION_IDS, ALL_GROUPS, BLOCS, ELECTORAL_IDS, DLC_IDS, LEADER_IDS, SCENARIO_IDS, RATE_STANCES, RATINGS, RESCUES, ISSUE_IDS, LOBBY_IDS, MINISTERS, PLATFORM_LIMIT, RIVAL_IDS, STATS, TACTIC_IDS, COLONY_IDS, COLONY_STATUSES } from '../engine';
 import type { GameState, Law, MonthReport } from '../engine';
 import { INCIDENT_BY_ID, POLICY_BY_ID } from './content';
 import { isCustomCard } from './custom';
@@ -34,6 +34,9 @@ function isCampaign(v: unknown): boolean {
 
 const isMarket = (v: unknown) => isDict(v) && isNum(v.inflation) && isNum(v.gap) && RATE_STANCES.some((r) => r === v.rate) && RATINGS.some((r) => r === v.rating);
 
+/** 財政急救的使用紀錄：每一招用過的月份。 */
+const isFiscal = (v: unknown) => isDict(v) && isDict(v.used) && Object.entries(v.used).every(([id, months]) => RESCUES.some((r) => r === id) && listOf(months, isNum));
+
 const isIndustry = (v: unknown) => isDict(v) && isNum(v.months) && [v.mix, v.start].every((x) => isDict(x) && SECTORS.every((s) => isNum(x[s]))) && (v.focus === null || SECTORS.some((s) => s === v.focus));
 
 function isPolitics(v: unknown): boolean {
@@ -51,13 +54,14 @@ function isPolitics(v: unknown): boolean {
     && listOf(v.events, (x) => isDict(x) && ((x.kind === 'scandal' && isMinister(x.minister) && isStr(x.source) && typeof x.grave === 'boolean')
       || (x.kind === 'revolt' && isFaction(x.faction)) || (x.kind === 'protest' && isGroup(x.group)) || (x.kind === 'story' && STORY_IDS.some((s) => s === x.id) && (x.group === undefined || isGroup(x.group)) && (x.minister === undefined || isMinister(x.minister)) && (x.policy === undefined || isStr(x.policy)) && (x.place === undefined || isStr(x.place)))
       || (x.kind === 'dlc' && isStr(x.dlc) && isStr(x.id) && isDlcEvent(x.dlc, x.id) && (x.place === undefined || isStr(x.place)))
+      || (x.kind === 'history' && isStr(x.id) && x.id in HISTORY)
       || (x.kind === 'incident' && INCIDENT_BY_ID.has(String(x.id)))))
     && isDict(v.press) && isDict(v.press.camps) && MEDIA.every((m) => isNum((v.press as { camps: Dict }).camps[m])) && listOf(v.press.worked, isStr) && isNum(v.press.trollHeat)
     && isDict(v.world) && isNum(v.world.meddle) && isDict(v.world.powers) && POWERS.every((id) => { const x = ((v.world as Dict).powers as Dict)[id]; return isDict(x) && isNum(x.relation); })
     && isDict(v.regions) && isDict(v.regions.mood) && isNumbers(v.regions.mood) && isNum(v.regions.lines) && listOf(v.regions.worked, isStr) && isDict(v.regions.mayors) && Object.values(v.regions.mayors).every((m) => m === 'camp' || m === 'rival')
     && SYSTEMS.some((s) => s === v.system) && isNum(v.systemUntil) && typeof v.cohabiting === 'boolean' && isIndustry(v.industry) && (v.boycott === null || isStr(v.boycott))
     && listOf(v.rejected, isStr) && listOf(v.overrides, isStr) && (v.suit === null || isStr(v.suit)) && isDict(v.grievance) && Object.entries(v.grievance).every(([g, n]) => isGroup(g) && isNum(n))
-    && (v.charter === undefined || isCharter(v.charter))
+    && (v.charter === undefined || isCharter(v.charter)) && (v.fiscal === undefined || isFiscal(v.fiscal))
     && (v.party === null || (isDict(v.party) && isGroup(v.party.group))) && listOf(v.bulletins, isNews)
     && isMarket(v.market) && FACTION_IDS.every((id) => isDict(v.factions) && isNum(v.factions[id])) && listOf(v.soothed, isFaction)
     && Object.values(v.dissent).every((x) => isDict(x) && Object.values(x).every(isNum)) && listOf(v.decisions, isStr)
@@ -151,7 +155,7 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && listOf(v.eventModifiers, (x) => isDict(x) && isStr(x.tag) && isNum(x.multiplier) && isNum(x.until))
     && knownIds(v.passedLaws) && knownIds(v.proposals) && isDict(v.cooldown) && Object.values(v.cooldown).every(isNum)
     && isNum(v.lastElection) && (v.electionMonth === null || isNum(v.electionMonth)) && isNum(v.electionPenalty)
-    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'bankrupt' || v.outcome === 'revolution' || v.outcome === 'coup' || v.outcome === 'complete' || v.outcome === 'ousted' || v.outcome === 'surrender')
+    && (v.outcome === null || v.outcome === 'defeat' || v.outcome === 'bankrupt' || v.outcome === 'revolution' || v.outcome === 'coup' || v.outcome === 'complete' || v.outcome === 'ousted' || v.outcome === 'surrender' || v.outcome === 'breakup')
     && listOf(v.history, (x) => isDict(x) && isNum(x.month) && listOf(x.picks, isStr) && isNum(x.support)
       && isDict(x.stats) && Object.values(x.stats).every(isNum) && listOf(x.rejected, isStr) && listOf(x.decisions, isStr)
       && listOf(x.news, isNews) && (x.election === undefined || (isDict(x.election) && typeof x.election.won === 'boolean' && isNum(x.election.share))))
@@ -159,7 +163,10 @@ function isState(v: unknown, known: ReadonlySet<string>): v is GameState {
     && (v.politics === null || isPolitics(v.politics))
     && (v.influence === undefined || (isDict(v.influence) && STATS.every((s) => isDict((v.influence as Dict)[s]) && isNumbers((v.influence as Dict)[s]))))
     && (v.leader === undefined || LEADER_IDS.some((id) => id === v.leader)) && (v.blind === undefined || typeof v.blind === 'boolean')
-    && (v.scenario === undefined || (isDict(v.scenario) && isScenario(v.scenario.id) && (v.scenario.done === null || typeof v.scenario.done === 'boolean')))
+    && (v.scenario === undefined || (isDict(v.scenario) && isScenario(v.scenario.id) && (v.scenario.done === null || typeof v.scenario.done === 'boolean')
+      && (v.scenario.fired === undefined || listOf(v.scenario.fired, isStr)) && (v.scenario.flags === undefined || listOf(v.scenario.flags, isStr))
+      && (v.scenario.colonies === undefined || listOf(v.scenario.colonies, (c) => isDict(c) && COLONY_IDS.includes(c.id as string) && isNum(c.pressure)
+        && COLONY_STATUSES.includes(c.status as never)))))
     && (v.legacy === undefined || (isDict(v.legacy) && isStr(v.legacy.outcome) && isNum(v.legacy.months))) && (v.custom === undefined || listOf(v.custom, isCustomCard))
     && (v.debtMonths === undefined || isNum(v.debtMonths)) && (v.dlc === undefined || listOf(v.dlc, (id) => DLC_IDS.some((d) => d === id))) && (v.cheated === undefined || typeof v.cheated === 'boolean')
     && (v.ext === undefined || isExt(v.ext));
@@ -198,6 +205,58 @@ function isExt(v: unknown): boolean {
     && isDict(c.groups) && Object.values(c.groups).every((x) => isDict(x) && isNum(x.old) && isNum(x.young)) && isDict(c.flags)
     && listOf(c.pushes, (p) => isDict(p) && isNum(p.month) && isNum(p.dir) && isNum(p.force))
     && listOf(c.works, (w) => isDict(w) && isStr(w.id) && isNum(w.start) && isNum(w.due)))) return false;
+  const l = v.local;
+  if (l !== undefined && !(isDict(l) && listOf(l.left, isStr) && isStr(l.party) && [l.unrest, l.seen, l.watched, l.since].every(isNum) && listOf(l.used, isStr) && isDict(l.flags)
+    && listOf(l.regions, (r) => isDict(r) && isStr(r.id) && [r.identity, r.autonomy, r.share, r.demand, r.grievance, r.settled, r.refused, r.takeover, r.swing].every(isNum)
+      && (r.vote === null || isNum(r.vote))))) return false;
+  const k = v.bank;
+  if (k !== undefined && !(isDict(k) && [k.independence, k.reserves, k.printed, k.pipeline, k.pressure, k.pressed, k.hike, k.changed, k.imf, k.hyper, k.hyperLine, k.seen, k.attacked, k.devalued].every(isNum)
+    && ['float', 'peg', 'board', 'union'].includes(k.regime as string) && (k.anchor === null || POWERS.some((p) => p === k.anchor)) && typeof k.controls === 'boolean'
+    && listOf(k.used, isStr) && isDict(k.flags) && (k.governor === null || (isDict(k.governor) && isNum(k.governor.stance) && isNum(k.governor.until))))) return false;
+  const e = v.energy;
+  const PLANT_IDS = ['coal', 'gas', 'nuclear', 'hydro', 'renew'];
+  if (e !== undefined && !(isDict(e) && isDict(e.capacity) && PLANT_IDS.every((p) => isNum((e.capacity as Dict)[p]))
+    && [e.demand, e.subsidy, e.fuel, e.standby, e.short, e.blackouts, e.jumped, e.accident, e.utility, e.low].every(isNum) && POWERS.some((p) => p === e.supplier)
+    && (e.vote === null || e.vote === 'yes' || e.vote === 'no') && isDict(e.until) && isNumbers(e.until) && listOf(e.used, isStr) && isDict(e.flags)
+    && (e.pledge === null || (isDict(e.pledge) && [e.pledge.target, e.pledge.by, e.pledge.from].every(isNum)))
+    && listOf(e.builds, (b) => isDict(b) && PLANT_IDS.includes(b.type as string) && [b.size, b.start, b.due, b.monthly].every(isNum) && isStr(b.place) && typeof b.held === 'boolean'
+      && ['player', 'card', 'utility', 'scenario'].includes(b.by as string)))) return false;
+  const n = v.census;
+  const QUOTA_IDS = ['work', 'skilled', 'guest', 'refugee'];
+  const isCohorts = (x: unknown) => isDict(x) && [x.young, x.working, x.old].every(isNum);
+  if (n !== undefined && !(isDict(n) && isCohorts(n.cohorts) && isDict(n.quotas) && QUOTA_IDS.every((q) => isNum((n.quotas as Dict)[q]))
+    && [n.pop, n.base, n.fertility, n.natural, n.life, n.retire, n.rate, n.benefit, n.fund, n.broke, n.bonus, n.settled, n.guests, n.nativism, n.integration, n.boost, n.carried, n.years, n.seen].every(isNum)
+    && isDict(n.start) && isNum(n.start.old) && isNum(n.start.foreign) && isDict(n.shifted) && isNum(n.shifted.elderly) && isNum(n.shifted.migrant)
+    && (n.party === null || isStr(n.party)) && isDict(n.until) && isNumbers(n.until) && listOf(n.used, isStr) && isDict(n.flags))) return false;
+  const jc = v.court;
+  const BY = ['start', 'loyal', 'respected', 'consensus', 'packed'];
+  const isJustice = (j: unknown) => isDict(j) && [j.seat, j.age, j.term, j.prestige, j.since].every(isNum) && (j.lean === null || isNum(j.lean)) && BY.includes(j.by as string);
+  if (jc !== undefined && !(isDict(jc) && [jc.base, jc.legit, jc.retireAge, jc.defied, jc.packed, jc.struck, jc.upheld].every(isNum) && listOf(jc.bench, isJustice)
+    && (jc.case === null || (isDict(jc.case) && isStr(jc.case.law) && isNum(jc.case.due) && typeof jc.case.landmark === 'boolean' && isNum(jc.case.severity) && isNum(jc.case.refund)))
+    && (jc.ruling === null || (isDict(jc.ruling) && isStr(jc.ruling.law) && [jc.ruling.due, jc.ruling.votes, jc.ruling.of, jc.ruling.refund].every(isNum) && typeof jc.ruling.landmark === 'boolean'))
+    && (jc.last === null || (isDict(jc.last) && isStr(jc.last.id) && isNum(jc.last.month))) && isDict(jc.until) && isNumbers(jc.until) && listOf(jc.used, isStr) && isDict(jc.flags))) return false;
+  const rb = v.rebels;
+  const isPeace = (p: unknown) => isDict(p) && [1, 2, 3, 4].includes(p.stage as number) && isNum(p.since) && isNum(p.due) && (p.vote === null || isNum(p.vote))
+    && (p.route === null || p.route === 'referendum' || p.route === 'congress') && isNum(p.rejected);
+  if (rb !== undefined && !(isDict(rb) && isStr(rb.name) && [rb.strength, rb.grievance, rb.harm, rb.foreign, rb.splinter, rb.casualties].every(isNum)
+    && listOf(rb.fronts, (f) => isDict(f) && isStr(f.id) && isNum(f.control) && isNum(f.since)) && ['free', 'jailed', 'dead'].includes(rb.leader as string)
+    && (rb.peace === null || isPeace(rb.peace)) && (rb.ended === null || isNum(rb.ended)) && (rb.last === null || (isDict(rb.last) && isStr(rb.last.id) && isNum(rb.last.month)))
+    && isDict(rb.until) && isNumbers(rb.until) && listOf(rb.used, isStr) && isDict(rb.flags))) return false;
+  const dv = v.develop;
+  const PLAN_IDS = ['epz', 'park', 'heavy', 'tariff', 'transfer', 'defense'];
+  const SECTOR_IDS = ['farm', 'factory', 'tech', 'service'];
+  if (dv !== undefined && !(isDict(dv) && [dv.next, dv.exposure, dv.crashes, dv.crashed].every(isNum) && typeof dv.hazard === 'boolean' && listOf(dv.trail, isNum)
+    && isDict(dv.done) && isNumbers(dv.done) && Object.keys(dv.done).every((k) => PLAN_IDS.includes(k))
+    && listOf(dv.plans, (p) => isDict(p) && PLAN_IDS.includes(p.type as string) && [p.start, p.due, p.monthly].every(isNum) && SECTOR_IDS.includes(p.sector as string)
+      && ['player', 'card', 'event'].includes(p.by as string) && (p.partner === undefined || POWERS.some((x) => x === p.partner)))
+    && listOf(dv.champions, (c) => isDict(c) && isStr(c.name) && [c.id, c.size, c.debt, c.clout, c.since, c.gave].every(isNum) && SECTOR_IDS.includes(c.sector as string)
+      && typeof c.soe === 'boolean' && typeof c.crony === 'boolean')
+    && isDict(dv.until) && isNumbers(dv.until) && listOf(dv.used, isStr) && isDict(dv.flags))) return false;
+  const cr = v.crime;
+  const CRIME_ACTION_IDS = ['sweep', 'exception', 'lift', 'reform', 'prevent', 'broker', 'cut'];
+  if (cr !== undefined && !(isDict(cr) && [cr.crime, cr.gangs, cr.capacity, cr.integrity, cr.detained, cr.cells, cr.ties, cr.harm].every(isNum)
+    && isDict(cr.influence) && isNumbers(cr.influence) && listOf(cr.captured, isStr) && listOf(cr.brokered, isStr) && (cr.exception === null || isNum(cr.exception))
+    && isDict(cr.until) && isNumbers(cr.until) && listOf(cr.used, (x) => CRIME_ACTION_IDS.includes(x as string)) && isDict(cr.flags))) return false;
   const d = v.diplomacy;
   if (d === undefined) return true;
   const isNeighbor = (x: unknown) => isDict(x) && ['relation', 'opposition', 'fear', 'stability', 'hatred', 'occupied', 'insurgency', 'vote'].every((k) => isNum(x[k]))

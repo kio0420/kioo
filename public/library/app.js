@@ -21,6 +21,18 @@
 
   const byId = new Map(books.map((b) => [b.id, b]));
   const picked = new Set();
+  const STORE = 'kioo-library-burned';
+  const burned = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE) || '[]');
+    if (Array.isArray(saved)) saved.forEach((id) => { if (byId.has(id)) burned.add(id); });
+  } catch { /* 無痕模式或儲存停用時略過 */ }
+  const saveBurned = () => {
+    try {
+      if (burned.size) localStorage.setItem(STORE, JSON.stringify([...burned]));
+      else localStorage.removeItem(STORE);
+    } catch {}
+  };
   const slots = new Map();
   const src = (b) => `books/${b.id}.md`;
   const facts = (b) => `${b.genre}・${b.milestones} 個里程碑・${b.tasks} 項任務`;
@@ -29,49 +41,88 @@
   for (const b of books) {
     const name = el('span', { class: 'name', 'aria-hidden': 'true' }, b.cover.join('\n'));
     name.style.color = b.text;
+    const turn = () => { location.hash = b.id; };
     const pick = el('button', { type: 'button', class: 'pick', 'aria-label': `選取《${b.title}》`, onclick: () => toggle(b.id) });
     const li = el('li', { class: `slot ${b.style}`, 'data-id': b.id },
       el('div', { class: 'stand' },
-        el('button', { type: 'button', class: 'cover', 'aria-label': `翻開《${b.title}》`, onclick: () => { location.hash = b.id; } },
+        el('button', { type: 'button', class: 'cover', 'aria-label': `翻開《${b.title}》`, onclick: turn },
           el('img', { src: `covers/${b.id}.svg`, alt: '', width: 200, height: 290 }), name, el('span', { class: 'ribbon' }))),
       el('div', { class: 'label' },
-        el('strong', null, b.title), el('span', null, b.line), el('span', { class: 'facts' }, facts(b)),
+        el('strong', { onclick: turn }, b.title), el('span', null, b.line), el('span', { class: 'facts' }, facts(b)),
         el('div', { class: 'row' }, pick)));
+    li.style.setProperty('--tone', b.tone);
     slots.set(b.id, { li, pick });
-    $('shelf').insertBefore(li, $('stove'));
+    $('shelf').append(li);
   }
 
-  // ---- 選取
-  let open = null;
+  // ---- 選取與燃燒
+  let open = null, burning = false;
   const pickText = (on) => (on ? '✓ 已選' : '選取');
-  function toggle(id) { if (!picked.delete(id)) picked.add(id); draw(); }
+  function toggle(id) { if (burning || burned.has(id)) return; if (!picked.delete(id)) picked.add(id); draw(); }
   function draw() {
     for (const [id, s] of slots) {
-      const on = picked.has(id);
+      const gone = burned.has(id);
+      s.li.hidden = gone;
+      const on = !gone && picked.has(id);
       s.li.classList.toggle('on', on);
       s.pick.setAttribute('aria-pressed', on);
       s.pick.textContent = pickText(on);
     }
+    const left = books.length - burned.size;
     const n = picked.size;
-    const full = n === books.length;
-    $('fire').style.setProperty('--n', (n / books.length) * 5);
-    $('fire-note').textContent = n === 0 ? '爐火還小' : full ? '爐火全開' : '火正在旺';
+    const full = left > 0 && n === left;
+    document.body.style.setProperty('--n', left ? (n / left) * 5 : 0);
+    $('fire').classList.toggle('out', left === 0);
+    $('fire-note').textContent = left === 0 ? '爐火熄了' : n === 0 ? (burned.size ? `已燒 ${burned.size} 本` : '爐火還小') : full ? '爐火全開' : '火正在旺';
+    $('fuel-sub').textContent = left === 0 ? `共燒掉 ${burned.size} 本。` : burned.size ? `還剩 ${left} 本可選。` : '選越多本，火越旺。';
+    $('ashes').hidden = left > 0;
+    $('restore').hidden = burned.size === 0;
+    $('all').disabled = left === 0;
     $('all').textContent = full ? '全部取消' : '全部選取';
     $('tray').hidden = n === 0;
     $('tray-text').textContent = n ? `已選 ${n} 本` : '';
     $('get').textContent = n === 1 ? '下載 .md' : '下載 ZIP';
     if (open) {
+      $('r-pick').hidden = burned.has(open.id);
       $('r-pick').setAttribute('aria-pressed', picked.has(open.id));
       $('r-pick').textContent = pickText(picked.has(open.id));
     }
   }
   $('all').onclick = () => {
-    const full = picked.size === books.length;
+    if (burning) return;
+    const avail = books.filter((b) => !burned.has(b.id));
+    const full = avail.length > 0 && picked.size === avail.length;
     picked.clear();
-    if (!full) books.forEach((b) => picked.add(b.id));
+    if (!full) avail.forEach((b) => picked.add(b.id));
     draw();
   };
-  $('clear').onclick = () => { picked.clear(); draw(); $('all').focus(); };
+  $('clear').onclick = () => { if (burning) return; picked.clear(); draw(); $('all').focus({ preventScroll: true }); };
+  $('burn').onclick = () => {
+    if (burning || !picked.size) return;
+    burning = true;
+    const ids = [...picked];
+    $('burn').disabled = $('clear').disabled = $('get').disabled = true;
+    ids.forEach((id) => slots.get(id).li.classList.add('burning'));
+    $('fire').classList.add('flare');
+    const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 550;
+    setTimeout(() => {
+      ids.forEach((id) => { slots.get(id).li.classList.remove('burning'); burned.add(id); });
+      $('fire').classList.remove('flare');
+      picked.clear();
+      saveBurned();
+      $('burn').disabled = $('clear').disabled = $('get').disabled = false;
+      burning = false;
+      draw();
+      $('restore').focus({ preventScroll: true });
+    }, delay);
+  };
+  $('restore').onclick = () => {
+    if (burning) return;
+    burned.clear();
+    saveBurned();
+    draw();
+    $('all').focus({ preventScroll: true });
+  };
 
   // ---- 下載
   const save = (blob, name) => {
@@ -233,7 +284,7 @@
     const id = open && open.id;
     open = null;
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    if (id) slots.get(id).li.querySelector('.cover').focus({ preventScroll: true });
+    if (id) (burned.has(id) ? $('restore') : slots.get(id).li.querySelector('.cover')).focus({ preventScroll: true });
   });
   addEventListener('hashchange', show);
   draw();

@@ -1,0 +1,8 @@
+{
+ "note": "tools/check-links.mjs 在 GitHub Actions 的結果（PR #253）。只列打不開的；ok 157、blocked 43（網站擋機器人，不算壞掉）。打不開的來源要在 research/ 標 url_status（check-names.ts 會擋）。",
+ "checked": "2026-12-31",
+ "results": [
+  { "source_id": "S-DC-030", "url": "https://m.voc.com.cn/xhn/news/202108/14254442.html", "code": null, "status": "dead", "ok": false, "error": "ETIMEDOUT" },
+  { "source_id": "S-PJ-009", "url": "https://china.huanqiu.com/article/9CaKrnJl7hF", "code": 404, "status": "dead", "ok": false }
+ ]
+}

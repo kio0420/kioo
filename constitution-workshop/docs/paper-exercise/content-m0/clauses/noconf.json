@@ -1,0 +1,107 @@
+{
+  "id": "noconf",
+  "name": "倒閣",
+  "question": "國會能不能換掉政府？",
+  "options": [
+    {
+      "id": "noconf",
+      "option": "none",
+      "name": "不可倒閣",
+      "benefit": "政府任期穩定，不會說倒就倒",
+      "cost": "首長失去所有支持，也只能等到任期結束",
+      "loophole": "只剩彈劾一條路，而彈劾本來是用來處理違法的，不是處理失去信任",
+      "grants": [],
+      "bans": [
+        {
+          "actor": "any",
+          "action": "no_confidence",
+          "when": []
+        }
+      ],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 0,
+        "checks": -2,
+        "specificity": 2
+      },
+      "source_ids": []
+    },
+    {
+      "id": "noconf",
+      "option": "simple",
+      "name": "普通不信任",
+      "benefit": "國會過半就能換掉失去支持的政府",
+      "cost": "只要湊得出反對的人就能倒閣，不必有接手的人",
+      "loophole": "只寫怎麼倒閣，沒寫倒閣後多久要組成新政府",
+      "grants": [
+        {
+          "actor": "majority",
+          "action": "no_confidence",
+          "needs": [
+            "assembly_consent"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [
+        {
+          "actor": "majority",
+          "action": "no_confidence",
+          "when": [
+            "system=presidential"
+          ],
+          "question": "首長另由人民選出，倒閣到底要誰下台"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 0,
+        "checks": 2,
+        "specificity": 1
+      },
+      "source_ids": []
+    },
+    {
+      "id": "noconf",
+      "option": "constructive",
+      "name": "建設性不信任",
+      "benefit": "要先選好繼任者才能倒閣，不會出現空窗",
+      "cost": "反對派彼此不合時，換不掉已經失去多數的政府",
+      "loophole": "湊不出繼任者時，失去多數的首長可以一直留任",
+      "grants": [
+        {
+          "actor": "majority",
+          "action": "no_confidence",
+          "needs": [
+            "successor_ready"
+          ]
+        }
+      ],
+      "bans": [],
+      "vague": [
+        {
+          "actor": "majority",
+          "action": "no_confidence",
+          "when": [
+            "system=presidential"
+          ],
+          "question": "首長另由人民選出，國會能不能選繼任者"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 1,
+        "checks": 1,
+        "specificity": 2
+      },
+      "source_ids": []
+    }
+  ]
+}

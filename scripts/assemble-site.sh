@@ -24,8 +24,8 @@ cat dist/taipei-bus-pulse/config.js
 node taipei-bus-pulse/scripts/build_access.mjs dist/taipei-bus-pulse ||
   echo "::warning::main accessibility map not built"
 
-# Test copy (taipei-bus-pulse/web-beta/): the main copy plus the gamma features still being
-# tried there (stop click, 今天表定 and bus types, 捷運站資訊卡).
+# Test copy (taipei-bus-pulse/web-beta/): since 2026-12-26 the same features as the main copy;
+# the next features to try go here first.
 python3 -I taipei-bus-pulse/scripts/build_pages.py "${TBP_API_BASE:-}" dist/taipei-bus-pulse-beta --beta \
   --stats-data="${TBP_STATS_DIR:-}" --analysis-data="${TBP_ANALYSIS_DIR:-}"
 cp dist/taipei-bus-pulse/stops-*.json dist/taipei-bus-pulse-beta/ 2>/dev/null || true
@@ -41,3 +41,21 @@ node taipei-bus-pulse/scripts/build_access.mjs dist/taipei-bus-pulse-gamma ||
 # Beta (2026-12-23): its own map, from its own copy of the same files.
 node taipei-bus-pulse/scripts/build_access.mjs dist/taipei-bus-pulse-beta ||
   echo "::warning::beta accessibility map not built"
+
+# 將領履歷表（Commander Resume）：獨立 Vite + React 子站，打包至 dist/commander-resume/
+npm --prefix commander-resume/web ci --ignore-scripts
+npm --prefix commander-resume/web run build
+rm -rf dist/commander-resume
+cp -r commander-resume/web/dist dist/commander-resume
+
+# 大千注音亂碼還原器（Zhuyin Rescue）：獨立 Vite + React 子站，打包至 dist/zhuyin-rescue/
+npm --prefix zhuyin-rescue ci --ignore-scripts
+npm --prefix zhuyin-rescue run build
+rm -rf dist/zhuyin-rescue
+cp -r zhuyin-rescue/dist dist/zhuyin-rescue
+
+# LocalSplit PDF：獨立 Vite + React 子站，打包至 dist/local-split-pdf/（未列在網站首頁）
+npm --prefix local-split-pdf ci --ignore-scripts
+npm --prefix local-split-pdf run build
+rm -rf dist/local-split-pdf
+cp -r local-split-pdf/dist dist/local-split-pdf

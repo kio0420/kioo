@@ -1,0 +1,570 @@
+{
+ "_note": "全部虛構，只用來定義規則，不可當史實引用。",
+ "sources": [
+  {
+   "id": "S9001",
+   "title": "（虛構）測試來源1",
+   "publisher": null,
+   "published": null,
+   "kind": "web",
+   "url": null,
+   "accessed": null,
+   "locator": "虛構"
+  },
+  {
+   "id": "S9002",
+   "title": "（虛構）測試來源2",
+   "publisher": null,
+   "published": null,
+   "kind": "web",
+   "url": null,
+   "accessed": null,
+   "locator": "虛構"
+  }
+ ],
+ "cases": [
+  {
+   "name": "改線",
+   "segments": [
+    {
+     "id": "example-a-old",
+     "mode": "rail",
+     "line_id": "example-line",
+     "names": [
+      {
+       "from": null,
+       "to": null,
+       "name": "（虛構）example-a-old",
+       "source_ids": [
+        "S9001"
+       ]
+      }
+     ],
+     "geometry_ref": null,
+     "geometry_grade": null,
+     "geometry_basis": null,
+     "gauge_mm": null,
+     "events": [
+      {
+       "type": "construction_start",
+       "date": "1900",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "opened",
+       "date": "1902",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "replaced",
+       "date": "1910",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ],
+       "by": [
+        "example-a-new"
+       ]
+      }
+     ],
+     "dossier_id": null
+    },
+    {
+     "id": "example-a-new",
+     "mode": "rail",
+     "line_id": "example-line",
+     "names": [
+      {
+       "from": null,
+       "to": null,
+       "name": "（虛構）example-a-new",
+       "source_ids": [
+        "S9001"
+       ]
+      }
+     ],
+     "geometry_ref": null,
+     "geometry_grade": null,
+     "geometry_basis": null,
+     "gauge_mm": null,
+     "events": [
+      {
+       "type": "construction_start",
+       "date": "1908",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "opened",
+       "date": "1910",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ],
+       "seq": 1
+      },
+      {
+       "type": "rerouted",
+       "date": "1910",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ],
+       "seq": 2,
+       "replaces": [
+        "example-a-old"
+       ]
+      },
+      {
+       "type": "electrified",
+       "date": "1930",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      }
+     ],
+     "dossier_id": null
+    }
+   ],
+   "expected": [
+    {
+     "segment": "example-a-old",
+     "year": 1899,
+     "status": "not_yet",
+     "disputed": false,
+     "undated": []
+    },
+    {
+     "segment": "example-a-old",
+     "year": 1901,
+     "status": "under_construction",
+     "disputed": false,
+     "undated": []
+    },
+    {
+     "segment": "example-a-old",
+     "year": 1909,
+     "status": "operating",
+     "disputed": false,
+     "undated": []
+    },
+    {
+     "segment": "example-a-new",
+     "year": 1909,
+     "status": "under_construction",
+     "disputed": false,
+     "undated": []
+    },
+    {
+     "segment": "example-a-old",
+     "year": 1910,
+     "status": "gone",
+     "disputed": false,
+     "undated": []
+    },
+    {
+     "segment": "example-a-new",
+     "year": 1910,
+     "status": "operating",
+     "disputed": false,
+     "undated": []
+    },
+    {
+     "segment": "example-a-new",
+     "year": 1930,
+     "status": "operating",
+     "disputed": false,
+     "undated": []
+    }
+   ]
+  },
+  {
+   "name": "停駛後復駛",
+   "segments": [
+    {
+     "id": "example-b",
+     "mode": "rail",
+     "line_id": "example-line",
+     "names": [
+      {
+       "from": null,
+       "to": null,
+       "name": "（虛構）example-b",
+       "source_ids": [
+        "S9001"
+       ]
+      }
+     ],
+     "geometry_ref": null,
+     "geometry_grade": null,
+     "geometry_basis": null,
+     "gauge_mm": null,
+     "events": [
+      {
+       "type": "opened",
+       "date": "1905",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "suspended",
+       "date": "1920-08-07",
+       "precision": "day",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "electrified",
+       "date": "1922",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "opened",
+       "date": "1924",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "closed",
+       "date": null,
+       "precision": "approx",
+       "source_ids": []
+      }
+     ],
+     "dossier_id": null
+    }
+   ],
+   "expected": [
+    {
+     "segment": "example-b",
+     "year": 1919,
+     "status": "operating",
+     "disputed": false,
+     "undated": [
+      "closed"
+     ]
+    },
+    {
+     "segment": "example-b",
+     "year": 1920,
+     "status": "suspended",
+     "disputed": false,
+     "undated": [
+      "closed"
+     ]
+    },
+    {
+     "segment": "example-b",
+     "year": 1922,
+     "status": "suspended",
+     "disputed": false,
+     "undated": [
+      "closed"
+     ]
+    },
+    {
+     "segment": "example-b",
+     "year": 1923,
+     "status": "suspended",
+     "disputed": false,
+     "undated": [
+      "closed"
+     ]
+    },
+    {
+     "segment": "example-b",
+     "year": 1924,
+     "status": "operating",
+     "disputed": false,
+     "undated": [
+      "closed"
+     ]
+    },
+    {
+     "segment": "example-b",
+     "year": 1960,
+     "status": "operating",
+     "disputed": false,
+     "undated": [
+      "closed"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "同年多事件",
+   "segments": [
+    {
+     "id": "example-c",
+     "mode": "rail",
+     "line_id": "example-line",
+     "names": [
+      {
+       "from": null,
+       "to": null,
+       "name": "（虛構）example-c",
+       "source_ids": [
+        "S9001"
+       ]
+      }
+     ],
+     "geometry_ref": null,
+     "geometry_grade": null,
+     "geometry_basis": null,
+     "gauge_mm": null,
+     "events": [
+      {
+       "type": "approved",
+       "date": "1931",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "construction_start",
+       "date": "1931",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "opened",
+       "date": "1933",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "suspended",
+       "date": "1935-04-01",
+       "precision": "day",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "opened",
+       "date": "1935-10-01",
+       "precision": "day",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "suspended",
+       "date": "1938",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ],
+       "seq": 1
+      },
+      {
+       "type": "opened",
+       "date": "1938",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ],
+       "seq": 2
+      },
+      {
+       "type": "closed",
+       "date": "1938",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ],
+       "seq": 3
+      }
+     ],
+     "dossier_id": null
+    },
+    {
+     "id": "example-c-temp",
+     "mode": "rail",
+     "line_id": "example-line",
+     "names": [
+      {
+       "from": null,
+       "to": null,
+       "name": "（虛構）example-c-temp",
+       "source_ids": [
+        "S9001"
+       ]
+      }
+     ],
+     "geometry_ref": null,
+     "geometry_grade": null,
+     "geometry_basis": null,
+     "gauge_mm": null,
+     "events": [
+      {
+       "type": "planned",
+       "date": "1940",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "cancelled",
+       "date": "1940",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      }
+     ],
+     "dossier_id": null
+    }
+   ],
+   "expected": [
+    {
+     "segment": "example-c",
+     "year": 1931,
+     "status": "under_construction",
+     "disputed": false,
+     "undated": []
+    },
+    {
+     "segment": "example-c",
+     "year": 1935,
+     "status": "operating",
+     "disputed": false,
+     "undated": []
+    },
+    {
+     "segment": "example-c",
+     "year": 1937,
+     "status": "operating",
+     "disputed": false,
+     "undated": []
+    },
+    {
+     "segment": "example-c",
+     "year": 1938,
+     "status": "gone",
+     "disputed": false,
+     "undated": []
+    },
+    {
+     "segment": "example-c-temp",
+     "year": 1939,
+     "status": "not_yet",
+     "disputed": false,
+     "undated": []
+    },
+    {
+     "segment": "example-c-temp",
+     "year": 1940,
+     "status": "cancelled",
+     "disputed": false,
+     "undated": []
+    }
+   ]
+  },
+  {
+   "name": "來源日期矛盾",
+   "segments": [
+    {
+     "id": "example-d",
+     "mode": "rail",
+     "line_id": "example-line",
+     "names": [
+      {
+       "from": null,
+       "to": null,
+       "name": "（虛構）example-d",
+       "source_ids": [
+        "S9001"
+       ]
+      }
+     ],
+     "geometry_ref": null,
+     "geometry_grade": null,
+     "geometry_basis": null,
+     "gauge_mm": null,
+     "events": [
+      {
+       "type": "construction_start",
+       "date": "1888",
+       "precision": "year",
+       "source_ids": [
+        "S9001"
+       ]
+      },
+      {
+       "type": "opened",
+       "date": "1894",
+       "precision": "year",
+       "source_ids": [
+        "S9002"
+       ],
+       "claims": [
+        {
+         "date": "1893",
+         "precision": "year",
+         "source_ids": [
+          "S9001"
+         ]
+        },
+        {
+         "date": "1894",
+         "precision": "year",
+         "source_ids": [
+          "S9002"
+         ]
+        }
+       ]
+      }
+     ],
+     "dossier_id": null
+    }
+   ],
+   "expected": [
+    {
+     "segment": "example-d",
+     "year": 1892,
+     "status": "under_construction",
+     "disputed": false,
+     "undated": []
+    },
+    {
+     "segment": "example-d",
+     "year": 1893,
+     "status": "under_construction",
+     "disputed": true,
+     "undated": []
+    },
+    {
+     "segment": "example-d",
+     "year": 1894,
+     "status": "operating",
+     "disputed": false,
+     "undated": []
+    }
+   ]
+  }
+ ]
+}

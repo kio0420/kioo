@@ -1,0 +1,92 @@
+{
+  "commander_id": "Q63972946",
+  "name_en": "Tatsumi Amamiya",
+  "name_zh": "雨宮巽",
+  "birth_year": 1892,
+  "death_year": 1945,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "大日本帝國（大日本帝國陸軍）"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "East Asia",
+  "command_level_note": "師團級野戰指揮官（沖繩第24師團師團長，中將；CDB90 戰役顆粒度代表）",
+  "military_education": {
+    "summary": "名古屋陸軍地方幼年學校、東京陸軍中央幼年學校；1914年5月畢業於陸軍士官學校第26期（同年12月任步兵少尉）；1925年11月畢業於陸軍大學校第37期。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "步兵第49聯隊附／大隊長、參謀本部附（支那駐在）、參謀本部員（支那課）兼陸軍大學校教官、南京駐在武官、陸軍省軍務局附",
+      "period": "1914–1937",
+      "source_id": "S2"
+    },
+    {
+      "title": "大本營報道部企劃課長（步兵大佐）、北支那方面軍參謀（第2課長，1938年出征中國華北）、陸軍兵器本廠附兼商工省物資調整官（1939）",
+      "period": "1937–1940",
+      "source_id": "S2"
+    },
+    {
+      "title": "北支那方面軍司令部附（天津特務機關長；少將）",
+      "period": "1941–1943",
+      "source_id": "S2"
+    },
+    {
+      "title": "獨立混成第6旅團長（負責京漢線沿線警備；1943年10月晉升陸軍中將）",
+      "period": "1943–1944",
+      "source_id": "S2"
+    },
+    {
+      "title": "第24師團長（初駐滿洲，1944年7月調隸第32軍赴沖繩參戰）",
+      "period": "1944–1945",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "自殺"
+    ],
+    "summary": "1945年4月率第24師團於首里西北抗擊美軍登陸，5月4日發動總反攻受挫、僅步兵第32聯隊第1大隊一度攻佔棚原高地；6月初師團固有精銳減損至3,000人以下。6月20日下令各殘部「自活自戰」結束師團組織性作戰，於見證第32軍司令官牛島滿自決及下轄聯隊奉燒軍旗後，6月30日與師團參謀長木谷美雄於沖繩南部壕內自決（1966年8月於沖繩南部壕內發現之遺骨中確認包含雨宮等14名高階將校）。未寫過個人回憶錄（查無回憶錄著作紀錄；僅於1937年出版《私の見た支那》一書）。",
+    "wrote_memoirs": false,
+    "memoir_note": null,
+    "source_id": "S3"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": false,
+    "severity_basis": "主流史學記載與戰時單位編制史料",
+    "summary": "目前查無經法庭認定或主流史學記載針對雨宮巽個人之戰爭罪行或起訴紀錄（英語與中文維基百科亦尚無其個人傳記條目）。惟須客觀註記其部隊與任職脈絡：1938–1944年間曾任北支那方面軍情報參謀、天津特務機關長及京漢線警備旅團長；1944年調赴沖繩擔任第24師團長期間，因原有大隊抽調他往而以沖繩當地徵召人員補充缺額，並參與1945年5月4日損失慘重之反攻與南部防禦戰，第32軍司令部決定南撤7日後始由第24師團杉森參謀於5月29日向沖繩縣知事傳達居民疏散至知念半島之指示，當時退路已遭美軍封鎖。",
+    "items": [],
+    "source_id": "S4"
+  },
+  "contradictions": [],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q63972946 (Tatsumi Amamiya)",
+      "url": "https://www.wikidata.org/wiki/Q63972946",
+      "accessed_date": "2026-12-29",
+      "location": "Special:EntityData/Q63972946.json: P569 (birth), P570 (death), P27, P241, P410, P607"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia (ja): 雨宮巽",
+      "url": "https://ja.wikipedia.org/wiki/%E9%9B%A8%E5%AE%AE%E5%B7%BD",
+      "accessed_date": "2026-12-29",
+      "location": "経歴; 著作"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia (ja): 第24師団 (日本軍) & 24th Division (Imperial Japanese Army)",
+      "url": "https://ja.wikipedia.org/wiki/%E7%AC%AC24%E5%B8%AB%E5%9B%A3_(%E6%97%A5%E6%9C%AC%E8%BB%8D)",
+      "accessed_date": "2026-12-29",
+      "location": "沿革; 歴代師団長 (cross-checked with https://en.wikipedia.org/wiki/24th_Division_(Imperial_Japanese_Army))"
+    },
+    {
+      "source_id": "S4",
+      "title": "Wikipedia (ja): 沖縄戦",
+      "url": "https://ja.wikipedia.org/wiki/%E6%B2%96%E7%B8%84%E6%88%A6",
+      "accessed_date": "2026-12-29",
+      "location": "アメリカ軍上陸後の住民の動き（避難 -> 5月29日第24師団杉森参謀指示）; 参加兵力"
+    }
+  ]
+}

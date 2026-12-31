@@ -1,0 +1,796 @@
+[
+  {
+    "id": "dlc-census-measure-001",
+    "title": "新生兒津貼加發",
+    "category": "health",
+    "tier": "measure",
+    "description": "每生一個孩子，多發一筆育兒津貼。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "養一個孩子要花多少錢，政府終於懂了。",
+      "oppose": "一筆錢就想讓人生孩子？"
+    },
+    "scene": "welfare",
+    "dlc": "census",
+    "act": {
+      "fertility": 2,
+      "censusNeed": "lowBirth"
+    }
+  },
+  {
+    "id": "dlc-census-measure-002",
+    "title": "年金基金撥補",
+    "category": "economy",
+    "tier": "measure",
+    "description": "從國庫撥一筆錢進年金基金，延後用完的那一天。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -3
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "public": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先止血，退休的人才安心。",
+      "oppose": "拿今天的錢填明天的洞。"
+    },
+    "scene": "welfare",
+    "dlc": "census",
+    "act": {
+      "pensionFund": 5,
+      "censusNeed": "deficit"
+    }
+  },
+  {
+    "id": "dlc-census-measure-003",
+    "title": "移工宿舍稽查",
+    "category": "labor",
+    "tier": "measure",
+    "description": "勞動檢查員突擊檢查移工宿舍，超收與欠薪一律開罰。",
+    "implementationMonths": 0,
+    "effects": {
+      "stability": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "八個人擠一間房，早該管了。",
+      "oppose": "查得這麼兇，工廠只好不請人。"
+    },
+    "scene": "labor",
+    "dlc": "census",
+    "act": {
+      "integration": 6,
+      "censusNeed": "guests"
+    }
+  },
+  {
+    "id": "dlc-census-measure-004",
+    "title": "中高齡再就業媒合",
+    "category": "labor",
+    "tier": "measure",
+    "description": "就業服務站替五十五歲以上的人找工作，雇主有補助。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "六十歲還很能做事。",
+      "oppose": "年輕人的位子都不夠了。"
+    },
+    "scene": "labor",
+    "dlc": "census",
+    "act": {
+      "workforce": 2,
+      "censusNeed": "shortage"
+    }
+  },
+  {
+    "id": "dlc-census-measure-005",
+    "title": "反歧視宣導",
+    "category": "education",
+    "tier": "measure",
+    "description": "學校與電視播出新住民的故事，說明移民做了哪些工作。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "認識了，就不怕了。",
+      "oppose": "又在教我們怎麼想。"
+    },
+    "scene": "classroom",
+    "dlc": "census",
+    "act": {
+      "nativism": -6,
+      "censusNeed": "backlash"
+    }
+  },
+  {
+    "id": "dlc-census-measure-006",
+    "title": "難民收容中心擴建",
+    "category": "security",
+    "tier": "measure",
+    "description": "擴建收容中心，難民有地方住，也有人教中文。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -2,
+      "stability": 1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "先讓他們安頓下來。",
+      "oppose": "我們自己的人都還沒住好。"
+    },
+    "scene": "tents",
+    "dlc": "census",
+    "act": {
+      "integration": 4,
+      "censusNeed": "refugees"
+    }
+  },
+  {
+    "id": "dlc-census-measure-007",
+    "title": "移民署擴大受理",
+    "category": "institution",
+    "tier": "measure",
+    "description": "移民署多開窗口，工作簽證與居留證不用再排半年。",
+    "implementationMonths": 0,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": null,
+    "lean": {
+      "economy": 0,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "申請一張居留證不該等半年。",
+      "oppose": "審得太快，誰來把關？"
+    },
+    "scene": "institution",
+    "dlc": "census",
+    "act": {
+      "workforce": 1,
+      "integration": 2,
+      "censusNeed": "shortage"
+    }
+  },
+  {
+    "id": "dlc-census-law-001",
+    "title": "公共托育法",
+    "category": "health",
+    "tier": "law",
+    "description": "每個鄉鎮設公共托育中心，費用由國家負擔大半。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "middle": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "雙薪家庭終於不用二選一。",
+      "oppose": "又是一筆每年都要付的錢。"
+    },
+    "scene": "classroom",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "childcare",
+      "censusNeed": "lowBirth"
+    }
+  },
+  {
+    "id": "dlc-census-law-002",
+    "title": "育嬰留職停薪延長",
+    "category": "labor",
+    "tier": "law",
+    "description": "父母都能請一年育嬰假，期間領六成薪水。",
+    "implementationMonths": 3,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 1,
+      "labor": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "爸爸也能在家帶孩子。",
+      "oppose": "小公司少一個人就開不了工。"
+    },
+    "scene": "labor",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "parental",
+      "censusNeed": "lowBirth"
+    }
+  },
+  {
+    "id": "dlc-census-law-003",
+    "title": "青年社會住宅條例",
+    "category": "economy",
+    "tier": "law",
+    "description": "在都市蓋只租不賣的社會住宅，優先給有孩子的年輕家庭。",
+    "implementationMonths": 5,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "youth": 2,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "房租降下來，才敢生孩子。",
+      "oppose": "政府當房東，建商怎麼辦？"
+    },
+    "scene": "housing",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "housing",
+      "censusNeed": "lowBirth"
+    }
+  },
+  {
+    "id": "dlc-census-law-004",
+    "title": "計點制技術移民法",
+    "category": "economy",
+    "tier": "law",
+    "description": "學歷、技能與語言各算點數，點數夠就能拿永久居留。",
+    "implementationMonths": 3,
+    "effects": {
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "搶人才要有規則。",
+      "oppose": "好工作都給外國人了。"
+    },
+    "scene": "trade",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "points",
+      "censusNeed": "shortage"
+    }
+  },
+  {
+    "id": "dlc-census-law-005",
+    "title": "新住民融合法",
+    "category": "education",
+    "tier": "law",
+    "description": "新住民免費上語言課，孩子在學校有雙語老師。",
+    "implementationMonths": 4,
+    "effects": {
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "會說同一種話，才是一家人。",
+      "oppose": "我們的孩子都沒有這種待遇。"
+    },
+    "scene": "classroom",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "integrate",
+      "censusNeed": "settled"
+    }
+  },
+  {
+    "id": "dlc-census-law-006",
+    "title": "移工權益保障法",
+    "category": "labor",
+    "tier": "law",
+    "description": "移工可以自由轉換雇主，仲介費設上限，宿舍要達標準。",
+    "implementationMonths": 3,
+    "effects": {
+      "liberty": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": 1,
+      "business": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "他們也是人，不是機器。",
+      "oppose": "人一能換老闆，工廠就留不住人。"
+    },
+    "scene": "labor",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "guestlaw",
+      "censusNeed": "guests"
+    }
+  },
+  {
+    "id": "dlc-census-law-007",
+    "title": "難民法",
+    "category": "institution",
+    "tier": "law",
+    "description": "訂出庇護申請的程序與期限，通過審查的人可以工作。",
+    "implementationMonths": 4,
+    "effects": {
+      "liberty": 1,
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "rural": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "有法可依，才不會一船一船吵。",
+      "oppose": "訂了法，只會來得更多。"
+    },
+    "scene": "court",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "asylum",
+      "censusNeed": "refugees"
+    }
+  },
+  {
+    "id": "dlc-census-law-008",
+    "title": "邊境管制強化條例",
+    "category": "security",
+    "tier": "law",
+    "description": "海岸巡防加倍，沒有簽證的人一律遣返。",
+    "implementationMonths": 3,
+    "effects": {
+      "liberty": -1,
+      "treasury": -1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": 1
+    },
+    "reactions": {
+      "rural": 1,
+      "youth": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "國門要守好。",
+      "oppose": "把逃難的人推回海上。"
+    },
+    "scene": "defense",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "border",
+      "censusNeed": "backlash"
+    }
+  },
+  {
+    "id": "dlc-census-law-009",
+    "title": "中高齡就業促進法",
+    "category": "labor",
+    "tier": "law",
+    "description": "禁止年齡歧視，企業留用六十五歲以上員工可以減稅。",
+    "implementationMonths": 4,
+    "effects": {
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": -1,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "經驗是最貴的資產。",
+      "oppose": "做到老，哪天才能休息？"
+    },
+    "scene": "labor",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "silver",
+      "censusNeed": "shortage"
+    }
+  },
+  {
+    "id": "dlc-census-law-010",
+    "title": "年金基金投資改革",
+    "category": "economy",
+    "tier": "law",
+    "description": "年金基金交給專業經理人，多投資股票與海外資產。",
+    "implementationMonths": 3,
+    "effects": {
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 1,
+      "public": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "錢放著不動，只會越來越少。",
+      "oppose": "退休金拿去炒股，賠了誰負責？"
+    },
+    "scene": "economy",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "fundreform",
+      "censusNeed": "deficit"
+    }
+  },
+  {
+    "id": "dlc-census-law-011",
+    "title": "年金費率調高",
+    "category": "economy",
+    "tier": "law",
+    "description": "年金費率分兩年調高兩個百分點，勞雇雙方一起分擔。",
+    "implementationMonths": 2,
+    "effects": {
+      "economy": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": -1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": -1,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "現在多繳一點，老了才領得到。",
+      "oppose": "薪水沒漲，扣的倒是越來越多。"
+    },
+    "scene": "tax",
+    "dlc": "census",
+    "act": {
+      "contribution": 2,
+      "censusNeed": "deficit"
+    }
+  },
+  {
+    "id": "dlc-census-law-012",
+    "title": "移工配額擴大",
+    "category": "labor",
+    "tier": "law",
+    "description": "製造業、營造業與看護業可以多聘一成五的移工。",
+    "implementationMonths": 2,
+    "effects": {
+      "economy": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "business": 2,
+      "labor": -1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "工廠的生產線終於補滿了。",
+      "oppose": "有移工，薪水就永遠不會漲。"
+    },
+    "scene": "labor",
+    "dlc": "census",
+    "act": {
+      "quotaUp": "guest",
+      "censusNeed": "shortage"
+    }
+  },
+  {
+    "id": "dlc-census-reform-001",
+    "title": "延後退休至六十七歲",
+    "category": "labor",
+    "tier": "reform",
+    "description": "法定退休年齡在十年內從六十五歲延到六十七歲。",
+    "implementationMonths": 6,
+    "effects": {
+      "stability": -1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "labor": -2,
+      "public": -1,
+      "business": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "活得更久，就要做得更久。",
+      "oppose": "做了一輩子，還要多做兩年。"
+    },
+    "scene": "protest",
+    "dlc": "census",
+    "act": {
+      "retireAge": 2,
+      "censusNeed": "aging"
+    }
+  },
+  {
+    "id": "dlc-census-reform-002",
+    "title": "年金給付調降",
+    "category": "institution",
+    "tier": "reform",
+    "description": "分十年調降軍公教與勞工的所得替代率，省下的錢留在基金。",
+    "implementationMonths": 6,
+    "effects": {
+      "trust": -1,
+      "treasury": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "public": -3,
+      "rural": -1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "不改，下一代就一毛都領不到。",
+      "oppose": "當年說好的，現在全都不算了。"
+    },
+    "scene": "protest",
+    "dlc": "census",
+    "act": {
+      "benefit": -10,
+      "censusNeed": "deficit"
+    }
+  },
+  {
+    "id": "dlc-census-reform-003",
+    "title": "年金一元化",
+    "category": "institution",
+    "tier": "reform",
+    "description": "軍公教與勞工的年金制度合併成一套，條件一樣。",
+    "implementationMonths": 8,
+    "effects": {
+      "trust": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "public": -2,
+      "labor": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "同一個國家，不該有兩種老年。",
+      "oppose": "我們犧牲一輩子換來的，就這樣沒了。"
+    },
+    "scene": "court",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "unified",
+      "censusNeed": "deficit"
+    }
+  },
+  {
+    "id": "dlc-census-reform-004",
+    "title": "年金自動調整機制",
+    "category": "economy",
+    "tier": "reform",
+    "description": "每年看基金的精算結果，自動調整給付與費率，不再等政治人物決定。",
+    "implementationMonths": 6,
+    "effects": {
+      "checks": 1
+    },
+    "mainAxis": "economy",
+    "lean": {
+      "economy": 1,
+      "authority": 0
+    },
+    "reactions": {
+      "public": -1,
+      "youth": 1
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "讓數字決定，不讓選票決定。",
+      "oppose": "每年都可能少領，誰還敢退休？"
+    },
+    "scene": "institution",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "autoadjust",
+      "censusNeed": "deficit"
+    }
+  },
+  {
+    "id": "dlc-census-reform-005",
+    "title": "歸化條件放寬",
+    "category": "institution",
+    "tier": "reform",
+    "description": "居住滿五年、會基本語言，就能申請歸化，不必放棄原國籍。",
+    "implementationMonths": 6,
+    "effects": {
+      "liberty": 1
+    },
+    "mainAxis": "authority",
+    "lean": {
+      "economy": 0,
+      "authority": -1
+    },
+    "reactions": {
+      "youth": 1,
+      "rural": -2
+    },
+    "delayed": [],
+    "requires": [],
+    "excludes": [],
+    "quotes": {
+      "support": "住在這裡、繳稅在這裡，就是這裡的人。",
+      "oppose": "國籍不是送的。"
+    },
+    "scene": "vote",
+    "dlc": "census",
+    "act": {
+      "censusFlag": "citizenship",
+      "censusNeed": "settled"
+    }
+  }
+]

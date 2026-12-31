@@ -8,6 +8,7 @@ import { enactLaw, lawBurden, orderOutcome, removeLaw, restraint, standingEffect
 import { collapseOdds, livelihoodReactions, mixedSignals } from './livelihood';
 import { judgeScenario } from './scenarios';
 import { runDlc } from './dlc/core';
+import { historyMonthly } from './history';
 import { electionDelay } from './dlc/war';
 import { conditionHolds, schedulePolicy } from './schedule';
 import { billLine, charterOf, totalSeats } from './parliament';
@@ -217,6 +218,7 @@ export function settleMonth(previous: GameState, picks: Policy[], incidents: Inc
     recordVotes(state, votes, enacted);
     afterEnacted(state, enacted, news);
     runDlc(state, { enacted, votes, picks, news });
+    historyMonthly(state);
   }
 
   // 6. 稅收（用月初的經濟）與赤字

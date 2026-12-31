@@ -1,9 +1,9 @@
 {
   "id": "city-hold",
-  "name": "城鎮固守（草案）",
+  "name": "城鎮固守",
   "echelon": "battalion",
   "hours": 72,
-  "status": "draft",
+  "status": "final",
   "phases": [
     {
       "from": 0,

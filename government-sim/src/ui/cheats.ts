@@ -14,13 +14,15 @@ const CODES = new Map<string, Mode>([
   ['PEACE', 'calm'], ['天下太平', 'calm'], ['CAPITAL', 'capital'], ['政治資本', 'capital'],
   ['HARDCORE', 'hard'], ['地獄', 'hard'], ['MINORITY', 'minority'], ['少數政府', 'minority'], ['BROKE', 'broke'], ['破產', 'broke'],
   ['CHAOS', 'chaos'], ['亂世', 'chaos'], ['POPULISM', 'populism'], ['民粹', 'populism'],
+  ['DEFAULT', 'repudiate'], ['賴帳', 'repudiate'], ['OIL', 'oil'], ['油田', 'oil'], ['MARSHALL', 'marshall'], ['馬歇爾計畫', 'marshall'], ['馬歇爾', 'marshall'],
+  ['HELICOPTER', 'helicopter'], ['直升機撒錢', 'helicopter'], ['撒錢', 'helicopter'],
   ['RETRO', 'retro'], ['復古', 'retro'], ['SNOW', 'snow'], ['XMAS', 'snow'], ['下雪', 'snow'], ['SAKURA', 'sakura'], ['櫻花', 'sakura'],
   ['FIREWORKS', 'fireworks'], ['煙火', 'fireworks'], ['SEPIA', 'sepia'], ['老照片', 'sepia'],
   ['RAIN', 'rain'], ['下雨', 'rain'], ['NEON', 'neon'], ['霓虹', 'neon'], ['AUTUMN', 'leaves'], ['LEAVES', 'leaves'], ['落葉', 'leaves'],
   ['STARS', 'stars'], ['星空', 'stars'], ['VAPOR', 'vapor'], ['蒸氣波', 'vapor'],
 ]);
 
-const { minSupport, minTreasury, supportStep, parliament, money, calm, clean, hard, minority, broke, populism } = CONFIG.cheats;
+const { minSupport, minTreasury, supportStep, parliament, money, calm, clean, hard, minority, broke, populism, repudiate, oil, marshall, helicopter } = CONFIG.cheats;
 const MODES: Record<Mode, { name: string; note: string }> = {
   cheat: { name: '作弊模式', note: `支持度每月至少回到 ${minSupport}，國庫至少回到 ${minTreasury}，所有政黨都願意投贊成票。` },
   menu: { name: '菜單模式', note: '遊戲右上角的選單會多出「作弊菜單」，可以隨時改數值。' },
@@ -34,6 +36,10 @@ const MODES: Record<Mode, { name: string; note: string }> = {
   broke: { name: '國庫見底', note: `開新局時國庫歸零、經濟少 ${-broke.economy}，信用評等降兩級。畫面褪成灰色，飄著撕碎的帳單。` },
   chaos: { name: '亂世', note: '每月月底隨機一個群體的支持度和一項國家數值大起大落。畫面不時像訊號干擾一樣跳動。' },
   populism: { name: '民粹時代', note: `每月月底各群體離中間越遠就被拉得更遠（差距的 ${Math.round(populism.pull * 100)}%），社會越來越兩極。畫面左紅右藍，兩邊互相推擠。` },
+  repudiate: { name: '賴帳', note: `學 1918 年的蘇俄，宣布前朝的國債一概不還：每月月底負債一筆勾銷，但信用評等永遠是 D，經濟每月 ${repudiate.economy}、信任每月 ${repudiate.trust}。畫面飄著蓋了「作廢」紅章的公債。` },
+  oil: { name: '挖到油田', note: `像 1969 年的挪威和 1959 年的荷蘭：每月國庫 +${oil.treasury}、經濟 +${oil.economy}。第 ${oil.curseFrom} 個月起染上荷蘭病，其他產業失去競爭力，經濟每月 ${oil.curse}，貧富差距越拉越大。畫面底下冒出黑色油泡。` },
+  marshall: { name: '馬歇爾計畫', note: `像 1948 年起的西歐和 1951 年起的美援：前 ${marshall.months} 個月每月國庫 +${marshall.treasury}、經濟 +${marshall.economy}，之後援助結束。畫面降下掛著降落傘的援助物資。` },
+  helicopter: { name: '直升機撒錢', note: `經濟學家傅利曼 1969 年的思想實驗，真的照做：每月全體支持度 +${helicopter.support}、國庫 ${helicopter.treasury}，物價年增率每月多 ${helicopter.inflation}%。畫面有直升機飛過，鈔票往下飄。` },
   retro: { name: '復古螢幕', note: '整個畫面變成綠色映像管螢幕，帶掃描線。' },
   snow: { name: '下雪', note: '畫面飄雪，首都過一個白色聖誕。' },
   sakura: { name: '櫻花季', note: '畫面飄落櫻花花瓣。' },
@@ -69,6 +75,7 @@ function setMode(mode: Mode, on: boolean): void {
 const EFFECTS: Partial<Record<Mode, { bits?: number; tint?: boolean }>> = {
   money: { bits: 36 }, loyal: { bits: 18 }, clean: { bits: 26 }, calm: { bits: 6, tint: true }, capital: { tint: true },
   hard: { bits: 30, tint: true }, minority: { bits: 50, tint: true }, broke: { bits: 20, tint: true }, chaos: { tint: true }, populism: { tint: true },
+  repudiate: { bits: 16, tint: true }, oil: { bits: 22, tint: true }, marshall: { bits: 10 }, helicopter: { bits: 30, tint: true },
   retro: { tint: true }, snow: { bits: 48 }, sakura: { bits: 30 }, fireworks: { bits: 60 }, sepia: { tint: true },
   rain: { bits: 70 }, leaves: { bits: 26 }, stars: { bits: 70, tint: true }, vapor: { tint: true },
 };

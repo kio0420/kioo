@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://battle-rashomon.local/schemas/battle.schema.json",
+  "title": "Battle Metadata",
+  "description": "Metadata for a single battle in data/battles/<battle_id>/battle.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "date_range_utc",
+    "theater_timezone",
+    "sides",
+    "summary",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]{4}$",
+      "description": "Slug and year, e.g. midway-1942"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date_range_utc": {
+      "type": "string",
+      "minLength": 1,
+      "description": "UTC date interval for the battle"
+    },
+    "theater_timezone": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Primary theater timezone note (e.g. UTC-11 / UTC+9)"
+    },
+    "sides": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["side_a", "side_b"],
+      "properties": {
+        "side_a": { "$ref": "#/definitions/sideInfo" },
+        "side_b": { "$ref": "#/definitions/sideInfo" }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "review", "published"]
+    }
+  },
+  "definitions": {
+    "sideInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "short_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "local_timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

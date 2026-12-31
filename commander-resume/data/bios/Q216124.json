@@ -1,0 +1,96 @@
+{
+  "commander_id": "Q216124",
+  "name_en": "Stonewall Jackson",
+  "name_zh": "石牆傑克森（湯瑪斯·喬納森·傑克森）",
+  "birth_year": 1824,
+  "death_year": 1863,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "美國（美國陸軍，1846–1852）",
+    "美利堅邦聯（邦聯軍，1861–1863）"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "North America",
+  "command_level_note": "師／軍級戰術指揮官（戰役機動翼與會戰層級）",
+  "military_education": {
+    "summary": "西點軍校（United States Military Academy，1842–1846年就讀，全班59人中排名第17名畢業，分發砲兵）。",
+    "source_id": "S1"
+  },
+  "positions": [
+    {
+      "title": "美國第1砲兵團軍官（參與美墨戰爭，獲名譽少校銜，後駐佛羅里達梅德堡）",
+      "period": "1846–1852",
+      "source_id": "S2"
+    },
+    {
+      "title": "維吉尼亞軍事學院（VMI）自然與實驗哲學教授兼砲兵教官（1859年帶隊駐防約翰·布朗絞刑現場）",
+      "period": "1851–1861",
+      "source_id": "S2"
+    },
+    {
+      "title": "邦聯軍『石牆旅』旅長（上校／準將）、謝南多亞河谷軍區司令（少將）",
+      "period": "1861–1862",
+      "source_id": "S2"
+    },
+    {
+      "title": "北維吉尼亞軍團左翼／第2軍軍長（中將）",
+      "period": "1862–1863",
+      "source_id": "S2"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "陣亡"
+    ],
+    "summary": "1863年5月2日晚間錢斯勒斯維爾戰役側翼奇襲勝利後，返營途中遭己方第18北卡羅來納步兵團哨兵誤認為聯邦騎兵而開槍擊中三彈，經截去左臂後於5月10日因肺炎併發症去世，未能見證內戰終結。生前未著有回憶錄。",
+    "wrote_memoirs": false,
+    "memoir_note": null,
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "戰時報刊紀錄、家屬回憶錄與主流史學研究",
+    "summary": "雖未經軍事法庭審判，但主流史學與戰時文獻記錄其於1862年馬里蘭戰役攻克哈珀斯費里後，將逾1,200名已逃離奴役的黑人強行抓捕交還奴隸主或徵調為邦聯軍苦役；戰前亦蓄有六名奴隸並曾買賣與懲戒奴隸；另1847年美墨戰爭期間曾服從上級命令以砲火掃射墨西哥城平民群眾。",
+    "items": [
+      {
+        "event": "哈珀斯費里戰役後強行抓捕逾1,200名逃亡黑人復為奴役或軍工（1862年9月）",
+        "detail": "1862年9月馬里蘭戰役期間率部圍攻並迫使哈珀斯費里聯邦守軍投降後，傑克森部下在當地俘獲超過1,200名逃離蓄奴制度的非洲裔黑人（聯邦稱 Contrabands），並將之強行押交奴隸主或徵發為北維吉尼亞軍團苦役，使其重新陷入奴役。當時南方報紙將此記錄為邦聯軍事行動之普遍做法。",
+        "basis": "當代報刊紀錄與主流史學",
+        "source_id": "S2"
+      },
+      {
+        "event": "個人蓄奴、買賣與體罰懲戒紀錄（1850年代–1863）",
+        "detail": "1850年代末期名下蓄有六名奴隸（含再婚嫁妝所得母子三人、透過拍賣購得之廚師、一名領取工資之服務生及一名四歲有學習障礙的孤兒），1857年婚後為購置較大住宅曾出售其中兩名奴隸；遺孀瑪麗·安娜1895年回憶錄記載傑克森對奴隸施以『嚴格管束』，會在『初犯時即予懲罰』使其不再重犯。雖曾於列克星敦違背維吉尼亞州法開辦黑人主日學教授識字，其仍大體接受奴隸制為神意所許，並在內戰爆發後建議妻子出售或出租多數奴隸。",
+        "basis": "家屬回憶錄與主流史學",
+        "source_id": "S2"
+      },
+      {
+        "event": "美墨戰爭向墨西哥城平民群眾砲擊（1847年9月）",
+        "detail": "1847年9月美墨戰爭尾聲，墨西哥當局未於美軍限定時刻投降墨西哥城時，傑克森服從自己亦認為屬『不良命令』（bad order）之上級指令，以砲火向聚集之墨西哥平民人群掃射。",
+        "basis": "軍史紀錄與傳記研究",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S2"
+  },
+  "contradictions": [
+    "『石牆』綽號原意爭議：傳統記載稱1861年第一次馬納沙斯（牛奔河）戰役中，南卡羅來納旅長伯納德·比（Barnard E. Bee）激勵士兵時稱讚『看傑克森像石牆一樣屹立』；惟約瑟夫·E·強斯頓參謀長伯內特·瑞特少校指比將軍當時實因傑克森遲遲未趕來增援而盛怒，原意係諷刺其『像石牆一樣站在那裡不動』，因比隨即陣亡而無法對質。",
+    "軼事與奴隸主形象後世美化爭議：理查·泰勒將軍戰後回憶錄稱傑克森極度嗜吃整顆檸檬，但傳記學者小詹姆士·羅伯森（James I. Robertson Jr.）查核其參謀、親友及妻子紀錄均未見該癖好；此外傑克森遺孀瑪麗·安娜戰後聲稱兩名奴隸曾主動請求傑克森買下自己，主流史學認為此說乃戰後『敗局神話』（Lost Cause）時期刻意淡化其蓄奴責任的可疑敘事。"
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q216124 (Stonewall Jackson)",
+      "url": "https://www.wikidata.org/wiki/Q216124",
+      "accessed_date": "2026-12-29",
+      "location": "Special:EntityData/Q216124.json: P569 (birth), P570 (death), P27, P241, P410, P69"
+    },
+    {
+      "source_id": "S2",
+      "title": "Stonewall Jackson — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Stonewall_Jackson",
+      "accessed_date": "2026-12-29",
+      "location": "Early military career (U.S. Army and the Mexican War); Lexington and VMI (Slavery); Civil War (First Battle of Bull Run; Chancellorsville); Death; Personal life (Physical ailments)"
+    }
+  ]
+}

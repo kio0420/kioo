@@ -1,1 +1,145 @@
-[]
+[
+  {
+    "id": "tw-arty-193",
+    "title": "從編裝務實探討聯合兵種營火協機制（李志虎）",
+    "publisher": "陸軍砲兵季刊第 193 期（國防部網站）",
+    "url": "https://www.mnd.gov.tw/File/38324",
+    "published": "2021-06",
+    "accessed": "2026-12-24",
+    "locator": "第 73 頁",
+    "language": "zh-Hant",
+    "confidence": "high"
+  },
+  {
+    "id": "tw-armor-259",
+    "title": "組織調整後裝甲部隊如何遂行防衛作戰－以聯合兵種營為例（廖松柏、陳姿萍）",
+    "publisher": "裝甲兵季刊第 259 期（國防部網站）",
+    "url": "https://www.mnd.gov.tw/File/36996",
+    "published": "2021-03",
+    "accessed": "2026-12-24",
+    "locator": "第 67 頁（營屬單位）、第 70 頁（戰鬥連兩型）",
+    "language": "zh-Hant",
+    "confidence": "high"
+  },
+  {
+    "id": "tw-armor-268",
+    "title": "聯合兵種營火力連編裝與作戰運用精進之芻議（上）（陳少瑋）",
+    "publisher": "裝甲兵季刊第 268 期（國防部網站）",
+    "url": "https://www.mnd.gov.tw/NewUpload/202306/01%E8%81%AF%E5%90%88%E5%85%B5%E7%A8%AE%E7%87%9F%E7%81%AB%E5%8A%9B%E9%80%A3%E7%B7%A8%E8%A3%9D%E8%88%87%E4%BD%9C%E6%88%B0%E9%81%8B%E7%94%A8%E7%B2%BE%E9%80%B2%E4%B9%8B%E8%8A%BB%E8%AD%B0(%E4%B8%8A)-%E9%99%B3%E5%B0%91%E7%91%8B%E4%B8%AD%E6%A0%A1_500748.pdf",
+    "published": "2023-06",
+    "accessed": "2026-12-24",
+    "locator": "約第 2–3 頁（連數）、第 3–10 頁（火力連構成）",
+    "language": "zh-Hant",
+    "confidence": "high"
+  },
+  {
+    "id": "us-atp-3-90-5",
+    "title": "ATP 3-90.5, Combined Arms Battalion",
+    "publisher": "Headquarters, Department of the Army",
+    "url": "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN32974-ATP_3-90.5-000-WEB-1.pdf",
+    "published": "2021-07",
+    "accessed": "2026-12-24",
+    "locator": "第 1-15 頁（圖 1-7、1-8）、第 1-18 頁（HHC）、圖 6-1（FSC）",
+    "language": "en",
+    "confidence": "high"
+  },
+  {
+    "id": "us-hanes-kay-2025",
+    "title": "Unleashing the Leviathan: Transforming the ABCT to Win in LSCO（LTC Christopher Hanes, LTC Larry Kay）",
+    "publisher": "U.S. Army（army.mil）",
+    "url": "https://www.army.mil/article/287756/unleashing_the_leviathan_transforming_the_abct_to_win_in_lsco",
+    "published": "2025-09-03",
+    "accessed": "2026-12-24",
+    "locator": "正文第 3、4、8 段",
+    "language": "en",
+    "confidence": "high"
+  },
+  {
+    "id": "us-milrev-2023",
+    "title": "Organizing the Combined Arms Battalion for Success in Eastern Europe（Lt. Col. Jay A. Ireland, Maj. Ryan C. Van Wie）",
+    "publisher": "Military Review（Army University Press）",
+    "url": "https://www.armyupress.army.mil/Journals/Military-Review/English-Edition-Archives/November-December-2023/Task-Organizing/",
+    "published": "2023-11",
+    "accessed": "2026-12-24",
+    "locator": "ABCT and CAB Force Structure 第 1 段；建議段第 2 段",
+    "language": "en",
+    "confidence": "high"
+  },
+  {
+    "id": "ru-finabel-2023",
+    "title": "Info Flash：BTG 在烏克蘭的表現（Wessel Meijer）",
+    "publisher": "Finabel – European Army Interoperability Centre",
+    "url": "https://finabel.org/wp-content/uploads/2023/09/IF-PDFs-7.pdf",
+    "published": "2023-08",
+    "accessed": "2026-12-24",
+    "locator": "第 2 頁（組成）、第 3 頁（700–900 人）",
+    "language": "en",
+    "confidence": "medium"
+  },
+  {
+    "id": "ru-kofman-lee-2022",
+    "title": "Not Built for Purpose: The Russian Military's Ill-Fated Force Design（Michael Kofman, Rob Lee）",
+    "publisher": "War on the Rocks",
+    "url": "https://warontherocks.com/2022/06/not-built-for-purpose-the-russian-militarys-ill-fated-force-design/",
+    "published": "2022-06-02",
+    "accessed": "2026-12-24",
+    "locator": "Revisiting the Battalion Tactical Group 第 1、6、7 段；Where Is the Infantry 第 1 段",
+    "language": "en",
+    "confidence": "medium"
+  },
+  {
+    "id": "ru-grau-bartles-2022",
+    "title": "Getting to Know the Russian Battalion Tactical Group（Lester W. Grau, Charles K. Bartles）",
+    "publisher": "RUSI",
+    "url": "https://rusi.org/explore-our-research/publications/commentary/getting-know-russian-battalion-tactical-group",
+    "published": "2022-04-14",
+    "accessed": "2026-12-24",
+    "locator": "Today's BTG 第 1–3 段；Logistics 第 1–2 段",
+    "language": "en",
+    "confidence": "medium"
+  },
+  {
+    "id": "uk-mod-2022-11",
+    "title": "Russian forces have 'largely stopped' deploying as Battalion Tactical Groups in Ukraine",
+    "publisher": "Forces News（轉述英國國防部情報更新）",
+    "url": "https://www.forcesnews.com/russia/russian-forces-largely-stopped-deploying-battalion-tactical-groups-ukraine",
+    "published": "2022-11-29",
+    "accessed": "2026-12-24",
+    "locator": "全文",
+    "language": "en",
+    "confidence": "medium"
+  },
+  {
+    "id": "pla-gao-32215",
+    "title": "中共陸軍合成旅、營兵力編組模式之研究（高旻生）",
+    "publisher": "國防部網站",
+    "url": "https://www.mnd.gov.tw/File/32215",
+    "published": null,
+    "accessed": "2026-12-24",
+    "locator": "第 4–7 頁（輕、中、重型合成營組成）",
+    "language": "zh-Hant",
+    "confidence": "medium"
+  },
+  {
+    "id": "pla-liu-590",
+    "title": "共軍中型合成旅對臺作戰運用模式淺析（劉啟仲、謝熀樺）",
+    "publisher": "陸軍學術雙月刊第 59 卷第 590 期（國防部網站）",
+    "url": "https://www.mnd.gov.tw/NewUpload/202308/P24-46%E5%85%B1%E8%BB%8D%E4%B8%AD%E5%9E%8B_041338.pdf",
+    "published": "2023-08",
+    "accessed": "2026-12-24",
+    "locator": "第 25–27 頁，圖 2",
+    "language": "zh-Hant",
+    "confidence": "medium"
+  },
+  {
+    "id": "pla-tradoc-2025",
+    "title": "PLA Bets on Combined-Arms Brigade as Its Maneuver Workhorse（Erick Salisbury）",
+    "publisher": "U.S. Army TRADOC G-2 Red Diamond",
+    "url": "https://g2webcontent.z2.web.core.usgovcloudapi.net/OEE/Red%20Diamond/TRADOC_28FEB2025_RD_PLAA_CAB_Salisbury_anonymous.pdf",
+    "published": "2025-03-03",
+    "accessed": "2026-12-24",
+    "locator": "第 2 頁（重型機動營組成）",
+    "language": "en",
+    "confidence": "medium"
+  }
+]

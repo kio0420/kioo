@@ -45,15 +45,18 @@ export function createNation(seed: number): District[] {
 }
 
 /**
- * 這一局目前的選區：對外戰爭失去的選區拿掉，得到的領土變成新選區，選票比例重新算到合計 100。
+ * 這一局目前的選區：對外戰爭失去的選區、地方分權 DLC 獨立出去的選區拿掉，得到的領土變成新選區，選票比例重新算到合計 100。
  * 沒有領土變動時和 createNation 完全一樣。
  */
 export function nationOf(state: GameState): District[] {
   const base = createNation(state.seed);
   const war = state.ext?.war;
-  if (!war || (war.lost.length === 0 && war.gained.length === 0)) return base;
-  const kept = base.filter((d) => !war.lost.includes(d.id));
-  const added: District[] = war.gained.map((t) => ({ id: t.id, name: t.name, kind: t.kind, weight: t.weight, mix: MIX[t.kind], bias: t.bias }));
+  const left = state.ext?.local?.left ?? [];
+  const lost = war?.lost ?? [];
+  const gained = war?.gained ?? [];
+  if (lost.length === 0 && gained.length === 0 && left.length === 0) return base;
+  const kept = base.filter((d) => !lost.includes(d.id) && !left.includes(d.id));
+  const added: District[] = gained.filter((t) => !left.includes(t.id)).map((t) => ({ id: t.id, name: t.name, kind: t.kind, weight: t.weight, mix: MIX[t.kind], bias: t.bias }));
   const all = [...kept, ...added];
   const total = all.reduce((sum, d) => sum + d.weight, 0);
   return all.map((d) => ({ ...d, weight: (d.weight / total) * 100 }));

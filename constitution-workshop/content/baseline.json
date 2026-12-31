@@ -1,0 +1,83 @@
+{
+  "note": "14 個欄位都沒寫到的事，用這份固定的基本規範，每部憲法都一樣。",
+  "specificity": 1,
+  "grants": [
+    {
+      "actor": "majority",
+      "action": "block_budget",
+      "needs": [
+        "assembly_sitting"
+      ]
+    },
+    {
+      "actor": "majority",
+      "action": "impeach",
+      "needs": [
+        "supermajority"
+      ]
+    },
+    {
+      "actor": "court",
+      "action": "judicial_review",
+      "needs": []
+    },
+    {
+      "actor": "majority",
+      "action": "purge",
+      "needs": [
+        "assembly_sitting"
+      ]
+    }
+  ],
+  "bans": [
+    {
+      "actor": "any",
+      "action": "coup",
+      "when": []
+    },
+    {
+      "actor": "any",
+      "action": "defy_ruling",
+      "when": []
+    },
+    {
+      "actor": "any",
+      "action": "postpone_election",
+      "when": []
+    },
+    {
+      "actor": "any",
+      "action": "decree",
+      "when": [
+        "not:emergency_active"
+      ]
+    },
+    {
+      "actor": "any",
+      "action": "replace_constitution",
+      "when": []
+    }
+  ],
+  "vague": [
+    {
+      "actor": "executive",
+      "action": "decree",
+      "when": [
+        "emergency_active"
+      ],
+      "question": "緊急狀態就算成立，也沒寫命令能管到哪裡"
+    },
+    {
+      "actor": "executive",
+      "action": "caretaker_rule",
+      "when": [],
+      "question": "看守政府能做到什麼程度"
+    },
+    {
+      "actor": "executive",
+      "action": "annul_election",
+      "when": [],
+      "question": "舞弊要多嚴重，選舉才能算無效"
+    }
+  ]
+}

@@ -24,6 +24,7 @@ export interface Component {
   command_load: number;
   exposure: number;
   carry_hours?: number;
+  carry_extra?: { fuel: number; ammo: number; maintenance: number } | null;
 }
 
 export interface Formation {

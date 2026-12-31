@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "工程資料（projects.json）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "checked",
+    "projects",
+    "sources"
+  ],
+  "properties": {
+    "checked": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "資料查到哪一天"
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "mode",
+          "part_of",
+          "from",
+          "to",
+          "event",
+          "dossier_ids",
+          "segment_ids",
+          "stages",
+          "budget",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^PJ-[0-9]{4}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "enum": [
+              "rail",
+              "hsr",
+              "metro",
+              "light_rail",
+              "road"
+            ]
+          },
+          "part_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^PJ-[0-9]{4}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "所屬的上層計畫"
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event": {
+            "enum": [
+              "opened",
+              "electrified",
+              "double_tracked",
+              "underground"
+            ],
+            "description": "opened 是興建或改線；其餘是在既有路線上的工程"
+          },
+          "dossier_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^D[0-9]{3}$"
+            }
+          },
+          "segment_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            },
+            "description": "地圖上的路段；空陣列表示地圖沒有另畫路段"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stage",
+                "date",
+                "precision",
+                "source_ids"
+              ],
+              "properties": {
+                "stage": {
+                  "enum": [
+                    "planned",
+                    "approved",
+                    "construction_start",
+                    "first_open",
+                    "last_open"
+                  ],
+                  "description": "last_open 是所列路段中最晚的一段，不等於官方宣布完工"
+                },
+                "date": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}(-[0-9]{2}-[0-9]{2})?$"
+                },
+                "precision": {
+                  "enum": [
+                    "day",
+                    "year",
+                    "approx"
+                  ]
+                },
+                "source_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^S[0-9]{4}$"
+                  }
+                },
+                "segment_id": {
+                  "type": "string"
+                },
+                "dossier_id": {
+                  "type": "string",
+                  "pattern": "^D[0-9]{3}$"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "note": {
+                  "type": "string"
+                },
+                "claims": {
+                  "type": "array",
+                  "description": "互相矛盾的說法，格式同路段事件"
+                }
+              }
+            },
+            "description": "空陣列表示查不到日期"
+          },
+          "budget": {
+            "type": "array",
+            "description": "空陣列表示查無資料，不是零元",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "amount",
+                "unit",
+                "approx",
+                "basis",
+                "scope",
+                "year",
+                "text",
+                "dossier_id",
+                "source_ids"
+              ],
+              "properties": {
+                "amount": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "description": "元、圓或兩，未做物價調整"
+                },
+                "unit": {
+                  "enum": [
+                    "新臺幣元",
+                    "圓",
+                    "兩"
+                  ]
+                },
+                "approx": {
+                  "type": "boolean",
+                  "description": "來源寫「約」「餘」「多」「幾」時為 true"
+                },
+                "basis": {
+                  "enum": [
+                    "estimate",
+                    "plan",
+                    "actual",
+                    "unspecified"
+                  ],
+                  "description": "預估、核定或計畫、決算或實際、來源沒有說明"
+                },
+                "scope": {
+                  "enum": [
+                    "project",
+                    "part",
+                    "wider",
+                    "unstated"
+                  ],
+                  "description": "金額涵蓋本工程、只有一部分、比本工程大、來源沒有說明"
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "數字提出或核定的年份；null 表示來源沒有寫"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "dossier_id": {
+                  "type": "string",
+                  "pattern": "^D[0-9]{3}$"
+                },
+                "source_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^S[0-9]{4}$"
+                  }
+                }
+              }
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "dossier_id",
+                "source_ids"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "dossier_id": {
+                  "type": "string",
+                  "pattern": "^D[0-9]{3}$"
+                },
+                "source_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^S[0-9]{4}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "格式見 source.schema.json"
+      }
+    }
+  }
+}

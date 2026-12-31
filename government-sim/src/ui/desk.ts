@@ -20,8 +20,9 @@ import { worldPanel } from './world';
 import { netPanel } from './net';
 import type { NetView } from './net';
 import { STORY_TEXT } from './story-events';
+import { COLONY_NAMES, COLONY_STATUS_NAMES, historyKicker } from './history-text';
 import { dlcKicker } from './dlc-text';
-import { culturePanel, intelPanel, officePanel, rivalryPanel } from './dlc-panels';
+import { bankPanel, censusPanel, courtPanel, crimePanel, culturePanel, developPanel, energyPanel, intelPanel, localPanel, officePanel, rivalryPanel } from './dlc-panels';
 import { FACTION_TEXT, SCENARIO_TEXT, SYSTEM_TEXT } from './story-text';
 
 export type Tab = 'net' | 'war' | 'bills' | 'parliament' | 'economy' | 'world' | 'regions' | 'society' | 'cabinet';
@@ -51,7 +52,7 @@ export function eventPanel({ state, update }: Desk): HTMLElement | null {
   const capital = state.politics!.capital;
   return h('section', { class: `sheet event e-${event.kind}`, id: 'event', tabindex: -1 },
     scenePicture(scene),
-    h('p', { class: 'kicker' }, `${event.kind === 'story' ? STORY_TEXT[event.id].kicker : event.kind === 'dlc' ? dlcKicker(event) : { scandal: '內閣弊案', protest: '社會抗爭', revolt: '黨內逼宮', incident: '突發事件' }[event.kind]}${events.length > 1 ? `，還有 ${events.length - 1} 件` : ''}`),
+    h('p', { class: 'kicker' }, `${event.kind === 'story' ? STORY_TEXT[event.id].kicker : event.kind === 'dlc' ? dlcKicker(event) : event.kind === 'history' ? historyKicker(state) : { scandal: '內閣弊案', protest: '社會抗爭', revolt: '黨內逼宮', incident: '突發事件' }[event.kind]}${events.length > 1 ? `，還有 ${events.length - 1} 件` : ''}`),
     h('h2', null, title), h('p', null, text),
     h('ul', { class: 'choices' }, options.map((o, i) => h('li', null,
       h('button', { type: 'button', id: `choice-${o.id}`, onclick: () => update(resolveEvent(state, 0, o.id, INCIDENTS)) },
@@ -351,8 +352,8 @@ export const cabinetPanel = ({ state, update }: Desk): HTMLElement => {
   const base = h('section', { class: 'sheet' }, h('h2', null, '內閣六部'), cabinetList(state),
     adviceList(state),
     h('p', { class: 'hint' }, `能力高，政策的好處變大；低於 ${CONFIG.cabinet.bungleBelow} 可能執行不力。清廉低，推政策時容易爆發弊案。${isCohabiting(state) ? `共治期間，所有部長的能力少 ${CONFIG.systems.cohabitPenalty}。` : ''}`));
-  // 開了秘書室時，內閣分頁下面多一張秘書室面板。
-  const extra = [state.ext?.office && officePanel(state, update), state.ext?.intel && intelPanel(state, update)].filter((x): x is HTMLElement => Boolean(x));
+  // 開了秘書室、情報局、治安與黑金時，內閣分頁下面多一張那個 DLC 的面板。
+  const extra = [state.ext?.office && officePanel(state, update), state.ext?.intel && intelPanel(state, update), state.ext?.crime && crimePanel(state, update)].filter((x): x is HTMLElement => Boolean(x));
   return extra.length > 0 ? h('div', null, base, ...extra) : base;
 };
 
@@ -370,7 +371,10 @@ export function alerts(state: GameState): HTMLElement[] {
     && h('p', { class: 'warning alarm', role: 'status' }, `國庫已經連續 ${state.debtMonths} 個月低於 ${CONFIG.bankruptcy.limit}，滿 ${CONFIG.bankruptcy.months} 個月就會破產。`);
   const goal = state.scenario?.done === null
     && h('p', { class: 'goal' }, h('strong', null, `${SCENARIO_TEXT[state.scenario.id].name}　`), `${SCENARIO_TEXT[state.scenario.id].goal}（還有 ${SCENARIOS[state.scenario.id].goal.by - state.month + 1} 個月）`);
-  return [goal, alarm, debt].filter((x): x is HTMLElement => !!x);
+  // 1945 英國與 1958 法國：海外屬地的狀態與獨立壓力。
+  const colonies = state.scenario?.colonies?.length
+    && h('p', { class: 'goal colonies' }, h('strong', null, '海外屬地　'), state.scenario.colonies.map((c, i) => `${i > 0 ? '、' : ''}${COLONY_NAMES[c.id] ?? c.id}（${COLONY_STATUS_NAMES[c.status]}${c.status === 'free' ? '' : `，獨立壓力 ${statText(c.pressure)}`}）`).join(''));
+  return [goal, colonies, alarm, debt].filter((x): x is HTMLElement => !!x);
 }
 
 export function deskView(desk: Desk): HTMLElement {
@@ -416,19 +420,19 @@ export function deskView(desk: Desk): HTMLElement {
   const parliament = h('div', null);
   const drawParliament = () => {
     const focused = parliament.contains(document.activeElement) ? document.activeElement?.id : null;
-    parliament.replaceChildren(parliamentPanel(desk, drawParliament), ...(state.ext?.rivalry ? [rivalryPanel(state, desk.update)] : []));
+    parliament.replaceChildren(parliamentPanel(desk, drawParliament), ...(state.ext?.rivalry ? [rivalryPanel(state, desk.update)] : []), ...(state.ext?.court ? [courtPanel(state, desk.update)] : []));
     if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
   };
   drawParliament();
 
   const names: Record<Tab, string> = { net: '國政網', war: '選戰', bills: '提案', parliament: '國會', economy: '財經', world: '外交', regions: '地方', society: '社會', cabinet: '內閣' };
   const panels: Partial<Record<Tab, HTMLElement>> = {
-    ...(isCampaign(state) ? { war: h('div', null, campaignPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district)) } : {}),
+    ...(isCampaign(state) ? { war: h('div', null, campaignPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district), state.ext?.local && localPanel(state, desk.update)) } : {}),
     ...(state.politics ? { net: h('div', null, netPanel(state, view, picked, desk.update, toggle)) } : {}),
     bills: billsPanel(desk, picked, toggle),
-    parliament, ...(state.politics ? { economy: h('div', null, economyPanel(state, desk.update)), world: h('div', null, worldPanel(state, desk.update)),
+    parliament, ...(state.politics ? { economy: h('div', null, economyPanel(state, desk.update), state.ext?.bank && bankPanel(state, desk.update), state.ext?.energy && energyPanel(state, desk.update), state.ext?.develop && developPanel(state, desk.update)), world: h('div', null, worldPanel(state, desk.update)),
       // 競選期已經有選戰地圖，不再放第二張。
-      ...(isCampaign(state) ? {} : { regions: h('div', null, regionPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district)) }) } : {}), society: h('div', null, societyPanel(desk), state.ext?.culture && culturePanel(state, desk.update)),
+      ...(isCampaign(state) ? {} : { regions: h('div', null, regionPanel(state, (next, district) => { view.district = district; desk.update(next); }, view.district), state.ext?.local && localPanel(state, desk.update)) }) } : {}), society: h('div', null, societyPanel(desk), state.ext?.culture && culturePanel(state, desk.update), state.ext?.census && censusPanel(state, desk.update)),
     ...(state.politics ? { cabinet: h('div', null, cabinetPanel(desk)) } : {}),
   };
   const keys = Object.keys(panels) as Tab[];

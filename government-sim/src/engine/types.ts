@@ -192,6 +192,458 @@ export interface DlcAct {
   softPower?: number;
   works?: CultureWork;
   cultureFlag?: CultureFlag;
+  /** 地方分權：有地方認同的選區，認同、要求、怨氣的加減；分離運動武裝化風險的加減；
+   * 把要求最高的那一區的自治程度或財政分成升一級；施行期間的旗標；只在符合條件時出現 */
+  localIdentity?: number;
+  localDemand?: number;
+  grievance?: number;
+  separatism?: number;
+  devolve?: number;
+  fiscalShare?: number;
+  localFlag?: LocalFlag;
+  localNeed?: 'identity' | 'demand' | 'autonomy' | 'takeover' | 'left' | 'unrest' | 'party';
+  /** 中央銀行與貨幣：央行獨立性、外匯存底、投機壓力的加減；物價年增率直接加減幾個百分點；施行期間的旗標；只在符合條件時出現 */
+  independence?: number;
+  reserves?: number;
+  speculation?: number;
+  inflation?: number;
+  bankFlag?: BankFlag;
+  bankNeed?: BankNeed;
+  /** 能源轉型：用電需求加減幾 %；開始興建一座電廠；讓一種電廠提前除役一部分；電價補貼加減幾級；燃料價格加減幾點；
+   * 半年的臨時備用容量；施行期間的旗標；只在符合條件時出現 */
+  powerDemand?: number;
+  buildPlant?: PlantType;
+  retirePlant?: PlantType;
+  powerSubsidy?: number;
+  fuelPrice?: number;
+  standby?: number;
+  energyFlag?: EnergyFlag;
+  energyNeed?: EnergyNeed;
+  /** 人口與移民：生育率目標加減（百分之一）；年金基金撥補幾點；費率加減幾個百分點；給付加減幾個百分點；退休年齡加減幾歲；
+   * 融入程度、排外情緒的加減；一次性的勞動力加減；調高或調低一種移民配額；施行期間的旗標；只在符合條件時出現 */
+  fertility?: number;
+  pensionFund?: number;
+  contribution?: number;
+  benefit?: number;
+  retireAge?: number;
+  integration?: number;
+  nativism?: number;
+  workforce?: number;
+  quotaUp?: QuotaType;
+  quotaDown?: QuotaType;
+  censusFlag?: CensusFlag;
+  censusNeed?: CensusNeed;
+  /** 司法與憲政：法院公信力加減；在任大法官的個人聲望加減；強制退休年齡加減幾歲（調低時超齡的大法官馬上退休）；
+   * 法院擴編幾席（全部補上忠誠的人）；解除幾位最不友善的大法官；拉攏中間的那一位大法官（傾向加減）；
+   * 補一位出缺的大法官；施行期間的旗標；只在符合條件時出現 */
+  courtLegit?: number;
+  benchPrestige?: number;
+  judgeAge?: number;
+  pack?: number;
+  unseat?: number;
+  sway?: number;
+  courtFill?: 'loyal' | 'respected';
+  courtFlag?: CourtFlag;
+  courtNeed?: CourtNeed;
+  /** 內戰與和平進程：叛軍兵力、怨氣、控制最多的那一區的控制程度、平民傷亡紀錄、外國支援、分裂派系兵力的加減；施行期間的旗標；只在符合條件時出現 */
+  rebelStrength?: number;
+  rebelGrievance?: number;
+  frontControl?: number;
+  civilianHarm?: number;
+  rebelForeign?: number;
+  splinter?: number;
+  rebelFlag?: RebelFlag;
+  rebelNeed?: RebelNeed;
+  /** 發展型國家：啟動一項發展計畫、扶植一家冠軍企業（哪個產業）；所有冠軍企業的規模、負債、政治影響力、銀行曝險的加減；所有計畫提早幾個月完成；施行期間的旗標；只在符合條件時出現 */
+  planStart?: PlanType;
+  newChampion?: SectorId;
+  champSize?: number;
+  champDebt?: number;
+  champClout?: number;
+  bankExposure?: number;
+  planRush?: number;
+  developFlag?: DevelopFlag;
+  developNeed?: DevelopNeed;
+  /** 治安與黑金：犯罪率、幫派勢力、警力、警察清廉、各選區黑道滲透、樁腳關係、人權紀錄的加減；監所增加幾千個床位；施行期間的旗標；只在符合條件時出現 */
+  crimeRate?: number;
+  gangPower?: number;
+  policeCap?: number;
+  policeClean?: number;
+  gangReach?: number;
+  crimeTies?: number;
+  crimeHarm?: number;
+  prisonCells?: number;
+  crimeFlag?: CrimeFlag;
+  crimeNeed?: CrimeNeed;
+}
+/** 四種移民配額：工作簽證、技術移民、移工、難民。 */
+export type QuotaType = 'work' | 'skilled' | 'guest' | 'refugee';
+export type CensusFlag = 'childcare' | 'parental' | 'housing' | 'points' | 'integrate' | 'guestlaw' | 'asylum' | 'border' | 'silver' | 'fundreform' | 'unified' | 'autoadjust' | 'citizenship';
+export type CensusNeed = 'aging' | 'deficit' | 'broke' | 'shortage' | 'refugees' | 'guests' | 'backlash' | 'lowBirth' | 'settled';
+/** 人口結構（%）：兒童（0 到 14 歲）、工作年齡（15 到 64 歲）、長者（65 歲以上），合計 100。 */
+export interface Cohorts { young: number; working: number; old: number }
+/** 接手上一局時帶過來的人口與年金。 */
+export interface CensusCarry {
+  cohorts: Cohorts;
+  fertility: number;
+  life: number;
+  fund: number;
+  retire: number;
+  rate: number;
+  benefit: number;
+  foreign: number;
+  /** 前面幾局一共過了幾年 */
+  years: number;
+}
+/** 人口與移民 DLC 的狀態。 */
+export interface CensusState {
+  cohorts: Cohorts;
+  /** 總人口指數，開局 100 */
+  pop: number;
+  /** 開局的工作年齡人口（指數），用來算勞動力 */
+  base: number;
+  /** 總生育率 */
+  fertility: number;
+  /** 不靠政策時的生育率；生育補助與法律在這上面加 */
+  natural: number;
+  /** 平均餘命（歲），每年慢慢上升 */
+  life: number;
+  /** 退休年齡 */
+  retire: number;
+  /** 年金費率（%） */
+  rate: number;
+  /** 年金給付（所得替代率，%） */
+  benefit: number;
+  /** 年金基金餘額（點），用完就是年金破產 */
+  fund: number;
+  /** 年金破產了幾個月；0 是還沒破產 */
+  broke: number;
+  /** 生育補助 0 到 3 級 */
+  bonus: number;
+  /** 四種移民配額，各 0 到 3 級 */
+  quotas: Record<QuotaType, number>;
+  /** 定居的移民與還在的移工（人口指數的點，總人口開局是 100） */
+  settled: number;
+  guests: number;
+  /** 開局時長者與外來人口占總人口的 %，用來算群體占比要移多少 */
+  start: { old: number; foreign: number };
+  /** 排外情緒 0 到 100 */
+  nativism: number;
+  /** 移民融入程度 0 到 100 */
+  integration: number;
+  /** 一次性的勞動力加成，每月消退 */
+  boost: number;
+  /** 前面幾局一共過了幾年；這一局又過了幾年 */
+  carried: number;
+  years: number;
+  /** 長者、新移民兩個群體的人口占比已經因為人口變化移了幾個百分點 */
+  shifted: { elderly: number; migrant: number };
+  /** 反移民政黨在國會的名字；還沒成立是 null */
+  party: string | null;
+  /** 上一次依排外情緒調整反移民政黨席次的選舉月份 */
+  seen: number;
+  /** 各種有期限的狀態與事件的冷卻：raised 上次延後退休、cut 上次調降給付、strike 罷工 */
+  until: Record<string, number>;
+  used: string[];
+  flags: Partial<Record<CensusFlag, string>>;
+}
+/** 六種發展計畫：加工出口區、科學園區、重化工業、關稅保護、技術移轉、國防自主。 */
+export type PlanType = 'epz' | 'park' | 'heavy' | 'tariff' | 'transfer' | 'defense';
+export type DevelopFlag = 'fair' | 'donation' | 'limit' | 'fdi' | 'privatize' | 'sme' | 'reformed';
+export type DevelopNeed = 'plan' | 'slot' | 'champion' | 'room' | 'chaebol' | 'debt' | 'exposure' | 'tech' | 'soe' | 'crony' | 'partner' | 'fragile';
+export type DevelopAction = 'plan' | 'champion' | 'open' | 'breakup' | 'deleverage';
+/** 一項多年期的發展計畫：start 開始、due 完成的月份，monthly 是每月的國庫支出（負的是收入），sector 是它扶植的產業；partner 是技術移轉的對象。 */
+export interface DevPlan { type: PlanType; start: number; due: number; monthly: number; sector: SectorId; by: 'player' | 'card' | 'event'; partner?: PowerId }
+/**
+ * 一家國家冠軍企業（虛構的名字）：size 規模、debt 負債程度、clout 政治影響力，都是 0 到 100；規模到 CHAEBOL 以上就是財閥。
+ * soe 是國營，crony 是被親信把持；since 是成立的月份，gave 是上次政治獻金的月份。
+ */
+export interface Champion { id: number; name: string; sector: SectorId; size: number; debt: number; clout: number; soe: boolean; crony: boolean; since: number; gave: number }
+/** 發展型國家 DLC 的狀態。 */
+export interface DevelopState {
+  plans: DevPlan[];
+  champions: Champion[];
+  /** 下一家冠軍企業的編號 */
+  next: number;
+  /** 銀行體系借給冠軍企業的曝險 0 到 100 */
+  exposure: number;
+  /** 完成過的計畫，每種幾次：留下長期的產業基礎 */
+  done: Partial<Record<PlanType, number>>;
+  /** 最近七個月的經濟，用來看景氣是不是在轉壞 */
+  trail: number[];
+  /** 連鎖倒閉發生過幾次、上一次的月份 */
+  crashes: number;
+  crashed: number;
+  /** 紓困過：之後借錢更大膽 */
+  hazard: boolean;
+  until: Record<string, number>;
+  used: string[];
+  flags: Partial<Record<DevelopFlag, string>>;
+}
+export type CrimeFlag = 'emergency' | 'hooligan' | 'special' | 'bar' | 'vote' | 'oversight' | 'courts' | 'jobs' | 'drugwar' | 'harmreduce' | 'laundering' | 'agency' | 'reformed' | 'safety' | 'prosecutor' | 'takeover';
+export type CrimeNeed = 'crime' | 'gangs' | 'ties' | 'reach' | 'dirty' | 'exception' | 'crowded' | 'captured' | 'harm' | 'noException';
+export type CrimeAction = 'sweep' | 'exception' | 'lift' | 'reform' | 'prevent' | 'broker' | 'cut';
+/**
+ * 治安與黑金 DLC 的狀態。crime 犯罪率、gangs 幫派勢力、capacity 警力、integrity 警察清廉，都是 0 到 100。
+ * influence 是本體十二個選區各自的黑道滲透（0 到 100）；captured 是市長已經落到黑道背景的人手上的選區。
+ */
+export interface CrimeState {
+  crime: number;
+  gangs: number;
+  capacity: number;
+  integrity: number;
+  influence: Record<string, number>;
+  captured: string[];
+  /** 例外狀態從哪個月開始；null 是沒有 */
+  exception: number | null;
+  /** 羈押中的人數 */
+  detained: number;
+  /** 監所的床位 */
+  cells: number;
+  /** 和黑道樁腳的關係 0 到 100：收得越多，黑道越受保護，被揭發時越痛 */
+  ties: number;
+  /** 收過樁腳的選區：黑道在那裡被保護 */
+  brokered: string[];
+  /** 人權紀錄 0 到 100：羈押過多、法外處決留下的傷害 */
+  harm: number;
+  until: Record<string, number>;
+  used: CrimeAction[];
+  flags: Partial<Record<CrimeFlag, string>>;
+}
+export type RebelFlag = 'terror' | 'martial' | 'land' | 'militia' | 'border' | 'amnesty' | 'reintegrate' | 'party' | 'develop' | 'joint' | 'monitors' | 'reparation' | 'entrench' | 'total' | 'autonomy' | 'villages' | 'truth';
+export type RebelNeed = 'front' | 'fighting' | 'bigFront' | 'leader' | 'ceasefire' | 'peace' | 'agreement' | 'disarm' | 'harm' | 'foreign';
+export type RebelAction = 'clear' | 'hearts' | 'talks' | 'mediate' | 'amnesty';
+/** 叛軍占據的一個選區：control 是控制程度 0 到 100，since 是開始的月份。選區還在國內，只是有爭議。 */
+export interface RebelFront { id: string; control: number; since: number }
+/**
+ * 和平進程：stage 1 停火、2 協議、3 解除武裝、4 重返社會。since 是進入這一階段的月份，due 是這一階段最快結束的月份；
+ * vote 是協議公投開票的月份；route 是協議怎麼通過的（公投或國會）；rejected 是公投被否決過幾次。
+ */
+export interface PeaceProcess { stage: 1 | 2 | 3 | 4; since: number; due: number; vote: number | null; route: 'referendum' | 'congress' | null; rejected: number }
+/** 內戰與和平進程 DLC 的狀態。 */
+export interface RebelState {
+  /** 武裝團體的名字（不是真實的團體） */
+  name: string;
+  /** 叛軍兵力 0 到 100 */
+  strength: number;
+  fronts: RebelFront[];
+  /** 叛軍能動員的怨氣 0 到 100：貧窮、鎮壓與平民傷亡讓它上升 */
+  grievance: number;
+  /** 平民傷亡與人權紀錄 0 到 100，每月慢慢淡去 */
+  harm: number;
+  /** 外國支援 0 到 100 */
+  foreign: number;
+  /** 不接受和談的分裂派系兵力 0 到 100 */
+  splinter: number;
+  /** 叛軍首領：在逃、被捕或死亡 */
+  leader: 'free' | 'jailed' | 'dead';
+  peace: PeaceProcess | null;
+  /** 清剿累積的傷亡（人） */
+  casualties: number;
+  /** 叛亂結束的月份；還在打是 null */
+  ended: number | null;
+  /** 面板上一件事的結果，只在當月顯示 */
+  last: { id: string; month: number } | null;
+  /** 各種有期限的狀態與事件的冷卻：hearts 民心之戰、mediator 外國調停、talks 和談冷卻、atrocity 本月清剿傷及平民 */
+  until: Record<string, number>;
+  used: string[];
+  flags: Partial<Record<RebelFlag, string>>;
+}
+export type CourtFlag = 'threshold' | 'term12' | 'queue' | 'override' | 'selection' | 'reasonable' | 'transparency' | 'ethics' | 'access' | 'budget' | 'entrench' | 'charter' | 'abolish';
+export type CourtNeed = 'lowLegit' | 'quiet' | 'vacancy' | 'ruling' | 'case' | 'struck' | 'hostile' | 'aged' | 'attacked' | 'packable' | 'notDemocracy';
+export type CourtAction = 'nominate' | 'pack' | 'retire' | 'override' | 'accept' | 'attack';
+/** 一個大法官席位。lean 是對政府的傾向，-2（很不友善）到 2（很忠誠）；出缺時是 null。 */
+export interface Justice {
+  /** 第幾席，從 1 開始 */
+  seat: number;
+  lean: number | null;
+  age: number;
+  /** 任期到哪個月 */
+  term: number;
+  /** 個人聲望 0 到 100 */
+  prestige: number;
+  /** 怎麼來的：開局就在、忠誠的人選、受敬重的人選、國會協商、擴編 */
+  by: 'start' | 'loyal' | 'respected' | 'consensus' | 'packed';
+  /** 就任或出缺的月份 */
+  since: number;
+}
+/** 法院正在審理的案子：哪一條法律、哪個月宣判、是不是政府的旗艦改革、這條法律有多嚴重（加在每位大法官判違憲的機率上）、
+ * 違憲時國庫要退回多少（增稅、砍年金的案子才有）。 */
+export interface CourtCase { law: string; due: number; landmark: boolean; severity: number; refund: number }
+/** 已經宣告違憲、等政府回應的判決：限期 due 以前回應，逾期法律自動失效。 */
+export interface CourtRuling { law: string; due: number; landmark: boolean; votes: number; of: number; refund: number }
+/** 司法與憲政 DLC 的狀態。 */
+export interface CourtState {
+  /** 開局的法定席次（9 或 15）；擴編以後 bench 會比較長 */
+  base: number;
+  bench: Justice[];
+  /** 法院公信力 0 到 100 */
+  legit: number;
+  /** 大法官的強制退休年齡 */
+  retireAge: number;
+  case: CourtCase | null;
+  ruling: CourtRuling | null;
+  /** 不執行判決的累積次數，每月慢慢淡去 */
+  defied: number;
+  /** 擴編過幾次 */
+  packed: number;
+  /** 判違憲、判合憲的次數 */
+  struck: number;
+  upheld: number;
+  /** 面板上一件事的結果，只在當月顯示 */
+  last: { id: string; month: number } | null;
+  /** 各種有期限的狀態與事件的冷卻：assault 上次打擊法院、struck 上次判違憲、packed 上次擴編 */
+  until: Record<string, number>;
+  used: string[];
+  flags: Partial<Record<CourtFlag, string>>;
+}
+/** 五種電廠：燃煤、燃氣（含燃油）、核能、水力、再生能源（太陽能與風力）。 */
+export type PlantType = 'coal' | 'gas' | 'nuclear' | 'hydro' | 'renew';
+export type EnergyFlag = 'feedin' | 'carbonTax' | 'efficiency' | 'safety' | 'grid' | 'market' | 'stockpile' | 'phaseout' | 'scrubber' | 'climate' | 'transition';
+export type EnergyNeed = 'short' | 'coal' | 'nuclear' | 'nuclearOk' | 'pledge' | 'fuelShock' | 'subsidy';
+/** 一座興建中的電廠。 */
+export interface PlantBuild {
+  type: PlantType;
+  /** 完工後增加的裝置容量（點，開局用電需求約 85） */
+  size: number;
+  start: number;
+  /** 完工的月份；被抗爭擋下時每月往後延 */
+  due: number;
+  /** 興建期間每月從國庫支出 */
+  monthly: number;
+  /** 蓋在哪個選區 */
+  place: string;
+  /** 被選址抗爭或地方拒絕擋下，還沒處理 */
+  held: boolean;
+  /** 誰蓋的：玩家、法案、電力公司自己的計畫、歷史劇本 */
+  by: 'player' | 'card' | 'utility' | 'scenario';
+}
+/** 能源轉型 DLC 的狀態。 */
+export interface EnergyState {
+  /** 各種電廠的裝置容量（點） */
+  capacity: Record<PlantType, number>;
+  /** 用電需求（點），跟著經濟成長 */
+  demand: number;
+  /** 電價補貼 0 到 2 級；0 是電價反映成本 */
+  subsidy: number;
+  /** 燃料價格指數，100 是平常 */
+  fuel: number;
+  builds: PlantBuild[];
+  /** 供應天然氣的強權 */
+  supplier: PowerId;
+  /** 臨時備用容量（點），到 until.standby 為止 */
+  standby: number;
+  /** 各種有期限的狀態，到這個月為止：cut 斷氣、convoy 護航、ration 配給、saving 節電宣導、coalmax 燃煤全開、
+   * standby 臨時備用；以及事件的冷卻 */
+  until: Record<string, number>;
+  /** 減碳承諾：碳排放降到 target 以下，期限 by，承諾時是 from */
+  pledge: { target: number; by: number; from: number } | null;
+  /** 核能公投的結果；null 是還沒辦過 */
+  vote: 'yes' | 'no' | null;
+  /** 備轉容量率連續為負幾個月 */
+  short: number;
+  /** 因為缺電造成的大停電次數 */
+  blackouts: number;
+  /** 上次電價調漲的月份 */
+  jumped: number;
+  /** 最近一次核電事故的月份 */
+  accident: number;
+  /** 電力公司上次自己追加機組的月份 */
+  utility: number;
+  /** 歷來最低的備轉容量率 */
+  low: number;
+  used: string[];
+  flags: Partial<Record<EnergyFlag, string>>;
+}
+export type BankFlag = 'charter' | 'target' | 'deposit' | 'tobin' | 'discipline' | 'indexation' | 'swap' | 'sterilize' | 'constitution' | 'supervise';
+export type BankNeed = 'peg' | 'float' | 'printed' | 'inflation' | 'pressure' | 'lowReserves' | 'richReserves' | 'hyper' | 'controls' | 'pliant';
+/** 匯率制度：浮動、釘住一個強權的貨幣、貨幣局、加入貨幣同盟。 */
+export type ExchangeRegime = 'float' | 'peg' | 'board' | 'union';
+/** 中央銀行與貨幣 DLC 的狀態。 */
+export interface BankState {
+  /** 央行總裁：立場 -2（鴿派）到 2（鷹派），任期到這個月；null 是從缺，由副總裁代理 */
+  governor: { stance: number; until: number } | null;
+  /** 央行獨立性 0 到 100 */
+  independence: number;
+  regime: ExchangeRegime;
+  /** 釘住、貨幣局或貨幣同盟的對象 */
+  anchor: PowerId | null;
+  /** 外匯存底 0 到 100 */
+  reserves: number;
+  /** 資本管制 */
+  controls: boolean;
+  /** 本屆政府印了多少鈔票（國庫點數），大選後歸零 */
+  printed: number;
+  /** 印鈔還沒反映到物價的部分（百分點） */
+  pipeline: number;
+  /** 投機壓力 0 到 100 */
+  pressure: number;
+  /** 本月在面板上做過的事 */
+  used: string[];
+  /** 政府施壓降息，還剩幾個月 */
+  pressed: number;
+  /** 為了守住匯率升息，還剩幾個月 */
+  hike: number;
+  /** 上次改匯率制度的月份 */
+  changed: number;
+  flags: Partial<Record<BankFlag, string>>;
+  /** 已經算過的國際貨幣基金紓困次數 */
+  imf: number;
+  /** 惡性通膨已經連續幾個月 */
+  hyper: number;
+  /** 惡性通膨的門檻（%），開局依劇本的物價決定 */
+  hyperLine: number;
+  /** 上一次大選的月份，用來在大選後把印鈔歸零 */
+  seen: number;
+  /** 最近一次投機攻擊的月份 */
+  attacked: number;
+  /** 最近一次貶值或匯率崩潰的月份 */
+  devalued: number;
+}
+export type LocalFlag = 'charter' | 'equalize' | 'bilingual' | 'clarity' | 'police' | 'senate' | 'ban' | 'dialogue' | 'transfer' | 'federal';
+/** 一個選區的地方認同與自治。 */
+export interface LocalRegion {
+  /** 選區 id */
+  id: string;
+  /** 地方認同 0 到 100 */
+  identity: number;
+  /** 自治程度：0 沒有、1 下放權力、2 特別自治法、3 聯邦地位 */
+  autonomy: number;
+  /** 財政分成 0 到 2 級 */
+  share: number;
+  /** 要求更多權力或公投的壓力 0 到 100 */
+  demand: number;
+  /** 被拒絕與被鎮壓的怨氣 0 到 100 */
+  grievance: number;
+  /** 公投在這個月底開票；null 是沒有排公投 */
+  vote: number | null;
+  /** 公投過後，到這個月以前不再要求公投 */
+  settled: number;
+  /** 拒絕過幾次公投 */
+  refused: number;
+  /** 中央接管還剩幾個月 */
+  takeover: number;
+  /** 公投造勢對贊成獨立的票拉高或壓低幾個百分點 */
+  swing: number;
+}
+/** 地方分權與分離運動 DLC 的狀態。 */
+export interface LocalState {
+  regions: LocalRegion[];
+  /** 已經獨立的選區 id */
+  left: string[];
+  /** 地方政黨在國會的名字 */
+  party: string;
+  /** 分離運動武裝化的風險 0 到 100，發布成訊號給未來的內戰 DLC */
+  unrest: number;
+  /** 本月在面板上做過的事（行動-選區） */
+  used: string[];
+  flags: Partial<Record<LocalFlag, string>>;
+  /** 上一次依地方認同調整地方政黨席次的選舉月份 */
+  seen: number;
+  /** 情報局監控分離運動還剩幾個月 */
+  watched: number;
+  /** 最近一次有選區獨立的月份 */
+  since: number;
 }
 export type CultureWork = 'curriculum' | 'museum' | 'film' | 'truth' | 'media';
 export type CultureFlag = 'language' | 'harshlanguage' | 'bookban' | 'censor' | 'narrative' | 'heritage' | 'festival' | 'pluralism' | 'defenseed' | 'archives';
@@ -489,14 +941,24 @@ export interface DlcState {
   intel?: IntelState;
   rivalry?: RivalryState;
   culture?: CultureState;
+  local?: LocalState;
+  bank?: BankState;
+  energy?: EnergyState;
+  census?: CensusState;
+  court?: CourtState;
+  rebels?: RebelState;
+  develop?: DevelopState;
+  crime?: CrimeState;
 }
 /**
  * DLC 之間交換的訊號。發布的 DLC 沒開時，讀到的是本體算出的替代值（見 dlc/core.ts 的 FALLBACK）。
  * force 總戰力、deterrence 嚇阻、loyalty 軍方忠誠、prestige 國際聲望、allySupport 盟友支援、cohesion 凝聚度、
  * softPower 軟實力、transparency 情報透明度、dirt 黑資料、war 戰爭狀態、weariness 厭戰、attack 在野黨攻勢、
- * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險。
+ * bypass 繞道程度、flattery 揣摩度、exposure 秘書室醜聞曝險、secession 分離運動武裝化的風險、reserves 外匯存底、inflationRisk 物價失控的風險、
+ * power 備轉容量率、fuelImport 進口燃料發電的占比、workforce 勞動力（開局 100）、aging 長者占總人口的 %、courtLegit 法院公信力、
+ * rebelControl 叛軍控制的國土（占全國選票比例的 %）、chaebol 財閥集中度、crime 犯罪率、gangs 幫派勢力。
  */
-export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure';
+export type SignalId = 'force' | 'deterrence' | 'loyalty' | 'prestige' | 'allySupport' | 'cohesion' | 'softPower' | 'transparency' | 'dirt' | 'war' | 'weariness' | 'attack' | 'bypass' | 'flattery' | 'exposure' | 'secession' | 'reserves' | 'inflationRisk' | 'power' | 'fuelImport' | 'workforce' | 'aging' | 'courtLegit' | 'rebelControl' | 'chaebol' | 'crime' | 'gangs';
 
 export interface GroupState {
   /** 人口占比（%），六個群體合計 100 */
@@ -546,8 +1008,8 @@ export interface EventModifier {
   source: string;
 }
 
-/** defeat 敗選下台；bankrupt 國家破產；revolution 人民革命；coup 軍事政變；complete 執政圓滿；ousted 醜聞被迫下台（秘書室 DLC） */
-export type GameOutcome = 'defeat' | 'bankrupt' | 'revolution' | 'coup' | 'complete' | 'ousted' | 'surrender';
+/** defeat 敗選下台；bankrupt 國家破產；revolution 人民革命；coup 軍事政變；complete 執政圓滿；ousted 醜聞被迫下台（秘書室 DLC）；surrender 戰敗投降（對外戰爭 DLC）；breakup 國家分裂（地方分權 DLC） */
+export type GameOutcome = 'defeat' | 'bankrupt' | 'revolution' | 'coup' | 'complete' | 'ousted' | 'surrender' | 'breakup';
 
 export type MinisterId = 'finance' | 'interior' | 'defense' | 'welfare' | 'education' | 'justice';
 export interface Minister {
@@ -569,8 +1031,16 @@ export type LobbyId = 'caucus' | 'rider' | 'freeze' | 'pork' | 'rally' | 'decree
 /** 執政黨：改革派與務實派；最大在野黨：溫和派與基本教義派 */
 export type FactionId = 'reform' | 'pragmatic' | 'moderate' | 'hardline';
 export type LeaderId = 'technocrat' | 'activist' | 'general' | 'boss' | 'diplomat' | 'judge' | 'tycoon' | 'unionist' | 'heir' | 'scholar';
-export type ScenarioId = 'storm' | 'minority' | 'farmland' | 'divided' | 'frontier' | 'isolation' | 'transition' | 'inflation' | 'aftershock' | 'coalition';
+export type ScenarioId = 'storm' | 'minority' | 'farmland' | 'divided' | 'frontier' | 'isolation' | 'transition' | 'inflation' | 'aftershock' | 'coalition'
+  | 'weimar1930' | 'anpo1960' | 'chile1970' | 'poland1989' | 'taiwan2000'
+  | 'usa1933' | 'singapore1965' | 'prague1968' | 'india1991'
+  | 'britain1945' | 'france1958' | 'southafrica1994' | 'indonesia1998';
 export type Regime = 'democracy' | 'flawed' | 'authoritarian';
+/** 海外屬地的狀態：直接統治、自治、已獨立、殖民地戰爭 */
+export type ColonyStatus = 'held' | 'self' | 'free' | 'war';
+export const COLONY_STATUSES: readonly ColonyStatus[] = ['held', 'self', 'free', 'war'];
+/** 1945 英國與 1958 法國劇本的海外屬地；pressure 是當地要求獨立的壓力（0 到 100）。 */
+export interface Colony { id: string; pressure: number; status: ColonyStatus }
 
 /** 要玩家當場決定的事件。沒有處理完就不能結算。 */
 export type PendingEvent =
@@ -579,7 +1049,10 @@ export type PendingEvent =
   | { kind: 'revolt'; faction: FactionId }
   | StoryEvent
   | DlcEvent
+  | HistoryEvent
   | { kind: 'incident'; id: string };
+/** 歷史劇本照史實排定的事件：選項在 history.ts，文字在 src/ui/history-text.ts。 */
+export interface HistoryEvent { kind: 'history'; id: string }
 /** DLC 的事件：選項由 src/engine/dlc/ 的模組決定，文字在 src/ui/dlc-text.ts。place 是事件牽涉的鄰國或強權。 */
 export interface DlcEvent { kind: 'dlc'; dlc: DlcId; id: string; place?: string }
 
@@ -601,8 +1074,8 @@ export interface Charter {
   /** 有公投與罷免制度 */
   direct: boolean;
 }
-/** 七個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
-export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office';
+/** 十五個 DLC。可以玩的見 dlc.ts 的 PLAYABLE_DLC，其餘只記錄開局勾選了哪些。 */
+export type DlcId = 'diplomacy' | 'war' | 'arms' | 'culture' | 'rivalry' | 'intel' | 'office' | 'local' | 'bank' | 'energy' | 'census' | 'court' | 'rebels' | 'develop' | 'crime';
 
 export type PowerId = 'north' | 'ocean' | 'east';
 export interface World {
@@ -632,7 +1105,7 @@ export interface Industry {
   months: number;
 }
 /** 上一局留下的國家 */
-export interface Legacy { outcome: GameOutcome; months: number; stats: Stats; gap: number; leans: Partial<Record<GroupId, Lean>> }
+export interface Legacy { outcome: GameOutcome; months: number; stats: Stats; gap: number; leans: Partial<Record<GroupId, Lean>>; census?: CensusCarry }
 
 export type MediaId = 'public' | 'tycoon' | 'web';
 export interface Press {
@@ -696,7 +1169,16 @@ export interface Law {
   inherited?: true;
 }
 
+/** 財政急救的五招，見 fiscal.ts */
+export type RescueId = 'imf' | 'restructure' | 'privatize' | 'amnesty' | 'pact';
+export interface Fiscal {
+  /** 每一招用過的月份 */
+  used: Partial<Record<RescueId, number[]>>;
+}
+
 export interface Politics {
+  /** 財政急救的使用紀錄。舊存檔沒有，視為都沒用過 */
+  fiscal?: Fiscal;
   /** 法案 id → 施行中的法律 */
   laws: Record<string, Law>;
   /** 本月排定要調整或廢止的法律，月底生效 */
@@ -823,11 +1305,11 @@ export interface GameState {
   influence?: Record<StatId, Record<string, number>>;
   leader?: LeaderId;
   /** 接手上一局的國家時，前任怎麼下台的 */
-  legacy?: { outcome: GameOutcome; months: number };
+  legacy?: { outcome: GameOutcome; months: number; census?: CensusCarry };
   /** 這一局使用的玩家自製卡 */
   custom?: Policy[];
-  /** done 在目標月份判定前是 null */
-  scenario?: { id: ScenarioId; done: boolean | null };
+  /** done 在目標月份判定前是 null；歷史劇本另記已經發生（或作廢）的史實事件與玩家選擇留下的標記 */
+  scenario?: { id: ScenarioId; done: boolean | null; fired?: string[]; flags?: string[]; colonies?: Colony[] };
   /** 盲測模式：畫面不顯示精確數字 */
   blind?: boolean;
   /** 這一局用過作弊 */

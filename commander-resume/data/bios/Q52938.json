@@ -1,0 +1,126 @@
+{
+  "commander_id": "Q52938",
+  "name_en": "Gustavus Adolphus of Sweden",
+  "name_zh": "古斯塔夫二世·阿道夫",
+  "birth_year": 1594,
+  "death_year": 1632,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "瑞典王國（瑞典帝國）"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "Europe",
+  "command_level_note": "國家君主兼最高統帥（會戰層級，瑞典常備軍與諸兵種協同戰術革新者）",
+  "military_education": {
+    "summary": "未就讀正規軍校；王室延聘瑞典學者約翰·斯居特（Johan Skytte）教授歷史、政治、法律、多國語言與軍事訓練，並師法荷蘭拿騷的莫里斯（Maurice of Nassau）的軍事改革理念；自1611年16歲繼位起即於卡爾馬戰爭、英格里亞戰爭與波瑞戰爭中親歷實戰並建立教會主導徵兵及常備軍體系。",
+    "source_id": "S2"
+  },
+  "positions": [
+    {
+      "title": "瑞典王儲暨達拉納（Gagnef-Floda in Dalecarlia）公爵",
+      "period": "1610–1611",
+      "source_id": "S2"
+    },
+    {
+      "title": "瑞典國王（King of Sweden）兼瑞典陸海軍最高統帥",
+      "period": "1611–1632",
+      "source_id": "S1"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "陣亡"
+    ],
+    "summary": "1632年11月6日（新曆11月16日）於三十年戰爭呂岑戰役（Battle of Lützen）親率騎兵翼側衝鋒時，在濃霧與城鎮焚燒硝煙中與隨從失散衝入敵陣，手臂、背部與太陽穴中彈並遭刺傷陣亡；死後1633–1634年獲瑞典國會追尊為「大帝（the Great）」，為唯一獲此尊號之瑞典君主。",
+    "wrote_memoirs": false,
+    "memoir_note": "未撰寫個人回憶錄，僅存官方戰爭宣言、演說紀錄、軍法條例及書信文獻；戰後瑞典參戰敘事主要依賴首相阿克塞爾·奧克森謝納（Axel Oxenstierna）及後世新教／瑞典史學建構。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "主流史學記載與地方史料",
+    "summary": "主流史學與地方記載顯示「宗教嚴明之師」的傳統神話與史實存在顯著落差：早年卡爾馬戰爭中他曾下令洗劫並屠殺丹麥控制區平民及毀壞24個斯科訥教區；三十年戰爭期間雖頒布嚴格軍法並一度下令禁止在盟友布蘭登堡劫掠，但1632年入侵巴伐利亞時仍大規模劫掠焚毀鄉鎮並勒索城市贖金，且系統性劫掠歐洲天主教及耶穌會圖書館藏書。",
+    "items": [
+      {
+        "event": "卡爾馬戰爭克里斯蒂安奧佩爾屠城與斯科訥24教區毀滅（1611–1612年）",
+        "detail": "1611年6月26日年僅16歲的古斯塔夫王儲夜襲丹麥補給據點克里斯蒂安奧佩爾（Kristianopel），炸開城門後命一隊騎兵控守廣場、另一隊洗劫全城，瑞軍屠殺城內所見所有成年男子及大量婦孺，伴隨強姦與縱火，使當地農民數日後才敢入城掩埋遺體。1612年於斯科訥（Scania）作戰期間，他再度放任士兵洗劫並摧毀24個斯科訥教區（包括重鎮韋城 Væ），致其在斯科訥地方史料中評價甚差。",
+        "basis": "主流史學與丹麥／瑞典戰史研究",
+        "source_id": "S3"
+      },
+      {
+        "event": "三十年戰爭入侵巴伐利亞之焚掠、勒索與平民災難（1632年3–5月）",
+        "detail": "1632年4月萊希河戰役後，古斯塔夫二世因無法攻克多瑙河沿岸重鎮（因戈爾施塔特、雷根斯堡等）直趨維也納，轉而深入巴伐利亞南部展開直逼慕尼黑的毀滅性掠奪。慕尼黑、奧格斯堡、弗賴辛、蘭茨胡特等大城須繳納巨額貢金方免遭洗劫，沿途眾多中小城鎮（如莫斯堡、多瑙沃特、因德斯多夫、達豪等）與修道院（如安德克斯、伊爾塞）則遭劫掠焚毀，並引發翌年當地嚴重饑荒與瘟疫，重創巴伐利亞人口。",
+        "basis": "主流史學與巴伐利亞地方史料",
+        "source_id": "S4"
+      },
+      {
+        "event": "軍紀失控與歐洲圖書戰利品掠奪政策（1631–1632年）",
+        "detail": "儘管《大英／哥倫比亞百科》等傳統敘事讚譽其軍紀嚴明禁止搶掠與強姦，但實際部隊由大量德國及蘇格蘭僱傭兵構成並高度依賴戰利品融資；1631年瑞軍在盟友布蘭登堡境內劫掠，因危及佔領區軍費徵收系統，古斯塔夫二世才下令禁止「劫掠與搶奪」。此外，英文維基導言明確指出他成為「歐洲成功的圖書劫掠者（bookraider）」，專門針對耶穌會圖書館藏書作為戰利品劫運回瑞典。",
+        "basis": "主流史學記載",
+        "source_id": "S2"
+      },
+      {
+        "event": "參戰動機爭議：宗教護教或波羅的海擴張（1630–1632年）",
+        "detail": "傳統新教史學將其塑造成捍衛路德宗的「北方雄獅」；然而馬克思主義史家弗蘭茨·梅林（Franz Mehring）與德國史家約翰尼斯·布爾克哈特（Johannes Burkhardt）指出，古斯塔夫二世本人的《戰爭宣言》隻字未提宗教動機，而是強調政治與銅礦／貿易經濟利益；布爾克哈特更指出帝國波羅的海艦隊規模不及瑞典四分之一，瑞軍長驅直入德意志腹地實屬擴張行動而非防衛斯德哥爾摩。",
+        "basis": "史學研究與原始《戰爭宣言》文本分析",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S4"
+  },
+  "contradictions": [
+    {
+      "topic": "生卒日期之儒略曆與格里高利曆差異",
+      "accounts": [
+        "瑞典當時沿用儒略曆（舊曆），生卒為1594年12月9日－1632年11月6日。",
+        "格里高利曆（新曆）為1594年12月19日－1632年11月16日；Wikidata P569/P570 同時列載兩組日期，生卒年份（1594、1632）一致。"
+      ],
+      "source_id": "S1"
+    },
+    {
+      "topic": "「現代戰爭之父」原創性與「基督教軍紀」神話之史學爭議",
+      "accounts": [
+        "《哥倫比亞百科》及傳統軍事史（含克勞塞維茨、拿破崙評價）盛讚其為「現代戰爭之父」，以嚴明軍紀有效遏止劫掠與強姦。",
+        "近代史家李德哈特（B. H. Liddell Hart）與理查·布熱津斯基（Richard Brzezinski）指出其傳奇地位受後世神話誇大，諸多改革承自拿騷的莫里斯或由其高層幕僚研發；《瑞典帝國軍制》條目亦指出卡爾十一世1682年軍制改革才真正從古斯塔夫時期「仰賴劫掠融資的僱傭軍」轉向嚴格紀律化常備軍。"
+      ],
+      "source_id": "S5"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q52938 (Gustavus Adolphus of Sweden)",
+      "url": "https://www.wikidata.org/wiki/Q52938",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth: Julian/Gregorian), P570 (death: Julian/Gregorian), P27 (citizenship), P39 (Monarch of Sweden)"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: Gustavus Adolphus",
+      "url": "https://en.wikipedia.org/wiki/Gustavus_Adolphus",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Early life; King of Sweden (Thirty Years' War); Death and aftermath; Legacy (Evaluations)"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia: Storming of Kristianopel",
+      "url": "https://en.wikipedia.org/wiki/Storming_of_Kristianopel",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Storming; Aftermath"
+    },
+    {
+      "source_id": "S4",
+      "title": "Wikipedia: Swedish intervention in the Thirty Years' War",
+      "url": "https://en.wikipedia.org/wiki/Swedish_intervention_in_the_Thirty_Years%27_War",
+      "accessed_date": "2026-12-29",
+      "location": "Swedish invasion of Bavaria"
+    },
+    {
+      "source_id": "S5",
+      "title": "Wikipedia: Military of the Swedish Empire",
+      "url": "https://en.wikipedia.org/wiki/Military_of_the_Swedish_Empire",
+      "accessed_date": "2026-12-29",
+      "location": "Military of Gustav II Adolf (Background, Organization); Reforms of Karl XI (The Carolean Army)"
+    }
+  ]
+}

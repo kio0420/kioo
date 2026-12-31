@@ -1,0 +1,130 @@
+{
+  "id": "entrench",
+  "name": "不可修改條款",
+  "question": "有沒有修憲也不能改的內容？",
+  "options": [
+    {
+      "id": "entrench",
+      "option": "none",
+      "name": "沒有",
+      "benefit": "後代可以改掉任何過時的內容",
+      "cost": "保護民主的條文也能依程序改掉",
+      "loophole": "只要程序走完，連選舉制度都能取消",
+      "grants": [],
+      "bans": [],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 1,
+        "checks": -2,
+        "specificity": 0
+      },
+      "mods": {
+        "adapt": 1
+      },
+      "source_ids": []
+    },
+    {
+      "id": "entrench",
+      "option": "democracy",
+      "name": "民主原則",
+      "benefit": "選舉與基本權利不能用修憲拿掉",
+      "cost": "什麼算「民主原則」要靠解釋",
+      "loophole": "沒列出清單，任期算不算在內會吵起來",
+      "grants": [],
+      "bans": [
+        {
+          "actor": "any",
+          "action": "replace_constitution",
+          "when": []
+        },
+        {
+          "actor": "any",
+          "action": "end_elections",
+          "when": []
+        }
+      ],
+      "vague": [
+        {
+          "actor": "majority",
+          "action": "amend_term",
+          "when": [],
+          "question": "任期限制算不算不可修改的民主原則"
+        },
+        {
+          "actor": "majority",
+          "action": "amend_courts",
+          "when": [],
+          "question": "法院獨立算不算不可修改的民主原則"
+        },
+        {
+          "actor": "executive",
+          "action": "plebiscite",
+          "when": [],
+          "question": "公投能不能動到民主原則"
+        }
+      ],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": 0,
+        "checks": 2,
+        "specificity": 0
+      },
+      "mods": {},
+      "source_ids": []
+    },
+    {
+      "id": "entrench",
+      "option": "broad",
+      "name": "範圍很廣",
+      "benefit": "掌權者很難動到重要規則",
+      "cost": "過時的條文也改不掉，只能整部換掉",
+      "loophole": "沒有留下合法的改法，壓力會變成另立新憲",
+      "grants": [],
+      "bans": [
+        {
+          "actor": "any",
+          "action": "replace_constitution",
+          "when": []
+        },
+        {
+          "actor": "any",
+          "action": "amend_term",
+          "when": []
+        },
+        {
+          "actor": "any",
+          "action": "amend_courts",
+          "when": []
+        },
+        {
+          "actor": "any",
+          "action": "end_elections",
+          "when": []
+        },
+        {
+          "actor": "any",
+          "action": "plebiscite",
+          "when": []
+        }
+      ],
+      "vague": [],
+      "limits": {
+        "max_months": null
+      },
+      "traits": {
+        "speed": -2,
+        "checks": 2,
+        "specificity": 2
+      },
+      "mods": {
+        "adapt": -3
+      },
+      "source_ids": []
+    }
+  ]
+}

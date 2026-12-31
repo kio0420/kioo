@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"sugar-beishizi-beishizi-chaozhou","maps":[{"layer":"JM50K_1924_new","title":"日治五萬分一地形圖（陸地測量部）","year":"1924","scale":50000}],"uses_official_line":false},"geometry":{"type":"LineString","coordinates":[[120.484,22.518],[120.498,22.5175],[120.513,22.529],[120.516,22.543],[120.53,22.553],[120.54,22.55]]}}]}

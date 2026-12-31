@@ -178,7 +178,7 @@ function loadShapes(city) {
       city,
       // The committed sample and the automatic exports, merged (later ones win).
       Promise.all(
-        ["stats-data-sample", "stats-data-weekend", "stats-data-fullday", "stats-data"].map((dir) =>
+        ["stats-data-sample", "stats-data-weekend", "stats-data-fullday-weekend", "stats-data-fullday", "stats-data"].map((dir) =>
           fetch(`./${dir}/shapes-${city}.json`, { cache: "no-cache" })
             .then((r) => (r.ok ? r.json() : null))
             .then((o) => (o && typeof o.shapes === "object" ? o.shapes : {}))
@@ -1005,6 +1005,7 @@ async function selectRoute(key, { fit = true } = {}) {
   const r = state.routes.find((x) => routeKey(x) === key);
   if (!r) return;
   state.route = r;
+  mrtCard?.close(); // gamma: a bus route replaces the 捷運站資訊卡
   clearPickedStop();
   $("route-alert").hidden = true;
   extras?.renderFavs();
@@ -1363,6 +1364,7 @@ planner = initPlanner({
 // Gamma: 捷運站資訊卡. The station list loads in the background; the search shows stations
 // once it is there.
 mrtCard = initMrtCard({ getMap: () => (state.mapReady ? map : null) });
+mrtCard.bindSearch($("search"));
 mrtCard.ready.then(() => $("search").value.trim() && renderResults()).catch(() => {});
 
 // Gamma: 常用站牌, 到站提醒 and 異常警示.

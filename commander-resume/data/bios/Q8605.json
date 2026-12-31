@@ -1,0 +1,159 @@
+{
+  "commander_id": "Q8605",
+  "name_en": "Simón Bolívar",
+  "name_zh": "西蒙·玻利瓦爾",
+  "birth_year": 1783,
+  "death_year": 1830,
+  "birth_death_source_id": "S1",
+  "allegiance": [
+    "西班牙帝國（早期地方志願民兵）",
+    "委內瑞拉第一至第三共和國",
+    "新格拉納達聯合省",
+    "大哥倫比亞共和國",
+    "秘魯（共和國時期）",
+    "玻利維亞"
+  ],
+  "allegiance_source_id": "S1",
+  "region_group": "Latin America",
+  "command_level_note": "戰區／國家最高統帥（美洲解放者、軍事獨裁官暨大哥倫比亞、秘魯與玻利維亞總統）",
+  "military_education": {
+    "summary": "未曾就讀歐洲或美洲正規軍校；早年於卡拉卡斯由米格爾·何塞·桑斯（Miguel José Sanz）、西蒙·羅德里格斯（Simón Rodríguez）與安德烈斯·貝略（Andrés Bello）等人私塾授課，並於安杜哈爾神父（Francisco de Andújar）主持之數學學院（Academia de Matemáticas）受教；1797年1月14日入伍西班牙殖民地榮譽民兵「阿拉瓜谷白人志願民兵營」（Batallón de Milicias de Blancos Voluntarios de los Valles de Aragua），1798年7月升少尉、1802年升中尉；1799–1802年於馬德里隨烏斯塔里斯（Gerónimo de Uztáriz）研習古典文學與社會政治學。西語維基另指出其「1793–1795年曾就讀法國索雷茲皇家學院」之說實屬訛傳。",
+    "source_id": "S3"
+  },
+  "positions": [
+    {
+      "title": "阿拉瓜谷白人志願民兵營見習軍官至中尉（西班牙殖民地民兵）",
+      "period": "1797–1802",
+      "source_id": "S3"
+    },
+    {
+      "title": "委內瑞拉第一共和國上校、卡貝略港（Puerto Cabello）要塞軍事指揮官",
+      "period": "1811–1812",
+      "source_id": "S2"
+    },
+    {
+      "title": "新格拉納達聯合省準將／元帥；委內瑞拉「解放者」（El Libertador）暨委內瑞拉第二共和國獨裁官（總統）",
+      "period": "1813–1814",
+      "source_id": "S2"
+    },
+    {
+      "title": "凱斯遠征軍（Expedición de los Cayos）最高統帥；委內瑞拉第三共和國最高領袖／總統",
+      "period": "1816–1819",
+      "source_id": "S2"
+    },
+    {
+      "title": "大哥倫比亞共和國（Gran Colombia）首任總統兼解放軍總司令（1828年8月起任「總統—解放者」最高獨裁官）",
+      "period": "1819–1830",
+      "source_id": "S1"
+    },
+    {
+      "title": "秘魯最高獨裁官（Dictator of Peru）／總統",
+      "period": "1824–1826",
+      "source_id": "S2"
+    },
+    {
+      "title": "玻利維亞首任總統（1825年8月受推舉，同年12月委任蘇克雷主政）",
+      "period": "1825",
+      "source_id": "S1"
+    }
+  ],
+  "post_war_fate": {
+    "categories": [
+      "從政",
+      "退役"
+    ],
+    "summary": "1824–1826年南美獨立戰爭大勢底定後，玻利瓦爾續任大哥倫比亞總統並兼領秘魯、玻利維亞最高權力，惟聯邦分裂與內部政爭加劇；1828年6月奧卡尼亞會議破局後於8月自任最高獨裁官，9月於波哥大「九月陰謀」刺殺未遂中僥倖脫險。1830年初委內瑞拉宣告脫離大哥倫比亞，玻利瓦爾向「令人欽佩的國會」辭職（4月27日獲准）後自波哥大啟程欲赴歐洲流亡，途經卡塔赫納與巴蘭基亞時肺結核病情惡化未能登船，1830年12月17日病逝於聖瑪爾塔近郊聖佩德羅·亞歷杭德里諾莊園。",
+    "wrote_memoirs": false,
+    "memoir_note": "生前未撰寫個人軍事回憶錄；惟留有大量政治宣言、國會演說與逾萬封書信檔案（如《卡塔赫納宣言》《牙買加來信》《安戈斯圖拉演說》），並曾於1825年撰寫《蘇克雷將軍生平簡述》（Resumen sucinto de la vida del General Sucre），另有將領路易·佩魯·德·拉克魯瓦（Louis Peru de Lacroix）記錄其談話之《布卡拉曼加日記》。",
+    "source_id": "S2"
+  },
+  "war_crimes_and_controversies": {
+    "has_documented_record": true,
+    "severity_basis": "戰時官方命令、個人書信檔案與主流史學記載",
+    "summary": "主流史學與戰時文獻明確記載玻利瓦爾在南美獨立戰爭期間主導或下令多起重大戰爭暴行與專斷處決事件，包括：1813年頒布授權無差別處決不協助獨立之西班牙本土平民與戰俘的《死戰令》（並於1814年2月親令處決卡拉卡斯與拉瓜伊拉西班牙戰俘）；1822年下令遠征保皇重鎮帕斯托導致「黑色聖誕節」屠殺逾400名平民與後續大規模強制徵兵及放逐；以及1812年逮捕並移交前輩米蘭達、1817年處決混血將領皮亞爾與1828年處決未涉刺殺案之海軍將領帕迪利亞等政治與軍事爭議。",
+    "items": [
+      {
+        "event": "頒布《死戰令》（Decreto de Guerra a Muerte）與 1814 年處決西班牙戰俘（1813–1820年）",
+        "detail": "1813年6月15日（部分文獻併敘於同年5月發起之「令人欽佩的戰役」），玻利瓦爾於委內瑞拉特魯希略頒布《死戰令》，宣稱所有西班牙本土人與加那利群島人「即便保持中立」亦將面臨死刑，僅積極協助獨立者得以倖免，而所有美洲出生者「即便有罪」亦予寬赦，並豁免此前美洲人針對西班牙人犯下的殺戮罪行。在此「滅絕戰」政策下，雙方展開殘酷報復；1814年2月委內瑞拉第二共和國瀕臨崩潰前夕，玻利瓦爾親自下令處決關押於卡拉卡斯與拉瓜伊拉的西班牙戰俘。該法令直至1820年11月26日玻利瓦爾與西班牙將領帕布羅·莫里略（Pablo Morillo）簽署《戰爭規範化條約》（Treaty of the Regularization of the War）方告終止。",
+        "basis": "原始戰時法令文獻與主流史學",
+        "source_id": "S4"
+      },
+      {
+        "event": "帕斯托「黑色聖誕節」（Navidad Negra）平民大屠殺與後續強制驅逐（1822–1825年）",
+        "detail": "南下戰役期間，效忠西班牙王室且原住民比例高之哥倫比亞南部城市聖胡安·德帕斯托（San Juan de Pasto）頑強抵抗。1822年12月24至26日，安東尼奧·何塞·德·蘇克雷（Antonio José de Sucre）依玻利瓦爾攻城與報復指令率愛國軍（含亞瑟·桑德斯率領之「不列顛軍團步槍營」）攻入帕斯托，在1820年《戰爭規範化條約》名義上仍具效力之際，縱兵屠殺逾400名平民男女老幼（街道積屍約500具）、強暴婦女與修女、洗劫民宅與教堂並焚毀當地三個世紀之公私檔案。1823年1月2日玻利瓦爾親入帕斯托後沒收財產、強徵高額軍費與約1,300名當地男子赴秘魯與厄瓜多前線；其1823年7月21日及1825年10月21日致桑坦德書信與致薩洛姆（Bartolomé Salom）訓令中，更明確要求「徹底毀滅帕斯托人」並將婦孺流放他處。",
+        "basis": "戰時書信檔案、地方編年史與現代史學研究",
+        "source_id": "S5"
+      },
+      {
+        "event": "移交弗朗西斯科·德·米蘭達與處決曼努埃爾·皮亞爾等政敵（1812–1828年）",
+        "detail": "1812年7月委內瑞拉第一共和國投降後，玻利瓦爾與數名軍官於7月30日在拉瓜伊拉以「叛國」為由逮捕獨立運動先驅米蘭達，隨後米蘭達遭移交西班牙軍方蒙特維德（Monteverde）並病死西班牙獄中，玻利瓦爾則獲蒙特維德發給護照離境（此舉歷來遭批評者與馬克思評為背叛與投機）。1817年第三次獨立運動期間，為鞏固最高指揮權並防範混血族群（pardos）反叛，玻利瓦爾下令逮捕對征服圭亞那有功之混血將領曼努埃爾·皮亞爾（Manuel Piar），並於同年10月16日以叛亂與逃兵罪名將其槍決。1828年「九月陰謀」後，玻利瓦爾將未參與刺殺案之新格拉納達海軍上將何塞·普魯登西奧·帕迪利亞（José Prudencio Padilla）以先前叛亂罪名處決。",
+        "basis": "主流史學記載",
+        "source_id": "S2"
+      }
+    ],
+    "source_id": "S4"
+  },
+  "contradictions": [
+    {
+      "topic": "《死戰令》發布日期與廢止時點",
+      "accounts": [
+        "Wikipedia 英語《Simón Bolívar》條目將《死戰令》的發布並敘於1813年5月14日展開「令人欽佩的戰役」段落中，且稱玻利瓦爾於1816年5月自海地返抵委內瑞拉時即已宣布廢止該令。",
+        "Wikipedia 英語《Decree of War to the Death》專條與西語《Simón Bolívar》條目則明確指出《死戰令》係於1813年6月15日在特魯希略（Trujillo）正式頒布，並持續生效至1820年11月26日簽署《戰爭規範化條約》為止。"
+      ],
+      "source_id": "S4"
+    },
+    {
+      "topic": "1830年死因爭議（肺結核 vs. 砷中毒指控）",
+      "accounts": [
+        "Wikidata（P509）、英語及西語維基百科與主流史學均認定玻利瓦爾於1830年12月17日病逝於肺結核（Wikidata 另列傷寒）。",
+        "2008年委內瑞拉總統烏戈·查韋斯成立調查委員會主張玻利瓦爾遭「新格拉納達叛徒」毒殺，並於2010年7月開棺檢驗；委員會於2011年7月公布結果為「無法定論（inconclusive）」，傳染病學者 Paul Auwaerter 指出體內砷檢出應源自當時治療疾病之含砷藥物。"
+      ],
+      "source_id": "S2"
+    },
+    {
+      "topic": "出生日期跨夜記載差異",
+      "accounts": [
+        "Wikidata（P569）與英語維基百科記載生於1783年7月24日。",
+        "西語維基百科《Simón Bolívar》「Infancia y juventud」節記載其生於「1783年7月24日至25日夜間」。"
+      ],
+      "source_id": "S3"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Wikidata Entity Q8605 (Simón Bolívar)",
+      "url": "https://www.wikidata.org/wiki/Q8605",
+      "accessed_date": "2026-12-29",
+      "location": "P569 (birth), P570 (death), P27 (citizenship), P39 (positions held), P410 (military rank), P509 (cause of death)"
+    },
+    {
+      "source_id": "S2",
+      "title": "Wikipedia: Simón Bolívar (en)",
+      "url": "https://en.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Early life and family; Education; Political and military career; Death and burial; Personal beliefs; Legacy"
+    },
+    {
+      "source_id": "S3",
+      "title": "Wikipedia: Simón Bolívar (es)",
+      "url": "https://es.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar",
+      "accessed_date": "2026-12-29",
+      "location": "Infancia y juventud (Educación); Vida política y militar; Guerra a muerte y crímenes de guerra; Bolívar según Karl Marx"
+    },
+    {
+      "source_id": "S4",
+      "title": "Wikipedia: Decree of War to the Death (en)",
+      "url": "https://en.wikipedia.org/wiki/Decree_of_War_to_the_Death",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Background; Practice of the \"Guerra a Muerte\"; Text of the Decree"
+    },
+    {
+      "source_id": "S5",
+      "title": "Wikipedia: Navidad Negra (es)",
+      "url": "https://es.wikipedia.org/wiki/Navidad_Negra",
+      "accessed_date": "2026-12-29",
+      "location": "Lead; Antecedentes; Hechos ocurridos; Consecuencias; La agresión de líderes militares patriotas contra Pasto hasta 1826; Críticas y juicios"
+    }
+  ]
+}

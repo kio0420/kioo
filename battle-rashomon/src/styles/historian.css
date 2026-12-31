@@ -1,0 +1,548 @@
+/* Historian Mode — Archival Deduction Desk */
+
+.historian-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.historian-banner,
+.historian-dossier {
+  background: var(--paper, #fcfaf5);
+  border: 1px solid var(--border, #d8cfc0);
+  border-radius: 6px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(30, 28, 26, 0.04);
+}
+
+.historian-banner__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.historian-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--brass, #85652a);
+  margin-bottom: 6px;
+}
+
+.historian-heading {
+  font-family: var(--font-serif, 'Noto Serif TC', serif);
+  font-size: 1.45rem;
+  margin: 0 0 8px;
+  color: var(--ink, #1e1c1a);
+}
+
+.historian-intro {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--ink-muted, #4f4a43);
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+.historian-progress-box {
+  border: 1px solid var(--border, #d8cfc0);
+  background: var(--desk, #f4efe6);
+  border-radius: 4px;
+  padding: 10px 16px;
+  text-align: right;
+  min-width: 112px;
+}
+
+.historian-progress-box__label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted, #4f4a43);
+}
+
+.historian-progress-box__val {
+  font-size: 1.2rem;
+  color: var(--ink, #1e1c1a);
+}
+
+.historian-case-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.historian-case-btn {
+  text-align: left;
+  background: var(--desk, #f4efe6);
+  border: 1px solid var(--border, #d8cfc0);
+  border-radius: 4px;
+  padding: 10px 12px;
+  cursor: pointer;
+  color: var(--ink, #1e1c1a);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.historian-case-btn:hover {
+  border-color: var(--brass, #85652a);
+}
+
+.historian-case-btn.is-active {
+  background: var(--paper, #fcfaf5);
+  border-color: var(--side-a, #233d54);
+  box-shadow: inset 0 0 0 1px var(--side-a, #233d54);
+}
+
+.historian-case-btn__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--ink-muted, #4f4a43);
+  margin-bottom: 4px;
+}
+
+.historian-case-btn__score {
+  color: var(--brass, #85652a);
+  font-weight: 600;
+}
+
+.historian-case-btn__title {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.historian-dossier {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.historian-question-id {
+  font-size: 0.78rem;
+  color: var(--brass, #85652a);
+}
+
+.historian-question-title {
+  font-family: var(--font-serif, 'Noto Serif TC', serif);
+  font-size: 1.35rem;
+  margin: 6px 0 8px;
+}
+
+.historian-question-body {
+  margin: 0;
+  color: var(--ink-muted, #4f4a43);
+  line-height: 1.65;
+}
+
+.historian-excerpts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.historian-excerpt-card {
+  border: 1px solid var(--border, #d8cfc0);
+  background: var(--desk, #f4efe6);
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+
+.historian-excerpt-card--a {
+  border-top: 3px solid var(--side-a, #233d54);
+}
+
+.historian-excerpt-card--b {
+  border-top: 3px solid var(--side-b, #8b2e24);
+}
+
+.historian-excerpt-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+}
+
+.historian-excerpt-card__side {
+  font-weight: 700;
+}
+
+.historian-excerpt-card__src {
+  font-size: 0.75rem;
+  color: var(--ink-muted, #4f4a43);
+}
+
+.historian-excerpt-card__text {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 0.94rem;
+}
+
+.historian-estimate-panel {
+  border: 1px solid var(--border, #d8cfc0);
+  background: #f9f6ee;
+  border-radius: 4px;
+  padding: 18px;
+}
+
+.historian-estimate-panel__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.historian-section-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-family: var(--font-serif, 'Noto Serif TC', serif);
+}
+
+.historian-section-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted, #4f4a43);
+}
+
+.historian-current-readout {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--side-a, #233d54);
+  background: var(--paper, #fcfaf5);
+  border: 1px solid var(--border, #d8cfc0);
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.historian-inputs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.historian-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--ink-muted, #4f4a43);
+}
+
+.historian-num-input {
+  width: 140px;
+  padding: 8px 10px;
+  font-size: 0.98rem;
+  border: 1px solid var(--border-strong, #bfb39f);
+  border-radius: 4px;
+  background: var(--paper, #fcfaf5);
+  color: var(--ink, #1e1c1a);
+}
+
+.historian-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.historian-btn {
+  padding: 9px 16px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.historian-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.historian-btn--primary {
+  background: var(--side-a, #233d54);
+  color: #fcfaf5;
+}
+
+.historian-btn--secondary {
+  background: var(--paper, #fcfaf5);
+  border-color: var(--brass, #85652a);
+  color: var(--brass, #85652a);
+}
+
+.historian-scale-track {
+  margin-top: 16px;
+}
+
+.historian-scale-bar {
+  position: relative;
+  height: 14px;
+  background: #e6dfd1;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.historian-scale-user {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  background: rgba(35, 61, 84, 0.72);
+  border-radius: 999px;
+}
+
+.historian-scale-answer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(139, 46, 36, 0.9);
+  border: 1px solid #fcfaf5;
+  border-radius: 999px;
+}
+
+.historian-scale-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--ink-muted, #4f4a43);
+  margin-top: 6px;
+}
+
+.historian-clues-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.clue-card {
+  border: 1px solid var(--border, #d8cfc0);
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+
+.clue-card--open {
+  background: var(--paper, #fcfaf5);
+}
+
+.clue-card--sealed {
+  background: var(--desk, #f4efe6);
+  border-style: dashed;
+  color: var(--ink-muted, #4f4a43);
+}
+
+.clue-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.clue-card__no {
+  font-size: 0.74rem;
+  color: var(--brass, #85652a);
+}
+
+.clue-card__tag {
+  font-size: 0.74rem;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: #ede6d8;
+  color: var(--ink, #1e1c1a);
+}
+
+.clue-card__title {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+}
+
+.clue-card__body,
+.clue-card__sealed-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.clue-card__seal {
+  display: inline-block;
+  margin: 6px 0;
+  padding: 2px 8px;
+  border: 1px solid var(--brass, #85652a);
+  color: var(--brass, #85652a);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.historian-history-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.historian-history-item {
+  border: 1px solid var(--border, #d8cfc0);
+  background: var(--desk, #f4efe6);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.historian-result {
+  border: 1px solid var(--brass, #85652a);
+  background: #faf6eb;
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.historian-result__top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.historian-score-badge {
+  background: var(--side-a, #233d54);
+  color: #fcfaf5;
+  padding: 10px 16px;
+  border-radius: 6px;
+  min-width: 108px;
+  text-align: center;
+}
+
+.historian-score-badge__num {
+  font-size: 1.85rem;
+  font-weight: 700;
+}
+
+.historian-score-badge__unit {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.historian-result__summary {
+  flex: 1;
+  min-width: 220px;
+}
+
+.historian-result__label-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.calibration-pill {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+
+.calibration-pill--calibrated {
+  background: #e1efe5;
+  color: #1f5c35;
+}
+
+.calibration-pill--too_wide {
+  background: #f5ebd4;
+  color: #7c5613;
+}
+
+.calibration-pill--near_miss {
+  background: #e8eef5;
+  color: #233d54;
+}
+
+.calibration-pill--too_narrow_miss {
+  background: #f5e2df;
+  color: #8b2e24;
+}
+
+.historian-result__diagnosis {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 0.94rem;
+}
+
+.historian-result__compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.historian-compare-box {
+  background: var(--paper, #fcfaf5);
+  border: 1px solid var(--border, #d8cfc0);
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+
+.historian-compare-box--answer {
+  border-left: 4px solid var(--side-b, #8b2e24);
+}
+
+.historian-compare-box__label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted, #4f4a43);
+  margin-bottom: 4px;
+}
+
+.historian-result__reasoning h5 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+
+.historian-result__reasoning p {
+  margin: 0;
+  line-height: 1.65;
+  font-size: 0.93rem;
+}
+
+.historian-result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 860px) {
+  .historian-banner,
+  .historian-dossier {
+    padding: 16px;
+  }
+
+  .historian-excerpts,
+  .historian-clues-grid,
+  .historian-result__compare {
+    grid-template-columns: 1fr;
+  }
+
+  .historian-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .historian-num-input {
+    width: 100%;
+  }
+
+  .historian-field {
+    flex: 1 1 130px;
+  }
+}
