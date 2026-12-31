@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kio0420.github.io/kioo/supply-line-killer/schemas/campaign.schema.json",
+  "title": "Supply Line Killer Campaign Definition",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "yearLabel",
+    "summary",
+    "route",
+    "transport",
+    "force",
+    "simulation",
+    "historicalOutcome",
+    "controversies",
+    "sourceIds"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "yearLabel": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "route": {
+      "type": "object",
+      "required": ["depotLabel", "frontLabel", "defaultDistanceKm", "minDistanceKm", "maxDistanceKm", "landmarks"],
+      "additionalProperties": false,
+      "properties": {
+        "depotLabel": { "type": "string", "minLength": 1 },
+        "frontLabel": { "type": "string", "minLength": 1 },
+        "defaultDistanceKm": { "type": "number", "minimum": 0 },
+        "minDistanceKm": { "type": "number", "minimum": 0 },
+        "maxDistanceKm": { "type": "number", "exclusiveMinimum": 0 },
+        "landmarks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "distanceKm"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "distanceKm": { "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "transport": {
+      "type": "object",
+      "required": [
+        "label",
+        "selfConsumptionLabel",
+        "cargoLabel",
+        "payloadKg",
+        "burnPerKmKg",
+        "speedKmPerDay",
+        "turnaroundDays",
+        "vehicleCount",
+        "availabilityRate",
+        "parameterNotes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "selfConsumptionLabel": { "type": "string", "minLength": 1 },
+        "cargoLabel": { "type": "string", "minLength": 1 },
+        "payloadKg": { "type": "number", "exclusiveMinimum": 0 },
+        "burnPerKmKg": { "type": "number", "exclusiveMinimum": 0 },
+        "speedKmPerDay": { "type": "number", "exclusiveMinimum": 0 },
+        "turnaroundDays": { "type": "number", "minimum": 0 },
+        "vehicleCount": { "type": "integer", "minimum": 1 },
+        "availabilityRate": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "parameterNotes": { "type": "string", "minLength": 1 }
+      }
+    },
+    "force": {
+      "type": "object",
+      "required": ["troopCount", "dailyDemandKg", "dailyForageKg", "bottleneckSummary"],
+      "additionalProperties": false,
+      "properties": {
+        "troopCount": { "type": "integer", "minimum": 1 },
+        "dailyDemandKg": { "type": "number", "exclusiveMinimum": 0 },
+        "dailyForageKg": { "type": "number", "minimum": 0 },
+        "bottleneckSummary": { "type": "string", "minLength": 1 }
+      }
+    },
+    "simulation": {
+      "type": "object",
+      "required": [
+        "routeLengthKm",
+        "demandPerTroopKg",
+        "forage",
+        "depot",
+        "attrition",
+        "baseThroughput",
+        "defaultDepotDistancesKm",
+        "defaultOrders"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "routeLengthKm": { "type": "number", "exclusiveMinimum": 0 },
+        "demandPerTroopKg": { "type": "number", "exclusiveMinimum": 0 },
+        "forage": {
+          "type": "object",
+          "required": ["cellWidthKm", "stockPerKmKg", "efficiency"],
+          "properties": {
+            "cellWidthKm": { "type": "number", "exclusiveMinimum": 0 },
+            "stockPerKmKg": { "type": "number", "minimum": 0 },
+            "efficiency": { "type": "number", "minimum": 0, "maximum": 1 },
+            "zones": { "type": "array" }
+          }
+        },
+        "depot": {
+          "type": "object",
+          "required": ["garrisonPerDepot", "setupDays"],
+          "properties": {
+            "garrisonPerDepot": { "type": "integer", "minimum": 0 },
+            "setupDays": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "attrition": {
+          "type": "object",
+          "required": [
+            "baseTroopRatePerDay",
+            "shortfallTroopRatePerDay",
+            "baseTransportRatePerDay",
+            "shortfallTransportRatePerDay"
+          ]
+        },
+        "baseThroughput": {
+          "type": "object",
+          "required": ["capKgPerDay", "inflowEfficiency"]
+        },
+        "defaultDepotDistancesKm": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0 }
+        },
+        "defaultOrders": {
+          "type": "array",
+          "minItems": 1
+        },
+        "seasons": {
+          "type": "array"
+        }
+      }
+    },
+    "historicalOutcome": {
+      "type": "object",
+      "required": ["humanCostSummary", "sourceIds"],
+      "additionalProperties": false,
+      "properties": {
+        "humanCostSummary": { "type": "string", "minLength": 1 },
+        "sourceIds": {
+          "type": "array",
+          "items": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "controversies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["topic", "positions", "sourceIds"],
+        "additionalProperties": false,
+        "properties": {
+          "topic": { "type": "string", "minLength": 1 },
+          "positions": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "sourceIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": ["string", "null"] }
+    }
+  }
+}

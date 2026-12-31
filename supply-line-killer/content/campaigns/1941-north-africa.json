@@ -1,0 +1,85 @@
+{
+  "id": "1941-north-africa",
+  "name": "1941–42 北非",
+  "yearLabel": "1941–1942",
+  "summary": "軸心國沿濱海公路自的黎波里東進阿拉曼，卡車往返逾四千公里，運油車隊把近半燃料燒在自己油箱裡。",
+  "route": {
+    "depotLabel": "的黎波里港",
+    "frontLabel": "非洲軍團前線",
+    "defaultDistanceKm": 1500,
+    "minDistanceKm": 100,
+    "maxDistanceKm": 3200,
+    "landmarks": [
+      { "label": "班加西", "distanceKm": 1050 },
+      { "label": "托布魯克", "distanceKm": 1500 },
+      { "label": "馬特魯港", "distanceKm": 1950 },
+      { "label": "阿拉曼", "distanceKm": 2150 }
+    ]
+  },
+  "transport": {
+    "label": "3 噸沙漠卡車",
+    "selfConsumptionLabel": "油料自耗",
+    "cargoLabel": "淨送油彈",
+    "payloadKg": 3000,
+    "burnPerKmKg": 0.5,
+    "speedKmPerDay": 200,
+    "turnaroundDays": 1,
+    "vehicleCount": 7000,
+    "availabilityRate": 0.67,
+    "parameterNotes": "M0 基準：Opel Blitz 3.6-36S 額定載重 3,000 kg；沙漠路況與便道油耗約 45 L/100km（≈0.34 kg/km），加計油桶皮重、蒸發與駕駛水糧約 0.50 kg/km（極限距離 3,000 km）。距的黎波里 1,500 km 時往返自耗達 50%。"
+  },
+  "force": {
+    "troopCount": 100000,
+    "dailyDemandKg": 1200000,
+    "dailyForageKg": 0,
+    "bottleneckSummary": "利比亞港口卸貨量有限、地中海海運遭襲、沙漠長距離卡車損耗與約三分之一妥善率折損。"
+  },
+  "simulation": {
+    "routeLengthKm": 2300,
+    "demandPerTroopKg": 12.0,
+    "forage": {
+      "cellWidthKm": 50,
+      "stockPerKmKg": 0,
+      "efficiency": 0
+    },
+    "depot": {
+      "garrisonPerDepot": 4000,
+      "setupDays": 5
+    },
+    "attrition": {
+      "baseTroopRatePerDay": 0.001,
+      "shortfallTroopRatePerDay": 0.006,
+      "baseTransportRatePerDay": 0.003,
+      "shortfallTransportRatePerDay": 0.008
+    },
+    "baseThroughput": {
+      "capKgPerDay": 1500000,
+      "inflowEfficiency": 0.84,
+      "capLabel": "港口每日卸貨上限",
+      "inflowLabel": "地中海船運抵達率"
+    },
+    "defaultDepotDistancesKm": [1050, 1500],
+    "defaultOrders": [
+      { "action": "advance", "days": 45, "paceKmPerDay": 48, "targetKm": 2150 },
+      { "action": "hold", "days": 75 }
+    ],
+    "seasons": [
+      { "startDay": 1, "endDay": 120, "speedMultiplier": 1.0, "attritionMultiplier": 1.0, "forageMultiplier": 1.0 }
+    ]
+  },
+  "historicalOutcome": {
+    "humanCostSummary": "阿拉曼前線距的黎波里逾 2,100 公里（相對盟軍距亞歷山大僅約 110–160 公里），軸心國燃料與彈藥長期斷供，終致北非戰線崩潰。",
+    "sourceIds": ["van-creveld-1977", "wiki-tunisian-desert-distances", "geostrategy-el-alamein-2026"]
+  },
+  "controversies": [
+    {
+      "topic": "北非補給的主要瓶頸究竟是港口、海運還是卡車",
+      "positions": [
+        "van Creveld 強調即使海運足額抵達，利比亞港口卸貨量與由的黎波里向東的長距離卡車運輸仍構成硬上限",
+        "部分史家與軍方研究更強調英國自馬爾他出擊的海空封鎖對義大利商船與油輪的沉沒率衝擊"
+      ],
+      "sourceIds": ["van-creveld-1977", "dtic-ada293267"]
+    }
+  ],
+  "sourceIds": ["van-creveld-1977", "dtic-ada293267", "us-war-dept-hb8", "wiki-tunisian-desert-distances", "geostrategy-el-alamein-2026"]
+}

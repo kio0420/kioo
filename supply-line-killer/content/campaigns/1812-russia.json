@@ -1,0 +1,92 @@
+{
+  "id": "1812-russia",
+  "name": "1812 征俄",
+  "yearLabel": "1812",
+  "summary": "大軍渡過涅曼河深入俄境，四馬輜重車的草料自耗在抵達斯摩棱斯克前後即逼近極限。",
+  "route": {
+    "depotLabel": "涅曼河補給基地",
+    "frontLabel": "大軍前鋒",
+    "defaultDistanceKm": 280,
+    "minDistanceKm": 20,
+    "maxDistanceKm": 950,
+    "landmarks": [
+      { "label": "維爾紐斯", "distanceKm": 100 },
+      { "label": "維捷布斯克", "distanceKm": 350 },
+      { "label": "斯摩棱斯克", "distanceKm": 490 },
+      { "label": "博羅季諾", "distanceKm": 780 },
+      { "label": "莫斯科", "distanceKm": 900 }
+    ]
+  },
+  "transport": {
+    "label": "四馬輜重車",
+    "selfConsumptionLabel": "飼料自耗",
+    "cargoLabel": "淨送糧彈",
+    "payloadKg": 1500,
+    "burnPerKmKg": 2.0,
+    "speedKmPerDay": 20,
+    "turnaroundDays": 1,
+    "vehicleCount": 25000,
+    "availabilityRate": 0.75,
+    "parameterNotes": "M0 基準：四馬車載重 1,500 kg，4 匹馬乾草料約 36 kg/日＋車夫雜項 ≈ 40 kg/日，日行 20 km → 每公里自耗 2.0 kg/km（極限距離 375 km）。泥濘降速至 12 km/日 時極限距離縮為 225 km。"
+  },
+  "force": {
+    "troopCount": 450000,
+    "dailyDemandKg": 1800000,
+    "dailyForageKg": 450000,
+    "bottleneckSummary": "道路泥濘、馬匹草料體積龐大、前進路線被焦土與大軍耗盡。"
+  },
+  "simulation": {
+    "routeLengthKm": 950,
+    "demandPerTroopKg": 4.0,
+    "forage": {
+      "cellWidthKm": 25,
+      "stockPerKmKg": 55000,
+      "efficiency": 0.4,
+      "zones": [
+        { "startKm": 480, "endKm": 950, "stockMultiplier": 0.35 }
+      ]
+    },
+    "depot": {
+      "garrisonPerDepot": 25000,
+      "setupDays": 7
+    },
+    "attrition": {
+      "baseTroopRatePerDay": 0.0025,
+      "shortfallTroopRatePerDay": 0.011,
+      "baseTransportRatePerDay": 0.003,
+      "shortfallTransportRatePerDay": 0.012
+    },
+    "baseThroughput": {
+      "capKgPerDay": null,
+      "inflowEfficiency": 1.0,
+      "capLabel": "後方倉庫吞吐",
+      "inflowLabel": "補給通道安全率"
+    },
+    "defaultDepotDistancesKm": [120, 480],
+    "defaultOrders": [
+      { "action": "advance", "days": 82, "paceKmPerDay": 11.5, "targetKm": 900 },
+      { "action": "hold", "days": 35 },
+      { "action": "retreat", "days": 55, "paceKmPerDay": 22, "targetKm": 0 }
+    ],
+    "seasons": [
+      { "startDay": 1, "endDay": 115, "speedMultiplier": 1.0, "attritionMultiplier": 1.0, "forageMultiplier": 1.0 },
+      { "startDay": 116, "endDay": 172, "speedMultiplier": 0.75, "attritionMultiplier": 2.0, "forageMultiplier": 0.4 }
+    ]
+  },
+  "historicalOutcome": {
+    "humanCostSummary": "初期渡河兵力估計 45 萬至 60 萬餘人；全役約 38 萬人死亡、失蹤或被俘，其中約半數死於疾病與飢寒交迫。",
+    "sourceIds": ["wiki-1812-invasion", "wiki-1812-oob"]
+  },
+  "controversies": [
+    {
+      "topic": "大軍初期總兵力口徑不一",
+      "positions": [
+        "Markham 估計 1812 年 6 月渡過涅曼河初期主力約 450,000 人",
+        "Tarle 估計初期 420,000 人加上後續增援 150,000 人，合計 570,000 人",
+        "Lefebvre 估計逾 600,000 人；計入後勤輔助與邊境部隊可達 643,500 至 685,000 人"
+      ],
+      "sourceIds": ["wiki-1812-oob"]
+    }
+  ],
+  "sourceIds": ["van-creveld-1977", "wiki-1812-invasion", "wiki-1812-oob"]
+}
