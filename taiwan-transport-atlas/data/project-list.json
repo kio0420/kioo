@@ -3321,5 +3321,644 @@
   "stages": [],
   "budget": [],
   "notes": []
+ },
+ {
+  "id": "PJ-0133",
+  "name": "糖鐵聚興線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "臺中",
+  "to": "聚興",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-juxing-taichung-juxing"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0134",
+  "name": "糖鐵湖口線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "新竹",
+  "to": "波羅紋",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-hukou-xinzhu-xinzhuangzi",
+   "sugar-hukou-xinzhuangzi-boluowen"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0135",
+  "name": "糖鐵下山線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "溪州",
+  "to": "下山",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-xiashan-xizhou-xiashan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0136",
+  "name": "糖鐵中南線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "臺中",
+  "to": "南投",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-zhongnan-taichung-wandouliu",
+   "sugar-zhongnan-wandouliu-nantou"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0137",
+  "name": "糖鐵濁水線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "二水",
+  "to": "南投",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-zhuoshui-mingjian-nantou",
+   "sugar-zhuoshui-ershui-mingjian",
+   "sugar-zhuoshui-zhuoshui-mingjian"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0138",
+  "name": "糖鐵中寮線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "南投",
+  "to": "鄉親寮",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-zhongliao-nantou-xiangqinliao"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0139",
+  "name": "糖鐵線西鹿港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "線西",
+  "to": "鹿港",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-xianxilugang-changhua-lugang",
+   "sugar-xianxilugang-changhua-hemei",
+   "sugar-xianxilugang-hemei-xianxi"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0140",
+  "name": "糖鐵員林鹿港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "員林",
+  "to": "鹿港",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-yuanlinlugang-yuanlin-xihu",
+   "sugar-yuanlinlugang-xihu-lugang",
+   "sugar-yuanlinlugang-xihu-erlin"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0141",
+  "name": "糖鐵田林線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "田中",
+  "to": "二林",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-tianlin-tianzhong-xizhou",
+   "sugar-tianlin-xizhou-erlin",
+   "sugar-tianlin-wailuzhu-gongguan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0142",
+  "name": "糖鐵后甲線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "后里",
+  "to": "大安港",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-houjia-houli-dajia",
+   "sugar-houjia-dajia-songzijiao",
+   "sugar-houjia-songzijiao-daangang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0143",
+  "name": "糖鐵西螺線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "虎尾",
+  "to": "南州",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-xiluo-huwei-tianwei-old",
+   "sugar-xiluo-huwei-tianwei",
+   "sugar-xiluo-tianwei-xiluo",
+   "sugar-xiluo-xiluo-nanzhou"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0144",
+  "name": "糖鐵北港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "虎尾",
+  "to": "北港",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-beigang-huwei-beigang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0145",
+  "name": "糖鐵龍岩線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "虎尾",
+  "to": "海口",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-longyan-dalao-baozhong",
+   "sugar-longyan-huwei-longyan",
+   "sugar-longyan-longyan-baozhong",
+   "sugar-longyan-baozhong-dongshi",
+   "sugar-longyan-dongshi-wukuailiao",
+   "sugar-longyan-wukuailiao-haikou"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0146",
+  "name": "糖鐵貓兒干線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "五塊厝",
+  "to": "三姓",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-maoergan-wukuaicuo-shicuo",
+   "sugar-maoergan-shicuo-qiaotou",
+   "sugar-maoergan-qiaotou-sanxing"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0147",
+  "name": "糖鐵崙背線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "田尾",
+  "to": "麥寮",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-lunbei-tianwei-xinghuacuo",
+   "sugar-lunbei-xinghuacuo-shalun",
+   "sugar-lunbei-xinghuacuo-mailiao"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0148",
+  "name": "糖鐵斗南線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "大崙",
+  "to": "虎尾",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-dounan-dounan-huwei",
+   "sugar-dounan-dounan-dalun"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0149",
+  "name": "糖鐵崁頭厝線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "斗六",
+  "to": "崁頭厝",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-kantoucuo-douliu-dalun",
+   "sugar-kantoucuo-dalun-kantoucuo"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0150",
+  "name": "糖鐵大林線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "虎尾",
+  "to": "大林",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-dalin-huwei-dalin"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0151",
+  "name": "糖鐵小梅線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "大林",
+  "to": "小梅",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-xiaomei-dalin-xiaomei"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0152",
+  "name": "糖鐵新港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "大林",
+  "to": "新港",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-xingang-dalin-xingang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0153",
+  "name": "糖鐵嘉義線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "嘉義",
+  "to": "北港",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-jiayi-jiayi-beigang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0154",
+  "name": "糖鐵口湖線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "北港",
+  "to": "烏麻園",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-kouhu-beigang-wumayuan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0155",
+  "name": "糖鐵朴子線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "嘉義",
+  "to": "港墘",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-puzi-jiayi-puzi",
+   "sugar-puzi-puzi-gangqian"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0156",
+  "name": "糖鐵南靖線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "蒜頭",
+  "to": "南靖",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-nanjing-suantou-nanjing"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0157",
+  "name": "糖鐵布袋線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "新營",
+  "to": "布袋",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-budai-xinying-yanshui",
+   "sugar-budai-yanshui-budai"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0158",
+  "name": "糖鐵學甲線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "新營",
+  "to": "學甲",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-xuejia-xinying-liuying",
+   "sugar-xuejia-liuying-xuejia"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0159",
+  "name": "糖鐵烏樹林線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "新營",
+  "to": "番社",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-wushulin-xinying-fanshe"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0160",
+  "name": "糖鐵白河線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "烏樹林",
+  "to": "白河",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-baihe-wushulin-baihe"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0161",
+  "name": "糖鐵隆田線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "番子田（隆田）",
+  "to": "二重港",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-longtian-fanzitian-jiali",
+   "sugar-longtian-jiali-jialixing",
+   "sugar-longtian-jialixing-erchonggang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0162",
+  "name": "糖鐵善化線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "善化",
+  "to": "神社前",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-shanhua-shanhua-shenshe"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0163",
+  "name": "糖鐵玉善線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "善化",
+  "to": "玉井",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-yushan-shanhua-zuozhen",
+   "sugar-yushan-zuozhen-yujing"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0164",
+  "name": "糖鐵關廟線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "臺南",
+  "to": "關廟",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-guanmiao-tainan-guanmiao"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0165",
+  "name": "糖鐵旗尾線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "九曲堂",
+  "to": "竹頭角",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-qiwei-jiuqutang-xipu",
+   "sugar-qiwei-xipu-qiwei",
+   "sugar-qiwei-qiwei-zhutoujiao"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0166",
+  "name": "糖鐵林園線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "鳳山",
+  "to": "林園",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-linyuan-fengshan-linyuan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0167",
+  "name": "糖鐵小港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "鳳山",
+  "to": "工場",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-xiaogang-fengshan-gongchang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0168",
+  "name": "糖鐵里港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "屏東",
+  "to": "舊寮",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-ligang-pingtung-pingzhong",
+   "sugar-ligang-pingzhong-ligang",
+   "sugar-ligang-ligang-zhuanzaidi",
+   "sugar-ligang-zhuanzaidi-jiuliao"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0169",
+  "name": "糖鐵東港線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "屏東",
+  "to": "東港",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-donggang-pingtung-gantangmen",
+   "sugar-donggang-gantangmen-xinyuan",
+   "sugar-donggang-gantangmen-donggang"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0170",
+  "name": "糖鐵北勢子—潮州",
+  "mode": "rail",
+  "part_of": null,
+  "from": "北勢子",
+  "to": "潮州",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-beishizi-beishizi-chaozhou"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0171",
+  "name": "糖鐵莿桐線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "虎尾",
+  "to": "麻園",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-citong-huwei-mayuan"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
+ },
+ {
+  "id": "PJ-0172",
+  "name": "糖鐵小埔線",
+  "mode": "rail",
+  "part_of": null,
+  "from": "埔里",
+  "to": "小埔社",
+  "event": "opened",
+  "segment_ids": [
+   "sugar-xiaopu-puli-xiaopushe"
+  ],
+  "stages": [],
+  "budget": [],
+  "notes": []
  }
 ]

@@ -47,6 +47,51 @@ export const LINE_GROUPS: readonly { name: string; lines: readonly { id: string;
     ],
   },
   {
+    name: '糖鐵客運營業線',
+    lines: [
+      { id: 'sugar-hukou', name: '糖鐵湖口線' },
+      { id: 'sugar-xiashan', name: '糖鐵下山線' },
+      { id: 'sugar-juxing', name: '糖鐵聚興線' },
+      { id: 'sugar-houjia', name: '糖鐵后甲線' },
+      { id: 'sugar-zhongnan', name: '糖鐵中南線' },
+      { id: 'sugar-zhuoshui', name: '糖鐵濁水線' },
+      { id: 'sugar-zhongliao', name: '糖鐵中寮線' },
+      { id: 'sugar-xiaopu', name: '糖鐵小埔線' },
+      { id: 'sugar-xianxilugang', name: '糖鐵線西鹿港線' },
+      { id: 'sugar-yuanlinlugang', name: '糖鐵員林鹿港線' },
+      { id: 'sugar-tianlin', name: '糖鐵田林線' },
+      { id: 'sugar-xiluo', name: '糖鐵西螺線' },
+      { id: 'sugar-citong', name: '糖鐵莿桐線' },
+      { id: 'sugar-beigang', name: '糖鐵北港線' },
+      { id: 'sugar-longyan', name: '糖鐵龍岩線' },
+      { id: 'sugar-maoergan', name: '糖鐵貓兒干線' },
+      { id: 'sugar-lunbei', name: '糖鐵崙背線' },
+      { id: 'sugar-dounan', name: '糖鐵斗南線' },
+      { id: 'sugar-kantoucuo', name: '糖鐵崁頭厝線' },
+      { id: 'sugar-dalin', name: '糖鐵大林線' },
+      { id: 'sugar-xiaomei', name: '糖鐵小梅線' },
+      { id: 'sugar-xingang', name: '糖鐵新港線' },
+      { id: 'sugar-jiayi', name: '糖鐵嘉義線' },
+      { id: 'sugar-kouhu', name: '糖鐵口湖線' },
+      { id: 'sugar-puzi', name: '糖鐵朴子線' },
+      { id: 'sugar-nanjing', name: '糖鐵南靖線' },
+      { id: 'sugar-budai', name: '糖鐵布袋線' },
+      { id: 'sugar-xuejia', name: '糖鐵學甲線' },
+      { id: 'sugar-wushulin', name: '糖鐵烏樹林線' },
+      { id: 'sugar-baihe', name: '糖鐵白河線' },
+      { id: 'sugar-longtian', name: '糖鐵隆田線' },
+      { id: 'sugar-shanhua', name: '糖鐵善化線' },
+      { id: 'sugar-yushan', name: '糖鐵玉善線' },
+      { id: 'sugar-guanmiao', name: '糖鐵關廟線' },
+      { id: 'sugar-qiwei', name: '糖鐵旗尾線' },
+      { id: 'sugar-ligang', name: '糖鐵里港線' },
+      { id: 'sugar-donggang', name: '糖鐵東港線' },
+      { id: 'sugar-beishizi', name: '糖鐵北勢子—潮州' },
+      { id: 'sugar-linyuan', name: '糖鐵林園線' },
+      { id: 'sugar-xiaogang', name: '糖鐵小港線' },
+    ],
+  },
+  {
     name: '高鐵',
     lines: [
       { id: 'hsr', name: '台灣高鐵' },
@@ -139,11 +184,15 @@ const STATUS_LABEL: Record<Status, string> = {
   cancelled: '未興建',
 };
 
+const isSugar = (segment: AtlasSegment) => segment.line_id.startsWith('sugar-');
+
 export function statusLabel(segment: AtlasSegment, value: Status): string {
   if (segment.mode === 'road') {
     if (value === 'operating') return '通車中';
     if (value === 'suspended') return '中斷';
   }
+  // 停辦客運後，鐵軌可能仍運甘蔗
+  if (value === 'gone' && isSugar(segment)) return '客運已停辦';
   return STATUS_LABEL[value];
 }
 
@@ -168,6 +217,7 @@ export function eventLabel(segment: AtlasSegment, event: SegmentEvent): string {
   const resumed = event.type === 'opened' && before.slice(0, before.indexOf(event)).some((e) => e.type === 'suspended');
   const road = segment.mode === 'road';
   if (resumed) return road ? '恢復通行' : '恢復行駛';
+  if (event.type === 'closed' && isSugar(segment)) return '停辦客運';
   return road && event.type === 'suspended' ? '中斷' : EVENT_LABEL[event.type];
 }
 
@@ -217,6 +267,15 @@ const PLACE: Record<string, string> = {
   lishan: '梨山', guguan: '谷關', deji: '德基', taroko: '太魯閣', wushe: '霧社', dayuling: '大禹嶺', meishankou: '梅山口', tianchi: '天池', xiangyang: '向陽',
   haiduan: '海端', heren: '和仁', daqingshui: '大清水', suaogai: '蘇澳', dongaogai: '東澳', nanaogai: '南澳', hepinggai: '和平', hezhonggai: '和中', daqingshuigai: '大清水',
   fenggang: '楓港', caopu: '草埔', anshuo: '安朔', dawu: '大武', caopugai: '草埔', anshuogai: '安朔', xizhou: '溪州', xiluo: '西螺', xiluoxin: '西螺',
+  // 糖鐵
+  juxing: '聚興', xinzhuangzi: '新庄子', boluowen: '波羅紋', xiashan: '下山', wandouliu: '萬斗六', nantou: '南投', mingjian: '名間', xiangqinliao: '鄉親寮', lugang: '鹿港',
+  yuanlin: '員林', xihu: '溪湖', erlin: '二林', tianzhong: '田中', wailuzhu: '外蘆竹', houli: '后里', dajia: '大甲', songzijiao: '松子腳', daangang: '大安港',
+  huwei: '虎尾', tianwei: '田尾', beigang: '北港', dalao: '大荖（土庫分歧）', baozhong: '褒忠', longyan: '龍岩', wukuailiao: '五塊寮', haikou: '海口（臺西）', wukuaicuo: '五塊厝',
+  shicuo: '施厝', sanxing: '三姓（三盛）', xinghuacuo: '興化厝', mailiao: '麥寮', dounan: '斗南', dalun: '大崙', kantoucuo: '崁頭厝（永光）', dalin: '大林', xiaomei: '小梅（梅山）',
+  xingang: '新港', jiayi: '嘉義', wumayuan: '烏麻園', gangqian: '港墘', suantou: '蒜頭', nanjing: '南靖', xinying: '新營', yanshui: '鹽水', budai: '布袋',
+  liuying: '柳營', fanshe: '番社（東山）', wushulin: '烏樹林', baihe: '白河', fanzitian: '番子田（隆田）', jiali: '佳里', jialixing: '佳里興', erchonggang: '二重港', shanhua: '善化',
+  shenshe: '神社前（公誠村）', zuozhen: '左鎮', xipu: '溪埔', qiwei: '旗尾', zhutoujiao: '竹頭角', fengshan: '鳳山', linyuan: '林園（林子邊）', gongchang: '工場（小港）', pingzhong: '屏中',
+  ligang: '里港', zhuanzaidi: '磚仔地', jiuliao: '舊寮', gantangmen: '甘棠門（仙公廟）', xinyuan: '新園', beishizi: '北勢子', mayuan: '麻園', xiaopushe: '小埔社',
 };
 
 // 同起訖的新舊線位，用 id 的最後一節或整個 id 區分
@@ -272,17 +331,19 @@ export function lengthKm(coords: readonly Point[]): number {
 }
 
 export const LAYERS = [
-  { id: 'rail', name: '鐵路' }, { id: 'hsr', name: '高鐵' }, { id: 'metro', name: '捷運、輕軌' }, { id: 'road', name: '公路' },
+  { id: 'rail', name: '鐵路' }, { id: 'sugar', name: '糖鐵' }, { id: 'hsr', name: '高鐵' }, { id: 'metro', name: '捷運、輕軌' }, { id: 'road', name: '公路' },
 ] as const;
 export type Layer = (typeof LAYERS)[number]['id'];
 
-export const layerOf = (s: AtlasSegment): Layer => (s.mode === 'light_rail' ? 'metro' : s.mode);
+export const layerOf = (s: AtlasSegment): Layer => (isSugar(s) ? 'sugar' : s.mode === 'light_rail' ? 'metro' : s.mode);
 
 export interface YearRow {
   year: number;
   /** 軌道合計，不含公路（D20） */
   km: number;
   rail: number;
+  /** 糖鐵客運營業線 */
+  sugar: number;
   hsr: number;
   /** 捷運與輕軌 */
   metro: number;
@@ -293,7 +354,7 @@ export interface YearRow {
 export function yearlyKm(segments: readonly AtlasSegment[]): YearRow[] {
   const lengths = segments.map((s) => lengthKm(s.coords));
   return Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => {
-    const row: YearRow = { year: FIRST_YEAR + i, km: 0, rail: 0, hsr: 0, metro: 0, road: 0 };
+    const row: YearRow = { year: FIRST_YEAR + i, km: 0, rail: 0, sugar: 0, hsr: 0, metro: 0, road: 0 };
     segments.forEach((s, j) => {
       if (status(s, row.year).status !== 'operating') return;
       row[layerOf(s)] += lengths[j]!;

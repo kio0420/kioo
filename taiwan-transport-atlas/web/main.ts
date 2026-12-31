@@ -17,7 +17,7 @@ const gone = h('input', { type: 'checkbox' });
 const key = (kind: string, text: string) => h('li', {}, h('span', { class: `key ${kind}`, 'aria-hidden': 'true' }), text);
 const legend = h('details', { class: 'box legend', name: 'tools' }, h('summary', {}, '圖例'),
   h('ul', {},
-    key('operating', '鐵路'), key('hsr', '高鐵'), key('metro', '捷運、輕軌'), key('road', '公路'), key('uncertain', '營運中，位置為推估'), key('suspended', '停駛中'), key('construction', '施工中'), key('planned', '規劃中'), key('gone', '已消失'),
+    key('operating', '鐵路'), key('sugar', '糖鐵'), key('hsr', '高鐵'), key('metro', '捷運、輕軌'), key('road', '公路'), key('uncertain', '營運中，位置為推估'), key('suspended', '停駛中'), key('construction', '施工中'), key('planned', '規劃中'), key('gone', '已消失'),
     h('li', {}, h('span', { class: 'flag', 'aria-hidden': 'true' }, '?'), '年份有爭議')),
   h('label', {}, gone, '顯示已消失的路線'));
 

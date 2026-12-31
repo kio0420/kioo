@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"sugar-houjia-songzijiao-daangang","maps":[{"layer":"TM50K_1956","title":"臺灣地形圖","year":"1956","scale":50000}],"uses_official_line":false},"geometry":{"type":"LineString","coordinates":[[120.606,24.362],[120.602,24.3636],[120.599,24.3704],[120.5965,24.3743],[120.591,24.3777],[120.5863,24.3796]]}}]}

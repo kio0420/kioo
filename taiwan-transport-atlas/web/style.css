@@ -10,6 +10,7 @@
   --rail: #1f5fa8;
   --hsr: #a8123c;
   --metro: #2a9d63;
+  --sugar: #9078fc;
   --road: #b38600;
   --build: #c2560c;
   --gone: #7d868d;
@@ -29,6 +30,7 @@
     --rail: #4a90d9;
     --hsr: #ce3854;
     --metro: #45b578;
+    --sugar: #8448fc;
     --road: #b88d10;
     --build: #d4702a;
     --gone: #8a949b;
@@ -300,6 +302,27 @@ button.flag {
   opacity: 0.25;
 }
 
+/* 手機排成一列；更窄時左右滑動，才不會被圖例蓋住 */
+@media (max-width: 480px) {
+  .filter {
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    pointer-events: auto;
+  }
+
+  .filter button {
+    flex: none;
+    gap: 0.25rem;
+    padding: 0 0.25rem;
+  }
+
+  .filter .key {
+    width: 10px;
+  }
+}
+
 .tools {
   z-index: 1;
   position: absolute;
@@ -390,6 +413,10 @@ button.flag {
 
 .key.metro {
   border-top: 3px solid var(--metro);
+}
+
+.key.sugar {
+  border-top: 3px dashed var(--sugar);
 }
 
 .key.road {

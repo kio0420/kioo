@@ -37,6 +37,20 @@ CHAINS = {
         "lizinei-kaixuanzhonghua", "kaixuanzhonghua-gaoxiongzhanlanguan", "gaoxiongzhanlanguan-boerdayi", "boerdayi-hamaxing", "hamaxing-gushanqugongsuo",
         "gushanqugongsuo-taitiemeishuguan", "taitiemeishuguan-aihezhixin", "aihezhixin-kaixuangongyuan", "kaixuangongyuan-lizinei")],
 }
+CHAINS |= {f"糖鐵 {ids}": [f"{'-' if i[0] == '-' else ''}sugar-{i.lstrip('-')}" for i in ids.split()] for ids in (
+    "hukou-xinzhu-xinzhuangzi hukou-xinzhuangzi-boluowen",
+    "zhongnan-taichung-wandouliu zhongnan-wandouliu-nantou -zhuoshui-mingjian-nantou -zhuoshui-ershui-mingjian",
+    "zhuoshui-zhuoshui-mingjian zhuoshui-mingjian-nantou",
+    "-xianxilugang-hemei-xianxi -xianxilugang-changhua-hemei xianxilugang-changhua-lugang -yuanlinlugang-xihu-lugang yuanlinlugang-xihu-erlin",
+    "tianlin-tianzhong-xizhou tianlin-xizhou-erlin", "houjia-houli-dajia houjia-dajia-songzijiao houjia-songzijiao-daangang",
+    "xiluo-huwei-tianwei-old xiluo-tianwei-xiluo xiluo-xiluo-nanzhou", "xiluo-huwei-tianwei lunbei-tianwei-xinghuacuo lunbei-xinghuacuo-mailiao",
+    "longyan-huwei-longyan longyan-longyan-baozhong longyan-baozhong-dongshi longyan-dongshi-wukuailiao longyan-wukuailiao-haikou",
+    "maoergan-wukuaicuo-shicuo maoergan-shicuo-qiaotou maoergan-qiaotou-sanxing", "-dounan-dounan-huwei dounan-dounan-dalun kantoucuo-dalun-kantoucuo",
+    "puzi-jiayi-puzi puzi-puzi-gangqian", "budai-xinying-yanshui budai-yanshui-budai", "xuejia-xinying-liuying xuejia-liuying-xuejia",
+    "longtian-fanzitian-jiali longtian-jiali-jialixing longtian-jialixing-erchonggang", "yushan-shanhua-zuozhen yushan-zuozhen-yujing",
+    "qiwei-jiuqutang-xipu qiwei-xipu-qiwei qiwei-qiwei-zhutoujiao",
+    "ligang-pingtung-pingzhong ligang-pingzhong-ligang ligang-ligang-zhuanzaidi ligang-zhuanzaidi-jiuliao",
+    "donggang-pingtung-gantangmen donggang-gantangmen-xinyuan")}
 
 
 def km(a, b):
@@ -129,6 +143,9 @@ RECORDED = {
     "蘇花改": (["prov-9-suhua-suaogai-dongaogai", "prov-9-suhua-nanaogai-hepinggai", "prov-9-suhua-hezhonggai-daqingshuigai"], 38.8),
     "台14甲": (["prov-14a-wushe-dayuling"], 41.7), "台62": (["expwy-62-anle-ruibin"], 18.76),
     "台1線": (["prov-1-taipei-xizhou", "prov-1-xizhou-xiluoxin", "prov-1-xiluo-daliao", "prov-1-daliao-pingtung", "prov-1-pingtung-fenggang"], 461.081),
+    # 糖鐵：S1330 各線里程
+    "糖鐵布袋線": (["sugar-budai-xinying-yanshui", "sugar-budai-yanshui-budai"], 22.2), "糖鐵朴子線": (["sugar-puzi-jiayi-puzi"], 21.3),
+    "糖鐵南靖線": (["sugar-nanjing-suantou-nanjing"], 11.5), "糖鐵口湖線": (["sugar-kouhu-beigang-wumayuan"], 12.9),
     "台61 白沙屯—通霄": (["expwy-61-baishatun-tongxiao"], 9.5),
 }
 

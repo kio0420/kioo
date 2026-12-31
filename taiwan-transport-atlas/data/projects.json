@@ -8612,6 +8612,1556 @@
    ],
    "budget": [],
    "notes": []
+  },
+  {
+   "id": "PJ-0133",
+   "name": "糖鐵聚興線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "臺中",
+   "to": "聚興",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-juxing-taichung-juxing"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-juxing-taichung-juxing",
+     "date": "1924",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "4月先通到軍功寮，9月到聚興。1927年改線為旱溪—聚興；改線後的線位沒有查到，圖上畫的是1924年地圖的線。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-juxing-taichung-juxing",
+     "date": "1924",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "4月先通到軍功寮，9月到聚興。1927年改線為旱溪—聚興；改線後的線位沒有查到，圖上畫的是1924年地圖的線。"
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0134",
+   "name": "糖鐵湖口線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "新竹",
+   "to": "波羅紋",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-hukou-xinzhu-xinzhuangzi",
+    "sugar-hukou-xinzhuangzi-boluowen"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-hukou-xinzhu-xinzhuangzi",
+     "date": "1926",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-hukou-xinzhu-xinzhuangzi",
+     "date": "1926",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0135",
+   "name": "糖鐵下山線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "溪州",
+   "to": "下山",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-xiashan-xizhou-xiashan"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-xiashan-xizhou-xiashan",
+     "date": "1927",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-xiashan-xizhou-xiashan",
+     "date": "1927",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0136",
+   "name": "糖鐵中南線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "臺中",
+   "to": "南投",
+   "event": "opened",
+   "dossier_ids": [
+    "D055"
+   ],
+   "segment_ids": [
+    "sugar-zhongnan-taichung-wandouliu",
+    "sugar-zhongnan-wandouliu-nantou"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-zhongnan-taichung-wandouliu",
+     "date": "1916",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-zhongnan-wandouliu-nantou",
+     "date": "1918",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0137",
+   "name": "糖鐵濁水線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "二水",
+   "to": "南投",
+   "event": "opened",
+   "dossier_ids": [
+    "D055"
+   ],
+   "segment_ids": [
+    "sugar-zhuoshui-mingjian-nantou",
+    "sugar-zhuoshui-ershui-mingjian",
+    "sugar-zhuoshui-zhuoshui-mingjian"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-zhuoshui-mingjian-nantou",
+     "date": "1911",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "南投端的車站在1920、1926、1935年移動過，差距1公里內，沒有分段。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-zhuoshui-zhuoshui-mingjian",
+     "date": "1933",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0138",
+   "name": "糖鐵中寮線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "南投",
+   "to": "鄉親寮",
+   "event": "opened",
+   "dossier_ids": [
+    "D055"
+   ],
+   "segment_ids": [
+    "sugar-zhongliao-nantou-xiangqinliao"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-zhongliao-nantou-xiangqinliao",
+     "date": "1938",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-zhongliao-nantou-xiangqinliao",
+     "date": "1938",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0139",
+   "name": "糖鐵線西鹿港線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "線西",
+   "to": "鹿港",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-xianxilugang-changhua-lugang",
+    "sugar-xianxilugang-changhua-hemei",
+    "sugar-xianxilugang-hemei-xianxi"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-xianxilugang-changhua-lugang",
+     "date": "1911",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-xianxilugang-hemei-xianxi",
+     "date": "1923",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0140",
+   "name": "糖鐵員林鹿港線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "員林",
+   "to": "鹿港",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-yuanlinlugang-yuanlin-xihu",
+    "sugar-yuanlinlugang-xihu-lugang",
+    "sugar-yuanlinlugang-xihu-erlin"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-yuanlinlugang-yuanlin-xihu",
+     "date": "1919",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "3月通車。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-yuanlinlugang-yuanlin-xihu",
+     "date": "1919",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "3月通車。"
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0141",
+   "name": "糖鐵田林線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "田中",
+   "to": "二林",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-tianlin-tianzhong-xizhou",
+    "sugar-tianlin-xizhou-erlin",
+    "sugar-tianlin-wailuzhu-gongguan"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-tianlin-tianzhong-xizhou",
+     "date": "1910",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-tianlin-wailuzhu-gongguan",
+     "date": "1945-12-01",
+     "precision": "day",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0142",
+   "name": "糖鐵后甲線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "后里",
+   "to": "大安港",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-houjia-houli-dajia",
+    "sugar-houjia-dajia-songzijiao",
+    "sugar-houjia-songzijiao-daangang"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-houjia-houli-dajia",
+     "date": "1912",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-houjia-songzijiao-daangang",
+     "date": "1929",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0143",
+   "name": "糖鐵西螺線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "虎尾",
+   "to": "南州",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-xiluo-huwei-tianwei-old",
+    "sugar-xiluo-huwei-tianwei",
+    "sugar-xiluo-tianwei-xiluo",
+    "sugar-xiluo-xiluo-nanzhou"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-xiluo-huwei-tianwei-old",
+     "date": "1911",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-xiluo-xiluo-nanzhou",
+     "date": "1953",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "西螺大橋通車後延長。"
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0144",
+   "name": "糖鐵北港線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "虎尾",
+   "to": "北港",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-beigang-huwei-beigang"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-beigang-huwei-beigang",
+     "date": "1911",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-beigang-huwei-beigang",
+     "date": "1911",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0145",
+   "name": "糖鐵龍岩線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "虎尾",
+   "to": "海口",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-longyan-dalao-baozhong",
+    "sugar-longyan-huwei-longyan",
+    "sugar-longyan-longyan-baozhong",
+    "sugar-longyan-baozhong-dongshi",
+    "sugar-longyan-dongshi-wukuailiao",
+    "sugar-longyan-wukuailiao-haikou"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-longyan-dalao-baozhong",
+     "date": "1927",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "當時的起點叫土庫分歧，1932年設大荖站。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-longyan-huwei-longyan",
+     "date": "1944",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0146",
+   "name": "糖鐵貓兒干線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "五塊厝",
+   "to": "三姓",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-maoergan-wukuaicuo-shicuo",
+    "sugar-maoergan-shicuo-qiaotou",
+    "sugar-maoergan-qiaotou-sanxing"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-maoergan-wukuaicuo-shicuo",
+     "date": "1927",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-maoergan-qiaotou-sanxing",
+     "date": "1936",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0147",
+   "name": "糖鐵崙背線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "田尾",
+   "to": "麥寮",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-lunbei-tianwei-xinghuacuo",
+    "sugar-lunbei-xinghuacuo-shalun",
+    "sugar-lunbei-xinghuacuo-mailiao"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-lunbei-tianwei-xinghuacuo",
+     "date": "1927",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-lunbei-xinghuacuo-mailiao",
+     "date": "1936",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0148",
+   "name": "糖鐵斗南線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "大崙",
+   "to": "虎尾",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-dounan-dounan-huwei",
+    "sugar-dounan-dounan-dalun"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-dounan-dounan-huwei",
+     "date": "1910",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-dounan-dounan-dalun",
+     "date": "1952",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "又稱崙南線。"
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0149",
+   "name": "糖鐵崁頭厝線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "斗六",
+   "to": "崁頭厝",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-kantoucuo-douliu-dalun",
+    "sugar-kantoucuo-dalun-kantoucuo"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-kantoucuo-douliu-dalun",
+     "date": "1912",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-kantoucuo-dalun-kantoucuo",
+     "date": "1919",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0150",
+   "name": "糖鐵大林線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "虎尾",
+   "to": "大林",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-dalin-huwei-dalin"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-dalin-huwei-dalin",
+     "date": "1952",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-dalin-huwei-dalin",
+     "date": "1952",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0151",
+   "name": "糖鐵小梅線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "大林",
+   "to": "小梅",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-xiaomei-dalin-xiaomei"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-xiaomei-dalin-xiaomei",
+     "date": "1913",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-xiaomei-dalin-xiaomei",
+     "date": "1913",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0152",
+   "name": "糖鐵新港線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "大林",
+   "to": "新港",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-xingang-dalin-xingang"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-xingang-dalin-xingang",
+     "date": "1914",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-xingang-dalin-xingang",
+     "date": "1914",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0153",
+   "name": "糖鐵嘉義線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "嘉義",
+   "to": "北港",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-jiayi-jiayi-beigang"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-jiayi-jiayi-beigang",
+     "date": "1911-08-30",
+     "precision": "day",
+     "source_ids": [
+      "S1330",
+      "S1334"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-jiayi-jiayi-beigang",
+     "date": "1911-08-30",
+     "precision": "day",
+     "source_ids": [
+      "S1330",
+      "S1334"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0154",
+   "name": "糖鐵口湖線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "北港",
+   "to": "烏麻園",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-kouhu-beigang-wumayuan"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-kouhu-beigang-wumayuan",
+     "date": "1913",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "1913年通到下口湖，1914年縮短到烏麻園；縮短的4公里沒有畫。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-kouhu-beigang-wumayuan",
+     "date": "1913",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "1913年通到下口湖，1914年縮短到烏麻園；縮短的4公里沒有畫。"
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0155",
+   "name": "糖鐵朴子線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "嘉義",
+   "to": "港墘",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-puzi-jiayi-puzi",
+    "sugar-puzi-puzi-gangqian"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-puzi-jiayi-puzi",
+     "date": "1909",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "9月通到蒜頭，12月通到朴子。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-puzi-puzi-gangqian",
+     "date": "1911",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0156",
+   "name": "糖鐵南靖線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "蒜頭",
+   "to": "南靖",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-nanjing-suantou-nanjing"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-nanjing-suantou-nanjing",
+     "date": "1930",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "1934年延長0.3公里到水上，沒有畫。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-nanjing-suantou-nanjing",
+     "date": "1930",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "1934年延長0.3公里到水上，沒有畫。"
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0157",
+   "name": "糖鐵布袋線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "新營",
+   "to": "布袋",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-budai-xinying-yanshui",
+    "sugar-budai-yanshui-budai"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-budai-xinying-yanshui",
+     "date": "1909-05-20",
+     "precision": "day",
+     "source_ids": [
+      "S1330",
+      "S1331"
+     ],
+     "note": "第一條糖鐵客運營業線。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-budai-yanshui-budai",
+     "date": "1913",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0158",
+   "name": "糖鐵學甲線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "新營",
+   "to": "學甲",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-xuejia-xinying-liuying",
+    "sugar-xuejia-liuying-xuejia"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-xuejia-xinying-liuying",
+     "date": "1940",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "當時稱柳營線。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-xuejia-liuying-xuejia",
+     "date": "1942",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0159",
+   "name": "糖鐵烏樹林線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "新營",
+   "to": "番社",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-wushulin-xinying-fanshe"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-wushulin-xinying-fanshe",
+     "date": "1944",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-wushulin-xinying-fanshe",
+     "date": "1944",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0160",
+   "name": "糖鐵白河線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "烏樹林",
+   "to": "白河",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-baihe-wushulin-baihe"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-baihe-wushulin-baihe",
+     "date": "1946",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-baihe-wushulin-baihe",
+     "date": "1946",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0161",
+   "name": "糖鐵隆田線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "番子田（隆田）",
+   "to": "二重港",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-longtian-fanzitian-jiali",
+    "sugar-longtian-jiali-jialixing",
+    "sugar-longtian-jialixing-erchonggang"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-longtian-fanzitian-jiali",
+     "date": "1909",
+     "precision": "year",
+     "source_ids": [
+      "S1330",
+      "S1332"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-longtian-jiali-jialixing",
+     "date": "1915",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "1912年到二重港的舊線不經學甲，線位沒有查到，沒有畫。"
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0162",
+   "name": "糖鐵善化線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "善化",
+   "to": "神社前",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-shanhua-shanhua-shenshe"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-shanhua-shanhua-shenshe",
+     "date": "1932",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "終點原名神社前，戰後改名公誠村。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-shanhua-shanhua-shenshe",
+     "date": "1932",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "終點原名神社前，戰後改名公誠村。"
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0163",
+   "name": "糖鐵玉善線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "善化",
+   "to": "玉井",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-yushan-shanhua-zuozhen",
+    "sugar-yushan-zuozhen-yujing"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-yushan-shanhua-zuozhen",
+     "date": "1954-06-06",
+     "precision": "day",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-yushan-shanhua-zuozhen",
+     "date": "1954-06-06",
+     "precision": "day",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0164",
+   "name": "糖鐵關廟線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "臺南",
+   "to": "關廟",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-guanmiao-tainan-guanmiao"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-guanmiao-tainan-guanmiao",
+     "date": "1948",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "起初臺南端在東門城外，1954年改線接到省鐵臺南站。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-guanmiao-tainan-guanmiao",
+     "date": "1948",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "起初臺南端在東門城外，1954年改線接到省鐵臺南站。"
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0165",
+   "name": "糖鐵旗尾線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "九曲堂",
+   "to": "竹頭角",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-qiwei-jiuqutang-xipu",
+    "sugar-qiwei-xipu-qiwei",
+    "sugar-qiwei-qiwei-zhutoujiao"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-qiwei-jiuqutang-xipu",
+     "date": "1910-08-20",
+     "precision": "day",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-qiwei-qiwei-zhutoujiao",
+     "date": "1912",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0166",
+   "name": "糖鐵林園線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "鳳山",
+   "to": "林園",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-linyuan-fengshan-linyuan"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-linyuan-fengshan-linyuan",
+     "date": "1909-06-05",
+     "precision": "day",
+     "source_ids": [
+      "S1330",
+      "S1333"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-linyuan-fengshan-linyuan",
+     "date": "1909-06-05",
+     "precision": "day",
+     "source_ids": [
+      "S1330",
+      "S1333"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0167",
+   "name": "糖鐵小港線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "鳳山",
+   "to": "工場",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-xiaogang-fengshan-gongchang"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-xiaogang-fengshan-gongchang",
+     "date": "1909",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-xiaogang-fengshan-gongchang",
+     "date": "1909",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0168",
+   "name": "糖鐵里港線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "屏東",
+   "to": "舊寮",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-ligang-pingtung-pingzhong",
+    "sugar-ligang-pingzhong-ligang",
+    "sugar-ligang-ligang-zhuanzaidi",
+    "sugar-ligang-zhuanzaidi-jiuliao"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-ligang-pingtung-pingzhong",
+     "date": "1909",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "起初從工場發車，1914年延長1公里到屏東站。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-ligang-ligang-zhuanzaidi",
+     "date": "1951",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0169",
+   "name": "糖鐵東港線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "屏東",
+   "to": "東港",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-donggang-pingtung-gantangmen",
+    "sugar-donggang-gantangmen-xinyuan",
+    "sugar-donggang-gantangmen-donggang"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-donggang-pingtung-gantangmen",
+     "date": "1909",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "起初從九曲堂經工場到東港，1911年縮短為工場起，1914年延長到屏東站；九曲堂—工場沒有畫。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-donggang-gantangmen-xinyuan",
+     "date": "1953",
+     "precision": "approx",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "論文只知道在1950至1953年之間延長。"
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0170",
+   "name": "糖鐵北勢子—潮州",
+   "mode": "rail",
+   "part_of": null,
+   "from": "北勢子",
+   "to": "潮州",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-beishizi-beishizi-chaozhou"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-beishizi-beishizi-chaozhou",
+     "date": "1910",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-beishizi-beishizi-chaozhou",
+     "date": "1910",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0171",
+   "name": "糖鐵莿桐線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "虎尾",
+   "to": "麻園",
+   "event": "opened",
+   "dossier_ids": [
+    "D054"
+   ],
+   "segment_ids": [
+    "sugar-citong-huwei-mayuan"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-citong-huwei-mayuan",
+     "date": "1952",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-citong-huwei-mayuan",
+     "date": "1952",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ]
+    }
+   ],
+   "budget": [],
+   "notes": []
+  },
+  {
+   "id": "PJ-0172",
+   "name": "糖鐵小埔線",
+   "mode": "rail",
+   "part_of": null,
+   "from": "埔里",
+   "to": "小埔社",
+   "event": "opened",
+   "dossier_ids": [
+    "D055"
+   ],
+   "segment_ids": [
+    "sugar-xiaopu-puli-xiaopushe"
+   ],
+   "stages": [
+    {
+     "stage": "first_open",
+     "segment_id": "sugar-xiaopu-puli-xiaopushe",
+     "date": "1950",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "1944年開業時是人力臺車，1950年改用機車才列入。"
+    },
+    {
+     "stage": "last_open",
+     "segment_id": "sugar-xiaopu-puli-xiaopushe",
+     "date": "1950",
+     "precision": "year",
+     "source_ids": [
+      "S1330"
+     ],
+     "note": "1944年開業時是人力臺車，1950年改用機車才列入。"
+    }
+   ],
+   "budget": [],
+   "notes": []
   }
  ],
  "sources": [
@@ -11064,6 +12614,56 @@
    "url": "https://keelunghihi.com.tw/71467",
    "accessed": "2026-12-31",
    "locator": "內文：『復興隧道於1956年(民國45年)落成』『合稱為「外港擴建四大工程」，於1952年啟動』『原本需10天卸貨的萬噸小麥巨輪，在工程完成後僅需3天即可卸貨』"
+  },
+  {
+   "id": "S1330",
+   "title": "臺灣糖業鐵道客運營業線之空間變遷（1909－1982）",
+   "publisher": "國立臺灣師範大學地理學系（張家端碩士論文）",
+   "published": "2021-01",
+   "kind": "academic",
+   "url": "https://doi.org/10.6345/NTNU202100109",
+   "accessed": "2026-12-31",
+   "locator": "各線年份：頁58–64、66–67、69–70、75–80，總表見頁82–85；歷年里程：頁20–21、72、127；1927年併購：頁88–98；飛行場改線：頁64；試辦與地方請求：頁65、67、76；八七水災：頁76–78、99；票價與補助：頁125–126；停辦原因：頁67、75–76、81。頁1：「自鹽水港製糖株式會社在1909年05月20日開辦新營至鹽水「客運營業線」」；頁72：「營業線里程數高峰：是在1954年的681.4公里」；頁77：「中南、中寮、小埔三線在後來均放棄修復而停辦客運」；頁81：「綜觀戰後停辦的營業線，其停辦原因多與經濟成本考量有關」。"
+  },
+  {
+   "id": "S1331",
+   "title": "《南瀛學》電子報第64期：台南縣糖業鐵道史（一）",
+   "publisher": "臺南市政府文化局（摘自周俊霖、許永河《南瀛鐵道誌》）",
+   "published": "2008-08-27",
+   "kind": "web",
+   "url": "https://nanying.pixnet.net/blog/posts/21562451",
+   "accessed": "2026-12-31",
+   "locator": "內文：「其兼闢營業線者，純為順應地方之需求」；內文：「當時每日旅客人數高達6萬人以上」；內文：「開始逐步停辦不經濟之營業線，但仍儘量維持學生通學班車以利地方」；內文：「全盛期線路總長達3千餘公里」；內文：「民國71年(1982)8月17日，北港糖廠嘉義線停辦客運業務」"
+  },
+  {
+   "id": "S1332",
+   "title": "《南瀛學》電子報第67期：台南縣糖業鐵道史（四）",
+   "publisher": "臺南市政府文化局（摘自周俊霖、許永河《南瀛鐵道誌》）",
+   "published": "2008-09-30",
+   "kind": "web",
+   "url": "https://nanying.pixnet.net/blog/posts/21902323",
+   "accessed": "2026-12-31",
+   "locator": "內文：「明治製糖株式會社蕭壠至番子田之間的鐵道(番子田線)於明治42年(1909)開始兼營客運」"
+  },
+  {
+   "id": "S1333",
+   "title": "高雄新興製糖株式會社之糖鐵路線",
+   "publisher": "中央研究院地圖與遙測影像數位典藏計畫（廖德宗）",
+   "published": null,
+   "kind": "web",
+   "url": "https://gis.rchss.sinica.edu.tw/mapdap/archives/5505/",
+   "accessed": "2026-12-31",
+   "locator": "內文：「於明治42年（1909）6月5日開始運輸營業」"
+  },
+  {
+   "id": "S1334",
+   "title": "【372期】糖鐵嘉義線㊀",
+   "publisher": "新港文教基金會（張耀元）",
+   "published": "2024",
+   "kind": "web",
+   "url": "https://www.hkfce.org.tw/tw/magazine/2024%E9%BE%8DHappy/372%E6%9C%9F%E7%B3%96%E9%90%B5%E5%98%89%E7%BE%A9%E7%B7%9A",
+   "accessed": "2026-12-31",
+   "locator": "內文：「1911年8月30日北港製糖會社嘉義線通車」"
   }
  ]
 }

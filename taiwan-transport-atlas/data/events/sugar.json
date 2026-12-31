@@ -1,0 +1,3158 @@
+[
+  {
+    "id": "sugar-juxing-taichung-juxing",
+    "mode": "rail",
+    "line_id": "sugar-juxing",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵聚興線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-juxing-taichung-juxing.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1924年日治五萬分一地形圖（陸地測量部）（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。文獻里程10.8公里，圖上約8.8公里，線位要存疑。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1924",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "4月先通到軍功寮，9月到聚興。1927年改線為旱溪—聚興；改線後的線位沒有查到，圖上畫的是1924年地圖的線。"
+      },
+      {
+        "type": "closed",
+        "date": "1931",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-hukou-xinzhu-xinzhuangzi",
+    "mode": "rail",
+    "line_id": "sugar-hukou",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵湖口線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-hukou-xinzhu-xinzhuangzi.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1944年美軍五萬分一地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1926",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1933",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-hukou-xinzhuangzi-boluowen",
+    "mode": "rail",
+    "line_id": "sugar-hukou",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵湖口線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-hukou-xinzhuangzi-boluowen.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1944年美軍五萬分一地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1926",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1931",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xiashan-xizhou-xiashan",
+    "mode": "rail",
+    "line_id": "sugar-xiashan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵下山線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xiashan-xizhou-xiashan.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1944年美軍五萬分一地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1927",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1933",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-zhongnan-taichung-wandouliu",
+    "mode": "rail",
+    "line_id": "sugar-zhongnan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵中南線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-zhongnan-taichung-wandouliu.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1916",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1959-08-07",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "八七水災後沒有修復，論文視為從這一天起停辦。"
+      }
+    ],
+    "dossier_id": "D055"
+  },
+  {
+    "id": "sugar-zhongnan-wandouliu-nantou",
+    "mode": "rail",
+    "line_id": "sugar-zhongnan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵中南線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-zhongnan-wandouliu-nantou.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1918",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1959-08-07",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "八七水災後沒有修復，論文視為從這一天起停辦。"
+      }
+    ],
+    "dossier_id": "D055"
+  },
+  {
+    "id": "sugar-zhuoshui-mingjian-nantou",
+    "mode": "rail",
+    "line_id": "sugar-zhuoshui",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵濁水線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-zhuoshui-mingjian-nantou.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1911",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "南投端的車站在1920、1926、1935年移動過，差距1公里內，沒有分段。"
+      },
+      {
+        "type": "closed",
+        "date": "1959",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "八七水災後，南投—名間在8月17日修復通車，名間—濁水預定25日；不久隨中南線停辦。"
+      }
+    ],
+    "dossier_id": "D055"
+  },
+  {
+    "id": "sugar-zhuoshui-ershui-mingjian",
+    "mode": "rail",
+    "line_id": "sugar-zhuoshui",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵濁水線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-zhuoshui-ershui-mingjian.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1911",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "replaced",
+        "date": "1933",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "by": [
+          "sugar-zhuoshui-zhuoshui-mingjian"
+        ],
+        "note": "1941年這一段又以貨運營業，沒有載客，不列入。"
+      }
+    ],
+    "dossier_id": "D055"
+  },
+  {
+    "id": "sugar-zhuoshui-zhuoshui-mingjian",
+    "mode": "rail",
+    "line_id": "sugar-zhuoshui",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵濁水線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-zhuoshui-zhuoshui-mingjian.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1933",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "rerouted",
+        "date": "1933",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "replaces": [
+          "sugar-zhuoshui-ershui-mingjian"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1959",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "八七水災後短暫修復，不久隨中南線停辦。"
+      }
+    ],
+    "dossier_id": "D055"
+  },
+  {
+    "id": "sugar-zhongliao-nantou-xiangqinliao",
+    "mode": "rail",
+    "line_id": "sugar-zhongliao",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵中寮線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-zhongliao-nantou-xiangqinliao.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1938",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1959-08-07",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "八七水災後沒有修復，論文視為從這一天起停辦。"
+      }
+    ],
+    "dossier_id": "D055"
+  },
+  {
+    "id": "sugar-xianxilugang-changhua-lugang",
+    "mode": "rail",
+    "line_id": "sugar-xianxilugang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵線西鹿港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xianxilugang-changhua-lugang.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1911",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1974",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xianxilugang-changhua-hemei",
+    "mode": "rail",
+    "line_id": "sugar-xianxilugang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵線西鹿港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xianxilugang-changhua-hemei.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1912",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1971",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xianxilugang-hemei-xianxi",
+    "mode": "rail",
+    "line_id": "sugar-xianxilugang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵線西鹿港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xianxilugang-hemei-xianxi.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。文獻里程4.1公里，圖上約3.3公里，線位要存疑。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1923",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1961",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-yuanlinlugang-yuanlin-xihu",
+    "mode": "rail",
+    "line_id": "sugar-yuanlinlugang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵員林鹿港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-yuanlinlugang-yuanlin-xihu.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1919",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "3月通車。"
+      },
+      {
+        "type": "closed",
+        "date": "1975",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-yuanlinlugang-xihu-lugang",
+    "mode": "rail",
+    "line_id": "sugar-yuanlinlugang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵員林鹿港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-yuanlinlugang-xihu-lugang.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1919",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "3月通車。"
+      },
+      {
+        "type": "closed",
+        "date": "1974",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-yuanlinlugang-xihu-erlin",
+    "mode": "rail",
+    "line_id": "sugar-yuanlinlugang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵員林鹿港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-yuanlinlugang-xihu-erlin.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1924年日治五萬分一地形圖（陸地測量部）（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。文獻里程19.1公里，圖上約14.2公里，線位要存疑。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1919",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "12月通車。"
+      },
+      {
+        "type": "closed",
+        "date": "1922",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-tianlin-tianzhong-xizhou",
+    "mode": "rail",
+    "line_id": "sugar-tianlin",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵田林線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-tianlin-tianzhong-xizhou.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1910",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1970",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-tianlin-xizhou-erlin",
+    "mode": "rail",
+    "line_id": "sugar-tianlin",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵田林線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-tianlin-xizhou-erlin.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1912",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1970",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-tianlin-wailuzhu-gongguan",
+    "mode": "rail",
+    "line_id": "sugar-tianlin",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵田林線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-tianlin-wailuzhu-gongguan.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1953年臺糖鐵道網圖（1:150,000）、1956年臺灣地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1945-12-01",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1954",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-houjia-houli-dajia",
+    "mode": "rail",
+    "line_id": "sugar-houjia",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵后甲線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-houjia-houli-dajia.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1912",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1970",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-houjia-dajia-songzijiao",
+    "mode": "rail",
+    "line_id": "sugar-houjia",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵后甲線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-houjia-dajia-songzijiao.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1928",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1963",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "論文寫南門—大安港在1963年停辦；大甲—南門之間到1967年才停，沒有分段。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-houjia-songzijiao-daangang",
+    "mode": "rail",
+    "line_id": "sugar-houjia",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵后甲線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-houjia-songzijiao-daangang.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。文獻里程2.4公里，圖上約3.0公里，線位要存疑。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1929",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1963",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xiluo-huwei-tianwei-old",
+    "mode": "rail",
+    "line_id": "sugar-xiluo",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵西螺線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xiluo-huwei-tianwei-old.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1911",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "replaced",
+        "date": "1944",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "by": [
+          "sugar-xiluo-huwei-tianwei"
+        ],
+        "note": "為了興建虎尾飛行場而改線。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xiluo-huwei-tianwei",
+    "mode": "rail",
+    "line_id": "sugar-xiluo",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵西螺線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xiluo-huwei-tianwei.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1944",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "rerouted",
+        "date": "1944",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "replaces": [
+          "sugar-xiluo-huwei-tianwei-old"
+        ],
+        "note": "為了興建虎尾飛行場而改線。"
+      },
+      {
+        "type": "closed",
+        "date": "1970",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xiluo-tianwei-xiluo",
+    "mode": "rail",
+    "line_id": "sugar-xiluo",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵西螺線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xiluo-tianwei-xiluo.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1911",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1970",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xiluo-xiluo-nanzhou",
+    "mode": "rail",
+    "line_id": "sugar-xiluo",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵西螺線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xiluo-xiluo-nanzhou.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1953",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "西螺大橋通車後延長。"
+      },
+      {
+        "type": "closed",
+        "date": "1958",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-beigang-huwei-beigang",
+    "mode": "rail",
+    "line_id": "sugar-beigang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵北港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-beigang-huwei-beigang.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1911",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1972",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-longyan-dalao-baozhong",
+    "mode": "rail",
+    "line_id": "sugar-longyan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵龍岩線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-longyan-dalao-baozhong.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1927",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "當時的起點叫土庫分歧，1932年設大荖站。"
+      },
+      {
+        "type": "replaced",
+        "date": "1944",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "by": [
+          "sugar-longyan-huwei-longyan",
+          "sugar-longyan-longyan-baozhong"
+        ],
+        "note": "新線不經大荖，起點改到虎尾。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-longyan-huwei-longyan",
+    "mode": "rail",
+    "line_id": "sugar-longyan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵龍岩線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-longyan-huwei-longyan.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1944",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "rerouted",
+        "date": "1944",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "replaces": [
+          "sugar-longyan-dalao-baozhong"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1978",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "1976年先縮短到繁殖場，1978年全部停辦。繁殖場的位置沒有查到，沒有分段。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-longyan-longyan-baozhong",
+    "mode": "rail",
+    "line_id": "sugar-longyan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵龍岩線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-longyan-longyan-baozhong.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1944",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "rerouted",
+        "date": "1944",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "replaces": [
+          "sugar-longyan-dalao-baozhong"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1971",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-longyan-baozhong-dongshi",
+    "mode": "rail",
+    "line_id": "sugar-longyan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵龍岩線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-longyan-baozhong-dongshi.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1927",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1971",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-longyan-dongshi-wukuailiao",
+    "mode": "rail",
+    "line_id": "sugar-longyan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵龍岩線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-longyan-dongshi-wukuailiao.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1927",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1968",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-longyan-wukuailiao-haikou",
+    "mode": "rail",
+    "line_id": "sugar-longyan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵龍岩線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-longyan-wukuailiao-haikou.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1953年臺糖鐵道網圖（1:150,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1937",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1968",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-maoergan-wukuaicuo-shicuo",
+    "mode": "rail",
+    "line_id": "sugar-maoergan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵貓兒干線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-maoergan-wukuaicuo-shicuo.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1927",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1953",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "5月停辦。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-maoergan-shicuo-qiaotou",
+    "mode": "rail",
+    "line_id": "sugar-maoergan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵貓兒干線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-maoergan-shicuo-qiaotou.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。文獻里程1.2公里，圖上約1.0公里，線位要存疑。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1934",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1953",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "5月停辦。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-maoergan-qiaotou-sanxing",
+    "mode": "rail",
+    "line_id": "sugar-maoergan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵貓兒干線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-maoergan-qiaotou-sanxing.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1936",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1953",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "5月停辦。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-lunbei-tianwei-xinghuacuo",
+    "mode": "rail",
+    "line_id": "sugar-lunbei",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵崙背線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-lunbei-tianwei-xinghuacuo.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1927",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1967",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-lunbei-xinghuacuo-shalun",
+    "mode": "rail",
+    "line_id": "sugar-lunbei",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵崙背線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-lunbei-xinghuacuo-shalun.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1927",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "replaced",
+        "date": "1936",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "by": [
+          "sugar-lunbei-xinghuacuo-mailiao"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-lunbei-xinghuacuo-mailiao",
+    "mode": "rail",
+    "line_id": "sugar-lunbei",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵崙背線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-lunbei-xinghuacuo-mailiao.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1936",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "rerouted",
+        "date": "1936",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "replaces": [
+          "sugar-lunbei-xinghuacuo-shalun"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1967",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-dounan-dounan-huwei",
+    "mode": "rail",
+    "line_id": "sugar-dounan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵斗南線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-dounan-dounan-huwei.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1910",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1976",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "論文寫斗南—工場在1976年停辦；工場—虎尾2.0公里到1978年才停，沒有分段。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-dounan-dounan-dalun",
+    "mode": "rail",
+    "line_id": "sugar-dounan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵斗南線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-dounan-dounan-dalun.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1953年臺灣省交通圖（1:100,000）、1953年臺糖鐵道網圖（1:150,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1952",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "又稱崙南線。"
+      },
+      {
+        "type": "closed",
+        "date": "1978",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-kantoucuo-douliu-dalun",
+    "mode": "rail",
+    "line_id": "sugar-kantoucuo",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵崁頭厝線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-kantoucuo-douliu-dalun.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1912",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1975",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-kantoucuo-dalun-kantoucuo",
+    "mode": "rail",
+    "line_id": "sugar-kantoucuo",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵崁頭厝線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-kantoucuo-dalun-kantoucuo.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1919",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1972",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-dalin-huwei-dalin",
+    "mode": "rail",
+    "line_id": "sugar-dalin",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵大林線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-dalin-huwei-dalin.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1952",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1958",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xiaomei-dalin-xiaomei",
+    "mode": "rail",
+    "line_id": "sugar-xiaomei",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵小梅線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xiaomei-dalin-xiaomei.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1913",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1955",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "6月停辦。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xingang-dalin-xingang",
+    "mode": "rail",
+    "line_id": "sugar-xingang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵新港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xingang-dalin-xingang.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1914",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1971",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-jiayi-jiayi-beigang",
+    "mode": "rail",
+    "line_id": "sugar-jiayi",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵嘉義線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-jiayi-jiayi-beigang.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1911-08-30",
+        "precision": "day",
+        "source_ids": [
+          "S1330",
+          "S1334"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1982-08-17",
+        "precision": "day",
+        "source_ids": [
+          "S1330",
+          "S1331"
+        ],
+        "note": "最後一條糖鐵客運營業線。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-kouhu-beigang-wumayuan",
+    "mode": "rail",
+    "line_id": "sugar-kouhu",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵口湖線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-kouhu-beigang-wumayuan.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1913",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "1913年通到下口湖，1914年縮短到烏麻園；縮短的4公里沒有畫。"
+      },
+      {
+        "type": "closed",
+        "date": "1979",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-puzi-jiayi-puzi",
+    "mode": "rail",
+    "line_id": "sugar-puzi",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵朴子線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-puzi-jiayi-puzi.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1909",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "9月通到蒜頭，12月通到朴子。"
+      },
+      {
+        "type": "closed",
+        "date": "1980-07-15",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-puzi-puzi-gangqian",
+    "mode": "rail",
+    "line_id": "sugar-puzi",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵朴子線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-puzi-puzi-gangqian.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1911",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1963",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-nanjing-suantou-nanjing",
+    "mode": "rail",
+    "line_id": "sugar-nanjing",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵南靖線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-nanjing-suantou-nanjing.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1930",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "1934年延長0.3公里到水上，沒有畫。"
+      },
+      {
+        "type": "closed",
+        "date": "1954",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-budai-xinying-yanshui",
+    "mode": "rail",
+    "line_id": "sugar-budai",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵布袋線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-budai-xinying-yanshui.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1909-05-20",
+        "precision": "day",
+        "source_ids": [
+          "S1330",
+          "S1331"
+        ],
+        "note": "第一條糖鐵客運營業線。"
+      },
+      {
+        "type": "closed",
+        "date": "1979",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-budai-yanshui-budai",
+    "mode": "rail",
+    "line_id": "sugar-budai",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵布袋線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-budai-yanshui-budai.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1913",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1979",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xuejia-xinying-liuying",
+    "mode": "rail",
+    "line_id": "sugar-xuejia",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵學甲線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xuejia-xinying-liuying.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1953年臺灣省交通圖（1:100,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1940",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "當時稱柳營線。"
+      },
+      {
+        "type": "closed",
+        "date": "1979",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xuejia-liuying-xuejia",
+    "mode": "rail",
+    "line_id": "sugar-xuejia",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵學甲線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xuejia-liuying-xuejia.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1942",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1979",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-wushulin-xinying-fanshe",
+    "mode": "rail",
+    "line_id": "sugar-wushulin",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵烏樹林線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-wushulin-xinying-fanshe.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1944",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1979",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-baihe-wushulin-baihe",
+    "mode": "rail",
+    "line_id": "sugar-baihe",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵白河線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-baihe-wushulin-baihe.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1946",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1974",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-longtian-fanzitian-jiali",
+    "mode": "rail",
+    "line_id": "sugar-longtian",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵隆田線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-longtian-fanzitian-jiali.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1909",
+        "precision": "year",
+        "source_ids": [
+          "S1330",
+          "S1332"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1980-07-15",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-longtian-jiali-jialixing",
+    "mode": "rail",
+    "line_id": "sugar-longtian",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵隆田線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-longtian-jiali-jialixing.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1915",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "1912年到二重港的舊線不經學甲，線位沒有查到，沒有畫。"
+      },
+      {
+        "type": "closed",
+        "date": "1980",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-longtian-jialixing-erchonggang",
+    "mode": "rail",
+    "line_id": "sugar-longtian",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵隆田線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-longtian-jialixing-erchonggang.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）、1953年臺灣省交通圖（1:100,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1915",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "1912年到二重港的舊線不經學甲，線位沒有查到，沒有畫。"
+      },
+      {
+        "type": "closed",
+        "date": "1972",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-shanhua-shanhua-shenshe",
+    "mode": "rail",
+    "line_id": "sugar-shanhua",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵善化線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-shanhua-shanhua-shenshe.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）、1953年臺糖鐵道網圖（1:150,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1932",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "終點原名神社前，戰後改名公誠村。"
+      },
+      {
+        "type": "closed",
+        "date": "1978-09-01",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-yushan-shanhua-zuozhen",
+    "mode": "rail",
+    "line_id": "sugar-yushan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵玉善線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-yushan-shanhua-zuozhen.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）、1953年臺糖鐵道網圖（1:150,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1954-06-06",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1975-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-yushan-zuozhen-yujing",
+    "mode": "rail",
+    "line_id": "sugar-yushan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵玉善線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-yushan-zuozhen-yujing.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1953年臺糖鐵道網圖（1:150,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1954-06-06",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1973",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "9月停辦。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-guanmiao-tainan-guanmiao",
+    "mode": "rail",
+    "line_id": "sugar-guanmiao",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵關廟線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-guanmiao-tainan-guanmiao.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1953年臺糖鐵道網圖（1:150,000）、1956年臺灣地形圖（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1948",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "起初臺南端在東門城外，1954年改線接到省鐵臺南站。"
+      },
+      {
+        "type": "closed",
+        "date": "1972",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "1969年臺南端先縮短到東門。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-qiwei-jiuqutang-xipu",
+    "mode": "rail",
+    "line_id": "sugar-qiwei",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵旗尾線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-qiwei-jiuqutang-xipu.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1910-08-20",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1978-07-01",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-qiwei-xipu-qiwei",
+    "mode": "rail",
+    "line_id": "sugar-qiwei",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵旗尾線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-qiwei-xipu-qiwei.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1910-08-20",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1973",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "論文寫停辦的是「調配室」到溪埔；調配室的位置沒有查到，畫到旗尾。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-qiwei-qiwei-zhutoujiao",
+    "mode": "rail",
+    "line_id": "sugar-qiwei",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵旗尾線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-qiwei-qiwei-zhutoujiao.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1912",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1963",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-linyuan-fengshan-linyuan",
+    "mode": "rail",
+    "line_id": "sugar-linyuan",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵林園線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-linyuan-fengshan-linyuan.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1909-06-05",
+        "precision": "day",
+        "source_ids": [
+          "S1330",
+          "S1333"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1972",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xiaogang-fengshan-gongchang",
+    "mode": "rail",
+    "line_id": "sugar-xiaogang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵小港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xiaogang-fengshan-gongchang.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1909",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1974",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-ligang-pingtung-pingzhong",
+    "mode": "rail",
+    "line_id": "sugar-ligang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵里港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-ligang-pingtung-pingzhong.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1909",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "起初從工場發車，1914年延長1公里到屏東站。"
+      },
+      {
+        "type": "closed",
+        "date": "1977",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "屏東—工場在1971年先停辦，沒有分段。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-ligang-pingzhong-ligang",
+    "mode": "rail",
+    "line_id": "sugar-ligang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵里港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-ligang-pingzhong-ligang.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1909",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1974",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-ligang-ligang-zhuanzaidi",
+    "mode": "rail",
+    "line_id": "sugar-ligang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵里港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-ligang-ligang-zhuanzaidi.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1951",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1972",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-ligang-zhuanzaidi-jiuliao",
+    "mode": "rail",
+    "line_id": "sugar-ligang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵里港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-ligang-zhuanzaidi-jiuliao.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1951",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1956",
+        "precision": "approx",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "1955年的運價表仍有舊寮站；《高樹鄉志》則寫1954年停辦。",
+        "claims": [
+          {
+            "date": "1954",
+            "precision": "year",
+            "source_ids": [
+              "S1330"
+            ],
+            "as_stated": "根據《高樹鄉志》記載，里港線於高樹鄉境內之客運營業區間於1954年停辦"
+          },
+          {
+            "date": "1956",
+            "precision": "approx",
+            "source_ids": [
+              "S1330"
+            ],
+            "as_stated": "於1955年至1956年之間舊寮端縮短至磚仔地"
+          }
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-donggang-pingtung-gantangmen",
+    "mode": "rail",
+    "line_id": "sugar-donggang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵東港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-donggang-pingtung-gantangmen.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1909",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "起初從九曲堂經工場到東港，1911年縮短為工場起，1914年延長到屏東站；九曲堂—工場沒有畫。"
+      },
+      {
+        "type": "suspended",
+        "date": "1931",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "opened",
+        "date": "1950",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "終點改稱仙公廟。1944年曾復駛又停辦，月日不明，沒有列入。"
+      },
+      {
+        "type": "closed",
+        "date": "1977",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "屏東—工場在1971年先停辦，沒有分段。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-donggang-gantangmen-xinyuan",
+    "mode": "rail",
+    "line_id": "sugar-donggang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵東港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-donggang-gantangmen-xinyuan.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿1953年臺灣省交通圖（1:100,000）上的鐵道線自動描繪，車站位置以人工對照。與OpenStreetMap現有的糖鐵遺跡相比，多數差100–300公尺，個別地點約500公尺。文獻里程2.0公里，圖上約3.1公里，線位要存疑。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1953",
+        "precision": "approx",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "論文只知道在1950至1953年之間延長。"
+      },
+      {
+        "type": "closed",
+        "date": "1977",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-donggang-gantangmen-donggang",
+    "mode": "rail",
+    "line_id": "sugar-donggang",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵東港線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-donggang-gantangmen-donggang.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1924年日治五萬分一地形圖（陸地測量部）（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1909",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1931",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-beishizi-beishizi-chaozhou",
+    "mode": "rail",
+    "line_id": "sugar-beishizi",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵北勢子—潮州",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-beishizi-beishizi-chaozhou.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1924年日治五萬分一地形圖（陸地測量部）（1:50,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1910",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1919",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-citong-huwei-mayuan",
+    "mode": "rail",
+    "line_id": "sugar-citong",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵莿桐線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-citong-huwei-mayuan.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1956年臺灣地形圖（1:50,000）、1953年臺糖鐵道網圖（1:150,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 762,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1952",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ]
+      },
+      {
+        "type": "closed",
+        "date": "1960",
+        "precision": "approx",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "論文依他人著作推測；1960年底麻園居民陳情時已停駛。"
+      }
+    ],
+    "dossier_id": "D054"
+  },
+  {
+    "id": "sugar-xiaopu-puli-xiaopushe",
+    "mode": "rail",
+    "line_id": "sugar-xiaopu",
+    "names": [
+      {
+        "from": null,
+        "to": null,
+        "name": "糖鐵小埔線",
+        "source_ids": [
+          "S1330"
+        ]
+      }
+    ],
+    "geometry_ref": "traced/sugar-xiaopu-puli-xiaopushe.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依1953年臺灣省交通圖（1:100,000）人工描點，彎道簡化，誤差可能超過300公尺。",
+    "gauge_mm": 610,
+    "events": [
+      {
+        "type": "opened",
+        "date": "1950",
+        "precision": "year",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "1944年開業時是人力臺車，1950年改用機車才列入。"
+      },
+      {
+        "type": "closed",
+        "date": "1959-08-07",
+        "precision": "day",
+        "source_ids": [
+          "S1330"
+        ],
+        "note": "八七水災後沒有修復，論文視為從這一天起停辦。"
+      }
+    ],
+    "dossier_id": "D055"
+  }
+]
