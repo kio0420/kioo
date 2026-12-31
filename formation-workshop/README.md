@@ -14,6 +14,7 @@
 | `docs/paper-exercise/` | T01 紙上推演用的 Python 驗算程式（不是正式程式）：在這個資料夾執行 `python3 -I report.py p3.json` |
 | `schema/` | JSON Schema（T03） |
 | `content/` | 組件、編制、情境、來源、並排比較 |
+| `core/formation.ts` | 編制計算：總人數、可下車步兵、指揮負擔、營旅比較檢查（T04） |
 | `tools/validate.mjs` | CI 用的內容檢查 |
 | `tests/` | 檢查程式本身的測試 |
 
@@ -22,4 +23,6 @@
 ```bash
 node formation-workshop/tools/validate.mjs
 node --test formation-workshop/tests/*.test.mjs
+node --test formation-workshop/tests/*.test.ts
+npx tsc -p formation-workshop/tsconfig.json   # 需要先 npm ci
 ```
