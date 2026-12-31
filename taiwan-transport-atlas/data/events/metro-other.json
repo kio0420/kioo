@@ -4,9 +4,9 @@
     "mode": "metro",
     "line_id": "taoyuan-airport",
     "names": [{"from": "2017", "to": null, "name": "臺灣桃園國際機場聯外捷運系統（機場捷運）", "source_ids": ["S0721"]}],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taoyuan-airport-taipeimain-huanbei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代捷運線（國土測繪中心捷運圖資）。沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {"type": "construction_start", "date": "2006-02-27", "precision": "day", "source_ids": ["S0726"], "note": "三重—桃園機場—中壢段工程及機電系統開工日。S0726：三重—台北車站段另於 2006-09-25 開工。"},
@@ -16,7 +16,7 @@
         "precision": "day",
         "source_ids": ["S0721", "S0722"],
         "related_dates": [{"label": "正式營運", "date": "2017-03-02", "precision": "day", "source_ids": ["S0721", "S0722"]}],
-        "note": "試營運首日。S0722：前兩週為團體試乘，後兩週才是免預約的自由試乘（中央社未寫自由試乘起日）。是否以自由試乘起日算通車，請總負責裁定。"
+        "note": "試營運首日。S0722：前兩週為團體試乘，後兩週才是免預約的自由試乘（中央社未寫自由試乘起日）。"
       }
     ],
     "dossier_id": null
@@ -26,9 +26,9 @@
     "mode": "metro",
     "line_id": "taoyuan-airport",
     "names": [{"from": "2023", "to": null, "name": "機場捷運延伸線", "source_ids": ["S0724"]}],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taoyuan-airport-huanbei-laojieriver.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代捷運線（國土測繪中心捷運圖資）。沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {
@@ -66,9 +66,9 @@
     "mode": "metro",
     "line_id": "taoyuan-green",
     "names": [{"from": "2016", "to": null, "name": "桃園捷運綠線（航空城捷運線）", "source_ids": ["S0734"]}],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taoyuan-green-jiandexingfeng-kengkou.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代捷運線（國土測繪中心捷運圖資）。興建中路線，完工後可能有差異。",
     "gauge_mm": null,
     "events": [
       {"type": "approved", "date": "2016-04-20", "precision": "day", "source_ids": ["S0734"], "note": "綜合規劃核定。"},
@@ -105,9 +105,9 @@
     "mode": "metro",
     "line_id": "taichung-green",
     "names": [{"from": "2020", "to": null, "name": "臺中捷運綠線（烏日文心北屯線）", "source_ids": ["S0739", "S0736"]}],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taichung-green-beitunmain-hsrtaichung.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代捷運線（國土測繪中心捷運圖資）。沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {"type": "construction_start", "date": "2009-10-08", "precision": "day", "source_ids": ["S0741"], "note": "動土典禮。中央社大事紀（S0737）只寫到 98 年 10 月，與此相容。"},
@@ -154,9 +154,9 @@
     "mode": "metro",
     "line_id": "kaohsiung-red",
     "names": [{"from": "2008", "to": null, "name": "高雄捷運紅線", "source_ids": ["S0706", "S0702"]}],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/kaohsiung-red-ciaotoustation-siaogang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代捷運線（國土測繪中心捷運圖資）。沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {"type": "construction_start", "date": "2001-10-24", "precision": "day", "source_ids": ["S0704"], "note": "紅橘線路網整體開工日。"},
@@ -180,9 +180,9 @@
     "mode": "metro",
     "line_id": "kaohsiung-orange",
     "names": [{"from": "2008", "to": null, "name": "高雄捷運橘線", "source_ids": ["S0707", "S0702"]}],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/kaohsiung-orange-sizihwan-daliao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代捷運線（國土測繪中心捷運圖資）。沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {"type": "construction_start", "date": "2001-10-24", "precision": "day", "source_ids": ["S0704"], "note": "紅橘線路網整體開工日。"},
@@ -196,7 +196,7 @@
           {"date": "2008-09-21", "precision": "day", "source_ids": ["S0708"], "as_stated": "從９月21日起，橘線也加入營運行列"},
           {"date": "2008-09-22", "precision": "day", "source_ids": ["S0704"], "as_stated": "橘線亦於97年9月22日通車營運"}
         ],
-        "date_basis": "D5：取最早開放民眾搭乘日。S0702 記 9 月 22 日為全線收費營運日，S0704、S0708 的日期應指典禮或收費起日。支持 9 月 14 日的只有一篇 2025 年回顧報導，請總負責裁定。",
+        "date_basis": "D5：取最早開放民眾搭乘日。S0702 記 9 月 22 日為全線收費營運日，S0704、S0708 的日期應指典禮或收費起日。支持 9 月 14 日的只有一篇 2025 年的回顧報導，但收費營運前另有免費期，與官方年鑑的「收費營運」寫法相容。",
         "related_dates": [{"label": "全線收費營運", "date": "2008-09-22", "precision": "day", "source_ids": ["S0702"]}]
       }
     ],
@@ -207,9 +207,9 @@
     "mode": "metro",
     "line_id": "kaohsiung-red",
     "names": [{"from": "2012", "to": null, "name": "高雄捷運紅線", "source_ids": ["S0702", "S0703"]}],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/kaohsiung-red-gangshansouth-ciaotoustation.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代捷運線（國土測繪中心捷運圖資）。沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {"type": "construction_start", "date": "2011-01-03", "precision": "day", "source_ids": ["S0703"], "note": "R24 南岡山站開工日。"},
@@ -222,9 +222,9 @@
     "mode": "metro",
     "line_id": "kaohsiung-red",
     "names": [{"from": "2024", "to": null, "name": "高雄捷運紅線（岡山路竹延伸線第一階段）", "source_ids": ["S0702", "S0715"]}],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/kaohsiung-red-gangshan-gangshansouth.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代捷運線（國土測繪中心捷運圖資）。沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {"type": "construction_start", "date": "2018-10-22", "precision": "day", "source_ids": ["S0702"], "note": "土建統包商開工通知（NTP）日。"},

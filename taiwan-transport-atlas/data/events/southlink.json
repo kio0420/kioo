@@ -6,9 +6,9 @@
     "names": [
       {"from": null, "to": null, "name": "南迴線", "source_ids": ["S0311"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/southlink-fangliao-taimali.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。1985 年以後分段通車，沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {"type": "construction_start", "date": "1980", "precision": "year", "source_ids": ["S0323", "S0325", "S0324", "S0004"], "note": "南迴鐵路整體工程，1980 年 7 月開工。"},
@@ -49,9 +49,9 @@
     "names": [
       {"from": null, "to": null, "name": "南迴線", "source_ids": ["S0311"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/southlink-taimali-zhiben.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。1985 年以後分段通車，沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {"type": "construction_start", "date": "1980", "precision": "year", "source_ids": ["S0323", "S0325", "S0324", "S0004"], "note": "南迴鐵路整體工程，1980 年 7 月開工。"},
@@ -76,9 +76,9 @@
     "names": [
       {"from": null, "to": null, "name": "南迴線", "source_ids": ["S0311"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/southlink-zhiben-taitung.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。1985 年以後分段通車，沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {"type": "construction_start", "date": "1980", "precision": "year", "source_ids": ["S0323", "S0325", "S0324", "S0004"], "note": "南迴鐵路整體工程，1980 年 7 月開工。"},

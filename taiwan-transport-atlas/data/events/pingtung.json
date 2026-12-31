@@ -13,9 +13,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/pingtung-kaohsiung-fengshan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣地形圖（1956，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -93,9 +93,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/pingtung-fengshan-jiuqutang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣地形圖（1956，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -171,9 +171,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/pingtung-jiuqutang-pingtung.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣地形圖（1956，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -277,9 +277,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/pingtung-pingtung-chaozhou.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣地形圖（1956，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -331,9 +331,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/pingtung-chaozhou-nanzhou.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣地形圖（1956，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -374,9 +374,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/pingtung-nanzhou-zhenan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣地形圖（1956，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -414,9 +414,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/pingtung-zhenan-linbian.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣地形圖（1956，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -474,9 +474,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/pingtung-linbian-fangliao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣地形圖（1956，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。該圖把這一段標為 ABANDONED。",
     "gauge_mm": null,
     "events": [
       {
@@ -555,9 +555,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/donggang-zhenan-donggang.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪。",
     "gauge_mm": null,
     "events": [
       {

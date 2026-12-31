@@ -13,9 +13,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-ng-hualien-tianpu.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪。",
     "gauge_mm": 762,
     "events": [
       {
@@ -113,9 +113,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-ng-tianpu-shoufeng.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪。",
     "gauge_mm": 762,
     "events": [
       {
@@ -211,9 +211,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-ng-shoufeng-fenglin.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪。沿線以官方現代路線為底，量測老地圖上舊線的偏移後描繪。",
     "gauge_mm": 762,
     "events": [
       {
@@ -293,9 +293,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-ng-fenglin-guangfu.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪。沿線以官方現代路線為底，量測老地圖上舊線的偏移後描繪。",
     "gauge_mm": 762,
     "events": [
       {
@@ -374,9 +374,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-ng-guangfu-yuli.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪。光復至瑞穗、三民至玉里與官方現代路線重合，直接沿用；舞鶴台地下的隧道以直線連接兩個洞口。",
     "gauge_mm": 762,
     "events": [
       {
@@ -477,9 +477,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-ng-yuli-dongli.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪。",
     "gauge_mm": 762,
     "events": [
       {
@@ -559,9 +559,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-ng-dongli-chishang.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），疊臺灣地形圖（1956，1:50,000）與當時的窄軌線重合，直接沿用。",
     "gauge_mm": 762,
     "events": [
       {
@@ -681,9 +681,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-ng-chishang-guanshan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪。",
     "gauge_mm": 762,
     "events": [
       {
@@ -781,9 +781,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-ng-guanshan-taitung.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪。瑞和至鹿野與官方現代路線重合，直接沿用。",
     "gauge_mm": 762,
     "events": [
       {
@@ -860,9 +860,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-hualien-tianpu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -951,9 +951,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-tianpu-shoufeng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -1040,9 +1040,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-old-shoufeng-nanping.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。沿線以官方現代路線為底，量測老地圖上舊線的偏移後描繪。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -1150,9 +1150,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-shoufeng-nanping.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。其餘部分疊臺灣經建1版地形圖（1989，1:25,000）以目視比對相符。",
     "gauge_mm": null,
     "events": [
       {
@@ -1227,9 +1227,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-nanping-fenglin.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -1316,9 +1316,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-old-fenglin-wanrong.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。沿線以官方現代路線為底，量測老地圖上舊線的偏移後描繪。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -1408,9 +1408,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-fenglin-wanrong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。其餘部分疊臺灣經建1版地形圖（1989，1:25,000）以目視比對相符。",
     "gauge_mm": null,
     "events": [
       {
@@ -1459,9 +1459,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-old-wanrong-guangfu.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。沿線以官方現代路線為底，量測老地圖上舊線的偏移後描繪。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -1551,9 +1551,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-wanrong-guangfu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。其餘部分疊臺灣經建1版地形圖（1989，1:25,000）以目視比對相符。",
     "gauge_mm": null,
     "events": [
       {
@@ -1602,9 +1602,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-guangfu-ruisui.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -1692,9 +1692,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-old-ruisui-sanmin.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪。1982 至 1985 年暫走窄軌時代的隧道（S0409），因此採窄軌線的位置；隧道以直線連接兩個洞口。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -1804,9 +1804,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-old2-ruisui-sanmin.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。沿線以官方現代路線為底，量測老地圖上舊線的偏移後描繪。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -1890,9 +1890,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-ruisui-sanmin.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。其餘部分疊臺灣經建1版地形圖（1989，1:25,000）以目視比對相符。",
     "gauge_mm": null,
     "events": [
       {
@@ -1935,9 +1935,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-sanmin-yuli.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -2024,9 +2024,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-old-yuli-dongli.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪。臺灣經建1版地形圖（1989，1:25,000）上仍是同一條線。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -2117,9 +2117,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-yuli-dongli.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。其餘部分疊臺灣經建1版地形圖（1989，1:25,000）以目視比對相符。",
     "gauge_mm": null,
     "events": [
       {
@@ -2177,9 +2177,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-dongli-guanshan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -2267,9 +2267,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-old-guanshan-ruihe.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -2361,9 +2361,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-guanshan-ruihe.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。其餘部分疊臺灣經建1版地形圖（1989，1:25,000）以目視比對相符。",
     "gauge_mm": null,
     "events": [
       {
@@ -2415,9 +2415,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-ruihe-shanli.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -2504,9 +2504,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-old-shanli-taitung.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "官方圖資（經建版地形圖 1:25,000）標為停駛的舊線，疊臺灣經建1版地形圖（1989，1:25,000）相符。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -2599,9 +2599,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taitung-shanli-taitung.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。其餘部分疊臺灣經建1版地形圖（1989，1:25,000）以目視比對相符。",
     "gauge_mm": null,
     "events": [
       {
@@ -2663,9 +2663,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-taitung-taitungold.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -2771,9 +2771,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/taitung-coast-taitung-taitungcoast.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪；海岸站的確實位置沒有查到，終點為推估。",
     "gauge_mm": null,
     "events": [
       {
@@ -2829,9 +2829,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/hualien-harbor-ng-hualien-nanbin.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "沿臺灣地形圖（1956，1:50,000）上由舊花蓮站通往海岸的軌道描繪。南濱海岸驛的確實位置沒有查到，只取文獻所記的長度（約 1.1 公里），終點為推估。",
     "gauge_mm": 762,
     "events": [
       {
@@ -2874,9 +2874,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/hualien-harbor-ng-hualien-hualiengang.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣地形圖（1956，1:50,000）的鐵路描繪。臺灣經建1版地形圖（1989，1:25,000）上仍畫出同一條線。",
     "gauge_mm": 762,
     "events": [
       {
@@ -2926,9 +2926,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/hualien-harbor-beipu-hualiengang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -2967,9 +2967,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/hualien-harbor-hualien-hualiengang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {

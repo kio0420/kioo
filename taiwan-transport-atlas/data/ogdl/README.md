@@ -14,7 +14,7 @@
 | `metro-stations.geojson` | 已產生 | 捷運車站與出入口標記，804 筆，WGS84 |
 | `tra-gaps.geojson` | 已產生 | 補足 `tra-lines.geojson` 的 193 筆：各年度圖的 `TunnelL`（隧道）圖層中的鐵路隧道，以及兩個新版漏畫鐵路的圖幅（95182SE、95174NW）的 108 年版。由 `etl/fill_gaps.py` 產生 |
 | 其餘 `<線段 id>.geojson` | 已產生 | 由 `etl/cut_lines.py` 從 `tra-lines.geojson` 與 `tra-gaps.geojson` 切出，頂點都是官方圖資原值 |
-| `basemap.geojson` | 已產生 | 網頁底圖：現代海岸線（本島，簡化到約 100 公尺）與 16 個現代地名，由 `etl/build_basemap.py` 產生 |
+| `basemap.geojson` | 已產生 | 網頁底圖：現代海岸線（本島，簡化到約 100 公尺）與 23 個現代地名，由 `etl/build_basemap.py` 產生 |
 
 ## 來源：海岸線
 

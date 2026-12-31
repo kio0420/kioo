@@ -14,9 +14,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/yilan-badu-ruifang.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -95,9 +95,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/yilan-old-ruifang-houtong.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依五萬分一地形圖（1924，1:50,000）的鐵路描繪。沿線以官方現代路線為底，量測老地圖上舊線的偏移後描繪。",
     "gauge_mm": null,
     "events": [
       {
@@ -185,9 +185,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/yilan-ruifang-houtong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。",
     "gauge_mm": null,
     "events": [
       {
@@ -254,9 +254,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/yilan-houtong-sandiaoling.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -313,9 +313,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/yilan-old-sandiaoling-mudan.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "兩端依五萬分一地形圖（1924，1:50,000）描繪；舊三貂嶺隧道在圖上只標出洞口，以直線連接。",
     "gauge_mm": null,
     "events": [
       {
@@ -367,9 +367,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/yilan-sandiaoling-mudan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。",
     "gauge_mm": null,
     "events": [
       {
@@ -437,9 +437,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/yilan-mudan-shuangxi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -497,9 +497,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/yilan-shuangxi-fulong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -588,9 +588,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/yilan-old-fulong-shicheng.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依五萬分一地形圖（1924，1:50,000）的鐵路描繪。沿線以官方現代路線為底，量測老地圖上舊線的偏移後描繪。舊草嶺隧道以直線連接兩個洞口。",
     "gauge_mm": null,
     "events": [
       {
@@ -681,9 +681,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/yilan-fulong-shicheng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。",
     "gauge_mm": null,
     "events": [
       {
@@ -751,9 +751,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/yilan-shicheng-dali.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -831,9 +831,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/yilan-dali-toucheng.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000），舊線在大里至頭城之間有三處沿海岬繞行，離今線最遠約 270 公尺；改線年份查不到，因此不拆段。",
     "gauge_mm": null,
     "events": [
       {
@@ -920,9 +920,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/yilan-toucheng-jiaoxi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -979,9 +979,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/yilan-jiaoxi-yilan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -1038,9 +1038,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/yilan-yilan-suao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -1133,9 +1133,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/pingxi-sandiaoling-jingtong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -1216,9 +1216,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/shenao-ruifang-haikeguan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -1326,9 +1326,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/shenao-haikeguan-badouzi.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -1438,9 +1438,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/shenao-badouzi-shenao.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。",
     "gauge_mm": null,
     "events": [
       {
@@ -1523,9 +1523,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/shenao-shenao-haibin.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。",
     "gauge_mm": null,
     "events": [
       {
@@ -1601,9 +1601,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/shenao-haibin-liandong.geojson",
+    "geometry_grade": "C",
+    "geometry_basis": "本段 1977 年拆除。海濱附近依臺灣經建1版地形圖（1989，1:25,000）；沿海岸往濂洞依臺灣地形圖（1956，1:50,000）上同一走廊的礦用軌道與後來的濱海公路推估。",
     "gauge_mm": null,
     "events": [
       {

@@ -14,9 +14,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/northlink-suaoxin-wuta.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -100,9 +100,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/northlink-old-wuta-hanben.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。含圖上標示的觀音、谷風隧道。",
     "gauge_mm": null,
     "events": [
       {
@@ -169,9 +169,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/northlink-wuta-hanben.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），走新觀音隧道；改線前的位置另見舊線線段。",
     "gauge_mm": null,
     "events": [
       {
@@ -238,9 +238,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/northlink-hanben-heping.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -313,9 +313,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/northlink-heping-xincheng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -387,9 +387,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/northlink-xincheng-beipu.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -446,9 +446,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/northlink-beipu-hualien.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {

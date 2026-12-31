@@ -6,9 +6,9 @@
     "names": [
       {"from": "2016", "to": null, "name": "台灣高鐵", "source_ids": ["S0605"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/hsr-nangang-taipei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代高鐵線（經建版地形圖 1:25,000）。沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {
@@ -45,9 +45,9 @@
     "names": [
       {"from": "2007", "to": null, "name": "台灣高鐵", "source_ids": ["S0605"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/hsr-taipei-banqiao.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代高鐵線（經建版地形圖 1:25,000）。沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {
@@ -102,9 +102,9 @@
     "names": [
       {"from": "2007", "to": null, "name": "台灣高鐵", "source_ids": ["S0605"]}
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/hsr-banqiao-zuoying.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代高鐵線（經建版地形圖 1:25,000）。沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {
@@ -181,9 +181,10 @@
       },
       {
         "type": "approved",
-        "date": "2026-07-28",
+        "date": "2026-07-23",
         "precision": "day",
-        "source_ids": ["S0616"],
+        "source_ids": ["S0615", "S0617"],
+        "date_basis": "行政院院會當日新聞稿寫明「今日核定」；7 月 28 日見於宜蘭縣政府網頁，指綜合規劃報告的核定，可能是發文日。",
         "claims": [
           {"date": "2026-07-23", "precision": "day", "source_ids": ["S0615", "S0617"], "as_stated": "行政院已於今日核定高鐵延伸宜蘭計畫（115-07-23）"},
           {"date": "2026-07-28", "precision": "day", "source_ids": ["S0616"], "as_stated": "115年7月28日行政院核定高鐵延伸宜蘭計畫綜合規劃報告"}

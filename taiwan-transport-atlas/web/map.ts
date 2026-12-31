@@ -29,11 +29,12 @@ const boundsOf = (segments: readonly AtlasSegment[]): LngLatBoundsLike => {
 function lines(segments: readonly AtlasSegment[], view: View): Features {
   return {
     type: 'FeatureCollection',
-    features: segments.map((s) => ({
+    features: segments.filter((s) => s.coords.length && view.modes.includes(s.mode)).map((s) => ({
       type: 'Feature',
       properties: {
         id: s.id,
         grade: s.geometry_grade,
+        mode: s.mode,
         status: status(s, view.year).status,
         selected: view.seg ? s.id === view.seg : s.line_id === view.line,
       },
@@ -55,6 +56,7 @@ function style(basemap: Basemap, data: Features): StyleSpecification {
     layout: { 'line-join': 'round', 'line-cap': round ? 'round' : 'butt' },
     paint,
   });
+  const byMode = ['match', ['get', 'mode'], 'hsr', color('hsr'), 'metro', color('metro'), color('rail')];
   const shown = ['any', is('operating'), is('suspended')];
   return {
     version: 8,
@@ -72,8 +74,8 @@ function style(basemap: Basemap, data: Features): StyleSpecification {
       line('construction', is('under_construction'), { 'line-color': color('build'), 'line-width': width(3.5), 'line-dasharray': [0.8, 0.8] }),
       line('casing', shown, { 'line-color': color('land'), 'line-width': width(6.5) }, true),
       line('suspended', is('suspended'), { 'line-color': color('gone'), 'line-width': width(4) }, true),
-      line('operating', ['all', is('operating'), ['!=', ['get', 'grade'], 'C']], { 'line-color': color('rail'), 'line-width': width(4) }, true),
-      line('operating-c', ['all', is('operating'), ['==', ['get', 'grade'], 'C']], { 'line-color': color('rail'), 'line-width': width(4), 'line-dasharray': [2.4, 1] }),
+      line('operating', ['all', is('operating'), ['!=', ['get', 'grade'], 'C']], { 'line-color': byMode, 'line-width': width(4) }, true),
+      line('operating-c', ['all', is('operating'), ['==', ['get', 'grade'], 'C']], { 'line-color': byMode, 'line-width': width(4), 'line-dasharray': [2.4, 1] }),
     ],
   } as unknown as StyleSpecification;
 }
@@ -97,7 +99,8 @@ export function createMap(
   if (!document.createElement('canvas').getContext('webgl2')) return null;
   let view = initial;
   let gone = false;
-  const padding = (n: number) => ({ top: n, left: n, right: n, bottom: n + covered() });
+  // 上方留給運具切換列
+  const padding = (n: number) => ({ top: n + 44, left: n, right: n, bottom: n + covered() });
   let map: GlMap;
   try {
     map = new GlMap({
@@ -136,7 +139,7 @@ export function createMap(
   zoomPlaces();
 
   const flags = segments
-    .filter((s) => s.events.some((e) => e.claims))
+    .filter((s) => s.coords.length && s.events.some((e) => e.claims))
     .map((s) => {
       const text = `${segmentLabel(s.id)}：這一年的狀態有爭議`;
       const el = h('button', { class: 'flag', type: 'button', title: text, 'aria-label': text }, '?');
@@ -152,7 +155,7 @@ export function createMap(
     (map.getSource('lines') as GeoJSONSource | undefined)?.setData(lines(segments, view));
     for (const { el, s } of flags) {
       const now = status(s, view.year);
-      el.hidden = !now.disputed || now.status === 'not_yet' || (now.status === 'gone' && !gone);
+      el.hidden = !view.modes.includes(s.mode) || !now.disputed || now.status === 'not_yet' || (now.status === 'gone' && !gone);
     }
   }
   refresh();
@@ -182,7 +185,8 @@ export function createMap(
       refresh();
     },
     focus(next) {
-      const picked = segments.filter((s) => (next.seg ? s.id === next.seg : !next.line || s.line_id === next.line));
+      const picked = segments.filter((s) => s.coords.length && (next.seg ? s.id === next.seg : next.line ? s.line_id === next.line : next.modes.includes(s.mode)));
+      if (!picked.length) return; // 沒有圖資的路線
       map.fitBounds(boundsOf(picked), { padding: padding(next.line ? 44 : 28), maxZoom: 11.5 });
     },
   };

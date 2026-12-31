@@ -23,9 +23,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/neiwan-hsinchu-zhudong.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣地形圖（1956，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -122,9 +122,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/neiwan-zhudong-hexing.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣地形圖（1956，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -180,9 +180,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/neiwan-hexing-neiwan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣地形圖（1956，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -241,9 +241,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/liujia-zhuzhong-liujia.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。2011 年通車，沒有查到通車後改線的記載。",
     "gauge_mm": null,
     "events": [
       {
@@ -298,9 +298,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/jiji-ershui-zhuoshui.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -402,9 +402,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/jiji-zhuoshui-jiji.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -525,9 +525,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/jiji-jiji-checheng.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊五萬分一地形圖（1924，1:50,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {
@@ -640,9 +640,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/dongshi-fengyuan-dongshi.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。豐原至分歧點沿當時的縱貫線（山線）。",
     "gauge_mm": null,
     "events": [
       {
@@ -733,9 +733,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/shengang-tanzi-shengang.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。終點取神岡市街旁；圖上軌道往西南續通清泉崗，不在本段範圍。",
     "gauge_mm": null,
     "events": [
       {
@@ -820,9 +820,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/taichung-port-jianan-taichungport.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000）。疊臺灣經建1版地形圖（1989，1:25,000）以目視比對，沿線沒有看到明顯改線；細部誤差沒有逐公尺檢查。",
     "gauge_mm": null,
     "events": [
       {

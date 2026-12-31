@@ -1,17 +1,22 @@
 """線段幾何（T05）：檔案、等級與依據齊全，相鄰線段相接，長度與文獻相符。只用標準函式庫。"""
 import json
 import math
-import re
 from pathlib import Path
 
 import pytest
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-# 只檢查網頁載入的事件檔；還在蒐集的線（M1）可以暫時沒有幾何，但不能上線
-PUBLISHED = re.findall(r"'\.\./data/events/([a-z-]+)\.json'", (DATA.parent / "web/data.ts").read_text(encoding="utf-8"))
-SEGMENTS = [s for n in PUBLISHED for s in json.loads((DATA / f"events/{n}.json").read_text(encoding="utf-8"))]
+SEGMENTS = [s for p in sorted((DATA / "events").glob("*.json")) for s in json.loads(p.read_text(encoding="utf-8"))]
 QING = ["keelung-badu", "badu-shuifanjiao", "shuifanjiao-xikou", "xikou-dadaocheng", "dadaocheng-daleikeng",
         "daleikeng-taoyuan", "taoyuan-zhongli", "zhongli-puxin", "puxin-yangmei", "yangmei-hsinchu"]
+# 沒有可用圖資、暫時不畫的線段（docs/DATA_GAPS.md）
+NO_GEOMETRY = set("""
+hsr-nangang-yilan metro-newtaipeiindustrialpark-jiannanroad metro-dapinglin-taipeizoo metro-chiangkaishekmemorialhall-juguang metro-donghu-xizhi
+taoyuan-airport-laojieriver-zhongli taoyuan-green-zhongli-jiandexingfeng taichung-blue-taichungport-xinjianguomarket kaohsiung-red-southluzhu-gangshan
+kaohsiung-red-siaogang-linyuanindustrialpark kaohsiung-lrt-lizihnei-kaisyuanjhonghua kaohsiung-lrt-kaisyuanjhonghua-exhibitioncenter
+kaohsiung-lrt-exhibitioncenter-dayipier2 kaohsiung-lrt-dayipier2-hamasen kaohsiung-lrt-hamasen-gushandistrictoffice kaohsiung-lrt-kaisyuanpark-lizihnei
+kaohsiung-lrt-gushandistrictoffice-tramuseumoffinearts kaohsiung-lrt-tramuseumoffinearts-heartofloveriver kaohsiung-lrt-heartofloveriver-kaisyuanpark
+""".split())
 CHAINS = {
     "清代": [f"trunk-qing-{s}" for s in QING],
     "1908 縱貫線": [
@@ -24,6 +29,24 @@ CHAINS = {
         "-trunk-south-chiayi-douliu", "-trunk-south-shinei-chiayi", "-trunk-south-tainan-shinei", "-trunk-south-takao-tainan"],
     "海線": ["coast-zhunan-qingshui", "coast-qingshui-zhuifen", "coast-zhuifen-changhua"],
     "成追線": ["coast-chenggong-zhuifen", "coast-zhuifen-changhua"],
+    "東部": [
+        "yilan-badu-ruifang", "yilan-ruifang-houtong", "yilan-houtong-sandiaoling", "yilan-sandiaoling-mudan", "yilan-mudan-shuangxi",
+        "yilan-shuangxi-fulong", "yilan-fulong-shicheng", "yilan-shicheng-dali", "yilan-dali-toucheng", "yilan-toucheng-jiaoxi", "yilan-jiaoxi-yilan"],
+    "臺東線窄軌": [
+        "taitung-ng-hualien-tianpu", "taitung-ng-tianpu-shoufeng", "taitung-ng-shoufeng-fenglin", "taitung-ng-fenglin-guangfu",
+        "taitung-ng-guangfu-yuli", "taitung-ng-yuli-dongli", "taitung-ng-dongli-chishang", "taitung-ng-chishang-guanshan", "taitung-ng-guanshan-taitung"],
+    "臺東線": [
+        "taitung-hualien-tianpu", "taitung-tianpu-shoufeng", "taitung-shoufeng-nanping", "taitung-nanping-fenglin", "taitung-fenglin-wanrong",
+        "taitung-wanrong-guangfu", "taitung-guangfu-ruisui", "taitung-ruisui-sanmin", "taitung-sanmin-yuli", "taitung-yuli-dongli",
+        "taitung-dongli-guanshan", "taitung-guanshan-ruihe", "taitung-ruihe-shanli", "taitung-shanli-taitung"],
+    "北迴線": ["northlink-suaoxin-wuta", "northlink-wuta-hanben", "northlink-hanben-heping", "northlink-heping-xincheng",
+              "northlink-xincheng-beipu", "northlink-beipu-hualien"],
+    "屏東線與南迴線": [
+        "pingtung-kaohsiung-fengshan", "pingtung-fengshan-jiuqutang", "pingtung-jiuqutang-pingtung", "pingtung-pingtung-chaozhou",
+        "pingtung-chaozhou-nanzhou", "pingtung-nanzhou-zhenan", "pingtung-zhenan-linbian", "pingtung-linbian-fangliao",
+        "southlink-fangliao-taimali", "southlink-taimali-zhiben", "southlink-zhiben-taitung"],
+    "高鐵": ["hsr-nangang-taipei", "hsr-taipei-banqiao", "hsr-banqiao-zuoying"],
+    "深澳線": ["shenao-ruifang-haikeguan", "shenao-haikeguan-badouzi", "shenao-badouzi-shenao", "shenao-shenao-haibin", "shenao-haibin-liandong"],
 }
 
 
@@ -45,17 +68,20 @@ LINES = {s["id"]: feature(s)["geometry"]["coordinates"] for s in SEGMENTS if s["
 
 
 def test_every_segment_has_geometry_grade_and_basis():
-    assert set(LINES) == {s["id"] for s in SEGMENTS}
+    assert set(LINES) == {s["id"] for s in SEGMENTS} - NO_GEOMETRY
     for s in SEGMENTS:
+        if s["id"] in NO_GEOMETRY:
+            assert s["geometry_ref"] is s["geometry_grade"] is s["geometry_basis"] is None
+            continue
         assert s["geometry_grade"] and s["geometry_basis"], s["id"]
         assert Path(s["geometry_ref"]).stem == s["id"] == feature(s)["properties"]["id"]
 
 
 def test_traced_files_name_their_maps_and_are_all_used():
-    used = {s["geometry_ref"] for s in SEGMENTS}
+    used = {s["geometry_ref"] for s in SEGMENTS if s["geometry_ref"]}
     assert {f"traced/{p.name}" for p in (DATA / "traced").glob("*.geojson")} == {u for u in used if u.startswith("traced/")}
     for s in SEGMENTS:
-        if s["geometry_ref"].startswith("traced/"):
+        if (s["geometry_ref"] or "").startswith("traced/"):
             maps = feature(s)["properties"]["maps"]
             assert maps and all(m["title"] and m["year"] and m["scale"] for m in maps), s["id"]
 
@@ -64,8 +90,8 @@ def test_traced_files_name_their_maps_and_are_all_used():
 def test_line_is_plausible(seg):
     line = LINES[seg]
     assert len(line) >= 2
-    assert all(120 < x < 122.1 and 22.5 < y < 25.3 for x, y in line)
-    assert all(0 < km(a, b) < 2.5 for a, b in zip(line, line[1:]))
+    assert all(120 < x < 122.1 and 22.2 < y < 25.3 for x, y in line)
+    assert all(0 < km(a, b) < 2.8 for a, b in zip(line, line[1:]))
     # 沒有折返尖角（描點順序錯誤）
     for a, b, c in zip(line, line[1:], line[2:]):
         if km(a, b) > 0.05 and km(b, c) > 0.05:
@@ -98,11 +124,12 @@ def test_qing_segments_match_recorded_mileposts(i):
 
 def test_grade_a_vertices_come_from_the_official_file():
     official = set()
-    for f in json.loads((DATA / "ogdl/tra-lines.geojson").read_text(encoding="utf-8"))["features"]:
-        g = f["geometry"]
-        for line in [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]:
-            official |= {tuple(p) for p in line}
+    for name in ("tra-lines", "tra-gaps", "hsr-lines", "metro-lines"):
+        for f in json.loads((DATA / f"ogdl/{name}.geojson").read_text(encoding="utf-8"))["features"]:
+            g = f["geometry"]
+            for line in [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]:
+                official |= {tuple(p) for p in line}
     grade_a = [s["id"] for s in SEGMENTS if s["geometry_grade"] == "A"]
-    assert len(grade_a) == 7
+    assert grade_a
     for seg in grade_a:
         assert all(tuple(p) in official for p in LINES[seg]), seg

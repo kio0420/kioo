@@ -14,9 +14,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/tamsui-tamsui-taipei.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "官方現代捷運淡水線（國土測繪中心捷運圖資），疊二萬五千分一臺灣省圖（1955，1:25,000）與當時的鐵路全線相差約 40 公尺以內，直接沿用；中山至臺北車站依同圖描繪。",
     "gauge_mm": null,
     "events": [
       {
@@ -117,9 +117,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/xinbeitou-xinbeitou-beitou.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "官方現代捷運新北投支線（國土測繪中心捷運圖資），疊二萬五千分一臺灣省圖（1955，1:25,000）與當時的鐵路重合，直接沿用。舊新北投車站的位置與今捷運站略有不同。",
     "gauge_mm": null,
     "events": [
       {
@@ -233,9 +233,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/xindian-wanhua-gongguan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依五萬分一地形圖（1924，1:50,000）的鐵路描繪。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -347,9 +347,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/xindian-gongguan-xindian.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依二萬五千分一臺灣省圖（1955，1:25,000）的鐵路描繪。",
     "gauge_mm": 1067,
     "events": [
       {
@@ -495,9 +495,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/zhonghe-banqiao-zhonghe.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "依臺灣經建1版地形圖（1989，1:25,000）的鐵路描繪。",
     "gauge_mm": null,
     "events": [
       {
@@ -558,9 +558,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "traced/linkou-linkou-taoyuan.geojson",
+    "geometry_grade": "B",
+    "geometry_basis": "坑口以北取自官方圖資（經建版地形圖 1:25,000，標為停駛）；以南依臺灣經建1版地形圖（1989，1:25,000）描繪。",
     "gauge_mm": null,
     "events": [
       {

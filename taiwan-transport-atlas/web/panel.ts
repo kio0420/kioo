@@ -1,7 +1,7 @@
-import { DOSSIER_FIELDS, type AtlasSegment, type Dossier, type Source } from './data';
+import { DOSSIER_FIELDS, type AtlasSegment, type Dossier, type Mode, type Source } from './data';
 import { h } from './dom';
 import {
-  dateLabel, EVENT_LABEL, eventsIn, LAST_YEAR, lengthKm, LINES, nameAt, segmentLabel, STATUS_LABEL, type View, type YearRow,
+  dateLabel, EVENT_LABEL, eventsIn, LAST_YEAR, lengthKm, LINES, MODE_LABEL, nameAt, segmentLabel, STATUS_LABEL, type View, type YearRow,
 } from './model';
 import { orderedEvents, status, type SegmentEvent } from './status';
 
@@ -24,7 +24,7 @@ export interface PanelData {
   segments: readonly AtlasSegment[];
   sources: ReadonlyMap<string, Source>;
   dossiers: ReadonlyMap<string, Dossier>;
-  yearly: readonly YearRow[];
+  yearly: Readonly<Record<Mode, readonly YearRow[]>>;
 }
 
 export interface Panel {
@@ -93,15 +93,17 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
     return h('button', { type: 'button', class: 'link', click: () => select(s.line_id, id) }, segmentLabel(id));
   };
 
+  const isGone = (s: AtlasSegment) => status(s, LAST_YEAR).status === 'gone'; // 已消失的排在後面
   const segRow = (s: AtlasSegment) =>
-    h('li', {}, h('button', { type: 'button', class: 'row', click: () => select(s.line_id, s.id) }, h('span', {}, segmentLabel(s.id)), chip(s)));
+    h('li', {}, h('button', { type: 'button', class: 'row', click: () => select(s.line_id, s.id) }, h('span', {}, segmentLabel(s.id)), chip(s), !s.coords.length && h('span', { class: 'note' }, '地圖上未畫出')));
 
-  function overview() {
+  function overview(modes: readonly Mode[]) {
+    const segments = data.segments.filter((s) => modes.includes(s.mode));
     const heading = h('h2', {});
     const list = h('ul', { class: 'happened' });
     live.push((year) => {
       heading.textContent = `${year}年發生的事`;
-      const found = eventsIn(data.segments, year);
+      const found = eventsIn(segments, year);
       // 同一條線同類事件併成一列
       const groups = new Map<string, AtlasSegment[]>();
       for (const { segment, event } of found) {
@@ -119,35 +121,37 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
     });
     return [
       heading, list,
-      h('h2', {}, '路線'),
-      h('ul', { class: 'rows' }, ...LINES.map((l) => {
-        const own = data.segments.filter((s) => s.line_id === l.id);
+      ...modes.flatMap((mode) => [h('h2', {}, MODE_LABEL[mode]),
+      h('ul', { class: 'rows' }, ...LINES.filter((l) => l.mode === mode).map((l) => {
+        const own = segments.filter((s) => s.line_id === l.id);
         const info = h('span', { class: 'status' });
         live.push((year) => {
           const km = own.reduce((sum, s) => sum + (status(s, year).status === 'operating' ? lengthKm(s.coords) : 0), 0);
-          info.textContent = km ? `營運約 ${Math.round(km)} 公里` : '沒有營運路段';
+          const running = own.some((s) => status(s, year).status === 'operating');
+          info.textContent = km ? `營運約 ${km < 10 ? km.toFixed(1) : Math.round(km)} 公里` : running ? '營運中（里程無圖資）' : '沒有營運路段';
         });
         return h('li', {}, h('button', { type: 'button', class: 'row', click: () => select(l.id, null) }, h('span', {}, l.name), info));
-      })),
-      h('details', {}, h('summary', {}, '各年底營運里程'),
-        h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '年'), h('th', { scope: 'col' }, '公里（約）'))),
-          h('tbody', {}, ...data.yearly.map((r) => h('tr', {}, h('td', {}, String(r.year)), h('td', {}, String(Math.round(r.km)))))))),
+      }))]),
+      h('details', {}, h('summary', {}, '各年底營運里程（公里）'),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '年'), ...modes.map((m) => h('th', { scope: 'col' }, `${MODE_LABEL[m]}（約）`)))),
+          h('tbody', {}, ...data.yearly.rail.map((r, i) => h('tr', {}, h('td', {}, String(r.year)), ...modes.map((m) => h('td', {}, String(Math.round(data.yearly[m][i]!.km))))))))),
       h('details', {}, h('summary', {}, '收錄範圍與資料來源'),
-        h('p', {}, `目前只收錄縱貫線與海線到 ${LAST_YEAR} 年。之後的改線、其他鐵路與公路還沒有資料。`),
-        h('p', {}, '狀態以每年 12 月 31 日為準。里程由圖上線段量得，是約數。'),
-        h('p', {}, '海岸線與地名是現代的，只供對照位置。海岸線、車站與現代路線：內政部國土測繪中心（政府資料開放授權條款第 1 版），海岸線經 taiwan-atlas（MIT）整理。'),
+        h('p', {}, `收錄臺鐵與前身的路線、高鐵、捷運與輕軌，到 ${LAST_YEAR} 年底。不含糖業、林業與工廠專用鐵路，公路還沒有資料。`),
+        h('p', {}, '狀態以每年 12 月 31 日為準。里程由圖上線段量得，是約數；高雄輕軌與部分興建中的路線沒有可用的位置圖資，沒有畫出，也沒有計入里程。'),
+        h('p', {}, '海岸線與地名是現代的，只供對照位置。海岸線、車站、現代鐵路、高鐵與捷運路線：內政部國土測繪中心（政府資料開放授權條款第 1 版），海岸線經 taiwan-atlas（MIT）整理。'),
         h('p', {}, '早期路線依中央研究院人社中心 GIS 專題中心的老地圖描繪（CC BY-NC，姓名標示、非商業）。地圖程式：MapLibre GL JS（BSD-3-Clause）。')),
     ];
   }
 
   function segmentTab(s: AtlasSegment) {
     return [
-      h('p', {}, chip(s), `　約 ${lengthKm(s.coords).toFixed(1)} 公里`),
+      h('p', {}, chip(s), s.coords.length ? `　約 ${lengthKm(s.coords).toFixed(1)} 公里` : ''),
       h('h3', {}, '經過'),
       h('ol', { class: 'events' }, ...orderedEvents(s.events).concat(s.events.filter((e) => e.date === null)).map(eventItem)),
       h('h3', {}, '位置可信度'),
-      h('p', {}, `${s.geometry_grade} 級：${GRADE[s.geometry_grade]}。`),
-      h('p', { class: 'note' }, ...linked(s.geometry_basis)),
+      ...(s.geometry_grade
+        ? [h('p', {}, `${s.geometry_grade} 級：${GRADE[s.geometry_grade]}。`), h('p', { class: 'note' }, ...linked(s.geometry_basis!))]
+        : [h('p', {}, '沒有可用的位置圖資，地圖上未畫出。')]),
       h('p', {}, h('button', { type: 'button', class: 'link', click: () => select(s.line_id, null) }, '看這條線的所有路段')),
     ];
   }
@@ -186,7 +190,7 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
     const sub = h('p', { class: 'note' });
     if (view.seg) live.push((year) => (sub.textContent = line.name + (status(own[0]!, year).status === 'not_yet' ? '' : `　當年名稱：${nameAt(own[0]!, year)}`)));
     const bodies = [
-      view.seg ? segmentTab(own[0]!) : [h('ul', { class: 'rows' }, ...own.map(segRow))],
+      view.seg ? segmentTab(own[0]!) : [h('ul', { class: 'rows' }, ...[...own].sort((a, b) => Number(isGone(a)) - Number(isGone(b))).map(segRow))],
       dossierTab(dossier),
       sourceTab(own, dossier),
     ];
@@ -209,12 +213,12 @@ export function createPanel(root: HTMLElement, data: PanelData, select: (line: s
 
   return {
     render(view) {
-      const key = `${view.line}/${view.seg}`;
+      const key = view.line ? `${view.line}/${view.seg}` : `null/${view.modes}`;
       if (key !== drawn) {
         if (view.line !== drawn?.split('/')[0]) tab = 0;
         drawn = key;
         live = [];
-        root.replaceChildren(...(view.line ? detail(view) : overview()));
+        root.replaceChildren(...(view.line ? detail(view) : overview(view.modes)));
         if (view.line) showTab(tab);
         root.scrollTop = 0;
       }

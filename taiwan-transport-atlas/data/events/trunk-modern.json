@@ -14,9 +14,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/trunk-yingge-taoyuan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。",
     "gauge_mm": null,
     "events": [
       {
@@ -77,9 +77,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/trunk-puxin-zhubei.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。",
     "gauge_mm": null,
     "events": [
       {
@@ -143,9 +143,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/trunk-xiangshan-zhunan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。",
     "gauge_mm": null,
     "events": [
       {
@@ -207,9 +207,9 @@
         ]
       }
     ],
-    "geometry_ref": null,
-    "geometry_grade": null,
-    "geometry_basis": null,
+    "geometry_ref": "ogdl/trunk-sanyi-fengyuan.geojson",
+    "geometry_grade": "A",
+    "geometry_basis": "官方現代路線（經建版地形圖 1:25,000），是改線後的新線；改線前的位置另見舊線線段。",
     "gauge_mm": null,
     "events": [
       {

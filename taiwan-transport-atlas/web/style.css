@@ -8,6 +8,8 @@
   --land: #f7f5ef;
   --shore: #a9b4ba;
   --rail: #1f5fa8;
+  --hsr: #d9467f;
+  --metro: #4f8a10;
   --build: #c2560c;
   --gone: #7d868d;
   --mark: #f3cf62;
@@ -24,6 +26,8 @@
     --land: #23282d;
     --shore: #4e5961;
     --rail: #4a90d9;
+    --hsr: #d9568a;
+    --metro: #6fa336;
     --build: #d4702a;
     --gone: #8a949b;
     --mark: #6b5718;
@@ -133,6 +137,50 @@ button.flag {
   cursor: pointer;
 }
 
+.modes {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 0 0.75rem;
+  margin: 0;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--rule);
+  font-size: 0.875rem;
+}
+
+.modes legend {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.modes label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.modes .key {
+  width: 14px;
+}
+
+@media (max-width: 359px) {
+  .modes {
+    gap: 0 0.25rem;
+    padding: 0 0.4rem;
+  }
+
+  .modes .more {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
 .legend {
   position: absolute;
   top: 86px;
@@ -171,6 +219,18 @@ button.flag {
   width: 34px;
   height: 0;
   border-top: 4px solid var(--rail);
+}
+
+.key.hsr {
+  border-color: var(--hsr);
+}
+
+.key.metro {
+  border-color: var(--metro);
+}
+
+.key.suspended {
+  border-color: var(--gone);
 }
 
 .key.uncertain {
@@ -441,17 +501,30 @@ td {
 .bars span {
   flex: 1;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  justify-content: flex-end;
   height: 100%;
   cursor: pointer;
 }
 
 .bars i {
-  flex: 1;
-  margin: 0 1px;
-  border-radius: 2px 2px 0 0;
+  margin: 0 0.5px;
   background: var(--rail);
   opacity: 0.45;
+}
+
+.bars .hsr {
+  background: var(--hsr);
+}
+
+.bars .metro {
+  background: var(--metro);
+}
+
+.time:not([data-modes~="rail"]) .bars .rail,
+.time:not([data-modes~="hsr"]) .bars .hsr,
+.time:not([data-modes~="metro"]) .bars .metro {
+  display: none;
 }
 
 .bars .on i,
@@ -459,9 +532,9 @@ td {
   opacity: 1;
 }
 
-/* 讓滑桿圓鈕中心對齊各年長條的中心（36 年、圓鈕 24px） */
+/* 讓滑桿圓鈕中心對齊各年長條的中心（140 年、圓鈕 24px） */
 .time input[type="range"] {
-  --edge: calc(100% / 72 - 12px);
+  --edge: calc(100% / 280 - 12px);
   -webkit-appearance: none;
   appearance: none;
   display: block;
@@ -493,7 +566,7 @@ td {
   box-shadow: 0 0 0 1px var(--rail);
 }
 
-/* 清領 1887–1894 共 8 年，日治 1895–1922 共 28 年 */
+/* 清領 1887–1894 共 8 年，日治 1895–1944 共 50 年，戰後 1945–2026 共 82 年（狀態以年底為準） */
 .eras {
   display: flex;
   color: var(--soft);
@@ -502,12 +575,17 @@ td {
 
 .eras span {
   flex: 8;
-  padding-left: 0.4rem;
+  padding-left: 0.25rem;
+  white-space: nowrap;
   border-left: 1px solid var(--soft);
 }
 
 .eras span + span {
-  flex: 28;
+  flex: 50;
+}
+
+.eras span + span + span {
+  flex: 82;
 }
 
 /* MapLibre 控制鈕跟著深淺色 */
