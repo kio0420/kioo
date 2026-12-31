@@ -1,12 +1,15 @@
 """線段幾何（T05）：檔案、等級與依據齊全，相鄰線段相接，長度與文獻相符。只用標準函式庫。"""
 import json
 import math
+import re
 from pathlib import Path
 
 import pytest
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-SEGMENTS = [s for p in sorted((DATA / "events").glob("*.json")) for s in json.loads(p.read_text(encoding="utf-8"))]
+# 只檢查網頁載入的事件檔；還在蒐集的線（M1）可以暫時沒有幾何，但不能上線
+PUBLISHED = re.findall(r"'\.\./data/events/([a-z-]+)\.json'", (DATA.parent / "web/data.ts").read_text(encoding="utf-8"))
+SEGMENTS = [s for n in PUBLISHED for s in json.loads((DATA / f"events/{n}.json").read_text(encoding="utf-8"))]
 QING = ["keelung-badu", "badu-shuifanjiao", "shuifanjiao-xikou", "xikou-dadaocheng", "dadaocheng-daleikeng",
         "daleikeng-taoyuan", "taoyuan-zhongli", "zhongli-yangmei", "yangmei-hsinchu"]
 CHAINS = {

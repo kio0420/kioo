@@ -1,0 +1,90 @@
+[
+  {
+    "id": "southlink-fangliao-taimali",
+    "mode": "rail",
+    "line_id": "southlink",
+    "names": [
+      {"from": null, "to": null, "name": "南迴線", "source_ids": ["S0311"]}
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1980", "precision": "year", "source_ids": ["S0323", "S0325", "S0324", "S0004"], "note": "南迴鐵路整體工程，1980 年 7 月開工。"},
+      {
+        "type": "opened",
+        "date": "1991-12-17",
+        "precision": "day",
+        "source_ids": ["S0321"],
+        "claims": [
+          {"date": "1991-12-16", "precision": "day", "source_ids": ["S0324", "S0326", "S0327", "S0325"], "as_stated": "1991年12月16日完工試營運"},
+          {"date": "1991-12-17", "precision": "day", "source_ids": ["S0321"], "as_stated": "由12月17日起至24日供各界搭乘"}
+        ],
+        "related_dates": [
+          {"label": "全線通車典禮", "date": "1991-12-16", "precision": "day", "source_ids": ["S0326", "S0321"]},
+          {"label": "正式營業（一說）", "date": "1992-01-12", "precision": "day", "source_ids": ["S0321"]},
+          {"label": "正式通車營運（另一說）", "date": "1992-10-05", "precision": "day", "source_ids": ["S0324"]}
+        ],
+        "note": "D5：試營運（開放民眾搭乘）即算通車。試乘結束後到正式營業前曾暫停，未另記停駛。"
+      },
+      {
+        "type": "electrified",
+        "date": "2020-12-23",
+        "precision": "day",
+        "source_ids": ["S0325", "S0312"],
+        "claims": [
+          {"date": "2020-12-20", "precision": "day", "source_ids": ["S0323", "S0325"], "as_stated": "109年12月20日，環島鐵路電氣化最後一哩路正式通車"},
+          {"date": "2020-12-23", "precision": "day", "source_ids": ["S0325", "S0312"], "as_stated": "於12月23日全線電氣化營運"}
+        ],
+        "note": "12-20 為通車典禮，12-23 全線改點營運。2020-05-28 多良段約 2.7 公里改走新高架與隧道（S0329），未拆新舊線段。"
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "southlink-taimali-zhiben",
+    "mode": "rail",
+    "line_id": "southlink",
+    "names": [
+      {"from": null, "to": null, "name": "南迴線", "source_ids": ["S0311"]}
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1980", "precision": "year", "source_ids": ["S0323", "S0325", "S0324", "S0004"], "note": "南迴鐵路整體工程，1980 年 7 月開工。"},
+      {"type": "opened", "date": "1988-01-01", "precision": "day", "source_ids": ["S0321", "S0323", "S0004"], "note": "S0323 只寫 1988 年 1 月，S0004 只寫年份。"},
+      {
+        "type": "electrified",
+        "date": "2020-12-23",
+        "precision": "day",
+        "source_ids": ["S0325", "S0312"],
+        "claims": [
+          {"date": "2020-12-20", "precision": "day", "source_ids": ["S0323", "S0325"], "as_stated": "109年12月20日，環島鐵路電氣化最後一哩路正式通車"},
+          {"date": "2020-12-23", "precision": "day", "source_ids": ["S0325", "S0312"], "as_stated": "於12月23日全線電氣化營運"}
+        ]
+      }
+    ],
+    "dossier_id": null
+  },
+  {
+    "id": "southlink-zhiben-taitung",
+    "mode": "rail",
+    "line_id": "southlink",
+    "names": [
+      {"from": null, "to": null, "name": "南迴線", "source_ids": ["S0311"]}
+    ],
+    "geometry_ref": null,
+    "geometry_grade": null,
+    "geometry_basis": null,
+    "gauge_mm": null,
+    "events": [
+      {"type": "construction_start", "date": "1980", "precision": "year", "source_ids": ["S0323", "S0325", "S0324", "S0004"], "note": "南迴鐵路整體工程，1980 年 7 月開工。"},
+      {"type": "opened", "date": "1985-07-15", "precision": "day", "source_ids": ["S0321", "S0322", "S0004"], "note": "通車時起站稱卑南（今臺東站）。S0004 只寫年份。"},
+      {"type": "electrified", "date": "2014", "precision": "year", "source_ids": ["S0328"], "note": "單一部落格來源。"}
+    ],
+    "dossier_id": null
+  }
+]
