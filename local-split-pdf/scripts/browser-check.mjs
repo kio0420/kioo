@@ -163,6 +163,14 @@ async function checkUi() {
     expect(gap < 1000, `${c.name}：主執行緒卡了 ${Math.round(gap)} ms`);
   }
 
+  // 給人看版面：桌機與手機寬度各一張（CI 上傳成 smoke-screenshots）
+  if (process.env.SMOKE_SHOTS) {
+    await page.screenshot({ path: join(process.env.SMOKE_SHOTS, 'local-split-pdf-desktop.png'), fullPage: true });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.screenshot({ path: join(process.env.SMOKE_SHOTS, 'local-split-pdf-phone.png'), fullPage: true });
+    await page.setViewportSize({ width: 1280, height: 720 });
+  }
+
   // 單檔下載
   const first = page.getByTestId('result-list').getByRole('link').first();
   const [one] = await Promise.all([page.waitForEvent('download'), first.click()]);
