@@ -1,0 +1,146 @@
+{
+  "id": "river-crossing",
+  "name": "渡河",
+  "echelon": "battalion",
+  "hours": 72,
+  "status": "final",
+  "phases": [
+    { "from": 0, "to": 12, "label": "勘察集結" },
+    { "from": 12, "to": 30, "label": "強渡架橋" },
+    { "from": 30, "to": 54, "label": "擴張橋頭堡" },
+    { "from": 54, "to": 72, "label": "固守渡口" }
+  ],
+  "min_level": {
+    "hold": 2,
+    "assault": 2,
+    "indirect": 2,
+    "anti_armor": 2,
+    "air_def": 2,
+    "recon": 2,
+    "engineer": 3,
+    "sustain": 2,
+    "command": 3
+  },
+  "demand": {
+    "hold": [
+      { "from": 0, "to": 12, "value": 3 },
+      { "from": 12, "to": 30, "value": 5 },
+      { "from": 30, "to": 54, "value": 8 },
+      { "from": 54, "to": 72, "value": 10 }
+    ],
+    "assault": [
+      { "from": 0, "to": 12, "value": 0 },
+      { "from": 12, "to": 30, "value": 6 },
+      { "from": 30, "to": 54, "value": 5 },
+      { "from": 54, "to": 72, "value": 2 }
+    ],
+    "indirect": [
+      { "from": 0, "to": 12, "value": 1 },
+      { "from": 12, "to": 30, "value": 5 },
+      { "from": 30, "to": 54, "value": 4 },
+      { "from": 54, "to": 72, "value": 3 }
+    ],
+    "anti_armor": [
+      { "from": 0, "to": 12, "value": 1 },
+      { "from": 12, "to": 30, "value": 3 },
+      { "from": 30, "to": 54, "value": 5 },
+      { "from": 54, "to": 72, "value": 4 }
+    ],
+    "air_def": [
+      { "from": 0, "to": 12, "value": 1 },
+      { "from": 12, "to": 30, "value": 2.5 },
+      { "from": 30, "to": 54, "value": 2 },
+      { "from": 54, "to": 72, "value": 1.5 }
+    ],
+    "recon": [
+      { "from": 0, "to": 12, "value": 3 },
+      { "from": 12, "to": 30, "value": 2 },
+      { "from": 30, "to": 54, "value": 2 },
+      { "from": 54, "to": 72, "value": 1.5 }
+    ],
+    "engineer": [
+      { "from": 0, "to": 12, "value": 2 },
+      { "from": 12, "to": 30, "value": 5 },
+      { "from": 30, "to": 54, "value": 3 },
+      { "from": 54, "to": 72, "value": 2 }
+    ],
+    "sustain": [
+      { "from": 0, "to": 12, "value": 2.5 },
+      { "from": 12, "to": 30, "value": 4 },
+      { "from": 30, "to": 54, "value": 4 },
+      { "from": 54, "to": 72, "value": 3.5 }
+    ],
+    "command": [
+      { "from": 0, "to": 12, "value": 1.4 },
+      { "from": 12, "to": 30, "value": 2.0 },
+      { "from": 30, "to": 54, "value": 1.8 },
+      { "from": 54, "to": 72, "value": 1.5 }
+    ]
+  },
+  "demand_rationale": {
+    "hold": "渡河後必須守住狹小橋頭堡與渡口兩側。",
+    "assault": "強渡階段需先奪取對岸灘頭並往縱深推進。",
+    "indirect": "架橋期間需高強度曲射火力壓制對岸觀測與反擊。",
+    "anti_armor": "對岸擴張階段容易遭遇裝甲預備隊逆襲。",
+    "air_def": "架橋點目標固定，是無人機與空中打擊的首要目標。",
+    "recon": "勘察期必須確認河岸坡度、水深與對岸守備配置。",
+    "engineer": "本情境主考題：架橋、浮渡與排障必須達專業 3 級工兵。",
+    "sustain": "渡口瓶頸使彈藥與工程器材前送負荷上升。",
+    "command": "跨河多兵種時間表高度耦合，指揮協調壓力極大。"
+  },
+  "infantry_required": [
+    { "from": 0, "to": 12, "value": 120 },
+    { "from": 12, "to": 30, "value": 200 },
+    { "from": 30, "to": 54, "value": 240 },
+    { "from": 54, "to": 72, "value": 240 }
+  ],
+  "weights": {
+    "hold": 0.1,
+    "assault": 0.125,
+    "indirect": 0.125,
+    "anti_armor": 0.1,
+    "air_def": 0.1,
+    "recon": 0.075,
+    "engineer": 0.2,
+    "sustain": 0.075,
+    "command": 0.1
+  },
+  "protect_weights": {
+    "engineer": 0.25,
+    "air_def": 0.25,
+    "indirect": 0.2,
+    "hold": 0.15,
+    "anti_armor": 0.15
+  },
+  "spill": {
+    "assault": {
+      "engineer": 0.35,
+      "indirect": 0.25
+    },
+    "hold": {
+      "anti_armor": 0.25,
+      "air_def": 0.25,
+      "indirect": 0.2
+    }
+  },
+  "attrition_rate": [
+    { "from": 0, "to": 12, "value": 0.0004 },
+    { "from": 12, "to": 30, "value": 0.0032 },
+    { "from": 30, "to": 54, "value": 0.0024 },
+    { "from": 54, "to": 72, "value": 0.0016 }
+  ],
+  "consumption_scale": {
+    "fuel": 0.9,
+    "ammo": 1.1,
+    "maintenance": 0.9
+  },
+  "resupply": [
+    { "from": 0, "to": 30, "fuel": 5, "ammo": 7, "maintenance": 4 },
+    { "from": 30, "to": 72, "fuel": 4, "ammo": 6, "maintenance": 3 }
+  ],
+  "borrow": [
+    { "capability": "engineer", "amount": 2.5, "delay_hours": 5, "contention": 0.3 },
+    { "capability": "indirect", "amount": 2.0, "delay_hours": 4, "contention": 0.35 }
+  ],
+  "terrain_note": "虛構的寬闊河谷，河面寬約 120 公尺，原橋已毀，兩岸為泥岸與低矮堤防。"
+}

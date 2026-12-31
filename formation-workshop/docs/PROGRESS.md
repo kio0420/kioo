@@ -12,6 +12,15 @@
 | T06 兩個情境 | 完成 | content/scenarios/city-hold.json（final）與 long-march.json（final，長距離機動）；通過 validate.mjs 與地名檢查 |
 | T07 審查連鎖效果 | 完成 | docs/REVIEW-T07.md 與 tests/sim.test.ts；全戰車、全步兵、什麼都帶在雙情境皆各有明顯弱點 |
 
+## M1：拼裝桌
+
+| 任務 | 狀態 | 說明 |
+|---|---|---|
+| T08 拼裝介面 | 完成 | index.html、web/main.ts、web/style.css；按鈕步進器與鍵盤可用，不依賴拖曳，含 9 能力雷達圖與即時警告 |
+| T09 短缺時間軸與第一張骨牌 | 完成 | 9 條 × 72 小時熱圖、點選檢視任意小時詳情、第一張骨牌原因句與 core/sim.ts 一致 |
+| T10 並排比較與分享網址 | 完成 | core/share.ts、tests/share.test.ts；最多 3 個同層級編制同種子並排，混用旅級擋下；網址只存零件代號與數量 |
+| T11 其餘四個情境 | 完成 | river-crossing、drone-swarm、no-resupply-72h、mission-shift 全數通過 validate.mjs（共 6 情境） |
+
 ## 待決定（T02 留下的）
 
 - BTG 要不要依兩種來源做兩個版本（Finabel 與 RUSI 的組成寫法不同）。

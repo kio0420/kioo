@@ -1,0 +1,126 @@
+{
+  "id": "no-resupply-72h",
+  "name": "72 小時無補給",
+  "echelon": "battalion",
+  "hours": 72,
+  "status": "final",
+  "phases": [
+    { "from": 0, "to": 24, "label": "對外斷聯" },
+    { "from": 24, "to": 48, "label": "持續壓迫" },
+    { "from": 48, "to": 72, "label": "撐過最後一天" }
+  ],
+  "min_level": {
+    "hold": 2,
+    "assault": 2,
+    "indirect": 2,
+    "anti_armor": 2,
+    "air_def": 2,
+    "recon": 2,
+    "engineer": 1,
+    "sustain": 2,
+    "command": 3
+  },
+  "demand": {
+    "hold": [
+      { "from": 0, "to": 24, "value": 8 },
+      { "from": 24, "to": 48, "value": 10 },
+      { "from": 48, "to": 72, "value": 9 }
+    ],
+    "assault": [
+      { "from": 0, "to": 24, "value": 1 },
+      { "from": 24, "to": 48, "value": 2 },
+      { "from": 48, "to": 72, "value": 1.5 }
+    ],
+    "indirect": [
+      { "from": 0, "to": 24, "value": 2 },
+      { "from": 24, "to": 48, "value": 3 },
+      { "from": 48, "to": 72, "value": 2.5 }
+    ],
+    "anti_armor": [
+      { "from": 0, "to": 24, "value": 2 },
+      { "from": 24, "to": 48, "value": 3.5 },
+      { "from": 48, "to": 72, "value": 3 }
+    ],
+    "air_def": [
+      { "from": 0, "to": 24, "value": 1 },
+      { "from": 24, "to": 48, "value": 1.5 },
+      { "from": 48, "to": 72, "value": 1.5 }
+    ],
+    "recon": [
+      { "from": 0, "to": 24, "value": 1.5 },
+      { "from": 24, "to": 48, "value": 1.5 },
+      { "from": 48, "to": 72, "value": 1.5 }
+    ],
+    "engineer": [
+      { "from": 0, "to": 24, "value": 2 },
+      { "from": 24, "to": 48, "value": 1 },
+      { "from": 48, "to": 72, "value": 1 }
+    ],
+    "sustain": [
+      { "from": 0, "to": 24, "value": 4 },
+      { "from": 24, "to": 48, "value": 5 },
+      { "from": 48, "to": 72, "value": 5.5 }
+    ],
+    "command": [
+      { "from": 0, "to": 24, "value": 1.2 },
+      { "from": 24, "to": 48, "value": 1.4 },
+      { "from": 48, "to": 72, "value": 1.4 }
+    ]
+  },
+  "demand_rationale": {
+    "hold": "被孤立陣地全程需要穩定守備兵力。",
+    "assault": "偶發奪回失守前哨的局部反擊。",
+    "indirect": "節制使用曲射火力，壓制主要威脅方向。",
+    "anti_armor": "阻擋敵方試圖切碎孤立防線的裝甲試探。",
+    "air_def": "維持基本防空警戒以保護有限存量。",
+    "recon": "監控周邊動向，避免遭無預警突襲。",
+    "engineer": "前 24 小時加固工事與野戰彈藥掩體。",
+    "sustain": "本情境主考題：全程零外部補給，靠自帶存量、傷患救護與內部調撥撐過 72 小時。",
+    "command": "管制消耗與調配有限彈藥油料需要穩定指揮。"
+  },
+  "infantry_required": [
+    { "from": 0, "to": 24, "value": 200 },
+    { "from": 24, "to": 48, "value": 240 },
+    { "from": 48, "to": 72, "value": 220 }
+  ],
+  "weights": {
+    "hold": 0.2,
+    "assault": 0.05,
+    "indirect": 0.075,
+    "anti_armor": 0.1,
+    "air_def": 0.075,
+    "recon": 0.075,
+    "engineer": 0.05,
+    "sustain": 0.3,
+    "command": 0.075
+  },
+  "protect_weights": {
+    "hold": 0.35,
+    "sustain": 0.25,
+    "anti_armor": 0.2,
+    "indirect": 0.1,
+    "air_def": 0.1
+  },
+  "spill": {
+    "hold": {
+      "indirect": 0.25,
+      "anti_armor": 0.25,
+      "sustain": 0.2
+    }
+  },
+  "attrition_rate": [
+    { "from": 0, "to": 24, "value": 0.0012 },
+    { "from": 24, "to": 48, "value": 0.0022 },
+    { "from": 48, "to": 72, "value": 0.002 }
+  ],
+  "consumption_scale": {
+    "fuel": 0.8,
+    "ammo": 1.2,
+    "maintenance": 1.0
+  },
+  "resupply": [
+    { "from": 0, "to": 72, "fuel": 0, "ammo": 0, "maintenance": 0 }
+  ],
+  "borrow": [],
+  "terrain_note": "虛構的孤立高地與村鎮交界，對外道路於第 1 小時即中斷，全程 72 小時沒有任何外部補給到達。"
+}
