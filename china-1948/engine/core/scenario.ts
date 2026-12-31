@@ -162,8 +162,8 @@ export const ENEMY_PLAN: Record<number, Partial<Record<NodeId, [number, Mode]>>>
 /** 錦州失陷後第 n 回合起（RULES 19.2）：瀋陽、營口（C-TL-089、C-TL-093、C-TL-094、C-TL-090） */
 export const NE_AFTER_JZ: { after: number; SY: [number, Mode]; YK?: [number, Mode] }[] = [
   { after: 4, SY: [10, 'c'] },
-  { after: 5, SY: [20, 'f'] },
-  { after: 6, SY: [30, 'a'], YK: [5, 'f'] },
+  { after: 5, SY: [25, 'f'] },
+  { after: 6, SY: [40, 'a'], YK: [5, 'f'] }, // 西進兵團覆滅後，東北野戰軍主力轉攻瀋陽（C-TL-089）；兵力是設定值（v0.5 由 30 萬改 40 萬，T12）
 ];
 /** 瀋陽周邊不接戰的敵軍（主力 70 萬扣掉各方向的餘數，設定值），也是阻擊用的預備隊 */
 export const ENEMY_RESERVE = 15;
@@ -199,8 +199,31 @@ export const PLANS: PlanEntry[] = [
 export const arrivalTurn = (e: number): number => Math.max(25, Math.min(e, 28) + 7);
 /** 第 20 回合，運河防線部隊脫離國軍（RULES 18.5；C-HH-007、C-HH-008、C-HH-009） */
 export const DEFECTION = { unit: 'X3', turn: 20, sources: ['C-HH-007', 'C-HH-008', 'C-HH-009'] };
-/** 撤出：每道命令最多 3 萬人，2 回合後離開地圖（RULES 17.2；C-TL-096、C-PJ-020） */
-export const EVAC = { perOrder: 3, turns: 2 };
+/** 撤出：每回合每港最多 3 萬人，2 回合後離開地圖（RULES 17.2；C-TL-096、C-PJ-020） */
+export const EVAC = { perPort: 3, turns: 2 };
+
+/** 有平民的城市：結算時算圍城回合與是否被強攻（RULES 20 節） */
+export const CITIES: NodeId[] = ['CC', 'SY', 'JZ', 'TJ', 'BP', 'XZ'];
+/** 與結算並列的史實（RULES 20 節）。損失是各方常見估計，口徑與遊戲的實際兵力不同，只供對照。 */
+export const HISTORY = {
+  losses: {
+    NE: { value: 47.2, sources: ['C-ST-077', 'C-ST-079', 'C-ST-081', 'C-TL-090'] },
+    HH: { value: 55.5, sources: ['C-HH-066', 'C-HH-067', 'C-HH-068'] },
+    PJ: { value: 52, sources: ['C-PJ-064', 'C-PJ-065', 'C-PJ-067', 'C-PJ-068'] },
+  } as Record<TheatreId, { value: number; sources: string[] }>,
+  cities: [
+    { node: 'CC', text: '長春：5 月起被圍，10 月第60軍脫離國軍（中共稱「起義」），其餘部隊放下武器', sources: ['C-ST-101', 'C-TL-061', 'C-DC-090'] },
+    { node: 'JZ', text: '錦州：被攻破', sources: ['C-TL-050', 'C-TL-051'] },
+    { node: 'SY', text: '瀋陽：被攻破', sources: ['C-TL-089', 'C-TL-093'] },
+    { node: 'XZ', text: '徐州：國軍撤出，未經攻城（中共稱「徐州解放」）', sources: ['C-HH-028', 'C-HH-031', 'C-HH-174'] },
+    { node: 'TJ', text: '天津：被攻破', sources: ['C-PJ-013', 'C-PJ-014', 'C-PJ-015'] },
+    { node: 'BP', text: '北平：守軍出城接受改編，未經攻城（中共稱「北平和平解放」）', sources: ['C-PJ-038', 'C-PJ-040', 'C-PJ-151'] },
+  ],
+  evacuated: [
+    { text: '錦西、葫蘆島經海上撤出十四萬餘人', sources: ['C-TL-096'] },
+    { text: '塘沽約五萬人經海上撤出（另說三萬、三萬六千餘人）', sources: ['C-PJ-020', 'C-PJ-021', 'C-PJ-022'] },
+  ],
+};
 
 /** T05 調整後的平衡值（docs/REVIEW-T05.md）。分析工具可以整組換掉，遊戲本身用這組。 */
 export type Tuning = {

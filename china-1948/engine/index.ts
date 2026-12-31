@@ -2,10 +2,12 @@
 // 真實狀態放在私有欄位 #ref，回傳給介面的一律是複本，而且只有玩家看得到的欄位。
 import { Referee, turnDates, lastTurn, CIVIL, type ArchiveReport, type Claims, type OrderInput } from './core/game.ts';
 import names from '../research/names.json' with { type: 'json' };
-import { CONCERNS, EDGES, HQS, FIELD_HQ, NODES, THEATRES, THEATRE_START, TUNING, type NodeId, type TheatreId, type Tuning } from './core/scenario.ts';
+import { CONCERNS, EDGES, HISTORY, HQS, FIELD_HQ, NODES, THEATRES, THEATRE_START, TUNING, type NodeId, type TheatreId, type Tuning } from './core/scenario.ts';
 
 export type { NodeId, OrderInput, TheatreId, Tuning };
 export { TUNING };
+/** 與結算並列的史實（RULES 20 節），全部附 source_id；不是真實狀態 */
+export { HISTORY };
 export type PlayerReport = { id: string; from: string; sent_turn: number; arrives_turn: number; claims: Claims; text: string; fictional: true };
 export type PlayerView = {
   turn: number; dates: string; lastTurn: number; over: boolean;

@@ -2,7 +2,7 @@
 
 1948 年秋，東北、徐蚌、平津同時告急。玩家坐在南京的統帥部，手上是一疊戰報，但不是每一張都是真的。規格見 [SPEC.md](SPEC.md)。
 
-M0（東北 50 天）與 M1（三個戰場、48 回合）已完成：規則書 v0.4、三個戰場的史料、將領執行模型、只用情報的敵方、戰報文字 120 則，以及戰報桌與手擺地圖的網頁（`index.html`）。
+M0（東北 50 天）、M1（三個戰場、48 回合）與 M2（平衡與發布）已完成：規則書 v0.5、三個戰場的史料、將領執行模型、只用情報的敵方、戰報文字 120 則、與史實並列的結算、爭議並列的百科，以及戰報桌與手擺地圖的網頁（`index.html`，已列在首頁）。
 
 | 路徑 | 內容 |
 |---|---|
@@ -20,6 +20,11 @@ M0（東北 50 天）與 M1（三個戰場、48 回合）已完成：規則書 v
 | `research/names.json` | 兩岸名稱對照（T06） |
 | `content/report-texts.json` | 虛構戰報的文字範本 120 則（T10） |
 | `index.html`、`web/` | 戰報桌與手擺地圖（T09） |
+| `engine/tools/sim3.ts` | 三個戰場、四種玩法各跑多局（T11，`node china-1948/engine/tools/sim3.ts 1000`；加 `--write` 重產 `content/outcomes.json`） |
+| `docs/REVIEW-M2.md` | M2 驗收紀錄：1,000 局分布、平衡、百科、名稱與連結檢查 |
+| `content/encyclopedia.json` | 百科 25 條，每句附史料編號，爭議並列（T13） |
+| `engine/tools/check-names.ts` | 人名、地名、連結格式檢查，清單要是空的（T14，CI 會跑） |
+| `tools/check-links.mjs` | 實際打開每個來源連結（T14，在 GitHub Actions 跑） |
 
 ```ts
 import { Game } from './engine/index.ts';

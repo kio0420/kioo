@@ -1372,12 +1372,17 @@ async function main() {
   check(await p.isVisible('#panel-map') && !(await p.isVisible('#panel-reports')), 'china-1948: phone tab switches to the map');
   await p.click('#tab-commands');
   check(await p.isVisible('#panel-commands') && /不是對人的評價/.test(await p.innerText('#panel-commands')), 'china-1948: command tab shows the duty notes');
+  await p.click('#tab-encyclopedia');
+  check(await p.isVisible('#panel-encyclopedia') && (await p.locator('#panel-encyclopedia .enc-entry').count()) >= 20 && /遼瀋戰役/.test(await p.innerText('#panel-encyclopedia')),
+    'china-1948: encyclopedia tab lists the entries with both sides\' names');
   await p.click('#tab-reports');
   await c1948Shot('390');
   for (let i = 0; i < 60 && !(await p.isDisabled('#end-turn')); i++) await p.click('#end-turn');
   await p.waitForSelector('#panel-archive');
   check(await p.isVisible('#panel-archive') && (await p.locator('#panel-archive svg.map .truth-own').count()) > 0 && /偏差/.test(await p.innerText('#panel-archive')),
     'china-1948: after the last turn the true archive shows bias and the true map');
+  check((await p.locator('#panel-archive .ending-table tbody tr').count()) === 9 && /史實損失估計/.test(await p.innerText('#panel-archive')) && /1,000 局模擬/.test(await p.innerText('#panel-archive')),
+    'china-1948: the ending lists three fronts and six cities beside the history, and the 1,000-game distribution');
   clean(p, 'china-1948');
 
   // ---- constitution-workshop (憲法工坊): edit a clause → the power graph changes; play one game to the report

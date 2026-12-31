@@ -28,3 +28,23 @@ export function ownByNode(units: readonly { node: string; actual: number; lost: 
   for (const u of units) if (!u.lost && u.actual > 0) out[u.node] = Math.round(((out[u.node] ?? 0) + u.actual) * 100) / 100;
   return out;
 }
+
+/** 地名標籤的位置：預設在節點右邊；擠在一起的改放別處（M2 看過版面後調整）。dy 是額外的上下位移 */
+export type LabelPos = { at: 'e' | 'w' | 'n' | 's' | 'nw'; dy?: number };
+export const LABEL_POS: Record<string, LabelPos> = {
+  SY: { at: 'n' }, XM: { at: 'e', dy: -14 }, HS: { at: 'e', dy: 14 }, YX: { at: 'e', dy: 14 }, JZ: { at: 'e', dy: 14 }, JX: { at: 'w' },
+  XC: { at: 'w', dy: -7 }, YK: { at: 'e', dy: 8 }, SHG: { at: 'e', dy: 8 }, TS: { at: 'e', dy: 14 }, TJ: { at: 'w', dy: 8 }, BP: { at: 'w', dy: 8 },
+  XBA: { at: 'e', dy: -8 }, XAZ: { at: 'n' }, NZ: { at: 's' }, XZ: { at: 'e', dy: 14 }, CGZ: { at: 'nw' }, YC: { at: 'e', dy: 8 },
+  SDJ: { at: 's' }, MC: { at: 'w', dy: -8 }, FY: { at: 'e', dy: 8 },
+};
+/** 標籤兩行的座標：name 是地名，alt 是另一方的寫法（較小，放在地名旁的第二行） */
+export function labelLayout(pos: LabelPos | undefined): { anchor: 'start' | 'end' | 'middle'; x: number; y: number; altY: number } {
+  const dy = pos?.dy ?? 0;
+  switch (pos?.at) {
+    case 'w': return { anchor: 'end', x: -12, y: 5 + dy, altY: 25 + dy };
+    case 'n': return { anchor: 'middle', x: 0, y: -26 + dy, altY: -48 + dy };
+    case 's': return { anchor: 'middle', x: 0, y: 34 + dy, altY: 54 + dy };
+    case 'nw': return { anchor: 'end', x: -6, y: -14 + dy, altY: -36 + dy };
+    default: return { anchor: 'start', x: 11, y: 5 + dy, altY: 25 + dy };
+  }
+}

@@ -86,6 +86,7 @@ jobs:
         run: |
           node china-1948/tools/validate.mjs
           node --test china-1948/tests/*.test.mjs
+          node china-1948/engine/tools/check-names.ts
       - name: 憲法工坊 clauses (every option names its loophole) and sources, and their tests
         run: |
           node constitution-workshop/tools/validate.mjs
@@ -209,6 +210,11 @@ jobs:
       - run: node scripts/smoke-sites.cjs dist
         env:
           SMOKE_SHOTS: ${{ runner.temp }}/smoke-shots
+      - name: LocalSplit PDF in Chromium (worker splits a PDF, cancel works, no outside requests)
+        run: |
+          npm --prefix local-split-pdf ci --ignore-scripts
+          LSP_CHECK=1 npm --prefix local-split-pdf run build -- --outDir dist-check
+          node local-split-pdf/scripts/browser-check.mjs local-split-pdf/dist-check
       - name: Review screenshots (horoscope site, president map)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

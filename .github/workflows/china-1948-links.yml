@@ -1,0 +1,26 @@
+name: 1948 抉擇 link check
+# T14：只在史料改動時或手動觸發時查連結（要連網，不放進每次的 CI）。結果寫成一則 notice，並上傳 JSON。
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'china-1948/research/**'
+      - 'china-1948/tools/check-links.mjs'
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: node china-1948/tools/check-links.mjs linkcheck.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: china-1948-linkcheck
+          path: linkcheck.json
