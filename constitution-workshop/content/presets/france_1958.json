@@ -1,0 +1,156 @@
+{
+  "id": "france_1958",
+  "name": "法國第五共和憲法（1958，現行版）",
+  "year": 1958,
+  "version": "查閱日（2026-12-31）的現行條文（官網標示至 2024 年第 25 次修憲）；含 1962 年總統直選、2000 年五年任期、2008 年修憲",
+  "look": "直選總統與向國會負責的總理並存，兩者分屬不同陣營時稱為共治。",
+  "sources": [
+    {
+      "name": "Constitution du 4 octobre 1958（憲法委員會官網）",
+      "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+      "language": "fr",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "Code électoral 眾議員選舉部分（憲法委員會彙編，2017 年版）",
+      "url": "https://read-only.conseil-constitutionnel.fr/sites/default/files/as/root/bank_mm/legislatives2017/Code_legislative_metropole_L_R.pdf",
+      "language": "fr",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "憲法委員會 2021-823 DC 裁判（說明國內安全法典 L212-1 的解散程序）",
+      "url": "https://www.conseil-constitutionnel.fr/decision/2021/2021823DC.htm",
+      "language": "fr",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "context": {
+    "division": 2,
+    "army": 2,
+    "economy": 1,
+    "old_guard": 1
+  },
+  "context_note": "這是遊戲設定，以 1958 年起步時為想像：假定社會因海外領地戰爭嚴重對立、軍隊介入政治的風險高、經濟普通、舊勢力還有一些影響力。",
+  "fields": {
+    "system": {
+      "option": "semi_presidential",
+      "articles": "第5、8、20、21、49條",
+      "says": "直選總統任命總理並擔任仲裁者；政府決定並執行國家政策，由總理領導，向國會負責。",
+      "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+      "fit": "close",
+      "simplified": "首長指誰視情況而定：總統與國會多數同陣營時指總統；共治時內政多由總理主導，總統仍保有部分權限。兩者界線有解釋爭議。"
+    },
+    "electoral": {
+      "option": "smd",
+      "articles": "憲法未規定；選舉法典（Code électoral）第L123、L124、L126、L162條",
+      "says": "國民議會按單一選區、兩輪多數決選出；首輪須過半且達登記選民四分之一，否則進第二輪。",
+      "url": "https://read-only.conseil-constitutionnel.fr/sites/default/files/as/root/bank_mm/legislatives2017/Code_legislative_metropole_L_R.pdf",
+      "fit": "close",
+      "simplified": "兩輪制帶來的第二輪結盟未建模；選舉制度由法律決定，可不經修憲改變；依 2017 年版法典核對。"
+    },
+    "threshold": {
+      "option": "none",
+      "articles": "憲法未規定；選舉法典（Code électoral）第L162條",
+      "says": "沒有全國性的政黨得票門檻；候選人首輪得票須達選區登記選民百分之十二點五，才能續戰。",
+      "url": "https://read-only.conseil-constitutionnel.fr/sites/default/files/as/root/bank_mm/legislatives2017/Code_legislative_metropole_L_R.pdf",
+      "fit": "partial",
+      "simplified": "選區層級的第二輪門檻對小黨有實際阻擋效果，模型的「沒有門檻」無法表達。依 2017 年版法典核對。"
+    },
+    "chamber": {
+      "option": "two",
+      "articles": "第24、45條",
+      "says": "國會分國民議會與參議院；兩院版本不一致時可召開聯席委員會，政府能請國民議會作最後決定。",
+      "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+      "fit": "partial",
+      "simplified": "兩院不對等，一般法律最後可由國民議會決定；部分組織法與修憲另有要求。模型的兩院要求上院同意。"
+    },
+    "noconf": {
+      "option": "simple",
+      "articles": "第49、50條",
+      "says": "十分之一議員可提不信任案，獲全體過半即通過，政府須向總統提出辭職，不必先選定繼任者。",
+      "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+      "fit": "partial",
+      "simplified": "以全體過半計算、只能由國民議會發動，門檻比一般多數高；政府可用第49條第3項讓法案在不信任案未過時視為通過，模型未處理。"
+    },
+    "dissolve": {
+      "option": "free",
+      "articles": "第12條、第19條",
+      "says": "總統徵詢總理與兩院議長後即可解散國民議會，不需副署；改選後一年內不得再次解散。",
+      "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+      "fit": "partial",
+      "simplified": "有一年內不得再解散及緊急權力期間不得解散的限制，模型的「自由決定」沒有這些限制。"
+    },
+    "term": {
+      "option": "two",
+      "articles": "第6條（2000年改五年任期，2008年增連任限制）",
+      "says": "總統由全民直選，任期五年，連續任職不得超過兩任；原為七年，且最初並非直選。",
+      "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+      "fit": "partial",
+      "simplified": "限制的是連續兩任，間隔後能否再選的空間與模型的「兩任」不同；總理沒有任期限制。1962 年起直選（第6、7條）。"
+    },
+    "emergency": {
+      "option": "executive_alone",
+      "articles": "第16條（另有第36條戒嚴）",
+      "says": "制度受嚴重急迫威脅且運作中斷時，總統經諮詢可採取必要措施；國會自動集會且不得解散。",
+      "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+      "fit": "partial",
+      "simplified": "有發動要件與諮詢義務；滿三十日可請憲法委員會審查、六十日時其應主動審查，結果是公開意見，條文未寫由它終止。第36條戒嚴超過十二日須國會授權，未併入本欄。"
+    },
+    "courts": {
+      "option": "executive",
+      "articles": "第13、56、64、65條",
+      "says": "憲法委員會由總統、國民議會議長、參議院議長各任命三人；國會委員會可以加重多數否決。",
+      "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+      "fit": "poor",
+      "simplified": "任命分屬三人，不是首長單獨決定，也不是國會多數或跨黨委員會；卸任總統為當然委員。普通法官另涉最高司法官會議。"
+    },
+    "party_ban": {
+      "option": "government",
+      "articles": "憲法第4條未規定解散程序；國內安全法典（Code de la sécurité intérieure）L212-1條",
+      "says": "政黨可自由組成，但須尊重主權與民主；另有法律准許以總統命令解散符合特定事由的團體。",
+      "url": "https://www.conseil-constitutionnel.fr/decision/2021/2021823DC.htm",
+      "fit": "partial",
+      "simplified": "法律針對一般社團與事實團體，事由有列舉，解散後可向法院爭執。適用於政黨的情形沒有另外查核。"
+    },
+    "amend": {
+      "option": "referendum",
+      "articles": "第89條（另見第11條）",
+      "says": "兩院須通過同一文本後交公投；總統提出的草案也可改交兩院聯席大會，以五分之三通過。",
+      "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+      "fit": "partial",
+      "simplified": "有不經公投的聯席大會途徑。1962 年直選修憲依第11條直接公投，是否合憲有爭議；憲法委員會表示無權審查。"
+    },
+    "entrench": {
+      "option": "democracy",
+      "articles": "第89條第4、5項",
+      "says": "政府的共和政體不得作為修憲對象；領土完整受到危害時，也不得啟動或繼續修憲程序。",
+      "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+      "fit": "partial",
+      "simplified": "只明列共和政體，並未寫民主原則清單；條文沒有寫由誰審查這項限制。"
+    },
+    "military": {
+      "option": "executive",
+      "articles": "第15、20、21、35條",
+      "says": "總統是軍隊統帥並主持國防會議；政府掌管武裝力量，總理負責國防；宣戰須經國會授權。",
+      "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+      "fit": "partial",
+      "simplified": "軍權由總統與政府分掌，共治時界線有爭議；現行第35條另規定海外用兵超過四個月須國會同意。軍人能否拒絕違法命令不在本欄。"
+    },
+    "regions": {
+      "option": "devolved",
+      "articles": "第1、72至74條",
+      "says": "共和國不可分割但組織採分權；地方團體有自治權與財源保障，海外屬地可有特別地位。",
+      "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
+      "fit": "partial",
+      "simplified": "仍是單一國家；本欄依現行條文，不代表 1958 年原始文本。海外各地制度差異未建模。"
+    }
+  },
+  "unmodeled": [
+    "總統可將特定法案直接交付公投（第11條）",
+    "政府可讓法案不經表決即通過，除非不信任案成立（第49條第3項）",
+    "國會可授權政府以命令制定法律事項（第38條），且法律範圍有限定（第34條）",
+    "法案公布前審查與訴訟中的違憲審查（第61、61-1條）",
+    "總統多數行為須總理副署，但若干權限例外（第19條）"
+  ],
+  "disclaimer": "這是為遊戲而做的簡化對應，不是法律解釋；實際權力分配也受選舉結果與政治慣例影響。"
+}

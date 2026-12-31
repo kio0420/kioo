@@ -20,7 +20,7 @@ const content = loadContent();
 const options = FIELDS.map((f) => content.clauses[f].options);
 
 /** 第 n 部憲法與國情，只由 n 與第幾次嘗試決定 */
-function setupOf(n: number, signed: boolean, attempt = 0): { setup: Setup; pick: number[]; axes: number[] } {
+export function setupOf(n: number, signed: boolean, attempt = 0): { setup: Setup; pick: number[]; axes: number[] } {
   const roll = (name: string, sides: number) => die(n, 'balance', attempt, name, sides) - 1;
   const pick = FIELDS.map((f, i) => roll(f, options[i].length));
   const axes = AXES.map((a) => roll(a, 3));
@@ -89,15 +89,15 @@ function report(rows: Row[], tally: Tally): void {
   if (dominant) process.exitCode = 1;
 }
 
-if (!isMainThread) {
-  const [from, to, games, signed] = workerData as [number, number, number, boolean];
+if (!isMainThread && workerData[4] === 'balance') { // sensitivity.ts 也會在 worker 裡載入這個檔
+  const [from, to, games, signed] = workerData as [number, number, number, boolean, string];
   parentPort!.postMessage(work(from, to, games, signed));
 } else if (import.meta.filename === process.argv[1]) {
   const [count, games] = [Number(process.argv[2] ?? 10000), Number(process.argv[3] ?? 6)];
   const threads = Math.max(1, availableParallelism() - 1);
   const parts = await Promise.all(Array.from({ length: threads }, (_, i) => new Promise<ReturnType<typeof work>>((ok, fail) => {
     const cut = (k: number) => 1 + Math.floor((count * k) / threads);
-    new Worker(new URL(import.meta.url), { workerData: [cut(i), cut(i + 1), games, process.argv[4] === 'signed'] }).once('message', ok).once('error', fail);
+    new Worker(new URL(import.meta.url), { workerData: [cut(i), cut(i + 1), games, process.argv[4] === 'signed', 'balance'] }).once('message', ok).once('error', fail);
   })));
   const tally: Tally = {};
   for (const p of parts) for (const [k, n] of Object.entries(p.tally)) tally[k] = (tally[k] ?? 0) + n;

@@ -1,0 +1,193 @@
+{
+  "id": "japan_1947",
+  "name": "日本國憲法",
+  "year": 1947,
+  "version": "1947 年 5 月 3 日施行的條文；相關法律採查閱日的現行版",
+  "look": "內閣向國會負責，修憲須國會三分之二發議再經國民投票。",
+  "sources": [
+    {
+      "name": "眾議院：日本國憲法",
+      "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/dl-constitution.htm",
+      "language": "ja",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "e-Gov 法令：日本國憲法",
+      "url": "https://laws.e-gov.go.jp/law/321CONSTITUTION",
+      "language": "ja",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "e-Gov 法令：公職選舉法第 4 條",
+      "url": "https://laws.e-gov.go.jp/law/325AC1000000100",
+      "language": "ja",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "e-Gov 法令：公職選舉法第 10 章",
+      "url": "https://laws.e-gov.go.jp/law/325AC1000000100",
+      "language": "ja",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "e-Gov 法令：警察法第 6 章",
+      "url": "https://laws.e-gov.go.jp/law/329AC0000000162",
+      "language": "ja",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "e-Gov 法令：破壞活動防止法",
+      "url": "https://laws.e-gov.go.jp/law/327AC0000000240",
+      "language": "ja",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "e-Gov 法令：自衛隊法第 2 章",
+      "url": "https://laws.e-gov.go.jp/law/329AC0000000165",
+      "language": "ja",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "眾議院憲法審查會會議紀錄（2025-05-08，解散權）",
+      "url": "https://www.shugiin.go.jp/Internet/itdb_kaigiroku.nsf/html/kaigiroku/025021720250508006.htm",
+      "language": "ja",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "眾議院憲法審查會會議紀錄（2016-11-24，修憲界限）",
+      "url": "https://www.shugiin.go.jp/Internet/itdb_kaigiroku.nsf/html/kaigiroku/025019220161124003.htm",
+      "language": "ja",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "context": {
+    "division": 1,
+    "army": 0,
+    "economy": 2,
+    "old_guard": 1
+  },
+  "context_note": "這是遊戲設定：以戰後初期為背景，設定為社會有明顯分歧、經濟脆弱、舊勢力還有影響力。舊軍隊在憲法施行前已經解散，所以軍隊傳統設為不碰政治；想模擬戰前軍方干政的傳統，可以自己調高。數值不是史學測量。",
+  "fields": {
+    "system": {
+      "option": "parliamentary",
+      "articles": "第 6、66、67、68 條",
+      "says": "國會從議員中指名首相，天皇依指名任命；內閣對國會連帶負責。遊戲的首長指首相。",
+      "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/dl-constitution.htm",
+      "fit": "close",
+      "simplified": "天皇的象徵地位與形式上的任命行為沒有模擬。"
+    },
+    "electoral": {
+      "option": "mixed",
+      "articles": "憲法未規定；公職選舉法第 4 條",
+      "says": "憲法交由法律決定選制；現行眾議院共 465 席，289 席小選區、176 席比例代表。",
+      "url": "https://laws.e-gov.go.jp/law/325AC1000000100",
+      "fit": "close",
+      "simplified": "兩種席次分開計算，不互相補足；參議院另有選舉區與比例代表。現行制度不是 1947 年當時的制度。"
+    },
+    "threshold": {
+      "option": "none",
+      "articles": "憲法未規定；公職選舉法第 95 條之 2",
+      "says": "法律按政黨得票以除數法分配比例席次，該條沒有政黨最低得票率的限制。",
+      "url": "https://laws.e-gov.go.jp/law/325AC1000000100",
+      "fit": "close",
+      "simplified": "重複參選者在小選區須達一定得票才能比例復活，這是個人要件，不是政黨門檻。"
+    },
+    "chamber": {
+      "option": "two",
+      "articles": "第 42、59、60、61、67 條",
+      "says": "國會分眾議院與參議院；眾院在法案、預算、條約與首相指名上具有優先地位。",
+      "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/dl-constitution.htm",
+      "fit": "partial",
+      "simplified": "選項要求第二院同意；實際上眾院出席議員三分之二可再通過法案，預算等事項更可由眾院決定。"
+    },
+    "noconf": {
+      "option": "simple",
+      "articles": "第 69、70 條",
+      "says": "眾議院通過不信任案或否決信任案後，內閣十日內須解散眾院，否則總辭。",
+      "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/dl-constitution.htm",
+      "fit": "close",
+      "simplified": "只有眾議院能倒閣，而且內閣可改以解散眾院回應。"
+    },
+    "dissolve": {
+      "option": "free",
+      "articles": "第 7 條第 3 款、第 45、54、69 條",
+      "says": "解散眾院在形式上是天皇依內閣建議的行為；實務上也可在不信任案以外解散。",
+      "url": "https://www.shugiin.go.jp/Internet/itdb_kaigiroku.nsf/html/kaigiroku/025021720250508006.htm",
+      "fit": "partial",
+      "simplified": "解散權是否限於第 69 條的情形有爭議：一說限定，一說依第 7 條可由內閣決定。本預設採實務上可解散的情形。參議院不能解散。"
+    },
+    "term": {
+      "option": "unlimited",
+      "articles": "憲法未規定任期上限；第 45、67、70 條",
+      "says": "憲法沒有限制首相任職次數；眾院改選後內閣總辭，國會再重新指名首相。",
+      "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/dl-constitution.htm",
+      "fit": "close",
+      "simplified": "政黨黨魁的任期規定不屬於憲法，沒有查核也沒有納入。"
+    },
+    "emergency": {
+      "option": "none",
+      "articles": "憲法未規定；警察法第 71、72、74 條",
+      "says": "憲法沒有緊急狀態條款；警察法另許首相布告，並須在二十日內交國會承認。",
+      "url": "https://laws.e-gov.go.jp/law/329AC0000000162",
+      "fit": "partial",
+      "simplified": "法律上的布告主要是統制警察，國會可拒絕或要求廢止，不是以命令代替法律，所以沒有選「需國會同意」。第 54 條參議院緊急集會與災害相關法律沒有模擬。"
+    },
+    "courts": {
+      "option": "executive",
+      "articles": "第 6 條第 2 項、第 79、80 條",
+      "says": "最高法院長官依內閣指名由天皇任命，其他法官由內閣任命；下級法官依最高院名單任命。",
+      "url": "https://laws.e-gov.go.jp/law/321CONSTITUTION",
+      "fit": "partial",
+      "simplified": "最高法院法官要接受國民審查，下級法官只能從最高院提出的名單中任命並有任期，選項沒有這些限制。"
+    },
+    "party_ban": {
+      "option": "none",
+      "articles": "憲法未規定政黨解散；第 21 條；破壞活動防止法第 7 條",
+      "says": "憲法保障結社自由、沒有政黨解散程序；法律容許委員會對暴力破壞團體指定解散。",
+      "url": "https://laws.e-gov.go.jp/law/327AC0000000240",
+      "fit": "partial",
+      "simplified": "破壞活動防止法的對象是團體而非專指政黨，要件是暴力主義破壞活動，由公安審查委員會決定。它能否用於政黨及合憲性沒有查核。"
+    },
+    "amend": {
+      "option": "referendum",
+      "articles": "第 96 條",
+      "says": "兩院各以全體議員三分之二以上發議，再由國民投票取得過半數贊成。",
+      "url": "https://laws.e-gov.go.jp/law/321CONSTITUTION",
+      "fit": "partial",
+      "simplified": "選項的國會門檻是過半，實際是兩院各全體三分之二，明顯更高。"
+    },
+    "entrench": {
+      "option": "none",
+      "articles": "第 96 條（憲法未明定不可修改條款）",
+      "says": "條文沒有列出不可修改的內容，只規定修憲須經國會發議與國民投票。",
+      "url": "https://www.shugiin.go.jp/Internet/itdb_kaigiroku.nsf/html/kaigiroku/025019220161124003.htm",
+      "fit": "partial",
+      "simplified": "修憲有沒有界限有爭議：一說國民主權、基本人權、和平主義等基本原理不能改，一說沒有明文限制。"
+    },
+    "military": {
+      "option": "civilian",
+      "articles": "第 9、66 條；自衛隊法第 7、8 條",
+      "says": "閣員須為文人；首相代表內閣掌自衛隊最高指揮監督權，防衛大臣統管隊務。",
+      "url": "https://laws.e-gov.go.jp/law/329AC0000000165",
+      "fit": "close",
+      "simplified": "第 9 條關於戰爭與戰力的限制及其解釋爭議沒有模擬；自衛隊是 1947 年之後依法律設置。"
+    },
+    "regions": {
+      "option": "devolved",
+      "articles": "第 92 至 95 條",
+      "says": "地方設議會並由居民直選首長與議員，可在法律範圍內制定條例。",
+      "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/dl-constitution.htm",
+      "fit": "partial",
+      "simplified": "地方自治本身受憲法保障，不只是中央授予；只適用特定地方的特別法還須經當地住民投票。"
+    }
+  },
+  "unmodeled": [
+    "第 9 條放棄戰爭與不保持戰力",
+    "天皇作為象徵及其國事行為",
+    "最高法院法官的國民審查",
+    "眾議院在預算、條約與首相指名上的優越",
+    "地方特別法的住民投票",
+    "基本權利清單"
+  ],
+  "disclaimer": "本預設把憲法、相關法律與有爭議的解釋壓成 14 個遊戲選項，不是法律意見。"
+}

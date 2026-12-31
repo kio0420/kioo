@@ -126,9 +126,12 @@ function savesOf(content: Content, setup: Setup, history: History): Autopsy['sav
   return [...byClause.values()].sort((a, b) => b.count - a.count).slice(0, 3);
 }
 
-export function autopsy(content: Content, setup: Setup, history: History, games = 200): Autopsy {
+export function autopsy(content: Content, setup: Setup, history: History, games = 200, onProgress?: (done: number, total: number) => void): Autopsy {
   const turning = turningPoint(content, history);
   const counterfactuals: Counterfactual[] = [];
+  const total = 1 + (turning?.fields ?? []).reduce((n, f) => n + content.clauses[f].options.length - 1, 0);
+  const original = runBatch(content, setup, history.signers, games);
+  onProgress?.(1, total);
   for (const field of turning?.fields ?? []) {
     const from = setup.constitution[field];
     for (const { option: to } of content.clauses[field].options) {
@@ -140,7 +143,8 @@ export function autopsy(content: Content, setup: Setup, history: History, games 
         batch: runBatch(content, changed, history.signers, games),
         signers: signatures(content, changed).filter((s) => s.signs).length,
       });
+      onProgress?.(1 + counterfactuals.length, total);
     }
   }
-  return { turning, saves: savesOf(content, setup, history), original: runBatch(content, setup, history.signers, games), counterfactuals };
+  return { turning, saves: savesOf(content, setup, history), original, counterfactuals };
 }

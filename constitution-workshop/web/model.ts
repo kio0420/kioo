@@ -26,21 +26,32 @@ export interface Draft {
   constitution: Constitution;
   deals: Deal[];
   vague: Field[];
+  /** 自己選的國情；null 是照種子抽 */
+  context: Context | null;
+  /** 從哪一部預設憲法開始 */
+  preset: string | null;
+  /** 假設已經通過：簽字不足三派也能跑 */
+  forced: boolean;
 }
 
 export const contextOf = (seed: number): Context =>
   Object.fromEntries(AXES.map((a) => [a, die(seed, 'context', 0, a, 3) - 1])) as Context;
 
 export const setupOf = (d: Draft): Setup =>
-  ({ constitution: d.constitution, context: contextOf(d.seed), deals: d.deals, vague: d.vague });
+  ({ constitution: d.constitution, context: d.context ?? contextOf(d.seed), deals: d.deals, vague: d.vague });
 
 export function encodeHash(content: Content, d: Draft): string {
   const c = UI_FIELDS.map((f) => content.clauses[f].options.findIndex((o) => o.option === d.constitution[f])).join('');
-  return `#s=${d.seed}&c=${c}` + (d.deals.length ? `&d=${d.deals.join(',')}` : '') + (d.vague.length ? `&v=${d.vague.join(',')}` : '');
+  return `#s=${d.seed}&c=${c}`
+    + (d.context ? `&x=${AXES.map((a) => d.context![a]).join('')}` : '')
+    + (d.deals.length ? `&d=${d.deals.join(',')}` : '')
+    + (d.vague.length ? `&v=${d.vague.join(',')}` : '')
+    + (d.preset ? `&p=${d.preset}` : '')
+    + (d.forced ? '&f=1' : '');
 }
 
 /** 網址是別人給的：任何一段不合法就用那一段的預設。 */
-export function decodeHash(content: Content, hash: string, fallbackSeed: number): Draft {
+export function decodeHash(content: Content, hash: string, fallbackSeed: number, presetIds: readonly string[] = []): Draft {
   const q = new URLSearchParams(hash.replace(/^#/, ''));
   const s = q.get('s') ?? '';
   const seed = /^[1-9]\d{0,8}$/.test(s) ? Number(s) : fallbackSeed;
@@ -51,7 +62,10 @@ export function decodeHash(content: Content, hash: string, fallbackSeed: number)
     : { ...DEFAULT };
   const list = <T extends string>(key: string, allowed: readonly T[]) =>
     [...new Set((q.get(key) ?? '').split(','))].filter((x): x is T => (allowed as readonly string[]).includes(x)).slice(0, MAX);
-  return { seed, constitution, deals: list('d', DEALS), vague: list('v', UI_FIELDS) };
+  const x = q.get('x') ?? '';
+  const context = /^[0-2]{4}$/.test(x) ? (Object.fromEntries(AXES.map((a, i) => [a, Number(x[i])])) as Context) : null;
+  const p = q.get('p') ?? '';
+  return { seed, constitution, deals: list('d', DEALS), vague: list('v', UI_FIELDS), context, preset: presetIds.includes(p) ? p : null, forced: q.get('f') === '1' };
 }
 
 export function randomConstitution(content: Content, rand: () => number): Constitution {

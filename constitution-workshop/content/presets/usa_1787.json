@@ -1,0 +1,142 @@
+{
+  "id": "usa_1787",
+  "name": "美國憲法",
+  "year": 1787,
+  "version": "1787 年本文加至第 27 修正案的現行版",
+  "look": "總統與兩院國會分別產生、任期固定，修憲要經過州的批准。",
+  "sources": [
+    { "name": "美國國家檔案館：憲法本文抄本", "url": "https://www.archives.gov/founding-docs/constitution-transcript", "language": "en", "accessed": "2026-12-31" },
+    { "name": "美國國家檔案館：權利法案抄本", "url": "https://www.archives.gov/founding-docs/bill-of-rights-transcript", "language": "en", "accessed": "2026-12-31" },
+    { "name": "美國國家檔案館：第 11 至 27 修正案", "url": "https://www.archives.gov/founding-docs/amendments-11-27", "language": "en", "accessed": "2026-12-31" },
+    { "name": "2 U.S.C. §2c（康乃爾 LII）", "url": "https://www.law.cornell.edu/uscode/text/2/2c", "language": "en", "accessed": "2026-12-31" },
+    { "name": "50 U.S.C. §1621（康乃爾 LII）", "url": "https://www.law.cornell.edu/uscode/text/50/1621", "language": "en", "accessed": "2026-12-31" },
+    { "name": "50 U.S.C. §1622（康乃爾 LII）", "url": "https://www.law.cornell.edu/uscode/text/50/1622", "language": "en", "accessed": "2026-12-31" },
+    { "name": "50 U.S.C. §842（康乃爾 LII）", "url": "https://www.law.cornell.edu/uscode/text/50/842", "language": "en", "accessed": "2026-12-31" },
+    { "name": "28 U.S.C. §1（康乃爾 LII）", "url": "https://www.law.cornell.edu/uscode/text/28/1", "language": "en", "accessed": "2026-12-31" }
+  ],
+  "context": { "division": 2, "army": 1, "economy": 2, "old_guard": 1 },
+  "context_note": "這是遊戲設定：以制憲前後為背景，設定為各州利益對立明顯、軍人偶爾對政治施壓、財政與經濟脆弱、舊勢力仍有一些影響。數值不是史學測量。",
+  "fields": {
+    "system": {
+      "option": "presidential",
+      "articles": "第 1 條第 7 項；第 2 條第 1、2 項",
+      "says": "總統經選舉人團另行產生，掌行政權並任用官員，可否決國會通過的法案。",
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "fit": "close",
+      "simplified": "選舉人團、參議院同意任命、國會兩院各三分之二可推翻否決，遊戲沒有分開處理。"
+    },
+    "electoral": {
+      "option": "smd",
+      "articles": "憲法未規定；2 U.S.C. §2c（眾議院單一選區）",
+      "says": "憲法沒指定眾議院的選舉方式，聯邦法律要求有兩席以上的州劃成單一選區。",
+      "url": "https://www.law.cornell.edu/uscode/text/2/2c",
+      "fit": "close",
+      "simplified": "參議院依憲法第 17 修正案由各州選民直選；各州可自定選舉細節。"
+    },
+    "threshold": {
+      "option": "none",
+      "articles": "憲法未規定；2 U.S.C. §2c",
+      "says": "憲法與單一選區法律都沒有政黨得票門檻，席次按各選區的選舉結果決定。",
+      "url": "https://www.law.cornell.edu/uscode/text/2/2c",
+      "fit": "close",
+      "simplified": "各州的參選與列名門檻沒有查核，也沒有納入。"
+    },
+    "chamber": {
+      "option": "two",
+      "articles": "第 1 條第 1 至 3、7 項；第 17 修正案",
+      "says": "國會分眾議院與參議院，法案須兩院通過，各州在參議院的席次相同。",
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "fit": "close",
+      "simplified": null
+    },
+    "noconf": {
+      "option": "none",
+      "articles": "第 1 條第 2、3 項；第 2 條第 4 項",
+      "says": "沒有不信任投票；要在任期內去除總統，只能經眾議院彈劾、參議院定罪等途徑。",
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "fit": "close",
+      "simplified": "彈劾限特定事由；第 25 修正案的失能接替程序沒有處理。"
+    },
+    "dissolve": {
+      "option": "none",
+      "articles": "第 1 條第 2、3 項；第 2 條第 3 項；第 17、20 修正案",
+      "says": "眾議員與參議員任期固定，總統可召集臨時會，但沒有解散國會提前改選的權力。",
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "fit": "close",
+      "simplified": null
+    },
+    "term": {
+      "option": "two",
+      "articles": "第 2 條第 1 項；第 22 修正案",
+      "says": "總統每任四年，當選次數最多兩次；接任他人任期超過兩年者只能再當選一次。",
+      "url": "https://www.archives.gov/founding-docs/amendments-11-27",
+      "fit": "close",
+      "simplified": "任期限制來自第 22 修正案，不在 1787 年本文；接任任期的計算規則沒有模擬。"
+    },
+    "emergency": {
+      "option": "executive_alone",
+      "articles": "憲法未規定一般緊急權；National Emergencies Act，50 U.S.C. §1621、§1622",
+      "says": "法律授權總統自行宣布國家緊急狀態；國會可立法終止，未按年公告延續則失效。",
+      "url": "https://www.law.cornell.edu/uscode/text/50/1622",
+      "fit": "partial",
+      "simplified": "選項寫沒有期限、沒人能終止，實際法律有逐年公告與國會終止機制，但終止須走立法程序。憲法第 1 條第 9 項另限制人身保護令的停止。"
+    },
+    "courts": {
+      "option": "executive",
+      "articles": "第 2 條第 2 項；第 3 條第 1 項；28 U.S.C. §1",
+      "says": "聯邦法官由總統提名並經參議院同意後任命，品行良好即可續任，最高法院人數由法律定。",
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "fit": "partial",
+      "simplified": "選項沒有參議院同意這一關。席次（現行九人）由法律決定，國會可立法變更。"
+    },
+    "party_ban": {
+      "option": "none",
+      "articles": "憲法未規定政黨解散；第 1 修正案；Communist Control Act，50 U.S.C. §842",
+      "says": "憲法保障言論與集會，沒有解散政黨的程序；另有一項法律剝奪特定政黨的法律權利。",
+      "url": "https://www.law.cornell.edu/uscode/text/50/842",
+      "fit": "partial",
+      "simplified": "50 U.S.C. §842 宣告共產黨在特定條件下不享有法人般的權利，與解散不同；本次查到的頁面沒有說明它目前的實際效力與合憲性。"
+    },
+    "amend": {
+      "option": "two_thirds",
+      "articles": "第 5 條",
+      "says": "修正案可由兩院各三分之二提出，或由州請求召開會議提出，再經四分之三的州批准。",
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "fit": "partial",
+      "simplified": "選項只有國會三分之二，少了四分之三州批准，實際門檻高很多；州請求召開制憲會議的途徑也沒有模擬。"
+    },
+    "entrench": {
+      "option": "none",
+      "articles": "第 5 條",
+      "says": "沒有保護民主原則的不可修改清單，但任何州未經同意不得失去參議院的平等表決權。",
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "fit": "partial",
+      "simplified": "第 5 條對參議院平等表決權的保護沒有納入。"
+    },
+    "military": {
+      "option": "civilian",
+      "articles": "第 1 條第 8 項；第 2 條第 2 項",
+      "says": "民選總統為三軍統帥，宣戰與軍費由國會掌握，陸軍撥款一次不得超過兩年。",
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "fit": "close",
+      "simplified": "總統與國會在用兵權限上的分界沒有模擬。"
+    },
+    "regions": {
+      "option": "federal",
+      "articles": "第 4 條；第 10 修正案",
+      "says": "各州有自己的政府，未授予聯邦也未禁止各州行使的權力，保留給各州或人民。",
+      "url": "https://www.archives.gov/founding-docs/bill-of-rights-transcript",
+      "fit": "close",
+      "simplified": "聯邦法律優先（第 6 條）與聯邦對各州的保證義務沒有分開處理。"
+    }
+  },
+  "unmodeled": [
+    "修憲須經四分之三的州批准",
+    "選舉人團與沒有人過半時由國會決定的程序",
+    "參議院對任命與條約的同意權",
+    "法院違憲審查的形成與範圍",
+    "權利法案與其他修正案所保障的個人權利",
+    "副總統與總統繼任、失能接替（第 25 修正案）"
+  ],
+  "disclaimer": "本預設把兩百多年的條文、法律與慣例壓成 14 個遊戲選項，不是法律意見。"
+}

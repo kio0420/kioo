@@ -1,0 +1,138 @@
+{
+  "id": "roc_1947",
+  "name": "中華民國憲法與增修條文",
+  "year": 1947,
+  "version": "1947 年施行的憲法加 2005 年 6 月 10 日修正的增修條文（現行版），只處理政府體制",
+  "look": "直選總統任命行政院長，行政院向立法院負責，倒閣與解散相互連動。",
+  "sources": [
+    { "name": "全國法規資料庫：中華民國憲法", "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001", "language": "zh-Hant", "accessed": "2026-12-31" },
+    { "name": "全國法規資料庫：中華民國憲法增修條文", "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002", "language": "zh-Hant", "accessed": "2026-12-31" },
+    { "name": "全國法規資料庫：憲法訴訟法", "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030159", "language": "zh-Hant", "accessed": "2026-12-31" },
+    { "name": "全國法規資料庫：國防法", "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=F0010030", "language": "zh-Hant", "accessed": "2026-12-31" },
+    { "name": "維基文庫：司法院釋字第 499 號解釋（非官方轉載）", "url": "https://zh.wikisource.org/wiki/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%87%8B%E5%AD%97%E7%AC%AC499%E8%99%9F%E8%A7%A3%E9%87%8B", "language": "zh-Hant", "accessed": "2026-12-31" }
+  ],
+  "context": { "division": 1, "army": 0, "economy": 0, "old_guard": 1 },
+  "context_note": "這是遊戲設定：以現行增修條文的時代為背景，設定為社會有明顯分歧、軍隊不介入政治、經濟穩定、舊勢力還有一些影響力。數值不是實證測量，也不評論任何政黨或現實事件。",
+  "fields": {
+    "system": {
+      "option": "semi_presidential",
+      "articles": "憲法第 53 條；增修條文第 2、3 條",
+      "says": "直選總統自行任命行政院長，不需立法院同意；行政院對立法院負責。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+      "fit": "partial",
+      "simplified": "行政部門有總統與行政院長兩人，遊戲的首長指總統；行政院為憲法上最高行政機關。政體歸類有爭議（雙首長制、半總統制或偏總統主導等）。憲法第 55、57 條已停止適用。總統沒有一般否決權，覆議由行政院經總統核可提出。"
+    },
+    "electoral": {
+      "option": "mixed",
+      "articles": "增修條文第 4 條第 1、2 項",
+      "says": "立委一百一十三席，含區域七十三席、原住民六席，全國不分區與僑居國外三十四席。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+      "fit": "close",
+      "simplified": "區域與比例兩種席次分開計算；原住民席次與不分區名單的性別比例下限沒有模擬。"
+    },
+    "threshold": {
+      "option": "five",
+      "articles": "增修條文第 4 條第 2 項",
+      "says": "不分區與僑居國外席次，只分配給政黨票得票率達百分之五以上的政黨。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+      "fit": "close",
+      "simplified": null
+    },
+    "chamber": {
+      "option": "one",
+      "articles": "憲法第 62、63 條；增修條文第 1、4 條",
+      "says": "立法院是唯一的國會，審議法律與預算等案；國民大會的相關條文已停止適用。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001",
+      "fit": "close",
+      "simplified": "憲法第 25 至 34 條依增修條文第 1 條停止適用。監察院不是第二院。"
+    },
+    "noconf": {
+      "option": "simple",
+      "articles": "增修條文第 3 條第 2 項第 3 款",
+      "says": "立法院全體三分之一連署、二分之一以上贊成即通過不信任案，行政院長須辭職。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+      "fit": "close",
+      "simplified": "繼任院長仍由總統任命，不需立法院同意；否決不信任案後一年內不得對同一院長再提。取代憲法第 57 條的舊機制。"
+    },
+    "dissolve": {
+      "option": "limited",
+      "articles": "增修條文第 2 條第 5 項、第 3 條第 2 項第 3 款",
+      "says": "不信任案通過後十日內，總統諮詢立法院長後可宣告解散；戒嚴或緊急命令期間不可。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+      "fit": "partial",
+      "simplified": "只有倒閣通過這一個條件，預算僵局不能解散；選項的條件範圍較寬。解散令不需行政院長副署。"
+    },
+    "term": {
+      "option": "two",
+      "articles": "增修條文第 2 條第 6 項",
+      "says": "總統任期四年，連選得連任一次；行政院長沒有憲法規定的任期上限。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+      "fit": "close",
+      "simplified": "取代憲法第 47 條的任期規定。"
+    },
+    "emergency": {
+      "option": "assembly",
+      "articles": "增修條文第 2 條第 3 項、第 4 條第 6 項；憲法第 39 條",
+      "says": "總統經行政院會議決議發布緊急命令，十日內交立法院追認，不同意即失效。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+      "fit": "partial",
+      "simplified": "是事後追認，沒有每三個月重新同意。立法院解散後發布者，立院須自行集會追認。憲法第 43 條的限制不再適用；戒嚴另依第 39 條。"
+    },
+    "courts": {
+      "option": "executive",
+      "articles": "增修條文第 5 條第 1、2 項；憲法第 80、81 條",
+      "says": "十五名大法官由總統提名、立法院同意任命，任期八年不得連任，院長副院長另有規定。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+      "fit": "partial",
+      "simplified": "選項沒有立法院同意。大法官任命已取代憲法第 79 條的監察院同意；一般法官為終身職，不由此程序產生。"
+    },
+    "party_ban": {
+      "option": "court",
+      "articles": "增修條文第 5 條第 4、5 項；憲法訴訟法第 77 至 81 條",
+      "says": "危害國家存在或自由民主憲政秩序的政黨，由主管機關聲請，憲法法庭審理判決解散。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030159",
+      "fit": "close",
+      "simplified": "解散判決須大法官現有總額三分之二以上同意（第 80 條）。"
+    },
+    "amend": {
+      "option": "referendum",
+      "articles": "增修條文第 12 條、第 1 條第 1 項",
+      "says": "立院四分之一提議、四分之三出席及出席四分之三通過，公告半年後公民投票複決。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+      "fit": "partial",
+      "simplified": "實際門檻遠高於國會過半，公投須有效同意票超過選舉人總額半數。取代憲法第 174 條。"
+    },
+    "entrench": {
+      "option": "democracy",
+      "articles": "憲法與增修條文未明定；司法院釋字第 499 號解釋",
+      "says": "條文沒有不可修改清單；大法官解釋認為修憲不得破壞自由民主憲政秩序的基本原則。",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%87%8B%E5%AD%97%E7%AC%AC499%E8%99%9F%E8%A7%A3%E9%87%8B",
+      "fit": "partial",
+      "simplified": "界限來自大法官解釋而非明文，範圍要靠個案解釋；修憲界限在學理上也可能有不同看法。"
+    },
+    "military": {
+      "option": "civilian",
+      "articles": "憲法第 36、138、139、140 條；國防法第 8、12 條",
+      "says": "總統統率軍隊，經文官國防部長下達指揮；軍隊須超出黨派，不得作政爭工具。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=F0010030",
+      "fit": "close",
+      "simplified": "總統與行政院對國防事務的分工、立法院的預算監督沒有分開模擬。"
+    },
+    "regions": {
+      "option": "devolved",
+      "articles": "憲法第 107 至 111 條；增修條文第 9 條",
+      "says": "縣設民選議會與縣長；省不再是自治層級，省政府委員由中央任命，承行政院之命。",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+      "fit": "partial",
+      "simplified": "本文的中央、省、縣分權有部分依增修第 9 條不受限制（第 108 條第 1 項第 1 款、第 109、112 至 115、122 條），地方制度改以法律定之。直轄市等現行地方制度法內容沒有查核。"
+    }
+  },
+  "unmodeled": [
+    "監察院的彈劾、糾舉與審計權",
+    "考試院掌理考試與公務人事",
+    "立法院對總統、副總統的罷免提案與彈劾",
+    "行政院的覆議程序",
+    "行政院長副署制度與國家安全會議"
+  ],
+  "disclaimer": "本預設只處理政府體制，把憲法、增修條文與相關法律壓成 14 個遊戲選項，不是法律意見。"
+}

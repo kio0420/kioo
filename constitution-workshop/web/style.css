@@ -28,12 +28,27 @@ button:hover:not(:disabled) { background: var(--soft); }
 button.primary:hover:not(:disabled) { background: #333; }
 button:disabled { border-style: dashed; border-color: #767676; background: var(--soft); color: var(--muted); cursor: default; }
 
-.context { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin: 0; border-top: 1px solid var(--line); }
-.context div { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); }
-.context dt { font-size: 13px; color: var(--muted); }
-.context dd { margin: 0; }
-.context b { display: block; font-family: var(--serif); font-size: 19px; }
-.context span { font-size: 13px; color: var(--muted); }
+.context { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; border-top: 1px solid var(--line); }
+.context label { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.context span { display: block; font-size: 13px; color: var(--muted); }
+select, input[type='text'] { font: inherit; width: 100%; min-height: 44px; padding: 6px 8px; border: 2px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); }
+.context select { font-family: var(--serif); font-weight: 700; }
+.preset { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.preset > label > span { display: block; font-weight: 700; }
+.preset > label { display: block; max-width: 480px; }
+.preset details { margin-top: 8px; }
+.origin { border: 1px solid var(--ink); padding: 8px 10px; margin: 8px 0; font-size: 14px; }
+a.out { display: inline-block; padding: 10px 0; min-height: 44px; min-width: 44px; }
+.forced { border: 2px dashed var(--bad); padding: 8px 10px; }
+.seats { list-style: none; padding: 0 0 8px; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; text-align: center; border-bottom: 4px solid var(--ink); }
+.seats b, .seats small { display: block; line-height: 1.35; font-size: 13px; }
+.chair { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 3; }
+.seats .refuses .chair { transform: rotate(90deg); stroke: var(--bad); }
+.seats .refuses small { color: var(--bad); }
+.tour { border: 2px solid var(--ink); padding: 8px 12px; margin: 12px 0 0; }
+.tour h2 { margin: 0; border: 0; font-size: 21px; padding: 0; }
+header .row { margin-bottom: 0; }
+.use { margin: 4px 0; font-size: 14px; }
 
 .desk, .cols { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
 .fieldnav { list-style: none; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
@@ -65,9 +80,10 @@ input[type='radio'], input[type='checkbox'] { width: 22px; height: 22px; margin:
 .signbar { position: sticky; bottom: 0; background: var(--paper); border-top: 2px solid var(--ink); padding: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; z-index: 2; }
 .signbar p { margin: 0 auto 0 0; line-height: 1.3; }
 .signbar small { display: block; }
+.signbar .check { flex-basis: 100%; min-height: 44px; font-size: 14px; }
 .signbar button, .signbar .button { padding: 8px 12px; }
 #factions { scroll-margin-top: 12px; }
-input, button, .button, summary { scroll-margin-bottom: 120px; }
+input, button, .button, summary { scroll-margin-bottom: 160px; }
 
 figure { margin: 0; }
 figcaption { font-size: 14px; color: var(--muted); }
@@ -123,7 +139,7 @@ footer { border-top: 6px double var(--ink); margin-top: 48px; padding-top: 12px;
 @media (min-width: 900px) {
   .desk { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
   .desk .table { position: sticky; top: 8px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; padding: 4px; }
-  .desk .table h3 { margin-top: 0; }
+  .desk .table h3:first-child { margin-top: 0; }
   .fieldnav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .context { grid-template-columns: repeat(4, 1fr); }

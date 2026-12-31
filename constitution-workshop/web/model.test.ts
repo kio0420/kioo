@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { contextOf, decodeHash, DEFAULT, encodeHash, greyList, judgeAll, POWERS, UI_FIELDS } from './model.ts';
+import { AXES, contextOf, DEALS, decodeHash, DEFAULT, encodeHash, greyList, judgeAll, POWERS, randomConstitution, setupOf, UI_FIELDS } from './model.ts';
+import { die } from '../core/rng.ts';
 import type { Draft } from './model.ts';
 import type { Content } from '../core/types.ts';
 
@@ -14,13 +15,45 @@ const content = {
 const factions = read('factions');
 
 test('網址來回一樣', () => {
-  const d: Draft = { seed: 42, constitution: { ...DEFAULT, emergency: 'executive_alone' }, deals: ['amnesty'], vague: ['courts'] };
-  assert.deepEqual(decodeHash(content, encodeHash(content, d), 1), d);
+  const ids = ['weimar_1919', 'us'];
+  // 固定的亂數，失敗時重跑得到同一組
+  let n = 0;
+  const pick = (sides: number) => die(7, 'hash', 0, `${n++}`, sides) - 1;
+  const some = <T>(from: readonly T[]) => {
+    const left = [...from];
+    return Array.from({ length: pick(3) }, () => left.splice(pick(left.length), 1)[0]);
+  };
+  for (let i = 0; i < 200; i++) {
+    const d: Draft = {
+      seed: 1 + pick(999_999_999),
+      constitution: randomConstitution(content, () => pick(1000) / 1000),
+      deals: some(DEALS),
+      vague: some(UI_FIELDS),
+      context: pick(2) ? Object.fromEntries(AXES.map((a) => [a, pick(3)])) as Draft['context'] : null,
+      preset: pick(2) ? ids[pick(2)] : null,
+      forced: pick(2) === 1,
+    };
+    assert.deepEqual(decodeHash(content, encodeHash(content, d), 1, ids), d);
+  }
+});
+
+test('舊格式的網址仍能讀', () => {
+  assert.deepEqual(decodeHash(content, '#s=12345&c=00000000000000&d=amnesty&v=courts', 1), {
+    seed: 12345,
+    constitution: Object.fromEntries(UI_FIELDS.map((f) => [f, content.clauses[f].options[0].option])),
+    deals: ['amnesty'], vague: ['courts'], context: null, preset: null, forced: false,
+  });
+});
+
+test('自己選的國情會蓋過種子', () => {
+  const d = decodeHash(content, '#s=5&x=2102', 1);
+  assert.deepEqual(setupOf(d).context, { division: 2, army: 1, economy: 0, old_guard: 2 });
+  assert.deepEqual(setupOf({ ...d, context: null }).context, contextOf(5));
 });
 
 test('不合法的網址用預設', () => {
-  for (const hash of ['#s=-1&c=99999999999999&d=__proto__&v=constructor', '#s=1e9&c=abc', '#<img>']) {
-    assert.deepEqual(decodeHash(content, hash, 7), { seed: 7, constitution: DEFAULT, deals: [], vague: [] });
+  for (const hash of ['#s=-1&c=99999999999999&d=__proto__&v=constructor', '#s=1e9&c=abc', '#<img>', '#x=3333&p=__proto__&f=true', '#x=00000&p=nope&f=2', '#%E0%A4%A', '#s=&c=&x=&p=&f=']) {
+    assert.deepEqual(decodeHash(content, hash, 7, ['us']), { seed: 7, constitution: DEFAULT, deals: [], vague: [], context: null, preset: null, forced: false }, hash);
   }
   assert.equal(decodeHash(content, '#d=amnesty,amnesty,rights_list,winner_bonus', 7).deals.length, 2);
 });

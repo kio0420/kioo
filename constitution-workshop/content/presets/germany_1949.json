@@ -1,0 +1,137 @@
+{
+  "id": "germany_1949",
+  "name": "德國基本法（1949，現行版）",
+  "year": 1949,
+  "version": "查閱日（2026-12-31）的現行條文，含 2024 年聯邦憲法法院條款修正；選舉法含 2023 年改革與 2024 年判決的過渡規定",
+  "look": "倒閣必須同時選出繼任總理，違憲政黨由聯邦憲法法院認定。",
+  "sources": [
+    { "name": "Grundgesetz 各條（dejure.org，非官方彙編）", "url": "https://dejure.org/gesetze/GG/67.html", "language": "de", "accessed": "2026-12-31" },
+    { "name": "Bundeswahlgesetz 第1條（buzer.de，非官方彙編）", "url": "https://www.buzer.de/s1.htm?a=1&g=BWahlG&dorg=1", "language": "de", "accessed": "2026-12-31" },
+    { "name": "聯邦憲法法院新聞稿 bvg24-064（2024 選舉法判決）", "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2024/bvg24-064.html", "language": "de", "accessed": "2026-12-31" },
+    { "name": "Bundesverfassungsgerichtsgesetz 第6、7條（dejure.org）", "url": "https://dejure.org/gesetze/BVerfGG/6.html", "language": "de", "accessed": "2026-12-31" }
+  ],
+  "context": { "division": 1, "army": 0, "economy": 2, "old_guard": 1 },
+  "context_note": "這是遊戲設定，以 1949 年起步時為想像：假定社會有分歧但未到嚴重對立、沒有可干政的本國軍隊、戰後經濟脆弱、舊勢力還有一些影響力。",
+  "fields": {
+    "system": {
+      "option": "parliamentary",
+      "articles": "第63、65、67條",
+      "says": "聯邦總理由聯邦議院選出，決定施政方針並向國會負責；聯邦總統主要執行形式與備位職能。",
+      "url": "https://dejure.org/gesetze/GG/63.html",
+      "fit": "close",
+      "simplified": "首長指聯邦總理。總理選舉多輪失敗時總統有裁量，模型未處理。"
+    },
+    "electoral": {
+      "option": "pr",
+      "articles": "憲法未規定制度（第38條授權法律）；聯邦選舉法（BWahlG）第1條",
+      "says": "基本法只定選舉原則；現行法律讓每人投兩票，各黨席次依第二票比例分配，選區勝者優先入席。",
+      "url": "https://www.buzer.de/s1.htm?a=1&g=BWahlG&dorg=1",
+      "fit": "partial",
+      "simplified": "保留選區候選人，常被稱為混合或個人化比例代表；因政黨總席次按比例決定，模型歸為比例代表。2023年改革前的制度另有不同。"
+    },
+    "threshold": {
+      "option": "five",
+      "articles": "憲法未規定；聯邦選舉法（BWahlG）第4條第2項",
+      "says": "第二票未達百分之五的政黨原則上不分席次；依二〇二四年判決，贏得三個以上選區者暫時仍可分配。",
+      "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2024/bvg24-064.html",
+      "fit": "partial",
+      "simplified": "聯邦憲法法院認定現行形式的門檻違憲，但在立法者修法前附條件適用；三選區例外未納入模型。本欄只看現行規定。"
+    },
+    "chamber": {
+      "option": "two",
+      "articles": "第50、51、77條",
+      "says": "法律由聯邦議院通過，各邦政府組成的聯邦參議院參與；部分法律須其同意，其他只能提出可推翻的異議。",
+      "url": "https://dejure.org/gesetze/GG/77.html",
+      "fit": "partial",
+      "simplified": "聯邦參議院由邦政府成員組成、非民選；並非所有法律都需其同意，與模型兩院一律要上院同意不同。"
+    },
+    "noconf": {
+      "option": "constructive",
+      "articles": "第67條",
+      "says": "聯邦議院要以全體過半數選出繼任者，才能讓總理下台，提案與投票之間須相隔四十八小時。",
+      "url": "https://dejure.org/gesetze/GG/67.html",
+      "fit": "close",
+      "simplified": null
+    },
+    "dissolve": {
+      "option": "limited",
+      "articles": "第63條第4項、第68條",
+      "says": "僅在總理選不出過半人選，或總理的信任案未過時，總統才可解散國會，後者須由總理提議。",
+      "url": "https://dejure.org/gesetze/GG/68.html",
+      "fit": "close",
+      "simplified": "解散決定權在總統裁量；總理可否為改選而使信任案不過，曾由聯邦憲法法院審理。"
+    },
+    "term": {
+      "option": "unlimited",
+      "articles": "第39、54、63、69條",
+      "says": "總理任期隨新國會開議而結束，可再次當選，沒有次數限制；聯邦總統五年一任，只能連任一次。",
+      "url": "https://dejure.org/gesetze/GG/69.html",
+      "fit": "close",
+      "simplified": "本欄看總理；總統的連任限制未納入。"
+    },
+    "emergency": {
+      "option": "assembly",
+      "articles": "第81、115a、115l條",
+      "says": "防衛狀態原則上由聯邦議院以加重多數認定，並經聯邦參議院同意；國會經參議院同意可隨時宣告結束。",
+      "url": "https://dejure.org/gesetze/GG/115a.html",
+      "fit": "partial",
+      "simplified": "沒有固定三個月重新同意的期限；遇急迫情況可由聯合委員會代行或自動視為認定。緊張狀態、內部緊急與立法緊急狀態各有另外規定。"
+    },
+    "courts": {
+      "option": "commission",
+      "articles": "第93條第2項；聯邦憲法法院法（BVerfGG）第6、7條",
+      "says": "憲法法院兩庭各八人，半數由聯邦議院、半數由聯邦參議院選出；法律要求三分之二多數。",
+      "url": "https://dejure.org/gesetze/GG/93.html",
+      "fit": "partial",
+      "simplified": "實際由兩院以高門檻選舉，並非由一個跨黨委員會決定人選；聯邦議院另有十二人的提名委員會。此處僅指憲法法院。"
+    },
+    "party_ban": {
+      "option": "court",
+      "articles": "第21條第2至4項",
+      "says": "目標或黨員行為意圖破壞自由民主基本秩序的政黨屬違憲，是否違憲由聯邦憲法法院裁定。",
+      "url": "https://dejure.org/gesetze/GG/21.html",
+      "fit": "close",
+      "simplified": "同條另有僅排除國家補助的程序，模型未處理。"
+    },
+    "amend": {
+      "option": "two_thirds",
+      "articles": "第79條第1、2項",
+      "says": "修憲必須以法律明文修改條文，取得聯邦議院全體三分之二，以及聯邦參議院表決票三分之二。",
+      "url": "https://dejure.org/gesetze/GG/79.html",
+      "fit": "close",
+      "simplified": null
+    },
+    "entrench": {
+      "option": "democracy",
+      "articles": "第79條第3項（連同第1、20條）",
+      "says": "聯邦分邦結構、各邦參與立法，以及人性尊嚴與民主法治等基本原則，不得以修憲更動。",
+      "url": "https://dejure.org/gesetze/GG/79.html",
+      "fit": "partial",
+      "simplified": "保護範圍除民主原則外還包括聯邦制與人性尊嚴，但又不及模型的「範圍很廣」。界限如何認定靠法院解釋。"
+    },
+    "military": {
+      "option": "civilian",
+      "articles": "第65a、87a、115b條",
+      "says": "平時軍隊指揮權屬國防部長，防衛狀態時移給總理；軍力與組織大綱要列在預算，受國會審議。",
+      "url": "https://dejure.org/gesetze/GG/65a.html",
+      "fit": "close",
+      "simplified": "本欄採現行版條文。國會的軍事監督機制未建模。"
+    },
+    "regions": {
+      "option": "federal",
+      "articles": "第20條第1項、第30、37、50、79條第3項",
+      "says": "德國是聯邦國家，除另有規定外國家權限歸各邦，各邦參與中央立法，分邦結構受永久條款保護。",
+      "url": "https://dejure.org/gesetze/GG/30.html",
+      "fit": "close",
+      "simplified": "聯邦政府經參議院同意可對不履行義務的邦行使強制（第37條）；模型的聯邦不允許中央停權。"
+    }
+  },
+  "unmodeled": [
+    "聯邦參議院由各邦政府組成，並非民選的第二院（第50、51條）",
+    "基本權利保障、憲法訴願與抽象規範審查（第94條）",
+    "立法緊急狀態可在國會拒絕時經參議院同意通過法案（第81條）",
+    "各邦執行聯邦法律與財政分配的聯邦制細節",
+    "對抗廢除憲政秩序者的抵抗權（第20條第4項）"
+  ],
+  "disclaimer": "這是為遊戲而做的簡化對應，不是法律解釋；現行版條文與 1949 年原始版本有差異。"
+}

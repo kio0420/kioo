@@ -47,6 +47,7 @@ export interface Norms {
 }
 export interface ClauseOption extends Norms {
   option: string;
+  name?: string;
   limits: { max_months: number | null };
   traits: { specificity: number };
   source_ids: string[];
@@ -63,7 +64,7 @@ export interface Content {
     conditions: Record<string, { name: string; body: string | null }>;
   };
   baseline: Norms & { specificity: number };
-  clauses: Record<Field, { options: ClauseOption[] }>;
+  clauses: Record<Field, { name?: string; options: ClauseOption[] }>;
   factions: {
     required: number;
     max_deals: number;
@@ -78,6 +79,8 @@ export interface Content {
     bloc_harm: number;
     public_clarity: number;
     negotiate_max: number;
+    /** 規則書裡的關鍵數字，T16 逐一上下調整。鍵名說明見 docs/SENSITIVITY.md */
+    tuning: Record<'signed_loyalty' | 'refused_loyalty' | 'court_base' | 'court_own' | 'court_captured' | 'court_rival' | 'coordination_base' | 'willing' | 'violation_quality' | 'seized_precedent' | 'held_precedent' | 'quality_recovery' | 'governance_recovery' | 'aligned_governance' | 'pressure_time' | 'pressure_unsolved' | 'pressure_seized' | 'patch_need' | 'patch_relief' | 'replace_threshold' | 'replace_signed_harm' | 'replace_refused_gain' | 'replace_quality_divisor', number>;
     harm: Record<string, Partial<Record<Actor, number>>>;
     groups: Record<string, string>;
   };

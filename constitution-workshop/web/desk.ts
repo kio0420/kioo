@@ -1,10 +1,10 @@
-// 國情與編輯桌：14 欄一次看一欄，加上模糊條文、交換條件、五派反應。
+// 國情與編輯桌：14 欄一次看一欄，加上預設憲法、模糊條文、交換條件、簽字桌。
 import { signatures } from '../core/convention.ts';
-import { content, text } from './data.ts';
-import { AXES, contextOf, DEALS, DEFAULT, MAX, randomConstitution, setupOf, UI_FIELDS } from './model.ts';
+import { content, presets, text } from './data.ts';
+import { AXES, DEALS, DEFAULT, encodeHash, MAX, randomConstitution, setupOf, UI_FIELDS } from './model.ts';
 import type { Draft } from './model.ts';
-import { fieldName, fieldNo, h, optionOf } from './ui.ts';
-import type { Deal, Signature } from '../core/api.ts';
+import { fieldName, fieldNo, h, optionOf, s } from './ui.ts';
+import type { Deal, Preset, Signature } from '../core/api.ts';
 import type { Field } from '../core/types.ts';
 
 export interface DeskActions {
@@ -14,15 +14,99 @@ export interface DeskActions {
   start(): void;
 }
 
-export function contextSection(draft: Draft, reroll: () => void) {
-  const context = contextOf(draft.seed);
+const FIT = { close: '很接近', partial: '部分', poor: '勉強' } as const;
+const link = (url: string, label: string) => h('a', { class: 'out', href: url, rel: 'noreferrer' }, label);
+const presetOf = (draft: Draft) => presets.find((p) => p.id === draft.preset);
+
+export function contextSection(draft: Draft, update: DeskActions['update'], reroll: () => void) {
+  const context = setupOf(draft).context;
+  const preset = presetOf(draft);
   return h('section', { id: 'context', 'aria-labelledby': 'context-h' },
     h('h2', { id: 'context-h' }, '1　國情'),
-    h('dl', { class: 'context' }, ...AXES.map((a) => {
+    h('div', { class: 'context' }, ...AXES.map((a) => {
       const axis = text.contexts.axes[a];
-      return h('div', {}, h('dt', {}, axis.name), h('dd', {}, h('b', {}, axis.levels[context[a]]), h('span', {}, `第 ${context[a] + 1} 級／共 3 級`)));
+      return h('label', {}, h('span', {}, axis.name),
+        h('select', { id: `axis-${a}`, onchange: (e: Event) => update({ context: { ...context, [a]: Number((e.target as HTMLSelectElement).value) as 0 | 1 | 2 } }) },
+          ...axis.levels.map((level, i) => h('option', { value: i, selected: i === context[a] }, `${level}（${i + 1}／3）`))));
     })),
-    h('div', { class: 'row' }, h('button', { type: 'button', id: 'reroll', onclick: reroll }, '重抽'), h('p', { class: 'note' }, `種子 ${draft.seed}。把網址傳給別人，就是同一局。`)));
+    h('div', { class: 'row' },
+      h('button', { type: 'button', id: 'reroll', onclick: reroll }, '重抽'),
+      preset && h('button', { type: 'button', id: 'preset-context', onclick: () => update({ context: { ...preset.context } }) }, '用這部憲法當時的國情'),
+      h('p', { class: 'note' }, `${draft.context ? '國情是你選的' : '國情是抽出來的'}，種子 ${draft.seed}。`)),
+    preset && h('p', { class: 'note' }, `${preset.name}當時的國情設定：${preset.context_note}`));
+}
+
+function presetPicker(draft: Draft, act: DeskActions, signed: number) {
+  const preset = presetOf(draft);
+  const choose = (e: Event) => {
+    const p = presets.find((x) => x.id === (e.target as HTMLSelectElement).value);
+    if (!p) return act.update({ preset: null });
+    const constitution = Object.fromEntries(UI_FIELDS.map((f) => [f, p.fields[f].option])) as Draft['constitution'];
+    act.update({ preset: p.id, constitution, deals: [], vague: [], forced: false });
+  };
+  return h('div', { class: 'preset' },
+    h('label', {}, h('span', {}, '從真實憲法開始'),
+      h('select', { id: 'preset', onchange: choose },
+        h('option', { value: '' }, '不用，自己寫'),
+        ...presets.map((p) => h('option', { value: p.id, selected: p.id === draft.preset }, `${p.name}（${p.year}）`)))),
+    preset && presetNotes(preset, signed));
+}
+
+function presetNotes(p: Preset, signed: number) {
+  return h('div', { id: 'preset-notes' },
+    h('p', {}, h('b', {}, p.look)),
+    h('p', { class: 'note' }, `採用版本：${p.version}`),
+    h('p', { class: 'note' }, p.disclaimer),
+    h('p', { class: 'note' }, '這不是歷史重演。五派是虛構的，模型算出的壽命和真實歷史差很多，不能用來評價這部憲法。'),
+    signed < text.factions.required && h('p', {}, `現在只有 ${signed} 派肯簽。可以用交換條件或模糊條文湊，或在下面勾「假設已經通過」。`),
+    h('details', { id: 'unmodeled' }, h('summary', {}, `模型沒有處理（${p.unmodeled.length}）`), h('ul', {}, ...p.unmodeled.map((x) => h('li', {}, x)))),
+    h('details', { id: 'sources' }, h('summary', {}, `資料來源（${p.sources.length}）`),
+      h('ul', {}, ...p.sources.map((x) => h('li', {}, link(x.url, x.name), `（${x.language}，查閱日 ${x.accessed}）`)))));
+}
+
+/** 目前這一條在原憲法裡是什麼 */
+function presetField(draft: Draft, field: Field) {
+  const preset = presetOf(draft);
+  if (!preset) return null;
+  const f = preset.fields[field];
+  return h('div', { class: 'origin', id: 'origin' },
+    h('h3', {}, `${preset.name}怎麼寫`),
+    draft.constitution[field] !== f.option && h('p', {}, h('b', {}, `已改，原憲法是「${optionOf(field, f.option).name}」`)),
+    h('p', {}, `條號：${f.articles}`),
+    h('p', {}, f.says),
+    h('p', {}, `和原條文的對應程度：${FIT[f.fit]}`),
+    f.simplified && h('p', {}, `簡化掉：${f.simplified}`),
+    link(f.url, '看原文'));
+}
+
+/** 只有連結框與提示，不重畫整頁 */
+function shareRow(draft: Draft) {
+  const status = h('p', { class: 'note', role: 'status' });
+  const slot = h('div', { class: 'share' });
+  const copy = async () => {
+    const url = new URL(encodeHash(content, draft), location.href).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      slot.replaceChildren();
+      status.textContent = '已複製。打開這個連結就是同一局。';
+    } catch {
+      const box = h('input', { type: 'text', id: 'share-url', readonly: true, value: url, 'aria-label': '分享連結' });
+      slot.replaceChildren(box);
+      status.textContent = '沒辦法自動複製。請選取下面的連結自己複製。';
+      box.focus();
+      box.select();
+    }
+  };
+  return h('div', {}, h('div', { class: 'row' }, h('button', { type: 'button', id: 'share', onclick: copy }, '複製分享連結'), status), slot);
+}
+
+/** 簽字桌：拒簽的椅子翻倒 */
+function seats(sigs: Signature[]) {
+  return h('ul', { class: 'seats', 'aria-label': '簽字桌' }, ...sigs.map((sig) =>
+    h('li', { class: sig.signs ? 'signs' : 'refuses' },
+      s('svg', { viewBox: '0 0 40 40', class: 'chair', 'aria-hidden': 'true' }, s('path', { d: 'M12 4V36M12 8H18M12 22H30M29 22V36' })),
+      h('b', {}, text.factions.factions[sig.faction].name),
+      h('small', {}, sig.signs ? '簽字' : '拒簽，椅子翻倒'))));
 }
 
 function dealEffect(d: Deal) {
@@ -55,21 +139,24 @@ export function deskSection(draft: Draft, act: DeskActions) {
   const sigs = signatures(content, setupOf(draft));
   const signed = sigs.filter((x) => x.signs).length;
   const need = text.factions.required;
+  const preset = presetOf(draft);
+  const forced = draft.forced && signed < need;
 
   const nav = h('ol', { class: 'fieldnav', 'aria-label': '十四條' }, ...UI_FIELDS.map((f) =>
     h('li', {}, h('button', { type: 'button', id: `nav-${f}`, 'aria-current': f === field ? 'true' : undefined, onclick: () => act.show(f) },
-      h('small', {}, `${fieldNo(f)} ${fieldName(f)}${draft.vague.includes(f) ? '（模糊）' : ''}`),
+      h('small', {}, `${fieldNo(f)} ${fieldName(f)}${draft.vague.includes(f) ? '（模糊）' : ''}${preset && preset.fields[f].option !== draft.constitution[f] ? '（已改）' : ''}`),
       h('span', {}, optionOf(f, draft.constitution[f]).name)))));
 
   const editor = h('fieldset', { class: 'clause' },
     h('legend', {}, `第 ${at + 1} 條　${meta.name}`),
     h('p', {}, meta.question),
+    presetField(draft, field),
     ...meta.options.map((o) => {
       const on = draft.constitution[field] === o.option;
       return h('div', { class: on ? 'option on' : 'option' },
         h('label', {},
           h('input', { type: 'radio', name: 'option', id: `opt-${o.option}`, value: o.option, checked: on, onchange: () => act.update({ constitution: { ...draft.constitution, [field]: o.option } }) }),
-          h('span', {}, o.name)),
+          h('span', {}, o.name, preset?.fields[field].option === o.option ? '（原憲法）' : '')),
         on && h('dl', { class: 'terms' },
           h('dt', {}, '好處'), h('dd', {}, o.benefit),
           h('dt', {}, '代價'), h('dd', {}, o.cost),
@@ -103,14 +190,19 @@ export function deskSection(draft: Draft, act: DeskActions) {
 
   return h('section', { id: 'desk', 'aria-labelledby': 'desk-h' },
     h('h2', { id: 'desk-h' }, '2　編輯桌'),
+    presetPicker(draft, act, signed),
     h('div', { class: 'row' },
-      h('button', { type: 'button', id: 'default', onclick: () => act.update({ constitution: { ...DEFAULT }, vague: [], deals: [] }) }, '回預設草案'),
-      h('button', { type: 'button', id: 'random', onclick: () => act.update({ constitution: randomConstitution(content, Math.random), vague: [] }) }, '隨機')),
+      h('button', { type: 'button', id: 'default', onclick: () => act.update({ constitution: { ...DEFAULT }, vague: [], deals: [], preset: null, forced: false }) }, '回預設草案'),
+      h('button', { type: 'button', id: 'random', onclick: () => act.update({ constitution: randomConstitution(content, Math.random), vague: [], preset: null }) }, '隨機')),
+    shareRow(draft),
     h('div', { class: 'desk' },
       h('div', {}, nav, editor, deals),
-      h('div', { class: 'table', id: 'factions' }, h('h3', {}, '五派的反應'), factionTable(sigs)(draft))),
+      h('div', { class: 'table', id: 'factions' }, h('h3', {}, '簽字桌'), seats(sigs), h('h3', {}, '五派的反應'), factionTable(sigs)(draft))),
     h('div', { class: 'signbar' },
-      h('p', { role: 'status', id: 'signed' }, h('b', {}, `簽字 ${signed}／5`), h('small', {}, signed >= need ? '可以開始' : `至少要 ${need} 派`)),
+      h('p', { role: 'status', id: 'signed' }, h('b', {}, `簽字 ${signed}／5`), h('small', {}, signed >= need ? '可以開始' : forced ? '沒有談成，假設通過' : `至少要 ${need} 派`)),
       h('a', { href: '#factions', class: 'button', onclick: (e: Event) => { e.preventDefault(); document.getElementById('factions')!.scrollIntoView(); } }, '看各派'),
-      h('button', { type: 'button', id: 'start', class: 'primary', disabled: signed < need, onclick: act.start }, '開始 40 年')));
+      h('button', { type: 'button', id: 'start', class: 'primary', disabled: signed < need && !forced, onclick: act.start }, '開始 40 年'),
+      signed < need && h('label', { class: 'check' },
+        h('input', { type: 'checkbox', id: 'forced', checked: forced, onchange: () => act.update({ forced: !draft.forced }) }),
+        h('span', {}, '假設已經通過（沒簽的派照樣不服）'))));
 }

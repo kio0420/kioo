@@ -88,7 +88,23 @@ export interface Counterfactual {
   signers: number;
 }
 
-/** core/autopsy.ts：autopsy(content, setup, history, games = 200) → Autopsy */
+/** content/presets/*.json，格式見 schema/preset.schema.json */
+export interface Preset {
+  id: string;
+  name: string;
+  year: number;
+  version: string;
+  look: string;
+  sources: { name: string; url: string; language: string; accessed: string }[];
+  context: Context;
+  context_note: string;
+  fields: Record<Field, { option: string; articles: string; says: string; url: string; fit: 'close' | 'partial' | 'poor'; simplified: string | null }>;
+  /** 模型沒有處理的重要設計 */
+  unmodeled: string[];
+  disclaimer: string;
+}
+
+/** core/autopsy.ts：autopsy(content, setup, history, games = 200, onProgress?) → Autopsy；onProgress(完成的批數, 總批數) */
 export interface Autopsy {
   /** 停止適用，或最後一個壞結局；整局沒有就是 null */
   turning: { kind: 'ended' | 'bad'; quarter: number; crisis: HistoryCrisisId | null; outcome: string; entries: LogEntry[]; fields: Field[] } | null;

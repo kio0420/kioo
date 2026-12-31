@@ -1,0 +1,174 @@
+{
+  "id": "weimar_1919",
+  "name": "威瑪憲法（1919）",
+  "year": 1919,
+  "version": "1919 年 8 月公布時的條文；選舉與政黨兩欄另引 1920、1922 年的法令",
+  "look": "人民直選的總統握有緊急權力與解散權，政府同時需要國會信任。",
+  "sources": [
+    {
+      "name": "Verfassung des Deutschen Reiches（verfassungen.de）",
+      "url": "https://www.verfassungen.de/de19-33/verf19.htm",
+      "language": "de",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "Verfassung des Deutschen Reichs 1919（Wikisource）",
+      "url": "https://de.wikisource.org/wiki/Verfassung_des_Deutschen_Reichs_(1919)",
+      "language": "de",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "Reichswahlgesetz，含後續修正（verfassungen.de）",
+      "url": "https://www.verfassungen.de/de19-33/reichswahl20.htm",
+      "language": "de",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "Verordnung zum Schutze der Republik，1922-06-24（GHDI）",
+      "url": "https://germanhistorydocs.org/de/die-weimarer-republik-1918-1933/verordnung-zum-schutze-der-republik-1922.pdf",
+      "language": "de",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "Staatsgerichtshof für das Deutsche Reich（Wikipedia，次級資料）",
+      "url": "https://de.wikipedia.org/wiki/Staatsgerichtshof_f%C3%BCr_das_Deutsche_Reich",
+      "language": "de",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "修憲界限的學說整理（OpenRewi，德文維基教科書，次級資料）",
+      "url": "https://de.wikibooks.org/wiki/OpenRewi/_Staatsorganisationsrecht-Lehrbuch/_Kompetenz_und_Verfahren/_Grundgesetz%C3%A4nderung/Ewigkeitsgarantie",
+      "language": "de",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "context": {
+    "division": 2,
+    "army": 2,
+    "economy": 2,
+    "old_guard": 2
+  },
+  "context_note": "這是遊戲設定，不是史學判定：假定左右陣營嚴重對立、軍隊有介入政治的習慣、戰後經濟脆弱，帝制時代的官僚、軍官與菁英仍握有資源，所以四項都設為最高。",
+  "fields": {
+    "system": {
+      "option": "semi_presidential",
+      "articles": "第41、48、53、54條",
+      "says": "總統由全民直選，任免總理與部長；總理與部長又必須獲得國會信任，行政權分在兩端。",
+      "url": "https://de.wikisource.org/wiki/Verfassung_des_Deutschen_Reichs_(1919)",
+      "fit": "partial",
+      "simplified": "本遊戲的首長指平時主導政府的總理；總統在緊急時可成為主導者。總統另有命令須副署、可付公投等設計。「雙首長」是後來的分類用語，能否套用各家看法可能不同。"
+    },
+    "electoral": {
+      "option": "pr",
+      "articles": "第22條；帝國選舉法（Reichswahlgesetz，1920）第30至32條",
+      "says": "憲法明定國會以普遍、平等、直接、秘密投票及比例代表產生，席次算法交由選舉法，大致每六萬票一席。",
+      "url": "https://www.verfassungen.de/de19-33/verf19.htm",
+      "fit": "close",
+      "simplified": "模型不處理選區、選區聯合與全國名單的分層分配；總席次隨投票數變動。"
+    },
+    "threshold": {
+      "option": "none",
+      "articles": "憲法未規定；帝國選舉法（Reichswahlgesetz，1920）第30至32條",
+      "says": "法律沒有得票百分比門檻；但剩餘票要併入全國分配時，須在某一選區先累積到一定票數。",
+      "url": "https://www.verfassungen.de/de19-33/reichswahl20.htm",
+      "fit": "close",
+      "simplified": "選區三萬票的條件與全國名單席次上限，使極小黨仍有實際限制；模型視為沒有門檻。所引網頁含後續修正版本。"
+    },
+    "chamber": {
+      "option": "two",
+      "articles": "第20、60、63、74條",
+      "says": "除民選的帝國議會外，另有由各邦政府代表組成的帝國參議院，可對國會通過的法律提出異議。",
+      "url": "https://www.verfassungen.de/de19-33/verf19.htm",
+      "fit": "partial",
+      "simplified": "參議院非民選，異議可由國會三分之二推翻或交公投，不是對等的兩院；模型的「兩院」要求上院同意，制衡力道偏強。"
+    },
+    "noconf": {
+      "option": "simple",
+      "articles": "第54條",
+      "says": "總理和各部長都靠國會信任任職，國會以明確決議撤回信任時，該人就必須下台，不必先找好接替者。",
+      "url": "https://de.wikisource.org/wiki/Verfassung_des_Deutschen_Reichs_(1919)",
+      "fit": "close",
+      "simplified": "可對個別部長撤回信任；模型只處理整個政府。"
+    },
+    "dissolve": {
+      "option": "free",
+      "articles": "第25條、第50條",
+      "says": "總統可以解散帝國議會，限制是同一理由只能用一次，之後六十天內改選；命令仍須經政府副署。",
+      "url": "https://www.verfassungen.de/de19-33/verf19.htm",
+      "fit": "partial",
+      "simplified": "解散權在總統而非本遊戲所指的首長（總理）；「同一理由一次」與副署要求是限制，但理由如何認定空間很大，故不選有條件解散。"
+    },
+    "term": {
+      "option": "unlimited",
+      "articles": "第43、53、54條",
+      "says": "總理沒有任期次數限制，去留看總統任命與國會信任；總統一任七年，可以連選連任。",
+      "url": "https://de.wikisource.org/wiki/Verfassung_des_Deutschen_Reichs_(1919)",
+      "fit": "close",
+      "simplified": "總統可經國會三分之二提議、公投罷免，模型未處理。"
+    },
+    "emergency": {
+      "option": "executive_alone",
+      "articles": "第48條、第50條",
+      "says": "公共安全受嚴重威脅時，總統可自行採取措施、暫停部分基本權利；須告知國會，國會可要求撤銷。",
+      "url": "https://www.verfassungen.de/de19-33/verf19.htm",
+      "fit": "partial",
+      "simplified": "與選項不同之處：國會有權要求撤銷措施，且總統命令須政府副署；但發動不需事先同意，也沒寫期限。總統另有解散國會權（第25條），模型未處理兩者的互動。"
+    },
+    "courts": {
+      "option": "executive",
+      "articles": "第46、102、104、108條；國事法院法（Gesetz über den Staatsgerichtshof，1921）",
+      "says": "法官獨立，普通法院法官為終身職；總統任命帝國官員。處理憲政爭議的國事法院由法律另行組成。",
+      "url": "https://www.verfassungen.de/de19-33/verf19.htm",
+      "fit": "poor",
+      "simplified": "憲法沒有完整規定憲政法院人選。國事法院依案件類型組成，有帝國最高法院院長與職業法官，部分案件另有國會與參議院選出的陪席（依次級資料，法律原文未能取得）。「首長任命」只取任命權在行政端這一點。"
+    },
+    "party_ban": {
+      "option": "government",
+      "articles": "憲法未規定；保護共和國命令（Verordnung zum Schutze der Republik，1922 年 6 月 24 日）第1至3條",
+      "says": "一九一九年憲法沒有解散政黨的程序；一九二二年的緊急命令准許各邦主管機關禁止並解散反共和團體，可向特別法庭申訴。",
+      "url": "https://germanhistorydocs.org/de/die-weimarer-republik-1918-1933/verordnung-zum-schutze-der-republik-1922.pdf",
+      "fit": "partial",
+      "simplified": "對象是團體，不是專指政黨；由各邦機關下令、特別法庭審理申訴，介於「由政府決定」與「由法院決定」之間。這是 1922 年的做法，1919 年公布憲法時還沒有；之後另有法律取代，沒有查到原文，未列入。"
+    },
+    "amend": {
+      "option": "two_thirds",
+      "articles": "第76條",
+      "says": "修憲走立法程序，國會須三分之二議員出席且出席者三分之二贊成，參議院也要三分之二；另有公投途徑。",
+      "url": "https://www.verfassungen.de/de19-33/verf19.htm",
+      "fit": "partial",
+      "simplified": "門檻按出席人數計，不是全體議員；公投修憲須有投票權者過半贊成，模型未納入。"
+    },
+    "entrench": {
+      "option": "none",
+      "articles": "第76條（未設任何不得修改的內容）",
+      "says": "修憲條文只規定程序與人數，沒有列出任何修憲也不能更動的原則或條款。",
+      "url": "https://www.verfassungen.de/de19-33/verf19.htm",
+      "fit": "close",
+      "simplified": "修憲有沒有不成文的界限，當時就有爭議：施密特（Carl Schmitt）主張有，另一派只看程序。本欄依條文文字，不下定論。"
+    },
+    "military": {
+      "option": "executive",
+      "articles": "第47、50、79條",
+      "says": "總統是全國武裝力量的最高統帥，相關命令須由總理或主管部長副署才生效；國防屬中央事務。",
+      "url": "https://www.verfassungen.de/de19-33/verf19.htm",
+      "fit": "partial",
+      "simplified": "統帥是總統，不是本遊戲所指的首長（總理）；副署帶有文人政府控制的成分。憲法文字沒有給軍方自主權，實際自主程度不在本欄判斷。"
+    },
+    "regions": {
+      "option": "federal",
+      "articles": "第5至18條、第48條第1項、第60條",
+      "says": "各邦有自己的憲法與政府，並參與中央立法；中央法律優先於邦法，總統可強制邦履行義務。",
+      "url": "https://www.verfassungen.de/de19-33/verf19.htm",
+      "fit": "partial",
+      "simplified": "中央權力很大，還可動用武力強制邦、以法律調整邦界，與模型「中央不能單方面拿走」的聯邦不同；三個選項中聯邦只是最接近的一個。"
+    }
+  },
+  "unmodeled": [
+    "人民創制與公投可以直接立法或推翻國會決定（第73至76條）",
+    "總統可由國會提議、經公投罷免，公投否決時國會解散（第43條）",
+    "各邦政府代表組成的帝國參議院並非民選（第60、63條）",
+    "大量社會與經濟權利條款（第151條以下）",
+    "總統、總理與部長可被國會向國事法院提起彈劾（第59條）"
+  ],
+  "disclaimer": "這是為遊戲而做的簡化對應，不是法律解釋，也不代表某一條款單獨決定了歷史結果。"
+}

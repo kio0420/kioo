@@ -35,7 +35,7 @@ export function newGame(content: Content, setup: Setup, seed: number, signers: r
   for (const [id, { actor }] of Object.entries(content.factions.factions)) {
     const signs = signers.includes(id as Faction);
     (signs ? signed : refused).add(actor);
-    loyalty[actor] += signs ? 1 : -2;
+    loyalty[actor] += signs ? content.params.tuning.signed_loyalty : content.params.tuning.refused_loyalty;
   }
   for (const a of ACTORS) {
     loyalty[a] = clamp(loyalty[a] + (mods[`${a}_loyalty`] ?? 0), 0, 10);
@@ -68,11 +68,12 @@ export function startCrisis(g: Game, i: number, id: HistoryCrisisId): void {
   g.ctx.aligned = id !== 'K1' && dieOf(g, '同陣營') <= clamp(5 + g.mods.aligned, 1, 9);
 }
 
-const quarterToward60 = (x: number, share = 4) => Math.sign(60 - x) * Math.round(Math.abs(60 - x) / share);
+const quarterToward60 = (x: number, share: number) => Math.sign(60 - x) * Math.round(Math.abs(60 - x) / share);
 
 /** RULES 15.1 與第 16 節。回傳承平期紀錄與換憲壓力。 */
 function peacetime(g: Game, i: number, W: number, unsolved: boolean, order: readonly Actor[]): { patched: boolean; log: LogEntry[]; W: number } {
   const crisisLog = g.log;
+  const t = g.content.params.tuning;
   g.key = `${i}-peace`;
   g.q = 0;
   g.log = [];
@@ -81,23 +82,23 @@ function peacetime(g: Game, i: number, W: number, unsolved: boolean, order: read
   g.protested = g.protesting = false;
 
   if (g.ctx.emergency_active) points(g, -5);
-  points(g, quarterToward60(g.Q, g.captured && g.Q < 60 ? 8 : 4), quarterToward60(g.V, 8));
-  points(g, 0, g.ctx.aligned ? 2 : -2); // 有國會多數，法案與預算才過得快
+  points(g, quarterToward60(g.Q, g.captured && g.Q < 60 ? 2 * t.quality_recovery : t.quality_recovery), quarterToward60(g.V, t.governance_recovery));
+  points(g, 0, g.ctx.aligned ? t.aligned_governance : -t.aligned_governance); // 有國會多數，法案與預算才過得快
   const tested = crisisLog.some((e) => e.kind === 'seized' || e.kind === 'failed');
   if (!tested && g.H && dieOf(g, '淡忘') <= 5) g.H -= Math.sign(g.H);
   if (g.captured && dieOf(g, '法院換血') <= (g.con.courts === 'commission' ? 4 : 2)) g.captured = false;
 
-  W = clamp(W + 1 + (unsolved ? 2 : 0) + (crisisLog.some((e) => e.kind === 'seized') ? 1 : 0), 0, 20);
-  const patched = dieOf(g, '修補') <= clamp(4 + g.mods.adapt + (g.ctx.aligned ? 1 : 0), 1, 9);
-  if (patched) W = Math.max(0, W - 3);
+  W = clamp(W + t.pressure_time + (unsolved ? t.pressure_unsolved : 0) + (crisisLog.some((e) => e.kind === 'seized') ? t.pressure_seized : 0), 0, 20);
+  const patched = dieOf(g, '修補') <= clamp(t.patch_need + g.mods.adapt + (g.ctx.aligned ? 1 : 0), 1, 9);
+  if (patched) W = Math.max(0, W - t.patch_relief);
 
   const thwarted = crisisLog.filter((e) => e.kind !== 'outcome' && e.actor === 'executive' && (e.kind === 'deterred' || e.kind === 'blocked')).length;
   const gain = (a: Actor) =>
-    Math.round(W + (a === 'executive' ? Math.min(4, thwarted) : (60 - g.Q) / 8 + (g.refused.has(a) ? 2 : 0)));
+    Math.round(W + (a === 'executive' ? Math.min(4, thwarted) : (60 - g.Q) / t.replace_quality_divisor + (g.refused.has(a) ? t.replace_refused_gain : 0)));
   // 國會多數不在另立新憲的名單上；G 照季初局面先算好
   const movers: readonly Actor[] = order.filter((a) => a !== 'majority');
   const gains = new Map<Actor, number>(movers.map((a) => [a, gain(a)]));
-  const tries = act(g, movers, (a): Record<string, number> => (gains.get(a)! > 6 ? { replace_constitution: gains.get(a)! } : {}));
+  const tries = act(g, movers, (a): Record<string, number> => (gains.get(a)! > t.replace_threshold ? { replace_constitution: gains.get(a)! } : {}));
   if (tries && !g.ended) W = Math.max(0, W - 1);
   return { patched, log: g.log, W };
 }

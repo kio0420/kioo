@@ -6,7 +6,7 @@ import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { allSign, load } from '../tools/check-factions.mjs';
-import { ROOT, loadContent, runChecks, validateClauses, validateResearch } from '../tools/validate.mjs';
+import { ROOT, loadContent, runChecks, validateClauses, validatePresets, validateResearch } from '../tools/validate.mjs';
 
 const fresh = () => structuredClone(loadContent());
 const msgs = (errs) => errs.map((e) => `${e.file} ${e.msg}`).join('\n');
@@ -205,4 +205,20 @@ test('T09：沒有任何條文、交換、模糊寫法能讓五派都簽；門�
   const easy = structuredClone(data);
   for (const f of Object.values(easy.factions)) f.accept -= 1;
   assert.equal(allSign(easy, options), true);
+});
+
+test('T14：預設憲法缺欄位、選項不存在、沒寫簡化處都會失敗', () => {
+  const { clauses } = loadContent();
+  const field = (option) => ({ option, articles: '第 1 條', says: '摘要', url: 'https://example.org/', fit: 'close', simplified: null });
+  const good = {
+    id: 'x', name: 'X', year: 1900, version: '1900', look: '看點', sources: [{ name: 'a', url: 'https://example.org/', language: 'zh', accessed: '2026-01-01' }],
+    context: { division: 1, army: 1, economy: 1, old_guard: 1 }, context_note: '設定', unmodeled: ['某事'], disclaimer: '簡化',
+    fields: Object.fromEntries(clauses.map(({ data }) => [data.id, field(data.options[0].option)])),
+  };
+  const run = (change) => { const d = structuredClone(good); change(d); return msgs(validatePresets([{ file: 'content/presets/x.json', data: d }], clauses)); };
+  assert.equal(run(() => {}), '');
+  assert.match(run((d) => { delete d.fields.amend; }), /缺少欄位 amend/);
+  assert.match(run((d) => { d.fields.amend.option = 'ghost'; }), /amend 沒有選項 ghost/);
+  assert.match(run((d) => { d.fields.amend.fit = 'partial'; }), /簡化掉什麼/);
+  assert.match(run((d) => { d.fields.amend.articles = ''; }), /不可為空|格式不符/);
 });
