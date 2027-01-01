@@ -1,4 +1,5 @@
 // 40 年播放與驗屍報告。數字全部來自 core，這裡只排版。
+import { everyone } from '../core/compare.ts';
 import { signatures } from '../core/convention.ts';
 import { CRISES, OUTCOME_NAMES } from '../core/crises.ts';
 import { runHistory } from '../core/history.ts';
@@ -6,12 +7,11 @@ import { content } from './data.ts';
 import { graphSection } from './graph.ts';
 import { actionName, actorName, clauseLabel, fieldName, fieldNo, h, optionOf, yearOf } from './ui.ts';
 import type { Opening } from './model.ts';
-import type { Autopsy, Batch, CrisisRecord, Faction, History, Setup } from '../core/api.ts';
+import type { Autopsy, Batch, CrisisRecord, History, Setup } from '../core/api.ts';
 import type { Field, LogEntry } from '../core/types.ts';
 
 export type Back = (change?: { field: Field; option: string }) => void;
 
-const EVERYONE = Object.keys(content.factions.factions) as Faction[];
 /** 不是照簽字結果開局時，畫面與報告都要標明；willing 是真正願意簽的派數 */
 function openingNote(opening: Opening, willing: number) {
   if (opening === 'all') return h('p', { class: 'forced' }, h('b', {}, '開局設定：五派都接受。'), `照條件真正願意簽的是 ${willing} 派。這樣開局是為了只比條文，不是談判的結果。`);
@@ -23,8 +23,8 @@ const AUTO_MS = 3000;
 const CAUSE: Record<string, string> = {
   coup: '武力奪權得逞', election_postponed: '延後選舉得逞', elections_abolished: '選舉被取消', replaced: '另立新憲',
 };
-const crisisName = (id: string | null) => (id && (CRISES as Record<string, { name: string }>)[id]?.name) || id || '承平期';
-const outcomeName = (code: string) => (OUTCOME_NAMES as Record<string, string>)[code] ?? CAUSE[code] ?? code;
+export const crisisName = (id: string | null) => (id && (CRISES as Record<string, { name: string }>)[id]?.name) || id || '承平期';
+export const outcomeName = (code: string) => (OUTCOME_NAMES as Record<string, string>)[code] ?? CAUSE[code] ?? code;
 
 /** 一筆紀錄的白話；不算關鍵事件的回傳 null。 */
 function eventText(e: LogEntry): string | null {
@@ -51,7 +51,7 @@ function meters(quality: number, governance: number, label = '') {
 }
 
 export function playView(seed: number, setup: Setup, opening: Opening, back: Back) {
-  const story: History = runHistory(content, setup, seed, opening === 'all' ? EVERYONE : undefined);
+  const story: History = runHistory(content, setup, seed, opening === 'all' ? everyone(content) : undefined);
   const willing = signatures(content, setup).filter((x) => x.signs).length;
   const n = story.crises.length;
   let shown = 0;
@@ -203,6 +203,13 @@ export function playView(seed: number, setup: Setup, opening: Opening, back: Bac
 }
 
 const percent = (x: number) => `${Math.round(x * 100)}%`;
+/** 表格的共同欄位：[名稱, 值] */
+export const batchCells = (b: Batch): [string, string][] => [
+  ['活過 40 年', percent(b.survived)],
+  ['壽命中位數', b.medianLifespan >= 40 ? '40 年以上' : `${Math.round(b.medianLifespan)} 年`],
+  ['平均民主品質', String(Math.round(b.quality))],
+  ['平均治理能力', String(Math.round(b.governance))],
+];
 
 export function reportView(a: Autopsy, opening: Opening, willing: number, back: Back) {
   const clause = (f: keyof Setup['constitution'], option: string) => {
@@ -230,14 +237,12 @@ export function reportView(a: Autopsy, opening: Opening, willing: number, back: 
       h('ul', { class: 'events' }, ...v.examples.map((x) => h('li', {}, `第 ${yearOf(x.quarter)} 年　${eventText(x.entry) ?? ''}`))))))
     : h('p', {}, '這一局沒有嚇阻、擋下或失敗的紀錄。');
 
-  const cols = ['活過 40 年', '壽命中位數', '平均民主品質', '平均治理能力', '願簽派數'];
   const row = (name: string, b: Batch, signers: number, cls = '', button?: HTMLElement) => h('tr', { class: cls },
     h('th', { scope: 'row' }, name, button ? h('br') : null, button),
-    ...[percent(b.survived), b.medianLifespan >= 40 ? '40 年以上' : `${Math.round(b.medianLifespan)} 年`, String(Math.round(b.quality)), String(Math.round(b.governance)), `${signers} 派`]
-      .map((v, i) => h('td', { 'data-label': cols[i] }, v)));
+    ...[...batchCells(b), ['願簽派數', `${signers} 派`]].map(([name, v]) => h('td', { 'data-label': name }, v)));
   const table = h('table', {},
     h('caption', {}, `同樣的 ${a.original.games} 個種子、同一國情、同一組簽字與交換條件`),
-    h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '條文版本'), ...cols.map((c) => h('th', { scope: 'col' }, c)))),
+    h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '條文版本'), ...[...batchCells(a.original).map(([name]) => name), '願簽派數'].map((c) => h('th', { scope: 'col' }, c)))),
     h('tbody', {},
       row('原條文', a.original, willing, 'original'),
       ...a.counterfactuals.map((c) => {

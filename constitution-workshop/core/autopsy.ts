@@ -10,10 +10,14 @@ import type { ActionEntry, Content, Field, LogEntry } from './types.ts';
 export function runBatch(content: Content, setup: Setup, signers: readonly Faction[], games: number): Batch {
   const rules = prepare(content, setup.constitution);
   const mods = modsOf(content, setup);
+  return batchOf(Array.from({ length: games }, (_, i) => play(newGame(content, setup, i + 1, signers, rules, mods), signers)));
+}
+
+export function batchOf(runs: readonly Pick<History, 'lifespan' | 'ended' | 'quality' | 'governance'>[]): Batch {
+  const games = runs.length;
   const lifespans: number[] = [];
   let survived = 0, quality = 0, governance = 0;
-  for (let seed = 1; seed <= games; seed++) {
-    const h = play(newGame(content, setup, seed, signers, rules, mods), signers);
+  for (const h of runs) {
     lifespans.push(h.lifespan);
     if (!h.ended) survived++;
     quality += h.quality;

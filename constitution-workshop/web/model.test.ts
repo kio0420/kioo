@@ -31,6 +31,7 @@ test('網址來回一樣', () => {
       vague: some(UI_FIELDS),
       context: pick(2) ? Object.fromEntries(AXES.map((a) => [a, pick(3)])) as Draft['context'] : null,
       preset: pick(2) ? ids[pick(2)] : null,
+      rival: [null, 'us', '20011212022111'][pick(3)],
       opening: (['signed', 'assumed', 'all'] as const)[pick(3)],
     };
     assert.deepEqual(decodeHash(content, encodeHash(content, d), 1, ids), d);
@@ -41,7 +42,7 @@ test('舊格式的網址仍能讀', () => {
   assert.deepEqual(decodeHash(content, '#s=12345&c=00000000000000&d=amnesty&v=courts', 1), {
     seed: 12345,
     constitution: Object.fromEntries(UI_FIELDS.map((f) => [f, content.clauses[f].options[0].option])),
-    deals: ['amnesty'], vague: ['courts'], context: null, preset: null, opening: 'signed',
+    deals: ['amnesty'], vague: ['courts'], context: null, preset: null, opening: 'signed', rival: null,
   });
 });
 
@@ -52,8 +53,8 @@ test('自己選的國情會蓋過種子', () => {
 });
 
 test('不合法的網址用預設', () => {
-  for (const hash of ['#s=-1&c=99999999999999&d=__proto__&v=constructor', '#s=1e9&c=abc', '#<img>', '#x=3333&p=__proto__&f=true', '#x=00000&p=nope&f=3', '#%E0%A4%A', '#s=&c=&x=&p=&f=']) {
-    assert.deepEqual(decodeHash(content, hash, 7, ['us']), { seed: 7, constitution: DEFAULT, deals: [], vague: [], context: null, preset: null, opening: 'signed' }, hash);
+  for (const hash of ['#s=-1&c=99999999999999&d=__proto__&v=constructor', '#s=1e9&c=abc', '#<img>', '#x=3333&p=__proto__&f=true', '#x=00000&p=nope&f=3', '#%E0%A4%A', '#s=&c=&x=&p=&f=&b=', '#b=99999999999999', '#b=__proto__']) {
+    assert.deepEqual(decodeHash(content, hash, 7, ['us']), { seed: 7, constitution: DEFAULT, deals: [], vague: [], context: null, preset: null, opening: 'signed', rival: null }, hash);
   }
   assert.equal(decodeHash(content, '#d=amnesty,amnesty,rights_list,winner_bonus', 7).deals.length, 2);
 });
