@@ -47,6 +47,9 @@ jobs:
         run: |
           npx tsc -p constitution-workshop/tsconfig.json
           node --test constitution-workshop/tests/*.test.ts constitution-workshop/web/*.test.ts
+          node constitution-workshop/tools/presets.ts 20
+          node constitution-workshop/tools/compare.ts 300
+          node constitution-workshop/tools/sensitivity.ts 40
       - name: Build
         run: npm run build
       - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build

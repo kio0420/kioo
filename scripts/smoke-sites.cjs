@@ -1390,6 +1390,15 @@ async function main() {
   await p.setViewportSize({ width: 390, height: 844 });
   await p.goto(base + 'constitution-workshop/#s=12345');
   await p.waitForSelector('#graph .powers li');
+  check(await p.isVisible('#tour'), 'constitution-workshop: the tour shows on a first visit');
+  await p.click('#tour-skip');
+  check((await p.locator('#tour').count()) === 0, 'constitution-workshop: the tour can be closed');
+  await p.reload();
+  await p.waitForSelector('#graph .powers li');
+  check((await p.locator('#tour').count()) === 0, 'constitution-workshop: a closed tour stays closed');
+  await p.click('#tour-open');
+  check(await p.isVisible('#tour'), 'constitution-workshop: the tour reopens from the header');
+  await p.keyboard.press('Escape');
   const cwNarrow = () => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   const cwEmergency = () => p.innerText('#graph li[data-action="declare_emergency"]');
   check(await cwNarrow(), 'constitution-workshop: no sideways scrolling while writing at 390px');
@@ -1410,8 +1419,25 @@ async function main() {
   await p.waitForSelector('#report tbody tr', { timeout: 120000 });
   check(/重跑後/.test(await p.innerText('#report')) && !/因為|導致/.test(await p.innerText('#report')), 'constitution-workshop: the report shows the rerun comparison without causal wording');
   check(await cwNarrow(), 'constitution-workshop: the report has no sideways scrolling at 390px');
-  await p.click('#again');
-  check(await p.isVisible('#desk'), 'constitution-workshop: back to the editing desk');
+  await p.click('#report .use >> nth=0');
+  check(await p.isVisible('#desk'), 'constitution-workshop: a rerun option goes back to the editing desk');
+  // preset constitution → share link → the same clauses and country on a fresh visit
+  await p.selectOption('#preset', { index: 1 });
+  await p.click('#nav-system');
+  check(/條號：.*第/.test(await p.innerText('#origin')) && await cwNarrow(), 'constitution-workshop: a preset shows its article numbers without sideways scrolling');
+  await p.selectOption('#axis-army', '2');
+  await p.check('#deal-amnesty');
+  check(await p.isDisabled('#start'), 'constitution-workshop: a preset without three signatures cannot start as is');
+  await p.selectOption('#opening', 'all');
+  const cwState = (q) => q.evaluate(() => [...document.querySelectorAll('.fieldnav button, select, .deals input, #signed')]
+    .map((e) => (e.type === 'checkbox' ? String(e.checked) : e.tagName === 'SELECT' ? e.value : e.textContent)).join('|'));
+  const cwShared = await page();
+  await cwShared.goto(p.url());
+  await cwShared.waitForSelector('#origin');
+  check((await cwState(cwShared)) === (await cwState(p)), 'constitution-workshop: the shared link restores clauses, country, deals and preset');
+  await cwShared.click('#start');
+  check(/開局設定：五派都接受/.test(await cwShared.innerText('#play')), 'constitution-workshop: the all-accept opening starts and is labelled');
+  clean(cwShared, 'constitution-workshop shared link');
   clean(p, 'constitution-workshop');
 
   await browser.close();

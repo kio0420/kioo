@@ -1,0 +1,14 @@
+{
+  "title": "憲法工坊 預設憲法的一個欄位",
+  "type": "object",
+  "required": ["option", "articles", "says", "url", "fit", "simplified"],
+  "additionalProperties": false,
+  "properties": {
+    "option": { "type": "string", "pattern": "\\S" },
+    "articles": { "type": "string", "pattern": "\\S", "description": "條號。憲法沒寫、由法律規定時，寫「憲法未規定」並加法律名稱與條號" },
+    "says": { "type": "string", "pattern": "\\S", "description": "自己的話摘要，不可抄錄條文" },
+    "url": { "type": "string", "pattern": "^https?://" },
+    "fit": { "type": "string", "enum": ["close", "partial", "poor"], "description": "這個選項和原條文有多接近" },
+    "simplified": { "type": ["string", "null"], "description": "簡化掉什麼；fit 不是 close 時必填" }
+  }
+}

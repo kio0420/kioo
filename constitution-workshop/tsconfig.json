@@ -30,6 +30,7 @@
   "include": [
     "core",
     "tests",
+    "tools",
     "web"
   ]
 }

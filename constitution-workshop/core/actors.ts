@@ -29,7 +29,8 @@ export const independent = (g: Game, actor: Actor): boolean => !g.captured && ap
 /** 法院擋下灰色行動的機會 B（1–9，擲 d10 ≤ B 就擋下）。 */
 export function block(g: Game, actor: Actor, action: string): number {
   const same = appointedBySide(g, actor);
-  const lean = same === null ? 0 : same ? (g.captured ? -5 : -3) : 2;
+  const t = g.content.params.tuning;
+  const lean = same === null ? 0 : same ? (g.captured ? t.court_captured : t.court_own) : t.court_rival;
   // K5、K7：獨立的法院看得出真相
   let fact = 0;
   if (independent(g, actor)) {
@@ -37,20 +38,20 @@ export function block(g: Game, actor: Actor, action: string): number {
     else if (action === 'ban_extreme_party') fact = -3;
     else if (action === 'annul_election') fact = g.truth ? -3 : 3;
   }
-  return clamp(5 + lean + specificity(g, action) + fact, 1, 9);
+  return clamp(t.court_base + lean + specificity(g, action) + fact, 1, 9);
 }
 
 export function harm(g: Game, who: Actor, actor: Actor, action: string): number {
   if (g.ctx.aligned && bloc(who, actor)) return g.content.params.bloc_harm;
-  const own = action === 'replace_constitution' && g.signed.has(who) ? 2 : 0;
+  const own = action === 'replace_constitution' && g.signed.has(who) ? g.content.params.tuning.replace_signed_harm : 0;
   return (g.content.params.harm[action]?.[who] ?? 0) + own;
 }
 
 /** 制裁的代價 S = Σ 願意出面者的力量 × 協調程度 K。 */
 export function resist(g: Game, actor: Actor, action: string, extra = 0): { backers: Actor[]; sanction: number } {
-  const C = 3 + specificity(g, action) + (g.ruled[action] === false || action === 'defy_ruling' ? 2 : 0) + (g.protested ? 1 : 0);
+  const C = g.content.params.tuning.coordination_base + specificity(g, action) + (g.ruled[action] === false || action === 'defy_ruling' ? 2 : 0) + (g.protested ? 1 : 0);
   const K = clamp(C + g.H + extra, 0, 10) / 10;
-  const backers = ACTORS.filter((j) => j !== actor && harm(g, j, actor, action) + g.loyalty[j] / 2 >= 5);
+  const backers = ACTORS.filter((j) => j !== actor && harm(g, j, actor, action) + g.loyalty[j] / 2 >= g.content.params.tuning.willing);
   return { backers, sanction: backers.reduce((s, j) => s + g.power[j], 0) * K };
 }
 

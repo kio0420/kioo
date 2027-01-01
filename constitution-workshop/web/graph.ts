@@ -80,7 +80,7 @@ function diagram(con: Constitution) {
       unwritten.length ? ` 沒寫誰有（全部灰色，不畫線）：${unwritten.join('、')}。` : ''));
 }
 
-export function graphSection(con: Constitution) {
+export function graphSection(con: Constitution, note = '假設國會開得了會、需要的同意都拿得到。改條文，這裡立刻跟著改。') {
   const list = h('ol', { class: 'powers' }, ...POWERS.map((p, i) => {
     const judged = judgeAll(content, con, p.action);
     const rows = (['lawful', 'grey', 'unlawful'] as const).map((v) => {
@@ -103,7 +103,7 @@ export function graphSection(con: Constitution) {
   const grey = greyList(content, con);
   return h('section', { id: 'graph', 'aria-labelledby': 'graph-h' },
     h('h2', { id: 'graph-h' }, '權力圖'),
-    h('p', { class: 'note' }, '假設國會開得了會、需要的同意都拿得到。改條文，這裡立刻跟著改。'),
+    h('p', { class: 'note' }, note),
     h('div', { class: 'cols' }, diagram(con), list),
     h('h3', {}, `灰色地帶（${grey.length}）`),
     h('p', { class: 'note' }, '這套條文沒寫清楚的權力與問題。危機時由法院判。'),

@@ -161,9 +161,38 @@ export function validateResearch(data, schema = loadSchema('research')) {
   return errs;
 }
 
+/** 預設憲法：14 欄都要有條號與連結，選項要存在，簡化處要寫。 */
+export function validatePresets(presets, clauses, schema = loadSchema('preset'), fieldSchema = loadSchema('preset-field')) {
+  const errs = [];
+  const byId = new Map(clauses.map(({ data }) => [data.id, data]));
+  for (const { file, data } of presets) {
+    const add = (msg) => errs.push({ file, msg });
+    const bad = checkSchema(data, schema);
+    if (bad.length) { bad.forEach(add); continue; }
+    if (data.id !== basename(file, '.json')) add(`id ${data.id} 與檔名不符`);
+    for (const id of byId.keys()) if (!Object.hasOwn(data.fields, id)) add(`缺少欄位 ${id}`);
+    for (const [id, f] of Object.entries(data.fields)) {
+      if (!byId.has(id)) { add(`欄位 ${id} 不存在`); continue; }
+      const wrong = checkSchema(f, fieldSchema);
+      if (wrong.length) { wrong.forEach((m) => add(`${id}: ${m}`)); continue; }
+      if (!optionsOf(byId.get(id)).some((o) => o.option === f.option)) add(`${id} 沒有選項 ${f.option}`);
+      if (f.fit !== 'close' && !f.simplified?.trim()) add(`${id}: 不是完全對應，要寫簡化掉什麼`);
+    }
+  }
+  return errs;
+}
+
+export function loadPresets(root = ROOT) {
+  const dir = join(root, 'content/presets');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+    .map((f) => ({ file: `content/presets/${f}`, data: readJson(join(dir, f)) }));
+}
+
 /** 條文與史料全部檢查。research/claims.json 不存在時報錯。 */
 export function runChecks(root = ROOT) {
   const errs = validateClauses(loadContent(root), loadSchema('clause', root));
+  errs.push(...validatePresets(loadPresets(root), loadContent(root).clauses, loadSchema('preset', root), loadSchema('preset-field', root)));
   const p = join(root, RESEARCH_FILE);
   if (!existsSync(p)) errs.push({ file: RESEARCH_FILE, msg: '檔案不存在（史料由 T02 交件，尚未存在）' });
   else {
@@ -186,5 +215,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const { clauses } = loadContent();
   const n = clauses.reduce((a, { data }) => a + data.options.length, 0);
-  console.log(`憲法工坊：${clauses.length} 個條文、${n} 個選項、史料檢查通過`);
+  console.log(`憲法工坊：${clauses.length} 個條文、${n} 個選項、${loadPresets().length} 部預設憲法、史料檢查通過`);
 }

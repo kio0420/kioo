@@ -260,5 +260,30 @@
   "purge": "怎麼處理舊勢力",
   "amnesty": "怎麼處理舊勢力",
   "appoint_cabinet": "看守政府的去留"
+ },
+ "tuning": {
+  "signed_loyalty": 1,
+  "refused_loyalty": -2,
+  "court_base": 5,
+  "court_own": -3,
+  "court_captured": -5,
+  "court_rival": 2,
+  "coordination_base": 3,
+  "willing": 5,
+  "violation_quality": -8,
+  "seized_precedent": -1,
+  "held_precedent": 1,
+  "quality_recovery": 4,
+  "governance_recovery": 8,
+  "aligned_governance": 2,
+  "pressure_time": 1,
+  "pressure_unsolved": 2,
+  "pressure_seized": 1,
+  "patch_need": 4,
+  "patch_relief": 3,
+  "replace_threshold": 6,
+  "replace_signed_harm": 2,
+  "replace_refused_gain": 2,
+  "replace_quality_divisor": 8
  }
 }

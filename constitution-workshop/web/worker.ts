@@ -4,5 +4,6 @@ import { content } from './data.ts';
 import type { History, Setup } from '../core/api.ts';
 
 onmessage = (e: MessageEvent<{ setup: Setup; history: History }>) => {
-  postMessage(autopsy(content, e.data.setup, e.data.history, 200));
+  const result = autopsy(content, e.data.setup, e.data.history, 200, (done, total) => postMessage({ done, total }));
+  postMessage({ result });
 };

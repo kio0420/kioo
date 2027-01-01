@@ -46,8 +46,8 @@ function resolve(g: Game, plan: Plan): boolean {
   const roll = dieOf(g, `衝突${actor}${action}`);
   const win = push + roll - 5 > sanction;
   note(g, p, win ? 'seized' : 'failed', { backers, sanction, push, roll });
-  g.H = clamp(g.H + (win ? -1 : 1), -3, 3);
-  points(g, win ? -8 : 1);
+  g.H = clamp(g.H + (win ? g.content.params.tuning.seized_precedent : g.content.params.tuning.held_precedent), -3, 3);
+  points(g, win ? g.content.params.tuning.violation_quality : 1);
   return win && apply(g, actor, action);
 }
 
