@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #08090a;
+  --color-ink: #f7f8f8;
+  --color-ink-subtle: #8f949c;
+  --font-sans: system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+}

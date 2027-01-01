@@ -62,6 +62,11 @@ jobs:
           npm --prefix local-split-pdf ci --ignore-scripts
           npm --prefix local-split-pdf test
           npm --prefix local-split-pdf run build
+      - name: PromptForge core engine type check, tests and build
+        run: |
+          npm --prefix prompt-forge ci --ignore-scripts
+          npm --prefix prompt-forge test
+          npm --prefix prompt-forge run build
 
   # The other sites are plain files with no build step: check their syntax and that the
   # generated copies are in sync with their sources.
