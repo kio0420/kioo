@@ -1,0 +1,137 @@
+{
+  "version": "1.0.0",
+  "sources": [
+    {
+      "id": "van-creveld-1977",
+      "title": "Supplying War: Logistics from Wallenstein to Patton",
+      "author": "Martin van Creveld",
+      "year": 1977,
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/supplying-war/C15FBE23A4230464FF8BFE5664702A77",
+      "accessedDate": "2026-12-29",
+      "location": "Ch. 2 (1812 Russian campaign, p. 24 horse forage 20 lb dry ration) & Ch. 6 (Sirte to Alamein)",
+      "notes": "理論基礎。書中指出馬匹乾草料每日約 20 磅（約 9.1 kg），青飼料為兩倍重量；並分析 1812 征俄與北非戰役的後勤極限。"
+    },
+    {
+      "id": "van-creveld-review-muse",
+      "title": "Review of Supplying War: Logistics from Wallenstein to Patton",
+      "author": "Project MUSE review",
+      "year": null,
+      "type": "review",
+      "url": "https://muse.jhu.edu/article/890460/summary",
+      "accessedDate": "2026-12-29",
+      "location": "Summary",
+      "notes": "指出《Supplying War》範圍集中於歐洲戰場，未涵蓋非歐洲戰區與海空補給。"
+    },
+    {
+      "id": "wiki-1812-invasion",
+      "title": "French invasion of Russia",
+      "author": "Wikipedia contributors",
+      "year": 2026,
+      "type": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/French_invasion_of_Russia",
+      "accessedDate": "2026-12-29",
+      "location": "Aftermath & forces summary",
+      "notes": "摘要 1812 初期渡過涅曼河約 450,000 人、150,000 匹以上馬匹、約 25,000 輛輜重車；總計約 380,000 人死亡、失蹤或被俘，半數死於疾病。"
+    },
+    {
+      "id": "wiki-1812-oob",
+      "title": "French invasion of Russia order of battle",
+      "author": "Wikipedia contributors (citing Anthony Joes, Lefebvre, Markham, Marshall-Cornwall, Tarle)",
+      "year": 2026,
+      "type": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/French_invasion_of_Russia_order_of_battle",
+      "accessedDate": "2026-12-29",
+      "location": "Strength estimates comparison",
+      "notes": "並列各史家估計：Markham 450,000；Marshall-Cornwall 510,000；Tarle 420,000 初期＋150,000 後續＝570,000；Lefebvre 逾 600,000；計入後備與邊境部隊可達 685,000。"
+    },
+    {
+      "id": "dtic-ada293267",
+      "title": "Logistics in the North African Campaign (DTIC ADA293267)",
+      "author": "U.S. Military Monograph (DTIC)",
+      "year": null,
+      "type": "monograph",
+      "url": "https://apps.dtic.mil/sti/pdfs/ADA293267.pdf",
+      "accessedDate": "2026-12-29",
+      "location": "Full text reference from SPEC.md §2",
+      "notes": "SPEC.md 指定參考之美軍論文，討論北非戰場港口容量、海運與公路卡車運輸瓶頸。"
+    },
+    {
+      "id": "us-war-dept-hb8",
+      "title": "Handbook on German Military Forces (TM-E 30-451), Chapter 8: Automotive Equipment",
+      "author": "U.S. War Department",
+      "year": 1945,
+      "type": "primary_manual",
+      "url": "https://www.ibiblio.org/hyperwar/Germany/HB/HB-8.html",
+      "accessedDate": "2026-12-29",
+      "location": "Section II, 3. German Trucks: Opel 'Blitz' 3-Ton Truck Type 3.6-36 S",
+      "notes": "德軍主力 3 噸通用卡車 Opel Blitz 3.6-36S 規格與油箱配置一手軍方手冊。"
+    },
+    {
+      "id": "wiki-tunisian-desert-distances",
+      "title": "Tunisian campaign (Background: North African logistics distances)",
+      "author": "Wikipedia contributors",
+      "year": 2026,
+      "type": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Tunisian_campaign",
+      "accessedDate": "2026-12-29",
+      "location": "Background section",
+      "notes": "記載的黎波里至亞歷山大公路約 2,100 km；至班加西、托布魯克、阿拉曼等主要補給距離。"
+    },
+    {
+      "id": "geostrategy-el-alamein-2026",
+      "title": "Lessons for modern dispersed defence logistics from El Alamein",
+      "author": "Council on Geostrategy",
+      "year": 2026,
+      "type": "analysis",
+      "url": "https://www.geostrategy.org.uk/all-research/lessons-for-modern-dispersed-defence-logistics-from-el-alamein/",
+      "accessedDate": "2026-12-29",
+      "location": "Logistics comparison section",
+      "notes": "對比盟軍亞歷山大港至阿拉曼前線約 110 km 與軸心國至的黎波里約 2,100–2,200 km 補給線差距。"
+    },
+    {
+      "id": "cwgc-imphal-kohima",
+      "title": "Legacy of Liberation: Kohima & Imphal and the Turning Point in the Far East",
+      "author": "Commonwealth War Graves Commission (CWGC)",
+      "year": 2024,
+      "type": "institutional",
+      "url": "https://www.cwgc.org/our-work/blog/legacy-of-liberation-kohima-imphal-and-the-turning-point-in-the-far-east/",
+      "accessedDate": "2026-12-29",
+      "location": "Victory at Imphal",
+      "notes": "記載 1944 年 3 月約 85,000 名日軍渡過欽敦江（Chindwin River）進攻，最終不到三分之一返回，主要死傷來自飢餓與疾病。"
+    },
+    {
+      "id": "spf-senshi-sosho-imphal",
+      "title": "The Battles of Imphal and Kohima (English Translation of Senshi Sōsho: Operation Imphal)",
+      "author": "War History Office, National Defense College of Japan (trans. Sasakawa Peace Foundation)",
+      "year": 2025,
+      "type": "official_history",
+      "url": "https://www.spf.org/global-data/user162/TheBattlesofImphalandKohima.pdf",
+      "accessedDate": "2026-12-29",
+      "location": "Senshi Sōsho Operation Imphal",
+      "notes": "日本防衛廳戰史室《戰史叢書》英帕爾作戰官方戰史英譯本，取代 SPEC §2 初期整理文章作為一手戰史依據。"
+    },
+    {
+      "id": "wiki-battle-of-imphal",
+      "title": "Battle of Imphal",
+      "author": "Wikipedia contributors (citing Kirby, Allen, National Army Museum)",
+      "year": 2026,
+      "type": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Imphal",
+      "accessedDate": "2026-12-29",
+      "location": "Casualties & Aftermath",
+      "notes": "並列日軍參戰約 85,000 人、傷亡 54,879 人（含 13,376 人陣亡或病死，另有來源估計約 53,000 傷亡、至少 30,000 死亡）；運輸部隊 12,000 匹馱馬與騾、30,000 頭牛幾乎全數損失。"
+    },
+    {
+      "id": "awm-japanese-rations",
+      "title": "Burma-Thailand Railway ration scale (Australian War Memorial Collection 128455)",
+      "author": "Australian War Memorial",
+      "year": null,
+      "type": "museum_archive",
+      "url": "https://www.awm.gov.au/collection/128455",
+      "accessedDate": "2026-12-29",
+      "location": "Collection 128455 description",
+      "notes": "記載日軍在緬甸地區口糧基準：米約 680 g／日（搭配副食與鹽後全口糧約 0.8–1.0 kg／日）。"
+    }
+  ]
+}

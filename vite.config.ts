@@ -17,6 +17,7 @@ input['battle-rashomon'] = resolve(import.meta.dirname, 'battle-rashomon/index.h
 input['china-1948'] = resolve(import.meta.dirname, 'china-1948/index.html');
 input['formation-workshop'] = resolve(import.meta.dirname, 'formation-workshop/index.html');
 input['constitution-workshop'] = resolve(import.meta.dirname, 'constitution-workshop/index.html');
+input['supply-line-killer'] = resolve(import.meta.dirname, 'supply-line-killer/index.html');
 
 // Content-Security-Policy for the built pages (GitHub Pages cannot send headers, so it is a
 // meta tag). The pages share an origin with the other sites on kio0420.github.io, so a CSP
@@ -55,5 +56,5 @@ export default defineConfig({
     },
   ],
   build: { rolldownOptions: { input } },
-  test: { include: ['src/**/*.test.ts', 'government-sim/tests/**/*.test.{ts,mjs}', 'mod-workbench/tests/**/*.test.ts', 'taiwan-transport-atlas/tests/**/*.test.ts', 'battle-rashomon/tests/comparability.test.ts', 'battle-rashomon/tests/ui-model.test.ts', 'battle-rashomon/tests/historian.test.ts', 'battle-rashomon/tests/patterns.test.ts'] },
+  test: { include: ['src/**/*.test.ts', 'government-sim/tests/**/*.test.{ts,mjs}', 'mod-workbench/tests/**/*.test.ts', 'taiwan-transport-atlas/tests/**/*.test.ts', 'battle-rashomon/tests/comparability.test.ts', 'battle-rashomon/tests/ui-model.test.ts', 'battle-rashomon/tests/historian.test.ts', 'battle-rashomon/tests/patterns.test.ts', 'supply-line-killer/tests/**/*.test.ts'] },
 });

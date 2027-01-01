@@ -1,0 +1,87 @@
+{
+  "id": "1944-imphal",
+  "name": "1944 英帕爾",
+  "yearLabel": "1944",
+  "summary": "約 8.5 萬日軍渡過欽敦江翻越山地進攻，雨季泥路使人力挑運在抵達英帕爾前便已跨過極限距離。",
+  "route": {
+    "depotLabel": "欽敦江渡口基地",
+    "frontLabel": "第 15 軍前線",
+    "defaultDistanceKm": 150,
+    "minDistanceKm": 10,
+    "maxDistanceKm": 260,
+    "landmarks": [
+      { "label": "欽敦江東岸", "distanceKm": 0 },
+      { "label": "山地稜線", "distanceKm": 80 },
+      { "label": "英帕爾外圍", "distanceKm": 160 },
+      { "label": "科希馬", "distanceKm": 220 }
+    ]
+  },
+  "transport": {
+    "label": "山地人力挑夫",
+    "selfConsumptionLabel": "米糧自耗",
+    "cargoLabel": "淨送糧彈",
+    "payloadKg": 25,
+    "burnPerKmKg": 0.1,
+    "speedKmPerDay": 10,
+    "turnaroundDays": 0.5,
+    "vehicleCount": 15000,
+    "availabilityRate": 0.7,
+    "parameterNotes": "M0 基準：山地挑夫單人負重 25 kg（假設範圍 20–30 kg），日耗米糧與基本給養 1.0 kg/日，雨季山路日行 10 km → 每公里自耗 0.10 kg/km（極限距離 125 km）。史實另投入約 12,000 匹馱馬騾與 30,000 頭牛，多數在雨季與山地損失。"
+  },
+  "force": {
+    "troopCount": 85000,
+    "dailyDemandKg": 102000,
+    "dailyForageKg": 5000,
+    "bottleneckSummary": "無公路可通之陡峭山地小徑、季風豪雨沖毀路線、幾乎無可就地徵集之糧食、盟軍制空權與空投補給對比。"
+  },
+  "simulation": {
+    "routeLengthKm": 260,
+    "demandPerTroopKg": 1.2,
+    "forage": {
+      "cellWidthKm": 15,
+      "stockPerKmKg": 1800,
+      "efficiency": 0.25
+    },
+    "depot": {
+      "garrisonPerDepot": 3000,
+      "setupDays": 6
+    },
+    "attrition": {
+      "baseTroopRatePerDay": 0.0015,
+      "shortfallTroopRatePerDay": 0.0085,
+      "baseTransportRatePerDay": 0.005,
+      "shortfallTransportRatePerDay": 0.015
+    },
+    "baseThroughput": {
+      "capKgPerDay": 250000,
+      "inflowEfficiency": 0.75,
+      "capLabel": "欽敦江渡口吞吐上限",
+      "inflowLabel": "空襲下後方運輸抵達率"
+    },
+    "defaultDepotDistancesKm": [],
+    "defaultOrders": [
+      { "action": "advance", "days": 25, "paceKmPerDay": 7.5, "targetKm": 180 },
+      { "action": "hold", "days": 70 },
+      { "action": "retreat", "days": 25, "paceKmPerDay": 7, "targetKm": 0 }
+    ],
+    "seasons": [
+      { "startDay": 1, "endDay": 65, "speedMultiplier": 1.0, "attritionMultiplier": 1.0, "forageMultiplier": 1.0 },
+      { "startDay": 66, "endDay": 120, "speedMultiplier": 0.6, "attritionMultiplier": 1.65, "forageMultiplier": 0.5 }
+    ]
+  },
+  "historicalOutcome": {
+    "humanCostSummary": "1944 年 3 月約 85,000 名日軍渡過欽敦江進攻，最終不到三分之一返回。各方統計傷亡約 53,000 至 54,879 人，其中死亡估計約 13,376 人至 30,000 人以上，絕大多數死於飢餓、痢疾、瘧疾與撤退途中的耗竭。",
+    "sourceIds": ["cwgc-imphal-kohima", "wiki-battle-of-imphal", "spf-senshi-sosho-imphal"]
+  },
+  "controversies": [
+    {
+      "topic": "日軍在英帕爾—科希馬戰役的死亡人數口徑差異",
+      "positions": [
+        "英國國家陸軍博物館（NAM）與多數戰史整理估計總傷亡約 53,000 人，其中至少 30,000 人死亡（多數死於飢餓與疾病）",
+        "部分統計列出 54,879 人傷亡，其中直接記錄為戰死或病亡者 13,376 人（未計入撤退後傷病不治者）"
+      ],
+      "sourceIds": ["cwgc-imphal-kohima", "wiki-battle-of-imphal"]
+    }
+  ],
+  "sourceIds": ["cwgc-imphal-kohima", "spf-senshi-sosho-imphal", "wiki-battle-of-imphal", "awm-japanese-rations"]
+}

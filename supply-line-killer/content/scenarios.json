@@ -1,0 +1,139 @@
+{
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "1812-smolensk-hold",
+      "campaignId": "1812-russia",
+      "title": "關卡 1｜斯摩棱斯克過冬線",
+      "subtitle": "在 375 km 馬車極限之外建立前哨，卻不能讓中繼站守軍掏空主力。",
+      "dilemma": "不設中繼站會在 375 km 斷鏈；設太多中繼站會抽走大量守軍；停留當地時存糧會逐日吃空，必須在距離、節奏與中繼站間取捨。",
+      "defaultPlan": {
+        "targetDistanceKm": 490,
+        "advancePaceKmPerDay": 15,
+        "holdDays": 30,
+        "retreatPaceKmPerDay": 18,
+        "depotCount": 0
+      },
+      "bounds": {
+        "minTargetKm": 100,
+        "maxTargetKm": 900,
+        "minAdvancePace": 6,
+        "maxAdvancePace": 20,
+        "minHoldDays": 0,
+        "maxHoldDays": 90,
+        "minRetreatPace": 8,
+        "maxRetreatPace": 24,
+        "minDepots": 0,
+        "maxDepots": 8
+      },
+      "objective": {
+        "minPeakDistanceKm": 490,
+        "minHoldDaysAtTarget": 30,
+        "requireReturnToBase": false,
+        "requireNoChainBreak": true,
+        "minFinalFrontTroops": 190000
+      }
+    },
+    {
+      "id": "1812-moscow-return",
+      "campaignId": "1812-russia",
+      "title": "關卡 2｜莫斯科往返極限",
+      "subtitle": "深入 900 km 後折返：沿途存糧已被去程吃空，冬季耗損加倍。",
+      "dilemma": "單純少走一點無法達標（必須抵達 900 km 並完整撤回基地）；停留太久會耗盡當地存糧並拖入嚴冬，中繼站太少則全線斷鏈。",
+      "defaultPlan": {
+        "targetDistanceKm": 900,
+        "advancePaceKmPerDay": 12,
+        "holdDays": 35,
+        "retreatPaceKmPerDay": 22,
+        "depotCount": 2
+      },
+      "bounds": {
+        "minTargetKm": 200,
+        "maxTargetKm": 950,
+        "minAdvancePace": 8,
+        "maxAdvancePace": 20,
+        "minHoldDays": 0,
+        "maxHoldDays": 60,
+        "minRetreatPace": 10,
+        "maxRetreatPace": 24,
+        "minDepots": 0,
+        "maxDepots": 8
+      },
+      "objective": {
+        "minPeakDistanceKm": 900,
+        "minHoldDaysAtTarget": 10,
+        "requireReturnToBase": true,
+        "maxReturnDistanceKm": 10,
+        "requireNoChainBreak": false,
+        "minFinalFrontTroops": 75000,
+        "minFinalTotalTroops": 150000
+      }
+    },
+    {
+      "id": "1941-tobruk-line",
+      "campaignId": "1941-north-africa",
+      "title": "關卡 3｜托布魯克補給平衡",
+      "subtitle": "沙漠零就地徵集、港口每日卸貨受限，找到能撐住 60 天的最遠前線。",
+      "dilemma": "硬衝阿拉曼（2,150 km）會讓卡車自耗吞掉大半油料；退縮過近則無法達成作戰目標。須在港口與海運上限不變下，靠中繼站與節奏維持 60 天防線。",
+      "defaultPlan": {
+        "targetDistanceKm": 2150,
+        "advancePaceKmPerDay": 48,
+        "holdDays": 60,
+        "retreatPaceKmPerDay": 50,
+        "depotCount": 0
+      },
+      "bounds": {
+        "minTargetKm": 400,
+        "maxTargetKm": 2250,
+        "minAdvancePace": 20,
+        "maxAdvancePace": 80,
+        "minHoldDays": 0,
+        "maxHoldDays": 100,
+        "minRetreatPace": 20,
+        "maxRetreatPace": 80,
+        "minDepots": 0,
+        "maxDepots": 8
+      },
+      "objective": {
+        "minPeakDistanceKm": 1500,
+        "minHoldDaysAtTarget": 60,
+        "requireReturnToBase": false,
+        "requireNoChainBreak": true,
+        "minFinalFrontTroops": 62000
+      }
+    },
+    {
+      "id": "1944-imphal-relay",
+      "campaignId": "1944-imphal",
+      "title": "關卡 4｜跨過 125 km 挑夫極限",
+      "subtitle": "史實不設中繼站硬衝 180 km 導致第 17 天斷鏈；即使設站，山地雨季仍代價沉重。",
+      "dilemma": "挑夫單趟極限只有 125 km，想在 160 km 處維持 30 天且不斷鏈，必須在極限內設站並趕在雨季前完成推進；但設站太多同樣會吃光前線兵力。",
+      "defaultPlan": {
+        "targetDistanceKm": 180,
+        "advancePaceKmPerDay": 7.5,
+        "holdDays": 60,
+        "retreatPaceKmPerDay": 7,
+        "depotCount": 0
+      },
+      "bounds": {
+        "minTargetKm": 50,
+        "maxTargetKm": 240,
+        "minAdvancePace": 4,
+        "maxAdvancePace": 12,
+        "minHoldDays": 0,
+        "maxHoldDays": 90,
+        "minRetreatPace": 4,
+        "maxRetreatPace": 12,
+        "minDepots": 0,
+        "maxDepots": 8
+      },
+      "objective": {
+        "minPeakDistanceKm": 160,
+        "minHoldDaysAtTarget": 30,
+        "requireReturnToBase": false,
+        "requireNoChainBreak": true,
+        "minFinalFrontTroops": 45000
+      }
+    }
+  ]
+}
