@@ -1,0 +1,26 @@
+{
+  "id": "EV016",
+  "title": "鄰縣首長也要求設站",
+  "when": {
+    "phase": "eia"
+  },
+  "weight": 1,
+  "choices": [
+    {
+      "text": "答應研議",
+      "effects": {
+        "trust": -2,
+        "stance.rep": 15
+      }
+    },
+    {
+      "text": "明確拒絕",
+      "effects": {
+        "stance.rep": -10,
+        "trust": 1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

@@ -98,3 +98,20 @@ test('劇本的真實對照只能用進站口徑', () => {
   d.scenario.real.entries.miaoli['2016'] = 'F-008'; // 進出合計
   has(validate(d), '應為進站');
 });
+
+test('事件的每個選項都要有得有失', () => {
+  const d = fresh();
+  d.events[0].data.choices[0].effects = { trust: 3 };
+  has(validate(d), '沒有代價');
+  d.events[0].data.choices[0].effects = { trust: -3 };
+  has(validate(d), '只有代價沒有好處');
+});
+
+test('事件不可用不認識的效果或條件', () => {
+  const d = fresh();
+  d.events[0].data.choices[0].effects.magic = 1;
+  d.events[0].data.when.weather = 'rain';
+  const errs = validate(d);
+  has(errs, '不認識的效果 magic');
+  has(errs, '不認識的條件 weather');
+});

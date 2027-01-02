@@ -1386,6 +1386,27 @@ async function main() {
     'china-1948: the ending lists three fronts and six cities beside the history, and the 1,000-game distribution');
   clean(p, 'china-1948');
 
+  // ---- coalition-puzzle (組閣拼圖): arithmetic vs politics, a crack with its source, then a government
+  p = await page();
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.goto(base + 'coalition-puzzle/');
+  const cpPiece = (name) => p.locator('.piece', { hasText: name }).click();
+  const cpNarrow = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  await p.waitForSelector('.piece');
+  check((await p.locator('.hemicycle circle').count()) === 630, 'coalition-puzzle: the chamber shows 630 seats');
+  await cpPiece('CDU/CSU'); await cpPiece('AfD');
+  check((await p.innerText('.result h2')) === '算術可行' && !(await p.isVisible('.crack')), 'coalition-puzzle: arithmetic mode ignores refusals');
+  await p.click('text=加上政治');
+  check((await p.innerText('.result h2')) === '算術可行，政治不可行' && (await p.locator('.crack').count()) === 2, 'coalition-puzzle: politics mode blocks the same coalition');
+  await p.locator('.crack summary').first().click();
+  check(/正式決議/.test(await p.innerText('.crack')) && (await p.locator('.crack a[href^="https://"]').count()) >= 2, 'coalition-puzzle: a crack opens to its kind, date and source');
+  check(await cpNarrow(), 'coalition-puzzle: no sideways scrolling at 390px');
+  await cpPiece('AfD'); await cpPiece('SPD');
+  check(/過關/.test(await p.innerText('.result h2')) && /找到 1 種/.test(await p.innerText('.result')), 'coalition-puzzle: CDU/CSU and SPD form a government');
+  // 過關揭曉是 T12，真實結果與原文不可先出現
+  check(!/2025-05|310|325|Zusammenarbeit/.test(await p.innerText('body')), 'coalition-puzzle: the page does not leak the real outcome or quotes');
+  clean(p, 'coalition-puzzle');
+
   // ---- constitution-workshop (憲法工坊): edit a clause → the power graph changes; play one game to the report
   p = await page();
   await p.setViewportSize({ width: 390, height: 844 });

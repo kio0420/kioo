@@ -1,0 +1,470 @@
+[
+ {
+  "id": "S001",
+  "title": "CDU-Beschlüsse zum Umgang mit der AfD: ein Überblick",
+  "publisher": "Berliner Zeitung (dpa)",
+  "url": "https://www.berliner-zeitung.de/article/cdu-beschluesse-zum-umgang-mit-der-afd-ein-ueberblick-372346",
+  "published": "2023-07-24",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S002",
+  "title": "CDU-Parteitag in Berlin: Merz schließt jede Zusammenarbeit mit AfD aus",
+  "publisher": "Stuttgarter Zeitung (dpa)",
+  "url": "https://www.stuttgarter-zeitung.de/politik/cdu-parteitag-in-berlin-merz-schliesst-jede-zusammenarbeit-mit-afd-aus-79122034.html",
+  "published": "2025-02-03",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S003",
+  "title": "Söder erteilt Kooperation mit AfD deutliche Absage",
+  "publisher": "ORF.at",
+  "url": "https://orf.at/stories/3384245/",
+  "published": "2025-02-08",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S004",
+  "title": "CSU-Chef Söder sieht AfD als „Systemfeind“ – und schließt Zusammenarbeit aus",
+  "publisher": "Der Tagesspiegel",
+  "url": "https://www.tagesspiegel.de/politik/nur-wir-werden-sie-wieder-kleiner-machen-csu-chef-soder-sieht-afd-als-systemfeind-und-schliesst-zusammenarbeit-aus-13153855.html",
+  "published": "2025-02-06",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S005",
+  "title": "Söder droht mit Veto der CSU gegen schwarz-grüne Koalition",
+  "publisher": "Stuttgarter Zeitung (dpa)",
+  "url": "https://www.stuttgarter-zeitung.de/politik/bundestagswahl-2025-markus-soeder-droht-mit-veto-der-csu-gegen-schwarz-gruene-koalition-79137317.html",
+  "published": "2024-09-23",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S006",
+  "title": "Scholz schließt Schwarz-Rot nach der Wahl nicht aus",
+  "publisher": "news.de (dpa)",
+  "url": "https://www.news.de/politik/858347036/scholz-schliesst-schwarz-rot-nach-der-wahl-nicht-aus-olaf-scholz-news-der-dpa-aktuell-zu-spd-btw25-wahl-partei-und-bundestag/1/",
+  "published": "2025-02-04",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S007",
+  "title": "TV-Duell: Scholz schließt eine Koalitionsoption kategorisch aus",
+  "publisher": "Heidelberg24",
+  "url": "https://www.heidelberg24.de/politik-und-wirtschaft/tv-duell-scholz-schliesst-eine-koalitionsoption-kategorisch-aus-zr-93582062.html",
+  "published": "2025-02-21",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S008",
+  "title": "Bundestagswahl 2025: Endgültiges Ergebnis",
+  "publisher": "Die Bundeswahlleiterin",
+  "url": "https://www.bundeswahlleiterin.de/info/presse/mitteilungen/bundestagswahl-2025/29_25_endgueltiges-ergebnis.html",
+  "published": "2025-03-14",
+  "accessed": "2027-01-02",
+  "type": "official"
+ },
+ {
+  "id": "S009",
+  "title": "Datenhandbuch, Kapitel 5.3: Fraktions- und Gruppenstärke",
+  "publisher": "Deutscher Bundestag",
+  "url": "https://www.bundestag.de/resource/blob/196150/1bea50df2e5a746538376057283bd59f/Kapitel_05_03_Fraktions-_und_Gruppenst__rke.pdf",
+  "published": "2025-04-16",
+  "accessed": "2027-01-02",
+  "type": "official"
+ },
+ {
+  "id": "S010",
+  "title": "Konstituierende Sitzung des 21. Deutschen Bundestages",
+  "publisher": "Deutscher Bundestag",
+  "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw13-de-konstituierende-sitzung-1056494",
+  "published": null,
+  "accessed": "2027-01-02",
+  "type": "official"
+ },
+ {
+  "id": "S011",
+  "title": "Plenarprotokoll 21/2",
+  "publisher": "Deutscher Bundestag",
+  "url": "https://dserver.bundestag.de/btp/21/21002.pdf",
+  "published": "2025-05-06",
+  "accessed": "2027-01-02",
+  "type": "official"
+ },
+ {
+  "id": "S012",
+  "title": "Wahl des Bundeskanzlers",
+  "publisher": "Deutscher Bundestag",
+  "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw19-de-kanzlerwahl-1062470",
+  "published": null,
+  "accessed": "2027-01-02",
+  "type": "official"
+ },
+ {
+  "id": "S013",
+  "title": "Grundgesetz Art. 63",
+  "publisher": "LX Gesetze",
+  "url": "https://lxgesetze.de/gg/63",
+  "published": null,
+  "accessed": "2027-01-02",
+  "type": "dataset"
+ },
+ {
+  "id": "S014",
+  "title": "Grundgesetz Art. 121",
+  "publisher": "LX Gesetze",
+  "url": "https://lxgesetze.de/gg/121",
+  "published": null,
+  "accessed": "2027-01-02",
+  "type": "dataset"
+ },
+ {
+  "id": "S015",
+  "title": "Geschäftsordnung des Deutschen Bundestages",
+  "publisher": "Deutscher Bundestag",
+  "url": "https://www.bundestag.de/parlament/aufgaben/rechtsgrundlagen/go_btg",
+  "published": null,
+  "accessed": "2027-01-02",
+  "type": "official"
+ },
+ {
+  "id": "S016",
+  "title": "Grundgesetz Art. 67",
+  "publisher": "LX Gesetze",
+  "url": "https://lxgesetze.de/gg/67",
+  "published": null,
+  "accessed": "2027-01-02",
+  "type": "dataset"
+ },
+  {
+    "id": "S017",
+    "title": "Erklärung des Geschäftsführenden Parteivorstandes",
+    "publisher": "Die Linke",
+    "url": "https://www.die-linke.de/start/nachrichten/detail/erklaerung-des-geschaeftsfuehrenden-parteivorstandes/",
+    "published": "2020-03-07",
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S018",
+    "title": "Lang: AfD macht Politik gegen Mehrheit der Menschen im Land",
+    "publisher": "WEB.DE",
+    "url": "https://web.de/magazine/politik/lang-afd-politik-mehrheit-menschen-land-38479484",
+    "published": "2023-07-30",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S019",
+    "title": "衆議院の動き 第33号 国会年表（令和7年）",
+    "publisher": "衆議院事務局",
+    "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/ugoki/r7ugoki33_13_kokkainenpyou.pdf/$File/r7ugoki33_13_kokkainenpyou.pdf",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S020",
+    "title": "市川レポート 衆院解散の観測報道で日本株急騰",
+    "publisher": "三井住友DSアセットマネジメント",
+    "url": "https://www.smd-am.co.jp/market/ichikawa/2026/01/irepo260113.pdf",
+    "published": "2026-01-13",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S021",
+    "title": "自民・維新会派が衆院過半数を確保 「改革の会」無所属議員3人が合流",
+    "publisher": "日本経済新聞",
+    "url": "https://www.nikkei.com/article/DGXZQOUA2862G0Y5A121C2000000/",
+    "published": "2025-11-28",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S022",
+    "title": "公職選挙法 第4条",
+    "publisher": "e-Gov法令検索（デジタル庁）",
+    "url": "https://laws.e-gov.go.jp/api/1/lawdata/325AC1000000100",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S023",
+    "title": "日本国憲法",
+    "publisher": "e-Gov法令検索（デジタル庁）",
+    "url": "https://laws.e-gov.go.jp/api/1/lawdata/321CONSTITUTION",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S024",
+    "title": "衆議院規則",
+    "publisher": "Wikisource（非公式の収録）",
+    "url": "https://ja.wikisource.org/wiki/%E8%A1%86%E8%AD%B0%E9%99%A2%E8%A6%8F%E5%89%87_(%E5%9B%BD%E4%BC%9A)",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "dataset"
+  },
+  {
+    "id": "S025",
+    "title": "国会法",
+    "publisher": "Wikisource（非公式の収録）",
+    "url": "https://ja.wikisource.org/wiki/%E5%9B%BD%E4%BC%9A%E6%B3%95",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "dataset"
+  },
+  {
+    "id": "S026",
+    "title": "第219回国会 投票結果 内閣総理大臣の指名（1回目の投票）",
+    "publisher": "参議院",
+    "url": "https://www.sangiin.go.jp/japanese/touhyoulist/219/219-1021-v001.pdf",
+    "published": "2025-10-21",
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S027",
+    "title": "衆議院の動き 第33号 国会関係資料（会派の動き）",
+    "publisher": "衆議院事務局",
+    "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/ugoki/r7ugoki33_11_kokkaikankeishiryou.pdf/$File/r7ugoki33_11_kokkaikankeishiryou.pdf",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S028",
+    "title": "第220回国会 衆議院本会議 第1号",
+    "publisher": "国立国会図書館 国会会議録検索システム",
+    "url": "https://kokkai.ndl.go.jp/txt/122005254X00120260123",
+    "published": "2026-01-23",
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S029",
+    "title": "衆院選2026 自民歴史的大勝",
+    "publisher": "nippon.com",
+    "url": "https://www.nippon.com/ja/japan-data/h02703/",
+    "published": "2026-02-09",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S030",
+    "title": "第221回国会 衆議院本会議 第1号",
+    "publisher": "国立国会図書館 国会会議録検索システム",
+    "url": "https://kokkai.ndl.go.jp/txt/122105254X00120260218",
+    "published": "2026-02-18",
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S031",
+    "title": "Malaysia GE15 / PRU15 & 6 States Elections - Results Overview",
+    "publisher": "The Star",
+    "url": "https://elections.thestar.com.my/ge15/default.html",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S032",
+    "title": "Pakatan Harapan wins most seats in GE15",
+    "publisher": "DAP",
+    "url": "https://dapmalaysia.org/en/pakatan-harapan-wins-most-seats-in-ge15-and-will-form-a-unity-government/",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "party"
+  },
+  {
+    "id": "S033",
+    "title": "Kerjasama Bersatu bantu PAS menang 43 kerusi Parlimen, kata Muhyiddin",
+    "publisher": "Free Malaysia Today",
+    "url": "https://www.freemalaysiatoday.com/category/bahasa/tempatan/2026/07/23/kerjasama-bersatu-bantu-pas-menang-43-kerusi-parlimen-kata-muhyiddin",
+    "published": "2026-07-23",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S034",
+    "title": "Pakatan nod for pact with Muda, but not as member",
+    "publisher": "The Star",
+    "url": "https://thestar.com.my/news/nation/2022/10/13/pakatan-nod-for-pact-with-muda-but-not-as-member",
+    "published": "2022-10-13",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S035",
+    "title": "After-polls diary: A day-by-day summary of the attempt to form govt | Malaysiakini",
+    "publisher": "Malaysiakini",
+    "url": "https://www.malaysiakini.com/news/645433",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S036",
+    "title": "GE15: King extends deadline to 2pm Nov 22",
+    "publisher": "The Star",
+    "url": "https://www.thestar.com.my/news/nation/2022/11/21/ge15-king-extends-deadline-to-2pm-nov-22",
+    "published": "2022-11-21",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S037",
+    "title": "Anwar sworn in as Malaysia’s PM after 25-year struggle for reform",
+    "publisher": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2022/11/24/malaysias-anwar-named-countrys-10th-prime-minister",
+    "published": "2022-11-24",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S038",
+    "title": "GE15: PN wins in Padang Serai, BN retains Tioman",
+    "publisher": "Bernama",
+    "url": "https://bernama.com/en/news.php?id=2145869",
+    "published": "2022-12-08",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S039",
+    "title": "Motion of confidence for PM passed in Dewan Rakyat",
+    "publisher": "The Star",
+    "url": "https://www.thestar.com.my/news/nation/2022/12/19/motion-of-confidence-for-pm-passed-in-dewan-rakyat",
+    "published": "2022-12-19",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S040",
+    "title": "BN Withdrawal Does Not End Anwar's Mandate - Analysts",
+    "publisher": "Bernama",
+    "url": "https://www.bernama.com/en/politics/news.php?id=2650544",
+    "published": "2026-12-21",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S041",
+    "title": "Lee Chean Chung resigns as Petaling Jaya MP, leaving PKR with only 27 seats",
+    "publisher": "The Edge",
+    "url": "https://theedgemalaysia.com/node/820309",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S042",
+    "title": "'Who really leads Harapan?' - Umno Youth No 2 questions Anwar's grip | Malaysiakini",
+    "publisher": "Malaysiakini",
+    "url": "https://www.malaysiakini.com/news/890088-who-really-leads-harapan-umno-youth-no-2-questions-anwars-grip",
+    "published": "2026-11-29",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S043",
+    "title": "The new political equation: What the maths shows about the likely outcome of GE16 in Peninsular Malaysia",
+    "publisher": "The Edge",
+    "url": "https://theedgemalaysia.com/node/813875",
+    "published": "2026-08-10",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S044",
+    "title": "Perikatan Nasional’s Dramatic Denouement: Where to for Bersatu?",
+    "publisher": "Fulcrum (ISEAS)",
+    "url": "https://fulcrum.sg/perikatan-nasionals-dramatic-denouement-where-to-for-bersatu/",
+    "published": "2026-06-22",
+    "accessed": "2027-01-02",
+    "type": "academic"
+  },
+  {
+    "id": "S045",
+    "title": "Johor PKR Youth chief says Anwar should have replaced DPM earlier",
+    "publisher": "Sinar Daily",
+    "url": "https://www.sinardaily.my/article/745165/focus/politics/johor-pkr-youth-chief-says-anwar-should-have-replaced-dpm-earlier",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S046",
+    "title": "Anwar retains estimated 126 MPs despite BN withdrawal",
+    "publisher": "The Vibes",
+    "url": "https://www.thevibes.com/articles/news/131017/anwar-retains-estimated-126-mps-despite-bn-withdrawal",
+    "published": "2026-12-21",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S047",
+    "title": "Anwar’s govt retains majority of 126 after BN withdraws support",
+    "publisher": "Media Selangor",
+    "url": "https://mediaselangor.com/en/2026/12/413955",
+    "published": "2026-12-21",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S048",
+    "title": "Upko joins GRS, expanding Sabah ruling coalition to six parties",
+    "publisher": "Malay Mail",
+    "url": "https://www.malaymail.com/news/malaysia/2026/06/18/upko-joins-grs-expanding-sabah-ruling-coalition-to-six-parties/224325",
+    "published": "2026-06-18",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S049",
+    "title": "Sabah Bersatu quitters to join new party PGRS? Masidi says sorting out prelims, announcement at ‘right time’",
+    "publisher": "Malay Mail（Yahoo 轉載）",
+    "url": "https://malaysia.news.yahoo.com/sabah-bersatu-quitters-join-party-074222598.html",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S050",
+    "title": "In new twist to unity government saga, Zahid returns as Anwar's deputy, hints at polls by June 2027 | MalaysiaNow",
+    "publisher": "MalaysiaNow",
+    "url": "https://www.malaysianow.com/news/2026/12/27/in-new-twist-to-unity-government-saga-zahid-returns-as-anwars-deputy-hints-at-polls-by-june-2027",
+    "published": "2026-12-27",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S051",
+    "title": "Anwar: All Umno ministers to resume duties, except Zahid | Malaysiakini",
+    "publisher": "Malaysiakini",
+    "url": "https://malaysiakini.com/news/917551-four-umno-ministers-to-attend-cabinet-meeting-days-before-partys-jan-9-decision",
+    "published": "2026-12-31",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S052",
+    "title": "Malaysia's Constitution of 1957 with Amendments through 2025",
+    "publisher": "Constitute Project",
+    "url": "https://www.constituteproject.org/constitution/Malaysia_2025.pdf",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "academic"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "id": "EV015",
+  "title": "審計意見指出自償率預估過於樂觀",
+  "when": {
+    "phase": "approve"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "下修報告重新審查",
+      "effects": {
+        "delay_q": 1,
+        "trust": 3,
+        "stance.finance": 15
+      }
+    },
+    {
+      "text": "照原報告送出",
+      "effects": {
+        "trust": -3,
+        "stance.finance": -15,
+        "stance.mayor": 5
+      }
+    }
+  ],
+  "inspired_by": [
+    "S-010"
+  ],
+  "fictional": false
+}

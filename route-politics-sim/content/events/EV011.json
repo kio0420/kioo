@@ -1,0 +1,30 @@
+{
+  "id": "EV011",
+  "title": "媒體稱新站是蚊子站",
+  "when": {
+    "phase": "open"
+  },
+  "weight": 3,
+  "choices": [
+    {
+      "text": "推觀光與轉乘優惠",
+      "effects": {
+        "budget": -0.3,
+        "support": 1,
+        "trust": 1
+      }
+    },
+    {
+      "text": "公開說明客源需要時間成長",
+      "effects": {
+        "trust": 2,
+        "support": -2
+      }
+    }
+  ],
+  "inspired_by": [
+    "S-001",
+    "S-004"
+  ],
+  "fictional": false
+}

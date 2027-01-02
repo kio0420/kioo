@@ -1,0 +1,119 @@
+/* 黑白雙色、膠囊按鈕、16px 卡片（參考 .claude/skills/design-md/references/uber.md） */
+:root {
+  --ink: #000;
+  --body: #5e5e5e;
+  --mute: #afafaf;
+  --canvas: #fff;
+  --soft: #efefef;
+  --softer: #f3f3f3;
+  --pressed: #e2e2e2;
+  --elevated: #282828;
+  font-family: system-ui, 'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+  background: var(--canvas);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { font-size: 24px; line-height: 32px; margin: 0; }
+h2 { font-size: 20px; line-height: 28px; margin: 0 0 12px; }
+h3 { font-size: 16px; line-height: 20px; margin: 0 0 8px; }
+h4 { font-size: 14px; margin: 16px 0 8px; }
+p { margin: 0 0 8px; }
+.muted { color: var(--body); font-size: 14px; line-height: 20px; }
+.app { max-width: 1280px; margin: 0 auto; padding: 16px 16px 96px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 12px; }
+.top .sub { color: var(--body); margin: 0; }
+.top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-left: auto; font-size: 14px; }
+.top-actions input { border: 1px solid var(--pressed); border-radius: 999px; padding: 4px 12px; font: inherit; }
+
+.pill {
+  border: 0; border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 500; font-size: 14px; line-height: 20px;
+  background: var(--soft); color: var(--ink); cursor: pointer; text-align: left;
+}
+.pill:hover { background: var(--pressed); }
+.pill.on, .pill.primary { background: var(--ink); color: var(--canvas); }
+.pill.primary:hover, .pill.on:hover { background: var(--elevated); }
+.pill.subtle { padding: 6px 14px; }
+.pill.hint { outline: 2px dashed var(--ink); outline-offset: 2px; }
+.pill:disabled { opacity: 0.4; cursor: not-allowed; }
+.pill:focus-visible, .tab:focus-visible, .station:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.timeline {
+  position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+  background: var(--canvas); border-bottom: 1px solid var(--pressed); padding: 12px 0; margin-bottom: 16px;
+}
+.timeline .k { color: var(--body); font-size: 12px; margin-right: 6px; }
+.timeline .next { margin-left: auto; }
+.phases { display: flex; flex-wrap: wrap; gap: 6px; }
+.phase { font-size: 12px; line-height: 16px; padding: 2px 10px; border-radius: 999px; background: var(--softer); color: var(--body); }
+.phase.plan, .phase.eia, .phase.approve, .phase.acquire { background: var(--pressed); color: var(--ink); }
+.phase.build, .phase.trial { background: var(--elevated); color: var(--canvas); }
+.phase.open { background: var(--ink); color: var(--canvas); }
+.phase.cancelled { text-decoration: line-through; }
+
+.hint-bar { background: var(--softer); border-radius: 16px; padding: 16px; margin-bottom: 16px; display: grid; gap: 8px; }
+.goals { margin: 0; padding-left: 20px; font-size: 14px; color: var(--body); }
+.goals .done { text-decoration: line-through; color: var(--mute); }
+.done-note { background: var(--ink); color: var(--canvas); border-radius: 16px; padding: 16px; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.tabs { grid-column: 1 / -1; display: flex; gap: 8px; }
+.tab { border: 0; border-radius: 36px; padding: 8px 16px; background: transparent; font: inherit; font-weight: 500; cursor: pointer; }
+.tab.on { background: var(--ink); color: var(--canvas); }
+.mapbox { position: sticky; top: 96px; }
+.legend { margin-top: 8px; }
+
+.cards { display: grid; gap: 12px; }
+.card { background: var(--canvas); border: 1px solid var(--pressed); border-radius: 16px; padding: 16px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.station-card { margin-top: 16px; background: var(--softer); border: 0; }
+.stance { position: relative; height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--mute), var(--softer) 50%, var(--ink)); margin: 8px 0; }
+.stance span { position: absolute; top: -4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--ink); border: 2px solid var(--canvas); }
+
+.explain { margin: 4px 0; }
+.explain summary { cursor: pointer; list-style: none; }
+.explain summary::-webkit-details-marker { display: none; }
+.explain .how { margin-left: 8px; font-size: 12px; color: var(--body); border-bottom: 1px dotted var(--body); }
+.explain-body { background: var(--softer); border-radius: 12px; padding: 12px; margin-top: 6px; font-size: 14px; line-height: 20px; }
+.explain-body ul { margin: 6px 0 0; padding-left: 18px; color: var(--body); }
+.formula { font-variant-numeric: tabular-nums; }
+
+.log { list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 20px; }
+.log li { padding: 6px 0; border-bottom: 1px solid var(--softer); }
+.log .when { color: var(--body); margin-right: 8px; font-variant-numeric: tabular-nums; }
+
+.map { width: 100%; height: auto; max-height: 78vh; display: block; }
+.town { fill: var(--softer); stroke: var(--canvas); stroke-width: 0.6; }
+.town.other { fill: #fafafa; }
+.station circle { fill: var(--canvas); stroke: var(--ink); stroke-width: 1.5; }
+.station.existing circle { fill: var(--ink); }
+.station.candidate { cursor: pointer; }
+.station.candidate circle { stroke-dasharray: 3 2; }
+.station.plan circle, .station.eia circle, .station.approve circle, .station.acquire circle { stroke-dasharray: none; fill: var(--pressed); }
+.station.build circle, .station.trial circle { stroke-dasharray: none; fill: var(--elevated); }
+.station.open circle { stroke-dasharray: none; fill: var(--ink); }
+.station.selected circle { stroke-width: 3; }
+/* 候選站的點擊範圍比圓點大，連名字一起蓋住 */
+.station circle.hit { fill: transparent; stroke: none; }
+.station .x { stroke: var(--ink); stroke-width: 1.5; }
+.station text { font-size: 10px; font-weight: 700; paint-order: stroke; stroke: var(--canvas); stroke-width: 3px; }
+
+.settlement { display: grid; gap: 16px; }
+.faces { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--softer); }
+footer { margin-top: 32px; }
+
+/* 手機：地圖放上面，分頁固定在下方 */
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .mapbox { position: static; order: -1; }
+  .map { max-height: 48vh; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; background: var(--canvas); border-top: 1px solid var(--pressed); padding: 8px; justify-content: space-around; }
+  .timeline { gap: 6px 14px; }
+  .timeline .next { width: 100%; text-align: center; }
+  .top-actions { margin-left: 0; }
+}

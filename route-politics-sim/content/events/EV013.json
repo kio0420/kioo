@@ -1,0 +1,27 @@
+{
+  "id": "EV013",
+  "title": "民意代表要求站區重劃範圍劃進自己的選區",
+  "when": {
+    "phase": "plan"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "接受條件，換取預算支持",
+      "effects": {
+        "stance.rep": 25,
+        "budget": -0.5,
+        "trust": -2
+      }
+    },
+    {
+      "text": "拒絕",
+      "effects": {
+        "stance.rep": -20,
+        "trust": 2
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

@@ -31,7 +31,16 @@
         }
       },
       "expect": 0.5,
-      "seats": 1
+      "seats": 1,
+      "towns": [
+        "竹南鎮",
+        "頭份市",
+        "造橋鄉",
+        "後龍鎮",
+        "三灣鄉",
+        "南庄鄉"
+      ],
+      "map_county": "苗栗縣"
     },
     {
       "id": "mli_s",
@@ -54,7 +63,22 @@
         }
       },
       "expect": 0.7,
-      "seats": 1
+      "seats": 1,
+      "towns": [
+        "苗栗市",
+        "頭屋鄉",
+        "公館鄉",
+        "銅鑼鄉",
+        "三義鄉",
+        "西湖鄉",
+        "通霄鎮",
+        "苑裡鎮",
+        "大湖鄉",
+        "卓蘭鎮",
+        "獅潭鄉",
+        "泰安鄉"
+      ],
+      "map_county": "苗栗縣"
     },
     {
       "id": "chw_n",
@@ -76,7 +100,19 @@
         }
       },
       "expect": 0.4,
-      "seats": 2
+      "seats": 2,
+      "towns": [
+        "彰化市",
+        "鹿港鎮",
+        "和美鎮",
+        "線西鄉",
+        "伸港鄉",
+        "福興鄉",
+        "秀水鄉",
+        "花壇鄉",
+        "芬園鄉"
+      ],
+      "map_county": "彰化縣"
     },
     {
       "id": "chw_s",
@@ -99,7 +135,27 @@
         }
       },
       "expect": 0.7,
-      "seats": 2
+      "seats": 2,
+      "towns": [
+        "員林市",
+        "溪湖鎮",
+        "田中鎮",
+        "北斗鎮",
+        "二林鎮",
+        "大村鄉",
+        "埔鹽鄉",
+        "埔心鄉",
+        "永靖鄉",
+        "社頭鄉",
+        "二水鄉",
+        "田尾鄉",
+        "埤頭鄉",
+        "芳苑鄉",
+        "大城鄉",
+        "竹塘鄉",
+        "溪州鄉"
+      ],
+      "map_county": "彰化縣"
     },
     {
       "id": "yl_n",
@@ -123,7 +179,21 @@
         }
       },
       "expect": 0.7,
-      "seats": 1
+      "seats": 1,
+      "towns": [
+        "斗六市",
+        "虎尾鎮",
+        "西螺鎮",
+        "莿桐鄉",
+        "林內鄉",
+        "斗南鎮",
+        "古坑鄉",
+        "二崙鄉",
+        "崙背鄉",
+        "土庫鎮",
+        "大埤鄉"
+      ],
+      "map_county": "雲林縣"
     },
     {
       "id": "yl_s",
@@ -145,7 +215,19 @@
         }
       },
       "expect": 0.5,
-      "seats": 1
+      "seats": 1,
+      "towns": [
+        "北港鎮",
+        "元長鄉",
+        "四湖鄉",
+        "口湖鄉",
+        "水林鄉",
+        "東勢鄉",
+        "褒忠鄉",
+        "臺西鄉",
+        "麥寮鄉"
+      ],
+      "map_county": "雲林縣"
     }
   ],
   "voters": [
@@ -153,7 +235,8 @@
       "id": "tc",
       "name": "台中市",
       "county": "台中",
-      "seats": 8
+      "seats": 8,
+      "map_county": "臺中市"
     }
   ],
   "stations": [
@@ -176,6 +259,11 @@
         "fare_refs": [],
         "ivt": "assumption",
         "wait": "assumption"
+      },
+      "town": {
+        "county": "新竹縣",
+        "name": "竹北市",
+        "ref": "S-017"
       }
     },
     {
@@ -200,6 +288,11 @@
         ],
         "ivt": "assumption",
         "wait": "F-261、F-262：約每小時每方向 1 班；等車取班距的一半，假設"
+      },
+      "town": {
+        "county": "苗栗縣",
+        "name": "後龍鎮",
+        "ref": "S-015"
       }
     },
     {
@@ -221,6 +314,11 @@
         "fare_refs": [],
         "ivt": "assumption",
         "wait": "assumption"
+      },
+      "town": {
+        "county": "臺中市",
+        "name": "烏日區",
+        "ref": "S-018"
       }
     },
     {
@@ -245,6 +343,11 @@
         ],
         "ivt": "assumption",
         "wait": "F-261、F-262：約每小時每方向 1 班；等車取班距的一半，假設"
+      },
+      "town": {
+        "county": "彰化縣",
+        "name": "田中鎮",
+        "ref": "S-014"
       }
     },
     {
@@ -269,6 +372,11 @@
         ],
         "ivt": "assumption",
         "wait": "F-261、F-262：約每小時每方向 1 班；等車取班距的一半，假設"
+      },
+      "town": {
+        "county": "雲林縣",
+        "name": "虎尾鎮",
+        "ref": "S-016"
       }
     },
     {
@@ -290,6 +398,11 @@
         "fare_refs": [],
         "ivt": "assumption",
         "wait": "assumption"
+      },
+      "town": {
+        "county": "嘉義縣",
+        "name": "太保市",
+        "ref": "S-019"
       }
     }
   ],
@@ -310,8 +423,10 @@
         "owners": "assumption",
         "subsidence_risk": "assumption",
         "area_rev_report": "assumption",
-        "stops_per_day": "source F-259（彰化）；苗栗、雲林沿用彰化，假設"
-      }
+        "stops_per_day": "source F-259（彰化）；苗栗、雲林沿用彰化，假設",
+        "heritage": "assumption"
+      },
+      "heritage": 0.1
     },
     {
       "station": "changhua",
@@ -330,8 +445,10 @@
         "owners": "assumption",
         "subsidence_risk": "assumption",
         "area_rev_report": "assumption",
-        "stops_per_day": "source F-259（彰化）；苗栗、雲林沿用彰化，假設"
-      }
+        "stops_per_day": "source F-259（彰化）；苗栗、雲林沿用彰化，假設",
+        "heritage": "assumption"
+      },
+      "heritage": 0.2
     },
     {
       "station": "yunlin",
@@ -350,8 +467,10 @@
         "owners": "assumption",
         "subsidence_risk": "assumption",
         "area_rev_report": "assumption",
-        "stops_per_day": "source F-259（彰化）；苗栗、雲林沿用彰化，假設"
-      }
+        "stops_per_day": "source F-259（彰化）；苗栗、雲林沿用彰化，假設",
+        "heritage": "assumption"
+      },
+      "heritage": 0.3
     }
   ],
   "groups": [
@@ -467,5 +586,18 @@
         "2025": "F-131"
       }
     }
+  },
+  "map": {
+    "counties": [
+      "新竹縣",
+      "新竹市",
+      "苗栗縣",
+      "臺中市",
+      "彰化縣",
+      "雲林縣",
+      "嘉義縣",
+      "嘉義市"
+    ],
+    "note": "鄉鎮界線取自 public/election-map/geo.json（和九合一選舉地圖、總統大選地圖共用，源自內政部國土測繪中心，見 repo README）。各區包含哪些鄉鎮是本專案的假設；車站畫在所在鄉鎮的中心，不是真實座標。"
   }
 }

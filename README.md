@@ -29,6 +29,7 @@
 | 策略遊戲 Mod 工作台（開發中） | [/kioo/mod-workbench/](https://kio0420.github.io/kioo/mod-workbench/) | `mod-workbench/` | Vite + TypeScript + WebGL2 | [mod-workbench/README.md](mod-workbench/README.md) |
 | 台灣交通百年互動地圖（Beta） | [/kioo/taiwan-transport-atlas/](https://kio0420.github.io/kioo/taiwan-transport-atlas/) | `taiwan-transport-atlas/` | Vite + TypeScript + MapLibre GL JS | [taiwan-transport-atlas/SPEC.md](taiwan-transport-atlas/SPEC.md) |
 | 立法院觀測站（測試版） | [/kioo/legislative/](https://kio0420.github.io/kioo/legislative/) | `public/legislative/`（資料管線在 `legislative/`） | 純靜態 JS + Python 資料管線（GitHub Actions 每天跑） | [legislative/README.md](legislative/README.md) |
+| 組閣拼圖（開發中，只有德國一關） | [/kioo/coalition-puzzle/](https://kio0420.github.io/kioo/coalition-puzzle/) | `coalition-puzzle/` | Vite + TypeScript + SVG | [coalition-puzzle/SPEC.md](coalition-puzzle/SPEC.md) |
 | 燃燒書庫：等著開工的專案設計書 | [/kioo/library/](https://kio0420.github.io/kioo/library/) | `public/library/` | 純靜態 JS | [public/library/README.md](public/library/README.md) |
 
 站台總覽也列出放在其他 repo 的專案：[台灣選舉資料平台](https://kio0420.github.io/taiwan-election-lab/)（[taiwan-election-lab](https://github.com/kio0420/taiwan-election-lab)）、[平行台北](https://kio0420.github.io/parallel-taipei/)（[parallel-taipei](https://github.com/kio0420/parallel-taipei)），以及網站還沒上線、先連到原始碼的 [程式兵推聯賽](https://github.com/kio0420/code-wargame-league)、[歷史重跑一萬次](https://github.com/kio0420/history-10000) 和 [程式碼去識別化](https://github.com/kio0420/coderedact)（本機命令列工具）。這些卡片在 `src/ui/sites.ts` 標成 `out`。

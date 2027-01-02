@@ -1,0 +1,28 @@
+{
+  "id": "EV003",
+  "title": "環保團體質疑站區開發會吃掉農地",
+  "when": {
+    "phase": "eia"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "縮小站區特定區範圍",
+      "effects": {
+        "stance.env": 20,
+        "stance.landowner": -20,
+        "trust": 2
+      }
+    },
+    {
+      "text": "照原計畫送環評",
+      "effects": {
+        "stance.env": -25,
+        "stance.landowner": 10,
+        "risk.lawsuit": 0.1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

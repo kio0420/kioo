@@ -66,6 +66,10 @@ jobs:
           node route-politics-sim/tools/calibrate.ts --check
       - name: Build
         run: npm run build
+      - name: 組閣拼圖 core type check and tests
+        run: |
+          npx tsc -p coalition-puzzle/tsconfig.json
+          node --test coalition-puzzle/tests/*.test.ts coalition-puzzle/web/*.test.ts
       - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build
         run: |
           npm --prefix zhuyin-rescue ci --ignore-scripts
@@ -81,6 +85,11 @@ jobs:
           npm --prefix prompt-forge ci --ignore-scripts
           npm --prefix prompt-forge test
           npm --prefix prompt-forge run build
+      - name: 路線政治模擬器 web (every screen renders, save = seed + decisions, tutorial finishes) tests and build
+        run: |
+          npm --prefix route-politics-sim/web ci --ignore-scripts
+          npm --prefix route-politics-sim/web test
+          npm --prefix route-politics-sim/web run build
 
   # The other sites are plain files with no build step: check their syntax and that the
   # generated copies are in sync with their sources.
@@ -122,6 +131,11 @@ jobs:
         run: |
           node route-politics-sim/tools/validate.mjs
           node --test route-politics-sim/tests/*.test.mjs
+          node route-politics-sim/tools/build-map.mjs --check
+      - name: 組閣拼圖 snapshots (seat totals, dates, sources) and their tests
+        run: |
+          node coalition-puzzle/tools/validate.mjs
+          node --test coalition-puzzle/tests/*.test.mjs
       - name: 戰史羅生門 data integrity (sources, structured scope, units, cross-refs)
         run: node battle-rashomon/scripts/validate-kioo.mjs
       - name: 將領履歷表（Commander Resume）frontend model, filter & comparison guardrail tests
@@ -252,6 +266,13 @@ jobs:
           npm --prefix prompt-forge ci --ignore-scripts
           npm --prefix prompt-forge run build
           node prompt-forge/scripts/browser-check.mjs prompt-forge/dist
+        env:
+          SMOKE_SHOTS: ${{ runner.temp }}/smoke-shots
+      - name: 路線政治模擬器 in Chromium (tutorial by hints, play to settlement, reload keeps save, phone layout, no outside requests)
+        run: |
+          npm --prefix route-politics-sim/web ci --ignore-scripts
+          npm --prefix route-politics-sim/web run build
+          node route-politics-sim/web/scripts/browser-check.mjs route-politics-sim/web/dist
         env:
           SMOKE_SHOTS: ${{ runner.temp }}/smoke-shots
       - name: Review screenshots (horoscope site, president map)

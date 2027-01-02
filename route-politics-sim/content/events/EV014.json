@@ -21,7 +21,8 @@
       "text": "維持原時程",
       "effects": {
         "trust": -6,
-        "risk.settlement": 0.2
+        "risk.settlement": 0.2,
+        "support": 1
       }
     }
   ],

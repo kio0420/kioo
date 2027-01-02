@@ -1,0 +1,26 @@
+{
+  "id": "EV019",
+  "title": "地方要求在地居民搭高鐵打折",
+  "when": {
+    "phase": "open"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "補貼在地居民票價",
+      "effects": {
+        "budget": -0.8,
+        "support": 3
+      }
+    },
+    {
+      "text": "不補貼",
+      "effects": {
+        "support": -2,
+        "stance.finance": 10
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

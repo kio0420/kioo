@@ -14,7 +14,7 @@ import { isElection, newGame, phaseName, quarterLabel, replay, step } from '../c
 import { scorecard } from '../core/score.ts';
 import type { Content, Decision, State } from '../core/types.ts';
 import { figures, loadContent } from '../tools/load.ts';
-import { modelEntries } from '../tools/calibrate.ts';
+import { modelEntries } from '../core/real.ts';
 
 const nameOf = (c: Content, st: string) => c.scenario.stations.find((s) => s.id === st)?.name ?? st;
 const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;

@@ -174,3 +174,27 @@ test('結算：設站的運輸成績有新旅客也有過路損失；不設站�
   assert.ok(cheap.finance.spent > 0 && cheap.finance.spent < 15, String(cheap.finance.spent)); // 只有接駁
   assert.ok(cheap.fairness.mean_access > sc.fairness.mean_access);
 });
+
+test('T13：20 個事件都會在某些局面出現，每個選項都能套用', () => {
+  assert.equal(base.events.length, 20);
+  const seen = new Set<string>();
+  for (let i = 0; i < 60; i++) {
+    for (const bot of [BOTS['最大運量'], BOTS['討好地方'], BOTS['隨機']]) {
+      const { state } = playBot(base, `ev${i}`, bot, newGame, step);
+      for (const l of state.log) { const m = /^事件：(.+?)（/.exec(l.text); if (m) seen.add(m[1]); }
+    }
+  }
+  const missing = base.events.filter((e) => !seen.has(e.title)).map((e) => e.id);
+  assert.deepEqual(missing, [], `沒出現過的事件：${missing.join('、')}`);
+  // 把每個事件的每個選項硬塞進一局，確認不會出錯、數值不爆
+  for (const ev of base.events) {
+    ev.choices.forEach((_, i) => {
+      let s = newGame(base, 'force');
+      s = step(s, base, [{ kind: 'announce', station: 'changhua' }]);
+      s.pending.push({ id: ev.id, station: 'changhua', turn: s.turn });
+      s = step(s, base, [{ kind: 'event', station: 'changhua', event: ev.id, choice: i }]);
+      assert.ok(s.log.some((l) => l.text.includes(ev.choices[i].text)), `${ev.id} 選項 ${i}`);
+      assert.ok(s.trust >= 0 && s.trust <= 100 && Number.isFinite(s.budget));
+    });
+  }
+});
