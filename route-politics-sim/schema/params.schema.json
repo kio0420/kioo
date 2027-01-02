@@ -109,7 +109,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^(F-\\d{3}|M-\\d{2})$"
+              "pattern": "^(F-\\d{3}|B-F-\\d{3}|M-\\d{2})$"
             }
           },
           "note": {

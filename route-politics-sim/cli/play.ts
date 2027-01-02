@@ -6,15 +6,17 @@
 //   node route-politics-sim/cli/play.ts --bot 最大運量       看機器策略玩一局
 //   node route-politics-sim/cli/play.ts --save 存檔.json     結束時存檔（只有種子與決策）
 //   node route-politics-sim/cli/play.ts --load 存檔.json     重播存檔
+//   node route-politics-sim/cli/play.ts --scenario b         劇本 B：高雄紅橘線
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { BOTS } from '../core/bots.ts';
 import { offers } from '../core/offers.ts';
-import { isElection, newGame, phaseName, quarterLabel, replay, step } from '../core/sim.ts';
+import { FORM_NAME, isElection, newGame, phaseName, quarterLabel, replay, step, su } from '../core/sim.ts';
 import { scorecard } from '../core/score.ts';
 import type { Content, Decision, State } from '../core/types.ts';
 import { figures, loadContent } from '../tools/load.ts';
 import { modelEntries } from '../core/real.ts';
+import { modelYear } from '../tools/calibrate-b.ts';
 
 const nameOf = (c: Content, st: string) => c.scenario.stations.find((s) => s.id === st)?.name ?? st;
 const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -27,10 +29,12 @@ export function statusText(s: State, c: Content): string {
   for (const pr of s.projects) {
     const extra = pr.phase === 'open' ? '' : pr.returned ? '（被退回）' : ['plan', 'eia', 'approve', 'acquire', 'build', 'trial'].includes(pr.phase) ? `（還要約 ${pr.phase_left} 季）` : '';
     const rep = pr.announced_turn !== null ? `｜報告：每日 ${Math.round(pr.reported_demand)} 人、${pr.reported_cost.toFixed(1)} 億` : '';
-    lines.push(`  ${nameOf(c, pr.station)}站：${phaseName(pr.phase)}${extra}${rep}`);
+    const form = c.scenario.kind === 'metro' ? `｜${FORM_NAME[pr.form ?? 'mixed']}${pr.bot ? '、BOT' : ''}` : '';
+    lines.push(`  ${nameOf(c, pr.station)}${su(c)}：${phaseName(pr.phase)}${extra}${rep}${form}`);
   }
   const counties = [...new Set(c.scenario.zones.map((z) => z.county))];
-  lines.push(`  支持度：${counties.map((k) => `${k} ${avg(c.scenario.zones.filter((z) => z.county === k).map((z) => s.support[z.id])).toFixed(0)}`).join('、')}、台中 ${s.support.tc.toFixed(0)}`);
+  const voters = c.scenario.voters.map((v) => `${v.name} ${s.support[v.id].toFixed(0)}`).join('、');
+  lines.push(`  支持度：${counties.map((k) => `${k} ${avg(c.scenario.zones.filter((z) => z.county === k).map((z) => s.support[z.id])).toFixed(0)}`).join('、')}、${voters}`);
   return lines.join('\n');
 }
 
@@ -42,6 +46,7 @@ function direction(x: number, base: number, band: number): string {
 
 /** 結算：四面成績單、誰受益誰付出、真實對照、模型誤差。 */
 export function settlementText(s: State, c: Content): string {
+  if (c.scenario.kind === 'metro') return settlementTextB(s, c);
   const p = c.params;
   const sc = scorecard(s, c);
   const F = figures();
@@ -78,6 +83,38 @@ export function settlementText(s: State, c: Content): string {
   return lines.join('\n');
 }
 
+/** 劇本 B 的結算：捷運旅次與省下的時間、財務、公平、政治、真實對照（docs/CALIBRATION-B.md）。 */
+export function settlementTextB(s: State, c: Content): string {
+  const sc = scorecard(s, c);
+  const F = figures('scenario-b');
+  const v = (id: string) => F[id].value!;
+  const lines: string[] = ['', '════ 結算（不給總分）════', ''];
+  lines.push('【運輸】');
+  lines.push(`  捷運每日約 ${Math.round(sc.transport.new_hsr_riders)} 人次（成熟後，模型檢驗誤差約 10%）`);
+  lines.push(`  高雄市民每天省下約 ${Math.round(sc.transport.local_gain_hours)} 人時`);
+  lines.push('【財務】');
+  lines.push(`  總支出 ${sc.finance.spent.toFixed(0)} 億、預算餘額 ${sc.finance.balance.toFixed(0)} 億`);
+  for (const x of sc.finance.stations) lines.push(`  ${nameOf(c, x.station)}：花 ${x.spent.toFixed(0)} 億；報告自償率 ${(x.reported_sl * 100).toFixed(0)}%，實際約 ${(x.true_sl * 100).toFixed(0)}%`);
+  lines.push('【公平】');
+  lines.push(`  各區到最近捷運站平均 ${sc.fairness.mean_access.toFixed(0)} 分鐘；最遠的是${sc.fairness.worst_zone} ${sc.fairness.worst_access} 分鐘`);
+  lines.push('【政治存活】');
+  lines.push(`  ${sc.politics.held} 次選舉連任 ${sc.politics.won} 次；落選後被下一任改案 ${sc.politics.successor_changes} 次；最後信任 ${sc.politics.trust.toFixed(0)}`);
+  lines.push('', '【誰受益、誰付出代價】');
+  for (const l of sc.ledger) lines.push(`  ${l.who}：${l.gain}`);
+  lines.push('', '【和真實歷史對照】');
+  lines.push(`  真實：兩線都蓋，構造是市區地下、郊區高架，採 BOT。紅線 2008Q1、橘線 2008Q3 通車；BOT 後總建設經費 ${v('F-009')} 億（B-F-009）。`);
+  const built = s.projects.filter((x) => x.phase === 'open');
+  lines.push(`  你：${built.length ? built.map((x) => `${nameOf(c, x.station)} ${quarterLabel(c, x.open_turn!)} 通車（${FORM_NAME[x.form ?? 'mixed']}${x.bot ? '、BOT' : '、自辦'}）`).join('、') : '沒有蓋任何一條線'}。`);
+  const m = modelYear(c, 2010);
+  lines.push('  模型照真實方案算 2010 年日運量，和真的比：');
+  for (const L of ['red', 'orange']) {
+    const a = v(c.scenario.real.entries[L]['2010']);
+    lines.push(`    ${nameOf(c, L)} 模型 ${Math.round(m[L])}，真實 ${a}（${m[L] >= a ? '+' : '−'}${Math.abs(Math.round(((m[L] - a) / a) * 100))}%）；顧問當年預估 ${v(c.scenario.real.forecast![L]['2010'])}`);
+  }
+  lines.push('  誤差公開在 docs/CALIBRATION-B.md。真實的決定也受當時資訊限制，不是標準答案。');
+  return lines.join('\n');
+}
+
 /** 對照用：同一局面，但三站都開。 */
 function stateWithAllOpen(s: State): State {
   const t: State = structuredClone(s);
@@ -88,7 +125,7 @@ function stateWithAllOpen(s: State): State {
 
 async function main(argv: string[]) {
   const arg = (k: string) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
-  const c = loadContent();
+  const c = loadContent(arg('--scenario') === 'b' ? 'scenario-b' : 'scenario-a');
   const out = (x: string) => process.stdout.write(x + '\n');
   const load = arg('--load');
   if (load) {
@@ -115,8 +152,9 @@ async function main(argv: string[]) {
     if (closed) return Promise.resolve(null);
     return new Promise((r) => { waiting = r; });
   };
-  out(`《路線政治模擬器》劇本 A：${c.scenario.title}。種子：${seed}`);
-  out('你有一筆預算、三個候選站，和每四年一次的選舉。數字都是模型算的，誤差見 docs/CALIBRATION.md。');
+  const b = c.scenario.kind === 'metro';
+  out(`《路線政治模擬器》劇本 ${b ? 'B' : 'A'}：${c.scenario.title}。種子：${seed}`);
+  out(b ? '你有一筆預算、兩條候選路線，和每四年一次的市長選舉。數字都是模型算的，誤差見 docs/CALIBRATION-B.md。' : '你有一筆預算、三個候選站，和每四年一次的選舉。數字都是模型算的，誤差見 docs/CALIBRATION.md。');
   let s = newGame(c, seed);
   const decisions: Decision[][] = [];
   let shown = 0;

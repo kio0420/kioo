@@ -13,7 +13,8 @@
 - 事件的每個選項都要有代價。沒有來源的事件標 fictional: true。
 - 改變公式要提高模型版本並重跑校準。
 - 改資料或內容後跑 `node route-politics-sim/tools/validate.mjs`、`node --test route-politics-sim/tests/*.test.mjs`、`node --test route-politics-sim/tests/*.test.ts`（在 repo 根目錄）。
-- 改公式、參數或劇本後跑 `node route-politics-sim/tools/calibrate.ts --write` 重新產生 docs/CALIBRATION.md，CI 會檢查它和程式一致。
+- 改公式、參數或劇本後跑 `node route-politics-sim/tools/calibrate.ts --write`、`calibrate-b.ts --write`、`balance.ts --write` 重新產生 docs/CALIBRATION.md、CALIBRATION-B.md、BALANCE.md，CI 會檢查它們和程式一致。calibrate-b 也會把劇本 B 的校準值寫回 params.json。
+- 劇本 B 自己的參數用 `b_` 開頭，劇本檔的 `params` 寫哪個參數改用哪個；捷運運量的參數用 `m_` 開頭。
 - 網頁在 `web/`，直接引用上一層的 core 與 content，不複製。改網頁後跑 `npm --prefix route-politics-sim/web test` 與 `run build`。
 - 網頁的算法說明放在 core/explain.ts。遊戲進行中不可顯示真實運量與真實經費，只在結算顯示。
 - 地圖由 `node route-politics-sim/tools/build-map.mjs` 產生 content/map.json；改劇本的地區或車站後重跑。

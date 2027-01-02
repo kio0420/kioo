@@ -1,6 +1,7 @@
 // T05 運量模組（docs/MODEL.md 第 3 節）：巢式 logit 選運具與車站、開通後爬升、過路旅客損失。
 import type { Content, Dir, Params, StationDef, ZoneDef } from './types.ts';
 import { DIRS } from './types.ts';
+import { metroDemand } from './metro.ts';
 
 const EGRESS = 15; // 離站時間（分鐘），高鐵與其他運具相同
 const OTHER_ACCESS = 10; // 到台鐵站或客運站
@@ -24,8 +25,9 @@ export interface ZoneDirResult {
 export interface DemandResult {
   entries: Record<string, number>; // 各站每日進站（只算劇本裡的地區出發）
   other: number;
-  hsr: number;
-  zones: Record<string, Record<Dir, ZoneDirResult>>;
+  hsr: number; // 劇本 B 是捷運旅次
+  /** 地區 → 方向（劇本 A 是北、南；劇本 B 是目的地區）→ 結果。 */
+  zones: Record<string, Record<string, ZoneDirResult>>;
   through_loss_hours: number; // 每日
 }
 
@@ -77,12 +79,12 @@ export function alternatives(content: Content, zone: ZoneDef, dir: Dir, open: Re
     if (zone.access[s.id] === undefined) return;
     if (!s.existing && !open.has(s.id)) return;
     const acc = access(zone, s, content, shuttles);
-    const ivt = s.ivt[dir] + (opts.feedback === false ? 0 : feedbackMinutes(content, open, i, dir));
+    const ivt = s.ivt![dir] + (opts.feedback === false ? 0 : feedbackMinutes(content, open, i, dir));
     const time = acc + s.wait + ivt + EGRESS;
-    const cost = s.fare[dir] + p.acc_cost * acc;
+    const cost = s.fare![dir] + p.acc_cost * acc;
     hsr.push({ key: s.id, time, cost, transfers: 1, u: p.asc_hsr - p.a * time - p.b * cost - p.c * 1 });
   });
-  const o = zone.other[dir];
+  const o = zone.other![dir];
   const time = OTHER_ACCESS + OTHER_WAIT + o.ivt + EGRESS;
   const cost = o.fare + p.acc_cost * OTHER_ACCESS;
   return { hsr, other: { key: 'other', time, cost, transfers: 0, u: -p.a * time - p.b * cost } };
@@ -90,6 +92,7 @@ export function alternatives(content: Content, zone: ZoneDef, dir: Dir, open: Re
 
 /** 成熟後（不含爬升與背景成長）的每日運量。open = 已開通的新站。 */
 export function demand(content: Content, open: ReadonlySet<string>, opts: DemandOptions = {}): DemandResult {
+  if (content.scenario.kind === 'metro') return metroDemand(content, open);
   const p = content.params;
   const entries: Record<string, number> = {};
   for (const s of content.scenario.stations) entries[s.id] = 0;
@@ -130,7 +133,7 @@ export function rampFactor(quartersOpen: number, p: Params): number {
 export function timeGainMinutes(before: DemandResult, after: DemandResult, p: Params): number {
   let total = 0;
   for (const [zid, dirs] of Object.entries(after.zones)) {
-    for (const dir of DIRS) total += (dirs[dir].trips * (dirs[dir].logsum - before.zones[zid][dir].logsum)) / p.a;
+    for (const [dir, r] of Object.entries(dirs)) total += (r.trips * (r.logsum - before.zones[zid][dir].logsum)) / p.a;
   }
   return total;
 }

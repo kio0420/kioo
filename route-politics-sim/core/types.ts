@@ -12,8 +12,8 @@ export interface StationDef {
   county: string;
   existing: boolean;
   wait: number;
-  ivt: Record<Dir, number>;
-  fare: Record<Dir, number>;
+  ivt?: Record<Dir, number>; // 劇本 A（高鐵）用
+  fare?: Record<Dir, number>;
 }
 
 export interface ZoneDef {
@@ -21,8 +21,12 @@ export interface ZoneDef {
   name: string;
   county: string;
   pop: number; // 萬人
-  access: Record<string, number>; // stationId → 分鐘
-  other: Record<Dir, { ivt: number; fare: number }>;
+  access: Record<string, number>; // stationId → 分鐘（劇本 B：到這條線最近一站）
+  other?: Record<Dir, { ivt: number; fare: number }>; // 劇本 A 用
+  /** 劇本 B（捷運）：就業人數、地圖上的中心點、在各線上的位置（公里）。 */
+  jobs?: number;
+  xy?: [number, number];
+  line_km?: Record<string, number>;
   expect: number;
   seats: number;
 }
@@ -43,9 +47,18 @@ export interface CandidateDef {
 export type GroupKind = 'mayor' | 'rep' | 'landowner' | 'expropriated' | 'env' | 'finance' | 'commuter';
 export interface GroupDef { id: string; kind: GroupKind; county?: string; name: string; stance: number; influence: number }
 
+/** 劇本 B 的構造：全地下、市區地下郊區高架、全高架。 */
+export type Form = 'underground' | 'mixed' | 'elevated';
+
 export interface Scenario {
   id: string;
   title: string;
+  /** hsr = 劇本 A 的高鐵加站（預設）；metro = 劇本 B 的都會捷運。 */
+  kind?: 'hsr' | 'metro';
+  /** 這個劇本改用的參數：參數名 → content/params.json 裡的另一個參數。 */
+  params?: Record<string, string>;
+  /** 捷運的轉乘區（兩線交會）。 */
+  transfer_zone?: string;
   start: { year: number; quarter: number };
   turns: number;
   first_election: number;
@@ -59,6 +72,7 @@ export interface Scenario {
     built: string[];
     open: { year: number; quarter: number };
     entries: Record<string, Record<string, string>>; // 站 → 年份 → 研究資料編號
+    forecast?: Record<string, Record<string, string>>; // 劇本 B：顧問當年的預估
   };
 }
 
@@ -72,6 +86,16 @@ export interface EventDef {
 }
 
 export interface Content { params: Params; scenario: Scenario; events: EventDef[] }
+
+/** 套上劇本自己的參數（scenario.params），回傳新的參數表。 */
+export function scenarioParams(params: Params, scenario: Scenario): Params {
+  const out = { ...params };
+  for (const [k, v] of Object.entries(scenario.params ?? {})) {
+    if (!(v in params)) throw new Error(`劇本 ${scenario.id} 的參數 ${k} 對應到不存在的 ${v}`);
+    out[k] = params[v];
+  }
+  return out;
+}
 
 export type Phase = 'idea' | 'plan' | 'eia' | 'approve' | 'acquire' | 'build' | 'trial' | 'open' | 'cancelled';
 
@@ -99,6 +123,8 @@ export interface Project {
   seen: string[]; // 已經發生過的事件
   returned: boolean; // 被財政機關退回，等玩家處理
   overridden: boolean; // 玩家政治拍板強行核定
+  form: Form | null; // 劇本 B 的構造，沒選 = mixed
+  bot: boolean | null; // 劇本 B：true = BOT，沒選 = 自辦
 }
 
 export interface PendingEvent { id: string; station: string; turn: number }
@@ -113,7 +139,10 @@ export type Decision =
   | { kind: 'acquire'; station: string; k: 1 | 1.2 | 1.4 }
   | { kind: 'event'; station: string; event: string; choice: number }
   | { kind: 'shuttle'; county: string }
-  | { kind: 'pause'; station: string };
+  | { kind: 'pause'; station: string }
+  | { kind: 'form'; station: string; form: Form }
+  | { kind: 'bot'; station: string; bot: boolean }
+  | { kind: 'priority'; station: string };
 
 export interface LogLine { turn: number; text: string }
 
@@ -135,5 +164,6 @@ export interface State {
   elections: ElectionResult[];
   successor_changes: number;
   other_spent: number; // 接駁、第二家顧問、事件追加的支出
+  priority: string | null; // 劇本 B：兩條線同時施工時優先的那條
   log: LogLine[];
 }

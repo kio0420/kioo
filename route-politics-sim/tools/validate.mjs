@@ -28,6 +28,8 @@ export function load(root = ROOT) {
   const evDir = join(root, 'content', 'events');
   return {
     researchA: readJson(join(root, 'research', 'scenario-a.json')),
+    researchB: readJson(join(root, 'research', 'scenario-b.json')),
+    scenarioB: readJson(join(root, 'content', 'scenarios', 'scenario-b.json')),
     candidates: readJson(join(root, 'research', 'scenario-b-candidates.json')),
     params: readJson(join(root, 'content', 'params.json')),
     scenario: readJson(join(root, 'content', 'scenarios', 'scenario-a.json')),
@@ -62,6 +64,22 @@ export function validate(data, root = ROOT) {
     for (const c of f.conflicts_with ?? []) if (!figureIds.has(c)) add(A, `${f.figure_id} 的 conflicts_with ${c} 不存在`);
   }
 
+  // 劇本 B 研究資料（高雄紅橘線）
+  const RB = 'research/scenario-b.json';
+  const bFigures = data.researchB?.figures ?? [];
+  const bFigureIds = new Set(bFigures.map((f) => f.figure_id));
+  if (data.researchB) {
+    checkSchema(data.researchB, schema(root, 'research-b')).forEach((e) => add(RB, e));
+    const rbSources = new Set((data.researchB.sources ?? []).map((s) => s.source_id));
+    dupes(data.researchB.sources ?? [], 'source_id').forEach((d) => add(RB, `來源編號重複 ${d}`));
+    dupes(bFigures, 'figure_id').forEach((d) => add(RB, `數字編號重複 ${d}`));
+    for (const f of bFigures) {
+      if (f.source_id === null && f.value !== null) add(RB, `${f.figure_id} 有數值卻沒有來源`);
+      if (f.source_id !== null && !rbSources.has(f.source_id)) add(RB, `${f.figure_id} 的來源 ${f.source_id} 不存在`);
+      if ((f.excerpt ?? '').length > EXCERPT_MAX) add(RB, `${f.figure_id} 的原文短摘超過 ${EXCERPT_MAX} 字`);
+    }
+  }
+
   // 劇本 B 候選路線
   const B = 'research/scenario-b-candidates.json';
   checkSchema(data.candidates, schema(root, 'candidates')).forEach((e) => add(B, e));
@@ -92,6 +110,7 @@ export function validate(data, root = ROOT) {
     if ((p.basis === 'source' || p.basis === 'calibrated') && !(p.refs ?? []).length) add(P, `${p.id} 標有來源或校準卻沒有列出資料`);
     for (const r of p.refs ?? []) {
       if (r.startsWith('F-') && !figureIds.has(r)) add(P, `${p.id} 的來源 ${r} 不在劇本 A 資料裡`);
+      if (r.startsWith('B-F-') && !bFigureIds.has(r.slice(2))) add(P, `${p.id} 的來源 ${r} 不在劇本 B 資料裡`);
       if (r.startsWith('M-') && !modelIds.has(r)) add(P, `${p.id} 的來源 ${r} 不在 model_sources`);
     }
     if (Array.isArray(p.range)) {
@@ -114,6 +133,31 @@ export function validate(data, root = ROOT) {
         if (!f) add(S, `真實對照 ${st} 的 ${id} 不在劇本 A 資料裡`);
         else if (f.basis !== '進站') add(S, `真實對照 ${st} 的 ${id} 口徑是 ${f.basis}，應為進站`);
       }
+    }
+  }
+
+  // 劇本 B：參數對應、地區、路線、真實對照
+  const SB = 'content/scenarios/scenario-b.json';
+  const b = data.scenarioB;
+  if (b) {
+    const paramIds = new Set((data.params.params ?? []).map((p) => p.id));
+    for (const [k, v] of Object.entries(b.params ?? {})) {
+      if (!paramIds.has(k)) add(SB, `劇本參數 ${k} 不在 params.json`);
+      if (!paramIds.has(v)) add(SB, `劇本參數 ${k} 對應的 ${v} 不在 params.json`);
+    }
+    const lines = new Set(b.stations.map((x) => x.id));
+    for (const c of b.candidates) if (!lines.has(c.station)) add(SB, `候選路線 ${c.station} 不在 stations`);
+    if (!b.zones.some((z) => z.id === b.transfer_zone)) add(SB, `轉乘區 ${b.transfer_zone} 不在 zones`);
+    for (const z of b.zones) {
+      for (const L of Object.keys(z.access)) if (!lines.has(L)) add(SB, `${z.id} 的到站時間用了不存在的路線 ${L}`);
+      if (Object.keys(z.access).sort().join() !== Object.keys(z.line_km ?? {}).sort().join()) add(SB, `${z.id} 的到站時間和路線位置要對同一組路線`);
+      for (const id of [...(z.refs?.pop ?? []), ...(z.refs?.jobs ?? [])]) if (!bFigureIds.has(id)) add(SB, `${z.id} 的 ${id} 不在劇本 B 資料裡`);
+    }
+    const seats = [...b.zones, ...b.voters].reduce((x, z) => x + z.seats, 0);
+    const total = (data.params.params ?? []).find((p) => p.id === 'b_seats_total')?.value;
+    if (total !== undefined && Math.abs(seats - total) > 0.05) add(SB, `各區權重合計 ${seats.toFixed(2)}，和 b_seats_total ${total} 不同`);
+    for (const group of ['entries', 'forecast']) for (const [L, years] of Object.entries(b.real[group] ?? {})) {
+      for (const id of Object.values(years)) if (!bFigureIds.has(id)) add(SB, `真實對照 ${L} 的 ${id} 不在劇本 B 資料裡`);
     }
   }
 

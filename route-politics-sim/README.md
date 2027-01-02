@@ -4,7 +4,7 @@
 
 成品不含 AI 或 LLM，結果由公式、規則與固定種子的亂數決定。完整設計見 [SPEC.md](SPEC.md)。
 
-## 目前進度（M0、M1）
+## 目前進度（M0、M1、M2）
 
 | 任務 | 內容 | 狀態 |
 |---|---|---|
@@ -20,6 +20,10 @@
 | T12 | 會議室、報告櫃、結算，數字都能點開看算法 | `web/`、`core/explain.ts` |
 | T13 | 20 個事件，6 個有來源，其餘標明虛構 | `content/events/` |
 | T14 | 教學：只有彰化一站、12 回合 | `core/tutorial.ts` |
+| T15 | 事件擴充到 80 個 | `content/events/` |
+| T16 | 劇本 B：高雄紅橘線，資料、捷運運量模型、校準 | [docs/CALIBRATION-B.md](docs/CALIBRATION-B.md)，2011、2019 年檢驗誤差約 10% |
+| T17、T18 | 五種機器策略各跑 1,000 局，沒有一種四面都最好 | [docs/BALANCE.md](docs/BALANCE.md) |
+| T19 | 錯字、用語、連結檢查 | `tools/lint-text.mjs` |
 
 網頁版還沒上線，也不在首頁。
 
@@ -40,6 +44,7 @@ npm --prefix route-politics-sim/web run dev
 node route-politics-sim/cli/play.ts                  # 自己玩
 node route-politics-sim/cli/play.ts --bot 討好地方    # 看機器策略玩：最低成本、最大運量、討好地方、拖延、隨機
 node route-politics-sim/cli/play.ts --save a.json    # 結束時存檔；--load a.json 重播
+node route-politics-sim/cli/play.ts --scenario b     # 劇本 B：高雄紅橘線（網頁版還沒有）
 ```
 
 ## 資料夾
@@ -56,6 +61,9 @@ node route-politics-sim/cli/play.ts --save a.json    # 結束時存檔；--load 
 | `core/` | 純 TypeScript 模擬核心，不碰畫面、時間與網路 |
 | `cli/` | 文字版 |
 | `tools/calibrate.ts` | 產生 docs/CALIBRATION.md |
+| `tools/calibrate-b.ts` | 校準劇本 B，產生 docs/CALIBRATION-B.md |
+| `tools/balance.ts` | 機器策略 1,000 局，產生 docs/BALANCE.md |
+| `tools/lint-text.mjs` | 錯字、用語、連結檢查 |
 | `tools/build-map.mjs` | 從選舉地圖的鄉鎮界線切出 `content/map.json` |
 | `web/` | 網頁版（React + Vite），地圖用 SVG 畫，不用圖磚，離線可用 |
 
@@ -68,6 +76,9 @@ node route-politics-sim/tools/validate.mjs
 node --test route-politics-sim/tests/*.test.mjs
 node --test route-politics-sim/tests/*.test.ts
 node route-politics-sim/tools/calibrate.ts --check
+node route-politics-sim/tools/calibrate-b.ts --check
+node route-politics-sim/tools/balance.ts --check
+node route-politics-sim/tools/lint-text.mjs
 node route-politics-sim/tools/build-map.mjs --check
 npm --prefix route-politics-sim/web test
 ```

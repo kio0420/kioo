@@ -47,7 +47,8 @@ export const stall: Bot = (s, content) => {
   if (s.turn === 0) for (const st of STATIONS(content)) out.push({ kind: 'announce', station: st });
   const nextElectionSoon = [1, 2, 3, 4].some((k) => isElection(content, s.turn + k));
   if (nextElectionSoon) for (const pr of s.projects) if (['plan', 'eia', 'approve', 'acquire', 'build'].includes(pr.phase)) out.push({ kind: 'pause', station: pr.station });
-  for (const pr of s.projects) if (pr.returned) out.push({ kind: 'consult', station: pr.station });
+  // 被退回先請第二家顧問；已經請過還被退回，就拍板（不然會永遠卡在退回）
+  for (const pr of s.projects) if (pr.returned) out.push({ kind: pr.consulted_twice ? 'override' : 'consult', station: pr.station });
   return out;
 };
 
