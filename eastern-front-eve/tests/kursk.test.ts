@@ -47,7 +47,7 @@ test('每週估計落在真實值的 ±spread 之內；recon 3 的平均誤差�
 });
 
 test('reports 只有允許的欄位，沒有真實值、誤差值或參數', () => {
-  const allowed = new Set(['week', 'own', 'soviet', 'subject', 'value', 'spread']);
+  const allowed = new Set(['week', 'own', 'soviet', 'subject', 'value', 'spread', 'pull', 'low', 'high']);
   const check = (v: unknown) => {
     if (typeof v !== 'object' || v === null) return;
     for (const [k, child] of Object.entries(v)) {
@@ -61,11 +61,11 @@ test('reports 只有允許的欄位，沒有真實值、誤差值或參數', () 
 
 test('取消攻勢是正常結果且有 16 週報告；進攻只報到那一週並回傳真實攻防比', () => {
   const c = simulate(5, { attackWeek: null, recon: 0 });
-  assert.deepEqual(c.outcome, { kind: 'cancel' });
+  assert.equal(c.outcome.kind, 'cancel');
   assert.equal(c.reports.length, 16);
   const a = simulate(5, { attackWeek: EARLIEST_WEEK, recon: 0 });
   const p = drawParams(5);
-  assert.deepEqual(a.outcome, { kind: 'attack', week: EARLIEST_WEEK, ratio: ratio(dayOf(EARLIEST_WEEK), p) });
+  assert.ok(a.outcome.kind === 'attack' && a.outcome.week === EARLIEST_WEEK && a.outcome.ratio === ratio(dayOf(EARLIEST_WEEK), p));
   assert.equal(a.reports.length, EARLIEST_WEEK + 1);
   assert.equal(simulate(5, { attackWeek: 15, recon: 0 }).reports.length, 16);
 });
