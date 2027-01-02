@@ -444,7 +444,28 @@
    "條文沒有說明「多數議員」以法定席次或在任人數計算，遊戲採用法定席次。"
   ]
  },
- "refusals": [],
+ "refusals": [
+  {
+   "id": "R301",
+   "from": "bn",
+   "to": "ph",
+   "level": "never_support",
+   "scope": "national",
+   "valid_from": "2026-12-21",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "leader_statement",
+   "condition": null,
+   "issuer": "國民陣線退出團結政府聲明",
+   "summary": "國民陣線在 2026 年 12 月 21 日撤回對希望聯盟主導政府的支持並退出內閣。",
+   "excerpt": "Anwar’s govt retains majority of 126 after BN withdraws support",
+   "locator": "The Vibes 與 Media Selangor 2026 年 12 月 21 日報導標題與摘要",
+   "source_ids": [
+    "S046",
+    "S047"
+   ]
+  }
+ ],
  "aftermath": [
   {
    "date": "2026-12-27",

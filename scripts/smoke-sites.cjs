@@ -1403,8 +1403,16 @@ async function main() {
   check(await cpNarrow(), 'coalition-puzzle: no sideways scrolling at 390px');
   await cpPiece('AfD'); await cpPiece('SPD');
   check(/過關/.test(await p.innerText('.result h2')) && /找到 1 種/.test(await p.innerText('.result')), 'coalition-puzzle: CDU/CSU and SPD form a government');
-  // 過關揭曉是 T12，真實結果與原文不可先出現
+  // 過關揭曉是 T12，未點開前真實結果與原文不可先出現
   check(!/2025-05|310|325|Zusammenarbeit/.test(await p.innerText('body')), 'coalition-puzzle: the page does not leak the real outcome or quotes');
+  await p.click('.reveal-btn');
+  check(/2025-05/.test(await p.innerText('.reveal')), 'coalition-puzzle: T12 reveal shows aftermath timeline after passing');
+  await p.click('button.level-btn:has-text("日本 2025")');
+  check((await p.locator('.hemicycle circle').count()) === 465 && (await p.locator('.unaff-row').count()) === 1, 'coalition-puzzle: JP 2025 loads 465 seats and compacts unaffiliated row');
+  await p.click('button.level-btn:has-text("馬來西亞 2026")');
+  check(/218/.test(await p.innerText('.bar-note')) && await cpNarrow(), 'coalition-puzzle: MY 2026 shows sitting threshold note and fits 390px');
+  await p.click('button.level-btn:has-text("教學關")');
+  check(await p.isVisible('.tutorial-box') && await cpNarrow(), 'coalition-puzzle: T13 tutorial level renders steps cleanly');
   clean(p, 'coalition-puzzle');
 
   // ---- constitution-workshop (憲法工坊): edit a clause → the power graph changes; play one game to the report
@@ -1446,6 +1454,11 @@ async function main() {
   check(await cwNarrow(), 'constitution-workshop: the report has no sideways scrolling at 390px');
   await p.click('#report .use >> nth=0');
   check(await p.isVisible('#desk'), 'constitution-workshop: a rerun option goes back to the editing desk');
+  // M5 challenges: load challenge context and evaluate 20-run check at 390px
+  check((await p.locator('#challenges .challenge-card').count()) === 4, 'constitution-workshop: M5 renders 4 challenge cards');
+  await p.click('#load-peaceful-longevity');
+  await p.click('#eval-peaceful-longevity');
+  check(/檢驗結果/.test(await p.innerText('#challenge-peaceful-longevity')) && await cwNarrow(), 'constitution-workshop: M5 challenge evaluates cleanly at 390px');
   // preset constitution → share link → the same clauses and country on a fresh visit
   await p.selectOption('#preset', { index: 1 });
   await p.click('#nav-system');

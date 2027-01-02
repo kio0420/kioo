@@ -135,6 +135,19 @@ th:first-child { text-align: left; }
 thead th { border-bottom: 2px solid var(--ink); }
 tr.original { background: var(--soft); }
 
+/* 關卡挑戰卡片格線（M5） */
+.challenge-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 12px; }
+.challenge-card { border: 2px solid var(--ink); padding: 14px 16px; background: var(--paper); display: flex; flex-direction: column; gap: 6px; transition: box-shadow 0.15s ease; }
+.challenge-card:hover { box-shadow: 4px 4px 0 var(--ink); }
+.challenge-card.active { border-left: 8px solid var(--ink); background: var(--soft); }
+.challenge-card h3 { margin: 0; font-size: 19px; }
+.challenge-goal { font-size: 14.5px; margin: 2px 0; }
+.challenge-res { margin-top: 6px; padding: 8px 10px; border: 1px solid var(--ink); background: var(--paper); font-size: 14px; }
+.challenge-res.pass { border-left: 6px solid #1d5e2e; }
+.challenge-res.fail { border-left: 6px solid var(--bad); }
+.challenge-verdict { font-weight: 700; margin: 0 0 4px; }
+.challenge-res ul { margin: 0; padding-left: 1.2em; }
+
 footer { border-top: 6px double var(--ink); margin-top: 48px; padding-top: 12px; font-size: 14px; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .links a { display: inline-block; padding: 10px 0; min-height: 44px; min-width: 44px; }
@@ -144,7 +157,7 @@ footer { border-top: 6px double var(--ink); margin-top: 48px; padding-top: 12px;
   .desk .table { position: sticky; top: 8px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; padding: 4px; }
   .desk .table h3:first-child { margin-top: 0; }
   .fieldnav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .cols, .challenge-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .context { grid-template-columns: repeat(4, 1fr); }
   .strip { grid-template-columns: repeat(12, 1fr); }
 }

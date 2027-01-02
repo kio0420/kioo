@@ -466,5 +466,68 @@
     "published": null,
     "accessed": "2027-01-02",
     "type": "academic"
+  },
+  {
+    "id": "S053",
+    "title": "読む政治：「熟年離婚だ」 公明、自民の「裏金」軽視に怒り 急加速",
+    "publisher": "毎日新聞",
+    "url": "https://mainichi.jp/articles/20251010/k00/00m/010/351000c",
+    "published": "2025-10-10",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S054",
+    "title": "連立離脱！",
+    "publisher": "公明党",
+    "url": "https://www.komei.or.jp/km/matsudo-ito-eiichi/2025/10/11/%E9%80%A3%E7%AB%8B%E9%9B%A2%E8%84%B1%EF%BC%81/",
+    "published": "2025-10-11",
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S055",
+    "title": "国民民主党 玉木雄一郎代表ぶら下がり会見（2025年10月15日）",
+    "publisher": "国民民主党",
+    "url": "https://new-kokumin.jp/news/business/20251015_2",
+    "published": "2025-10-16",
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S056",
+    "title": "立憲民主党 (日本 2020) — 2021年衆院選総括（2022年1月27日公表）",
+    "publisher": "Wikipedia（二手彙整）",
+    "url": "https://ja.wikipedia.org/wiki/%E7%AB%8B%E6%86%B2%E6%B0%91%E4%B8%BB%E5%85%9A_(%E6%97%A5%E6%9C%AC_2020)",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "dataset"
+  },
+  {
+    "id": "S057",
+    "title": "Abide by 2020 Umno assembly decision, Shahidan tells party",
+    "publisher": "New Straits Times",
+    "url": "https://www.nst.com.my/news/nation/2021/07/705013/abide-2020-umno-assembly-decision-shahidan-tells-party",
+    "published": "2021-07-03",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S058",
+    "title": "No Anwar, no DAP, no Bersatu? Of Umno's unity govt and selective criticism",
+    "publisher": "The Vibes",
+    "url": "https://www.thevibes.com/articles/news/98562/no-anwar-no-dap-no-bersatu-of-umnos-unity-govt-and-selective-criticism",
+    "published": "2023-09-07",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S059",
+    "title": "Barisan Nasional to 'go solo' in the next general election: Ahmad Zahid",
+    "publisher": "Channel NewsAsia",
+    "url": "https://www.channelnewsasia.com/asia/malaysia-ge15-umno-ahmad-zahid-bn-go-solo-pas-3007661",
+    "published": "2022-10-14",
+    "accessed": "2027-01-02",
+    "type": "news"
   }
 ]

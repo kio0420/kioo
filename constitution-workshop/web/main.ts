@@ -1,5 +1,6 @@
 import './style.css';
 import { content, presets } from './data.ts';
+import { challengeSection } from './challenges.ts';
 import { compareSection, compareView } from './compare.ts';
 import { contextSection, deskSection } from './desk.ts';
 import { graphSection } from './graph.ts';
@@ -31,6 +32,7 @@ function render() {
       show: (f) => { field = f; render(); },
       start,
     }),
+    challengeSection(content, draft, update),
     compareSection(draft, update, startCompare),
     graphSection(draft.constitution));
   for (const id of open) if (id) document.getElementById(id)?.setAttribute('open', '');
