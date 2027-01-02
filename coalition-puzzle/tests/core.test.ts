@@ -59,6 +59,33 @@ test('日本 2025-11-28：自民＋維新剛好 233，任何一塊離開都不�
   assert.equal(pieces(jp).length, 16); // 10 個會派，加 6 名無所屬各一塊
 });
 
+const my = (year: string): Snapshot => JSON.parse(readFileSync(new URL(`../content/snapshots/my-${year}.json`, import.meta.url), 'utf8'));
+const allIn = (...ids: string[]): Assignment => Object.fromEntries(ids.map((id) => [id, 'cabinet' as const]));
+
+test('馬來西亞 2022：希盟＋國陣 111，差 1 席；沒有後續輪次', () => {
+  const r = evaluate(my('2022'), allIn('ph', 'bn'));
+  assert.deepEqual([r.support, r.threshold, r.short, r.laterRound], [111, 112, 1, false]);
+  assert.equal(evaluate(my('2022'), allIn('ph', 'bn', 'gps')).support, 134);
+});
+
+test('馬來西亞 2026：照已表態的各方加總是 126，和媒體估計相同；少了 GPS 是 103', () => {
+  const s = my('2026');
+  const side = ['ph', 'gps', 'grs', 'bersatu', 'warisan', 'star', 'kdm', 'pbm', 'muda', ...Array.from({ length: 8 }, (_, i) => `independent-${i + 1}`)];
+  assert.equal(evaluate(s, allIn(...side)).support, 126);
+  assert.equal(evaluate(s, allIn(...side.filter((x) => x !== 'gps'))).support, 103);
+});
+
+test('馬來西亞：聯盟與個別政黨兩種層級算出的席次相同', () => {
+  for (const year of ['2022', '2026']) {
+    const whole = my(year);
+    const split = my(year);
+    for (const b of split.blocs) b.play_as = 'members';
+    const members = whole.actors.filter((a) => a.bloc === 'ph' || a.bloc === 'gps').map((a) => a.id);
+    assert.equal(evaluate(split, allIn(...members)).support, evaluate(whole, allIn('ph', 'gps')).support);
+    assert.ok(pieces(split).length > pieces(whole).length);
+  }
+});
+
 test('剛好過半算過，平手 315:315 不算', () => {
   assert.deepEqual(keys(mini({ a: 233, b: 232 })), ['a', 'a+b']);
   const r = evaluate(mini({ a: 233, b: 232 }), cabinet('a'));
