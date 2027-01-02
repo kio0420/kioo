@@ -403,3 +403,20 @@ export function playBots(g: Game, goals: Goals, opts: Partial<Record<Faction, Bo
   }
   return { game: g, bots, decisions, ms: Date.now() - t0, maxTurnMs, illegal };
 }
+
+/** 網頁用：玩家要提出某個提案時，預估對方會怎麼回（和電腦試算時用的模型相同，只看一步、看不到真實國庫）。 */
+export function predictResponse(g: Game, f: Faction, a: Action, goals: Goals): { ok: boolean; response: Response['kind'] | null; error: string | null } {
+  const h = new Bot(f, goals, { depth: 0, noise: 0 }).blind(g);
+  try { h.act(f, a); } catch (e) { return { ok: false, response: null, error: e instanceof Error ? e.message : String(e) }; }
+  const who = h.pendingFor();
+  if (who === null) return { ok: true, response: null, error: null };
+  let best: Response = { kind: 'reject' };
+  let bv = -Infinity;
+  for (const r of quickResponses(h, who)) {
+    const k = h.fork();
+    try { k.respond(who, r); } catch { continue; }
+    const v = utility(k, who, goals).total;
+    if (v > bv) { bv = v; best = r; }
+  }
+  return { ok: true, response: best.kind, error: null };
+}

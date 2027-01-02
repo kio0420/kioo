@@ -578,6 +578,7 @@ export class Game {
         if (!s.flags.freeUltimatum && !this.ultimatumCredible(f, base)) fail('最後通牒的條件不成立（§5.5）');
         delete s.flags.rejected[f];
         s.pending = { kind: 'ultimatum', from: f, to: 'qing', base, actionId, stage: 'target' };
+        this.note(`${f} 發出最後通牒：${base.kind === 'concession' ? base.edges.join('、') : base.kind === 'lease' ? base.node : ''}`);
         return;
       }
       case 'redeem':
@@ -588,6 +589,7 @@ export class Game {
           if (c.redeemFrom === null || s.turn < c.redeemFrom) fail('還沒到最早贖回回合');
           const price = c.edges.reduce((t, e) => t + s.segments[e].cost, 0);
           this.pay('qing', price, `贖回 ${c.id}`, c.holder);
+          this.note(`清朝贖回：${c.edges.join('、')}（原經營者 ${c.holder}）`);
           this.endConcession(c, true);
         } else {
           const price = fdiv(c.edges.reduce((t, e) => t + s.segments[e].cost, 0) * 120, 100);
@@ -859,7 +861,7 @@ export class Game {
       case 'playerLoan': return this.onPlayerLoan(p, r);
       case 'reclaim': {
         const c = s.concessions.find((x) => x.id === p.concession && x.active);
-        if (r.kind === 'accept' && c !== undefined) { this.pay('qing', p.price, `收回 ${c.id}`, c.holder); this.endConcession(c, true); }
+        if (r.kind === 'accept' && c !== undefined) { this.pay('qing', p.price, `收回 ${c.id}`, c.holder); this.note(`清朝收回：${c.edges.join('、')}（原經營者 ${c.holder}）`); this.endConcession(c, true); }
         else if (s.flags.reclaimTried.length === 0) { addUnrest(s.factions.qing, -2); s.flags.reclaimTried.push(p.concession); } // H3：每回合只有第一次被拒的表態有效
         return;
       }

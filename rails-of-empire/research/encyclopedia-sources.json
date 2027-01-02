@@ -1,0 +1,508 @@
+{
+  "note": "T18 百科補充來源。查閱日 2027-01-02，全部用 WebFetch 讀取（多為存檔副本）。excerpt 是 WebFetch 回傳的原文片段，未逐字對照即時頁面。維基百科在 notes 標明。",
+  "sources": [
+    {
+      "source_id": "S-EN-001",
+      "title": "Russian invasion of Manchuria",
+      "url": "https://en.wikipedia.org/wiki/Russian_invasion_of_Manchuria",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "英文維基百科。條目對俄軍是否撤出、滿洲是「全部」或「部分」占領前後不一。"
+    },
+    {
+      "source_id": "S-EN-002",
+      "title": "1900 Amur anti-Chinese pogroms",
+      "url": "https://en.wikipedia.org/wiki/1900_Amur_anti-Chinese_pogroms",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "英文維基百科。死亡人數資訊框並列 3,000 以上與 7,000 兩種。"
+    },
+    {
+      "source_id": "S-EN-003",
+      "title": "The Anglo-Japanese Alliance, January 30, 1902（日露戦争特別展 條約英文本）",
+      "url": "https://jacar.go.jp/english/nichiro/uk-japan.htm",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "亞洲歷史資料中心（JACAR）。與 seeds.json 的 JACAR 各頁屬同一網站。頁面只有 1902 年條文，沒有 1905、1911 年續約。"
+    },
+    {
+      "source_id": "S-EN-004",
+      "title": "Secretary of State John Hay and the Open Door in China, 1899–1900 (Milestones)",
+      "url": "https://history.state.gov/milestones/1899-1913/hay-and-china",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "美國國務院史官室。與 seeds.json 的 history.state.gov 各頁屬同一網站。"
+    },
+    {
+      "source_id": "S-EN-005",
+      "title": "FRUS 1910, doc. 195: The Secretary of State to Ambassador Reid, November 6, 1909",
+      "url": "https://history.state.gov/historicaldocuments/frus1910/d195",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "滿洲鐵路中立化提議的原始電文。頁面沒有寫出國務卿姓名（當時為諾克斯，本檔未另查證）。"
+    },
+    {
+      "source_id": "S-EN-006",
+      "title": "FRUS 1910, doc. 218: Ambassador Rockhill to the Secretary of State, January 22, 1910",
+      "url": "https://history.state.gov/historicaldocuments/frus1910/d218",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "附俄國政府備忘錄，拒絕中立化。"
+    },
+    {
+      "source_id": "S-EN-007",
+      "title": "FRUS 1910, doc. 219: Ambassador O'Brien to the Secretary of State, January 24, 1910",
+      "url": "https://history.state.gov/historicaldocuments/frus1910/d219",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "附小村外相照會，拒絕中立化。照會日期寫 1 月 21 日，封面信卻稱「22 日照會」，原文不一致。"
+    },
+    {
+      "source_id": "S-EN-008",
+      "title": "FRUS 1910, doc. 194: Chargé Fletcher to the Secretary of State, October 7, 1909（附錦璦鐵路預備協定）",
+      "url": "https://history.state.gov/historicaldocuments/frus1910/d194",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "附件為 1909 年 10 月 2 日在奉天簽的預備協定英譯。"
+    },
+    {
+      "source_id": "S-EN-009",
+      "title": "Lee KH, Wong DTK, Ho TM, Ng KH. Dr Wu Lien-teh: modernising post-1911 China's public health service. Singapore Medical Journal 2014;55(2):99–102",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4291938",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "期刊論文（PMC 全文）。"
+    },
+    {
+      "source_id": "S-EN-010",
+      "title": "Harbin",
+      "url": "https://en.wikipedia.org/wiki/Harbin",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "英文維基百科。只讀了前 10 萬字。"
+    },
+    {
+      "source_id": "S-EN-011",
+      "title": "Mike Klein, “A Place for Drying Fish Nets”, Worlds Revealed (Library of Congress), 2020-11-24",
+      "url": "https://blogs.loc.gov/maps/2020/11/a-place-for-drying-fish-nets/",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "美國國會圖書館地理與地圖部部落格。與 seeds.json 的 S-RE-003 同屬 blogs.loc.gov。"
+    },
+    {
+      "source_id": "S-EN-012",
+      "title": "Mike Klein, “A Rare Russian Plan of Dalian”, Worlds Revealed (Library of Congress), 2019-10-16",
+      "url": "https://blogs.loc.gov/maps/2019/10/a-rare-russian-plan-of-dalian/",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "美國國會圖書館部落格。"
+    },
+    {
+      "source_id": "S-EN-013",
+      "title": "Siege of Port Arthur",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Port_Arthur",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "英文維基百科。資訊框結束日 1905-01-02，正文寫 1 月 5 日簽降；資訊框傷亡數字有殘留的舊值。"
+    },
+    {
+      "source_id": "S-EN-014",
+      "title": "Battle of Mukden",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Mukden",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "英文維基百科。日期並列新舊曆。"
+    },
+    {
+      "source_id": "S-EN-015",
+      "title": "Yingkou",
+      "url": "https://en.wikipedia.org/wiki/Yingkou",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "英文維基百科。沒有寫開港年份。"
+    },
+    {
+      "source_id": "S-EN-016",
+      "title": "Dandong",
+      "url": "https://en.wikipedia.org/wiki/Dandong",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "英文維基百科。沒有寫開港所依據的條約名稱。"
+    },
+    {
+      "source_id": "S-EN-017",
+      "title": "Xinhai Revolution",
+      "url": "https://en.wikipedia.org/wiki/Xinhai_Revolution",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "英文維基百科。只讀了前 10 萬字。"
+    },
+    {
+      "source_id": "S-EN-018",
+      "title": "MANCHURIAN RAILWAYS (Otago Witness, Issue 2915, 26 January 1910, p. 24)",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/OW19100126.2.115",
+      "accessed": "2027-01-02",
+      "language": "en",
+      "notes": "紐西蘭 Papers Past 報紙掃描 OCR。報導俄、日拒絕諾克斯提議；用來補 S-EN-005 沒寫出的國務卿姓名。"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C-EN-001",
+      "source_id": "S-EN-001",
+      "statement": "1900 年 6 月 29 日第一支俄軍越過邊境進入滿洲。",
+      "locator": "The Crushing of Boxers in Northern and Central Manchuria",
+      "excerpt": "the first Russian force"
+    },
+    {
+      "claim_id": "C-EN-002",
+      "source_id": "S-EN-001",
+      "statement": "俄國出兵的理由是保護鐵路不受義和團攻擊。",
+      "locator": "導言",
+      "excerpt": "The pretext of the invasion was the defense of the railroad against Boxer rebels."
+    },
+    {
+      "claim_id": "C-EN-003",
+      "source_id": "S-EN-001",
+      "statement": "到 1900 年 11 月，滿洲大部分地區已被俄軍控制。",
+      "locator": "The Crushing of Boxers in Northern and Central Manchuria",
+      "excerpt": "By November 1900 most of Manchuria was secured by the Russian forces."
+    },
+    {
+      "claim_id": "C-EN-004",
+      "source_id": "S-EN-001",
+      "statement": "出兵的俄軍與哥薩克約 5.8 萬至 10 萬人。",
+      "locator": "資訊框",
+      "excerpt": "58,000–100,000 Imperial Russian Army soldiers and Cossacks"
+    },
+    {
+      "claim_id": "C-EN-005",
+      "source_id": "S-EN-001",
+      "statement": "俄方陣亡約 242 人、傷 1,283 人；清方損失沒有紀錄，估計遠高於俄方。",
+      "locator": "資訊框；The Crushing of Boxers 段",
+      "excerpt": "No records exist for Chinese losses"
+    },
+    {
+      "claim_id": "C-EN-006",
+      "source_id": "S-EN-001",
+      "statement": "俄國想以撤軍換取對自己有利的協定，清朝拒絕。",
+      "locator": "正文（Witte 與 Kuropatkin 段）",
+      "excerpt": "The Russians tried to secure agreements favorable to themselves in exchange for withdrawal, but China refused."
+    },
+    {
+      "claim_id": "C-EN-007",
+      "source_id": "S-EN-002",
+      "statement": "1900 年 7 月 17–21 日（舊曆 4–8 日），海蘭泡的清朝臣民被趕進黑龍江溺死。",
+      "locator": "正文",
+      "excerpt": "The pogroms themselves occurred in 17–21 July [O.S. 4–8 July] 1900."
+    },
+    {
+      "claim_id": "C-EN-008",
+      "source_id": "S-EN-002",
+      "statement": "死亡人數資訊框寫 3,000 人以上，傷亡列另寫 7,000 人。",
+      "locator": "資訊框",
+      "excerpt": "More than 3,000 Qing subjects killed"
+    },
+    {
+      "claim_id": "C-EN-009",
+      "source_id": "S-EN-003",
+      "statement": "英日同盟條約訂於 1902 年 1 月 30 日。",
+      "locator": "頁首標題",
+      "excerpt": "The Anglo-Japanese Alliance, January 30,1902"
+    },
+    {
+      "claim_id": "C-EN-010",
+      "source_id": "S-EN-003",
+      "statement": "締約一方與他國交戰時，另一方嚴守中立。",
+      "locator": "第 2 條",
+      "excerpt": "the other High Contracting Party will maintain a strict neutrality"
+    },
+    {
+      "claim_id": "C-EN-011",
+      "source_id": "S-EN-003",
+      "statement": "若有其他國家加入對締約一方的戰爭，另一方須參戰援助。",
+      "locator": "第 3 條",
+      "excerpt": "the other High Contracting Party will come to its assistance"
+    },
+    {
+      "claim_id": "C-EN-012",
+      "source_id": "S-EN-003",
+      "statement": "條約有效期五年。",
+      "locator": "第 6 條",
+      "excerpt": "in force for five years from that date"
+    },
+    {
+      "claim_id": "C-EN-013",
+      "source_id": "S-EN-004",
+      "statement": "國務卿海約翰於 1899 年 9 月 6 日發出第一份門戶開放照會，要求各國商人在華機會均等。",
+      "locator": "第 2–3 段",
+      "excerpt": "Secretary Hay sent the first of the Open Door Notes on September 6, 1899"
+    },
+    {
+      "claim_id": "C-EN-014",
+      "source_id": "S-EN-004",
+      "statement": "俄國的答覆附帶許多保留，幾乎否定了照會的核心原則。",
+      "locator": "第 4 段",
+      "excerpt": "Russia did so with so many caveats that it practically negated the Note’s central principles"
+    },
+    {
+      "claim_id": "C-EN-015",
+      "source_id": "S-EN-004",
+      "statement": "1900 年 7 月 3 日第二份照會強調尊重中國的領土與行政完整。",
+      "locator": "第 6 段",
+      "excerpt": "territorial and administrative integrity"
+    },
+    {
+      "claim_id": "C-EN-016",
+      "source_id": "S-EN-005",
+      "statement": "1909 年 11 月 6 日美國國務卿提議把滿洲各鐵路交由中國以列強借款擁有、國際監督經營。",
+      "locator": "電文正文",
+      "excerpt": "bring the Manchurian highways, the railroads, under an economic, scientific, and impartial administration"
+    },
+    {
+      "claim_id": "C-EN-017",
+      "source_id": "S-EN-005",
+      "statement": "若中立化不可行，替代方案是英美在外交上支持錦璦鐵路。",
+      "locator": "電文正文（第二方案）",
+      "excerpt": "diplomatically supporting the Chinchow-Aigun arrangement"
+    },
+    {
+      "claim_id": "C-EN-018",
+      "source_id": "S-EN-006",
+      "statement": "俄國政府認為中立化會嚴重損害俄國利益，拒絕此議。",
+      "locator": "附件 aide-mémoire",
+      "excerpt": "would seriously injure Russian interests"
+    },
+    {
+      "claim_id": "C-EN-019",
+      "source_id": "S-EN-006",
+      "statement": "俄國稱錦齊璦鐵路對俄國至關重要，要先知道方案內容再決定是否參加。",
+      "locator": "附件 aide-mémoire",
+      "excerpt": "of capital importance to Russia"
+    },
+    {
+      "claim_id": "C-EN-020",
+      "source_id": "S-EN-007",
+      "statement": "日本政府不贊成中立化提議。",
+      "locator": "附件小村照會",
+      "excerpt": "does not commend itself to the favorable consideration of the Imperial Government"
+    },
+    {
+      "claim_id": "C-EN-021",
+      "source_id": "S-EN-007",
+      "statement": "日本原則上願意參加錦璦鐵路。",
+      "locator": "附件小村照會",
+      "excerpt": "prepared to participate"
+    },
+    {
+      "claim_id": "C-EN-022",
+      "source_id": "S-EN-008",
+      "statement": "錦璦鐵路預備協定由東三省總督、奉天巡撫與美國銀行團及承包商 Pauling & Co. 簽訂。",
+      "locator": "附件協定首段",
+      "excerpt": "the viceroy of Manchuria and the governor of Fengtien"
+    },
+    {
+      "claim_id": "C-EN-023",
+      "source_id": "S-EN-008",
+      "statement": "預備協定於 1909 年 10 月 2 日（宣統元年八月十九日）在奉天簽訂。",
+      "locator": "附件協定末段",
+      "excerpt": "being the 2d day of October of the year 1909 of the western calendar"
+    },
+    {
+      "claim_id": "C-EN-024",
+      "source_id": "S-EN-008",
+      "statement": "協定須經上諭批准才生效。",
+      "locator": "附件協定條文",
+      "excerpt": "must receive the sanction of imperial edict before becoming effective"
+    },
+    {
+      "claim_id": "C-EN-025",
+      "source_id": "S-EN-009",
+      "statement": "1910 年秋，致命疫病在哈爾濱的華人區傅家甸爆發。",
+      "locator": "Wu and the Plague",
+      "excerpt": "the Chinese sector of Harbin in northern Manchuria"
+    },
+    {
+      "claim_id": "C-EN-026",
+      "source_id": "S-EN-009",
+      "statement": "最早的肺鼠疫患者是滿洲里一帶的旱獺獵人與毛皮商。",
+      "locator": "Wu and the Plague",
+      "excerpt": "marmot trappers and fur traders in Manzhouli, along the Siberian border"
+    },
+    {
+      "claim_id": "C-EN-027",
+      "source_id": "S-EN-009",
+      "statement": "這次疫情估計造成約 6 萬人死亡。",
+      "locator": "Introduction",
+      "excerpt": "killed an estimated 60,000 people"
+    },
+    {
+      "claim_id": "C-EN-028",
+      "source_id": "S-EN-009",
+      "statement": "1911 年 1 月 31 日開始集體火化，3 月 1 日出現最後一例。",
+      "locator": "Wu and the Plague",
+      "excerpt": "On 1 March 1911, the last case of plague was recorded."
+    },
+    {
+      "claim_id": "C-EN-029",
+      "source_id": "S-EN-009",
+      "statement": "1911 年 4 月在奉天召開國際鼠疫會議，11 國派員參加。",
+      "locator": "Wu and China's Public Health Service",
+      "excerpt": "Participants came from 11 nations, including Japan, the United States and Britain."
+    },
+    {
+      "claim_id": "C-EN-030",
+      "source_id": "S-EN-010",
+      "statement": "哈爾濱隨俄國所築的中東鐵路於 1898 年建立。",
+      "locator": "導言",
+      "excerpt": "Founded in 1898 with the coming of the Russian-built Chinese Eastern Railway"
+    },
+    {
+      "claim_id": "C-EN-031",
+      "source_id": "S-EN-010",
+      "statement": "俄國以哈爾濱為管理中東鐵路與鐵路附屬地的基地。",
+      "locator": "History",
+      "excerpt": "The Russians selected Harbin as the base of their administration over this railway"
+    },
+    {
+      "claim_id": "C-EN-032",
+      "source_id": "S-EN-010",
+      "statement": "1910 年秋至 1911 年春的鼠疫造成哈爾濱約 1,500 人死亡。",
+      "locator": "History",
+      "excerpt": "killed 1,500 Harbin residents"
+    },
+    {
+      "claim_id": "C-EN-033",
+      "source_id": "S-EN-011",
+      "statement": "哈爾濱一名在當地滿語中意為曬漁網的地方。",
+      "locator": "正文",
+      "excerpt": "a place for drying fish nets"
+    },
+    {
+      "claim_id": "C-EN-034",
+      "source_id": "S-EN-011",
+      "statement": "1903 年哈爾濱人口略多於 8 萬，約兩成是俄國人。",
+      "locator": "地圖圖說",
+      "excerpt": "just over 80,000, with just about twenty percent being Russians"
+    },
+    {
+      "claim_id": "C-EN-035",
+      "source_id": "S-EN-011",
+      "statement": "1896 年清朝給俄國 80 年的中東鐵路修築經營特許；哈爾濱是中東鐵路總部。",
+      "locator": "正文",
+      "excerpt": "The town, as headquarters for the CER, formed a hub for commerce"
+    },
+    {
+      "claim_id": "C-EN-036",
+      "source_id": "S-EN-012",
+      "statement": "俄國同意在遼東半島南端開一個開放港，選定漁村青泥窪，稱為達里尼或大連。",
+      "locator": "正文",
+      "excerpt": "Officials selected the nearby fishing village of Ching-ni-wa, which they called Dalny or Dalian."
+    },
+    {
+      "claim_id": "C-EN-037",
+      "source_id": "S-EN-012",
+      "statement": "大連沒有如俄國預期成為遠東的主要商業中心。",
+      "locator": "正文",
+      "excerpt": "failing to become a major commercial center in the Far East"
+    },
+    {
+      "claim_id": "C-EN-038",
+      "source_id": "S-EN-012",
+      "statement": "1904 年 5 月日軍占領大連。",
+      "locator": "正文",
+      "excerpt": "In May 1904 Russia’s dreams for Dalian were dashed"
+    },
+    {
+      "claim_id": "C-EN-039",
+      "source_id": "S-EN-013",
+      "statement": "旅順圍城自 1904 年 8 月 1 日至 1905 年 1 月 2 日。",
+      "locator": "資訊框",
+      "excerpt": "August 1, 1904 – January 2, 1905"
+    },
+    {
+      "claim_id": "C-EN-040",
+      "source_id": "S-EN-013",
+      "statement": "正文說投降於 1905 年 1 月 5 日在水師營接受並簽字。",
+      "locator": "正文（投降段）",
+      "excerpt": "The surrender was accepted and signed on January 5, 1905"
+    },
+    {
+      "claim_id": "C-EN-041",
+      "source_id": "S-EN-013",
+      "statement": "日方陸軍傷亡 57,780 人；俄方陸軍傷亡 31,306 人、被俘 24,369 人，艦隊全失。",
+      "locator": "資訊框",
+      "excerpt": "31,306 army casualties; 24,369 captured; Entire fleet lost"
+    },
+    {
+      "claim_id": "C-EN-042",
+      "source_id": "S-EN-014",
+      "statement": "奉天會戰自 1905 年 2 月 19 日（舊曆 6 日）至 3 月 10 日，日軍勝。",
+      "locator": "資訊框",
+      "excerpt": "19 (6) February – 10 March (25 February) 1905"
+    },
+    {
+      "claim_id": "C-EN-043",
+      "source_id": "S-EN-014",
+      "statement": "1905 年 3 月 10 日上午日軍占領奉天。",
+      "locator": "正文",
+      "excerpt": "At 10:00 AM on 10 March, Japanese forces occupied Mukden."
+    },
+    {
+      "claim_id": "C-EN-044",
+      "source_id": "S-EN-014",
+      "statement": "日方傷亡約 7 萬人，俄方傷亡約 8.9 萬人（含失蹤與被俘）。",
+      "locator": "資訊框",
+      "excerpt": "Total: 89,423"
+    },
+    {
+      "claim_id": "C-EN-045",
+      "source_id": "S-EN-015",
+      "statement": "營口舊稱牛莊，是 1858 年天津條約開放的通商口岸之一。",
+      "locator": "導言",
+      "excerpt": "one of the Treaty Ports opened under the Treaties of Tianjin of 1858"
+    },
+    {
+      "claim_id": "C-EN-046",
+      "source_id": "S-EN-015",
+      "statement": "真正的牛莊城在上游，因河水太淺，口岸移到河口的營口。",
+      "locator": "導言",
+      "excerpt": "the river near Newchwang was too shallow for their ships"
+    },
+    {
+      "claim_id": "C-EN-047",
+      "source_id": "S-EN-016",
+      "statement": "安東於 1903 年作為對美通商口岸開放。",
+      "locator": "導言",
+      "excerpt": "It was opened as an American treaty port in 1903."
+    },
+    {
+      "claim_id": "C-EN-048",
+      "source_id": "S-EN-017",
+      "statement": "1911 年 10 月 10 日武昌起義是辛亥革命的起點。",
+      "locator": "導言",
+      "excerpt": "The flashpoint came on 10 October 1911 with the Wuchang Uprising"
+    },
+    {
+      "claim_id": "C-EN-049",
+      "source_id": "S-EN-017",
+      "statement": "1912 年 1 月 1 日宣布成立中華民國；2 月 12 日宣統帝退位詔書頒布。",
+      "locator": "導言",
+      "excerpt": "The edict of abdication of the six-year-old Xuantong Emperor was promulgated on 12 February 1912."
+    },
+    {
+      "claim_id": "C-EN-050",
+      "source_id": "S-EN-017",
+      "statement": "奉天方面，東三省總督趙爾巽召開保安會，張作霖以武力控制會場，趙爾巽被推為會長。",
+      "locator": "Fengtian 段",
+      "excerpt": "Zhang Zuolin took control of the venue by force, and Zhao Erxun was elected president"
+    },
+    {
+      "claim_id": "C-EN-051",
+      "source_id": "S-EN-018",
+      "statement": "1910 年 1 月報導：俄國與日本都拒絕美國國務卿諾克斯的滿洲鐵路中立化提議。",
+      "locator": "正文",
+      "excerpt": "The Japanese refusal to concur with Mr Knox's proposal"
+    }
+  ]
+}

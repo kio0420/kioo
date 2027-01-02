@@ -1,0 +1,75 @@
+{
+ "note": "教學地圖的電腦對手目標路線（docs/AI.md §2）。",
+ "goals": {
+  "russia": [
+   {
+    "id": "cer",
+    "name": "滿洲里—哈爾濱—海參崴",
+    "weight": 3,
+    "edges": [
+     "E01",
+     "E02",
+     "E03",
+     "E04"
+    ]
+   },
+   {
+    "id": "south",
+    "name": "哈爾濱—大連",
+    "weight": 2,
+    "edges": [
+     "E05",
+     "E07",
+     "E08",
+     "E09"
+    ]
+   }
+  ],
+  "japan": [
+   {
+    "id": "south",
+    "name": "長春—大連",
+    "weight": 2,
+    "edges": [
+     "E07",
+     "E08",
+     "E09"
+    ]
+   },
+   {
+    "id": "antung",
+    "name": "奉天—安東",
+    "weight": 2,
+    "edges": [
+     "E10"
+    ]
+   }
+  ],
+  "qing": [
+   {
+    "id": "shg",
+    "name": "山海關—奉天",
+    "weight": 3,
+    "edges": [
+     "E11"
+    ]
+   },
+   {
+    "id": "jilin",
+    "name": "長春—吉林",
+    "weight": 1,
+    "edges": [
+     "E06"
+    ]
+   },
+   {
+    "id": "south",
+    "name": "奉天—營口",
+    "weight": 1,
+    "edges": [
+     "E08"
+    ]
+   }
+  ]
+ }
+}
