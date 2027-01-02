@@ -211,21 +211,39 @@ function applyDecision(s: State, content: Content, dec: Decision, d: Deltas): st
   }
 }
 
+/** 事件效果（content/events/*.json）。新增種類時，tools/validate.mjs 的 EFFECTS 也要一起加。 */
 function applyEffects(content: Content, pr: Project, eff: Record<string, number>, d: Deltas) {
   for (const [k, v] of Object.entries(eff)) {
-    if (k === 'delay_q') { pr.phase_left += v; pr.delays += v; }
-    else if (k === 'cost_pct') { const x = (candidateOf(content, pr.station).true_cost * v) / 100; d.budget -= x; pr.spent += x; }
+    if (k === 'delay_q') {
+      const before = pr.phase_left;
+      pr.phase_left = Math.max(1, pr.phase_left + v);
+      pr.delays += pr.phase_left - before;
+    } else if (k === 'cost_pct') { const x = (candidateOf(content, pr.station).true_cost * v) / 100; d.budget -= x; pr.spent += x; }
+    else if (k === 'budget') d.budget += v; // 正值 = 省下或拿到的錢
     else if (k === 'trust') d.trust += v;
-    else if (k === 'risk.settlement') pr.risks.settlement += v; // 施工期每季多這麼多的延宕機率
+    else if (k === 'risk.settlement') pr.risks.settlement = clamp(pr.risks.settlement + v, 0, 0.5); // 施工期每季多這麼多的延宕機率
+    else if (k === 'risk.lawsuit') pr.risks.lawsuit = clamp(pr.risks.lawsuit + v, 0, 0.9);
     else if (k === 'support') pulse(d, content, pr.station, v);
-    else throw new Error(`不認識的事件效果：${k}`);
+    else if (k.startsWith('stance.')) {
+      const kind = k.slice(7) as GroupKind;
+      const county = countyOf(content, pr.station);
+      for (const g of content.scenario.groups) if (g.kind === kind && (kind !== 'mayor' || g.county === county)) d.stance[g.id] = (d.stance[g.id] ?? 0) + v;
+    } else throw new Error(`不認識的事件效果：${k}`);
   }
 }
 
-function eventMatches(ev: EventDef, pr: Project, c: CandidateDef): boolean {
+/** 事件條件。新增種類時，tools/validate.mjs 的 CONDITIONS 也要一起加。 */
+function eventMatches(ev: EventDef, pr: Project, c: CandidateDef, s: State, content: Content): boolean {
   for (const [key, cond] of Object.entries(ev.when)) {
     if (key === 'phase') { if (pr.phase !== cond) return false; continue; }
-    const value = key === 'site.subsidence_risk' ? c.subsidence_risk : undefined;
+    if (key === 'k') { if (pr.k !== cond) return false; continue; }
+    let value: number | undefined;
+    if (key === 'site.subsidence_risk') value = c.subsidence_risk;
+    else if (key === 'site.heritage') value = c.heritage;
+    else if (key === 'trust') value = s.trust;
+    else if (key === 'turns_to_election') {
+      value = [...Array(content.scenario.election_every).keys()].map((k) => k + 1).find((k) => isElection(content, s.turn + k));
+    }
     if (value === undefined) return false;
     const c2 = cond as { gte?: number; lte?: number };
     if (c2.gte !== undefined && !(value >= c2.gte)) return false;
@@ -325,12 +343,12 @@ export function step(prev: State, content: Content, decisions: readonly Decision
     log(s, `${q.county}快捷接駁如期通車`);
   }
 
-  // 3. 事件與團體行動
+  // 3. 事件與團體行動（營運中的站也會有事件）
   for (const pr of s.projects) {
-    if (!ACTIVE.includes(pr.phase)) continue;
+    if (!ACTIVE.includes(pr.phase) && pr.phase !== 'open') continue;
     const c = candidateOf(content, pr.station);
     for (const ev of content.events) {
-      if (pr.seen.includes(ev.id) || !eventMatches(ev, pr, c)) continue;
+      if (pr.seen.includes(ev.id) || !eventMatches(ev, pr, c, s, content)) continue;
       if (chance(s.seed, s.turn, `event:${ev.id}:${pr.station}`, ev.weight * p.event_rate)) {
         pr.seen.push(ev.id);
         s.pending.push({ id: ev.id, station: pr.station, turn: s.turn });

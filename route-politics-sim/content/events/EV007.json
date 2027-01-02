@@ -1,0 +1,32 @@
+{
+  "id": "EV007",
+  "title": "工地挖到疑似遺構，要送文資審議",
+  "when": {
+    "phase": "build",
+    "site.heritage": {
+      "gte": 0.2
+    }
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "停工搶救發掘",
+      "effects": {
+        "delay_q": 2,
+        "cost_pct": 3,
+        "trust": 3,
+        "stance.env": 15
+      }
+    },
+    {
+      "text": "記錄後覆土繼續施工",
+      "effects": {
+        "trust": -4,
+        "stance.env": -20,
+        "support": 1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

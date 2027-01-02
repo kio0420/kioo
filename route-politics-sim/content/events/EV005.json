@@ -1,0 +1,30 @@
+{
+  "id": "EV005",
+  "title": "地主自救會要求改用區段徵收、分回土地",
+  "when": {
+    "phase": "acquire"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "改用區段徵收",
+      "effects": {
+        "delay_q": 1,
+        "stance.expropriated": 30,
+        "budget": 0.5
+      }
+    },
+    {
+      "text": "維持一般徵收",
+      "effects": {
+        "stance.expropriated": -20,
+        "risk.lawsuit": 0.1,
+        "stance.finance": 10
+      }
+    }
+  ],
+  "inspired_by": [
+    "S-031"
+  ],
+  "fictional": false
+}

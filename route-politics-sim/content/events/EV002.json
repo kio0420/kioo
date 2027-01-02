@@ -1,0 +1,28 @@
+{
+  "id": "EV002",
+  "title": "顧問建議把站址移到地價較低的農地",
+  "when": {
+    "phase": "plan"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "移到農地，省下用地費",
+      "effects": {
+        "cost_pct": -8,
+        "support": -2,
+        "stance.landowner": 20
+      }
+    },
+    {
+      "text": "留在靠近市區的站址",
+      "effects": {
+        "cost_pct": 6,
+        "delay_q": 1,
+        "support": 2
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

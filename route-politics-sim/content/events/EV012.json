@@ -1,0 +1,29 @@
+{
+  "id": "EV012",
+  "title": "站區聯外道路要追加預算",
+  "when": {
+    "phase": "open"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "追加聯外道路經費",
+      "effects": {
+        "budget": -1.5,
+        "support": 3
+      }
+    },
+    {
+      "text": "不追加",
+      "effects": {
+        "support": -2,
+        "stance.mayor": -15,
+        "stance.finance": 10
+      }
+    }
+  ],
+  "inspired_by": [
+    "S-010"
+  ],
+  "fictional": false
+}

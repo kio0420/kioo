@@ -14,4 +14,7 @@
 - 改變公式要提高模型版本並重跑校準。
 - 改資料或內容後跑 `node route-politics-sim/tools/validate.mjs`、`node --test route-politics-sim/tests/*.test.mjs`、`node --test route-politics-sim/tests/*.test.ts`（在 repo 根目錄）。
 - 改公式、參數或劇本後跑 `node route-politics-sim/tools/calibrate.ts --write` 重新產生 docs/CALIBRATION.md，CI 會檢查它和程式一致。
+- 網頁在 `web/`，直接引用上一層的 core 與 content，不複製。改網頁後跑 `npm --prefix route-politics-sim/web test` 與 `run build`。
+- 網頁的算法說明放在 core/explain.ts。遊戲進行中不可顯示真實運量與真實經費，只在結算顯示。
+- 地圖由 `node route-politics-sim/tools/build-map.mjs` 產生 content/map.json；改劇本的地區或車站後重跑。
 - 合併與上線都要等 kioo 說。
