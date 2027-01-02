@@ -5,7 +5,7 @@ import { offers } from '../../core/offers.ts';
 import { electionOf, isElection, quarterLabel } from '../../core/sim.ts';
 import { GOALS, nextHint, tutorialDone } from '../../core/tutorial.ts';
 import { Explain } from './Explain.tsx';
-import { contentOf, finished, isChosen, load, reducer, saveOf, start, type Mode, type Save } from './game.ts';
+import { contentOf, finished, isChosen, load, mapOf, reducer, saveOf, start, type Mode, type Save } from './game.ts';
 import { MapView } from './MapView.tsx';
 import { Log, Meeting, OfferCards, Reports, StationCard } from './Panels.tsx';
 import { Settlement } from './Settlement.tsx';
@@ -58,10 +58,11 @@ export function App() {
     <div className="app">
       <header className="top">
         <h1>路線政治模擬器</h1>
-        <p className="sub">{g.mode === 'tutorial' ? '教學：只有彰化一站，12 回合' : `劇本 A：${c.scenario.title}`}</p>
+        <p className="sub">{g.mode === 'tutorial' ? '教學：只有彰化一站，12 回合' : `劇本 ${g.mode === 'b' ? 'B' : 'A'}：${c.scenario.title}`}</p>
         <div className="top-actions">
           <label>種子 <input value={seed} onChange={(e) => setSeed(e.target.value)} size={8} /></label>
           <button type="button" className="pill subtle" onClick={() => newGame('game')}>開新局（劇本 A）</button>
+          <button type="button" className="pill subtle" onClick={() => newGame('b')}>開新局（劇本 B）</button>
           <button type="button" className="pill subtle" onClick={() => newGame('tutorial')}>教學</button>
           <button type="button" className="pill subtle" onClick={download}>匯出存檔</button>
           <button type="button" className="pill subtle" onClick={() => fileRef.current?.click()}>匯入存檔</button>
@@ -123,8 +124,10 @@ export function App() {
             {tab === 'log' && <Log s={s} c={c} />}
           </div>
           <div className="mapbox">
-            <MapView s={s} c={c} selected={selected} onSelect={(st) => { setSelected(st); setTab('desk'); }} />
-            <p className="legend muted">點候選站看詳情。鄉鎮越深代表支持度越高，斜線是支持度偏低。站點位置畫在所在鄉鎮中心。</p>
+            <MapView s={s} c={c} data={mapOf(g.mode)} selected={selected} onSelect={(st) => { setSelected(st); setTab('desk'); }} />
+            <p className="legend muted">{c.scenario.kind === 'metro'
+              ? '點路線看詳情。行政區越深代表支持度越高，斜線是支持度偏低。路線畫成經過沿線各區中心的折線，不是真實路線；虛線是規劃中，實線是施工或營運。'
+              : '點候選站看詳情。鄉鎮越深代表支持度越高，斜線是支持度偏低。站點位置畫在所在鄉鎮中心。'}</p>
           </div>
         </main>
       )}

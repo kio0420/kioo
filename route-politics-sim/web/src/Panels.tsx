@@ -1,7 +1,7 @@
 // 規劃桌的決定卡、會議室、報告櫃、紀錄（規格第 6 節）。
 import { explainReport, explainStall, explainSupport } from '../../core/explain.ts';
 import type { Offer } from '../../core/offers.ts';
-import { phaseName, quarterLabel } from '../../core/sim.ts';
+import { FORM_NAME, phaseName, quarterLabel, su } from '../../core/sim.ts';
 import type { Content, Decision, GroupKind, State } from '../../core/types.ts';
 import { Explain } from './Explain.tsx';
 
@@ -45,15 +45,16 @@ export function StationCard({ s, c, station }: { s: State; c: Content; station: 
   const active = ['plan', 'eia', 'approve', 'acquire', 'build', 'trial'].includes(pr.phase);
   return (
     <section className="card station-card">
-      <h3>{nameOf(c, station)}站：{phaseName(pr.phase)}{pr.returned ? '（被財政機關退回）' : ''}</h3>
+      <h3>{nameOf(c, station)}{su(c)}：{phaseName(pr.phase)}{pr.returned ? '（被財政機關退回）' : ''}</h3>
+      {c.scenario.kind === 'metro' && <p>構造：{FORM_NAME[pr.form ?? 'mixed']}；{pr.bot ? 'BOT' : '政府自辦'}</p>}
       {active && <p>這個階段還要約 {pr.phase_left} 季；已延宕 {pr.delays} 季。</p>}
       {active && <Explain e={explainStall(s, c, pr)}>卡住的機率</Explain>}
       {pr.announced_turn !== null ? (
         <Explain e={explainReport(pr, c)}>
-          顧問報告：成熟後每日 {Math.round(pr.reported_demand).toLocaleString()} 人進站、站體 {pr.reported_cost.toFixed(1)} 億、自償率 {(pr.reported_sl * 100).toFixed(0)}%
+          顧問報告：成熟後每日 {Math.round(pr.reported_demand).toLocaleString()} 人{c.scenario.kind === 'metro' ? '搭乘、建設經費' : '進站、站體'} {pr.reported_cost.toFixed(1)} 億、自償率 {(pr.reported_sl * 100).toFixed(0)}%
         </Explain>
       ) : (
-        <p className="muted">還沒宣布，宣布設站後顧問才會交報告。</p>
+        <p className="muted">還沒宣布，宣布{c.scenario.kind === 'metro' ? '要蓋' : '設站'}後顧問才會交報告。</p>
       )}
       {pr.promise !== null && <p>承諾：{quarterLabel(c, pr.promise)} 前動工{pr.promise_done ? '（已結案）' : ''}</p>}
       <p>已花 {pr.spent.toFixed(1)} 億{pr.k !== null ? `；徵收補償 ${pr.k} 倍` : ''}</p>
@@ -104,7 +105,7 @@ export function Reports({ s, c }: { s: State; c: Content }) {
       </section>
       {s.projects.filter((p) => p.announced_turn !== null).map((pr) => (
         <section key={pr.station} className="card">
-          <h3>{nameOf(c, pr.station)}站的報告</h3>
+          <h3>{nameOf(c, pr.station)}{su(c)}的報告</h3>
           <Explain e={explainReport(pr, c)}>
             {pr.consulted_twice ? '兩家顧問之後' : '第一家顧問'}：每日 {Math.round(pr.reported_demand).toLocaleString()} 人、{pr.reported_cost.toFixed(1)} 億、自償率 {(pr.reported_sl * 100).toFixed(0)}%
           </Explain>
@@ -112,7 +113,9 @@ export function Reports({ s, c }: { s: State; c: Content }) {
       ))}
       <section className="card">
         <h3>審計備註</h3>
-        <p>這個模型照真實方案重跑，2017 年以後的運量平均誤差約 50%，所以結算只顯示多或少。詳見 docs/CALIBRATION.md。</p>
+        {c.scenario.kind === 'metro'
+          ? <p>這個模型只用 2010 年校準，拿 2011、2019 年檢驗，平均誤差約 10%，橘線偏高、紅線偏低。詳見 docs/CALIBRATION-B.md。</p>
+          : <p>這個模型照真實方案重跑，2017 年以後的運量平均誤差約 50%，所以結算只顯示多或少。詳見 docs/CALIBRATION.md。</p>}
       </section>
     </div>
   );

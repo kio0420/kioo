@@ -23,7 +23,9 @@
     "seats_total": "b_seats_total",
     "bias_base": "b_bias_base",
     "g_bg": "b_g_bg",
-    "concurrent_stall": "b_concurrent_stall"
+    "concurrent_stall": "b_concurrent_stall",
+    "a": "b_a",
+    "b": "b_b"
   },
   "transfer_zone": "kh_center",
   "zones": [
@@ -546,5 +548,35 @@
     "system": {
       "2011": "F-005"
     }
+  },
+  "map": {
+    "counties": [
+      "高雄市"
+    ],
+    "towns": [
+      "楠梓區",
+      "橋頭區",
+      "左營區",
+      "鼓山區",
+      "三民區",
+      "鹽埕區",
+      "前金區",
+      "新興區",
+      "苓雅區",
+      "前鎮區",
+      "旗津區",
+      "小港區",
+      "鳳山區",
+      "大寮區",
+      "仁武區",
+      "鳥松區",
+      "岡山區",
+      "梓官區",
+      "大社區",
+      "林園區",
+      "燕巢區",
+      "彌陀區"
+    ],
+    "note": "鄉鎮界線取自 public/election-map/geo.json（源自內政部國土測繪中心）。只畫市區與鄰近各區；路線畫成經過沿線各區中心的折線，不是真實路線。"
   }
 }

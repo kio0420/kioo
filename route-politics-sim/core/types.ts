@@ -125,6 +125,7 @@ export interface Project {
   overridden: boolean; // 玩家政治拍板強行核定
   form: Form | null; // 劇本 B 的構造，沒選 = mixed
   bot: boolean | null; // 劇本 B：true = BOT，沒選 = 自辦
+  build_q: number; // 待在施工階段的季數（含卡住），算施工期交通衝擊用
 }
 
 export interface PendingEvent { id: string; station: string; turn: number }

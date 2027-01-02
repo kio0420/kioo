@@ -3,7 +3,7 @@ import { explainElection, explainReport, explainSupport } from '../../core/expla
 import { offers } from '../../core/offers.ts';
 import { replay } from '../../core/sim.ts';
 import { nextHint, tutorialDone } from '../../core/tutorial.ts';
-import { baseContent, contentOf, finished, load, map, reducer, saveOf, start, tutorial } from '../src/game.ts';
+import { baseContent, contentB, contentOf, finished, load, map, mapB, reducer, saveOf, start, tutorial } from '../src/game.ts';
 
 describe('網頁的遊戲狀態', () => {
   it('讀得到 80 個事件與地圖', () => {
@@ -67,4 +67,21 @@ describe('網頁的遊戲狀態', () => {
     const cd = baseContent.scenario.candidates.find((c) => c.station === 'changhua')!;
     expect(text).not.toContain(String(cd.true_cost));
   });
+
+  it('劇本 B：套用自己的參數、地圖有 22 個行政區和兩條線，存檔讀回來一樣', () => {
+    expect(contentOf('b')).toBe(contentB);
+    expect(contentB.params.dur_build).toBe(contentB.params.b_dur_build);
+    expect(mapB.towns.length).toBe(22);
+    expect(mapB.lines?.map((l) => l.id)).toEqual(['red', 'orange']);
+    let g = start('bsave', 'b');
+    for (let t = 0; t < 30; t++) {
+      const o = offers(g.state, contentB);
+      if (o.length) g = reducer(g, { type: 'toggle', group: o[0].title, decision: o[0].choices[0].decision });
+      g = reducer(g, { type: 'next' });
+    }
+    const save = JSON.parse(JSON.stringify(saveOf(g)));
+    expect(save.mode).toBe('b');
+    expect(load(save).state).toEqual(g.state);
+  });
 });
+

@@ -1,5 +1,5 @@
 {
-  "model_version": "0.5",
+  "model_version": "0.6",
   "status": "draft",
   "model_sources": [
     {
@@ -1707,7 +1707,7 @@
     {
       "id": "m_asc",
       "label": "捷運常數（相對機車等其他運具）",
-      "value": -1.817,
+      "value": -0.78,
       "range": [
         -6,
         3
@@ -1816,7 +1816,7 @@
     {
       "id": "b_gov_fare_share",
       "label": "劇本 B 票收算進自償率的比例（扣掉營運成本）",
-      "value": 0.0879,
+      "value": 0.0841,
       "range": [
         0.03,
         0.6
@@ -1894,6 +1894,84 @@
       "basis": "assumption",
       "refs": [],
       "note": null
+    },
+    {
+      "id": "m_build_share",
+      "label": "施工中沿線各區旅次要繞路或塞車的比例（劇本 B）",
+      "value": 0.3,
+      "range": [
+        0.1,
+        0.6
+      ],
+      "unit": "比例",
+      "basis": "assumption",
+      "refs": [],
+      "note": "施工期交通衝擊，docs/MODEL.md 第 13 節"
+    },
+    {
+      "id": "m_build_delay_min",
+      "label": "施工中受影響的旅次每次多花的時間（劇本 B）",
+      "value": 3,
+      "range": [
+        1,
+        8
+      ],
+      "unit": "分鐘",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "form_impact_under",
+      "label": "全地下施工的交通衝擊倍數",
+      "value": 1.5,
+      "range": [
+        1,
+        3
+      ],
+      "unit": "倍",
+      "basis": "assumption",
+      "refs": [],
+      "note": "車站與隧道多用路面開挖，封路久"
+    },
+    {
+      "id": "form_impact_elev",
+      "label": "全高架施工的交通衝擊倍數",
+      "value": 0.6,
+      "range": [
+        0.3,
+        1
+      ],
+      "unit": "倍",
+      "basis": "assumption",
+      "refs": [],
+      "note": "主要占用道路中央分隔島"
+    },
+    {
+      "id": "b_a",
+      "label": "劇本 B 時間係數（市區通勤）",
+      "value": 0.06,
+      "range": [
+        0.03,
+        0.12
+      ],
+      "unit": "1/分鐘",
+      "basis": "assumption",
+      "refs": [],
+      "note": "劇本 A 的 0.02 是城際旅次；市區通勤對時間更敏感。沿用 0.02 時，每位捷運乘客算出每天省 52 分鐘，不合理。運量校準幾乎不受影響，省下的時間約和它成反比（docs/CALIBRATION-B.md）"
+    },
+    {
+      "id": "b_b",
+      "label": "劇本 B 費用係數",
+      "value": 0.009,
+      "range": [
+        0.0045,
+        0.018
+      ],
+      "unit": "1/元",
+      "basis": "assumption",
+      "refs": [],
+      "note": "和劇本 A 一樣的時間價值：a ÷ b = 每分鐘 6.7 元"
     }
   ]
 }

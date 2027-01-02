@@ -1,7 +1,7 @@
 // 劇本 B 的捷運運量（docs/MODEL.md 第 13 節）：都市通勤，每區往每一區的旅次在捷運和其他運具之間選。
 // 和劇本 A 共用巢式 logit（nestedShares）與時間、費用、轉乘係數 a、b、c。
 import { nestedShares, type DemandResult, type ZoneDirResult } from './demand.ts';
-import type { Content, ZoneDef } from './types.ts';
+import type { Content, Form, ZoneDef } from './types.ts';
 
 /** 兩區中心的直線距離（公里）。同一區內用 m_intra_km。 */
 export function distanceKm(a: ZoneDef, b: ZoneDef, content: Content): number {
@@ -44,6 +44,17 @@ export function otherUtility(content: Content, km: number): { time: number; cost
   const time = (km / p.m_speed_other) * 60 + p.m_other_fixed;
   const cost = p.m_other_cost_km * km;
   return { time, cost, u: -p.a * time - p.b * cost };
+}
+
+/**
+ * 施工期交通衝擊（劇本 B）：一條線施工的每一季，沿線各區的旅次有 m_build_share 要繞路或塞車，
+ * 每次多花 m_build_delay_min 分鐘；全地下（路面開挖）和全高架（只占分隔島）各乘一個倍數。回傳人時/日。
+ */
+export function constructionDelayPerDay(content: Content, line: string, form: Form | null): number {
+  const p = content.params;
+  const f = form === 'underground' ? p.form_impact_under : form === 'elevated' ? p.form_impact_elev : 1;
+  const trips = content.scenario.zones.filter((z) => z.access[line] !== undefined).reduce((x, z) => x + z.pop * 1e4 * p.m_trip_rate, 0);
+  return (trips * p.m_build_share * p.m_build_delay_min * f) / 60;
 }
 
 /** 成熟後的每日運量。entries 是各線的搭乘人次（轉乘旅客兩條線都算一次）；hsr 欄位放捷運旅次。 */

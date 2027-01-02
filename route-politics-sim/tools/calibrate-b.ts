@@ -4,36 +4,23 @@
 // 規則（規格第 9 節）：只用 2010 年校準；2011、2019 年只拿來檢驗；主要參數上下 20%；200 個種子。
 import { readFileSync, writeFileSync } from 'node:fs';
 import { BOTS, playBot } from '../core/bots.ts';
-import { demand, rampFactor, timeGainMinutes } from '../core/demand.ts';
+import { demand, timeGainMinutes } from '../core/demand.ts';
+import { modelYear, REAL_LINES, yearRamp } from '../core/real-b.ts';
 import { annuity, stationAlone } from '../core/finance.ts';
 import { newGame, quarterLabel, step } from '../core/sim.ts';
-import { scorecard } from '../core/score.ts';
+import { constructionDelayPerDay } from '../core/metro.ts';
+import { DAYS_PER_Q, scorecard } from '../core/score.ts';
 import type { Content, Params } from '../core/types.ts';
 import { figures, loadContent } from './load.ts';
 
-const LINES = ['red', 'orange'] as const;
+const LINES = REAL_LINES;
 const NAME: Record<string, string> = { red: '紅線', orange: '橘線' };
-/** 通車月份（紅線 2008-03、橘線 2008-09，B-F-014 與研究資料）。 */
-const OPEN_MONTH: Record<string, number> = { red: 2008 * 12 + 2, orange: 2008 * 12 + 8 };
 const F = figures('scenario-b');
 const val = (id: string) => { const v = F[id]?.value; if (typeof v !== 'number') throw new Error(`${id} 沒有數值`); return v; };
 const withP = (c: Content, over: Partial<Params>): Content => ({ ...c, params: { ...c.params, ...over } as Params });
 /** 校準前的值（docs/SCENARIO-B.md 草稿時的假設）。 */
 const PRIOR = { m_asc: 0, b_bias_base: 0.35, b_gov_fare_share: 0.3 };
-
-/** 某一年的平均爬升比例（含背景成長）。 */
-export function yearRamp(line: string, year: number, p: Params): number {
-  let s = 0;
-  for (let m = 0; m < 12; m++) s += rampFactor((year * 12 + m - OPEN_MONTH[line] + 0.5) / 3, p);
-  return s / 12;
-}
-
-/** 模型照真實方案（兩線都蓋）算出某年各線的日運量。 */
-export function modelYear(c: Content, year: number): Record<string, number> {
-  const full = demand(c, new Set(LINES));
-  return Object.fromEntries(LINES.map((L) => [L, full.entries[L] * yearRamp(L, year, c.params)]));
-}
-
+export { modelYear, yearRamp };
 const actual2010 = (c: Content) => LINES.reduce((x, L) => x + val(c.scenario.real.entries[L]['2010']), 0);
 const sum = (r: Record<string, number>) => Object.values(r).reduce((a, b) => a + b, 0);
 
@@ -127,7 +114,10 @@ export function report(): string {
   line(`| 合計 | ${n0(actual2010(c))} | ${n0(sum(m10))} | ${pct(sum(m10), actual2010(c))} |`);
   line();
   line(`- 顧問 2010 年原預計兩線合計 ${n0(val('F-003') + val('F-004'))}，是真實的 ${((val('F-003') + val('F-004')) / actual2010(c)).toFixed(1)} 倍。劇本 A 用的國外平均是高估 106%（M-02），高雄遠比平均嚴重。遊戲裡劇本 B 的顧問報告用這個偏誤。`);
-  line(`- 沒有校準前（m_asc = 0），模型算出的 2010 年兩線合計是 ${n0(sum(modelYear(raw, 2010)))}，和顧問的原預計差不多：只要假設捷運和機車一樣有吸引力，就會得到接近顧問的數字。`);
+  {
+    const m0 = sum(modelYear(raw, 2010));
+    line(`- 沒有校準前（m_asc = 0，假設捷運和機車一樣有吸引力），模型算出的 2010 年兩線合計是 ${n0(m0)}，是真實的 ${(m0 / actual2010(c)).toFixed(1)} 倍。高雄人對機車的偏好，是模型裡運量遠低於預估的主因。`);
+  }
   line();
   line('## 2. 檢驗：2011 與 2019 年（不拿來調參數）');
   line();
@@ -148,7 +138,19 @@ export function report(): string {
   line(`- 紅線和橘線的比例：真實 ${ratioA.toFixed(2)} 倍，模型 ${ratioM.toFixed(2)} 倍。模型${ratioM < ratioA ? '高估了橘線（或低估了紅線）' : '高估了紅線'}；只有一個全域常數，沒有替各線加常數，因為那等於把答案填進去。`);
   line('- 2011 年的全系統數字和 2010 年的各線數字口徑可能不同（全系統可能不重複計算轉乘），這裡直接比兩線合計。');
   line();
-  line('## 3. 敏感度：主要參數上下 20%（每次都重新校準 m_asc）');
+  line('## 3. 省下的時間和施工期的代價');
+  line();
+  {
+    const none = demand(c, new Set());
+    const all = demand(c, new Set(LINES));
+    const gain = timeGainMinutes(none, all, p) / 60;
+    const perDay = LINES.reduce((x, L) => x + constructionDelayPerDay(c, L, null), 0);
+    const total = LINES.reduce((x, L) => x + p.dur_build * DAYS_PER_Q * constructionDelayPerDay(c, L, null), 0);
+    line(`- 兩線都通車後，高雄市民每天省下約 ${n0(gain)} 人時，平均每位捷運乘客 ${((gain * 60) / all.hsr).toFixed(0)} 分鐘。時間係數用 b_a = ${p.a}（市區通勤，假設）；省下的時間約和它成反比，運量校準幾乎不受影響。`);
+    line(`- 施工期交通衝擊（假設）：兩線同時施工時，沿線每天多花約 ${n0(perDay)} 人時；照基準工期 ${p.dur_build} 季、沒有延宕，合計約 ${n0(total / 1e4)} 萬人時，相當於通車後 ${Math.round(total / gain)} 天省下的時間。`);
+  }
+  line();
+  line('## 4. 敏感度：主要參數上下 20%（每次都重新校準 m_asc）');
   line();
   line('看三個結論會不會翻轉：（一）紅線每公里的運量高於橘線；（二）橘線每億元省下的時間少於紅線；（三）兩線的實際自償率都低於核定時的 11%。');
   line();
@@ -163,7 +165,7 @@ export function report(): string {
   line();
   line(`校準後的基準：（一）${base[0] ? '成立' : '不成立'}、（二）${base[1] ? '成立' : '不成立'}、（三）${base[2] ? '成立' : '不成立'}。`);
   line();
-  line('## 4. 同一方案 200 個種子');
+  line('## 5. 同一方案 200 個種子');
   line();
   line('| 策略 | 兩線都通車的回合（中位數） | 做到的局數 | 總支出（億，中位數） | 連任次數（中位數） |');
   line('|---|---|---|---|---|');
@@ -182,7 +184,7 @@ export function report(): string {
   line();
   line('真實：紅線 2008Q1、橘線 2008Q3 通車；BOT 後總建設經費 1,813.79 億（B-F-009）。');
   line();
-  line('## 5. 寫回 content/params.json 的值');
+  line('## 6. 寫回 content/params.json 的值');
   line();
   line(`m_asc = ${p.m_asc}、b_bias_base = ${p.b_bias_base}、b_gov_fare_share = ${p.b_gov_fare_share}。`);
   return out.join('\n') + '\n';

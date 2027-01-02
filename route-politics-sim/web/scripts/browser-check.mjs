@@ -1,4 +1,4 @@
-// 在 Chromium 裡玩路線政治模擬器：教學照提示按到完成、劇本 A 玩到結算、切分頁、重新整理後存檔還在、
+// 在 Chromium 裡玩路線政治模擬器：教學照提示按到完成、劇本 A 與劇本 B 玩到結算、切分頁、重新整理後存檔還在、
 // 手機寬度的版面；全程不能有對外請求或頁面錯誤。截圖存到 SMOKE_SHOTS。
 // 用法：node route-politics-sim/web/scripts/browser-check.mjs route-politics-sim/web/dist
 import { createServer } from 'node:http';
@@ -84,6 +84,19 @@ expect((await head()) === turnBefore, '重新整理後回合、預算或信任�
 for (let i = 0; i < 90 && !(await page.getByText('結算（不給總分）').count()); i++) await page.getByRole('button', { name: /^下一季/ }).click();
 for (const t of ['運輸', '財務', '公平', '政治存活', '誰受益、誰付出代價', '和真實歷史並排']) expect(await page.getByText(t, { exact: false }).count(), `結算沒有「${t}」`);
 await shot('settlement');
+
+// 劇本 B：兩條線都宣布要蓋，點地圖上的紅線，一直按到結算
+await page.getByRole('button', { name: '開新局（劇本 B）' }).click();
+expect(await page.locator('svg.map polyline.stroke').count() === 2, '劇本 B 的地圖沒有兩條路線');
+for (const line of ['紅線', '橘線']) await page.locator('.card', { hasText: `${line}要不要設` }).getByRole('button', { name: '宣布要蓋' }).click();
+await page.getByRole('button', { name: /^下一季/ }).click();
+await page.getByRole('button', { name: '紅線（候選）' }).click();
+expect(await page.locator('.station-card', { hasText: '構造' }).count(), '點地圖上的紅線沒有出現構造');
+expect(await page.getByText('構造？').count() + await page.getByText('要用什麼構造').count(), '劇本 B 沒有構造的決定卡');
+await shot('b-desk');
+for (let i = 0; i < 95 && !(await page.getByText('結算（不給總分）').count()); i++) await page.getByRole('button', { name: /^下一季/ }).click();
+for (const t of ['施工期間', '顧問當年預估', '和真實歷史並排']) expect(await page.getByText(t, { exact: false }).count(), `劇本 B 結算沒有「${t}」`);
+await shot('b-settlement');
 
 // 手機寬度：分頁固定在下方，不能橫向捲動
 await page.setViewportSize({ width: 390, height: 844 });

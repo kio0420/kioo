@@ -105,3 +105,20 @@ test('劇本 B：五種機器策略都跑得完，數值不爆', () => {
     }
   }
 });
+
+test('施工期交通衝擊：只算劇本 B，全地下比全高架多，算進結算', async () => {
+  const { constructionDelayPerDay } = await import('../core/metro.ts');
+  const { scorecard } = await import('../core/score.ts');
+  assert.ok(constructionDelayPerDay(b, 'red', 'underground') > constructionDelayPerDay(b, 'red', null));
+  assert.ok(constructionDelayPerDay(b, 'red', null) > constructionDelayPerDay(b, 'red', 'elevated'));
+  const s = replay(b, 'cons', [[{ kind: 'announce', station: 'red' }], [{ kind: 'veto', station: 'orange' }]]);
+  const pr = s.projects.find((x) => x.station === 'red')!;
+  assert.ok(pr.build_q >= b.params.dur_build, `施工季數 ${pr.build_q}`);
+  const sc = scorecard(s, b);
+  assert.equal(sc.transport.construction_q.red, pr.build_q);
+  assert.ok(Math.abs(sc.transport.construction_hours - pr.build_q * 91 * constructionDelayPerDay(b, 'red', null)) < 1);
+  assert.ok(sc.ledger.some((l) => l.who === '施工期間的沿線通勤者'));
+  const a = loadContent();
+  const sa = replay(a, 'cons', [[{ kind: 'announce', station: 'changhua' }]]);
+  assert.equal(scorecard(sa, a).transport.construction_hours, 0);
+});

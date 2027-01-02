@@ -24,6 +24,7 @@
 | T16 | 劇本 B：高雄紅橘線，資料、捷運運量模型、校準 | [docs/CALIBRATION-B.md](docs/CALIBRATION-B.md)，2011、2019 年檢驗誤差約 10% |
 | T17、T18 | 五種機器策略各跑 1,000 局，沒有一種四面都最好 | [docs/BALANCE.md](docs/BALANCE.md) |
 | T19 | 錯字、用語、連結檢查 | `tools/lint-text.mjs` |
+| 劇本 B 網頁版 | 高雄地圖、施工期通勤時間 | `content/map-b.json`、`web/` |
 
 網頁版還沒上線，也不在首頁。
 
@@ -44,7 +45,7 @@ npm --prefix route-politics-sim/web run dev
 node route-politics-sim/cli/play.ts                  # 自己玩
 node route-politics-sim/cli/play.ts --bot 討好地方    # 看機器策略玩：最低成本、最大運量、討好地方、拖延、隨機
 node route-politics-sim/cli/play.ts --save a.json    # 結束時存檔；--load a.json 重播
-node route-politics-sim/cli/play.ts --scenario b     # 劇本 B：高雄紅橘線（網頁版還沒有）
+node route-politics-sim/cli/play.ts --scenario b     # 劇本 B：高雄紅橘線（網頁版按「開新局（劇本 B）」）
 ```
 
 ## 資料夾
