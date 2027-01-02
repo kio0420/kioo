@@ -108,6 +108,10 @@ jobs:
         run: |
           node eastern-front-eve/tools/validate.mjs
           node --test eastern-front-eve/tests/*.test.mjs
+      - name: 路線政治模擬器 research data, parameters and events (schema, sources, ranges) and their tests
+        run: |
+          node route-politics-sim/tools/validate.mjs
+          node --test route-politics-sim/tests/*.test.mjs
       - name: 戰史羅生門 data integrity (sources, structured scope, units, cross-refs)
         run: node battle-rashomon/scripts/validate-kioo.mjs
       - name: 將領履歷表（Commander Resume）frontend model, filter & comparison guardrail tests
@@ -231,6 +235,13 @@ jobs:
           npm --prefix local-split-pdf ci --ignore-scripts
           LSP_CHECK=1 npm --prefix local-split-pdf run build -- --outDir dist-check
           node local-split-pdf/scripts/browser-check.mjs local-split-pdf/dist-check
+        env:
+          SMOKE_SHOTS: ${{ runner.temp }}/smoke-shots
+      - name: PromptForge workbench in Chromium (conflict undo, weights, model switch keeps negatives, reload keeps state)
+        run: |
+          npm --prefix prompt-forge ci --ignore-scripts
+          npm --prefix prompt-forge run build
+          node prompt-forge/scripts/browser-check.mjs prompt-forge/dist
         env:
           SMOKE_SHOTS: ${{ runner.temp }}/smoke-shots
       - name: Review screenshots (horoscope site, president map)

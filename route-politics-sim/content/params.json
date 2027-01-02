@@ -1,0 +1,802 @@
+{
+  "model_version": "0.2",
+  "status": "draft",
+  "model_sources": [
+    {
+      "id": "M-01",
+      "title": "多項 logit 運具選擇（教科書標準形式），參數值本專案自定",
+      "url": null
+    },
+    {
+      "id": "M-02",
+      "title": "Flyvbjerg 等（2005）How (In)accurate Are Demand Forecasts in Public Works Projects?",
+      "url": "https://arxiv.org/abs/1303.6654"
+    },
+    {
+      "id": "M-03",
+      "title": "Flyvbjerg 等（2002）Underestimating Costs in Public Works Projects: Error or Lie?",
+      "url": "https://arxiv.org/abs/1303.6604"
+    },
+    {
+      "id": "M-04",
+      "title": "聯合報：捷運評估常見成本估低、需求估高（規格引用）",
+      "url": "https://udn.com/news/story/7266/9655647"
+    },
+    {
+      "id": "M-05",
+      "title": "監察院：高雄捷運 BOT 調查報告（表二-1 預計與實際運量）",
+      "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/8346"
+    }
+  ],
+  "params": [
+    {
+      "id": "a",
+      "label": "時間係數",
+      "value": 0.02,
+      "range": [
+        0.01,
+        0.04
+      ],
+      "unit": "1/分鐘",
+      "basis": "assumption",
+      "refs": [
+        "M-01"
+      ],
+      "note": null
+    },
+    {
+      "id": "b",
+      "label": "費用係數",
+      "value": 0.003,
+      "range": [
+        0.0015,
+        0.006
+      ],
+      "unit": "1/元",
+      "basis": "assumption",
+      "refs": [],
+      "note": "a/b 等於時間價值 400 元/小時"
+    },
+    {
+      "id": "c",
+      "label": "轉乘係數",
+      "value": 0.4,
+      "range": [
+        0.2,
+        0.8
+      ],
+      "unit": "1/次",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "asc_hsr",
+      "label": "高鐵常數",
+      "value": 0.2,
+      "range": [
+        -0.5,
+        1.0
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "mu",
+      "label": "高鐵巢的相似度參數（巢式 logit）",
+      "value": 0.5,
+      "range": [
+        0.3,
+        1.0
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": "T08 用鄰站（台中站）變化校準；1 等於多項 logit"
+    },
+    {
+      "id": "acc_cost",
+      "label": "到站每分鐘成本",
+      "value": 2,
+      "range": [
+        1,
+        4
+      ],
+      "unit": "元/分鐘",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "g",
+      "label": "每人每日長途出發旅次",
+      "value": 0.006,
+      "range": [
+        0.003,
+        0.012
+      ],
+      "unit": "次/人/日",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "split_n",
+      "label": "往北比例",
+      "value": 0.6,
+      "range": [
+        0.5,
+        0.7
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "pop_chw",
+      "label": "彰化縣人口",
+      "value": 128,
+      "range": [
+        125,
+        131
+      ],
+      "unit": "萬人",
+      "basis": "source",
+      "refs": [
+        "F-294",
+        "F-295"
+      ],
+      "note": "新聞引用；戶政司原表待補"
+    },
+    {
+      "id": "pop_z1_share",
+      "label": "北彰化人口占比",
+      "value": 0.47,
+      "range": [
+        0.4,
+        0.55
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": "待戶政司鄉鎮資料"
+    },
+    {
+      "id": "fare_chw_tpe",
+      "label": "彰化到台北票價",
+      "value": 820,
+      "range": null,
+      "unit": "元",
+      "basis": "source",
+      "refs": [
+        "F-304"
+      ],
+      "note": null
+    },
+    {
+      "id": "fare_tc_tpe",
+      "label": "台中到台北票價",
+      "value": 700,
+      "range": [
+        650,
+        750
+      ],
+      "unit": "元",
+      "basis": "assumption",
+      "refs": [],
+      "note": "待查"
+    },
+    {
+      "id": "fare_other",
+      "label": "其他運具到台北票價",
+      "value": 375,
+      "range": [
+        300,
+        450
+      ],
+      "unit": "元",
+      "basis": "assumption",
+      "refs": [],
+      "note": "待查"
+    },
+    {
+      "id": "ivt_chw_tc",
+      "label": "彰化站到台中站車程",
+      "value": 10,
+      "range": [
+        8,
+        12
+      ],
+      "unit": "分鐘",
+      "basis": "source",
+      "refs": [
+        "F-263"
+      ],
+      "note": null
+    },
+    {
+      "id": "dwell",
+      "label": "每多停一站延誤",
+      "value": 6,
+      "range": [
+        5,
+        7
+      ],
+      "unit": "分鐘",
+      "basis": "source",
+      "refs": [
+        "F-251",
+        "F-252",
+        "F-253"
+      ],
+      "note": null
+    },
+    {
+      "id": "stops_chw",
+      "label": "彰化站每日停靠班次（2016）",
+      "value": 64,
+      "range": null,
+      "unit": "班/日",
+      "basis": "source",
+      "refs": [
+        "F-259"
+      ],
+      "note": null
+    },
+    {
+      "id": "trains_day",
+      "label": "全線每日雙向班次（2016）",
+      "value": 158,
+      "range": null,
+      "unit": "班/日",
+      "basis": "source",
+      "refs": [
+        "F-260"
+      ],
+      "note": null
+    },
+    {
+      "id": "through",
+      "label": "通過彰化段的過路旅客",
+      "value": 60000,
+      "range": [
+        40000,
+        80000
+      ],
+      "unit": "人次/日",
+      "basis": "assumption",
+      "refs": [],
+      "note": "可由各站進出推算，待補"
+    },
+    {
+      "id": "wait_chw",
+      "label": "彰化站平均等車",
+      "value": 20,
+      "range": [
+        15,
+        30
+      ],
+      "unit": "分鐘",
+      "basis": "assumption",
+      "refs": [
+        "F-261"
+      ],
+      "note": "約每小時每方向 1 班"
+    },
+    {
+      "id": "tau",
+      "label": "運量爬升時間常數",
+      "value": 4,
+      "range": [
+        2,
+        8
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [
+        "F-229"
+      ],
+      "note": "T08 校準"
+    },
+    {
+      "id": "g_bg",
+      "label": "背景成長",
+      "value": 0,
+      "range": [
+        0,
+        0.05
+      ],
+      "unit": "每年",
+      "basis": "assumption",
+      "refs": [],
+      "note": "T08 校準"
+    },
+    {
+      "id": "bias_base",
+      "label": "顧問樂觀偏誤基礎",
+      "value": 0.35,
+      "range": [
+        0,
+        1.1
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [
+        "M-02",
+        "M-04"
+      ],
+      "note": "M-02：鐵路平均高估 106%"
+    },
+    {
+      "id": "bias_press",
+      "label": "政治壓力加成",
+      "value": 0.15,
+      "range": [
+        0,
+        0.4
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "under_cost",
+      "label": "經費低估",
+      "value": 0.2,
+      "range": [
+        0,
+        0.5
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [
+        "M-03"
+      ],
+      "note": "方向有來源，大小是假設"
+    },
+    {
+      "id": "rev_real",
+      "label": "站區收入實現率",
+      "value": 0.1,
+      "range": [
+        0.03,
+        0.5
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [
+        "F-267"
+      ],
+      "note": "2.94% 為下限參考"
+    },
+    {
+      "id": "cost_chw",
+      "label": "彰化站體造價",
+      "value": 15.96,
+      "range": null,
+      "unit": "億元",
+      "basis": "source",
+      "refs": [
+        "F-215",
+        "F-216"
+      ],
+      "note": null
+    },
+    {
+      "id": "land_chw",
+      "label": "彰化站用地價值（k=1）",
+      "value": 2.4,
+      "range": [
+        1.5,
+        4
+      ],
+      "unit": "億元",
+      "basis": "assumption",
+      "refs": [
+        "F-284"
+      ],
+      "note": "一般徵收 7.6 公頃"
+    },
+    {
+      "id": "owners_chw",
+      "label": "彰化站被徵收戶",
+      "value": 80,
+      "range": [
+        40,
+        200
+      ],
+      "unit": "戶",
+      "basis": "assumption",
+      "refs": [],
+      "note": "F-290 查無"
+    },
+    {
+      "id": "subs_chw",
+      "label": "彰化站址地層下陷風險",
+      "value": 0.65,
+      "range": [
+        0.3,
+        0.9
+      ],
+      "unit": "0..1",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "dur_plan",
+      "label": "規劃季數",
+      "value": 3,
+      "range": [
+        2,
+        5
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "dur_eia",
+      "label": "環評季數",
+      "value": 2,
+      "range": [
+        1,
+        4
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [
+        "F-238"
+      ],
+      "note": null
+    },
+    {
+      "id": "dur_approve",
+      "label": "核定季數",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "dur_acquire",
+      "label": "徵收季數（協議）",
+      "value": 2,
+      "range": [
+        1,
+        4
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [],
+      "note": "強制徵收 1 季"
+    },
+    {
+      "id": "dur_build",
+      "label": "施工季數",
+      "value": 10,
+      "range": [
+        8,
+        15
+      ],
+      "unit": "季",
+      "basis": "source",
+      "refs": [
+        "F-239"
+      ],
+      "note": "雲林站工期 30.5 個月"
+    },
+    {
+      "id": "dur_trial",
+      "label": "試營運季數",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [
+        "F-244"
+      ],
+      "note": null
+    },
+    {
+      "id": "stall_base",
+      "label": "每季卡住基礎機率",
+      "value": 0.08,
+      "range": [
+        0.02,
+        0.2
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "lambda",
+      "label": "支持度遺忘率",
+      "value": 0.15,
+      "range": [
+        0.05,
+        0.3
+      ],
+      "unit": "每季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "pulse_announce",
+      "label": "宣布設站脈衝",
+      "value": 4,
+      "range": [
+        2,
+        8
+      ],
+      "unit": "支持度點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "pulse_approve",
+      "label": "核定脈衝",
+      "value": 2,
+      "range": [
+        0,
+        4
+      ],
+      "unit": "支持度點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "pulse_break",
+      "label": "動工脈衝",
+      "value": 6,
+      "range": [
+        3,
+        10
+      ],
+      "unit": "支持度點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "pulse_open",
+      "label": "通車脈衝",
+      "value": 10,
+      "range": [
+        5,
+        15
+      ],
+      "unit": "支持度點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "pulse_small",
+      "label": "小型改善完工脈衝",
+      "value": 2,
+      "range": [
+        1,
+        4
+      ],
+      "unit": "支持度點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "veto",
+      "label": "否決失望幅度",
+      "value": 8,
+      "range": [
+        4,
+        12
+      ],
+      "unit": "支持度點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "expect_z1",
+      "label": "北彰化期待設站",
+      "value": 0.4,
+      "range": [
+        0,
+        1
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "expect_z2",
+      "label": "南彰化期待設站",
+      "value": 0.7,
+      "range": [
+        0,
+        1
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "promise_kept",
+      "label": "承諾兌現",
+      "value": 3,
+      "range": [
+        1,
+        5
+      ],
+      "unit": "支持度點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "acq_impact",
+      "label": "徵收衝擊（每千戶、k=1.2）",
+      "value": 1.0,
+      "range": [
+        0.5,
+        2
+      ],
+      "unit": "支持度點/季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "trust0",
+      "label": "信任基線",
+      "value": 60,
+      "range": null,
+      "unit": "0..100",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "trust_force",
+      "label": "強制徵收扣信任",
+      "value": 8,
+      "range": [
+        4,
+        12
+      ],
+      "unit": "點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "trust_ignore",
+      "label": "忽視地質疑慮扣信任",
+      "value": 6,
+      "range": [
+        3,
+        10
+      ],
+      "unit": "點",
+      "basis": "assumption",
+      "refs": [],
+      "note": "規格第 5 節範例"
+    },
+    {
+      "id": "kappa",
+      "label": "地方議題放大",
+      "value": 5,
+      "range": [
+        1,
+        8
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": "kioo 指定 5（2027-01-02），T07 定稿"
+    },
+    {
+      "id": "seats_chw",
+      "label": "彰化區域立委席次",
+      "value": 4,
+      "range": null,
+      "unit": "席",
+      "basis": "assumption",
+      "refs": [],
+      "note": "待補中選會來源"
+    },
+    {
+      "id": "seats_tc",
+      "label": "台中區域立委席次",
+      "value": 8,
+      "range": null,
+      "unit": "席",
+      "basis": "assumption",
+      "refs": [],
+      "note": "待補中選會來源"
+    },
+    {
+      "id": "seats_total",
+      "label": "區域立委總席次",
+      "value": 73,
+      "range": null,
+      "unit": "席",
+      "basis": "assumption",
+      "refs": [],
+      "note": "待補中選會來源"
+    },
+    {
+      "id": "sigma_e",
+      "label": "選舉不確定性",
+      "value": 2.5,
+      "range": [
+        1,
+        4
+      ],
+      "unit": "百分點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "budget0",
+      "label": "第一任可用預算",
+      "value": 20,
+      "range": [
+        10,
+        40
+      ],
+      "unit": "億元",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "shuttle_setup",
+      "label": "台中站快捷接駁開辦",
+      "value": 0.3,
+      "range": [
+        0.2,
+        0.6
+      ],
+      "unit": "億元",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "shuttle_q",
+      "label": "台中站快捷接駁每季",
+      "value": 0.1,
+      "range": [
+        0.05,
+        0.2
+      ],
+      "unit": "億元",
+      "basis": "assumption",
+      "refs": [],
+      "note": "南彰化到站縮短 10 分鐘（假設）"
+    }
+  ]
+}
