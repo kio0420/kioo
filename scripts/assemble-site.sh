@@ -59,3 +59,9 @@ npm --prefix local-split-pdf ci --ignore-scripts
 npm --prefix local-split-pdf run build
 rm -rf dist/local-split-pdf
 cp -r local-split-pdf/dist dist/local-split-pdf
+
+# PromptForge：獨立 Vite + React 子站，打包至 dist/prompt-forge/（未列在網站首頁、noindex）
+npm --prefix prompt-forge ci --ignore-scripts
+npm --prefix prompt-forge run build
+rm -rf dist/prompt-forge
+cp -r prompt-forge/dist dist/prompt-forge
