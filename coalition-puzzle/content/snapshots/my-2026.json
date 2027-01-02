@@ -1,0 +1,465 @@
+{
+ "id": "my-2026",
+ "country": "my",
+ "title": "馬來西亞下議院，2026 年 12 月 21 日在任議員",
+ "as_of": "2026-12-21",
+ "status": "developing",
+ "last_verified": "2027-01-02",
+ "seats": {
+  "statutory": 222,
+  "elected": null,
+  "sitting": 218,
+  "basis": "sitting",
+  "source_ids": [
+   "S040"
+  ]
+ },
+ "blocs": [
+  {
+   "id": "ph",
+   "name": "希望聯盟",
+   "name_orig": "Pakatan Harapan",
+   "abbr": "PH",
+   "play_as": "one",
+   "source_ids": [
+    "S040"
+   ]
+  },
+  {
+   "id": "pn",
+   "name": "國民聯盟",
+   "name_orig": "Perikatan Nasional",
+   "abbr": "PN",
+   "play_as": "members",
+   "source_ids": [
+    "S040"
+   ]
+  },
+  {
+   "id": "bn",
+   "name": "國民陣線",
+   "name_orig": "Barisan Nasional",
+   "abbr": "BN",
+   "play_as": "one",
+   "source_ids": [
+    "S040"
+   ]
+  },
+  {
+   "id": "gps",
+   "name": "砂拉越政黨聯盟",
+   "name_orig": "Gabungan Parti Sarawak",
+   "abbr": "GPS",
+   "play_as": "one",
+   "source_ids": [
+    "S040"
+   ]
+  },
+  {
+   "id": "grs",
+   "name": "沙巴人民聯盟",
+   "name_orig": "Gabungan Rakyat Sabah",
+   "abbr": "GRS",
+   "play_as": "one",
+   "source_ids": [
+    "S040"
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "dap",
+   "name": "民主行動黨",
+   "name_orig": "Democratic Action Party",
+   "abbr": "DAP",
+   "kind": "party",
+   "bloc": "ph",
+   "elected": null,
+   "sitting": 40,
+   "source_ids": [
+    "S042"
+   ]
+  },
+  {
+   "id": "pkr",
+   "name": "人民公正黨",
+   "name_orig": "Parti Keadilan Rakyat",
+   "abbr": "PKR",
+   "kind": "party",
+   "bloc": "ph",
+   "elected": null,
+   "sitting": 27,
+   "source_ids": [
+    "S041"
+   ]
+  },
+  {
+   "id": "amanah",
+   "name": "國家誠信黨",
+   "name_orig": "Parti Amanah Negara",
+   "abbr": "AMANAH",
+   "kind": "party",
+   "bloc": "ph",
+   "elected": null,
+   "sitting": 8,
+   "source_ids": [
+    "S042"
+   ]
+  },
+  {
+   "id": "pas",
+   "name": "伊斯蘭黨",
+   "name_orig": "Parti Islam Se-Malaysia",
+   "abbr": "PAS",
+   "kind": "party",
+   "bloc": "pn",
+   "elected": null,
+   "sitting": 43,
+   "source_ids": [
+    "S043"
+   ]
+  },
+  {
+   "id": "wawasan",
+   "name": "Wawasan 黨",
+   "name_orig": "Parti Wawasan Negara",
+   "abbr": "WAWASAN",
+   "kind": "party",
+   "bloc": "pn",
+   "elected": null,
+   "sitting": 19,
+   "source_ids": [
+    "S044",
+    "S040"
+   ]
+  },
+  {
+   "id": "bersatu",
+   "name": "土著團結黨",
+   "name_orig": "Parti Pribumi Bersatu Malaysia",
+   "abbr": "BERSATU",
+   "kind": "party",
+   "bloc": "pn",
+   "elected": null,
+   "sitting": 6,
+   "source_ids": [
+    "S044",
+    "S046"
+   ]
+  },
+  {
+   "id": "umno",
+   "name": "巫統",
+   "name_orig": "United Malays National Organisation",
+   "abbr": "UMNO",
+   "kind": "party",
+   "bloc": "bn",
+   "elected": null,
+   "sitting": 26,
+   "source_ids": [
+    "S045"
+   ]
+  },
+  {
+   "id": "mca",
+   "name": "馬華公會",
+   "name_orig": "Malaysian Chinese Association",
+   "abbr": "MCA",
+   "kind": "party",
+   "bloc": "bn",
+   "elected": null,
+   "sitting": 2,
+   "source_ids": [
+    "S045"
+   ]
+  },
+  {
+   "id": "mic",
+   "name": "印度國大黨",
+   "name_orig": "Malaysian Indian Congress",
+   "abbr": "MIC",
+   "kind": "party",
+   "bloc": "bn",
+   "elected": null,
+   "sitting": 1,
+   "source_ids": [
+    "S045"
+   ]
+  },
+  {
+   "id": "pbrs",
+   "name": "沙巴人民團結黨",
+   "name_orig": "Parti Bersatu Rakyat Sabah",
+   "abbr": "PBRS",
+   "kind": "party",
+   "bloc": "bn",
+   "elected": null,
+   "sitting": 1,
+   "source_ids": [
+    "S045"
+   ]
+  },
+  {
+   "id": "pbb",
+   "name": "土保黨",
+   "name_orig": "Parti Pesaka Bumiputera Bersatu",
+   "abbr": "PBB",
+   "kind": "party",
+   "bloc": "gps",
+   "elected": null,
+   "sitting": 14,
+   "source_ids": [
+    "S031",
+    "S040"
+   ]
+  },
+  {
+   "id": "prs",
+   "name": "砂拉越人民黨",
+   "name_orig": "Parti Rakyat Sarawak",
+   "abbr": "PRS",
+   "kind": "party",
+   "bloc": "gps",
+   "elected": null,
+   "sitting": 5,
+   "source_ids": [
+    "S031",
+    "S040"
+   ]
+  },
+  {
+   "id": "supp",
+   "name": "人聯黨",
+   "name_orig": "Sarawak United Peoples' Party",
+   "abbr": "SUPP",
+   "kind": "party",
+   "bloc": "gps",
+   "elected": null,
+   "sitting": 2,
+   "source_ids": [
+    "S031",
+    "S040"
+   ]
+  },
+  {
+   "id": "pdp",
+   "name": "民主進步黨",
+   "name_orig": "Progressive Democratic Party",
+   "abbr": "PDP",
+   "kind": "party",
+   "bloc": "gps",
+   "elected": null,
+   "sitting": 2,
+   "source_ids": [
+    "S031",
+    "S040"
+   ]
+  },
+  {
+   "id": "gagasan",
+   "name": "沙巴民意黨",
+   "name_orig": "Parti Gagasan Rakyat Sabah",
+   "abbr": "GAGASAN",
+   "kind": "party",
+   "bloc": "grs",
+   "elected": null,
+   "sitting": 4,
+   "source_ids": [
+    "S049",
+    "S048"
+   ]
+  },
+  {
+   "id": "upko",
+   "name": "沙民統",
+   "name_orig": "United Progressive Kinabalu Organisation",
+   "abbr": "UPKO",
+   "kind": "party",
+   "bloc": "grs",
+   "elected": null,
+   "sitting": 2,
+   "source_ids": [
+    "S048",
+    "S032"
+   ]
+  },
+  {
+   "id": "pbs",
+   "name": "沙巴團結黨",
+   "name_orig": "Parti Bersatu Sabah",
+   "abbr": "PBS",
+   "kind": "party",
+   "bloc": "grs",
+   "elected": null,
+   "sitting": 1,
+   "source_ids": [
+    "S048",
+    "S031"
+   ]
+  },
+  {
+   "id": "star",
+   "name": "沙巴立新黨",
+   "name_orig": "Parti Solidariti Tanah Airku",
+   "abbr": "STAR",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 1,
+   "source_ids": [
+    "S048",
+    "S046"
+   ]
+  },
+  {
+   "id": "warisan",
+   "name": "民興黨",
+   "name_orig": "Parti Warisan",
+   "abbr": "WARISAN",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 3,
+   "source_ids": [
+    "S040"
+   ]
+  },
+  {
+   "id": "kdm",
+   "name": "社會民主和諧黨",
+   "name_orig": "Parti Kesejahteraan Demokratik Masyarakat",
+   "abbr": "KDM",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 1,
+   "source_ids": [
+    "S040"
+   ]
+  },
+  {
+   "id": "pbm",
+   "name": "全民黨",
+   "name_orig": "Parti Bangsa Malaysia",
+   "abbr": "PBM",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 1,
+   "source_ids": [
+    "S040"
+   ]
+  },
+  {
+   "id": "muda",
+   "name": "統民黨",
+   "name_orig": "Malaysian United Democratic Alliance",
+   "abbr": "MUDA",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 1,
+   "source_ids": [
+    "S040"
+   ]
+  },
+  {
+   "id": "independent",
+   "name": "無黨籍",
+   "name_orig": "Bebas",
+   "abbr": "IND",
+   "kind": "unaffiliated",
+   "bloc": null,
+   "elected": null,
+   "sitting": 8,
+   "source_ids": [
+    "S040",
+    "S046"
+   ]
+  }
+ ],
+ "disputes": [],
+ "support_counts": [
+  {
+   "date": "2026-12-21",
+   "side": "國民陣線退出後的政府",
+   "count": 126,
+   "basis": "estimated",
+   "note": "依各黨先前的表態估計，不等於政黨席次相加。",
+   "source_ids": [
+    "S046",
+    "S047"
+   ]
+  }
+ ],
+ "rules": {
+  "majority_base": "statutory",
+  "fallback": "none",
+  "articles": [
+   {
+    "instrument": "Federal Constitution",
+    "article": "Art. 43(2)(a)",
+    "summary": "最高元首任命他判斷可能得到下議院多數議員信任的下議院議員為首相。",
+    "source_ids": [
+     "S052"
+    ]
+   },
+   {
+    "instrument": "Federal Constitution",
+    "article": "Art. 40(2)",
+    "summary": "任命首相與不同意解散國會，由最高元首自行裁量。",
+    "source_ids": [
+     "S052"
+    ]
+   },
+   {
+    "instrument": "Federal Constitution",
+    "article": "Art. 43(4)",
+    "summary": "首相失去多數議員信任時須總辭，除非最高元首應他的請求解散國會。",
+    "source_ids": [
+     "S052"
+    ]
+   },
+   {
+    "instrument": "Federal Constitution",
+    "article": "Art. 49A(1)",
+    "summary": "以政黨身分當選者退黨，或無黨籍當選者入黨，議席出缺。",
+    "source_ids": [
+     "S052"
+    ]
+   },
+   {
+    "instrument": "Federal Constitution",
+    "article": "Art. 49A(2)",
+    "summary": "政黨解散、當選議長而退黨或被開除黨籍，議席不出缺。",
+    "source_ids": [
+     "S052"
+    ]
+   }
+  ],
+  "not_modelled": [
+   "最高元首怎麼判斷誰得到多數信任。",
+   "議員個別表態，可能和所屬政黨不同。",
+   "補選。",
+   "條文沒有說明「多數議員」以法定席次或在任人數計算，遊戲採用法定席次。"
+  ]
+ },
+ "refusals": [],
+ "aftermath": [
+  {
+   "date": "2026-12-27",
+   "summary": "國民陣線主席表示，遵從最高元首的諭令，繼續擔任政府職務。",
+   "source_ids": [
+    "S050"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "summary": "首相確認，除國民陣線主席外，巫統部長回任。",
+   "source_ids": [
+    "S051"
+   ]
+  }
+ ],
+ "corrections": []
+}
