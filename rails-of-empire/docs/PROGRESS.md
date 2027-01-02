@@ -51,6 +51,6 @@
 | T21 存檔與教學 | 完成：存檔存呼叫紀錄，讀檔重播並比對雜湊；教學 8 步，玩家扮演俄國玩 6 回合 | web/src/save.ts、content/tutorial/tutorial.json |
 
 打包：`node rails-of-empire/tools/build-web.ts [輸出資料夾]`，不用任何套件。CI 的 smoke job 用 Chromium 照教學玩到結算、開滿洲戰區後重新整理再繼續、檢查手機寬度，全程不能有對外請求（web/scripts/browser-check.mjs）。
-沒有放進 kioo 的網站建置，所以沒有上線，也不在首頁。
+2027-01-02 依 kioo 的指示上線並放進首頁：scripts/assemble-site.sh 打包到 dist/rails-of-empire/，首頁模擬類加一張卡（標 Beta）；網頁仍是 noindex。
 
 在這台機器上沒辦法下載瀏覽器，畫面是用模擬的瀏覽器（jsdom）玩完教學與一整局滿洲戰區檢查的，沒有用眼睛看過；CI 的 Chromium 檢查會留截圖。
