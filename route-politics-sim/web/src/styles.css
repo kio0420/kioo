@@ -96,6 +96,8 @@ p { margin: 0 0 8px; }
 .station.build circle, .station.trial circle { stroke-dasharray: none; fill: var(--elevated); }
 .station.open circle { stroke-dasharray: none; fill: var(--ink); }
 .station.selected circle { stroke-width: 3; }
+/* 候選站的點擊範圍比圓點大，連名字一起蓋住 */
+.station circle.hit { fill: transparent; stroke: none; }
 .station .x { stroke: var(--ink); stroke-width: 1.5; }
 .station text { font-size: 10px; font-weight: 700; paint-order: stroke; stroke: var(--canvas); stroke-width: 3px; }
 

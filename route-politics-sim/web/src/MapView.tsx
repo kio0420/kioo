@@ -49,6 +49,7 @@ export function MapView({ s, c, selected, onSelect }: { s: State; c: Content; se
             aria-label={pr ? `${st.name}站（候選）` : `${st.name}站（既有）`}
             aria-pressed={pr ? sel : undefined}
           >
+            {pr && <circle r={16} cy={-5} className="hit" />}
             <circle r={st.existing ? 4 : 7} />
             {phase === 'cancelled' && <path d="M-5 -5 L5 5 M5 -5 L-5 5" className="x" />}
             <text y={st.existing ? -7 : -11} textAnchor="middle">{st.name}</text>
