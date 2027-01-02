@@ -1,6 +1,6 @@
 // 產生庫斯克交叉曲線圖與逐週數字表。用法見 RERUN；輸出不含時間，重跑逐位元組相同。
 import { readFileSync, writeFileSync } from 'node:fs';
-import { attack, dayOf, defense, drawParams, WEEKS } from '../core/kursk/model.ts';
+import { attack, dayOf, defense, drawParams, EARLIEST_WEEK, ratio, WEEKS } from '../core/kursk/model.ts';
 
 const SEEDS = 1000;
 const CASES = [2, 8, 11]; // 5/3、6/14、7/5
@@ -69,7 +69,7 @@ export function toSvg(curves: Curves): string {
   ].join('\n');
 }
 
-export function toMarkdown(curves: Curves, best: number[]): string {
+export function toMarkdown(curves: Curves, best: number[], weekly: number[]): string {
   const total = best.reduce((a, b) => a + b, 0);
   const cells = (b: Band) => [b.lo, b.mid, b.hi].map((v) => v.toFixed(1)).join(' | ');
   return [
@@ -93,6 +93,14 @@ export function toMarkdown(curves: Curves, best: number[]): string {
     '|---|---|---|',
     ...CASES.map((w, i) => `| ${date(dayOf(w))} | ${w} | ${(100 * best[i] / total).toFixed(1)}% |`),
     '',
+    '## 可進攻的各週，哪一週最有利',
+    '',
+    '攻防比先扣掉守側翼的固定兵力（RULES 2.1）。最佳週集中在少數幾週，有一部分是因為史料只有四個時間點，中間用直線連接。',
+    '',
+    '| 週一 | 比例 |',
+    '|---|---|',
+    ...weekly.flatMap((n, w) => (n ? [`| ${date(dayOf(w))} | ${(100 * n / total).toFixed(1)}% |`] : [])),
+    '',
     '## 重跑',
     '',
     '在 repo 根目錄：',
@@ -114,10 +122,15 @@ export function build(): { svg: string; md: string } {
   }));
   const best = CASES.map(() => 0);
   for (const p of all) {
-    const r = CASES.map((w) => attack(dayOf(w), p) / defense(dayOf(w), p));
+    const r = CASES.map((w) => ratio(dayOf(w), p));
     best[r.indexOf(Math.max(...r))]++;
   }
-  return { svg: toSvg(curves), md: toMarkdown(curves, best) };
+  const weekly = WEEKS.map(() => 0);
+  for (const p of all) {
+    const r = WEEKS.map((w) => (w < EARLIEST_WEEK ? -Infinity : ratio(dayOf(w), p)));
+    weekly[r.indexOf(Math.max(...r))]++;
+  }
+  return { svg: toSvg(curves), md: toMarkdown(curves, best, weekly) };
 }
 
 if (process.argv[1] === import.meta.filename) {

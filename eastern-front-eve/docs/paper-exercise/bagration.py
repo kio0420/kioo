@@ -2,7 +2,9 @@
 """T01 巴格拉基昂權重驗算稿（不是遊戲程式）。公式見 docs/RULES.md 第 3 節。
 用法：python3 docs/paper-exercise/bagration.py
 """
+import json
 import random
+import sys
 from itertools import product
 from math import isclose
 
@@ -102,6 +104,13 @@ def table(name, script, support):
 
 
 if __name__ == "__main__":
+    if "--json" in sys.argv:  # 給 TypeScript 測試核對用
+        out = []
+        for script, sup in ((ALL_FAKE, SUPPORT["A"]), (SIX_TRUE, SUPPORT["B"])):
+            ev = witness(script, sup)
+            steps = [board(ev[:n]) for n in range(11)]
+            out.append({"evidence": ev, "weights": [w for w, _ in steps], "doubt": [{s: i[s][2] for s in SECTORS} for _, i in steps]})
+        print(json.dumps(out, ensure_ascii=False, indent=1)); sys.exit()
     a = table("甲版：十份全假，南方沒有真部隊", ALL_FAKE, SUPPORT["A"])
     b = table("乙版：六真四假，南方有三分之二是真部隊", SIX_TRUE, SUPPORT["B"])
     print("\n露餡（南方懷疑超過 50%）在第幾份：甲", exposed(a), "乙", exposed(b))

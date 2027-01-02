@@ -23,7 +23,12 @@ export const roll = (seed: number, name: string): number => sha256(`${seed}|${na
 /** 從事實層取出證據：只抄列出的欄位，多帶的（真假、真實部署）一律丟掉。 */
 export const toEvidence = ({ day, sector, channel, sign, points, flaw }: Evidence): Evidence => ({ day, sector, channel, sign, points, flaw });
 
-/** 看到的數字 = 真實值 ×（1 + 誤差），誤差在 ±spread 之間平均分布。 */
-export const estimate = (seed: number, week: number, subject: string, truth: number, spread: number): Estimate => ({
-  week, subject, spread, value: truth * (1 + spread * (2 * roll(seed, `estimate|${week}|${subject}`) - 1)),
-});
+/** 誤差裡整局不變的比例：把每週報告平均，也消不掉這一部分。 */
+const BIAS = 0.7;
+
+/** 看到的數字 = 真實值 ×（1 + 誤差）。誤差不超過 ±spread，大半整局偏向同一邊，其餘每週重擲。 */
+export const estimate = (seed: number, week: number, subject: string, truth: number, spread: number): Estimate => {
+  const swing = (name: string) => 2 * roll(seed, `${name}|${subject}`) - 1;
+  const error = BIAS * swing('bias') + (1 - BIAS) * swing(`estimate|${week}`);
+  return { week, subject, spread, value: truth * (1 + spread * error) };
+};

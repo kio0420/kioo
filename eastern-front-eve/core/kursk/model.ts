@@ -6,7 +6,7 @@ export type Params = {
   recv: Curve; old: Curve; new0: number; new1: number; newhalf: number;
   gmen: Curve; ggun: Curve; conc: Curve; train: Curve;
   stank: Curve; smen: Curve; sgun: Curve; step: Curve;
-  wt: number; half: number; works: number; rweight: number; sgrow: number; drain: number; scale: number;
+  wt: number; half: number; works: number; rweight: number; sgrow: number; drain: number; scale: number; hold: number;
 };
 
 // 直接寫天數（7/5 是第 0 天）：核心禁止用系統的日期物件
@@ -19,7 +19,7 @@ export const BASE: Params = {
   recv: [.35, .5, 1, 1], old: [.75, .80, .86, .85], new0: .24, new1: .65, newhalf: 4,
   gmen: [.80, .85, .95, 1], ggun: [.85, .88, .95, 1], conc: [.75, .90, .98, 1], train: [.93, .96, 1, 1],
   stank: [.50, .63, .82, 1], smen: [.68, .86, .98, 1], sgun: [.68, .86, .98, 1], step: [.45, .60, .85, 1],
-  wt: .4, half: 5, works: .8, rweight: .5, sgrow: .01, drain: .02, scale: 91,
+  wt: .4, half: 5, works: .8, rweight: .5, sgrow: .01, drain: .02, scale: 91, hold: .092,
 };
 
 /** 定錨之間直線內插；第一個之前與 7/5 之後維持兩端的值。 */
@@ -55,6 +55,9 @@ export function defense(t: number, p: Params): number {
   return 100 * f(front, t, at(p.step, t) * grow) / f(1, 0, 1);
 }
 
+/** 攻防比。守側翼與肩部的兵力是固定的，攻勢再小也省不掉；剩下的才是矛頭。 */
+export const ratio = (t: number, p: Params): number => (attack(t, p) - p.hold * p.scale) / defense(t, p);
+
 /** 每個假設在合理範圍內平均分布。每個數字用自己的骰子名稱，增減參數不會改變其他參數的運氣。 */
 export function drawParams(seed: number): Params {
   const u = (name: string, lo: number, hi: number, i = 0) => lo + (hi - lo) * roll(seed, `kursk|${name}|${i}`);
@@ -77,7 +80,7 @@ export function drawParams(seed: number): Params {
     sgun: rise('sgun', [.5, .8], [.7, .95], [.88, 1]),
     step: rise('step', [.3, .6], [.4, .8], [.7, 1]),
     wt: u('wt', .25, .55), half: u('half', 3, 15), works: u('works', .4, 1.2), rweight: u('rweight', .25, .75),
-    sgrow: u('sgrow', 0, .02), drain: u('drain', 0, .04), scale: 91,
+    sgrow: u('sgrow', 0, .02), drain: u('drain', 0, .04), scale: 91, hold: u('hold', .05, .2),
   };
 }
 

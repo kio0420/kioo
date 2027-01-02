@@ -1,6 +1,6 @@
 // 庫斯克單邊模擬：玩家是德軍，只看得到自己攻擊力與蘇軍防禦力的估計。
 import { estimate, type Estimate } from '../shared/evidence.ts';
-import { attack, dayOf, defense, drawParams, EARLIEST_WEEK, WEEKS } from './model.ts';
+import { attack, dayOf, defense, drawParams, EARLIEST_WEEK, ratio, WEEKS } from './model.ts';
 
 export type Decision = { attackWeek: number | null; recon: 0 | 1 | 2 | 3 }; // null 是取消攻勢，屬正式選項
 export type Report = { week: number; own: Estimate; soviet: Estimate };
@@ -21,6 +21,5 @@ export function simulate(seed: number, { attackWeek, recon }: Decision): { repor
     soviet: estimate(seed, week, '蘇軍防禦力', defense(dayOf(week), p), SOVIET_SPREAD / (1 + recon)),
   }));
   if (attackWeek === null) return { reports, outcome: { kind: 'cancel' } };
-  const t = dayOf(attackWeek);
-  return { reports, outcome: { kind: 'attack', week: attackWeek, ratio: attack(t, p) / defense(t, p) } };
+  return { reports, outcome: { kind: 'attack', week: attackWeek, ratio: ratio(dayOf(attackWeek), p) } };
 }

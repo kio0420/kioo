@@ -19,7 +19,7 @@ BASE = dict(
     recv=(.35, .5, 1, 1), old=(.75, .80, .86, .85), new0=.24, new1=.65, newhalf=4,
     gmen=(.80, .85, .95, 1), ggun=(.85, .88, .95, 1), conc=(.75, .90, .98, 1), train=(.93, .96, 1, 1),
     stank=(.50, .63, .82, 1), smen=(.68, .86, .98, 1), sgun=(.68, .86, .98, 1), step=(.45, .60, .85, 1),
-    wt=.4, half=5, works=.8, rweight=.5, sgrow=.01, drain=.02, scale=91,
+    wt=.4, half=5, works=.8, rweight=.5, sgrow=.01, drain=.02, scale=91, hold=.092,
 )
 STEPPE = .46  # 草原軍區 ÷ 兩方面軍：戰車 .49、人 .43、火砲 .47
 
@@ -46,6 +46,11 @@ def attack(t, p):
     return p["scale"] * mix * at(p["conc"], t) * at(p["train"], t) * left
 
 
+def ratio(t, p):
+    """守側翼與肩部的兵力是固定的，攻勢再小也省不掉；剩下的才是矛頭。"""
+    return (attack(t, p) - p["hold"] * p["scale"]) / defense(t, p)
+
+
 def defense(t, p):
     w, o = p["wt"], (1 - p["wt"]) / 2
     grow = (1 + p["sgrow"]) ** (max(0, t) / 7)
@@ -66,7 +71,7 @@ def draw(r):
         recv=rise((.2, .45), (.35, .65), (1, 1)), old=(u(.65, .85), u(.7, .88), u(.78, .9), u(.8, .88)), new0=u(.1, .5), new1=u(.5, .8), newhalf=u(2, 8),
         gmen=rise((.72, .86), (.80, .90), (.91, .98)), ggun=rise((.78, .9), (.83, .93), (.91, .98)), conc=rise((.6, .9), (.75, 1), (.94, 1)), train=rise((.85, 1), (.88, 1), (.96, 1)),
         stank=rise((.4, .6), (.55, .75), (.75, .92)), smen=rise((.58, .78), (.78, .92), (.93, 1)), sgun=rise((.5, .8), (.7, .95), (.88, 1)), step=rise((.3, .6), (.4, .8), (.7, 1)),
-        wt=u(.25, .55), half=u(3, 15), works=u(.4, 1.2), rweight=u(.25, .75), sgrow=u(0, .02), drain=u(0, .04), scale=91)
+        wt=u(.25, .55), half=u(3, 15), works=u(.4, 1.2), rweight=u(.25, .75), sgrow=u(0, .02), drain=u(0, .04), scale=91, hold=u(.05, .2))
 
 
 def cancel(taken, back):
@@ -76,8 +81,7 @@ def cancel(taken, back):
 
 if __name__ == "__main__":
     if "--json" in sys.argv:  # 給 TypeScript 測試核對用
-        print(json.dumps([{"day": t, "attack": attack(t, BASE), "defense": defense(t, BASE)} for t in range(-77, 29, 7)], indent=1)); sys.exit()
-    ratio = lambda t, p: attack(t, p) / defense(t, p)
+        print(json.dumps([{"day": t, "attack": attack(t, BASE), "defense": defense(t, BASE), "ratio": ratio(t, BASE)} for t in range(-77, 29, 7)], indent=1)); sys.exit()
     print("| 開戰日 | 堪用戰車 | 攻擊力 | 防禦力 | 攻防比 |\n|---|---|---|---|---|")
     for n, t in CASES.items(): print(f"| {n} | {tanks(t, BASE):.0f} | {attack(t, BASE):.0f} | {defense(t, BASE):.0f} | {ratio(t, BASE):.2f} |")
     print("\n逐週：", *(f"{t}:{attack(t, BASE):.0f}/{defense(t, BASE):.0f}" for t in range(-77, 29, 7)))
@@ -95,7 +99,7 @@ if __name__ == "__main__":
     mid = lambda k, x: {**BASE, k: (BASE[k][0], x, *BASE[k][2:])}
     for k, lo, hi in (("conc", .75, 1), ("recv", .35, .65), ("train", .88, 1), ("stank", .55, .75), ("smen", .78, .92), ("sgun", .7, .95)):
         print(k, "5/4", *(f"{x}: " + " ".join(f"{ratio(t, mid(k, x)):.2f}" for t in CASES.values()) for x in (lo, hi)))
-    for k, lo, hi in (("wt", .25, .55), ("new0", .1, .8), ("half", 3, 15), ("works", .4, 1.2), ("rweight", .25, .75)):
+    for k, lo, hi in (("wt", .25, .55), ("new0", .1, .8), ("half", 3, 15), ("works", .4, 1.2), ("hold", .05, .2), ("rweight", .25, .75)):
         print(k, *(f"{x}: " + " ".join(f"{ratio(t, {**BASE, k: x}):.2f}" for t in CASES.values()) for x in (lo, hi)))
     print("\n史實 7/20：", round(1161 / 2 / 2872, 2))
     for b in (0, 1600): print("取消，蘇軍多", b, [f"{t:.0%}:{cancel(t, b):.2f}" for t in (0, .25, .5, .75)])

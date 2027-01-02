@@ -2,19 +2,20 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { attack, BASE, dayOf, defense, drawParams, EARLIEST_WEEK, WEEKS } from '../core/kursk/model.ts';
+import { attack, BASE, dayOf, defense, drawParams, EARLIEST_WEEK, ratio, WEEKS } from '../core/kursk/model.ts';
 import { simulate, type Decision } from '../core/kursk/sim.ts';
 import { build } from '../tools/kursk-curve.ts';
 
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
 test('BASE 的 16 週攻擊力、防禦力與 kursk.py 一致', () => {
-  const paper: { day: number; attack: number; defense: number }[] = JSON.parse(read('./kursk-paper.json'));
+  const paper: { day: number; attack: number; defense: number; ratio: number }[] = JSON.parse(read('./kursk-paper.json'));
   assert.equal(paper.length, 16);
   assert.deepEqual(paper.map((r) => r.day), WEEKS.map(dayOf));
   for (const r of paper) {
     assert.ok(Math.abs(attack(r.day, BASE) - r.attack) < 1e-9, `attack ${r.day}`);
     assert.ok(Math.abs(defense(r.day, BASE) - r.defense) < 1e-9, `defense ${r.day}`);
+    assert.ok(Math.abs(ratio(r.day, BASE) - r.ratio) < 1e-9, `ratio ${r.day}`);
   }
 });
 
@@ -63,8 +64,8 @@ test('取消攻勢是正常結果且有 16 週報告；進攻只報到那一週�
   assert.deepEqual(c.outcome, { kind: 'cancel' });
   assert.equal(c.reports.length, 16);
   const a = simulate(5, { attackWeek: EARLIEST_WEEK, recon: 0 });
-  const p = drawParams(5), t = dayOf(EARLIEST_WEEK);
-  assert.deepEqual(a.outcome, { kind: 'attack', week: EARLIEST_WEEK, ratio: attack(t, p) / defense(t, p) });
+  const p = drawParams(5);
+  assert.deepEqual(a.outcome, { kind: 'attack', week: EARLIEST_WEEK, ratio: ratio(dayOf(EARLIEST_WEEK), p) });
   assert.equal(a.reports.length, EARLIEST_WEEK + 1);
   assert.equal(simulate(5, { attackWeek: 15, recon: 0 }).reports.length, 16);
 });
@@ -79,13 +80,35 @@ test('5/4、6/12、7/5 的最佳日比例與 Python 相差不超過 5 個百分�
   const days = [-62, -23, 0], best = [0, 0, 0];
   for (let seed = 1; seed <= 1000; seed++) {
     const p = drawParams(seed);
-    const r = days.map((d) => attack(d, p) / defense(d, p));
+    const r = days.map((d) => ratio(d, p));
     best[r.indexOf(Math.max(...r))]++;
   }
   const share = best.map((n) => n / 1000);
   t.diagnostic(`最佳日比例 ${share.join(' / ')}`);
-  [0.67, 0.32, 0.01].forEach((py, i) => assert.ok(Math.abs(share[i] - py) <= 0.05, `${days[i]}: ${share[i]}`));
+  [0.48, 0.47, 0.05].forEach((py, i) => assert.ok(Math.abs(share[i] - py) <= 0.05, `${days[i]}: ${share[i]}`));
   assert.ok(share[0] >= 0.2 && share[1] >= 0.2, '不可有單一必勝日期');
+});
+
+test('把整局報告平均，消不掉情報的偏差', () => {
+  let sum = 0;
+  for (let seed = 1; seed <= 300; seed++) {
+    const p = drawParams(seed);
+    const errors = simulate(seed, { attackWeek: null, recon: 0 }).reports.map((r) => r.soviet.value / defense(dayOf(r.week), p) - 1);
+    sum += Math.abs(errors.reduce((a, b) => a + b, 0) / errors.length);
+  }
+  assert.ok(sum / 300 > 0.25 * 0.3, `平均後只剩 ${sum / 300}`); // 誤差每週互不相關時約 0.25 × 0.12
+});
+
+test('T06：沒有固定的最佳日期，早打與等待都常常是對的', (t) => {
+  const weeks = WEEKS.filter((w) => w >= EARLIEST_WEEK), best = new Map<number, number>();
+  for (let seed = 1; seed <= 1000; seed++) {
+    const p = drawParams(seed), r = weeks.map((w) => ratio(dayOf(w), p));
+    const w = weeks[r.indexOf(Math.max(...r))];
+    best.set(w, (best.get(w) ?? 0) + 1);
+  }
+  t.diagnostic(JSON.stringify([...best].sort((a, b) => a[0] - b[0])));
+  const early = [...best].filter(([w]) => dayOf(w) < -35).reduce((a, [, n]) => a + n, 0); // 5 月
+  assert.ok(Math.max(...best.values()) <= 600 && early >= 250 && early <= 750);
 });
 
 test('docs 裡的 SVG 與 MD 是目前程式產生的內容', () => {
