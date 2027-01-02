@@ -58,6 +58,7 @@ export const SITES: Site[] = [
   { href: 'constitution-workshop/', key: 'Constitution', cat: 'sims', img: 'constitution', tags: ['14 條條文|14 clauses', '40 年模擬|40-year run', '驗屍報告|Autopsy report'], beta: true },
   { href: 'commander-resume/', key: 'CommanderResume', cat: 'sims', img: 'commanderresume', tags: ['歷史統計|Historical stats', '30 位將領|30 commanders', '不確定區間|Uncertainty'] },
   { href: 'formation-workshop/', key: 'FormationWorkshop', cat: 'sims', img: 'formationworkshop', tags: ['營級拼裝|Battalion builder', '72 小時模擬|72h simulation', '短缺時間軸|Shortage timeline'] },
+  { href: 'supply-line-killer/', key: 'SupplyLine', cat: 'sims', img: 'supplyline', tags: ['後勤|Logistics', '三場戰役|Three campaigns', '中繼站|Supply depots'] },
   { href: 'axes.html', key: 'Axes', cat: 'quiz', img: 'axes', tags: ['12 軸|12 axes', '測驗|Quiz', '意識形態|Ideologies'] },
   { href: 'tarot/', key: 'Tarot', cat: 'quiz', img: 'tarot', tags: ['78 張牌|78 cards', '牌陣|Spreads', '每日一牌|Daily card'] },
   { href: 'horoscope/', key: 'Horoscope', cat: 'quiz', img: 'horoscope', tags: ['行星位置|Planets', '每日運勢|Daily', '星盤|Birth chart'] },

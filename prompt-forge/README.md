@@ -2,7 +2,7 @@
 
 純靜態的繪圖 Prompt 工作台（中英詞庫組裝、權重、互斥防呆、多模型語法）。規格見專案的 SPEC（T01–T06）。
 
-目前進度：T04（參考圖儲存與 PNG 參數讀取）。還沒有介面、不發布、不在網站首頁。
+目前進度：T06（批次匯入精靈、參考圖面板；規格 T01–T06 完成）。還沒發布、不在網站首頁。
 
 ```bash
 npm ci --ignore-scripts
@@ -24,5 +24,10 @@ npm run build   # tsc + vite build，輸出 dist/（base: './'）
 
 - `src/engine/pngMetadataReader.ts`：讀 PNG 的 tEXt／zTXt／iTXt，取出 A1111 的 `parameters` 或 ComfyUI 的 `prompt`；非 PNG 或壞檔回傳 `undefined`，解壓超過 1 MB 的文字丟掉
 - `src/services/imageStorage.ts`：IndexedDB（`promptforge_media_db` / `reference_images`）存參考圖 Blob；新增（只收 PNG／JPEG／WebP／GIF、20 MB 以內）、備註與標籤、綁定 Prompt 快照、排序、刪除、清空、容量統計。測試用 fake-indexeddb
+
+- `src/store/usePromptStore.ts`：Zustand 狀態（已選詞、權重、鎖定、排序、模型、負向勾選、自訂詞庫），存進 localStorage（`promptforge_state_v1`）；互斥替換、清空、套用範本與變體都能單步復原
+- `src/components/`：HeaderBar（模型、風格範本、批次抽卡）、VocabBrowser（分類、搜尋、只看自訂、快速新增、衝突提示點）、ActiveTokenBar（權重、鎖定、拖拽或按鈕排序、臨時詞）、OutputPanel（正負向輸出、複製、模型建議參數）、ToastBanner（替換提示與復原）、BatchVariantModal（一次 3～5 組）、BatchImportModal（拖放或選檔、貼上 Excel 表格、預覽統計、略過或覆蓋重複、範本下載、已匯入詞庫的啟用／匯出／刪除）、ReferenceImagePanel（拖放、選檔、Ctrl+V、主圖與格狀、放大、備註與標籤、綁定與還原 Prompt、PNG 參數；寬螢幕是右欄，窄螢幕是右側抽屜）
+
+瀏覽器檢查（CI 的 smoke job 會跑）：`npm run build && node scripts/browser-check.mjs dist`（需要 playwright 與 Chromium）
 
 `engine/` 不引入 React 或 DOM。

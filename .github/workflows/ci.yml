@@ -233,6 +233,13 @@ jobs:
           node local-split-pdf/scripts/browser-check.mjs local-split-pdf/dist-check
         env:
           SMOKE_SHOTS: ${{ runner.temp }}/smoke-shots
+      - name: PromptForge workbench in Chromium (conflict undo, weights, model switch keeps negatives, reload keeps state)
+        run: |
+          npm --prefix prompt-forge ci --ignore-scripts
+          npm --prefix prompt-forge run build
+          node prompt-forge/scripts/browser-check.mjs prompt-forge/dist
+        env:
+          SMOKE_SHOTS: ${{ runner.temp }}/smoke-shots
       - name: Review screenshots (horoscope site, president map)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
