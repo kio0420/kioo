@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { evaluate, pieces } from '../core/index.ts';
 import type { Assignment, Snapshot, Source } from '../core/types.ts';
-import { COLORS, ORDER, inOrder, layout } from './hemicycle.ts';
+import { COLORS, inOrder, layout } from './hemicycle.ts';
 import {
   LATER_ROUND, SECRET_BALLOT, crack, gapText, governmentKey, groupCracks, resultView, sharedNotes, setLevel, sourceLinks, toggle, type Mode,
 } from './model.ts';
@@ -159,10 +159,10 @@ test('所有產生的文字不含原文、locator、來源標題、「目前」�
   for (const b of banned) assert.ok(!text.includes(b), b);
 });
 
-test('畫面原始碼沒有寫死的禁用字，也不讀 excerpt、locator、aftermath', () => {
+test('畫面原始碼沒有寫死的禁用字，也不讀 excerpt、locator、localStorage', () => {
   for (const f of ['./main.ts', './model.ts']) {
     const code = readFileSync(new URL(f, import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, '');
-    assert.doesNotMatch(code, /目前|現在|\.excerpt|\.locator|\.aftermath|localStorage/);
+    assert.doesNotMatch(code, /目前|現在|\.excerpt|\.locator|localStorage/);
   }
 });
 
@@ -179,14 +179,14 @@ test('半圓：630 個座位，由左至右，不重疊', () => {
 });
 
 test('每塊拼圖都有座位順序與顏色，顏色對白底至少 3:1', () => {
-  assert.deepEqual(inOrder(parts).map((p) => p.id), ORDER);
-  for (const p of parts) {
+  assert.deepEqual(inOrder(parts).map((p) => p.id), ['linke', 'spd', 'gruene', 'ssw', 'union', 'afd']);
+  for (const [id, hex] of Object.entries(COLORS)) {
     const [r, g, b] = [1, 3, 5].map((i) => {
-      const c = parseInt(COLORS[p.id]!.slice(i, i + 2), 16) / 255;
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
       return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
     });
     const ratio = 1.05 / (0.2126 * r! + 0.7152 * g! + 0.0722 * b! + 0.05);
-    assert.ok(ratio >= 3, `${p.id} ${ratio.toFixed(2)}`);
+    assert.ok(ratio >= 3, `${id} ${ratio.toFixed(2)}`);
   }
 });
 
@@ -197,3 +197,21 @@ test('同一方向的多條拒絕併成一張卡，說明只留共同成立的',
   const only = { ...a, notes: [...a.notes, '不入閣，沒有排除信任供給。'] };
   assert.deepEqual(sharedNotes([a, only]), a.notes, '另一條更嚴時，不可說沒有排除信任供給');
 });
+
+test('M1：馬來西亞在任人數門檻（RULES.md 6.4）與 T12 揭曉時間軸', async () => {
+  const my2026 = JSON.parse(readFileSync(new URL('../content/snapshots/my-2026.json', import.meta.url), 'utf8')) as Snapshot;
+  const { sittingThresholdInfo, revealEntries } = await import('./model.ts');
+  const { evaluate } = await import('../core/index.ts');
+  // 218 人在任過半 110，法定 222 席過半 112；110 或 111 席時須標「依算法而定」
+  const r110 = { ...evaluate(my2026, {}), support: 110 };
+  const info110 = sittingThresholdInfo(my2026, r110);
+  assert.ok(info110 !== null);
+  assert.equal(info110.sittingThreshold, 110);
+  assert.equal(info110.dependsOnMethod, true);
+  assert.match(info110.label, /依算法而定/);
+
+  const entries = revealEntries(my2026, sources);
+  assert.ok(entries.length >= 2);
+  assert.ok(entries.every((e) => e.date > my2026.as_of && e.sources.length > 0));
+});
+

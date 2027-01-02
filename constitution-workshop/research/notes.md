@@ -66,3 +66,13 @@ Capoccia：有程序濫用或缺司法審查者，支持者也不認為正當。
 | Constitute 網站內容 | About 頁：CC BY-NC 3.0 Unported，他人著作權素材除外。Terms 頁：僅供向使用者提供資訊、不得收費、禁止商業使用（兩頁不一致） | About 頁容許非商業使用；Terms 頁未提再散布 | Elkins, Ginsburg, Melton. Constitute: The World’s Constitutions to Read, Search, and Compare. constituteproject.org |
 | Constitute 譯文 | 部分英譯「used with permission from HeinOnline」；另有 OUP、International IDEA 提供素材 | 逐譯本授權查無資料 | 同上 |
 | V-Dem v16 | CC BY-SA 4.0（頁尾另有 All Rights Reserved） | 可，含商業；須標示來源、衍生品同授權 | Coppedge et al. 2026, V-Dem Dataset v16, doi 10.23696/vdemds26；重要變項依 codebook |
+
+## 補充比較政治文獻參考（2027-01-02）
+
+先前 `PROGRESS.md` 註記國會選舉、進入門檻、國會結構、地方權力與軍隊控制等欄位僅為遊戲設定值。以下補充比較政治學公開文獻作為背景參考（遊戲內具體加減數值仍為設計設定，並非由論文直接測出）：
+
+- **國會選舉、門檻、兩院制與聯邦制**：Arend Lijphart, *Patterns of Democracy: Government Forms and Performance in Thirty-Six Countries* (2nd ed., Yale University Press, 2012)。比較 36 個民主國家的選舉比例性、兩院制強度與聯邦／地方分權；指出在分歧社會中，共識型設計（比例代表、地方分權、強兩院制）有助降低少數群體被永久排除的風險，但學界對各維度間的因果機制仍有爭論。
+- **總統制與內閣制存續**：José Antonio Cheibub, *Presidentialism, Parliamentarism, and Democracy* (Cambridge University Press, 2007)。檢視 1946–2002 年民主政體資料，反駁「總統制本身必然導致崩潰」的說法，指出歷史上總統制較常崩潰與其常出現在軍人干政遺產較深的國家有關。
+- **憲法壽命與包容性**：Zachary Elkins, Tom Ginsburg & James Melton, *The Endurance of National Constitutions* (Cambridge University Press, 2009)。分析 1789 年以來各國成文憲法，提出包容性、彈性與具體性三項設計特徵與較長壽命相關。
+- **文人領軍與軍隊憲制控制**：Samuel P. Huntington, *The Soldier and the State* (Harvard University Press, 1957)；Peter D. Feaver, *Armed Servants: Agency, Oversight, and Civil-Military Relations* (Harvard University Press, 2003)。討論客觀文人控制與代理監督機制如何約束武裝力量介入政治。
+

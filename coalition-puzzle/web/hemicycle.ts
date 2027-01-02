@@ -1,12 +1,35 @@
 // 半圓座位幾何與座位顏色。座位順序只是示意，不代表議場實際座位。
-export const ORDER = ['linke', 'spd', 'gruene', 'ssw', 'union', 'afd'];
+export const ORDER = [
+  // 德國
+  'linke', 'spd', 'gruene', 'ssw', 'union', 'afd',
+  // 日本
+  'kyosan', 'reiwa', 'rikken', 'komei', 'kokumin', 'yushi', 'ishin', 'jimin', 'sansei', 'kodomo',
+  // 馬來西亞
+  'ph', 'warisan', 'muda', 'grs', 'gps', 'bn', 'bersatu', 'pn', 'pas', 'wawasan', 'star', 'pbm', 'kdm',
+  // 教學關
+  'craft', 'greenbelt', 'harbor', 'north', 'island',
+];
+
 /** 全部對白底至少 3:1（model.test.ts 檢查），所以各黨不需要個別加框。 */
 export const COLORS: Record<string, string> = {
+  // 德國
   linke: '#a8246b', spd: '#d0000e', gruene: '#2f7d1f', ssw: '#003c8f', union: '#1c1c1c', afd: '#0077b6',
+  // 日本
+  jimin: '#22663a', rikken: '#0056a6', ishin: '#2b7a0b', kokumin: '#b36b00', komei: '#c2185b',
+  reiwa: '#b71c6b', kyosan: '#b81426', yushi: '#4d5d6e', sansei: '#b85000', kodomo: '#5c4b8a',
+  // 馬來西亞
+  ph: '#c62828', pn: '#004d7a', bn: '#1a3c8b', gps: '#9a3412', grs: '#0f6e6e',
+  pas: '#006b3c', bersatu: '#a31c24', warisan: '#006680', muda: '#262626',
+  star: '#4a5568', pbm: '#5b3e96', kdm: '#7c2d12', wawasan: '#475569',
+  // 教學關
+  north: '#1c1c1c', harbor: '#0056a6', greenbelt: '#2f7d1f', craft: '#c62828', island: '#8a5200',
 };
 
 export const inOrder = <T extends { id: string }>(list: T[]) => {
-  const rank = (id: string) => (ORDER.indexOf(id) + 1 || ORDER.length + 1);
+  const rank = (id: string) => {
+    const base = id.replace(/-\d+$/, '');
+    return ORDER.indexOf(base) + 1 || ORDER.length + 1;
+  };
   return [...list].sort((a, b) => rank(a.id) - rank(b.id));
 };
 

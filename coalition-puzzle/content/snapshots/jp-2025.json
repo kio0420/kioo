@@ -241,7 +241,66 @@
    "決選同票時的抽籤。"
   ]
  },
- "refusals": [],
+ "refusals": [
+  {
+   "id": "R101",
+   "from": "komei",
+   "to": "jimin",
+   "level": "never_coalition",
+   "scope": "national",
+   "valid_from": "2025-10-10",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "leader_statement",
+   "condition": null,
+   "issuer": "黨代表",
+   "summary": "公明黨代表在黨首會談後宣布退出與自民黨的聯合政權，結束自公連立，改以逐案政策判斷是否合作。",
+   "excerpt": "公明党は自民党との連立をいったん白紙とし、これまでの関係に区切りをつけることとしました。",
+   "locator": "2025 年 10 月 10 日黨首會談後說明與次日公明黨網站公告",
+   "source_ids": [
+    "S053",
+    "S054"
+   ]
+  },
+  {
+   "id": "R102",
+   "from": "kokumin",
+   "to": "kyosan",
+   "level": "never_coalition",
+   "scope": "national",
+   "valid_from": "2025-10-15",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "leader_statement",
+   "condition": null,
+   "issuer": "黨代表",
+   "summary": "國民民主黨代表在記者會說明安全保障等基本政策立場不同，不與日本共產黨組成聯合政權。",
+   "excerpt": "共産党さん、参政党さんを政権に入れて、合わせて連立政権を組む構想なん",
+   "locator": "2025 年 10 月 15 日黨代表記者會文字紀錄",
+   "source_ids": [
+    "S055"
+   ]
+  },
+  {
+   "id": "R103",
+   "from": "rikken",
+   "to": "kyosan",
+   "level": "never_coalition",
+   "scope": "national",
+   "valid_from": "2022-01-27",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "party_resolution",
+   "condition": null,
+   "issuer": "黨常任幹事會總括報告",
+   "summary": "立憲民主黨在眾議院選舉總括報告重申，與日本共產黨不共同組成政權。",
+   "excerpt": "政権は一緒にしないという合意が趣旨だった",
+   "locator": "2022 年 1 月 27 日眾院選總括報告（二手條目引述）",
+   "source_ids": [
+    "S056"
+   ]
+  }
+ ],
  "aftermath": [
   {
    "date": "2026-01-22",

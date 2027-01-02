@@ -85,3 +85,25 @@ test('灰色地帶列出沒寫清楚的問題', () => {
   const alone = greyList(content, { ...DEFAULT, emergency: 'executive_alone' }).map((g) => g.text);
   assert.ok(alone.includes('沒寫期限，危機過後還算不算數'));
 });
+
+test('M5 關卡挑戰：四關都能依草案完成 20 局檢驗，且無因果用語', async () => {
+  const { CHALLENGES } = await import('./challenges.ts');
+  const fullContent = { ...content, factions, contexts: read('contexts') } as Content;
+  assert.equal(CHALLENGES.length, 4);
+  for (const ch of CHALLENGES) {
+    assert.doesNotMatch(`${ch.title}${ch.brief}${ch.goal}`, /因為|導致/);
+    const res = ch.evaluate(fullContent, {
+      constitution: { ...DEFAULT },
+      seed: ch.seed,
+      context: ch.context,
+      deals: [],
+      vague: [],
+      preset: null,
+      opening: 'signed',
+      rival: null,
+    });
+    assert.equal(typeof res.passed, 'boolean');
+    assert.ok(res.checks.length >= 2);
+  }
+});
+

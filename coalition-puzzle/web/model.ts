@@ -135,3 +135,38 @@ export function groupCracks(list: Crack[]): Crack[][] {
   return [...groups.values()];
 }
 export const sharedNotes = (group: Crack[]) => group[0].notes.filter((n) => group.every((c) => c.notes.includes(n)));
+
+/** 馬來西亞在任人數少於法定席次時，同時呈現兩種門檻；結論不同時標「依算法而定」（RULES.md 6.4）。 */
+export interface SittingThresholdInfo {
+  statutoryThreshold: number;
+  sitting: number;
+  sittingThreshold: number;
+  dependsOnMethod: boolean;
+  label: string;
+}
+
+export function sittingThresholdInfo(s: Snapshot, r: Result): SittingThresholdInfo | null {
+  if (s.country !== 'my' || s.seats.sitting === null || s.seats.sitting >= s.seats.statutory) return null;
+  const sittingThreshold = Math.floor(s.seats.sitting / 2) + 1;
+  const dependsOnMethod = r.support >= sittingThreshold && r.support < r.threshold;
+  const label = dependsOnMethod
+    ? `依算法而定：法定 ${s.seats.statutory} 席過半為 ${r.threshold} 席（未達）；若以在任 ${s.seats.sitting} 席計過半為 ${sittingThreshold} 席（已達）。`
+    : `法定 ${s.seats.statutory} 席過半為 ${r.threshold} 席；若以在任 ${s.seats.sitting} 席計算，過半為 ${sittingThreshold} 席。`;
+  return { statutoryThreshold: r.threshold, sitting: s.seats.sitting, sittingThreshold, dependsOnMethod, label };
+}
+
+/** T12：揭曉後續時間軸（只於過關後或遇僵局後由玩家主動點開，不提前洩漏）。 */
+export interface RevealEntry {
+  date: string;
+  summary: string;
+  sources: SourceLink[];
+}
+
+export function revealEntries(s: Snapshot, sources: Source[]): RevealEntry[] {
+  return s.aftermath.map((item) => ({
+    date: item.date,
+    summary: item.summary,
+    sources: sourceLinks(sources, item.source_ids),
+  }));
+}
+

@@ -459,7 +459,86 @@
    "條文沒有說明「多數議員」以法定席次或在任人數計算，遊戲採用法定席次。"
   ]
  },
- "refusals": [],
+ "refusals": [
+  {
+   "id": "R201",
+   "from": "umno",
+   "to": "pkr",
+   "level": "never_support",
+   "scope": "national",
+   "valid_from": "2021-03-28",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "party_resolution",
+   "condition": null,
+   "issuer": "全國代表大會（PAU 2020）",
+   "summary": "巫統全國代表大會通過決議，第 15 屆大選前後不與人民公正黨主席陣營合作。",
+   "excerpt": "The full resolution during the Umno 2020 general assembly that was held in March 2021, was “No Anwar, No DAP and No Bersatu”.",
+   "locator": "PAU 2020 全國代表大會決議（NST 與 The Vibes 報導引述）",
+   "source_ids": [
+    "S057",
+    "S058"
+   ]
+  },
+  {
+   "id": "R202",
+   "from": "umno",
+   "to": "dap",
+   "level": "never_support",
+   "scope": "national",
+   "valid_from": "2021-03-28",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "party_resolution",
+   "condition": null,
+   "issuer": "全國代表大會（PAU 2020）",
+   "summary": "巫統全國代表大會通過決議，不與民主行動黨合作。",
+   "excerpt": "PAU 2020 has already decided that Umno will support the PN government until Parliament is dissolved and the decision on 'No Anwar, No DAP' also remains",
+   "locator": "PAU 2020 全國代表大會決議（NST 2021-07-03 與 The Vibes 報導引述）",
+   "source_ids": [
+    "S057",
+    "S058"
+   ]
+  },
+  {
+   "id": "R203",
+   "from": "umno",
+   "to": "bersatu",
+   "level": "never_support",
+   "scope": "national",
+   "valid_from": "2021-03-28",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "party_resolution",
+   "condition": null,
+   "issuer": "全國代表大會（PAU 2020）",
+   "summary": "巫統全國代表大會通過決議，國會解散後不再與土著團結黨合作。",
+   "excerpt": "The full resolution during the Umno 2020 general assembly that was held in March 2021, was “No Anwar, No DAP and No Bersatu”.",
+   "locator": "PAU 2020 全國代表大會決議（The Vibes 報導引述）",
+   "source_ids": [
+    "S058"
+   ]
+  },
+  {
+   "id": "R204",
+   "from": "ph",
+   "to": "pn",
+   "level": "never_support",
+   "scope": "national",
+   "valid_from": "2022-10-14",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "party_resolution",
+   "condition": null,
+   "issuer": "希盟主席理事會",
+   "summary": "希望聯盟主席理事會決議不與國民聯盟合作，選前由成員黨主席重申。",
+   "excerpt": "The PH presidential council had previously decided not to cooperate with either PN or Muhyiddin",
+   "locator": "Channel NewsAsia 2022 年 10 月 14 日報導引文",
+   "source_ids": [
+    "S059"
+   ]
+  }
+ ],
  "aftermath": [
   {
    "date": "2022-11-21",
