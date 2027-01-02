@@ -19,6 +19,7 @@ export function load(root = ROOT) {
     researchA: readJson(join(root, 'research', 'scenario-a.json')),
     candidates: readJson(join(root, 'research', 'scenario-b-candidates.json')),
     params: readJson(join(root, 'content', 'params.json')),
+    scenario: readJson(join(root, 'content', 'scenarios', 'scenario-a.json')),
     events: readdirSync(evDir).filter((f) => f.endsWith('.json')).sort()
       .map((f) => ({ file: `content/events/${f}`, data: readJson(join(evDir, f)) })),
   };
@@ -77,7 +78,7 @@ export function validate(data, root = ROOT) {
   const modelIds = new Set((data.params.model_sources ?? []).map((m) => m.id));
   dupes(data.params.params ?? [], 'id').forEach((d) => add(P, `參數重複 ${d}`));
   for (const p of data.params.params ?? []) {
-    if (p.basis === 'source' && !(p.refs ?? []).length) add(P, `${p.id} 標有來源卻沒有列出`);
+    if ((p.basis === 'source' || p.basis === 'calibrated') && !(p.refs ?? []).length) add(P, `${p.id} 標有來源或校準卻沒有列出資料`);
     for (const r of p.refs ?? []) {
       if (r.startsWith('F-') && !figureIds.has(r)) add(P, `${p.id} 的來源 ${r} 不在劇本 A 資料裡`);
       if (r.startsWith('M-') && !modelIds.has(r)) add(P, `${p.id} 的來源 ${r} 不在 model_sources`);
@@ -86,6 +87,22 @@ export function validate(data, root = ROOT) {
       const [lo, hi] = p.range;
       if (lo > hi) add(P, `${p.id} 的範圍下限大於上限`);
       else if (p.value < lo || p.value > hi) add(P, `${p.id} 的預設值 ${p.value} 不在範圍 ${lo}–${hi}`);
+    }
+  }
+
+  // 劇本：車站、候選站、地區、真實對照的編號都要對得到
+  const S = 'content/scenarios/scenario-a.json';
+  const sc = data.scenario;
+  if (sc) {
+    const stationIds = new Set(sc.stations.map((x) => x.id));
+    for (const c of sc.candidates) if (!stationIds.has(c.station)) add(S, `候選站 ${c.station} 不在 stations`);
+    for (const z of sc.zones) for (const st of Object.keys(z.access)) if (!stationIds.has(st)) add(S, `${z.id} 的到站時間用了不存在的站 ${st}`);
+    for (const [st, years] of Object.entries(sc.real.entries)) {
+      for (const id of Object.values(years)) {
+        const f = figures.find((x) => x.figure_id === id);
+        if (!f) add(S, `真實對照 ${st} 的 ${id} 不在劇本 A 資料裡`);
+        else if (f.basis !== '進站') add(S, `真實對照 ${st} 的 ${id} 口徑是 ${f.basis}，應為進站`);
+      }
     }
   }
 

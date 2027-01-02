@@ -60,7 +60,7 @@ test('標有來源的參數一定要列出來源', () => {
   const d = fresh();
   const p = d.params.params.find((x) => x.basis === 'source');
   p.refs = [];
-  has(validate(d), '標有來源卻沒有列出');
+  has(validate(d), '標有來源或校準卻沒有列出資料');
 });
 
 test('參數少了單位會被擋下', () => {
@@ -91,4 +91,10 @@ test('事件至少要有兩個選項', () => {
   const d = fresh();
   d.events[0].data.choices = d.events[0].data.choices.slice(0, 1);
   has(validate(d), '至少 2 項');
+});
+
+test('劇本的真實對照只能用進站口徑', () => {
+  const d = fresh();
+  d.scenario.real.entries.miaoli['2016'] = 'F-008'; // 進出合計
+  has(validate(d), '應為進站');
 });

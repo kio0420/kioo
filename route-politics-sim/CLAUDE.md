@@ -2,7 +2,7 @@
 
 這個資料夾是 kio0420/kioo 裡的一個子專案。請在這個資料夾開 Claude Code，`.claude/agents/` 的三個子代理才會被讀到。
 
-- 先讀 SPEC.md、docs/MODEL.md、docs/CALIBRATION.md（T08 才會有）、docs/PROGRESS.md。
+- 先讀 SPEC.md、docs/MODEL.md、docs/CALIBRATION.md、docs/PROGRESS.md。
 - 你是總負責。標「Opus 必做」的自己做，其餘依 SPEC.md 第 11 節派工。
 - 一次只做一個里程碑，完成後停下來等 kioo 確認。T01 的模型要 kioo 看懂並確認後，才開始寫模擬程式。
 - core 禁止使用系統時間、Math.random、網路與畫面元件。相同種子與決策必須得到相同結果。
@@ -12,5 +12,6 @@
 - 不得出現真實政治人物姓名，只寫職務與利益團體。不寫黨名。
 - 事件的每個選項都要有代價。沒有來源的事件標 fictional: true。
 - 改變公式要提高模型版本並重跑校準。
-- 改資料或內容後跑 `node route-politics-sim/tools/validate.mjs` 和 `node --test route-politics-sim/tests/*.test.mjs`（在 repo 根目錄）。
+- 改資料或內容後跑 `node route-politics-sim/tools/validate.mjs`、`node --test route-politics-sim/tests/*.test.mjs`、`node --test route-politics-sim/tests/*.test.ts`（在 repo 根目錄）。
+- 改公式、參數或劇本後跑 `node route-politics-sim/tools/calibrate.ts --write` 重新產生 docs/CALIBRATION.md，CI 會檢查它和程式一致。
 - 合併與上線都要等 kioo 說。
