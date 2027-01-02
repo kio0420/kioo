@@ -2,7 +2,7 @@
 
 純靜態的繪圖 Prompt 工作台（中英詞庫組裝、權重、互斥防呆、多模型語法）。規格見專案的 SPEC（T01–T06）。
 
-目前進度：T06（批次匯入精靈、參考圖面板；規格 T01–T06 完成）。還沒發布、不在網站首頁。
+規格 T01–T06 完成。網址 `kio0420.github.io/kioo/prompt-forge/`（由 `scripts/assemble-site.sh` 打包發布，noindex、不在網站首頁）。
 
 ```bash
 npm ci --ignore-scripts
