@@ -12,7 +12,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <HeaderBar onOpenVariants={() => setVariantsOpen(true)} />
-      <main className="grid flex-1 gap-4 p-4 xl:h-[calc(100vh-4.25rem)] xl:grid-cols-[minmax(0,8fr)_minmax(0,7fr)]">
+      <main className="grid flex-1 grid-cols-1 gap-4 p-4 xl:h-[calc(100vh-4.25rem)] xl:grid-cols-[minmax(0,8fr)_minmax(0,7fr)]">
         <VocabBrowser />
         <div className="min-h-0 space-y-4 xl:overflow-y-auto">
           <ActiveTokenBar />

@@ -111,6 +111,7 @@ try {
   await girl.getByRole('button', { name: /鎖定/ }).click();
   await page.getByTestId('open-variants').click();
   await page.getByTestId('variant-modal').waitFor();
+  await page.waitForFunction(() => document.querySelectorAll('[data-testid="variant"]').length > 0);
   expect((await page.getByTestId('variant').count()) === 3, '應該產生 3 組變體');
   await page.getByRole('dialog').locator('select').selectOption('5');
   await page.waitForFunction(() => document.querySelectorAll('[data-testid="variant"]').length === 5);
@@ -135,7 +136,16 @@ try {
   await shot('desktop');
   await page.setViewportSize({ width: 390, height: 844 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow <= 1, `手機寬度會橫向捲動 ${overflow}px`);
+  if (overflow > 1) {
+    // 列出超出畫面的元素，方便找原因
+    const wide = await page.evaluate(() =>
+      [...document.querySelectorAll('body *')]
+        .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1)
+        .slice(0, 5)
+        .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 60)}`),
+    );
+    failures.push(`手機寬度會橫向捲動 ${overflow}px：${wide.join(' | ')}`);
+  }
   await shot('phone');
 } catch (e) {
   failures.push(`操作中斷：${e.message}`);
