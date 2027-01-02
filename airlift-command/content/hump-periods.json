@@ -1,0 +1,112 @@
+{
+  "schema_version": "0.1",
+  "notes": "T09 駝峰各時期機隊與基地資料。史實月運量取自 SPEC §3.1（USAAF 官方戰史與 Air & Space Forces Magazine）；細部日均出勤上限與混合機隊平均淨運補量列為明確假設。",
+  "periods": [
+    {
+      "id": "1943-07",
+      "label": "1943 年 7 月（季風泥濘期）",
+      "split": "calibration",
+      "season": "hump_monsoon",
+      "route_id": "hump-high-north",
+      "days": 31,
+      "historical_net_short_tons": 2916,
+      "fleet_total": 125,
+      "base_sortie_cap_per_day": 85,
+      "nominal_net_kg_per_sortie": 2350,
+      "hours_per_sortie": 6.6,
+      "fleet_risk_multiplier": 1.35,
+      "base_accident_rate_per_sortie": 0.0042,
+      "crew_per_aircraft": 4,
+      "default_command": {
+        "sortie_tempo": 0.72,
+        "weather_minimum": "marginal_ok",
+        "payload_ratio": 0.95,
+        "maintenance_effort": 0.85,
+        "crew_rest_level": 0.45
+      },
+      "assumptions": [
+        "1943 年夏阿薩姆機場尚在泥濘施工期，跑道與停機坪限制每日起降上限約 85 架次。",
+        "機隊為 C-47、早期故障率高的 C-46 與 C-87 混編，平均單趟淨運補假設 2,350 kg。"
+      ]
+    },
+    {
+      "id": "1944-07",
+      "label": "1944 年 7 月（季風擴編期）",
+      "split": "calibration",
+      "season": "hump_monsoon",
+      "route_id": "hump-main-central",
+      "days": 31,
+      "historical_net_short_tons": 18975,
+      "fleet_total": 260,
+      "base_sortie_cap_per_day": 240,
+      "nominal_net_kg_per_sortie": 3850,
+      "hours_per_sortie": 6.1,
+      "fleet_risk_multiplier": 1.15,
+      "base_accident_rate_per_sortie": 0.0022,
+      "crew_per_aircraft": 4,
+      "default_command": {
+        "sortie_tempo": 1.0,
+        "weather_minimum": "all_weather",
+        "payload_ratio": 1.0,
+        "maintenance_effort": 0.95,
+        "crew_rest_level": 0.50
+      },
+      "assumptions": [
+        "阿薩姆多座機場（Chabua、Dinjan、Mohanbari、Sookerating 等）鋪裝完工，日容量擴增至 240 架次。",
+        "C-46 成為主力並逐步加入 C-54，平均單趟淨運補提升至 3,850 kg。"
+      ]
+    },
+    {
+      "id": "1943-12",
+      "label": "1943 年 12 月（冬季突擊期・檢驗鎖定）",
+      "split": "validation",
+      "season": "hump_winter",
+      "route_id": "hump-main-central",
+      "days": 31,
+      "historical_net_short_tons": 12590,
+      "fleet_total": 220,
+      "base_sortie_cap_per_day": 195,
+      "nominal_net_kg_per_sortie": 3400,
+      "hours_per_sortie": 6.4,
+      "fleet_risk_multiplier": 1.30,
+      "base_accident_rate_per_sortie": 0.0036,
+      "crew_per_aircraft": 4,
+      "default_command": {
+        "sortie_tempo": 0.92,
+        "weather_minimum": "marginal_ok",
+        "payload_ratio": 1.0,
+        "maintenance_effort": 0.85,
+        "crew_rest_level": 0.40
+      },
+      "assumptions": [
+        "檢驗期（不得調參數）：冬季少雨但西風逆風強，Hardin 推行夜航與高強度出勤。"
+      ]
+    },
+    {
+      "id": "1945-07",
+      "label": "1945 年 7 月（Tunner 生產線高峰・檢驗鎖定）",
+      "split": "validation",
+      "season": "hump_monsoon",
+      "route_id": "hump-low-south",
+      "days": 31,
+      "historical_net_short_tons": 71042,
+      "fleet_total": 620,
+      "base_sortie_cap_per_day": 680,
+      "nominal_net_kg_per_sortie": 5150,
+      "hours_per_sortie": 5.4,
+      "fleet_risk_multiplier": 0.85,
+      "base_accident_rate_per_sortie": 0.00055,
+      "crew_per_aircraft": 4,
+      "default_command": {
+        "sortie_tempo": 1.15,
+        "weather_minimum": "all_weather",
+        "payload_ratio": 1.02,
+        "maintenance_effort": 1.15,
+        "crew_rest_level": 0.65
+      },
+      "assumptions": [
+        "檢驗期（不得調參數）：南線低空線全面開放、C-54 佔比大增且 Tunner 導入生產線式檢修與嚴格飛安標準（1945 年事故率降至 1944 初的八分之一）。"
+      ]
+    }
+  ]
+}

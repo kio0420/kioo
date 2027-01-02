@@ -20,6 +20,8 @@ input['constitution-workshop'] = resolve(import.meta.dirname, 'constitution-work
 input['coalition-puzzle'] = resolve(import.meta.dirname, 'coalition-puzzle/index.html');
 input['supply-line-killer'] = resolve(import.meta.dirname, 'supply-line-killer/index.html');
 input['eastern-front-eve'] = resolve(import.meta.dirname, 'eastern-front-eve/index.html');
+input['airlift-command'] = resolve(import.meta.dirname, 'airlift-command/index.html');
+input['fighter-bureau'] = resolve(import.meta.dirname, 'fighter-bureau/index.html');
 
 // Content-Security-Policy for the built pages (GitHub Pages cannot send headers, so it is a
 // meta tag). The pages share an origin with the other sites on kio0420.github.io, so a CSP

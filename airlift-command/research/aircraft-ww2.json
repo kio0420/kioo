@@ -1,0 +1,155 @@
+{
+  "schema_version": "0.2",
+  "sources": [
+    {
+      "source_id": "S-AC-001",
+      "title": "Douglas C-47 Skytrain — Specifications (C-47B-DK)",
+      "url": "https://en.wikipedia.org/wiki/Douglas_C-47_Skytrain",
+      "accessed_date": "2027-01-02",
+      "location_note": "Specifications (C-47B-DK): crew 4, wingspan 95 ft 6 in (29.11 m), cargo 6,000 lb (2,700 kg) normal, empty 18,135 lb, gross 26,000 lb, MTOW 31,000 lb, cruise 160 mph, ceiling 26,400 ft"
+    },
+    {
+      "source_id": "S-AC-002",
+      "title": "Flying the DC-3 — AOPA Specifications Table (1994)",
+      "url": "https://www.aopa.org/news-and-media/all-news/1994/june/pilot/flying-the-dc-3",
+      "accessed_date": "2027-01-02",
+      "location_note": "Fuel capacity 822 US gal (812 usable, 4,872 lb usable), cruise burn 94 gph at 50% power 10,000 ft, service ceiling 25,000 ft (7,620 m), single-engine service ceiling 9,000 ft (2,743 m)"
+    },
+    {
+      "source_id": "S-AC-003",
+      "title": "Curtiss C-46 Commando — Specifications (C-46A)",
+      "url": "https://en.wikipedia.org/wiki/Curtiss_C-46_Commando",
+      "accessed_date": "2027-01-02",
+      "location_note": "Specifications (C-46A): crew 4–5, wingspan 108 ft 0 in (32.92 m), cargo 15,000 lb (6,800 kg), empty 30,669 lb, gross 45,000 lb, cruise 173 mph, service ceiling 24,500 ft"
+    },
+    {
+      "source_id": "S-AC-004",
+      "title": "Curtiss C-46 Commando — History, Specs & Stories (MiGFlug)",
+      "url": "https://migflug.com/aircraft/c-46-commando/",
+      "accessed_date": "2027-01-02",
+      "location_note": "Fuel burn ~125–180 US gal/h depending on power setting; service ceiling 24,500–27,600 ft depending on source"
+    },
+    {
+      "source_id": "S-AC-005",
+      "title": "Consolidated C-87 Liberator Express — Specifications (C-87)",
+      "url": "https://en.wikipedia.org/wiki/Consolidated_C-87_Liberator_Express",
+      "accessed_date": "2027-01-02",
+      "location_note": "Specifications (C-87): crew 4, wingspan 110 ft 0 in (33.53 m), cargo 10,000 lb (4,500 kg) short range, empty 30,645 lb, gross 56,000 lb, fuel 2,910 US gal, cruise 215 mph, ceiling 28,000 ft at 56,000 lb"
+    },
+    {
+      "source_id": "S-AC-006",
+      "title": "Douglas C-54 Skymaster — Specifications (C-54G-DO)",
+      "url": "https://en.wikipedia.org/wiki/Douglas_C-54_Skymaster",
+      "accessed_date": "2027-01-02",
+      "location_note": "Specifications (C-54G-DO): crew 4, wingspan 117 ft 6 in (35.81 m), cargo 32,500 lb (14,700 kg), empty 38,930 lb, gross 62,000 lb, MTOW 73,000 lb, fuel 2,868 US gal normal, cruise 190 mph, ceiling 22,300 ft"
+    },
+    {
+      "source_id": "S-AC-007",
+      "title": "The Berlin Airlift — Air & Space Forces Magazine",
+      "url": "https://www.airandspaceforces.com/article/0698berlin/",
+      "accessed_date": "2027-01-02",
+      "location_note": "Celle 5,400 ft (1,646 m) runway built for C-54s; Berlin Airlift unloading cut from 17 min to 5 min and turnaround to ~30 min"
+    },
+    {
+      "source_id": "S-AC-008",
+      "title": "70th Anniversary of the DC-3 — AOPA Spec Sheet (2005)",
+      "url": "https://www.aopa.org/news-and-media/all-news/2005/december/pilot/70th-anniversary-of-the-dc-3",
+      "accessed_date": "2027-01-02",
+      "location_note": "Cargo/baggage volume 1,300 cu ft (36.8 m³), takeoff ground roll 890 ft (271 m) at 1,200 hp ea side, service ceiling 26,500 ft"
+    }
+  ],
+  "aircraft": [
+    {
+      "id": "c-47b-dk",
+      "name": "C-47B-DK Skytrain",
+      "era": "ww2",
+      "wingspan_m": 29.11,
+      "empty_kg": 8226,
+      "mtow_kg": 14061,
+      "max_payload_kg": 3175,
+      "crew_mass_kg": 340,
+      "fuel_capacity_kg": 2210,
+      "cruise_kmh": 257,
+      "burn_kg_h": 256,
+      "ceiling_m_at_mtow": 5800,
+      "ceiling_m_light": 8047,
+      "engine_out_ceiling_m": 2743,
+      "runway_required_m": 815,
+      "surface": ["paved", "gravel", "psp", "grass"],
+      "cargo_volume_m3": 36.8,
+      "turnaround_min": 30,
+      "pressurized": false,
+      "source_ids": ["S-AC-001", "S-AC-002", "S-AC-007", "S-AC-008"],
+      "notes": "M0 完整可遊玩主力機。最大酬載採 7,000 lb (3,175 kg，常態 6,000 lb = 2,722 kg)；機組 4 人 × 85 kg = 340 kg；跑道需求由 AOPA 實測滑跑 890 ft (271 m) 乘 3× 戰時滿載安全餘裕記為 815 m（~2,670 ft）；滿載升限採 31,000 lb 超載條件推估 5,800 m（輕載 8,047 m，標準總重 7,620 m），將於 M1 校準核對。"
+    },
+    {
+      "id": "c-46a",
+      "name": "C-46A Commando",
+      "era": "ww2",
+      "wingspan_m": 32.92,
+      "empty_kg": 13911,
+      "mtow_kg": 20412,
+      "max_payload_kg": 6800,
+      "crew_mass_kg": 340,
+      "fuel_capacity_kg": null,
+      "cruise_kmh": 278,
+      "burn_kg_h": 415,
+      "ceiling_m_at_mtow": null,
+      "ceiling_m_light": 7468,
+      "engine_out_ceiling_m": null,
+      "runway_required_m": null,
+      "surface": ["paved", "gravel"],
+      "cargo_volume_m3": null,
+      "turnaround_min": null,
+      "pressurized": false,
+      "source_ids": ["S-AC-003", "S-AC-004"],
+      "notes": "油箱容量、滿載升限、單發升限、跑道長度與貨艙體積待 M1 查原始手冊補齊，現階段填 null 不進入模擬。"
+    },
+    {
+      "id": "c-87",
+      "name": "C-87 Liberator Express",
+      "era": "ww2",
+      "wingspan_m": 33.53,
+      "empty_kg": 13900,
+      "mtow_kg": 25401,
+      "max_payload_kg": 4536,
+      "crew_mass_kg": 340,
+      "fuel_capacity_kg": 7920,
+      "cruise_kmh": 346,
+      "burn_kg_h": null,
+      "ceiling_m_at_mtow": 8534,
+      "ceiling_m_light": null,
+      "engine_out_ceiling_m": null,
+      "runway_required_m": null,
+      "surface": ["paved", "gravel"],
+      "cargo_volume_m3": null,
+      "turnaround_min": null,
+      "pressurized": false,
+      "source_ids": ["S-AC-005"],
+      "notes": "小時油耗、輕載升限、單發升限、跑道與貨艙體積待 M1 查原始手冊補齊，現階段填 null 不進入模擬。"
+    },
+    {
+      "id": "c-54g-do",
+      "name": "C-54G-DO Skymaster",
+      "era": "ww2",
+      "wingspan_m": 35.81,
+      "empty_kg": 17658,
+      "mtow_kg": 33112,
+      "max_payload_kg": 9072,
+      "crew_mass_kg": 340,
+      "fuel_capacity_kg": 7805,
+      "cruise_kmh": 306,
+      "burn_kg_h": null,
+      "ceiling_m_at_mtow": null,
+      "ceiling_m_light": 6797,
+      "engine_out_ceiling_m": null,
+      "runway_required_m": 1646,
+      "surface": ["paved"],
+      "cargo_volume_m3": null,
+      "turnaround_min": 30,
+      "pressurized": false,
+      "source_ids": ["S-AC-006", "S-AC-007"],
+      "notes": "柏林空運常態最大酬載 10 短噸 (9,072 kg，結構上限 32,500 lb = 14,742 kg)。小時油耗、滿載升限、單發升限與貨艙體積待 M1/M2 補齊，現階段填 null 不進入模擬。"
+    }
+  ]
+}

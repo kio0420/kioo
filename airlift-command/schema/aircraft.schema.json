@@ -1,0 +1,86 @@
+{
+  "type": "object",
+  "required": ["schema_version", "sources", "aircraft"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "title", "url", "accessed_date", "location_note"],
+        "additionalProperties": false,
+        "properties": {
+          "source_id": { "type": "string", "pattern": "^S-AC-[0-9]{3}$" },
+          "title": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "accessed_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "location_note": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "aircraft": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "era",
+          "wingspan_m",
+          "empty_kg",
+          "mtow_kg",
+          "max_payload_kg",
+          "crew_mass_kg",
+          "fuel_capacity_kg",
+          "cruise_kmh",
+          "burn_kg_h",
+          "ceiling_m_at_mtow",
+          "ceiling_m_light",
+          "engine_out_ceiling_m",
+          "runway_required_m",
+          "surface",
+          "cargo_volume_m3",
+          "turnaround_min",
+          "pressurized",
+          "source_ids",
+          "notes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "era": { "type": "string", "enum": ["ww2", "cold_war", "modern"] },
+          "wingspan_m": { "type": ["number", "null"], "minimum": 5 },
+          "empty_kg": { "type": ["number", "null"], "minimum": 1000 },
+          "mtow_kg": { "type": ["number", "null"], "minimum": 1000 },
+          "max_payload_kg": { "type": ["number", "null"], "minimum": 0 },
+          "crew_mass_kg": { "type": ["number", "null"], "minimum": 80 },
+          "fuel_capacity_kg": { "type": ["number", "null"], "minimum": 100 },
+          "cruise_kmh": { "type": ["number", "null"], "minimum": 100 },
+          "burn_kg_h": { "type": ["number", "null"], "minimum": 10 },
+          "ceiling_m_at_mtow": { "type": ["number", "null"], "minimum": 1000 },
+          "ceiling_m_light": { "type": ["number", "null"], "minimum": 1000 },
+          "engine_out_ceiling_m": { "type": ["number", "null"], "minimum": 0 },
+          "runway_required_m": { "type": ["number", "null"], "minimum": 200 },
+          "surface": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "enum": ["paved", "gravel", "psp", "grass"] }
+          },
+          "cargo_volume_m3": { "type": ["number", "null"], "minimum": 0 },
+          "turnaround_min": { "type": ["number", "null"], "minimum": 5 },
+          "pressurized": { "type": "boolean" },
+          "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^S-AC-[0-9]{3}$" }
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}
