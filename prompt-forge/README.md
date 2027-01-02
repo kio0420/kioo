@@ -2,7 +2,7 @@
 
 純靜態的繪圖 Prompt 工作台（中英詞庫組裝、權重、互斥防呆、多模型語法）。規格見專案的 SPEC（T01–T06）。
 
-目前進度：T03（內建詞庫與預設資料）。還沒有介面、不發布、不在網站首頁。
+目前進度：T04（參考圖儲存與 PNG 參數讀取）。還沒有介面、不發布、不在網站首頁。
 
 ```bash
 npm ci --ignore-scripts
@@ -21,5 +21,8 @@ npm run build   # tsc + vite build，輸出 dist/（base: './'）
 - `src/engine/templateExporter.ts`：UTF-8 BOM 的 CSV 範本、TXT 範本、自訂詞庫匯出 CSV／JSON（CSV 儲存格開頭是 `= + - @` 時加單引號，避免 Excel 當公式執行，匯入時拿掉）
 
 - `src/data/`：9 大分類、163 筆中英詞條（含互斥群組與單邊宣告的衝突）、4 組負向模組包、5 組模型設定、5 組風格範本；`index.ts` 轉成正式型別，內容由 `tests/dataIntegrity.test.ts` 檢查（零重複 ID、零無效分類、零斷鏈，範本內詞條不互斥）
+
+- `src/engine/pngMetadataReader.ts`：讀 PNG 的 tEXt／zTXt／iTXt，取出 A1111 的 `parameters` 或 ComfyUI 的 `prompt`；非 PNG 或壞檔回傳 `undefined`，解壓超過 1 MB 的文字丟掉
+- `src/services/imageStorage.ts`：IndexedDB（`promptforge_media_db` / `reference_images`）存參考圖 Blob；新增（只收 PNG／JPEG／WebP／GIF、20 MB 以內）、備註與標籤、綁定 Prompt 快照、排序、刪除、清空、容量統計。測試用 fake-indexeddb
 
 `engine/` 不引入 React 或 DOM。
