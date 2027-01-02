@@ -15,8 +15,8 @@ export type Battle = {
 const DAYS = 14;
 const SICILY = 5, OREL = 7; // 7/10、7/12（C-KU-119、120）
 // 各路強弱：戰車與人數之比，南北互為倒數（C-KU-030、038、039、041、066 至 069）
-const SPLIT = { north: 0.839, south: 1.192 };
-const SOUTH_TANKS = 1707 / 2637;
+export const SPLIT = { north: 0.839, south: 1.192 };
+export const SOUTH_TANKS = 1707 / 2637;
 const GAP = 185; // 南北出發線相距公里數（通俗讀物推算）
 
 // 只用史實前五天校準的三個數字
@@ -27,8 +27,8 @@ const EXCHANGE = 2471 / 1536, SOVIET_LOST = 0.43; // C-KU-139 至 141
 
 const spread = (seed: number, name: string, lo: number, hi: number) => lo + (hi - lo) * roll(seed, `battle|${name}`);
 
-/** start 是距 7/5 的天數。seed 是 null 時用中間值，不擲骰。 */
-export function battle(start: number, p: Params, seed: number | null): Battle {
+/** edge 是玩家與蘇軍部署造成的各路加減，1 是史實部署。start 是距 7/5 的天數。seed 是 null 時用中間值，不擲骰。 */
+export function battle(start: number, p: Params, seed: number | null, edge = { north: 1, south: 1 }): Battle {
   const vary = (name: string, mid: number, half: number) => (seed === null ? mid : spread(seed, name, mid - half, mid + half));
   // 推不動的門檻以「這一局的 7/5」為準：史實那天的結果是校準點，不隨其他假設漂移
   const stall = ratio(0, p) - vary('margin', MARGIN, 0.04);
@@ -51,7 +51,7 @@ export function battle(start: number, p: Params, seed: number | null): Battle {
     for (const axis of ['north', 'south'] as const) {
       const f = force[axis], on = t < stop[axis];
       if (!on && first(stop[axis])) events.push(`${axis}-stops`);
-      if (on) f.km += KM * Math.max(0, r * SPLIT[axis] - stall - friction * n);
+      if (on) f.km += KM * Math.max(0, r * SPLIT[axis] * edge[axis] - stall - friction * n);
       const fixed = f.shop * REPAIR, hit = on ? f.ready * HIT : 0;
       f.damaged += hit;
       f.ready += fixed - hit;
