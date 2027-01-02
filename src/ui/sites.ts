@@ -56,6 +56,7 @@ export const SITES: Site[] = [
   { href: 'https://github.com/kio0420/history-10000', key: 'History10k', cat: 'sims', img: 'history10k', out: 'repo', tags: ['模擬|Simulation', '一萬次|10,000 runs', '虛構世界|Fictional world'] },
   { href: 'china-1948/', key: 'China1948', cat: 'sims', img: 'china1948', tags: ['三個戰場|Three fronts', '虛構戰報|Fictional reports', '手擺地圖|Hand-placed map'], beta: true },
   { href: 'constitution-workshop/', key: 'Constitution', cat: 'sims', img: 'constitution', tags: ['14 條條文|14 clauses', '40 年模擬|40-year run', '驗屍報告|Autopsy report'], beta: true },
+  { href: 'rails-of-empire/', key: 'Rails', cat: 'sims', img: 'rails', tags: ['滿洲 1896–1914|Manchuria 1896–1914', '鐵路與借款|Railways and loans', '電腦對手|Computer opponents'], beta: true },
   { href: 'commander-resume/', key: 'CommanderResume', cat: 'sims', img: 'commanderresume', tags: ['歷史統計|Historical stats', '30 位將領|30 commanders', '不確定區間|Uncertainty'] },
   { href: 'formation-workshop/', key: 'FormationWorkshop', cat: 'sims', img: 'formationworkshop', tags: ['營級拼裝|Battalion builder', '72 小時模擬|72h simulation', '短缺時間軸|Shortage timeline'] },
   { href: 'supply-line-killer/', key: 'SupplyLine', cat: 'sims', img: 'supplyline', tags: ['後勤|Logistics', '三場戰役|Three campaigns', '中繼站|Supply depots'] },

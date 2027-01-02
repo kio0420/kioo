@@ -65,3 +65,6 @@ npm --prefix prompt-forge ci --ignore-scripts
 npm --prefix prompt-forge run build
 rm -rf dist/prompt-forge
 cp -r prompt-forge/dist dist/prompt-forge
+
+# 鐵路與帝國：純 TypeScript 網頁，用 Node 內建的型別剝除打包至 dist/rails-of-empire/（不用套件；noindex）
+node rails-of-empire/tools/build-web.ts dist/rails-of-empire
