@@ -1,0 +1,30 @@
+{
+  "id": "EV014",
+  "title": "站址發現地層下陷疑慮",
+  "when": {
+    "phase": "eia",
+    "site.subsidence_risk": {
+      "gte": 0.6
+    }
+  },
+  "weight": 3,
+  "choices": [
+    {
+      "text": "增加監測並延後核定",
+      "effects": {
+        "delay_q": 2,
+        "cost_pct": 4,
+        "trust": 3
+      }
+    },
+    {
+      "text": "維持原時程",
+      "effects": {
+        "trust": -6,
+        "risk.settlement": 0.2
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}
