@@ -1,21 +1,29 @@
 @import 'tailwindcss';
 
+/* 暗室創作工作台：採用 Radix Warm Sand 深色階 + 暖琥珀金主色 + Open Props 陰影與曲線，零外部資源。 */
 @theme {
-  --color-canvas: #08090a;
-  --color-surface: #0f1011;
-  --color-surface-2: #16171a;
-  --color-line: #23252a;
-  --color-line-strong: #34343a;
-  --color-ink: #f7f8f8;
-  --color-ink-muted: #d0d6e0;
-  --color-ink-subtle: #8f949c;
-  --color-accent: #5e6ad2;
-  --color-accent-hover: #828fff;
-  --color-ok: #3cc35f;
-  --color-warn: #e8b84a;
-  --color-bad: #f07070;
+  --color-canvas: #111110;
+  --color-surface: #181715;
+  --color-surface-2: #22201d;
+  --color-line: #2e2c28;
+  --color-line-strong: #46423b;
+  --color-ink: #f4f1ea;
+  --color-ink-muted: #ccc6ba;
+  --color-ink-subtle: #8f897e;
+  --color-accent: #d99026;
+  --color-accent-hover: #eba63e;
+  --color-accent-ink: #191206;
+  --color-ok: #46a758;
+  --color-warn: #f0b429;
+  --color-bad: #e5534b;
   --font-sans: system-ui, -apple-system, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+:root {
+  --shadow-panel: 0 1px 0 rgba(255, 248, 232, 0.04) inset, 0 8px 24px -10px rgba(0, 0, 0, 0.65);
+  --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ease-out-3: cubic-bezier(0, 0, 0.3, 1);
 }
 
 html {
@@ -24,6 +32,7 @@ html {
 
 body {
   @apply bg-canvas text-ink font-sans antialiased;
+  background-image: radial-gradient(ellipse 75% 45% at 50% -10%, rgba(217, 144, 38, 0.07), transparent 65%);
 }
 
 :focus-visible {
@@ -31,15 +40,46 @@ body {
   outline-offset: 2px;
 }
 
+/* 柔和自訂捲軸 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
 .btn {
-  @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-line bg-surface-2 px-3 py-1.5 text-sm text-ink-muted hover:border-line-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-sm font-medium text-ink-muted hover:border-line-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-50;
+  box-shadow: var(--shadow-btn);
+  transition: background-color 150ms var(--ease-out-3), border-color 150ms var(--ease-out-3), color 150ms var(--ease-out-3), transform 100ms var(--ease-out-3);
 }
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn[aria-pressed='true'] {
+  @apply border-accent/60 bg-accent/15 text-accent-hover;
+}
+
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-sm font-semibold hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50;
+  color: var(--color-accent-ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 4px 14px -4px rgba(217, 144, 38, 0.45);
+  transition: background-color 150ms var(--ease-out-3), transform 100ms var(--ease-out-3), box-shadow 150ms var(--ease-out-3);
 }
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
 .field {
-  @apply rounded-md border border-line bg-canvas px-2.5 py-1.5 text-sm text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none;
+  @apply rounded-lg border border-line bg-canvas px-2.5 py-1.5 text-sm text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none;
+  transition: border-color 150ms var(--ease-out-3), background-color 150ms var(--ease-out-3);
 }
+
 .panel {
   @apply rounded-xl border border-line bg-surface;
+  box-shadow: var(--shadow-panel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn-primary, .field {
+    transition: none;
+  }
 }
