@@ -73,10 +73,12 @@ await page.getByRole('button', { name: '報告櫃', exact: true }).click();
 expect(await page.getByText('彰化站的報告').count(), '報告櫃沒有彰化站的報告');
 
 // 重新整理後存檔還在
-const turnBefore = await page.locator('.timeline').innerText();
+// 只比回合、預算、信任（民調的算法剛才點開了，重新整理後會收起來）
+const head = () => page.locator('.timeline > div').evaluateAll((els) => els.slice(0, 3).map((e) => e.textContent).join('|'));
+const turnBefore = await head();
 await page.reload();
 await page.getByRole('region', { name: '時間列' }).waitFor();
-expect((await page.locator('.timeline').innerText()) === turnBefore, '重新整理後回合不一樣');
+expect((await head()) === turnBefore, '重新整理後回合、預算或信任不一樣');
 
 // 一直按下一季到結算
 for (let i = 0; i < 90 && !(await page.getByText('結算（不給總分）').count()); i++) await page.getByRole('button', { name: /^下一季/ }).click();
