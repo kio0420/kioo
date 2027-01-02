@@ -65,6 +65,7 @@ jobs:
           node --test route-politics-sim/tests/*.test.ts
           node route-politics-sim/tools/calibrate.ts --check
           node route-politics-sim/tools/balance.ts --check
+          node route-politics-sim/tools/calibrate-b.ts --check
       - name: Build
         run: npm run build
       - name: 組閣拼圖 core type check and tests

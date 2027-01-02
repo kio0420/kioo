@@ -5,13 +5,13 @@ import mapJson from '../../content/map.json';
 import researchJson from '../../research/scenario-a.json';
 import { newGame, replay, step } from '../../core/sim.ts';
 import { tutorialContent } from '../../core/tutorial.ts';
-import type { Content, Decision, EventDef, Params, Scenario, State } from '../../core/types.ts';
+import { scenarioParams, type Content, type Decision, type EventDef, type Params, type Scenario, type State } from '../../core/types.ts';
 
 const eventFiles = import.meta.glob('../../content/events/*.json', { eager: true, import: 'default' }) as Record<string, EventDef>;
 
 export const params: Params = Object.fromEntries(paramsJson.params.map((p) => [p.id, p.value]));
 export const baseContent: Content = {
-  params,
+  params: scenarioParams(params, scenarioJson as unknown as Scenario),
   scenario: scenarioJson as unknown as Scenario,
   events: Object.keys(eventFiles).sort().map((k) => eventFiles[k]),
 };

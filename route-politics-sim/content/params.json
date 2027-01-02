@@ -1,5 +1,5 @@
 {
-  "model_version": "0.3",
+  "model_version": "0.5",
   "status": "draft",
   "model_sources": [
     {
@@ -76,7 +76,7 @@
       "value": 0.2,
       "range": [
         -0.5,
-        1.0
+        1
       ],
       "unit": "無",
       "basis": "assumption",
@@ -86,10 +86,10 @@
     {
       "id": "mu",
       "label": "高鐵巢的相似度參數（巢式 logit）",
-      "value": 1.0,
+      "value": 1,
       "range": [
         0.3,
-        1.0
+        1
       ],
       "unit": "無",
       "basis": "calibrated",
@@ -673,7 +673,7 @@
     {
       "id": "acq_impact",
       "label": "徵收衝擊（每千戶、k=1.2）",
-      "value": 1.0,
+      "value": 1,
       "range": [
         0.5,
         2
@@ -871,7 +871,7 @@
       "label": "增量票收歸政府的比例（回饋金等）",
       "value": 0.02,
       "range": [
-        0.0,
+        0,
         0.1
       ],
       "unit": "無",
@@ -1110,7 +1110,7 @@
     {
       "id": "acq_mult_10",
       "label": "k=1.0 衝擊倍數",
-      "value": 2.0,
+      "value": 2,
       "range": [
         1.5,
         3
@@ -1123,7 +1123,7 @@
     {
       "id": "acq_mult_12",
       "label": "k=1.2 衝擊倍數",
-      "value": 1.0,
+      "value": 1,
       "range": null,
       "unit": "無",
       "basis": "assumption",
@@ -1227,7 +1227,7 @@
       "value": 0.5,
       "range": [
         0.2,
-        1.0
+        1
       ],
       "unit": "億元",
       "basis": "assumption",
@@ -1331,6 +1331,566 @@
         0.3
       ],
       "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "no_access",
+      "label": "沒有營運中的站時，算公平用的到站分鐘",
+      "value": 60,
+      "range": [
+        30,
+        120
+      ],
+      "unit": "分鐘",
+      "basis": "assumption",
+      "refs": [],
+      "note": "劇本 B 通車前用；劇本 A 一直有既有站，不會用到"
+    },
+    {
+      "id": "concurrent_stall",
+      "label": "兩案同時施工時，非優先那案每季多卡住的機率",
+      "value": 0,
+      "range": null,
+      "unit": "每季",
+      "basis": "assumption",
+      "refs": [],
+      "note": "劇本 A 不用（0）；劇本 B 用 b_concurrent_stall"
+    },
+    {
+      "id": "form_cost_under",
+      "label": "全地下的建設經費倍數（以市區地下、郊區高架為 1）",
+      "value": 1.3,
+      "range": [
+        1.1,
+        1.6
+      ],
+      "unit": "倍",
+      "basis": "assumption",
+      "refs": [],
+      "note": "查不到台灣的公開比較（docs/MODEL.md 第 13 節）"
+    },
+    {
+      "id": "form_cost_elev",
+      "label": "全高架的建設經費倍數",
+      "value": 0.7,
+      "range": [
+        0.5,
+        0.9
+      ],
+      "unit": "倍",
+      "basis": "assumption",
+      "refs": [],
+      "note": "同上"
+    },
+    {
+      "id": "form_land_under",
+      "label": "全地下的用地倍數",
+      "value": 0.6,
+      "range": [
+        0.3,
+        0.9
+      ],
+      "unit": "倍",
+      "basis": "assumption",
+      "refs": [],
+      "note": "地下段多走道路下方，用地少"
+    },
+    {
+      "id": "form_land_elev",
+      "label": "全高架的用地倍數",
+      "value": 1.3,
+      "range": [
+        1,
+        1.6
+      ],
+      "unit": "倍",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "form_q_under",
+      "label": "全地下多出的施工季數",
+      "value": 4,
+      "range": [
+        2,
+        8
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "form_q_elev",
+      "label": "全高架少掉的施工季數（負值）",
+      "value": -6,
+      "range": [
+        -10,
+        -2
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "form_elev_env",
+      "label": "選全高架時環保團體與被徵收戶的立場變化",
+      "value": 15,
+      "range": [
+        5,
+        30
+      ],
+      "unit": "點",
+      "basis": "assumption",
+      "refs": [],
+      "note": "景觀、噪音與用地"
+    },
+    {
+      "id": "form_elev_support",
+      "label": "選全高架時沿線支持度下降",
+      "value": 2,
+      "range": [
+        0,
+        5
+      ],
+      "unit": "支持度點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "form_under_settle",
+      "label": "選全地下時施工期每季多的延宕機率（地質）",
+      "value": 0.05,
+      "range": [
+        0,
+        0.15
+      ],
+      "unit": "每季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "bot_gov_share",
+      "label": "BOT 時政府出的建設經費比例",
+      "value": 0.578,
+      "range": [
+        0.3,
+        0.9
+      ],
+      "unit": "比例",
+      "basis": "source",
+      "refs": [
+        "B-F-010",
+        "B-F-009"
+      ],
+      "note": "1,047.7 ÷ 1,813.79"
+    },
+    {
+      "id": "bot_tender",
+      "label": "BOT 招商到簽約的季數",
+      "value": 8,
+      "range": [
+        4,
+        12
+      ],
+      "unit": "季",
+      "basis": "source",
+      "refs": [
+        "B-F-016"
+      ],
+      "note": "1999-02 公告到 2001-01 簽約"
+    },
+    {
+      "id": "bot_floor",
+      "label": "BOT 公司要求補貼的運量門檻（占報告運量）",
+      "value": 0.6,
+      "range": [
+        0.3,
+        0.9
+      ],
+      "unit": "比例",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "bot_subsidy",
+      "label": "運量為 0 時 BOT 公司每年要求的補貼，依缺口比例遞減",
+      "value": 10,
+      "range": [
+        0,
+        30
+      ],
+      "unit": "億元/年",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "m_trip_rate",
+      "label": "每個選舉人每日的機動旅次（劇本 B）",
+      "value": 1,
+      "range": [
+        0.5,
+        2
+      ],
+      "unit": "次/人/日",
+      "basis": "assumption",
+      "refs": [],
+      "note": "固定，校準改 m_asc"
+    },
+    {
+      "id": "m_d0",
+      "label": "目的地選擇的距離衰減（劇本 B）",
+      "value": 8,
+      "range": [
+        4,
+        15
+      ],
+      "unit": "公里",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "m_intra_km",
+      "label": "同一區內旅次的平均距離（劇本 B）",
+      "value": 2,
+      "range": [
+        1,
+        4
+      ],
+      "unit": "公里",
+      "basis": "assumption",
+      "refs": [],
+      "note": "區內不搭捷運"
+    },
+    {
+      "id": "m_km_per_unit",
+      "label": "地圖座標換算公里（劇本 B）",
+      "value": 0.342,
+      "range": [
+        0.3,
+        0.4
+      ],
+      "unit": "公里/單位",
+      "basis": "source",
+      "refs": [
+        "B-F-012",
+        "B-F-013"
+      ],
+      "note": "紅線長度 28.3 公里 ÷ 沿線各區中心連線長度；用橘線 13.6 公里檢查，連線換算是 14.5 公里，差 7%"
+    },
+    {
+      "id": "m_speed",
+      "label": "捷運平均速度（含停站）",
+      "value": 32,
+      "range": [
+        25,
+        40
+      ],
+      "unit": "公里/小時",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "m_wait",
+      "label": "捷運平均等車",
+      "value": 4,
+      "range": [
+        2,
+        8
+      ],
+      "unit": "分鐘",
+      "basis": "assumption",
+      "refs": [],
+      "note": "每 8 分鐘一班的一半"
+    },
+    {
+      "id": "m_transfer_min",
+      "label": "美麗島站轉乘多花的時間",
+      "value": 5,
+      "range": [
+        2,
+        10
+      ],
+      "unit": "分鐘",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "m_fare_base",
+      "label": "捷運起程票價",
+      "value": 20,
+      "range": [
+        15,
+        30
+      ],
+      "unit": "元",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "m_fare_km",
+      "label": "捷運每公里加價",
+      "value": 2,
+      "range": [
+        1,
+        4
+      ],
+      "unit": "元/公里",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "m_fare_max",
+      "label": "捷運最高票價",
+      "value": 60,
+      "range": [
+        40,
+        80
+      ],
+      "unit": "元",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "m_speed_other",
+      "label": "機車、汽車、公車的平均速度",
+      "value": 25,
+      "range": [
+        15,
+        35
+      ],
+      "unit": "公里/小時",
+      "basis": "assumption",
+      "refs": [],
+      "note": "高雄以機車為主"
+    },
+    {
+      "id": "m_other_fixed",
+      "label": "其他運具的固定時間（停車、走路）",
+      "value": 5,
+      "range": [
+        0,
+        15
+      ],
+      "unit": "分鐘",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "m_other_cost_km",
+      "label": "其他運具每公里費用",
+      "value": 2,
+      "range": [
+        1,
+        5
+      ],
+      "unit": "元/公里",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "m_asc",
+      "label": "捷運常數（相對機車等其他運具）",
+      "value": -1.817,
+      "range": [
+        -6,
+        3
+      ],
+      "unit": "無",
+      "basis": "calibrated",
+      "refs": [
+        "B-F-001",
+        "B-F-002"
+      ],
+      "note": "由 tools/calibrate-b.ts 校準"
+    },
+    {
+      "id": "b_budget0",
+      "label": "劇本 B 每一任可用預算",
+      "value": 500,
+      "range": [
+        200,
+        1000
+      ],
+      "unit": "億元",
+      "basis": "assumption",
+      "refs": [],
+      "note": "核定總經費 1,952 億（B-F-008）分給約四任"
+    },
+    {
+      "id": "b_dur_plan",
+      "label": "劇本 B 規劃季數",
+      "value": 8,
+      "range": [
+        4,
+        16
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "b_dur_eia",
+      "label": "劇本 B 環評季數",
+      "value": 4,
+      "range": [
+        2,
+        8
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "b_dur_approve",
+      "label": "劇本 B 核定季數（不含 BOT 招商）",
+      "value": 4,
+      "range": [
+        2,
+        8
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "b_dur_build",
+      "label": "劇本 B 施工季數（市區地下、郊區高架）",
+      "value": 26,
+      "range": [
+        16,
+        36
+      ],
+      "unit": "季",
+      "basis": "source",
+      "refs": [
+        "B-F-015"
+      ],
+      "note": "2001-10 開工到 2008-03 通車"
+    },
+    {
+      "id": "b_eia_q",
+      "label": "劇本 B 環評每季支出",
+      "value": 0.5,
+      "range": [
+        0.1,
+        2
+      ],
+      "unit": "億元/季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "b_avg_fare",
+      "label": "劇本 B 平均票價",
+      "value": 25,
+      "range": [
+        20,
+        40
+      ],
+      "unit": "元",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "b_gov_fare_share",
+      "label": "劇本 B 票收算進自償率的比例（扣掉營運成本）",
+      "value": 0.0879,
+      "range": [
+        0.03,
+        0.6
+      ],
+      "unit": "比例",
+      "basis": "calibrated",
+      "refs": [
+        "B-F-011"
+      ],
+      "note": "由 tools/calibrate-b.ts 校準：讓核定時的報告自償率等於 11%"
+    },
+    {
+      "id": "b_sl_threshold",
+      "label": "劇本 B 中央核定的自償率門檻",
+      "value": 0.1,
+      "range": [
+        0.05,
+        0.3
+      ],
+      "unit": "比例",
+      "basis": "assumption",
+      "refs": [],
+      "note": "1995 年以自償率 11% 核定（B-F-011）"
+    },
+    {
+      "id": "b_seats_total",
+      "label": "劇本 B 選票權重合計（萬選舉人）",
+      "value": 216.61,
+      "range": null,
+      "unit": "萬人",
+      "basis": "source",
+      "refs": [
+        "B-F-030"
+      ],
+      "note": "2010 年市長選舉的選舉人數"
+    },
+    {
+      "id": "b_bias_base",
+      "label": "劇本 B 顧問樂觀偏誤基礎",
+      "value": 3.4402,
+      "range": [
+        0,
+        8
+      ],
+      "unit": "無",
+      "basis": "calibrated",
+      "refs": [
+        "B-F-003",
+        "B-F-004"
+      ],
+      "note": "由 tools/calibrate-b.ts 用 2010 原預計與模型比出來"
+    },
+    {
+      "id": "b_g_bg",
+      "label": "劇本 B 背景成長",
+      "value": 0.03,
+      "range": [
+        0,
+        0.06
+      ],
+      "unit": "每年",
+      "basis": "assumption",
+      "refs": [],
+      "note": "2011、2019 年只拿來檢驗，不拿來校準"
+    },
+    {
+      "id": "b_concurrent_stall",
+      "label": "劇本 B 兩線同時施工時非優先線每季多卡住的機率",
+      "value": 0.15,
+      "range": [
+        0,
+        0.4
+      ],
+      "unit": "每季",
       "basis": "assumption",
       "refs": [],
       "note": null

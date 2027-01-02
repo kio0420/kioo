@@ -1,10 +1,10 @@
 // 回合引擎（docs/MODEL.md 第 1、5、7 節）。純函式：相同種子與決策，永遠得到相同結果。
 // 每回合順序：玩家決策 → 程序推進 → 事件 → 建設 → 運量與財務 → 民意 → 選舉。
 import { demand, rampFactor } from './demand.ts';
-import { acquisitionTerms, phaseQuarters, phaseSpend, selfLiquidation, stationAlone } from './finance.ts';
+import { acquisitionTerms, formTerms, phaseQuarters, phaseSpend, selfLiquidation, stationAlone } from './finance.ts';
 
 import { chance, normal, phi, uniform } from './rng.ts';
-import type { CandidateDef, Content, Decision, ElectionResult, EventDef, GroupKind, Phase, Project, State, ZoneDef } from './types.ts';
+import type { CandidateDef, Content, Decision, ElectionResult, EventDef, Form, GroupKind, Phase, Project, State, ZoneDef } from './types.ts';
 
 const ACTIVE: readonly Phase[] = ['plan', 'eia', 'approve', 'acquire', 'build', 'trial'];
 const NEXT: Partial<Record<Phase, Phase>> = { plan: 'eia', eia: 'approve', approve: 'acquire', acquire: 'build', build: 'trial', trial: 'open' };
@@ -36,7 +36,7 @@ export function newGame(content: Content, seed: string): State {
       station: c.station, phase: 'idea', phase_left: 0, announced_turn: null, open_turn: null,
       true_demand: 0, reported_demand: 0, reported_cost: 0, reported_sl: 0, spent: 0, k: null,
       risks: { settlement: 0, lawsuit: 0 }, consulted_twice: false, promise: null, promise_done: false, vetoes: 0, delays: 0,
-      land_paid: false, paused_turn: null, env_done: false, seen: [], returned: false, overridden: false,
+      land_paid: false, paused_turn: null, env_done: false, seen: [], returned: false, overridden: false, form: null, bot: null,
     })),
     shuttles: [],
     queue: [],
@@ -44,12 +44,15 @@ export function newGame(content: Content, seed: string): State {
     elections: [],
     successor_changes: 0,
     other_spent: 0,
+    priority: null,
     log: [],
   };
 }
 
 /** 地區和車站的相關度：同縣且 20 分鐘內 = 1，同縣 = 0.5，其他 = 0（第 7.1 節）。 */
 export function relevance(zone: ZoneDef, station: string, content: Content): number {
+  // 劇本 B：沿線的區 = 1，同一都會的其他區 = 0.3（假設）
+  if (content.scenario.kind === 'metro') return zone.access[station] !== undefined ? 1 : 0.3;
   const s = content.scenario.stations.find((x) => x.id === station);
   if (!s || zone.county !== s.county) return 0;
   const t = zone.access[station];
@@ -61,6 +64,8 @@ const candidateOf = (content: Content, station: string): CandidateDef => {
   if (!c) throw new Error(`不是候選站：${station}`);
   return c;
 };
+/** 名稱後面的「站」：劇本 B 的候選是整條線，不加。 */
+export const su = (content: Content) => (content.scenario.kind === 'metro' ? '' : '站');
 const nameOf = (content: Content, station: string) => content.scenario.stations.find((s) => s.id === station)?.name ?? station;
 const countyOf = (content: Content, station: string) => content.scenario.stations.find((s) => s.id === station)?.county ?? '';
 
@@ -107,6 +112,7 @@ function commission(s: State, content: Content, pr: Project) {
 function applyDecision(s: State, content: Content, dec: Decision, d: Deltas): string | null {
   const p = content.params;
   if (dec.kind === 'shuttle') {
+    if (content.scenario.kind === 'metro') return '這個劇本沒有接駁';
     if (s.shuttles.includes(dec.county)) return '這個縣已經有接駁';
     s.shuttles.push(dec.county);
     d.budget -= p.shuttle_setup;
@@ -121,7 +127,7 @@ function applyDecision(s: State, content: Content, dec: Decision, d: Deltas): st
   const name = nameOf(content, pr.station);
   switch (dec.kind) {
     case 'announce': {
-      if (pr.phase !== 'idea' && pr.phase !== 'cancelled') return `${name}站已經在進行`;
+      if (pr.phase !== 'idea' && pr.phase !== 'cancelled') return `${name}${su(content)}已經在進行`;
       const first = pr.announced_turn === null;
       pr.phase = 'plan';
       pr.phase_left = p.dur_plan;
@@ -132,12 +138,12 @@ function applyDecision(s: State, content: Content, dec: Decision, d: Deltas): st
       d.stance = {};
       commission(s, content, pr);
       if (first) pulse(d, content, pr.station, p.pulse_announce);
-      else { d.trust -= p.reannounce_trust; log(s, `${name}站否決後又宣布，信任 −${p.reannounce_trust}`); }
-      log(s, `宣布設${name}站。顧問報告：成熟後每日 ${Math.round(pr.reported_demand)} 人進站、站體 ${pr.reported_cost.toFixed(2)} 億、自償率 ${(pr.reported_sl * 100).toFixed(0)}%`);
+      else { d.trust -= p.reannounce_trust; log(s, `${name}${su(content)}否決後又宣布，信任 −${p.reannounce_trust}`); }
+      log(s, `宣布設${name}${su(content)}。顧問報告：成熟後每日 ${Math.round(pr.reported_demand)} 人進站、站體 ${pr.reported_cost.toFixed(2)} 億、自償率 ${(pr.reported_sl * 100).toFixed(0)}%`);
       return null;
     }
     case 'veto': {
-      if (!['idea', 'plan', 'eia', 'approve'].includes(pr.phase)) return `${name}站已經開始徵收或施工，不能否決`;
+      if (!['idea', 'plan', 'eia', 'approve'].includes(pr.phase)) return `${name}${su(content)}已經開始徵收或施工，不能否決`;
       if (pr.announced_turn !== null && pr.phase !== 'idea') d.trust -= p.reannounce_trust;
       pr.phase = 'cancelled';
       pr.vetoes += 1;
@@ -147,7 +153,7 @@ function applyDecision(s: State, content: Content, dec: Decision, d: Deltas): st
         s.expect[z.id] *= p.expect_decay; // 反覆否決不會一直扣一樣多
       }
       shiftStances(d, content, county, STANCE_ON_VETO);
-      log(s, `宣布不設${name}站`);
+      log(s, `宣布不設${name}${su(content)}`);
       return null;
     }
     case 'consult': {
@@ -165,7 +171,7 @@ function applyDecision(s: State, content: Content, dec: Decision, d: Deltas): st
         const alone = stationAlone(content, pr.station);
         pr.reported_sl = selfLiquidation(c, alone.new_riders, e, pr.reported_cost, p).reported_sl;
       }
-      log(s, `第二家顧問：${name}站成熟後每日 ${Math.round(pr.reported_demand)} 人、站體 ${pr.reported_cost.toFixed(2)} 億、自償率 ${(pr.reported_sl * 100).toFixed(0)}%，多花 1 季`);
+      log(s, `第二家顧問：${name}${su(content)}成熟後每日 ${Math.round(pr.reported_demand)} 人、站體 ${pr.reported_cost.toFixed(2)} 億、自償率 ${(pr.reported_sl * 100).toFixed(0)}%，多花 1 季`);
       return null;
     }
     case 'override': {
@@ -174,7 +180,7 @@ function applyDecision(s: State, content: Content, dec: Decision, d: Deltas): st
       pr.overridden = true;
       d.trust -= p.trust_ignore;
       for (const g of groupIds(content, 'finance')) d.stance[g] = (d.stance[g] ?? 0) - 40;
-      log(s, `政治拍板：${name}站不管自償率，照樣核定。信任 −${p.trust_ignore}`);
+      log(s, `政治拍板：${name}${su(content)}不管自償率，照樣核定。信任 −${p.trust_ignore}`);
       return null;
     }
     case 'promise': {
@@ -182,13 +188,13 @@ function applyDecision(s: State, content: Content, dec: Decision, d: Deltas): st
       if (dec.turn <= s.turn) return '承諾的回合要在之後';
       pr.promise = dec.turn;
       pr.promise_done = false;
-      log(s, `公開承諾${name}站在 ${quarterLabel(content, dec.turn)} 前動工`);
+      log(s, `公開承諾${name}${su(content)}在 ${quarterLabel(content, dec.turn)} 前動工`);
       return null;
     }
     case 'acquire': {
       if (!['plan', 'eia', 'approve'].includes(pr.phase)) return '徵收方式要在徵收開始前決定';
       pr.k = dec.k;
-      log(s, `${name}站徵收方式：補償 ${dec.k} 倍${dec.k === 1 ? '（強制徵收）' : ''}`);
+      log(s, `${name}${su(content)}徵收方式：補償 ${dec.k} 倍${dec.k === 1 ? '（強制徵收）' : ''}`);
       return null;
     }
     case 'event': {
@@ -199,13 +205,43 @@ function applyDecision(s: State, content: Content, dec: Decision, d: Deltas): st
       if (!ev || !choice) return '沒有這個選項';
       s.pending.splice(i, 1);
       applyEffects(content, pr, choice.effects, d);
-      log(s, `${ev.title}（${name}站）：${choice.text}`);
+      log(s, `${ev.title}（${name}${su(content)}）：${choice.text}`);
+      return null;
+    }
+    case 'form': {
+      if (content.scenario.kind !== 'metro') return '這個劇本沒有構造可以選';
+      if (!['plan', 'eia', 'approve'].includes(pr.phase)) return '構造要在徵收開始前決定';
+      if (pr.form === dec.form) return null;
+      pr.form = dec.form;
+      if (dec.form === 'elevated') {
+        for (const g of groupIds(content, 'env')) d.stance[g] = (d.stance[g] ?? 0) - p.form_elev_env;
+        for (const g of groupIds(content, 'expropriated')) d.stance[g] = (d.stance[g] ?? 0) - p.form_elev_env;
+        pulse(d, content, pr.station, -p.form_elev_support);
+      }
+      if (dec.form === 'underground') pr.risks.settlement = clamp(pr.risks.settlement + p.form_under_settle, 0, 0.5);
+      const f = formTerms(dec.form, p);
+      log(s, `${name}：構造改為${FORM_NAME[dec.form]}，經費 ×${f.cost}、施工 ${f.build_q >= 0 ? '+' : ''}${f.build_q} 季`);
+      return null;
+    }
+    case 'bot': {
+      if (content.scenario.kind !== 'metro') return '這個劇本沒有 BOT';
+      if (!['plan', 'eia', 'approve'].includes(pr.phase)) return 'BOT 要在徵收開始前決定';
+      if (pr.bot === dec.bot) return null;
+      if (pr.phase === 'approve') pr.phase_left += dec.bot ? p.bot_tender : -Math.min(p.bot_tender, pr.phase_left - 1);
+      pr.bot = dec.bot;
+      log(s, dec.bot ? `${name}改採 BOT：政府只出 ${(p.bot_gov_share * 100).toFixed(0)}% 的建設經費，招商要 ${p.bot_tender} 季` : `${name}改由政府自辦`);
+      return null;
+    }
+    case 'priority': {
+      if (content.scenario.kind !== 'metro') return '這個劇本沒有先後順序';
+      s.priority = pr.station;
+      log(s, `兩條線同時施工時，優先${name}`);
       return null;
     }
     case 'pause': {
       if (!ACTIVE.includes(pr.phase)) return '只有進行中的案子能暫緩';
       pr.paused_turn = s.turn;
-      log(s, `${name}站本季暫緩`);
+      log(s, `${name}${su(content)}本季暫緩`);
       return null;
     }
   }
@@ -272,7 +308,7 @@ export function step(prev: State, content: Content, decisions: readonly Decision
       const def = content.events.find((e) => e.id === ev.id)!;
       s.pending.splice(s.pending.indexOf(ev), 1);
       applyEffects(content, pr, def.choices[0].effects, d);
-      log(s, `${def.title}（${nameOf(content, ev.station)}站）沒有回覆，照預設：${def.choices[0].text}`);
+      log(s, `${def.title}（${nameOf(content, ev.station)}${su(content)}）沒有回覆，照預設：${def.choices[0].text}`);
     }
   }
 
@@ -295,14 +331,18 @@ export function step(prev: State, content: Content, decisions: readonly Decision
       .reduce((x, g) => x + g.influence, 0);
     let stall = p.stall_base * (1 + opp) * (1 + (p.trust0 - s.trust) / 40);
     if (pr.phase === 'build') stall += pr.risks.settlement;
+    // 劇本 B：兩條線同時施工，經費與人力分散，沒有優先的那條更容易卡住
+    if (pr.phase === 'build' && p.concurrent_stall > 0 && s.projects.filter((x) => x.phase === 'build').length > 1) {
+      stall += s.priority === null ? p.concurrent_stall / 2 : s.priority === pr.station ? 0 : p.concurrent_stall;
+    }
     const stalled = paused || chance(s.seed, s.turn, `stall:${pr.station}`, clamp(stall, 0, 0.9));
     if (stalled) {
       pr.delays += 1;
       for (const z of sc.zones) { const r = relevance(z, pr.station, content); if (r) d.zone[z.id] = (d.zone[z.id] ?? 0) - p.delay_disappoint * r; }
-      if (!paused) log(s, `${name}站${phaseName(pr.phase)}卡住，延 1 季`);
+      if (!paused) log(s, `${name}${su(content)}${phaseName(pr.phase)}卡住，延 1 季`);
       continue;
     }
-    const spend = phaseSpend(pr.phase, c, pr.k, !pr.land_paid, p);
+    const spend = phaseSpend(pr.phase, c, pr.k, !pr.land_paid, p, pr);
     if (pr.phase === 'acquire') pr.land_paid = true;
     d.budget -= spend;
     pr.spent += spend;
@@ -312,7 +352,7 @@ export function step(prev: State, content: Content, decisions: readonly Decision
       if (chance(s.seed, s.turn, `protest:${pr.station}`, t.protest)) {
         for (const z of sc.zones) if (relevance(z, pr.station, content) === 1) d.zone[z.id] = (d.zone[z.id] ?? 0) - p.protest_effect;
         d.trust -= p.protest_trust;
-        log(s, `${name}站被徵收戶抗爭`);
+        log(s, `${name}${su(content)}被徵收戶抗爭`);
       }
     }
     if (pr.phase === 'build') for (const z of sc.zones) if (relevance(z, pr.station, content) === 1) d.zone[z.id] = (d.zone[z.id] ?? 0) - p.build_nuisance;
@@ -326,7 +366,7 @@ export function step(prev: State, content: Content, decisions: readonly Decision
       pr.promise_done = true;
       d.trust -= p.promise_broken_trust;
       pulse(d, content, pr.station, -p.promise_kept);
-      log(s, `${nameOf(content, pr.station)}站沒有如期動工，承諾跳票`);
+      log(s, `${nameOf(content, pr.station)}${su(content)}沒有如期動工，承諾跳票`);
     }
   }
   // 接駁通車
@@ -354,7 +394,7 @@ export function step(prev: State, content: Content, decisions: readonly Decision
     const ev = pool.find((x) => (r -= x.weight) < 0) ?? pool[pool.length - 1];
     pr.seen.push(ev.id);
     s.pending.push({ id: ev.id, station: pr.station, turn: s.turn });
-    log(s, `事件：${ev.title}（${nameOf(content, pr.station)}站），下回合要決定`);
+    log(s, `事件：${ev.title}（${nameOf(content, pr.station)}${su(content)}），下回合要決定`);
   }
   for (const g of sc.groups) {
     const st = s.stance[g.id];
@@ -372,13 +412,26 @@ export function step(prev: State, content: Content, decisions: readonly Decision
       log(s, `${g.name}刪預算 ${p.rep_cut} 億`);
     } else if (g.kind === 'env') {
       const pr = s.projects.find((x) => x.phase === 'eia' && !x.env_done);
-      if (pr) { pr.env_done = true; pr.phase_left += p.env_delay; pr.delays += p.env_delay; log(s, `${g.name}要求${nameOf(content, pr.station)}站補件，環評延長`); }
+      if (pr) { pr.env_done = true; pr.phase_left += p.env_delay; pr.delays += p.env_delay; log(s, `${g.name}要求${nameOf(content, pr.station)}${su(content)}補件，環評延長`); }
     }
   }
 
   // 4. 建設的持續支出（接駁）
   d.budget -= s.shuttles.length * p.shuttle_q;
   s.other_spent += s.shuttles.length * p.shuttle_q;
+  // 劇本 B：BOT 的線通車後，運量不到報告的 bot_floor，民間每年要求補貼
+  if (content.scenario.kind === 'metro') {
+    const rid = ridership(s, content).entries;
+    for (const pr of s.projects) {
+      if (!pr.bot || pr.phase !== 'open' || (s.turn - pr.open_turn!) % 4 !== 0 || s.turn === pr.open_turn) continue;
+      if (rid[pr.station] < p.bot_floor * pr.reported_demand) {
+        const x = p.bot_subsidy * (1 - rid[pr.station] / (p.bot_floor * pr.reported_demand));
+        d.budget -= x;
+        pr.spent += x;
+        log(s, `${nameOf(content, pr.station)}運量只有報告的 ${((rid[pr.station] / pr.reported_demand) * 100).toFixed(0)}%，BOT 公司要求補貼 ${x.toFixed(1)} 億`);
+      }
+    }
+  }
 
   // 5. 運量與財務：不存進狀態，需要時由 ridership() 算。
   s.budget += d.budget;
@@ -415,40 +468,42 @@ function advance(s: State, content: Content, pr: Project, d: Deltas) {
   if (pr.phase === 'approve' && !pr.overridden && pr.reported_sl < p.sl_threshold) {
     pr.returned = true;
     pr.phase_left = 1;
-    log(s, `財政機關以自償率 ${(pr.reported_sl * 100).toFixed(0)}% 低於門檻 ${(p.sl_threshold * 100).toFixed(0)}% 退回${name}站。可以請第二家顧問、政治拍板，或不設站`);
+    log(s, `財政機關以自償率 ${(pr.reported_sl * 100).toFixed(0)}% 低於門檻 ${(p.sl_threshold * 100).toFixed(0)}% 退回${name}${su(content)}。可以請第二家顧問、政治拍板，或不設站`);
     return;
   }
   const next = NEXT[pr.phase]!;
   pr.phase = next;
-  pr.phase_left = phaseQuarters(next, p, pr.k);
+  pr.phase_left = phaseQuarters(next, p, pr.k, pr);
   if (next === 'acquire') {
     pulse(d, content, pr.station, p.pulse_approve);
     if (pr.k === null) pr.k = 1.2;
     const delta = pr.k === 1 ? -50 : pr.k >= 1.4 ? 0 : -15;
     for (const g of groupIds(content, 'expropriated')) d.stance[g] = (d.stance[g] ?? 0) + delta;
     if (pr.k === 1) { d.trust -= p.trust_force; pr.risks.lawsuit = p.lawsuit_risk; }
-    log(s, `${name}站核定，開始徵收`);
+    log(s, `${name}${su(content)}核定，開始徵收`);
   } else if (next === 'build') {
     pulse(d, content, pr.station, p.pulse_break);
     if (pr.promise !== null && !pr.promise_done) {
       pr.promise_done = true;
-      if (s.turn <= pr.promise) { pulse(d, content, pr.station, p.promise_kept); d.trust += p.promise_trust; log(s, `${name}站如期動工，承諾兌現`); }
+      if (s.turn <= pr.promise) { pulse(d, content, pr.station, p.promise_kept); d.trust += p.promise_trust; log(s, `${name}${su(content)}如期動工，承諾兌現`); }
     }
     if (pr.risks.lawsuit && chance(s.seed, s.turn, `lawsuit:${pr.station}`, pr.risks.lawsuit)) {
       const q = 1 + Math.floor(uniform(s.seed, s.turn, `lawsuit-q:${pr.station}`) * 3);
       pr.phase_left += q;
       pr.delays += q;
-      log(s, `${name}站被徵收戶提起訴訟，施工延 ${q} 季`);
+      log(s, `${name}${su(content)}被徵收戶提起訴訟，施工延 ${q} 季`);
     }
-    log(s, `${name}站動工`);
+    log(s, `${name}${su(content)}動工`);
   } else if (next === 'open') {
     pr.open_turn = s.turn;
     pulse(d, content, pr.station, p.pulse_open);
-    log(s, `${name}站通車`);
+    log(s, `${name}${su(content)}通車`);
   } else {
-    log(s, `${name}站進入${phaseName(next)}`);
+    log(s, `${name}${su(content)}進入${phaseName(next)}`);
   }
 }
+
+export const FORM_NAME: Record<Form, string> = { underground: '全地下', mixed: '市區地下、郊區高架', elevated: '全高架' };
 
 export function phaseName(phase: Phase): string {
   return { idea: '未決定', plan: '規劃', eia: '環評', approve: '核定', acquire: '徵收', build: '施工', trial: '試營運', open: '營運', cancelled: '不設站' }[phase];
