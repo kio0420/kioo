@@ -1,0 +1,471 @@
+{
+  "id": "A",
+  "title": "高鐵要不要加設三站",
+  "start": {
+    "year": 2010,
+    "quarter": 1
+  },
+  "turns": 80,
+  "first_election": 8,
+  "election_every": 16,
+  "note": "人口：苗栗 56 萬（F-300）、彰化 128 萬（F-294）、雲林 70 萬（F-297），各縣分兩區的比例、到站時間、其他運具時間與票價都是假設。北向票價有來源的站標在 basis；南向票價 = 台北到左營 1490（F-306）減北向，是假設。席次是假設，待補中選會來源。",
+  "zones": [
+    {
+      "id": "mli_n",
+      "name": "北苗栗",
+      "county": "苗栗",
+      "pop": 25.2,
+      "access": {
+        "hsinchu": 30,
+        "miaoli": 15,
+        "taichung": 60
+      },
+      "other": {
+        "north": {
+          "ivt": 90,
+          "fare": 220
+        },
+        "south": {
+          "ivt": 180,
+          "fare": 520
+        }
+      },
+      "expect": 0.5,
+      "seats": 1
+    },
+    {
+      "id": "mli_s",
+      "name": "南苗栗",
+      "county": "苗栗",
+      "pop": 30.8,
+      "access": {
+        "hsinchu": 50,
+        "miaoli": 15,
+        "taichung": 45
+      },
+      "other": {
+        "north": {
+          "ivt": 110,
+          "fare": 260
+        },
+        "south": {
+          "ivt": 165,
+          "fare": 500
+        }
+      },
+      "expect": 0.7,
+      "seats": 1
+    },
+    {
+      "id": "chw_n",
+      "name": "北彰化",
+      "county": "彰化",
+      "pop": 60.0,
+      "access": {
+        "taichung": 25,
+        "changhua": 40
+      },
+      "other": {
+        "north": {
+          "ivt": 150,
+          "fare": 375
+        },
+        "south": {
+          "ivt": 150,
+          "fare": 400
+        }
+      },
+      "expect": 0.4,
+      "seats": 2
+    },
+    {
+      "id": "chw_s",
+      "name": "南彰化",
+      "county": "彰化",
+      "pop": 68.0,
+      "access": {
+        "taichung": 35,
+        "changhua": 15,
+        "yunlin": 35
+      },
+      "other": {
+        "north": {
+          "ivt": 165,
+          "fare": 375
+        },
+        "south": {
+          "ivt": 135,
+          "fare": 400
+        }
+      },
+      "expect": 0.7,
+      "seats": 2
+    },
+    {
+      "id": "yl_n",
+      "name": "北雲林",
+      "county": "雲林",
+      "pop": 38.5,
+      "access": {
+        "taichung": 60,
+        "changhua": 35,
+        "yunlin": 15,
+        "chiayi": 35
+      },
+      "other": {
+        "north": {
+          "ivt": 190,
+          "fare": 480
+        },
+        "south": {
+          "ivt": 110,
+          "fare": 300
+        }
+      },
+      "expect": 0.7,
+      "seats": 1
+    },
+    {
+      "id": "yl_s",
+      "name": "南雲林",
+      "county": "雲林",
+      "pop": 31.5,
+      "access": {
+        "yunlin": 30,
+        "chiayi": 30
+      },
+      "other": {
+        "north": {
+          "ivt": 205,
+          "fare": 500
+        },
+        "south": {
+          "ivt": 100,
+          "fare": 280
+        }
+      },
+      "expect": 0.5,
+      "seats": 1
+    }
+  ],
+  "voters": [
+    {
+      "id": "tc",
+      "name": "台中市",
+      "county": "台中",
+      "seats": 8
+    }
+  ],
+  "stations": [
+    {
+      "id": "hsinchu",
+      "name": "新竹",
+      "county": "新竹",
+      "existing": true,
+      "wait": 12,
+      "ivt": {
+        "north": 35,
+        "south": 75
+      },
+      "fare": {
+        "north": 290,
+        "south": 1200
+      },
+      "basis": {
+        "fare": "assumption",
+        "fare_refs": [],
+        "ivt": "assumption",
+        "wait": "assumption"
+      }
+    },
+    {
+      "id": "miaoli",
+      "name": "苗栗",
+      "county": "苗栗",
+      "existing": false,
+      "wait": 30,
+      "ivt": {
+        "north": 45,
+        "south": 65
+      },
+      "fare": {
+        "north": 430,
+        "south": 1060
+      },
+      "basis": {
+        "fare": "source",
+        "fare_refs": [
+          "F-303",
+          "F-306"
+        ],
+        "ivt": "assumption",
+        "wait": "F-261、F-262：約每小時每方向 1 班；等車取班距的一半，假設"
+      }
+    },
+    {
+      "id": "taichung",
+      "name": "台中",
+      "county": "台中",
+      "existing": true,
+      "wait": 10,
+      "ivt": {
+        "north": 60,
+        "south": 50
+      },
+      "fare": {
+        "north": 700,
+        "south": 790
+      },
+      "basis": {
+        "fare": "assumption",
+        "fare_refs": [],
+        "ivt": "assumption",
+        "wait": "assumption"
+      }
+    },
+    {
+      "id": "changhua",
+      "name": "彰化",
+      "county": "彰化",
+      "existing": false,
+      "wait": 30,
+      "ivt": {
+        "north": 70,
+        "south": 40
+      },
+      "fare": {
+        "north": 820,
+        "south": 670
+      },
+      "basis": {
+        "fare": "source",
+        "fare_refs": [
+          "F-304",
+          "F-306"
+        ],
+        "ivt": "assumption",
+        "wait": "F-261、F-262：約每小時每方向 1 班；等車取班距的一半，假設"
+      }
+    },
+    {
+      "id": "yunlin",
+      "name": "雲林",
+      "county": "雲林",
+      "existing": false,
+      "wait": 30,
+      "ivt": {
+        "north": 80,
+        "south": 30
+      },
+      "fare": {
+        "north": 930,
+        "south": 560
+      },
+      "basis": {
+        "fare": "source",
+        "fare_refs": [
+          "F-305",
+          "F-306"
+        ],
+        "ivt": "assumption",
+        "wait": "F-261、F-262：約每小時每方向 1 班；等車取班距的一半，假設"
+      }
+    },
+    {
+      "id": "chiayi",
+      "name": "嘉義",
+      "county": "嘉義",
+      "existing": true,
+      "wait": 12,
+      "ivt": {
+        "north": 90,
+        "south": 20
+      },
+      "fare": {
+        "north": 1080,
+        "south": 410
+      },
+      "basis": {
+        "fare": "assumption",
+        "fare_refs": [],
+        "ivt": "assumption",
+        "wait": "assumption"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "station": "miaoli",
+      "true_cost": 15.51,
+      "cost_refs": [
+        "F-217"
+      ],
+      "land": 2.4,
+      "owners": 80,
+      "subsidence_risk": 0.2,
+      "area_rev_report": 4.0,
+      "stops_per_day": 64,
+      "basis": {
+        "land": "assumption",
+        "owners": "assumption",
+        "subsidence_risk": "assumption",
+        "area_rev_report": "assumption",
+        "stops_per_day": "source F-259（彰化）；苗栗、雲林沿用彰化，假設"
+      }
+    },
+    {
+      "station": "changhua",
+      "true_cost": 15.96,
+      "cost_refs": [
+        "F-215",
+        "F-216"
+      ],
+      "land": 2.4,
+      "owners": 80,
+      "subsidence_risk": 0.65,
+      "area_rev_report": 4.0,
+      "stops_per_day": 64,
+      "basis": {
+        "land": "assumption",
+        "owners": "assumption",
+        "subsidence_risk": "assumption",
+        "area_rev_report": "assumption",
+        "stops_per_day": "source F-259（彰化）；苗栗、雲林沿用彰化，假設"
+      }
+    },
+    {
+      "station": "yunlin",
+      "true_cost": 15.88,
+      "cost_refs": [
+        "F-218",
+        "F-219"
+      ],
+      "land": 2.4,
+      "owners": 80,
+      "subsidence_risk": 0.8,
+      "area_rev_report": 4.0,
+      "stops_per_day": 64,
+      "basis": {
+        "land": "assumption",
+        "owners": "assumption",
+        "subsidence_risk": "assumption",
+        "area_rev_report": "assumption",
+        "stops_per_day": "source F-259（彰化）；苗栗、雲林沿用彰化，假設"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "mayor_苗栗",
+      "kind": "mayor",
+      "county": "苗栗",
+      "name": "苗栗縣長",
+      "stance": 40,
+      "influence": 0.6
+    },
+    {
+      "id": "mayor_彰化",
+      "kind": "mayor",
+      "county": "彰化",
+      "name": "彰化縣長",
+      "stance": 40,
+      "influence": 0.6
+    },
+    {
+      "id": "mayor_雲林",
+      "kind": "mayor",
+      "county": "雲林",
+      "name": "雲林縣長",
+      "stance": 40,
+      "influence": 0.6
+    },
+    {
+      "id": "rep",
+      "kind": "rep",
+      "name": "地方民意代表",
+      "stance": 20,
+      "influence": 0.5
+    },
+    {
+      "id": "landowner",
+      "kind": "landowner",
+      "name": "站區地主與開發商",
+      "stance": 30,
+      "influence": 0.4
+    },
+    {
+      "id": "expropriated",
+      "kind": "expropriated",
+      "name": "被徵收戶",
+      "stance": 0,
+      "influence": 0.3
+    },
+    {
+      "id": "env",
+      "kind": "env",
+      "name": "環保團體",
+      "stance": 0,
+      "influence": 0.4
+    },
+    {
+      "id": "finance",
+      "kind": "finance",
+      "name": "財政機關",
+      "stance": -10,
+      "influence": 0.5
+    },
+    {
+      "id": "commuter",
+      "kind": "commuter",
+      "name": "通勤者",
+      "stance": -5,
+      "influence": 0.2
+    }
+  ],
+  "real": {
+    "built": [
+      "miaoli",
+      "changhua",
+      "yunlin"
+    ],
+    "open": {
+      "year": 2015,
+      "quarter": 4
+    },
+    "open_refs": [
+      "F-245"
+    ],
+    "entries": {
+      "miaoli": {
+        "2015-12": "F-003",
+        "2016": "F-007",
+        "2017": "F-011",
+        "2018": "F-015",
+        "2019": "F-019",
+        "2023": "F-035",
+        "2024": "F-039",
+        "2025": "F-043"
+      },
+      "changhua": {
+        "2015-12": "F-047",
+        "2016": "F-051",
+        "2017": "F-055",
+        "2018": "F-059",
+        "2019": "F-063",
+        "2023": "F-079",
+        "2024": "F-083",
+        "2025": "F-087"
+      },
+      "yunlin": {
+        "2015-12": "F-091",
+        "2016": "F-095",
+        "2017": "F-099",
+        "2018": "F-103",
+        "2019": "F-107",
+        "2023": "F-123",
+        "2024": "F-127",
+        "2025": "F-131"
+      }
+    }
+  }
+}

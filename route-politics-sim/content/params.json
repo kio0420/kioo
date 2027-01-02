@@ -1,5 +1,5 @@
 {
-  "model_version": "0.2",
+  "model_version": "0.3",
   "status": "draft",
   "model_sources": [
     {
@@ -86,15 +86,20 @@
     {
       "id": "mu",
       "label": "高鐵巢的相似度參數（巢式 logit）",
-      "value": 0.5,
+      "value": 1.0,
       "range": [
         0.3,
         1.0
       ],
       "unit": "無",
-      "basis": "assumption",
-      "refs": [],
-      "note": "T08 用鄰站（台中站）變化校準；1 等於多項 logit"
+      "basis": "calibrated",
+      "refs": [
+        "F-170",
+        "F-172",
+        "F-200",
+        "F-202"
+      ],
+      "note": "T08 校準：落在上限 1，等於多項 logit，見 docs/CALIBRATION.md"
     },
     {
       "id": "acc_cost",
@@ -112,15 +117,23 @@
     {
       "id": "g",
       "label": "每人每日長途出發旅次",
-      "value": 0.006,
+      "value": 0.00785,
       "range": [
         0.003,
         0.012
       ],
       "unit": "次/人/日",
-      "basis": "assumption",
-      "refs": [],
-      "note": null
+      "basis": "calibrated",
+      "refs": [
+        "F-007",
+        "F-051",
+        "F-095",
+        "F-170",
+        "F-172",
+        "F-200",
+        "F-202"
+      ],
+      "note": "T08 校準：2016 年三站日均進站＋台中站短少，見 docs/CALIBRATION.md"
     },
     {
       "id": "split_n",
@@ -289,30 +302,33 @@
     {
       "id": "tau",
       "label": "運量爬升時間常數",
-      "value": 4,
+      "value": 2.67,
       "range": [
         2,
         8
       ],
       "unit": "季",
-      "basis": "assumption",
+      "basis": "calibrated",
       "refs": [
         "F-229"
       ],
-      "note": "T08 校準"
+      "note": "T08：不擬合，取「客源穩定約需 2 年」＝8 季達 95%"
     },
     {
       "id": "g_bg",
       "label": "背景成長",
-      "value": 0,
+      "value": 0.0528,
       "range": [
         0,
-        0.05
+        0.08
       ],
       "unit": "每年",
-      "basis": "assumption",
-      "refs": [],
-      "note": "T08 校準"
+      "basis": "calibrated",
+      "refs": [
+        "F-200",
+        "F-202"
+      ],
+      "note": "T08：全線 2014→2015 日均成長（通車前）"
     },
     {
       "id": "bias_base",
@@ -797,6 +813,527 @@
       "basis": "assumption",
       "refs": [],
       "note": "南彰化到站縮短 10 分鐘（假設）"
+    },
+    {
+      "id": "plan_share",
+      "label": "規劃支出占站體造價",
+      "value": 0.02,
+      "range": [
+        0.01,
+        0.05
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "eia_q",
+      "label": "環評每季支出",
+      "value": 0.05,
+      "range": [
+        0.02,
+        0.1
+      ],
+      "unit": "億元/季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "build_share",
+      "label": "施工支出占站體造價",
+      "value": 0.98,
+      "range": [
+        0.95,
+        0.99
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": "規劃 2% 以外都在施工期平均支出"
+    },
+    {
+      "id": "sl_threshold",
+      "label": "財政機關核定門檻（報告自償率）",
+      "value": 0.3,
+      "range": [
+        0.1,
+        0.5
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "gov_fare_share",
+      "label": "增量票收歸政府的比例（回饋金等）",
+      "value": 0.02,
+      "range": [
+        0.0,
+        0.1
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "avg_fare",
+      "label": "增量旅客平均票價",
+      "value": 800,
+      "range": [
+        500,
+        1100
+      ],
+      "unit": "元",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "discount",
+      "label": "折現率",
+      "value": 0.03,
+      "range": [
+        0.01,
+        0.06
+      ],
+      "unit": "每年",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "horizon",
+      "label": "自償率計算年限",
+      "value": 30,
+      "range": [
+        20,
+        40
+      ],
+      "unit": "年",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "build_nuisance",
+      "label": "施工不便",
+      "value": 0.5,
+      "range": [
+        0,
+        1.5
+      ],
+      "unit": "支持度點/季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "delay_disappoint",
+      "label": "延宕失望",
+      "value": 0.5,
+      "range": [
+        0,
+        1.5
+      ],
+      "unit": "支持度點/季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "promise_trust",
+      "label": "承諾兌現加信任",
+      "value": 3,
+      "range": [
+        1,
+        5
+      ],
+      "unit": "點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "promise_broken_trust",
+      "label": "承諾跳票扣信任",
+      "value": 4,
+      "range": [
+        2,
+        8
+      ],
+      "unit": "點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "reannounce_trust",
+      "label": "反覆宣布扣信任",
+      "value": 4,
+      "range": [
+        2,
+        8
+      ],
+      "unit": "點",
+      "basis": "assumption",
+      "refs": [],
+      "note": "同一站宣布後又否決、再宣布"
+    },
+    {
+      "id": "expect_decay",
+      "label": "否決後期待打折",
+      "value": 0.5,
+      "range": [
+        0.2,
+        0.8
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": "避免反覆否決一直扣分"
+    },
+    {
+      "id": "trust_revert",
+      "label": "信任每季回歸比例",
+      "value": 0.1,
+      "range": [
+        0.05,
+        0.2
+      ],
+      "unit": "每季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "group_revert",
+      "label": "團體立場每季回歸比例",
+      "value": 0.05,
+      "range": [
+        0.02,
+        0.1
+      ],
+      "unit": "每季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "bg_sigma",
+      "label": "全國背景每季漂移",
+      "value": 0.8,
+      "range": [
+        0.3,
+        1.5
+      ],
+      "unit": "百分點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "bg_min",
+      "label": "全國背景下限",
+      "value": 44,
+      "range": null,
+      "unit": "百分點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "bg_max",
+      "label": "全國背景上限",
+      "value": 56,
+      "range": null,
+      "unit": "百分點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "successor_delay",
+      "label": "落選後下一任把未動工案子延後",
+      "value": 2,
+      "range": [
+        0,
+        4
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "lawsuit_risk",
+      "label": "強制徵收後施工期訴訟機率",
+      "value": 0.25,
+      "range": [
+        0.1,
+        0.5
+      ],
+      "unit": "每案",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "protest_effect",
+      "label": "抗爭新聞扣支持",
+      "value": 2,
+      "range": [
+        1,
+        4
+      ],
+      "unit": "支持度點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "protest_trust",
+      "label": "抗爭新聞扣信任",
+      "value": 2,
+      "range": [
+        1,
+        4
+      ],
+      "unit": "點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "acq_mult_10",
+      "label": "k=1.0 衝擊倍數",
+      "value": 2.0,
+      "range": [
+        1.5,
+        3
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "acq_mult_12",
+      "label": "k=1.2 衝擊倍數",
+      "value": 1.0,
+      "range": null,
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": "基準"
+    },
+    {
+      "id": "acq_mult_14",
+      "label": "k=1.4 衝擊倍數",
+      "value": 0.5,
+      "range": [
+        0.2,
+        0.8
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "protest_10",
+      "label": "k=1.0 抗爭機率",
+      "value": 0.3,
+      "range": [
+        0.15,
+        0.5
+      ],
+      "unit": "每季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "protest_12",
+      "label": "k=1.2 抗爭機率",
+      "value": 0.1,
+      "range": [
+        0.05,
+        0.2
+      ],
+      "unit": "每季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "protest_14",
+      "label": "k=1.4 抗爭機率",
+      "value": 0.03,
+      "range": [
+        0.01,
+        0.08
+      ],
+      "unit": "每季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "consult2_cost",
+      "label": "第二家顧問費用",
+      "value": 0.3,
+      "range": [
+        0.1,
+        0.6
+      ],
+      "unit": "億元",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "consult2_sigma",
+      "label": "第二家顧問誤差",
+      "value": 0.15,
+      "range": [
+        0.05,
+        0.3
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "mayor_press",
+      "label": "地方首長施壓扣支持",
+      "value": 2,
+      "range": [
+        1,
+        4
+      ],
+      "unit": "支持度點",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "rep_cut",
+      "label": "民代刪預算",
+      "value": 0.5,
+      "range": [
+        0.2,
+        1.0
+      ],
+      "unit": "億元",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "env_delay",
+      "label": "環保團體讓環評延長",
+      "value": 1,
+      "range": [
+        1,
+        2
+      ],
+      "unit": "季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "vot",
+      "label": "時間價值（換算損失用）",
+      "value": 400,
+      "range": [
+        200,
+        700
+      ],
+      "unit": "元/小時",
+      "basis": "assumption",
+      "refs": [],
+      "note": "等於 a/b × 60"
+    },
+    {
+      "id": "shuttle_cut",
+      "label": "接駁讓南側地區到既有站縮短",
+      "value": 10,
+      "range": [
+        5,
+        15
+      ],
+      "unit": "分鐘",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "bias_noise",
+      "label": "顧問偏誤的隨機部分（標準差）",
+      "value": 0.1,
+      "range": [
+        0,
+        0.3
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "event_rate",
+      "label": "每單位事件權重的每季觸發機率",
+      "value": 0.1,
+      "range": [
+        0.03,
+        0.2
+      ],
+      "unit": "每季",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
+    },
+    {
+      "id": "max_decisions",
+      "label": "每回合最多決定數",
+      "value": 4,
+      "range": null,
+      "unit": "個",
+      "basis": "assumption",
+      "refs": [],
+      "note": "規格第 10 節：每回合只給 2 到 4 個重要決定"
+    },
+    {
+      "id": "exact_ridership",
+      "label": "結算顯示精確運量（1）或只顯示方向（0）",
+      "value": 0,
+      "range": [
+        0,
+        1
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": "T08：檢驗年份誤差超過 25%，依規格第 9.4 節只顯示方向"
+    },
+    {
+      "id": "direction_band",
+      "label": "只顯示方向時，算「差不多」的範圍",
+      "value": 0.1,
+      "range": [
+        0.05,
+        0.3
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": null
     }
   ]
 }
