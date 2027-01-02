@@ -1,0 +1,317 @@
+{
+  "schema_version": "0.1",
+  "sources": [
+    {
+      "source_id": "S-FB-001",
+      "title": "P-51D-15NA (AAF No. 44-15342) Performance Test, Wright Field",
+      "url": "https://www.wwiiaircraftperformance.org/mustang/p51d-15342.html",
+      "accessed_date": "2027-01-02",
+      "origin_type": "own_flight_test",
+      "testing_agency": "USAAF Wright Field Technical Data Laboratory",
+      "location_note": "Clean configuration with wing bomb racks; Maximum speed at critical altitudes table"
+    },
+    {
+      "source_id": "S-FB-002",
+      "title": "P-51D Performance Summary (NA-46-130, NACA standard atmosphere)",
+      "url": "https://www.wwiiaircraftperformance.org/mustang/p-51d-na-46-130.html",
+      "accessed_date": "2027-01-02",
+      "origin_type": "official_summary",
+      "testing_agency": "North American Aviation / USAAF",
+      "location_note": "Performance table at 9,611 lb gross weight, 180 gal fuel"
+    },
+    {
+      "source_id": "S-FB-003",
+      "title": "Me 109 G-6 (W.Nr. 16476) Flight Test Report, Messerschmitt AG Augsburg",
+      "url": "https://www.wwiiaircraftperformance.org/me109/me109g-16476.html",
+      "accessed_date": "2027-01-02",
+      "origin_type": "own_flight_test",
+      "testing_agency": "Messerschmitt AG Augsburg",
+      "location_note": "Level speed with combat power (1.3 ata, 2600 rpm) & Climb performance p. 6"
+    },
+    {
+      "source_id": "S-FB-004",
+      "title": "Spitfire IX JL.165 (Merlin 66) Trials at +25 lb/sq.in. boost, A&AEE Boscombe Down",
+      "url": "https://www.wwiiaircraftperformance.org/jl165.html",
+      "accessed_date": "2027-01-02",
+      "origin_type": "own_flight_test",
+      "testing_agency": "RAF A&AEE Boscombe Down (CTO/AS.56/80, 1 Feb 1944)",
+      "location_note": "Section 3–4 climb rates & take-off weight 7,400 lb"
+    },
+    {
+      "source_id": "S-FB-005",
+      "title": "150 Grade Aviation Fuel — Into Service with the RAF comparison table",
+      "url": "https://www.wwiiaircraftperformance.org/150grade/150-grade-fuel.html",
+      "accessed_date": "2027-01-02",
+      "origin_type": "official_summary",
+      "testing_agency": "RAF Air Ministry / A&AEE Boscombe Down",
+      "location_note": "Into Service with the Royal Air Force: 130 Grade vs 150 Grade table"
+    },
+    {
+      "source_id": "S-FB-006",
+      "title": "Hurricane Mk I Performance Trials",
+      "url": "https://www.wwiiaircraftperformance.org/hurricane/hurricane-I.html",
+      "accessed_date": "2027-01-02",
+      "origin_type": "own_flight_test",
+      "testing_agency": "RAF A&AEE",
+      "location_note": "Level speed table at 6,363 lb weight & full-throttle climb table"
+    },
+    {
+      "source_id": "S-FB-007",
+      "title": "Fw 190 A-5 Performance (GL/C-E2 & Flugzeug-Handbuch Dec 1943)",
+      "url": "https://www.wwiiaircraftperformance.org/fw190/fw190a5.html",
+      "accessed_date": "2027-01-02",
+      "origin_type": "manufacturer_guarantee",
+      "testing_agency": "Focke-Wulf / RLM GL/C-E2",
+      "location_note": "Zusammenstellung der wichtigsten Flugleistungen & Flugzeug-Entwicklungs-Blatt 1.11.44"
+    },
+    {
+      "source_id": "S-FB-008",
+      "title": "Fw 190 A-3 Captured Test Report No. 234 (5 Aug 1942)",
+      "url": "https://www.wwiiaircraftperformance.org/fw190/fw-190-rep234.pdf",
+      "accessed_date": "2027-01-02",
+      "origin_type": "captured_test",
+      "testing_agency": "RAF / RAE Farnborough (captured Fw 190 A-3)",
+      "location_note": "Weight 8,580 lb, wing area 203 sq.ft., BMW 801D de-rated boost"
+    },
+    {
+      "source_id": "S-FB-009",
+      "title": "F4U Corsair Performance Trials (NAS Patuxent River)",
+      "url": "https://www.wwiiaircraftperformance.org/f4u/f4u.html",
+      "accessed_date": "2027-01-02",
+      "origin_type": "own_flight_test",
+      "testing_agency": "U.S. Naval Air Station Patuxent River",
+      "location_note": "Fighter (Normal) vs Fighter Overload tables & F3A-1 No. 04691 report"
+    }
+  ],
+  "aircraft": [
+    {
+      "id": "p-51d-15na",
+      "name": "P-51D-15NA Mustang",
+      "nation": "USA",
+      "year": 1944,
+      "role_split": "calibration",
+      "engine_name": "Packard V-1650-7 (Merlin)",
+      "wing_area_m2": 21.67,
+      "records": [
+        {
+          "record_id": "R-FB-001",
+          "source_id": "S-FB-001",
+          "testing_agency": "USAAF Wright Field Technical Data Laboratory",
+          "test_weight_kg": 4427.1,
+          "fuel_spec": "100/130 grade aviation fuel (67\" Hg WEP)",
+          "fuel_load_note": "Take-off gross weight 9,760 lb; clean with wing bomb racks",
+          "power_setting": "WEP 3000 RPM, 67\" Hg",
+          "speed_points": [
+            { "altitude_m": 7924.8, "speed_kmh": 711.3, "original_text": "442 MPH at 26,000 ft (WEP 3000 RPM, 67\" Hg)" }
+          ],
+          "climb_points": [],
+          "service_ceiling_m": null,
+          "conflicts_with": ["R-FB-002"],
+          "notes": "實機試飛（AAF 44-15342，含翼下炸彈架）；與廠方計算表 R-FB-002 的臨界高度與重量條件略有不同。"
+        },
+        {
+          "record_id": "R-FB-002",
+          "source_id": "S-FB-002",
+          "testing_agency": "North American Aviation / USAAF",
+          "test_weight_kg": 4359.5,
+          "fuel_spec": "100/130 grade aviation fuel (67\" Hg WEP)",
+          "fuel_load_note": "9,611 lb gross weight with 180 US gal internal fuel",
+          "power_setting": "WEP 3000 RPM, 67\" Hg",
+          "speed_points": [
+            { "altitude_m": 3444.2, "speed_kmh": 666.3, "original_text": "414 MPH at 11,300 ft (Low Blower ACA)" },
+            { "altitude_m": 7467.6, "speed_kmh": 708.1, "original_text": "440 MPH at 24,500 ft (High Blower ACA)" }
+          ],
+          "climb_points": [
+            { "altitude_m": 0, "climb_rate_ms": 17.32, "original_text": "3,410 ft/min at Sea Level (WEP)" },
+            { "altitude_m": 2286.0, "climb_rate_ms": 17.83, "original_text": "3,510 ft/min at 7,500 ft (WEP)" },
+            { "altitude_m": 6461.8, "climb_rate_ms": 13.61, "original_text": "2,680 ft/min at 21,200 ft (WEP)" }
+          ],
+          "service_ceiling_m": 11247.1,
+          "conflicts_with": ["R-FB-001"],
+          "notes": "NA-46-130 標準大氣計算表（9,611 lb，翼負荷 41.2 lb/ft² 推算機翼面積 233.3 ft² ≈ 21.67 m²）。"
+        }
+      ]
+    },
+    {
+      "id": "bf-109g-6",
+      "name": "Bf 109 G-6",
+      "nation": "Germany",
+      "year": 1943,
+      "role_split": "calibration",
+      "engine_name": "Daimler-Benz DB 605 A",
+      "wing_area_m2": null,
+      "records": [
+        {
+          "record_id": "R-FB-003",
+          "source_id": "S-FB-003",
+          "testing_agency": "Messerschmitt AG Augsburg",
+          "test_weight_kg": 3260.0,
+          "fuel_spec": "B4 / German combat rating 1.3 ata",
+          "fuel_load_note": "Take-off weight 7,187 lb (3,260 kg) for climb; fully equipped with sand filter",
+          "power_setting": "Combat power 2600 RPM, 1.3 ata",
+          "speed_points": [
+            { "altitude_m": 0, "speed_kmh": 490.8, "original_text": "304 to 306 mph (midpoint 305 mph) at 0 ft, fully equipped" },
+            { "altitude_m": 6420.0, "speed_kmh": 609.9, "original_text": "379 mph at 21,063 ft full throttle height, fully equipped" }
+          ],
+          "climb_points": [],
+          "service_ceiling_m": 11130.1,
+          "conflicts_with": [],
+          "notes": "未裝翼砲、去防沙濾網並加輪艙蓋時，海平面速度可增至 318 mph (511.8 km/h)。來源頁未列機翼面積與細部爬升率數字，依規則填 null。"
+        }
+      ]
+    },
+    {
+      "id": "spitfire-mk-ix",
+      "name": "Spitfire F.Mk.IX (Merlin 66)",
+      "nation": "UK",
+      "year": 1944,
+      "role_split": "calibration",
+      "engine_name": "Rolls-Royce Merlin 66",
+      "wing_area_m2": null,
+      "records": [
+        {
+          "record_id": "R-FB-004",
+          "source_id": "S-FB-004",
+          "testing_agency": "RAF A&AEE Boscombe Down",
+          "test_weight_kg": 3356.6,
+          "fuel_spec": "150 grade aviation fuel (+25 lb/sq.in. boost)",
+          "fuel_load_note": "Take-off weight 7,400 lb; Rotol 4-blade propeller; max fuel flow ~197 imp gal/h",
+          "power_setting": "+25 lb/sq.in. boost (combat climb / all-out)",
+          "speed_points": [
+            { "altitude_m": 0, "speed_kmh": 576.1, "original_text": "358 mph at +25 lb boost (150 grade fuel, from S-FB-005 RAF table)" }
+          ],
+          "climb_points": [
+            { "altitude_m": 152.4, "climb_rate_ms": 25.81, "original_text": "5,080 ft/min up to 500 ft in M.S. gear (radiator flaps open)" },
+            { "altitude_m": 3474.7, "climb_rate_ms": 22.02, "original_text": "4,335 ft/min at 11,400 ft in F.S. gear (radiator flaps open)" }
+          ],
+          "service_ceiling_m": null,
+          "conflicts_with": ["R-FB-005"],
+          "notes": "使用 150 辛烷值燃油加壓至 +25 lb/sq.in.，較標準 +18 lb/sq.in. 爬升率增加約 950 ft/min、極速增加約 23–30 mph。"
+        },
+        {
+          "record_id": "R-FB-005",
+          "source_id": "S-FB-005",
+          "testing_agency": "RAF Air Ministry / A&AEE Boscombe Down",
+          "test_weight_kg": null,
+          "fuel_spec": "100/130 grade aviation fuel (+18 lb/sq.in. boost)",
+          "fuel_load_note": "Standard service comparison baseline; fuel flow ~150 imp gal/h",
+          "power_setting": "+18 lb/sq.in. boost (standard 130 grade)",
+          "speed_points": [
+            { "altitude_m": 0, "speed_kmh": 539.1, "original_text": "335 mph on 130 Grade fuel (RAF comparison table)" }
+          ],
+          "climb_points": [],
+          "service_ceiling_m": null,
+          "conflicts_with": ["R-FB-004"],
+          "notes": "同一機型在 130 與 150 辛烷值燃油下低空極速相差 23 mph，示範 SPEC 第 2 節所述汽油辛烷值資料陷阱。"
+        }
+      ]
+    },
+    {
+      "id": "hurricane-mk-i",
+      "name": "Hawker Hurricane Mk I",
+      "nation": "UK",
+      "year": 1939,
+      "role_split": "calibration",
+      "engine_name": "Rolls-Royce Merlin II/III",
+      "wing_area_m2": null,
+      "records": [
+        {
+          "record_id": "R-FB-006",
+          "source_id": "S-FB-006",
+          "testing_agency": "RAF A&AEE",
+          "test_weight_kg": 2886.2,
+          "fuel_spec": "87/100 octane (see trial notes)",
+          "fuel_load_note": "Test weight 6,363 lb",
+          "power_setting": "Full throttle, 2960 RPM at 18,000 ft",
+          "speed_points": [
+            { "altitude_m": 3962.4, "speed_kmh": 491.7, "original_text": "305.5 mph TAS at 13,000 ft" },
+            { "altitude_m": 5334.0, "speed_kmh": 515.0, "original_text": "320 mph TAS at 17,500 ft (2965 RPM)" },
+            { "altitude_m": 5486.4, "speed_kmh": 514.3, "original_text": "319.6 mph TAS at 18,000 ft (2960 RPM)" },
+            { "altitude_m": 6096.0, "speed_kmh": 511.8, "original_text": "318 mph TAS at 20,000 ft (2935 RPM)" }
+          ],
+          "climb_points": [
+            { "altitude_m": 1524.0, "climb_rate_ms": 13.44, "original_text": "Time to 5,000 ft: 1.89 min (avg 2,646 ft/min)" },
+            { "altitude_m": 4572.0, "climb_rate_ms": 13.37, "original_text": "Time to 15,000 ft: 5.70 min (avg 2,632 ft/min)" }
+          ],
+          "service_ceiling_m": null,
+          "conflicts_with": [],
+          "notes": "早期 1939–1940 年型號基準；爬升率由原表爬升至 5,000 ft / 15,000 ft 時間換算平均爬升率。"
+        }
+      ]
+    },
+    {
+      "id": "fw-190a-5",
+      "name": "Focke-Wulf Fw 190 A-5 / A-3",
+      "nation": "Germany",
+      "year": 1943,
+      "role_split": "validation",
+      "engine_name": "BMW 801 D-2",
+      "wing_area_m2": 18.86,
+      "records": [
+        {
+          "record_id": "R-FB-007",
+          "source_id": "S-FB-007",
+          "testing_agency": "Focke-Wulf / RLM GL/C-E2",
+          "test_weight_kg": null,
+          "fuel_spec": "C3 aviation fuel (100 octane)",
+          "fuel_load_note": "Normaljäger standard fighter condition; exact test weight not tabulated on summary page",
+          "power_setting": "Combat power (BMW 801 D)",
+          "speed_points": [
+            { "altitude_m": 0, "speed_kmh": 565.0, "original_text": "565 km/h (351 mph) at 0 m (GL/C-E2 1.11.44)" },
+            { "altitude_m": 6300.0, "speed_kmh": 655.0, "original_text": "655 km/h (407 mph) at 6.3 km (GL/C-E2 1.11.44)" }
+          ],
+          "climb_points": [
+            { "altitude_m": 0, "climb_rate_ms": 16.8, "original_text": "16.8 m/s (3,290 ft/min) at 0 m (GL/C-E2 1.11.44)" }
+          ],
+          "service_ceiling_m": null,
+          "conflicts_with": ["R-FB-008"],
+          "notes": "德方官方手冊／開發表數字；同頁 1943/10 曲線記為海平面 15.0 m/s、0.9 km 15.3 m/s，留待 T05 檢驗。"
+        },
+        {
+          "record_id": "R-FB-008",
+          "source_id": "S-FB-008",
+          "testing_agency": "RAF / RAE Farnborough (captured Fw 190 A-3)",
+          "test_weight_kg": 3891.8,
+          "fuel_spec": "British 100 octane (engine de-rated to +4.5 lb/sq.in. boost)",
+          "fuel_load_note": "Corrected weight 8,580 lb; wing area 203 sq.ft. (18.86 m²)",
+          "power_setting": "De-rated 2450 RPM (approx. 1,560 BHP below 6 km)",
+          "speed_points": [],
+          "climb_points": [],
+          "service_ceiling_m": null,
+          "conflicts_with": ["R-FB-007"],
+          "notes": "英方擄獲測試報告（Report No. 234）：引擎被限壓降功，與德方保證值不可混用，保留作為來源類型對照。"
+        }
+      ]
+    },
+    {
+      "id": "f4u-1",
+      "name": "Vought F4U-1 / F3A-1 Corsair",
+      "nation": "USA",
+      "year": 1943,
+      "role_split": "validation",
+      "engine_name": "Pratt & Whitney R-2800-8 Double Wasp",
+      "wing_area_m2": null,
+      "records": [
+        {
+          "record_id": "R-FB-009",
+          "source_id": "S-FB-009",
+          "testing_agency": "U.S. Naval Air Station Patuxent River",
+          "test_weight_kg": null,
+          "fuel_spec": "100/130 grade aviation fuel",
+          "fuel_load_note": "Fighter (Normal) configuration; exact gross weight in lb not shown in excerpted table",
+          "power_setting": "Military / high speed rating",
+          "speed_points": [
+            { "altitude_m": 6096.0, "speed_kmh": 608.3, "original_text": "378 mph at 20,000 ft (Fighter Normal)" },
+            { "altitude_m": 7421.9, "speed_kmh": 624.4, "original_text": "388 mph at 24,350 ft ACA (Fighter Normal)" }
+          ],
+          "climb_points": [
+            { "altitude_m": 0, "climb_rate_ms": 14.68, "original_text": "2,890 ft/min initial rate of climb at sea level (Fighter Normal)" }
+          ],
+          "service_ceiling_m": 11033.8,
+          "conflicts_with": [],
+          "notes": "同表亦列 Fighter Overload：海平面爬升率降為 2,400 ft/min (12.19 m/s)、實用升限降為 33,350 ft (10,165 m)，清楚呈現加掛載重對爬升與升限的代價。"
+        }
+      ]
+    }
+  ]
+}

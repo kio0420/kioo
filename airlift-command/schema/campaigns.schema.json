@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "required": ["schema_version", "sources", "facts", "tables"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "title", "url", "accessed_date", "location_note"],
+        "additionalProperties": false,
+        "properties": {
+          "source_id": { "type": "string", "pattern": "^S-AC-[0-9]{3}$" },
+          "title": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "accessed_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "location_note": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "fact_id",
+          "campaign",
+          "topic",
+          "period",
+          "value",
+          "unit",
+          "metric_kg",
+          "scope",
+          "source_id",
+          "conflicts_with",
+          "notes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "fact_id": { "type": "string", "pattern": "^F-AC-[0-9]{3}$" },
+          "campaign": { "type": "string", "enum": ["hump", "berlin"] },
+          "topic": { "type": "string", "minLength": 1 },
+          "period": { "type": "string", "minLength": 1 },
+          "value": { "type": ["number", "null"] },
+          "unit": { "type": "string", "minLength": 1 },
+          "metric_kg": { "type": ["number", "null"] },
+          "scope": { "type": "string", "minLength": 1 },
+          "source_id": { "type": "string", "pattern": "^S-AC-[0-9]{3}$" },
+          "conflicts_with": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^F-AC-[0-9]{3}$" }
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["table_id", "title", "source_id", "unit", "declared_total", "items", "tolerance"],
+        "additionalProperties": false,
+        "properties": {
+          "table_id": { "type": "string", "pattern": "^T-AC-[0-9]{3}$" },
+          "title": { "type": "string", "minLength": 1 },
+          "source_id": { "type": "string", "pattern": "^S-AC-[0-9]{3}$" },
+          "unit": { "type": "string", "minLength": 1 },
+          "declared_total": { "type": "number" },
+          "tolerance": { "type": "number", "minimum": 0 },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["label", "value"],
+              "additionalProperties": false,
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "value": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

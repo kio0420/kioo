@@ -1,0 +1,116 @@
+{
+  "type": "object",
+  "required": ["schema_version", "sources", "aircraft"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "title", "url", "accessed_date", "origin_type", "testing_agency"],
+        "additionalProperties": false,
+        "properties": {
+          "source_id": { "type": "string", "pattern": "^S-FB-[0-9]{3}$" },
+          "title": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "accessed_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "origin_type": { "type": "string", "enum": ["own_flight_test", "manufacturer_guarantee", "captured_test", "official_summary"] },
+          "testing_agency": { "type": "string", "minLength": 1 },
+          "location_note": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "aircraft": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "nation",
+          "year",
+          "role_split",
+          "engine_name",
+          "wing_area_m2",
+          "records"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "nation": { "type": "string", "minLength": 1 },
+          "year": { "type": "integer", "minimum": 1936, "maximum": 1945 },
+          "role_split": { "type": "string", "enum": ["calibration", "validation"] },
+          "engine_name": { "type": "string", "minLength": 1 },
+          "wing_area_m2": { "type": ["number", "null"], "minimum": 1 },
+          "records": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "record_id",
+                "source_id",
+                "testing_agency",
+                "test_weight_kg",
+                "fuel_spec",
+                "fuel_load_note",
+                "power_setting",
+                "speed_points",
+                "climb_points",
+                "service_ceiling_m",
+                "conflicts_with",
+                "notes"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "record_id": { "type": "string", "pattern": "^R-FB-[0-9]{3}$" },
+                "source_id": { "type": "string", "pattern": "^S-FB-[0-9]{3}$" },
+                "testing_agency": { "type": "string", "minLength": 1 },
+                "test_weight_kg": { "type": ["number", "null"], "minimum": 500 },
+                "fuel_spec": { "type": ["string", "null"] },
+                "fuel_load_note": { "type": ["string", "null"] },
+                "power_setting": { "type": ["string", "null"] },
+                "speed_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["altitude_m", "speed_kmh", "original_text"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "altitude_m": { "type": "number", "minimum": 0 },
+                      "speed_kmh": { "type": "number", "minimum": 100 },
+                      "original_text": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                },
+                "climb_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["altitude_m", "climb_rate_ms", "original_text"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "altitude_m": { "type": "number", "minimum": 0 },
+                      "climb_rate_ms": { "type": "number", "minimum": 0 },
+                      "original_text": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                },
+                "service_ceiling_m": { "type": ["number", "null"], "minimum": 1000 },
+                "conflicts_with": {
+                  "type": "array",
+                  "items": { "type": "string", "pattern": "^R-FB-[0-9]{3}$" }
+                },
+                "notes": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

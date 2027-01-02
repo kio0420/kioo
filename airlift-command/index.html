@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>歷史空運調度：駝峰航線（M1）</title>
+  <link rel="stylesheet" href="./web/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>歷史空運調度 — 駝峰航線</h1>
+      <p class="subtitle">阿薩姆 → 昆明｜單趟越山剖面與月度機隊指揮（M1）</p>
+    </div>
+    <div class="topbar-actions">
+      <div class="mode-toggle" role="tablist" aria-label="駝峰模式切換">
+        <button type="button" role="tab" data-mode="single" class="active" aria-selected="true">單趟任務</button>
+        <button type="button" role="tab" data-mode="monthly" aria-selected="false">月度指揮</button>
+      </div>
+      <div class="unit-toggle" role="group" aria-label="重量單位切換">
+        <button type="button" data-unit="kg" class="active">公斤 (kg)</button>
+        <button type="button" data-unit="short_ton">美制短噸</button>
+        <button type="button" data-unit="metric_ton">公噸</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 模式一：單趟任務（M0 T06） -->
+  <main id="view-single" class="layout">
+    <aside class="controls" aria-label="任務載重與氣象設定">
+      <section class="panel">
+        <h2>機型與航線</h2>
+        <div class="field">
+          <label for="aircraft-select">執行機型</label>
+          <select id="aircraft-select"></select>
+        </div>
+        <div class="field">
+          <label for="route-select">駝峰航線</label>
+          <select id="route-select"></select>
+        </div>
+        <p id="route-note" class="note"></p>
+      </section>
+
+      <section class="panel">
+        <h2>載重與高度（即時重算）</h2>
+        <div class="slider-field">
+          <div class="slider-head"><label for="cargo-slider">裝載貨物</label><output id="cargo-val"></output></div>
+          <input id="cargo-slider" type="range" min="0" max="3500" step="50" value="2400" />
+        </div>
+        <div class="slider-field">
+          <div class="slider-head"><label for="fuel-slider">起飛油量</label><output id="fuel-val"></output></div>
+          <input id="fuel-slider" type="range" min="400" max="2210" step="20" value="1300" />
+        </div>
+        <div class="slider-field">
+          <div class="slider-head"><label for="alt-slider">目標巡航高度</label><output id="alt-val"></output></div>
+          <input id="alt-slider" type="range" min="3500" max="7500" step="100" value="5400" />
+        </div>
+        <div class="slider-field">
+          <div class="slider-head"><label for="wind-slider">高空順／逆風</label><output id="wind-val"></output></div>
+          <input id="wind-slider" type="range" min="-120" max="60" step="10" value="0" />
+        </div>
+        <div class="slider-field">
+          <div class="slider-head"><label for="icing-slider">山區結冰強度</label><output id="icing-val"></output></div>
+          <input id="icing-slider" type="range" min="0" max="100" step="5" value="0" />
+        </div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+      <div class="chart-wrap" aria-label="駝峰地形與飛行高度剖面圖">
+        <svg id="profile-svg" viewBox="0 0 960 400" width="960" height="400"></svg>
+      </div>
+      <div class="legend">
+        <span><i class="swatch traj"></i>實際飛行高度</span>
+        <span><i class="swatch ceil"></i>當下重量可達升限</span>
+        <span><i class="swatch danger"></i>單發失效致命區（拋貨仍無法越山）</span>
+        <span><i class="swatch terrain"></i>走廊兩側 15 km 最高地形</span>
+      </div>
+      <section class="metrics" id="metrics-grid" aria-label="單趟任務指標"></section>
+    </section>
+  </main>
+
+  <!-- 模式二：月度指揮（M1 T11） -->
+  <main id="view-monthly" class="layout hidden">
+    <aside class="controls" aria-label="月度指揮決策">
+      <section class="panel">
+        <h2>歷史時期與氣象種子</h2>
+        <div class="field">
+          <label for="period-select">戰役時期</label>
+          <select id="period-select"></select>
+        </div>
+        <div class="field">
+          <label for="seed-input">氣象固定種子</label>
+          <input id="seed-input" type="number" value="194307" step="1" />
+        </div>
+        <p id="period-note" class="note"></p>
+      </section>
+
+      <section class="panel">
+        <h2>本月指揮方針（噸數與人命的取捨）</h2>
+        <div class="slider-field">
+          <div class="slider-head"><label for="tempo-slider">出勤節奏</label><output id="tempo-val"></output></div>
+          <input id="tempo-slider" type="range" min="0.50" max="1.45" step="0.05" value="0.95" />
+        </div>
+        <div class="field">
+          <label for="wx-min-select">最低起飛天氣標準</label>
+          <select id="wx-min-select">
+            <option value="clear_only">僅晴朗起飛（保守）</option>
+            <option value="marginal_ok" selected>邊緣天氣放行（標準）</option>
+            <option value="all_weather">全天候強制出勤（高風險）</option>
+          </select>
+        </div>
+        <div class="slider-field">
+          <div class="slider-head"><label for="payload-slider">單機載重比例</label><output id="payload-val"></output></div>
+          <input id="payload-slider" type="range" min="0.80" max="1.15" step="0.05" value="1.00" />
+        </div>
+        <div class="slider-field">
+          <div class="slider-head"><label for="maint-slider">維修人力投入</label><output id="maint-val"></output></div>
+          <input id="maint-slider" type="range" min="0.50" max="1.40" step="0.05" value="0.95" />
+        </div>
+        <div class="slider-field">
+          <div class="slider-head"><label for="rest-slider">機組休息水準</label><output id="rest-val"></output></div>
+          <input id="rest-slider" type="range" min="0.10" max="0.90" step="0.05" value="0.50" />
+        </div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div id="monthly-summary-banner" class="status-banner" role="status" aria-live="polite"></div>
+      <section class="metrics" id="monthly-metrics" aria-label="月度結算四項並列指標"></section>
+      <div class="chart-wrap" aria-label="31 日運量、疲勞與維修積欠趨勢圖">
+        <svg id="monthly-svg" viewBox="0 0 960 320" width="960" height="320"></svg>
+      </div>
+      <div class="legend">
+        <span><i class="swatch traj"></i>當日淨運補量</span>
+        <span><i class="swatch danger"></i>暴風雨日背景</span>
+        <span><i class="swatch ceil"></i>機組疲勞度曲線（0–100%）</span>
+      </div>
+      <section class="panel log-panel">
+        <h2>逐日作戰與損失紀錄（平實紀錄，不計分）</h2>
+        <div class="table-wrap">
+          <table class="log-table">
+            <thead>
+              <tr>
+                <th>日</th><th>天氣</th><th>可用機</th><th>出勤架次</th><th>淨運補</th><th>疲勞</th><th>維修積欠</th><th>當日損失</th>
+              </tr>
+            </thead>
+            <tbody id="monthly-log-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./web/main.ts"></script>
+</body>
+</html>

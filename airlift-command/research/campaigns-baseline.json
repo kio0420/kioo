@@ -1,0 +1,166 @@
+{
+  "schema_version": "0.1",
+  "sources": [
+    {
+      "source_id": "S-AC-101",
+      "title": "USAAF Official History Vol. VII Ch. 5 (The Hump)",
+      "url": "https://www.ibiblio.org/hyperwar/AAF/VII/AAF-VII-5.html",
+      "accessed_date": "2027-01-02",
+      "location_note": "SPEC.md §3.1 Hump monthly net tonnage table (1942/07, 1943/07, 1944/07, 1945/07)"
+    },
+    {
+      "source_id": "S-AC-102",
+      "title": "Air & Space Forces Magazine — The Hump (1943/12 & 1943 H2 accidents)",
+      "url": "https://www.airandspaceforces.com/article/0391hump/",
+      "accessed_date": "2027-01-02",
+      "location_note": "SPEC.md §3.1: 1943 H2 155 accidents, 168 fatalities"
+    },
+    {
+      "source_id": "S-AC-103",
+      "title": "Smithsonian National Air and Space Museum — Supplying a City by Air",
+      "url": "https://airandspace.si.edu/stories/editorial/supplying-city-air-berlin-airlift",
+      "accessed_date": "2027-01-02",
+      "location_note": "SPEC.md §3.2: 4,500 short tons/day minimum requirement for ~2.5 million West Berliners"
+    },
+    {
+      "source_id": "S-AC-104",
+      "title": "Berlin Blockade — Wikipedia (OMGUS Oct 20, 1948 requirement breakdown & fatalities)",
+      "url": "https://en.wikipedia.org/wiki/Berlin_Blockade",
+      "accessed_date": "2027-01-02",
+      "location_note": "Phase 2 (20 Oct 1948) 5,620 tons breakdown; 101 fatalities total (40 Britons, 31 Americans, plus others)"
+    },
+    {
+      "source_id": "S-AC-105",
+      "title": "US Army Garrison Wiesbaden — Berlin Airlift 75th Anniversary Factsheet (2024)",
+      "url": "https://home.army.mil/wiesbaden/3617/1508/3557/BAL_75_Factsheet_2024_-_ENGLISH_Final_v3.pdf",
+      "accessed_date": "2027-01-02",
+      "location_note": "SPEC.md §3.3: 86 fatalities figure (warning: 'other' column suspected misprint; do not auto-import)"
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F-AC-001",
+      "campaign": "hump",
+      "topic": "monthly_net_tonnage",
+      "period": "1942-07",
+      "value": 85,
+      "unit": "short_ton",
+      "metric_kg": 77111,
+      "scope": "USAAF India-China Ferry (excluding CNAC)",
+      "source_id": "S-AC-101",
+      "conflicts_with": [],
+      "notes": "校準前期基線；美制短噸 1 short ton = 907.18474 kg。"
+    },
+    {
+      "fact_id": "F-AC-002",
+      "campaign": "hump",
+      "topic": "monthly_net_tonnage",
+      "period": "1943-07",
+      "value": 2916,
+      "unit": "short_ton",
+      "metric_kg": 2645351,
+      "scope": "USAAF ATC India-China Wing",
+      "source_id": "S-AC-101",
+      "conflicts_with": [],
+      "notes": "M1 T10 駝峰校準期目標。"
+    },
+    {
+      "fact_id": "F-AC-003",
+      "campaign": "hump",
+      "topic": "monthly_net_tonnage",
+      "period": "1944-07",
+      "value": 18975,
+      "unit": "short_ton",
+      "metric_kg": 17213830,
+      "scope": "USAAF ATC India-China Division",
+      "source_id": "S-AC-101",
+      "conflicts_with": [],
+      "notes": "M1 T10 駝峰校準期目標。"
+    },
+    {
+      "fact_id": "F-AC-004",
+      "campaign": "hump",
+      "topic": "monthly_net_tonnage",
+      "period": "1945-07",
+      "value": 71042,
+      "unit": "short_ton",
+      "metric_kg": 64448218,
+      "scope": "USAAF ATC India-China Division",
+      "source_id": "S-AC-101",
+      "conflicts_with": [],
+      "notes": "M1 T10 駝峰檢驗期目標（不得拿來調參數）。"
+    },
+    {
+      "fact_id": "F-AC-005",
+      "campaign": "hump",
+      "topic": "accidents_and_fatalities",
+      "period": "1943-H2",
+      "value": 168,
+      "unit": "fatalities",
+      "metric_kg": null,
+      "scope": "155 accidents, 168 fatalities across Hump operations in 2nd half of 1943",
+      "source_id": "S-AC-102",
+      "conflicts_with": [],
+      "notes": "平實紀錄，不得作為得分項目。"
+    },
+    {
+      "fact_id": "F-AC-006",
+      "campaign": "berlin",
+      "topic": "daily_minimum_requirement",
+      "period": "1948-06",
+      "value": 4500,
+      "unit": "short_ton",
+      "metric_kg": 4082331,
+      "scope": "West Berlin ~2.5 million civilians initial daily minimum",
+      "source_id": "S-AC-103",
+      "conflicts_with": [],
+      "notes": "T01 柏林試算基準。"
+    },
+    {
+      "fact_id": "F-AC-007",
+      "campaign": "berlin",
+      "topic": "total_fatalities",
+      "period": "1948-06_to_1949-09",
+      "value": 101,
+      "unit": "fatalities",
+      "metric_kg": null,
+      "scope": "Allied aircrew, ground crew, and German civilians combined (incl. 40 Britons, 31 Americans)",
+      "source_id": "S-AC-104",
+      "conflicts_with": ["F-AC-008"],
+      "notes": "與 F-AC-008（86 人）並列呈現，口徑差異在於是否納入地勤與平民。"
+    },
+    {
+      "fact_id": "F-AC-008",
+      "campaign": "berlin",
+      "topic": "total_fatalities",
+      "period": "1948-06_to_1949-09",
+      "value": 86,
+      "unit": "fatalities",
+      "metric_kg": null,
+      "scope": "USAG Wiesbaden factsheet total (suspected misprint in 'other' column per SPEC §3.3)",
+      "source_id": "S-AC-105",
+      "conflicts_with": ["F-AC-007"],
+      "notes": "與 F-AC-007（101 人）並列保留，不自動匯入該表細目。"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "T-AC-001",
+      "title": "OMGUS 1948-10-20 Berlin Daily Supply Requirement Breakdown",
+      "source_id": "S-AC-104",
+      "unit": "short_ton",
+      "declared_total": 5620,
+      "tolerance": 0.001,
+      "items": [
+        { "label": "Food", "value": 1435 },
+        { "label": "Coal", "value": 3084 },
+        { "label": "Commerce and industry supplies", "value": 255 },
+        { "label": "Newsprint", "value": 35 },
+        { "label": "Liquid fuel", "value": 16 },
+        { "label": "Medical supplies", "value": 2 },
+        { "label": "US, British and French Military", "value": 763 },
+        { "label": "C-54 passenger flights (US and French)", "value": 30 }
+      ]
+    }
+  ]
+}

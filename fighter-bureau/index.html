@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>戰機設計局 — 設計桌（M1）</title>
+  <link rel="stylesheet" href="./web/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>戰機設計局 — 1936–1945 活塞戰機設計桌</h1>
+      <p class="subtitle">七個設計旋鈕即時驅動參數化三視圖、重量螺旋雪球、多高度速度曲線與三任務檢驗（M1）</p>
+    </div>
+    <div class="year-toggle" role="group" aria-label="檢驗年份切換">
+      <button type="button" data-year="1939">1939</button>
+      <button type="button" data-year="1941">1941</button>
+      <button type="button" data-year="1943" class="active">1943</button>
+      <button type="button" data-year="1945">1945</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="controls" aria-label="七個設計旋鈕">
+      <section class="panel">
+        <h2>1. 引擎與增壓器</h2>
+        <select id="engine-select" aria-label="選擇引擎"></select>
+        <p id="engine-note" class="note"></p>
+      </section>
+
+      <section class="panel">
+        <h2>2–7. 機體與載重旋鈕</h2>
+        <div class="slider-field">
+          <div class="slider-head"><label for="wing-area">機翼面積</label><output id="wing-area-val"></output></div>
+          <input id="wing-area" type="range" min="14" max="32" step="0.5" value="21.5" />
+        </div>
+        <div class="slider-field">
+          <div class="slider-head"><label for="wing-tc">機翼厚弦比 (t/c)</label><output id="wing-tc-val"></output></div>
+          <input id="wing-tc" type="range" min="0.10" max="0.18" step="0.005" value="0.13" />
+        </div>
+        <div class="slider-field">
+          <div class="slider-head"><label for="fuel-mass">機內燃油</label><output id="fuel-mass-val"></output></div>
+          <input id="fuel-mass" type="range" min="200" max="950" step="10" value="420" />
+        </div>
+        <div class="slider-field">
+          <div class="slider-head"><label for="armament-mass">武裝與彈藥</label><output id="armament-mass-val"></output></div>
+          <input id="armament-mass" type="range" min="80" max="460" step="10" value="240" />
+        </div>
+        <div class="slider-field">
+          <div class="slider-head"><label for="armor-mass">飛行員與機體裝甲</label><output id="armor-mass-val"></output></div>
+          <input id="armor-mass" type="range" min="0" max="260" step="10" value="80" />
+        </div>
+        <div class="slider-field">
+          <div class="slider-head"><label for="growth-margin">結構改良餘裕</label><output id="growth-margin-val"></output></div>
+          <input id="growth-margin" type="range" min="0" max="0.30" step="0.02" value="0.10" />
+        </div>
+      </section>
+
+      <section class="panel snowball-panel">
+        <h2>重量螺旋雪球</h2>
+        <svg id="snowball-svg" viewBox="0 0 280 110" width="280" height="110" aria-label="重量螺旋雪球圖"></svg>
+        <p id="snowball-note" class="note"></p>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="visual-grid">
+        <div class="card">
+          <h2>參數化三視圖（虛構機型）</h2>
+          <svg id="threeview-svg" viewBox="0 0 460 320" width="460" height="320" aria-label="戰機參數化三視圖"></svg>
+        </div>
+        <div class="card">
+          <h2 id="curve-title">極速—高度曲線（疊加當年對手範圍）</h2>
+          <svg id="curve-svg" viewBox="0 0 460 320" width="460" height="320" aria-label="速度高度曲線圖"></svg>
+        </div>
+      </div>
+
+      <section class="metrics" id="metrics-grid" aria-label="核心性能數字"></section>
+
+      <section class="card">
+        <h2>三種任務檢驗（不給總分，只列不合格原因）</h2>
+        <div class="missions-grid" id="missions-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./web/main.ts"></script>
+</body>
+</html>
