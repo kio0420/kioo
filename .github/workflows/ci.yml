@@ -50,6 +50,11 @@ jobs:
           node constitution-workshop/tools/presets.ts 20
           node constitution-workshop/tools/compare.ts 300
           node constitution-workshop/tools/sensitivity.ts 40
+      - name: 路線政治模擬器 core type check and tests (same seed, same game), calibration doc is reproducible
+        run: |
+          npx tsc -p route-politics-sim/tsconfig.json
+          node --test route-politics-sim/tests/*.test.ts
+          node route-politics-sim/tools/calibrate.ts --check
       - name: Build
         run: npm run build
       - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build
