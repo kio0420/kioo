@@ -1,48 +1,72 @@
 #!/usr/bin/env python3
-"""T01 庫斯克四案比較驗算稿（不是遊戲程式）。公式與來歷見 docs/RULES.md 第 2 節。
+"""T01 庫斯克驗算稿 v0.2（不是遊戲程式）。公式與來歷見 docs/RULES.md 第 2 節。
 用法：python3 docs/paper-exercise/kursk.py
 """
+import json
 import random
+import sys
 from collections import Counter
 from datetime import date
 
-DATES = {"5/4": date(1943, 5, 4), "6/12": date(1943, 6, 12), "7/5": date(1943, 7, 5)}
-# 有來源的定錨（claim_id 在 RULES）
-LEDGER = 3147            # 6/30 德軍攻擊部隊帳面，含待修與運補中
-PANTHER, FERDINAND = 200, 89
-RECEIVED = 1200          # 3 月到 6 月初收到的戰車與突擊砲
-FRONTS, STEPPE = 1607 + 1700, 1630  # 7/1 中央加沃羅涅日；草原軍區
-DIG_START = date(1943, 4, 1)
+day = lambda m, d: (date(1943, m, d) - date(1943, 7, 5)).days  # 7/5 是第 0 天
+ANCHOR = [day(4, 15), day(5, 4), day(6, 12), 0]
+CASES = {"5/4": day(5, 4), "6/12": day(6, 12), "7/5": 0}
+DIG, PANTHER_IN, SICILY = day(4, 1), day(6, 28), day(7, 10)
+LEDGER, PANTHER, FERDINAND, RECEIVED = 3147, 200, 89, 1200
 
+# 陣列依序是 4/15、5/4、6/12、7/5；占 7/5 的比例
 BASE = dict(
-    recv=.5,      # 到 5/4 為止，RECEIVED 已收到幾成
-    old=(.80, .86, .85), new0=.24,            # 舊車妥善率；豹式頭六天平均堪用率
-    conc=(.80, .95, 1.0),                     # 集結完成度
-    sov=(.63, .82, 1.0), step=(.60, .85, 1.0),  # 蘇軍戰車、草原軍區，占 7 月的比例
-    half=5.0, works=.8, rweight=.5,           # 工事完成一半要幾週；工事加成；預備隊折算
-    local=2.4,                                # 攻方集中在一點的倍數
+    recv=(.35, .5, 1, 1), old=(.75, .80, .86, .85), new0=.24, new1=.65, newhalf=4,
+    gmen=(.80, .85, .95, 1), ggun=(.85, .88, .95, 1), conc=(.75, .90, .98, 1), train=(.93, .96, 1, 1),
+    stank=(.50, .63, .82, 1), smen=(.68, .86, .98, 1), sgun=(.68, .86, .98, 1), step=(.45, .60, .85, 1),
+    wt=.4, half=5, works=.8, rweight=.5, sgrow=.01, drain=.02, scale=91,
 )
+STEPPE = .46  # 草原軍區 ÷ 兩方面軍：戰車 .49、人 .43、火砲 .47
 
 
-def case(i, p):
-    day = list(DATES.values())[i]
-    dug = lambda d: 1 - 2 ** (-(d - DIG_START).days / 7 / p["half"])
-    old = LEDGER - PANTHER - (FERDINAND + RECEIVED * (1 - p["recv"]) if i == 0 else 0)
-    new = PANTHER if i == 2 else 0
-    g = (old * p["old"][i] + new * p["new0"]) * p["conc"][i] * p["local"]
-    w = dug(day) / dug(DATES["7/5"])
-    front, res = FRONTS * p["sov"][i], STEPPE * p["step"][i]
-    d = front * (1 + p["works"] * w) + p["rweight"] * res
-    return dict(old=old, new=new, front=front, res=res, w=w, g=g, d=d, r=g / d)
+def at(v, t):
+    """定錨之間直線內插；第一個之前與 7/5 之後維持兩端的值。"""
+    if t <= ANCHOR[0]: return v[0]
+    for a, b, x, y in zip(ANCHOR, ANCHOR[1:], v, v[1:]):
+        if t <= b: return x + (y - x) * (t - a) / (b - a)
+    return v[-1]
+
+
+def tanks(t, p):
+    old = LEDGER - PANTHER - RECEIVED * (1 - at(p["recv"], t)) - FERDINAND * (t < day(6, 12))
+    new = PANTHER * min(1, max(0, (t - PANTHER_IN) / -PANTHER_IN))
+    ready = p["new1"] - (p["new1"] - p["new0"]) * 2 ** (-max(0, t) / 7 / p["newhalf"])
+    return old * at(p["old"], t) + new * ready
+
+
+def attack(t, p):
+    w, o = p["wt"], (1 - p["wt"]) / 2
+    mix = (tanks(t, p) / tanks(0, p)) ** w * at(p["gmen"], t) ** o * at(p["ggun"], t) ** o
+    left = (1 - p["drain"]) ** (max(0, t - SICILY) / 7)
+    return p["scale"] * mix * at(p["conc"], t) * at(p["train"], t) * left
+
+
+def defense(t, p):
+    w, o = p["wt"], (1 - p["wt"]) / 2
+    grow = (1 + p["sgrow"]) ** (max(0, t) / 7)
+    front = at(p["stank"], t) ** w * at(p["smen"], t) ** o * at(p["sgun"], t) ** o * grow
+    dug = lambda x: 1 - 2 ** (-(x - DIG) / 7 / p["half"])
+    f = lambda fr, x, st: fr * (1 + p["works"] * dug(x) / dug(0)) + p["rweight"] * STEPPE * st
+    return 100 * f(front, t, at(p["step"], t) * grow) / f(1, 0, 1)
 
 
 def draw(r):
-    """每個假設在合理範圍內各自平均分布。"""
+    """每個假設在合理範圍內平均分布。後一個時間點不會低於前一個。"""
     u = r.uniform
-    s1 = u(.55, .75); t1 = u(.4, .8)
-    return dict(recv=u(.35, .65), old=(u(.7, .88), u(.78, .9), u(.8, .88)), new0=u(.1, .5),
-                conc=(u(.65, .95), u(.88, 1), 1.0), sov=(s1, u(max(s1, .75), .92), 1.0),
-                step=(t1, u(max(t1, .7), 1), 1.0), half=u(3, 15), works=u(.4, 1.2), rweight=u(.25, .75), local=2.4)
+    def rise(*rng):
+        out = []
+        for lo, hi in rng: out.append(max(u(lo, hi), out[-1] if out else 0))
+        return (*out, 1)
+    return dict(
+        recv=rise((.2, .45), (.35, .65), (1, 1)), old=(u(.65, .85), u(.7, .88), u(.78, .9), u(.8, .88)), new0=u(.1, .5), new1=u(.5, .8), newhalf=u(2, 8),
+        gmen=rise((.72, .86), (.80, .90), (.91, .98)), ggun=rise((.78, .9), (.83, .93), (.91, .98)), conc=rise((.6, .9), (.75, 1), (.94, 1)), train=rise((.85, 1), (.88, 1), (.96, 1)),
+        stank=rise((.4, .6), (.55, .75), (.75, .92)), smen=rise((.58, .78), (.78, .92), (.93, 1)), sgun=rise((.5, .8), (.7, .95), (.88, 1)), step=rise((.3, .6), (.4, .8), (.7, 1)),
+        wt=u(.25, .55), half=u(3, 15), works=u(.4, 1.2), rweight=u(.25, .75), sgrow=u(0, .02), drain=u(0, .04), scale=91)
 
 
 def cancel(taken, back):
@@ -51,24 +75,27 @@ def cancel(taken, back):
 
 
 if __name__ == "__main__":
-    print("| 開戰日 | 舊車 | 新車 | 攻擊力 | 兩方面軍戰車 | 工事 | 草原軍區 | 防禦力 | 攻防比 |\n|---|---|---|---|---|---|---|---|---|")
-    for i, n in enumerate(DATES):
-        c = case(i, BASE)
-        print(f"| {n} | {c['old']:.0f} | {c['new']} | {c['g']:.0f} | {c['front']:.0f} | {c['w']:.0%} | {c['res']:.0f} | {c['d']:.0f} | {c['r']:.2f} |")
-    r = random.Random(1943); best, rs = Counter(), [[], [], []]
-    N = 10000
+    if "--json" in sys.argv:  # 給 TypeScript 測試核對用
+        print(json.dumps([{"day": t, "attack": attack(t, BASE), "defense": defense(t, BASE)} for t in range(-77, 29, 7)], indent=1)); sys.exit()
+    ratio = lambda t, p: attack(t, p) / defense(t, p)
+    print("| 開戰日 | 堪用戰車 | 攻擊力 | 防禦力 | 攻防比 |\n|---|---|---|---|---|")
+    for n, t in CASES.items(): print(f"| {n} | {tanks(t, BASE):.0f} | {attack(t, BASE):.0f} | {defense(t, BASE):.0f} | {ratio(t, BASE):.2f} |")
+    print("\n逐週：", *(f"{t}:{attack(t, BASE):.0f}/{defense(t, BASE):.0f}" for t in range(-77, 29, 7)))
+    r, N = random.Random(1943), 10000
+    best, weekly, rs = Counter(), Counter(), {n: [] for n in CASES}
     for _ in range(N):
-        p = draw(r); v = [case(i, p)["r"] for i in range(3)]
-        best[v.index(max(v))] += 1
-        for a, x in zip(rs, v): a.append(x)
-    print("\n| 開戰日 | 攻防比 5%–95% | 三個日期裡最高的比例 |\n|---|---|---|")
-    for i, n in enumerate(DATES):
-        a = sorted(rs[i]); print(f"| {n} | {a[N//20]:.2f}–{a[-N//20]:.2f} | {best[i]/N:.0%} |")
-    print("\n單項假設改到兩端，攻防比最高的是哪一天：")
-    for k, lo, hi in (("recv", .35, .65), ("new0", .1, .8), ("half", 3, 15), ("works", .4, 1.2), ("rweight", .25, .75)):
-        print("|", k, "|", " | ".join(f"{x}: " + " ".join(f"{case(i, {**BASE, k: x})['r']:.2f}" for i in range(3)) for x in (lo, hi)), "|")
-    for c0 in (.65, .8, .88, .95):
-        print("conc 5/4 =", c0, " ".join(f"{case(i, {**BASE, 'conc': (c0, .95, 1.0)})['r']:.2f}" for i in range(3)))
+        p = draw(r); v = {n: ratio(t, p) for n, t in CASES.items()}
+        best[max(v, key=v.get)] += 1
+        weekly[max(range(-63, 29, 7), key=lambda t: ratio(t, p))] += 1
+        for n in v: rs[n].append(v[n])
+    print("\n| 開戰日 | 攻防比 5%–95% | 三天裡最高的比例 |\n|---|---|---|")
+    for n in CASES: a = sorted(rs[n]); print(f"| {n} | {a[N//20]:.2f}–{a[-N//20]:.2f} | {best[n]/N:.0%} |")
+    print("\n逐週最佳（最早 5/3）：", {k: f"{weekly[k]/N:.1%}" for k in sorted(weekly)})
+    print("\n單項改到兩端（5/4、6/12、7/5）：")
+    mid = lambda k, x: {**BASE, k: (BASE[k][0], x, *BASE[k][2:])}
+    for k, lo, hi in (("conc", .75, 1), ("recv", .35, .65), ("train", .88, 1), ("stank", .55, .75), ("smen", .78, .92), ("sgun", .7, .95)):
+        print(k, "5/4", *(f"{x}: " + " ".join(f"{ratio(t, mid(k, x)):.2f}" for t in CASES.values()) for x in (lo, hi)))
+    for k, lo, hi in (("wt", .25, .55), ("new0", .1, .8), ("half", 3, 15), ("works", .4, 1.2), ("rweight", .25, .75)):
+        print(k, *(f"{x}: " + " ".join(f"{ratio(t, {**BASE, k: x}):.2f}" for t in CASES.values()) for x in (lo, hi)))
     print("\n史實 7/20：", round(1161 / 2 / 2872, 2))
-    for b in (0, 1600):
-        print("取消，蘇軍多", b, [f"{t:.0%}:{cancel(t, b):.2f}" for t in (0, .25, .5, .75)])
+    for b in (0, 1600): print("取消，蘇軍多", b, [f"{t:.0%}:{cancel(t, b):.2f}" for t in (0, .25, .5, .75)])
