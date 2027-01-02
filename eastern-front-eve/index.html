@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>東線戰前推演：庫斯克 1943</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M22 5C6 9 6 23 22 27' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header>
+      <h1 id="title" tabindex="-1">東線戰前推演：庫斯克 1943</h1>
+      <p>你指揮德軍。每多等一週，雙方都變強，你要決定何時打、打哪裡、還是不打。</p>
+      <p id="when" class="when"></p>
+    </header>
+    <noscript><p>這個網頁需要開啟 JavaScript。</p></noscript>
+    <main>
+      <section id="ending" aria-labelledby="ending-title" hidden></section>
+      <div id="play">
+        <div id="board">
+          <section id="curve-card" class="card" aria-labelledby="curve-h">
+            <h2 id="curve-h">雙方實力</h2>
+            <fieldset class="pills">
+              <legend class="sr-only">看哪一路</legend>
+              <label><input type="radio" name="route" value="north" /> 北路</label>
+              <label><input type="radio" name="route" value="south" checked /> 南路</label>
+            </fieldset>
+            <div id="curve"></div>
+            <p id="curve-note" class="note"></p>
+          </section>
+          <section class="card" aria-labelledby="map-h">
+            <h2 id="map-h">庫斯克突出部</h2>
+            <div id="map"></div>
+            <p class="note">示意圖，不按比例。藍色是德軍，橘色是蘇軍。</p>
+          </section>
+          <section class="card" aria-labelledby="works-h">
+            <h2 id="works-h">蘇軍工事剖面</h2>
+            <div id="works"></div>
+            <p class="note">左邊是前線。壕溝挖滿代表 7 月 5 日的程度。實線是至少挖好的，虛線是可能也挖好了。</p>
+          </section>
+          <section class="card" aria-labelledby="table-h">
+            <h2 id="table-h">兩路評估</h2>
+            <div id="table"></div>
+          </section>
+        </div>
+        <section id="orders" class="card" aria-labelledby="orders-h">
+          <h2 id="orders-h">本週命令</h2>
+          <fieldset class="choices">
+            <legend>參謀重點</legend>
+            <label><input type="radio" name="effort" value="recon" aria-describedby="d-recon" checked /> 偵察</label>
+            <p id="d-recon" class="note">近三週有偵察，看蘇軍較準（誤差 ±25%、12.5%、8.3%、6.3%），也看得到上週蘇軍預備隊在哪。</p>
+            <label><input type="radio" name="effort" value="train" aria-describedby="d-train" /> 整訓</label>
+            <p id="d-train" class="note"></p>
+          </fieldset>
+          <fieldset class="choices">
+            <legend>集結重心</legend>
+            <label><input type="radio" name="focus" value="north" aria-describedby="d-north" /> 偏北</label>
+            <p id="d-north" class="note">把全軍的 5% 搬到北面，下一週到位。</p>
+            <label><input type="radio" name="focus" value="center" aria-describedby="d-center" checked /> 史實部署</label>
+            <p id="d-center" class="note">照 7 月 5 日的南北比例，下一週到位。</p>
+            <label><input type="radio" name="focus" value="south" aria-describedby="d-south" /> 偏南</label>
+            <p id="d-south" class="note">把全軍的 5% 搬到南面，下一週到位。蘇軍也在看你的重心。</p>
+          </fieldset>
+          <div class="waitbar">
+            <p id="wait-note" class="note"></p>
+            <button type="button" id="wait" class="primary big">再等一週</button>
+          </div>
+          <div class="row">
+            <button type="button" id="attack" aria-describedby="attack-note">發動攻勢</button>
+            <button type="button" id="cancel">取消攻勢</button>
+          </div>
+          <p id="attack-note" class="note"></p>
+          <button type="button" id="new-game" class="link">換一局</button>
+        </section>
+      </div>
+      <div class="help">
+        <details>
+          <summary>怎麼玩</summary>
+          <p>一回合是一週。選參謀重點和集結重心，再按「再等一週」。覺得時機到了就「發動攻勢」，之後自動推演 14 天。認為不該打就「取消攻勢」，這是正式選項。蘇軍由電腦扮演，也可能先動手。</p>
+        </details>
+        <details>
+          <summary>誤差帶是什麼</summary>
+          <p>你看到的是情報估計，不是真相。色帶是真實值可能落在的範圍，線是估計值。大部分誤差整局偏向同一邊，把幾週平均也消不掉；要縮小只能投入偵察。</p>
+        </details>
+        <details>
+          <summary>這是模型，不是歷史結論</summary>
+          <p>很多數字是假設。這裡的結果只能拿來比較不同的決定，不能當成史實會怎樣。</p>
+          <p>東線是一場滅絕戰爭，平民與戰俘死亡以百萬計。這個推演只看開戰前的軍事決定，不代表戰爭只有軍事面。</p>
+          <p><a href="https://github.com/kio0420/kioo/tree/main/eastern-front-eve">規則書（docs/RULES.md）與史料檔（research/）在 GitHub</a></p>
+        </details>
+      </div>
+    </main>
+    <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="row">
+        <button type="button" id="confirm-no" autofocus>再想想</button>
+        <button type="button" id="confirm-yes" class="primary"></button>
+      </div>
+    </dialog>
+    <div id="live" class="sr-only" aria-live="polite"></div>
+    <script type="module" src="./web/main.ts"></script>
+  </body>
+</html>

@@ -9,7 +9,7 @@ import { OWN_SPREAD, SOVIET_SPREAD } from './sim.ts';
 export type Order = { act: 'wait' | 'attack' | 'cancel'; effort: 'recon' | 'train'; focus: Side };
 type Axis = 'north' | 'south';
 type Both<T> = Record<Axis, T>;
-/** 玩家看得到的一週。沒有任何真實的蘇軍數字。 */
+/** 玩家看得到的一週。沒有任何真實的蘇軍數字。own 是扣掉守側翼兵力之後能進攻的部分。 */
 export type WeekView = {
   week: number; day: number;
   own: Both<Estimate>; soviet: Both<Estimate>; works: Both<Estimate>;
@@ -50,7 +50,8 @@ export function play(seed: number, orders: readonly Order[]): Game {
     const guard = both((a) => (1 + DIG * ((a === 'north' ? digNorth : 1 - digNorth) - 0.5)) * (1 + (reserve === 'center' ? 0 : reserve === a ? RESERVE : -RESERVE)));
     const drill = 1 + TRAIN * Math.min(trained, TRAIN_MAX);
     const A = attack(t, p) * drill, D = defense(t, p);
-    const own = both((a) => A * SPLIT[a] * force[a]), soviet = both((a) => D * guard[a]);
+    const spear = A - p.hold * p.scale * drill; // 扣掉守側翼的固定兵力，和 ratio 的算法相同
+    const own = both((a) => spear * SPLIT[a] * force[a]), soviet = both((a) => D * guard[a]);
     const recon = orders.slice(Math.max(0, week - 3), week).filter((o) => o.effort === 'recon').length;
     const spread = SOVIET_SPREAD / (1 + recon);
     weeks.push({

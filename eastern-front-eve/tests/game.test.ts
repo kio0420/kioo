@@ -1,10 +1,10 @@
 // 東線戰前推演 T08：每週決策與蘇軍電腦對手。
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { battle } from '../core/kursk/battle.ts';
+import { battle, SPLIT } from '../core/kursk/battle.ts';
 import { decideSoviet, type Sighting } from '../core/kursk/enemy-soviet.ts';
 import { play, odds, type Order } from '../core/kursk/game.ts';
-import { dayOf, drawParams } from '../core/kursk/model.ts';
+import { dayOf, drawParams, ratio } from '../core/kursk/model.ts';
 import { type Estimate } from '../core/shared/evidence.ts';
 
 const order = (act: Order['act'], focus: Order['focus'] = 'center', effort: Order['effort'] = 'recon'): Order => ({ act, focus, effort });
@@ -74,6 +74,10 @@ test('蘇軍看得到重心：長期偏一邊會被盯上，最後一刻才轉�
 test('兩邊都沒有加減時，就是 T07 校準過的推演', () => {
   const p = drawParams(2);
   assert.deepEqual(battle(0, p, 2, { north: 1, south: 1 }), battle(0, p, 2));
+  // 畫面上的攻防比就是推演用的攻防比
+  const first = play(2, [...waits(2), order('attack')]).ending!.truth[0];
+  const neutral = ratio(dayOf(0), p);
+  for (const a of ['north', 'south'] as const) assert.ok(Math.abs(first.own[a] / first.soviet[a] - neutral * SPLIT[a]) < 1e-9);
 });
 
 test('規則邊界：太早不能打、最後一週不能再等、取消與蘇軍先動手都有結局', () => {
