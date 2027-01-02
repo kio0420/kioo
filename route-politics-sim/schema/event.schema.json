@@ -1,0 +1,64 @@
+{
+  "title": "事件（content/events/*.json）",
+  "description": "inspired_by 有值就要對得到來源；純虛構寫 fictional: true。每個選項都要有效果。",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "when",
+    "weight",
+    "choices",
+    "inspired_by",
+    "fictional"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EV\\d{3}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "when": {
+      "type": "object"
+    },
+    "weight": {
+      "type": "number",
+      "minimum": 0
+    },
+    "choices": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "effects"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "effects": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "inspired_by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^S-\\d{3}$"
+      }
+    },
+    "fictional": {
+      "type": "boolean"
+    }
+  }
+}

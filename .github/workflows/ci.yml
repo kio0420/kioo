@@ -108,6 +108,10 @@ jobs:
         run: |
           node coalition-puzzle/tools/validate.mjs
           node --test coalition-puzzle/tests/*.test.mjs
+      - name: 路線政治模擬器 research data, parameters and events (schema, sources, ranges) and their tests
+        run: |
+          node route-politics-sim/tools/validate.mjs
+          node --test route-politics-sim/tests/*.test.mjs
       - name: 戰史羅生門 data integrity (sources, structured scope, units, cross-refs)
         run: node battle-rashomon/scripts/validate-kioo.mjs
       - name: 將領履歷表（Commander Resume）frontend model, filter & comparison guardrail tests
