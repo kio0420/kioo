@@ -146,3 +146,44 @@ describe('快速新增詞條與持久化', () => {
     expect(saved).not.toHaveProperty('toast');
   });
 });
+
+describe('詞庫包管理與 Prompt 快照', () => {
+  it('匯入新詞庫包、覆蓋既有自訂詞、停用與刪除', async () => {
+    const { parseTxt, planImport } = await import('../src/engine/batchImporter');
+    st().addQuickVocab({ category: 'lighting', zh: '舊霓虹', en: 'neon haze' });
+    const existing = mergedVocab(st());
+    const result = parseTxt('[光影]\n新霓虹 | neon haze\n極光 | aurora glow', { packId: 'p1', existing });
+    st().importPack('我的光影表.csv', planImport(result, 'overwrite', existing), 'p1');
+    const merged = mergedVocab(st());
+    expect(merged.find((v) => v.en === 'aurora glow')).toMatchObject({ packId: 'p1' });
+    expect(merged.find((v) => v.en === 'neon haze')).toMatchObject({ zh: '新霓虹', packId: QUICK_PACK_ID });
+    expect(st().customPacks.map((p) => [p.name, p.items.length])).toEqual([['快速新增', 1], ['我的光影表.csv', 1]]);
+    expect(st().toast?.message).toBe('已匯入詞庫：新增 1 筆、更新 1 筆');
+
+    st().toggleItem(merged.find((v) => v.en === 'aurora glow')!);
+    st().togglePack('p1');
+    expect(mergedVocab(st()).some((v) => v.en === 'aurora glow')).toBe(false);
+    st().togglePack('p1');
+    st().removePack('p1');
+    expect(st().customPacks.map((p) => p.packId)).toEqual([QUICK_PACK_ID]);
+    // 刪掉詞庫後，已選的詞變成臨時詞，Prompt 不會少
+    expect(st().selectedTokens[0]).toMatchObject({ enText: 'aurora glow' });
+    expect(st().selectedTokens[0].itemId).toBeUndefined();
+  });
+  it('快照記下模型、詞條與負向，還原後可以復原', () => {
+    st().toggleItem(item('su_knight'));
+    st().stepTokenWeight(st().selectedTokens[0].uid, 0.2);
+    st().setModel('booru_tag');
+    st().setCustomNegative('watermark');
+    const snap = st().takeSnapshot();
+    expect(snap).toMatchObject({ modelId: 'booru_tag', customNegativeText: 'watermark', compiledPositive: '(knight:1.2)' });
+    st().applyStylePreset('minimal_fashion_studio');
+    st().setCustomNegative('');
+    st().restoreSnapshot(snap);
+    expect(st()).toMatchObject({ modelId: 'booru_tag', customNegativeText: 'watermark' });
+    expect(st().selectedTokens.map((t) => [t.itemId, t.weight])).toEqual([['su_knight', 1.2]]);
+    st().undoLast();
+    expect(st().modelId).toBe('midjourney');
+    expect(st().customNegativeText).toBe('');
+  });
+});

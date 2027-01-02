@@ -2,18 +2,20 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { categories, modelProfiles, negativePresets, stylePresets, vocabCore } from '../data';
 import { buildVocabIndex, createToken, selectItem as engineSelect } from '../engine/conflictEngine';
+import type { ImportPlan } from '../engine/batchImporter';
 import { compilePrompt, type CompileOutput } from '../engine/promptCompiler';
 import { normalizeWeight, stepWeight } from '../engine/weightFormatter';
-import type { CategoryId, CustomVocabPack, ModelId, ModelProfile, SelectedToken, VocabItem } from '../types/prompt';
+import type { CategoryId, CustomVocabPack, ModelId, ModelProfile, PromptSnapshot, SelectedToken, VocabItem } from '../types/prompt';
 
 export const QUICK_PACK_ID = 'quick';
 const QUICK_PACK_NAME = '快速新增';
 
-/** 單步復原的快照：已選詞、模型與負向勾選 */
+/** 單步復原的快照：已選詞、模型與負向設定 */
 interface UndoSnapshot {
   selectedTokens: SelectedToken[];
   modelId: ModelId;
   activeNegativePresetIds: string[];
+  customNegativeText: string;
 }
 
 export interface Toast {
@@ -52,6 +54,11 @@ export interface PromptState {
   setNaturalAdverbs: (on: boolean) => void;
   setAspectRatio: (ratio: string) => void;
   addQuickVocab: (input: { category: CategoryId; zh: string; en: string; exclusiveGroup?: string }) => { ok: true; item: VocabItem } | { ok: false; reason: string };
+  importPack: (name: string, plan: ImportPlan, packId: string) => void;
+  removePack: (packId: string) => void;
+  togglePack: (packId: string) => void;
+  takeSnapshot: () => PromptSnapshot;
+  restoreSnapshot: (snap: PromptSnapshot) => void;
   undoLast: () => void;
   dismissToast: () => void;
 }
@@ -85,6 +92,7 @@ const snapshot = (s: PromptState): UndoSnapshot => ({
   selectedTokens: s.selectedTokens,
   modelId: s.modelId,
   activeNegativePresetIds: s.activeNegativePresetIds,
+  customNegativeText: s.customNegativeText,
 });
 
 const enKey = (s: string) => s.trim().replace(/\s+/g, ' ').toLowerCase();
@@ -206,6 +214,49 @@ export const usePromptStore = create<PromptState>()(
           : [...s.customPacks, { packId: QUICK_PACK_ID, name: QUICK_PACK_NAME, createdAt: Date.now(), items: [item] }];
         set({ customPacks: packs });
         return { ok: true, item };
+      },
+      importPack: (name, plan, packId) => {
+        const s = get();
+        const updates = new Map(plan.update.map((v) => [v.id, v]));
+        const packs = s.customPacks.map((p) =>
+          p.items.some((v) => updates.has(v.id)) ? { ...p, items: p.items.map((v) => updates.get(v.id) ?? v) } : p,
+        );
+        if (plan.add.length) packs.push({ packId, name: name.trim() || '未命名詞庫', createdAt: Date.now(), items: plan.add });
+        const parts = [plan.add.length && `新增 ${plan.add.length} 筆`, plan.update.length && `更新 ${plan.update.length} 筆`].filter(Boolean);
+        set({ customPacks: packs, toast: { message: `已匯入詞庫：${parts.join('、') || '沒有變更'}`, undoable: false } });
+      },
+      removePack: (packId) =>
+        set((s) => ({
+          customPacks: s.customPacks.filter((p) => p.packId !== packId),
+          disabledPackIds: s.disabledPackIds.filter((id) => id !== packId),
+          // 刪掉的詞庫裡已選的詞留著，變成臨時詞
+          selectedTokens: s.selectedTokens.map((t) => (t.itemId?.startsWith(`${packId}-`) ? { ...t, itemId: undefined } : t)),
+        })),
+      togglePack: (packId) =>
+        set((s) => ({
+          disabledPackIds: s.disabledPackIds.includes(packId) ? s.disabledPackIds.filter((id) => id !== packId) : [...s.disabledPackIds, packId],
+        })),
+      takeSnapshot: () => {
+        const s = get();
+        return {
+          modelId: s.modelId,
+          selectedTokens: s.selectedTokens,
+          activeNegativePresetIds: s.activeNegativePresetIds,
+          customNegativeText: s.customNegativeText,
+          compiledPositive: compileState(s).positive,
+          savedAt: Date.now(),
+        };
+      },
+      restoreSnapshot: (snap) => {
+        const s = get();
+        set({
+          modelId: modelProfiles.some((m) => m.id === snap.modelId) ? snap.modelId : s.modelId,
+          selectedTokens: snap.selectedTokens.map((t) => ({ ...t, weight: normalizeWeight(t.weight) })),
+          activeNegativePresetIds: [...snap.activeNegativePresetIds],
+          customNegativeText: snap.customNegativeText,
+          undo: snapshot(s),
+          toast: { message: '已還原這張圖綁定的 Prompt', undoable: true },
+        });
       },
       undoLast: () => {
         const { undo } = get();
