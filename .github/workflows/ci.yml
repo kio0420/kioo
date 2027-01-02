@@ -50,6 +50,10 @@ jobs:
           node constitution-workshop/tools/presets.ts 20
           node constitution-workshop/tools/compare.ts 300
           node constitution-workshop/tools/sensitivity.ts 40
+      - name: 東線戰前推演 type check and tests (the enemy cannot read the true state)
+        run: |
+          npx tsc -p eastern-front-eve/tsconfig.json
+          node --test eastern-front-eve/tests/*.test.ts
       - name: Build
         run: npm run build
       - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build
@@ -100,6 +104,10 @@ jobs:
           node constitution-workshop/tools/validate.mjs
           node constitution-workshop/tools/check-factions.mjs
           node --test constitution-workshop/tests/*.test.mjs
+      - name: 東線戰前推演 sources (scope and planned/completed are stated) and their tests
+        run: |
+          node eastern-front-eve/tools/validate.mjs
+          node --test eastern-front-eve/tests/*.test.mjs
       - name: 戰史羅生門 data integrity (sources, structured scope, units, cross-refs)
         run: node battle-rashomon/scripts/validate-kioo.mjs
       - name: 將領履歷表（Commander Resume）frontend model, filter & comparison guardrail tests
