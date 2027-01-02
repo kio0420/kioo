@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" font-family="system-ui, -apple-system, 'Noto Sans TC', sans-serif" font-size="13">
+<title>每多等一週，攻守各漲多少</title>
+<desc>庫斯克 4/19 至 8/2 逐週的德軍攻擊力與蘇軍防禦力指數，線是中位數，色帶是 5% 至 95%。7 月 5 日之後是外推。</desc>
+<rect width="960" height="560" fill="#ffffff"/>
+<rect x="635.2" y="140" width="204.8" height="360" fill="#f5f5f5"/>
+<line x1="72" y1="500" x2="840" y2="500" stroke="#e6e6e6" stroke-width="1"/>
+<text x="64" y="504" fill="#666666" text-anchor="end">0</text>
+<line x1="72" y1="440" x2="840" y2="440" stroke="#e6e6e6" stroke-width="1"/>
+<text x="64" y="444" fill="#666666" text-anchor="end">20</text>
+<line x1="72" y1="380" x2="840" y2="380" stroke="#e6e6e6" stroke-width="1"/>
+<text x="64" y="384" fill="#666666" text-anchor="end">40</text>
+<line x1="72" y1="320" x2="840" y2="320" stroke="#e6e6e6" stroke-width="1"/>
+<text x="64" y="324" fill="#666666" text-anchor="end">60</text>
+<line x1="72" y1="260" x2="840" y2="260" stroke="#e6e6e6" stroke-width="1"/>
+<text x="64" y="264" fill="#666666" text-anchor="end">80</text>
+<line x1="72" y1="200" x2="840" y2="200" stroke="#e6e6e6" stroke-width="1"/>
+<text x="64" y="204" fill="#666666" text-anchor="end">100</text>
+<line x1="72" y1="140" x2="840" y2="140" stroke="#e6e6e6" stroke-width="1"/>
+<text x="64" y="144" fill="#666666" text-anchor="end">120</text>
+<text x="72" y="522" fill="#666666" text-anchor="middle">4/19</text>
+<text x="174.4" y="522" fill="#666666" text-anchor="middle">5/3</text>
+<text x="276.8" y="522" fill="#666666" text-anchor="middle">5/17</text>
+<text x="379.2" y="522" fill="#666666" text-anchor="middle">5/31</text>
+<text x="481.6" y="522" fill="#666666" text-anchor="middle">6/14</text>
+<text x="584" y="522" fill="#666666" text-anchor="middle">6/28</text>
+<text x="686.4" y="522" fill="#666666" text-anchor="middle">7/12</text>
+<text x="788.8" y="522" fill="#666666" text-anchor="middle">7/26</text>
+<text x="456" y="546" fill="#666666" text-anchor="middle">週一日期（1943 年）</text>
+<text x="24" y="320" fill="#666666" text-anchor="middle" transform="rotate(-90 24 320)">指數（7 月 5 日蘇軍防禦力的中位數＝100）</text>
+<polygon points="72,328.3 123.2,316.1 174.4,292.2 225.6,282.8 276.8,275.7 328,267.4 379.2,258.9 430.4,248.9 481.6,236 532.8,233.9 584,231.4 635.2,227 686.4,226.7 737.6,226.9 788.8,227.1 840,227.6 840,258.3 788.8,249 737.6,239.5 686.4,229.6 635.2,227 584,240 532.8,249.8 481.6,259.4 430.4,273.9 379.2,288 328,303 276.8,316.9 225.6,331.5 174.4,345.8 123.2,360 72,378.9" fill="#257de0" fill-opacity="0.1"/>
+<polygon points="72,346.7 123.2,326.4 174.4,303.5 225.6,289.3 276.8,277.4 328,265.1 379.2,253 430.4,240.2 481.6,227.7 532.8,218.2 584,209 635.2,200 686.4,189 737.6,178 788.8,167.1 840,156.4 840,188.9 788.8,191.4 737.6,194 686.4,196.8 635.2,200 584,218.4 532.8,237 481.6,255.7 430.4,269.8 379.2,283.1 328,298 276.8,313.7 225.6,328.7 174.4,344.9 123.2,365.3 72,386.5" fill="#f47230" fill-opacity="0.1"/>
+<polyline points="72,354.9 123.2,337.1 174.4,319.8 225.6,308.3 276.8,297 328,285.5 379.2,273.8 430.4,261.3 481.6,248.1 532.8,242 584,235.8 635.2,227 686.4,228.2 737.6,233.3 788.8,238.6 840,243.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="72,368.8 123.2,347.3 174.4,325.7 225.6,310.1 276.8,296.1 328,282.2 379.2,268.7 430.4,254.9 481.6,241.3 532.8,227.3 584,213.5 635.2,200 686.4,192.7 737.6,185.6 788.8,178.6 840,171.9" fill="none" stroke="#f47230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="174.4" y1="106" x2="174.4" y2="500" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="180.4" y="118" fill="#666666" text-anchor="start">5/3 最早可進攻</text>
+<line x1="635.2" y1="106" x2="635.2" y2="500" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="629.2" y="118" fill="#666666" text-anchor="end">7/5 史實開戰</text>
+<line x1="671.8" y1="122" x2="671.8" y2="500" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="677.8" y="134" fill="#666666" text-anchor="start">7/10 西西里登陸</text>
+<text x="681.8" y="488" fill="#666666" >7/5 後為外推</text>
+<text x="848" y="247.7" fill="#191919" >德軍攻擊力</text>
+<text x="848" y="175.9" fill="#191919" >蘇軍防禦力</text>
+<text x="72" y="34" fill="#191919" font-size="22" font-weight="700">每多等一週，攻守各漲多少</text>
+<text x="72" y="58" fill="#666666" >攻擊力高於防禦力不代表會贏：兩者是指數，不是勝率，只適合拿來比日期。</text>
+<line x1="72" y1="81" x2="96" y2="81" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<text x="104" y="86" fill="#191919" >德軍攻擊力</text>
+<line x1="202" y1="81" x2="226" y2="81" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<text x="234" y="86" fill="#191919" >蘇軍防禦力</text>
+<text x="332" y="86" fill="#666666" >線是中位數，色帶是 5%–95%（以 7/5 為基準，所以當天收窄，不是沒有誤差）</text>
+</svg>
