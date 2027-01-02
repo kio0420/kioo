@@ -2,7 +2,7 @@
 # Base images are pinned to an exact version and digest (reproducible builds; Dependabot
 # keeps them up to date). Behind a Docker Hub rate limit, configure a registry mirror in the
 # Docker daemon (e.g. "registry-mirrors": ["https://mirror.gcr.io"]); digests still apply.
-FROM ghcr.io/astral-sh/uv:0.11.33@sha256:77280f2f771df71f90786c314fe1bbc1e023feac652969bbf139c280babf2eb7 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # ---------- build stage: resolve and install dependencies with uv
 FROM python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
