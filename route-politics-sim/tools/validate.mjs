@@ -1,0 +1,115 @@
+#!/usr/bin/env node
+// 路線政治模擬器：資料與內容檢查（CI 用）。用法：node route-politics-sim/tools/validate.mjs
+// 檢查 schema，以及 schema 表達不了的規則：編號不重複、來源對得到、值在範圍內、事件每個選項都有效果。
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkSchema } from '../../formation-workshop/tools/lib.mjs';
+
+export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const EXCERPT_MAX = 80; // 原文短摘只能是片段
+const POINTS = { found: 2, partial: 1, none: 0 };
+
+const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
+const schema = (root, name) => readJson(join(root, 'schema', `${name}.schema.json`));
+
+export function load(root = ROOT) {
+  const evDir = join(root, 'content', 'events');
+  return {
+    researchA: readJson(join(root, 'research', 'scenario-a.json')),
+    candidates: readJson(join(root, 'research', 'scenario-b-candidates.json')),
+    params: readJson(join(root, 'content', 'params.json')),
+    events: readdirSync(evDir).filter((f) => f.endsWith('.json')).sort()
+      .map((f) => ({ file: `content/events/${f}`, data: readJson(join(evDir, f)) })),
+  };
+}
+
+function dupes(list, key) {
+  const seen = new Set(), out = [];
+  for (const x of list) { if (seen.has(x[key])) out.push(x[key]); seen.add(x[key]); }
+  return out;
+}
+
+/** 回傳錯誤清單，每筆是 "檔案: 訊息"。 */
+export function validate(data, root = ROOT) {
+  const errs = [];
+  const add = (file, msg) => errs.push(`${file}: ${msg}`);
+
+  // 劇本 A 研究資料
+  const A = 'research/scenario-a.json';
+  checkSchema(data.researchA, schema(root, 'research-a')).forEach((e) => add(A, e));
+  const aSources = new Set((data.researchA.sources ?? []).map((s) => s.source_id));
+  const figures = data.researchA.figures ?? [];
+  const figureIds = new Set(figures.map((f) => f.figure_id));
+  dupes(data.researchA.sources ?? [], 'source_id').forEach((d) => add(A, `來源編號重複 ${d}`));
+  dupes(figures, 'figure_id').forEach((d) => add(A, `數字編號重複 ${d}`));
+  for (const f of figures) {
+    if (f.source_id === null && f.value !== null) add(A, `${f.figure_id} 有數值卻沒有來源`);
+    if (f.source_id !== null && !aSources.has(f.source_id)) add(A, `${f.figure_id} 的來源 ${f.source_id} 不存在`);
+    if ((f.excerpt ?? '').length > EXCERPT_MAX) add(A, `${f.figure_id} 的原文短摘超過 ${EXCERPT_MAX} 字`);
+    for (const c of f.conflicts_with ?? []) if (!figureIds.has(c)) add(A, `${f.figure_id} 的 conflicts_with ${c} 不存在`);
+  }
+
+  // 劇本 B 候選路線
+  const B = 'research/scenario-b-candidates.json';
+  checkSchema(data.candidates, schema(root, 'candidates')).forEach((e) => add(B, e));
+  const bSources = new Set((data.candidates.sources ?? []).map((s) => s.source_id));
+  dupes(data.candidates.sources ?? [], 'source_id').forEach((d) => add(B, `來源編號重複 ${d}`));
+  dupes(data.candidates.lines ?? [], 'line_id').forEach((d) => add(B, `路線編號重複 ${d}`));
+  for (const line of data.candidates.lines ?? []) {
+    let score = 0;
+    for (const [name, field] of Object.entries(line.fields ?? {})) {
+      score += POINTS[field.status] ?? 0;
+      const items = field.items ?? [];
+      if (field.status === 'none' && items.length) add(B, `${line.line_id}.${name} 標「無」卻有資料`);
+      if (field.status !== 'none' && !items.length) add(B, `${line.line_id}.${name} 標「有」或「部分」卻沒有資料`);
+      for (const it of items) {
+        if (!bSources.has(it.source_id)) add(B, `${line.line_id}.${name} 的來源 ${it.source_id} 不存在`);
+        if ((it.excerpt ?? '').length > EXCERPT_MAX) add(B, `${line.line_id}.${name} 的原文短摘超過 ${EXCERPT_MAX} 字`);
+      }
+    }
+    if (line.score !== score) add(B, `${line.line_id} 的分數寫 ${line.score}，依各欄狀態算是 ${score}`);
+  }
+
+  // 參數
+  const P = 'content/params.json';
+  checkSchema(data.params, schema(root, 'params')).forEach((e) => add(P, e));
+  const modelIds = new Set((data.params.model_sources ?? []).map((m) => m.id));
+  dupes(data.params.params ?? [], 'id').forEach((d) => add(P, `參數重複 ${d}`));
+  for (const p of data.params.params ?? []) {
+    if (p.basis === 'source' && !(p.refs ?? []).length) add(P, `${p.id} 標有來源卻沒有列出`);
+    for (const r of p.refs ?? []) {
+      if (r.startsWith('F-') && !figureIds.has(r)) add(P, `${p.id} 的來源 ${r} 不在劇本 A 資料裡`);
+      if (r.startsWith('M-') && !modelIds.has(r)) add(P, `${p.id} 的來源 ${r} 不在 model_sources`);
+    }
+    if (Array.isArray(p.range)) {
+      const [lo, hi] = p.range;
+      if (lo > hi) add(P, `${p.id} 的範圍下限大於上限`);
+      else if (p.value < lo || p.value > hi) add(P, `${p.id} 的預設值 ${p.value} 不在範圍 ${lo}–${hi}`);
+    }
+  }
+
+  // 事件
+  dupes(data.events.map((e) => e.data), 'id').forEach((d) => add('content/events', `事件編號重複 ${d}`));
+  for (const { file, data: ev } of data.events) {
+    checkSchema(ev, schema(root, 'event')).forEach((e) => add(file, e));
+    const inspired = ev.inspired_by ?? [];
+    if (!inspired.length && ev.fictional !== true) add(file, '沒有來源的事件要標 fictional: true');
+    if (inspired.length && ev.fictional === true) add(file, '有來源的事件不可標 fictional');
+    for (const s of inspired) if (!aSources.has(s)) add(file, `inspired_by ${s} 不在研究來源`);
+    (ev.choices ?? []).forEach((c, i) => {
+      if (!Object.keys(c.effects ?? {}).length) add(file, `選項 ${i + 1} 沒有任何效果`);
+    });
+  }
+  return errs;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const errs = validate(load());
+  if (errs.length) {
+    console.error(errs.join('\n'));
+    console.error(`\n路線政治模擬器：${errs.length} 個問題`);
+    process.exit(1);
+  }
+  console.log('路線政治模擬器：研究資料、參數、事件都通過檢查');
+}

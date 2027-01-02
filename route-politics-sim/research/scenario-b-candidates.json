@@ -1,0 +1,2211 @@
+{
+  "task": "路線政治模擬器 T03 劇本B候選路線資料完整度",
+  "accessed": "2027-01-02",
+  "scoring": "每欄 found=2、partial=1、none=0，滿分16",
+  "sources": [
+    {
+      "source_id": "S-001",
+      "title": "臺北捷運文湖線通車後訊號異常及當機故障調查報告",
+      "publisher": "監察院",
+      "published": null,
+      "source_type": "official",
+      "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/1211",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "文件未載日期字號；內文資料最晚至99年2月28日。涉文湖線（內湖段通車後），非1996年木柵段本身。"
+    },
+    {
+      "source_id": "S-002",
+      "title": "臺北捷運文湖線機電系統發包策略不當糾正案",
+      "publisher": "監察院",
+      "published": null,
+      "source_type": "official",
+      "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/6014",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "文件未載日期字號。"
+    },
+    {
+      "source_id": "S-003",
+      "title": "木柵線木柵站土地聯合開發投資案權益分配調查報告",
+      "publisher": "監察院",
+      "published": null,
+      "source_type": "official",
+      "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/19201",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "範圍僅木柵站聯合開發，與路線規劃無關。"
+    },
+    {
+      "source_id": "S-004",
+      "title": "木柵線木柵站土地聯合開發投資案糾正案",
+      "publisher": "監察院",
+      "published": null,
+      "source_type": "official",
+      "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/19196",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "同上。"
+    },
+    {
+      "source_id": "S-005",
+      "title": "高雄捷運BOT策略、簽約、採購及僱用外勞等缺失調查報告",
+      "publisher": "監察院",
+      "published": null,
+      "source_type": "official",
+      "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/8346",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "分兩段讀取（0–100000、100000–120000字元）。調查依據函文日期為98–99年；文中載100年1月11日彈劾一事。"
+    },
+    {
+      "source_id": "S-006",
+      "title": "高雄捷運通車後運量不足、營運虧損、資金缺口調查報告",
+      "publisher": "監察院",
+      "published": null,
+      "source_type": "official",
+      "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/1468",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": null
+    },
+    {
+      "source_id": "S-007",
+      "title": "高雄捷運通車後運量不足等情調查報告（另一版本）",
+      "publisher": "監察院",
+      "published": null,
+      "source_type": "official",
+      "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/49775",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "內容與S-006相近。"
+    },
+    {
+      "source_id": "S-008",
+      "title": "臺中捷運綠線試營運電聯車軸心斷裂調查報告",
+      "publisher": "監察院",
+      "published": "2021-07",
+      "source_type": "official",
+      "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/66142",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "文件載中華民國110年7月，日期欄空白。"
+    },
+    {
+      "source_id": "S-009",
+      "title": "臺中捷運綠線試營運斷軸調查報告（另一版本）",
+      "publisher": "監察院",
+      "published": "2021-07",
+      "source_type": "official",
+      "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/49046",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "內容與S-008相近。"
+    },
+    {
+      "source_id": "S-010",
+      "title": "桃園機場捷運收回自辦後工期一再拖延調查報告",
+      "publisher": "監察院",
+      "published": "2016-08",
+      "source_type": "official",
+      "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/42350",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "中華民國105年8月；報告完成時機捷尚未通車。"
+    },
+    {
+      "source_id": "S-011",
+      "title": "台北捷運通車24年改變民眾日常 3關鍵事件衝擊運量",
+      "publisher": "中央社媒體實驗室",
+      "published": "2020-04-16",
+      "source_type": "news",
+      "url": "https://www.cna.com.tw/project/20200416-metro/page1.html",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": null
+    },
+    {
+      "source_id": "S-012",
+      "title": "建造過程一波三折！台灣第一條捷運路線｜木柵線",
+      "publisher": "聯合報 udn時光",
+      "published": null,
+      "source_type": "news",
+      "url": "https://time.udn.com/udntime/story/122833/6977718",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "內含1996年聯合晚報剪報引文。"
+    },
+    {
+      "source_id": "S-013",
+      "title": "名家現場／沒有馬特拉，我們自己拉—北捷三十年",
+      "publisher": "鏡週刊",
+      "published": "2026-03-11",
+      "source_type": "news",
+      "url": "https://www.mirrormedia.mg/story/20260305cul002",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "專欄作者為前臺北市長（當事人回憶文，非中立來源）。"
+    },
+    {
+      "source_id": "S-014",
+      "title": "臺北市政府捷運工程局 101年統計年報",
+      "publisher": "臺北市政府捷運工程局",
+      "published": "2013",
+      "source_type": "official",
+      "url": "https://www-ws.gov.taipei/001/Upload/388/relfile/19491/7570357/a4cb202a-a7cd-4013-b7d7-8ce43530ade4.pdf",
+      "accessed": "2027-01-02",
+      "read": "partial",
+      "notes": "僅讀前100000字元。表14標示為83年決算報告之第一期工程特別預算，非最終決算。"
+    },
+    {
+      "source_id": "S-015",
+      "title": "各年度暨前一月旅運量統計資料",
+      "publisher": "臺北大眾捷運股份有限公司",
+      "published": null,
+      "source_type": "dataset",
+      "url": "https://www.metro.taipei/cp.aspx?n=FED7CC0F31E0A664",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "HTML表格，87年至115年，分文湖線與高運量兩類；頁面更新116-01-02。未說明口徑（進站或含轉乘）。"
+    },
+    {
+      "source_id": "S-016",
+      "title": "淡水信義線－淡水線路線說明",
+      "publisher": "臺北市政府捷運工程局",
+      "published": null,
+      "source_type": "official",
+      "url": "https://www.dorts.gov.taipei/cp.aspx?n=0ac527d5fc9e596a",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": null
+    },
+    {
+      "source_id": "S-017",
+      "title": "臺北捷運各站進出量統計",
+      "publisher": "臺北大眾捷運股份有限公司（政府資料開放平臺）",
+      "published": null,
+      "source_type": "dataset",
+      "url": "https://data.gov.tw/dataset/128683",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "104年11月至105年12月；106年1月起改由「臺北捷運各站分時進出量統計」資料集提供（該資料集本次未開啟）。"
+    },
+    {
+      "source_id": "S-018",
+      "title": "臺灣桃園國際機場聯外捷運系統建設計畫 第二次修正計畫書",
+      "publisher": "交通部高速鐵路工程局",
+      "published": "2013-06",
+      "source_type": "report",
+      "url": "https://www.rb.gov.tw/public/files/artsinfo/1504517158-0.pdf",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "文件不含運量預測。"
+    },
+    {
+      "source_id": "S-019",
+      "title": "桃園機場捷運（維基百科條目原始碼）",
+      "publisher": "維基百科",
+      "published": null,
+      "source_type": "other",
+      "url": "https://zh.wikipedia.org/wiki/%E6%A1%83%E5%9C%92%E6%A9%9F%E5%A0%B4%E6%8D%B7%E9%81%8B",
+      "accessed": "2027-01-02",
+      "read": "partial",
+      "notes": "二手來源；運量表標註引自桃捷公司全系統旅運量統計。以原始碼檢索關鍵字閱讀。"
+    },
+    {
+      "source_id": "S-020",
+      "title": "旅運量統計",
+      "publisher": "桃園大眾捷運股份有限公司",
+      "published": null,
+      "source_type": "dataset",
+      "url": "https://www.tymetro.com.tw/tymetro-new/tw/_pages/about/statistics.html",
+      "accessed": "2027-01-02",
+      "read": "partial",
+      "notes": "頁面僅列115年8–11月PDF（全系統、各站），未讀PDF內容。"
+    },
+    {
+      "source_id": "S-021",
+      "title": "111年5月運量統計",
+      "publisher": "桃園大眾捷運股份有限公司（政府資料開放平臺）",
+      "published": null,
+      "source_type": "dataset",
+      "url": "https://data.gov.tw/dataset/155744",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "僅每日全系統總運量，已下架保留為歷史資料；頁面另連結「桃園大眾捷運各場站運量每月統計表」（未開啟）。"
+    },
+    {
+      "source_id": "S-022",
+      "title": "新北市捷運工程各年度預決算概況",
+      "publisher": "新北市政府捷運工程局",
+      "published": null,
+      "source_type": "report",
+      "url": "https://www.dorts.ntpc.gov.tw/cdn/file/20211025/13b3c762-39b4-46b2-9569-87c2ec8ea0c4.pdf",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "未載報告日期。"
+    },
+    {
+      "source_id": "S-023",
+      "title": "環狀線 (台北都會區)（維基百科條目原始碼）",
+      "publisher": "維基百科",
+      "published": null,
+      "source_type": "other",
+      "url": "https://zh.wikipedia.org/wiki/%E7%92%B0%E7%8B%80%E7%B7%9A_(%E5%8F%B0%E5%8C%97%E9%83%BD%E6%9C%83%E5%8D%80)",
+      "accessed": "2027-01-02",
+      "read": "partial",
+      "notes": "二手來源；以原始碼檢索關鍵字閱讀。"
+    },
+    {
+      "source_id": "S-024",
+      "title": "新北環狀線下月復駛 議員質疑高估運量",
+      "publisher": "聯合報",
+      "published": "2024",
+      "source_type": "news",
+      "url": "https://udn.com/news/story/7323/8380580",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": "頁面未顯示確切日期；內容為0403地震中斷期間。"
+    },
+    {
+      "source_id": "S-025",
+      "title": "捷運路網－烏日文心北屯線（綠線）",
+      "publisher": "臺中市政府捷運工程局",
+      "published": null,
+      "source_type": "official",
+      "url": "https://tcrt.taichung.gov.tw/form/index?Parser=2%2C6%2C45",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": null
+    },
+    {
+      "source_id": "S-026",
+      "title": "中捷周年體檢1》台中捷運耗資近600億元 每日運量不到3萬人次怎麼救？",
+      "publisher": "新新聞",
+      "published": "2022",
+      "source_type": "news",
+      "url": "https://new7.storm.mg/article/4330726",
+      "accessed": "2027-01-02",
+      "read": "partial",
+      "notes": "文中「今年」指2022年（通車滿1周年）。"
+    },
+    {
+      "source_id": "S-027",
+      "title": "捷運綠線5年運量增8.6% 路網成形帶動台中房市進入軌道經濟時代",
+      "publisher": "Yahoo新聞",
+      "published": "2026-08-19",
+      "source_type": "news",
+      "url": "https://tw.news.yahoo.com/%E6%8D%B7%E9%81%8B%E7%B6%A0%E7%B7%9A5%E5%B9%B4%E9%81%8B%E9%87%8F%E5%A2%9E8-6-%E8%B3%B4%E6%AD%A3%E9%8E%B0-%E8%B7%AF%E7%B6%B2%E6%88%90%E5%BD%A2%E5%B8%B6%E5%8B%95%E5%8F%B0%E4%B8%AD%E6%88%BF%E5%B8%82%E9%80%B2%E5%85%A5%E8%BB%8C%E9%81%93%E7%B6%93%E6%BF%9F%E6%99%82%E4%BB%A3-101221015.html",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": null
+    },
+    {
+      "source_id": "S-028",
+      "title": "108年交通年鑑 第十三篇第三章第四節 高雄都會區大眾捷運系統營運概況",
+      "publisher": "交通部",
+      "published": "2020",
+      "source_type": "official",
+      "url": "https://www.motc.gov.tw/ch/app/yearbook/doc?id=21&year=108&module=directory&detailNo=2&serno=8229&type=s",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": null
+    },
+    {
+      "source_id": "S-029",
+      "title": "101年交通年鑑 第十三篇第三章第四節 高雄都會區大眾捷運系統營運概況",
+      "publisher": "交通部",
+      "published": "2013",
+      "source_type": "official",
+      "url": "https://www.motc.gov.tw/uploaddowndoc?file=yearbook/101/101YB13/101YB130304.pdf&filedisplay=101YB130304.pdf&flag=doc",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": null
+    },
+    {
+      "source_id": "S-030",
+      "title": "高雄捷運2026上半年運量創紀錄 每天平均破「20萬人次」",
+      "publisher": "自由時報",
+      "published": "2026-07-07",
+      "source_type": "news",
+      "url": "https://news.ltn.com.tw/news/Kaohsiung/breakingnews/5496201",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": null
+    },
+    {
+      "source_id": "S-031",
+      "title": "高捷運量資料新聞（2008–2017年3月）",
+      "publisher": "關鍵評論網",
+      "published": "2017-05-05",
+      "source_type": "news",
+      "url": "https://www.thenewslens.com/article/67393",
+      "accessed": "2027-01-02",
+      "read": "full",
+      "notes": null
+    },
+    {
+      "source_id": "S-032",
+      "title": "高雄都會區大眾捷運系統各站旅運量出站",
+      "publisher": "高雄市政府資料開放平臺",
+      "published": null,
+      "source_type": "dataset",
+      "url": "https://data.kcg.gov.tw/dataset/xx51",
+      "accessed": "2027-01-02",
+      "read": "abstract",
+      "notes": "頁面無法讀取（robots.txt 無回應），僅見搜尋結果標題，欄位與年份未確認。"
+    },
+    {
+      "source_id": "S-033",
+      "title": "淡水信義線（維基百科條目原始碼）",
+      "publisher": "維基百科",
+      "published": null,
+      "source_type": "other",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B7%A1%E6%B0%B4%E4%BF%A1%E7%BE%A9%E7%B7%9A",
+      "accessed": "2027-01-02",
+      "read": "partial",
+      "notes": "二手來源；開工日期引用之原始出處已失效。"
+    },
+    {
+      "source_id": "S-034",
+      "title": "高雄捷運紅線（維基百科條目原始碼）",
+      "publisher": "維基百科",
+      "published": null,
+      "source_type": "other",
+      "url": "https://zh.wikipedia.org/wiki/%E9%AB%98%E9%9B%84%E6%8D%B7%E9%81%8B%E7%B4%85%E7%B7%9A",
+      "accessed": "2027-01-02",
+      "read": "partial",
+      "notes": "二手來源。"
+    },
+    {
+      "source_id": "S-035",
+      "title": "高雄捷運橘線（維基百科條目原始碼）",
+      "publisher": "維基百科",
+      "published": null,
+      "source_type": "other",
+      "url": "https://zh.wikipedia.org/wiki/%E9%AB%98%E9%9B%84%E6%8D%B7%E9%81%8B%E6%A9%98%E7%B7%9A",
+      "accessed": "2027-01-02",
+      "read": "partial",
+      "notes": "二手來源。"
+    }
+  ],
+  "lines": [
+    {
+      "line_id": "taipei-muzha",
+      "name": "台北捷運木柵線",
+      "score": 7,
+      "fields": {
+        "forecast": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料（木柵段原始預估運量未找到；S-001 的 26,100 人旅次屬內湖段，見 taipei-neihu）"
+        },
+        "actual": {
+          "status": "found",
+          "items": [
+            {
+              "value": 40000,
+              "unit": "人次/日（約數）",
+              "basis": "首年每日平均運量",
+              "period": "1996（首年）",
+              "source_id": "S-011",
+              "locator": "導言段",
+              "excerpt": "這條高架中運量路線首年每日平均運量約4萬人次"
+            },
+            {
+              "value": 49600,
+              "unit": "人次/日（平均每天搭乘人次，4.96萬）",
+              "basis": "北捷公司年度統計，欄名「文湖線」",
+              "period": "87年（1998，通車第三年）",
+              "source_id": "S-015",
+              "locator": "歷史資料表 87年欄",
+              "excerpt": "文湖線 平均每天搭乘人次 87年 4.96"
+            },
+            {
+              "value": 117000,
+              "unit": "人次/日（11.70萬）",
+              "basis": "北捷公司年度統計（內湖段98年7月通車，當年起口徑含內湖段）",
+              "period": "98年（2009）",
+              "source_id": "S-015",
+              "locator": "歷史資料表 98年欄",
+              "excerpt": "文湖線 平均每天搭乘人次 98年 11.70"
+            },
+            {
+              "value": 198600,
+              "unit": "人次/日（19.86萬）",
+              "basis": "北捷公司年度統計（含內湖段，非木柵段單獨）",
+              "period": "114年（2025）",
+              "source_id": "S-015",
+              "locator": "最新完整年度",
+              "excerpt": "文湖線 平均每天搭乘人次 19.86萬人次"
+            }
+          ],
+          "notes": "2009年起數字含內湖段，木柵段單獨運量需由分站資料自行加總。表格未說明口徑。"
+        },
+        "cost": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 25000000000,
+              "unit": "新臺幣元（約數）",
+              "basis": "新聞報導「耗資」",
+              "period": "1996",
+              "source_id": "S-012",
+              "locator": "1996年聯合晚報剪報引文",
+              "excerpt": "耗資250億元，工期長達八年"
+            },
+            {
+              "value": 25000000000,
+              "unit": "新臺幣元（約數）",
+              "basis": "當事人回憶文",
+              "period": "1996",
+              "source_id": "S-013",
+              "locator": "首段",
+              "excerpt": "斥資250億元的捷運木柵線"
+            },
+            {
+              "value": 14465999000,
+              "unit": "新臺幣元",
+              "basis": "第一期工程特別預算歲出預算數（追加減後）",
+              "period": "83年決算報告",
+              "source_id": "S-014",
+              "locator": "表14",
+              "excerpt": "木柵線工程 預算數 14,465,999,000"
+            },
+            {
+              "value": 14453152040,
+              "unit": "新臺幣元",
+              "basis": "第一期工程特別預算歲出決算數",
+              "period": "83年決算報告",
+              "source_id": "S-014",
+              "locator": "表14",
+              "excerpt": "木柵線工程 決算數 14,453,152,040"
+            }
+          ],
+          "notes": "兩組數字口徑不同（新聞總額 vs 第一期特別預算），未找到原始核定額與最終決算；互相矛盾處全部列出。"
+        },
+        "timeline": {
+          "status": "partial",
+          "items": [
+            {
+              "value": "1986-04-04",
+              "unit": "日期",
+              "basis": "初期路網（含木柵線）奉行政院核定",
+              "period": "75年4月4日",
+              "source_id": "S-016",
+              "locator": "淡水線路線說明（經費段）",
+              "excerpt": "核定總經費4444億元（計畫於75年4月4日奉行政院核定）"
+            },
+            {
+              "value": "1991-12",
+              "unit": "年月",
+              "basis": "原訂通車",
+              "period": null,
+              "source_id": "S-012",
+              "locator": "第3段",
+              "excerpt": "原本預定1991年12月通車的木柵線，延遲到了1996年才開通"
+            },
+            {
+              "value": "1991年年底",
+              "unit": "年月",
+              "basis": "原訂通車（當事人回憶）",
+              "period": null,
+              "source_id": "S-013",
+              "locator": "〈徵選體檢委員〉段",
+              "excerpt": "導致預計1991年年底通車日期一拖再延"
+            },
+            {
+              "value": "1996-03-28",
+              "unit": "日期",
+              "basis": "實際通車",
+              "period": "85年3月28日",
+              "source_id": "S-014",
+              "locator": "三、工程進度（一）計畫建設時程",
+              "excerpt": "已於 85 年 3 月 28 日全線通車營運"
+            }
+          ],
+          "notes": "動工日期查無資料。S-016 的核定句為淡水線頁面所載之初期路網核定，非木柵線專頁。"
+        },
+        "elevation_debate": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料（木柵段採高架中運量的決策討論未找到；S-013 作者明示未述及。內湖段議會表決見 taipei-neihu）"
+        },
+        "controversy": {
+          "status": "none",
+          "items": [],
+          "notes": "查無路線或站點選擇爭議資料。另有系統工程爭議（非本欄定義）：帽梁裂縫、火燒車、馬特拉撤走，見 review.notes 與 S-013〈徵選體檢委員〉段「帽梁裂縫、火燒車、出軌、爆胎」。"
+        },
+        "review": {
+          "status": "partial",
+          "items": [
+            {
+              "value": "監察院糾正文湖線機電發包時指出未記取木柵線事故經驗",
+              "unit": "文字",
+              "basis": "糾正案",
+              "period": null,
+              "source_id": "S-002",
+              "locator": "第8點(6)之5",
+              "excerpt": "未記取木柵線當時電聯車推進安全機箱電路板所引起之2次火燒車、3次電聯車爆胎"
+            },
+            {
+              "value": "木柵站聯合開發權益分配違失糾正",
+              "unit": "文字",
+              "basis": "調查報告／糾正案",
+              "period": "104年後",
+              "source_id": "S-003",
+              "locator": "調查意見1(6)",
+              "excerpt": "損及臺北市政府權益共計3,669萬3,404元，核有明顯違失。"
+            }
+          ],
+          "notes": "未找到針對1996年木柵線規劃、運量或經費的事後檢討（監察院、審計部、學術皆未找到）。"
+        },
+        "open_data": {
+          "status": "found",
+          "items": [
+            {
+              "value": "臺北捷運各站進出量統計（CSV，分站、分時）",
+              "unit": "資料集",
+              "basis": "104年11月–105年12月；106年1月起另一資料集",
+              "period": null,
+              "source_id": "S-017",
+              "locator": "資料集說明",
+              "excerpt": "每小時各站進出站量統計自104年11月起提供"
+            },
+            {
+              "value": "北捷年度平均每天搭乘人次（87年起，分文湖線／高運量）",
+              "unit": "HTML表格",
+              "basis": null,
+              "period": "87–115年",
+              "source_id": "S-015",
+              "locator": "頁面表格",
+              "excerpt": "文湖線 平均每天搭乘人次"
+            }
+          ],
+          "notes": "路線圖資未查核。分站資料自104年11月起，無通車初期分站資料。"
+        }
+      }
+    },
+    {
+      "line_id": "taipei-tamsui",
+      "name": "台北捷運淡水線",
+      "score": 5,
+      "fields": {
+        "forecast": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料"
+        },
+        "actual": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 116800,
+              "unit": "人次/日（11.68萬）",
+              "basis": "北捷年度統計「高運量」類（87年12月新店、中和線部分通車，故非淡水線單獨）",
+              "period": "87年（1998）",
+              "source_id": "S-015",
+              "locator": "歷史資料表 87年欄",
+              "excerpt": "高運量 平均每天搭乘人次 87年 11.68"
+            },
+            {
+              "value": 289200,
+              "unit": "人次/日（28.92萬）",
+              "basis": "同上，高運量合計",
+              "period": "88年（1999）",
+              "source_id": "S-015",
+              "locator": "歷史資料表 88年欄",
+              "excerpt": "高運量 平均每天搭乘人次 88年 28.92"
+            }
+          ],
+          "notes": "淡水線單線歷年運量查無資料（北捷表只分文湖線與高運量）；首年1997與最近一年單線數字皆未找到。"
+        },
+        "cost": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 50574174703,
+              "unit": "新臺幣元",
+              "basis": "第一期工程特別預算歲出預算數（追加減後）",
+              "period": "83年決算報告",
+              "source_id": "S-014",
+              "locator": "表14",
+              "excerpt": "淡水線工程 預算數 50,574,174,703"
+            },
+            {
+              "value": 50183937858,
+              "unit": "新臺幣元",
+              "basis": "第一期工程特別預算歲出決算數",
+              "period": "83年決算報告",
+              "source_id": "S-014",
+              "locator": "表14",
+              "excerpt": "淡水線工程 決算數 50,183,937,858"
+            },
+            {
+              "value": 444400000000,
+              "unit": "新臺幣元",
+              "basis": "初期路網核定總經費（全路網，非淡水線單獨）",
+              "period": "75年",
+              "source_id": "S-016",
+              "locator": "經費段",
+              "excerpt": "核定總經費4444億元"
+            },
+            {
+              "value": 441768726991,
+              "unit": "新臺幣元",
+              "basis": "初期路網三期工程特別預算數總計（全路網）",
+              "period": "101年年報",
+              "source_id": "S-014",
+              "locator": "初期路網「一、工務行政」（四）預算編列執行",
+              "excerpt": "以上三期工程特別預算數總計為 4,417 億 6,872 萬 6,991 元"
+            }
+          ],
+          "notes": "4,444億（核定總經費）與4,417.69億（三期特別預算總計）為不同口徑，皆為全路網。淡水線單線最終決算查無資料。"
+        },
+        "timeline": {
+          "status": "partial",
+          "items": [
+            {
+              "value": "1986-04-04",
+              "unit": "日期",
+              "basis": "初期路網奉行政院核定",
+              "period": "75年4月4日",
+              "source_id": "S-016",
+              "locator": "經費段",
+              "excerpt": "計畫於75年4月4日奉行政院核定"
+            },
+            {
+              "value": "1988-01-19",
+              "unit": "日期",
+              "basis": "最早標案（北投機廠土方）簽約開工",
+              "period": "77年1月19日",
+              "source_id": "S-016",
+              "locator": "開工段",
+              "excerpt": "自77年1月19日簽約開始施工"
+            },
+            {
+              "value": "1988-07",
+              "unit": "年月",
+              "basis": "淡水線開工（二手來源，原出處失效）",
+              "period": null,
+              "source_id": "S-033",
+              "locator": "歷史段",
+              "excerpt": "1988年7月：淡水線開工。"
+            },
+            {
+              "value": "1997-03-28",
+              "unit": "日期",
+              "basis": "淡水站至中山站通車營運",
+              "period": "86年3月28日",
+              "source_id": "S-016",
+              "locator": "通車段",
+              "excerpt": "於86年3月28日通車營運"
+            },
+            {
+              "value": "1997-12-25",
+              "unit": "日期",
+              "basis": "全線通車營運（統計年報所載）",
+              "period": "86年12月25日",
+              "source_id": "S-014",
+              "locator": "三、工程進度（一）",
+              "excerpt": "已於 86 年 12 月 25 日全線通車營運"
+            },
+            {
+              "value": "1998-12-24",
+              "unit": "日期",
+              "basis": "台北車站至中正紀念堂站通車",
+              "period": "87年12月24日",
+              "source_id": "S-016",
+              "locator": "通車段",
+              "excerpt": "於87年12月24日與新店線北段一併通車"
+            }
+          ],
+          "notes": "「全線通車」日期來源間不一致（86年12月25日 vs 87年12月24日至中正紀念堂），全部列出。原訂通車日期查無資料。"
+        },
+        "elevation_debate": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料（僅有型式描述：沿原北淡鐵路地面段、跨基隆河高架、民族西路以南地下）"
+        },
+        "controversy": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料"
+        },
+        "review": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料"
+        },
+        "open_data": {
+          "status": "found",
+          "items": [
+            {
+              "value": "臺北捷運各站進出量統計（CSV，分站、分時）",
+              "unit": "資料集",
+              "basis": null,
+              "period": "104年11月起",
+              "source_id": "S-017",
+              "locator": "資料集說明",
+              "excerpt": "每小時各站進出站量統計自104年11月起提供"
+            }
+          ],
+          "notes": "路線圖資未查核。"
+        }
+      }
+    },
+    {
+      "line_id": "kaohsiung-red",
+      "name": "高雄捷運紅線",
+      "score": 11,
+      "fields": {
+        "forecast": {
+          "status": "found",
+          "items": [
+            {
+              "value": 970000,
+              "unit": "人次/日",
+              "basis": "紅橘線路網日運量預測（總顧問82年預測）",
+              "period": "目標年109年",
+              "source_id": "S-005",
+              "locator": "陸、調查事實「高捷紅橘線路網之決策過程／運量預測」",
+              "excerpt": "目標年一○九年日運量九十七萬人次、尖峰小時運量為十九萬人次"
+            },
+            {
+              "value": 680000,
+              "unit": "人次/日",
+              "basis": "88年鼎漢工程顧問修正，基礎情境",
+              "period": "目標年109年",
+              "source_id": "S-005",
+              "locator": "同上節",
+              "excerpt": "目標年一○九年日運量六十八萬人次"
+            },
+            {
+              "value": 760000,
+              "unit": "人次/日",
+              "basis": "88年修正，樂觀情境",
+              "period": "目標年109年",
+              "source_id": "S-005",
+              "locator": "同上節",
+              "excerpt": "目標年一○九年日運量七十六萬人次"
+            },
+            {
+              "value": 676000,
+              "unit": "人次/日",
+              "basis": "先期計畫書所載初年日運量",
+              "period": "96年（初年）",
+              "source_id": "S-005",
+              "locator": "同上節（運研所及路政司會簽意見）",
+              "excerpt": "日運量即達六十七點六萬人次"
+            },
+            {
+              "value": 500000,
+              "unit": "人次/日",
+              "basis": "交通部前次長87年專簽所述前提，並評為過於偏高",
+              "period": "營運初期",
+              "source_id": "S-005",
+              "locator": "同上節",
+              "excerpt": "營運初期每日即可有五十萬人次運量的假設前提"
+            },
+            {
+              "value": 369689,
+              "unit": "人次/日",
+              "basis": "表二-1 紅線原預計（樂觀情境）",
+              "period": "99年（2010）",
+              "source_id": "S-005",
+              "locator": "表二-1（文件後段）",
+              "excerpt": "紅線 原預計 369,689 人次/日"
+            }
+          ],
+          "notes": "97萬／68萬／76萬／67.6萬／50萬為紅橘線合計，版本不同全部列出。"
+        },
+        "actual": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 94183,
+              "unit": "人次/日",
+              "basis": "表二-1 紅線實際（高捷公司資料）",
+              "period": "99年（2010，通車第三年）",
+              "source_id": "S-005",
+              "locator": "表二-1（文件後段）",
+              "excerpt": "紅線 實際 94,183 人次/日"
+            },
+            {
+              "value": 133610,
+              "unit": "人次/日（旅運量）",
+              "basis": "交通年鑑紅線年平均日運量",
+              "period": "108年（2019）",
+              "source_id": "S-028",
+              "locator": "108年各線年平均日運量",
+              "excerpt": "紅線 133,610 人次"
+            },
+            {
+              "value": "每月300–450萬人次",
+              "unit": "人次/月（全系統）",
+              "basis": "資料新聞依政府公開資料整理",
+              "period": "2008–2010",
+              "source_id": "S-031",
+              "locator": "第6段",
+              "excerpt": "2008至2010年這個階段，運量穩定維持在每月300-450萬次之間"
+            },
+            {
+              "value": 135991,
+              "unit": "人次/日（全系統旅運量）",
+              "basis": "交通年鑑",
+              "period": "100年（2011）",
+              "source_id": "S-029",
+              "locator": "二、捷運系統營運概況 段落二",
+              "excerpt": "較 100 年平均日運量 13 萬 5,991 人次"
+            },
+            {
+              "value": 179161,
+              "unit": "人次/日（全系統旅運量）",
+              "basis": "交通年鑑",
+              "period": "108年（2019）",
+              "source_id": "S-028",
+              "locator": "二、捷運系統營運概況",
+              "excerpt": "平均日運量為 17 萬 9,161 人次"
+            },
+            {
+              "value": 195352,
+              "unit": "人次/日（全系統）",
+              "basis": "高捷統計（新聞轉述）",
+              "period": "2025全年",
+              "source_id": "S-030",
+              "locator": "歷年比較段",
+              "excerpt": "也比去年全年的195352人次多"
+            },
+            {
+              "value": 201302,
+              "unit": "人次/日（全系統，未說明是否含輕軌）",
+              "basis": "高捷估算（新聞轉述）",
+              "period": "2026上半年",
+              "source_id": "S-030",
+              "locator": "導言段",
+              "excerpt": "2026上半年每日平均運量突破「20萬」關卡、達到201302人次"
+            }
+          ],
+          "notes": "首年（2008）紅線單線日均查無資料；最近一年只有全系統數字。年鑑未說明口徑。"
+        },
+        "cost": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 195200000000,
+              "unit": "新臺幣元",
+              "basis": "行政院84年核定總經費（紅橘線路網）",
+              "period": "84年",
+              "source_id": "S-005",
+              "locator": "陸、調查事實第一章",
+              "excerpt": "總經費核列為新台幣（下同）一千九百五十二億元，自償率百分之十一"
+            },
+            {
+              "value": 181379000000,
+              "unit": "新臺幣元",
+              "basis": "改採BOT後修訂總建設經費",
+              "period": "BOT階段",
+              "source_id": "S-005",
+              "locator": "陸、調查事實第一章（交通部查復）",
+              "excerpt": "總建設經費修訂調降為1,813.79億元"
+            },
+            {
+              "value": 104770000000,
+              "unit": "新臺幣元",
+              "basis": "興建營運合約政府投資額度（不予增減）",
+              "period": "90年簽約",
+              "source_id": "S-005",
+              "locator": "柒、調查意見第四點",
+              "excerpt": "一千零四十七億七千萬元"
+            },
+            {
+              "value": 2389900000,
+              "unit": "新臺幣元",
+              "basis": "土建工程總工程經費超支（約數）",
+              "period": "興建期",
+              "source_id": "S-005",
+              "locator": "柒、調查意見第十點，表十",
+              "excerpt": "總工程經費超支約二十三億八千九百九十萬元"
+            },
+            {
+              "value": 11612000000,
+              "unit": "新臺幣元",
+              "basis": "興建期物調款約數（原編預算100.89億元，超出15.22億元）",
+              "period": "90.10.30–96.10.29",
+              "source_id": "S-006",
+              "locator": "調查意見3(3)",
+              "excerpt": "興建期物調款約116.12億元"
+            }
+          ],
+          "notes": "為紅橘線合計，無單線拆分；最終決算總額查無資料。"
+        },
+        "timeline": {
+          "status": "found",
+          "items": [
+            {
+              "value": "1991-01-25",
+              "unit": "日期",
+              "basis": "行政院核定紅橘線路網計畫",
+              "period": "80年1月25日",
+              "source_id": "S-005",
+              "locator": "陸、調查事實第一至三章",
+              "excerpt": "80年1月25日：行政院核定紅橘線路網計畫"
+            },
+            {
+              "value": "1999-02-01",
+              "unit": "日期",
+              "basis": "公告招商",
+              "period": "88年2月1日",
+              "source_id": "S-005",
+              "locator": "同上",
+              "excerpt": "88年2月1日：公告招商"
+            },
+            {
+              "value": "2001-01-12",
+              "unit": "日期",
+              "basis": "簽訂興建營運合約",
+              "period": "90年1月12日",
+              "source_id": "S-005",
+              "locator": "同上",
+              "excerpt": "90年1月12日：簽訂興建營運合約"
+            },
+            {
+              "value": "2001-10-30",
+              "unit": "日期",
+              "basis": "開工",
+              "period": "90年10月30日",
+              "source_id": "S-005",
+              "locator": "同上",
+              "excerpt": "90年10月30日：開工"
+            },
+            {
+              "value": "2001-10-30/2007-10-29",
+              "unit": "期間",
+              "basis": "合約興建期（作為原訂完工參考；原文未明載原訂通車日）",
+              "period": "90.10.30–96.10.29",
+              "source_id": "S-006",
+              "locator": "調查意見3(3)",
+              "excerpt": "興建期為90.10.30至96.10.29"
+            },
+            {
+              "value": "2008-04-07",
+              "unit": "日期",
+              "basis": "紅線通車（表E14附註）／營運期起算日",
+              "period": "97年4月7日",
+              "source_id": "S-005",
+              "locator": "表E14附註",
+              "excerpt": "97年4月7日紅線通車"
+            }
+          ],
+          "notes": "原訂通車日期原文未明載，僅能由合約興建期推得；本表不自行推算。"
+        },
+        "elevation_debate": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料（S-005 明示未見高架或地下選擇過程）"
+        },
+        "controversy": {
+          "status": "found",
+          "items": [
+            {
+              "value": "合約附件C4.1七項站點修正（如R23與台鐵橋頭站共構），折抵權利金十億元",
+              "unit": "文字",
+              "basis": null,
+              "period": null,
+              "source_id": "S-005",
+              "locator": "陸、調查事實第一章",
+              "excerpt": "「R23車站與台鐵橋頭站共構」等，由高捷公司自行負擔，並折抵權利金十億元"
+            },
+            {
+              "value": "R24（岡山站）多次協商後才動土，增加高捷財務負擔",
+              "unit": "文字",
+              "basis": null,
+              "period": "99年7月3日動土",
+              "source_id": "S-006",
+              "locator": "調查意見5(4)",
+              "excerpt": "R24站（岡山站）在多次協商後，於99年7月3日動土"
+            },
+            {
+              "value": "南岡山站在動工後才納入初期計畫，捷運公司興建意願不高（二手）",
+              "unit": "文字",
+              "basis": null,
+              "period": null,
+              "source_id": "S-034",
+              "locator": "路線段",
+              "excerpt": "南岡山站在紅線動工後才決定包括在初期計畫裡"
+            },
+            {
+              "value": "僱用外勞管理爭議（泰勞）",
+              "unit": "文字",
+              "basis": "調查意見十二至十六",
+              "period": null,
+              "source_id": "S-005",
+              "locator": "案由、柒",
+              "excerpt": "高雄捷運之BOT策略、簽約、採購及僱用外勞等缺失"
+            }
+          ]
+        },
+        "review": {
+          "status": "found",
+          "items": [
+            {
+              "value": "監察院調查：決策草率、交通部不斷上修自償率並任由高估運量推動",
+              "unit": "文字",
+              "basis": "調查意見",
+              "period": null,
+              "source_id": "S-005",
+              "locator": "柒、調查意見一、二",
+              "excerpt": "任由高估運量繼續推動，誤導民間機構參與投資建設"
+            },
+            {
+              "value": "實際運量約僅達預估二成",
+              "unit": "文字",
+              "basis": "調查意見",
+              "period": null,
+              "source_id": "S-005",
+              "locator": "柒、調查意見二",
+              "excerpt": "實際與預估之運量落差過大（約僅達二成）"
+            },
+            {
+              "value": "運量不足為經營危機主因，函請高雄市政府檢討改進",
+              "unit": "文字",
+              "basis": "調查意見",
+              "period": "99年",
+              "source_id": "S-006",
+              "locator": "調查意見5(5)",
+              "excerpt": "「運量不足」既為高捷公司經營危機之主因"
+            }
+          ]
+        },
+        "open_data": {
+          "status": "partial",
+          "items": [
+            {
+              "value": "各站旅運量出站資料集（僅見標題）",
+              "unit": "資料集",
+              "basis": "高雄市政府資料開放平臺",
+              "period": null,
+              "source_id": "S-032",
+              "locator": "搜尋結果標題",
+              "excerpt": "高雄都會區大眾捷運系統各站旅運量出站"
+            }
+          ],
+          "notes": "資料集頁面無法讀取，欄位與年份未確認；路線圖資未查核。"
+        }
+      }
+    },
+    {
+      "line_id": "kaohsiung-orange",
+      "name": "高雄捷運橘線",
+      "score": 10,
+      "fields": {
+        "forecast": {
+          "status": "found",
+          "items": [
+            {
+              "value": 970000,
+              "unit": "人次/日",
+              "basis": "紅橘線路網日運量預測（總顧問82年預測）",
+              "period": "目標年109年",
+              "source_id": "S-005",
+              "locator": "陸、調查事實「高捷紅橘線路網之決策過程／運量預測」",
+              "excerpt": "目標年一○九年日運量九十七萬人次、尖峰小時運量為十九萬人次"
+            },
+            {
+              "value": 680000,
+              "unit": "人次/日",
+              "basis": "88年鼎漢工程顧問修正，基礎情境",
+              "period": "目標年109年",
+              "source_id": "S-005",
+              "locator": "同上節",
+              "excerpt": "目標年一○九年日運量六十八萬人次"
+            },
+            {
+              "value": 760000,
+              "unit": "人次/日",
+              "basis": "88年修正，樂觀情境",
+              "period": "目標年109年",
+              "source_id": "S-005",
+              "locator": "同上節",
+              "excerpt": "目標年一○九年日運量七十六萬人次"
+            },
+            {
+              "value": 676000,
+              "unit": "人次/日",
+              "basis": "先期計畫書所載初年日運量",
+              "period": "96年（初年）",
+              "source_id": "S-005",
+              "locator": "同上節（運研所及路政司會簽意見）",
+              "excerpt": "日運量即達六十七點六萬人次"
+            },
+            {
+              "value": 500000,
+              "unit": "人次/日",
+              "basis": "交通部前次長87年專簽所述前提，並評為過於偏高",
+              "period": "營運初期",
+              "source_id": "S-005",
+              "locator": "同上節",
+              "excerpt": "營運初期每日即可有五十萬人次運量的假設前提"
+            },
+            {
+              "value": 190063,
+              "unit": "人次/日",
+              "basis": "表二-1 橘線原預計（樂觀情境）",
+              "period": "99年（2010）",
+              "source_id": "S-005",
+              "locator": "表二-1（文件後段）",
+              "excerpt": "橘線 原預計 190,063 人次/日"
+            },
+            {
+              "value": 450000,
+              "unit": "人次/日",
+              "basis": "紅橘線升級為2組6節的運量門檻（二手）",
+              "period": null,
+              "source_id": "S-035",
+              "locator": "路線段",
+              "excerpt": "待紅橘線日運量達45萬人次之標準，才會提升至高運量2組6節"
+            }
+          ]
+        },
+        "actual": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 31882,
+              "unit": "人次/日",
+              "basis": "表二-1 橘線實際（高捷公司資料）",
+              "period": "99年（2010，通車第三年）",
+              "source_id": "S-005",
+              "locator": "表二-1（文件後段）",
+              "excerpt": "橘線 實際 31,882 人次/日"
+            },
+            {
+              "value": 45552,
+              "unit": "人次/日（旅運量）",
+              "basis": "交通年鑑橘線年平均日運量",
+              "period": "108年（2019）",
+              "source_id": "S-028",
+              "locator": "108年各線年平均日運量",
+              "excerpt": "橘線 45,552 人次"
+            },
+            {
+              "value": "每月300–450萬人次",
+              "unit": "人次/月（全系統）",
+              "basis": "資料新聞依政府公開資料整理",
+              "period": "2008–2010",
+              "source_id": "S-031",
+              "locator": "第6段",
+              "excerpt": "2008至2010年這個階段，運量穩定維持在每月300-450萬次之間"
+            },
+            {
+              "value": 135991,
+              "unit": "人次/日（全系統旅運量）",
+              "basis": "交通年鑑",
+              "period": "100年（2011）",
+              "source_id": "S-029",
+              "locator": "二、捷運系統營運概況 段落二",
+              "excerpt": "較 100 年平均日運量 13 萬 5,991 人次"
+            },
+            {
+              "value": 179161,
+              "unit": "人次/日（全系統旅運量）",
+              "basis": "交通年鑑",
+              "period": "108年（2019）",
+              "source_id": "S-028",
+              "locator": "二、捷運系統營運概況",
+              "excerpt": "平均日運量為 17 萬 9,161 人次"
+            },
+            {
+              "value": 195352,
+              "unit": "人次/日（全系統）",
+              "basis": "高捷統計（新聞轉述）",
+              "period": "2025全年",
+              "source_id": "S-030",
+              "locator": "歷年比較段",
+              "excerpt": "也比去年全年的195352人次多"
+            },
+            {
+              "value": 201302,
+              "unit": "人次/日（全系統，未說明是否含輕軌）",
+              "basis": "高捷估算（新聞轉述）",
+              "period": "2026上半年",
+              "source_id": "S-030",
+              "locator": "導言段",
+              "excerpt": "2026上半年每日平均運量突破「20萬」關卡、達到201302人次"
+            }
+          ],
+          "notes": "首年（2008）與最近一年橘線單線日均查無資料。"
+        },
+        "cost": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 195200000000,
+              "unit": "新臺幣元",
+              "basis": "行政院84年核定總經費（紅橘線路網）",
+              "period": "84年",
+              "source_id": "S-005",
+              "locator": "陸、調查事實第一章",
+              "excerpt": "總經費核列為新台幣（下同）一千九百五十二億元，自償率百分之十一"
+            },
+            {
+              "value": 181379000000,
+              "unit": "新臺幣元",
+              "basis": "改採BOT後修訂總建設經費",
+              "period": "BOT階段",
+              "source_id": "S-005",
+              "locator": "陸、調查事實第一章（交通部查復）",
+              "excerpt": "總建設經費修訂調降為1,813.79億元"
+            },
+            {
+              "value": 104770000000,
+              "unit": "新臺幣元",
+              "basis": "興建營運合約政府投資額度（不予增減）",
+              "period": "90年簽約",
+              "source_id": "S-005",
+              "locator": "柒、調查意見第四點",
+              "excerpt": "一千零四十七億七千萬元"
+            },
+            {
+              "value": 2389900000,
+              "unit": "新臺幣元",
+              "basis": "土建工程總工程經費超支（約數）",
+              "period": "興建期",
+              "source_id": "S-005",
+              "locator": "柒、調查意見第十點，表十",
+              "excerpt": "總工程經費超支約二十三億八千九百九十萬元"
+            },
+            {
+              "value": 11612000000,
+              "unit": "新臺幣元",
+              "basis": "興建期物調款約數（原編預算100.89億元，超出15.22億元）",
+              "period": "90.10.30–96.10.29",
+              "source_id": "S-006",
+              "locator": "調查意見3(3)",
+              "excerpt": "興建期物調款約116.12億元"
+            }
+          ],
+          "notes": "同紅線，為合計。"
+        },
+        "timeline": {
+          "status": "found",
+          "items": [
+            {
+              "value": "1991-01-25",
+              "unit": "日期",
+              "basis": "行政院核定紅橘線路網計畫",
+              "period": "80年1月25日",
+              "source_id": "S-005",
+              "locator": "陸、調查事實",
+              "excerpt": "80年1月25日：行政院核定紅橘線路網計畫"
+            },
+            {
+              "value": "2001-10-30",
+              "unit": "日期",
+              "basis": "開工",
+              "period": "90年10月30日",
+              "source_id": "S-005",
+              "locator": "陸、調查事實",
+              "excerpt": "90年10月30日：開工"
+            },
+            {
+              "value": "2008-09-22",
+              "unit": "日期",
+              "basis": "橘線通車（表E14附註）",
+              "period": "97年9月22日",
+              "source_id": "S-005",
+              "locator": "表E14附註",
+              "excerpt": "97年9月22日橘線通車"
+            }
+          ],
+          "notes": "原訂通車日期同紅線，原文未明載。"
+        },
+        "elevation_debate": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料（僅有O13為避免隧道穿越民房改疊式車站的設計變更，見 controversy）"
+        },
+        "controversy": {
+          "status": "partial",
+          "items": [
+            {
+              "value": "O13車站東移並採疊式車站，避免隧道穿越民房",
+              "unit": "文字",
+              "basis": "合約附件C4.1",
+              "period": null,
+              "source_id": "S-005",
+              "locator": "表七",
+              "excerpt": "避免O13車站東側隧道地下穿越民房之問題，O13車站東移並採疊式車站"
+            },
+            {
+              "value": "O2車站大勇路行人徒步區修正",
+              "unit": "文字",
+              "basis": "合約附件C4.1",
+              "period": null,
+              "source_id": "S-005",
+              "locator": "陸、調查事實第一章",
+              "excerpt": "「O2車站大勇路行人徒步區」"
+            }
+          ]
+        },
+        "review": {
+          "status": "found",
+          "items": [
+            {
+              "value": "監察院調查：決策草率、交通部不斷上修自償率並任由高估運量推動",
+              "unit": "文字",
+              "basis": "調查意見",
+              "period": null,
+              "source_id": "S-005",
+              "locator": "柒、調查意見一、二",
+              "excerpt": "任由高估運量繼續推動，誤導民間機構參與投資建設"
+            },
+            {
+              "value": "實際運量約僅達預估二成",
+              "unit": "文字",
+              "basis": "調查意見",
+              "period": null,
+              "source_id": "S-005",
+              "locator": "柒、調查意見二",
+              "excerpt": "實際與預估之運量落差過大（約僅達二成）"
+            },
+            {
+              "value": "運量不足為經營危機主因，函請高雄市政府檢討改進",
+              "unit": "文字",
+              "basis": "調查意見",
+              "period": "99年",
+              "source_id": "S-006",
+              "locator": "調查意見5(5)",
+              "excerpt": "「運量不足」既為高捷公司經營危機之主因"
+            }
+          ]
+        },
+        "open_data": {
+          "status": "partial",
+          "items": [
+            {
+              "value": "各站旅運量出站資料集（僅見標題）",
+              "unit": "資料集",
+              "basis": "高雄市政府資料開放平臺",
+              "period": null,
+              "source_id": "S-032",
+              "locator": "搜尋結果標題",
+              "excerpt": "高雄都會區大眾捷運系統各站旅運量出站"
+            }
+          ],
+          "notes": "同紅線。"
+        }
+      }
+    },
+    {
+      "line_id": "taichung-green",
+      "name": "台中捷運綠線",
+      "score": 8,
+      "fields": {
+        "forecast": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 50000,
+              "unit": "人次/日（約數）",
+              "basis": "營運單位預估（新聞轉述，非可行性研究或綜合規劃）",
+              "period": "2022",
+              "source_id": "S-026",
+              "locator": "第一段",
+              "excerpt": "中捷原本預估今年綠線每日運量約有5萬人次"
+            }
+          ],
+          "notes": "可行性研究或綜合規劃的原始預估查無資料。"
+        },
+        "actual": {
+          "status": "partial",
+          "items": [
+            {
+              "value": "2萬多",
+              "unit": "人次/日",
+              "basis": "新聞報導上半年平均",
+              "period": "2022上半年（通車第二年）",
+              "source_id": "S-026",
+              "locator": "第一段",
+              "excerpt": "今年上半年平均運量只有2萬多人次，累計虧損高達22億元"
+            },
+            {
+              "value": 9040000,
+              "unit": "人次（半年旅運量）",
+              "basis": "新聞報導",
+              "period": "2026上半年",
+              "source_id": "S-027",
+              "locator": "首段",
+              "excerpt": "今年上半年旅運量突破904萬人次，較去年同期成長8.6%"
+            },
+            {
+              "value": 50000,
+              "unit": "人次/日（進站，約數）",
+              "basis": "新聞報導單月",
+              "period": "2026年6月",
+              "source_id": "S-027",
+              "locator": "首段",
+              "excerpt": "平均每日進站突破5萬人次"
+            }
+          ],
+          "notes": "首年（2021）與第三年（2023）日均查無資料；口徑混用旅運量與進站。"
+        },
+        "cost": {
+          "status": "found",
+          "items": [
+            {
+              "value": 28735000000,
+              "unit": "新臺幣元",
+              "basis": "原工程建設總經費",
+              "period": "93年核定",
+              "source_id": "S-025",
+              "locator": "計畫緣起",
+              "excerpt": "工程建設總經費原287.35億增加為485.93億"
+            },
+            {
+              "value": 48593000000,
+              "unit": "新臺幣元",
+              "basis": "修正後工程預算（98年5月13日行政院原則同意修正）",
+              "period": "98年",
+              "source_id": "S-025",
+              "locator": "計畫緣起",
+              "excerpt": "工程建設總經費原287.35億增加為485.93億"
+            },
+            {
+              "value": 59337000000,
+              "unit": "新臺幣元",
+              "basis": "總計（含用地徵收及拆遷補償107.44億）",
+              "period": "第二次修正後",
+              "source_id": "S-025",
+              "locator": "內容概述",
+              "excerpt": "本計畫工程預算485.93億，用地徵收及拆遷補償費用107.44億元，總計593.37億元。"
+            },
+            {
+              "value": "近600億元",
+              "unit": "新臺幣元",
+              "basis": "新聞標題",
+              "period": "2022",
+              "source_id": "S-026",
+              "locator": "標題",
+              "excerpt": "台中捷運耗資近600億元"
+            }
+          ],
+          "notes": "最終決算查無資料。"
+        },
+        "timeline": {
+          "status": "found",
+          "items": [
+            {
+              "value": "2004-11-23",
+              "unit": "日期",
+              "basis": "綜合規劃報告行政院原則同意",
+              "period": "93年11月23日",
+              "source_id": "S-025",
+              "locator": "計畫緣起",
+              "excerpt": "行政院於93年11月23日院臺交字第0930052088號函核示原則同意"
+            },
+            {
+              "value": "2011-04-01",
+              "unit": "日期",
+              "basis": "正式開工",
+              "period": "100年4月1日",
+              "source_id": "S-008",
+              "locator": "貳、一、(二)",
+              "excerpt": "100年4月1日正式開工"
+            },
+            {
+              "value": "2013",
+              "unit": "年",
+              "basis": "原訂通車（修正前）",
+              "period": "102年",
+              "source_id": "S-025",
+              "locator": "計畫緣起",
+              "excerpt": "建設期程亦由102年通車初步修正為104年"
+            },
+            {
+              "value": "2020-12-19",
+              "unit": "日期",
+              "basis": "斷軸前預計正式通車",
+              "period": "109年12月19日",
+              "source_id": "S-009",
+              "locator": "調查意見一",
+              "excerpt": "並預計於同年12月19日正式通車"
+            },
+            {
+              "value": "2020-11-16",
+              "unit": "日期",
+              "basis": "試營運開始（11月21日起暫停）",
+              "period": "109年11月16日",
+              "source_id": "S-008",
+              "locator": "壹、案由",
+              "excerpt": "臺中捷運綠線於109年11月16日起開始試營運"
+            },
+            {
+              "value": "2021-04-25",
+              "unit": "日期",
+              "basis": "正式營運通車",
+              "period": "110年4月25日",
+              "source_id": "S-009",
+              "locator": "調查意見三",
+              "excerpt": "於110年4月25日正式營運通車"
+            }
+          ]
+        },
+        "elevation_debate": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料（僅有型式：高架約15.94公里、地面約0.77公里）"
+        },
+        "controversy": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料"
+        },
+        "review": {
+          "status": "found",
+          "items": [
+            {
+              "value": "監察院調查斷軸：履勘不周、監造未落實，函請檢討並求償",
+              "unit": "文字",
+              "basis": "調查報告",
+              "period": "110年7月",
+              "source_id": "S-008",
+              "locator": "調查意見一至三、處理辦法",
+              "excerpt": "未妥善辦理營運前履勘"
+            }
+          ],
+          "notes": "針對運量預估或經費膨脹的事後檢討查無資料。"
+        },
+        "open_data": {
+          "status": "none",
+          "items": [],
+          "notes": "本次未查核（未搜尋臺中捷運開放資料）"
+        }
+      }
+    },
+    {
+      "line_id": "taoyuan-airport",
+      "name": "桃園機場捷運",
+      "score": 12,
+      "fields": {
+        "forecast": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料（第二次修正計畫書與監察院報告皆無運量預測）"
+        },
+        "actual": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 56867,
+              "unit": "人次/日（全系統）",
+              "basis": "維基百科轉引桃捷全系統旅運量統計",
+              "period": "2017全年（首年，3月起）",
+              "source_id": "S-019",
+              "locator": "運量段表格",
+              "excerpt": "2017年 ... 全年 56,867"
+            },
+            {
+              "value": 76565,
+              "unit": "人次/日（全系統）",
+              "basis": "同上",
+              "period": "2019全年（第三年）",
+              "source_id": "S-019",
+              "locator": "運量段表格",
+              "excerpt": "2019年 ... 全年 76,565"
+            },
+            {
+              "value": 50576,
+              "unit": "人次/日（全系統）",
+              "basis": "同上",
+              "period": "2020全年",
+              "source_id": "S-019",
+              "locator": "運量段表格",
+              "excerpt": "2020年 ... 全年 50,576"
+            }
+          ],
+          "notes": "數字為二手轉引；最近一年全年日均查無資料（桃捷官網僅列115年8–11月PDF，未讀）。"
+        },
+        "cost": {
+          "status": "found",
+          "items": [
+            {
+              "value": 93570000000,
+              "unit": "新臺幣元",
+              "basis": "規劃報告核列總經費（行政院96年1月9日函）",
+              "period": "93年規劃／96年核列",
+              "source_id": "S-018",
+              "locator": "壹.二 計畫依據",
+              "excerpt": "本計畫總經費係依行政院 96 年 1 月 9 日...核列本計畫總經費為 935.7 億元"
+            },
+            {
+              "value": 113850000000,
+              "unit": "新臺幣元",
+              "basis": "第一次修正（97年11月24日）",
+              "period": "97年",
+              "source_id": "S-018",
+              "locator": "壹.二",
+              "excerpt": "計畫總經費同意調整為 1,138.5 億元"
+            },
+            {
+              "value": 113850000000,
+              "unit": "新臺幣元",
+              "basis": "第二次修正未調整總經費",
+              "period": "102年6月",
+              "source_id": "S-018",
+              "locator": "修正對照表、伍.一",
+              "excerpt": "故本次修正無調整計畫總經費"
+            },
+            {
+              "value": 127700000000,
+              "unit": "新臺幣元",
+              "basis": "加計中壢延伸線138.5億元後總經費",
+              "period": "97年後",
+              "source_id": "S-010",
+              "locator": "三、核定經費",
+              "excerpt": "若加計桃園機場至中壢車站延伸線138.5億元，總經費為1,277億元"
+            }
+          ],
+          "notes": "最終決算查無資料。"
+        },
+        "timeline": {
+          "status": "found",
+          "items": [
+            {
+              "value": "1995-07",
+              "unit": "年月",
+              "basis": "省住都局開始規劃",
+              "period": "84年7月",
+              "source_id": "S-010",
+              "locator": "時程沿革",
+              "excerpt": "84年7月 省住都局開始規劃桃園機場至臺北捷運路線"
+            },
+            {
+              "value": "2003-05-24",
+              "unit": "日期",
+              "basis": "BOT未成，政府宣布收回自辦",
+              "period": "92年5月24日",
+              "source_id": "S-010",
+              "locator": "時程沿革",
+              "excerpt": "政府宣布收回自辦，列入「新十大建設」"
+            },
+            {
+              "value": "2004-03-09",
+              "unit": "日期",
+              "basis": "行政院核定規劃報告，預定98年1月通車",
+              "period": "93年3月9日",
+              "source_id": "S-010",
+              "locator": "時程沿革",
+              "excerpt": "行政院核定規劃報告，預定98年1月通車"
+            },
+            {
+              "value": "2006-02-27",
+              "unit": "日期",
+              "basis": "機電統包ME01標開工",
+              "period": "95年2月27日",
+              "source_id": "S-010",
+              "locator": "時程沿革",
+              "excerpt": "95年1月12日簽約；95年2月27日開工"
+            },
+            {
+              "value": "2013-06-30",
+              "unit": "日期",
+              "basis": "第一次修正後第一階段通車目標",
+              "period": "102年6月30日",
+              "source_id": "S-018",
+              "locator": "壹.二",
+              "excerpt": "第一階段三重至中壢路段於 102 年 6 月 30 日通車營運"
+            },
+            {
+              "value": "2015-12-31",
+              "unit": "日期",
+              "basis": "第二次修正後通車目標",
+              "period": "104年12月31日",
+              "source_id": "S-018",
+              "locator": "伍.二",
+              "excerpt": "由原 102 年 6 月 30 日調整為 104 年 12 月 31 日"
+            },
+            {
+              "value": "2016-03-05",
+              "unit": "日期",
+              "basis": "交通部宣布不再訂定通車日期",
+              "period": "105年3月5日",
+              "source_id": "S-010",
+              "locator": "時程沿革",
+              "excerpt": "交通部宣布不再訂定通車日期"
+            },
+            {
+              "value": "2017-03-02",
+              "unit": "日期",
+              "basis": "正式營運",
+              "period": "106年3月2日",
+              "source_id": "S-021",
+              "locator": "資料集說明",
+              "excerpt": "106年3月2日正式營運"
+            }
+          ],
+          "notes": "監察院稱通車日期「六度跳票」。"
+        },
+        "elevation_debate": {
+          "status": "found",
+          "items": [
+            {
+              "value": "臺北車站至三重段原規劃高架進站，協商後改地下",
+              "unit": "文字",
+              "basis": null,
+              "period": "96年1月8日核定",
+              "source_id": "S-010",
+              "locator": "五、高架或地下",
+              "excerpt": "原規劃臺北車站至三重段以高架進站，後經交通部與臺北市政府協商改採地下方案"
+            },
+            {
+              "value": "立法院審查決議機場至A15站改地下化，協調費時影響招標",
+              "unit": "文字",
+              "basis": null,
+              "period": null,
+              "source_id": "S-010",
+              "locator": "五、高架或地下",
+              "excerpt": "立法院審查決議，將桃園機場至A15站路段改為地下化"
+            },
+            {
+              "value": "地下約10.92公里、高架約40.11公里",
+              "unit": "公里",
+              "basis": null,
+              "period": null,
+              "source_id": "S-018",
+              "locator": "壹.三",
+              "excerpt": "地下段約 10.92 公里，高架段約 40.11 公里"
+            }
+          ]
+        },
+        "controversy": {
+          "status": "found",
+          "items": [
+            {
+              "value": "地方要求增設A5a站，涉林口特定區計畫變更",
+              "unit": "文字",
+              "basis": null,
+              "period": null,
+              "source_id": "S-010",
+              "locator": "五、其他爭議",
+              "excerpt": "地方民意要求增設A5a站，涉及林口特定區計畫變更"
+            },
+            {
+              "value": "蘆竹機廠用地因民眾抗爭重新規劃",
+              "unit": "文字",
+              "basis": null,
+              "period": null,
+              "source_id": "S-010",
+              "locator": "五、其他爭議",
+              "excerpt": "蘆竹機廠用地因民眾抗爭而重新規劃"
+            },
+            {
+              "value": "長陡坡與限定鋼軌鋼輪系統的安全質疑",
+              "unit": "文字",
+              "basis": null,
+              "period": null,
+              "source_id": "S-010",
+              "locator": "五、機電型式爭議",
+              "excerpt": "坡度4.92%的長陡坡及小轉彎半徑"
+            }
+          ]
+        },
+        "review": {
+          "status": "found",
+          "items": [
+            {
+              "value": "監察院糾正交通部、高鐵局：規劃、招標、合約、履約管理重大疏失",
+              "unit": "文字",
+              "basis": "調查報告",
+              "period": "105年8月",
+              "source_id": "S-010",
+              "locator": "六、處理辦法",
+              "excerpt": "糾正交通部、高鐵局（調查意見一至三、五至十四）"
+            }
+          ]
+        },
+        "open_data": {
+          "status": "partial",
+          "items": [
+            {
+              "value": "每日全系統總運量（已下架，保留歷史）",
+              "unit": "資料集",
+              "basis": null,
+              "period": "111年5月",
+              "source_id": "S-021",
+              "locator": "資料集說明",
+              "excerpt": "營運日、星期、總運量"
+            },
+            {
+              "value": "全系統及各站旅運量PDF",
+              "unit": "PDF",
+              "basis": null,
+              "period": "115年8–11月",
+              "source_id": "S-020",
+              "locator": "頁面列表",
+              "excerpt": "全系統旅運量統計、各站旅運量統計"
+            }
+          ],
+          "notes": "分站資料為PDF或另一未開啟資料集；路線圖資未查核。"
+        }
+      }
+    },
+    {
+      "line_id": "newtaipei-circular",
+      "name": "新北捷運環狀線第一階段",
+      "score": 5,
+      "fields": {
+        "forecast": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 70000,
+              "unit": "人次/日",
+              "basis": "交通局長於議會表示之次年預計（非規劃報告）",
+              "period": "2025（文中「明年」）",
+              "source_id": "S-024",
+              "locator": "第4段",
+              "excerpt": "明年預計運量可以達到每天7萬人次"
+            },
+            {
+              "value": 63000,
+              "unit": "人次/日",
+              "basis": "議員指次年預算所用估算",
+              "period": "2025",
+              "source_id": "S-024",
+              "locator": "第3段",
+              "excerpt": "預算是以6.3萬人次預估恐不符實際情形"
+            }
+          ],
+          "notes": "可行性研究或綜合規劃原始預估查無資料。"
+        },
+        "actual": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 34700,
+              "unit": "人次/日（3.47萬）",
+              "basis": "維基百科轉引北捷年度統計",
+              "period": "2021",
+              "source_id": "S-023",
+              "locator": "資訊框 daily_ridership",
+              "excerpt": "3.47萬人次（2021年）"
+            },
+            {
+              "value": 41900,
+              "unit": "人次/日（4.19萬）",
+              "basis": "同上",
+              "period": "2022年9月",
+              "source_id": "S-023",
+              "locator": "資訊框 daily_ridership",
+              "excerpt": "4.19萬人次（2022年9月）"
+            },
+            {
+              "value": 30000,
+              "unit": "人次/日（約數）",
+              "basis": "議員所述0403地震中斷後運量",
+              "period": "2024",
+              "source_id": "S-024",
+              "locator": "第3段",
+              "excerpt": "中斷後環狀線運量只剩3萬人次"
+            }
+          ],
+          "notes": "首年（2020）與最近一年全年日均查無資料。"
+        },
+        "cost": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 69973000000,
+              "unit": "新臺幣元",
+              "basis": "建設總經費（新北負擔485.14億）",
+              "period": null,
+              "source_id": "S-022",
+              "locator": "第1頁第一節",
+              "excerpt": "建設總經費約 699.73 億元，本府負擔 485.14 億元"
+            },
+            {
+              "value": 11883000000,
+              "unit": "新臺幣元",
+              "basis": "104年度決算（另105年93.91億、106年66.39億、107年43.81億、108年35.94億）",
+              "period": "104年",
+              "source_id": "S-022",
+              "locator": "表四（第11頁）",
+              "excerpt": "新北環狀線 104 年 118.83 億元"
+            }
+          ],
+          "notes": "原始核定總經費與修正歷程金額查無資料；累計決算總額查無資料。"
+        },
+        "timeline": {
+          "status": "partial",
+          "items": [
+            {
+              "value": "2003-02-17",
+              "unit": "日期",
+              "basis": "全線環評通過（二手）",
+              "period": null,
+              "source_id": "S-023",
+              "locator": "歷史段",
+              "excerpt": "2003年2月17日，行政院環境保護署通過全線環境影響評估審查"
+            },
+            {
+              "value": "2004-03-26",
+              "unit": "日期",
+              "basis": "行政院原則同意路線規劃",
+              "period": "93年3月26日",
+              "source_id": "S-022",
+              "locator": "第1頁",
+              "excerpt": "行政院於 93 年 3 月 26 日原則同意路線規劃"
+            },
+            {
+              "value": "2006-04-20",
+              "unit": "日期",
+              "basis": "BOT無廠商通過，改政府自建（二手）",
+              "period": null,
+              "source_id": "S-023",
+              "locator": "歷史段",
+              "excerpt": "2006年4月20日，無廠商通過招商審核，改採用政府自行興建方式辦理"
+            },
+            {
+              "value": "2008-04-30",
+              "unit": "日期",
+              "basis": "修正財務計畫核定",
+              "period": "97年4月30日",
+              "source_id": "S-022",
+              "locator": "第1頁",
+              "excerpt": "修正財務計畫由行政院於 97 年 4 月 30 日核定"
+            },
+            {
+              "value": "2011-05-25",
+              "unit": "日期",
+              "basis": "秀朗橋站－板新站開工（二手）",
+              "period": null,
+              "source_id": "S-023",
+              "locator": "歷史段",
+              "excerpt": "2011年5月25日，秀朗橋站－板新站開工"
+            },
+            {
+              "value": "2020-01-31",
+              "unit": "日期",
+              "basis": "正式通車",
+              "period": "109年1月31日",
+              "source_id": "S-022",
+              "locator": "第1頁",
+              "excerpt": "109 年 1 月 31 日正式通車"
+            }
+          ],
+          "notes": "原訂通車日期查無資料。"
+        },
+        "elevation_debate": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料（僅有型式：十四張至新北產業園區高架，其餘地下）"
+        },
+        "controversy": {
+          "status": "none",
+          "items": [],
+          "notes": "查無資料"
+        },
+        "review": {
+          "status": "none",
+          "items": [],
+          "notes": "查無監察院、審計部或學術檢討資料（本次僅找到0403地震中斷新聞）"
+        },
+        "open_data": {
+          "status": "partial",
+          "items": [
+            {
+              "value": "北捷年度統計表含環狀線（109年1月19日至112年5月22日）",
+              "unit": "HTML表格",
+              "basis": null,
+              "period": "109–112年",
+              "source_id": "S-015",
+              "locator": "註3",
+              "excerpt": "環狀線統計期間為109年1月19日至112年5月22日"
+            }
+          ],
+          "notes": "112年移交新北後之分站開放資料未查核；路線圖資未查核。"
+        }
+      }
+    },
+    {
+      "line_id": "taipei-neihu",
+      "name": "台北捷運內湖線（補充候選，2009年通車，與木柵線合為文湖線）",
+      "score": 12,
+      "candidate_reason": "非「第一條」，但 S-001 載有議會對「中運量高架」的表決紀錄，是目前找到最直接的高架／地下公開爭議；且有預估、預算膨脹與監察院糾正。分數幾乎全部來自單一監察院報告，可信度需再以第二來源確認。",
+      "fields": {
+        "forecast": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 26100,
+              "unit": "人旅次（原文未載時段與口徑）",
+              "basis": "監察院引述之預計運量",
+              "period": null,
+              "source_id": "S-001",
+              "locator": "貳、調查意見七(1)",
+              "excerpt": "預計將達26,100人旅次"
+            },
+            {
+              "value": 28400,
+              "unit": "人/小時",
+              "basis": "合約訂定之運量需求",
+              "period": null,
+              "source_id": "S-001",
+              "locator": "貳、調查意見四(3)",
+              "excerpt": "合約訂定的運量需求為每小時28,400人"
+            }
+          ],
+          "notes": "口徑不明（可能為尖峰小時），不可直接與日運量比較。"
+        },
+        "actual": {
+          "status": "partial",
+          "items": [
+            {
+              "value": 147000,
+              "unit": "人次/日（約數，文湖線全線）",
+              "basis": "監察院引述",
+              "period": "99年初",
+              "source_id": "S-001",
+              "locator": "貳、調查意見九(3)",
+              "excerpt": "文湖線每日平均運量約達14萬7千人次"
+            },
+            {
+              "value": 162100,
+              "unit": "人次/日（16.21萬，文湖線全線）",
+              "basis": "北捷年度統計",
+              "period": "99年（2010）",
+              "source_id": "S-015",
+              "locator": "歷史資料表 99年欄",
+              "excerpt": "文湖線 平均每天搭乘人次 99年 16.21"
+            }
+          ],
+          "notes": "內湖段單獨運量需由分站資料加總。"
+        },
+        "cost": {
+          "status": "found",
+          "items": [
+            {
+              "value": 24765662857,
+              "unit": "新臺幣元",
+              "basis": "78年7月6日議會通過之預算",
+              "period": "78年",
+              "source_id": "S-001",
+              "locator": "貳、調查意見八(1)",
+              "excerpt": "78年7月6日議會通過之預算為24,765,662,857元"
+            },
+            {
+              "value": 63713000000,
+              "unit": "新臺幣元",
+              "basis": "調整後預算",
+              "period": null,
+              "source_id": "S-001",
+              "locator": "貳、調查意見八(2)4",
+              "excerpt": "調整後預算為637.13億元"
+            }
+          ]
+        },
+        "timeline": {
+          "status": "partial",
+          "items": [
+            {
+              "value": "20餘年",
+              "unit": "文字",
+              "basis": "自規劃至完工",
+              "period": null,
+              "source_id": "S-001",
+              "locator": "貳、調查意見八",
+              "excerpt": "自規劃迄完工歷時20餘年"
+            },
+            {
+              "value": "2009-07-04",
+              "unit": "日期",
+              "basis": "通車營運",
+              "period": "98年7月4日",
+              "source_id": "S-001",
+              "locator": "貳、調查意見九(2)",
+              "excerpt": "98年7月4日"
+            }
+          ],
+          "notes": "核定、動工、原訂通車日期本次未查到。"
+        },
+        "elevation_debate": {
+          "status": "found",
+          "items": [
+            {
+              "value": "議會表決同意行政院核定之中運量高架路線",
+              "unit": "文字",
+              "basis": "議會表決",
+              "period": "90年1月9日",
+              "source_id": "S-001",
+              "locator": "貳、調查意見一(4)",
+              "excerpt": "同意以行政院核定之中運量高架路線興建"
+            },
+            {
+              "value": "採高架中運量興建",
+              "unit": "文字",
+              "basis": null,
+              "period": null,
+              "source_id": "S-001",
+              "locator": "貳、調查意見一(1)",
+              "excerpt": "採高架中運量興建"
+            }
+          ],
+          "notes": "議會表決前的地下化方案與辯論內容本次未取得，需查議會公報。"
+        },
+        "controversy": {
+          "status": "partial",
+          "items": [
+            {
+              "value": "增設松山機場站，路線由12.9公里11站增為14.8公里12站",
+              "unit": "文字",
+              "basis": null,
+              "period": "89年7月10日",
+              "source_id": "S-001",
+              "locator": "貳、調查意見二(1)",
+              "excerpt": "交通部於89年7月10日同意增設松山機場站，全線增為14.8公里"
+            }
+          ]
+        },
+        "review": {
+          "status": "found",
+          "items": [
+            {
+              "value": "監察院糾正臺北市政府（訊號異常、當機）",
+              "unit": "文字",
+              "basis": "糾正",
+              "period": null,
+              "source_id": "S-001",
+              "locator": "參、處理辦法第14點",
+              "excerpt": "提案糾正臺北市政府"
+            },
+            {
+              "value": "監察院糾正機電系統發包策略",
+              "unit": "文字",
+              "basis": "糾正案",
+              "period": null,
+              "source_id": "S-002",
+              "locator": "第3點",
+              "excerpt": "機電系統為臺北捷運文湖線之核心，然捷運局卻將之列為分包"
+            }
+          ]
+        },
+        "open_data": {
+          "status": "found",
+          "items": [
+            {
+              "value": "臺北捷運各站進出量統計（CSV，分站、分時）",
+              "unit": "資料集",
+              "basis": null,
+              "period": "104年11月起",
+              "source_id": "S-017",
+              "locator": "資料集說明",
+              "excerpt": "每小時各站進出站量統計自104年11月起提供"
+            }
+          ],
+          "notes": "路線圖資未查核。"
+        }
+      }
+    }
+  ]
+}
