@@ -50,6 +50,11 @@ jobs:
           node constitution-workshop/tools/presets.ts 20
           node constitution-workshop/tools/compare.ts 300
           node constitution-workshop/tools/sensitivity.ts 40
+      - name: 鐵路與帝國 core type check, content validation and tests (ledger balances, wars end, same calls same game)
+        run: |
+          npx tsc -p rails-of-empire/tsconfig.json
+          node rails-of-empire/tools/validate.ts
+          node --test rails-of-empire/tests/*.test.ts
       - name: Build
         run: npm run build
       - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build
