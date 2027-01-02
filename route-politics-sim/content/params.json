@@ -1,5 +1,5 @@
 {
-  "model_version": "0.1",
+  "model_version": "0.2",
   "status": "draft",
   "model_sources": [
     {
@@ -82,6 +82,19 @@
       "basis": "assumption",
       "refs": [],
       "note": null
+    },
+    {
+      "id": "mu",
+      "label": "高鐵巢的相似度參數（巢式 logit）",
+      "value": 0.5,
+      "range": [
+        0.3,
+        1.0
+      ],
+      "unit": "無",
+      "basis": "assumption",
+      "refs": [],
+      "note": "T08 用鄰站（台中站）變化校準；1 等於多項 logit"
     },
     {
       "id": "acc_cost",
@@ -693,15 +706,15 @@
     {
       "id": "kappa",
       "label": "地方議題放大",
-      "value": 3,
+      "value": 5,
       "range": [
         1,
-        5
+        8
       ],
       "unit": "無",
       "basis": "assumption",
       "refs": [],
-      "note": "T07 定稿"
+      "note": "kioo 指定 5（2027-01-02），T07 定稿"
     },
     {
       "id": "seats_chw",
