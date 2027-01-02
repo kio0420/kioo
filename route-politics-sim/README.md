@@ -8,7 +8,7 @@
 
 | 任務 | 內容 | 狀態 |
 |---|---|---|
-| T01 | 模型定稿與紙上推演 | 草稿：[docs/MODEL.md](docs/MODEL.md)，等 kioo 確認 |
+| T01 | 模型定稿與紙上推演 | 定稿 v0.2：[docs/MODEL.md](docs/MODEL.md) |
 | T02 | 劇本 A（高鐵苗栗、彰化、雲林三站）資料與口徑 | [research/scenario-a.json](research/scenario-a.json)、[筆記](research/scenario-a-notes.md) |
 | T03 | 劇本 B 候選路線的資料完整度 | [比較表](research/scenario-b-compare.md)、[資料](research/scenario-b-candidates.json) |
 | T04 | 資料夾、CI、JSON Schema 驗證 | 完成 |
