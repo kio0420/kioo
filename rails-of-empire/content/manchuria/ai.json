@@ -1,0 +1,25 @@
+{
+  "note": "電腦對手的目標路線（docs/AI.md §2）。路線只是電腦對手想蓋、想拿的路段，不是規則。",
+  "goals": {
+    "russia": [
+      { "id": "cer-main", "name": "中東鐵路幹線（滿洲里—綏芬河—海參崴）", "weight": 3, "edges": ["MZL-HLR", "HLR-BKT", "BKT-AAX", "AAX-HRB", "HRB-YMP", "YMP-MDJ", "MDJ-SFH", "SFH-NKK"] },
+      { "id": "cer-south", "name": "南滿支線（哈爾濱—大連）", "weight": 3, "edges": ["HRB-CCH", "CCH-GZL", "GZL-SPG", "SPG-TLG", "TLG-MUK", "MUK-SJT", "SJT-YTI", "YTI-LYG", "LYG-HCG", "HCG-DSQ", "DSQ-WFD", "WFD-JZL", "JZL-NGL", "NGL-DAL"] },
+      { "id": "port-arthur", "name": "旅順支線", "weight": 1, "edges": ["NGL-PTA"] }
+    ],
+    "japan": [
+      { "id": "cch-muk", "name": "長春—奉天", "weight": 2, "edges": ["CCH-GZL", "GZL-SPG", "SPG-TLG", "TLG-MUK"] },
+      { "id": "muk-dsq", "name": "奉天—大石橋", "weight": 2, "edges": ["MUK-SJT", "SJT-YTI", "YTI-LYG", "LYG-HCG", "HCG-DSQ"] },
+      { "id": "dsq-dal", "name": "大石橋—大連", "weight": 2, "edges": ["DSQ-WFD", "WFD-JZL", "JZL-NGL", "NGL-DAL"] },
+      { "id": "sjt-adg", "name": "安奉線", "weight": 2, "edges": ["SJT-BXH", "BXH-FHC", "FHC-ADG"] }
+    ],
+    "qing": [
+      { "id": "jingfeng", "name": "京奉鐵路（山海關—奉天）", "weight": 3, "edges": ["SHG-JZH", "JZH-GBZ", "GBZ-DHS", "DHS-XMN", "XMN-MUK"] },
+      { "id": "gouying", "name": "溝營支線", "weight": 1, "edges": ["GBZ-YKO"] },
+      { "id": "jichang", "name": "吉長鐵路", "weight": 1, "edges": ["CCH-JIL"] },
+      { "id": "qiang", "name": "齊昂鐵路", "weight": 1, "edges": ["AAX-QQH"] },
+      { "id": "xinfa", "name": "新法鐵路", "weight": 1, "edges": ["XMN-FKM", "FKM-ZJT"] },
+      { "id": "fushun", "name": "撫順煤礦線", "weight": 1, "edges": ["SJT-FSN"] },
+      { "id": "hulan", "name": "呼蘭線", "weight": 1, "edges": ["HRB-HLN"] }
+    ]
+  }
+}

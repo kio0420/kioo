@@ -9,17 +9,34 @@ import {
 } from './network.ts';
 import {
   ACTIONS_PER_TURN, BUILT_COND, DUAL_PER_LEN, EXPAND_COST, INDEMNITY, INTERNAL_DEBT, KOREA_COST, KOREA_DUR, LEASE_LOSS,
-  LEASE_UNREST, LOBBY_GOAL, MAINTAIN_PER_LEN, MOVE_MAX, NAVY_COST, NPC_POOL, PORT_COST, PORT_DUR, PORT_GAIN, REGAUGE_PER_LEN,
+  LEASE_UNREST, LOBBY_GOAL, MAINTAIN_PER_LEN, MOVE_MAX, NAVY_COST, NPC_POOL, PORT_COST, RUSSIA_NAVY_COST, PORT_DUR, PORT_GAIN, REGAUGE_PER_LEN,
   RESTORE_PER_LEN, SEA_SUPPLY_MUL, SELF_BUILD_COST, SHIP_COST, SHIP_GAIN, SIBERIA_COST, SIBERIA_DUR, SIBERIA_MAX, STATION_COST,
-  TERM_TURNS, TERRAIN_PRICE, WAR_COST_PER_DIV, WAR_MAX_TURNS, WEARINESS_MEDIATION,
+  TERM_TURNS, TERRAIN_PRICE, TRUCE_TURNS, USA_RAISE_TURN, USA_RAISED_POOL, WAR_COST_PER_DIV, WAR_MAX_TURNS, WEARINESS_MEDIATION,
 } from './rules.ts';
 import { addSov, addUnrest, completionUnrest, concessionLoss, concessionUnrest, movementThreshold } from './sovereignty.ts';
 import type {
-  Action, Call, Concession, Faction, FactionState, Gauge, Loan, Npc, PlayerLoanTerms, Proposal, Response, Scenario, Segment,
+  Action, Call, Concession, Faction, FactionState, Gauge, Loan, Npc, PlayerLoanTerms, Proposal, Response, Scenario, ScoringDef, Segment,
   State, TurnFlags, Work, WorkKind, ZoneRight,
 } from './types.ts';
 import { FACTIONS } from './types.ts';
 import { battleLoss, investable, starvationLoss, winPoints } from './war.ts';
+
+/** 教學地圖的計分（§11.2）：日本的四段各是一個路段。 */
+const DEFAULT_SCORING: ScoringDef = {
+  russia: { vla: 2, dal: 3, directCap: 70, edgePer: 5, edgeCap: 30 },
+  japan: { corridors: [], koreaPer2: 10, koreaCap: 20 },
+  qing: { sovPct: 50, edgePer: 10, edgeCap: 50 },
+};
+
+function corridorsOf(sc: ScoringDef, d: Defs): ScoringDef['japan']['corridors'] {
+  if (sc.japan.corridors.length > 0) return sc.japan.corridors;
+  const out: ScoringDef['japan']['corridors'] = [];
+  for (const [x, y] of [['CCH', 'MUK'], ['MUK', 'YKO'], ['YKO', 'DAL'], ['MUK', 'ADG']]) {
+    const e = Object.values(d.edges).find((k) => (k.a === x && k.b === y) || (k.a === y && k.b === x));
+    if (e !== undefined) out.push({ id: `${x}-${y}`, name: `${x}-${y}`, edges: [e.id], full: 20, consent: 10 });
+  }
+  return out;
+}
 
 const OTHERS = (f: Faction): Faction[] => FACTIONS.filter((x) => x !== f);
 const fail = (msg: string): never => { throw new Error(msg); };
@@ -27,7 +44,7 @@ const fail = (msg: string): never => { throw new Error(msg); };
 function emptyFlags(): TurnFlags {
   return {
     extra: {}, extraOnly: {}, allianceOnConcession: null, halfUnrest: null, freeUltimatum: false, lease: null,
-    reformChoice: false, rejected: {}, pools: { ...NPC_POOL },
+    reformChoice: false, rejected: {}, refused: {}, reclaimTried: [], pools: { ...NPC_POOL },
   };
 }
 
@@ -41,6 +58,8 @@ export class Game {
   readonly defs: Defs;
   state: State;
   readonly calls: Call[] = [];
+  /** 不合法的行動要不要復原。只有 fork() 出來的試算複本是 false。 */
+  private rollback = true;
 
   constructor(scenario: Scenario, seed: number) {
     this.scenario = scenario;
@@ -91,6 +110,19 @@ export class Game {
         segments[b.edge].zone = ['police'];
       }
     }
+    this.startTreaties(scenario);
+  }
+
+  private startTreaties(scenario: Scenario): void {
+    const s = this.state;
+    (scenario.concessions ?? []).forEach((c, i) => {
+      const id = `C0-${i + 1}`;
+      s.concessions.push({ id, holder: c.holder, edges: [...c.edges], zone: [...c.zone], term: c.term, start: scenario.startTurn, redeemFrom: c.redeemFrom, loss: 0, active: true });
+      for (const e of c.edges) { s.segments[e].concession = id; s.segments[e].zone = [...c.zone]; }
+    });
+    (scenario.alliances ?? []).forEach((a, i) => {
+      s.agreements.push({ id: `A0-${i + 1}`, kind: 'alliance', parties: [...a.parties], secret: a.secret, start: scenario.startTurn, exposed: false, active: true, spheres: {}, onQingLand: true });
+    });
   }
 
   static replay(scenario: Scenario, seed: number, calls: Call[]): Game {
@@ -109,6 +141,32 @@ export class Game {
       case 'sabotage': this.setSabotage(c.faction, c.on); break;
       case 'end': this.endTurn(); break;
     }
+  }
+
+  /** 不合法的行動要整個復原。帳本、紀錄、行動清單只會往後加，記長度就好，不必整份複製。
+   *  （行動清單唯一會改舊紀錄的是抗議的 protested，而抗議在標記之後不會再失敗。） */
+  private snapshot(): { rest: string; ledger: number; log: number; actions: number } {
+    if (!this.rollback) return { rest: '', ledger: 0, log: 0, actions: 0 };
+    const { ledger, log, actions, ...rest } = this.state;
+    return { rest: JSON.stringify(rest), ledger: ledger.length, log: log.length, actions: actions.length };
+  }
+
+  private restore(snap: { rest: string; ledger: number; log: number; actions: number }): void {
+    if (!this.rollback) return; // 試算用的複本：出錯就整份丟掉，不必復原
+    const { ledger, log, actions } = this.state;
+    ledger.length = snap.ledger;
+    log.length = snap.log;
+    actions.length = snap.actions;
+    this.state = { ...(JSON.parse(snap.rest) as Omit<State, 'ledger' | 'log' | 'actions'>), ledger, log, actions };
+  }
+
+  /** 給電腦對手往前推演用的複本：帳本與紀錄清空、不記呼叫，只能拿來試算。 */
+  fork(): Game {
+    const g = Object.create(Game.prototype) as Game;
+    const { ledger: _l, log: _g, actions, ...rest } = this.state;
+    const state: State = { ...(JSON.parse(JSON.stringify(rest)) as Omit<State, 'ledger' | 'log' | 'actions'>), ledger: [], log: [], actions: actions.map((x) => ({ ...x })) };
+    Object.assign(g, { scenario: this.scenario, defs: this.defs, state, calls: [], rollback: false });
+    return g;
   }
 
   hash(): string {
@@ -174,6 +232,7 @@ export class Game {
     s.flags = emptyFlags();
     s.offers = [];
     if (s.factions.japan.lobby >= LOBBY_GOAL) s.flags.pools.britain += 100;
+    if (s.turn >= USA_RAISE_TURN) s.flags.pools.usa = USA_RAISED_POOL; // §6.2：1904 年起美國可借 150
     s.moved = {};
     s.ultimatumRefused = {};
     s.extraUsed = {};
@@ -291,11 +350,11 @@ export class Game {
     const canUseExtra = (s.extraUsed[f] ?? 0) < (s.flags.extra[f] ?? 0) && (s.flags.extraOnly[f] !== 'concession' || isConcession || a.kind === 'pass');
     if (s.normalLeft[f] <= 0 && !canUseExtra) fail('剩下的事件行動只能用於向清朝提出路權');
     const rec = { id: s.actions.length + 1, turn: s.turn, faction: f, kind: a.kind, protested: false };
-    const snapshot = JSON.parse(JSON.stringify(s)) as State;
+    const snapshot = this.snapshot();
     try {
       this.execute(f, a, rec.id);
     } catch (e) {
-      this.state = snapshot; // 不合法的行動不留下任何改變
+      this.restore(snapshot); // 不合法的行動不留下任何改變
       throw e;
     }
     this.calls.push({ op: 'act', faction: f, action: a });
@@ -495,6 +554,7 @@ export class Game {
           const seg = s.segments[e];
           if (seg.concession !== null && s.concessions.some((c) => c.active && c.id === seg.concession)) fail(`${e} 已有路權`);
           if (seg.owner === f) fail(`${e} 已由 ${f} 經營`);
+          if ((s.flags.refused[f] ?? []).includes(e)) fail(`${e} 本回合已被清朝拒絕，同一回合不能再要求（H1）`);
         }
         if (a.redeemFrom !== null && a.redeemFrom < s.turn + 12) fail('最早贖回回合至少 12 回合後');
         if (!Number.isSafeInteger(a.cash) || a.cash < 0) fail('報酬金額要是非負整數');
@@ -592,7 +652,7 @@ export class Game {
       }
       case 'navy': {
         if (f === 'qing') fail('清朝不建艦');
-        this.pay(f, NAVY_COST, '建艦');
+        this.pay(f, f === 'russia' ? RUSSIA_NAVY_COST : NAVY_COST, '建艦');
         fs.navy += 1;
         return;
       }
@@ -605,6 +665,7 @@ export class Game {
       case 'move': this.move(f, a.from, a.to, a.n); return;
       case 'declareWar': {
         if (s.war !== null && s.war.active) fail('已經在打仗');
+        if (s.truceUntil !== undefined && s.turn <= s.truceUntil) fail(`和約後到第 ${s.truceUntil} 回合前不能再宣戰（H6）`);
         if (a.defender === f || this.allied(f, a.defender)) fail('不能對自己或同盟國宣戰');
         if (d.nodes[a.target] === undefined) fail('沒有這個目標節點');
         if (s.ultimatumRefused[f] !== a.defender) fs.cred = clamp(fs.cred - 5);
@@ -778,11 +839,11 @@ export class Game {
     const s = this.state;
     const p = s.pending ?? fail('沒有待回應的提案');
     if (this.pendingFor() !== f) fail(`現在要 ${this.pendingFor()} 回應`);
-    const snapshot = JSON.parse(JSON.stringify(s)) as State;
+    const snapshot = this.snapshot();
     try {
       this.resolve(p, r);
     } catch (e) {
-      this.state = snapshot;
+      this.restore(snapshot);
       throw e;
     }
     this.calls.push({ op: 'respond', faction: f, response: r });
@@ -799,7 +860,7 @@ export class Game {
       case 'reclaim': {
         const c = s.concessions.find((x) => x.id === p.concession && x.active);
         if (r.kind === 'accept' && c !== undefined) { this.pay('qing', p.price, `收回 ${c.id}`, c.holder); this.endConcession(c, true); }
-        else addUnrest(s.factions.qing, -2);
+        else if (s.flags.reclaimTried.length === 0) { addUnrest(s.factions.qing, -2); s.flags.reclaimTried.push(p.concession); } // H3：每回合只有第一次被拒的表態有效
         return;
       }
       case 'gaugeDeal': {
@@ -867,10 +928,12 @@ export class Game {
         return;
       }
       s.flags.rejected[p.from] = p;
+      s.flags.refused[p.from] = [...(s.flags.refused[p.from] ?? []), ...p.edges];
       return;
     }
     if (r.kind === 'accept') return this.afterQingYes(p, p.edges, p.from);
-    // 列強撤回。
+    // 列強撤回：這些路段本回合也不能再要求（H1）。
+    s.flags.refused[p.from] = [...(s.flags.refused[p.from] ?? []), ...p.edges];
   }
 
   private onLease(p: Extract<Proposal, { kind: 'lease' }>, r: Response): void {
@@ -1019,6 +1082,7 @@ export class Game {
       next.queued = false;
       run(next);
     }
+    s.works = s.works.filter((w) => !w.done); // 完工的工程不再留在狀態裡
   }
 
   private complete(w: Work): void {
@@ -1226,9 +1290,10 @@ export class Game {
     w.active = false;
     this.note(`和約：占優 ${w.attacker} ${w.adv[w.attacker]}、${w.defender} ${w.adv[w.defender]}；${winner ?? '無勝方'}`);
     s.war = null;
+    s.truceUntil = s.turn + TRUCE_TURNS;
   }
 
-  private russianDirect(port: string): boolean {
+  russianDirect(port: string): boolean {
     const s = this.state;
     const use: Usable = (seg) => anyBuilt(seg) && seg.owner === 'russia' && gaugesOf(seg).includes(1524) && seg.occupiedBy === null;
     return bestRoute(this.defs, s, 'MZL', [port], use) !== null;
@@ -1277,38 +1342,65 @@ export class Game {
 
   // ---------- 計分（§11.2，G7） ----------
 
-  score(f: Faction): { main: number; finance: number; stability: number; total: number } {
+  /**
+   * §11.2 主目標分。project 為 true 時，俄國直通照現狀維持到終局的回數也算進去（給電腦對手估算用）。
+   * 日本的幹線按段給分【H2】：日本經營的段給全額的一份；清朝經營、日本是主要債權國且對這條幹線有路線同意權的段給一半的一份。
+   */
+  mainScore(f: Faction, project = false): number {
     const s = this.state;
     const fs = s.factions[f];
     const d = this.defs;
+    const sc = this.scenario.scoring ?? DEFAULT_SCORING;
+    if (f === 'russia') {
+      const r = sc.russia;
+      let direct = fs.directVla * r.vla + fs.directDal * r.dal;
+      if (project) {
+        const left = Math.max(0, s.endTurn - s.turn + (s.phase === 'ended' ? 0 : 1));
+        direct += left * ((this.russianDirect('VLA') ? r.vla : 0) + (this.russianDirect('DAL') ? r.dal : 0));
+      }
+      const edges = Object.values(s.segments).filter((x) => x.built && x.owner === 'russia' && d.edges[x.id].sovereign === 'qing').length;
+      return Math.min(r.directCap, direct) + Math.min(r.edgeCap, r.edgePer * edges);
+    }
+    if (f === 'japan') {
+      const mc = mainCreditor(s, 'qing');
+      const rightOn = (id: string): boolean => s.loans.some((l) => l.debtor === 'qing' && l.bal > 0 && l.rights.includes('route') && mainLender(l) === 'japan' && l.routeEdges.includes(id));
+      let main = 0;
+      for (const c of corridorsOf(sc, d)) {
+        const consent = mc === 'japan' && c.edges.some(rightOn);
+        let pts = 0;
+        for (const id of c.edges) {
+          const x = s.segments[id];
+          if (!x.built) continue;
+          if (x.owner === 'japan') pts += c.full;
+          else if (x.owner === 'qing' && consent) pts += c.consent;
+        }
+        main += fdiv(pts, c.edges.length);
+      }
+      return main + Math.min(sc.japan.koreaCap, fdiv(s.korea, 2) * sc.japan.koreaPer2);
+    }
+    const q = sc.qing;
+    return fdiv(fs.sov * q.sovPct, 100) + Math.min(q.edgeCap, q.edgePer * Object.values(s.segments).filter((x) => x.built && x.owner === 'qing').length);
+  }
+
+  score(f: Faction): { main: number; finance: number; stability: number; total: number } {
+    const s = this.state;
+    const fs = s.factions[f];
     const FIN = { A: 100, B: 90, C: 75, D: 50 } as const;
     const finance = FIN[gradeOf(s, f)];
     let stability: number;
     if (f === 'qing') stability = fs.unrest <= 40 ? 100 : fs.unrest <= 60 ? 85 : 70;
     else stability = fs.stab >= 60 ? 100 : fs.stab >= 40 ? 85 : 70;
-    const byEnds = (x: string, y: string): Segment | undefined => {
-      const e = Object.values(d.edges).find((k) => (k.a === x && k.b === y) || (k.a === y && k.b === x));
-      return e === undefined ? undefined : s.segments[e.id];
-    };
-    let main = 0;
-    if (f === 'russia') {
-      main = Math.min(70, fs.directVla * 2 + fs.directDal * 3);
-      main += Math.min(30, 5 * Object.values(s.segments).filter((x) => x.built && x.owner === 'russia' && d.edges[x.id].sovereign === 'qing').length);
-    } else if (f === 'japan') {
-      const mc = mainCreditor(s, 'qing');
-      const rightOn = (id: string): boolean => s.loans.some((l) => l.debtor === 'qing' && l.bal > 0 && l.rights.includes('route') && mainLender(l) === 'japan' && l.routeEdges.includes(id));
-      for (const [x, y] of [['CCH', 'MUK'], ['MUK', 'YKO'], ['YKO', 'DAL'], ['MUK', 'ADG']]) {
-        const seg = byEnds(x, y);
-        if (seg === undefined || !seg.built) continue;
-        if (seg.owner === 'japan') main += 20;
-        else if (seg.owner === 'qing' && mc === 'japan' && rightOn(seg.id)) main += 10;
-      }
-      main += Math.min(20, fdiv(s.korea, 2) * 10);
-    } else {
-      main = fdiv(fs.sov * 50, 100) + Math.min(50, 10 * Object.values(s.segments).filter((x) => x.built && x.owner === 'qing').length);
-    }
+    const main = this.mainScore(f);
     const total = fs.failed ? 0 : fdiv(main * finance * stability, 10000);
     return { main, finance, stability, total };
+  }
+
+  /** §11.2 勝者：分數最高者；同分時主目標分高者【H5】，再同分時國庫多者；仍同分就是平手。 */
+  winner(): Faction | 'tie' {
+    const rank = FACTIONS.map((f) => { const x = this.score(f); return { f, t: x.total, m: this.state.factions[f].failed ? -1 : x.main, c: this.state.factions[f].treasury }; });
+    rank.sort((a, b) => b.t - a.t || b.m - a.m || b.c - a.c);
+    const [a, b] = rank;
+    return a.t === b.t && a.m === b.m && a.c === b.c ? 'tie' : a.f;
   }
 
   influenceOn(creditor: Faction | Npc, debtor: Faction): number {

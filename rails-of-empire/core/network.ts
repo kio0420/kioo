@@ -106,17 +106,81 @@ export function evalRoute(d: Defs, s: State, src: string, edges: string[]): Rout
   return { edges, cap: cap === Infinity ? 0 : cap, breaks, delay };
 }
 
-/** 運力最大的路線；同分時換裝點少、路段少、id 字典序小者優先。 */
-export function bestRoute(d: Defs, s: State, src: string, dsts: string[], usable: Usable): RouteInfo | null {
+/** 舊的窮舉版：列出所有簡單路徑再挑。節點多時太慢，只留給測試對照。 */
+export function bestRouteExhaustive(d: Defs, s: State, src: string, dsts: string[], usable: Usable, maxLen = 12): RouteInfo | null {
   if (dsts.includes(src)) return { edges: [], cap: Infinity, breaks: [], delay: 0 };
   let best: RouteInfo | null = null;
-  for (const p of paths(d, s, src, dsts, usable)) {
+  for (const p of paths(d, s, src, dsts, usable, maxLen)) {
     const r = evalRoute(d, s, src, p);
-    if (best === null || r.cap > best.cap || (r.cap === best.cap && (r.breaks.length < best.breaks.length
-      || (r.breaks.length === best.breaks.length && (r.edges.length < best.edges.length
-        || (r.edges.length === best.edges.length && r.edges.join() < best.edges.join())))))) best = r;
+    if (best === null || better(r, best)) best = r;
   }
   return best;
+}
+
+function better(r: RouteInfo, best: RouteInfo): boolean {
+  return r.cap > best.cap || (r.cap === best.cap && (r.breaks.length < best.breaks.length
+    || (r.breaks.length === best.breaks.length && (r.edges.length < best.edges.length
+      || (r.edges.length === best.edges.length && r.edges.join() < best.edges.join())))));
+}
+
+/**
+ * 運力最大的路線；同分時換裝點少、路段少、路段 id 串字典序小者優先。
+ * 做法：由高到低試每一個可能的運力門檻 c，只用運力 ≥ c 的路段、換裝時換裝能力也要 ≥ c，
+ * 再用最短路找換裝點最少、路段最少的走法。第一個找得到的門檻就是最大運力。
+ * 狀態是「從哪一段、走到哪個節點」，所以同一節點前後軌距不同也能正確判斷換裝。
+ */
+export function bestRoute(d: Defs, s: State, src: string, dsts: string[], usable: Usable): RouteInfo | null {
+  if (dsts.includes(src)) return { edges: [], cap: Infinity, breaks: [], delay: 0 };
+  const ids = Object.keys(s.segments).filter((id) => usable(s.segments[id]) && segmentCap(s.segments[id], d.edges[id]) > 0).sort();
+  if (ids.length === 0) return null;
+  const caps = new Map(ids.map((id) => [id, segmentCap(s.segments[id], d.edges[id])]));
+  const at = new Map<string, string[]>();
+  for (const id of ids) for (const n of [d.edges[id].a, d.edges[id].b]) { const xs = at.get(n) ?? []; xs.push(id); at.set(n, xs); }
+  const levels = [...new Set([...caps.values(), ...STATION_CAP])].sort((a, b) => b - a);
+  for (const c of levels) {
+    const r = searchAt(d, s, src, dsts, ids.filter((id) => (caps.get(id) as number) >= c), at, caps, c);
+    if (r !== null) return evalRoute(d, s, src, r);
+  }
+  return null;
+}
+
+interface Label { breaks: number; len: number; path: string[]; key: string }
+
+function searchAt(d: Defs, s: State, src: string, dsts: string[], ok: string[], at: Map<string, string[]>, caps: Map<string, number>, c: number): string[] | null {
+  const allowed = new Set(ok);
+  const best = new Map<string, Label>(); // 狀態：`${路段}>${到達節點}`
+  const open: { state: string; node: string; edge: string; lab: Label }[] = [];
+  const less = (x: Label, y: Label): boolean => x.breaks < y.breaks || (x.breaks === y.breaks && (x.len < y.len || (x.len === y.len && x.key < y.key)));
+  const push = (edge: string, node: string, lab: Label): void => {
+    const st = `${edge}>${node}`;
+    const cur = best.get(st);
+    if (cur !== undefined && !less(lab, cur)) return;
+    best.set(st, lab);
+    open.push({ state: st, node, edge, lab });
+  };
+  for (const id of at.get(src) ?? []) if (allowed.has(id)) push(id, otherEnd(d.edges[id], src), { breaks: 0, len: 1, path: [id], key: id });
+  let found: Label | null = null;
+  while (open.length > 0) {
+    let bi = 0;
+    for (let i = 1; i < open.length; i++) if (less(open[i].lab, open[bi].lab)) bi = i;
+    const cur = open.splice(bi, 1)[0];
+    if (best.get(cur.state) !== cur.lab) continue;
+    if (found !== null && !less(cur.lab, found)) break;
+    if (dsts.includes(cur.node)) { if (found === null || less(cur.lab, found)) found = cur.lab; continue; }
+    for (const nx of at.get(cur.node) ?? []) {
+      if (!allowed.has(nx) || nx === cur.edge || cur.lab.path.includes(nx)) continue;
+      const far = otherEnd(d.edges[nx], cur.node);
+      if (far === src) continue;
+      let breaks = cur.lab.breaks;
+      if (!compatible(s.segments[cur.edge], s.segments[nx])) {
+        if (STATION_CAP[s.nodes[cur.node].station] < c) continue;
+        breaks += 1;
+      }
+      push(nx, far, { breaks, len: cur.lab.len + 1, path: [...cur.lab.path, nx], key: `${cur.lab.key},${nx}` });
+    }
+  }
+  void caps;
+  return found === null ? null : found.path;
 }
 
 /** §3.3 過境貨流：每個路段加上多少。 */
@@ -176,6 +240,9 @@ export interface IncomeDetail {
   through: number;
 }
 
+/** 同一次收支（同一個 through 物件）裡，路網不會變，相連路段的計算可以共用。 */
+const componentMemo = new WeakMap<Record<string, number>, Map<string, Set<string>>>();
+
 /** §3.3 路段收入（含附屬地收入）。 */
 export function segmentIncome(d: Defs, s: State, edge: string, through: Record<string, number>): IncomeDetail {
   const seg = s.segments[edge];
@@ -188,7 +255,10 @@ export function segmentIncome(d: Defs, s: State, edge: string, through: Record<s
   const owner = seg.owner as Faction;
   let bonus = 0;
   if (cap > 0) {
-    const nodes = ownerComponentNodes(d, s, edge);
+    let memo = componentMemo.get(through);
+    if (memo === undefined) { memo = new Map(); componentMemo.set(through, memo); }
+    let nodes = memo.get(edge);
+    if (nodes === undefined) { nodes = ownerComponentNodes(d, s, edge); memo.set(edge, nodes); }
     const targets = [...Object.keys(d.nodes).filter((n) => d.nodes[n].kinds.includes('port')), ...entriesOf(d, s, owner)];
     if (targets.some((n) => nodes.has(n))) bonus = THROUGH_BONUS;
   }

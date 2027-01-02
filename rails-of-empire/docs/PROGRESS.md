@@ -25,3 +25,16 @@
 
 隨機對局用 `tools/randomplay.ts`，只挑合法行動，不是電腦對手（電腦對手是 M2 的 T12、T13）。
 還沒做：網頁、電腦對手、40 節點滿洲地圖（M2 的 T10）。
+
+## M2 滿洲戰區（2027-01-02）
+
+| 任務 | 狀態 | 檔案 |
+|---|---|---|
+| T10 節點與路段、里程 | 完成：44 個節點、50 條路段；41 段里程有來源，其餘是直線估計或遊戲假設並標明；21 個節點座標還沒核對來源 | content/manchuria/scenario.json、research/map-research.json、research/map-notes.md |
+| T11 起始狀態與勝利條件 | 完成：從 1896 年中東鐵路合同與中俄密約之後開始；計分數值寫在劇本裡 | docs/MANCHURIA.md、tests/manchuria.test.ts |
+| T12 電腦對手效用函數 | 完成：寫成規格 | docs/AI.md、ai/utility.ts |
+| T13 電腦對手實作 | 完成：1,000 局裡最慢一回合見 docs/BALANCE.md；同一種子的電腦對局完全相同；不偷看對手國庫與祕密協議 | ai/bot.ts、tests/ai.test.ts |
+| T14 1,000 局統計 | 完成 | sim/batch.ts、sim/results/m2-1000.json、docs/BALANCE.md |
+| T15 平衡調整 | 完成：三方勝率都在 20% 至 45%；規則書改為 v0.5（H1–H6） | docs/RULES.md §13、docs/BALANCE.md §8 |
+
+還沒做：網頁（M3）。平衡還有五個下一輪的問題，見 docs/BALANCE.md §9。

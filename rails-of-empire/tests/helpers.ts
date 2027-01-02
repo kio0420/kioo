@@ -3,7 +3,7 @@ import { Game } from '../core/game.ts';
 import { loadScenario } from '../core/schema.ts';
 import type { Faction, Gauge, Scenario } from '../core/types.ts';
 
-export function scenario(name: 'tutorial' | 'war1903'): Scenario {
+export function scenario(name: 'tutorial' | 'war1903' | 'manchuria'): Scenario {
   return loadScenario(JSON.parse(readFileSync(new URL(`../content/${name}/scenario.json`, import.meta.url), 'utf8')));
 }
 
@@ -24,4 +24,8 @@ export function passUntil(g: Game, who: Faction): void {
 
 export function treasuryFromLedger(g: Game, f: Faction, start: number): number {
   return g.state.ledger.reduce((t, e) => t + (e.to === f ? e.amount : 0) - (e.from === f ? e.amount : 0), start);
+}
+
+export function aiGoals(name: 'manchuria'): import('../ai/utility.ts').Goals {
+  return (JSON.parse(readFileSync(new URL(`../content/${name}/ai.json`, import.meta.url), 'utf8')) as { goals: import('../ai/utility.ts').Goals }).goals;
 }

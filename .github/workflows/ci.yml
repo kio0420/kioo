@@ -50,7 +50,7 @@ jobs:
           node constitution-workshop/tools/presets.ts 20
           node constitution-workshop/tools/compare.ts 300
           node constitution-workshop/tools/sensitivity.ts 40
-      - name: 鐵路與帝國 core type check, content validation and tests (ledger balances, wars end, same calls same game)
+      - name: 鐵路與帝國 core type check, content validation and tests (ledger balances, wars end, same calls same game, bots)
         run: |
           npx tsc -p rails-of-empire/tsconfig.json
           node rails-of-empire/tools/validate.ts

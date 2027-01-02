@@ -105,6 +105,37 @@ export function validateScenario(raw: unknown): string[] {
     }
   }
 
+  if (raw.concessions !== undefined) {
+    if (!Array.isArray(raw.concessions)) err.push('concessions 要是陣列');
+    else raw.concessions.forEach((c: unknown, i) => {
+      if (!isObj(c)) { err.push(`concessions[${i}] 不是物件`); return; }
+      need(FACTIONS.includes(c.holder as string) && c.holder !== 'qing', `concessions[${i}].holder 要是俄或日`);
+      need(Array.isArray(c.edges) && c.edges.length > 0 && c.edges.every((e) => edges.has(e as string)), `concessions[${i}].edges 要是已知路段`);
+      need(Array.isArray(c.zone) && c.zone.every((z) => ['police', 'tax', 'mine'].includes(z as string)), `concessions[${i}].zone 不合法`);
+      need(['short', 'long', 'lease'].includes(c.term as string), `concessions[${i}].term 不合法`);
+      need(c.redeemFrom === null || isInt(c.redeemFrom), `concessions[${i}].redeemFrom 要是整數或 null`);
+    });
+  }
+  if (raw.alliances !== undefined) {
+    if (!Array.isArray(raw.alliances)) err.push('alliances 要是陣列');
+    else raw.alliances.forEach((a: unknown, i) => {
+      need(isObj(a) && Array.isArray(a.parties) && a.parties.length === 2 && a.parties.every((p) => FACTIONS.includes(p as string)) && a.parties[0] !== a.parties[1] && typeof a.secret === 'boolean', `alliances[${i}] 不合法`);
+    });
+  }
+  if (raw.scoring !== undefined) {
+    const sc = raw.scoring;
+    if (!isObj(sc) || !isObj(sc.russia) || !isObj(sc.japan) || !isObj(sc.qing)) err.push('scoring 要有 russia、japan、qing');
+    else {
+      for (const k of ['vla', 'dal', 'directCap', 'edgePer', 'edgeCap']) need(isInt(sc.russia[k]) && (sc.russia[k] as number) >= 0, `scoring.russia.${k} 要是非負整數`);
+      for (const k of ['koreaPer2', 'koreaCap']) need(isInt(sc.japan[k]) && (sc.japan[k] as number) >= 0, `scoring.japan.${k} 要是非負整數`);
+      for (const k of ['sovPct', 'edgePer', 'edgeCap']) need(isInt(sc.qing[k]) && (sc.qing[k] as number) >= 0, `scoring.qing.${k} 要是非負整數`);
+      if (!Array.isArray(sc.japan.corridors)) err.push('scoring.japan.corridors 要是陣列');
+      else (sc.japan.corridors as unknown[]).forEach((c, i) => {
+        need(isObj(c) && isStr(c.id) && isStr(c.name) && Array.isArray(c.edges) && c.edges.length > 0 && c.edges.every((e) => edges.has(e as string)) && isInt(c.full) && isInt(c.consent), `scoring.japan.corridors[${i}] 不合法`);
+      });
+    }
+  }
+
   if (!Array.isArray(raw.events)) err.push('events 必須是陣列');
   else raw.events.forEach((ev: unknown, i) => {
     if (!isObj(ev)) { err.push(`events[${i}] 不是物件`); return; }
