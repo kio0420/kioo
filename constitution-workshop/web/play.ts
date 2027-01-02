@@ -2,6 +2,8 @@
 import { everyone } from '../core/compare.ts';
 import { signatures } from '../core/convention.ts';
 import { CRISES, OUTCOME_NAMES } from '../core/crises.ts';
+import { ENDINGS, endingOf } from '../core/endings.ts';
+import type { Ending } from '../core/endings.ts';
 import { runHistory } from '../core/history.ts';
 import { content } from './data.ts';
 import { graphSection } from './graph.ts';
@@ -20,11 +22,8 @@ function openingNote(opening: Opening, willing: number) {
 }
 
 const AUTO_MS = 3000;
-const CAUSE: Record<string, string> = {
-  coup: '武力奪權得逞', election_postponed: '延後選舉得逞', elections_abolished: '選舉被取消', replaced: '另立新憲',
-};
 export const crisisName = (id: string | null) => (id && (CRISES as Record<string, { name: string }>)[id]?.name) || id || '承平期';
-export const outcomeName = (code: string) => (OUTCOME_NAMES as Record<string, string>)[code] ?? CAUSE[code] ?? code;
+export const outcomeName = (code: string) => (OUTCOME_NAMES as Record<string, string>)[code] ?? code;
 
 /** 一筆紀錄的白話；不算關鍵事件的回傳 null。 */
 function eventText(e: LogEntry): string | null {
@@ -154,9 +153,11 @@ export function playView(seed: number, setup: Setup, opening: Opening, back: Bac
     next.disabled = auto.disabled = skip.disabled = true;
     controls?.classList.add('done'); // 播完就不必黏在畫面頂端蓋住報告
     const ended = story.ended;
+    const [name, says] = ENDINGS[endingOf(story)];
     const button = h('button', { type: 'button', id: 'autopsy', class: 'primary', onclick: () => { button.disabled = true; runAutopsy(); } }, '看驗屍報告');
     end.append(
-      h('h3', {}, ended ? `第 ${yearOf(ended.quarter)} 年，憲法停止適用：${CAUSE[ended.cause] ?? ended.cause}` : '憲法撐過了 40 年'),
+      h('h3', {}, ended ? `第 ${yearOf(ended.quarter)} 年，憲法停止適用：${name}` : `憲法撐過了 40 年：${name}`),
+      h('p', { id: 'ending' }, says),
       h('p', {}, `壽命 ${ended ? `${story.lifespan} 年` : '40 年以上'}。${opening === 'all' ? '開局設定為五派都接受' : `簽字的有 ${willing} 派`}。活得久不等於好，下面兩個分數分開看。`),
       meters(story.quality, story.governance, '適用期間平均'),
       button);
@@ -211,6 +212,21 @@ export const batchCells = (b: Batch): [string, string][] => [
   ['平均治理能力', String(Math.round(b.governance))],
 ];
 
+/** 各種收場的比例，從多到少；沒出現的寫在表下。 */
+export function endingsTable(batches: readonly Batch[], names: readonly string[], caption: string) {
+  const total = (e: Ending) => batches.reduce((s, b) => s + (b.endings[e] ?? 0), 0);
+  const all = (Object.keys(ENDINGS) as Ending[]).sort((a, b) => total(b) - total(a));
+  const never = all.filter((e) => !total(e));
+  return h('div', { class: 'endings' },
+    h('table', {}, h('caption', {}, caption),
+      h('thead', {}, h('tr', {}, ...['收場', ...names].map((c) => h('th', { scope: 'col' }, c)))),
+      h('tbody', {}, ...all.filter(total).map((e) => h('tr', {},
+        h('th', { scope: 'row' }, ENDINGS[e][0], h('small', {}, ENDINGS[e][1])),
+        ...batches.map((b, i) => h('td', { 'data-label': names[i] }, `${Math.round(((b.endings[e] ?? 0) / b.games) * 1000) / 10}%`)))))),
+    never.length > 0 && h('p', { class: 'note' }, `這幾種沒有出現：${never.map((e) => ENDINGS[e][0]).join('、')}。`),
+    h('p', { class: 'note' }, '「守住」的分界是遊戲設定：民主品質平均 50、治理能力平均 60。排列只看次數，不是名次。'));
+}
+
 export function reportView(a: Autopsy, opening: Opening, willing: number, back: Back) {
   const clause = (f: keyof Setup['constitution'], option: string) => {
     const o = optionOf(f, option);
@@ -222,6 +238,7 @@ export function reportView(a: Autopsy, opening: Opening, willing: number, back: 
   const turning = t
     ? [
       h('p', {}, `第 ${yearOf(t.quarter)} 年，${crisisName(t.crisis)}：${outcomeName(t.outcome)}。`),
+      t.since && h('p', {}, `法院在第 ${yearOf(t.since.quarter)} 年的「${crisisName(t.since.crisis)}」開始偏向執政者，當時的紀錄：`),
       h('ul', { class: 'events' }, ...t.entries.flatMap((e) => eventText(e) ?? []).map((x) => h('li', {}, x))),
       h('h4', {}, '相關條文'),
       t.fields.length
@@ -258,6 +275,8 @@ export function reportView(a: Autopsy, opening: Opening, willing: number, back: 
     openingNote(opening, willing),
     h('h3', {}, t?.kind === 'ended' ? '停止適用' : '最後一個和條文有關的壞結局'), ...turning,
     h('h3', {}, '條文擋住事情的時刻'), saves,
+    h('h3', {}, '同一部憲法，還可能怎麼收場'),
+    endingsTable([a.original], ['比例'], `原條文用 ${a.original.games} 個種子各跑一次`),
     h('h3', {}, '換一條，重跑看看'),
     a.counterfactuals.length ? null : h('p', {}, '沒有相關條文可以換。下面只有原條文的結果。'),
     table,

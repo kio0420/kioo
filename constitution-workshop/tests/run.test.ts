@@ -1,9 +1,11 @@
-// M1：40 年的可重現、順序無關、十二張卡的結局、三種死法，以及 core 的禁用項目。
+// M1：40 年的可重現、順序無關、十二張卡的結局、各種死法，以及 core 的禁用項目。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import type { History, HistoryCrisisId, Setup } from '../core/api.ts';
 import { block, resist } from '../core/actors.ts';
+import { batchOf } from '../core/autopsy.ts';
+import { ENDINGS } from '../core/endings.ts';
 import { signatures } from '../core/convention.ts';
 import { calendar, CRISES, newGame, OUTCOME_NAMES, play, runHistory, startCrisis } from '../core/history.ts';
 import { die } from '../core/rng.ts';
@@ -136,7 +138,7 @@ test('K5 解散兩面都發生；K7 兩種真相都發生', () => {
   assert.ok(records.every((c) => (c.truth === undefined) === (c.id !== 'K5' && c.id !== 'K7')));
 });
 
-test('三種死法都會發生；停止後不再有危機與承平期；lifespan 正確', () => {
+test('每種死法都會發生；停止後不再有危機與承平期；lifespan 正確', () => {
   const causes = new Set<string>();
   for (const { h } of POOL) {
     const last = h.crises.at(-1)!;
@@ -147,22 +149,48 @@ test('三種死法都會發生；停止後不再有危機與承平期；lifespan
     }
     causes.add(h.ended.cause);
     assert.equal(h.lifespan, h.ended.quarter / 4);
-    if (h.ended.cause === 'replaced') {
+    const inPeace = h.peace.length === h.crises.length;
+    if (inPeace) {
+      assert.ok(['replaced', 'rewritten', 'hollowed', 'coup'].includes(h.ended.cause));
       assert.equal(h.ended.quarter, last.end + 1);
-      assert.equal(h.peace.length, h.crises.length);
     } else {
       assert.equal(h.ended.quarter, last.end);
       assert.equal(last.outcome, h.ended.cause);
       assert.equal(h.peace.length, h.crises.length - 1);
     }
     // 停止只來自得逞的那一筆，之後沒有事發生
-    const log = h.ended.cause === 'replaced' ? h.peace.at(-1)!.log : last.log;
+    if (h.ended.cause === 'hollowed') {
+      // 沒有人動手的那一刻：連續兩場之後法院都被補滿
+      assert.ok(h.crises.length >= 2 && h.crises.slice(-2).every((c) => c.captured && c.quality < content.params.tuning.hollow_quality));
+      continue;
+    }
+    const log = inPeace ? h.peace.at(-1)!.log : last.log;
     const acts = acted(log);
-    const at = acts.findIndex((e) => ['coup', 'postpone_election', 'end_elections', 'replace_constitution'].includes(e.action) && ['done', 'allowed', 'seized'].includes(e.kind));
+    const at = acts.findIndex((e) => ['coup', 'postpone_election', 'end_elections', 'replace_constitution', 'rewrite_constitution'].includes(e.action) && ['done', 'allowed', 'seized'].includes(e.kind));
     assert.ok(at >= 0 && acts.slice(at + 1).every((e) => e.kind === 'moot'));
   }
-  // 政變、取消選舉（延後或修憲）、另立新憲
-  assert.ok(causes.has('coup') && causes.has('replaced') && causes.has('election_postponed') && causes.has('elections_abolished'), [...causes].join());
+  assert.deepEqual([...causes].sort(), ['coup', 'election_postponed', 'elections_abolished', 'hollowed', 'replaced', 'rewritten']);
+});
+
+test('收場：十二種都出現得了；停止適用的沒有一種超過六成；分布加起來等於局數', () => {
+  const { endings, games } = batchOf(POOL.map(({ h }) => h));
+  assert.deepEqual(Object.keys(endings).sort(), Object.keys(ENDINGS).sort());
+  assert.equal(Object.values(endings).reduce((a, b) => a + b, 0), games);
+  const stopped = batchOf(POOL.map(({ h }) => h).filter((h) => h.ended));
+  for (const [id, n] of Object.entries(stopped.endings)) assert.ok(n / stopped.games < 0.6, `${id} ${n}/${stopped.games}`);
+});
+
+test('依程序換成新憲：一定合乎修憲程序；不可修改範圍很廣時不會發生', () => {
+  let seen = 0;
+  for (const { setup, h } of POOL) {
+    if (h.ended?.cause !== 'rewritten') continue;
+    seen++;
+    assert.equal(h.ended.actor, 'majority');
+    assert.notEqual(setup.constitution.entrench, 'broad');
+    const e = acted(h.peace.at(-1)!.log).find((x) => x.action === 'rewrite_constitution')!;
+    assert.ok(e.verdict === 'lawful' && e.kind === 'done');
+  }
+  assert.ok(seen > 0);
 });
 
 test('只改一條，其他骰子不變：每顆骰子只由種子、場次卡號、季、事件名稱決定', () => {

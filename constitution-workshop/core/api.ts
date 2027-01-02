@@ -1,4 +1,5 @@
 // M1 的對外介面：引擎（core）與網頁共用。規則見 docs/RULES.md 第 13 至 19 節。
+import type { Ending } from './endings.ts';
 import type { Actor, Constitution, Field, LogEntry } from './types.ts';
 
 export type Axis = 'division' | 'army' | 'economy' | 'old_guard';
@@ -59,7 +60,7 @@ export interface History {
   crises: CrisisRecord[];
   peace: PeaceRecord[];
   /** 憲法停止適用；撐過 40 年為 null */
-  ended: { quarter: number; cause: 'coup' | 'election_postponed' | 'elections_abolished' | 'replaced'; actor: Actor } | null;
+  ended: { quarter: number; cause: 'coup' | 'election_postponed' | 'elections_abolished' | 'replaced' | 'rewritten' | 'hollowed'; actor: Actor } | null;
   /** 年，撐滿為 40 */
   lifespan: number;
   /** 適用期間各場的平均，兩個分開，不合併 */
@@ -77,6 +78,8 @@ export interface Batch {
   medianLifespan: number;
   quality: number;
   governance: number;
+  /** 各種收場的局數，沒出現的不列 */
+  endings: Partial<Record<Ending, number>>;
 }
 
 export interface Counterfactual {
@@ -107,7 +110,9 @@ export interface Preset {
 /** core/autopsy.ts：autopsy(content, setup, history, games = 200, onProgress?) → Autopsy；onProgress(完成的批數, 總批數) */
 export interface Autopsy {
   /** 停止適用，或最後一個壞結局；整局沒有就是 null */
-  turning: { kind: 'ended' | 'bad'; quarter: number; crisis: HistoryCrisisId | null; outcome: string; entries: LogEntry[]; fields: Field[] } | null;
+  turning: { kind: 'ended' | 'bad'; quarter: number; crisis: HistoryCrisisId | null; outcome: string; entries: LogEntry[]; fields: Field[];
+    /** 名存實亡：法院是在哪一場被補滿的，entries 就是那一場的紀錄 */
+    since?: { quarter: number; crisis: HistoryCrisisId } } | null;
   /** 條文救過國家的時刻，依條文計數，最多三條 */
   saves: { field: Field | 'baseline'; option: string; count: number; examples: { quarter: number; entry: LogEntry }[] }[];
   original: Batch;

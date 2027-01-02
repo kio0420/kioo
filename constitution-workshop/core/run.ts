@@ -85,12 +85,12 @@ export function act(g: Game, order: readonly Actor[], menu: (actor: Actor) => Re
 
   const taken: Record<string, Actor> = {};
   for (const plan of inTurn(g, plans)) {
-    // 另立新憲只會有一部生效
-    const group = plan.action === 'replace_constitution' ? plan.action : g.content.params.groups[plan.action];
+    // 承平期大家搶的是同一件事：憲法怎麼結束，只會有一件生效
+    const group = g.q ? g.content.params.groups[plan.action] : '憲法的去留';
     if (group && taken[group]) note(g, plan, 'moot', { by: taken[group] });
     else if (resolve(g, plan) && group) taken[group] = plan.actor;
     // 憲法停止適用後不再有事發生
-    if (g.ended && plan.action !== 'replace_constitution') break;
+    if (g.ended && g.q) break;
   }
   return plans.length;
 }

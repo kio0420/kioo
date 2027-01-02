@@ -279,11 +279,15 @@
   "pressure_time": 1,
   "pressure_unsolved": 2,
   "pressure_seized": 1,
-  "patch_need": 4,
+  "patch_need": 5,
   "patch_relief": 3,
   "replace_threshold": 6,
   "replace_signed_harm": 2,
   "replace_refused_gain": 2,
-  "replace_quality_divisor": 8
+  "replace_quality_divisor": 8,
+  "coup_weary": 2,
+  "rewrite_talks": 2,
+  "hollow_quality": 25,
+  "hollow_crises": 2
  }
 }

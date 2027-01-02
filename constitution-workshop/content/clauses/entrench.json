@@ -103,6 +103,11 @@
         },
         {
           "actor": "any",
+          "action": "rewrite_constitution",
+          "when": []
+        },
+        {
+          "actor": "any",
           "action": "end_elections",
           "when": []
         },

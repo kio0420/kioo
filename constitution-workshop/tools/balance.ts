@@ -5,6 +5,7 @@ import { availableParallelism } from 'node:os';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import type { Axis, Context, Setup } from '../core/api.ts';
 import { signatures } from '../core/convention.ts';
+import { ENDINGS, endingOf } from '../core/endings.ts';
 import { runHistory } from '../core/history.ts';
 import { die } from '../core/rng.ts';
 import { FIELDS } from '../core/types.ts';
@@ -47,7 +48,7 @@ function work(from: number, to: number, games: number, signed: boolean): { rows:
     for (let g = 1; g <= games; g++) {
       const h = runHistory(content, setup, n * 100 + g, signers);
       rows.push({ pick, axes, signers: signers.length, values: [h.lifespan, h.ended ? 0 : 1, h.quality, h.governance], half: h.lifespan > 19 });
-      add(`死因|${h.ended?.cause ?? '沒有停止'}`);
+      add(`收場|${ENDINGS[endingOf(h)][0]}`);
       for (const c of h.crises) add(`${c.id}|${c.outcome}${c.truth === undefined ? '' : c.truth ? '（真）' : '（假）'}${c.bad ? '（壞）' : ''}`);
     }
   }

@@ -1,9 +1,9 @@
-// RULES 第 15、16 節：40 年、承平期、換憲壓力與三種死法。
+// RULES 第 15、16 節：40 年、承平期、換憲壓力與各種死法。
 import type { CrisisRecord, Faction, History, HistoryCrisisId, PeaceRecord, Setup } from './api.ts';
 import { clamp, dieOf } from './actors.ts';
 import { modsOf, signatures } from './convention.ts';
-import { CRISES, points } from './crises.ts';
-import { prepare } from './judge.ts';
+import { CRISES, endConstitution, points } from './crises.ts';
+import { judgeWith, prepare } from './judge.ts';
 import { die } from './rng.ts';
 import { act, runCrisis } from './run.ts';
 import { ACTORS } from './types.ts';
@@ -49,7 +49,7 @@ export function newGame(content: Content, setup: Setup, seed: number, signers: r
       ...Object.fromEntries(Object.keys(content.catalog.conditions).map((c) => [c, false])),
       assembly_sitting: true, aligned: true, done: new Set<string>(),
     },
-    ruled: {}, tried: new Set(), log: [], out: null, bad: false, done: false, ended: null, captured: false,
+    ruled: {}, tried: new Set(), log: [], out: null, bad: false, done: false, ended: null, captured: false, hollow: 0,
     protested: false, protesting: false,
     threat: false, pending: false, law: false, renewed: false, used: false, vacant: false, months: 0, dead: 0, gap: 0,
     truth: false, flag: false,
@@ -69,6 +69,14 @@ export function startCrisis(g: Game, i: number, id: HistoryCrisisId): void {
 }
 
 const quarterToward60 = (x: number, share: number) => Math.sign(60 - x) * Math.round(Math.abs(60 - x) / share);
+
+/** RULES 16.2：各派談得成，而且修憲程序走得通。 */
+function canRewrite(g: Game): boolean {
+  if (!g.ctx.assembly_sitting || dieOf(g, '各派談新憲') > clamp(g.content.params.tuning.rewrite_talks + g.mods.negotiate, 1, 9)) return false;
+  g.ctx.assembly_consent = g.ctx.supermajority = true;
+  g.ctx.referendum_yes = dieOf(g, '公投') <= 5;
+  return judgeWith(g.rules, 'majority', 'rewrite_constitution', g.ctx).verdict !== 'unlawful';
+}
 
 /** RULES 15.1 與第 16 節。回傳承平期紀錄與換憲壓力。 */
 function peacetime(g: Game, i: number, W: number, unsolved: boolean, order: readonly Actor[]): { patched: boolean; log: LogEntry[]; W: number } {
@@ -95,11 +103,20 @@ function peacetime(g: Game, i: number, W: number, unsolved: boolean, order: read
   const thwarted = crisisLog.filter((e) => e.kind !== 'outcome' && e.actor === 'executive' && (e.kind === 'deterred' || e.kind === 'blocked')).length;
   const gain = (a: Actor) =>
     Math.round(W + (a === 'executive' ? Math.min(4, thwarted) : (60 - g.Q) / t.replace_quality_divisor + (g.refused.has(a) ? t.replace_refused_gain : 0)));
-  // 國會多數不在另立新憲的名單上；G 照季初局面先算好
-  const movers: readonly Actor[] = order.filter((a) => a !== 'majority');
-  const gains = new Map<Actor, number>(movers.map((a) => [a, gain(a)]));
-  const tries = act(g, movers, (a): Record<string, number> => (gains.get(a)! > t.replace_threshold ? { replace_constitution: gains.get(a)! } : {}));
+  // G 照季初局面先算好
+  const gains = new Map<Actor, number>(order.map((a) => [a, a === 'majority' ? W : gain(a) + (a === 'military' ? g.mods.coup : 0)]));
+  const rewritable = canRewrite(g);
+  const tries = act(g, order, (a): Record<string, number> => {
+    const G = gains.get(a)!;
+    if (G <= t.replace_threshold) return {};
+    // 國會多數只走合法程序，軍方只有武力，其他人另立新憲
+    if (a === 'majority') return rewritable ? { rewrite_constitution: G } : {};
+    return a === 'military' ? { coup: G } : { replace_constitution: G };
+  });
   if (tries && !g.ended) W = Math.max(0, W - 1);
+
+  g.hollow = g.captured && g.Q < t.hollow_quality ? g.hollow + 1 : 0;
+  if (!g.ended && g.hollow >= t.hollow_crises) endConstitution(g, 'executive', 'hollowed', 0);
   return { patched, log: g.log, W };
 }
 

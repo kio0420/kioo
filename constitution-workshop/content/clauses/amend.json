@@ -31,6 +31,13 @@
           "needs": [
             "assembly_consent"
           ]
+        },
+        {
+          "actor": "majority",
+          "action": "rewrite_constitution",
+          "needs": [
+            "assembly_consent"
+          ]
         }
       ],
       "bans": [
@@ -87,6 +94,13 @@
           "needs": [
             "supermajority"
           ]
+        },
+        {
+          "actor": "majority",
+          "action": "rewrite_constitution",
+          "needs": [
+            "supermajority"
+          ]
         }
       ],
       "bans": [
@@ -140,6 +154,14 @@
         {
           "actor": "majority",
           "action": "end_elections",
+          "needs": [
+            "assembly_consent",
+            "referendum_yes"
+          ]
+        },
+        {
+          "actor": "majority",
+          "action": "rewrite_constitution",
           "needs": [
             "assembly_consent",
             "referendum_yes"
