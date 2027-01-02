@@ -46,12 +46,15 @@ export function attack(t: number, p: Params): number {
   return p.scale * mix * at(p.conc, t) * at(p.train, t) * left;
 }
 
+/** 工事進度，0 到 1 以上；7/5 是 1。 */
+export const works = (t: number, p: Params): number => dug(t, p) / dug(0, p);
+const dug = (t: number, p: Params) => 1 - 2 ** (-(t - APR1) / 7 / p.half);
+
 export function defense(t: number, p: Params): number {
   const w = p.wt, o = (1 - p.wt) / 2;
   const grow = (1 + p.sgrow) ** (Math.max(0, t) / 7);
   const front = at(p.stank, t) ** w * at(p.smen, t) ** o * at(p.sgun, t) ** o * grow;
-  const dug = (x: number) => 1 - 2 ** (-(x - APR1) / 7 / p.half);
-  const f = (fr: number, x: number, st: number) => fr * (1 + p.works * dug(x) / dug(0)) + p.rweight * STEPPE * st;
+  const f = (fr: number, x: number, st: number) => fr * (1 + p.works * works(x, p)) + p.rweight * STEPPE * st;
   return 100 * f(front, t, at(p.step, t) * grow) / f(1, 0, 1);
 }
 
