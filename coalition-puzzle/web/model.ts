@@ -13,7 +13,7 @@ const SENTENCE_NAME: Record<string, string> = { gruene: '綠黨', linke: '左翼
 
 export const SECRET_BALLOT = '投票不公開，席次夠不代表票一定夠。';
 export const LATER_ROUND = '第一輪不過。後續輪次中票最多的人可能當選，由總統決定任命或解散。';
-export const BREACH = '「不可能」是遊戲用語，意思是違反該黨當時公開的立場。';
+export const BREACH = '「政治不可行」是遊戲用語，意思是違反該黨當時公開的立場。';
 
 export const levelOf = (a: Assignment, id: string): Level => a[id] ?? 'out';
 

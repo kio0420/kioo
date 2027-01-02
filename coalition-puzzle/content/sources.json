@@ -142,5 +142,23 @@
   "published": null,
   "accessed": "2027-01-02",
   "type": "dataset"
- }
+ },
+  {
+    "id": "S017",
+    "title": "Erklärung des Geschäftsführenden Parteivorstandes",
+    "publisher": "Die Linke",
+    "url": "https://www.die-linke.de/start/nachrichten/detail/erklaerung-des-geschaeftsfuehrenden-parteivorstandes/",
+    "published": "2020-03-07",
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S018",
+    "title": "Lang: AfD macht Politik gegen Mehrheit der Menschen im Land",
+    "publisher": "WEB.DE",
+    "url": "https://web.de/magazine/politik/lang-afd-politik-mehrheit-menschen-land-38479484",
+    "published": "2023-07-30",
+    "accessed": "2027-01-02",
+    "type": "news"
+  }
 ]

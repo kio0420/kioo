@@ -10,6 +10,7 @@ h3 { font-size: 16px; margin: 4px 0; }
 p { margin: 4px 0; }
 .level-title { font-weight: 600; }
 .note { font-size: 13px; color: var(--body); text-align: center; }
+.note.left { text-align: left; }
 :focus-visible { outline: 3px solid #0000ee; outline-offset: 2px; }
 
 .hemicycle { display: block; width: 100%; height: auto; margin-top: 4px; }

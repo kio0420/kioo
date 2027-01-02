@@ -101,7 +101,7 @@ const chosen = h('section', { 'aria-label': '已選的拼圖' }, h('h2', {}, '�
 // 裂縫：節點依拒絕關係代號快取，展開狀態與焦點才留得住。
 const crackNodes = new Map<string, HTMLElement>();
 const crackList = h('div');
-const crackSection = h('section', { 'aria-label': '裂縫' }, h('h2', {}, '裂縫'), crackList);
+const crackSection = h('section', { 'aria-label': '裂縫' }, h('h2', {}, '裂縫'), h('p', { class: 'note left' }, '「沒有查到」不代表願意合作。'), crackList);
 let crackKey = '';
 function crackNode(group: Crack[]): HTMLElement {
   const [c] = group;

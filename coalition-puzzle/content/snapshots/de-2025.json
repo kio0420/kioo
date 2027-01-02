@@ -314,7 +314,45 @@
    "source_ids": [
     "S007"
    ]
-  }
+  },
+    {
+      "id": "R008",
+      "from": "gruene",
+      "to": "afd",
+      "level": "never_support",
+      "scope": "national",
+      "valid_from": "2023-07-30",
+      "valid_to": null,
+      "ended_by": null,
+      "kind": "leader_statement",
+      "condition": null,
+      "issuer": "黨共同主席",
+      "summary": "綠黨共同主席表示，不在任何政治層級與 AfD 合作。",
+      "excerpt": "keine Zusammenarbeit. Weder auf Europaebene noch auf Bundesebene noch auf Landesebene noch auf kommunaler Ebene",
+      "locator": "ARD 夏季訪談中被問到與 AfD 合作時的回答；日期為報導日",
+      "source_ids": [
+        "S018"
+      ]
+    },
+    {
+      "id": "R009",
+      "from": "linke",
+      "to": "afd",
+      "level": "never_support",
+      "scope": "national",
+      "valid_from": "2020-03-07",
+      "valid_to": null,
+      "ended_by": null,
+      "kind": "leader_statement",
+      "condition": null,
+      "issuer": "黨執行理事會",
+      "summary": "左翼黨執行理事會表示，不與 AfD 共同提案，也不在人事案上互相支持。",
+      "excerpt": "Wir werden z.B. keine gemeinsamen Anträge einreichen, wir werden konsequent gegen ihre Anträge stimmen, keine gemeinsamen Erklärungen abgeben, keine Unterstützung in Personalangelegenheiten gewähren und auch keine annehmen.",
+      "locator": "執行理事會聲明，援引 2015-01-24 黨理事會決議；前一句點名 AfD。是聲明，不是決議",
+      "source_ids": [
+        "S017"
+      ]
+    }
  ],
  "aftermath": [
   {

@@ -20,34 +20,34 @@
 |---|---:|---:|---|---|
 | CDU/CSU＋AfD | 360 | 44 | 是 | R002、R003、R004 |
 | CDU/CSU＋AfD＋SPD | 480 | 164 |  | R002、R003、R004、R006 |
-| CDU/CSU＋AfD＋GRÜNE | 445 | 129 |  | R002、R003、R004、R005 |
-| CDU/CSU＋AfD＋LINKE | 424 | 108 |  | R001、R002、R003、R004 |
+| CDU/CSU＋AfD＋GRÜNE | 445 | 129 |  | R002、R003、R004、R005、R008 |
+| CDU/CSU＋AfD＋LINKE | 424 | 108 |  | R001、R002、R003、R004、R009 |
 | CDU/CSU＋SPD＋GRÜNE | 413 | 97 |  | R005 |
 | CDU/CSU＋SPD＋LINKE | 392 | 76 |  | R001、R007 |
 | CDU/CSU＋AfD＋SSW | 361 | 45 |  | R002、R003、R004 |
-| AfD＋SPD＋GRÜNE | 357 | 41 | 是 | R006 |
+| AfD＋SPD＋GRÜNE | 357 | 41 | 是 | R006、R008 |
 | CDU/CSU＋GRÜNE＋LINKE | 357 | 41 | 是 | R001、R005 |
-| AfD＋SPD＋LINKE | 336 | 20 | 是 | R006、R007 |
-| CDU/CSU＋AfD＋SPD＋GRÜNE | 565 | 249 |  | R002、R003、R004、R005、R006 |
-| CDU/CSU＋AfD＋SPD＋LINKE | 544 | 228 |  | R001、R002、R003、R004、R006、R007 |
-| CDU/CSU＋AfD＋GRÜNE＋LINKE | 509 | 193 |  | R001、R002、R003、R004、R005 |
+| AfD＋SPD＋LINKE | 336 | 20 | 是 | R006、R007、R009 |
+| CDU/CSU＋AfD＋SPD＋GRÜNE | 565 | 249 |  | R002、R003、R004、R005、R006、R008 |
+| CDU/CSU＋AfD＋SPD＋LINKE | 544 | 228 |  | R001、R002、R003、R004、R006、R007、R009 |
+| CDU/CSU＋AfD＋GRÜNE＋LINKE | 509 | 193 |  | R001、R002、R003、R004、R005、R008、R009 |
 | CDU/CSU＋AfD＋SPD＋SSW | 481 | 165 |  | R002、R003、R004、R006 |
 | CDU/CSU＋SPD＋GRÜNE＋LINKE | 477 | 161 |  | R001、R005、R007 |
-| CDU/CSU＋AfD＋GRÜNE＋SSW | 446 | 130 |  | R002、R003、R004、R005 |
-| CDU/CSU＋AfD＋LINKE＋SSW | 425 | 109 |  | R001、R002、R003、R004 |
-| AfD＋SPD＋GRÜNE＋LINKE | 421 | 105 |  | R006、R007 |
+| CDU/CSU＋AfD＋GRÜNE＋SSW | 446 | 130 |  | R002、R003、R004、R005、R008 |
+| CDU/CSU＋AfD＋LINKE＋SSW | 425 | 109 |  | R001、R002、R003、R004、R009 |
+| AfD＋SPD＋GRÜNE＋LINKE | 421 | 105 |  | R006、R007、R008、R009 |
 | CDU/CSU＋SPD＋GRÜNE＋SSW | 414 | 98 |  | R005 |
 | CDU/CSU＋SPD＋LINKE＋SSW | 393 | 77 |  | R001、R007 |
-| AfD＋SPD＋GRÜNE＋SSW | 358 | 42 |  | R006 |
+| AfD＋SPD＋GRÜNE＋SSW | 358 | 42 |  | R006、R008 |
 | CDU/CSU＋GRÜNE＋LINKE＋SSW | 358 | 42 |  | R001、R005 |
-| AfD＋SPD＋LINKE＋SSW | 337 | 21 |  | R006、R007 |
-| CDU/CSU＋AfD＋SPD＋GRÜNE＋LINKE | 629 | 313 |  | R001、R002、R003、R004、R005、R006、R007 |
-| CDU/CSU＋AfD＋SPD＋GRÜNE＋SSW | 566 | 250 |  | R002、R003、R004、R005、R006 |
-| CDU/CSU＋AfD＋SPD＋LINKE＋SSW | 545 | 229 |  | R001、R002、R003、R004、R006、R007 |
-| CDU/CSU＋AfD＋GRÜNE＋LINKE＋SSW | 510 | 194 |  | R001、R002、R003、R004、R005 |
+| AfD＋SPD＋LINKE＋SSW | 337 | 21 |  | R006、R007、R009 |
+| CDU/CSU＋AfD＋SPD＋GRÜNE＋LINKE | 629 | 313 |  | R001、R002、R003、R004、R005、R006、R007、R008、R009 |
+| CDU/CSU＋AfD＋SPD＋GRÜNE＋SSW | 566 | 250 |  | R002、R003、R004、R005、R006、R008 |
+| CDU/CSU＋AfD＋SPD＋LINKE＋SSW | 545 | 229 |  | R001、R002、R003、R004、R006、R007、R009 |
+| CDU/CSU＋AfD＋GRÜNE＋LINKE＋SSW | 510 | 194 |  | R001、R002、R003、R004、R005、R008、R009 |
 | CDU/CSU＋SPD＋GRÜNE＋LINKE＋SSW | 478 | 162 |  | R001、R005、R007 |
-| AfD＋SPD＋GRÜNE＋LINKE＋SSW | 422 | 106 |  | R006、R007 |
-| CDU/CSU＋AfD＋SPD＋GRÜNE＋LINKE＋SSW | 630 | 314 |  | R001、R002、R003、R004、R005、R006、R007 |
+| AfD＋SPD＋GRÜNE＋LINKE＋SSW | 422 | 106 |  | R006、R007、R008、R009 |
+| CDU/CSU＋AfD＋SPD＋GRÜNE＋LINKE＋SSW | 630 | 314 |  | R001、R002、R003、R004、R005、R006、R007、R008、R009 |
 
 ## 拒絕關係與來源
 
@@ -97,7 +97,7 @@
 - 種類：領導人聲明（總理候選人）；程度：不入閣也不信任供給；起始日：2025-02-04
 - 原文：「Es darf keine Zusammenarbeit mit der AfD geben」（馬爾競選活動發言引文；日期為報導日）
 - 來源：[news.de (dpa)，2025-02-04](https://www.news.de/politik/858347036/scholz-schliesst-schwarz-rot-nach-der-wahl-nicht-aus-olaf-scholz-news-der-dpa-aktuell-zu-spd-btw25-wahl-partei-und-bundestag/1/)
-- 只因為這一條而被擋的組合：AfD＋SPD＋GRÜNE；AfD＋SPD＋GRÜNE＋SSW
+- 只因為這一條而被擋的組合：沒有
 
 ### R007 SPD → LINKE
 
@@ -105,4 +105,20 @@
 - 種類：領導人聲明（總理候選人）；程度：不同時入閣；起始日：2025-02-21
 - 原文：「Ich kann mir das überhaupt nicht vorstellen.」（電視辯論被問到左翼黨時的回答；接著說此事 außerhalb aller Debatten。日期為報導日）
 - 來源：[Heidelberg24，2025-02-21](https://www.heidelberg24.de/politik-und-wirtschaft/tv-duell-scholz-schliesst-eine-koalitionsoption-kategorisch-aus-zr-93582062.html)
+- 只因為這一條而被擋的組合：沒有
+
+### R008 GRUENE → AFD
+
+- 綠黨共同主席表示，不在任何政治層級與 AfD 合作。
+- 種類：領導人聲明（黨共同主席）；程度：不入閣也不信任供給；起始日：2023-07-30
+- 原文：「keine Zusammenarbeit. Weder auf Europaebene noch auf Bundesebene noch auf Landesebene noch auf kommunaler Ebene」（ARD 夏季訪談中被問到與 AfD 合作時的回答；日期為報導日）
+- 來源：[WEB.DE，2023-07-30](https://web.de/magazine/politik/lang-afd-politik-mehrheit-menschen-land-38479484)
+- 只因為這一條而被擋的組合：沒有
+
+### R009 LINKE → AFD
+
+- 左翼黨執行理事會表示，不與 AfD 共同提案，也不在人事案上互相支持。
+- 種類：領導人聲明（黨執行理事會）；程度：不入閣也不信任供給；起始日：2020-03-07
+- 原文：「Wir werden z.B. keine gemeinsamen Anträge einreichen, wir werden konsequent gegen ihre Anträge stimmen, keine gemeinsamen Erklärungen abgeben, keine Unterstützung in Personalangelegenheiten gewähren und auch keine annehmen.」（執行理事會聲明，援引 2015-01-24 黨理事會決議；前一句點名 AfD。是聲明，不是決議）
+- 來源：[Die Linke，2020-03-07](https://www.die-linke.de/start/nachrichten/detail/erklaerung-des-geschaeftsfuehrenden-parteivorstandes/)
 - 只因為這一條而被擋的組合：沒有

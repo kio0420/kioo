@@ -1,0 +1,28 @@
+{
+  "accessed": "2027-01-02",
+  "sources": [
+    {"id":"RE-001","url":"https://www.die-linke.de/start/nachrichten/detail/erklaerung-des-geschaeftsfuehrenden-parteivorstandes/","title":"Erklärung des geschäftsführenden Parteivorstandes","publisher":"Die Linke","published":"2020-03-07","accessed":"2027-01-02","type":"party"},
+    {"id":"RE-002","url":"https://web.de/magazine/politik/lang-afd-politik-mehrheit-menschen-land-38479484","title":"web.de 報導：綠黨共同主席於 ARD Sommerinterview 談 AfD（網址代稱 lang-afd-politik-mehrheit-menschen-land）","publisher":"web.de","published":"2023-07-30","accessed":"2027-01-02","type":"news"},
+    {"id":"RE-003","url":"https://www.berliner-zeitung.de/politik-gesellschaft/skandal-in-thueringen-gruene-und-linke-stimmen-mit-bjoern-hoeckes-afd-li.2292810","title":"Skandal in Thüringen: Grüne und Linke stimmen mit Björn Höckes AfD","publisher":"Berliner Zeitung","published":"2025-02-02","accessed":"2027-01-02","type":"news"},
+    {"id":"RE-004","url":"https://www.leinetal24.de/welt/thueringen-ramelow-afd-landtags-vize-kaufmann-zr-13572340.html","title":"Thüringen: Ramelow wollte mit Stimme für AfD-Mann „Erpressungssituation beenden“","publisher":"leinetal24","published":"2020-03-08","accessed":"2027-01-02","type":"news"}
+  ],
+  "refusals": [
+    {"from":"linke","to":"afd","covers":["any_cooperation"],"scope":"national","stated_on":"2020-03-07","valid_to":null,"kind":"party_resolution","speaker_role":"黨執行理事會（geschäftsführender Parteivorstand）","summary":"左翼黨執行理事會表示，不與 AfD 提出共同動議、發表共同聲明或在人事案上互相支持。","excerpt":"Wir werden z.B. keine gemeinsamen Anträge einreichen, wir werden konsequent gegen ihre Anträge stimmen, keine gemeinsamen Erklärungen abgeben, keine Unterstützung in Personalangelegenheiten gewähren und auch keine annehmen.","source_ids":["RE-001"],"locator":"聲明中引 2015-01-24 黨理事會決議之後的段落；同段前文有 „Wir bekräftigen die Haltung unserer Partei, dass wir eine klare Abgrenzung gegenüber der AfD betreiben.“（句中 ihre 指 AfD）。文件性質是執行理事會的聲明（Erklärung），不是黨代表大會決議。原文未提聯合執政或容忍","counter_evidence":[{"summary":"左翼黨籍邦總理在圖林根邦議會投票支持 AfD 的邦議會副議長人選；同黨邦議會黨團主席批評。屬邦層級，發生在本聲明之前兩天。","date":"2020-03-05","source_id":"RE-004"},{"summary":"報導：威瑪地區縣議會中左翼黨與綠黨代表和 AfD 一起投票；報導未載表決事項。屬地方層級。","date":"2025-02-02","source_id":"RE-003"}]},
+    {"from":"gruene","to":"afd","covers":["any_cooperation"],"scope":"national","stated_on":"2023-07-30","valid_to":null,"kind":"leader_statement","speaker_role":"黨共同主席","summary":"綠黨共同主席表示，不在任何政治層級與 AfD 合作。","excerpt":"keine Zusammenarbeit. Weder auf Europaebene noch auf Bundesebene noch auf Landesebene noch auf kommunaler Ebene","source_ids":["RE-002"],"locator":"報導中引述 ARD Sommerinterview 的段落；stated_on 為報導日期。引句本身不含 AfD，是回答 AfD 合作問題（同段談 Backnang 市議會 AfD 動議）。發言者任期至 2024-11","counter_evidence":[{"summary":"同一報導：Backnang 市議會中包括綠黨在內的議員贊成一項 AfD 動議；發言者稱將在黨內處理。屬地方層級。","date":"2023-07-30","source_id":"RE-002"},{"summary":"報導：威瑪地區縣議會中綠黨與左翼黨代表和 AfD 一起投票；報導未載表決事項。屬地方層級。","date":"2025-02-02","source_id":"RE-003"}]}
+  ],
+  "no_refusal_found": [],
+  "not_found": [
+    "綠黨黨代表大會（BDK）或 Länderrat 中點名 AfD 並明文拒絕合作的句子：查無資料（以下四份讀過）",
+    "相近但不收：綠黨 Länderrat 2024-06-01 決議 Machen was zählt（https://cms.gruene.de/uploads/assets/20240601-Beschluss-LR-Machen-was-zaehlt-vor-Ort-und-in-Europa.pdf ，第 2 頁第 71-72 行）：„Deswegen ist für uns klar: Eine Koalition mit rechten Europafeinden darf es nicht geben – in der EU ebenso wenig wie in Deutschland.“ 該句未點名 AfD；同一決議前文點名 AfD。是否收錄由審查者判斷",
+    "綠黨 BDK 2024-11-16 AfD-Verbot 決議：全文讀過，只要求禁黨程序，無合作表述",
+    "綠黨 BDK 2014-11 Keinen Fußbreit 決議：全文讀過，批判 AfD，無拒絕合作的明文",
+    "綠黨 Bundesvorstand 2024-05-16 決議 Mit Mut und Entschlossenheit（https://cms.gruene.de/uploads/assets/20240517_Reader_VorstandsBeschluss_Rechtsextreme.pdf）：讀過前 5 頁，未見合作表述",
+    "綠黨 2025 政府綱領（https://cms.gruene.de/uploads/assets/Regierungsprogramm_DIGITAL_DINA5.pdf）：只抽讀第 3-13、105-110、136-137 頁，未見拒絕與 AfD 合作的句子；不代表全文沒有",
+    "聯邦議院 20/209（2025-01-29）：抽讀兩黨黨團／Gruppe 主席與綠黨總理候選人發言段落（第 27043-27045、27056-27057、27082-27085 頁），未見以本黨立場明說不與 AfD 合作",
+    "聯邦議院 20/211（2025-01-31）：只讀到綠黨黨團主席短講開頭（第 27535 頁），其餘未讀；20/210 未讀",
+    "綠黨 2025-01 至 2025-02-23 總理候選人、共同主席、黨團主席訪談中明示拒絕與 AfD 合作的原文：查無資料（僅搜尋）",
+    "綠黨黨團人士 2023-09-19 於 abgeordnetenwatch 的回答含明確拒絕，但發言者當時不是黨主席或黨團主席，不收",
+    "左翼黨 2016 年黨理事會決議原文（archiv2017.die-linke.de 與轉載站皆回 503）：未取得",
+    "左翼黨 2025 選舉綱領（die-linke.de PDF 回 503）、Halle 2024 黨代表大會 Leitantrag、2025-01-18 黨代表大會演說：查無資料（未取得原文）"
+  ]
+}
