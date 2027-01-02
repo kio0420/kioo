@@ -1415,8 +1415,11 @@ async function main() {
   await p.click('#step');
   check(await p.isVisible('#play .card h3') && await cwNarrow(), 'constitution-workshop: the first crisis plays without sideways scrolling');
   await p.click('#skip');
+  check((await p.innerText('#ending')).length > 10, 'constitution-workshop: the ending is named and explained');
   await p.click('#autopsy');
   await p.waitForSelector('#report tbody tr', { timeout: 120000 });
+  const cwShares = (await p.locator('#report .endings td').allInnerTexts()).map((x) => parseFloat(x));
+  check(Math.abs(cwShares.reduce((x, y) => x + y, 0) - 100) < 1, 'constitution-workshop: the shares of the endings add up to 100%');
   check(/重跑後/.test(await p.innerText('#report')) && !/因為|導致/.test(await p.innerText('#report')), 'constitution-workshop: the report shows the rerun comparison without causal wording');
   check(await cwNarrow(), 'constitution-workshop: the report has no sideways scrolling at 390px');
   await p.click('#report .use >> nth=0');

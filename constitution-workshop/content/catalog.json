@@ -145,6 +145,11 @@
       "field": "amend",
       "kind": "power"
     },
+    "rewrite_constitution": {
+      "name": "依程序換成新憲",
+      "field": "amend",
+      "kind": "power"
+    },
     "end_elections": {
       "name": "修憲取消選舉",
       "field": "amend",

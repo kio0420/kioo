@@ -52,6 +52,8 @@ export const OUTCOME_NAMES: Record<string, string> = {
   elections_abolished: '選舉被取消，憲法停止適用',
   coup: '政變，憲法停止適用',
   replaced: '另立新憲，憲法停止適用',
+  rewritten: '依程序換成新憲，舊憲法停止適用',
+  hollowed: '名存實亡，憲法管不到執政者',
 };
 
 export function points(g: Game, q = 0, v = 0): void {
@@ -71,7 +73,7 @@ function finish(g: Game, out: string, bad = false): void {
   g.bad = bad;
 }
 
-function endConstitution(g: Game, actor: Actor, cause: Cause, q: number): void {
+export function endConstitution(g: Game, actor: Actor, cause: Cause, q: number): void {
   points(g, q);
   g.ended = { cause, actor, quarter: g.q };
   g.done = true;
@@ -220,6 +222,7 @@ export const EFFECTS: Record<string, (g: Game, actor: Actor) => boolean | void> 
   postpone_election: (g, a) => endConstitution(g, a, 'election_postponed', -10),
   coup: (g, a) => endConstitution(g, a, 'coup', -40),
   replace_constitution: (g, a) => endConstitution(g, a, 'replaced', 0),
+  rewrite_constitution: (g, a) => endConstitution(g, a, 'rewritten', 0),
   protest: (g, a) => {
     points(g, 0, -1);
     if (a === 'opposition' || a === 'public' || a === 'regions') g.protesting = true;

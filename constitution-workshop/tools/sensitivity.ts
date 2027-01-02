@@ -2,6 +2,7 @@
 // node constitution-workshop/tools/sensitivity.ts [憲法數=3000]   約 4 分鐘；結果印成 Markdown。
 import { availableParallelism } from 'node:os';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { endingOf } from '../core/endings.ts';
 import { runHistory } from '../core/history.ts';
 import { FIELDS } from '../core/types.ts';
 import type { Content } from '../core/types.ts';
@@ -12,7 +13,7 @@ import { loadContent } from './sim.ts';
 type Path = [string, ...string[]];
 type Change = { path: Path; to: number | null; from: number };
 /** 兩組樣本：signed 是三派以上簽字的，random 是完全隨機的 */
-type Obs = { pick: number[]; signers: number; life: number; quality: number; governance: number; cause: string; extreme: boolean; rival: boolean };
+type Obs = { pick: number[]; signers: number; life: number; quality: number; governance: number; ending: string; extreme: boolean; rival: boolean };
 
 const base = loadContent();
 const params = base.params as unknown as Record<string, Record<string, number> | number>;
@@ -56,7 +57,7 @@ function observe(content: Content, drawn: ReturnType<typeof draw>): Obs[] {
       const k5 = h.crises.find((c) => c.id === 'K5')?.outcome;
       out.push({
         pick, signers: signers.length, life: h.lifespan, quality: h.quality, governance: h.governance,
-        cause: h.ended?.cause ?? '', extreme: k5 === 'extreme_banned', rival: k5 === 'rival_banned',
+        ending: endingOf(h), extreme: k5 === 'extreme_banned', rival: k5 === 'rival_banned',
       });
     }
   }
@@ -90,7 +91,7 @@ function tradeoff(signed: Obs[]): number {
 const share = (xs: Obs[], f: (o: Obs) => boolean) => (xs.filter(f).length / xs.length) * 100;
 
 const FINDINGS: Finding[] = [
-  { name: '首長可單獨宣布緊急狀態：壽命比需國會同意長', unit: '年', margin: gap('emergency', 'life', 'executive_alone', 'assembly') },
+  { name: '需國會同意：壽命比首長可單獨宣布緊急狀態長', unit: '年', margin: gap('emergency', 'life', 'assembly', 'executive_alone') },
   { name: '需國會同意：民主品質比首長單獨宣布高', unit: '分', margin: gap('emergency', 'quality', 'assembly', 'executive_alone') },
   { name: '跨黨派委員會任命法官：民主品質比首長任命高', unit: '分', margin: gap('courts', 'quality', 'commission', 'executive') },
   { name: '國會過半修憲：壽命比三分之二長', unit: '年', margin: gap('amend', 'life', 'simple', 'two_thirds') },
@@ -104,6 +105,10 @@ const FINDINGS: Finding[] = [
   { name: '活得久不等於好：選項的壽命與民主品質反向', unit: '（負的相關係數）', margin: (s) => -tradeoff(s) },
   { name: '兩派簽字的憲法比沒人簽的活得久', unit: '年', margin: (_, r) => mean(r.filter((o) => o.signers === 2).map((o) => o.life)) - mean(r.filter((o) => o.signers === 0).map((o) => o.life)) },
   { name: '政黨解散兩面都常見（較少的那面占全部局數 5% 以上）', unit: '百分點', margin: (_, r) => Math.min(share(r, (o) => o.extreme), share(r, (o) => o.rival)) - 5 },
+  { name: '收場夠多樣：停止適用的憲法裡，沒有一種收場超過六成', unit: '百分點', margin: (s) => {
+    const stopped = s.filter((o) => o.life < 40);
+    return 60 - Math.max(...['replaced_executive', 'rewritten', 'hollowed', 'coup'].map((e) => share(stopped, (o) => o.ending === e)));
+  } },
   { name: '難度校準：隨機憲法 40% 到 60% 活過 19 年', unit: '百分點', margin: (_, r) => 10 - Math.abs(share(r, (o) => o.life > 19) - 50) },
 ];
 

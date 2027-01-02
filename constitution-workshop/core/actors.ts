@@ -44,7 +44,9 @@ export function block(g: Game, actor: Actor, action: string): number {
 export function harm(g: Game, who: Actor, actor: Actor, action: string): number {
   if (g.ctx.aligned && bloc(who, actor)) return g.content.params.bloc_harm;
   const own = action === 'replace_constitution' && g.signed.has(who) ? g.content.params.tuning.replace_signed_harm : 0;
-  return (g.content.params.harm[action]?.[who] ?? 0) + own;
+  // 承平期才有：對憲法的不滿累積到有人想動手時，願意出面擋的人也比較少（RULES 16.1）
+  const weary = action === 'coup' && !g.q ? g.content.params.tuning.coup_weary : 0;
+  return Math.max(0, (g.content.params.harm[action]?.[who] ?? 0) - weary) + own;
 }
 
 /** 制裁的代價 S = Σ 願意出面者的力量 × 協調程度 K。 */

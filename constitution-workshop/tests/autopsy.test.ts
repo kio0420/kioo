@@ -77,3 +77,24 @@ test('autopsy：關鍵紀錄來自這一局；反事實等於獨立重跑；欄�
   assert.ok(kinds.has('ended') && kinds.has('bad'), [...kinds].join());
   assert.ok(counterfactuals > 0);
 });
+
+test('承平期才停止適用的：驗屍找得到紀錄與相關條文；名存實亡列出法院被補滿的那一場', () => {
+  const seen = new Set<string>();
+  for (let seed = 1; seed <= 400; seed++) {
+    const setup = setupOf(seed % 2 ? JIA : YI);
+    const history = runHistory(content, setup, seed);
+    const cause = history.ended?.cause;
+    if (!cause || seen.has(cause) || history.peace.length !== history.crises.length) continue;
+    seen.add(cause);
+    const turning = autopsy(content, setup, history, 1).turning!;
+    assert.equal(turning.outcome, cause);
+    assert.equal(turning.crisis, null);
+    assert.ok(turning.entries.length > 0 && turning.fields.length > 0);
+    assert.equal(turning.since !== undefined, cause === 'hollowed');
+    if (turning.since) {
+      const filled = history.crises.find((c) => c.id === turning.since!.crisis)!;
+      assert.ok(filled.captured && turning.fields.includes('courts') && turning.entries.every((e) => filled.log.includes(e)));
+    }
+  }
+  assert.ok(seen.has('hollowed') && seen.size >= 2, [...seen].join());
+});

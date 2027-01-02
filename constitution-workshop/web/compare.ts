@@ -4,7 +4,7 @@ import { runHistory } from '../core/history.ts';
 import { content, presets, text } from './data.ts';
 import { AXES, codeOf, fromCode, setupOf, UI_FIELDS } from './model.ts';
 import type { Draft } from './model.ts';
-import { batchCells, crisisName, outcomeName } from './play.ts';
+import { batchCells, crisisName, endingsTable, outcomeName } from './play.ts';
 import { fieldName, fieldNo, h, optionOf, yearOf } from './ui.ts';
 import type { Comparison, CrisisRecord } from '../core/api.ts';
 import type { Constitution } from '../core/types.ts';
@@ -92,6 +92,8 @@ function resultView(r: Comparison, sides: [Side, Side]) {
       h('tbody', {}, ...cells.map((row, i) => h('tr', {}, h('th', { scope: 'row' }, `${'甲乙'[i]}：${sides[i].name}`), ...row.map(([name, value]) => cell(name, value)))))),
     h('p', {}, `同一個種子各跑一次來比：甲活得較久 ${a} 次，乙活得較久 ${b} 次，一樣久 ${GAMES - a - b} 次。`),
     h('p', { class: 'note' }, '「活過 40 年」差不到 6 個百分點，可能只是運氣。這是模型的結果，不能證明哪一部比較好。'),
+    h('h3', {}, '各自怎麼收場'),
+    endingsTable(r.batches, ['甲', '乙'], `同樣的 ${GAMES} 個種子`),
     h('h3', {}, `條文差在哪（${different.length} 條）`),
     h('table', { id: 'compare-clauses' }, head('條文', '甲', '乙'),
       h('tbody', {}, ...different.map((f) => h('tr', {},

@@ -64,6 +64,7 @@ legend { font-size: 21px; font-weight: 700; padding: 0 8px 0 0; }
 .option label, .check { display: flex; gap: 10px; align-items: center; min-height: 48px; cursor: pointer; padding: 4px 0; }
 .option label span { font-weight: 700; }
 input[type='radio'], input[type='checkbox'] { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--ink); }
+.endings th small { display: block; font-weight: 400; color: var(--muted); line-height: 1.5; }
 .check small { display: block; color: var(--muted); line-height: 1.5; }
 .terms { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; padding: 0 8px 12px 0; }
 .terms dt { font-weight: 700; white-space: nowrap; }

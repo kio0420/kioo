@@ -1,6 +1,7 @@
 // RULES 第 19 節：驗屍報告。數字只來自真的重跑。
 import type { Autopsy, Batch, Counterfactual, Faction, History, Setup } from './api.ts';
 import { modsOf, signatures } from './convention.ts';
+import { endingOf } from './endings.ts';
 import { newGame, play } from './history.ts';
 import { prepare } from './judge.ts';
 import { FIELDS } from './types.ts';
@@ -16,9 +17,12 @@ export function runBatch(content: Content, setup: Setup, signers: readonly Facti
 export function batchOf(runs: readonly Pick<History, 'lifespan' | 'ended' | 'quality' | 'governance'>[]): Batch {
   const games = runs.length;
   const lifespans: number[] = [];
+  const endings: Batch['endings'] = {};
   let survived = 0, quality = 0, governance = 0;
   for (const h of runs) {
     lifespans.push(h.lifespan);
+    const ending = endingOf(h);
+    endings[ending] = (endings[ending] ?? 0) + 1;
     if (!h.ended) survived++;
     quality += h.quality;
     governance += h.governance;
@@ -30,6 +34,7 @@ export function batchOf(runs: readonly Pick<History, 'lifespan' | 'ended' | 'qua
     medianLifespan: (lifespans[(games - 1) >> 1] + lifespans[games >> 1]) / 2,
     quality: quality / games,
     governance: governance / games,
+    endings,
   };
 }
 
@@ -39,6 +44,7 @@ const CAUSES: Record<string, string[]> = {
   election_postponed: ['postpone_election'],
   elections_abolished: ['end_elections'],
   replaced: ['replace_constitution'],
+  rewritten: ['rewrite_constitution'],
   deadlock_timeout: ['block_budget', 'dissolve'],
   emergency_lingers: ['declare_emergency', 'continue_emergency'],
   epidemic_lingers: ['declare_emergency', 'continue_emergency'],
@@ -86,7 +92,9 @@ function turningPoint(content: Content, history: History): Autopsy['turning'] {
   const { ended } = history;
   let log: LogEntry[];
   let offset = 0;
-  const found = ended?.cause === 'replaced' ? null
+  // 危機之後的承平期才停止適用
+  const inPeace = ended !== null && history.peace.length === history.crises.length;
+  const found = inPeace ? null
     : ended ? history.crises.at(-1)! : lastBadOf(content, history);
   if (found === undefined) return null;
   if (found) {
@@ -95,11 +103,14 @@ function turningPoint(content: Content, history: History): Autopsy['turning'] {
   } else log = history.peace.at(-1)!.log;
   const outcome = ended ? ended.cause : found!.outcome;
 
-  const entries = causesOf(log, outcome);
-  // 另立新憲沒有單一條文：看最後一個壞結局的條文，加上決定能不能修補的兩欄
-  const lastBad = ended?.cause === 'replaced' ? lastBadOf(content, history) : undefined;
+  // 名存實亡沒有動手的那一刻：看法院最後一次被補滿的那一場
+  const filled = ended?.cause === 'hollowed' ? history.crises.filter((c, i) => c.captured && !history.crises[i - 1]?.captured).at(-1) : undefined;
+  const entries = filled ? causesOf(filled.log, filled.outcome) : causesOf(log, outcome);
+  // 承平期的停止適用沒有單一條文：看最後一個壞結局的條文，加上決定能不能修補的兩欄；武力奪權再看軍隊
+  const lastBad = inPeace && !filled ? lastBadOf(content, history) : undefined;
+  const general: Field[] = !inPeace ? [] : filled ? ['courts'] : ended!.cause === 'coup' ? ['military', 'amend'] : ['amend', 'entrench'];
   const related = lastBad ? causesOf(lastBad.log, lastBad.outcome) : [];
-  const fields = [...new Set([...[...related, ...entries].flatMap((e) => fieldsOf(content, e)), ...(ended?.cause === 'replaced' ? ['amend', 'entrench'] as const : [])])]
+  const fields = [...new Set([...[...related, ...entries].flatMap((e) => fieldsOf(content, e)), ...general])]
     .filter((f): f is Field => f !== 'baseline').slice(0, 3);
   const last = entries.at(-1);
   return {
@@ -109,6 +120,7 @@ function turningPoint(content: Content, history: History): Autopsy['turning'] {
     outcome,
     entries,
     fields,
+    ...(filled ? { since: { quarter: filled.start, crisis: filled.id } } : {}),
   };
 }
 

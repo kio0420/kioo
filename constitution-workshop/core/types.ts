@@ -80,7 +80,8 @@ export interface Content {
     public_clarity: number;
     negotiate_max: number;
     /** 規則書裡的關鍵數字，T16 逐一上下調整。鍵名說明見 docs/SENSITIVITY.md */
-    tuning: Record<'signed_loyalty' | 'refused_loyalty' | 'court_base' | 'court_own' | 'court_captured' | 'court_rival' | 'coordination_base' | 'willing' | 'violation_quality' | 'seized_precedent' | 'held_precedent' | 'quality_recovery' | 'governance_recovery' | 'aligned_governance' | 'pressure_time' | 'pressure_unsolved' | 'pressure_seized' | 'patch_need' | 'patch_relief' | 'replace_threshold' | 'replace_signed_harm' | 'replace_refused_gain' | 'replace_quality_divisor', number>;
+    tuning: Record<'signed_loyalty' | 'refused_loyalty' | 'court_base' | 'court_own' | 'court_captured' | 'court_rival' | 'coordination_base' | 'willing' | 'violation_quality' | 'seized_precedent' | 'held_precedent' | 'quality_recovery' | 'governance_recovery' | 'aligned_governance' | 'pressure_time' | 'pressure_unsolved' | 'pressure_seized' | 'patch_need' | 'patch_relief' | 'replace_threshold' | 'replace_signed_harm' | 'replace_refused_gain' | 'replace_quality_divisor'
+    | 'coup_weary' | 'rewrite_talks' | 'hollow_quality' | 'hollow_crises', number>;
     harm: Record<string, Partial<Record<Actor, number>>>;
     groups: Record<string, string>;
   };
@@ -89,7 +90,7 @@ export interface Content {
 export type CrisisId = HistoryCrisisId;
 
 /** 憲法停止適用的原因 */
-export type Cause = 'coup' | 'election_postponed' | 'elections_abolished' | 'replaced';
+export type Cause = 'coup' | 'election_postponed' | 'elections_abolished' | 'replaced' | 'rewritten' | 'hollowed';
 
 export interface ActionEntry extends Judgment {
   quarter: number;
@@ -164,6 +165,8 @@ export interface Game {
   done: boolean;
   ended: { cause: Cause; actor: Actor; quarter: number } | null;
   captured: boolean;
+  /** 連續幾場危機後「法院被補滿而且民主品質很低」（RULES 16.3） */
+  hollow: number;
   /** 前一季有人抗議；這一季正在抗議 */
   protested: boolean;
   protesting: boolean;
