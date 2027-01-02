@@ -98,15 +98,21 @@ export function OutputPanel() {
         </div>
       </details>
 
-      <div className="rounded-lg border border-line p-3" data-testid="param-card">
-        <h3 className="text-sm font-medium text-ink-subtle">{profile.name} 建議參數</h3>
-        <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-          <dt className="text-ink-subtle">CFG</dt>
-          <dd className="text-ink">{p.cfg}</dd>
-          <dt className="text-ink-subtle">步數</dt>
-          <dd className="text-ink">{p.steps}</dd>
-          <dt className="text-ink-subtle">取樣器</dt>
-          <dd className="text-ink">{p.sampler}</dd>
+      <div className="rounded-lg border border-line bg-surface-2/60 p-3.5" data-testid="param-card">
+        <h3 className="text-xs font-semibold tracking-wider text-ink-subtle uppercase">{profile.name} 建議參數</h3>
+        <dl className="mt-2.5 grid grid-cols-3 gap-2 text-sm">
+          <div className="rounded-md border border-line/80 bg-canvas/70 px-2.5 py-2">
+            <dt className="text-[11px] text-ink-subtle">CFG</dt>
+            <dd className="mt-0.5 font-mono text-sm font-semibold text-ink tabular-nums">{p.cfg}</dd>
+          </div>
+          <div className="rounded-md border border-line/80 bg-canvas/70 px-2.5 py-2">
+            <dt className="text-[11px] text-ink-subtle">步數</dt>
+            <dd className="mt-0.5 font-mono text-sm font-semibold text-ink tabular-nums">{p.steps}</dd>
+          </div>
+          <div className="rounded-md border border-line/80 bg-canvas/70 px-2.5 py-2">
+            <dt className="text-[11px] text-ink-subtle">取樣器</dt>
+            <dd className="mt-0.5 truncate font-mono text-xs font-semibold text-ink" title={p.sampler}>{p.sampler}</dd>
+          </div>
         </dl>
         {profile.syntaxMode === 'mj_cli' ? (
           <label className="mt-2 flex items-center gap-2 text-sm text-ink-subtle">
