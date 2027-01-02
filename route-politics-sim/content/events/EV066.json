@@ -1,0 +1,26 @@
+{
+  "id": "EV066",
+  "title": "試營運發現月台門故障",
+  "when": {
+    "phase": "trial"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "延後通車修好再開",
+      "effects": {
+        "delay_q": 1,
+        "trust": 2
+      }
+    },
+    {
+      "text": "照原定日期通車",
+      "effects": {
+        "trust": -3,
+        "support": 1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

@@ -1,0 +1,26 @@
+{
+  "id": "EV023",
+  "title": "鄉鎮公所爭取把站設在自己的轄區",
+  "when": {
+    "phase": "plan"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "辦公開比選，依評分決定",
+      "effects": {
+        "delay_q": 1,
+        "trust": 3
+      }
+    },
+    {
+      "text": "維持顧問建議的站址",
+      "effects": {
+        "stance.rep": -15,
+        "trust": 1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

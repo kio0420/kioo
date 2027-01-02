@@ -6,8 +6,8 @@ import { nextHint, tutorialDone } from '../../core/tutorial.ts';
 import { baseContent, contentOf, finished, load, map, reducer, saveOf, start, tutorial } from '../src/game.ts';
 
 describe('網頁的遊戲狀態', () => {
-  it('讀得到 20 個事件與地圖', () => {
-    expect(baseContent.events.length).toBe(20);
+  it('讀得到 80 個事件與地圖', () => {
+    expect(baseContent.events.length).toBe(80);
     expect(map.towns.length).toBe(129);
     expect(map.stations.length).toBe(baseContent.scenario.stations.length);
   });

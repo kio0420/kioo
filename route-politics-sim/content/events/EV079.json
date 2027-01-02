@@ -1,0 +1,29 @@
+{
+  "id": "EV079",
+  "title": "地方要求票價優惠擴大到全縣",
+  "when": {
+    "phase": "open",
+    "turns_to_election": {
+      "lte": 3
+    }
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "答應擴大",
+      "effects": {
+        "budget": -0.5,
+        "support": 3
+      }
+    },
+    {
+      "text": "維持原優惠範圍",
+      "effects": {
+        "support": -2,
+        "stance.finance": 10
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

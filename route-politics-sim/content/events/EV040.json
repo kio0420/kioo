@@ -1,0 +1,27 @@
+{
+  "id": "EV040",
+  "title": "審計單位要求說明運量預估方法",
+  "when": {
+    "phase": "approve"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "附上兩種情境的預估",
+      "effects": {
+        "trust": 3,
+        "delay_q": 1
+      }
+    },
+    {
+      "text": "只交主要預估",
+      "effects": {
+        "trust": -2,
+        "stance.finance": -5,
+        "delay_q": -1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

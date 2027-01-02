@@ -1,0 +1,27 @@
+{
+  "id": "EV080",
+  "title": "產業園區要求開通產業專車",
+  "when": {
+    "phase": "open"
+  },
+  "weight": 1,
+  "choices": [
+    {
+      "text": "補助專車",
+      "effects": {
+        "budget": -0.2,
+        "stance.commuter": 10,
+        "support": 1
+      }
+    },
+    {
+      "text": "請園區自行負擔",
+      "effects": {
+        "stance.rep": -10,
+        "budget": 0.05
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

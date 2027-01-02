@@ -1,0 +1,35 @@
+{
+  "id": "EV046",
+  "title": "被徵收戶要求原地安置",
+  "when": {
+    "phase": "acquire"
+  },
+  "weight": 3,
+  "choices": [
+    {
+      "text": "劃設安置街廓",
+      "effects": {
+        "budget": -0.4,
+        "stance.expropriated": 25
+      }
+    },
+    {
+      "text": "發放搬遷補助，請住戶自行找房",
+      "effects": {
+        "budget": -0.1,
+        "stance.expropriated": -10,
+        "delay_q": -1
+      }
+    },
+    {
+      "text": "照法定程序",
+      "effects": {
+        "stance.expropriated": -20,
+        "trust": -1,
+        "delay_q": -1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "EV077",
+  "title": "站區商場招商不如預期",
+  "when": {
+    "phase": "open"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "減租吸引店家",
+      "effects": {
+        "budget": -0.2,
+        "stance.landowner": 10
+      }
+    },
+    {
+      "text": "不減租，等市場成熟",
+      "effects": {
+        "stance.landowner": -10,
+        "support": -1,
+        "budget": 0.1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

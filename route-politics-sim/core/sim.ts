@@ -347,14 +347,14 @@ export function step(prev: State, content: Content, decisions: readonly Decision
   for (const pr of s.projects) {
     if (!ACTIVE.includes(pr.phase) && pr.phase !== 'open') continue;
     const c = candidateOf(content, pr.station);
-    for (const ev of content.events) {
-      if (pr.seen.includes(ev.id) || !eventMatches(ev, pr, c, s, content)) continue;
-      if (chance(s.seed, s.turn, `event:${ev.id}:${pr.station}`, ev.weight * p.event_rate)) {
-        pr.seen.push(ev.id);
-        s.pending.push({ id: ev.id, station: pr.station, turn: s.turn });
-        log(s, `事件：${ev.title}（${nameOf(content, pr.station)}站），下回合要決定`);
-      }
-    }
+    // 每個案子每季最多一個事件；事件越多，種類越多，但頻率不變（模型 v0.4）
+    const pool = content.events.filter((ev) => !pr.seen.includes(ev.id) && eventMatches(ev, pr, c, s, content));
+    if (!pool.length || !chance(s.seed, s.turn, `event:${pr.station}`, p.event_chance)) continue;
+    let r = uniform(s.seed, s.turn, `event-pick:${pr.station}`) * pool.reduce((x, ev) => x + ev.weight, 0);
+    const ev = pool.find((x) => (r -= x.weight) < 0) ?? pool[pool.length - 1];
+    pr.seen.push(ev.id);
+    s.pending.push({ id: ev.id, station: pr.station, turn: s.turn });
+    log(s, `事件：${ev.title}（${nameOf(content, pr.station)}站），下回合要決定`);
   }
   for (const g of sc.groups) {
     const st = s.stance[g.id];

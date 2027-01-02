@@ -13,7 +13,7 @@ export function tutorialContent(c: Content): Content {
     ...c,
     scenario: sc,
     events: [],
-    params: { ...c.params, stall_base: 0, event_rate: 0, bg_sigma: 0, protest_10: 0, protest_12: 0, protest_14: 0, lawsuit_risk: 0, bias_noise: 0, sigma_e: 1 },
+    params: { ...c.params, stall_base: 0, event_chance: 0, bg_sigma: 0, protest_10: 0, protest_12: 0, protest_14: 0, lawsuit_risk: 0, bias_noise: 0, sigma_e: 1 },
   };
 }
 

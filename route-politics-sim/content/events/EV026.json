@@ -1,0 +1,31 @@
+{
+  "id": "EV026",
+  "title": "中央部會要求併入國土計畫通盤檢討",
+  "when": {
+    "phase": "plan",
+    "turns_to_election": {
+      "gte": 4
+    }
+  },
+  "weight": 1,
+  "choices": [
+    {
+      "text": "配合，一起檢討",
+      "effects": {
+        "delay_q": 1,
+        "risk.lawsuit": -0.05,
+        "stance.env": 10
+      }
+    },
+    {
+      "text": "申請先行個案處理",
+      "effects": {
+        "stance.env": -10,
+        "trust": -1,
+        "delay_q": -1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

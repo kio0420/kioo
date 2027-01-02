@@ -1,0 +1,27 @@
+{
+  "id": "EV048",
+  "title": "地價查估被指偏低",
+  "when": {
+    "phase": "acquire"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "重新查估",
+      "effects": {
+        "delay_q": 1,
+        "stance.expropriated": 15
+      }
+    },
+    {
+      "text": "維持原查估",
+      "effects": {
+        "stance.expropriated": -15,
+        "risk.lawsuit": 0.1,
+        "budget": 0.2
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

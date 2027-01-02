@@ -1,0 +1,27 @@
+{
+  "id": "EV049",
+  "title": "有人在站區預定地搶建鐵皮屋",
+  "when": {
+    "phase": "acquire"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "認定違建不補償",
+      "effects": {
+        "stance.landowner": -15,
+        "budget": 0.2
+      }
+    },
+    {
+      "text": "依現況補償",
+      "effects": {
+        "budget": -0.3,
+        "trust": -2,
+        "stance.landowner": 10
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

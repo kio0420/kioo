@@ -1,0 +1,28 @@
+{
+  "id": "EV076",
+  "title": "監察機關約詢新站效益",
+  "when": {
+    "phase": "open"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "主動公開運量與預估差距",
+      "effects": {
+        "trust": 3,
+        "support": -2
+      }
+    },
+    {
+      "text": "強調長期效益",
+      "effects": {
+        "trust": -3,
+        "support": 1
+      }
+    }
+  ],
+  "inspired_by": [
+    "S-010"
+  ],
+  "fictional": false
+}

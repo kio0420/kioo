@@ -1,0 +1,27 @@
+{
+  "id": "EV030",
+  "title": "環評委員要求補充交通衝擊評估",
+  "when": {
+    "phase": "eia"
+  },
+  "weight": 3,
+  "choices": [
+    {
+      "text": "補做完整評估",
+      "effects": {
+        "delay_q": 1,
+        "trust": 2
+      }
+    },
+    {
+      "text": "用既有資料回覆",
+      "effects": {
+        "stance.env": -15,
+        "risk.lawsuit": 0.05,
+        "budget": 0.1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

@@ -1223,7 +1223,7 @@
     },
     {
       "id": "rep_cut",
-      "label": "民代刪預算",
+      "label": "民意代表刪預算",
       "value": 0.5,
       "range": [
         0.2,
@@ -1287,17 +1287,17 @@
       "note": null
     },
     {
-      "id": "event_rate",
-      "label": "每單位事件權重的每季觸發機率",
-      "value": 0.1,
+      "id": "event_chance",
+      "label": "每個進行中或營運中的案子，每季發生一個事件的機率",
+      "value": 0.15,
       "range": [
-        0.03,
-        0.2
+        0.05,
+        0.3
       ],
       "unit": "每季",
       "basis": "assumption",
       "refs": [],
-      "note": null
+      "note": "模型 v0.4：每季最多一個，依事件權重抽；事件數量變多只增加種類，不增加頻率"
     },
     {
       "id": "max_decisions",

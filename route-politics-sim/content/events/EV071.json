@@ -1,0 +1,28 @@
+{
+  "id": "EV071",
+  "title": "站區土地標售流標",
+  "when": {
+    "phase": "open"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "降價再標",
+      "effects": {
+        "budget": -0.5,
+        "stance.landowner": 10
+      }
+    },
+    {
+      "text": "改採設定地上權長期出租",
+      "effects": {
+        "support": -1,
+        "trust": 1
+      }
+    }
+  ],
+  "inspired_by": [
+    "S-031"
+  ],
+  "fictional": false
+}

@@ -1,0 +1,26 @@
+{
+  "id": "EV022",
+  "title": "學者投書質疑設站會讓高鐵變成區間車",
+  "when": {
+    "phase": "plan"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "公開回應並承諾只停部分班次",
+      "effects": {
+        "stance.commuter": 10,
+        "stance.mayor": -10
+      }
+    },
+    {
+      "text": "不回應",
+      "effects": {
+        "trust": -2,
+        "stance.mayor": 5
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}
