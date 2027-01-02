@@ -1,5 +1,6 @@
 import './style.css';
 import { content, presets } from './data.ts';
+import { compareSection, compareView } from './compare.ts';
 import { contextSection, deskSection } from './desk.ts';
 import { graphSection } from './graph.ts';
 import { decodeHash, encodeHash, setupOf } from './model.ts';
@@ -30,6 +31,7 @@ function render() {
       show: (f) => { field = f; render(); },
       start,
     }),
+    compareSection(draft, update, startCompare),
     graphSection(draft.constitution));
   for (const id of open) if (id) document.getElementById(id)?.setAttribute('open', '');
   scrollTo(0, y);
@@ -57,6 +59,20 @@ function start() {
       document.getElementById('start')?.focus();
     }
   });
+  enter(view);
+}
+
+function startCompare() {
+  enter(compareView(draft, () => {
+    leave?.();
+    leave = null;
+    render();
+    document.getElementById('compare')!.scrollIntoView();
+    document.getElementById('compare-start')?.focus({ preventScroll: true });
+  }));
+}
+
+function enter(view: { node: HTMLElement; stop: () => void }) {
   leave = view.stop;
   app.replaceChildren(view.node);
   scrollTo(0, 0);

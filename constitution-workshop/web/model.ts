@@ -34,6 +34,8 @@ export interface Draft {
   /** 從哪一部預設憲法開始 */
   preset: string | null;
   opening: Opening;
+  /** 拿來對照的憲法：預設憲法的 id，或記下來的 14 位數條文碼 */
+  rival: string | null;
 }
 
 export const contextOf = (seed: number): Context =>
@@ -42,14 +44,23 @@ export const contextOf = (seed: number): Context =>
 export const setupOf = (d: Draft): Setup =>
   ({ constitution: d.constitution, context: d.context ?? contextOf(d.seed), deals: d.deals, vague: d.vague });
 
+/** 14 條寫成 14 位數 */
+export const codeOf = (content: Content, con: Constitution) =>
+  UI_FIELDS.map((f) => content.clauses[f].options.findIndex((o) => o.option === con[f])).join('');
+/** 位數或選項不對就是 null */
+export function fromCode(content: Content, code: string): Constitution | null {
+  if (!/^\d{14}$/.test(code) || !UI_FIELDS.every((f, i) => content.clauses[f].options[Number(code[i])])) return null;
+  return Object.fromEntries(UI_FIELDS.map((f, i) => [f, content.clauses[f].options[Number(code[i])].option])) as unknown as Constitution;
+}
+
 export function encodeHash(content: Content, d: Draft): string {
-  const c = UI_FIELDS.map((f) => content.clauses[f].options.findIndex((o) => o.option === d.constitution[f])).join('');
-  return `#s=${d.seed}&c=${c}`
+  return `#s=${d.seed}&c=${codeOf(content, d.constitution)}`
     + (d.context ? `&x=${AXES.map((a) => d.context![a]).join('')}` : '')
     + (d.deals.length ? `&d=${d.deals.join(',')}` : '')
     + (d.vague.length ? `&v=${d.vague.join(',')}` : '')
     + (d.preset ? `&p=${d.preset}` : '')
-    + (d.opening === 'signed' ? '' : `&f=${d.opening === 'assumed' ? 1 : 2}`);
+    + (d.opening === 'signed' ? '' : `&f=${d.opening === 'assumed' ? 1 : 2}`)
+    + (d.rival ? `&b=${d.rival}` : '');
 }
 
 /** 網址是別人給的：任何一段不合法就用那一段的預設。 */
@@ -57,17 +68,14 @@ export function decodeHash(content: Content, hash: string, fallbackSeed: number,
   const q = new URLSearchParams(hash.replace(/^#/, ''));
   const s = q.get('s') ?? '';
   const seed = /^[1-9]\d{0,8}$/.test(s) ? Number(s) : fallbackSeed;
-  const c = q.get('c') ?? '';
-  const picked = UI_FIELDS.map((f, i) => (/^\d{14}$/.test(c) ? content.clauses[f].options[Number(c[i])]?.option : undefined));
-  const constitution = picked.every(Boolean)
-    ? (Object.fromEntries(UI_FIELDS.map((f, i) => [f, picked[i]])) as Constitution)
-    : { ...DEFAULT };
+  const constitution = fromCode(content, q.get('c') ?? '') ?? { ...DEFAULT };
   const list = <T extends string>(key: string, allowed: readonly T[]) =>
     [...new Set((q.get(key) ?? '').split(','))].filter((x): x is T => (allowed as readonly string[]).includes(x)).slice(0, MAX);
   const x = q.get('x') ?? '';
   const context = /^[0-2]{4}$/.test(x) ? (Object.fromEntries(AXES.map((a, i) => [a, Number(x[i])])) as Context) : null;
   const p = q.get('p') ?? '';
-  return { seed, constitution, deals: list('d', DEALS), vague: list('v', UI_FIELDS), context, preset: presetIds.includes(p) ? p : null, opening: q.get('f') === '1' ? 'assumed' : q.get('f') === '2' ? 'all' : 'signed' };
+  const b = q.get('b') ?? '';
+  return { seed, constitution, deals: list('d', DEALS), vague: list('v', UI_FIELDS), context, preset: presetIds.includes(p) ? p : null, opening: q.get('f') === '1' ? 'assumed' : q.get('f') === '2' ? 'all' : 'signed', rival: presetIds.includes(b) || fromCode(content, b) ? b : null };
 }
 
 export function randomConstitution(content: Content, rand: () => number): Constitution {

@@ -1438,6 +1438,17 @@ async function main() {
   await cwShared.click('#start');
   check(/開局設定：五派都接受/.test(await cwShared.innerText('#play')), 'constitution-workshop: the all-accept opening starts and is labelled');
   clean(cwShared, 'constitution-workshop shared link');
+  // two constitutions side by side: a noted version against a one-clause change, then back
+  await p.click('#note-rival');
+  check(await p.isDisabled('#compare-start'), 'constitution-workshop: two identical constitutions cannot be compared');
+  await p.click('#nav-amend');
+  await p.click('.clause input[type="radio"]:not(:checked) >> nth=0');
+  await p.click('#compare-start');
+  await p.waitForSelector('#compare-crises', { timeout: 120000 });
+  check((await p.locator('#compare-clauses tbody tr').count()) === 1 && (await p.locator('#compare-metrics tbody tr').count()) === 2, 'constitution-workshop: the comparison lists the changed clause and both results');
+  check(await cwNarrow() && !/因為|導致/.test(await p.innerText('#comparison')), 'constitution-workshop: the comparison fits 390px and avoids causal wording');
+  await p.click('#compare-back');
+  check(await p.isVisible('#compare-start'), 'constitution-workshop: back from the comparison');
   clean(p, 'constitution-workshop');
 
   await browser.close();

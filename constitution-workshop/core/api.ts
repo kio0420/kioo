@@ -113,3 +113,12 @@ export interface Autopsy {
   original: Batch;
   counterfactuals: Counterfactual[];
 }
+
+/** core/compare.ts：兩部憲法對照。[0] 是編輯桌上的，[1] 是拿來對照的 */
+export interface Comparison {
+  batches: [Batch, Batch];
+  /** 各有幾組種子活得比較久；其餘一樣久 */
+  longer: [number, number];
+  /** 依分岔次數排序。faced 是憲法還在時遇到的次數，bad 是其中壞結局的次數 */
+  crises: { id: HistoryCrisisId; split: number; faced: [number, number]; bad: [number, number] }[];
+}
