@@ -1,0 +1,351 @@
+{
+ "id": "de-2025",
+ "country": "de",
+ "title": "德國聯邦議院，2025 年 2 月 23 日選舉結果",
+ "as_of": "2025-02-23",
+ "status": "settled",
+ "last_verified": "2027-01-02",
+ "seats": {
+  "statutory": 630,
+  "elected": 630,
+  "sitting": null,
+  "basis": "elected",
+  "source_ids": [
+   "S008"
+  ]
+ },
+ "blocs": [
+  {
+   "id": "union",
+   "name": "基民盟／基社盟",
+   "name_orig": "CDU/CSU",
+   "abbr": "CDU/CSU",
+   "play_as": "one",
+   "source_ids": [
+    "S009"
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "cdu",
+   "name": "基民盟",
+   "name_orig": "Christlich Demokratische Union Deutschlands",
+   "abbr": "CDU",
+   "kind": "party",
+   "bloc": "union",
+   "elected": 164,
+   "sitting": null,
+   "source_ids": [
+    "S008"
+   ]
+  },
+  {
+   "id": "csu",
+   "name": "基社盟",
+   "name_orig": "Christlich-Soziale Union in Bayern",
+   "abbr": "CSU",
+   "kind": "party",
+   "bloc": "union",
+   "elected": 44,
+   "sitting": null,
+   "source_ids": [
+    "S008"
+   ]
+  },
+  {
+   "id": "afd",
+   "name": "另類選擇黨",
+   "name_orig": "Alternative für Deutschland",
+   "abbr": "AfD",
+   "kind": "party",
+   "bloc": null,
+   "elected": 152,
+   "sitting": null,
+   "source_ids": [
+    "S008"
+   ]
+  },
+  {
+   "id": "spd",
+   "name": "社民黨",
+   "name_orig": "Sozialdemokratische Partei Deutschlands",
+   "abbr": "SPD",
+   "kind": "party",
+   "bloc": null,
+   "elected": 120,
+   "sitting": null,
+   "source_ids": [
+    "S008"
+   ]
+  },
+  {
+   "id": "gruene",
+   "name": "綠黨",
+   "name_orig": "BÜNDNIS 90/DIE GRÜNEN",
+   "abbr": "GRÜNE",
+   "kind": "party",
+   "bloc": null,
+   "elected": 85,
+   "sitting": null,
+   "source_ids": [
+    "S008"
+   ]
+  },
+  {
+   "id": "linke",
+   "name": "左翼黨",
+   "name_orig": "Die Linke",
+   "abbr": "LINKE",
+   "kind": "party",
+   "bloc": null,
+   "elected": 64,
+   "sitting": null,
+   "source_ids": [
+    "S008"
+   ]
+  },
+  {
+   "id": "ssw",
+   "name": "南石勒蘇益格選民協會",
+   "name_orig": "Südschleswigscher Wählerverband",
+   "abbr": "SSW",
+   "kind": "party",
+   "bloc": null,
+   "elected": 1,
+   "sitting": null,
+   "source_ids": [
+    "S008"
+   ]
+  }
+ ],
+ "disputes": [],
+ "support_counts": [],
+ "rules": {
+  "majority_base": "statutory",
+  "fallback": "plurality",
+  "articles": [
+   {
+    "instrument": "Grundgesetz",
+    "article": "Art. 63 Abs. 2",
+    "summary": "得到聯邦議院全體議員過半票者當選總理。",
+    "source_ids": [
+     "S013"
+    ]
+   },
+   {
+    "instrument": "Grundgesetz",
+    "article": "Art. 121",
+    "summary": "全體議員過半，以法定議員人數計算。",
+    "source_ids": [
+     "S014"
+    ]
+   },
+   {
+    "instrument": "Grundgesetz",
+    "article": "Art. 63 Abs. 3",
+    "summary": "沒有選出時，聯邦議院可在 14 天內以全體過半另選。",
+    "source_ids": [
+     "S013"
+    ]
+   },
+   {
+    "instrument": "Grundgesetz",
+    "article": "Art. 63 Abs. 4",
+    "summary": "仍未選出時再投一輪，票最多者當選；未達全體過半時，由總統決定任命或解散。",
+    "source_ids": [
+     "S013"
+    ]
+   },
+   {
+    "instrument": "Geschäftsordnung des Deutschen Bundestages",
+    "article": "§ 4 Abs. 1",
+    "summary": "總理選舉使用不公開的選票。",
+    "source_ids": [
+     "S015"
+    ]
+   },
+   {
+    "instrument": "Grundgesetz",
+    "article": "Art. 67 Abs. 1",
+    "summary": "要推翻總理，必須同時以全體過半選出繼任者。",
+    "source_ids": [
+     "S016"
+    ]
+   }
+  ],
+  "not_modelled": [
+   "議員可以不照黨團立場投票，而且選票不公開。",
+   "各輪投票之間的協商。",
+   "總統在沒有人得到全體過半時的裁量。"
+  ]
+ },
+ "refusals": [
+  {
+   "id": "R001",
+   "from": "cdu",
+   "to": "linke",
+   "level": "never_support",
+   "scope": "national",
+   "valid_from": "2018-12-08",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "party_resolution",
+   "condition": null,
+   "issuer": "聯邦黨代表大會",
+   "summary": "CDU 聯邦黨代表大會決議，不與左翼黨組成聯合政府，也不進行類似形式的合作。",
+   "excerpt": "Die CDU Deutschlands lehnt Koalitionen und ähnliche Formen der Zusammenarbeit sowohl mit der Linkspartei als auch mit der Alternative für Deutschland ab.",
+   "locator": "2018 年 12 月 7 至 8 日漢堡黨代表大會決議段落（媒體轉載全句）",
+   "source_ids": [
+    "S001"
+   ]
+  },
+  {
+   "id": "R002",
+   "from": "cdu",
+   "to": "afd",
+   "level": "never_support",
+   "scope": "national",
+   "valid_from": "2018-12-08",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "party_resolution",
+   "condition": null,
+   "issuer": "聯邦黨代表大會",
+   "summary": "CDU 聯邦黨代表大會決議，不與 AfD 組成聯合政府，也不進行類似形式的合作。",
+   "excerpt": "Die CDU Deutschlands lehnt Koalitionen und ähnliche Formen der Zusammenarbeit sowohl mit der Linkspartei als auch mit der Alternative für Deutschland ab.",
+   "locator": "2018 年 12 月 7 至 8 日漢堡黨代表大會決議段落（媒體轉載全句）",
+   "source_ids": [
+    "S001"
+   ]
+  },
+  {
+   "id": "R003",
+   "from": "cdu",
+   "to": "afd",
+   "level": "never_any",
+   "scope": "national",
+   "valid_from": "2025-02-03",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "leader_statement",
+   "condition": null,
+   "issuer": "黨主席、總理候選人",
+   "summary": "CDU 黨主席表示，不與 AfD 合作，也不接受它的容忍。",
+   "excerpt": "Es gibt keine Zusammenarbeit, es gibt keine Duldung, es gibt keine Minderheitsregierung, gar nichts",
+   "locator": "柏林黨代表大會演說引文",
+   "source_ids": [
+    "S002"
+   ]
+  },
+  {
+   "id": "R004",
+   "from": "csu",
+   "to": "afd",
+   "level": "never_support",
+   "scope": "national",
+   "valid_from": "2025-02-08",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "leader_statement",
+   "condition": null,
+   "issuer": "黨主席",
+   "summary": "CSU 黨主席表示，不與 AfD 合作。",
+   "excerpt": "Nein, nein und nein: Es gibt keine Zusammenarbeit",
+   "locator": "紐倫堡黨代表大會演說引文；S004 為兩天前的同一立場",
+   "source_ids": [
+    "S003",
+    "S004"
+   ]
+  },
+  {
+   "id": "R005",
+   "from": "csu",
+   "to": "gruene",
+   "level": "never_coalition",
+   "scope": "national",
+   "valid_from": "2024-09-23",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "leader_statement",
+   "condition": null,
+   "issuer": "黨主席",
+   "summary": "CSU 黨主席表示，不與綠黨組成聯合政府。",
+   "excerpt": "Die CSU kann die Grünen verhindern und wir werden es auch tun",
+   "locator": "黨理事會會議後的發言引文；同文另有 Mit uns gibt es kein Schwarz-Grün",
+   "source_ids": [
+    "S005"
+   ]
+  },
+  {
+   "id": "R006",
+   "from": "spd",
+   "to": "afd",
+   "level": "never_support",
+   "scope": "national",
+   "valid_from": "2025-02-04",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "leader_statement",
+   "condition": null,
+   "issuer": "總理候選人",
+   "summary": "SPD 總理候選人表示，不與 AfD 合作。",
+   "excerpt": "Es darf keine Zusammenarbeit mit der AfD geben",
+   "locator": "馬爾競選活動發言引文；日期為報導日",
+   "source_ids": [
+    "S006"
+   ]
+  },
+  {
+   "id": "R007",
+   "from": "spd",
+   "to": "linke",
+   "level": "never_coalition",
+   "scope": "national",
+   "valid_from": "2025-02-21",
+   "valid_to": null,
+   "ended_by": null,
+   "kind": "leader_statement",
+   "condition": null,
+   "issuer": "總理候選人",
+   "summary": "SPD 總理候選人表示，不與左翼黨組成聯合政府。",
+   "excerpt": "Ich kann mir das überhaupt nicht vorstellen.",
+   "locator": "電視辯論被問到左翼黨時的回答；接著說此事 außerhalb aller Debatten。日期為報導日",
+   "source_ids": [
+    "S007"
+   ]
+  }
+ ],
+ "aftermath": [
+  {
+   "date": "2025-03-25",
+   "summary": "第 21 屆聯邦議院開議。",
+   "source_ids": [
+    "S010"
+   ]
+  },
+  {
+   "date": "2025-05-05",
+   "summary": "CDU、CSU 與 SPD 簽署聯合政府協議。",
+   "source_ids": [
+    "S012"
+   ]
+  },
+  {
+   "date": "2025-05-06",
+   "summary": "總理選舉第一輪得 310 票，未達 316 票。三黨合計 328 席。",
+   "source_ids": [
+    "S011",
+    "S012"
+   ]
+  },
+  {
+   "date": "2025-05-06",
+   "summary": "同日第二輪得 325 票，當選。CDU/CSU 與 SPD 的政府成立。",
+   "source_ids": [
+    "S011"
+   ]
+  }
+ ],
+ "corrections": []
+}

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "S001",
+  "title": "CDU-Beschlüsse zum Umgang mit der AfD: ein Überblick",
+  "publisher": "Berliner Zeitung (dpa)",
+  "url": "https://www.berliner-zeitung.de/article/cdu-beschluesse-zum-umgang-mit-der-afd-ein-ueberblick-372346",
+  "published": "2023-07-24",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S002",
+  "title": "CDU-Parteitag in Berlin: Merz schließt jede Zusammenarbeit mit AfD aus",
+  "publisher": "Stuttgarter Zeitung (dpa)",
+  "url": "https://www.stuttgarter-zeitung.de/politik/cdu-parteitag-in-berlin-merz-schliesst-jede-zusammenarbeit-mit-afd-aus-79122034.html",
+  "published": "2025-02-03",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S003",
+  "title": "Söder erteilt Kooperation mit AfD deutliche Absage",
+  "publisher": "ORF.at",
+  "url": "https://orf.at/stories/3384245/",
+  "published": "2025-02-08",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S004",
+  "title": "CSU-Chef Söder sieht AfD als „Systemfeind“ – und schließt Zusammenarbeit aus",
+  "publisher": "Der Tagesspiegel",
+  "url": "https://www.tagesspiegel.de/politik/nur-wir-werden-sie-wieder-kleiner-machen-csu-chef-soder-sieht-afd-als-systemfeind-und-schliesst-zusammenarbeit-aus-13153855.html",
+  "published": "2025-02-06",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S005",
+  "title": "Söder droht mit Veto der CSU gegen schwarz-grüne Koalition",
+  "publisher": "Stuttgarter Zeitung (dpa)",
+  "url": "https://www.stuttgarter-zeitung.de/politik/bundestagswahl-2025-markus-soeder-droht-mit-veto-der-csu-gegen-schwarz-gruene-koalition-79137317.html",
+  "published": "2024-09-23",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S006",
+  "title": "Scholz schließt Schwarz-Rot nach der Wahl nicht aus",
+  "publisher": "news.de (dpa)",
+  "url": "https://www.news.de/politik/858347036/scholz-schliesst-schwarz-rot-nach-der-wahl-nicht-aus-olaf-scholz-news-der-dpa-aktuell-zu-spd-btw25-wahl-partei-und-bundestag/1/",
+  "published": "2025-02-04",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S007",
+  "title": "TV-Duell: Scholz schließt eine Koalitionsoption kategorisch aus",
+  "publisher": "Heidelberg24",
+  "url": "https://www.heidelberg24.de/politik-und-wirtschaft/tv-duell-scholz-schliesst-eine-koalitionsoption-kategorisch-aus-zr-93582062.html",
+  "published": "2025-02-21",
+  "accessed": "2027-01-02",
+  "type": "news"
+ },
+ {
+  "id": "S008",
+  "title": "Bundestagswahl 2025: Endgültiges Ergebnis",
+  "publisher": "Die Bundeswahlleiterin",
+  "url": "https://www.bundeswahlleiterin.de/info/presse/mitteilungen/bundestagswahl-2025/29_25_endgueltiges-ergebnis.html",
+  "published": "2025-03-14",
+  "accessed": "2027-01-02",
+  "type": "official"
+ },
+ {
+  "id": "S009",
+  "title": "Datenhandbuch, Kapitel 5.3: Fraktions- und Gruppenstärke",
+  "publisher": "Deutscher Bundestag",
+  "url": "https://www.bundestag.de/resource/blob/196150/1bea50df2e5a746538376057283bd59f/Kapitel_05_03_Fraktions-_und_Gruppenst__rke.pdf",
+  "published": "2025-04-16",
+  "accessed": "2027-01-02",
+  "type": "official"
+ },
+ {
+  "id": "S010",
+  "title": "Konstituierende Sitzung des 21. Deutschen Bundestages",
+  "publisher": "Deutscher Bundestag",
+  "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw13-de-konstituierende-sitzung-1056494",
+  "published": null,
+  "accessed": "2027-01-02",
+  "type": "official"
+ },
+ {
+  "id": "S011",
+  "title": "Plenarprotokoll 21/2",
+  "publisher": "Deutscher Bundestag",
+  "url": "https://dserver.bundestag.de/btp/21/21002.pdf",
+  "published": "2025-05-06",
+  "accessed": "2027-01-02",
+  "type": "official"
+ },
+ {
+  "id": "S012",
+  "title": "Wahl des Bundeskanzlers",
+  "publisher": "Deutscher Bundestag",
+  "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw19-de-kanzlerwahl-1062470",
+  "published": null,
+  "accessed": "2027-01-02",
+  "type": "official"
+ },
+ {
+  "id": "S013",
+  "title": "Grundgesetz Art. 63",
+  "publisher": "LX Gesetze",
+  "url": "https://lxgesetze.de/gg/63",
+  "published": null,
+  "accessed": "2027-01-02",
+  "type": "dataset"
+ },
+ {
+  "id": "S014",
+  "title": "Grundgesetz Art. 121",
+  "publisher": "LX Gesetze",
+  "url": "https://lxgesetze.de/gg/121",
+  "published": null,
+  "accessed": "2027-01-02",
+  "type": "dataset"
+ },
+ {
+  "id": "S015",
+  "title": "Geschäftsordnung des Deutschen Bundestages",
+  "publisher": "Deutscher Bundestag",
+  "url": "https://www.bundestag.de/parlament/aufgaben/rechtsgrundlagen/go_btg",
+  "published": null,
+  "accessed": "2027-01-02",
+  "type": "official"
+ },
+ {
+  "id": "S016",
+  "title": "Grundgesetz Art. 67",
+  "publisher": "LX Gesetze",
+  "url": "https://lxgesetze.de/gg/67",
+  "published": null,
+  "accessed": "2027-01-02",
+  "type": "dataset"
+ }
+]
