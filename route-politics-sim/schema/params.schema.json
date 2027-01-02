@@ -1,6 +1,6 @@
 {
   "title": "模型參數（content/params.json）",
-  "description": "每個參數都要有範圍（固定值填 null）、單位，以及來源或假設。",
+  "description": "每個參數都要有範圍（固定值填 null）、單位，以及來源、假設或校準。校準的參數要列出用了哪些資料。",
   "type": "object",
   "required": [
     "model_version",
@@ -101,7 +101,8 @@
             "type": "string",
             "enum": [
               "source",
-              "assumption"
+              "assumption",
+              "calibrated"
             ]
           },
           "refs": {

@@ -54,6 +54,11 @@ jobs:
         run: |
           npx tsc -p eastern-front-eve/tsconfig.json
           node --test eastern-front-eve/tests/*.test.ts
+      - name: 路線政治模擬器 core type check and tests (same seed, same game), calibration doc is reproducible
+        run: |
+          npx tsc -p route-politics-sim/tsconfig.json
+          node --test route-politics-sim/tests/*.test.ts
+          node route-politics-sim/tools/calibrate.ts --check
       - name: Build
         run: npm run build
       - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build
