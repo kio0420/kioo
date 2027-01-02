@@ -91,7 +91,7 @@ function tradeoff(signed: Obs[]): number {
 const share = (xs: Obs[], f: (o: Obs) => boolean) => (xs.filter(f).length / xs.length) * 100;
 
 const FINDINGS: Finding[] = [
-  { name: '首長可單獨宣布緊急狀態：壽命比需國會同意長', unit: '年', margin: gap('emergency', 'life', 'executive_alone', 'assembly') },
+  { name: '需國會同意：壽命比首長可單獨宣布緊急狀態長', unit: '年', margin: gap('emergency', 'life', 'assembly', 'executive_alone') },
   { name: '需國會同意：民主品質比首長單獨宣布高', unit: '分', margin: gap('emergency', 'quality', 'assembly', 'executive_alone') },
   { name: '跨黨派委員會任命法官：民主品質比首長任命高', unit: '分', margin: gap('courts', 'quality', 'commission', 'executive') },
   { name: '國會過半修憲：壽命比三分之二長', unit: '年', margin: gap('amend', 'life', 'simple', 'two_thirds') },
