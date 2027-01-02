@@ -36,7 +36,7 @@ export function newGame(content: Content, seed: string): State {
       station: c.station, phase: 'idea', phase_left: 0, announced_turn: null, open_turn: null,
       true_demand: 0, reported_demand: 0, reported_cost: 0, reported_sl: 0, spent: 0, k: null,
       risks: { settlement: 0, lawsuit: 0 }, consulted_twice: false, promise: null, promise_done: false, vetoes: 0, delays: 0,
-      land_paid: false, paused_turn: null, env_done: false, seen: [], returned: false, overridden: false, form: null, bot: null,
+      land_paid: false, paused_turn: null, env_done: false, seen: [], returned: false, overridden: false, form: null, bot: null, build_q: 0,
     })),
     shuttles: [],
     queue: [],
@@ -323,6 +323,7 @@ export function step(prev: State, content: Content, decisions: readonly Decision
       for (const z of sc.zones) { const r = relevance(z, pr.station, content); if (r) d.zone[z.id] = (d.zone[z.id] ?? 0) - p.delay_disappoint * r; }
       continue;
     }
+    if (pr.phase === 'build') pr.build_q += 1;
     const paused = pr.paused_turn === s.turn;
     const county = countyOf(content, pr.station);
     // 反對這個階段的團體（立場低於 −30）

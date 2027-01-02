@@ -2,7 +2,10 @@
 import paramsJson from '../../content/params.json';
 import scenarioJson from '../../content/scenarios/scenario-a.json';
 import mapJson from '../../content/map.json';
+import mapBJson from '../../content/map-b.json';
+import scenarioBJson from '../../content/scenarios/scenario-b.json';
 import researchJson from '../../research/scenario-a.json';
+import researchBJson from '../../research/scenario-b.json';
 import { newGame, replay, step } from '../../core/sim.ts';
 import { tutorialContent } from '../../core/tutorial.ts';
 import { scenarioParams, type Content, type Decision, type EventDef, type Params, type Scenario, type State } from '../../core/types.ts';
@@ -16,20 +19,32 @@ export const baseContent: Content = {
   events: Object.keys(eventFiles).sort().map((k) => eventFiles[k]),
 };
 export const tutorial = tutorialContent(baseContent);
+/** 劇本 B：高雄紅橘線。 */
+export const contentB: Content = {
+  params: scenarioParams(params, scenarioBJson as unknown as Scenario),
+  scenario: scenarioBJson as unknown as Scenario,
+  events: baseContent.events,
+};
 
 export interface MapTown { county: string; name: string; zone: string | null; d: string; center: number[] }
-export const map = mapJson as { viewBox: string; towns: MapTown[]; stations: { id: string; x: number; y: number }[] };
+export interface MapData { viewBox: string; towns: MapTown[]; stations: { id: string; x: number; y: number }[]; lines?: { id: string; points: number[][] }[] }
+export const map = mapJson as MapData;
+export const mapB = mapBJson as MapData;
 
 /** 研究資料的數字，依編號查（結算的真實對照用）。 */
 export const figure = (id: string): number | null => researchJson.figures.find((f) => f.figure_id === id)?.value ?? null;
+/** 劇本 B 的研究資料（research/scenario-b.json）。 */
+export const figureB = (id: string): number | null => researchBJson.figures.find((f) => f.figure_id === id)?.value ?? null;
 
-export type Mode = 'game' | 'tutorial';
+/** game = 劇本 A、b = 劇本 B、tutorial = 教學。 */
+export type Mode = 'game' | 'tutorial' | 'b';
 export interface Save { seed: string; mode: Mode; decisions: Decision[][] }
 /** 這回合選好的決定。group 是選項所屬的題目（offers 的 title），同一題只能選一個。 */
 export interface Chosen { group: string; decision: Decision }
 export interface Game extends Save { state: State; chosen: Chosen[] }
 
-export const contentOf = (mode: Mode) => (mode === 'tutorial' ? tutorial : baseContent);
+export const contentOf = (mode: Mode) => (mode === 'tutorial' ? tutorial : mode === 'b' ? contentB : baseContent);
+export const mapOf = (mode: Mode) => (mode === 'b' ? mapB : map);
 
 export function start(seed: string, mode: Mode): Game {
   return { seed, mode, decisions: [], state: newGame(contentOf(mode), seed), chosen: [] };

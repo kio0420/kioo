@@ -16,7 +16,7 @@ import { scorecard } from '../core/score.ts';
 import type { Content, Decision, State } from '../core/types.ts';
 import { figures, loadContent } from '../tools/load.ts';
 import { modelEntries } from '../core/real.ts';
-import { modelYear } from '../tools/calibrate-b.ts';
+import { modelYear } from '../core/real-b.ts';
 
 const nameOf = (c: Content, st: string) => c.scenario.stations.find((s) => s.id === st)?.name ?? st;
 const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -92,6 +92,7 @@ export function settlementTextB(s: State, c: Content): string {
   lines.push('【運輸】');
   lines.push(`  捷運每日約 ${Math.round(sc.transport.new_hsr_riders)} 人次（成熟後，模型檢驗誤差約 10%）`);
   lines.push(`  高雄市民每天省下約 ${Math.round(sc.transport.local_gain_hours)} 人時`);
+  if (sc.transport.construction_hours > 0) lines.push(`  施工期間沿線合計多花約 ${Math.round(sc.transport.construction_hours / 1e4)} 萬人時${sc.transport.local_gain_hours > 0 ? `，要通車後約 ${Math.round(sc.transport.construction_hours / sc.transport.local_gain_hours)} 天才賺得回來` : ''}`);
   lines.push('【財務】');
   lines.push(`  總支出 ${sc.finance.spent.toFixed(0)} 億、預算餘額 ${sc.finance.balance.toFixed(0)} 億`);
   for (const x of sc.finance.stations) lines.push(`  ${nameOf(c, x.station)}：花 ${x.spent.toFixed(0)} 億；報告自償率 ${(x.reported_sl * 100).toFixed(0)}%，實際約 ${(x.true_sl * 100).toFixed(0)}%`);

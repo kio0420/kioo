@@ -117,3 +117,19 @@ footer { margin-top: 32px; }
   .timeline .next { width: 100%; text-align: center; }
   .top-actions { margin-left: 0; }
 }
+
+/* 劇本 B：捷運路線。線名就是顏色，所以這裡是整個畫面唯一用到彩色的地方 */
+.line { cursor: pointer; }
+.line .hit { fill: none; stroke: transparent; stroke-width: 6; }
+.line .stroke { fill: none; stroke-width: 1.6; stroke-dasharray: 2 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.line.red .stroke { stroke: #d0021b; }
+.line.orange .stroke { stroke: #f08c00; }
+.line.plan .stroke, .line.eia .stroke, .line.approve .stroke, .line.acquire .stroke { stroke-dasharray: 1 0.8; }
+.line.build .stroke, .line.trial .stroke, .line.open .stroke { stroke-dasharray: none; }
+.line.open .stroke { stroke-width: 2.4; }
+.line.cancelled .stroke { stroke: var(--mute); }
+.line.selected .stroke { stroke-width: 3; }
+.line circle { fill: var(--canvas); stroke: var(--ink); stroke-width: 0.4; }
+.line text { font-size: 2.6px; font-weight: 700; paint-order: stroke; stroke: var(--canvas); stroke-width: 0.8px; }
+.line:focus-visible { outline: none; }
+.line:focus-visible .stroke { stroke-width: 3.2; }
