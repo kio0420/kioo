@@ -49,6 +49,16 @@ test('德國 2025：CDU/CSU 與 SPD 入閣、綠黨改信任供給，不被 R005
   assert.equal(r.allowed, true);
 });
 
+test('日本 2025-11-28：自民＋維新剛好 233，任何一塊離開都不過；有人不投票才會多出空間', () => {
+  const jp: Snapshot = JSON.parse(readFileSync(new URL('../content/snapshots/jp-2025.json', import.meta.url), 'utf8'));
+  const r = evaluate(jp, { jimin: 'cabinet', ishin: 'cabinet' });
+  assert.deepEqual([r.support, r.threshold, r.margin, r.minimal], [233, 233, 0, true]);
+  assert.deepEqual(r.pivotal, ['jimin', 'ishin']);
+  assert.equal(evaluate(jp, { jimin: 'cabinet', ishin: 'cabinet', sansei: 'tolerate' }).margin, 1);
+  assert.equal(evaluate(jp, { jimin: 'cabinet', komei: 'cabinet' }).laterRound, true);
+  assert.equal(pieces(jp).length, 16); // 10 個會派，加 6 名無所屬各一塊
+});
+
 test('剛好過半算過，平手 315:315 不算', () => {
   assert.deepEqual(keys(mini({ a: 233, b: 232 })), ['a', 'a+b']);
   const r = evaluate(mini({ a: 233, b: 232 }), cabinet('a'));

@@ -160,5 +160,113 @@
     "published": "2023-07-30",
     "accessed": "2027-01-02",
     "type": "news"
+  },
+  {
+    "id": "S019",
+    "title": "衆議院の動き 第33号 国会年表（令和7年）",
+    "publisher": "衆議院事務局",
+    "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/ugoki/r7ugoki33_13_kokkainenpyou.pdf/$File/r7ugoki33_13_kokkainenpyou.pdf",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S020",
+    "title": "市川レポート 衆院解散の観測報道で日本株急騰",
+    "publisher": "三井住友DSアセットマネジメント",
+    "url": "https://www.smd-am.co.jp/market/ichikawa/2026/01/irepo260113.pdf",
+    "published": "2026-01-13",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S021",
+    "title": "自民・維新会派が衆院過半数を確保 「改革の会」無所属議員3人が合流",
+    "publisher": "日本経済新聞",
+    "url": "https://www.nikkei.com/article/DGXZQOUA2862G0Y5A121C2000000/",
+    "published": "2025-11-28",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S022",
+    "title": "公職選挙法 第4条",
+    "publisher": "e-Gov法令検索（デジタル庁）",
+    "url": "https://laws.e-gov.go.jp/api/1/lawdata/325AC1000000100",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S023",
+    "title": "日本国憲法",
+    "publisher": "e-Gov法令検索（デジタル庁）",
+    "url": "https://laws.e-gov.go.jp/api/1/lawdata/321CONSTITUTION",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S024",
+    "title": "衆議院規則",
+    "publisher": "Wikisource（非公式の収録）",
+    "url": "https://ja.wikisource.org/wiki/%E8%A1%86%E8%AD%B0%E9%99%A2%E8%A6%8F%E5%89%87_(%E5%9B%BD%E4%BC%9A)",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "dataset"
+  },
+  {
+    "id": "S025",
+    "title": "国会法",
+    "publisher": "Wikisource（非公式の収録）",
+    "url": "https://ja.wikisource.org/wiki/%E5%9B%BD%E4%BC%9A%E6%B3%95",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "dataset"
+  },
+  {
+    "id": "S026",
+    "title": "第219回国会 投票結果 内閣総理大臣の指名（1回目の投票）",
+    "publisher": "参議院",
+    "url": "https://www.sangiin.go.jp/japanese/touhyoulist/219/219-1021-v001.pdf",
+    "published": "2025-10-21",
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S027",
+    "title": "衆議院の動き 第33号 国会関係資料（会派の動き）",
+    "publisher": "衆議院事務局",
+    "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/ugoki/r7ugoki33_11_kokkaikankeishiryou.pdf/$File/r7ugoki33_11_kokkaikankeishiryou.pdf",
+    "published": null,
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S028",
+    "title": "第220回国会 衆議院本会議 第1号",
+    "publisher": "国立国会図書館 国会会議録検索システム",
+    "url": "https://kokkai.ndl.go.jp/txt/122005254X00120260123",
+    "published": "2026-01-23",
+    "accessed": "2027-01-02",
+    "type": "official"
+  },
+  {
+    "id": "S029",
+    "title": "衆院選2026 自民歴史的大勝",
+    "publisher": "nippon.com",
+    "url": "https://www.nippon.com/ja/japan-data/h02703/",
+    "published": "2026-02-09",
+    "accessed": "2027-01-02",
+    "type": "news"
+  },
+  {
+    "id": "S030",
+    "title": "第221回国会 衆議院本会議 第1号",
+    "publisher": "国立国会図書館 国会会議録検索システム",
+    "url": "https://kokkai.ndl.go.jp/txt/122105254X00120260218",
+    "published": "2026-02-18",
+    "accessed": "2027-01-02",
+    "type": "official"
   }
 ]

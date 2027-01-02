@@ -1,0 +1,268 @@
+{
+ "id": "jp-2025",
+ "country": "jp",
+ "title": "日本眾議院，2025 年 11 月 28 日各會派在任人數",
+ "as_of": "2025-11-28",
+ "status": "settled",
+ "last_verified": "2027-01-02",
+ "seats": {
+  "statutory": 465,
+  "elected": null,
+  "sitting": 465,
+  "basis": "sitting",
+  "source_ids": [
+   "S022",
+   "S020"
+  ]
+ },
+ "blocs": [],
+ "actors": [
+  {
+   "id": "jimin",
+   "name": "自民黨",
+   "name_orig": "自由民主党・無所属の会",
+   "abbr": "自民",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 199,
+   "source_ids": [
+    "S020",
+    "S021"
+   ]
+  },
+  {
+   "id": "rikken",
+   "name": "立憲民主黨",
+   "name_orig": "立憲民主党・無所属",
+   "abbr": "立憲",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 148,
+   "source_ids": [
+    "S020"
+   ]
+  },
+  {
+   "id": "ishin",
+   "name": "日本維新會",
+   "name_orig": "日本維新の会",
+   "abbr": "維新",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 34,
+   "source_ids": [
+    "S020",
+    "S021"
+   ]
+  },
+  {
+   "id": "kokumin",
+   "name": "國民民主黨",
+   "name_orig": "国民民主党・無所属クラブ",
+   "abbr": "国民",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 27,
+   "source_ids": [
+    "S020"
+   ]
+  },
+  {
+   "id": "komei",
+   "name": "公明黨",
+   "name_orig": "公明党",
+   "abbr": "公明",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 24,
+   "source_ids": [
+    "S020"
+   ]
+  },
+  {
+   "id": "reiwa",
+   "name": "令和新選組",
+   "name_orig": "れいわ新選組",
+   "abbr": "れ新",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 9,
+   "source_ids": [
+    "S020"
+   ]
+  },
+  {
+   "id": "kyosan",
+   "name": "日本共產黨",
+   "name_orig": "日本共産党",
+   "abbr": "共産",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 8,
+   "source_ids": [
+    "S019"
+   ]
+  },
+  {
+   "id": "yushi",
+   "name": "有志之會",
+   "name_orig": "有志の会",
+   "abbr": "有志",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 4,
+   "source_ids": [
+    "S019"
+   ]
+  },
+  {
+   "id": "sansei",
+   "name": "參政黨",
+   "name_orig": "参政党",
+   "abbr": "参政",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 3,
+   "source_ids": [
+    "S019"
+   ]
+  },
+  {
+   "id": "kodomo",
+   "name": "減稅保守兒童",
+   "name_orig": "減税保守こども",
+   "abbr": "こども",
+   "kind": "party",
+   "bloc": null,
+   "elected": null,
+   "sitting": 3,
+   "source_ids": [
+    "S019"
+   ]
+  },
+  {
+   "id": "mushozoku",
+   "name": "無所屬",
+   "name_orig": "無所属",
+   "abbr": "無",
+   "kind": "unaffiliated",
+   "bloc": null,
+   "elected": null,
+   "sitting": 6,
+   "source_ids": [
+    "S019"
+   ]
+  }
+ ],
+ "disputes": [],
+ "support_counts": [],
+ "rules": {
+  "majority_base": "votes_cast",
+  "fallback": "runoff",
+  "articles": [
+   {
+    "instrument": "日本国憲法",
+    "article": "第67条第1項",
+    "summary": "首相由國會從國會議員中指名。",
+    "source_ids": [
+     "S023"
+    ]
+   },
+   {
+    "instrument": "衆議院規則",
+    "article": "第18条第1項",
+    "summary": "眾議院以記名投票指名首相。",
+    "source_ids": [
+     "S024"
+    ]
+   },
+   {
+    "instrument": "衆議院規則",
+    "article": "第18条第2項",
+    "summary": "得到投票數過半者獲得指名。",
+    "source_ids": [
+     "S024"
+    ]
+   },
+   {
+    "instrument": "衆議院規則",
+    "article": "第18条第3項、第8条第2項",
+    "summary": "沒有人過半時，由票最高的兩人決選，票多者獲得指名；同票時抽籤。",
+    "source_ids": [
+     "S024"
+    ]
+   },
+   {
+    "instrument": "国会法",
+    "article": "第86条第2項",
+    "summary": "兩院指名不同時，召開兩院協議會。",
+    "source_ids": [
+     "S025"
+    ]
+   },
+   {
+    "instrument": "日本国憲法",
+    "article": "第67条第2項",
+    "summary": "協議不成，或參議院在 10 天內沒有指名時，以眾議院的指名為準。",
+    "source_ids": [
+     "S023"
+    ]
+   },
+   {
+    "instrument": "日本国憲法",
+    "article": "第69条",
+    "summary": "眾議院通過不信任案後，10 天內沒有解散就必須總辭。",
+    "source_ids": [
+     "S023"
+    ]
+   }
+  ],
+  "not_modelled": [
+   "參議院的指名與兩院協議會。",
+   "議員缺席與無效票。",
+   "白票算進投票數。這是依參議院 2025 年 10 月 21 日的投票紀錄推定，規則沒有明文。",
+   "決選同票時的抽籤。"
+  ]
+ },
+ "refusals": [],
+ "aftermath": [
+  {
+   "date": "2026-01-22",
+   "summary": "立憲民主黨與公明黨的會派解散，中道改革聯合的會派成立。",
+   "source_ids": [
+    "S027"
+   ]
+  },
+  {
+   "date": "2026-01-23",
+   "summary": "眾議院解散。",
+   "source_ids": [
+    "S028"
+   ]
+  },
+  {
+   "date": "2026-02-08",
+   "summary": "眾議院選舉，自民黨得到 316 席，維新會 36 席，中道改革聯合 49 席。",
+   "source_ids": [
+    "S029"
+   ]
+  },
+  {
+   "date": "2026-02-18",
+   "summary": "眾議院指名首相，投票總數 464，過半數 233，自民黨總裁得到 354 票。",
+   "source_ids": [
+    "S030"
+   ]
+  }
+ ],
+ "corrections": []
+}
