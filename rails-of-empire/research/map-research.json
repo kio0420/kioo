@@ -1,0 +1,2157 @@
+{
+ "sources": [
+  {
+   "source_id": "S-MAP-001",
+   "title": "Harbin–Manzhouli railway (station table)",
+   "url": "https://en.wikipedia.org/wiki/Harbin–Manzhouli_railway",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "Modern km-posts from Harbin (0) to Manzhouli (935); 1901–1903 opening years per station. Modern alignment (Khingan realignments) may differ slightly from 1903."
+  },
+  {
+   "source_id": "S-MAP-002",
+   "title": "Harbin–Suifenhe railway (station table)",
+   "url": "https://en.wikipedia.org/wiki/Harbin–Suifenhe_railway",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "Modern km-posts Harbin 0 – Suifenhe 548; temporary opening 14 Nov 1901, official 14 Jul 1903."
+  },
+  {
+   "source_id": "S-MAP-003",
+   "title": "Renkyō Line (SMR main line, station table)",
+   "url": "https://en.wikipedia.org/wiki/Renkyō_Line",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "SMR/Manchukuo-era km from Dairen (0.0) to Shinkyō/Changchun (701.4). Closest to historical alignment of all sources used."
+  },
+  {
+   "source_id": "S-MAP-004",
+   "title": "South Manchuria Railway (line list)",
+   "url": "https://en.wikipedia.org/wiki/South_Manchuria_Railway",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "Line lengths: Renkyō 701.4, Anpō 260.2, Ryojun (Zhoushuizi–Lüshun) 50.8, Eikō (Dashiqiao–Yingkou) 22.4, Bushun (Sujiatun–Fushun) 52.9, Endai colliery 15.6 km; gauge history."
+  },
+  {
+   "source_id": "S-MAP-005",
+   "title": "Manchukuo National Railway (line table)",
+   "url": "https://en.wikipedia.org/wiki/Manchukuo_National_Railway",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "1930s line lengths: Binzhou 934.8, Binsui 546.4, Jingbin (Xinjing–Harbin) 242.0, Fengshan (Fengtian–Shanhaiguan) 419.6, Hebei (Goubangzi–Hebei) 91.1, Pingqi 571.4 km."
+  },
+  {
+   "source_id": "S-MAP-006",
+   "title": "Shenyang–Dandong railway",
+   "url": "https://en.wikipedia.org/wiki/Shenyang–Dandong_railway",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "762 mm Army line opened 3 Dec 1905; regauged Aug 1909–Oct 1911; modern km Shenyang 0 / Sujiatun 16 / Benxihu 79 / Fenghuangcheng 217 / Dandong 270."
+  },
+  {
+   "source_id": "S-MAP-007",
+   "title": "京奉铁路",
+   "url": "https://zh.wikipedia.org/wiki/京奉铁路",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Construction chronology beyond Shanhaiguan: 1894 to 中后所 (65 km east of SHG), 1899 to 锦县 +118.7 km, 1900 to 大虎山 and 营口 +106.4 km, then +89 km to 新民厅 by 1904; 新奉 Japanese military line 1904–06, bought 1907."
+  },
+  {
+   "source_id": "S-MAP-008",
+   "title": "沟营铁路",
+   "url": "https://zh.wikipedia.org/wiki/沟营铁路",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Goubangzi–Yingkou (河北) branch, 90 km, opened April 1900, IRNC with British loan, dismantled later."
+  },
+  {
+   "source_id": "S-MAP-009",
+   "title": "营口铁路",
+   "url": "https://zh.wikipedia.org/wiki/营口铁路",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Dashiqiao–Yingkou 22.4 km (operating 23.5); built 1899 (May 6), temporary service 1901, formal 14 Jul 1903; 1524→1067→1435 (1908)."
+  },
+  {
+   "source_id": "S-MAP-010",
+   "title": "旅顺支线 (route diagram)",
+   "url": "https://zh.wikipedia.org/wiki/旅顺支线",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Zhoushuizi 0 – Lüshun 50.7 km; Japanese regauged to 1067 Sep 1904–Jan 1905, to 1435 in 1907."
+  },
+  {
+   "source_id": "S-MAP-011",
+   "title": "长图铁路 (and Template:长图铁路RDT)",
+   "url": "https://zh.wikipedia.org/wiki/长图铁路",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Jichang line: construction from May 1910, full completion 20 Oct 1912; Jidun (吉林–敦化) 211.538 km opened 10 Oct 1928; Duntu 1933; RDT modern km Changchun 0 / Jilin 128 / Dunhua 338."
+  },
+  {
+   "source_id": "S-MAP-012",
+   "title": "平齐铁路",
+   "url": "https://zh.wikipedia.org/wiki/平齐铁路",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Siping–Qiqihar 571.4 km; 四郑段 87.9 km opened 1918; 郑洮 1923; 洮昂 1926; 昂齐 1928; 1913 满蒙五路 (四洮, 开海, 长洮, 洮热, 吉海); 1908 锦瑷 surveyed not built."
+  },
+  {
+   "source_id": "S-MAP-013",
+   "title": "滨北铁路",
+   "url": "https://zh.wikipedia.org/wiki/滨北铁路",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "呼海 railway (马船口/松浦–海伦) 222.8 km, opened 1929; Hulan station 1926."
+  },
+  {
+   "source_id": "S-MAP-014",
+   "title": "斉昂軽便鉄路 (via WebFetch, stored copy)",
+   "url": "https://ja.wikipedia.org/wiki/斉昂軽便鉄路",
+   "accessed": "2027-01-02",
+   "language": "ja",
+   "notes": "Qi'ang light railway: 25.9 or 28.8 km (sources differ), metre gauge, opened 13 Aug 1909 to a temporary terminus, to the CER station 4 Sep 1914; Heilongjiang provincial."
+  },
+  {
+   "source_id": "S-MAP-015",
+   "title": "Directory & Chronicle for China, Japan… 1917, p.773 (OCR page)",
+   "url": "https://hkintexts.histsyn.com/page/1078220",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "Railway mileage list c.1917: Peking–Mukden 523 mi; CER 1,077 mi; SMR Dairen–Kuanchengtzu 439 mi; Choushuitzu–Port Arthur 31 mi; Tashihkiao–Yingkow 17 mi; Mukden–Antung 187 mi (2 ft 6 in); Kowpangtze–Yingkow 57 mi. OCR errors present."
+  },
+  {
+   "source_id": "S-MAP-016",
+   "title": "Directory & Chronicle (c.1918–19) railway list (OCR page)",
+   "url": "https://hkintexts.histsyn.com/page/1085229",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "Adds Kirin–Changchun 80 mi; Tsitsihar Light Railway 17 mi; Yentai–Taikang (colliery) 10 mi; Chinchow–Aigun 'dead letter'. OCR: Port Arthur '314 miles', Fushun '344 miles' (garbled)."
+  },
+  {
+   "source_id": "S-MAP-017",
+   "title": "Trans-Siberian Railway",
+   "url": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "Modern km from Moscow: Khabarovsk 8493, Ussuriysk 9147, Vladivostok 9289 (main table); Trans-Manchurian list: Suifenhe 8121, Grodekovo 8147, Ussuriysk 8244, Vladivostok 8356 (comments: 26 km Suifenhe–Grodekovo, 97 Grodekovo–Ussuriysk, 112 Ussuriysk–Vladivostok)."
+  },
+  {
+   "source_id": "S-MAP-018",
+   "title": "東清鐵路",
+   "url": "https://zh.wikipedia.org/wiki/東清鐵路",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "CER north 1480 km, south ~940 km; Harbin–Changchun 243 km regauged 1935; Changchun–Lüshun 735 km to Japan 1905."
+  },
+  {
+   "source_id": "S-MAP-019",
+   "title": "京哈铁路 (station table)",
+   "url": "https://zh.wikipedia.org/wiki/京哈铁路",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Modern km from Beijing: Shenyang North 703, Tieling 771, Siping 889, Gongzhuling 942, Changchun 1003, Harbin 1249 (Shanhaiguan–Shenyang part uses modern cut-off, not historical route)."
+  },
+  {
+   "source_id": "S-MAP-020",
+   "title": "Template:沈大铁路RDT",
+   "url": "https://zh.wikipedia.org/wiki/Template:沈大铁路RDT",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Modern km from Shenyang North: Shenyang 3, Sujiatun 20, Liaoyang 67, Haicheng 128, Dashiqiao 160, Wafangdian 295, Jinzhou 367, Nanguanling 384, Dalian 400."
+  },
+  {
+   "source_id": "S-MAP-021",
+   "title": "大虎山站",
+   "url": "https://zh.wikipedia.org/wiki/大虎山站",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "'在沈山线上行方向距山海关站290公里'; station built July 1900."
+  },
+  {
+   "source_id": "S-MAP-022",
+   "title": "沈山铁路 intermediate station pages (锦州站, 双羊店站, 凌海站, 沟帮子站, 青堆子站, 高山子站, 新民站, 高台山站)",
+   "url": "https://zh.wikipedia.org/wiki/沟帮子站",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Neighbour distances in s-line boxes: 锦州–双羊店 12, 双羊店–凌海 11, 凌海–红旗 7, 红旗–沟帮子 24, 沟帮子–青堆子 15, 青堆子–高山子 17, 高山子–大虎山 10 km. Modern alignment."
+  },
+  {
+   "source_id": "S-MAP-023",
+   "title": "海拉尔站",
+   "url": "https://zh.wikipedia.org/wiki/海拉尔站",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "'1903年7月14日在中东铁路下行747.4公里处正式建站' (historic CER km-post, from Harbin)."
+  },
+  {
+   "source_id": "S-MAP-024",
+   "title": "昂昂溪站 / 齐齐哈尔站",
+   "url": "https://zh.wikipedia.org/wiki/昂昂溪站",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Angangxi 270 km from Harbin; station first named 齐齐哈尔站 (1902/03); Qi'ang light railway 1909; Qiqihar station descends from its 龙江站."
+  },
+  {
+   "source_id": "S-MAP-025",
+   "title": "Amur Railway",
+   "url": "https://en.wikipedia.org/wiki/Amur_Railway",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "Amur Railway built 1907–1916; completes all-Russian route (Khabarovsk bridge)."
+  },
+  {
+   "source_id": "S-MAP-026",
+   "title": "FRUS 1910, doc. 231: Memorandum to the Russian Embassy, 26 Feb 1910",
+   "url": "https://history.state.gov/historicaldocuments/frus1910/d231",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "Chinchow–Aigun line described as 'from Chinchow to Tsitsihar and thence to Aigun', ~£6,000,000, in sections. No length given."
+  },
+  {
+   "source_id": "S-MAP-027",
+   "title": "Pauling & Co. to Foreign Office, 30 Jan 1908 ('China Railways', confidential print)",
+   "url": "https://hkintexts.histsyn.com/page/415991",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "Hsinmintun–Fakumen extension; Fakumen c.40,000 people. No length given."
+  },
+  {
+   "source_id": "S-MAP-028",
+   "title": "Hansard HC 24 Mar 1908 'Japan and Chinese Railways'",
+   "url": "https://api.parliament.uk/historic-hansard/commons/1908/mar/24/japan-and-chinese-railways",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "1905/06 protocol: China not to build lines parallel to/competing with SMR (basis of Japanese objection to Hsinmintun–Fakumen)."
+  },
+  {
+   "source_id": "S-MAP-029",
+   "title": "Shenyang–Shanhaiguan railway",
+   "url": "https://en.wikipedia.org/wiki/Shenyang–Shanhaiguan_railway",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "Line length 439.1 km (infobox); station order."
+  },
+  {
+   "source_id": "S-MAP-030",
+   "title": "zh/en Wikipedia station & city articles – {{coord}} templates",
+   "url": "https://zh.wikipedia.org/wiki/沈阳站",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Coordinates read from {{coord}} in station pages: 满洲里, 海拉尔, 博克图, 昂昂溪, 齐齐哈尔, 哈尔滨, 牡丹江, 绥芬河, 长春, 公主岭, 四平, 双辽(郑家屯), 洮南, 新民, 沈阳, 抚顺, 丹东, 辽阳, 大石桥, 沟帮子, 锦州, 山海关, 金州, 吉林, 敦化 stations; Ussuriysk (en)."
+  },
+  {
+   "source_id": "S-MAP-031",
+   "title": "Approximate coordinates (not from a checked source)",
+   "url": "",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "Town-centre coordinates from general geographic knowledge, 2-decimal; NOT verified against a source in this task – check before use."
+  },
+  {
+   "source_id": "S-MAP-032",
+   "title": "Peking–Mukden Railway",
+   "url": "https://en.wikipedia.org/wiki/Peking–Mukden_Railway",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "Line 840 km; British loan 1898–99 for extension to Xinmin and Koupangtzu–Yingkou branch; Japanese Xinmin–Mukden tramway 1904–06."
+  },
+  {
+   "source_id": "S-MAP-033",
+   "title": "Большая российская энциклопедия: Транссибирская магистраль",
+   "url": "https://bigenc.ru/c/transsibirskaia-magistral-7c856d",
+   "accessed": "2027-01-02",
+   "language": "ru",
+   "notes": "Уссурийская железная дорога (1891–1897); Amur railway 1907–1916."
+  },
+  {
+   "source_id": "S-MAP-034",
+   "title": "Directory-type railway list (OCR page, c.1915+)",
+   "url": "https://hkintexts.histsyn.com/page/1080003",
+   "accessed": "2027-01-02",
+   "language": "en",
+   "notes": "'Kowpangtze to Yingkow (Newchwang), branch: 57 miles'; Peking–Mukden 523 miles; Hsinmintun–Mukden bought from Japanese 1907."
+  },
+  {
+   "source_id": "S-MAP-035",
+   "title": "宽城子站",
+   "url": "https://zh.wikipedia.org/wiki/宽城子站",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Kuanchengzi CER station built 1899–1901, opened 1903; Japanese Changchun station built c.2 km south."
+  },
+  {
+   "source_id": "S-MAP-036",
+   "title": "皇姑屯站",
+   "url": "https://zh.wikipedia.org/wiki/皇姑屯站",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Japanese narrow-gauge military line 皇姑屯–新民 1904; bought by Qing 1907, standard gauge; 京奉 through 29 Jun 1907; extension to city 1 Jan 1912."
+  },
+  {
+   "source_id": "S-MAP-037",
+   "title": "辽宁/吉林 station pages for Anfeng & Tieling etc. (铁岭站, 新民站, 公主岭站)",
+   "url": "https://zh.wikipedia.org/wiki/铁岭站",
+   "accessed": "2027-01-02",
+   "language": "zh",
+   "notes": "Tieling station built 1898, temp. 1901, formal 1903; Xinmin station 1903; Gongzhuling 1901."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "MZL",
+   "name_zh": "滿洲里",
+   "name_period": "Manchuria (Маньчжурия) station",
+   "lat": 49.58,
+   "lon": 117.44,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-001"
+   ],
+   "notes": "CER western border station; 1901 first station, opened 14 Jul 1903."
+  },
+  {
+   "id": "HLR",
+   "name_zh": "海拉爾",
+   "name_period": "Hailar (海浪站, Хайлар)",
+   "lat": 49.23,
+   "lon": 119.74,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-023"
+   ],
+   "notes": "Historic CER km-post 747.4 from Harbin."
+  },
+  {
+   "id": "BKT",
+   "name_zh": "博克圖",
+   "name_period": "Bukhedu / Bugt (Бухэду)",
+   "lat": 48.75,
+   "lon": 121.91,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-001"
+   ],
+   "notes": "East foot of Greater Khingan crossing (Khingan tunnel + spiral); depot."
+  },
+  {
+   "id": "AAX",
+   "name_zh": "昂昂溪",
+   "name_period": "Tsitsihar station (CER; later Angangxi)",
+   "lat": 47.16,
+   "lon": 123.81,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-024"
+   ],
+   "notes": "The CER station was itself called 齐齐哈尔站 until renamed; city c.25–29 km away."
+  },
+  {
+   "id": "QQH",
+   "name_zh": "齊齊哈爾",
+   "name_period": "Tsitsihar (Lungkiang) city",
+   "lat": 47.34,
+   "lon": 123.99,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-014"
+   ],
+   "notes": "Qi'ang light railway terminus (龙江站); coords of modern Qiqihar station."
+  },
+  {
+   "id": "HRB",
+   "name_zh": "哈爾濱",
+   "name_period": "Harbin (Sungari / Харбин)",
+   "lat": 45.76,
+   "lon": 126.62,
+   "source_ids": [
+    "S-MAP-030"
+   ],
+   "notes": "CER hub; modern main station (historic Sungari station)."
+  },
+  {
+   "id": "HLN",
+   "name_zh": "呼蘭",
+   "name_period": "Hulan (Hulanfu)",
+   "lat": 45.98,
+   "lon": 126.6,
+   "source_ids": [
+    "S-MAP-031"
+   ],
+   "notes": "No railway before 1926 (呼海 line); across Sungari from Harbin."
+  },
+  {
+   "id": "YMP",
+   "name_zh": "一面坡",
+   "name_period": "Imianpo (Yimianpo)",
+   "lat": 45.07,
+   "lon": 128.05,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-002"
+   ],
+   "notes": "CER eastern line, 161 km from Harbin, station built 1899."
+  },
+  {
+   "id": "MDJ",
+   "name_zh": "牡丹江",
+   "name_period": "Mutankiang (CER station on Mudan River)",
+   "lat": 44.59,
+   "lon": 129.61,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-002"
+   ],
+   "notes": "Kept Mudanjiang rather than Muling: station since 1901, 355 km post, nearest CER point to Ningguta; old Muling station (430 km) was abandoned 1993 realignment."
+  },
+  {
+   "id": "NGT",
+   "name_zh": "寧古塔",
+   "name_period": "Ninguta (Ningguta)",
+   "lat": 44.34,
+   "lon": 129.47,
+   "source_ids": [
+    "S-MAP-031"
+   ],
+   "notes": "Old Qing garrison town (today Ning'an); off the CER (~30 km south of Mudanjiang station)."
+  },
+  {
+   "id": "SFH",
+   "name_zh": "綏芬河",
+   "name_period": "Pogranichnaya (Пограничная, 五站)",
+   "lat": 44.4,
+   "lon": 131.13,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-002"
+   ],
+   "notes": "CER eastern border station; Grodekovo 21–26 km beyond border."
+  },
+  {
+   "id": "NKK",
+   "name_zh": "雙城子",
+   "name_period": "Nikolsk-Ussuriysky (Никольск-Уссурийский)",
+   "lat": 43.8,
+   "lon": 131.97,
+   "source_ids": [
+    "S-MAP-030"
+   ],
+   "notes": "Russian territory; junction of Ussuri Railway and CER connection (via Grodekovo)."
+  },
+  {
+   "id": "VLA",
+   "name_zh": "海參崴",
+   "name_period": "Vladivostok",
+   "lat": 43.11,
+   "lon": 131.88,
+   "source_ids": [
+    "S-MAP-031"
+   ],
+   "notes": "Russian territory; Ussuri Railway terminus."
+  },
+  {
+   "id": "KHB",
+   "name_zh": "伯力",
+   "name_period": "Khabarovsk",
+   "lat": 48.48,
+   "lon": 135.07,
+   "source_ids": [
+    "S-MAP-031"
+   ],
+   "notes": "Russian territory; Ussuri Railway northern terminus (1897)."
+  },
+  {
+   "id": "BLG",
+   "name_zh": "海蘭泡",
+   "name_period": "Blagoveshchensk",
+   "lat": 50.27,
+   "lon": 127.53,
+   "source_ids": [
+    "S-MAP-031"
+   ],
+   "notes": "Russian territory; not rail-connected before the Amur Railway (1907–1916)."
+  },
+  {
+   "id": "AGN",
+   "name_zh": "璦琿",
+   "name_period": "Aigun (Aihui, Qing)",
+   "lat": 49.97,
+   "lon": 127.48,
+   "source_ids": [
+    "S-MAP-031"
+   ],
+   "notes": "Qing town on the Amur, south of today's Heihe; terminus of proposed Chinchow–Aigun line."
+  },
+  {
+   "id": "CCH",
+   "name_zh": "長春（寬城子）",
+   "name_period": "Changchun (SMR) / Kuanchengtzu (CER)",
+   "lat": 43.91,
+   "lon": 125.32,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-035"
+   ],
+   "notes": "Two stations c.2 km apart after 1907: Kuanchengzi (CER, 1524) and Changchun (SMR, 1435); coords = Changchun station."
+  },
+  {
+   "id": "GZL",
+   "name_zh": "公主嶺",
+   "name_period": "Kungchuling",
+   "lat": 43.51,
+   "lon": 124.81,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-037"
+   ],
+   "notes": "1904–05 limit of Japanese 1067 mm conversion; station 1901."
+  },
+  {
+   "id": "SPG",
+   "name_zh": "四平街",
+   "name_period": "Ssupingkai",
+   "lat": 43.17,
+   "lon": 124.37,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-003"
+   ],
+   "notes": "Junction for the later 四洮 line (1917–)."
+  },
+  {
+   "id": "ZJT",
+   "name_zh": "鄭家屯",
+   "name_period": "Chengchiatun",
+   "lat": 43.49,
+   "lon": 123.51,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-012"
+   ],
+   "notes": "Coords of modern Shuangliao station; railway arrived 1918."
+  },
+  {
+   "id": "TAN",
+   "name_zh": "洮南",
+   "name_period": "Taonan (Taonanfu)",
+   "lat": 45.34,
+   "lon": 122.8,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-012"
+   ],
+   "notes": "Railway arrived 1923; key node of 1909 Chinchow–Aigun and 1913 five-lines plans."
+  },
+  {
+   "id": "TLG",
+   "name_zh": "鐵嶺",
+   "name_period": "Tieling",
+   "lat": 42.29,
+   "lon": 123.84,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-037"
+   ],
+   "notes": "CER/SMR station (1898/1901/1903)."
+  },
+  {
+   "id": "FKM",
+   "name_zh": "法庫門",
+   "name_period": "Fakumen",
+   "lat": 42.5,
+   "lon": 123.4,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-027"
+   ],
+   "notes": "Proposed terminus of Hsinmintun–Fakumen line (1907–08); town c.40,000 (S-MAP-027)."
+  },
+  {
+   "id": "XMN",
+   "name_zh": "新民屯",
+   "name_period": "Hsinmintun",
+   "lat": 42.0,
+   "lon": 122.81,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-037"
+   ],
+   "notes": "IRNC reached Xinmin 1903; Japanese Xinmin–Mukden military line 1904–06."
+  },
+  {
+   "id": "MUK",
+   "name_zh": "奉天",
+   "name_period": "Mukden (Fengtian)",
+   "lat": 41.79,
+   "lon": 123.39,
+   "source_ids": [
+    "S-MAP-030"
+   ],
+   "notes": "Coords of SMR Mukden (now Shenyang) station; IRNC terminus was Huanggutun until 1911/12."
+  },
+  {
+   "id": "SJT",
+   "name_zh": "蘇家屯",
+   "name_period": "Sujiatun (Sokaton)",
+   "lat": 41.66,
+   "lon": 123.36,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-003"
+   ],
+   "notes": "Added: junction for Fushun branch and post-1911 Anfeng line; 15.6 km south of Mukden."
+  },
+  {
+   "id": "FSN",
+   "name_zh": "撫順",
+   "name_period": "Fushun (coal)",
+   "lat": 41.89,
+   "lon": 123.91,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-004"
+   ],
+   "notes": "Coal mines; SMR Bushun line from Sujiatun 52.9 km."
+  },
+  {
+   "id": "BXH",
+   "name_zh": "本溪湖",
+   "name_period": "Penhsihu",
+   "lat": 41.33,
+   "lon": 123.78,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-006"
+   ],
+   "notes": "Coal/iron; Anfeng line station (79 km from Shenyang, modern)."
+  },
+  {
+   "id": "FHC",
+   "name_zh": "鳳凰城",
+   "name_period": "Fenghuangcheng",
+   "lat": 40.45,
+   "lon": 124.07,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-006"
+   ],
+   "notes": "Anfeng line, 217 km from Shenyang (modern)."
+  },
+  {
+   "id": "ADG",
+   "name_zh": "安東",
+   "name_period": "Antung",
+   "lat": 40.12,
+   "lon": 124.38,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-006"
+   ],
+   "notes": "Yalu; Yalu bridge to Korea opened 1 Nov 1911."
+  },
+  {
+   "id": "LYG",
+   "name_zh": "遼陽",
+   "name_period": "Liaoyang",
+   "lat": 41.28,
+   "lon": 123.16,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-003"
+   ],
+   "notes": "Renkyō km 332.3."
+  },
+  {
+   "id": "YTI",
+   "name_zh": "煙台",
+   "name_period": "Yentai (Endai) station / colliery",
+   "lat": 41.43,
+   "lon": 123.33,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-003"
+   ],
+   "notes": "Main-line station km 354.6 (modern Dengta); colliery branch 15.6 km (S-MAP-004) / 'Yentai to Taikang 10 miles' (S-MAP-016). Modelled as on-line node."
+  },
+  {
+   "id": "HCG",
+   "name_zh": "海城",
+   "name_period": "Haicheng",
+   "lat": 40.85,
+   "lon": 122.74,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-003"
+   ],
+   "notes": "Renkyō km 271.6."
+  },
+  {
+   "id": "DSQ",
+   "name_zh": "大石橋",
+   "name_period": "Tashihkiao",
+   "lat": 40.64,
+   "lon": 122.5,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-003"
+   ],
+   "notes": "Junction for Yingkou branch."
+  },
+  {
+   "id": "YKO",
+   "name_zh": "營口（牛莊）",
+   "name_period": "Newchwang / Yingkow",
+   "lat": 40.67,
+   "lon": 122.24,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-009",
+    "S-MAP-008"
+   ],
+   "notes": "Two railheads: CER/SMR at 牛家屯 (south bank) and IRNC at 河北 (north bank of Liao) – ferry between; one node here."
+  },
+  {
+   "id": "GBZ",
+   "name_zh": "溝幫子",
+   "name_period": "Kowpangtzu",
+   "lat": 41.36,
+   "lon": 121.77,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-008"
+   ],
+   "notes": "IRNC junction for Yingkou branch (station Dec 1899)."
+  },
+  {
+   "id": "DHS",
+   "name_zh": "大虎山（打虎山）",
+   "name_period": "Tahushan",
+   "lat": 41.61,
+   "lon": 122.13,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-021"
+   ],
+   "notes": "Added: 1900 railhead of IRNC (290 km from Shanhaiguan); later junction of 大郑 line."
+  },
+  {
+   "id": "JZH",
+   "name_zh": "錦州（錦縣）",
+   "name_period": "Chinchow (Chinhsien)",
+   "lat": 41.12,
+   "lon": 121.13,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-007"
+   ],
+   "notes": "IRNC reached 1899."
+  },
+  {
+   "id": "SHG",
+   "name_zh": "山海關",
+   "name_period": "Shanhaikwan",
+   "lat": 40.0,
+   "lon": 119.76,
+   "source_ids": [
+    "S-MAP-030"
+   ],
+   "notes": "Station 1894; IRNC works."
+  },
+  {
+   "id": "WFD",
+   "name_zh": "瓦房店",
+   "name_period": "Wafangtien",
+   "lat": 39.63,
+   "lon": 122.0,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-003"
+   ],
+   "notes": "Renkyō km 105.0."
+  },
+  {
+   "id": "JZL",
+   "name_zh": "金州",
+   "name_period": "Kinchow (Kwantung)",
+   "lat": 39.09,
+   "lon": 121.72,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-003"
+   ],
+   "notes": "Renkyō km 32.5."
+  },
+  {
+   "id": "NGL",
+   "name_zh": "南關嶺",
+   "name_period": "Nankwanling",
+   "lat": 39.03,
+   "lon": 121.58,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-003"
+   ],
+   "notes": "Added: original (1903) junction of Dalny and Port Arthur lines; Renkyō km 15.5. After 1907 Port Arthur trains branch near Zhoushuizi (km 8.9)."
+  },
+  {
+   "id": "DAL",
+   "name_zh": "大連（達里尼）",
+   "name_period": "Dalny / Dairen",
+   "lat": 38.93,
+   "lon": 121.62,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-003"
+   ],
+   "notes": "Renkyō km 0.0."
+  },
+  {
+   "id": "PTA",
+   "name_zh": "旅順",
+   "name_period": "Port Arthur (Ryojun)",
+   "lat": 38.81,
+   "lon": 121.26,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-010"
+   ],
+   "notes": "Branch 50.7–50.8 km from Zhoushuizi."
+  },
+  {
+   "id": "JIL",
+   "name_zh": "吉林",
+   "name_period": "Kirin",
+   "lat": 43.86,
+   "lon": 126.57,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-011"
+   ],
+   "notes": "Railway reached 1912 (Jichang)."
+  },
+  {
+   "id": "DHU",
+   "name_zh": "敦化",
+   "name_period": "Tunhua",
+   "lat": 43.38,
+   "lon": 128.24,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-011"
+   ],
+   "notes": "Railway reached only 1928 (Jidun)."
+  },
+  {
+   "id": "HOE",
+   "name_zh": "會寧",
+   "name_period": "Hoeryong (Korea)",
+   "lat": 42.44,
+   "lon": 129.75,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-011"
+   ],
+   "notes": "Added: target of 1909 吉会 (Kirin–Hoeryong) proposal; Korean border town."
+  }
+ ],
+ "edges": [
+  {
+   "id": "MZL-HLR",
+   "a": "MZL",
+   "b": "HLR",
+   "km": [
+    {
+     "value": 186,
+     "source_id": "S-MAP-001",
+     "locator": "station table rows Hailar 749 / Manzhouli 935",
+     "excerpt": "Hailar 749 … Manzhouli 935 (cumulative km)"
+    },
+    {
+     "value": 187.6,
+     "source_id": "S-MAP-023",
+     "locator": "正文 history para (747.4) vs S-MAP-001 935",
+     "excerpt": "在中东铁路下行747.4公里处正式建站"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1901 (temp.) / 1903-07-14 (official)",
+   "gauge": 1524,
+   "builder": "CER",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Hulunbuir steppe. Second value mixes historic Hailar km-post with modern Manzhouli 935 – indicative only.",
+   "straight_line_km": 171
+  },
+  {
+   "id": "HLR-BKT",
+   "a": "HLR",
+   "b": "BKT",
+   "km": [
+    {
+     "value": 210,
+     "source_id": "S-MAP-001",
+     "locator": "station table rows Boketu 539 / Hailar 749",
+     "excerpt": "Boketu 539 … Hailar 749"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1901 (temp.) / 1903-07-14",
+   "gauge": 1524,
+   "builder": "CER",
+   "terrain": "mountain",
+   "terrain_basis": "source",
+   "status": "built",
+   "notes": "Crosses Greater Khingan crest: 1901–1904 temporary spiral/switchback, Khingan tunnel (S-MAP-021 博克图站 page mentions 兴安岭隧道 and 螺旋展线). Modern km includes later straightening.",
+   "straight_line_km": 167
+  },
+  {
+   "id": "BKT-AAX",
+   "a": "BKT",
+   "b": "AAX",
+   "km": [
+    {
+     "value": 269,
+     "source_id": "S-MAP-001",
+     "locator": "station table rows Ang'angxi 270 / Boketu 539",
+     "excerpt": "Ang'angxi 270 … Boketu 539"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1901 (temp.) / 1903-07-14",
+   "gauge": 1524,
+   "builder": "CER",
+   "terrain": "hill",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "East slope of Khingan down to Nen River plain (Zhalantun 416).",
+   "straight_line_km": 226
+  },
+  {
+   "id": "AAX-HRB",
+   "a": "AAX",
+   "b": "HRB",
+   "km": [
+    {
+     "value": 270,
+     "source_id": "S-MAP-001",
+     "locator": "station table row Ang'angxi 270",
+     "excerpt": "Ang'angxi 昂昂溪 270"
+    },
+    {
+     "value": 270,
+     "source_id": "S-MAP-024",
+     "locator": "昂昂溪站 lead",
+     "excerpt": "车站距离哈尔滨站270公里"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1900 (track Harbin–Anda Apr 1900); 1903-07-14 official",
+   "gauge": 1524,
+   "builder": "CER",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Sungari–Nen plain; Nen bridge at Fularji is west of AAX (284).",
+   "straight_line_km": 266
+  },
+  {
+   "id": "AAX-QQH",
+   "a": "AAX",
+   "b": "QQH",
+   "km": [
+    {
+     "value": 25.9,
+     "source_id": "S-MAP-014",
+     "locator": "概要/路線データ (sources differ)",
+     "excerpt": "25.9 km とも 28.8 km とも"
+    },
+    {
+     "value": 28.8,
+     "source_id": "S-MAP-014",
+     "locator": "概要/路線データ",
+     "excerpt": "25.9 km とも 28.8 km とも"
+    },
+    {
+     "value": 27.4,
+     "source_id": "S-MAP-016",
+     "locator": "railway list, Tsitsihar Light Railway",
+     "excerpt": "Tsitsihar Light Railway … 17 miles (=27.4 km)"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1909-08-13 (to temporary terminus 紅旗営子屯); 1914-09-04 to CER station",
+   "gauge": 1000,
+   "builder": "Qing/Chinese – Heilongjiang provincial (German firm 泰来洋行 built)",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Metre gauge (some press wrongly said 2 ft 6 in). First purely Chinese-capital railway in Manchuria per S-MAP-014. 17 miles converted at 1.609.",
+   "straight_line_km": 24
+  },
+  {
+   "id": "HRB-YMP",
+   "a": "HRB",
+   "b": "YMP",
+   "km": [
+    {
+     "value": 161,
+     "source_id": "S-MAP-002",
+     "locator": "station table row Yimianpo 161",
+     "excerpt": "Yimianpo 一面坡 161"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1899 stations; 1901-11-14 temp.; 1903-07-14",
+   "gauge": 1524,
+   "builder": "CER",
+   "terrain": "hill",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Ashi/Mayi valleys, rising east.",
+   "straight_line_km": 135
+  },
+  {
+   "id": "YMP-MDJ",
+   "a": "YMP",
+   "b": "MDJ",
+   "km": [
+    {
+     "value": 194,
+     "source_id": "S-MAP-002",
+     "locator": "station table rows Yimianpo 161 / Mudanjiang 355",
+     "excerpt": "Mudanjiang 牡丹江 355"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1901 (temp.) / 1903",
+   "gauge": 1524,
+   "builder": "CER",
+   "terrain": "mountain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Zhangguangcai Range (Gaolingzi summit, Hengdaohezi depot 272). 1942 Ducao tunnel shortened line – modern km may be shorter than 1903.",
+   "straight_line_km": 134
+  },
+  {
+   "id": "MDJ-SFH",
+   "a": "MDJ",
+   "b": "SFH",
+   "km": [
+    {
+     "value": 193,
+     "source_id": "S-MAP-002",
+     "locator": "station table rows Mudanjiang 355 / Suifenhe 548",
+     "excerpt": "Suifenhe 绥芬河 548"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1899–1901 / 1903",
+   "gauge": 1524,
+   "builder": "CER",
+   "terrain": "mountain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Laoyeling / Taipingling ranges; old Muling section abandoned 1993 (table uses old-line km 382–548). MNR total Binsui 546.4 (S-MAP-005).",
+   "straight_line_km": 122
+  },
+  {
+   "id": "SFH-NKK",
+   "a": "SFH",
+   "b": "NKK",
+   "km": [
+    {
+     "value": 123,
+     "source_id": "S-MAP-017",
+     "locator": "Trans-Manchurian list Suifenhe 8121 / Ussuriysk 8244",
+     "excerpt": "Grodekovo (8,147 km)… Ussuriysk (8,244 km)"
+    },
+    {
+     "value": 118,
+     "source_id": "S-MAP-002",
+     "locator": "table last row: Grodekovo 21 from border + S-MAP-017 comment 97",
+     "excerpt": "21 (from border) Grodekovo"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903 (through CER traffic); Russian Nikolsk–Grodekovo section c.1900 (year not verified)",
+   "gauge": 1524,
+   "builder": "CER (to border) / Russian state Ussuri Railway (Grodekovo–Nikolsk)",
+   "terrain": "hill",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Crosses border at Pogranichnaya–Grodekovo. Second value = 21 km border–Grodekovo + 97 Grodekovo–Ussuriysk, ignoring Suifenhe–border distance; conflict left open.",
+   "straight_line_km": 95
+  },
+  {
+   "id": "NKK-VLA",
+   "a": "NKK",
+   "b": "VLA",
+   "km": [
+    {
+     "value": 112,
+     "source_id": "S-MAP-017",
+     "locator": "Trans-Manchurian list Ussuriysk 8244 / Vladivostok 8356",
+     "excerpt": "Ussuriysk (8,244 km)… Vladivostok (8,356 km)"
+    },
+    {
+     "value": 142,
+     "source_id": "S-MAP-017",
+     "locator": "main route table Ussuriysk 9147 / Vladivostok 9289",
+     "excerpt": "Ussuriysk 9147 km … Vladivostok 9289 km"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1890s (Ussuri Railway built 1891–1897; exact section date not verified)",
+   "gauge": 1524,
+   "builder": "Russian state Ussuri Railway",
+   "terrain": "hill",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Conflict: 142 km from main table likely a data error (Ussuriysk is ~98 km straight-line from Vladivostok per en Ussuriysk article).",
+   "straight_line_km": 77
+  },
+  {
+   "id": "NKK-KHB",
+   "a": "NKK",
+   "b": "KHB",
+   "km": [
+    {
+     "value": 654,
+     "source_id": "S-MAP-017",
+     "locator": "main route table Khabarovsk 8493 / Ussuriysk 9147",
+     "excerpt": "Khabarovsk 8493 km … Ussuriysk 9147 km"
+    },
+    {
+     "value": 684,
+     "source_id": "S-MAP-017",
+     "locator": "derived: Vladivostok 9289 − Khabarovsk 8493 − 112 (comment)",
+     "excerpt": "Vladivostok 9289 km … 112 km to Vladivostok"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1897 (Ussuri Railway complete; S-MAP-033 gives 1891–1897)",
+   "gauge": 1524,
+   "builder": "Russian state Ussuri Railway",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Ussuri valley lowland. Two derivations from the same article disagree (see NKK-VLA).",
+   "straight_line_km": 572
+  },
+  {
+   "id": "KHB-BLG",
+   "a": "KHB",
+   "b": "BLG",
+   "km": [],
+   "km_estimate": 581,
+   "opened": "never built before 1914 (Amur Railway built 1907–1916; Khabarovsk Amur bridge 1916)",
+   "gauge": 1524,
+   "builder": "Russian state (Amur Railway)",
+   "terrain": "hill",
+   "terrain_basis": "unknown",
+   "status": "proposed",
+   "notes": "Under construction in game period; completion 1916 (S-MAP-025). 查無資料 for rail length. 直線估計 581 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 581
+  },
+  {
+   "id": "HRB-CCH",
+   "a": "HRB",
+   "b": "CCH",
+   "km": [
+    {
+     "value": 242.0,
+     "source_id": "S-MAP-005",
+     "locator": "line table row Jingbin Line",
+     "excerpt": "Jingbin Line … Xinjing–Harbin … 242.0"
+    },
+    {
+     "value": 243,
+     "source_id": "S-MAP-018",
+     "locator": "正文 1935 regauging",
+     "excerpt": "将哈尔滨至长春243公里铁路线…改为1,435毫米"
+    },
+    {
+     "value": 246,
+     "source_id": "S-MAP-019",
+     "locator": "station table Changchun 1,003 / Harbin 1,249",
+     "excerpt": "长春 … 1,003 … 哈尔滨 … 1,249"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1901 (temp.) / 1903-07-14",
+   "gauge": 1524,
+   "builder": "CER (after 1905 Russian section ends at Kuanchengzi)",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Kuanchengzi (CER) is c.2 km north of SMR Changchun station (S-MAP-035); 1917 directory: Kuanchengtzu '1½ miles beyond Changchun'.",
+   "straight_line_km": 230
+  },
+  {
+   "id": "CCH-GZL",
+   "a": "CCH",
+   "b": "GZL",
+   "km": [
+    {
+     "value": 62.0,
+     "source_id": "S-MAP-003",
+     "locator": "station table rows Kōshurei 639.4 / Shinkyō 701.4",
+     "excerpt": "Kōshurei 公主嶺 639.4 … Shinkyō 新京 701.4"
+    },
+    {
+     "value": 61,
+     "source_id": "S-MAP-019",
+     "locator": "station table Gongzhuling 942 / Changchun 1,003",
+     "excerpt": "公主岭 942 … 长春 1,003"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1901 (temp.) / 1903; SMR standard gauge 1907-09-01 to Changchun",
+   "gauge": 1524,
+   "builder": "CER 1903–05; SMR from 1906/07",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "1904–05 war: Japanese regauged to 1067 up to Gongzhuling; SMR 1435 from 1907–08 (S-MAP-003).",
+   "straight_line_km": 60
+  },
+  {
+   "id": "GZL-SPG",
+   "a": "GZL",
+   "b": "SPG",
+   "km": [
+    {
+     "value": 53.5,
+     "source_id": "S-MAP-003",
+     "locator": "rows Shihei 585.9 / Kōshurei 639.4",
+     "excerpt": "Shihei 四平 585.9"
+    },
+    {
+     "value": 53,
+     "source_id": "S-MAP-019",
+     "locator": "rows 四平 889 / 公主岭 942",
+     "excerpt": "四平 889"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903; 1067 mm 1905; 1435 mm 1907–08",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "",
+   "straight_line_km": 52
+  },
+  {
+   "id": "SPG-TLG",
+   "a": "SPG",
+   "b": "TLG",
+   "km": [
+    {
+     "value": 117.9,
+     "source_id": "S-MAP-003",
+     "locator": "rows Tetsurei 468.0 / Shihei 585.9",
+     "excerpt": "Tetsurei 鐵嶺 468.0"
+    },
+    {
+     "value": 118,
+     "source_id": "S-MAP-019",
+     "locator": "rows 铁岭 771 / 四平 889",
+     "excerpt": "铁岭 771"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1901 (temp.) / 1903",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Via Kaiyuan 501.5, Changtu 532.6.",
+   "straight_line_km": 107
+  },
+  {
+   "id": "TLG-MUK",
+   "a": "TLG",
+   "b": "MUK",
+   "km": [
+    {
+     "value": 71.4,
+     "source_id": "S-MAP-003",
+     "locator": "rows Hōten 396.6 / Tetsurei 468.0",
+     "excerpt": "Hōten 奉天 396.6"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1901 (temp.) / 1903",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Modern Tieling–Shenyang North 68 km (S-MAP-019) is to a different station.",
+   "straight_line_km": 67
+  },
+  {
+   "id": "MUK-SJT",
+   "a": "MUK",
+   "b": "SJT",
+   "km": [
+    {
+     "value": 15.6,
+     "source_id": "S-MAP-003",
+     "locator": "rows Sokaton 381.0 / Hōten 396.6",
+     "excerpt": "Sokaton 蘇家屯 381.0"
+    },
+    {
+     "value": 16,
+     "source_id": "S-MAP-006",
+     "locator": "station table Sujiatun 16",
+     "excerpt": "Sujiatun 苏家屯 16"
+    },
+    {
+     "value": 17,
+     "source_id": "S-MAP-020",
+     "locator": "RDT 沈阳站 3 / 苏家屯站 20",
+     "excerpt": "3 km 沈阳站 … 20 km 苏家屯站"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Replaces draft MUK–LYG first segment.",
+   "straight_line_km": 15
+  },
+  {
+   "id": "SJT-YTI",
+   "a": "SJT",
+   "b": "YTI",
+   "km": [
+    {
+     "value": 26.4,
+     "source_id": "S-MAP-003",
+     "locator": "rows Endai 354.6 / Sokaton 381.0",
+     "excerpt": "Endai 煙台 354.6"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "",
+   "straight_line_km": 26
+  },
+  {
+   "id": "YTI-LYG",
+   "a": "YTI",
+   "b": "LYG",
+   "km": [
+    {
+     "value": 22.3,
+     "source_id": "S-MAP-003",
+     "locator": "rows Ryōyō 332.3 / Endai 354.6",
+     "excerpt": "Ryōyō 遼陽 332.3"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Draft LYG–YTI 'optional spur' remodelled: Yantai station is on the main line; colliery branch 15.6 km (S-MAP-004) / 10 mi (S-MAP-016) is a short spur.",
+   "straight_line_km": 22
+  },
+  {
+   "id": "LYG-HCG",
+   "a": "LYG",
+   "b": "HCG",
+   "km": [
+    {
+     "value": 60.7,
+     "source_id": "S-MAP-003",
+     "locator": "rows Kaijō 271.6 / Ryōyō 332.3",
+     "excerpt": "Kaijō 海城 271.6"
+    },
+    {
+     "value": 61,
+     "source_id": "S-MAP-020",
+     "locator": "RDT 辽阳 67 / 海城 128",
+     "excerpt": "67 km 辽阳站 … 128 km 海城站"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Via Anshan (307.3).",
+   "straight_line_km": 59
+  },
+  {
+   "id": "HCG-DSQ",
+   "a": "HCG",
+   "b": "DSQ",
+   "km": [
+    {
+     "value": 32.1,
+     "source_id": "S-MAP-003",
+     "locator": "rows Daisekikyō 239.5 / Kaijō 271.6",
+     "excerpt": "Daisekikyō 大石橋 239.5"
+    },
+    {
+     "value": 32,
+     "source_id": "S-MAP-020",
+     "locator": "RDT 海城 128 / 大石桥 160",
+     "excerpt": "160 km 大石桥站"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "",
+   "straight_line_km": 31
+  },
+  {
+   "id": "DSQ-YKO",
+   "a": "DSQ",
+   "b": "YKO",
+   "km": [
+    {
+     "value": 22.4,
+     "source_id": "S-MAP-004",
+     "locator": "line list Eikō Line",
+     "excerpt": "Eikō Line | Dashiqiao – Yingkou | 22.4 km"
+    },
+    {
+     "value": 22.4,
+     "source_id": "S-MAP-009",
+     "locator": "lead",
+     "excerpt": "全长22.4公里，全线营业里程23.5公里"
+    },
+    {
+     "value": 27.4,
+     "source_id": "S-MAP-015",
+     "locator": "branches list",
+     "excerpt": "Tashihkiao to Yinkow (Newchwang), 17 niles"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1899-05-06 built (construction use); 1901-11-01 temp.; 1903-07-14 official; extended to city 1909",
+   "gauge": 1524,
+   "builder": "CER → SMR (ownership confirmed to Japan 1909)",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Treaty said to be removed after 8 years; 1909 五案条款 ceded it. 17 mi = 27.4 km (older terminus/extension differences?).",
+   "straight_line_km": 22
+  },
+  {
+   "id": "DSQ-WFD",
+   "a": "DSQ",
+   "b": "WFD",
+   "km": [
+    {
+     "value": 134.5,
+     "source_id": "S-MAP-003",
+     "locator": "rows Gabōten 105.0 / Daisekikyō 239.5",
+     "excerpt": "Gabōten 瓦房店 105.0"
+    },
+    {
+     "value": 135,
+     "source_id": "S-MAP-020",
+     "locator": "RDT 大石桥 160 / 瓦房店 295",
+     "excerpt": "295 km 瓦房店站"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "hill",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Liaodong peninsula spine, rolling (Delisi battlefield).",
+   "straight_line_km": 120
+  },
+  {
+   "id": "WFD-JZL",
+   "a": "WFD",
+   "b": "JZL",
+   "km": [
+    {
+     "value": 72.5,
+     "source_id": "S-MAP-003",
+     "locator": "rows Kinshū 32.5 / Gabōten 105.0",
+     "excerpt": "Kinshū 金州 32.5"
+    },
+    {
+     "value": 72,
+     "source_id": "S-MAP-020",
+     "locator": "RDT 瓦房店 295 / 金州 367",
+     "excerpt": "367 km 金州站"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "hill",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "",
+   "straight_line_km": 65
+  },
+  {
+   "id": "JZL-NGL",
+   "a": "JZL",
+   "b": "NGL",
+   "km": [
+    {
+     "value": 17.0,
+     "source_id": "S-MAP-003",
+     "locator": "rows Nankanrei 15.5 / Kinshū 32.5",
+     "excerpt": "Nankanrei 南関嶺 15.5"
+    },
+    {
+     "value": 17,
+     "source_id": "S-MAP-020",
+     "locator": "RDT 金州 367 / 南关岭 384",
+     "excerpt": "384 km 南关岭站"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "hill",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Replaces draft JZL–DAL / JZL–PTA (junction node added).",
+   "straight_line_km": 14
+  },
+  {
+   "id": "NGL-DAL",
+   "a": "NGL",
+   "b": "DAL",
+   "km": [
+    {
+     "value": 15.5,
+     "source_id": "S-MAP-003",
+     "locator": "row Nankanrei 15.5 (from Dairen 0.0)",
+     "excerpt": "Nankanrei 南関嶺 15.5"
+    },
+    {
+     "value": 16,
+     "source_id": "S-MAP-020",
+     "locator": "RDT 南关岭 384 / 大连 400",
+     "excerpt": "400 km 大连站"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "",
+   "straight_line_km": 12
+  },
+  {
+   "id": "NGL-PTA",
+   "a": "NGL",
+   "b": "PTA",
+   "km": [
+    {
+     "value": 50.8,
+     "source_id": "S-MAP-004",
+     "locator": "line list Ryojun Line (from Zhoushuizi)",
+     "excerpt": "Ryojun Line | Zhoushuizi – Lüshun | 50.8 km"
+    },
+    {
+     "value": 50.7,
+     "source_id": "S-MAP-010",
+     "locator": "RDT 周水子 0 / 旅顺站 50.7",
+     "excerpt": "BST~~50.7~~旅顺站"
+    },
+    {
+     "value": 49.9,
+     "source_id": "S-MAP-015",
+     "locator": "branches list (31 mi)",
+     "excerpt": "Choushuitzu to Port Arthur, 31 miles"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903 (Russian main line to Port Arthur); 1067 mm 1905; 1435 mm 1907",
+   "gauge": 1524,
+   "builder": "CER → SMR",
+   "terrain": "hill",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "All values measured from Zhoushuizi (Renkyō km 8.9, i.e. 6.6 km from Nanguanling); original 1903 connection was at Nanguanling. S-MAP-016 OCR '314 miles' = garbled 31¼?",
+   "straight_line_km": 37
+  },
+  {
+   "id": "SJT-FSN",
+   "a": "SJT",
+   "b": "FSN",
+   "km": [
+    {
+     "value": 52.9,
+     "source_id": "S-MAP-004",
+     "locator": "line list Bushun Line",
+     "excerpt": "Bushun Line | Sujiatun – Fushun | 52.9 km"
+    },
+    {
+     "value": 55.3,
+     "source_id": "S-MAP-015",
+     "locator": "branches list (OCR '343 miles', read 34⅜?)",
+     "excerpt": "Suchiatun to Fushun, 343 miles, to the coal mines"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "查無資料 (opening year not found in sources used)",
+   "gauge": 1435,
+   "builder": "SMR (from 1907); earlier Russian/Japanese military use not verified",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Draft MUK–FSN changed to SJT–FSN (branch leaves at Sujiatun). OCR value uncertain.",
+   "straight_line_km": 52
+  },
+  {
+   "id": "SJT-BXH",
+   "a": "SJT",
+   "b": "BXH",
+   "km": [
+    {
+     "value": 63,
+     "source_id": "S-MAP-006",
+     "locator": "station table Sujiatun 16 / Benxihu 79",
+     "excerpt": "Benxihu 本溪湖 79"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "762 mm line 1905-12-03; standard gauge 1911 (Oct/Nov)",
+   "gauge": 762,
+   "builder": "Imperial Japanese Army (Provisional Railway Corps) 1904–06 → SMR",
+   "terrain": "mountain",
+   "terrain_basis": "obvious",
+   "status": "military",
+   "notes": "Post-1911 standard alignment (modern km). The 1905 762 mm alignment differed; see MUK-ADG-762.",
+   "straight_line_km": 51
+  },
+  {
+   "id": "BXH-FHC",
+   "a": "BXH",
+   "b": "FHC",
+   "km": [
+    {
+     "value": 138,
+     "source_id": "S-MAP-006",
+     "locator": "station table Benxihu 79 / Fenghuangcheng 217",
+     "excerpt": "Fenghuangcheng 凤凰城 217"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1905 (762 mm); 1911 (1435)",
+   "gauge": 762,
+   "builder": "IJA → SMR",
+   "terrain": "mountain",
+   "terrain_basis": "obvious",
+   "status": "military",
+   "notes": "Lianshanguan / Motianling passes; hardest section.",
+   "straight_line_km": 101
+  },
+  {
+   "id": "FHC-ADG",
+   "a": "FHC",
+   "b": "ADG",
+   "km": [
+    {
+     "value": 53,
+     "source_id": "S-MAP-006",
+     "locator": "station table Fenghuangcheng 217 / Dandong 270",
+     "excerpt": "Dandong 丹东 270 (277)"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1904–05 (762 mm); 1911 (1435); Yalu bridge 1911-11-01",
+   "gauge": 762,
+   "builder": "IJA → SMR",
+   "terrain": "hill",
+   "terrain_basis": "obvious",
+   "status": "military",
+   "notes": "Modern bypass 2015 shortened by 7 km (270 vs 277).",
+   "straight_line_km": 45
+  },
+  {
+   "id": "MUK-ADG-762",
+   "a": "MUK",
+   "b": "ADG",
+   "km": [
+    {
+     "value": 300.9,
+     "source_id": "S-MAP-015",
+     "locator": "branches list (187 mi)",
+     "excerpt": "Mukden to Antung, 2 feet 6 inches gauge, 187 miles"
+    },
+    {
+     "value": 260.2,
+     "source_id": "S-MAP-004",
+     "locator": "line list Anpō Line (standard-gauge line)",
+     "excerpt": "Anpō Line | Fengtian – Andong | 260.2 km"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1905-12-03 (762 mm)",
+   "gauge": 762,
+   "builder": "IJA → SMR",
+   "terrain": "mountain",
+   "terrain_basis": "obvious",
+   "status": "military",
+   "notes": "Whole-line edge for the 1905–1911 narrow-gauge alignment (2 days passenger travel, S-MAP-006). 260.2 = rebuilt standard line for comparison. 187 mi ×1.609.",
+   "straight_line_km": 203
+  },
+  {
+   "id": "SHG-JZH",
+   "a": "SHG",
+   "b": "JZH",
+   "km": [
+    {
+     "value": 183.7,
+     "source_id": "S-MAP-007",
+     "locator": "建造 section: 65 km (1894, east of SHG) + 118.7 km (1899 to 锦县)",
+     "excerpt": "其中山海关以东的部分长65公里 … 修至锦县，里程增加118.7公里"
+    },
+    {
+     "value": 183.6,
+     "source_id": "S-MAP-021",
+     "locator": "derived: 大虎山 290 km from SHG − 106.4 km (S-MAP-007, 1900 extension)",
+     "excerpt": "在沈山线上行方向距山海关站290公里"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1894 to 中后所; 1899 to Chinchow",
+   "gauge": 1435,
+   "builder": "Imperial Railways of North China (關內外鐵路)",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Liaoxi corridor between hills and sea. The two values agree (second is a calculation).",
+   "straight_line_km": 170
+  },
+  {
+   "id": "JZH-GBZ",
+   "a": "JZH",
+   "b": "GBZ",
+   "km": [
+    {
+     "value": 64.4,
+     "source_id": "S-MAP-007",
+     "locator": "derived: 1900 extension 106.4 km (to 大虎山) − GBZ–DHS 42 km (S-MAP-022)",
+     "excerpt": "1900年6月，铁路修建到大虎山和营口，里程再次增加106.4公里"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1899 (Goubangzi station Dec 1899)",
+   "gauge": 1435,
+   "builder": "IRNC",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Derived value. S-MAP-007 gives 106.4 km for the 1900 extension 'to Dahushan and Yingkou' – read here as Chinchow–Dahushan, since 183.7+106.4 = 290.1 matches Dahushan's 290 km post. A sum of modern s-line neighbour distances (锦州–双羊店 12, –凌海 11, –红旗 7, –沟帮子 24 = 54) is shorter than the straight line (~60 km) and was rejected as inconsistent.",
+   "straight_line_km": 60
+  },
+  {
+   "id": "GBZ-DHS",
+   "a": "GBZ",
+   "b": "DHS",
+   "km": [
+    {
+     "value": 42,
+     "source_id": "S-MAP-022",
+     "locator": "s-line boxes 沟帮子–青堆子 15, –高山子 17, –大虎山 10 (sum)",
+     "excerpt": "← 15km 青堆子站 17km → / ← 17km 高山子站 10km →"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1900 (June)",
+   "gauge": 1435,
+   "builder": "IRNC",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Sum of modern neighbour distances; close to straight-line (~41 km) – plausible on flat Liao plain but treat as approximate.",
+   "straight_line_km": 41
+  },
+  {
+   "id": "DHS-XMN",
+   "a": "DHS",
+   "b": "XMN",
+   "km": [
+    {
+     "value": 89,
+     "source_id": "S-MAP-007",
+     "locator": "建造 section (extension after 1902)",
+     "excerpt": "关外段只能延长89公里到新民厅"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1903 (Xinmin station built 1903, S-MAP-037)",
+   "gauge": 1435,
+   "builder": "IRNC",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "89 km is stated as the extension length to Xinmin; start point (Dahushan) implied, not explicit. Straight-line only ~72 km – treat with caution. Check: 183.7+64.4+42+89+60 = 439.1 ≈ Shenshan 439.1 km (S-MAP-029).",
+   "straight_line_km": 71
+  },
+  {
+   "id": "XMN-MUK",
+   "a": "XMN",
+   "b": "MUK",
+   "km": [
+    {
+     "value": 60,
+     "source_id": "S-MAP-011",
+     "locator": "吉长 history paragraph",
+     "excerpt": "皇姑屯至新民县长约60km的新奉轻便铁路"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1904–05 Japanese military (600 mm, then 1067 mm Dec 1905); public 1906-08; bought by China 1907, standard gauge 1907, Liao bridge 1908; into city 1911-12",
+   "gauge": 1067,
+   "builder": "IJA (military) → IRNC/京奉 from 1907",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "military",
+   "notes": "Ends at Huanggutun (c.3.9 km from city terminus, S-MAP-007). Gauge given is 1905–07; 1435 from 1907.",
+   "straight_line_km": 53
+  },
+  {
+   "id": "GBZ-YKO",
+   "a": "GBZ",
+   "b": "YKO",
+   "km": [
+    {
+     "value": 91.1,
+     "source_id": "S-MAP-005",
+     "locator": "line table Hebei Line",
+     "excerpt": "Hebei Line … Goubangzi–Hebei … 91.1"
+    },
+    {
+     "value": 90,
+     "source_id": "S-MAP-008",
+     "locator": "lead",
+     "excerpt": "长90公里，从锦州市沟帮子分岔向东"
+    },
+    {
+     "value": 91.7,
+     "source_id": "S-MAP-034",
+     "locator": "branch entry (57 mi)",
+     "excerpt": "Kowpangtze to Yingkow (Newchwang), branch: 57 miles"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1900 (April, joined at 双台子)",
+   "gauge": 1435,
+   "builder": "IRNC (British & Chinese Corporation loan)",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Ends at 河北 (north bank of Liao) opposite Yingkou.",
+   "straight_line_km": 86
+  },
+  {
+   "id": "CCH-JIL",
+   "a": "CCH",
+   "b": "JIL",
+   "km": [
+    {
+     "value": 128,
+     "source_id": "S-MAP-011",
+     "locator": "Template:长图铁路RDT 长春 0 / 吉林 128",
+     "excerpt": "~~128~~'''{{站|吉林"
+    },
+    {
+     "value": 128.7,
+     "source_id": "S-MAP-016",
+     "locator": "railway list (80 mi)",
+     "excerpt": "Kirin-Changchun, 80 miles"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "1911-01-01 to Kalun (suspended, plague); completed 1912-10-20",
+   "gauge": 1435,
+   "builder": "Qing/Chinese Government (Japanese loan 1909); SMR-managed from 1917",
+   "terrain": "hill",
+   "terrain_basis": "obvious",
+   "status": "built",
+   "notes": "Tumenling tunnel near Jilin.",
+   "straight_line_km": 100
+  },
+  {
+   "id": "JIL-DHU",
+   "a": "JIL",
+   "b": "DHU",
+   "km": [
+    {
+     "value": 211.538,
+     "source_id": "S-MAP-011",
+     "locator": "吉敦铁路 section",
+     "excerpt": "由吉林站至敦化站正线全长211.538km"
+    },
+    {
+     "value": 210,
+     "source_id": "S-MAP-011",
+     "locator": "RDT 吉林 128 / 敦化 338",
+     "excerpt": "~~338~~'''{{站|敦化"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "never built before 1914 (opened 1928-10-10); proposed 1909 (吉会)",
+   "gauge": 1435,
+   "builder": "(Jidun Railway, 1920s, SMR-built)",
+   "terrain": "mountain",
+   "terrain_basis": "source",
+   "status": "proposed",
+   "notes": "Laoyeling tunnel (S-MAP-011 mentions 老爷岭隧道).",
+   "straight_line_km": 145
+  },
+  {
+   "id": "DHU-HOE",
+   "a": "DHU",
+   "b": "HOE",
+   "km": [],
+   "km_estimate": 161,
+   "opened": "never built before 1914; proposed 1909 (吉长可展至会宁)",
+   "gauge": 1435,
+   "builder": "proposed Japanese-backed 吉会 line",
+   "terrain": "mountain",
+   "terrain_basis": "obvious",
+   "status": "proposed",
+   "notes": "Built line 1933 went Dunhua–Tumen 191.9 km (S-MAP-011), not to Hoeryong. 查無資料 for planned length. 直線估計 161 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 161
+  },
+  {
+   "id": "DHU-NGT",
+   "a": "DHU",
+   "b": "NGT",
+   "km": [],
+   "km_estimate": 145,
+   "opened": "never built before 1914",
+   "gauge": null,
+   "builder": "none (hypothetical)",
+   "terrain": "mountain",
+   "terrain_basis": "obvious",
+   "status": "proposed",
+   "notes": "查無資料. Speculative link toward CER. 直線估計 145 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 145
+  },
+  {
+   "id": "NGT-MDJ",
+   "a": "NGT",
+   "b": "MDJ",
+   "km": [],
+   "km_estimate": 30,
+   "opened": "never built before 1914",
+   "gauge": null,
+   "builder": "none (hypothetical)",
+   "terrain": "hill",
+   "terrain_basis": "obvious",
+   "status": "proposed",
+   "notes": "查無資料. Cart road to Mudanjiang station; later 图佳 line (1930s) passed this area. 直線估計 30 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 30
+  },
+  {
+   "id": "HRB-HLN",
+   "a": "HRB",
+   "b": "HLN",
+   "km": [],
+   "km_estimate": 25,
+   "opened": "never built before 1914 (呼海 opened 1926–1929)",
+   "gauge": 1435,
+   "builder": "(Hulan–Hailun Railway, Chinese, 1920s)",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "proposed",
+   "notes": "查無資料 for Harbin–Hulan segment km; 呼海 main line 222.8 km 1929 (S-MAP-013). Requires Sungari crossing/ferry (line began at 马船口 on north bank). 直線估計 25 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 25
+  },
+  {
+   "id": "SPG-ZJT",
+   "a": "SPG",
+   "b": "ZJT",
+   "km": [
+    {
+     "value": 87.9,
+     "source_id": "S-MAP-012",
+     "locator": "history 1915 loan para",
+     "excerpt": "先修四郑段（四平街至郑家屯）87.9公里"
+    }
+   ],
+   "km_estimate": null,
+   "opened": "never built before 1914 (opened 1918); proposed 1913 (满蒙五路 四洮)",
+   "gauge": 1435,
+   "builder": "(Sitao Railway, Japanese loan, SMR-managed)",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "proposed",
+   "notes": "",
+   "straight_line_km": 78
+  },
+  {
+   "id": "ZJT-TAN",
+   "a": "ZJT",
+   "b": "TAN",
+   "km": [],
+   "km_estimate": 213,
+   "opened": "never built before 1914 (opened 1923); proposed 1913",
+   "gauge": 1435,
+   "builder": "(Sitao Railway)",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "proposed",
+   "notes": "查無資料 for segment km. Pingqi total Siping–Qiqihar 571.4 (S-MAP-012). 直線估計 213 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 213
+  },
+  {
+   "id": "TAN-QQH",
+   "a": "TAN",
+   "b": "QQH",
+   "km": [],
+   "km_estimate": 240,
+   "opened": "never built before 1914 (洮昂 1926 + 昂齐 1928); proposed 1909 as part of 锦瑷",
+   "gauge": 1435,
+   "builder": "(proposed Anglo-American 锦瑷 loan; later Chinese 洮昂)",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "proposed",
+   "notes": "查無資料 for planned length. Built line actually ran Taonan–Angangxi/Sanjianfang (see TAN-AAX). 直線估計 240 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 240
+  },
+  {
+   "id": "TAN-AAX",
+   "a": "TAN",
+   "b": "AAX",
+   "km": [],
+   "km_estimate": 217,
+   "opened": "never built before 1914 (洮昂 opened 1926)",
+   "gauge": 1435,
+   "builder": "(Taoang Railway, SMR-built for Chinese)",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "proposed",
+   "notes": "Added: actual later alignment. 查無資料 for km. 直線估計 217 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 217
+  },
+  {
+   "id": "JZH-TAN",
+   "a": "JZH",
+   "b": "TAN",
+   "km": [],
+   "km_estimate": 488,
+   "opened": "proposed 1909 (锦瑷, surveyed 1908, not built)",
+   "gauge": 1435,
+   "builder": "proposed: Pauling & Co. contract / American finance",
+   "terrain": "hill",
+   "terrain_basis": "unknown",
+   "status": "proposed",
+   "notes": "Route Chinchow → Tsitsihar → Aigun (S-MAP-026); via Taonan per S-MAP-012 context. 查無資料 for planned length. 直線估計 488 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 488
+  },
+  {
+   "id": "QQH-AGN",
+   "a": "QQH",
+   "b": "AGN",
+   "km": [],
+   "km_estimate": 389,
+   "opened": "proposed 1909 (锦瑷 northern section)",
+   "gauge": 1435,
+   "builder": "proposed (锦瑷)",
+   "terrain": "hill",
+   "terrain_basis": "unknown",
+   "status": "proposed",
+   "notes": "Crosses Lesser Khingan foothills; later 齐北/北黑 lines (1930s) covered similar ground. 查無資料. 直線估計 389 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 389
+  },
+  {
+   "id": "AGN-BLG",
+   "a": "AGN",
+   "b": "BLG",
+   "km": [],
+   "km_estimate": 34,
+   "opened": "never built (Amur River crossing, no bridge before 1914)",
+   "gauge": null,
+   "builder": "none",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "proposed",
+   "notes": "Not a rail link: river crossing/ferry between Qing Aigun area and Russian Blagoveshchensk. 查無資料. 直線估計 34 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 34
+  },
+  {
+   "id": "XMN-FKM",
+   "a": "XMN",
+   "b": "FKM",
+   "km": [],
+   "km_estimate": 74,
+   "opened": "proposed 1907 (Pauling contract; blocked by Japanese protest 1908)",
+   "gauge": 1435,
+   "builder": "proposed: Pauling & Co. (British) for Chinese government",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "proposed",
+   "notes": "Documented in S-MAP-027, S-MAP-028 (no length). 查無資料 for planned length. 直線估計 74 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 74
+  },
+  {
+   "id": "FKM-TLG",
+   "a": "FKM",
+   "b": "TLG",
+   "km": [],
+   "km_estimate": 43,
+   "opened": "speculative (no proposal found)",
+   "gauge": null,
+   "builder": "none",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "proposed",
+   "notes": "Draft edge kept as a game 'possible route'; no historical proposal found in sources used. 查無資料. 直線估計 43 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 43
+  },
+  {
+   "id": "CCH-TAN",
+   "a": "CCH",
+   "b": "TAN",
+   "km": [],
+   "km_estimate": 255,
+   "opened": "proposed 1913 (满蒙五路 长洮)",
+   "gauge": 1435,
+   "builder": "proposed Japanese loan line",
+   "terrain": "plain",
+   "terrain_basis": "obvious",
+   "status": "proposed",
+   "notes": "Later built as 长白 line (Changchun–Baicheng) 1930s. 查無資料 for planned length. 直線估計 255 km（由座標計算，非鐵路里程；實際路線通常長 10–30%）。",
+   "straight_line_km": 255
+  }
+ ]
+}

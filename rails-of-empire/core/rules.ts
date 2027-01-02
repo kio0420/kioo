@@ -57,6 +57,8 @@ export const GRADE_TERMS: Record<Grade, { d: number; r: number; rights: number; 
   D: { d: 80, r: 4, rights: 2, collateral: 'strong' },
 };
 export const NPC_POOL: Record<Npc, number> = { france: 200, britain: 150, germany: 80, usa: 80 };
+export const USA_RAISE_TURN = 17; // 1904 上半年
+export const USA_RAISED_POOL = 150;
 export const NPC_LENDS_TO: Record<Npc, Faction[]> = {
   france: ['russia', 'qing'],
   britain: ['japan', 'qing'],
@@ -72,6 +74,7 @@ export const INTERNAL_DEBT = { P: 30, r: 2, n: 10, unrest: 3 } as const;
 // 軍事（§8）
 export const EXPAND_COST = 30;
 export const NAVY_COST = 60;
+export const RUSSIA_NAVY_COST = 90; // H4：俄國的船要從波羅的海繞過來
 export const SHIP_COST = 50;
 export const SHIP_GAIN = 2;
 export const MOVE_MAX = 3;
@@ -80,5 +83,6 @@ export const WAR_COST_PER_DIV = 10;
 export const WAR_MAX_TURNS = 4;
 export const WEARINESS_MEDIATION = 50;
 export const INDEMNITY = 40;
+export const TRUCE_TURNS = 10; // H6：和約後 10 回合（5 年）內不能再宣戰
 
 export const LOBBY_GOAL = 4; // G10

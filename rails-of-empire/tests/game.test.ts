@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { Game } from '../core/game.ts';
 import { stableStringify } from '../core/math.ts';
 import { randomGame } from '../tools/randomplay.ts';
-import { passAll, scenario } from './helpers.ts';
+import { passAll, passUntil, scenario } from './helpers.ts';
 
 test('先手輪替：第 1 回合清、第 2 回合日、第 3 回合俄', () => {
   const g = new Game(scenario('tutorial'), 1);
@@ -73,4 +73,46 @@ test('core 不用系統時間、Math.random、網路、檔案系統，也沒有�
       assert.equal(bad.test(code), false, `${f} 用了 ${bad}`);
     }
   }
+});
+
+test('H1 被清朝拒絕的路段，同一回合不能再要求', () => {
+  const g = new Game(scenario('tutorial'), 1);
+  g.beginTurn();
+  for (let f = g.whoseMove(); f !== 'russia'; f = g.whoseMove()) g.act(f as 'qing' | 'japan', { kind: 'pass' });
+  g.act('russia', { kind: 'concession', to: 'qing', edges: ['E01'], zone: [], term: 'long', redeemFrom: null, cash: 0 });
+  g.respond('qing', { kind: 'reject' });
+  passUntil(g, 'russia');
+  assert.throws(() => g.act('russia', { kind: 'concession', to: 'qing', edges: ['E01', 'E02'], zone: [], term: 'short', redeemFrom: null, cash: 50 }), /H1/);
+  g.act('russia', { kind: 'concession', to: 'qing', edges: ['E02'], zone: [], term: 'short', redeemFrom: null, cash: 0 });
+});
+
+test('H4 俄國建艦 90，日本 60', () => {
+  const g = new Game(scenario('tutorial'), 1);
+  g.beginTurn();
+  g.state.factions.japan.treasury = 100;
+  g.state.factions.russia.treasury = 100;
+  passUntil(g, 'japan'); g.act('japan', { kind: 'navy' });
+  passUntil(g, 'russia'); g.act('russia', { kind: 'navy' });
+  assert.equal(g.state.factions.japan.treasury, 40);
+  assert.equal(g.state.factions.russia.treasury, 10);
+});
+
+test('H5 同分時主目標分高者勝，再同分看國庫', () => {
+  const g = new Game(scenario('tutorial'), 1);
+  const s = g.state;
+  const orig = g.score.bind(g);
+  g.score = (f) => ({ ...orig(f), total: 30, main: f === 'qing' ? 40 : 35 });
+  assert.equal(g.winner(), 'qing');
+  g.score = (f) => ({ ...orig(f), total: 30, main: 35 });
+  s.factions.japan.treasury = 999;
+  assert.equal(g.winner(), 'japan');
+});
+
+test('H6 和約後 10 回合內不能再宣戰', () => {
+  const g = new Game(scenario('war1903'), 1);
+  g.state.truceUntil = g.state.turn + 9;
+  g.state.war = null;
+  g.beginTurn();
+  passUntil(g, 'japan');
+  assert.throws(() => g.act('japan', { kind: 'declareWar', defender: 'russia', target: 'YKO' }), /H6/);
 });

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Game } from '../core/game.ts';
-import { bestRoute, anyBuilt, isBreakEnd, segmentCap, segmentIncome, throughFlows } from '../core/network.ts';
+import { bestRoute, bestRouteExhaustive, anyBuilt, isBreakEnd, segmentCap, segmentIncome, throughFlows } from '../core/network.ts';
 import { lay, scenario } from './helpers.ts';
 
 const fresh = (): Game => new Game(scenario('tutorial'), 1);
@@ -99,4 +99,24 @@ test('經營者與主權者分開：外國經營清朝土地上的路段，主�
   lay(g, 'E05', 'russia', 1524);
   assert.equal(g.state.segments.E05.owner, 'russia');
   assert.equal(g.defs.edges.E05.sovereign, 'qing');
+});
+
+test('最佳路線（M2 改成門檻加最短路）與舊的窮舉結果一樣：運力、換裝點、路段數', () => {
+  const gauges = [1524, 1435, 1067] as const;
+  let r = 12345;
+  const rand = (n: number): number => { r = (r * 1103515245 + 12345) % 2147483648; return r % n; };
+  for (let k = 0; k < 300; k++) {
+    const g = new Game(scenario('tutorial'), 1);
+    for (const e of Object.keys(g.state.segments)) if (rand(3) > 0) lay(g, e, 'qing', gauges[rand(3)], 30 + rand(71));
+    for (const n of Object.keys(g.state.nodes)) g.state.nodes[n].station = rand(4);
+    for (const [src, dst] of [['MZL', ['VLA', 'DAL', 'YKO']], ['SHG', ['YKO', 'DAL']], ['ADG', ['MUK']], ['HRB', ['SHG']]] as const) {
+      const a = bestRoute(g.defs, g.state, src, [...dst], anyBuilt);
+      const b = bestRouteExhaustive(g.defs, g.state, src, [...dst], anyBuilt);
+      assert.equal(a === null, b === null, `第 ${k} 組 ${src}`);
+      if (a === null || b === null) continue;
+      assert.equal(a.cap, b.cap, `第 ${k} 組 ${src} 運力`);
+      assert.equal(a.breaks.length, b.breaks.length, `第 ${k} 組 ${src} 換裝點`);
+      assert.equal(a.edges.length, b.edges.length, `第 ${k} 組 ${src} 路段數`);
+    }
+  }
 });

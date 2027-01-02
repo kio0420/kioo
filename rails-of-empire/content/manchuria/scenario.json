@@ -1,0 +1,1757 @@
+{
+ "id": "manchuria",
+ "name": "滿洲戰區（1896–1914）",
+ "note": "完整劇本，37 回合，從 1896 年中俄密約與中東鐵路合同之後開始。路段里程見 research/map-research.json；產值、港口能力、起始狀態與事件是遊戲設計值，不是史實統計。依 docs/RULES.md 與 docs/MANCHURIA.md。",
+ "startTurn": 1,
+ "endTurn": 37,
+ "siberia": 2,
+ "korea": 0,
+ "nodes": [
+  {
+   "id": "MZL",
+   "name": "滿洲里",
+   "prod": 0,
+   "kinds": [
+    "border"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 49.58,
+   "lon": 117.44,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-001"
+   ]
+  },
+  {
+   "id": "HLR",
+   "name": "海拉爾",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 49.23,
+   "lon": 119.74,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-023"
+   ]
+  },
+  {
+   "id": "BKT",
+   "name": "博克圖",
+   "prod": 0,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 48.75,
+   "lon": 121.91,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-001"
+   ]
+  },
+  {
+   "id": "AAX",
+   "name": "昂昂溪",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 47.16,
+   "lon": 123.81,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-024"
+   ]
+  },
+  {
+   "id": "QQH",
+   "name": "齊齊哈爾",
+   "prod": 2,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 47.34,
+   "lon": 123.99,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-014"
+   ]
+  },
+  {
+   "id": "HRB",
+   "name": "哈爾濱",
+   "prod": 2,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 45.76,
+   "lon": 126.62,
+   "source_ids": [
+    "S-MAP-030"
+   ]
+  },
+  {
+   "id": "HLN",
+   "name": "呼蘭",
+   "prod": 2,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 45.98,
+   "lon": 126.6,
+   "source_ids": [
+    "S-MAP-031"
+   ]
+  },
+  {
+   "id": "YMP",
+   "name": "一面坡",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 45.07,
+   "lon": 128.05,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-002"
+   ]
+  },
+  {
+   "id": "MDJ",
+   "name": "牡丹江",
+   "prod": 0,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 44.59,
+   "lon": 129.61,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-002"
+   ]
+  },
+  {
+   "id": "NGT",
+   "name": "寧古塔",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 44.34,
+   "lon": 129.47,
+   "source_ids": [
+    "S-MAP-031"
+   ]
+  },
+  {
+   "id": "SFH",
+   "name": "綏芬河",
+   "prod": 0,
+   "kinds": [
+    "border"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 44.4,
+   "lon": 131.13,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-002"
+   ]
+  },
+  {
+   "id": "NKK",
+   "name": "雙城子",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "russia",
+   "frozenH1": false,
+   "lat": 43.8,
+   "lon": 131.97,
+   "source_ids": [
+    "S-MAP-030"
+   ]
+  },
+  {
+   "id": "VLA",
+   "name": "海參崴",
+   "prod": 2,
+   "kinds": [
+    "port"
+   ],
+   "port": 4,
+   "sovereign": "russia",
+   "frozenH1": false,
+   "lat": 43.11,
+   "lon": 131.88,
+   "source_ids": [
+    "S-MAP-031"
+   ]
+  },
+  {
+   "id": "AGN",
+   "name": "璦琿",
+   "prod": 1,
+   "kinds": [
+    "border"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 49.97,
+   "lon": 127.48,
+   "source_ids": [
+    "S-MAP-031"
+   ]
+  },
+  {
+   "id": "CCH",
+   "name": "長春（寬城子）",
+   "prod": 3,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 43.91,
+   "lon": 125.32,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-035"
+   ]
+  },
+  {
+   "id": "GZL",
+   "name": "公主嶺",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 43.51,
+   "lon": 124.81,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-037"
+   ]
+  },
+  {
+   "id": "SPG",
+   "name": "四平街",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 43.17,
+   "lon": 124.37,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "ZJT",
+   "name": "鄭家屯",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 43.49,
+   "lon": 123.51,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-012"
+   ]
+  },
+  {
+   "id": "TAN",
+   "name": "洮南",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 45.34,
+   "lon": 122.8,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-012"
+   ]
+  },
+  {
+   "id": "TLG",
+   "name": "鐵嶺",
+   "prod": 2,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 42.29,
+   "lon": 123.84,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-037"
+   ]
+  },
+  {
+   "id": "FKM",
+   "name": "法庫門",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 42.5,
+   "lon": 123.4,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-027"
+   ]
+  },
+  {
+   "id": "XMN",
+   "name": "新民屯",
+   "prod": 2,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 42.0,
+   "lon": 122.81,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-037"
+   ]
+  },
+  {
+   "id": "MUK",
+   "name": "奉天",
+   "prod": 4,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 41.79,
+   "lon": 123.39,
+   "source_ids": [
+    "S-MAP-030"
+   ]
+  },
+  {
+   "id": "SJT",
+   "name": "蘇家屯",
+   "prod": 0,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 41.66,
+   "lon": 123.36,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "FSN",
+   "name": "撫順",
+   "prod": 2,
+   "kinds": [
+    "mine"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 41.89,
+   "lon": 123.91,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-004"
+   ]
+  },
+  {
+   "id": "BXH",
+   "name": "本溪湖",
+   "prod": 1,
+   "kinds": [
+    "mine"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 41.33,
+   "lon": 123.78,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-006"
+   ]
+  },
+  {
+   "id": "FHC",
+   "name": "鳳凰城",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 40.45,
+   "lon": 124.07,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-006"
+   ]
+  },
+  {
+   "id": "ADG",
+   "name": "安東",
+   "prod": 1,
+   "kinds": [
+    "border"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 40.12,
+   "lon": 124.38,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-006"
+   ]
+  },
+  {
+   "id": "LYG",
+   "name": "遼陽",
+   "prod": 2,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 41.28,
+   "lon": 123.16,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "YTI",
+   "name": "煙台",
+   "prod": 1,
+   "kinds": [
+    "mine"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 41.43,
+   "lon": 123.33,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "HCG",
+   "name": "海城",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 40.85,
+   "lon": 122.74,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "DSQ",
+   "name": "大石橋",
+   "prod": 0,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 40.64,
+   "lon": 122.5,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "YKO",
+   "name": "營口（牛莊）",
+   "prod": 3,
+   "kinds": [
+    "port"
+   ],
+   "port": 4,
+   "sovereign": "qing",
+   "frozenH1": true,
+   "lat": 40.67,
+   "lon": 122.24,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-009",
+    "S-MAP-008"
+   ]
+  },
+  {
+   "id": "GBZ",
+   "name": "溝幫子",
+   "prod": 0,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 41.36,
+   "lon": 121.77,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-008"
+   ]
+  },
+  {
+   "id": "DHS",
+   "name": "大虎山（打虎山）",
+   "prod": 0,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 41.61,
+   "lon": 122.13,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-021"
+   ]
+  },
+  {
+   "id": "JZH",
+   "name": "錦州（錦縣）",
+   "prod": 2,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 41.12,
+   "lon": 121.13,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-007"
+   ]
+  },
+  {
+   "id": "SHG",
+   "name": "山海關",
+   "prod": 3,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 40.0,
+   "lon": 119.76,
+   "source_ids": [
+    "S-MAP-030"
+   ]
+  },
+  {
+   "id": "WFD",
+   "name": "瓦房店",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 39.63,
+   "lon": 122.0,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "JZL",
+   "name": "金州",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 39.09,
+   "lon": 121.72,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "NGL",
+   "name": "南關嶺",
+   "prod": 0,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 39.03,
+   "lon": 121.58,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "DAL",
+   "name": "大連（達里尼）",
+   "prod": 2,
+   "kinds": [
+    "port"
+   ],
+   "port": 2,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 38.93,
+   "lon": 121.62,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "PTA",
+   "name": "旅順",
+   "prod": 1,
+   "kinds": [
+    "port"
+   ],
+   "port": 3,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 38.81,
+   "lon": 121.26,
+   "source_ids": [
+    "S-MAP-031",
+    "S-MAP-010"
+   ]
+  },
+  {
+   "id": "JIL",
+   "name": "吉林",
+   "prod": 2,
+   "kinds": [
+    "city",
+    "mine"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 43.86,
+   "lon": 126.57,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-011"
+   ]
+  },
+  {
+   "id": "DHU",
+   "name": "敦化",
+   "prod": 0,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false,
+   "lat": 43.38,
+   "lon": 128.24,
+   "source_ids": [
+    "S-MAP-030",
+    "S-MAP-011"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "MZL-HLR",
+   "a": "MZL",
+   "b": "HLR",
+   "len": 2,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 186,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-001",
+    "S-MAP-023"
+   ]
+  },
+  {
+   "id": "HLR-BKT",
+   "a": "HLR",
+   "b": "BKT",
+   "len": 3,
+   "terrain": "mount",
+   "sovereign": "qing",
+   "km": 210,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-001"
+   ]
+  },
+  {
+   "id": "BKT-AAX",
+   "a": "BKT",
+   "b": "AAX",
+   "len": 3,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "km": 269,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-001"
+   ]
+  },
+  {
+   "id": "AAX-HRB",
+   "a": "AAX",
+   "b": "HRB",
+   "len": 3,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 270,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-001",
+    "S-MAP-024"
+   ]
+  },
+  {
+   "id": "AAX-QQH",
+   "a": "AAX",
+   "b": "QQH",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 26,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-014",
+    "S-MAP-016"
+   ]
+  },
+  {
+   "id": "HRB-YMP",
+   "a": "HRB",
+   "b": "YMP",
+   "len": 2,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "km": 161,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-002"
+   ]
+  },
+  {
+   "id": "YMP-MDJ",
+   "a": "YMP",
+   "b": "MDJ",
+   "len": 2,
+   "terrain": "mount",
+   "sovereign": "qing",
+   "km": 194,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-002"
+   ]
+  },
+  {
+   "id": "MDJ-SFH",
+   "a": "MDJ",
+   "b": "SFH",
+   "len": 2,
+   "terrain": "mount",
+   "sovereign": "qing",
+   "km": 193,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-002"
+   ]
+  },
+  {
+   "id": "SFH-NKK",
+   "a": "SFH",
+   "b": "NKK",
+   "len": 2,
+   "terrain": "hill",
+   "sovereign": "russia",
+   "km": 118,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-002",
+    "S-MAP-017"
+   ]
+  },
+  {
+   "id": "NKK-VLA",
+   "a": "NKK",
+   "b": "VLA",
+   "len": 2,
+   "terrain": "hill",
+   "sovereign": "russia",
+   "km": 112,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-017"
+   ]
+  },
+  {
+   "id": "HRB-CCH",
+   "a": "HRB",
+   "b": "CCH",
+   "len": 3,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 242,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-005",
+    "S-MAP-018",
+    "S-MAP-019"
+   ]
+  },
+  {
+   "id": "CCH-GZL",
+   "a": "CCH",
+   "b": "GZL",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 61,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003",
+    "S-MAP-019"
+   ]
+  },
+  {
+   "id": "GZL-SPG",
+   "a": "GZL",
+   "b": "SPG",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 53,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003",
+    "S-MAP-019"
+   ]
+  },
+  {
+   "id": "SPG-TLG",
+   "a": "SPG",
+   "b": "TLG",
+   "len": 2,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 118,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003",
+    "S-MAP-019"
+   ]
+  },
+  {
+   "id": "TLG-MUK",
+   "a": "TLG",
+   "b": "MUK",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 71,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "MUK-SJT",
+   "a": "MUK",
+   "b": "SJT",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 16,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003",
+    "S-MAP-006",
+    "S-MAP-020"
+   ]
+  },
+  {
+   "id": "SJT-YTI",
+   "a": "SJT",
+   "b": "YTI",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 26,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "YTI-LYG",
+   "a": "YTI",
+   "b": "LYG",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 22,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003"
+   ]
+  },
+  {
+   "id": "LYG-HCG",
+   "a": "LYG",
+   "b": "HCG",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 61,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003",
+    "S-MAP-020"
+   ]
+  },
+  {
+   "id": "HCG-DSQ",
+   "a": "HCG",
+   "b": "DSQ",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 32,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003",
+    "S-MAP-020"
+   ]
+  },
+  {
+   "id": "DSQ-YKO",
+   "a": "DSQ",
+   "b": "YKO",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 22,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-004",
+    "S-MAP-009",
+    "S-MAP-015"
+   ]
+  },
+  {
+   "id": "DSQ-WFD",
+   "a": "DSQ",
+   "b": "WFD",
+   "len": 2,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "km": 135,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003",
+    "S-MAP-020"
+   ]
+  },
+  {
+   "id": "WFD-JZL",
+   "a": "WFD",
+   "b": "JZL",
+   "len": 1,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "km": 72,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003",
+    "S-MAP-020"
+   ]
+  },
+  {
+   "id": "JZL-NGL",
+   "a": "JZL",
+   "b": "NGL",
+   "len": 1,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "km": 17,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003",
+    "S-MAP-020"
+   ]
+  },
+  {
+   "id": "NGL-DAL",
+   "a": "NGL",
+   "b": "DAL",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 16,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-003",
+    "S-MAP-020"
+   ]
+  },
+  {
+   "id": "NGL-PTA",
+   "a": "NGL",
+   "b": "PTA",
+   "len": 1,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "km": 50,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-004",
+    "S-MAP-010",
+    "S-MAP-015"
+   ]
+  },
+  {
+   "id": "SJT-FSN",
+   "a": "SJT",
+   "b": "FSN",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 53,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-004",
+    "S-MAP-015"
+   ]
+  },
+  {
+   "id": "SJT-BXH",
+   "a": "SJT",
+   "b": "BXH",
+   "len": 1,
+   "terrain": "mount",
+   "sovereign": "qing",
+   "km": 63,
+   "kmBasis": "sourced",
+   "history": "military",
+   "source_ids": [
+    "S-MAP-006"
+   ]
+  },
+  {
+   "id": "BXH-FHC",
+   "a": "BXH",
+   "b": "FHC",
+   "len": 2,
+   "terrain": "mount",
+   "sovereign": "qing",
+   "km": 138,
+   "kmBasis": "sourced",
+   "history": "military",
+   "source_ids": [
+    "S-MAP-006"
+   ]
+  },
+  {
+   "id": "FHC-ADG",
+   "a": "FHC",
+   "b": "ADG",
+   "len": 1,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "km": 53,
+   "kmBasis": "sourced",
+   "history": "military",
+   "source_ids": [
+    "S-MAP-006"
+   ]
+  },
+  {
+   "id": "SHG-JZH",
+   "a": "SHG",
+   "b": "JZH",
+   "len": 2,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 184,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-007",
+    "S-MAP-021"
+   ]
+  },
+  {
+   "id": "JZH-GBZ",
+   "a": "JZH",
+   "b": "GBZ",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 64,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-007"
+   ]
+  },
+  {
+   "id": "GBZ-DHS",
+   "a": "GBZ",
+   "b": "DHS",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 42,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-022"
+   ]
+  },
+  {
+   "id": "DHS-XMN",
+   "a": "DHS",
+   "b": "XMN",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 89,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-007"
+   ]
+  },
+  {
+   "id": "XMN-MUK",
+   "a": "XMN",
+   "b": "MUK",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 60,
+   "kmBasis": "sourced",
+   "history": "military",
+   "source_ids": [
+    "S-MAP-011"
+   ]
+  },
+  {
+   "id": "GBZ-YKO",
+   "a": "GBZ",
+   "b": "YKO",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 90,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-005",
+    "S-MAP-008",
+    "S-MAP-034"
+   ]
+  },
+  {
+   "id": "CCH-JIL",
+   "a": "CCH",
+   "b": "JIL",
+   "len": 2,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "km": 128,
+   "kmBasis": "sourced",
+   "history": "built",
+   "source_ids": [
+    "S-MAP-011",
+    "S-MAP-016"
+   ]
+  },
+  {
+   "id": "JIL-DHU",
+   "a": "JIL",
+   "b": "DHU",
+   "len": 3,
+   "terrain": "mount",
+   "sovereign": "qing",
+   "km": 210,
+   "kmBasis": "sourced",
+   "history": "proposed",
+   "source_ids": [
+    "S-MAP-011"
+   ]
+  },
+  {
+   "id": "DHU-NGT",
+   "a": "DHU",
+   "b": "NGT",
+   "len": 2,
+   "terrain": "mount",
+   "sovereign": "qing",
+   "km": 145,
+   "kmBasis": "estimate",
+   "history": "proposed",
+   "source_ids": []
+  },
+  {
+   "id": "NGT-MDJ",
+   "a": "NGT",
+   "b": "MDJ",
+   "len": 1,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "km": 30,
+   "kmBasis": "estimate",
+   "history": "proposed",
+   "source_ids": []
+  },
+  {
+   "id": "HRB-HLN",
+   "a": "HRB",
+   "b": "HLN",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 25,
+   "kmBasis": "estimate",
+   "history": "proposed",
+   "source_ids": []
+  },
+  {
+   "id": "SPG-ZJT",
+   "a": "SPG",
+   "b": "ZJT",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 88,
+   "kmBasis": "sourced",
+   "history": "proposed",
+   "source_ids": [
+    "S-MAP-012"
+   ]
+  },
+  {
+   "id": "ZJT-TAN",
+   "a": "ZJT",
+   "b": "TAN",
+   "len": 3,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 213,
+   "kmBasis": "estimate",
+   "history": "proposed",
+   "source_ids": []
+  },
+  {
+   "id": "TAN-QQH",
+   "a": "TAN",
+   "b": "QQH",
+   "len": 3,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 240,
+   "kmBasis": "estimate",
+   "history": "proposed",
+   "source_ids": []
+  },
+  {
+   "id": "TAN-AAX",
+   "a": "TAN",
+   "b": "AAX",
+   "len": 3,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 217,
+   "kmBasis": "estimate",
+   "history": "proposed",
+   "source_ids": []
+  },
+  {
+   "id": "JZH-TAN",
+   "a": "JZH",
+   "b": "TAN",
+   "len": 3,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "km": 488,
+   "kmBasis": "estimate",
+   "history": "proposed",
+   "source_ids": []
+  },
+  {
+   "id": "QQH-AGN",
+   "a": "QQH",
+   "b": "AGN",
+   "len": 3,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "km": 389,
+   "kmBasis": "estimate",
+   "history": "proposed",
+   "source_ids": []
+  },
+  {
+   "id": "XMN-FKM",
+   "a": "XMN",
+   "b": "FKM",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 74,
+   "kmBasis": "estimate",
+   "history": "proposed",
+   "source_ids": []
+  },
+  {
+   "id": "CCH-TAN",
+   "a": "CCH",
+   "b": "TAN",
+   "len": 3,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 255,
+   "kmBasis": "estimate",
+   "history": "proposed",
+   "source_ids": []
+  },
+  {
+   "id": "FKM-ZJT",
+   "a": "FKM",
+   "b": "ZJT",
+   "len": 2,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "km": 127,
+   "kmBasis": "game",
+   "history": "game",
+   "source_ids": []
+  }
+ ],
+ "built": [
+  {
+   "edge": "NKK-VLA",
+   "owner": "russia",
+   "gauge": 1524
+  }
+ ],
+ "factions": {
+  "russia": {
+   "treasury": 200,
+   "rev": 100,
+   "fixed": 50,
+   "stab": 70,
+   "cred": 60,
+   "troops": {
+    "VLA": 1
+   },
+   "reserve": 8,
+   "navy": 3,
+   "ship": 0,
+   "sov": null,
+   "unrest": null
+  },
+  "japan": {
+   "treasury": 150,
+   "rev": 90,
+   "fixed": 30,
+   "stab": 70,
+   "cred": 50,
+   "troops": {},
+   "reserve": 6,
+   "navy": 2,
+   "ship": 6,
+   "sov": null,
+   "unrest": null
+  },
+  "qing": {
+   "treasury": 40,
+   "rev": 70,
+   "fixed": 40,
+   "stab": null,
+   "cred": 50,
+   "troops": {
+    "MUK": 3
+   },
+   "reserve": 0,
+   "navy": 0,
+   "ship": 0,
+   "sov": 70,
+   "unrest": 30
+  }
+ },
+ "loans": [
+  {
+   "id": "L01",
+   "debtor": "qing",
+   "creditors": [
+    {
+     "party": "russia",
+     "share": 50
+    },
+    {
+     "party": "france",
+     "share": 50
+    }
+   ],
+   "P": 160,
+   "bal": 160,
+   "r": 1,
+   "n": 16,
+   "collateral": "customs",
+   "rights": [
+    "priority"
+   ],
+   "routeEdges": []
+  },
+  {
+   "id": "L02",
+   "debtor": "qing",
+   "creditors": [
+    {
+     "party": "britain",
+     "share": 50
+    },
+    {
+     "party": "germany",
+     "share": 50
+    }
+   ],
+   "P": 160,
+   "bal": 160,
+   "r": 1,
+   "n": 16,
+   "collateral": "salt",
+   "rights": [],
+   "routeEdges": []
+  }
+ ],
+ "events": [
+  {
+   "turn": 2,
+   "id": "russo-chinese-bank",
+   "name": "華俄道勝銀行",
+   "effects": [
+    {
+     "type": "halfUnrestConcession",
+     "faction": "russia"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "id": "baikal",
+   "name": "西伯利亞幹線抵貝加爾湖",
+   "effects": [
+    {
+     "type": "setSiberia",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "id": "jiaozhou",
+   "name": "德國占膠州灣",
+   "effects": [
+    {
+     "type": "freeUltimatum"
+    },
+    {
+     "type": "unrest",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "id": "leases",
+   "name": "租借港口",
+   "effects": [
+    {
+     "type": "leaseAllowed",
+     "faction": "russia",
+     "nodes": [
+      "PTA",
+      "DAL"
+     ]
+    },
+    {
+     "type": "npcOffer",
+     "lender": "britain",
+     "debtor": "qing",
+     "P": 100,
+     "grade": "B",
+     "n": 10
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "id": "reform",
+   "name": "政局變動",
+   "effects": [
+    {
+     "type": "reformChoice"
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "id": "boxers",
+   "name": "義和團",
+   "effects": [
+    {
+     "type": "unrest",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "turn": 30,
+   "id": "plague",
+   "name": "東北鼠疫",
+   "effects": [
+    {
+     "type": "unrest",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "turn": 32,
+   "id": "wuchang",
+   "name": "武昌起義",
+   "effects": [
+    {
+     "type": "unrest",
+     "value": 10
+    }
+   ]
+  }
+ ],
+ "scoring": {
+  "russia": {
+   "vla": 2,
+   "dal": 3,
+   "directCap": 38,
+   "edgePer": 2,
+   "edgeCap": 16
+  },
+  "japan": {
+   "corridors": [
+    {
+     "id": "cch-muk",
+     "name": "長春—奉天",
+     "edges": [
+      "CCH-GZL",
+      "GZL-SPG",
+      "SPG-TLG",
+      "TLG-MUK"
+     ],
+     "full": 30,
+     "consent": 15
+    },
+    {
+     "id": "muk-dsq",
+     "name": "奉天—大石橋",
+     "edges": [
+      "MUK-SJT",
+      "SJT-YTI",
+      "YTI-LYG",
+      "LYG-HCG",
+      "HCG-DSQ"
+     ],
+     "full": 30,
+     "consent": 15
+    },
+    {
+     "id": "dsq-dal",
+     "name": "大石橋—大連",
+     "edges": [
+      "DSQ-WFD",
+      "WFD-JZL",
+      "JZL-NGL",
+      "NGL-DAL"
+     ],
+     "full": 30,
+     "consent": 15
+    },
+    {
+     "id": "sjt-adg",
+     "name": "蘇家屯—安東",
+     "edges": [
+      "SJT-BXH",
+      "BXH-FHC",
+      "FHC-ADG"
+     ],
+     "full": 30,
+     "consent": 15
+    }
+   ],
+   "koreaPer2": 15,
+   "koreaCap": 30
+  },
+  "qing": {
+   "sovPct": 50,
+   "edgePer": 3,
+   "edgeCap": 27
+  }
+ },
+ "concessions": [
+  {
+   "holder": "russia",
+   "edges": [
+    "MZL-HLR",
+    "HLR-BKT",
+    "BKT-AAX",
+    "AAX-HRB",
+    "HRB-YMP",
+    "YMP-MDJ",
+    "MDJ-SFH"
+   ],
+   "zone": [
+    "police"
+   ],
+   "term": "long",
+   "redeemFrom": null
+  }
+ ],
+ "alliances": [
+  {
+   "parties": [
+    "russia",
+    "qing"
+   ],
+   "secret": true
+  }
+ ]
+}

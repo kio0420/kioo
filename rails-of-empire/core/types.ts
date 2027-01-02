@@ -23,6 +23,8 @@ export interface NodeDef {
   port: number;
   sovereign: Party;
   frozenH1: boolean;
+  lat?: number;
+  lon?: number;
 }
 
 export interface EdgeDef {
@@ -33,6 +35,9 @@ export interface EdgeDef {
   terrain: Terrain;
   sovereign: Party;
   source_ids: string[];
+  km?: number | null;
+  kmBasis?: 'sourced' | 'estimate' | 'game';
+  history?: string;
 }
 
 export interface FactionStart {
@@ -81,6 +86,13 @@ export interface EventDef {
   effects: EventEffect[];
 }
 
+/** 計分參數（§11.2）。沒寫時用教學地圖的預設值。 */
+export interface ScoringDef {
+  russia: { vla: number; dal: number; directCap: number; edgePer: number; edgeCap: number };
+  japan: { corridors: { id: string; name: string; edges: string[]; full: number; consent: number }[]; koreaPer2: number; koreaCap: number };
+  qing: { sovPct: number; edgePer: number; edgeCap: number };
+}
+
 export interface Scenario {
   id: string;
   name: string;
@@ -96,6 +108,11 @@ export interface Scenario {
   factions: Record<Faction, FactionStart>;
   loans: LoanStart[];
   events: EventDef[];
+  scoring?: ScoringDef;
+  /** 開局已成立的路權（例如 1896 年的中東鐵路合同）。主權損失已反映在起始主權。 */
+  concessions?: { holder: Faction; edges: string[]; zone: ZoneRight[]; term: Term; redeemFrom: number | null }[];
+  /** 開局已成立的同盟（例如 1896 年的中俄密約）。 */
+  alliances?: { parties: [Faction, Faction]; secret: boolean }[];
 }
 
 export type Grade = 'A' | 'B' | 'C' | 'D';
@@ -327,6 +344,8 @@ export interface TurnFlags {
   lease: { faction: Faction; nodes: string[] } | null;
   reformChoice: boolean;
   rejected: Partial<Record<Faction, Proposal>>; // 本回合被拒絕、可以發最後通牒的提案
+  refused: Partial<Record<Faction, string[]>>; // 本回合被拒絕過的路段，不能再要求（H1）
+  reclaimTried: string[]; // 本回合交涉收回被拒過的路權（H3）
   pools: Record<Npc, number>;
 }
 
@@ -366,4 +385,5 @@ export interface State {
   pendingWork?: { f: Faction; edge: string; gauge: Gauge; cost: number; dur: number; proc: string | null; queued: boolean };
   log: string[];
   nextId: number;
+  truceUntil?: number; // H6：和約後到這個回合（含）之前不能再宣戰
 }
