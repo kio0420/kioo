@@ -1,0 +1,26 @@
+{
+  "id": "EV036",
+  "title": "夜間照明會影響螢火蟲棲地",
+  "when": {
+    "phase": "eia"
+  },
+  "weight": 1,
+  "choices": [
+    {
+      "text": "改用低色溫照明並設緩衝帶",
+      "effects": {
+        "cost_pct": 1,
+        "stance.env": 15
+      }
+    },
+    {
+      "text": "照一般標準",
+      "effects": {
+        "stance.env": -10,
+        "budget": 0.05
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

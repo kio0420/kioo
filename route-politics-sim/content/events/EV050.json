@@ -1,0 +1,28 @@
+{
+  "id": "EV050",
+  "title": "徵收戶提起行政訴訟",
+  "when": {
+    "phase": "acquire",
+    "k": 1
+  },
+  "weight": 3,
+  "choices": [
+    {
+      "text": "和解，提高補償",
+      "effects": {
+        "budget": -0.5,
+        "risk.lawsuit": -0.1
+      }
+    },
+    {
+      "text": "應訴到底",
+      "effects": {
+        "risk.lawsuit": 0.1,
+        "stance.expropriated": -15,
+        "budget": 0.1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

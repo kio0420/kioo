@@ -1,0 +1,26 @@
+{
+  "id": "EV065",
+  "title": "包商被爆出借牌",
+  "when": {
+    "phase": "build"
+  },
+  "weight": 1,
+  "choices": [
+    {
+      "text": "終止合約重新招標",
+      "effects": {
+        "delay_q": 2,
+        "trust": 3
+      }
+    },
+    {
+      "text": "要求換人繼續施工",
+      "effects": {
+        "trust": -4,
+        "delay_q": -1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

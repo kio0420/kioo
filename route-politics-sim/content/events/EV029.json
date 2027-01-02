@@ -1,0 +1,35 @@
+{
+  "id": "EV029",
+  "title": "候鳥保護區在站址附近",
+  "when": {
+    "phase": "eia"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "站址往東移 800 公尺",
+      "effects": {
+        "cost_pct": 4,
+        "stance.env": 20
+      }
+    },
+    {
+      "text": "提出生態補償方案",
+      "effects": {
+        "budget": -0.3,
+        "stance.env": 5,
+        "delay_q": 1
+      }
+    },
+    {
+      "text": "堅持原站址",
+      "effects": {
+        "stance.env": -25,
+        "risk.lawsuit": 0.1,
+        "delay_q": -1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

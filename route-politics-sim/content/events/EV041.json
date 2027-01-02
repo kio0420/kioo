@@ -1,0 +1,27 @@
+{
+  "id": "EV041",
+  "title": "營運公司要求新站營運虧損由政府補貼",
+  "when": {
+    "phase": "approve"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "簽訂補貼協議",
+      "effects": {
+        "budget": -1.0,
+        "stance.commuter": 10
+      }
+    },
+    {
+      "text": "不補貼，改減少停靠班次",
+      "effects": {
+        "stance.commuter": -10,
+        "support": -1,
+        "budget": 0.2
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

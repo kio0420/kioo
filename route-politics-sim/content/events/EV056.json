@@ -1,0 +1,27 @@
+{
+  "id": "EV056",
+  "title": "工安意外，工人受傷",
+  "when": {
+    "phase": "build"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "停工全面檢查",
+      "effects": {
+        "delay_q": 1,
+        "trust": 2
+      }
+    },
+    {
+      "text": "局部停工",
+      "effects": {
+        "trust": -3,
+        "risk.lawsuit": 0.05,
+        "delay_q": -1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

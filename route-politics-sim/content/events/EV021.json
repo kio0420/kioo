@@ -1,0 +1,27 @@
+{
+  "id": "EV021",
+  "title": "縣議會要求站區加蓋大型會展中心",
+  "when": {
+    "phase": "plan"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "答應納入站區計畫",
+      "effects": {
+        "cost_pct": 5,
+        "stance.rep": 15,
+        "support": 1
+      }
+    },
+    {
+      "text": "說明會展中心不在本案範圍",
+      "effects": {
+        "stance.rep": -15,
+        "stance.finance": 10
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "EV035",
+  "title": "專家建議加做地質鑽探",
+  "when": {
+    "phase": "eia"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "加做鑽探",
+      "effects": {
+        "budget": -0.2,
+        "risk.settlement": -0.05,
+        "delay_q": 1
+      }
+    },
+    {
+      "text": "維持原設計",
+      "effects": {
+        "risk.settlement": 0.05,
+        "budget": 0.1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

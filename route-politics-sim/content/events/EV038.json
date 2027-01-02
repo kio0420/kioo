@@ -1,0 +1,36 @@
+{
+  "id": "EV038",
+  "title": "預算吃緊，財政機關建議緩建",
+  "when": {
+    "phase": "approve"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "同意延後一年",
+      "effects": {
+        "delay_q": 4,
+        "stance.finance": 20,
+        "support": -2
+      }
+    },
+    {
+      "text": "刪減站區附屬設施保住時程",
+      "effects": {
+        "cost_pct": -5,
+        "stance.mayor": -15
+      }
+    },
+    {
+      "text": "堅持照原計畫",
+      "effects": {
+        "stance.finance": -20,
+        "support": 1
+      }
+    }
+  ],
+  "inspired_by": [
+    "S-024"
+  ],
+  "fictional": false
+}

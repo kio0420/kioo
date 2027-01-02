@@ -1,0 +1,26 @@
+{
+  "id": "EV070",
+  "title": "營運公司要求延後開站以訓練人員",
+  "when": {
+    "phase": "trial"
+  },
+  "weight": 1,
+  "choices": [
+    {
+      "text": "同意延一季",
+      "effects": {
+        "delay_q": 1,
+        "stance.commuter": 5
+      }
+    },
+    {
+      "text": "要求照原定日期",
+      "effects": {
+        "trust": -2,
+        "delay_q": -1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

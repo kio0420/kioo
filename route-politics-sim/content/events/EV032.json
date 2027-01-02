@@ -1,0 +1,27 @@
+{
+  "id": "EV032",
+  "title": "灌溉水圳會被站區切斷",
+  "when": {
+    "phase": "eia"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "改設箱涵維持水路",
+      "effects": {
+        "cost_pct": 2,
+        "support": 1
+      }
+    },
+    {
+      "text": "廢除水圳，補償農民",
+      "effects": {
+        "budget": -0.3,
+        "stance.expropriated": -10,
+        "delay_q": -1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

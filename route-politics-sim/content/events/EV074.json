@@ -1,0 +1,28 @@
+{
+  "id": "EV074",
+  "title": "房價上漲，年輕人說買不起站區房子",
+  "when": {
+    "phase": "open"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "推出站區社宅",
+      "effects": {
+        "budget": -0.5,
+        "support": 2
+      }
+    },
+    {
+      "text": "說明房價上漲代表發展",
+      "effects": {
+        "stance.landowner": 10,
+        "support": -2
+      }
+    }
+  ],
+  "inspired_by": [
+    "S-030"
+  ],
+  "fictional": false
+}

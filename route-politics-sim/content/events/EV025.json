@@ -1,0 +1,26 @@
+{
+  "id": "EV025",
+  "title": "青年團體要求站區保留平價住宅",
+  "when": {
+    "phase": "plan"
+  },
+  "weight": 1,
+  "choices": [
+    {
+      "text": "劃出一成土地做社會住宅",
+      "effects": {
+        "stance.landowner": -15,
+        "support": 2
+      }
+    },
+    {
+      "text": "交給市場決定",
+      "effects": {
+        "stance.landowner": 10,
+        "trust": -2
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

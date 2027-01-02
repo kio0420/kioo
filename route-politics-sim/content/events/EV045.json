@@ -1,0 +1,26 @@
+{
+  "id": "EV045",
+  "title": "審議委員會要求分期興建",
+  "when": {
+    "phase": "approve"
+  },
+  "weight": 1,
+  "choices": [
+    {
+      "text": "先蓋簡易站體",
+      "effects": {
+        "cost_pct": -8,
+        "support": -2
+      }
+    },
+    {
+      "text": "一次蓋完",
+      "effects": {
+        "stance.finance": -10,
+        "support": 1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

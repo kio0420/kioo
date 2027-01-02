@@ -11,7 +11,7 @@ import { loadContent } from '../tools/load.ts';
 
 const base = loadContent();
 /** 關掉所有亂數影響（不卡住、不抽事件、背景不漂移）的版本，方便算準確的數字。 */
-const calm: Content = { ...base, params: { ...base.params, stall_base: 0, event_rate: 0, bg_sigma: 0, protest_10: 0, protest_12: 0, protest_14: 0, lawsuit_risk: 0, bias_noise: 0 } };
+const calm: Content = { ...base, params: { ...base.params, stall_base: 0, event_chance: 0, bg_sigma: 0, protest_10: 0, protest_12: 0, protest_14: 0, lawsuit_risk: 0, bias_noise: 0 } };
 const run = (c: Content, plan: Record<number, Decision[]>, turns: number, seed = 't') => {
   let s = newGame(c, seed);
   for (let t = 1; t <= turns; t++) s = step(s, c, plan[t] ?? []);
@@ -175,10 +175,10 @@ test('結算：設站的運輸成績有新旅客也有過路損失；不設站�
   assert.ok(cheap.fairness.mean_access > sc.fairness.mean_access);
 });
 
-test('T13：20 個事件都會在某些局面出現，每個選項都能套用', () => {
-  assert.equal(base.events.length, 20);
+test('T13、T15：80 個事件都會在某些局面出現，每個選項都能套用', () => {
+  assert.equal(base.events.length, 80);
   const seen = new Set<string>();
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 200; i++) {
     for (const bot of [BOTS['最大運量'], BOTS['討好地方'], BOTS['隨機']]) {
       const { state } = playBot(base, `ev${i}`, bot, newGame, step);
       for (const l of state.log) { const m = /^事件：(.+?)（/.exec(l.text); if (m) seen.add(m[1]); }
@@ -197,4 +197,10 @@ test('T13：20 個事件都會在某些局面出現，每個選項都能套用',
       assert.ok(s.trust >= 0 && s.trust <= 100 && Number.isFinite(s.budget));
     });
   }
+});
+
+test('T18：沒有一種機器策略在四面都最好（每種 60 局）', async () => {
+  const { run, bestOf } = await import('../tools/balance.ts');
+  const best = Object.values(bestOf(run(base, 60)));
+  assert.ok(new Set(best).size > 1, `四面都是 ${best[0]}`);
 });

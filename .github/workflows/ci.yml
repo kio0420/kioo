@@ -59,11 +59,12 @@ jobs:
         run: |
           npx tsc -p eastern-front-eve/tsconfig.json
           node --test eastern-front-eve/tests/*.test.ts
-      - name: 路線政治模擬器 core type check and tests (same seed, same game), calibration doc is reproducible
+      - name: 路線政治模擬器 core type check and tests (same seed, same game), calibration and balance docs are reproducible
         run: |
           npx tsc -p route-politics-sim/tsconfig.json
           node --test route-politics-sim/tests/*.test.ts
           node route-politics-sim/tools/calibrate.ts --check
+          node route-politics-sim/tools/balance.ts --check
       - name: Build
         run: npm run build
       - name: 組閣拼圖 core type check and tests
@@ -132,6 +133,7 @@ jobs:
           node route-politics-sim/tools/validate.mjs
           node --test route-politics-sim/tests/*.test.mjs
           node route-politics-sim/tools/build-map.mjs --check
+          node route-politics-sim/tools/lint-text.mjs
       - name: 組閣拼圖 snapshots (seat totals, dates, sources) and their tests
         run: |
           node coalition-puzzle/tools/validate.mjs

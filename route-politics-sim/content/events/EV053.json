@@ -1,0 +1,27 @@
+{
+  "id": "EV053",
+  "title": "高價收購被批評圖利地主",
+  "when": {
+    "phase": "acquire",
+    "k": 1.4
+  },
+  "weight": 3,
+  "choices": [
+    {
+      "text": "公開估價報告",
+      "effects": {
+        "trust": 2,
+        "stance.landowner": -10
+      }
+    },
+    {
+      "text": "降回 1.2 倍",
+      "effects": {
+        "budget": 0.3,
+        "stance.expropriated": -20
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

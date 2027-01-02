@@ -1,0 +1,26 @@
+{
+  "id": "EV043",
+  "title": "國際顧問提出第二意見，運量要打七折",
+  "when": {
+    "phase": "approve"
+  },
+  "weight": 1,
+  "choices": [
+    {
+      "text": "公開兩份報告",
+      "effects": {
+        "trust": 4,
+        "support": -2
+      }
+    },
+    {
+      "text": "內部參考不公開",
+      "effects": {
+        "trust": -3,
+        "support": 1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

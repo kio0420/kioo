@@ -1,0 +1,27 @@
+{
+  "id": "EV047",
+  "title": "宗祠在徵收範圍內",
+  "when": {
+    "phase": "acquire"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "修改範圍保留宗祠",
+      "effects": {
+        "cost_pct": 2,
+        "support": 2
+      }
+    },
+    {
+      "text": "協調遷建",
+      "effects": {
+        "delay_q": 1,
+        "stance.expropriated": -10,
+        "budget": 0.1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

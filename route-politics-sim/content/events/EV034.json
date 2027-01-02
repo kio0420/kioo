@@ -1,0 +1,30 @@
+{
+  "id": "EV034",
+  "title": "環評會議遭抗議人士佔據",
+  "when": {
+    "phase": "eia",
+    "trust": {
+      "lte": 55
+    }
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "延期另開",
+      "effects": {
+        "delay_q": 1,
+        "stance.env": 10
+      }
+    },
+    {
+      "text": "請警方維持秩序後照開",
+      "effects": {
+        "stance.env": -20,
+        "trust": -2,
+        "delay_q": -1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

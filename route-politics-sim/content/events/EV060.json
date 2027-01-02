@@ -1,0 +1,28 @@
+{
+  "id": "EV060",
+  "title": "聯外道路拓寬卡在土地取得",
+  "when": {
+    "phase": "build"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "另外編預算徵收",
+      "effects": {
+        "budget": -0.6,
+        "support": 1
+      }
+    },
+    {
+      "text": "先用既有道路",
+      "effects": {
+        "stance.commuter": -10,
+        "budget": 0.2
+      }
+    }
+  ],
+  "inspired_by": [
+    "S-010"
+  ],
+  "fictional": false
+}

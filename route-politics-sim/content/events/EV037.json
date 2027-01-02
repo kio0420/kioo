@@ -1,0 +1,27 @@
+{
+  "id": "EV037",
+  "title": "環評有條件通過，要求設置監督委員會",
+  "when": {
+    "phase": "eia"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "接受，委員含居民代表",
+      "effects": {
+        "trust": 3,
+        "delay_q": 1
+      }
+    },
+    {
+      "text": "提行政救濟爭取無條件通過",
+      "effects": {
+        "trust": -3,
+        "risk.lawsuit": 0.05,
+        "stance.landowner": 10
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

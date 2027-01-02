@@ -1,0 +1,26 @@
+{
+  "id": "EV039",
+  "title": "民意代表要求加碼地方回饋金",
+  "when": {
+    "phase": "approve"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "答應每年回饋",
+      "effects": {
+        "budget": -0.5,
+        "stance.rep": 20
+      }
+    },
+    {
+      "text": "拒絕",
+      "effects": {
+        "stance.rep": -20,
+        "stance.finance": 5
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

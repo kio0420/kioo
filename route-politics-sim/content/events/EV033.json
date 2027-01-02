@@ -1,0 +1,26 @@
+{
+  "id": "EV033",
+  "title": "環保團體要求公開顧問原始資料",
+  "when": {
+    "phase": "eia"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "全部公開",
+      "effects": {
+        "trust": 3,
+        "stance.landowner": -10
+      }
+    },
+    {
+      "text": "以營業秘密為由只公開摘要",
+      "effects": {
+        "trust": -3,
+        "stance.landowner": 5
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

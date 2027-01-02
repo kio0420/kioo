@@ -1,0 +1,26 @@
+{
+  "id": "EV042",
+  "title": "中央要求地方政府承諾站區開發收入",
+  "when": {
+    "phase": "approve"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "要求縣府簽保證",
+      "effects": {
+        "stance.mayor": -15,
+        "stance.finance": 15
+      }
+    },
+    {
+      "text": "由中央自行承擔風險",
+      "effects": {
+        "stance.finance": -15,
+        "stance.mayor": 10
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

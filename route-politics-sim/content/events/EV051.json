@@ -1,0 +1,26 @@
+{
+  "id": "EV051",
+  "title": "佃農沒有拿到補償",
+  "when": {
+    "phase": "acquire"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "另訂佃農救濟金",
+      "effects": {
+        "budget": -0.2,
+        "support": 2
+      }
+    },
+    {
+      "text": "依法只補償地主",
+      "effects": {
+        "support": -2,
+        "stance.landowner": 5
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

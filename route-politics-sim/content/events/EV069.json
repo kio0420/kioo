@@ -1,0 +1,26 @@
+{
+  "id": "EV069",
+  "title": "站前停車場太小",
+  "when": {
+    "phase": "trial"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "臨時租地擴建",
+      "effects": {
+        "budget": -0.2,
+        "stance.commuter": 10
+      }
+    },
+    {
+      "text": "鼓勵轉乘公車",
+      "effects": {
+        "stance.commuter": -10,
+        "stance.env": 10
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}
