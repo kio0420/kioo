@@ -1,0 +1,62 @@
+[
+  {
+    "id": "base_quality",
+    "zh": "基礎畫質",
+    "description": "壓掉低解析、模糊與壓縮瑕疵",
+    "tokens": [
+      "lowres",
+      "worst quality",
+      "low quality",
+      "blurry",
+      "jpeg artifacts",
+      "noise",
+      "pixelated"
+    ]
+  },
+  {
+    "id": "anatomy_fix",
+    "zh": "人體結構修正",
+    "description": "手指、四肢與比例錯誤",
+    "tokens": [
+      "bad anatomy",
+      "bad hands",
+      "extra fingers",
+      "missing fingers",
+      "fused fingers",
+      "extra limbs",
+      "deformed",
+      "disfigured",
+      "long neck"
+    ]
+  },
+  {
+    "id": "anti_plastic",
+    "zh": "去塑膠感",
+    "description": "避免過度磨皮、蠟像或 CG 感",
+    "tokens": [
+      "plastic skin",
+      "waxy skin",
+      "airbrushed",
+      "overly smooth skin",
+      "doll-like",
+      "cgi",
+      "oversaturated"
+    ]
+  },
+  {
+    "id": "framing_clean",
+    "zh": "畫面乾淨",
+    "description": "去掉文字、浮水印、邊框與裁切",
+    "tokens": [
+      "text",
+      "watermark",
+      "signature",
+      "logo",
+      "username",
+      "frame",
+      "border",
+      "cropped",
+      "out of frame"
+    ]
+  }
+]

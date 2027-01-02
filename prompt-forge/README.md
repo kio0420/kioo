@@ -2,7 +2,7 @@
 
 純靜態的繪圖 Prompt 工作台（中英詞庫組裝、權重、互斥防呆、多模型語法）。規格見專案的 SPEC（T01–T06）。
 
-目前進度：T02（批次匯入與範本匯出引擎）。還沒有介面、不發布、不在網站首頁。
+目前進度：T03（內建詞庫與預設資料）。還沒有介面、不發布、不在網站首頁。
 
 ```bash
 npm ci --ignore-scripts
@@ -19,5 +19,7 @@ npm run build   # tsc + vite build，輸出 dist/（base: './'）
 - `src/engine/batchImporter.ts`：TXT（`[分類]` 區塊、`|` 或 Tab 分欄、註解）、RFC 4180 CSV／TSV、貼上 Excel 自動判斷、JSON 備份；中英表頭寬鬆對照、中文分類名正規化、重複偵測，`planImport` 決定略過或覆蓋
 - `src/engine/xlsxReader.ts`：用 JSZip 讀 .xlsx 第一個工作表的儲存格文字，再走和 CSV 同一套表頭對照（不用 SheetJS）
 - `src/engine/templateExporter.ts`：UTF-8 BOM 的 CSV 範本、TXT 範本、自訂詞庫匯出 CSV／JSON（CSV 儲存格開頭是 `= + - @` 時加單引號，避免 Excel 當公式執行，匯入時拿掉）
+
+- `src/data/`：9 大分類、163 筆中英詞條（含互斥群組與單邊宣告的衝突）、4 組負向模組包、5 組模型設定、5 組風格範本；`index.ts` 轉成正式型別，內容由 `tests/dataIntegrity.test.ts` 檢查（零重複 ID、零無效分類、零斷鏈，範本內詞條不互斥）
 
 `engine/` 不引入 React 或 DOM。

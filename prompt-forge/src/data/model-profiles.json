@@ -1,0 +1,227 @@
+[
+  {
+    "id": "sdxl",
+    "name": "Stable Diffusion XL",
+    "badge": "Tag",
+    "syntaxMode": "tag_comma",
+    "weightSyntax": "a1111_paren",
+    "supportsNegative": true,
+    "qualityPosition": "prefix",
+    "defaultNegativePresetIds": [
+      "base_quality",
+      "anatomy_fix"
+    ],
+    "recommendedParams": {
+      "cfg": "5.0–7.0",
+      "steps": "30–40",
+      "sampler": "DPM++ 2M Karras",
+      "aspectRatios": [
+        {
+          "label": "方形",
+          "resolution": "1024x1024",
+          "mjRatio": "1:1"
+        },
+        {
+          "label": "直式人像",
+          "resolution": "832x1216",
+          "mjRatio": "2:3"
+        },
+        {
+          "label": "橫式",
+          "resolution": "1216x832",
+          "mjRatio": "3:2"
+        },
+        {
+          "label": "寬螢幕",
+          "resolution": "1344x768",
+          "mjRatio": "16:9"
+        },
+        {
+          "label": "手機直式",
+          "resolution": "768x1344",
+          "mjRatio": "9:16"
+        }
+      ],
+      "note": "權重用 (詞:1.2) 語法；解析度照 SDXL 約 100 萬像素的比例。"
+    }
+  },
+  {
+    "id": "playground_v25",
+    "name": "Playground v2.5",
+    "badge": "Tag",
+    "syntaxMode": "tag_comma",
+    "weightSyntax": "a1111_paren",
+    "supportsNegative": true,
+    "qualityPosition": "omit",
+    "defaultNegativePresetIds": [
+      "base_quality"
+    ],
+    "recommendedParams": {
+      "cfg": "3.0",
+      "steps": "25–50",
+      "sampler": "DPM++ 2M（EDM）",
+      "aspectRatios": [
+        {
+          "label": "方形",
+          "resolution": "1024x1024",
+          "mjRatio": "1:1"
+        },
+        {
+          "label": "直式人像",
+          "resolution": "832x1216",
+          "mjRatio": "2:3"
+        },
+        {
+          "label": "橫式",
+          "resolution": "1216x832",
+          "mjRatio": "3:2"
+        },
+        {
+          "label": "寬螢幕",
+          "resolution": "1344x768",
+          "mjRatio": "16:9"
+        },
+        {
+          "label": "手機直式",
+          "resolution": "768x1344",
+          "mjRatio": "9:16"
+        }
+      ],
+      "note": "CFG 建議 3.0，太高容易過曝；不太需要 masterpiece 類畫質詞，所以不輸出。"
+    }
+  },
+  {
+    "id": "flux_natural",
+    "name": "FLUX.1",
+    "badge": "自然語句",
+    "syntaxMode": "natural_sentence",
+    "weightSyntax": "natural_adverb",
+    "supportsNegative": false,
+    "qualityPosition": "suffix",
+    "defaultNegativePresetIds": [],
+    "recommendedParams": {
+      "cfg": "Guidance 3.5（CFG 1.0）",
+      "steps": "20–30",
+      "sampler": "Euler",
+      "aspectRatios": [
+        {
+          "label": "方形",
+          "resolution": "1024x1024",
+          "mjRatio": "1:1"
+        },
+        {
+          "label": "直式人像",
+          "resolution": "832x1216",
+          "mjRatio": "2:3"
+        },
+        {
+          "label": "橫式",
+          "resolution": "1216x832",
+          "mjRatio": "3:2"
+        },
+        {
+          "label": "寬螢幕",
+          "resolution": "1344x768",
+          "mjRatio": "16:9"
+        },
+        {
+          "label": "手機直式",
+          "resolution": "768x1344",
+          "mjRatio": "9:16"
+        }
+      ],
+      "note": "不支援負向提示詞；用完整英文句子描述，權重以副詞表達。"
+    }
+  },
+  {
+    "id": "booru_tag",
+    "name": "Booru 標籤（Illustrious／NoobAI 等）",
+    "badge": "Booru",
+    "syntaxMode": "tag_comma",
+    "weightSyntax": "a1111_paren",
+    "supportsNegative": true,
+    "qualityPosition": "prefix",
+    "defaultNegativePresetIds": [
+      "base_quality",
+      "anatomy_fix"
+    ],
+    "recommendedParams": {
+      "cfg": "5.0–7.0",
+      "steps": "25–30",
+      "sampler": "Euler a",
+      "aspectRatios": [
+        {
+          "label": "方形",
+          "resolution": "1024x1024",
+          "mjRatio": "1:1"
+        },
+        {
+          "label": "直式人像",
+          "resolution": "832x1216",
+          "mjRatio": "2:3"
+        },
+        {
+          "label": "橫式",
+          "resolution": "1216x832",
+          "mjRatio": "3:2"
+        },
+        {
+          "label": "寬螢幕",
+          "resolution": "1344x768",
+          "mjRatio": "16:9"
+        },
+        {
+          "label": "手機直式",
+          "resolution": "768x1344",
+          "mjRatio": "9:16"
+        }
+      ],
+      "note": "畫質標籤放最前面；詞條盡量用 Booru 標籤寫法。"
+    }
+  },
+  {
+    "id": "midjourney",
+    "name": "Midjourney",
+    "badge": "MJ",
+    "syntaxMode": "mj_cli",
+    "weightSyntax": "double_colon",
+    "supportsNegative": true,
+    "qualityPosition": "omit",
+    "defaultNegativePresetIds": [
+      "framing_clean"
+    ],
+    "recommendedParams": {
+      "cfg": "不適用（用 --stylize 100–250）",
+      "steps": "不適用",
+      "sampler": "不適用",
+      "aspectRatios": [
+        {
+          "label": "方形",
+          "resolution": "1024x1024",
+          "mjRatio": "1:1"
+        },
+        {
+          "label": "直式人像",
+          "resolution": "832x1216",
+          "mjRatio": "2:3"
+        },
+        {
+          "label": "橫式",
+          "resolution": "1216x832",
+          "mjRatio": "3:2"
+        },
+        {
+          "label": "寬螢幕",
+          "resolution": "1344x768",
+          "mjRatio": "16:9"
+        },
+        {
+          "label": "手機直式",
+          "resolution": "768x1344",
+          "mjRatio": "9:16"
+        }
+      ],
+      "note": "負向詞會併進 --no；權重用 詞::1.2；比例用 --ar。"
+    }
+  }
+]
