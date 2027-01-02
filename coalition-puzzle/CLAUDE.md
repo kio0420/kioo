@@ -9,4 +9,4 @@
 - 法定席次、當選席次、在任人數是三個不同欄位。
 - 對所有政黨使用相同的標準與用詞，不加評語。
 - 不得出現真實政治人物的發言或肖像。`excerpt` 只供查核，不可上畫面。
-- 改快照後，在 repo 根目錄跑 `node coalition-puzzle/tools/validate.mjs`、`node coalition-puzzle/tools/combos.mjs de-2025 > coalition-puzzle/docs/COMBOS-DE-2025.md`、`node --test coalition-puzzle/tests/*.test.mjs`。
+- 改快照後，在 repo 根目錄跑 `node coalition-puzzle/tools/validate.mjs`、`node coalition-puzzle/tools/combos.ts de-2025 > coalition-puzzle/docs/COMBOS-DE-2025.md`、`node --test coalition-puzzle/tests/*.test.ts coalition-puzzle/tests/*.test.mjs`。

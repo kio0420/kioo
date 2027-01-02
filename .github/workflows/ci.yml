@@ -50,6 +50,10 @@ jobs:
           node constitution-workshop/tools/presets.ts 20
           node constitution-workshop/tools/compare.ts 300
           node constitution-workshop/tools/sensitivity.ts 40
+      - name: 組閣拼圖 core type check and tests
+        run: |
+          npx tsc -p coalition-puzzle/tsconfig.json
+          node --test coalition-puzzle/tests/*.test.ts coalition-puzzle/web/*.test.ts
       - name: Build
         run: npm run build
       - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build
