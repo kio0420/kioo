@@ -38,3 +38,19 @@
 | T15 平衡調整 | 完成：三方勝率都在 20% 至 45%；規則書改為 v0.5（H1–H6） | docs/RULES.md §13、docs/BALANCE.md §8 |
 
 還沒做：網頁（M3）。平衡還有五個下一輪的問題，見 docs/BALANCE.md §9。
+
+## M3 可玩的網頁（2027-01-02）
+
+| 任務 | 狀態 | 檔案 |
+|---|---|---|
+| T16 地圖與操作 | 完成：SVG 地圖，經營者用顏色加「俄、日、清」字，軌距用線型分（實線、長虛線、短虛線、白點雙軌距），色弱也分得出；路段與節點可以用鍵盤選 | web/src/map.ts、web/src/app.ts |
+| T17 帳本與還款表 | 完成：每筆收支列出原因；未來 10 回合還款表和引擎用同一個公式，測試比對過下一回合實際付款 | web/src/schedule.ts、tests/web.test.ts |
+| T18 百科 | 完成：40 條（33 條史實、7 條遊戲設計）；史實條目每條都有來源，主張編號查得到；Opus 逐條對過來源與規則書，改了 8 處 | content/manchuria/encyclopedia.json、research/encyclopedia-sources.json |
+| T19 報紙 | 完成：3 份虛構報紙（哈爾濱、東京、上海），每回合從引擎紀錄挑最多 4 則 | web/src/news.ts |
+| T20 新聞範本 | 完成：50 則；Opus 抽查後改寫 11 則會在別的交戰組合下說錯話的範本，和約範本加上敗方條件 | content/manchuria/news.json |
+| T21 存檔與教學 | 完成：存檔存呼叫紀錄，讀檔重播並比對雜湊；教學 8 步，玩家扮演俄國玩 6 回合 | web/src/save.ts、content/tutorial/tutorial.json |
+
+打包：`node rails-of-empire/tools/build-web.ts [輸出資料夾]`，不用任何套件。CI 的 smoke job 用 Chromium 照教學玩到結算、開滿洲戰區後重新整理再繼續、檢查手機寬度，全程不能有對外請求（web/scripts/browser-check.mjs）。
+沒有放進 kioo 的網站建置，所以沒有上線，也不在首頁。
+
+在這台機器上沒辦法下載瀏覽器，畫面是用模擬的瀏覽器（jsdom）玩完教學與一整局滿洲戰區檢查的，沒有用眼睛看過；CI 的 Chromium 檢查會留截圖。

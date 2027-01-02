@@ -17,5 +17,5 @@
     "typeRoots": ["../node_modules/@types"],
     "resolveJsonModule": true
   },
-  "include": ["core", "ai", "sim", "tests", "tools"]
+  "include": ["core", "ai", "sim", "tests", "tools", "web/src"]
 }

@@ -1,0 +1,89 @@
+/* 1900 年代合約、郵戳與鐵路圖的紙本質感。顏色取色弱也分得出的組合（Okabe–Ito），軌距另外用線型區分。 */
+:root {
+  --paper: #f3e9d2; --ink: #2b2118; --muted: #6b5a45; --line: #b9a57f; --card: #fbf5e6;
+  --russia: #d55e00; --japan: #0072b2; --qing: #009e73; --none: #7a6a55; --bad: #a02c2c;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; color: var(--ink); background: var(--paper);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1e1a15; --ink: #efe4cc; --muted: #b3a387; --line: #5c4f3c; --card: #29231c; --none: #a8977c; --bad: #ff8a80; }
+}
+body { margin: 0; line-height: 1.6; }
+.masthead-bar { border-bottom: 3px double var(--line); padding: .6rem 1rem; }
+.masthead-bar h1 { margin: 0; letter-spacing: .3em; font-size: 1.6rem; }
+.masthead-bar p { margin: 0; color: var(--muted); font-size: .9rem; }
+main { padding: .8rem; max-width: 1400px; margin: 0 auto; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: .8rem; box-shadow: 2px 2px 0 var(--line); }
+.start { max-width: 720px; margin: 1rem auto; }
+.row, .actions { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .4rem 0; }
+button { font: inherit; padding: .3rem .7rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 3px; cursor: pointer; }
+button.primary { background: var(--ink); color: var(--paper); }
+button.danger { border-color: var(--bad); color: var(--bad); }
+button.small { font-size: .85rem; padding: .1rem .5rem; }
+button.link { border: none; padding: 0; text-decoration: underline; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--japan); outline-offset: 2px; }
+select, input { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); }
+fieldset { border: 1px dashed var(--line); margin: .6rem 0; }
+.note { color: var(--muted); font-size: .9rem; }
+.bad, .neg { color: var(--bad); }
+.status .when { margin: 0 0 .4rem; font-weight: bold; }
+.factions { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .5rem; }
+.fcard { border: 1px solid var(--line); padding: .4rem .6rem; display: flex; flex-direction: column; font-size: .9rem; }
+.fcard.mine { border-width: 3px; }
+.war { border-left: 4px solid var(--bad); padding-left: .5rem; }
+.tutorial { margin: .6rem 0; border-left: 6px solid var(--japan); }
+.board { display: grid; grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr); gap: .8rem; margin-top: .6rem; }
+@media (max-width: 900px) { .board { grid-template-columns: 1fr; } }
+.map { width: 100%; height: auto; display: block; }
+.legend { width: 260px; max-width: 100%; }
+.edge .line { stroke: var(--none); stroke-width: 3.5; fill: none; }
+.edge.unbuilt .line { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 1 4; }
+.edge.g-1524 .line { stroke-width: 4.5; }
+.edge.g-1435 .line { stroke-dasharray: 12 5; }
+.edge.g-1067 .line { stroke-dasharray: 3 4; }
+.edge.g-dual .line { stroke-width: 5; }
+.edge .dual-dots { stroke: var(--paper); stroke-width: 1.8; stroke-dasharray: 1 4; }
+.edge.own-russia .line { stroke: var(--russia); }
+.edge.own-japan .line { stroke: var(--japan); }
+.edge.own-qing .line { stroke: var(--qing); }
+.edge.building .line { opacity: .5; stroke-dasharray: 2 3; stroke-width: 3; }
+.edge.broken .line { stroke-dasharray: 2 8; }
+.edge.occupied .line { filter: drop-shadow(0 0 2px var(--bad)); }
+.edge.selected .line { stroke-width: 7; }
+.edge .hit { stroke: transparent; stroke-width: 14; cursor: pointer; }
+.owner-mark { font-size: 10px; fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.node .city { fill: var(--ink); }
+.node .port { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.node .break { fill: none; stroke: var(--bad); stroke-width: 2; }
+.node-name { font-size: 11px; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.troops { font-size: 10px; fill: var(--bad); font-weight: bold; }
+.node { cursor: pointer; }
+.node.selected .city, .node.selected .port { stroke: var(--japan); stroke-width: 4; }
+.legend-text { font-size: 12px; fill: var(--ink); }
+.tabs { display: flex; flex-wrap: wrap; gap: .2rem; border-bottom: 1px solid var(--line); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.thinking { color: var(--muted); min-height: 1.2em; margin: .2rem 0; }
+.message { min-height: 1.2em; margin: .2rem 0; font-weight: bold; }
+.detail dl { display: grid; grid-template-columns: auto 1fr; gap: .1rem .6rem; margin: .4rem 0; }
+.detail dt { color: var(--muted); }
+.detail dd { margin: 0; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .15rem .3rem; text-align: left; }
+td.pos::before { content: "+"; }
+.paper-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin-bottom: .6rem; }
+@media (max-width: 600px) { .paper-row { grid-template-columns: 1fr; } }
+.paper { border: 1px solid var(--ink); padding: .4rem; background: var(--paper); }
+.paper .masthead { margin: 0; text-align: center; border-bottom: 2px solid var(--ink); font-weight: bold; letter-spacing: .2em; }
+.paper h4 { margin: .3rem 0; }
+.paper-russia { border-top: 5px solid var(--russia); }
+.paper-japan { border-top: 5px solid var(--japan); }
+.paper-qing { border-top: 5px solid var(--qing); }
+.badge { font-size: .75rem; padding: 0 .4rem; border: 1px solid; border-radius: 2px; }
+.badge.history { color: var(--qing); }
+.badge.game { color: var(--russia); }
+.game-note { border-left: 4px solid var(--russia); padding-left: .5rem; }
+.wiki-list { columns: 2; }
+.log { font-size: .85rem; max-height: 60vh; overflow: auto; }
+.dialog { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.dialog-box { background: var(--card); border: 2px solid var(--ink); padding: 1rem; max-width: 560px; width: 100%; max-height: 90vh; overflow: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

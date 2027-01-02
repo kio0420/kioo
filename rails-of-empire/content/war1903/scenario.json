@@ -16,7 +16,9 @@
    ],
    "port": 0,
    "sovereign": "qing",
-   "frozenH1": false
+   "frozenH1": false,
+   "lat": 49.58,
+   "lon": 117.44
   },
   {
    "id": "QQH",
@@ -27,7 +29,9 @@
    ],
    "port": 0,
    "sovereign": "qing",
-   "frozenH1": false
+   "frozenH1": false,
+   "lat": 47.34,
+   "lon": 123.99
   },
   {
    "id": "HRB",
@@ -38,7 +42,9 @@
    ],
    "port": 0,
    "sovereign": "qing",
-   "frozenH1": false
+   "frozenH1": false,
+   "lat": 45.76,
+   "lon": 126.62
   },
   {
    "id": "SFH",
@@ -49,7 +55,9 @@
    ],
    "port": 0,
    "sovereign": "qing",
-   "frozenH1": false
+   "frozenH1": false,
+   "lat": 44.4,
+   "lon": 131.13
   },
   {
    "id": "VLA",
@@ -60,7 +68,9 @@
    ],
    "port": 4,
    "sovereign": "russia",
-   "frozenH1": false
+   "frozenH1": false,
+   "lat": 43.11,
+   "lon": 131.88
   },
   {
    "id": "CCH",
@@ -71,7 +81,9 @@
    ],
    "port": 0,
    "sovereign": "qing",
-   "frozenH1": false
+   "frozenH1": false,
+   "lat": 43.91,
+   "lon": 125.32
   },
   {
    "id": "JIL",
@@ -83,7 +95,9 @@
    ],
    "port": 0,
    "sovereign": "qing",
-   "frozenH1": false
+   "frozenH1": false,
+   "lat": 43.86,
+   "lon": 126.57
   },
   {
    "id": "MUK",
@@ -94,7 +108,9 @@
    ],
    "port": 0,
    "sovereign": "qing",
-   "frozenH1": false
+   "frozenH1": false,
+   "lat": 41.79,
+   "lon": 123.39
   },
   {
    "id": "YKO",
@@ -105,7 +121,9 @@
    ],
    "port": 4,
    "sovereign": "qing",
-   "frozenH1": true
+   "frozenH1": true,
+   "lat": 40.67,
+   "lon": 122.24
   },
   {
    "id": "DAL",
@@ -116,7 +134,9 @@
    ],
    "port": 6,
    "sovereign": "qing",
-   "frozenH1": false
+   "frozenH1": false,
+   "lat": 38.93,
+   "lon": 121.62
   },
   {
    "id": "ADG",
@@ -128,7 +148,9 @@
    ],
    "port": 0,
    "sovereign": "qing",
-   "frozenH1": false
+   "frozenH1": false,
+   "lat": 40.12,
+   "lon": 124.38
   },
   {
    "id": "SHG",
@@ -139,7 +161,9 @@
    ],
    "port": 0,
    "sovereign": "qing",
-   "frozenH1": false
+   "frozenH1": false,
+   "lat": 40.0,
+   "lon": 119.76
   }
  ],
  "edges": [

@@ -1,0 +1,776 @@
+{
+  "note": "百科 40 條（T18）。kind 為 history 的是史實條目，每句都對應 sources 所列來源（research/seeds.json、research/map-research.json、research/encyclopedia-sources.json）；來源互相矛盾時並列，不取捨。kind 為 game 的是遊戲規則說明，其中數字都是遊戲設計值，不是史實統計。每條的 game 欄說明這件事在遊戲裡怎麼表現，屬於遊戲設計，不是史實。標題用 1900 年前後常用的名稱，其他名稱列在 aliases。",
+  "entries": [
+    {
+      "id": "cer",
+      "title": "東清鐵路幹線",
+      "aliases": ["中東鐵路", "東省鐵路", "Chinese Eastern Railway", "КВЖД"],
+      "kind": "history",
+      "nodes": ["MZL", "HLR", "BKT", "AAX", "HRB", "YMP", "MDJ", "SFH"],
+      "edges": ["MZL-HLR", "HLR-BKT", "BKT-AAX", "AAX-HRB", "HRB-YMP", "YMP-MDJ", "MDJ-SFH", "SFH-NKK"],
+      "body": [
+        "1896 年的中俄密約讓俄國可經黑龍江、吉林修俄國軌距鐵路到海參崴。幹線西起滿洲里，經哈爾濱，東到綏芬河出境，中文維基記北線約 1,480 公里。",
+        "開工日有兩說：1897 年 8 月 16 日，或 8 月 28 日（新曆 9 月 9 日）。1901 年開始臨時行車，日期也有 7 月 5 日與 10 月 21 日（新曆 11 月 3 日）兩說。",
+        "正式營運同樣有兩說：1903 年 6 月 1 日，或 7 月 1 日（新曆 14 日）。1900 年義和團攻擊這條鐵路，俄國就以護路為由出兵滿洲。"
+      ],
+      "game": "開局俄國已持有滿洲里到綏芬河 7 段的路權，但還沒動工；蓋成全程 1,524 mm、直通海參崴的俄國路線，每回合記分。清朝主權因這份路權從 80 降到 70。",
+      "sources": [
+        {"source_id": "S-RE-006", "claim_ids": ["C-RE-020"]},
+        {"source_id": "S-MAP-018", "claim_ids": []},
+        {"source_id": "S-RE-008", "claim_ids": ["C-RE-033", "C-RE-027", "C-RE-028"]},
+        {"source_id": "S-RE-009", "claim_ids": ["C-RE-032", "C-RE-029", "C-RE-030"]},
+        {"source_id": "S-EN-001", "claim_ids": ["C-EN-002"]}
+      ]
+    },
+    {
+      "id": "cer-south-branch",
+      "title": "東清鐵路南滿支線",
+      "aliases": ["南滿支線", "中東鐵路南部支線", "South Manchurian branch"],
+      "kind": "history",
+      "nodes": ["HRB", "CCH", "GZL", "SPG", "TLG", "MUK", "SJT", "YTI", "LYG", "HCG", "DSQ", "WFD", "JZL", "NGL", "DAL", "PTA", "YKO"],
+      "edges": ["HRB-CCH", "CCH-GZL", "GZL-SPG", "SPG-TLG", "TLG-MUK", "MUK-SJT", "SJT-YTI", "YTI-LYG", "LYG-HCG", "HCG-DSQ", "DSQ-WFD", "WFD-JZL", "JZL-NGL", "NGL-DAL", "NGL-PTA", "DSQ-YKO"],
+      "body": [
+        "1898 年的旅大租地條約准許俄國從幹線某一點修鐵路到大連與港口。這條支線由哈爾濱南下，通往旅順。",
+        "英文維基說俄國 1898 年 6 月取得約 890 公里南部支線的特許，目前只有這一源；中文維基記約 940 公里。大石橋—營口短支線 1899 年動工，1903 年正式營運。",
+        "1905 年樸資茅斯條約把長春（寬城子）以南讓給日本，俄方保留的最南一站是寬城子。"
+      ],
+      "game": "開局沒有人持有這條線的路權，俄國可以向清朝要求。長春以南的路段同時構成日本的三條計分幹線。",
+      "sources": [
+        {"source_id": "S-RE-027", "claim_ids": ["C-RE-062"]},
+        {"source_id": "S-RE-029", "claim_ids": ["C-RE-066"]},
+        {"source_id": "S-RE-009", "claim_ids": ["C-RE-068"]},
+        {"source_id": "S-RE-008", "claim_ids": ["C-RE-067"]},
+        {"source_id": "S-MAP-018", "claim_ids": []},
+        {"source_id": "S-MAP-009", "claim_ids": []},
+        {"source_id": "S-RE-030", "claim_ids": ["C-RE-069"]},
+        {"source_id": "S-RE-022", "claim_ids": ["C-RE-073"]}
+      ]
+    },
+    {
+      "id": "jingfeng",
+      "title": "關內外鐵路（京奉鐵路）",
+      "aliases": ["京奉鐵路", "Imperial Railways of North China", "Peking–Mukden Railway", "沈山鐵路（今關外段）"],
+      "kind": "history",
+      "nodes": ["SHG", "JZH", "GBZ", "DHS", "XMN", "MUK", "YKO"],
+      "edges": ["SHG-JZH", "JZH-GBZ", "GBZ-DHS", "DHS-XMN", "XMN-MUK", "GBZ-YKO"],
+      "body": [
+        "清朝的關內外鐵路由英籍工程師主持、借英款興建。1894 年修出山海關外 65 公里，1899 年到錦縣，1900 年到大虎山與營口，之後再延長 89 公里到新民。",
+        "1898–99 年的北延借款由匯豐代表中英公司承作（230 萬英鎊只有維基一源）。英俄換文約定這條線保持中國所有，英國不在長城以北謀求鐵路特許。",
+        "新民到奉天一段是日軍戰時所築，1907 年清朝以 166 萬日圓贖回，同年改稱京奉鐵路。",
+        "「通到奉天」要看定義：1907 年只到城外的皇姑屯，距城根 3.9 公里；1911 年 12 月 20 日才鋪到城根，1912 年 1 月 1 日全線通車。"
+      ],
+      "game": "全線在清朝土地上，清朝可以自辦，不需要路權。山海關到營口或大連的「關內—港口」通道會帶來過境貨流。",
+      "sources": [
+        {"source_id": "S-RE-039", "claim_ids": ["C-RE-096", "C-RE-090", "C-RE-089", "C-RE-087", "C-RE-088"]},
+        {"source_id": "S-MAP-007", "claim_ids": []},
+        {"source_id": "S-RE-038", "claim_ids": ["C-RE-092", "C-RE-091", "C-RE-086"]},
+        {"source_id": "S-RE-040", "claim_ids": ["C-RE-093"]},
+        {"source_id": "S-RE-041", "claim_ids": ["C-RE-094"]}
+      ]
+    },
+    {
+      "id": "anfeng",
+      "title": "安奉鐵路",
+      "aliases": ["安奉線", "安奉軍用輕便鐵路", "Antung–Mukden Railway", "Anpō Line"],
+      "kind": "history",
+      "nodes": ["MUK", "SJT", "BXH", "FHC", "ADG"],
+      "edges": ["SJT-BXH", "BXH-FHC", "FHC-ADG"],
+      "body": [
+        "日俄戰爭期間，日軍修了奉天到安東的 762 mm 軍用輕便線，1905 年 12 月 3 日通車。約 1917 年的名錄記全長 187 哩。",
+        "滿鐵在 1909 年 8 月 7 日開始把它改築成標準軌，1911 年 11 月 1 日完工，安東到奉天開始以標準軌行車。",
+        "井上的研究指出，當時陳相屯到奉天一段借用撫順支線的臨時線，經蘇家屯的正式路線到 1919 年才完成，和「1911 年全線開通」的說法不完全一致。"
+      ],
+      "game": "地圖只畫 1911 年後經蘇家屯的路線，三段標為「戰時軍用線」；引擎沒有 762 mm 軌距。蘇家屯—安東是日本的一條計分幹線。",
+      "sources": [
+        {"source_id": "S-MAP-006", "claim_ids": []},
+        {"source_id": "S-MAP-015", "claim_ids": []},
+        {"source_id": "S-RE-036", "claim_ids": ["C-RE-083"]},
+        {"source_id": "S-RE-023", "claim_ids": ["C-RE-084"]},
+        {"source_id": "S-RE-034", "claim_ids": ["C-RE-085"]}
+      ]
+    },
+    {
+      "id": "jichang",
+      "title": "吉長鐵路",
+      "aliases": ["吉長線", "Kirin–Changchun Railway"],
+      "kind": "history",
+      "nodes": ["CCH", "JIL"],
+      "edges": ["CCH-JIL"],
+      "body": [
+        "1907 年清朝贖回新民—奉天鐵路時，代價除了 166 萬日圓，還包括吉長鐵路須向日本借款的權利。",
+        "中文維基記吉長鐵路 1910 年 5 月動工，1912 年 10 月 20 日全線完工，長約 128 公里；約 1918 年的名錄記 80 哩。同一條目也說工程曾因鼠疫停頓。"
+      ],
+      "game": "長春—吉林是一般路段，1914 年前已通車。清朝可以自辦，但借款的路線同意權可能讓債權國卡住它。",
+      "sources": [
+        {"source_id": "S-RE-039", "claim_ids": ["C-RE-090"]},
+        {"source_id": "S-MAP-011", "claim_ids": []},
+        {"source_id": "S-MAP-016", "claim_ids": []}
+      ]
+    },
+    {
+      "id": "qiang",
+      "title": "齊昂輕便鐵路",
+      "aliases": ["齊昂鐵路", "Tsitsihar Light Railway", "斉昂軽便鉄路"],
+      "kind": "history",
+      "nodes": ["AAX", "QQH"],
+      "edges": ["AAX-QQH"],
+      "body": [
+        "中東鐵路的「齊齊哈爾站」其實在昂昂溪，離齊齊哈爾城約 25–29 公里。黑龍江省修了一條 1,000 mm 輕便鐵路連接兩地。",
+        "1909 年 8 月 13 日先通到臨時終點，1914 年 9 月 4 日才接上中東鐵路車站。長度說法有 25.9 與 28.8 公里兩種，約 1918 年的名錄記 17 哩。",
+        "日文維基稱它是滿洲第一條純由中國資本修築的鐵路。"
+      ],
+      "game": "遊戲裡是昂昂溪—齊齊哈爾一個短路段。引擎只有 1,524、1,435、1,067 三種軌距，沒有 1,000 mm。",
+      "sources": [
+        {"source_id": "S-MAP-024", "claim_ids": []},
+        {"source_id": "S-MAP-014", "claim_ids": []},
+        {"source_id": "S-MAP-016", "claim_ids": []}
+      ]
+    },
+    {
+      "id": "ussuri",
+      "title": "烏蘇里鐵路",
+      "aliases": ["Ussuri Railway", "Уссурийская железная дорога", "海參崴鐵路"],
+      "kind": "history",
+      "nodes": ["NKK", "VLA", "SFH"],
+      "edges": ["NKK-VLA", "SFH-NKK"],
+      "body": [
+        "1891 年皇太子尼古拉在海參崴主持鐵路動工，日期有 5 月 19 日與 5 月 31 日兩說。俄國大百科把烏蘇里鐵路的修築記為 1891–1897 年。",
+        "中東鐵路東線出綏芬河後，經格羅傑科沃接上俄國路線，再到雙城子與海參崴。雙城子到海參崴的里程，同一維基條目有 112 與 142 公里兩個數字。"
+      ],
+      "game": "開局唯一已通車的路段是雙城子—海參崴，俄國經營、1,524 mm。海參崴是俄國的入口與港口。",
+      "sources": [
+        {"source_id": "S-RE-001", "claim_ids": ["C-RE-003"]},
+        {"source_id": "S-RE-004", "claim_ids": ["C-RE-004"]},
+        {"source_id": "S-MAP-033", "claim_ids": []},
+        {"source_id": "S-MAP-017", "claim_ids": []},
+        {"source_id": "S-MAP-002", "claim_ids": []}
+      ]
+    },
+    {
+      "id": "xinfa",
+      "title": "新法鐵路計畫",
+      "aliases": ["新民屯—法庫門鐵路", "新法線", "Hsinmintun–Fakumen Railway"],
+      "kind": "history",
+      "nodes": ["XMN", "FKM"],
+      "edges": ["XMN-FKM"],
+      "body": [
+        "清朝計畫把鐵路從新民屯延伸到法庫門，承包商是英國的 Pauling & Co.。該公司 1908 年 1 月 30 日致英國外交部的信，說法庫門人口約 4 萬。",
+        "日本反對這條線，根據是 1905 至 1906 年的議定書：清朝不得修築與南滿鐵路平行或競爭的路線。這見於 1908 年 3 月 24 日英國下議院的紀錄。",
+        "兩份來源都沒有寫計畫里程。我們沒有找到這條線在 1914 年前通車的紀錄。"
+      ],
+      "game": "新民屯—法庫門是未建的可能路段，長度用直線距離估計。法庫門—鄭家屯沒有任何史料，是遊戲假設的路線。",
+      "sources": [
+        {"source_id": "S-MAP-027", "claim_ids": []},
+        {"source_id": "S-MAP-028", "claim_ids": []}
+      ]
+    },
+    {
+      "id": "jinai",
+      "title": "錦璦鐵路計畫",
+      "aliases": ["錦齊璦鐵路", "Chinchow–Aigun Railway", "Chinchow–Tsitsihar–Aigun Railroad"],
+      "kind": "history",
+      "nodes": ["JZH", "TAN", "QQH", "AGN"],
+      "edges": ["JZH-TAN", "TAN-QQH", "QQH-AGN"],
+      "body": [
+        "計畫由錦州經齊齊哈爾到璦琿。1909 年 10 月 2 日，東三省總督與奉天巡撫在奉天和美國銀行團、承包商 Pauling & Co. 簽了預備協定，須經上諭批准才生效。",
+        "1910 年美國的備忘錄說造價約 600 萬英鎊，分段興建。俄國稱這條線對俄國至關重要，日本則表示原則上願意參加。",
+        "中文維基說 1908 年曾經勘測；約 1918 年的名錄把它列為「dead letter」，這條線在 1914 年前沒有修築。"
+      ],
+      "game": "錦州—洮南—齊齊哈爾—璦琿三段都是未建的可能路段，長度用直線距離估計。",
+      "sources": [
+        {"source_id": "S-MAP-026", "claim_ids": []},
+        {"source_id": "S-EN-008", "claim_ids": ["C-EN-022", "C-EN-023", "C-EN-024"]},
+        {"source_id": "S-EN-006", "claim_ids": ["C-EN-019"]},
+        {"source_id": "S-EN-007", "claim_ids": ["C-EN-021"]},
+        {"source_id": "S-MAP-012", "claim_ids": []},
+        {"source_id": "S-MAP-016", "claim_ids": []}
+      ]
+    },
+    {
+      "id": "li-lobanov",
+      "title": "中俄密約",
+      "aliases": ["李鴻章—羅拔諾夫條約", "Li–Lobanov Treaty", "Sino-Russian Secret Treaty of 1896"],
+      "kind": "history",
+      "nodes": [],
+      "edges": [],
+      "body": [
+        "1896 年 6 月 3 日在莫斯科簽訂。清方是赴尼古拉二世加冕的特使李鴻章，俄方是外相羅拔諾夫與財相維特。",
+        "中東鐵路的維基條目寫 5 月 22 日，沒有標曆法；俄文論文並列「5 月 22 日（6 月 3 日）」，兩者是新舊曆的寫法差別。",
+        "密約是針對日本的同盟，並讓俄國可以經黑龍江、吉林修俄國軌距鐵路到海參崴。李鴻章堅持把路權授予華俄道勝銀行。"
+      ],
+      "game": "劇本從密約之後開始：俄清是祕密的防禦同盟，日本對其中一方宣戰時，另一方可以參戰。同盟期間俄國不能對清朝發最後通牒，要先用一個行動廢約。",
+      "sources": [
+        {"source_id": "S-RE-006", "claim_ids": ["C-RE-006", "C-RE-020", "C-RE-011"]},
+        {"source_id": "S-RE-007", "claim_ids": ["C-RE-007", "C-RE-010"]},
+        {"source_id": "S-RE-008", "claim_ids": ["C-RE-008"]},
+        {"source_id": "S-RE-011", "claim_ids": ["C-RE-009"]}
+      ]
+    },
+    {
+      "id": "cer-contract",
+      "title": "東省鐵路合同",
+      "aliases": ["中東鐵路合同", "東清鐵路合同", "Contract for the Chinese Eastern Railway"],
+      "kind": "history",
+      "nodes": ["HRB"],
+      "edges": [],
+      "body": [
+        "以密約為基礎另簽的合同，1896 年在柏林簽訂，俄方當事人是華俄道勝銀行。",
+        "日期說法不一：俄文論文寫 8 月 27 日（新曆 9 月 8 日）；1920 年美國外交文件引作光緒二十二年七月二十五日，英譯寫 9 月 2 日，並自註問號「8 日？」。",
+        "期限 80 年，滿期後無償交給中國；36 年後中國可以贖回。起算點各源不同（營運開始、開通或完工後），合同原文還沒讀到。"
+      ],
+      "game": "開局俄國的路權條款是「長期、警察權、無贖回」。沒有贖回條款是遊戲的簡化，和史實的 36 年後可贖回不同。",
+      "sources": [
+        {"source_id": "S-RE-011", "claim_ids": ["C-RE-013"]},
+        {"source_id": "S-RE-010", "claim_ids": ["C-RE-014", "C-RE-015"]},
+        {"source_id": "S-RE-008", "claim_ids": ["C-RE-016", "C-RE-018"]},
+        {"source_id": "S-RE-009", "claim_ids": ["C-RE-017", "C-RE-019"]}
+      ]
+    },
+    {
+      "id": "port-lease-1898",
+      "title": "旅大租地條約",
+      "aliases": ["旅順大連租借條約", "Convention for the Lease of the Liaotung Peninsula", "Pavlov Agreement"],
+      "kind": "history",
+      "nodes": ["PTA", "DAL"],
+      "edges": ["NGL-DAL", "NGL-PTA"],
+      "body": [
+        "1898 年 3 月 27 日在北京簽訂，簽署者為巴甫洛夫與李鴻章，俄國取得旅順、大連的租借權。",
+        "第 3 條定租期為簽約起 25 年，這點目前只有美國外交文件所附條文一源。第 8 條准俄國從幹線某點修鐵路到大連。",
+        "日本 JACAR 的年表也記同一天俄國取得南滿修築鐵路之權，這是南滿支線的起點。"
+      ],
+      "game": "第 5 回合（1898 上半年）的「租借港口」事件，讓俄國可以對旅順、大連提出租借。租借的年限分比一般路權高，清朝主權損失也更大。",
+      "sources": [
+        {"source_id": "S-RE-027", "claim_ids": ["C-RE-062"]},
+        {"source_id": "S-RE-028", "claim_ids": ["C-RE-063"]},
+        {"source_id": "S-RE-029", "claim_ids": ["C-RE-065", "C-RE-066"]},
+        {"source_id": "S-RE-019", "claim_ids": ["C-RE-064"]}
+      ]
+    },
+    {
+      "id": "boxers-1900",
+      "title": "義和團與俄軍進佔滿洲",
+      "aliases": ["庚子俄難", "Russian invasion of Manchuria", "海蘭泡慘案", "Blagoveshchensk massacre"],
+      "kind": "history",
+      "nodes": ["HRB", "AGN", "MUK"],
+      "edges": [],
+      "body": [
+        "1900 年義和團攻擊中東鐵路，俄國以護路為由出兵，6 月 29 日第一支俄軍越界。出兵的俄軍與哥薩克約 5.8 萬到 10 萬人。",
+        "7 月 17 至 21 日（舊曆 4 至 8 日），海蘭泡的清朝臣民被趕進黑龍江溺死。死亡人數有 3,000 人以上與 7,000 人兩種說法。",
+        "到 11 月，滿洲大部分已在俄軍控制下。俄方陣亡約 242 人；清方損失沒有紀錄，估計遠高於俄方。俄國想以撤軍換取有利協定，清朝拒絕。"
+      ],
+      "game": "第 9 回合（1900 上半年）「義和團」事件：清朝民怨上升。",
+      "sources": [
+        {"source_id": "S-EN-001", "claim_ids": ["C-EN-001", "C-EN-002", "C-EN-003", "C-EN-004", "C-EN-005", "C-EN-006"]},
+        {"source_id": "S-EN-002", "claim_ids": ["C-EN-007", "C-EN-008"]}
+      ]
+    },
+    {
+      "id": "russo-japanese-war",
+      "title": "日俄戰爭",
+      "aliases": ["Russo-Japanese War", "日露戦争", "Русско-японская война"],
+      "kind": "history",
+      "nodes": ["PTA", "MUK", "DAL"],
+      "edges": [],
+      "body": [
+        "1904 年 2 月 8 日夜，日本驅逐艦奇襲旅順港內的俄艦，2 月 10 日日本對俄宣戰。開戰時機配合貝加爾湖結冰，俄方倉促在冰上鋪軌。",
+        "旅順圍城從 8 月 1 日到翌年 1 月 2 日，日方陸軍傷亡 57,780 人，俄方 31,306 人。1905 年 3 月 10 日日軍占領奉天，這場會戰雙方傷亡合計約 16 萬人。",
+        "旅順與奉天都在清朝土地上。推進中的日軍把鐵路改成日本的 1,067 mm 軌距。戰爭以 1905 年 9 月 5 日的樸資茅斯條約結束。"
+      ],
+      "game": "遊戲的戰爭要先宣戰並指定目標節點。列強在清朝土地上交戰時，清朝每回合扣主權、加民怨。",
+      "sources": [
+        {"source_id": "S-RE-017", "claim_ids": ["C-RE-038", "C-RE-039"]},
+        {"source_id": "S-RE-018", "claim_ids": ["C-RE-040"]},
+        {"source_id": "S-RE-019", "claim_ids": ["C-RE-041"]},
+        {"source_id": "S-RE-020", "claim_ids": ["C-RE-042", "C-RE-043"]},
+        {"source_id": "S-RE-002", "claim_ids": ["C-RE-037"]},
+        {"source_id": "S-EN-013", "claim_ids": ["C-EN-039", "C-EN-041"]},
+        {"source_id": "S-EN-014", "claim_ids": ["C-EN-043", "C-EN-044"]},
+        {"source_id": "S-RE-022", "claim_ids": ["C-RE-074"]},
+        {"source_id": "S-RE-031", "claim_ids": ["C-RE-070"]}
+      ]
+    },
+    {
+      "id": "portsmouth",
+      "title": "樸資茅斯條約",
+      "aliases": ["日俄和約", "Treaty of Portsmouth", "ポーツマス条約"],
+      "kind": "history",
+      "nodes": ["CCH", "PTA", "DAL"],
+      "edges": ["HRB-CCH", "CCH-GZL"],
+      "body": [
+        "1905 年 9 月 5 日簽署。第 6 條規定俄國把長春（寬城子）到旅順的鐵路無償移交日本。",
+        "條約讓日本控制南滿大部分，包括旅順與連接它的鐵路。俄方保留的最後一站是寬城子，日方最北的車站是長春站。",
+        "地名拼法各版本不同：一個版本寫 Chang-chun (Kuancheng-Tsu)，另一個轉錄本寫 Chang-chunfu and Kuanchangtsu。"
+      ],
+      "game": "遊戲的和約不照史實寫死：勝方依占優度選擇取得已占領路段的經營權、賠款或路權條款，主權者一律不變。",
+      "sources": [
+        {"source_id": "S-RE-030", "claim_ids": ["C-RE-069"]},
+        {"source_id": "S-RE-031", "claim_ids": ["C-RE-070"]},
+        {"source_id": "S-RE-032", "claim_ids": ["C-RE-071"]},
+        {"source_id": "S-RE-022", "claim_ids": ["C-RE-073"]}
+      ]
+    },
+    {
+      "id": "mantetsu",
+      "title": "南滿洲鐵道株式會社",
+      "aliases": ["滿鐵", "South Manchuria Railway Company", "南満州鉄道", "Mantetsu"],
+      "kind": "history",
+      "nodes": ["DAL", "CCH", "MUK"],
+      "edges": ["CCH-GZL", "GZL-SPG", "SPG-TLG", "TLG-MUK", "MUK-SJT", "SJT-YTI", "YTI-LYG", "LYG-HCG", "HCG-DSQ", "DSQ-WFD", "WFD-JZL", "JZL-NGL", "NGL-DAL"],
+      "body": [
+        "依 1906 年 6 月 7 日公布的明治 39 年敕令第 142 號設立。",
+        "成立日有兩說：JACAR 寫 1906 年 11 月 24 日，英文與日文維基寫 11 月 26 日。日文維基說它以半官半民方式設立。",
+        "1907 年 4 月 1 日從野戰鐵道提理部接收路線開業，之後把戰時的窄軌改成 1,435 mm 標準軌。"
+      ],
+      "game": "目前的劇本沒有滿鐵的專屬事件；日本經營的路段照一般經營者規則收支。",
+      "sources": [
+        {"source_id": "S-RE-023", "claim_ids": ["C-RE-048", "C-RE-047", "C-RE-051"]},
+        {"source_id": "S-RE-024", "claim_ids": ["C-RE-049", "C-RE-052", "C-RE-109"]},
+        {"source_id": "S-RE-021", "claim_ids": ["C-RE-044"]},
+        {"source_id": "S-RE-022", "claim_ids": ["C-RE-046", "C-RE-108"]}
+      ]
+    },
+    {
+      "id": "anglo-japanese-alliance",
+      "title": "英日同盟",
+      "aliases": ["日英同盟", "Anglo-Japanese Alliance"],
+      "kind": "history",
+      "nodes": [],
+      "edges": [],
+      "body": [
+        "英日兩國在 1902 年 1 月 30 日訂約，宣稱目的是維持遠東的現狀與和平。",
+        "締約一方與他國交戰時，另一方嚴守中立；若有其他國家加入對締約一方作戰，另一方須參戰援助。條約有效期五年。",
+        "後來的續約本條目沒有查證。"
+      ],
+      "game": "日本可以用「對英遊說」行動累積進度，滿 4 時成立同盟：日本海軍增強、英國對日借款額度提高，俄國對日宣戰時英國中立。",
+      "sources": [
+        {"source_id": "S-EN-003", "claim_ids": ["C-EN-009", "C-EN-010", "C-EN-011", "C-EN-012"]}
+      ]
+    },
+    {
+      "id": "open-door",
+      "title": "門戶開放照會",
+      "aliases": ["門戶開放政策", "Open Door Notes", "Open Door Policy"],
+      "kind": "history",
+      "nodes": [],
+      "edges": [],
+      "body": [
+        "美國國務卿海約翰在 1899 年 9 月 6 日發出第一份照會，要求各國商人在中國享有平等的機會。",
+        "各國的答覆都附帶條件，俄國的保留多到幾乎否定了照會的核心原則。",
+        "義和團事變期間，1900 年 7 月 3 日的第二份照會強調尊重中國的領土與行政完整。"
+      ],
+      "game": "「門戶開放聲明」外交行動只能由美國事件或日本、清朝發起；發出後，新路權的稅權、礦權會讓清朝損失更多主權，提高列強要求的代價。",
+      "sources": [
+        {"source_id": "S-EN-004", "claim_ids": ["C-EN-013", "C-EN-014", "C-EN-015"]}
+      ]
+    },
+    {
+      "id": "knox-neutralization",
+      "title": "諾克斯滿洲鐵路中立化計畫",
+      "aliases": ["滿洲鐵路中立化", "Knox neutralization proposal", "Neutralization of the Manchurian railways"],
+      "kind": "history",
+      "nodes": ["HRB", "CCH"],
+      "edges": [],
+      "body": [
+        "1909 年 11 月 6 日，美國國務卿致電駐英大使：由中國以列強借款擁有滿洲各鐵路，借款期間由各國人員監督經營。",
+        "此議若不可行，替代方案是英美在外交上支持錦璦鐵路。",
+        "1910 年 1 月，俄、日都表示不贊成。俄國說這會嚴重損害俄國利益；日本照會的日期，原文有 21 日與 22 日兩種寫法。當時報紙稱此案為國務卿諾克斯的提議。"
+      ],
+      "game": "遊戲沒有把中立化寫成事件。美國是非玩家勢力，只借錢、發聲明、調停，不經營滿洲路段。",
+      "sources": [
+        {"source_id": "S-EN-005", "claim_ids": ["C-EN-016", "C-EN-017"]},
+        {"source_id": "S-EN-006", "claim_ids": ["C-EN-018"]},
+        {"source_id": "S-EN-007", "claim_ids": ["C-EN-020"]},
+        {"source_id": "S-EN-018", "claim_ids": ["C-EN-051"]}
+      ]
+    },
+    {
+      "id": "plague-1910",
+      "title": "東三省鼠疫",
+      "aliases": ["滿洲鼠疫", "1910–1911 年東北鼠疫", "Manchurian plague"],
+      "kind": "history",
+      "nodes": ["HRB", "MZL", "MUK"],
+      "edges": [],
+      "body": [
+        "1910 年秋，疫情在哈爾濱的華人區傅家甸爆發。最早的肺鼠疫患者是滿洲里一帶的旱獺獵人與毛皮商。",
+        "估計全區約 6 萬人死亡，哈爾濱一地約 1,500 人。1911 年 1 月 31 日開始集體火化，3 月 1 日出現最後一例。",
+        "1911 年 4 月，奉天召開國際鼠疫會議，11 國派員參加。"
+      ],
+      "game": "第 30 回合（1910 下半年）「東北鼠疫」事件：清朝民怨上升。",
+      "sources": [
+        {"source_id": "S-EN-009", "claim_ids": ["C-EN-025", "C-EN-026", "C-EN-027", "C-EN-028", "C-EN-029"]},
+        {"source_id": "S-EN-010", "claim_ids": ["C-EN-032"]}
+      ]
+    },
+    {
+      "id": "xinhai",
+      "title": "辛亥革命與東三省",
+      "aliases": ["武昌起義", "Xinhai Revolution", "Wuchang Uprising"],
+      "kind": "history",
+      "nodes": ["MUK"],
+      "edges": [],
+      "body": [
+        "1911 年 10 月 10 日的武昌起義是辛亥革命的起點。",
+        "奉天方面，東三省總督趙爾巽召開保安會，張作霖以武力控制會場，趙爾巽被推為會長。",
+        "1912 年 1 月 1 日宣布成立中華民國，2 月 12 日宣統帝退位詔書頒布。"
+      ],
+      "game": "第 32 回合（1911 下半年）「武昌起義」事件：清朝民怨大幅上升。遊戲到 1914 年仍以「清朝」稱呼這一方，是遊戲的簡化。",
+      "sources": [
+        {"source_id": "S-EN-017", "claim_ids": ["C-EN-048", "C-EN-049", "C-EN-050"]}
+      ]
+    },
+    {
+      "id": "russo-chinese-bank",
+      "title": "華俄道勝銀行",
+      "aliases": ["Russo-Chinese Bank", "Русско-Китайский банк", "Russo-Asiatic Bank"],
+      "kind": "history",
+      "nodes": [],
+      "edges": [],
+      "body": [
+        "1895 年 12 月成立，初始資本 600 萬盧布。俄國成立這家由政府控制的銀行協助借款，李鴻章堅持把路權授予它。",
+        "1896 年東省鐵路合同的俄方當事人就是這家銀行，中東鐵路 80 年的協議也是和它的董事會簽的。1920 年的美國文件說它已改名 Russo-Asiatic Bank。"
+      ],
+      "game": "第 2 回合「華俄道勝銀行」事件：本回合成立的俄國路權，清朝民怨增加減半。",
+      "sources": [
+        {"source_id": "S-RE-008", "claim_ids": ["C-RE-012", "C-RE-016"]},
+        {"source_id": "S-RE-006", "claim_ids": ["C-RE-011"]},
+        {"source_id": "S-RE-010", "claim_ids": ["C-RE-015"]}
+      ]
+    },
+    {
+      "id": "trans-siberian",
+      "title": "西伯利亞鐵路",
+      "aliases": ["西伯利亞大鐵路", "Trans-Siberian Railway", "Транссибирская магистраль"],
+      "kind": "history",
+      "nodes": ["MZL", "VLA"],
+      "edges": [],
+      "body": [
+        "1891 年 3 月頒布修築敕令，日期有 3 月 9 日與 3 月 17 日兩說；同年在海參崴動工。",
+        "「完工」有兩種說法。1904 說：History Today 寫 1904 年 7 月 21 日完成，最後幾段經過向清朝租借的滿洲土地。calend.ru 另說 1903 年 7 月 14 日投入營運。",
+        "1916 說：全程在俄國境內的阿穆爾線 1916 年完成，哈巴羅夫斯克大橋 10 月 5 日（新曆 18 日）啟用，是最後一環。兩說的差別在是否經過滿洲。",
+        "環貝加爾段 1904 年才通車；日本開戰時，俄方在結冰的湖面上倉促鋪軌。"
+      ],
+      "game": "西伯利亞幹線在地圖外，用「幹線能力」表示；第 3 回合事件讓能力提高。俄國每回合能送進滿洲的兵力受這個能力限制。",
+      "sources": [
+        {"source_id": "S-RE-001", "claim_ids": ["C-RE-001", "C-RE-003", "C-RE-034", "C-RE-055"]},
+        {"source_id": "S-RE-002", "claim_ids": ["C-RE-002", "C-RE-005", "C-RE-037", "C-RE-056"]},
+        {"source_id": "S-RE-005", "claim_ids": ["C-RE-053", "C-RE-057"]},
+        {"source_id": "S-RE-004", "claim_ids": ["C-RE-004", "C-RE-054"]},
+        {"source_id": "S-RE-003", "claim_ids": ["C-RE-058"]},
+        {"source_id": "S-RE-025", "claim_ids": ["C-RE-059", "C-RE-060"]},
+        {"source_id": "S-RE-026", "claim_ids": ["C-RE-061"]},
+        {"source_id": "S-RE-016", "claim_ids": ["C-RE-035", "C-RE-036"]}
+      ]
+    },
+    {
+      "id": "gauge-1524",
+      "title": "俄國軌距（五呎軌）",
+      "aliases": ["1,524 mm", "寬軌", "Russian gauge", "5 ft gauge", "1,520 mm（蘇聯後改定值）"],
+      "kind": "history",
+      "nodes": [],
+      "edges": ["MZL-HLR", "HLR-BKT", "BKT-AAX", "AAX-HRB", "HRB-YMP", "YMP-MDJ", "MDJ-SFH", "SFH-NKK", "NKK-VLA"],
+      "body": [
+        "俄羅斯帝國政府在 1843 年選定這種軌距，俄國工程師在中東鐵路上也採用。西伯利亞鐵路用 5 呎軌，不是 4 呎 8 吋半的標準軌。",
+        "5 呎等於 1,524 mm。今天常見的 1,520 mm 是蘇聯後來改定的值，改定時間有 1960 年代晚期與 1970 年兩種寫法。",
+        "中東鐵路用 1,524 mm 的說法，目前只找到維基來源；非維基來源只寫西伯利亞鐵路用 5 呎。"
+      ],
+      "game": "俄國的直通計分要求全程 1,524 mm、俄國經營的連續路線。",
+      "sources": [
+        {"source_id": "S-RE-043", "claim_ids": ["C-RE-097", "C-RE-103"]},
+        {"source_id": "S-RE-003", "claim_ids": ["C-RE-098"]},
+        {"source_id": "S-RE-044", "claim_ids": ["C-RE-099", "C-RE-102"]},
+        {"source_id": "S-RE-033", "claim_ids": ["C-RE-100"]},
+        {"source_id": "S-RE-001", "claim_ids": ["C-RE-101"]}
+      ]
+    },
+    {
+      "id": "gauge-1435",
+      "title": "標準軌（4 呎 8 吋半）",
+      "aliases": ["1,435 mm", "standard gauge", "広軌（當時日文稱法）"],
+      "kind": "history",
+      "nodes": [],
+      "edges": ["SHG-JZH", "JZH-GBZ", "GBZ-DHS", "DHS-XMN", "XMN-MUK", "GBZ-YKO"],
+      "body": [
+        "清朝的唐胥鐵路用 4 呎 8 吋半標準軌，其後的京奉鐵路也是標準軌。歐洲常用的軌距同樣是 1,435 mm。",
+        "1908 年的報導說，日本戰後決定讓南滿線與中國、朝鮮鐵路同軌。日文資料把這次改築稱為改成「広軌」。",
+        "巴格達鐵路也列為 1,435 mm，但 GlobalSecurity 說 1908 年的計畫軌距是 1.435–1.455 公尺，兩說不同。"
+      ],
+      "game": "與 1,524 mm 或 1,067 mm 路段相接的節點會成為換裝點，貨物要在那裡換車。",
+      "sources": [
+        {"source_id": "S-RE-039", "claim_ids": ["C-RE-107"]},
+        {"source_id": "S-RE-038", "claim_ids": ["C-RE-106"]},
+        {"source_id": "S-RE-044", "claim_ids": ["C-RE-110"]},
+        {"source_id": "S-RE-035", "claim_ids": ["C-RE-078"]},
+        {"source_id": "S-RE-034", "claim_ids": ["C-RE-082"]},
+        {"source_id": "S-RE-015", "claim_ids": ["C-RE-104"]},
+        {"source_id": "S-RE-013", "claim_ids": ["C-RE-105"]}
+      ]
+    },
+    {
+      "id": "gauge-1067",
+      "title": "1,067 mm 窄軌與戰時改軌",
+      "aliases": ["3 呎 6 吋", "狭軌", "Cape gauge"],
+      "kind": "history",
+      "nodes": ["PTA", "GZL"],
+      "edges": ["NGL-PTA", "CCH-GZL"],
+      "body": [
+        "日本鐵路始於 1872 年新橋—橫濱通車，本土採用比 1,435 mm 窄的 1,067 mm。",
+        "日俄戰爭中，推進的日軍把俄國寬軌改成 3 呎 6 吋（1,067 mm），好讓日本機車開進來。旅順支線在 1904 年 9 月至 1905 年 1 月改軌，本線改到公主嶺。",
+        "戰後改成標準軌：旅順線 1907 年 12 月 1 日，本線 1908 年 5 月 30 日全部切換。除了維基，這兩個日期只找到一個可靠度較低的公司史網站。"
+      ],
+      "game": "改軌是一項工程，施工那一回合運力減半；也可以改鋪雙軌距，讓兩種車都能走。",
+      "sources": [
+        {"source_id": "S-RE-045", "claim_ids": ["C-RE-111", "C-RE-112"]},
+        {"source_id": "S-RE-022", "claim_ids": ["C-RE-074"]},
+        {"source_id": "S-RE-034", "claim_ids": ["C-RE-076", "C-RE-080", "C-RE-082"]},
+        {"source_id": "S-RE-037", "claim_ids": ["C-RE-077"]},
+        {"source_id": "S-MAP-010", "claim_ids": []},
+        {"source_id": "S-MAP-003", "claim_ids": []},
+        {"source_id": "S-RE-023", "claim_ids": ["C-RE-079", "C-RE-081"]}
+      ]
+    },
+    {
+      "id": "harbin",
+      "title": "哈爾濱",
+      "aliases": ["Harbin", "Харбин", "松花江站"],
+      "kind": "history",
+      "nodes": ["HRB"],
+      "edges": ["AAX-HRB", "HRB-YMP", "HRB-CCH"],
+      "body": [
+        "1898 年隨俄國所築的中東鐵路建立。這個地名在當地滿語裡意為曬漁網的地方。",
+        "俄國以哈爾濱為管理中東鐵路與鐵路附屬地的基地。1903 年人口略多於 8 萬，約兩成是俄國人。",
+        "1910 年秋，鼠疫在華人區傅家甸爆發，哈爾濱約 1,500 人死亡。"
+      ],
+      "game": "哈爾濱是幹線與南滿支線的交會點。",
+      "sources": [
+        {"source_id": "S-EN-010", "claim_ids": ["C-EN-030", "C-EN-031", "C-EN-032"]},
+        {"source_id": "S-EN-011", "claim_ids": ["C-EN-033", "C-EN-034", "C-EN-035"]},
+        {"source_id": "S-EN-009", "claim_ids": ["C-EN-025"]}
+      ]
+    },
+    {
+      "id": "dalny",
+      "title": "大連（達里尼）",
+      "aliases": ["達里尼", "Dalny", "Дальний", "Dairen", "青泥窪"],
+      "kind": "history",
+      "nodes": ["DAL"],
+      "edges": ["NGL-DAL"],
+      "body": [
+        "1898 年俄國取得旅大租借後，同意在遼東半島南端開一個開放港，選定漁村青泥窪，稱為達里尼或大連。",
+        "俄國期望它成為遠東的大商港，但它沒有如預期成為主要商業中心。1904 年 5 月日軍占領這座城市。",
+        "滿鐵時代，大連是本線里程的 0 公里起點。"
+      ],
+      "game": "大連是港口，可以築港提高能力；俄國直通路線通到大連時，每回合記分比到海參崴高。",
+      "sources": [
+        {"source_id": "S-EN-012", "claim_ids": ["C-EN-036", "C-EN-037", "C-EN-038"]},
+        {"source_id": "S-RE-028", "claim_ids": ["C-RE-063"]},
+        {"source_id": "S-MAP-003", "claim_ids": []}
+      ]
+    },
+    {
+      "id": "port-arthur",
+      "title": "旅順",
+      "aliases": ["旅順口", "Port Arthur", "Порт-Артур", "Ryojun"],
+      "kind": "history",
+      "nodes": ["PTA"],
+      "edges": ["NGL-PTA"],
+      "body": [
+        "1898 年俄國租借旅順、大連。1904 年 2 月 8 日，日本驅逐艦奇襲旅順港內的俄艦，日俄戰爭開始。",
+        "圍城從 1904 年 8 月 1 日到 1905 年 1 月 2 日，同一條目正文卻說 1 月 5 日才簽降。日方陸軍傷亡 57,780 人，俄方 31,306 人、被俘 24,369 人。",
+        "旅順支線長約 50.8 公里，戰時改為 1,067 mm，1907 年 12 月 1 日改成標準軌。"
+      ],
+      "game": "旅順是港口，可以被租借；海軍優勢的一方可以在沒控制的港口強行登陸。",
+      "sources": [
+        {"source_id": "S-RE-028", "claim_ids": ["C-RE-063"]},
+        {"source_id": "S-RE-017", "claim_ids": ["C-RE-038"]},
+        {"source_id": "S-RE-018", "claim_ids": ["C-RE-040"]},
+        {"source_id": "S-EN-013", "claim_ids": ["C-EN-039", "C-EN-040", "C-EN-041"]},
+        {"source_id": "S-MAP-004", "claim_ids": []},
+        {"source_id": "S-MAP-010", "claim_ids": []},
+        {"source_id": "S-RE-023", "claim_ids": ["C-RE-079"]}
+      ]
+    },
+    {
+      "id": "mukden",
+      "title": "奉天",
+      "aliases": ["盛京", "瀋陽", "Mukden", "Fengtian", "Hōten"],
+      "kind": "history",
+      "nodes": ["MUK"],
+      "edges": ["TLG-MUK", "MUK-SJT", "XMN-MUK"],
+      "body": [
+        "南滿支線經過奉天；京奉鐵路 1907 年只到城外的皇姑屯，1911 年 12 月 20 日才延伸到城根。",
+        "1905 年 2 月至 3 月的奉天會戰以日軍勝利告終，3 月 10 日日軍占領奉天。日方傷亡約 7 萬人，俄方約 8.9 萬人。",
+        "1909 年錦璦鐵路的預備協定在奉天簽訂；1911 年 4 月，這裡召開國際鼠疫會議。"
+      ],
+      "game": "奉天是全圖產值最高的城市，清朝開局的兵力駐在這裡。",
+      "sources": [
+        {"source_id": "S-MAP-003", "claim_ids": []},
+        {"source_id": "S-RE-039", "claim_ids": ["C-RE-089", "C-RE-087"]},
+        {"source_id": "S-EN-014", "claim_ids": ["C-EN-042", "C-EN-043", "C-EN-044"]},
+        {"source_id": "S-EN-008", "claim_ids": ["C-EN-023"]},
+        {"source_id": "S-EN-009", "claim_ids": ["C-EN-029"]}
+      ]
+    },
+    {
+      "id": "yingkou",
+      "title": "營口（牛莊）",
+      "aliases": ["牛莊", "Newchwang", "Yingkow", "Yingkou"],
+      "kind": "history",
+      "nodes": ["YKO", "DSQ", "GBZ"],
+      "edges": ["DSQ-YKO", "GBZ-YKO"],
+      "body": [
+        "營口舊稱牛莊，是 1858 年天津條約開放的通商口岸。牛莊城附近河水太淺，口岸就移到河口的營口。",
+        "俄國的大石橋—營口支線長 22.4 公里，1899 年動工，1903 年正式營運。關內外鐵路的溝幫子—營口支線借英款修築，1900 年 4 月通車。",
+        "兩條鐵路的終點分在遼河兩岸，中間要擺渡。"
+      ],
+      "game": "營口是港口；上半年封凍、港口能力減半，這是遊戲的簡化規則。",
+      "sources": [
+        {"source_id": "S-EN-015", "claim_ids": ["C-EN-045", "C-EN-046"]},
+        {"source_id": "S-MAP-009", "claim_ids": []},
+        {"source_id": "S-MAP-008", "claim_ids": []}
+      ]
+    },
+    {
+      "id": "antung",
+      "title": "安東",
+      "aliases": ["Antung", "Andong", "丹東（今名）"],
+      "kind": "history",
+      "nodes": ["ADG"],
+      "edges": ["FHC-ADG"],
+      "body": [
+        "安東在鴨綠江邊，1903 年作為對美通商口岸開放。",
+        "日俄戰爭中日軍修了安東到奉天的 762 mm 軍用輕便線，1905 年 12 月通車；1911 年 11 月 1 日起安東—奉天以標準軌行車。"
+      ],
+      "game": "安東是日本經朝鮮進入滿洲的入口；朝鮮鐵路修成後，日本可以從這裡運兵。",
+      "sources": [
+        {"source_id": "S-EN-016", "claim_ids": ["C-EN-047"]},
+        {"source_id": "S-MAP-006", "claim_ids": []},
+        {"source_id": "S-RE-036", "claim_ids": ["C-RE-083"]}
+      ]
+    },
+    {
+      "id": "changchun",
+      "title": "長春（寬城子）",
+      "aliases": ["寬城子", "Kuanchengtzu", "Changchun", "Chōshun"],
+      "kind": "history",
+      "nodes": ["CCH"],
+      "edges": ["HRB-CCH", "CCH-GZL", "CCH-JIL"],
+      "body": [
+        "中東鐵路在寬城子設站，1899 至 1901 年興建，1903 年啟用。",
+        "樸資茅斯條約以長春（寬城子）為界。俄方保留寬城子站，日方在它南邊約 2 公里另設長春站。",
+        "長春也是吉長鐵路的起點。"
+      ],
+      "game": "地圖把兩個車站合成一個節點。",
+      "sources": [
+        {"source_id": "S-MAP-035", "claim_ids": []},
+        {"source_id": "S-RE-030", "claim_ids": ["C-RE-069"]},
+        {"source_id": "S-RE-022", "claim_ids": ["C-RE-073"]},
+        {"source_id": "S-MAP-011", "claim_ids": []}
+      ]
+    },
+    {
+      "id": "game-sovereignty",
+      "title": "主權（遊戲數值）",
+      "aliases": ["主權值"],
+      "kind": "game",
+      "nodes": [],
+      "edges": [],
+      "body": [
+        "主權是清朝的遊戲數值，範圍 0 到 100，滿洲劇本開局 70。這是遊戲設計值，不是任何史實統計。",
+        "清朝授出路權時扣主權：路段數 ×（1 + 附屬地權利數）＋年限分＋贖回分。贖回或收回路段時加回。",
+        "主權低於 60，借款與授出路權要主要債權國同意；低於 40，外交行動也要它同意；低於 20，關稅收入歸主要債權國；歸零時清朝失敗。"
+      ],
+      "game": "路段的經營者和主權者分開記錄，經營權轉手不會改變土地屬於誰。",
+      "sources": []
+    },
+    {
+      "id": "game-unrest",
+      "title": "民怨與保路運動（遊戲數值）",
+      "aliases": ["民怨", "保路運動"],
+      "kind": "game",
+      "nodes": [],
+      "edges": [],
+      "body": [
+        "民怨是清朝的遊戲數值，0 到 100，開局 30，每回合自然回落 2。這是遊戲設計值，不是史實統計。",
+        "授出路權、外國完成路段、自辦時徵地、戰爭與部分事件都會加民怨；贖回路段、公開抗議、地方阻撓能壓低民怨。",
+        "民怨 70 以上可能爆發保路運動：清朝不能授出路權，外國經營的路段收入減半。民怨 100 持續兩回合，清朝失敗。"
+      ],
+      "game": "這是把徵地、利權外流的社會代價寫進機制，不只寫在說明文字裡。",
+      "sources": []
+    },
+    {
+      "id": "game-influence",
+      "title": "影響力與主要債權國（遊戲數值）",
+      "aliases": ["影響力", "主要債權國"],
+      "kind": "game",
+      "nodes": [],
+      "edges": [],
+      "body": [
+        "影響力由未償借款餘額、附帶權利數與債務國歲入算出，範圍 0 到 100。這是遊戲設計的公式，不是史實統計。",
+        "沒有餘額就沒有影響力；共同借款依出資比例分給各債權國。",
+        "影響力最高且至少 30 的債權國是主要債權國。清朝主權低時，許多決定要先經它同意。"
+      ],
+      "game": "借錢給對手，是不開戰也能影響滿洲鐵路的方法。",
+      "sources": []
+    },
+    {
+      "id": "game-gauge-break",
+      "title": "軌距與換裝站（遊戲規則）",
+      "aliases": ["換裝點", "換裝站", "雙軌距"],
+      "kind": "game",
+      "nodes": [],
+      "edges": [],
+      "body": [
+        "引擎有 1,524、1,435、1,067 mm 三種軌距。路線在某節點前後軌距不同，該節點就是換裝點。",
+        "換裝站分 0 到 3 級，等級決定能換多少貨、延遲多久、收入扣多少。這些都是遊戲設計值，不是史實統計。",
+        "可以改軌、鋪雙軌距或擴建換裝站。路線上的換裝延遲累計夠多時，開戰第一回合能投入的兵力減半。"
+      ],
+      "game": "軌距的史實見「俄國軌距」「標準軌」「1,067 mm 窄軌與戰時改軌」三條。",
+      "sources": []
+    },
+    {
+      "id": "game-zone-rights",
+      "title": "附屬地權利（遊戲規則）",
+      "aliases": ["鐵路附屬地", "警察權", "稅權", "礦權"],
+      "kind": "game",
+      "nodes": [],
+      "edges": [],
+      "body": [
+        "路權可以附帶三種附屬地權利：警察、稅、礦，各自可選。每多一項，清朝的主權損失就更大。",
+        "警察權讓經營者平時可以把兵力移進附屬地；稅權每段每回合加收入；礦權在路段接到礦區時加收入。",
+        "這些收入與駐兵上限都是遊戲設計值，不是史實統計。"
+      ],
+      "game": "史實上的鐵路附屬地範圍與權限各條約不同，遊戲只抽象成這三項。",
+      "sources": []
+    },
+    {
+      "id": "game-rollover",
+      "title": "借新還舊（遊戲規則）",
+      "aliases": ["以新債還舊債"],
+      "kind": "game",
+      "nodes": [],
+      "edges": [],
+      "body": [
+        "同一回合借錢、而且用來付本回合應付款，就算一次借新還舊。",
+        "次數累計越多，之後向非玩家放款人借錢時折扣越差、利率越高；連續 4 回合沒有借新還舊才歸零。",
+        "這些數字是遊戲設計值，不是史實統計。"
+      ],
+      "game": "付不出錢時會依序動用擔保、財政監督，最後轉移路段經營權。",
+      "sources": []
+    },
+    {
+      "id": "game-war-peace",
+      "title": "占優度與和約（遊戲規則）",
+      "aliases": ["占優度", "和約", "美國調停"],
+      "kind": "game",
+      "nodes": [],
+      "edges": [],
+      "body": [
+        "戰爭每回合比較雙方投入的兵力；一方明顯較多就勝這回合，占優度加 1，大勝加 2。",
+        "任一方厭戰達 50 或戰爭滿 4 回合時，美國自動調停。勝方每 1 點占優度選一項：已占領路段的經營權、賠款或敗方的一項路權條款。",
+        "主權者一律不變；和約後 5 年內不能再宣戰。這些都是遊戲設計值，不是史實統計。"
+      ],
+      "game": "史實的和約見「樸資茅斯條約」條。",
+      "sources": []
+    }
+  ]
+}

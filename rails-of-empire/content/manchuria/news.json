@@ -1,0 +1,751 @@
+{
+ "note": "報紙範本（T19 前 10 組由 Opus 寫，T20 擴充）。三份報紙都是虛構的，立場各自成理，不代表史實報導，也不是本遊戲的立場。{actor} 等佔位字會換成遊戲裡的名稱。",
+ "papers": {
+  "russia": {
+   "name": "北極星報",
+   "city": "哈爾濱",
+   "stance": "俄國視角：鐵路是帝國的動脈，也是文明與秩序的象徵"
+  },
+  "japan": {
+   "name": "扶桑時論",
+   "city": "東京",
+   "stance": "日本視角：大陸政策攸關國家安全，也要顧及財政與列強觀感"
+  },
+  "qing": {
+   "name": "滬上公論",
+   "city": "上海",
+   "stance": "清朝輿論視角：利權外溢、保路自強，但也承認朝廷財力有限"
+  }
+ },
+ "templates": [
+  {
+   "id": "concession-russia-1",
+   "event": "concession",
+   "actor": "russia",
+   "headline": {
+    "russia": "{edges}路權到手，遠東動脈再延長",
+    "japan": "俄國又取{edges}，滿洲門戶漸閉",
+    "qing": "又失{edges}路權，朝廷何以自處"
+   },
+   "body": {
+    "russia": "本報獲悉，清廷同意由帝國經營{edges}。工程完成後，貨物與旅客可以更快抵達太平洋。",
+    "japan": "俄國在滿洲的鐵路越鋪越長，我國商品與移民的出路越來越窄。政府應該早定對策。",
+    "qing": "{edges}的經營權交給俄國，路線兩側的警察與稅收恐怕也難保。借款還在，利權卻一段一段流出去。"
+   }
+  },
+  {
+   "id": "concession-japan-1",
+   "event": "concession",
+   "actor": "japan",
+   "headline": {
+    "russia": "日本染指{edges}，遠東均勢動搖",
+    "japan": "{edges}路權成立，大陸經營跨出一步",
+    "qing": "列強相繼索路，{edges}又失"
+   },
+   "body": {
+    "russia": "日本取得{edges}的路權，意在切斷帝國南下的通道。我們的鐵路若被分段截斷，投下的資金將難以回收。",
+    "japan": "{edges}歸我國經營，商路與國防都更有保障。不過工程費用龐大，國會必然追問財源。",
+    "qing": "朝廷的主權又少了一塊。今日讓{edges}，明日還能守住哪一段？"
+   }
+  },
+  {
+   "id": "built-1",
+   "event": "built",
+   "headline": {
+    "russia": "{edges}通車",
+    "japan": "{edges}通車，滿洲運輸版圖再變",
+    "qing": "{edges}通車，喜憂參半"
+   },
+   "body": {
+    "russia": "{actor}經營的{edges}正式通車。本報提醒讀者，沿線的補給與貨運都會因此改變。",
+    "japan": "{edges}由{actor}完工。誰掌握鐵路，誰就掌握糧食與兵員的流向。",
+    "qing": "{edges}通車，沿線商旅稱便；但徵地拆屋的補償至今未清，民間怨聲仍在。"
+   }
+  },
+  {
+   "id": "war-1",
+   "event": "war",
+   "headline": {
+    "russia": "{actor}與{target}開戰，遠東情勢驟變",
+    "japan": "{actor}對{target}開戰",
+    "qing": "{node}一帶戰雲密布，百姓何辜"
+   },
+   "body": {
+    "russia": "{actor}對{target}宣戰，目標是{node}。本報提醒，鐵路的運力將決定前線能送上多少兵。",
+    "japan": "{actor}對{target}宣戰，目標是{node}。戰事勝負，往往取決於誰能先把兵和糧送到前線。",
+    "qing": "{actor}與{target}在{node}一帶開戰，戰場在我國的土地上。仗打一天，主權就流失一天。"
+   }
+  },
+  {
+   "id": "occupy-1",
+   "event": "occupy",
+   "headline": {
+    "russia": "{node}易手的消息尚待查證",
+    "japan": "{actor}攻佔{node}",
+    "qing": "{node}易手，城中百姓流離"
+   },
+   "body": {
+    "russia": "前線傳來{actor}佔領{node}的消息。本報呼籲讀者冷靜，戰局尚未結束。",
+    "japan": "{actor}部隊攻入{node}。補給線若能守住，和談時可以爭取更多。",
+    "qing": "{node}一帶又換了一面旗。兩國交戰，受害最深的是沿線的農戶與商家。"
+   }
+  },
+  {
+   "id": "peace-1",
+   "event": "peace",
+   "headline": {
+    "russia": "和約簽訂，{actor}佔上風",
+    "japan": "和約成立，{actor}得{edges}",
+    "qing": "議和告成，我國土地誰來作主"
+   },
+   "body": {
+    "russia": "經美國調停，戰事結束，{actor}取得{edges}。本報以為，戰後各國都得重新計算鐵路的帳。",
+    "japan": "和約已簽，{actor}取得{edges}。戰場的勝負之外，戰債才是各國往後要面對的事。",
+    "qing": "和約簽成，{edges}的經營者換了人，土地卻還是我國的。主權在紙上，利權在人手。"
+   }
+  },
+  {
+   "id": "loan-1",
+   "event": "loan",
+   "headline": {
+    "russia": "{actor}再借外債{amount}",
+    "japan": "{actor}向{lender}借款{amount}",
+    "qing": "{actor}借款{amount}，息從何來"
+   },
+   "body": {
+    "russia": "{actor}向{lender}借得{amount}金。借款條件透露出市場對其財政的看法。",
+    "japan": "{lender}借給{actor}{amount}金。債權國的影響力往往比借款本身更難償還。",
+    "qing": "又借{amount}金。借款能修路，也能讓債主在路權談判時多一張牌。"
+   }
+  },
+  {
+   "id": "default-1",
+   "event": "default",
+   "headline": {
+    "russia": "{target}違約，{edges}改由{actor}經營",
+    "japan": "債權國接管{edges}",
+    "qing": "欠債不還，{edges}拱手讓人"
+   },
+   "body": {
+    "russia": "{target}連續三回合付不出借款，依照合同，{edges}的經營權移轉給{actor}。土地仍屬原主權國。",
+    "japan": "{edges}因違約改由{actor}經營。這提醒各國：借款的擔保品不是紙上的數字。",
+    "qing": "{edges}因為付不出借款被債主接管。財政一旦失守，主權也跟著一點一點流失。"
+   }
+  },
+  {
+   "id": "movement-1",
+   "event": "movement",
+   "headline": {
+    "russia": "清國內亂，鐵路沿線須加強警備",
+    "japan": "清國保路風潮擴大",
+    "qing": "保路風潮起，民氣可用"
+   },
+   "body": {
+    "russia": "清國各地反對外國鐵路的運動擴大，帝國經營的路段收入已受影響。",
+    "japan": "清國民眾反對外國經營鐵路，各國的路段都受波及。列強應該思考讓步的代價。",
+    "qing": "各地士紳百姓起而保路，要求收回利權。朝廷若不能回應民意，局勢將難以收拾。"
+   }
+  },
+  {
+   "id": "exposed-1",
+   "event": "exposed",
+   "headline": {
+    "russia": "密約外洩，各方否認傳聞",
+    "japan": "密約曝光，列強信用掃地",
+    "qing": "密約真相大白，舉國譁然"
+   },
+   "body": {
+    "russia": "外傳{actor}私下簽訂協議。本報認為，外交本來就有不能公開的部分。",
+    "japan": "{actor}的祕密協議被揭露。各國今後與其交涉，必然多一分戒心。",
+    "qing": "{actor}背著國人簽下的協議曝光了。牽涉我國土地的事，竟然要從外國報紙才知道。"
+   }
+  },
+  {
+   "id": "concession-russia-2",
+   "event": "concession",
+   "actor": "russia",
+   "headline": {
+    "russia": "{edges}合同簽定，商旅從此免繞道",
+    "japan": "北方巨熊再進一步：{edges}",
+    "qing": "讀者來函：{edges}之約，誰人畫押"
+   },
+   "body": {
+    "russia": "本報以為，{edges}歸帝國經營，能帶來工作、關稅與秩序。代價是國庫得先墊出一大筆工程款。",
+    "japan": "{edges}落入俄國手中，朝鮮北方從此面對一條可以運兵的鐵路。外交部不能只發照會了事。",
+    "qing": "一位奉天讀者來函：合同寫的是鐵路，丈量的卻是我家的田。{edges}沿線的百姓，有誰問過他們？"
+   }
+  },
+  {
+   "id": "concession-russia-3",
+   "event": "concession",
+   "actor": "russia",
+   "headline": {
+    "russia": "東方鐵路網新增{edges}",
+    "japan": "俄國取得{edges}，列強側目",
+    "qing": "{edges}許俄，朝議分歧"
+   },
+   "body": {
+    "russia": "{actor}與清廷就{edges}達成協議。勘線人員已經出發，預料需要大量勞工與枕木。",
+    "japan": "各國使館對{actor}取得{edges}反應冷淡。本社以為，一國獨占路權，遲早引來他國索取同等待遇。",
+    "qing": "朝中有人說借俄制日，有人說引狼入室。{edges}一旦讓出，要收回就得拿錢或拿兵來換。"
+   }
+  },
+  {
+   "id": "concession-japan-2",
+   "event": "concession",
+   "actor": "japan",
+   "headline": {
+    "russia": "{edges}歸日，帝國南路受到威脅",
+    "japan": "社論：{edges}之得，不可忘其代價",
+    "qing": "日本得{edges}，沿線紳商憂心"
+   },
+   "body": {
+    "russia": "{actor}取得{edges}，帝國的路線多了一個競爭者。本報主張以運價與效率回應，而非急於動武。",
+    "japan": "{edges}的路權是長遠利益，但公債已經沉重。政府應當說明，這條路多久才能自己養活自己。",
+    "qing": "{edges}交給日本，沿線貨運與稅收都要看外人臉色。紳商問：同樣是借錢，為何不能自己修？"
+   }
+  },
+  {
+   "id": "concession-japan-3",
+   "event": "concession",
+   "actor": "japan",
+   "headline": {
+    "russia": "{edges}易手，哈爾濱商界議論紛紛",
+    "japan": "{edges}路權簽定，商社準備進場",
+    "qing": "東鄰得路，{edges}民情不安"
+   },
+   "body": {
+    "russia": "哈爾濱的貨棧擔心，{edges}改由{actor}經營後，南下的貨流將被分走一大半。",
+    "japan": "{edges}正式由{actor}經營。商社已派人探勘沿線礦產與糧產，但取得土地仍需與地方協商。",
+    "qing": "讀者投書：{edges}旁的墳地、水井都劃進了測量範圍。朝廷得了借款，百姓得了什麼？"
+   }
+  },
+  {
+   "id": "built-russia-1",
+   "event": "built",
+   "actor": "russia",
+   "headline": {
+    "russia": "寬軌鋪到{edges}，帝國工程再告捷",
+    "japan": "俄軌延伸至{edges}，運兵更速",
+    "qing": "俄路{edges}完工，沿線物價騰貴"
+   },
+   "body": {
+    "russia": "{edges}由{actor}鋪設完成，列車可以直達。本報向冒寒施工的工人致意，也記下因病倒下的人。",
+    "japan": "{actor}的{edges}完工，軍隊與物資的移動時間大幅縮短。參謀本部恐怕要重算動員表。",
+    "qing": "{edges}通車後，外地工人與貨物湧入，糧價與房租跟著上漲。地方官忙著應付，民生卻無人過問。"
+   }
+  },
+  {
+   "id": "built-japan-1",
+   "event": "built",
+   "actor": "japan",
+   "headline": {
+    "russia": "日本完成{edges}，南滿運量重新分配",
+    "japan": "{edges}竣工，大陸經營再添一線",
+    "qing": "日營{edges}開行，商旅稱便亦稱憂"
+   },
+   "body": {
+    "russia": "{actor}完成{edges}。帝國的運價若不調整，南方的豆貨可能改走日本的路線。",
+    "japan": "{edges}竣工，港口到內陸的距離拉近了。國會應該記住，這條路也背著一筆要還多年的債。",
+    "qing": "{actor}經營的{edges}開行，貨運確實快了；但車站周圍劃為附屬地，警察與稅收都不歸地方管。"
+   }
+  },
+  {
+   "id": "built-qing-1",
+   "event": "built",
+   "actor": "qing",
+   "headline": {
+    "russia": "清國自修{edges}，帝國樂觀其成",
+    "japan": "清國自辦{edges}完工，值得關注",
+    "qing": "自辦{edges}通車，國人揚眉"
+   },
+   "body": {
+    "russia": "{actor}自行完成{edges}。只要軌距與帝國幹線相通，貨物互運對雙方都有利。",
+    "japan": "{actor}自辦的{edges}完工，顯示清國並非沒有能力。日本的路線今後要面對本地的競爭者。",
+    "qing": "{edges}由國人自籌自修，終於通車。款項多半靠加稅與內債，能否持續經營，還要看往後的收入。"
+   }
+  },
+  {
+   "id": "war-2",
+   "event": "war",
+   "headline": {
+    "russia": "{node}方向開戰，後方物價恐揚",
+    "japan": "{actor}與{target}開戰，東亞屏息以待",
+    "qing": "戰火燒到{node}，條約護不了村莊"
+   },
+   "body": {
+    "russia": "{actor}與{target}在{node}方向交戰。本報提醒，每一列軍車都擠掉一列糧車，後方物價恐將上揚。",
+    "japan": "{actor}對{target}的戰事已經開始。交戰國的戰費要靠增稅與外債，傷亡名單會很長。",
+    "qing": "社論：{node}是我國的城，卻成了戰場。紙上的條文，保護不了沿線的村莊。"
+   }
+  },
+  {
+   "id": "war-3",
+   "event": "war",
+   "headline": {
+    "russia": "讀者來函：前線的兒子何時回家",
+    "japan": "號外：{actor}與{target}戰端已開",
+    "qing": "戰火逼近{node}，難民南逃"
+   },
+   "body": {
+    "russia": "一位哈爾濱的母親來信：她不知道{node}在哪裡，只知道鐵路上的軍車日夜不停。戰爭的帳，不該由百姓來付。",
+    "japan": "{actor}與{target}正式交戰，前線指向{node}。本社將逐日刊登戰況，也會刊登陣亡者名錄。",
+    "qing": "{node}附近的百姓扶老攜幼往南走。兩國都說為了和平，逃難的人卻只看見徵糧與拉伕。"
+   }
+  },
+  {
+   "id": "occupy-2",
+   "event": "occupy",
+   "actor": "japan",
+   "headline": {
+    "russia": "{actor}佔{node}，帝國前線重整",
+    "japan": "{node}入手，補給線再延伸",
+    "qing": "{node}陷落，地方官紳何在"
+   },
+   "body": {
+    "russia": "{actor}進入{node}。軍方表示部隊已有序後撤，本報認為，鐵路未斷，戰局就未定。",
+    "japan": "{actor}取得{node}，但戰線越長，船運與鐵路的負擔越重。佔領不是終點，和約才是。",
+    "qing": "{node}城門換了守軍，城裡的糧倉與騾馬先被徵走。地方官閉門不出，百姓只能自求多福。"
+   }
+  },
+  {
+   "id": "occupy-3",
+   "event": "occupy",
+   "headline": {
+    "russia": "{node}易幟，沿線電報時斷時續",
+    "japan": "{node}佔領後，治安與糧食成難題",
+    "qing": "讀者投書：{node}的學堂成了兵營"
+   },
+   "body": {
+    "russia": "{actor}已在{node}升旗。與前線的電報時通時斷，本報只刊登經過查證的消息。",
+    "japan": "{actor}進駐{node}後，首先要面對糧食、疾病與民心。失去民心的佔領，戰果也守不久。",
+    "qing": "一位{node}的塾師來信：學堂被改作兵營，孩子們無處讀書。打仗的不是我們，受罪的卻是我們。"
+   }
+  },
+  {
+   "id": "loan-qing-1",
+   "event": "loan",
+   "actor": "qing",
+   "headline": {
+    "russia": "{lender}貸清{amount}，北京債務再增",
+    "japan": "清國舉債{amount}，擔保品是什麼",
+    "qing": "再舉外債{amount}，以何為押"
+   },
+   "body": {
+    "russia": "{actor}向{lender}借得{amount}金。本報以為，債主是誰，比利息高低更值得注意。",
+    "japan": "{lender}借給{actor}{amount}金。若以路權或關稅作擔保，東亞的勢力版圖將隨之改變。",
+    "qing": "社論：借{amount}金修路，是自強還是飲鴆止渴？關鍵在還款的錢從哪裡來，而不是借到多少。"
+   }
+  },
+  {
+   "id": "loan-japan-1",
+   "event": "loan",
+   "actor": "japan",
+   "headline": {
+    "russia": "日本向{lender}告貸{amount}",
+    "japan": "國債再增{amount}，財政當局說明",
+    "qing": "日本亦借{amount}，列強皆在舉債"
+   },
+   "body": {
+    "russia": "{actor}向{lender}借得{amount}金。本報提醒讀者，東京的大陸政策有不少是靠外國銀行撐著。",
+    "japan": "政府向{lender}借款{amount}金。大陸事業需要資金，但每一筆借款都要由國民的稅來償還。",
+    "qing": "原來強國也要借錢。{actor}向{lender}借{amount}金，可見路權之爭，說到底是債主之爭。"
+   }
+  },
+  {
+   "id": "default-2",
+   "event": "default",
+   "headline": {
+    "russia": "合同即法律：{edges}依約移轉",
+    "japan": "{target}無力償債，{edges}易主",
+    "qing": "{edges}抵債，國恥又添一筆"
+   },
+   "body": {
+    "russia": "{target}未能履約，{edges}依合同改由{actor}經營。本報強調，這是商業契約的執行，不是征服。",
+    "japan": "{actor}接管{target}的{edges}。債務與路權綁在一起，今後的借款談判恐怕只會更加強硬。",
+    "qing": "讀者來函：當初借款說是為了修路，如今路被拿走，利息卻照樣在算。{edges}的帳，誰來算？"
+   }
+  },
+  {
+   "id": "default-3",
+   "event": "default",
+   "headline": {
+    "russia": "債權人接管{edges}，市場觀望",
+    "japan": "違約先例既開，各國借款將更謹慎",
+    "qing": "一紙違約，{edges}路權旁落"
+   },
+   "body": {
+    "russia": "{actor}依約接管{edges}。對{target}而言是損失，對投資者而言，契約獲得了執行。",
+    "japan": "{target}付不出款，{edges}歸{actor}經營。借錢給財政不穩的國家，終究要承擔政治風險。",
+    "qing": "{edges}抵了債，{target}只留下土地的名義。財政一旦失守，修路自強就只剩一句口號。"
+   }
+  },
+  {
+   "id": "movement-2",
+   "event": "movement",
+   "headline": {
+    "russia": "保路騷動蔓延，貨運受阻",
+    "japan": "清國民氣高漲，列強宜審慎",
+    "qing": "社論：保路不是排外，是護家"
+   },
+   "body": {
+    "russia": "清國多處車站出現集會與罷工，帝國路段延誤增加。本報主張談判，也要確保旅客安全。",
+    "japan": "清國民眾要求收回路權的聲浪擴大。強壓只會加深反感，各國應考慮合理的補償與讓步。",
+    "qing": "百姓要的不是趕走火車，而是讓鐵路的利益留在本地。朝廷若肯傾聽，風潮可以化為自強的力量。"
+   }
+  },
+  {
+   "id": "movement-3",
+   "event": "movement",
+   "headline": {
+    "russia": "讀者來信：保路風潮下的僑民",
+    "japan": "保路運動背後，是清國財政之困",
+    "qing": "各地集會，保路之聲不絕"
+   },
+   "body": {
+    "russia": "一位住在車站旁的僑民來信：鄰居不再來店裡買東西。他希望兩國的百姓都被當成人看待。",
+    "japan": "保路運動表面是反對外人，根源是清國缺錢又缺路。日本若想長久經營，必須讓當地人分得利益。",
+    "qing": "各地集會連日不散，士紳與學生聯名上書。也有人擔心，風潮一旦失控，朝廷會借機鎮壓。"
+   }
+  },
+  {
+   "id": "exposed-2",
+   "event": "exposed",
+   "actor": "russia",
+   "headline": {
+    "russia": "所謂密約，不過是外交慣例",
+    "japan": "密約風波：外交還能信任誰",
+    "qing": "密約見報，主權誰賣"
+   },
+   "body": {
+    "russia": "外界指{actor}另有密約。本報以為，大國之間的協議本來就有先後與輕重，不必驚慌。",
+    "japan": "{actor}的祕密協議被披露。外交若只能靠密約維持，公開的條約又還有多少分量？",
+    "qing": "社論：密約見報，國人才知道自家土地被拿來交換。外交可以保密，主權不能私相授受。"
+   }
+  },
+  {
+   "id": "exposed-3",
+   "event": "exposed",
+   "headline": {
+    "russia": "協議內容流出，外交部尚未回應",
+    "japan": "揭密之後，東亞各國重新盤算",
+    "qing": "讀者投書：密約之外還有多少"
+   },
+   "body": {
+    "russia": "{actor}的協議內容流出，外交部尚未回應。本報提醒，外洩文件不一定完整，請讀者審慎判讀。",
+    "japan": "{actor}的密約曝光，各國使館連夜開會。信用一旦受損，往後的借款與路權談判都要付出更高代價。",
+    "qing": "一位讀者投書：今天見報的是一份密約，沒見報的還有幾份？國人有權知道自己的國家被怎樣安排。"
+   }
+  },
+  {
+   "id": "peace-japan-1",
+   "event": "peace",
+   "winner": "japan",
+   "headline": {
+    "russia": "停戰實現，帝國保留北方主幹",
+    "japan": "和約成立：{edges}改歸我國",
+    "qing": "日勝俄敗，{edges}易手"
+   },
+   "body": {
+    "russia": "和約要求帝國讓出{edges}。本報不諱言這是挫敗，但和平讓前線士兵得以回家，北方幹線仍在。",
+    "japan": "{actor}取得{edges}。慶祝之餘也該記得，陣亡者的家屬與沉重的戰債，不會因和約而消失。",
+    "qing": "{actor}打贏了{target}，{edges}換了經營者。戰場在我國，賠款卻不歸我國，這是怎樣的和平？"
+   },
+   "target": "russia"
+  },
+  {
+   "id": "peace-russia-1",
+   "event": "peace",
+   "winner": "russia",
+   "headline": {
+    "russia": "和約簽字，帝國權益獲得確認",
+    "japan": "和約屈辱，政府須向國民交代",
+    "qing": "俄國勝出，北方路權更難收回"
+   },
+   "body": {
+    "russia": "{actor}在和約中取得{edges}，帝國的鐵路權益獲得承認。勝利的代價，是一本長長的傷亡名冊。",
+    "japan": "我國在和約中交出{edges}。國民的犧牲不能白費，政府必須說明戰略為何失誤。",
+    "qing": "{actor}勝，{target}敗，{edges}落入俄國之手。北方從此一家獨大，朝廷談判的餘地更小了。"
+   },
+   "target": "japan"
+  },
+  {
+   "id": "peace-none-1",
+   "event": "peace",
+   "winner": "none",
+   "headline": {
+    "russia": "停戰協定簽字，雙方各回原線",
+    "japan": "無勝無負的和約，戰費誰來付",
+    "qing": "兩強罷兵，滿洲暫得喘息"
+   },
+   "body": {
+    "russia": "戰事以平手收場，雙方各自撤回原來的位置。本報以為，帝國守住了幹線，也守住了和談的尊嚴。",
+    "japan": "和約沒有割讓也沒有賠款，陣亡者與戰債卻實實在在。國會必須追問：這場戰爭究竟為了什麼？",
+    "qing": "兩國打了一場沒有勝負的仗，路還在原處，被燒的村子卻回不去了。朝廷應趁此整頓自辦鐵路。"
+   }
+  },
+  {
+   "id": "lease-1",
+   "event": "lease",
+   "actor": "russia",
+   "headline": {
+    "russia": "{node}租借成立，帝國得出海港",
+    "japan": "{actor}租借{node}，海上均勢生變",
+    "qing": "{node}租與外人，國門洞開"
+   },
+   "body": {
+    "russia": "{actor}取得{node}的租借權，艦隊終於有了常年可用的港口。修港與防務的費用不小，財政部正在籌措。",
+    "japan": "{actor}租借{node}，艦隊可以長駐黃海一帶。外交抗議之外，更要衡量自身的船艦與財力。",
+    "qing": "{node}名為租借，實同割讓。港內的海關、警察與駐軍都由外人掌管，租期滿了能否收回，誰敢保證？"
+   }
+  },
+  {
+   "id": "lease-2",
+   "event": "lease",
+   "headline": {
+    "russia": "{actor}租得{node}，遠東港口版圖改寫",
+    "japan": "租借地{node}恐成新軍港",
+    "qing": "讀者投書：{node}居民被迫遷出"
+   },
+   "body": {
+    "russia": "{actor}取得{node}的租借權。本報以為，港口的歸屬將決定鐵路的貨物往後從哪裡出海。",
+    "japan": "{actor}在{node}設立租借地，港口的軍事用途勢必引起各國警戒。租借地的開支也應如實向國會報告。",
+    "qing": "一位{node}居民投書：劃界那天，全村限期遷出，補償只夠買半年的糧。租借地的繁華與我們無關。"
+   }
+  },
+  {
+   "id": "alliance-1",
+   "event": "alliance",
+   "headline": {
+    "russia": "{actor}與{target}結盟，意在遠東",
+    "japan": "同盟既成，{actor}與{target}互為奧援",
+    "qing": "強國結盟，我國夾縫求存"
+   },
+   "body": {
+    "russia": "{actor}與{target}締結同盟。本報認為，這份盟約的矛頭指向誰，各方心裡都有數。",
+    "japan": "同盟可以嚇阻冒進，但盟約也會把締約國捲入別人的紛爭。各國國會都應審慎看待義務條款。",
+    "qing": "{actor}與{target}結盟，談的都是我國的鐵路與港口。與其寄望外援，不如先把自家的財政理清。"
+   }
+  },
+  {
+   "id": "alliance-2",
+   "event": "alliance",
+   "headline": {
+    "russia": "盟約見諸報端，各方冷靜以對",
+    "japan": "同盟成立，東亞局勢進入新階段",
+    "qing": "讀者來函：結盟之國可曾問過我國"
+   },
+   "body": {
+    "russia": "{actor}與{target}宣布結盟。本報以為，盟約改變不了鐵路要靠運價與效率競爭的事實。",
+    "japan": "{actor}與{target}結為同盟。借款與海軍多了後盾，但也讓對手更有理由擴軍。",
+    "qing": "一位讀者來函：{actor}與{target}結盟，條文裡提到的滿洲，是我們祖輩耕種的地方。"
+   }
+  },
+  {
+   "id": "redeem-1",
+   "event": "redeem",
+   "headline": {
+    "russia": "清國贖回{edges}，帝國依約結算",
+    "japan": "清國出資贖路，{edges}回歸",
+    "qing": "{edges}贖回，國人之力"
+   },
+   "body": {
+    "russia": "清國依合同付款，贖回{edges}。投資得以收回，本報認為這是守約的雙贏結果。",
+    "japan": "清國以自有資金贖回{edges}，顯示其財政與民氣都在恢復。各國不能再把滿洲當成無主之地。",
+    "qing": "社論：{edges}贖回了，付出的是多年積攢的稅款與內債。路回來了，接下來要證明自己經營得好。"
+   }
+  },
+  {
+   "id": "redeem-2",
+   "event": "redeem",
+   "headline": {
+    "russia": "{edges}贖回後，聯運規則待協商",
+    "japan": "贖路風氣若擴大，列強投資如何",
+    "qing": "贖回{edges}，沿線商民放鞭炮慶祝"
+   },
+   "body": {
+    "russia": "{edges}重歸清國。帝國的列車仍需過境，雙方應儘快議定聯運規則，以免貨物壅塞。",
+    "japan": "{edges}被贖回，日本在滿洲的投資也得重新評估。與其擔心，不如尋求與清國合辦的方式。",
+    "qing": "{edges}回到國人手中，商家說運費終於可以自己談。也有人提醒，贖路的債還得一年一年地還。"
+   }
+  },
+  {
+   "id": "reclaim-1",
+   "event": "reclaim",
+   "headline": {
+    "russia": "{edges}交還清國，遠東局勢轉緩",
+    "japan": "{target}讓出{edges}，列強讓步成例",
+    "qing": "收回{edges}，民氣可用之證"
+   },
+   "body": {
+    "russia": "{target}將{edges}交還清國。本報以為，讓步若能換來沿線安定，各國都該認真考慮。",
+    "japan": "{target}交還{edges}，顯示清國的壓力已不容忽視。其他列強經營的路段，恐怕也會被要求比照辦理。",
+    "qing": "{edges}從{target}手中收回，這是各地保路士民奔走的成果。收回之後，管理與財務更不能鬆懈。"
+   }
+  },
+  {
+   "id": "reclaim-2",
+   "event": "reclaim",
+   "headline": {
+    "russia": "收回{edges}：讓步還是退卻",
+    "japan": "{edges}歸還清國，各國評價不一",
+    "qing": "讀者投書：{edges}收回，徵地可否賠償"
+   },
+   "body": {
+    "russia": "{target}交出{edges}，國內有人說是退卻。本報認為，鐵路能平安運行，比旗子掛在哪裡更重要。",
+    "japan": "{target}退出{edges}的經營。此例一開，列強在清國的路權都可能被重新討價還價。",
+    "qing": "讀者投書：{edges}收回固然可喜，但當年被徵去的田地、拆掉的房子，有人記得補償嗎？"
+   }
+  },
+  {
+   "id": "ultimatum-1",
+   "event": "ultimatum",
+   "actor": "russia",
+   "headline": {
+    "russia": "{actor}發出通牒，要求{edges}",
+    "japan": "通牒索{edges}，列強恐將援例",
+    "qing": "兵臨城下索{edges}，朝廷兩難"
+   },
+   "body": {
+    "russia": "{actor}就{edges}提出最後通牒。本報以為，通牒是為了避免戰爭，而不是為了挑起戰爭。",
+    "japan": "{actor}要求清國交出{edges}。強硬手段或許奏效，但各國的反感與清國的怨氣，都會記在帳上。",
+    "qing": "{actor}以兵力相逼，要{edges}的路權。答應是喪權，不答應怕開戰，朝廷怎麼選都要付出代價。"
+   }
+  },
+  {
+   "id": "ultimatum-2",
+   "event": "ultimatum",
+   "actor": "japan",
+   "headline": {
+    "russia": "通牒之後：{edges}交涉進入倒數",
+    "japan": "社論：以通牒取路，得不償失",
+    "qing": "讀者來函：通牒之下，還有國格嗎"
+   },
+   "body": {
+    "russia": "{actor}對{edges}的要求附有期限。本報認為，期限越短，誤判的危險越大，各方都應保持克制。",
+    "japan": "{actor}以通牒索取{edges}，短期得路，長期卻可能失去清國民心與列強信任。本社主張審慎。",
+    "qing": "一位讀者來函：外國用一張通牒就能要走{edges}，是因為我們的兵、財、路都不夠。自強不能再等。"
+   }
+  },
+  {
+   "id": "event-russo-chinese-bank",
+   "event": "event",
+   "eventId": "russo-chinese-bank",
+   "headline": {
+    "russia": "華俄銀行開業，資金東來",
+    "japan": "俄清合辦銀行成立，金融先行",
+    "qing": "華俄銀行開張，是合作還是控制"
+   },
+   "body": {
+    "russia": "{year}年，帝國與清國合辦的銀行開始營業。資金先到，鐵路與商業隨後就會跟上。",
+    "japan": "俄國以銀行為前導，鐵路借款與路權將更易取得。本社以為，日本也需要自己的金融工具。",
+    "qing": "{year}年，華俄道勝銀行開張。名為合辦，帳本卻在外人手裡，往後借款與路權恐怕都要經過這道門。"
+   }
+  },
+  {
+   "id": "event-baikal",
+   "event": "event",
+   "eventId": "baikal",
+   "headline": {
+    "russia": "西伯利亞幹線抵貝加爾湖",
+    "japan": "俄軌抵貝加爾湖，東調兵力加快",
+    "qing": "俄國幹線東進，北方壓力日增"
+   },
+   "body": {
+    "russia": "{year}年，西伯利亞幹線鋪到貝加爾湖畔。工人在嚴寒中付出的辛勞，本報不會忘記。",
+    "japan": "西伯利亞幹線抵達貝加爾湖，俄國向東輸送兵力與物資的能力提升。國防計畫必須據此修正。",
+    "qing": "俄國的幹線越接越近，北方邊境的壓力也越來越大。只靠條約，恐怕擋不住一列又一列的火車。"
+   }
+  },
+  {
+   "id": "event-jiaozhou",
+   "event": "event",
+   "eventId": "jiaozhou",
+   "headline": {
+    "russia": "德艦入膠州灣，列強競逐再起",
+    "japan": "德國占膠州灣，各國爭相索港",
+    "qing": "膠州灣被占，瓜分之禍迫在眉睫"
+   },
+   "body": {
+    "russia": "{year}年，德國占領膠州灣。帝國須與清國加緊協商，以免遠東的港口都被他國先取。",
+    "japan": "德國以武力取港，開了惡例。各國若競相效法，清國的主權與東亞的安定都將受損。",
+    "qing": "{year}年，德國兵占膠州灣，朝廷無力抵擋。一國得手，他國必然援例，國人該醒了。"
+   }
+  },
+  {
+   "id": "event-leases",
+   "event": "event",
+   "eventId": "leases",
+   "headline": {
+    "russia": "旅大租借議起，帝國爭取不凍港",
+    "japan": "旅順大連租借之議，日本豈能坐視",
+    "qing": "旅順大連將租，英國另提借款"
+   },
+   "body": {
+    "russia": "{year}年，帝國向清國提出租借旅順、大連。常年不凍的港口，是遠東鐵路的終點與保障。",
+    "japan": "俄國要求租借旅順、大連，英國則向清國提出借款。列強各取所需，日本必須同時顧及外交與財政。",
+    "qing": "俄國要租港，英國要放款，都說是為了幫助我國。借款還可以談條件，港口一旦租出就難收回。"
+   }
+  },
+  {
+   "id": "event-reform",
+   "event": "event",
+   "eventId": "reform",
+   "headline": {
+    "russia": "北京政局生變，帝國密切觀察",
+    "japan": "清國改革與否，牽動東亞前途",
+    "qing": "新政與守舊，朝廷走到十字路口"
+   },
+   "body": {
+    "russia": "{year}年，北京朝局出現變動。本報以為，無論清國如何選擇，穩定的鄰國對鐵路經營最有利。",
+    "japan": "清國正在決定是否推行新政。改革成功，它會是更強的對手，也可能是更可靠的貿易夥伴。",
+    "qing": "推行新政要花錢、要得罪人；維持現狀則利權繼續外流。{year}年的這一步，關係往後數十年。"
+   }
+  },
+  {
+   "id": "event-boxers",
+   "event": "event",
+   "eventId": "boxers",
+   "headline": {
+    "russia": "華北動亂波及鐵路，沿線告急",
+    "japan": "拳亂擴大，各國僑民安危堪憂",
+    "qing": "民變四起，應問民怨從何而來"
+   },
+   "body": {
+    "russia": "{year}年，華北動亂蔓延，帝國的鐵路遭到破壞。本報呼籲保護員工，也反對報復無辜村民。",
+    "japan": "動亂擴大，各國僑民與教民陷於危險。出兵容易撤兵難，政府應避免藉機擴張。",
+    "qing": "拳民燒路拆線，固然不可取；但民怨從徵地、教案與外人特權而來。不治其本，只會一再重演。"
+   }
+  },
+  {
+   "id": "event-plague",
+   "event": "event",
+   "eventId": "plague",
+   "headline": {
+    "russia": "東北疫情蔓延，哈爾濱實施防疫",
+    "japan": "滿洲鼠疫，鐵路沿線加強檢疫",
+    "qing": "鼠疫肆虐，防疫權不可旁落"
+   },
+   "body": {
+    "russia": "{year}年，鼠疫在鐵路沿線擴散。帝國正設立隔離站，本報請讀者配合檢疫，也勿歧視病家。",
+    "japan": "鼠疫沿著鐵路與移工的路線擴散。防疫需要各國合作，不應成為擴大駐軍或控制的藉口。",
+    "qing": "鼠疫奪走許多性命，外國藉防疫之名插手地方行政。朝廷必須自己主持防疫，才能保住民命與主權。"
+   }
+  },
+  {
+   "id": "event-wuchang",
+   "event": "event",
+   "eventId": "wuchang",
+   "headline": {
+    "russia": "武昌兵變，清國前途未卜",
+    "japan": "武昌起事，各國宜嚴守中立",
+    "qing": "武昌舉事，各地人心浮動"
+   },
+   "body": {
+    "russia": "{year}年，武昌發生起事。本報關心的是，新舊政權是否承認既有的鐵路合同。",
+    "japan": "武昌起事後局勢未明，借款與路權都可能被重新談判。日本應靜觀其變，避免介入清國內政。",
+    "qing": "{year}年，武昌舉事，各地人心浮動。路權之爭點燃的怒火，終於燒到了朝廷本身。"
+   }
+  }
+ ]
+}
