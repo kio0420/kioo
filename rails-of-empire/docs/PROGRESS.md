@@ -11,3 +11,17 @@
 子代理：這個環境只能跑 Opus，.claude/agents/ 三個檔保留 SPEC 的 model 行。T02 由 researcher 角色的子代理做，抽查由另外兩個子代理做。
 
 未驗證：v0.3 的和平時期 6 回合；過境貨流（F15）沒觸發過；保路運動、違約、贖回沒觸發過。
+
+## M1 核心引擎（2027-01-02）
+
+| 任務 | 狀態 | 檔案 |
+|---|---|---|
+| T04 CI、schema 驗證 | 完成：`tools/validate.ts` 驗兩個劇本；CI 的 test job 加一步 | core/schema.ts、content/、tsconfig.json |
+| T05 路網與運力 | 完成：運力、換裝點、雙軌距、斷線、過境貨流、路段收入 | core/network.ts、tests/network.test.ts |
+| T06 借款與財政 | 完成：所有錢都經過帳本；200 局隨機對局國庫都等於帳本加總 | core/finance.ts、tests/finance.test.ts |
+| T07 路權、主權、民怨 | 完成：贖回分、主權門檻、保路運動門檻的邊界都有測試 | core/sovereignty.ts、tests/sovereignty.test.ts |
+| T08 戰爭與和約 | 完成：300 局隨機對局沒有一場超過 4 回合 | core/war.ts、tests/war.test.ts |
+| T09 整合與回合順序 | 完成：100 局隨機對局重播後雜湊相同 | core/game.ts、tests/game.test.ts |
+
+隨機對局用 `tools/randomplay.ts`，只挑合法行動，不是電腦對手（電腦對手是 M2 的 T12、T13）。
+還沒做：網頁、電腦對手、40 節點滿洲地圖（M2 的 T10）。

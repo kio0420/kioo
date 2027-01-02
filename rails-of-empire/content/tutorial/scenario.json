@@ -1,0 +1,426 @@
+{
+ "id": "tutorial",
+ "name": "教學小地圖（1896–1898）",
+ "note": "遊戲設計值，不是史實統計。依 docs/RULES.md v0.3 附錄 A、B。",
+ "startTurn": 1,
+ "endTurn": 6,
+ "siberia": 2,
+ "korea": 0,
+ "nodes": [
+  {
+   "id": "MZL",
+   "name": "滿洲里",
+   "prod": 0,
+   "kinds": [
+    "border"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "QQH",
+   "name": "齊齊哈爾",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "HRB",
+   "name": "哈爾濱",
+   "prod": 2,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "SFH",
+   "name": "綏芬河",
+   "prod": 0,
+   "kinds": [
+    "border"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "VLA",
+   "name": "海參崴",
+   "prod": 2,
+   "kinds": [
+    "port"
+   ],
+   "port": 4,
+   "sovereign": "russia",
+   "frozenH1": false
+  },
+  {
+   "id": "CCH",
+   "name": "長春",
+   "prod": 3,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "JIL",
+   "name": "吉林",
+   "prod": 2,
+   "kinds": [
+    "city",
+    "mine"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "MUK",
+   "name": "奉天",
+   "prod": 4,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "YKO",
+   "name": "營口",
+   "prod": 3,
+   "kinds": [
+    "port"
+   ],
+   "port": 4,
+   "sovereign": "qing",
+   "frozenH1": true
+  },
+  {
+   "id": "DAL",
+   "name": "大連",
+   "prod": 2,
+   "kinds": [
+    "port"
+   ],
+   "port": 2,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "ADG",
+   "name": "安東",
+   "prod": 1,
+   "kinds": [
+    "border",
+    "mine"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "SHG",
+   "name": "山海關",
+   "prod": 3,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  }
+ ],
+ "edges": [
+  {
+   "id": "E01",
+   "a": "MZL",
+   "b": "QQH",
+   "len": 3,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E02",
+   "a": "QQH",
+   "b": "HRB",
+   "len": 2,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E03",
+   "a": "HRB",
+   "b": "SFH",
+   "len": 3,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E04",
+   "a": "SFH",
+   "b": "VLA",
+   "len": 2,
+   "terrain": "hill",
+   "sovereign": "russia",
+   "source_ids": []
+  },
+  {
+   "id": "E05",
+   "a": "HRB",
+   "b": "CCH",
+   "len": 2,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E06",
+   "a": "CCH",
+   "b": "JIL",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E07",
+   "a": "CCH",
+   "b": "MUK",
+   "len": 3,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E08",
+   "a": "MUK",
+   "b": "YKO",
+   "len": 2,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E09",
+   "a": "YKO",
+   "b": "DAL",
+   "len": 2,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E10",
+   "a": "MUK",
+   "b": "ADG",
+   "len": 3,
+   "terrain": "mount",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E11",
+   "a": "MUK",
+   "b": "SHG",
+   "len": 3,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  }
+ ],
+ "built": [],
+ "factions": {
+  "russia": {
+   "treasury": 200,
+   "rev": 100,
+   "fixed": 50,
+   "stab": 70,
+   "cred": 60,
+   "troops": {
+    "VLA": 1
+   },
+   "reserve": 8,
+   "navy": 3,
+   "ship": 0,
+   "sov": null,
+   "unrest": null
+  },
+  "japan": {
+   "treasury": 150,
+   "rev": 90,
+   "fixed": 30,
+   "stab": 70,
+   "cred": 50,
+   "troops": {},
+   "reserve": 6,
+   "navy": 0,
+   "ship": 6,
+   "sov": null,
+   "unrest": null
+  },
+  "qing": {
+   "treasury": 40,
+   "rev": 70,
+   "fixed": 40,
+   "stab": null,
+   "cred": 50,
+   "troops": {
+    "MUK": 3
+   },
+   "reserve": 0,
+   "navy": 0,
+   "ship": 0,
+   "sov": 80,
+   "unrest": 30
+  }
+ },
+ "loans": [
+  {
+   "id": "L01",
+   "debtor": "qing",
+   "creditors": [
+    {
+     "party": "russia",
+     "share": 50
+    },
+    {
+     "party": "france",
+     "share": 50
+    }
+   ],
+   "P": 160,
+   "bal": 160,
+   "r": 1,
+   "n": 16,
+   "collateral": "customs",
+   "rights": [
+    "priority"
+   ],
+   "routeEdges": []
+  },
+  {
+   "id": "L02",
+   "debtor": "qing",
+   "creditors": [
+    {
+     "party": "britain",
+     "share": 50
+    },
+    {
+     "party": "germany",
+     "share": 50
+    }
+   ],
+   "P": 160,
+   "bal": 160,
+   "r": 1,
+   "n": 16,
+   "collateral": "salt",
+   "rights": [],
+   "routeEdges": []
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "id": "li-hongzhang",
+   "name": "李鴻章赴俄",
+   "effects": [
+    {
+     "type": "extraAction",
+     "faction": "russia",
+     "only": "concession"
+    },
+    {
+     "type": "allianceOnConcession",
+     "a": "russia",
+     "b": "qing"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "id": "russo-chinese-bank",
+   "name": "華俄道勝銀行",
+   "effects": [
+    {
+     "type": "halfUnrestConcession",
+     "faction": "russia"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "id": "baikal",
+   "name": "西伯利亞幹線抵貝加爾湖",
+   "effects": [
+    {
+     "type": "setSiberia",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "id": "jiaozhou",
+   "name": "德國占膠州灣",
+   "effects": [
+    {
+     "type": "freeUltimatum"
+    },
+    {
+     "type": "unrest",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "id": "leases",
+   "name": "租借港口",
+   "effects": [
+    {
+     "type": "leaseAllowed",
+     "faction": "russia",
+     "nodes": [
+      "DAL",
+      "YKO"
+     ]
+    },
+    {
+     "type": "npcOffer",
+     "lender": "britain",
+     "debtor": "qing",
+     "P": 100,
+     "grade": "B",
+     "n": 10
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "id": "reform",
+   "name": "政局變動",
+   "effects": [
+    {
+     "type": "reformChoice"
+    }
+   ]
+  }
+ ]
+}

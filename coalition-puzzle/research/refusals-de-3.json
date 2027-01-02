@@ -1,0 +1,53 @@
+{
+  "accessed": "2027-01-02",
+  "sources": [
+    {"id":"RF-001","url":"https://www.kas.de/documents/d/geschichte-der-cdu/2018pt31_sonstigebeschlusse","title":"31. Parteitag der CDU Deutschlands, Hamburg 2018: Sonstige Beschlüsse (PDF)","publisher":"Konrad-Adenauer-Stiftung, Geschichte der CDU","published":null,"accessed":"2027-01-02","type":"party"},
+    {"id":"RF-002","url":"https://www.marktspiegel.de/bayern/c-lokales/interview-mit-dr-markus-soeder-vor-der-bundestagswahl-2025_a119334","title":"Interview mit Dr. Markus Söder vor der Bundestagswahl 2025","publisher":"MarktSpiegel","published":"2025-02-20","accessed":"2027-01-02","type":"news"},
+    {"id":"RF-003","url":"https://apollo-news.net/?p=91754","title":"Bericht zur Wahlabend-Runde am 2025-02-23 (Söder zu den Grünen)","publisher":"Apollo News","published":"2025-02-23","accessed":"2027-01-02","type":"news"},
+    {"id":"RF-004","url":"https://www.zdfheute.de/politik/deutschland/merz-habeck-quadrell-koalition-schwarz-gruen-bundestagswahl-100.html","title":"Nach TV-Quadrell: Schwarz-Grün - unter einer Bedingung","publisher":"ZDFheute","published":"2025-02-17","accessed":"2027-01-02","type":"news"},
+    {"id":"RF-005","url":"https://www.berliner-zeitung.de/article/373741","title":"AfD-Bundesparteitag Magdeburg (AfD schließt Koalition mit den Grünen aus)","publisher":"Berliner Zeitung","published":"2023-07-28","accessed":"2027-01-02","type":"news"},
+    {"id":"RF-006","url":"http://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf","title":"SSW Wahlprogramm zur Bundestagswahl 2025","publisher":"SSW","published":"2025-01-11","accessed":"2027-01-02","type":"party"}
+  ],
+  "refusals": [
+    {"from":"cdu","to":"linke","covers":["coalition","any_cooperation"],"scope":"national","stated_on":"2018-12-07","valid_to":null,"kind":"party_resolution","speaker_role":"聯邦黨代表大會（漢堡）","summary":"CDU 黨代表大會決議不與左翼黨組聯合政府或類似形式的合作。","excerpt":"Die CDU Deutschlands lehnt Koalitionen und ähnliche Formen der Zusammenarbeit sowohl mit der Linkspartei als auch mit der Alternative für Deutschland ab.","source_ids":["RF-001"],"locator":"PDF 第 19 頁「Beschlüsse C 76, C 101, C 164 und C 179」。PDF 版面在 sowohl 處斷行連字（so-／wohl）。所讀頁面未載日期，stated_on 沿用 refusals-de.json 的黨代表大會首日（2018-12-07/08）","counter_evidence":[]},
+    {"from":"cdu","to":"afd","covers":["coalition","any_cooperation"],"scope":"national","stated_on":"2018-12-07","valid_to":null,"kind":"party_resolution","speaker_role":"聯邦黨代表大會（漢堡）","summary":"CDU 黨代表大會決議不與 AfD 組聯合政府或類似形式的合作。","excerpt":"Die CDU Deutschlands lehnt Koalitionen und ähnliche Formen der Zusammenarbeit sowohl mit der Linkspartei als auch mit der Alternative für Deutschland ab.","source_ids":["RF-001"],"locator":"同上","counter_evidence":[]},
+    {"from":"csu","to":"gruene","covers":["coalition"],"scope":"national","stated_on":"2025-02-20","valid_to":null,"kind":"leader_statement","speaker_role":"黨主席","summary":"CSU 黨主席表示不與綠黨在聯邦層級聯合執政。","excerpt":"Deshalb ganz klar: Wir sagen Nein zu Schwarz-Grün im Bund.","source_ids":["RF-002"],"locator":"書面訪問中關於排除黑綠聯合的問題之回答。stated_on 為刊出日期，受訪日期頁面未載","counter_evidence":[{"summary":"選舉當晚（2025-02-23）的電視政黨領袖圓桌上，CSU 黨主席的措辭帶保留：「Wenn es irgendwie geht, bleiben wir ganz klar dabei.」主持人問這是否留後路，回答「Nein. Es klingt danach, dass wir heute Abend abwarten.」","date":"2025-02-23","source_id":"RF-003"},{"summary":"CDU 主席於電視辯論把綠黨列為可能夥伴（姊妹黨立場不同，不是 CSU 改口）。","date":"2025-02-17","source_id":"RF-004"}]}
+  ],
+  "candidates_not_qualifying": [
+    {"from":"afd","to":"gruene","date":"2023-07-28","source_id":"RF-005","excerpt":"„Ganz klar“ schließe seine Partei allerdings eine Koalition mit den Grünen aus.","reason":"發言者為 AfD 共同主席、對象點名，但除「Ganz klar」兩字外是記者間接引述，不是原文引句。日期為報導日期。另以「Chrupalla Magdeburg Juli 2023 mit den Grünen ganz klar」搜尋一次，未找到原始訪問"},
+    {"from":"spd","to":"cdu","date":null,"source_id":null,"excerpt":null,"reason":"搜尋摘要稱 SPD 總理候選人排除出任 CDU 主席內閣的副總理；屬個人職位，不是政黨不聯合。頁面未打開"}
+  ],
+  "no_refusal_found": [
+    {"from":"afd","to":"spd","searched":["Weidel \"mit der SPD\" Koalition ausgeschlossen AfD Januar 2025 Interview \"mit den Grünen\"","Weidel OR Chrupalla Februar 2025 Koalition SPD ausgeschlossen \"mit der Linken\" \"niemals\" AfD Kanzlerkandidatin Interview \"nicht koalieren\"","AfD Bundesparteitag Januar 2025 Weidel Chrupalla \"mit den Linken\" OR \"mit der SPD\" Koalition \"ausgeschlossen\" Interview Deutschlandfunk","Weidel Wahlkampf Februar 2025 \"nicht mit den Grünen\" Koalition AfD Koalitionsangebot SPD niemals","AfD 2025 Januar OR Februar Weidel Chrupalla \"mit der Linken\" \"mit der SPD\" Koalition \"niemals\" OR \"ausgeschlossen\""],"result":"查無資料"},
+    {"from":"afd","to":"gruene","searched":["同 afd→spd 的搜尋","Chrupalla OR Weidel \"keine Koalition mit den Grünen\" Bundestagswahl 2025 AfD Parteitag Riesa Koalition ausschließen","Chrupalla Magdeburg Juli 2023 Interview \"mit den Grünen\" Koalition \"ganz klar\""],"result":"沒有合格原文；見 candidates_not_qualifying"},
+    {"from":"afd","to":"linke","searched":["同 afd→spd 的第 2、3、5 組搜尋"],"result":"查無資料"},
+    {"from":"afd","to":"cdu","searched":["同 afd→spd 的搜尋","ZDF Klartext 頁面（2025-02-14）"],"result":"選舉日（含）以前查無拒絕；查到的是合作提議。2025-03 的附條件表態見 refusals-de.json"},
+    {"from":"afd","to":"csu","searched":["同 afd→spd 的第 4 組搜尋","Chrupalla OR Weidel Riesa 搜尋"],"result":"查無資料"},
+    {"from":"spd","to":"gruene","searched":["SPD Klingbeil OR Esken 2025 Februar \"keine Koalition mit\" Grüne OR Union OR CDU ausschließen","Scholz Februar 2025 \"Koalition mit den Grünen\" OR \"mit der CDU\" ausgeschlossen SPD Kanzlerkandidat Interview"],"result":"查無資料。只看搜尋結果，未另開 SPD 專頁"},
+    {"from":"spd","to":"cdu","searched":["同 spd→gruene","ZDF Klartext 頁面（2025-02-14）"],"result":"查無資料"},
+    {"from":"spd","to":"csu","searched":["同 spd→gruene"],"result":"查無資料"},
+    {"from":"gruene","to":"linke","searched":["Grüne Januar 2025 Habeck OR Baerbock OR Brantner \"keine Koalition mit\" CDU OR CSU OR Linke ausschließen","Habeck 2025 Januar OR Februar Linkspartei Koalition \"nicht regierungsfähig\" OR \"ausgeschlossen\""],"result":"查無資料。見到的是批評左翼黨自稱不想執政，不是拒絕"},
+    {"from":"gruene","to":"cdu","searched":["Grüne Januar 2025 Habeck OR Baerbock OR Brantner \"keine Koalition mit\" CDU OR CSU OR Linke ausschließen","Brantner OR Banaszak 2025 Februar \"mit der CSU\" OR \"mit Söder\" Grüne Koalition ausschließen","Grünen BDK 2025-01-26 頁面（zdfheute）","Habeck 2025-02-11 rote Linie 頁面（heidelberg24）"],"result":"黨主席／候選人層級查無明確拒絕。黨團主席稱與聯盟黨聯合「undenkbar」僅一字引文、其餘為轉述（heidelberg24，2025-02-11），未收；綠黨青年團排除黑綠，非黨機關"},
+    {"from":"gruene","to":"csu","searched":["同 gruene→cdu"],"result":"查無資料"},
+    {"from":"linke","to":"cdu","searched":["Schwerdtner OR van Aken Januar Februar 2025 \"keine Koalition mit\" CDU Merz Linke","Reichinnek 2025 Februar \"nicht mit Merz\" OR \"mit der CDU nicht\" Koalition","van Aken OR Reichinnek OR Schwerdtner Januar 2025 \"Merz\" \"nicht wählen\" OR \"niemals\"","t-online 2025-01-18 與 zdfheute 2025-01-18 黨代表大會頁面"],"result":"選舉日（含）以前查無點名且明確的拒絕聯合。有批評與「zur Not auch gegen Merz」（反對其移民案，不是聯合表態）"},
+    {"from":"linke","to":"csu","searched":["同 linke→cdu"],"result":"查無資料"},
+    {"from":"linke","to":"spd","searched":["同 linke→cdu"],"result":"查無資料（僅有政策批評）"},
+    {"from":"linke","to":"gruene","searched":["同 linke→cdu"],"result":"查無資料（僅有政策批評）"},
+    {"from":"cdu","to":"gruene","searched":["Merz Februar 2025 \"keine Koalition\" Grüne SPD ausschließen","Merz Januar 2025 \"mit den Grünen\" Bedingung \"wird es mit uns nicht\" Koalition","zdfheute Klartext、TV-Debatte（2025-02-17）、Quadrell 頁面"],"result":"查無拒絕。反證：2025-02-17 把綠黨列為可能夥伴"},
+    {"from":"cdu","to":"spd","searched":["Merz Februar 2025 \"keine Koalition\" Grüne SPD ausschließen","zdfheute TV-Debatte 頁面（2025-02-17）"],"result":"查無拒絕。反證：同頁把 SPD 列為可能夥伴"},
+    {"from":"csu","to":"spd","searched":["Söder Januar 2025 \"mit der Linken\" keine Koalition CSU Linkspartei SPD \"nicht mit dieser SPD\"","MarktSpiegel 訪問（2025-02-20）、heidelberg24（2025-02-15）"],"result":"查無拒絕。反證：兩頁都把黑紅聯合當作選項"},
+    {"from":"csu","to":"linke","searched":["Söder Januar 2025 \"mit der Linken\" keine Koalition CSU Linkspartei","\"schließen wir eine Koalition\" Söder OR CSU Februar 2025 \"keine Zusammenarbeit mit der Linkspartei\"","MarktSpiegel 訪問（未提左翼黨）","CSU Seeon 決議 PDF 第1-3頁"],"result":"選舉日（含）以前查無資料。CSU 2025-02-08 Wahlaufruf 定稿原文未取得（草案頁面 403）"},
+    {"from":"ssw","to":"cdu","searched":["SSW Seidler 2025 Bundestagswahl Regierungsbeteiligung \"nicht in eine Regierung\" OR \"Ministerposten\" OR \"keine Koalition\"","Seidler SSW Februar 2025 Interview \"mitregieren\" tolerieren","SSW Bundesregierung Beteiligung ausgeschlossen Seidler Tolerierung","SSW 綱領第1-6頁、Das Parlament 訪問（2024-12-20）、SSW 新聞稿 2025-02-24"],"result":"查無資料"},
+    {"from":"ssw","to":"csu","searched":["同 ssw→cdu"],"result":"查無資料"},
+    {"from":"ssw","to":"spd","searched":["同 ssw→cdu"],"result":"查無資料"},
+    {"from":"ssw","to":"gruene","searched":["同 ssw→cdu"],"result":"查無資料"},
+    {"from":"ssw","to":"linke","searched":["同 ssw→cdu"],"result":"查無資料"},
+    {"from":"ssw","to":"afd","searched":["同 ssw→cdu"],"result":"未另查到黨主席或黨團主席的聲明"}
+  ],
+  "not_found": [
+    "SSW 是否說過不入閣：查無資料（綱領只讀第 1-6 頁，來源 RF-006；其中未見此表態）",
+    "CSU 在 2025 年 1–2 月撤回對綠黨的拒絕：查無。重申有（RF-002，2025-02-20）；選舉當晚措辭帶保留（RF-003）。CSU 黨代表大會 2025-02-08 Wahlaufruf 定稿是否寫到黑綠聯合：查無資料",
+    "左翼黨在 2025-02-23 以前點名 CDU、CSU、SPD、綠黨的拒絕聯合原文：查無資料",
+    "AfD 黨代表大會或黨主席在 2025-02-23 以前對 SPD、左翼黨的排除原文：查無資料"
+  ]
+}

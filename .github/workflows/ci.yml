@@ -50,6 +50,11 @@ jobs:
           node constitution-workshop/tools/presets.ts 20
           node constitution-workshop/tools/compare.ts 300
           node constitution-workshop/tools/sensitivity.ts 40
+      - name: 鐵路與帝國 core type check, content validation and tests (ledger balances, wars end, same calls same game)
+        run: |
+          npx tsc -p rails-of-empire/tsconfig.json
+          node rails-of-empire/tools/validate.ts
+          node --test rails-of-empire/tests/*.test.ts
       - name: 東線戰前推演 type check and tests (the enemy cannot read the true state)
         run: |
           npx tsc -p eastern-front-eve/tsconfig.json
@@ -61,6 +66,10 @@ jobs:
           node route-politics-sim/tools/calibrate.ts --check
       - name: Build
         run: npm run build
+      - name: 組閣拼圖 core type check and tests
+        run: |
+          npx tsc -p coalition-puzzle/tsconfig.json
+          node --test coalition-puzzle/tests/*.test.ts coalition-puzzle/web/*.test.ts
       - name: 大千注音亂碼還原器（Zhuyin Rescue）tests and build
         run: |
           npm --prefix zhuyin-rescue ci --ignore-scripts
@@ -123,6 +132,10 @@ jobs:
           node route-politics-sim/tools/validate.mjs
           node --test route-politics-sim/tests/*.test.mjs
           node route-politics-sim/tools/build-map.mjs --check
+      - name: 組閣拼圖 snapshots (seat totals, dates, sources) and their tests
+        run: |
+          node coalition-puzzle/tools/validate.mjs
+          node --test coalition-puzzle/tests/*.test.mjs
       - name: 戰史羅生門 data integrity (sources, structured scope, units, cross-refs)
         run: node battle-rashomon/scripts/validate-kioo.mjs
       - name: 將領履歷表（Commander Resume）frontend model, filter & comparison guardrail tests

@@ -1,0 +1,358 @@
+{
+ "id": "war1903",
+ "name": "1903 戰爭推演（第 17–20 回合）",
+ "note": "遊戲設計值，不是史實統計。依 docs/RULES.md v0.3 附錄 F。清朝的數值附錄 F 沒有寫，這裡給中立用的預設值。",
+ "startTurn": 17,
+ "endTurn": 20,
+ "siberia": 6,
+ "korea": 2,
+ "nodes": [
+  {
+   "id": "MZL",
+   "name": "滿洲里",
+   "prod": 0,
+   "kinds": [
+    "border"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "QQH",
+   "name": "齊齊哈爾",
+   "prod": 1,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "HRB",
+   "name": "哈爾濱",
+   "prod": 2,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "SFH",
+   "name": "綏芬河",
+   "prod": 0,
+   "kinds": [
+    "border"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "VLA",
+   "name": "海參崴",
+   "prod": 2,
+   "kinds": [
+    "port"
+   ],
+   "port": 4,
+   "sovereign": "russia",
+   "frozenH1": false
+  },
+  {
+   "id": "CCH",
+   "name": "長春",
+   "prod": 3,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "JIL",
+   "name": "吉林",
+   "prod": 2,
+   "kinds": [
+    "city",
+    "mine"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "MUK",
+   "name": "奉天",
+   "prod": 4,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "YKO",
+   "name": "營口",
+   "prod": 3,
+   "kinds": [
+    "port"
+   ],
+   "port": 4,
+   "sovereign": "qing",
+   "frozenH1": true
+  },
+  {
+   "id": "DAL",
+   "name": "大連",
+   "prod": 2,
+   "kinds": [
+    "port"
+   ],
+   "port": 6,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "ADG",
+   "name": "安東",
+   "prod": 1,
+   "kinds": [
+    "border",
+    "mine"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  },
+  {
+   "id": "SHG",
+   "name": "山海關",
+   "prod": 3,
+   "kinds": [
+    "city"
+   ],
+   "port": 0,
+   "sovereign": "qing",
+   "frozenH1": false
+  }
+ ],
+ "edges": [
+  {
+   "id": "E01",
+   "a": "MZL",
+   "b": "QQH",
+   "len": 3,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E02",
+   "a": "QQH",
+   "b": "HRB",
+   "len": 2,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E03",
+   "a": "HRB",
+   "b": "SFH",
+   "len": 3,
+   "terrain": "hill",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E04",
+   "a": "SFH",
+   "b": "VLA",
+   "len": 2,
+   "terrain": "hill",
+   "sovereign": "russia",
+   "source_ids": []
+  },
+  {
+   "id": "E05",
+   "a": "HRB",
+   "b": "CCH",
+   "len": 2,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E06",
+   "a": "CCH",
+   "b": "JIL",
+   "len": 1,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E07",
+   "a": "CCH",
+   "b": "MUK",
+   "len": 3,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E08",
+   "a": "MUK",
+   "b": "YKO",
+   "len": 2,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E09",
+   "a": "YKO",
+   "b": "DAL",
+   "len": 2,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E10",
+   "a": "MUK",
+   "b": "ADG",
+   "len": 3,
+   "terrain": "mount",
+   "sovereign": "qing",
+   "source_ids": []
+  },
+  {
+   "id": "E11",
+   "a": "MUK",
+   "b": "SHG",
+   "len": 3,
+   "terrain": "plain",
+   "sovereign": "qing",
+   "source_ids": []
+  }
+ ],
+ "built": [
+  {
+   "edge": "E01",
+   "owner": "russia",
+   "gauge": 1524
+  },
+  {
+   "edge": "E02",
+   "owner": "russia",
+   "gauge": 1524
+  },
+  {
+   "edge": "E03",
+   "owner": "russia",
+   "gauge": 1524
+  },
+  {
+   "edge": "E04",
+   "owner": "russia",
+   "gauge": 1524
+  },
+  {
+   "edge": "E05",
+   "owner": "russia",
+   "gauge": 1524
+  },
+  {
+   "edge": "E07",
+   "owner": "russia",
+   "gauge": 1524
+  },
+  {
+   "edge": "E08",
+   "owner": "russia",
+   "gauge": 1524
+  },
+  {
+   "edge": "E09",
+   "owner": "russia",
+   "gauge": 1524
+  },
+  {
+   "edge": "E11",
+   "owner": "qing",
+   "gauge": 1435
+  }
+ ],
+ "leases": {
+  "DAL": "russia"
+ },
+ "factions": {
+  "russia": {
+   "treasury": 200,
+   "rev": 100,
+   "fixed": 50,
+   "stab": 60,
+   "cred": 50,
+   "troops": {
+    "DAL": 4,
+    "MUK": 2,
+    "HRB": 2
+   },
+   "reserve": 12,
+   "navy": 3,
+   "ship": 0,
+   "sov": null,
+   "unrest": null
+  },
+  "japan": {
+   "treasury": 200,
+   "rev": 90,
+   "fixed": 30,
+   "stab": 70,
+   "cred": 50,
+   "troops": {},
+   "reserve": 12,
+   "navy": 4,
+   "ship": 12,
+   "sov": null,
+   "unrest": null
+  },
+  "qing": {
+   "treasury": 100,
+   "rev": 80,
+   "fixed": 40,
+   "stab": null,
+   "cred": 50,
+   "troops": {
+    "SHG": 3
+   },
+   "reserve": 0,
+   "navy": 0,
+   "ship": 0,
+   "sov": 60,
+   "unrest": 40
+  }
+ },
+ "loans": [],
+ "events": [
+  {
+   "turn": 17,
+   "id": "port-arthur",
+   "name": "旅順奇襲",
+   "effects": [
+    {
+     "type": "navy",
+     "faction": "russia",
+     "value": -1
+    }
+   ]
+  }
+ ]
+}

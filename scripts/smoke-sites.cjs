@@ -8,6 +8,7 @@
 //   - the ancient-world what-if page plays rounds against a mock OpenAI-compatible API (/mock-llm/v1)
 //   - 立法院觀測站: every page shows its data; vote page counts match the tally
 //   - the horoscope site works at 360 px, from the keyboard and offline, with no request for birth data
+//   - 東線戰前推演 plays to a cancel and an attack ending at 390 px and keeps the game across a reload
 //   - the mod workbench reads its demo data, draws and edits the map, edits events, and exports a zip
 //   - the bus map (main, beta and gamma copies) explains a missing map instead of hanging; the
 //     main, beta and gamma analysis pages draw their result files
@@ -1385,6 +1386,27 @@ async function main() {
     'china-1948: the ending lists three fronts and six cities beside the history, and the 1,000-game distribution');
   clean(p, 'china-1948');
 
+  // ---- coalition-puzzle (組閣拼圖): arithmetic vs politics, a crack with its source, then a government
+  p = await page();
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.goto(base + 'coalition-puzzle/');
+  const cpPiece = (name) => p.locator('.piece', { hasText: name }).click();
+  const cpNarrow = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  await p.waitForSelector('.piece');
+  check((await p.locator('.hemicycle circle').count()) === 630, 'coalition-puzzle: the chamber shows 630 seats');
+  await cpPiece('CDU/CSU'); await cpPiece('AfD');
+  check((await p.innerText('.result h2')) === '算術可行' && !(await p.isVisible('.crack')), 'coalition-puzzle: arithmetic mode ignores refusals');
+  await p.click('text=加上政治');
+  check((await p.innerText('.result h2')) === '算術可行，政治不可行' && (await p.locator('.crack').count()) === 2, 'coalition-puzzle: politics mode blocks the same coalition');
+  await p.locator('.crack summary').first().click();
+  check(/正式決議/.test(await p.innerText('.crack')) && (await p.locator('.crack a[href^="https://"]').count()) >= 2, 'coalition-puzzle: a crack opens to its kind, date and source');
+  check(await cpNarrow(), 'coalition-puzzle: no sideways scrolling at 390px');
+  await cpPiece('AfD'); await cpPiece('SPD');
+  check(/過關/.test(await p.innerText('.result h2')) && /找到 1 種/.test(await p.innerText('.result')), 'coalition-puzzle: CDU/CSU and SPD form a government');
+  // 過關揭曉是 T12，真實結果與原文不可先出現
+  check(!/2025-05|310|325|Zusammenarbeit/.test(await p.innerText('body')), 'coalition-puzzle: the page does not leak the real outcome or quotes');
+  clean(p, 'coalition-puzzle');
+
   // ---- constitution-workshop (憲法工坊): edit a clause → the power graph changes; play one game to the report
   p = await page();
   await p.setViewportSize({ width: 390, height: 844 });
@@ -1453,6 +1475,35 @@ async function main() {
   await p.click('#compare-back');
   check(await p.isVisible('#compare-start'), 'constitution-workshop: back from the comparison');
   clean(p, 'constitution-workshop');
+
+  // ---- eastern-front-eve (庫斯克): wait a week, resume after reload, cancel and attack to the ending
+  p = await page();
+  p.on('console', (m) => { if (m.type() === 'error') p.errors.push(m.text()); });
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.goto(base + 'eastern-front-eve/#s=12345');
+  await p.waitForSelector('#curve svg');
+  const efNarrow = () => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+  const efFocus = () => p.evaluate(() => document.activeElement.id);
+  check((await p.locator('#play svg[role="img"][aria-label]').count()) === 4 && await efNarrow(), 'eastern-front-eve: four labelled charts without sideways scrolling at 390px');
+  check(await p.isDisabled('#attack') && /5 月 3 日起才能進攻/.test(await p.innerText('#orders')), 'eastern-front-eve: no attack before 3 May');
+  await p.check('input[name="focus"][value="south"]');
+  await p.click('#wait');
+  await p.click('#wait');
+  check(await efFocus() === 'wait' && /5 月 3 日/.test(await p.innerText('#when')) && !(await p.isDisabled('#attack')), 'eastern-front-eve: two weeks later the attack opens and focus stays on the button');
+  await p.reload();
+  await p.waitForSelector('#curve svg');
+  check(/第 3 週/.test(await p.innerText('#when')) && await p.isChecked('input[name="focus"][value="south"]'), 'eastern-front-eve: a reload keeps the game and the last choices');
+  await p.click('#cancel');
+  await p.click('#confirm-yes');
+  check(/你取消了攻勢/.test(await p.innerText('#ending-title')) && await efFocus() === 'ending-title' && /沒有發生/.test(await p.innerText('#ending')), 'eastern-front-eve: cancelling is a full ending, with focus on its title');
+  check(await efNarrow(), 'eastern-front-eve: the cancel ending fits 390px');
+  await p.click('#ending >> text=同一局重來');
+  for (let i = 0; i < 8; i++) await p.click('#wait');
+  await p.click('#attack');
+  await p.click('#confirm-yes');
+  check(/6 月 14 日，你發動了攻勢/.test(await p.innerText('#ending-title')) && (await p.locator('#ending svg').count()) === 2 && /真實是 \d/.test(await p.innerText('#reveal')), 'eastern-front-eve: an attack shows the 14 days and the truth');
+  check(await efNarrow(), 'eastern-front-eve: the attack ending fits 390px');
+  clean(p, 'eastern-front-eve');
 
   await browser.close();
   server.close();
