@@ -1,9 +1,16 @@
-import { Dices } from 'lucide-react';
+import { Dices, FileUp, Images } from 'lucide-react';
 import { modelProfiles, stylePresets } from '../data';
 import { usePromptStore } from '../store/usePromptStore';
 import type { ModelId } from '../types/prompt';
 
-export function HeaderBar({ onOpenVariants }: { onOpenVariants: () => void }) {
+interface Props {
+  onOpenVariants: () => void;
+  onOpenImport: () => void;
+  onToggleReference: () => void;
+  referenceOpen: boolean;
+}
+
+export function HeaderBar({ onOpenVariants, onOpenImport, onToggleReference, referenceOpen }: Props) {
   const modelId = usePromptStore((s) => s.modelId);
   const { setModel, applyStylePreset } = usePromptStore.getState();
 
@@ -39,6 +46,14 @@ export function HeaderBar({ onOpenVariants }: { onOpenVariants: () => void }) {
           ))}
         </select>
       </label>
+      <button type="button" className="btn" onClick={onOpenImport} data-testid="open-import">
+        <FileUp size={14} aria-hidden="true" />
+        匯入詞庫（TXT／表格）
+      </button>
+      <button type="button" className="btn" onClick={onToggleReference} aria-pressed={referenceOpen} data-testid="toggle-reference">
+        <Images size={14} aria-hidden="true" />
+        {referenceOpen ? '收起參考圖' : '參考圖'}
+      </button>
       <button type="button" className="btn-primary" onClick={onOpenVariants} data-testid="open-variants">
         <Dices size={14} aria-hidden="true" />
         批次抽卡
