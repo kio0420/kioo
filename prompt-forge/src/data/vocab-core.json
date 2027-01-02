@@ -1,0 +1,1513 @@
+[
+  {
+    "id": "q_masterpiece",
+    "category": "quality",
+    "zh": "傑作",
+    "en": "masterpiece",
+    "naturalPhrase": "masterpiece quality",
+    "aliases": [
+      "大師級"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "q_best_quality",
+    "category": "quality",
+    "zh": "最佳品質",
+    "en": "best quality",
+    "naturalPhrase": "best quality",
+    "source": "builtin"
+  },
+  {
+    "id": "q_high_detail",
+    "category": "quality",
+    "zh": "高細節",
+    "en": "highly detailed",
+    "naturalPhrase": "highly detailed",
+    "source": "builtin"
+  },
+  {
+    "id": "q_ultra_detail",
+    "category": "quality",
+    "zh": "超高細節",
+    "en": "ultra detailed, intricate details",
+    "naturalPhrase": "ultra detailed with intricate details",
+    "source": "builtin"
+  },
+  {
+    "id": "q_sharp_focus",
+    "category": "quality",
+    "zh": "清晰對焦",
+    "en": "sharp focus",
+    "naturalPhrase": "sharp focus",
+    "source": "builtin"
+  },
+  {
+    "id": "q_8k",
+    "category": "quality",
+    "zh": "8K 解析度",
+    "en": "8k uhd",
+    "naturalPhrase": "8K resolution",
+    "source": "builtin"
+  },
+  {
+    "id": "q_hdr",
+    "category": "quality",
+    "zh": "高動態範圍",
+    "en": "HDR, high dynamic range",
+    "naturalPhrase": "high dynamic range",
+    "aliases": [
+      "HDR"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "q_absurdres",
+    "category": "quality",
+    "zh": "超高解析（Booru）",
+    "en": "absurdres, highres",
+    "naturalPhrase": "very high resolution",
+    "description": "Booru 系模型常用的畫質標籤",
+    "source": "builtin"
+  },
+  {
+    "id": "q_raw_photo",
+    "category": "quality",
+    "zh": "RAW 原始照片",
+    "en": "raw photo",
+    "naturalPhrase": "a raw photo look",
+    "recommendedNegativeIds": [
+      "anti_plastic"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "q_award_winning",
+    "category": "quality",
+    "zh": "得獎作品",
+    "en": "award-winning",
+    "naturalPhrase": "award-winning quality",
+    "source": "builtin"
+  },
+  {
+    "id": "q_detailed_skin",
+    "category": "quality",
+    "zh": "細緻皮膚紋理",
+    "en": "detailed skin texture, visible pores",
+    "naturalPhrase": "detailed skin texture with visible pores",
+    "recommendedNegativeIds": [
+      "anti_plastic"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "q_detailed_eyes",
+    "category": "quality",
+    "zh": "精細眼睛",
+    "en": "detailed eyes",
+    "naturalPhrase": "finely detailed eyes",
+    "source": "builtin"
+  },
+  {
+    "id": "q_film_grain",
+    "category": "quality",
+    "zh": "底片顆粒",
+    "en": "film grain",
+    "naturalPhrase": "subtle film grain",
+    "source": "builtin"
+  },
+  {
+    "id": "q_clean_lineart",
+    "category": "quality",
+    "zh": "乾淨線條",
+    "en": "clean lineart",
+    "naturalPhrase": "clean line work",
+    "description": "插畫、動畫風用",
+    "source": "builtin"
+  },
+  {
+    "id": "q_professional",
+    "category": "quality",
+    "zh": "專業品質",
+    "en": "professional, high quality",
+    "naturalPhrase": "professional quality",
+    "source": "builtin"
+  },
+  {
+    "id": "fr_extreme_closeup",
+    "category": "framing_camera",
+    "zh": "大特寫",
+    "en": "extreme close-up",
+    "naturalPhrase": "an extreme close-up shot",
+    "exclusiveGroup": "framing",
+    "source": "builtin"
+  },
+  {
+    "id": "fr_closeup",
+    "category": "framing_camera",
+    "zh": "特寫",
+    "en": "close-up",
+    "naturalPhrase": "a close-up shot",
+    "exclusiveGroup": "framing",
+    "source": "builtin"
+  },
+  {
+    "id": "fr_portrait",
+    "category": "framing_camera",
+    "zh": "胸上人像",
+    "en": "portrait, upper body",
+    "naturalPhrase": "an upper-body portrait",
+    "exclusiveGroup": "framing",
+    "aliases": [
+      "半身"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "fr_cowboy_shot",
+    "category": "framing_camera",
+    "zh": "七分身",
+    "en": "cowboy shot",
+    "naturalPhrase": "a cowboy shot from the thighs up",
+    "exclusiveGroup": "framing",
+    "source": "builtin"
+  },
+  {
+    "id": "fr_full_body",
+    "category": "framing_camera",
+    "zh": "全身",
+    "en": "full body shot, head to toe",
+    "naturalPhrase": "a full body shot from head to toe",
+    "exclusiveGroup": "framing",
+    "recommendedNegativeIds": [
+      "anatomy_fix",
+      "framing_clean"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "fr_wide_shot",
+    "category": "framing_camera",
+    "zh": "遠景",
+    "en": "wide shot, establishing shot",
+    "naturalPhrase": "a wide establishing shot",
+    "exclusiveGroup": "framing",
+    "source": "builtin"
+  },
+  {
+    "id": "fr_macro",
+    "category": "framing_camera",
+    "zh": "微距",
+    "en": "macro shot",
+    "naturalPhrase": "a macro shot",
+    "exclusiveGroup": "framing",
+    "source": "builtin"
+  },
+  {
+    "id": "fr_eye_level",
+    "category": "framing_camera",
+    "zh": "平視",
+    "en": "eye level shot",
+    "naturalPhrase": "an eye-level view",
+    "exclusiveGroup": "camera_angle",
+    "source": "builtin"
+  },
+  {
+    "id": "fr_low_angle",
+    "category": "framing_camera",
+    "zh": "低角度仰拍",
+    "en": "low angle shot, from below",
+    "naturalPhrase": "a low-angle view from below",
+    "exclusiveGroup": "camera_angle",
+    "aliases": [
+      "仰角"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "fr_high_angle",
+    "category": "framing_camera",
+    "zh": "高角度俯拍",
+    "en": "high angle shot, from above",
+    "naturalPhrase": "a high-angle view from above",
+    "exclusiveGroup": "camera_angle",
+    "aliases": [
+      "俯角"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "fr_birds_eye",
+    "category": "framing_camera",
+    "zh": "鳥瞰",
+    "en": "bird's eye view, top-down",
+    "naturalPhrase": "a top-down bird's-eye view",
+    "exclusiveGroup": "camera_angle",
+    "source": "builtin"
+  },
+  {
+    "id": "fr_dutch_angle",
+    "category": "framing_camera",
+    "zh": "斜角構圖",
+    "en": "dutch angle, tilted frame",
+    "naturalPhrase": "a tilted dutch-angle view",
+    "exclusiveGroup": "camera_angle",
+    "source": "builtin"
+  },
+  {
+    "id": "fr_85mm",
+    "category": "framing_camera",
+    "zh": "85mm 人像鏡",
+    "en": "85mm lens, portrait lens",
+    "naturalPhrase": "an 85mm portrait lens look",
+    "exclusiveGroup": "lens",
+    "source": "builtin"
+  },
+  {
+    "id": "fr_24mm",
+    "category": "framing_camera",
+    "zh": "24mm 廣角鏡",
+    "en": "24mm wide-angle lens",
+    "naturalPhrase": "a 24mm wide-angle lens look",
+    "exclusiveGroup": "lens",
+    "conflictsWith": [
+      "fr_macro"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "fr_bokeh",
+    "category": "framing_camera",
+    "zh": "淺景深散景",
+    "en": "shallow depth of field, bokeh",
+    "naturalPhrase": "a shallow depth of field with soft bokeh",
+    "aliases": [
+      "散景",
+      "景深"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "fr_rule_of_thirds",
+    "category": "framing_camera",
+    "zh": "三分法構圖",
+    "en": "rule of thirds composition",
+    "naturalPhrase": "a rule-of-thirds composition",
+    "source": "builtin"
+  },
+  {
+    "id": "fr_symmetry",
+    "category": "framing_camera",
+    "zh": "對稱構圖",
+    "en": "symmetrical composition, centered",
+    "naturalPhrase": "a centered symmetrical composition",
+    "conflictsWith": [
+      "fr_rule_of_thirds",
+      "fr_dutch_angle"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "su_young_woman",
+    "category": "subject",
+    "zh": "年輕女性",
+    "en": "1girl, young woman",
+    "naturalPhrase": "a young woman",
+    "aliases": [
+      "女生",
+      "少女"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "su_young_man",
+    "category": "subject",
+    "zh": "年輕男性",
+    "en": "1boy, young man",
+    "naturalPhrase": "a young man",
+    "aliases": [
+      "男生"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "su_elderly_man",
+    "category": "subject",
+    "zh": "老紳士",
+    "en": "elderly gentleman",
+    "naturalPhrase": "an elderly gentleman",
+    "source": "builtin"
+  },
+  {
+    "id": "su_elderly_woman",
+    "category": "subject",
+    "zh": "老婦人",
+    "en": "elderly woman",
+    "naturalPhrase": "an elderly woman",
+    "source": "builtin"
+  },
+  {
+    "id": "su_couple",
+    "category": "subject",
+    "zh": "一對情侶",
+    "en": "couple, two people",
+    "naturalPhrase": "a couple",
+    "recommendedNegativeIds": [
+      "anatomy_fix"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "su_knight",
+    "category": "subject",
+    "zh": "騎士",
+    "en": "knight",
+    "naturalPhrase": "a knight",
+    "source": "builtin"
+  },
+  {
+    "id": "su_samurai",
+    "category": "subject",
+    "zh": "武士",
+    "en": "samurai",
+    "naturalPhrase": "a samurai",
+    "source": "builtin"
+  },
+  {
+    "id": "su_witch",
+    "category": "subject",
+    "zh": "魔女",
+    "en": "witch",
+    "naturalPhrase": "a witch",
+    "source": "builtin"
+  },
+  {
+    "id": "su_aristocrat",
+    "category": "subject",
+    "zh": "貴族",
+    "en": "aristocrat, nobility",
+    "naturalPhrase": "an aristocrat",
+    "source": "builtin"
+  },
+  {
+    "id": "su_cyborg",
+    "category": "subject",
+    "zh": "生化人",
+    "en": "cyborg, android",
+    "naturalPhrase": "a cyborg",
+    "aliases": [
+      "賽博格"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "su_detective",
+    "category": "subject",
+    "zh": "偵探",
+    "en": "detective",
+    "naturalPhrase": "a detective",
+    "source": "builtin"
+  },
+  {
+    "id": "su_fashion_model",
+    "category": "subject",
+    "zh": "時尚模特兒",
+    "en": "fashion model",
+    "naturalPhrase": "a fashion model",
+    "source": "builtin"
+  },
+  {
+    "id": "su_dancer",
+    "category": "subject",
+    "zh": "舞者",
+    "en": "dancer",
+    "naturalPhrase": "a dancer",
+    "source": "builtin"
+  },
+  {
+    "id": "su_cat",
+    "category": "subject",
+    "zh": "貓",
+    "en": "cat",
+    "naturalPhrase": "a cat",
+    "source": "builtin"
+  },
+  {
+    "id": "su_dragon",
+    "category": "subject",
+    "zh": "龍",
+    "en": "dragon",
+    "naturalPhrase": "a dragon",
+    "source": "builtin"
+  },
+  {
+    "id": "su_fox_spirit",
+    "category": "subject",
+    "zh": "狐仙",
+    "en": "fox spirit, kitsune",
+    "naturalPhrase": "a fox spirit",
+    "source": "builtin"
+  },
+  {
+    "id": "su_robot",
+    "category": "subject",
+    "zh": "機器人",
+    "en": "robot, mecha",
+    "naturalPhrase": "a robot",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_black_hair",
+    "category": "appearance",
+    "zh": "黑髮",
+    "en": "black hair",
+    "naturalPhrase": "black hair",
+    "exclusiveGroup": "hair_color",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_silver_hair",
+    "category": "appearance",
+    "zh": "銀髮",
+    "en": "silver hair",
+    "naturalPhrase": "silver hair",
+    "exclusiveGroup": "hair_color",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_blonde_hair",
+    "category": "appearance",
+    "zh": "金髮",
+    "en": "blonde hair",
+    "naturalPhrase": "blonde hair",
+    "exclusiveGroup": "hair_color",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_red_hair",
+    "category": "appearance",
+    "zh": "紅髮",
+    "en": "red hair",
+    "naturalPhrase": "red hair",
+    "exclusiveGroup": "hair_color",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_brown_hair",
+    "category": "appearance",
+    "zh": "棕髮",
+    "en": "brown hair",
+    "naturalPhrase": "brown hair",
+    "exclusiveGroup": "hair_color",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_pink_hair",
+    "category": "appearance",
+    "zh": "粉紅髮",
+    "en": "pink hair",
+    "naturalPhrase": "pink hair",
+    "exclusiveGroup": "hair_color",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_short_hair",
+    "category": "appearance",
+    "zh": "短髮",
+    "en": "short hair",
+    "naturalPhrase": "short hair",
+    "exclusiveGroup": "hair_length",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_medium_hair",
+    "category": "appearance",
+    "zh": "中長髮",
+    "en": "medium hair, shoulder-length hair",
+    "naturalPhrase": "shoulder-length hair",
+    "exclusiveGroup": "hair_length",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_long_hair",
+    "category": "appearance",
+    "zh": "長髮",
+    "en": "long hair",
+    "naturalPhrase": "long hair",
+    "exclusiveGroup": "hair_length",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_very_long_hair",
+    "category": "appearance",
+    "zh": "及腰長髮",
+    "en": "very long hair, waist-length hair",
+    "naturalPhrase": "waist-length hair",
+    "exclusiveGroup": "hair_length",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_ponytail",
+    "category": "appearance",
+    "zh": "馬尾",
+    "en": "ponytail",
+    "naturalPhrase": "a ponytail",
+    "conflictsWith": [
+      "ap_short_hair"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "ap_blue_eyes",
+    "category": "appearance",
+    "zh": "藍眼睛",
+    "en": "blue eyes",
+    "naturalPhrase": "blue eyes",
+    "exclusiveGroup": "eye_color",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_amber_eyes",
+    "category": "appearance",
+    "zh": "琥珀色眼睛",
+    "en": "amber eyes",
+    "naturalPhrase": "amber eyes",
+    "exclusiveGroup": "eye_color",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_green_eyes",
+    "category": "appearance",
+    "zh": "綠眼睛",
+    "en": "green eyes",
+    "naturalPhrase": "green eyes",
+    "exclusiveGroup": "eye_color",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_freckles",
+    "category": "appearance",
+    "zh": "雀斑",
+    "en": "freckles",
+    "naturalPhrase": "light freckles",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_scar",
+    "category": "appearance",
+    "zh": "臉上傷疤",
+    "en": "scar across face",
+    "naturalPhrase": "a scar across the face",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_pale_skin",
+    "category": "appearance",
+    "zh": "白皙膚色",
+    "en": "pale skin",
+    "naturalPhrase": "pale skin",
+    "exclusiveGroup": "skin_tone",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_tan_skin",
+    "category": "appearance",
+    "zh": "小麥膚色",
+    "en": "tan skin",
+    "naturalPhrase": "sun-tanned skin",
+    "exclusiveGroup": "skin_tone",
+    "source": "builtin"
+  },
+  {
+    "id": "ap_beard",
+    "category": "appearance",
+    "zh": "鬍鬚",
+    "en": "beard",
+    "naturalPhrase": "a full beard",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_gothic_lace_gown",
+    "category": "outfit",
+    "zh": "暗黑蕾絲長裙",
+    "en": "black gothic lace gown, intricate embroidery",
+    "naturalPhrase": "a black gothic lace gown with intricate embroidery",
+    "exclusiveGroup": "full_outfit",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_victorian_dress",
+    "category": "outfit",
+    "zh": "維多利亞束腰禮服",
+    "en": "victorian dress, corset",
+    "naturalPhrase": "a victorian corset dress",
+    "exclusiveGroup": "full_outfit",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_tailored_suit",
+    "category": "outfit",
+    "zh": "訂製西裝",
+    "en": "tailored suit",
+    "naturalPhrase": "a tailored suit",
+    "exclusiveGroup": "full_outfit",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_kimono",
+    "category": "outfit",
+    "zh": "和服",
+    "en": "kimono",
+    "naturalPhrase": "a kimono",
+    "exclusiveGroup": "full_outfit",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_hanfu",
+    "category": "outfit",
+    "zh": "漢服",
+    "en": "hanfu, flowing robes",
+    "naturalPhrase": "flowing hanfu robes",
+    "exclusiveGroup": "full_outfit",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_plate_armor",
+    "category": "outfit",
+    "zh": "全身板甲",
+    "en": "full plate armor",
+    "naturalPhrase": "full plate armor",
+    "exclusiveGroup": "full_outfit",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_floral_sundress",
+    "category": "outfit",
+    "zh": "碎花洋裝",
+    "en": "floral sundress",
+    "naturalPhrase": "a floral sundress",
+    "exclusiveGroup": "full_outfit",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_trench_coat",
+    "category": "outfit",
+    "zh": "皮革風衣",
+    "en": "leather trench coat",
+    "naturalPhrase": "a leather trench coat",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_hoodie",
+    "category": "outfit",
+    "zh": "寬版帽T",
+    "en": "oversized hoodie",
+    "naturalPhrase": "an oversized hoodie",
+    "conflictsWith": [
+      "ou_plate_armor"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "ou_white_shirt",
+    "category": "outfit",
+    "zh": "白襯衫",
+    "en": "white button-up shirt",
+    "naturalPhrase": "a white button-up shirt",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_turtleneck",
+    "category": "outfit",
+    "zh": "黑色高領毛衣",
+    "en": "black turtleneck",
+    "naturalPhrase": "a black turtleneck",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_denim_jeans",
+    "category": "outfit",
+    "zh": "牛仔褲",
+    "en": "denim jeans",
+    "naturalPhrase": "denim jeans",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_techwear",
+    "category": "outfit",
+    "zh": "機能風外套",
+    "en": "techwear jacket, straps and buckles",
+    "naturalPhrase": "a black techwear jacket with straps",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_cape",
+    "category": "outfit",
+    "zh": "飄逸披風",
+    "en": "flowing cape",
+    "naturalPhrase": "a flowing cape",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_crown",
+    "category": "outfit",
+    "zh": "華麗皇冠",
+    "en": "ornate crown",
+    "naturalPhrase": "an ornate crown",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_pearl_necklace",
+    "category": "outfit",
+    "zh": "珍珠項鍊",
+    "en": "pearl necklace",
+    "naturalPhrase": "a pearl necklace",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_round_glasses",
+    "category": "outfit",
+    "zh": "圓框眼鏡",
+    "en": "round glasses",
+    "naturalPhrase": "round glasses",
+    "source": "builtin"
+  },
+  {
+    "id": "ou_knit_scarf",
+    "category": "outfit",
+    "zh": "針織圍巾",
+    "en": "knitted scarf",
+    "naturalPhrase": "a knitted scarf",
+    "source": "builtin"
+  },
+  {
+    "id": "po_standing",
+    "category": "pose_action",
+    "zh": "站立",
+    "en": "standing",
+    "naturalPhrase": "standing tall",
+    "exclusiveGroup": "body_pose",
+    "source": "builtin"
+  },
+  {
+    "id": "po_sitting",
+    "category": "pose_action",
+    "zh": "坐著",
+    "en": "sitting",
+    "naturalPhrase": "sitting",
+    "exclusiveGroup": "body_pose",
+    "source": "builtin"
+  },
+  {
+    "id": "po_lying",
+    "category": "pose_action",
+    "zh": "躺著",
+    "en": "lying down",
+    "naturalPhrase": "lying down",
+    "exclusiveGroup": "body_pose",
+    "source": "builtin"
+  },
+  {
+    "id": "po_kneeling",
+    "category": "pose_action",
+    "zh": "跪著",
+    "en": "kneeling",
+    "naturalPhrase": "kneeling",
+    "exclusiveGroup": "body_pose",
+    "source": "builtin"
+  },
+  {
+    "id": "po_walking",
+    "category": "pose_action",
+    "zh": "走路",
+    "en": "walking",
+    "naturalPhrase": "walking",
+    "exclusiveGroup": "body_pose",
+    "source": "builtin"
+  },
+  {
+    "id": "po_running",
+    "category": "pose_action",
+    "zh": "奔跑",
+    "en": "running",
+    "naturalPhrase": "running mid-stride",
+    "exclusiveGroup": "body_pose",
+    "recommendedNegativeIds": [
+      "anatomy_fix"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "po_dancing",
+    "category": "pose_action",
+    "zh": "跳舞",
+    "en": "dancing, dynamic pose",
+    "naturalPhrase": "dancing in a dynamic pose",
+    "exclusiveGroup": "body_pose",
+    "recommendedNegativeIds": [
+      "anatomy_fix"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "po_looking_at_viewer",
+    "category": "pose_action",
+    "zh": "看向鏡頭",
+    "en": "looking at viewer",
+    "naturalPhrase": "looking at the viewer",
+    "exclusiveGroup": "gaze",
+    "source": "builtin"
+  },
+  {
+    "id": "po_looking_away",
+    "category": "pose_action",
+    "zh": "望向遠方",
+    "en": "looking away, looking into the distance",
+    "naturalPhrase": "gazing into the distance",
+    "exclusiveGroup": "gaze",
+    "source": "builtin"
+  },
+  {
+    "id": "po_looking_back",
+    "category": "pose_action",
+    "zh": "回眸",
+    "en": "looking back over shoulder",
+    "naturalPhrase": "glancing back over the shoulder",
+    "exclusiveGroup": "gaze",
+    "source": "builtin"
+  },
+  {
+    "id": "po_gentle_smile",
+    "category": "pose_action",
+    "zh": "淺淺微笑",
+    "en": "gentle smile",
+    "naturalPhrase": "with a gentle smile",
+    "exclusiveGroup": "expression",
+    "source": "builtin"
+  },
+  {
+    "id": "po_serious",
+    "category": "pose_action",
+    "zh": "嚴肅神情",
+    "en": "serious expression",
+    "naturalPhrase": "with a serious expression",
+    "exclusiveGroup": "expression",
+    "source": "builtin"
+  },
+  {
+    "id": "po_laughing",
+    "category": "pose_action",
+    "zh": "開懷大笑",
+    "en": "laughing",
+    "naturalPhrase": "laughing openly",
+    "exclusiveGroup": "expression",
+    "source": "builtin"
+  },
+  {
+    "id": "po_arms_crossed",
+    "category": "pose_action",
+    "zh": "雙手抱胸",
+    "en": "arms crossed",
+    "naturalPhrase": "with arms crossed",
+    "recommendedNegativeIds": [
+      "anatomy_fix"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "po_hand_on_chin",
+    "category": "pose_action",
+    "zh": "托腮",
+    "en": "hand on chin",
+    "naturalPhrase": "resting a hand on the chin",
+    "recommendedNegativeIds": [
+      "anatomy_fix"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "po_holding_umbrella",
+    "category": "pose_action",
+    "zh": "撐傘",
+    "en": "holding an umbrella",
+    "naturalPhrase": "holding an umbrella",
+    "recommendedNegativeIds": [
+      "anatomy_fix"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "po_reading_book",
+    "category": "pose_action",
+    "zh": "看書",
+    "en": "reading a book",
+    "naturalPhrase": "reading a book",
+    "recommendedNegativeIds": [
+      "anatomy_fix"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "po_drawing_sword",
+    "category": "pose_action",
+    "zh": "拔劍",
+    "en": "drawing a sword",
+    "naturalPhrase": "drawing a sword",
+    "recommendedNegativeIds": [
+      "anatomy_fix"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "en_neon_street",
+    "category": "environment",
+    "zh": "霓虹雨夜街道",
+    "en": "rain-soaked neon street at night",
+    "naturalPhrase": "in a rain-soaked neon street at night",
+    "exclusiveGroup": "location",
+    "conflictsWith": [
+      "en_noon",
+      "en_dawn",
+      "en_sunset"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "en_castle_hall",
+    "category": "environment",
+    "zh": "古堡大廳",
+    "en": "gothic castle hall",
+    "naturalPhrase": "in a gothic castle hall",
+    "exclusiveGroup": "location",
+    "source": "builtin"
+  },
+  {
+    "id": "en_library",
+    "category": "environment",
+    "zh": "古典圖書館",
+    "en": "old library, towering bookshelves",
+    "naturalPhrase": "in an old library with towering bookshelves",
+    "exclusiveGroup": "location",
+    "source": "builtin"
+  },
+  {
+    "id": "en_cafe",
+    "category": "environment",
+    "zh": "咖啡館",
+    "en": "cozy cafe interior",
+    "naturalPhrase": "in a cozy cafe",
+    "exclusiveGroup": "location",
+    "source": "builtin"
+  },
+  {
+    "id": "en_photo_studio",
+    "category": "environment",
+    "zh": "攝影棚",
+    "en": "photo studio, seamless backdrop",
+    "naturalPhrase": "in a photo studio with a seamless backdrop",
+    "exclusiveGroup": "location",
+    "aliases": [
+      "棚拍"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "en_plain_background",
+    "category": "environment",
+    "zh": "純色背景",
+    "en": "simple background, plain backdrop",
+    "naturalPhrase": "against a plain backdrop",
+    "exclusiveGroup": "location",
+    "source": "builtin"
+  },
+  {
+    "id": "en_misty_forest",
+    "category": "environment",
+    "zh": "霧中森林",
+    "en": "misty forest",
+    "naturalPhrase": "in a misty forest",
+    "exclusiveGroup": "location",
+    "source": "builtin"
+  },
+  {
+    "id": "en_beach",
+    "category": "environment",
+    "zh": "海灘",
+    "en": "beach, ocean waves",
+    "naturalPhrase": "on a beach with rolling waves",
+    "exclusiveGroup": "location",
+    "source": "builtin"
+  },
+  {
+    "id": "en_snowy_mountains",
+    "category": "environment",
+    "zh": "雪山",
+    "en": "snowy mountain range",
+    "naturalPhrase": "among snowy mountains",
+    "exclusiveGroup": "location",
+    "source": "builtin"
+  },
+  {
+    "id": "en_city_rooftop",
+    "category": "environment",
+    "zh": "城市屋頂",
+    "en": "city rooftop, skyline",
+    "naturalPhrase": "on a city rooftop above the skyline",
+    "exclusiveGroup": "location",
+    "source": "builtin"
+  },
+  {
+    "id": "en_tatami_room",
+    "category": "environment",
+    "zh": "和室",
+    "en": "japanese tatami room",
+    "naturalPhrase": "in a Japanese tatami room",
+    "exclusiveGroup": "location",
+    "source": "builtin"
+  },
+  {
+    "id": "en_train_interior",
+    "category": "environment",
+    "zh": "電車車廂",
+    "en": "train interior, window seat",
+    "naturalPhrase": "by a window seat on a train",
+    "exclusiveGroup": "location",
+    "source": "builtin"
+  },
+  {
+    "id": "en_flower_field",
+    "category": "environment",
+    "zh": "花田",
+    "en": "flower field",
+    "naturalPhrase": "in a flower field",
+    "exclusiveGroup": "location",
+    "source": "builtin"
+  },
+  {
+    "id": "en_outer_space",
+    "category": "environment",
+    "zh": "外太空",
+    "en": "outer space, nebula",
+    "naturalPhrase": "in outer space among nebulae",
+    "exclusiveGroup": "location",
+    "source": "builtin"
+  },
+  {
+    "id": "en_dawn",
+    "category": "environment",
+    "zh": "清晨",
+    "en": "dawn, early morning",
+    "naturalPhrase": "at dawn",
+    "exclusiveGroup": "time_of_day",
+    "source": "builtin"
+  },
+  {
+    "id": "en_noon",
+    "category": "environment",
+    "zh": "正午",
+    "en": "midday, noon",
+    "naturalPhrase": "at midday",
+    "exclusiveGroup": "time_of_day",
+    "source": "builtin"
+  },
+  {
+    "id": "en_sunset",
+    "category": "environment",
+    "zh": "黃昏",
+    "en": "sunset, dusk",
+    "naturalPhrase": "at sunset",
+    "exclusiveGroup": "time_of_day",
+    "aliases": [
+      "夕陽"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "en_blue_hour",
+    "category": "environment",
+    "zh": "藍調時刻",
+    "en": "blue hour, twilight",
+    "naturalPhrase": "during the blue hour",
+    "exclusiveGroup": "time_of_day",
+    "source": "builtin"
+  },
+  {
+    "id": "en_night",
+    "category": "environment",
+    "zh": "深夜",
+    "en": "night, midnight",
+    "naturalPhrase": "late at night",
+    "exclusiveGroup": "time_of_day",
+    "source": "builtin"
+  },
+  {
+    "id": "en_rain",
+    "category": "environment",
+    "zh": "下雨",
+    "en": "rain, raindrops",
+    "naturalPhrase": "in the rain",
+    "conflictsWith": [
+      "en_snow"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "en_snow",
+    "category": "environment",
+    "zh": "下雪",
+    "en": "falling snow",
+    "naturalPhrase": "in falling snow",
+    "source": "builtin"
+  },
+  {
+    "id": "en_fog",
+    "category": "environment",
+    "zh": "起霧",
+    "en": "fog, haze",
+    "naturalPhrase": "in drifting fog",
+    "source": "builtin"
+  },
+  {
+    "id": "li_golden_hour",
+    "category": "lighting",
+    "zh": "黃金時刻光",
+    "en": "golden hour lighting",
+    "naturalPhrase": "warm golden hour light",
+    "conflictsWith": [
+      "en_night",
+      "en_noon",
+      "en_blue_hour"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "li_moonlight",
+    "category": "lighting",
+    "zh": "冷調月光",
+    "en": "cold cinematic moonlight",
+    "naturalPhrase": "cold cinematic moonlight",
+    "conflictsWith": [
+      "en_noon",
+      "en_dawn"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "li_noon_sun",
+    "category": "lighting",
+    "zh": "正午烈陽",
+    "en": "harsh noon sunlight",
+    "naturalPhrase": "harsh noon sunlight",
+    "conflictsWith": [
+      "en_night",
+      "en_sunset",
+      "en_blue_hour",
+      "li_moonlight"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "li_overcast",
+    "category": "lighting",
+    "zh": "陰天散射光",
+    "en": "overcast diffused light",
+    "naturalPhrase": "soft overcast light",
+    "conflictsWith": [
+      "li_noon_sun",
+      "li_golden_hour"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "li_window_light",
+    "category": "lighting",
+    "zh": "柔和窗光",
+    "en": "soft window light",
+    "naturalPhrase": "soft window light",
+    "source": "builtin"
+  },
+  {
+    "id": "li_rim_light",
+    "category": "lighting",
+    "zh": "輪廓光",
+    "en": "rim light",
+    "naturalPhrase": "a crisp rim light",
+    "source": "builtin"
+  },
+  {
+    "id": "li_soft_backlight",
+    "category": "lighting",
+    "zh": "柔和逆光",
+    "en": "soft backlit, rim light",
+    "naturalPhrase": "soft backlighting with a glowing rim",
+    "aliases": [
+      "逆光"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "li_god_rays",
+    "category": "lighting",
+    "zh": "丁達爾光束",
+    "en": "volumetric god rays, tyndall effect",
+    "naturalPhrase": "volumetric god rays",
+    "aliases": [
+      "耶穌光"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "li_neon_glow",
+    "category": "lighting",
+    "zh": "霓虹光",
+    "en": "neon glow, cyan and magenta lights",
+    "naturalPhrase": "cyan and magenta neon glow",
+    "source": "builtin"
+  },
+  {
+    "id": "li_candlelight",
+    "category": "lighting",
+    "zh": "燭光",
+    "en": "warm candlelight",
+    "naturalPhrase": "warm candlelight",
+    "source": "builtin"
+  },
+  {
+    "id": "li_chiaroscuro",
+    "category": "lighting",
+    "zh": "明暗對照",
+    "en": "chiaroscuro, dramatic shadows",
+    "naturalPhrase": "dramatic chiaroscuro shadows",
+    "source": "builtin"
+  },
+  {
+    "id": "li_softbox",
+    "category": "lighting",
+    "zh": "柔光箱棚燈",
+    "en": "studio softbox lighting",
+    "naturalPhrase": "studio softbox lighting",
+    "source": "builtin"
+  },
+  {
+    "id": "li_butterfly",
+    "category": "lighting",
+    "zh": "蝴蝶光",
+    "en": "butterfly lighting",
+    "naturalPhrase": "butterfly lighting",
+    "source": "builtin"
+  },
+  {
+    "id": "li_rembrandt",
+    "category": "lighting",
+    "zh": "林布蘭光",
+    "en": "rembrandt lighting",
+    "naturalPhrase": "Rembrandt lighting",
+    "source": "builtin"
+  },
+  {
+    "id": "li_cinematic",
+    "category": "lighting",
+    "zh": "電影感打光",
+    "en": "cinematic lighting",
+    "naturalPhrase": "cinematic lighting",
+    "source": "builtin"
+  },
+  {
+    "id": "li_high_key",
+    "category": "lighting",
+    "zh": "高調光",
+    "en": "high-key lighting",
+    "naturalPhrase": "bright high-key lighting",
+    "exclusiveGroup": "tone_key",
+    "source": "builtin"
+  },
+  {
+    "id": "li_low_key",
+    "category": "lighting",
+    "zh": "低調光",
+    "en": "low-key lighting",
+    "naturalPhrase": "moody low-key lighting",
+    "exclusiveGroup": "tone_key",
+    "source": "builtin"
+  },
+  {
+    "id": "li_moody",
+    "category": "lighting",
+    "zh": "憂鬱氛圍",
+    "en": "moody atmosphere",
+    "naturalPhrase": "a moody atmosphere",
+    "source": "builtin"
+  },
+  {
+    "id": "li_dreamy",
+    "category": "lighting",
+    "zh": "夢幻氛圍",
+    "en": "dreamy, ethereal atmosphere",
+    "naturalPhrase": "a dreamy ethereal atmosphere",
+    "source": "builtin"
+  },
+  {
+    "id": "st_photorealistic",
+    "category": "style_medium",
+    "zh": "寫實攝影",
+    "en": "photorealistic photography",
+    "naturalPhrase": "a photorealistic photograph",
+    "exclusiveGroup": "medium",
+    "recommendedNegativeIds": [
+      "anti_plastic"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "st_film_photo",
+    "category": "style_medium",
+    "zh": "底片攝影",
+    "en": "film photography, kodak portra 400",
+    "naturalPhrase": "a film photograph shot on Kodak Portra 400",
+    "exclusiveGroup": "medium",
+    "recommendedNegativeIds": [
+      "anti_plastic"
+    ],
+    "source": "builtin"
+  },
+  {
+    "id": "st_cinematic_still",
+    "category": "style_medium",
+    "zh": "電影劇照",
+    "en": "cinematic film still",
+    "naturalPhrase": "a cinematic film still",
+    "exclusiveGroup": "medium",
+    "source": "builtin"
+  },
+  {
+    "id": "st_fashion_editorial",
+    "category": "style_medium",
+    "zh": "時尚雜誌攝影",
+    "en": "fashion editorial photography",
+    "naturalPhrase": "a fashion editorial photograph",
+    "exclusiveGroup": "medium",
+    "source": "builtin"
+  },
+  {
+    "id": "st_oil_painting",
+    "category": "style_medium",
+    "zh": "油畫",
+    "en": "oil painting",
+    "naturalPhrase": "an oil painting",
+    "exclusiveGroup": "medium",
+    "source": "builtin"
+  },
+  {
+    "id": "st_watercolor",
+    "category": "style_medium",
+    "zh": "水彩",
+    "en": "watercolor painting",
+    "naturalPhrase": "a watercolor painting",
+    "exclusiveGroup": "medium",
+    "source": "builtin"
+  },
+  {
+    "id": "st_ink_wash",
+    "category": "style_medium",
+    "zh": "水墨畫",
+    "en": "chinese ink wash painting",
+    "naturalPhrase": "a Chinese ink wash painting",
+    "exclusiveGroup": "medium",
+    "source": "builtin"
+  },
+  {
+    "id": "st_anime",
+    "category": "style_medium",
+    "zh": "日系動畫",
+    "en": "anime style, cel shading",
+    "naturalPhrase": "an anime-style illustration",
+    "exclusiveGroup": "medium",
+    "source": "builtin"
+  },
+  {
+    "id": "st_concept_art",
+    "category": "style_medium",
+    "zh": "概念美術",
+    "en": "concept art, digital painting",
+    "naturalPhrase": "a digital concept art painting",
+    "exclusiveGroup": "medium",
+    "source": "builtin"
+  },
+  {
+    "id": "st_3d_render",
+    "category": "style_medium",
+    "zh": "3D 渲染",
+    "en": "3d render, octane render",
+    "naturalPhrase": "a 3D render",
+    "exclusiveGroup": "medium",
+    "source": "builtin"
+  },
+  {
+    "id": "st_pixel_art",
+    "category": "style_medium",
+    "zh": "像素藝術",
+    "en": "pixel art",
+    "naturalPhrase": "a pixel art piece",
+    "exclusiveGroup": "medium",
+    "source": "builtin"
+  },
+  {
+    "id": "st_cyberpunk",
+    "category": "style_medium",
+    "zh": "賽博龐克",
+    "en": "cyberpunk",
+    "naturalPhrase": "cyberpunk aesthetics",
+    "source": "builtin"
+  },
+  {
+    "id": "st_baroque",
+    "category": "style_medium",
+    "zh": "巴洛克",
+    "en": "baroque",
+    "naturalPhrase": "baroque aesthetics",
+    "source": "builtin"
+  },
+  {
+    "id": "st_dark_fantasy",
+    "category": "style_medium",
+    "zh": "暗黑奇幻",
+    "en": "dark fantasy",
+    "naturalPhrase": "dark fantasy aesthetics",
+    "source": "builtin"
+  },
+  {
+    "id": "st_minimalist",
+    "category": "style_medium",
+    "zh": "極簡",
+    "en": "minimalist",
+    "naturalPhrase": "minimalist aesthetics",
+    "source": "builtin"
+  },
+  {
+    "id": "st_vintage",
+    "category": "style_medium",
+    "zh": "復古七〇年代",
+    "en": "vintage, retro 1970s",
+    "naturalPhrase": "vintage 1970s aesthetics",
+    "source": "builtin"
+  },
+  {
+    "id": "st_japanese_slice",
+    "category": "style_medium",
+    "zh": "日系清新",
+    "en": "japanese slice of life, soft pastel tones",
+    "naturalPhrase": "soft pastel Japanese slice-of-life aesthetics",
+    "source": "builtin"
+  },
+  {
+    "id": "st_monochrome",
+    "category": "style_medium",
+    "zh": "黑白",
+    "en": "monochrome, black and white",
+    "naturalPhrase": "black-and-white tones",
+    "conflictsWith": [
+      "li_neon_glow"
+    ],
+    "source": "builtin"
+  }
+]

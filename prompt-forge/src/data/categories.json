@@ -1,0 +1,65 @@
+[
+  {
+    "id": "quality",
+    "zh": "畫質與細節詞",
+    "en": "Quality & Detail",
+    "compileOrder": 1,
+    "allowMultiple": true
+  },
+  {
+    "id": "framing_camera",
+    "zh": "構圖與鏡頭角度",
+    "en": "Framing & Camera",
+    "compileOrder": 2,
+    "allowMultiple": true
+  },
+  {
+    "id": "subject",
+    "zh": "主體人物/物件",
+    "en": "Subject",
+    "compileOrder": 3,
+    "allowMultiple": false
+  },
+  {
+    "id": "appearance",
+    "zh": "髮型、五官與外貌",
+    "en": "Appearance",
+    "compileOrder": 4,
+    "allowMultiple": true
+  },
+  {
+    "id": "outfit",
+    "zh": "服裝與配件",
+    "en": "Outfit & Accessories",
+    "compileOrder": 5,
+    "allowMultiple": true
+  },
+  {
+    "id": "pose_action",
+    "zh": "姿勢、神態與動作",
+    "en": "Pose & Action",
+    "compileOrder": 6,
+    "allowMultiple": true
+  },
+  {
+    "id": "environment",
+    "zh": "場景與背景",
+    "en": "Environment",
+    "compileOrder": 7,
+    "allowMultiple": true
+  },
+  {
+    "id": "lighting",
+    "zh": "光影與氛圍",
+    "en": "Lighting & Mood",
+    "compileOrder": 8,
+    "allowMultiple": true
+  },
+  {
+    "id": "style_medium",
+    "zh": "畫風與媒材質感",
+    "en": "Style & Medium",
+    "compileOrder": 9,
+    "allowMultiple": true
+  }
+]

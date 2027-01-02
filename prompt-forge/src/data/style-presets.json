@@ -1,0 +1,227 @@
+[
+  {
+    "id": "cinematic_portrait",
+    "zh": "電影質感人像",
+    "description": "淺景深、電影打光的寫實半身人像",
+    "recommendedModel": "sdxl",
+    "items": [
+      {
+        "itemId": "st_cinematic_still"
+      },
+      {
+        "itemId": "fr_portrait"
+      },
+      {
+        "itemId": "fr_85mm"
+      },
+      {
+        "itemId": "fr_bokeh"
+      },
+      {
+        "itemId": "su_young_woman"
+      },
+      {
+        "itemId": "po_looking_away"
+      },
+      {
+        "itemId": "li_cinematic",
+        "weight": 1.2
+      },
+      {
+        "itemId": "li_rim_light"
+      },
+      {
+        "itemId": "q_high_detail"
+      },
+      {
+        "itemId": "q_detailed_skin"
+      }
+    ],
+    "negativePresetIds": [
+      "base_quality",
+      "anti_plastic"
+    ]
+  },
+  {
+    "id": "dark_aristocrat",
+    "zh": "暗黑古典貴族肖像",
+    "description": "燭光與明暗對照下的巴洛克油畫貴族",
+    "recommendedModel": "sdxl",
+    "items": [
+      {
+        "itemId": "st_oil_painting"
+      },
+      {
+        "itemId": "st_baroque"
+      },
+      {
+        "itemId": "fr_portrait"
+      },
+      {
+        "itemId": "su_aristocrat"
+      },
+      {
+        "itemId": "ou_victorian_dress"
+      },
+      {
+        "itemId": "ou_pearl_necklace"
+      },
+      {
+        "itemId": "po_serious"
+      },
+      {
+        "itemId": "en_castle_hall"
+      },
+      {
+        "itemId": "li_chiaroscuro",
+        "weight": 1.3
+      },
+      {
+        "itemId": "li_candlelight"
+      },
+      {
+        "itemId": "q_masterpiece"
+      }
+    ],
+    "negativePresetIds": [
+      "base_quality",
+      "anatomy_fix"
+    ]
+  },
+  {
+    "id": "cyberpunk_rain_street",
+    "zh": "賽博龐克雨夜街景",
+    "description": "霓虹、雨夜與仰角的城市場景",
+    "recommendedModel": "flux_natural",
+    "items": [
+      {
+        "itemId": "st_cinematic_still"
+      },
+      {
+        "itemId": "st_cyberpunk",
+        "weight": 1.2
+      },
+      {
+        "itemId": "fr_wide_shot"
+      },
+      {
+        "itemId": "fr_low_angle"
+      },
+      {
+        "itemId": "su_detective"
+      },
+      {
+        "itemId": "ou_techwear"
+      },
+      {
+        "itemId": "en_neon_street"
+      },
+      {
+        "itemId": "en_night"
+      },
+      {
+        "itemId": "en_rain"
+      },
+      {
+        "itemId": "li_neon_glow",
+        "weight": 1.3
+      },
+      {
+        "itemId": "li_god_rays"
+      },
+      {
+        "itemId": "q_ultra_detail"
+      }
+    ],
+    "negativePresetIds": [
+      "base_quality",
+      "framing_clean"
+    ]
+  },
+  {
+    "id": "japanese_film_daily",
+    "zh": "日系膠片日常寫真",
+    "description": "窗光、底片顆粒的生活感寫真",
+    "recommendedModel": "playground_v25",
+    "items": [
+      {
+        "itemId": "st_film_photo"
+      },
+      {
+        "itemId": "st_japanese_slice"
+      },
+      {
+        "itemId": "fr_cowboy_shot"
+      },
+      {
+        "itemId": "fr_eye_level"
+      },
+      {
+        "itemId": "su_young_woman"
+      },
+      {
+        "itemId": "ou_white_shirt"
+      },
+      {
+        "itemId": "po_looking_away"
+      },
+      {
+        "itemId": "en_train_interior"
+      },
+      {
+        "itemId": "li_window_light"
+      },
+      {
+        "itemId": "q_film_grain"
+      }
+    ],
+    "negativePresetIds": [
+      "base_quality",
+      "anti_plastic"
+    ]
+  },
+  {
+    "id": "minimal_fashion_studio",
+    "zh": "極簡時尚棚拍",
+    "description": "純色棚拍、高調光的全身時尚照",
+    "recommendedModel": "midjourney",
+    "items": [
+      {
+        "itemId": "st_fashion_editorial"
+      },
+      {
+        "itemId": "st_minimalist"
+      },
+      {
+        "itemId": "fr_full_body"
+      },
+      {
+        "itemId": "fr_eye_level"
+      },
+      {
+        "itemId": "su_fashion_model"
+      },
+      {
+        "itemId": "ou_turtleneck"
+      },
+      {
+        "itemId": "po_standing"
+      },
+      {
+        "itemId": "en_photo_studio"
+      },
+      {
+        "itemId": "li_softbox"
+      },
+      {
+        "itemId": "li_high_key"
+      },
+      {
+        "itemId": "q_sharp_focus"
+      }
+    ],
+    "negativePresetIds": [
+      "framing_clean"
+    ]
+  }
+]

@@ -98,9 +98,10 @@ const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
  */
 function compileNatural(tokens: readonly SelectedToken[], input: CompileInput): string {
   const seen = new Set<string>();
+  // 依 cats 的順序取詞（媒材在鏡頭前），同分類內維持原本順序
   const phrases = (cats: CategoryId[]) =>
-    tokens
-      .filter((t) => cats.includes(t.category))
+    cats
+      .flatMap((cat) => tokens.filter((t) => t.category === cat))
       .flatMap((t) => {
         const text = (t.naturalText ?? t.enText).trim().replace(/[.\s]+$/, '');
         const k = key(text);
