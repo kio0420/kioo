@@ -1,0 +1,27 @@
+{
+  "id": "EV001",
+  "title": "地方要求站名冠上鄉鎮名",
+  "when": {
+    "phase": "plan"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "接受雙站名，兩邊都寫上",
+      "effects": {
+        "support": 2,
+        "budget": -0.05,
+        "stance.commuter": -5
+      }
+    },
+    {
+      "text": "維持單一站名",
+      "effects": {
+        "stance.mayor": -15,
+        "trust": 1
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

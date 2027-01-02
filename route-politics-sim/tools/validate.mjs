@@ -9,6 +9,17 @@ import { checkSchema } from '../../formation-workshop/tools/lib.mjs';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const EXCERPT_MAX = 80; // 原文短摘只能是片段
 const POINTS = { found: 2, partial: 1, none: 0 };
+const PHASES = ['plan', 'eia', 'approve', 'acquire', 'build', 'trial', 'open'];
+const GROUP_KINDS = ['mayor', 'rep', 'landowner', 'expropriated', 'env', 'finance', 'commuter'];
+/** 事件效果：值為正時對玩家是好（good）還是壞（bad）。和 core/sim.ts 的 applyEffects 一致。 */
+const EFFECTS = {
+  delay_q: 'bad', cost_pct: 'bad', 'risk.settlement': 'bad', 'risk.lawsuit': 'bad',
+  budget: 'good', trust: 'good', support: 'good',
+  ...Object.fromEntries(GROUP_KINDS.map((k) => [`stance.${k}`, 'good'])),
+};
+/** 事件條件：和 core/sim.ts 的 eventMatches 一致。 */
+const CONDITIONS = ['phase', 'k', 'site.subsidence_risk', 'site.heritage', 'trust', 'turns_to_election'];
+const isGain = (key, v) => (EFFECTS[key] === 'good' ? v > 0 : v < 0);
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const schema = (root, name) => readJson(join(root, 'schema', `${name}.schema.json`));
@@ -114,8 +125,17 @@ export function validate(data, root = ROOT) {
     if (!inspired.length && ev.fictional !== true) add(file, '沒有來源的事件要標 fictional: true');
     if (inspired.length && ev.fictional === true) add(file, '有來源的事件不可標 fictional');
     for (const s of inspired) if (!aSources.has(s)) add(file, `inspired_by ${s} 不在研究來源`);
+    for (const [k, cond] of Object.entries(ev.when ?? {})) {
+      if (!CONDITIONS.includes(k)) add(file, `不認識的條件 ${k}`);
+      if (k === 'phase' && !PHASES.includes(cond)) add(file, `phase 只能是 ${PHASES.join('、')}`);
+    }
     (ev.choices ?? []).forEach((c, i) => {
-      if (!Object.keys(c.effects ?? {}).length) add(file, `選項 ${i + 1} 沒有任何效果`);
+      const eff = Object.entries(c.effects ?? {});
+      if (!eff.length) { add(file, `選項 ${i + 1} 沒有任何效果`); return; }
+      for (const [k] of eff) if (!(k in EFFECTS)) add(file, `選項 ${i + 1} 有不認識的效果 ${k}`);
+      const known = eff.filter(([k, v]) => k in EFFECTS && v !== 0);
+      if (!known.some(([k, v]) => isGain(k, v))) add(file, `選項 ${i + 1} 只有代價沒有好處`);
+      if (!known.some(([k, v]) => !isGain(k, v))) add(file, `選項 ${i + 1} 沒有代價（每個選項都要有得有失）`);
     });
   }
   return errs;

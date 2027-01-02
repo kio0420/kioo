@@ -1,0 +1,29 @@
+{
+  "id": "EV006",
+  "title": "老農拒絕搬遷，媒體連日報導",
+  "when": {
+    "phase": "acquire",
+    "k": 1
+  },
+  "weight": 3,
+  "choices": [
+    {
+      "text": "個案加價協調",
+      "effects": {
+        "budget": -0.3,
+        "delay_q": 1,
+        "trust": 3
+      }
+    },
+    {
+      "text": "依法強制執行",
+      "effects": {
+        "delay_q": -1,
+        "trust": -5,
+        "stance.expropriated": -25
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

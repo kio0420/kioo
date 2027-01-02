@@ -1,0 +1,29 @@
+{
+  "id": "EV010",
+  "title": "營運公司表示新站只能每小時停一班",
+  "when": {
+    "phase": "trial"
+  },
+  "weight": 3,
+  "choices": [
+    {
+      "text": "出錢補貼增加停靠",
+      "effects": {
+        "budget": -1.0,
+        "support": 3,
+        "stance.commuter": -10
+      }
+    },
+    {
+      "text": "接受每小時一班",
+      "effects": {
+        "support": -2,
+        "stance.commuter": 5
+      }
+    }
+  ],
+  "inspired_by": [
+    "S-029"
+  ],
+  "fictional": false
+}

@@ -1,0 +1,29 @@
+{
+  "id": "EV018",
+  "title": "民調顯示民眾不相信政府的運量估算",
+  "when": {
+    "phase": "approve",
+    "trust": {
+      "lte": 50
+    }
+  },
+  "weight": 3,
+  "choices": [
+    {
+      "text": "公開顧問報告全文",
+      "effects": {
+        "trust": 4,
+        "support": -1
+      }
+    },
+    {
+      "text": "不公開",
+      "effects": {
+        "trust": -2,
+        "stance.rep": 5
+      }
+    }
+  ],
+  "inspired_by": [],
+  "fictional": true
+}

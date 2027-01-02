@@ -4,40 +4,19 @@
 // 規則（規格第 9 節）：只用通車第一年校準，後面年份只拿來檢驗；疫情年不用；每個主要參數上下 20%；200 個種子。
 import { readFileSync, writeFileSync } from 'node:fs';
 import { BOTS, playBot } from '../core/bots.ts';
-import { demand, rampFactor } from '../core/demand.ts';
+import { demand } from '../core/demand.ts';
+import { avgRamp, modelEntries, REAL_STATIONS as STATIONS } from '../core/real.ts';
 import { newGame, quarterLabel, step } from '../core/sim.ts';
 import { scorecard } from '../core/score.ts';
 import type { Content, Params } from '../core/types.ts';
 import { figures, loadContent } from './load.ts';
 
-const STATIONS = ['miaoli', 'changhua', 'yunlin'] as const;
+export { modelEntries };
+
 const NAME: Record<string, string> = { miaoli: '苗栗', changhua: '彰化', yunlin: '雲林' };
 const VALIDATE = ['2017', '2018', '2019', '2023', '2024', '2025'];
 const F = figures();
 const val = (id: string) => { const v = F[id]?.value; if (typeof v !== 'number') throw new Error(`${id} 沒有數值`); return v; };
-
-/**
- * 真實通車 2015-12-01。第 m 個月（通車當月 m = 1）的月中，距通車 (m − 0.5)/3 季。
- * 回傳某段月份的平均運量比例。
- */
-function avgRamp(fromMonth: number, toMonth: number, p: Params): number {
-  let s = 0;
-  for (let m = fromMonth; m <= toMonth; m++) s += rampFactor((m - 0.5) / 3, p);
-  return s / (toMonth - fromMonth + 1);
-}
-/** 年份 → 通車後第幾個月到第幾個月。2015 = 只有 12 月。 */
-const months = (period: string): [number, number] => {
-  if (period === '2015-12') return [1, 1];
-  const y = Number(period);
-  return [(y - 2016) * 12 + 2, (y - 2016) * 12 + 13];
-};
-
-export function modelEntries(c: Content, period: string): Record<string, number> {
-  const full = demand(c, new Set(STATIONS));
-  const [a, b] = months(period);
-  const r = avgRamp(a, b, c.params);
-  return Object.fromEntries(STATIONS.map((s) => [s, full.entries[s] * r]));
-}
 
 /** 台中站在 2015→2016 的「短少」：依全線（不含新三站）成長率推算應有的人次，減去實際。進出合計除以 2 當作進站。 */
 function taichungShortfall(): { value: number; growth: number; refs: string[] } {

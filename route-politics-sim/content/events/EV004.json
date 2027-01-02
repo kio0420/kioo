@@ -1,0 +1,29 @@
+{
+  "id": "EV004",
+  "title": "財政機關要求縣府分攤聯外道路經費",
+  "when": {
+    "phase": "approve"
+  },
+  "weight": 2,
+  "choices": [
+    {
+      "text": "要求縣府分攤一半",
+      "effects": {
+        "budget": 1.0,
+        "stance.mayor": -20
+      }
+    },
+    {
+      "text": "中央全額負擔",
+      "effects": {
+        "budget": -1.0,
+        "stance.mayor": 15,
+        "stance.finance": -15
+      }
+    }
+  ],
+  "inspired_by": [
+    "S-010"
+  ],
+  "fictional": false
+}

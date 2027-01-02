@@ -35,6 +35,7 @@ export interface CandidateDef {
   land: number;
   owners: number;
   subsidence_risk: number;
+  heritage: number;
   area_rev_report: number;
   stops_per_day: number;
 }

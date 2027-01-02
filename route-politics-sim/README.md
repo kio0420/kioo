@@ -4,7 +4,7 @@
 
 成品不含 AI 或 LLM，結果由公式、規則與固定種子的亂數決定。完整設計見 [SPEC.md](SPEC.md)。
 
-## 目前進度（M0）
+## 目前進度（M0、M1）
 
 | 任務 | 內容 | 狀態 |
 |---|---|---|
@@ -15,12 +15,26 @@
 | T05–T07 | 運量、程序財務徵收、民意團體選舉 | `core/`，28 個測試 |
 | T08 | 校準劇本 A | [docs/CALIBRATION.md](docs/CALIBRATION.md)，檢驗誤差約 50%，結算只顯示方向 |
 | T09 | 文字版 | `cli/play.ts` |
+| T10 | 地圖：劇本三縣與相鄰縣 129 個鄉鎮 | `content/map.json`，由 `tools/build-map.mjs` 產生 |
+| T11 | 規劃桌與時間列 | `web/` |
+| T12 | 會議室、報告櫃、結算，數字都能點開看算法 | `web/`、`core/explain.ts` |
+| T13 | 20 個事件，6 個有來源，其餘標明虛構 | `content/events/` |
+| T14 | 教學：只有彰化一站、12 回合 | `core/tutorial.ts` |
 
-還沒有網頁。
+網頁版還沒上線，也不在首頁。
 
 ## 玩
 
-在 repo 根目錄：
+網頁版（在 repo 根目錄）：
+
+```sh
+npm --prefix route-politics-sim/web ci --ignore-scripts
+npm --prefix route-politics-sim/web run dev
+```
+
+存檔只存種子與每回合的決定，存在瀏覽器，也可以匯出成 JSON。
+
+文字版，在 repo 根目錄：
 
 ```sh
 node route-politics-sim/cli/play.ts                  # 自己玩
@@ -42,8 +56,8 @@ node route-politics-sim/cli/play.ts --save a.json    # 結束時存檔；--load 
 | `core/` | 純 TypeScript 模擬核心，不碰畫面、時間與網路 |
 | `cli/` | 文字版 |
 | `tools/calibrate.ts` | 產生 docs/CALIBRATION.md |
-
-之後的里程碑會加上 `web/`。
+| `tools/build-map.mjs` | 從選舉地圖的鄉鎮界線切出 `content/map.json` |
+| `web/` | 網頁版（React + Vite），地圖用 SVG 畫，不用圖磚，離線可用 |
 
 ## 檢查
 
@@ -54,4 +68,6 @@ node route-politics-sim/tools/validate.mjs
 node --test route-politics-sim/tests/*.test.mjs
 node --test route-politics-sim/tests/*.test.ts
 node route-politics-sim/tools/calibrate.ts --check
+node route-politics-sim/tools/build-map.mjs --check
+npm --prefix route-politics-sim/web test
 ```
