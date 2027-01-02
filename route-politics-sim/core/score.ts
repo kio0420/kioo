@@ -23,7 +23,7 @@ export function nearestAccess(content: Content, open: ReadonlySet<string>, shutt
       const cut = shuttles.includes(z.county) && s.existing && t > 30 ? content.params.shuttle_cut : 0;
       best = Math.min(best, t - cut);
     }
-    out[z.id] = best;
+    out[z.id] = best === Infinity ? content.params.no_access : best; // 劇本 B 通車前沒有捷運站
   }
   return out;
 }
@@ -48,10 +48,10 @@ export function scorecard(s: State, content: Content): Scorecard {
   const ledger: Scorecard['ledger'] = [];
   for (const z of zones) {
     const before = nearestAccess(content, new Set())[z.id];
-    if (acc[z.id] < before) ledger.push({ who: z.name, gain: `到高鐵站從 ${before} 分鐘縮短到 ${acc[z.id]} 分鐘` });
+    if (acc[z.id] < before) ledger.push({ who: z.name, gain: content.scenario.kind === 'metro' && before === p.no_access ? `有捷運可以搭，到站約 ${acc[z.id]} 分鐘` : `到高鐵站從 ${before} 分鐘縮短到 ${acc[z.id]} 分鐘` });
   }
   if (r.through_loss_hours > 0) ledger.push({ who: '經過新站的停靠列車旅客', gain: `每天合計多花 ${Math.round(r.through_loss_hours)} 人時` });
-  if (spent > 0) ledger.push({ who: '全國納稅人', gain: `付了 ${spent.toFixed(1)} 億元` });
+  if (spent > 0) ledger.push({ who: content.scenario.kind === 'metro' ? '中央與市府的納稅人' : '全國納稅人', gain: `付了 ${spent.toFixed(1)} 億元` });
   const forced = s.projects.filter((pr) => pr.k === 1 && pr.land_paid).length;
   if (forced) ledger.push({ who: '被徵收戶', gain: `${forced} 個站用公告現值強制徵收` });
   const land = s.projects.filter((pr) => pr.phase === 'open').length;

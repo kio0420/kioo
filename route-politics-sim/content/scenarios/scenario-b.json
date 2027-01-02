@@ -1,0 +1,550 @@
+{
+  "id": "scenario-b",
+  "kind": "metro",
+  "title": "都會第一條捷運：高雄紅橘線",
+  "start": {
+    "year": 1991,
+    "quarter": 1
+  },
+  "turns": 88,
+  "first_election": 16,
+  "election_every": 16,
+  "note": "玩家是市府首長，1991Q1（行政院核定紅橘線路網，B-F-014）開始。選舉是 1994 年起每 4 年一次的市長選舉，第 16 回合是 1994Q4。人口規模用 2010 年市長選舉的選舉人數（B-F-017 起），目的地吸引力用 2016 年各區從業員工人數。區的中心點取自選舉地圖的鄉鎮界線，距離換算見參數 m_km_per_unit。",
+  "params": {
+    "budget0": "b_budget0",
+    "dur_plan": "b_dur_plan",
+    "dur_eia": "b_dur_eia",
+    "dur_approve": "b_dur_approve",
+    "dur_build": "b_dur_build",
+    "eia_q": "b_eia_q",
+    "avg_fare": "b_avg_fare",
+    "gov_fare_share": "b_gov_fare_share",
+    "sl_threshold": "b_sl_threshold",
+    "seats_total": "b_seats_total",
+    "bias_base": "b_bias_base",
+    "g_bg": "b_g_bg",
+    "concurrent_stall": "b_concurrent_stall"
+  },
+  "transfer_zone": "kh_center",
+  "zones": [
+    {
+      "id": "kh_nanzi",
+      "name": "楠梓、橋頭",
+      "county": "高雄市",
+      "pop": 15.92,
+      "jobs": 91008,
+      "xy": [
+        508.4,
+        869.87
+      ],
+      "access": {
+        "red": 12
+      },
+      "line_km": {
+        "red": 26.3
+      },
+      "expect": 0.6,
+      "seats": 15.92,
+      "towns": [
+        "楠梓區",
+        "橋頭區"
+      ],
+      "map_county": "高雄市",
+      "refs": {
+        "pop": [
+          "F-017",
+          "F-018"
+        ],
+        "jobs": [
+          "F-031",
+          "F-042"
+        ]
+      }
+    },
+    {
+      "id": "kh_zuoying",
+      "name": "左營",
+      "county": "高雄市",
+      "pop": 14.23,
+      "jobs": 59338,
+      "xy": [
+        505.41,
+        883.64
+      ],
+      "access": {
+        "red": 10
+      },
+      "line_km": {
+        "red": 21.5
+      },
+      "expect": 0.6,
+      "seats": 14.23,
+      "towns": [
+        "左營區"
+      ],
+      "map_county": "高雄市",
+      "refs": {
+        "pop": [
+          "F-019"
+        ],
+        "jobs": [
+          "F-032"
+        ]
+      }
+    },
+    {
+      "id": "kh_gushan",
+      "name": "鼓山",
+      "county": "高雄市",
+      "pop": 10.26,
+      "jobs": 32154,
+      "xy": [
+        501.76,
+        894.79
+      ],
+      "access": {
+        "red": 12,
+        "orange": 15
+      },
+      "line_km": {
+        "red": 17.5,
+        "orange": 0.0
+      },
+      "expect": 0.6,
+      "seats": 10.26,
+      "towns": [
+        "鼓山區"
+      ],
+      "map_county": "高雄市",
+      "refs": {
+        "pop": [
+          "F-020"
+        ],
+        "jobs": [
+          "F-043"
+        ]
+      }
+    },
+    {
+      "id": "kh_sanmin",
+      "name": "三民",
+      "county": "高雄市",
+      "pop": 27.63,
+      "jobs": 106497,
+      "xy": [
+        513.36,
+        892.38
+      ],
+      "access": {
+        "red": 10
+      },
+      "line_km": {
+        "red": 13.4
+      },
+      "expect": 0.6,
+      "seats": 27.63,
+      "towns": [
+        "三民區"
+      ],
+      "map_county": "高雄市",
+      "refs": {
+        "pop": [
+          "F-021"
+        ],
+        "jobs": [
+          "F-033"
+        ]
+      }
+    },
+    {
+      "id": "kh_yancheng",
+      "name": "鹽埕",
+      "county": "高雄市",
+      "pop": 2.27,
+      "jobs": 8123,
+      "xy": [
+        503.0,
+        901.25
+      ],
+      "access": {
+        "orange": 8
+      },
+      "line_km": {
+        "orange": 2.2
+      },
+      "expect": 0.6,
+      "seats": 2.27,
+      "towns": [
+        "鹽埕區"
+      ],
+      "map_county": "高雄市",
+      "refs": {
+        "pop": [
+          "F-022"
+        ],
+        "jobs": [
+          "F-034"
+        ]
+      }
+    },
+    {
+      "id": "kh_center",
+      "name": "前金、新興",
+      "county": "高雄市",
+      "pop": 6.98,
+      "jobs": 59368,
+      "xy": [
+        508.38,
+        900.31
+      ],
+      "access": {
+        "red": 8,
+        "orange": 8
+      },
+      "line_km": {
+        "red": 10.2,
+        "orange": 4.1
+      },
+      "expect": 0.6,
+      "seats": 6.98,
+      "towns": [
+        "前金區",
+        "新興區"
+      ],
+      "map_county": "高雄市",
+      "refs": {
+        "pop": [
+          "F-023",
+          "F-024"
+        ],
+        "jobs": [
+          "F-035",
+          "F-036"
+        ]
+      }
+    },
+    {
+      "id": "kh_lingya",
+      "name": "苓雅",
+      "county": "高雄市",
+      "pop": 14.84,
+      "jobs": 75985,
+      "xy": [
+        512.74,
+        902.39
+      ],
+      "access": {
+        "red": 10,
+        "orange": 8
+      },
+      "line_km": {
+        "red": 8.6,
+        "orange": 5.8
+      },
+      "expect": 0.6,
+      "seats": 14.84,
+      "towns": [
+        "苓雅區"
+      ],
+      "map_county": "高雄市",
+      "refs": {
+        "pop": [
+          "F-025"
+        ],
+        "jobs": [
+          "F-037"
+        ]
+      }
+    },
+    {
+      "id": "kh_qianzhen",
+      "name": "前鎮",
+      "county": "高雄市",
+      "pop": 15.73,
+      "jobs": 91597,
+      "xy": [
+        512.68,
+        909.17
+      ],
+      "access": {
+        "red": 10
+      },
+      "line_km": {
+        "red": 6.2
+      },
+      "expect": 0.6,
+      "seats": 15.73,
+      "towns": [
+        "前鎮區"
+      ],
+      "map_county": "高雄市",
+      "refs": {
+        "pop": [
+          "F-026"
+        ],
+        "jobs": [
+          "F-038"
+        ]
+      }
+    },
+    {
+      "id": "kh_xiaogang",
+      "name": "小港",
+      "county": "高雄市",
+      "pop": 11.85,
+      "jobs": 67911,
+      "xy": [
+        521.72,
+        925.04
+      ],
+      "access": {
+        "red": 12
+      },
+      "line_km": {
+        "red": 0.0
+      },
+      "expect": 0.6,
+      "seats": 11.85,
+      "towns": [
+        "小港區"
+      ],
+      "map_county": "高雄市",
+      "refs": {
+        "pop": [
+          "F-027"
+        ],
+        "jobs": [
+          "F-039"
+        ]
+      }
+    },
+    {
+      "id": "kh_fengshan",
+      "name": "鳳山",
+      "county": "高雄縣",
+      "pop": 26.38,
+      "jobs": 71416,
+      "xy": [
+        521.53,
+        903.78
+      ],
+      "access": {
+        "orange": 10
+      },
+      "line_km": {
+        "orange": 8.8
+      },
+      "expect": 0.6,
+      "seats": 26.38,
+      "towns": [
+        "鳳山區"
+      ],
+      "map_county": "高雄市",
+      "refs": {
+        "pop": [
+          "F-028"
+        ],
+        "jobs": [
+          "F-040"
+        ]
+      }
+    },
+    {
+      "id": "kh_daliao",
+      "name": "大寮",
+      "county": "高雄縣",
+      "pop": 8.58,
+      "jobs": 48422,
+      "xy": [
+        535.3,
+        912.45
+      ],
+      "access": {
+        "orange": 15
+      },
+      "line_km": {
+        "orange": 14.4
+      },
+      "expect": 0.6,
+      "seats": 8.58,
+      "towns": [
+        "大寮區"
+      ],
+      "map_county": "高雄市",
+      "refs": {
+        "pop": [
+          "F-029"
+        ],
+        "jobs": [
+          "F-041"
+        ]
+      }
+    }
+  ],
+  "voters": [
+    {
+      "id": "kh_other",
+      "name": "高雄其他地區",
+      "county": "高雄市",
+      "seats": 61.95,
+      "map_county": "高雄市"
+    }
+  ],
+  "stations": [
+    {
+      "id": "red",
+      "name": "紅線",
+      "county": "高雄市",
+      "existing": false,
+      "wait": 4,
+      "basis": {
+        "wait": "assumption（每 8 分鐘一班的一半，參數 m_wait）"
+      }
+    },
+    {
+      "id": "orange",
+      "name": "橘線",
+      "county": "高雄縣",
+      "existing": false,
+      "wait": 4,
+      "basis": {
+        "wait": "assumption",
+        "county": "東段進入當時的高雄縣（鳳山、大寮），高雄縣長在意這條線"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "station": "red",
+      "true_cost": 1041.3,
+      "land": 183.8,
+      "cost_refs": [
+        "B-F-009",
+        "B-F-012",
+        "B-F-013"
+      ],
+      "owners": 1500,
+      "subsidence_risk": 0.3,
+      "heritage": 0.2,
+      "area_rev_report": 60,
+      "stops_per_day": 0,
+      "basis": {
+        "true_cost": "source B-F-009（兩線合計 1,813.79 億），依路線長度 B-F-012、B-F-013 拆分，其中 15% 當用地（假設）",
+        "owners": "assumption",
+        "subsidence_risk": "assumption",
+        "heritage": "assumption",
+        "area_rev_report": "assumption",
+        "stops_per_day": "劇本 B 不用"
+      }
+    },
+    {
+      "station": "orange",
+      "true_cost": 500.4,
+      "land": 88.3,
+      "cost_refs": [
+        "B-F-009",
+        "B-F-012",
+        "B-F-013"
+      ],
+      "owners": 800,
+      "subsidence_risk": 0.4,
+      "heritage": 0.3,
+      "area_rev_report": 30,
+      "stops_per_day": 0,
+      "basis": {
+        "true_cost": "source B-F-009（兩線合計 1,813.79 億），依路線長度 B-F-012、B-F-013 拆分，其中 15% 當用地（假設）",
+        "owners": "assumption",
+        "subsidence_risk": "assumption",
+        "heritage": "assumption",
+        "area_rev_report": "assumption",
+        "stops_per_day": "劇本 B 不用"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "mayor_高雄縣",
+      "kind": "mayor",
+      "county": "高雄縣",
+      "name": "高雄縣長",
+      "stance": 20,
+      "influence": 0.3
+    },
+    {
+      "id": "rep",
+      "kind": "rep",
+      "name": "市議員",
+      "stance": 10,
+      "influence": 0.3
+    },
+    {
+      "id": "landowner",
+      "kind": "landowner",
+      "name": "沿線地主與開發商",
+      "stance": 20,
+      "influence": 0.3
+    },
+    {
+      "id": "expropriated",
+      "kind": "expropriated",
+      "name": "沿線被徵收戶與商家",
+      "stance": 0,
+      "influence": 0.3
+    },
+    {
+      "id": "env",
+      "kind": "env",
+      "name": "環保與社區團體",
+      "stance": 0,
+      "influence": 0.2
+    },
+    {
+      "id": "finance",
+      "kind": "finance",
+      "name": "中央財政與交通部",
+      "stance": 0,
+      "influence": 0.4
+    },
+    {
+      "id": "commuter",
+      "kind": "commuter",
+      "name": "通勤者",
+      "stance": 10,
+      "influence": 0.2
+    }
+  ],
+  "real": {
+    "built": [
+      "red",
+      "orange"
+    ],
+    "open": {
+      "year": 2008,
+      "quarter": 1
+    },
+    "open_refs": [
+      "B-F-014"
+    ],
+    "entries": {
+      "red": {
+        "2010": "F-001",
+        "2019": "F-006"
+      },
+      "orange": {
+        "2010": "F-002",
+        "2019": "F-007"
+      }
+    },
+    "forecast": {
+      "red": {
+        "2010": "F-003"
+      },
+      "orange": {
+        "2010": "F-004"
+      }
+    },
+    "system": {
+      "2011": "F-005"
+    }
+  }
+}
